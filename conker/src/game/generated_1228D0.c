@@ -164,8 +164,91 @@ void func_150F6138(u8 *arg0, s32 arg1, u8 arg2) {
     func_15149514(arg1, arg2, (s32) (arg0 + 0x28), (s32) (arg0 + 0x2C), (s32) arg0);
 }
 
-s32 func_150F6178() {
-    return 0;
+typedef struct {
+    u8 retained00[0x48];
+    f32 value48;
+    f32 value4C;
+    u8 retained50[8];
+    u8 flags;
+} AttachmentState1228D0;
+
+typedef struct {
+    u8 *owner;
+    u8 ownerId;
+    u8 retained05[3];
+    u8 *first;
+    u8 *second;
+} LinkedAttachments1228D0;
+
+extern struct17 D_800A1B18, D_800A1B24;
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+
+/* Update the linked objects from their owner's current transformed points. */
+typedef struct {
+    struct260 header;
+    u8 retained24[4];
+    LinkedAttachments1228D0 attachments;
+} LinkedRecord1228D0;
+
+void func_150F6178(struct260 *record) {
+    struct17 *positionCopy;
+    struct17 *directionCopy;
+    struct17 position;
+    struct17 direction;
+    struct17 *inputs[2];
+    struct17 *outputs[2];
+    LinkedAttachments1228D0 *data = &((LinkedRecord1228D0 *)record)->attachments;
+    u8 *owner = data->owner;
+    u8 *first;
+    u8 *second;
+    AttachmentState1228D0 *state;
+    AttachmentState1228D0 *parameters;
+    struct226 *renderer;
+
+    if (*(s32 *)owner == 0 || data->ownerId != owner[0x3B]) {
+        record->unkE = -1;
+        return;
+    }
+    if (*(u8 **)(owner + 0x1D4) != NULL && (*(u32 *)(owner + 0x94) & 2) == 0) {
+        inputs[0] = &D_800A1B18;
+        inputs[1] = &D_800A1B24;
+        outputs[0] = &position;
+        outputs[1] = &direction;
+        func_15145EA4(inputs, outputs, *(u8 **)(owner + 0x1D4), 2);
+        first = data->first;
+        if (first != NULL) {
+            first[0x168] |= 1;
+            positionCopy = (struct17 *)(first + 0x34);
+            *positionCopy = position;
+            directionCopy = (struct17 *)(first + 0x40);
+            *directionCopy = direction;
+        }
+        second = data->second;
+        if (second != NULL) {
+            renderer = *(struct226 **)(second + 0x14);
+            renderer->unk9 = 0;
+            renderer->unkE = (s32)position.unk0;
+            renderer->unk10 = (s32)position.unk4;
+            renderer->unk12 = (s32)position.unk8;
+        }
+    } else {
+        first = data->first;
+        if (first != NULL) {
+            state = (AttachmentState1228D0 *)(first + 0x110);
+            state->flags &= ~1;
+        }
+        second = data->second;
+        if (second != NULL) {
+            renderer = *(struct226 **)(second + 0x14);
+            renderer->unk9 = 1;
+        }
+    }
+    first = data->first;
+    if (first != NULL) {
+        parameters = (AttachmentState1228D0 *)(first + 0x110);
+        parameters->value48 = 4.0f;
+        parameters->value4C = 8.0f;
+    }
 }
 
 void func_150F631C(u8 *arg0) {

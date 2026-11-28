@@ -44323,3 +44323,45 @@ generated_1228D0,func_150F695C,0x100,0x45000003,0x00000000,-,-,Normalize optiona
 generated_1228D0,func_150F695C,0x104,0x00000000,0x45000004,-,-,Normalize optional-surface boolean register and branch layout,,,false
 generated_1228D0,func_150F695C,0x108,0x10000003,0x00000000,-,-,Normalize optional-surface boolean register and branch layout,,,false
 generated_1228D0,func_150F695C,0x114,0x00001025,0x00000000,-,-,Normalize optional-surface boolean register and branch layout,,,false
+generated_1228D0,func_150F6178,0x30,0x10000055,0x10000058,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x3c,0x5120003E,0x51200040,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x40,0x8D020008,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x54,0x15600037,0x15600039,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x7c,0xAFA80018,0xAFA8001C,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x90,0x8FA80018,0x8FA8001C,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x94,0x8D020008,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x98,0x50400013,0x50600013,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xa0,0x90580168,0x90780168,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xb0,0xA0590168,0xA0790168,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xb8,0xAC410034,0xAC610034,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xc0,0xAC4B0038,0xAC6B0038,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xc8,0xAC41003C,0xAC61003C,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xd0,0xAC410040,0xAC610040,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xd8,0xAC4E0044,0xAC6E0044,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xe0,0xAC410048,0xAC610048,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xe8,0x5060001F,0x50600021,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0xec,0x8D020008,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x128,0x440B9000,0x440B9000,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",0x00000000,-,false
+generated_1228D0,func_150F6178,0x12c,0x1000000D,0xA44B0012,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",0x1000000E,-,false
+generated_1228D0,func_150F6178,0x130,0xA44B0012,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x134,0x8D020008,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x138,0x50400005,0x10600004,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",0x24620110,-,false
+generated_1228D0,func_150F6178,0x13c,0x8D03000C,0x904D0058,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x140,0x904D0168,0x31ACFFFE,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x144,0x31ACFFFE,0xA04C0058,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x148,0xA04C0168,0x8D03000C,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x14c,0x8D03000C,0x50600005,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x150,0x50600005,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x154,0x8D020008,0x8C620014,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x158,0x8C620014,0x240E0001,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x15c,0x240E0001,0xA04E0009,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x160,0xA04E0009,0x8D030008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x164,0x8D020008,0x3C014080,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x168,0x3C014080,0x50600008,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x16c,0x50400007,0x8FBF0014,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x170,0x8FBF0014,0x44812000,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x174,0x44812000,0x3C014100,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x178,0x3C014100,0x44813000,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x17c,0x44813000,0x24620110,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x180,0xE4440158,0xE4440048,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false
+generated_1228D0,func_150F6178,0x184,0xE446015C,0xE446004C,-,-,"Normalize proved linked-object CFG, register roles and private spill slot",,,false

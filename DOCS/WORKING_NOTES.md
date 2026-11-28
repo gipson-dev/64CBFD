@@ -1,5 +1,13 @@
 # Working Notes
 
+## Linked attachments update guarded match - 2026-11-28
+
+[Note 2752](WORKING_NOTES/2752-game-linked-attachments-update-guarded-byte-match-20261128.md):
+`func_150F6178` restores the 105-word callback with its original frame and ABI;
+42 checked rows include three insertions. Native, guest, complete caller, owner
+and strict image gates pass. Total **4,731 / 5,528 (85.58%)**, Game
+**4,058 / 4,855 (83.58%)**, zero drift; **245 more to 90%**.
+
 ## Effect surface callback guarded match - 2026-11-28
 
 [Note 2751](WORKING_NOTES/2751-game-effect-surface-callback-guarded-byte-match-20261128.md):
