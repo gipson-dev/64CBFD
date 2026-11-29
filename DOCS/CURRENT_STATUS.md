@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Direction sample grid guarded match - 2026-11-29
+
+[Note 2764](WORKING_NOTES/2764-game-direction-sample-grid-guarded-byte-match-20261129.md):
+`func_150124A0` restores all 30 collision samples and the six-byte effect
+payload. Its 157-word body, 248-byte frame and private homes match using
+18 guarded scheduling/register normalizations and one inserted copy.
+Guest/SDK32, complete parent, both padders, rebases and strict image pass.
+Total **4,744 / 5,528 (85.82%)**, Game **4,071 / 4,855 (83.85%)**, zero drift;
+**232 more to 90%**.
+
 ## Vertex RGB collector direct match - 2026-11-29
 
 [Note 2763](WORKING_NOTES/2763-game-vertex-rgb-collector-direct-byte-match-20261129.md):

@@ -3,6 +3,8 @@
 #include "functions.h"
 #include "variables.h"
 
+void func_150124A0(void);
+
 
 void func_1500ED80(void) {
     func_15177410(1, 0xD8, -0xDAC, 0, 0x4BB, 0.0f, 15000, 30.0f, 0x4D, 0xF, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F);
