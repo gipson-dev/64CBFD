@@ -1393,7 +1393,10 @@ struct struct127 {
     u8  unk301[0x17];
     /* 0x318 */ struct108 *camera;
     struct126 *unk31C; // used (is this actually 127?)
-    u8  pad320[0xC];
+    u8  pad320[0x4];
+    /* 0x324: 0x48-byte descriptor; three channel groups start at +0x30. */
+    u8 *channel_descriptor;
+    u8  pad328[0x4];
 }; // size 0x32C => 812 bytes game_object
 
 typedef struct {

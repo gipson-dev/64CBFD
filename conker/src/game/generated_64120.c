@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 extern u8 D_80084404[];
 void func_150A7CB0(f32 [4][4], f32, f32, f32);
@@ -156,8 +157,63 @@ f32 *func_15039A78(f32 *first, f32 *second,
 }
 
 
-s32 func_15039CC8() {
-    return 0;
+extern u8 D_800BE9B4;
+extern u8 D_80097E7C[];
+extern u8 D_80098050[];
+extern u16 *D_80084380[];
+
+struct struct127;
+
+/* Refresh descriptor channels and apply category-selected actor flag gates.
+ * Byte views retain descriptor-channel offsets and ordered actor reads.
+ */
+void func_15039CC8(struct struct127 *actor) {
+    u8 *descriptor;
+    u8 *channel;
+    s32 category;
+    s32 selection;
+    s32 count;
+    s32 index;
+    u16 *types;
+
+    descriptor = actor->channel_descriptor;
+    if (descriptor == NULL) {
+        return;
+    }
+    category = actor->id;
+    if ((category == 0x53 && actor->unk84.uh == 0x15) ||
+        D_800BE9B4 != 0) {
+        channel = descriptor;
+        for (index = 0; index < 3; index++) {
+            channel++;
+            channel[0x2F] = 40;
+            channel[0x32] = 0;
+            channel[0x35] = 4;
+        }
+    }
+    selection = D_80097E7C[category];
+    if (selection == 0) {
+        return;
+    }
+    selection--;
+    count = D_80098050[selection];
+    types = D_80084380[selection];
+    for (index = 0; index < count; index++) {
+        if (actor->unk84.uh == types[index]) {
+            actor->unk2FB |= 4;
+            return;
+        }
+    }
+    if (actor->interaction_state == 1) {
+        if (actor->health == 0 ||
+            (actor->in_water != 0 && actor->xz_velocity < 5.0f) ||
+            ((u8 *)actor->unk31C)[0x197] != 0 ||
+            20.0f < actor->xz_velocity) {
+            actor->unk2FB |= 4;
+        }
+    } else if (actor->health == 0) {
+        actor->unk2FB |= 4;
+    }
 }
 
 /* Apply mode-selected coordinate bounds and preserve optional outputs.

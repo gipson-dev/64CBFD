@@ -44482,3 +44482,29 @@ generated_64120,func_15039ED0,0x168,0x460E003C,0x4602003C,-,-,Normalize proved r
 generated_64120,func_15039ED0,0x174,0x460E003C,0x4602003C,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,false
 generated_64120,func_15039ED0,0x188,0xE60E0000,0xE6020000,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,false
 generated_64120,func_15039ED0,0x1ac,0x00A01025,0x00A01025,-,-,Normalize proved redundant return traffic FP allocation and independent load/home schedules,,,true
+generated_64120,func_15039CC8,0x2c,0x00402825,0x00403025,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x38,0x00402825,0x00403025,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x40,0x00003025,0x00002825,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x4c,0x24C60001,0x24A50001,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x50,0x24A50001,0x24C60001,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x54,0xA0A2002F,0xA0C2002F,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x58,0xA0A00032,0xA0C00032,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x5c,0x14C8FFFB,0x14A8FFFB,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x60,0xA0A70035,0xA0C70035,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x70,0x3C030000,0x3C030000,R_MIPS_HI16:D_80098050,R_MIPS_HI16:D_80084380,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x74,0x3C050000,0x3C060000,R_MIPS_HI16:D_80084380,R_MIPS_HI16:D_80098050,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x7c,0x00003025,0x00002825,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x84,0x00621821,0x00C23021,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x88,0x90630000,0x90C60000,R_MIPS_LO16:D_80098050,R_MIPS_LO16:D_80098050,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x90,0x00B82821,0x00781821,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x94,0x18600033,0x18C00033,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x98,0x8CA50000,0x8C630000,R_MIPS_LO16:D_80084380,R_MIPS_LO16:D_80084380,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x9c,0x30690003,0x30C90003,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0xac,0x00B93821,0x00793821,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0xb8,0x24C60001,0x24A50001,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0xd4,0x1506FFF7,0x1505FFF7,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0xdc,0x10C30021,0x10A60021,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0xe0,0x00066840,0x00056840,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0xe4,0x00AD3821,0x006D3821,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0xec,0x24C60004,0x24A50004,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15039CC8,0x15c,0x14C3FFE2,0x14A6FFE2,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false

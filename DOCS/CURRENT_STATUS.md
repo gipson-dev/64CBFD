@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Actor category flags guarded match - 2026-11-29
+
+[Note 2755](WORKING_NOTES/2755-game-actor-category-flags-guarded-byte-match-20261129.md):
+`func_15039CC8` restores all 130 retail words with the typed actor descriptor,
+unchanged actor layout and complete caller qualification. 26 checked rows;
+native, guest, role proof, fault and strict production-image gates pass.
+Total **4,735 / 5,528 (85.65%)**, Game **4,062 / 4,855 (83.67%)**, zero drift;
+**241 more to 90%**.
+
 ## Coordinate bounds pair guarded match - 2026-11-29
 
 [Note 2754](WORKING_NOTES/2754-game-coordinate-bounds-pair-guarded-byte-match-20261129.md):
