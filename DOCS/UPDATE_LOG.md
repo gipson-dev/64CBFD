@@ -1,5 +1,14 @@
 # Update Log
 
+## Actor texture rotation dispatcher guarded match - 2026-11-29
+
+[Note 2757](WORKING_NOTES/2757-game-actor-texture-rotation-dispatcher-guarded-byte-match-20261129.md):
+`func_15062E24` restores all 103 retail words with its seven-word interface,
+25-actor scan and fresh helper-visible table/page accesses. Twenty-four checked
+rows; frame/role proof, native, connected callers and strict full image pass.
+Total **4,737 / 5,528 (85.69%)**, Game **4,064 / 4,855 (83.71%)**, zero drift;
+**239 more to 90%**.
+
 ## Mode-selected angle pair guarded match - 2026-11-29
 
 [Note 2756](WORKING_NOTES/2756-game-mode-selected-angle-pair-guarded-byte-match-20261129.md):

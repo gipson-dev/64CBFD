@@ -15,6 +15,14 @@ s32 func_15080738(s32 command);
 s32 func_15065A5C(struct127 *, u32, u32, f32, s32, s32, s32, s32, s32);
 s32 func_150642AC(struct127 *, u32, f32, s32, s32);
 
+typedef struct {
+    u8 reserved[8];
+    u16 firstSpan;
+    u16 secondSpan;
+} TextureSection15062E24;
+extern TextureSection15062E24 *D_800C5338[];
+void func_15094AB8(Vtx *, s16 *, s32, f32, s32, s32);
+
 /* Generated placeholder declarations. */
 s32 func_15055E50(s32 arg0, s32 arg1);
 s32 func_150562FC();
@@ -48,7 +56,7 @@ s32 func_150623F4();
 void func_150626EC(struct127 *, s32);
 s32 func_15062800();
 void func_15062D10(s32, s32, s32, s32, s32, s32);
-s32 func_15062E24();
+void func_15062E24(s32, s32, s32, s32, s32, s32, s32);
 void func_15062FC0(struct127 *, s32, s32, s32, s32, s32, u32, u32);
 void func_15063254(struct127 *, u32, u32, f32);
 /* End generated placeholder declarations. */
@@ -1777,8 +1785,41 @@ void func_15062D10(s32 slot, s32 entry, s32 dx, s32 dy, s32 bank, s32 absolute) 
     command[0] = first | ((x & 0xFFF) << 12);
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15062E24.s. */
-s32 func_15062E24() {
-    return 0;
+/* Rotate the selected texture-coordinate section of each matching actor.
+ * Reload the coordinate slot for each dispatch, preserving helper mutations.
+ */
+void func_15062E24(s32 category, s32 vertexOffset, s32 vertexCount,
+    s32 coordinateOffset, s32 angle, s32 sectionIndex, s32 doubleSpan) {
+    struct127 *actor;
+    s32 index;
+    s32 firstSpan;
+    s32 secondSpan;
+    Vtx *vertices;
+    s32 *coordinateSlot = &D_800C6360[category];
+
+    index = 0;
+    if (*coordinateSlot != 0) {
+        actor = D_800CC2D0;
+        for (; index < 25; index++, actor++) {
+            if (actor->interaction_state != 0 && actor->id == category &&
+                actor->unk2FA != 0) {
+                firstSpan = ((TextureSection15062E24 *)((u8 *)D_800C5338[category] + (u32)sectionIndex * 12))->firstSpan;
+                secondSpan = ((TextureSection15062E24 *)((u8 *)D_800C5338[category] + (u32)sectionIndex * 12))->secondSpan;
+                if (doubleSpan != 0) {
+                    firstSpan *= 2;
+                    secondSpan *= 2;
+                }
+                vertices = *(Vtx **)((u8 *)&D_800CC2D0[index] +
+                    (u32)D_800BE9C0 * 4 + 0x28C);
+                if (vertices != NULL) {
+                    vertices += vertexOffset;
+                    func_15094AB8(vertices,
+                        (s16 *)((u8 *)(u32)*coordinateSlot + (u32)coordinateOffset * 4),
+                        vertexCount, (f32)angle, secondSpan, firstSpan);
+                }
+            }
+        }
+    }
 }
 extern u32 D_800C4020[];
 /* Shift the selected vertex bank's texture coordinates from the other bank. */

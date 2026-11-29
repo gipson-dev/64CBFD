@@ -44521,3 +44521,27 @@ generated_64120,func_15038468,0x144,0x46008482,0x46028482,-,-,Normalize closed l
 generated_64120,func_15038468,0x14c,0xC6020000,0xC6000000,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
 generated_64120,func_15038468,0x150,0x4602603C,0x4600603C,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
 generated_64120,func_15038468,0x168,0x46041181,0x46040181,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+game_83300,func_15062E24,0x0,0x27BDFF98,0x27BDFFA0,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x2c,0xAFA40068,0xAFA40060,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x30,0xAFA5006C,0xAFA50064,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x34,0xAFA60070,0xAFA60068,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x38,0xAFA70074,0xAFA7006C,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x3c,0x8FBE0068,0x8FBE0060,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x58,0x00008825,0x01C0F025,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x5c,0x01C0F025,0x00008825,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x68,0x3C150000,0x3C160000,R_MIPS_HI16:D_800C5338,R_MIPS_HI16:D_800C5338,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x6c,0x26100000,0x26D60000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800C5338,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x70,0x26B50000,0x26100000,R_MIPS_LO16:D_800C5338,R_MIPS_LO16:D_800CC2D0,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x74,0x24170019,0x2417000C,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x78,0x2416000C,0x24150019,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x7c,0x8FB40078,0x8FB40070,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x80,0x8FB30080,0x8FB30078,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x84,0x8FB2007C,0x8FB20074,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x8c,0x8FAB0068,0x8FAB0060,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0xac,0x02BE7021,0x02DE7021,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0xb8,0x02560019,0x02570019,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x120,0x8FAF006C,0x8FAF0064,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x134,0x8FAA0074,0x8FAA006C,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x150,0x8FA60070,0x8FA60068,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x164,0x1637FFC8,0x1635FFC8,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_83300,func_15062E24,0x198,0x27BD0068,0x27BD0060,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
