@@ -7,7 +7,8 @@ void *func_1502B5C8(s32 *size, u32 depth, ...);
 
 typedef struct ScriptNodeC8950 {
     u16 kind;
-    u8 padding[0x16];
+    u16 stamp;
+    u8 padding[0x14];
     struct ScriptNodeC8950 *next;
     struct ScriptNodeC8950 *prev;
 } ScriptNodeC8950;
@@ -21,13 +22,16 @@ typedef struct {
 
 s32 allocate_memory(s32 size, s32 color, s32 side, s32 flags);
 
+extern u8 D_800D2E69;
+void func_1509C228(void);
+
 /* Generated placeholder declarations. */
 struct248 *func_1509B5AC(s32 scriptId, s32 force);
 struct248 *func_1509B8FC(s16 scriptId);
 s32 func_150ADAF0(void *node, s32 command);
 void func_1509B810(ScriptNodeC8950 *node);
 struct248 *func_1509B950(struct248 *block);
-s32 func_1509BA04();
+void func_1509BA04(s32);
 s32 func_1509BBA0();
 s32 func_1509BE40(s32, ...);
 /* End generated placeholder declarations. */
@@ -222,9 +226,50 @@ struct248 *func_1509B950(struct248 *block) {
     return copy;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_C8950/func_1509BA04.s. */
-s32 func_1509BA04() {
-    return 0;
+/* Retail source map: asm/nonmatchings/game_C8950/func_1509BA04.s. */
+/* Visit the snapshotted script list, preserving the next link across callbacks.
+ * The active bit and per-kind state are reloaded after a dispatched handler.
+ */
+void func_1509BA04(s32 force) {
+    ScriptNodeC8950 *node;
+    ScriptNodeC8950 *next;
+    s32 count;
+    s32 index;
+    s32 flags;
+    s32 key;
+    s32 byteIndex;
+    s32 bit;
+    s32 mask = 0xFFFF03FF;
+
+    count = D_800D2F48.length;
+    node = (ScriptNodeC8950 *)D_800D2F48.unk4;
+    if (D_800D2E69 != 0) {
+        func_1509C228();
+        D_800D2E69 = 0;
+    }
+    for (index = 0; index < count; index++) {
+        flags = node->kind;
+        key = flags & mask;
+        byteIndex = key >> 3;
+        bit = 1 << (key & 7);
+        next = node->next;
+        if ((((u8 *)D_800D2E4C)[byteIndex] & bit) != 0 && force == 0) {
+            func_1509B764(node);
+            ((u8 *)&D_800D2E70)[key] = 3;
+        } else if (force != 0 || (flags & 0x8000) != 0 ||
+            ((flags & 0x1000) != 0 && D_800BE9F0 != node->stamp)) {
+            D_8003C8E0 = 0x06000001;
+            func_150ADAF0(node, 3);
+            D_8003C8E0 = 0;
+            func_1509B764(node);
+            if ((((u8 *)D_800D2E4C)[byteIndex] & bit) == 0) {
+                ((u8 *)&D_800D2E70)[key] = 0;
+            } else {
+                ((u8 *)&D_800D2E70)[key] = 3;
+            }
+        }
+        node = next;
+    }
 }
 
 /* Non-matching C placeholders for asm/nonmatchings/game_C8950/func_1509BBA0.s. */

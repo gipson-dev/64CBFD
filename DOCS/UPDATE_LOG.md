@@ -1,5 +1,14 @@
 # Update Log
 
+## Script-node dispatcher guarded match - 2026-11-29
+
+[Note 2758](WORKING_NOTES/2758-game-script-node-dispatcher-guarded-byte-match-20261129.md):
+`func_1509BA04` restores all 103 retail words, the 80-byte frame, snapshotted
+list traversal and callback-visible bitmap/state behavior. Two ADDU operand
+guards; caller interfaces, native/guest, actual Make and strict image pass.
+Total **4,738 / 5,528 (85.71%)**, Game **4,065 / 4,855 (83.73%)**, zero drift;
+**238 more to 90%**.
+
 ## Actor texture rotation dispatcher guarded match - 2026-11-29
 
 [Note 2757](WORKING_NOTES/2757-game-actor-texture-rotation-dispatcher-guarded-byte-match-20261129.md):

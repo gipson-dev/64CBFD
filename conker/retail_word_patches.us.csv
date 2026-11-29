@@ -44545,3 +44545,5 @@ game_83300,func_15062E24,0x134,0x8FAA0074,0x8FAA006C,-,-,"Normalize proved priva
 game_83300,func_15062E24,0x150,0x8FA60070,0x8FA60068,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
 game_83300,func_15062E24,0x164,0x1637FFC8,0x1635FFC8,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
 game_83300,func_15062E24,0x198,0x27BD0068,0x27BD0060,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
+game_C8950,func_1509BA04,0x98,0x01325021,0x02495021,-,-,Normalize proved commutative ADDU operand order; all other words and bindings emit directly,,,false
+game_C8950,func_1509BA04,0x138,0x01726021,0x024B6021,-,-,Normalize proved commutative ADDU operand order; all other words and bindings emit directly,,,false

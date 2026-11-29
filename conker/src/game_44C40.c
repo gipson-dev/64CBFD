@@ -4,6 +4,7 @@
 #include "variables.h"
 
 void func_150A00F0(void);
+void func_1509BA04(s32);
 
 /* Generated placeholder declarations. */
 s32 func_15017930();
