@@ -1,5 +1,14 @@
 # Documentation
 
+## Template instance constructor guarded match - 2026-11-29
+
+[Note 2762](WORKING_NOTES/2762-game-template-instance-constructor-guarded-byte-match-20261129.md):
+`func_150121C0` restores its 105-word body, 184-byte frame, complete descriptor,
+source-word snapshot and two matrix copies. Two independent scheduling guards;
+guest/SDK32, unchanged caller owner, both padders and strict image pass.
+Total **4,742 / 5,528 (85.78%)**, Game **4,069 / 4,855 (83.81%)**, zero drift;
+**234 more to 90%**.
+
 ## Ring parameter decay guarded match - 2026-11-29
 
 [Note 2761](WORKING_NOTES/2761-game-ring-parameter-decay-guarded-byte-match-20261129.md):

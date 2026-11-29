@@ -145,6 +145,8 @@ void func_150097A4(s32 arg0, s32 arg1) {
     func_15161540(arg0, 0xFF, 1);
 }
 
+void func_150121C0(s32 sourceWord);
+
 void func_150097CC(s32 arg0, s32 arg1) {
     s32 temp_v0 = func_151615F8(arg0, 0, 2, 0xE, 0xFF, 1);
     if (temp_v0 != 0) {
