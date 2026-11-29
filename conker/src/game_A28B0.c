@@ -2023,20 +2023,23 @@ void func_1507B7E8(void) {
     }
 }
 
-u8 func_1507B884(void) {
-    s32 tmp0;
-    s32 tmp1;
-    u8 temp_v0;
-    void (*func)(s32);
+/* Preserve actor/page context around a byte-selected void script callback.
+ * The generic table passes one opcode word; this bridge uses D_800D1890.
+ */
+void func_1507B884(s32 unusedOpcode) {
+    struct127 *savedActor;
+    s32 savedPage;
+    u8 command;
+    void (*callback)(s32);
 
-    temp_v0 = D_800D1890;
-    func = D_80086150[temp_v0];
-    if (func != 0) {
-        tmp0 = D_800D154C;
-        tmp1 = D_800C3E78;
-        func(temp_v0);
-        D_800D154C = tmp0;
-        D_800C3E78 = tmp1;
+    command = D_800D1890;
+    callback = D_80086150[command];
+    if (callback != 0) {
+        savedActor = D_800D154C;
+        savedPage = D_800C3E78;
+        callback(command);
+        D_800D154C = savedActor;
+        D_800C3E78 = savedPage;
     }
 }
 

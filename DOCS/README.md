@@ -1,5 +1,14 @@
 # Documentation
 
+## Actor corner quad guarded match - 2026-11-29
+
+[Note 2759](WORKING_NOTES/2759-game-actor-corner-quad-guarded-byte-match-20261129.md):
+`func_1506E2CC` restores all 104 retail words, the 208-byte frame, four-corner
+matrix transforms and cached-height particle submission. Callback ABI cleanup,
+symbolic/guest/SDK32, actual Make and strict full-image checks pass.
+Total **4,739 / 5,528 (85.73%)**, Game **4,066 / 4,855 (83.75%)**, zero drift;
+**237 more to 90%**.
+
 ## Script-node dispatcher guarded match - 2026-11-29
 
 [Note 2758](WORKING_NOTES/2758-game-script-node-dispatcher-guarded-byte-match-20261129.md):

@@ -44547,3 +44547,36 @@ game_83300,func_15062E24,0x164,0x1637FFC8,0x1635FFC8,-,-,"Normalize proved priva
 game_83300,func_15062E24,0x198,0x27BD0068,0x27BD0060,-,-,"Normalize proved private frame/home shift, closed saved-register allocation cycle and independent opening schedule",,,false
 game_C8950,func_1509BA04,0x98,0x01325021,0x02495021,-,-,Normalize proved commutative ADDU operand order; all other words and bindings emit directly,,,false
 game_C8950,func_1509BA04,0x138,0x01726021,0x024B6021,-,-,Normalize proved commutative ADDU operand order; all other words and bindings emit directly,,,false
+game_981E0,func_1506E2CC,0xc,0xAFB70064,0x27DE0000,-,R_MIPS_LO16:D_800D154C,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x10,0x27B70084,0xAFBF006C,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x14,0x27DE0000,0xAFB70064,R_MIPS_LO16:D_800D154C,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x18,0xAFBF006C,0xAFB60060,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x1c,0xAFB60060,0xAFB5005C,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x20,0xAFB5005C,0xAFB40058,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x24,0xAFB40058,0xAFB30054,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x28,0xAFB30054,0xAFB20050,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x2c,0xAFB20050,0xAFB1004C,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x30,0xAFB1004C,0xAFB00048,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x34,0xAFB00048,0xF7B80040,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x38,0xF7B80040,0xF7B60038,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x3c,0xF7B60038,0xF7B40030,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x40,0xF7B40030,0x8FC20000,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x44,0x8FC20000,0x3C0142C8,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x48,0x02E08025,0x27B00084,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x4c,0x3C0142C8,0x8C4E01D4,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x50,0x8C4E01D4,0x27B7009C,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x54,0x27B600B4,0x27B60090,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x58,0x27B5009C,0x11C00042,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x5c,0x11C00042,0x27B500B4,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x60,0x27B40090,0x4481A000,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x64,0x4481A000,0xC4580180,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x68,0xC4580180,0x4480B000,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x6c,0x4480B000,0x27B40084,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0xbc,0x16170005,0x16140005,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0xd4,0x16140006,0x16160006,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0xf0,0x56150005,0x56170005,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x108,0x5616FFDF,0x5615FFDF,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x110,0x3C020000,0x00000000,R_MIPS_HI16:D_800D154C,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,true
+game_981E0,func_1506E2CC,0x114,0x8C420000,0x8FC20000,R_MIPS_LO16:D_800D154C,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_981E0,func_1506E2CC,0x15c,0x02E02025,0x27A40084,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
+game_A28B0,func_1507B884,0x8,0xAFA40020,0x00000000,-,-,Omit unread unexposed incoming home for the corrected void(s32) callback bridge,,,true

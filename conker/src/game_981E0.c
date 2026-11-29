@@ -16,6 +16,9 @@ void func_151D0058(void *, u8, u8, s32);
 
 void func_151B5BA0(struct127 *owner, struct127 *carried);
 
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+void func_151700D8(f32 *, f32, f32, s32, f32, s32, s32, s32, u8, s32);
+
 /* Generated placeholder declarations. */
 s32 func_1506AD30();
 void func_1506B3B8(void);
@@ -29,7 +32,7 @@ s32 func_1506D584();
 void func_1506D958(void);
 s32 func_1506DE84();
 s32 func_1506E0EC();
-s32 func_1506E2CC();
+void func_1506E2CC(void);
 s32 func_1506E46C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_1506F1A8();
 s32 func_1506F54C();
@@ -757,9 +760,57 @@ s32 func_1506DE84() {
 s32 func_1506E0EC() {
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506E2CC.s. */
-s32 func_1506E2CC() {
-    return 0;
+/* Retail source map: asm/nonmatchings/game_981E0/func_1506E2CC.s. */
+/* Transform four perimeter corners, preserving height across matrix calls.
+ * Actor and matrix pointers are read again after each callback.
+ */
+void func_1506E2CC(void) {
+    f32 x;
+    f32 y;
+    f32 z;
+    /* The transform scalars and final origin scalars have disjoint lifetimes. */
+    union {
+        struct { f32 extentX; f32 extentZ; f32 zero; f32 height; } transform;
+        struct { f32 originX; f32 originZ; } perimeter;
+    } values;
+    f32 quad[12];
+    f32 *point = quad;
+    f32 *second;
+    f32 *third;
+    f32 *end;
+
+    values.transform.extentX = 100.0f;
+    values.transform.extentZ = 100.0f;
+    values.transform.zero = 0.0f;
+    if (D_800D154C->unk1D4 != NULL) {
+        second = &quad[3];
+        third = &quad[6];
+        end = &quad[12];
+        values.transform.height = D_800D154C->unk180;
+        x = values.transform.extentX;
+        z = values.transform.extentZ;
+        for (; point != end; point += 3) {
+            y = values.transform.zero;
+            func_150A7960((f32 *)D_800D154C->unk1D4, x, values.transform.zero, z, &x, &y, &z);
+            point[0] = x;
+            point[1] = values.transform.height;
+            point[2] = z;
+            if (point == quad) {
+                x = -values.transform.extentX;
+                z = values.transform.extentZ;
+            } else if (point == second) {
+                x = -values.transform.extentX;
+                z = -values.transform.extentZ;
+            } else if (point == third) {
+                x = values.transform.extentX;
+                z = -values.transform.extentZ;
+            }
+        }
+        values.perimeter.originX = D_800D154C->x_position;
+        values.perimeter.originZ = D_800D154C->z_position;
+        func_151700D8(quad, values.perimeter.originX, values.perimeter.originZ,
+            5, D_800D154C->xz_scale * 0.5f, 0, 4, 4, 0xFF, 0);
+    }
 }
 extern u32 *D_800BE5A8[];
 s32 func_151F2CDC(void);
