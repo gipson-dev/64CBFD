@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Coordinate bounds pair guarded match - 2026-11-29
+
+[Note 2754](WORKING_NOTES/2754-game-coordinate-bounds-pair-guarded-byte-match-20261129.md):
+`func_15039A78` and `func_15039ED0` restore 259 retail words with explicit pointer
+returns, original frames and alias-preserving loads. 62 checked rows include
+four redundant-copy omissions; native, guest, callers and strict image pass.
+Total **4,734 / 5,528 (85.64%)**, Game **4,061 / 4,855 (83.65%)**, zero drift;
+**242 more to 90%**.
+
 ## State tile-size command guarded match - 2026-11-28
 
 [Note 2753](WORKING_NOTES/2753-game-state-tile-size-command-guarded-byte-match-20261128.md):

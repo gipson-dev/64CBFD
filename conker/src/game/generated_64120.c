@@ -100,16 +100,111 @@ u8 *func_15039A54(s32 arg0, s32 arg1) {
     return D_80098068 + (arg1 * 0x18);
 }
 
-s32 func_15039A78() {
-    return 0;
+typedef struct {
+    u8 *object;
+    u8 retained04[0x328];
+} CoordinateBoundsActorSlot;
+extern CoordinateBoundsActorSlot D_800CC5E8[];
+
+/* Apply ordinary actor bounds, retaining the resolved six-float record. */
+f32 *func_15039A78(f32 *first, f32 *second,
+                  f32 *outputFirst, f32 *outputSecond,
+                  f32 fallbackFirst, f32 fallbackSecond, s32 index) {
+    f32 *bounds;
+    u8 *object;
+    f32 margin;
+    f32 value;
+
+    object = D_800CC5E8[(u32)index].object;
+    bounds = (f32 *)func_15039A54(index, 0);
+    if (object != NULL && *(s32 *)(object + 0x2C) != 0x100) {
+        margin = bounds[4];
+        value = *first;
+        if (bounds[0] + margin < value || value < bounds[1] - margin) {
+            *first = fallbackFirst;
+            *second = fallbackSecond;
+            if (outputFirst != NULL) {
+                *outputFirst = *first;
+                *outputSecond = *second;
+            }
+        } else {
+            if (outputFirst != NULL) {
+                *outputFirst = value;
+                *outputSecond = *second;
+            }
+            value = *first;
+            *first = value < bounds[1] ? bounds[1] :
+                bounds[0] < value ? bounds[0] : value;
+            margin = bounds[5];
+            value = *second;
+            if (bounds[2] + margin < value || value < bounds[3] - margin) {
+                *second = fallbackSecond;
+            } else {
+                *second = value < bounds[3] ? bounds[3] :
+                    bounds[2] < value ? bounds[2] : value;
+            }
+        }
+    } else {
+        value = *first;
+        *first = value < bounds[1] ? bounds[1] :
+            bounds[0] < value ? bounds[0] : value;
+        value = *second;
+        *second = value < bounds[3] ? bounds[3] :
+            bounds[2] < value ? bounds[2] : value;
+    }
+    return bounds;
 }
+
 
 s32 func_15039CC8() {
     return 0;
 }
 
-s32 func_15039ED0() {
-    return 0;
+/* Apply mode-selected coordinate bounds and preserve optional outputs.
+ * Mode zero delegates to the ordinary actor-bounds provider.
+ * Repeated loads after output stores preserve coordinate/bounds aliases.
+ * The final caller word is accepted but unused by the retail body.
+ */
+f32 *func_15039ED0(s32 mode, f32 *first, f32 *second,
+                  f32 *outputFirst, f32 *outputSecond,
+                  f32 fallbackFirst, f32 fallbackSecond, s32 index, s32 unused) {
+    f32 *bounds;
+    f32 margin;
+    f32 value;
+
+    if (mode == 0) {
+        return func_15039A78(first, second,
+            outputFirst, outputSecond, fallbackFirst, fallbackSecond, index);
+    } else {
+        bounds = (f32 *)func_15039A54(index, mode);
+        margin = bounds[4];
+        value = *first;
+        if (bounds[0] + margin < value || value < bounds[1] - margin) {
+            *first = fallbackFirst;
+            *second = fallbackSecond;
+            if (outputFirst != NULL) {
+                *outputFirst = *first;
+                *outputSecond = *second;
+            }
+        } else {
+            if (outputFirst != NULL) {
+                *outputFirst = value;
+                *outputSecond = *second;
+            }
+            value = *first;
+            *first = value < bounds[1] ? bounds[1] :
+                bounds[0] < value ? bounds[0] : value;
+            margin = bounds[5];
+            value = *second;
+            if (bounds[2] + margin < value || value < bounds[3] - margin) {
+                *second = fallbackSecond;
+            } else {
+                *second = value < bounds[3] ? bounds[3] :
+                    bounds[2] < value ? bounds[2] : value;
+            }
+        }
+    }
+    return bounds;
 }
 
 s32 func_1503A08C() {
