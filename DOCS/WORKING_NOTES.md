@@ -1,5 +1,14 @@
 # Working Notes
 
+## Vertex RGB collector direct match - 2026-11-29
+
+[Note 2763](WORKING_NOTES/2763-game-vertex-rgb-collector-direct-byte-match-20261129.md):
+`func_15012C84` emits all 149 retail words directly from C, with no guards.
+Fresh RGB/cursor accesses, unsigned16 wrap, both original call sites and all
+three owner neighbors are qualified; guest/SDK32, Make and strict image pass.
+Total **4,743 / 5,528 (85.80%)**, Game **4,070 / 4,855 (83.83%)**, zero drift;
+**233 more to 90%**.
+
 ## Template instance constructor guarded match - 2026-11-29
 
 [Note 2762](WORKING_NOTES/2762-game-template-instance-constructor-guarded-byte-match-20261129.md):
