@@ -6,7 +6,7 @@
 /* Forward declarations for this owner. */
 typedef struct RingMotionOwner RingMotionOwner;
 s32 func_1515C388(u8 *);
-s32 func_1515C534();
+s32 func_1515C534(u8 *);
 s32 func_1515C6F4();
 s32 func_1515D130();
 /* End owner forward declarations. */
@@ -42,14 +42,22 @@ void *func_1515C2F0(u8 *arg0, u8 *arg1, void *arg2, s32 arg3, u8 arg4, s32 arg5)
 typedef struct { f32 x, y, z; } RingMotionXYZ;
 typedef struct { RingMotionXYZ position; f32 velocityY; } RingMotionPoint;
 typedef struct {
-    u32 reserved0;
+    f32 decayValue;
     f32 velocityX, initialVelocityY, velocityZ, accelerationY;
-    u8 reserved14[0x24];
-    s8 callback;
-    u8 retained39[3];
+    u8 flags;
+    u8 reserved15[5];
+    u8 lifetimeLimit;
+    u8 reserved1B[0x11];
+    s16 limitBefore, lifetimeScale, decayBefore;
+    u8 decayStopped, reserved33;
+    f32 decayFactor;
+    s8 callback, decayCallback;
+    u8 reserved3A[2];
 } RingMotionParameters;
 struct RingMotionOwner {
-    u8 reserved0[0x25];
+    u8 reserved0[0x1C];
+    s16 lifetime;
+    u8 reserved1E[7];
     u8 capacity;
     u8 reserved26[6];
     s8 count, tail, head;
@@ -60,6 +68,7 @@ struct RingMotionOwner {
     RingMotionParameters *parameters;
 };
 extern s32 (*D_8008B080[])(u8 *, s8 *);
+extern s32 (*D_8008B084[])(u8 *, s8 *);
 
 #define RING_MOTION_OWNER(actor) ((RingMotionOwner *)(actor))
 
@@ -110,10 +119,43 @@ s32 func_1515C388(u8 *actor) {
 }
 #undef RING_MOTION_OWNER
 
-/* Non-matching C placeholders for asm/nonmatchings/game_1897A0/func_1515C534.s. */
-s32 func_1515C534() {
-    return 0;
+#define RING_DECAY_OWNER(actor) ((RingMotionOwner *)(actor))
+
+/* Run the payload callback, then apply lifetime limiting and stepwise decay. */
+s32 func_1515C534(u8 *actor) {
+    RingMotionParameters *parameters;
+    s32 limit;
+    u32 steps;
+    u8 rejected;
+
+    parameters = RING_DECAY_OWNER(actor)->parameters;
+    rejected = 0;
+    if (parameters->decayCallback != -1) {
+        rejected = D_8008B084[parameters->decayCallback](actor, (s8 *)parameters) == 0;
+    }
+    if (!rejected) {
+        if (parameters->flags & 4) {
+            if (RING_DECAY_OWNER(actor)->lifetime < parameters->limitBefore) {
+                limit = RING_DECAY_OWNER(actor)->lifetime * parameters->lifetimeScale;
+                if (limit < parameters->lifetimeLimit) {
+                    parameters->lifetimeLimit = limit;
+                }
+            }
+        }
+        if ((parameters->flags & 8) &&
+            RING_DECAY_OWNER(actor)->lifetime < parameters->decayBefore &&
+            parameters->decayStopped == 0) {
+            for (steps = D_800BE9E4; steps != 0; --steps) {
+                parameters->decayValue *= parameters->decayFactor;
+            }
+        }
+    }
+    if (rejected) {
+        return 0;
+    }
+    return 1;
 }
+#undef RING_DECAY_OWNER
 /* Non-matching C placeholders for asm/nonmatchings/game_1897A0/func_1515C6F4.s. */
 s32 func_1515C6F4() {
     return 0;

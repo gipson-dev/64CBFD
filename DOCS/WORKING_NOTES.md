@@ -1,5 +1,14 @@
 # Working Notes
 
+## Ring parameter decay guarded match - 2026-11-29
+
+[Note 2761](WORKING_NOTES/2761-game-ring-parameter-decay-guarded-byte-match-20261129.md):
+`func_1515C534` restores all 112 retail words and the 32-byte frame, two-pointer
+callback dispatch, signed lifetime limiting and repeated binary32 decay.
+Thirteen checked integer-role words; native/guest, original parent, actual
+Make and strict image pass. Total **4,741 / 5,528 (85.76%)**, Game
+**4,068 / 4,855 (83.79%)**, zero drift; **235 more to 90%**.
+
 ## Ring motion update guarded match - 2026-11-29
 
 [Note 2760](WORKING_NOTES/2760-game-ring-motion-update-guarded-byte-match-20261129.md):

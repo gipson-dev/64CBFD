@@ -44601,3 +44601,16 @@ game_1897A0,func_1515C388,0x164,0x8D810000,0x8DA10000,-,-,Normalize proved close
 game_1897A0,func_1515C388,0x16c,0x8D8E0004,0x8DB80004,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
 game_1897A0,func_1515C388,0x170,0xACCE0058,0xACD80058,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
 game_1897A0,func_1515C388,0x174,0x8D810008,0x8DA10008,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x5c,0x90A20014,0x90A40014,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x60,0x30580004,0x30980004,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x68,0x304B0008,0x308B0008,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x6c,0x84C3001C,0x84C2001C,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x74,0x0068082A,0x0048082A,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x7c,0x304B0008,0x308B0008,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x88,0x00690019,0x00490019,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x8c,0x00002012,0x00001812,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x90,0x008A082A,0x006A082A,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x98,0x304B0008,0x308B0008,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0x9c,0xA0A4001A,0xA0A3001A,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0xa0,0x90A20014,0x90A40014,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
+game_1897A0,func_1515C534,0xa4,0x304B0008,0x308B0008,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
