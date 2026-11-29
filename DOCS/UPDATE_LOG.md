@@ -1,5 +1,14 @@
 # Update Log
 
+## State tile-size command guarded match - 2026-11-28
+
+[Note 2753](WORKING_NOTES/2753-game-state-tile-size-command-guarded-byte-match-20261128.md):
+`func_150F5A54` restores the 109-word state callback with its 24-byte frame;
+55 checked rows normalize counter scheduling and GPR roles without insertion.
+Native, guest, inductive scan, original caller window and strict image pass.
+Total **4,732 / 5,528 (85.60%)**, Game **4,059 / 4,855 (83.60%)**, zero drift;
+**244 more to 90%**.
+
 ## Linked attachments update guarded match - 2026-11-28
 
 [Note 2752](WORKING_NOTES/2752-game-linked-attachments-update-guarded-byte-match-20261128.md):

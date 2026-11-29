@@ -137,7 +137,70 @@ s32 func_150F56B0() {
     return 0;
 }
 
-s32 func_150F5A54() {
+/* Update the first tile-size command from the record's transition state.
+ * The constructor initializes state 0; this callback writes states 1 and 2.
+ * Other states retain retail's uninitialized-factor behavior.
+ */
+s32 func_150F5A54(u8 *node, u8 *actor) {
+    u8 *source;
+    Gfx *commands;
+    s32 index;
+    s32 remaining;
+    f32 factor;
+    s32 fixed;
+    s32 coordinate;
+
+    source = *(u8 **)(actor + 0x2D0);
+    if (source == NULL) {
+        return 0;
+    }
+    commands = *(Gfx **)*(u8 **)(node + 0x24);
+    fixed = 0;
+    switch (*(s32 *)(node + 0x38)) {
+        case 0:
+            if (*(u16 *)(actor + 0x84) == 5) {
+                *(s32 *)(node + 0x38) = 1;
+                factor = 1.0f;
+            } else {
+                fixed = 1;
+            }
+            break;
+        case 1:
+            factor = 1.0f;
+            break;
+        case 2:
+            factor = 0.0f;
+            break;
+    }
+    if (*(u16 *)(actor + 0x84) == 5) {
+        if (*(f32 *)(source + 8) < 69.0f) {
+            factor = 1.0f;
+        } else if (84.0f < *(f32 *)(source + 8)) {
+            factor = 0.0f;
+            *(s32 *)(node + 0x38) = 2;
+        } else {
+            factor = (*(f32 *)(source + 8) - 69.0f) / 15.0f;
+            factor = 1.0f - factor;
+        }
+    }
+    index = 0;
+    remaining = 1;
+    do {
+        remaining--;
+        while (*(s8 *)&commands[index] != (s8)G_SETTILESIZE) {
+            index++;
+        }
+        if (remaining != 0) {
+            index++;
+        }
+    } while (remaining != 0);
+    if (fixed != 0) {
+        coordinate = 2;
+    } else {
+        coordinate = (s32)(58.0f * factor + 44.0f);
+    }
+    commands[index].words.w0 = _SHIFTL(G_SETTILESIZE, 24, 8) | _SHIFTL(2, 12, 12) |
+        (coordinate & 0xFFF);
     return 0;
 }
 
