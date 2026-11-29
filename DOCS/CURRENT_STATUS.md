@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Ring motion update guarded match - 2026-11-29
+
+[Note 2760](WORKING_NOTES/2760-game-ring-motion-update-guarded-byte-match-20261129.md):
+`func_1515C388` restores all 107 retail words and the 64-byte frame, ring motion,
+two-pointer callback dispatch and cached-buffer/fresh-tail publication.
+Twenty-one checked integer/setup rows; symbolic CFG, guest/SDK32, actual Make
+and strict full-image checks pass. Total **4,740 / 5,528 (85.75%)**, Game
+**4,067 / 4,855 (83.77%)**, zero drift; **236 more to 90%**.
+
 ## Actor corner quad guarded match - 2026-11-29
 
 [Note 2759](WORKING_NOTES/2759-game-actor-corner-quad-guarded-byte-match-20261129.md):

@@ -3,12 +3,13 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-s32 func_1515C388();
+/* Forward declarations for this owner. */
+typedef struct RingMotionOwner RingMotionOwner;
+s32 func_1515C388(u8 *);
 s32 func_1515C534();
 s32 func_1515C6F4();
 s32 func_1515D130();
-/* End generated placeholder declarations. */
+/* End owner forward declarations. */
 
 u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
 
@@ -37,10 +38,78 @@ void *func_1515C2F0(u8 *arg0, u8 *arg1, void *arg2, s32 arg3, u8 arg4, s32 arg5)
     return temp_v0;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_1897A0/func_1515C388.s. */
-s32 func_1515C388() {
-    return 0;
+/* Ring-point motion and callback payload recovered from the original layout. */
+typedef struct { f32 x, y, z; } RingMotionXYZ;
+typedef struct { RingMotionXYZ position; f32 velocityY; } RingMotionPoint;
+typedef struct {
+    u32 reserved0;
+    f32 velocityX, initialVelocityY, velocityZ, accelerationY;
+    u8 reserved14[0x24];
+    s8 callback;
+    u8 retained39[3];
+} RingMotionParameters;
+struct RingMotionOwner {
+    u8 reserved0[0x25];
+    u8 capacity;
+    u8 reserved26[6];
+    s8 count, tail, head;
+    u8 reserved2F[0x25];
+    RingMotionXYZ currentPosition;
+    u8 reserved60[0x34];
+    RingMotionPoint *points;
+    RingMotionParameters *parameters;
+};
+extern s32 (*D_8008B080[])(u8 *, s8 *);
+
+#define RING_MOTION_OWNER(actor) ((RingMotionOwner *)(actor))
+
+/* Advance each live ring point, then run its optional callback and publish
+ * the current tail position. Keep signed cursors and fresh post-callback reads.
+ */
+s32 func_1515C388(u8 *actor) {
+    RingMotionParameters *parameters;
+    RingMotionPoint *point;
+    RingMotionPoint *points;
+    RingMotionXYZ previousPosition;
+    s32 index;
+    u8 rejected;
+
+    parameters = RING_MOTION_OWNER(actor)->parameters;
+    rejected = 0;
+    points = RING_MOTION_OWNER(actor)->points;
+    if (RING_MOTION_OWNER(actor)->count != 0) {
+        /* Retain the original pre-integration tail-position snapshot. */
+        previousPosition = points[RING_MOTION_OWNER(actor)->tail].position;
+        index = RING_MOTION_OWNER(actor)->tail;
+        while (index != RING_MOTION_OWNER(actor)->head) {
+            point = &points[index];
+            point->position.x += parameters->velocityX * D_800BE9A4;
+            point->position.y += point->velocityY * D_800BE9A4 +
+                parameters->accelerationY * D_800BE9A4 * D_800BE9A4 * 0.5f;
+            point->position.z += parameters->velocityZ * D_800BE9A4;
+            point->velocityY += parameters->accelerationY * D_800BE9A4;
+            if (++index == RING_MOTION_OWNER(actor)->capacity) {
+                index = 0;
+            }
+        }
+    }
+    if (parameters->callback != -1) {
+        rejected = D_8008B080[parameters->callback](actor, (s8 *)parameters) == 0;
+    }
+    if (RING_MOTION_OWNER(actor)->count > 0) {
+        RING_MOTION_OWNER(actor)->currentPosition = points[RING_MOTION_OWNER(actor)->tail].position;
+    } else {
+        RING_MOTION_OWNER(actor)->currentPosition.x = 0.0f;
+        RING_MOTION_OWNER(actor)->currentPosition.y = 0.0f;
+        RING_MOTION_OWNER(actor)->currentPosition.z = 0.0f;
+    }
+    if (rejected) {
+        return 0;
+    }
+    return 1;
 }
+#undef RING_MOTION_OWNER
+
 /* Non-matching C placeholders for asm/nonmatchings/game_1897A0/func_1515C534.s. */
 s32 func_1515C534() {
     return 0;
@@ -68,7 +137,8 @@ s32 func_1515CF9C(u8 *arg0, s8 *arg1) {
     return 1;
 }
 
-s32 func_1515D030(u8 *arg0, s32 arg1) {
+/* Ring callback: the shared payload pointer is intentionally unused. */
+s32 func_1515D030(u8 *arg0, s8 *unusedPayload) {
     s8 count = arg0[0x2C];
     s32 result = 1;
 
