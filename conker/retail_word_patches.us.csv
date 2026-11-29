@@ -44508,3 +44508,16 @@ generated_64120,func_15039CC8,0xe0,0x00066840,0x00056840,-,-,Normalize closed ac
 generated_64120,func_15039CC8,0xe4,0x00AD3821,0x006D3821,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
 generated_64120,func_15039CC8,0xec,0x24C60004,0x24A50004,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
 generated_64120,func_15039CC8,0x15c,0x14C3FFE2,0x14A6FFE2,-,-,Normalize closed actor-channel and scan register roles and independent table-base LUI scheduling,,,false
+generated_64120,func_15038468,0x5c,0x10000031,0x10000030,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x60,0x3C014334,0x00000000,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x120,0x3C014334,0x3C010000,-,R_MIPS_HI16:D_80098648,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x124,0x44816000,0xC4220000,-,R_MIPS_LO16:D_80098648,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x128,0x3C010000,0xC6080000,R_MIPS_HI16:D_80098648,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x12c,0xC4200000,0x3C014334,R_MIPS_LO16:D_80098648,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x130,0xC6080000,0x44816000,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x134,0x3C0143B4,0x46024282,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x138,0x46004282,0x3C0143B4,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x144,0x46008482,0x46028482,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x14c,0xC6020000,0xC6000000,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x150,0x4602603C,0x4600603C,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false
+generated_64120,func_15038468,0x168,0x46041181,0x46040181,-,-,Normalize closed late coefficient/constant schedule and scratch FP allocation; preserve branch-likely annulment,,,false

@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Mode-selected angle pair guarded match - 2026-11-29
+
+[Note 2756](WORKING_NOTES/2756-game-mode-selected-angle-pair-guarded-byte-match-20261129.md):
+`func_15038468` restores all 110 retail words with its six-word interface,
+original frame and writable output/coefficient alias behavior. Thirteen checked
+rows; native, guest, closed FP proof, original callers and strict image pass.
+Total **4,736 / 5,528 (85.67%)**, Game **4,063 / 4,855 (83.69%)**, zero drift;
+**240 more to 90%**.
+
 ## Actor category flags guarded match - 2026-11-29
 
 [Note 2755](WORKING_NOTES/2755-game-actor-category-flags-guarded-byte-match-20261129.md):
