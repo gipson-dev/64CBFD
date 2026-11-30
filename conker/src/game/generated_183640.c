@@ -156,9 +156,65 @@ s32 func_15156FE4(s32 arg0) {
     func_15169824(arg0);
 }
 
-s32 func_15157010(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4,
-                   s32 arg5, u8 arg6, s32 arg7) {
-    return 0;
+void *func_15167A68(s32, s32, s32, s32, u8, u8);
+s32 func_1503F62C(s32, s32, u8 **, u8 *, u8 **, u8 **, u8 **);
+s32 func_1503F5B8(u8 *, s32, s32, f32, f32, s32);
+u8 *func_1515D480(s32);
+u8 *func_1515D440(void);
+
+/* Allocate the descriptor resource, attach its matrices and optional buffers. */
+s32 func_15157010(s32 descriptorWord, s32 selector, f32 scale, s32 bufferRecords,
+                   s32 value118, s32 extraBytes, u8 mode, s32 owner) {
+    u8 *node;
+    u8 *cursor;
+    f32 (*firstMatrix)[4];
+    f32 (*secondMatrix)[4];
+    s32 kind = 0x36;
+    s32 index;
+    s32 flags = *(u8 *)descriptorWord;
+
+    if (flags & 0x80) {
+        kind = 0x5B;
+    } else if (flags & 0x10) {
+        kind = 0x4C;
+    }
+    node = func_15167A68(kind, owner, extraBytes + 0x120, 1, mode, 1);
+    if (node == NULL) return 0;
+    memcpy(node + 0x10, (void *)descriptorWord, 0x58);
+    func_1503F62C(*(s32 *)(node + 0x18), *(s32 *)(node + 0x1C),
+        (u8 **)(node + 0x6C), node + 0x70, (u8 **)(node + 0x74),
+        (u8 **)(node + 0x78), (u8 **)(node + 0x68));
+    firstMatrix = (f32 (*)[4])(node + 0x7C);
+    guMtxIdentF(firstMatrix);
+    secondMatrix = (f32 (*)[4])(node + 0xBC);
+    guMtxIdentF(secondMatrix);
+    *(f32 (**)[4])(*(u8 **)(node + 0x68) + 0x3E0) = firstMatrix;
+    *(f32 (**)[4])(*(u8 **)(node + 0x68) + 0x3E4) = secondMatrix;
+    func_1503F5B8(*(u8 **)(node + 0x68), 1, selector, scale, 0.0f, 0);
+    *(s32 *)(node + 0xFC) = bufferRecords;
+    *(s32 *)(node + 0x118) = value118;
+    node[0x100] = 0;
+    cursor = node;
+    index = 0;
+    do {
+        index++;
+        cursor += 4;
+        *(s32 *)(cursor + 0x100) = 0;
+    } while (index < 4);
+    *(s32 *)(node + 0x114) = 0;
+    if (bufferRecords != 0) {
+        cursor = node;
+        index = 0;
+        if (D_80082FA0 >= 0) {
+            do {
+                *(u8 **)(cursor + 0x104) = func_1515D480(bufferRecords);
+                index++;
+                cursor += 4;
+            } while (index <= D_80082FA0);
+        }
+        *(u8 **)(node + 0x114) = func_1515D440();
+    }
+    return (s32)node;
 }
 
 void func_151571C4(ResourceOwner183640 *arg0) {

@@ -45151,3 +45151,7 @@ generated_49D30,func_150235DC,0x184,0x80640287,0x80620287,-,-,Normalize closed a
 generated_49D30,func_150235DC,0x194,0xA0640286,0xA0620286,-,-,Normalize closed actor-reset signed-byte temporary allocation,,,false
 generated_49D30,func_150235DC,0x198,0xA0640285,0xA0620285,-,-,Normalize closed actor-reset signed-byte temporary allocation,,,false
 generated_49D30,func_150235DC,0x19C,0xA0640284,0xA0620284,-,-,Normalize closed actor-reset signed-byte temporary allocation,,,false
+generated_183640,func_15157010,0x11C,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
+generated_183640,func_15157010,0x120,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
+generated_183640,func_15157010,0x150,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
+generated_183640,func_15157010,0x154,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false

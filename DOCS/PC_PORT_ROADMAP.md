@@ -1,5 +1,10 @@
 # PC Port Roadmap located in another project folder
 
+## Latest qualification - 2026-11-30
+
+- [x] [Descriptor resource constructor, Note 2785](WORKING_NOTES/2785-game-descriptor-resource-constructor-byte-match-20261130.md):109 words/frame64,105 direct plus four independent scheduling guards;4,761/5,525 (86.17%);212 more to90%.
+- [ ] Continue qualifying remaining unmatched Game C functions.
+
 ## Private matching milestone - 2026-11-30
 
 - [x] [Actor snapshot renderer frame, Note 2784](WORKING_NOTES/2784-game-actor-snapshot-renderer-private-frame-recovery-20261130.md): private 109-word/frame144 screen; three literal homes recovered; six focused tests pass. No installed source or C-match credit; total remains 4,760/5,525 (86.15%), 213 more to 90%.

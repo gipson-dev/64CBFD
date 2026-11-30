@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Descriptor resource constructor byte match
+
+[Note 2785](WORKING_NOTES/2785-game-descriptor-resource-constructor-byte-match-20261130.md):
+`func_15157010` matches109 words/frame64:105 direct plus four independent
+initialization scheduling guards. Production **4,761/5,525 (86.17%) total**,
+Game **4,088/4,852 (84.25%)**; zero drift,764 different and **212 more to90%**.
+Both-root, installed live-C/caller and zero-exclusion whole-image gates pass;
+25 neighbors are unchanged. The renderer frame screen remains private.
+Continue remaining Game C matching; the wider90% goal remains active.
+
 ## Actor snapshot renderer: private frame recovered
 
 [Note 2784](WORKING_NOTES/2784-game-actor-snapshot-renderer-private-frame-recovery-20261130.md): `func_151895F4` has its 144-byte
