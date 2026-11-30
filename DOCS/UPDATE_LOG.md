@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Triple-transform constructor, Note 2786](WORKING_NOTES/2786-game-triple-transform-constructor-byte-match-20261130.md):108 direct words/frame120,zero guards;4,762/5,525 (86.19%);211 more to90%.
+- [ ] Continue qualifying remaining unmatched Game C functions.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Descriptor resource constructor, Note 2785](WORKING_NOTES/2785-game-descriptor-resource-constructor-byte-match-20261130.md):109 words/frame64,105 direct plus four independent scheduling guards;4,761/5,525 (86.17%);212 more to90%.
 - [ ] Continue qualifying remaining unmatched Game C functions.
 

@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Triple-transform constructor byte match
+
+[Note 2786](WORKING_NOTES/2786-game-triple-transform-constructor-byte-match-20261130.md):
+`func_151669A0` emits108 retail words directly/frame120,zero guards.
+Production **4,762/5,525 (86.19%) total**, Game **4,089/4,852 (84.27%)**;
+zero drift,763 different and **211 more to90%**. All three caller sites,
+guest/native, actual Make, both tools roots and zero-exclusion image gates pass.
+Four neighbors are unchanged. Continue `func_15166B50` and retain private screens.
+
 ## Descriptor resource constructor byte match
 
 [Note 2785](WORKING_NOTES/2785-game-descriptor-resource-constructor-byte-match-20261130.md):
