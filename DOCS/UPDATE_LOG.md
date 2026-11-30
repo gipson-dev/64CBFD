@@ -1,5 +1,13 @@
 # Update Log
 
+## Vertex-color buffer initializer - 2026-11-29
+
+[Note 2765](WORKING_NOTES/2765-game-vertex-color-buffer-initializer-guarded-byte-match-20261129.md):
+`func_150127B0` now matches its309-word slot after semantic C recovery and222
+derived register/scheduling guards. Two-root and production checks pass.
+Total **4,745 / 5,528 (85.84%)**, Game **4,072 / 4,855 (83.87%)**; zero drift,
+**231 more to90%**.
+
 ## Direction sample grid guarded match - 2026-11-29
 
 [Note 2764](WORKING_NOTES/2764-game-direction-sample-grid-guarded-byte-match-20261129.md):
