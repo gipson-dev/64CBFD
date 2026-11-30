@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Script VM boundary and planar oscillator
+
+[Note 2775](WORKING_NOTES/2775-game-script-vm-unwind-and-planar-oscillator-boundary-match-20261130.md):
+`func_150AE2A0` directly matches 47 words with zero guards and frame 40. The mixed
+`func_150AE280` boundary is corrected; the 484-word interpreter and six-word
+nonlocal unwind are restored as handwritten ASM with zero C credit. Both-root
+and installed guest/native, actual Make and strict whole-image gates pass.
+Production **4,755/5,527 (86.03%)**, Game **4,082/4,854 (84.10%)**;
+zero drift, 772 different and **220 more to 90%**. The wider goal remains active.
+
 ## Record actor-spawn callback
 
 [Note 2774](WORKING_NOTES/2774-game-record-actor-spawn-callback-guarded-byte-match-20261130.md):
