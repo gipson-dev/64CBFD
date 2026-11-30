@@ -1,5 +1,14 @@
 # Documentation
 
+## Record actor-spawn callback
+
+[Note 2774](WORKING_NOTES/2774-game-record-actor-spawn-callback-guarded-byte-match-20261130.md):
+`func_150130B4` matches all 406 words with a recovered 400-byte frame, 211 guarded
+normalizations and one stall NOP. Independent symbolic, guest/native, original-
+helper, both-root and strict whole-image gates pass; all 31 neighbors remain intact.
+Production **4,754/5,528 (86.00%)**, Game **4,081/4,855 (84.06%)**;
+zero drift and **222 more to 90%**. The wider goal remains active.
+
 ## Record preset-effect initializer
 
 [Note 2773](WORKING_NOTES/2773-game-record-preset-effect-initializer-direct-byte-match-20261130.md):

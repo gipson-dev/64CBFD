@@ -148,9 +148,65 @@ typedef struct {
     u8 *leaf;
 } PresetEffectPayload150139AC;
 
+/* The retail factory reads a 76-byte descriptor and a separate source packet. */
+typedef struct {
+    u8 model, mode;
+    s16 parameter, lifetime;
+    u8 reserved06[2];
+    s32 zero08, zero0C;
+    u8 color[4];
+    f32 zero14, zero18;
+    struct17 position, endpoint;
+    f32 scale[3];
+    u32 flags;
+    u8 channel0, channel1, zero46, kind;
+    u8 *leaf;
+    u8 reserved4C[12];
+} ActorDescriptor150130B4;
+/* Retail asks the factory to copy 96, 112 or 120 bytes from this 92-byte
+ * source, including 4, 20 or 28 bytes of incoming homes beyond it. Preserve
+ * the complete guest ABI copy and leave its unwritten bytes uncleared. */
+typedef struct {
+    f32 width0, width1, height0, height1;
+    f32 parameter0, parameter1, weight0, weight1, parameter2;
+    u8 reserved24[36];
+    f32 unit;
+    u8 reserved4C[8];
+    u8 zero54, zero55, zero56, zero57, behavior;
+    u8 reserved59[3];
+} ActorSource150130B4;
+typedef struct { s32 values[3]; } ActorCodes150130B4;
+typedef struct { u8 values[6]; } ActorIDs150130B4;
+typedef struct {
+    f32 offset, rate;
+    u8 *target;
+    struct17 position;
+} FollowPayload150130B4;
+extern ActorCodes150130B4 D_80096580;
+extern ActorIDs150130B4 D_80082E98;
+extern s32 D_8009658C[];
+extern u32 D_800965A0[], D_800965B0[];
+extern f32 D_800965D4, D_800965D8, D_800965DC, D_800965E0;
+extern f32 D_80096630, D_80096634, D_80096638, D_8009663C;
+u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
+u8 *func_151149AC(u8);
+
+/* Retail places these locals at SP+0x4C, +0x68, +0x80, +0x90 and +0xD3.
+ * Keep the unwritten gaps: the matrix and payload addresses constrain this
+ * workspace, while the ID array, selector and kind remain separate locals. */
+typedef struct {
+    FollowPayload150130B4 follow;
+    u8 reservedAfterFollow[4];
+    ActorCodes150130B4 codes;
+    u8 reservedAfterCodes[12];
+    f32 extra[4];
+    f32 matrix[4][4];
+    u8 reservedBeforeSpatial[3], spatial;
+} ActorLowerWorkspace150130B4;
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
-s32 func_150130B4();
+s32 func_150130B4(DispatchRecord40490 *record);
 s32 func_15013778(DispatchRecord40490 *record);
 s32 func_150139AC(DispatchRecord40490 *record);
 s32 func_15013DE8(struct16 *record);
@@ -192,11 +248,123 @@ void func_15013000(void) {
         }
     }
 }
-// requires jump table
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_150130B4.s. */
-s32 func_150130B4() {
-    return 0;
+/* Snapshot the record, construct its descriptor, then select an actor behavior.
+ * The final factory result reuses record only after its last input-field read. */
+s32 func_150130B4(DispatchRecord40490 *record) {
+    ActorSource150130B4 packet;
+    ActorDescriptor150130B4 descriptor;
+    u32 kind;
+    u32 selector;
+    ActorLowerWorkspace150130B4 lower;
+
+    ((u8 *)record)[0x16] |= 4;
+    lower.spatial = (*(u32 *)((u8 *)record + 0x20) >> 24) & 0xFF;
+    kind = *(u32 *)((u8 *)record + 0x1C);
+    descriptor.position.unk0 = *(s16 *)((u8 *)record + 0);
+    descriptor.position.unk4 = *(s16 *)((u8 *)record + 2);
+    descriptor.position.unk8 = *(s16 *)((u8 *)record + 4);
+    func_150A8050(lower.matrix, *(f32 *)((u8 *)record + 0x0C),
+                 *(f32 *)((u8 *)record + 0x10), 0.0f);
+    func_150A7960(lower.matrix, 0.0f, 0.0f, -500.0f,
+                 &descriptor.endpoint.unk0, &descriptor.endpoint.unk4,
+                 &descriptor.endpoint.unk8);
+    descriptor.endpoint.unk0 += descriptor.position.unk0;
+    descriptor.endpoint.unk4 += descriptor.position.unk4;
+    descriptor.endpoint.unk8 += descriptor.position.unk8;
+    packet.width0 = packet.width1 = *(s16 *)((u8 *)record + 6);
+    packet.height0 = packet.height1 = *(s16 *)((u8 *)record + 8);
+    packet.weight0 = (f32)((*(u32 *)((u8 *)record + 0x20) >> 8) & 0xFF) * D_800965D4;
+    packet.weight1 = (f32)(*(u32 *)((u8 *)record + 0x20) & 0xFF) * D_800965D4;
+    selector = (*(u32 *)((u8 *)record + 0x18) >> 24) & 0xFF;
+    descriptor.parameter = D_800965A0[selector] + 3U;
+    descriptor.lifetime = 300;
+    descriptor.zero08 = 0;
+    descriptor.zero0C = 0;
+    descriptor.model = D_8009658C[selector];
+    descriptor.color[0] = *(u32 *)((u8 *)record + 0x18);
+    descriptor.color[1] = *(u32 *)((u8 *)record + 0x18) >> 8;
+    descriptor.color[2] = *(u32 *)((u8 *)record + 0x18) >> 16;
+    descriptor.color[3] = 255;
+    descriptor.zero14 = descriptor.zero18 = 0.0f;
+    descriptor.scale[0] = 1.0f;
+    descriptor.scale[1] = 1.0f;
+    descriptor.scale[2] = 1.0f;
+    descriptor.channel1 = 255;
+    descriptor.channel0 = 255;
+    descriptor.zero46 = 0;
+    descriptor.kind = 6;
+    descriptor.mode = 3;
+    packet.zero54 = packet.zero55 = packet.zero56 = packet.zero57 = 0;
+    packet.unit = 1.0f;
+    packet.parameter0 = D_800965D8;
+    packet.parameter1 = D_800965DC;
+    packet.parameter2 = D_800965E0;
+    if (lower.spatial != 0) {
+        func_1510F800(0);
+        descriptor.leaf = func_1510FD20((s32)descriptor.position.unk0,
+                                      (s32)descriptor.position.unk8);
+    } else {
+        descriptor.leaf = NULL;
+        lower.spatial = 0;
+    }
+    packet.behavior = 0;
+    descriptor.flags = ((*(u32 *)((u8 *)record + 0x20) >> 16) & 0xFF ? 0x10 : 0) |
+                       ((lower.spatial != 0 ? 0x1000000 : 0) | 0x2006) |
+                       0x40000 | 0x80000 | 0x10000 | 0x400000;
+    switch (kind) {
+    case 8:
+        lower.extra[0] = D_80096630;
+        lower.extra[1] = D_80096634;
+        lower.extra[2] = 0.0f;
+        lower.extra[3] = D_80096638;
+        record = (DispatchRecord40490 *)func_151407D0(&packet, 0x70, (u8 *)&descriptor, 0, 0x29, 0, 0, -1, 255, 1);
+        if (record != NULL) {
+            memcpy((u8 *)record + 0x170, lower.extra, 0x10);
+        }
+        break;
+    case 1: case 2: case 3: case 4:
+        packet.behavior = D_800965B0[kind];
+        func_151407D0(&packet, 0x60, (u8 *)&descriptor, 0, 0, 0, 0, -1, 255, 1);
+        break;
+    case 9: case 10: case 11: case 12:
+        packet.behavior = D_800965A0[kind];
+        func_151407D0(&packet, 0x60, (u8 *)&descriptor, 0, 0, 0, 0, -1, 255, 1);
+        break;
+    case 5: case 6: case 7:
+        lower.codes = D_80096580;
+        packet.behavior = lower.codes.values[kind - 5];
+        func_151407D0(&packet, 0x60, (u8 *)&descriptor, 0, 0, 0, 0, -1, 255, 1);
+        break;
+    case 13: case 14: case 15: case 16: case 17: case 18: {
+        ActorIDs150130B4 ids = D_80082E98;
+        lower.follow.target = func_151149AC(ids.values[kind - 13]);
+        if (lower.follow.target == NULL) {
+            return 1;
+        }
+        lower.follow.offset = -80.0f;
+        lower.follow.rate = fabsf(D_8009663C);
+        lower.follow.position.unk0 = *(s16 *)(lower.follow.target + 0x10);
+        lower.follow.position.unk4 = *(s16 *)(lower.follow.target + 0x12);
+        lower.follow.position.unk8 = *(s16 *)(lower.follow.target + 0x14);
+        packet.behavior = 0;
+        record = (DispatchRecord40490 *)func_151407D0(&packet, 0x78, (u8 *)&descriptor, 0x25, 0, 0, 0, -1, 255, 1);
+        if (record != NULL) {
+            memcpy((u8 *)record + 0x170, &lower.follow, 0x18);
+        }
+        break;
+    }
+    case 19:
+        packet.behavior = 17;
+        descriptor.flags &= ~2;
+        func_151407D0(&packet, 0x60, (u8 *)&descriptor, 0, 0, 0, 0, -1, 255, 1);
+        break;
+    default:
+        func_151407D0(&packet, 0x60, (u8 *)&descriptor, 0, 0, 0, 0, -1, 255, 1);
+        break;
+    }
+    return 1;
 }
+
 
 s32 func_1501370C(struct16 *arg0) {
     u8 idx = arg0->unk17;
