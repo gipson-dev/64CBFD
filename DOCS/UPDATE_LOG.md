@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Original Huffman parents, Note 2783](WORKING_NOTES/2783-game-handwritten-huffman-parent-restoration-20261130.md): 110/105 ASM words; zero C-match credit; corrected 4,760/5,525 (86.15%);213 more to 90%.
+- [ ] Continue qualifying remaining unmatched Game C functions.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Actor movement reset, Note 2782](WORKING_NOTES/2782-game-actor-movement-reset-byte-match-20261130.md):108 words/frame32; four allocation guards;4,760/5,527 (86.12%);215 more to90%.
 - [ ] Continue qualifying remaining unmatched Game functions.
 

@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Original handwritten Huffman parents restored
+
+[Note 2783](WORKING_NOTES/2783-game-handwritten-huffman-parent-restoration-20261130.md):
+`func_151F8994` and `func_151F8B4C` match 110/105 original ASM words.
+Zero new C matches; corrected production is **4,760/5,525 (86.15%)**,
+Game **4,087/4,852 (84.23%)**; zero drift,765 different and **213 more to
+90%**. Both-root, connected caller/helper and zero-exclusion image gates
+pass. Continue genuine C matching; the wider goal remains active.
+
 ## Actor movement reset byte match
 
 [Note 2782](WORKING_NOTES/2782-game-actor-movement-reset-byte-match-20261130.md):
