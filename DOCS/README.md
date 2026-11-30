@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Actor movement reset, Note 2782](WORKING_NOTES/2782-game-actor-movement-reset-byte-match-20261130.md):108 words/frame32; four allocation guards;4,760/5,527 (86.12%);215 more to90%.
+- [ ] Continue qualifying remaining unmatched Game functions.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Actor timed motion, Note 2781](WORKING_NOTES/2781-game-actor-timed-motion-direct-byte-match-20261130.md): 106 direct words/frame32; 4,759/5,527 (86.10%); 216 more to 90%.
 - [x] [Private linked-flag compiler audit, Note 2780](WORKING_NOTES/2780-game-actor-linked-flags-private-compiler-audit-20261130.md): no match credit.
 - [ ] Continue qualifying remaining unmatched Game functions.

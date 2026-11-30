@@ -1373,8 +1373,64 @@ struct163 *func_150234A4(u32 key, s32 reset) {
     return selected;
 }
 
-s32 func_150235DC() {
-    return 0;
+extern f32 D_80096A1C;
+extern struct127 *D_800D154C;
+void func_1508F060(void);
+s32 func_1507F640(void);
+
+/* Reset the selected actor's movement, water state and transient flags. */
+void func_150235DC(struct127 *unused_actor) {
+    struct127 *actor;
+    s32 cleared;
+
+    D_800CC2D0[0].unk25C &= ~0x200;
+    if (D_800C35AA == 0) {
+        actor = (struct127 *)func_15083E90(1);
+        if (actor != NULL) {
+            D_800C3E78 = actor - D_800CC2D0;
+            actor->xz_velocity = 0.0f;
+            if (actor->unk31C != NULL) {
+                *(f32 *)actor->unk31C = 0.0f;
+            }
+            actor->pad54 = 0.0f;
+            actor->unkCC = 0;
+            actor->unkD0 = 0;
+            if (D_80096A1C != actor->unk118 && actor->y_position < actor->unk118) {
+                actor->in_water = 1;
+                actor->y_velocity = 0.0f;
+                actor->gravity = 0.0f;
+                if (actor->unk118 - 50.0f < actor->unk1A6 ||
+                    (((u8 *)actor->unk31C)[0x20] & 1)) {
+                    actor->unkB2 = 0;
+                    func_1508F060();
+                }
+            } else {
+                actor->in_water = 0;
+                actor->unkB2 = 0;
+                actor->y_velocity = -4.0f;
+                actor->y_position = actor->unk180;
+                actor->unk1CC = actor->unk180;
+                actor->gravity = 5.0f;
+            }
+            actor->unk28 = actor->y_position - actor->unk180;
+            actor->unk81 = 0;
+            actor->unk83 = 0;
+            actor->disable_run = 0;
+            actor->disable_jump = 0;
+            actor->stunned = 0;
+            D_800D154C = actor;
+            func_1507F640();
+            ((u8 *)actor->unk31C)[0x23] = 0;
+            actor->unk287 = 0;
+            cleared = (s8)actor->unk287;
+            actor->unk276 = 0;
+            actor->unk282 = 0;
+            actor->unk278 = 0;
+            actor->unk286 = cleared;
+            actor->unk285 = cleared;
+            actor->unk284 = cleared;
+        }
+    }
 }
 
 extern u8 D_800C3E78;

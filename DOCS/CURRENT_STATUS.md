@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Actor movement reset byte match
+
+[Note 2782](WORKING_NOTES/2782-game-actor-movement-reset-byte-match-20261130.md):
+`func_150235DC` matches108 words/frame32:104 direct plus four closed register
+allocation guards. Production **4,760/5,527 (86.12%)**, Game **4,087/4,854
+(84.20%)**; zero drift,767 different and **215 more to90%**. Both-root,
+installed C/caller and zero-exclusion full-image gates pass;56 neighbors are
+unchanged. Continue remaining Game functions; the wider goal remains active.
+
 ## Actor timed motion direct byte match
 
 [Note 2781](WORKING_NOTES/2781-game-actor-timed-motion-direct-byte-match-20261130.md):
