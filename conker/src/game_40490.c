@@ -118,11 +118,41 @@ typedef struct {
 } ColumnEffectPayload15013778;
 extern f32 D_80096640, D_80096644;
 
+/* Preset stride and fields follow the original table accesses. */
+typedef struct {
+    f32 value;
+    f32 values[4];
+    s16 code0, code1;
+    f32 weights[6];
+    u8 color[3], sound, spatial;
+    u8 reserved35[3];
+} EffectPreset150139AC;
+extern EffectPreset150139AC D_80095FA0[];
+extern f32 D_80096648, D_8009664C;
+void func_1510F800(s32 context);
+/* Retail copies the 25 unwritten bytes without clearing them. */
+typedef struct {
+    DispatchRecord40490 *owner;
+    f32 area, value, zero, upper;
+    f32 values[4];
+    s16 code0, code1;
+    f32 weights[6];
+    u8 color[3], reserved43;
+    u16 sound;
+    u8 reserved46[2];
+    f32 scalar;
+    u8 reserved4C[20];
+    s32 zero60;
+    u8 zero64, zero65, reserved66[2];
+    s32 zero68;
+    u8 *leaf;
+} PresetEffectPayload150139AC;
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
 s32 func_15013778(DispatchRecord40490 *record);
-s32 func_150139AC();
+s32 func_150139AC(DispatchRecord40490 *record);
 s32 func_15013DE8(struct16 *record);
 s32 func_150142EC(DispatchRecord40490 *record);
 s32 func_150144B8(DispatchRecord40490 *record);
@@ -238,11 +268,78 @@ s32 func_1501396C(struct16 *arg0) {
     return 1;
 }
 
-// another struct
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_150139AC.s. */
-s32 func_150139AC() {
-    return 0;
+/* Snapshot a preset payload, then resolve its optional leaf and sound. */
+s32 func_150139AC(DispatchRecord40490 *record) {
+    PresetEffectPayload150139AC packet;
+    EffectPreset150139AC *preset;
+    u32 index;
+
+    ((u8 *)record)[0x16] |= 4;
+    index = *(u32 *)((u8 *)record + 0x18);
+    packet.owner = record;
+    packet.zero = 0.0f;
+    switch (((u8 *)record)[0x15] & 3) {
+    case 2:
+        packet.area = (f32)(*(s16 *)((u8 *)record + 0x0A) *
+                            *(s16 *)((u8 *)record + 6)) * 4.0f;
+        packet.upper = *(s16 *)((u8 *)record + 8) + *(s16 *)((u8 *)record + 2);
+        break;
+    case 0:
+    case 1:
+        packet.area = (f32)(*(s16 *)((u8 *)record + 6) *
+                            *(s16 *)((u8 *)record + 6)) * D_80096648;
+        packet.upper = *(s16 *)((u8 *)record + 8) + *(s16 *)((u8 *)record + 2);
+        break;
+    default:
+        packet.area = 1.0f;
+        packet.upper = 1000.0f;
+        break;
+    }
+    preset = &D_80095FA0[index];
+    packet.values[0] = preset->values[0];
+    packet.values[1] = preset->values[1];
+    packet.values[2] = preset->values[2];
+    packet.values[3] = preset->values[3];
+    packet.code0 = preset->code0;
+    packet.code1 = preset->code1;
+    packet.weights[0] = preset->weights[0];
+    packet.weights[1] = preset->weights[1];
+    packet.weights[2] = preset->weights[2];
+    packet.weights[3] = preset->weights[3];
+    packet.weights[4] = preset->weights[4];
+    packet.weights[5] = preset->weights[5];
+    packet.value = preset->value;
+    packet.color[0] = preset->color[0];
+    packet.color[1] = preset->color[1];
+    packet.color[2] = preset->color[2];
+    packet.scalar = D_8009664C;
+    packet.zero60 = 0;
+    packet.zero64 = 0;
+    packet.zero65 = 0;
+    packet.zero68 = 0;
+    if (preset->spatial) {
+        func_1510F800(0);
+        packet.leaf = func_1510FD20(*(s16 *)((u8 *)record + 0),
+                                  *(s16 *)((u8 *)record + 4));
+    } else {
+        packet.leaf = NULL;
+    }
+    if (preset->sound) {
+        packet.sound = func_1000FA64(0x4D, *(s16 *)((u8 *)record + 0),
+                                   *(s16 *)((u8 *)record + 2),
+                                   *(s16 *)((u8 *)record + 4),
+                                   24000, 1000, 300, 0, NULL, 0, 0, 0);
+    } else {
+        packet.sound = 0;
+    }
+    /* Reuse the input pointer only after its last record read. */
+    record = (DispatchRecord40490 *)func_151491F4(300, -1, 6, 0, 10, sizeof(packet), 255, 0);
+    if (record != NULL) {
+        memcpy((u8 *)record + 0x28, &packet, sizeof(packet));
+    }
+    return 1;
 }
+
 
 /* Dispatch the record's scaled value unless the current mode suppresses it. */
 s32 func_15013C38(u8 *record) {

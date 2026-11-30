@@ -1,5 +1,14 @@
 # Documentation
 
+## Record preset-effect initializer
+
+[Note 2773](WORKING_NOTES/2773-game-record-preset-effect-initializer-direct-byte-match-20261130.md):
+`func_150139AC` directly matches 163 words with zero guards, 192-byte frame and 31
+unchanged neighbors. Six presets, 25 unwritten bytes, spatial/sound reloads,
+both-root guest/native and strict whole-image gates pass.
+Production **4,753/5,528 (85.98%)**, Game **4,080/4,855 (84.04%)**;
+zero drift and **223 more to 90%**. The wider goal remains active.
+
 ## Record column-effect initializer
 
 [Note 2772](WORKING_NOTES/2772-game-record-column-effect-initializer-guarded-byte-match-20261130.md):
