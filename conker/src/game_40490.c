@@ -3,7 +3,9 @@
 #include "functions.h"
 /* This owner reads the retail base-pointer word at D_800D3098. */
 #define D_800D3098 D_800D3098_legacy_array
+#define D_80082ECC D_80082ECC_legacy_callbacks
 #include "variables.h"
+#undef D_80082ECC
 #undef D_800D3098
 
 typedef struct {
@@ -19,12 +21,33 @@ extern RecordModeCallback40490 D_80082F28[];
 extern f32 D_80096650;
 extern u8 D_800C35E8;
 
+/* The packet layout is constrained by func_15149550's original field reads. */
+typedef struct {
+    f32 x, y, z;
+    f32 size0, delta0, size1, delta1, delta2;
+    s16 code0, code1, duration;
+    u8 firstColor[3], alpha;
+    u16 flags2A;
+    u8 secondColor[3], enabled;
+    s32 zero30;
+    u8 kind34;
+    u8 reserved35[3];
+    f32 zero38, value3C, value40, value44;
+} RadialEffectPacket15013DE8;
+
+typedef s32 (*RecordEffectCallback40490)(struct16 *);
+extern RecordEffectCallback40490 D_80082ECC[];
+extern f32 D_80096654, D_80096658, D_8009665C;
+extern f32 D_80096660, D_80096664, D_80096668, D_8009666C;
+extern f32 D_80096670, D_80096674, D_80096678;
+void *func_15149550(RadialEffectPacket15013DE8 *, u8, u8, u8, u8, s32);
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
 s32 func_15013778();
 s32 func_150139AC();
-s32 func_15013DE8();
+s32 func_15013DE8(struct16 *record);
 s32 func_150142EC();
 s32 func_150144B8();
 s32 func_1501474C();
@@ -93,10 +116,10 @@ s32 func_15013778() {
 
 s32 func_1501396C(struct16 *arg0) {
     u8 idx = arg0->unk17;
-    void (*func)(void) = D_80082ECC[idx];
+    RecordEffectCallback40490 func = D_80082ECC[idx];
 
     if (func != NULL) {
-        func();
+        func(arg0);
     }
     return 1;
 }
@@ -151,10 +174,47 @@ s32 func_15013D38(u8 *arg0) {
     return 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_15013DE8.s. */
-s32 func_15013DE8() {
-    return 0;
+/* Set the record's processed bit and submit its scaled radial effect. */
+s32 func_15013DE8(struct16 *record) {
+    RadialEffectPacket15013DE8 packet;
+    f32 firstScale;
+    f32 secondScale;
+    u8 *source = (u8 *)record;
+
+    source[0x16] |= 4;
+    firstScale = (f32)*(s16 *)(source + 6) * D_80096654;
+    secondScale = (f32)*(s16 *)(source + 8) * D_80096658;
+    packet.code0 = 0x6231;
+    packet.code1 = 0x1A4D;
+    packet.firstColor[0] = 0;
+    packet.firstColor[1] = 0;
+    packet.firstColor[2] = 0;
+    packet.alpha = 0xFF;
+    packet.flags2A = 0;
+    packet.secondColor[1] = 0xFF;
+    packet.zero30 = 0;
+    packet.secondColor[2] = 0;
+    packet.enabled = 0;
+    packet.kind34 = 0;
+    packet.value3C = D_8009665C;
+    packet.x = *(s16 *)(source + 0);
+    packet.y = *(s16 *)(source + 2);
+    packet.z = *(s16 *)(source + 4);
+    packet.duration = 300;
+    packet.zero38 = 0.0f;
+    packet.value40 = D_80096660;
+    packet.value44 = D_80096664;
+    packet.secondColor[0] = (u32)func_150ADA20() % 56U + 200;
+    packet.size0 = D_80096668 * firstScale;
+    packet.size1 = D_8009666C * firstScale;
+    packet.delta0 = D_80096670 * secondScale;
+    packet.delta1 = D_80096674 * secondScale;
+    packet.delta2 = D_80096678 * secondScale;
+    func_15149550(&packet, 10, 1,
+                 *(s32 *)(source + 0x18) != 0 ? 2 : 1, 0xFF, 1);
+    return 1;
 }
+
 
 s32 func_15013F9C(void *source) {
     func_151CD2C0(source, 0xFF, 1);

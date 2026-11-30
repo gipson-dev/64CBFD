@@ -44856,3 +44856,7 @@ generated_3FC60,func_150127B0,0x468,0x01761821,0x01B61821,-,-,"Derive closed ver
 generated_3FC60,func_150127B0,0x46c,0x906C0000,0x906F0000,-,-,"Derive closed vertex-color register roles, address hoists and independent scheduling from complete C",,,false
 generated_3FC60,func_150127B0,0x470,0x2610000C,0x26520004,-,-,"Derive closed vertex-color register roles, address hoists and independent scheduling from complete C",,,false
 generated_3FC60,func_150127B0,0x474,0x02AC082A,0x02AF082A,-,-,"Derive closed vertex-color register roles, address hoists and independent scheduling from complete C",,,false
+game_40490,func_15013DE8,0x4c,0xa7a80050,0xa7a90052,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
+game_40490,func_15013DE8,0x50,0xa7a90052,0xa7a80050,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
+game_40490,func_15013DE8,0x15c,0xe7aa0040,0xe7b20048,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
+game_40490,func_15013DE8,0x160,0xe7b20048,0xe7aa0040,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false

@@ -1,5 +1,13 @@
 # Working Notes
 
+## Record radial-effect initializer - 2026-11-29
+
+[Note 2766](WORKING_NOTES/2766-game-record-radial-effect-initializer-guarded-byte-match-20261129.md):
+`func_15013DE8` now matches109 words from semantic C with four derived private
+store-order guards. The typed callback and31 neighbors remain unchanged.
+Two-root and production checks pass. Total **4,746 / 5,528 (85.85%)**, Game
+**4,073 / 4,855 (83.89%)**; zero drift, **230 more to90%**.
+
 ## Vertex-color buffer initializer - 2026-11-29
 
 [Note 2765](WORKING_NOTES/2765-game-vertex-color-buffer-initializer-guarded-byte-match-20261129.md):
