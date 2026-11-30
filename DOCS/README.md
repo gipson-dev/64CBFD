@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Triple-transform emitter, Note 2787](WORKING_NOTES/2787-game-triple-transform-emitter-byte-match-20261130.md):134 words/frame 256,119 direct plus 15 scheduling guards; 4,763/5,525 (86.21%); 210 more to 90%.
+- [ ] Continue qualifying remaining unmatched Game C functions.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Triple-transform constructor, Note 2786](WORKING_NOTES/2786-game-triple-transform-constructor-byte-match-20261130.md):108 direct words/frame120,zero guards;4,762/5,525 (86.19%);211 more to90%.
 - [ ] Continue qualifying remaining unmatched Game C functions.
 

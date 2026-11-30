@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 extern u8 D_80089470[];
 extern u8 D_8009054C[];
 extern s32 D_800DD220;
@@ -52,9 +53,83 @@ void func_151669A0(s32 x, s32 y, s32 z, f32 scale, u8 selector, s32 category) {
 }
 
 
-s32 func_15166B50() {
-    return 0;
+typedef struct {
+    u8 *texture;
+    u32 renderSettings;
+    s32 orientation;
+    s16 phase, speed;
+    s16 x, y, z;
+    s16 velocityX, velocityZ;
+    s16 retained1A;
+    u8 fractionX, fractionZ, fractionY;
+    s8 callbackIndex;
+    s16 velocityY, accelerationY;
+    s16 width, height, remaining;
+    s8 fadeStep;
+    u8 retained2B;
+    u8 red, green, blue, alpha;
+    u8 environmentRed, environmentGreen, environmentBlue;
+    u8 unidentified33;
+    u16 flags;
+    u8 unidentified36[2];
+} TripleTransformParticlePacket;
+extern u8 *D_8008CA4C[];
+void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+void func_1516972C(struct102 *);
+
+/* Advance the countdown and emit one particle from each stored transform. */
+/* Emit three compact sprite packets from the stored transforms, then expire. */
+void func_15166B50(struct102 *record) {
+    f32 transform[4][4];
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 offset;
+    Mtx *matrix;
+    u8 *state;
+    TripleTransformParticlePacket packet;
+
+    state = (u8 *)record;
+    if ((--state[0xD0]) == 5) {
+        /* Retail leaves nine packet bytes uninitialized; do not clear them. */
+        packet.texture = D_8008CA4C[0];
+        packet.renderSettings = 0;
+        packet.orientation = 4;
+        packet.phase = 0;
+        packet.velocityX = 0;
+        packet.velocityZ = 0;
+        packet.retained1A = 0;
+        packet.callbackIndex = 5;
+        packet.velocityY = 0;
+        packet.accelerationY = 0;
+        packet.width = (s32)(*(f32 *)(state + 0xD8) * 4000.0f);
+        packet.height = (s32)(*(f32 *)(state + 0xD8) * 4000.0f);
+        packet.remaining = 0x200;
+        packet.fadeStep = 0;
+        packet.retained2B = 0;
+        packet.red = 0xFF;
+        packet.green = 0xFF;
+        packet.blue = 0xFF;
+        packet.alpha = 0xFF;
+        packet.flags = 0;
+        offset = 0;
+        do {
+            matrix = (Mtx *)(state + 0x10 + offset);
+            guMtxL2F(transform, matrix);
+            func_150A7960(transform, -400.0f, 10.0f, 0.0f, &x, &y, &z);
+            packet.speed = (func_150ADA20() & 0x7F) + 85;
+            packet.x = (s32)x;
+            packet.y = (s32)y;
+            packet.z = (s32)z;
+            func_15167D84(&packet, 0, 0, -1, state[0xC], state[1]);
+            offset += 0x40;
+        } while (offset != 0xC0);
+    } else if (state[0xD0] == 0) {
+        func_1516972C((struct102 *)state);
+    }
 }
+
 
 s32 func_15166D68() {
     return 0;

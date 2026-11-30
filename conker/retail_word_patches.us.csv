@@ -45155,3 +45155,18 @@ generated_183640,func_15157010,0x11C,0x02608025,0x00008825,-,-,Normalize indepen
 generated_183640,func_15157010,0x120,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
 generated_183640,func_15157010,0x150,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
 generated_183640,func_15157010,0x154,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
+generated_193E50,func_15166B50,0x58,0x8F180000,0x3C01457A,R_MIPS_LO16:D_8008CA4C,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x5c,0x24190004,0x44810000,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x60,0x24080005,0x24190004,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x64,0x3C01457A,0x8F180000,-,R_MIPS_LO16:D_8008CA4C,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x68,0xAFA00074,0x24080005,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x6c,0xAFB90078,0xAFA00074,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x70,0xA7A0007C,0xAFB90078,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x74,0xA7A00086,0xA7A0007C,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x78,0xA7A00088,0xA7A00086,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x7c,0xA7A0008A,0xA7A00088,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x80,0xA3A8008F,0xA7A0008A,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x84,0xA7A00090,0xA3A8008F,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x88,0xA7A00092,0xA7A00090,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x8c,0xAFB80070,0xA7A00092,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_193E50,func_15166B50,0x90,0x44810000,0xAFB80070,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false

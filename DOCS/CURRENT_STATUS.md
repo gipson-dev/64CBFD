@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Triple-transform emitter byte match
+
+[Note 2787](WORKING_NOTES/2787-game-triple-transform-emitter-byte-match-20261130.md):
+`func_15166B50` matches 134 words/frame 256:119 direct plus 15 closed scheduling
+guards. Production **4,763/5,525 (86.21%) total**, Game **4,090/4,852 (84.30%)**;
+zero drift, 762 different and **210 more to 90%**. Guest/native, complete original
+dispatcher, actual Make, both tools roots and zero-exclusion image gates pass.
+Four neighbors are unchanged. Raw mid-block fault-state differences are explicit
+in the note. Continue `func_15166D68`; preserve private screens.
+
 ## Triple-transform constructor byte match
 
 [Note 2786](WORKING_NOTES/2786-game-triple-transform-constructor-byte-match-20261130.md):
