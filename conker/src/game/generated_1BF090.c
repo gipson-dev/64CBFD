@@ -100,8 +100,49 @@ s32 func_1519257C(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_151925C4() {
-    return 0;
+extern GroundEffectPosition1BF090 D_800A8030[];
+extern u8 D_800A8060[], D_800A80E4[];
+extern f32 D_800A8064[], D_800A8074[], D_800A8084[], D_800A8094[];
+extern s16 D_800A80A4[], D_800A80AC[];
+extern f32 D_800A80B4[], D_800A80C4[], D_800A80D4[];
+
+/* Select the owner's ground-effect preset and forward its complete packet. */
+void *func_151925C4(u8 *owner, s16 lifetime, u8 priority, s32 context) {
+    s32 preset;
+    void *created;
+
+    if (owner == NULL) {
+        return NULL;
+    }
+    preset = -1;
+    created = NULL;
+    switch (owner[4]) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            preset = 0;
+            break;
+        case 16:
+            preset = 1;
+            break;
+        case 88:
+            preset = 2;
+            break;
+        case 121:
+            preset = 3;
+            break;
+    }
+    if (preset != -1) {
+        created = func_15191BE0(owner, &D_800A8030[preset], D_800A8060[preset],
+            D_800A8064[preset], D_800A8074[preset], lifetime,
+            D_800A8084[preset], D_800A8094[preset],
+            D_800A80A4[preset], D_800A80AC[preset], 100, 155,
+            D_800A80B4[preset], D_800A80C4[preset], D_800A80D4[preset],
+            D_800A80E4[preset], priority, context);
+    }
+    return created;
 }
 
 void func_1519277C(u8 *arg0, s32 arg1, u8 arg2) {

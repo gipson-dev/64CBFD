@@ -879,3 +879,6 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_F5800.c.o: $(SRC_DIR)/game/generated_F580
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s
 endif
+
+# Ground-effect presets retain the original seventeen-entry switch table.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A811C

@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Ground-effect preset dispatcher, Note2791](WORKING_NOTES/2791-game-ground-effect-preset-dispatch-direct-match-20261130.md):110 direct words/frame80, zero new guards;4766/5525(86.26%);207 more to90%.
+- [ ] Continue qualifying remaining unmatched Game routines; preserve unresolved private candidates.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Scene resource start, Note2790](WORKING_NOTES/2790-game-scene-resource-start-direct-match-20261130.md):110 direct words/frame48, zero new guards;4765/5525(86.24%);208 more to90%.
 - [ ] Continue at `func_151925C4`; [pulsed overlay, Note2789](WORKING_NOTES/2789-pulsed-overlay-close-fit-still-private-20261130.md) stays private/uncredited.
 

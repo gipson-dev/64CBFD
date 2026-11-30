@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Ground-effect preset dispatcher direct match
+
+[Note2791](WORKING_NOTES/2791-game-ground-effect-preset-dispatch-direct-match-20261130.md):
+`func_151925C4` emits110 direct words/frame80, zero new guards.
+Production **4766/5525(86.26%) total**, Game **4093/4852(84.36%)**;
+zero drift,759 different and **207 more to90%**. Seven neighbors, original
+GameData and guards remain unchanged; the typed script callers rebuild
+byte-identically. Actual Make, guest/native/caller, both-root replay and
+zero-exclusion whole-image gates pass. Continue the unmatched Game queue.
+
 ## Scene resource start direct match
 
 [Note2790](WORKING_NOTES/2790-game-scene-resource-start-direct-match-20261130.md):

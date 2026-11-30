@@ -4,6 +4,7 @@
 #include "variables.h"
 
 void func_150B3AB0(u8 *, u8);
+void *func_151925C4(u8 *, s16, u8, s32);
 
 s32 func_151EF610(void);
 
@@ -1131,11 +1132,11 @@ void func_1506F02C(s32 arg0) {
 }
 
 void func_1506F05C(s32 arg0) {
-    func_151925C4(D_800D154C, 0x32, 0xFF, 1);
+    func_151925C4((u8 *)D_800D154C, 0x32, 0xFF, 1);
 }
 
 void func_1506F090(s32 arg0) {
-    func_151925C4(D_800D154C, -1, 0xFF, 1);
+    func_151925C4((u8 *)D_800D154C, -1, 0xFF, 1);
 }
 
 void func_1506F0C4(s32 arg0) {
