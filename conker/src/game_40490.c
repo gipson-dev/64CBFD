@@ -71,6 +71,17 @@ extern f32 D_80096688, D_8009668C;
 void func_150A7960(f32 matrix[4][4], f32, f32, f32, f32 *, f32 *, f32 *);
 void func_15145974(struct17 *, f32 *, f32 *);
 
+/* The complete quad/height payload is constrained by the original 64-byte copy. */
+typedef struct { f32 x, z; } QuadPoint1501474C;
+typedef struct {
+    QuadPoint1501474C first, second;
+    QuadPoint1501474C firstEdge, secondEdge;
+    f32 upper, lower;
+    f32 weight0, weight1, zero, value0, value1;
+    u8 codes[4];
+} QuadEffectPayload1501474C;
+extern f32 D_80096690, D_80096694;
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
@@ -79,7 +90,7 @@ s32 func_150139AC();
 s32 func_15013DE8(struct16 *record);
 s32 func_150142EC(DispatchRecord40490 *record);
 s32 func_150144B8(DispatchRecord40490 *record);
-s32 func_1501474C();
+s32 func_1501474C(DispatchRecord40490 *record);
 s32 func_15014B60();
 s32 func_15014F6C(DispatchRecord40490 *record);
 s32 func_150151D4();
@@ -427,10 +438,54 @@ s32 func_150144B8(DispatchRecord40490 *record) {
     return 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_1501474C.s. */
-s32 func_1501474C() {
-    return 0;
+/* Rotate four corners and submit the complete quad/height effect payload. */
+s32 func_1501474C(DispatchRecord40490 *record) {
+    QuadEffectPayload1501474C packet;
+    u8 *effect;
+    QuadPoint1501474C corners[4];
+    f32 sine;
+    f32 cosine;
+    struct17 center;
+
+    ((u8 *)record)[0x16] |= 4;
+    center.unk0 = *(s16 *)((u8 *)record + 0);
+    center.unk8 = *(s16 *)((u8 *)record + 4);
+    sine = sinf(*(f32 *)((u8 *)record + 0x10) * D_80096690);
+    cosine = cosf(*(f32 *)((u8 *)record + 0x10) * D_80096694);
+    corners[0].x = *(s16 *)((u8 *)record + 10) * sine + (*(s16 *)((u8 *)record + 6) * cosine + center.unk0);
+    corners[0].z = *(s16 *)((u8 *)record + 10) * cosine + center.unk8 - *(s16 *)((u8 *)record + 6) * sine;
+    corners[1].x = -*(s16 *)((u8 *)record + 10) * sine + (*(s16 *)((u8 *)record + 6) * cosine + center.unk0);
+    corners[1].z = -*(s16 *)((u8 *)record + 10) * cosine + center.unk8 - *(s16 *)((u8 *)record + 6) * sine;
+    corners[2].x = -*(s16 *)((u8 *)record + 10) * sine + (-*(s16 *)((u8 *)record + 6) * cosine + center.unk0);
+    corners[2].z = -*(s16 *)((u8 *)record + 10) * cosine + center.unk8 - -*(s16 *)((u8 *)record + 6) * sine;
+    corners[3].x = *(s16 *)((u8 *)record + 10) * sine + (-*(s16 *)((u8 *)record + 6) * cosine + center.unk0);
+    corners[3].z = *(s16 *)((u8 *)record + 10) * cosine + center.unk8 - -*(s16 *)((u8 *)record + 6) * sine;
+    packet.first = corners[1];
+    packet.second = corners[2];
+    packet.firstEdge.x = corners[0].x - corners[1].x;
+    packet.firstEdge.z = corners[0].z - corners[1].z;
+    packet.secondEdge.x = corners[3].x - corners[2].x;
+    packet.secondEdge.z = corners[3].z - corners[2].z;
+    packet.upper = *(s16 *)((u8 *)record + 8) + *(s16 *)((u8 *)record + 2);
+    packet.lower = *(s16 *)((u8 *)record + 2);
+    packet.weight0 = (f32)(*(u32 *)((u8 *)record + 0x1C) & 0xFF) * (1.0f / 256.0f) * 0.5f;
+    packet.weight1 = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 8) & 0xFF) * (1.0f / 256.0f) * 0.5f;
+    packet.zero = 0.0f;
+    packet.value0 = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 16) & 0xFF) * (1.0f / 256.0f) * 250.0f;
+    packet.value1 = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 24) & 0xFF) * (1.0f / 256.0f) * 250.0f;
+    packet.codes[0] = *(u32 *)((u8 *)record + 0x18);
+    packet.codes[1] = *(u32 *)((u8 *)record + 0x18) >> 8;
+    packet.codes[2] = *(u32 *)((u8 *)record + 0x18) >> 16;
+    packet.codes[3] = *(u32 *)((u8 *)record + 0x18) >> 24;
+    /* The existing factory ABI carries payload size in a pointer word. */
+    effect = (u8 *)func_15149130(300, -1, 0x2C, -1, 0, 0,
+                               (struct37 *)sizeof(packet), 0xFF, 0);
+    if (effect != NULL) {
+        memcpy(effect + 0x28, &packet, sizeof(packet));
+    }
+    return 1;
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_40490/func_15014B60.s. */
 s32 func_15014B60() {
     return 0;

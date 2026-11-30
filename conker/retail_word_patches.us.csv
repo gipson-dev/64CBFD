@@ -44869,3 +44869,24 @@ game_40490,func_150144B8,0x54,0x27a80040,0x27a8003c,-,-,Compact the closed 76-by
 game_40490,func_150144B8,0x58,0x27a90044,0x27a90040,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
 game_40490,func_150144B8,0x70,0x27a40048,0x27a40044,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
 game_40490,func_150144B8,0x7c,0x27a4003c,0x27a40038,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
+game_40490,func_1501474C,0x384,0x240c0040,0x2404012c,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x388,0x240d00ff,0x2405ffff,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x38c,0x2404012c,0x2406002c,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x390,0x2405ffff,0x2407ffff,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x394,0x2406002c,0x46004102,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x398,0x2407ffff,0xe7a400a8,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x39c,0x46004102,0x8e090018,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3a0,0xe7a400a8,0xa3a900ac,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3a4,0x8e0a0018,0x8e190018,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3a8,0xa3aa00ac,0x24090040,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3ac,0x8e090018,0x195a02,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3b0,0x9ca02,0xa3ab00ad,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3b4,0xa3b900ad,0x8e0f0018,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3b8,0x8e080018,0x241900ff,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3bc,0x85c02,0xf6402,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3c0,0xa3ab00ae,0xa3ac00ae,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3c4,0x8e0f0018,0x8e0d0018,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3cc,0xafad001c,0xafb9001c,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3d0,0xf7602,0xd5602,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3d4,0xa3ae00af,0xa3aa00af,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false
+game_40490,func_1501474C,0x3d8,0xafac0018,0xafa90018,-,-,Normalize the closed factory argument and packed-code scheduling/register allocation block,,,false

@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Record quad-effect initializer
+
+[Note 2769](WORKING_NOTES/2769-game-record-quad-effect-initializer-guarded-byte-match-20261129.md):
+`func_1501474C` is byte-exact across 261 words (240 direct + 21 derived scheduling
+guards), with 176-byte frame and 31 unchanged neighbors. Both-root guest/native,
+connected original helpers and zero-exclusion whole-image gates pass.
+Production **4,749/5,528 (85.91%)**, Game **4,076/4,855 (83.95%)**;
+zero drift and **227 more to 90%**. The overall goal remains active.
+
 ## Record transformed-effect initializer - 2026-11-29
 
 [Note 2768](WORKING_NOTES/2768-game-record-transformed-effect-initializer-guarded-byte-match-20261129.md):
