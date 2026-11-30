@@ -1,5 +1,16 @@
 # Current Decomp Status
 
+## Actor timed motion direct byte match
+
+[Note 2781](WORKING_NOTES/2781-game-actor-timed-motion-direct-byte-match-20261130.md):
+`func_150E0BE0` directly matches 106 words/frame32, with zero guards and its
+two alignment NOPs. Production **4,759/5,527 (86.10%)**, Game **4,086/4,854
+(84.18%)**; zero drift, 768 different and **216 more to 90%**. Both-root,
+installed live-C/callback and zero-exclusion whole-image gates pass. Its one
+neighbor is unchanged. [Note 2780](WORKING_NOTES/2780-game-actor-linked-flags-private-compiler-audit-20261130.md)
+banks the separate unresolved linked-flag audit with no match credit.
+Continue remaining Game functions; the wider goal stays active.
+
 ## Attached matrix effect callback byte match
 
 [Note 2779](WORKING_NOTES/2779-game-attached-matrix-effect-byte-match-20261130.md):

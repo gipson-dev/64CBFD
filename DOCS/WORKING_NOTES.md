@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Actor timed motion, Note 2781](WORKING_NOTES/2781-game-actor-timed-motion-direct-byte-match-20261130.md): 106 direct words/frame32; 4,759/5,527 (86.10%); 216 more to 90%.
+- [x] [Private linked-flag compiler audit, Note 2780](WORKING_NOTES/2780-game-actor-linked-flags-private-compiler-audit-20261130.md): no match credit.
+- [ ] Continue qualifying remaining unmatched Game functions.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Attached matrix effect callback, Note 2779](WORKING_NOTES/2779-game-attached-matrix-effect-byte-match-20261130.md):104 words/frame192; seven allocation guards; 4,758/5,527 (86.09%);217 more to90%.
 - [ ] Screen the remaining small unmatched Game functions under the matching gates.
 
