@@ -131,8 +131,32 @@ void func_15166B50(struct102 *record) {
 }
 
 
-s32 func_15166D68() {
-    return 0;
+extern Vtx D_8008B3E0[];
+/* Draw the three stored transforms with countdown-driven texture coordinates. */
+Gfx *func_15166D68(Gfx *output, void *record, s16 view) {
+    u8 *state;
+    s32 offset;
+    s32 coordinate;
+    Mtx *matrix;
+    state = (u8 *)record;
+    for (offset = 0; offset != 0xC0; offset += 0x40) {
+        matrix = (Mtx *)(state + 0x10 + offset);
+        gSPMatrix(output++, matrix, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+        gSPVertex(output++, D_8008B3E0, 6, 0);
+        /* Reload after the first two commands: output may alias the record. */
+        coordinate = 0x2800 - ((state[0xD0] << 12) / 10);
+        gSPModifyVertex(output++, 0, G_MWO_POINT_ST, ((u32)coordinate << 16) + 0x2000);
+        gSPModifyVertex(output++, 1, G_MWO_POINT_ST, ((u32)coordinate << 16) + 0x2000);
+        gSPModifyVertex(output++, 2, G_MWO_POINT_ST, ((u32)coordinate << 16) + 0x2400);
+        gSPModifyVertex(output++, 3, G_MWO_POINT_ST, ((u32)(coordinate + 0x800) << 16) + 0x2000);
+        gSPModifyVertex(output++, 4, G_MWO_POINT_ST, ((u32)(coordinate + 0x800) << 16) + 0x2000);
+        gSPModifyVertex(output++, 5, G_MWO_POINT_ST, ((u32)(coordinate + 0x800) << 16) + 0x2400);
+        gSP1Triangle(output++, 5, 3, 0, 0);
+        gSP1Triangle(output++, 2, 5, 0, 0);
+        gSP1Triangle(output++, 1, 4, 5, 0);
+        gSP1Triangle(output++, 1, 5, 2, 0);
+    }
+    return output;
 }
 
 void func_15166F6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

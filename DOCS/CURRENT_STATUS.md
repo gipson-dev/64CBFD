@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Triple-transform draw direct match
+
+[Note 2788](WORKING_NOTES/2788-game-triple-transform-draw-direct-match-20261130.md):
+`func_15166D68` emits all 129 words directly/frame 48, with zero new guards.
+Production **4,764/5,525 (86.23%) total**, Game **4,091/4,852 (84.32%)**;
+zero drift, 761 different and **209 more to 90%**. Alias-aware guest/native,
+complete original render-list parent, actual Make, both tools roots and
+zero-exclusion image gates pass. Four neighbors and the guard CSV are unchanged.
+Continue `func_1517F564`; preserve private screens.
+
 ## Triple-transform emitter byte match
 
 [Note 2787](WORKING_NOTES/2787-game-triple-transform-emitter-byte-match-20261130.md):

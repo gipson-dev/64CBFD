@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Triple-transform draw, Note 2788](WORKING_NOTES/2788-game-triple-transform-draw-direct-match-20261130.md): 129 direct words/frame 48, zero new guards; 4,764/5,525 (86.23%); 209 more to 90%.
+- [ ] Continue qualifying remaining unmatched Game C functions.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Triple-transform emitter, Note 2787](WORKING_NOTES/2787-game-triple-transform-emitter-byte-match-20261130.md):134 words/frame 256,119 direct plus 15 scheduling guards; 4,763/5,525 (86.21%); 210 more to 90%.
 - [ ] Continue qualifying remaining unmatched Game C functions.
 
