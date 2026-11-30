@@ -1,5 +1,15 @@
 # Update Log
 
+## Transformed actor quad vertices
+
+[Note 2776](WORKING_NOTES/2776-game-transformed-actor-quad-vertices-direct-byte-match-20261130.md):
+`func_150AE36C` directly matches all 144 body words with its 168-byte frame and
+separate alignment NOP. All 688 owner words now match retail; four neighbors
+remain unchanged. Both-root guest/native, original caller/transform, actual Make
+and strict whole-image gates pass with zero guards or exclusions.
+Production **4,756/5,527 (86.05%)**, Game **4,083/4,854 (84.12%)**;
+zero drift, 771 different and **219 more to 90%**. The wider goal remains active.
+
 ## Script VM boundary and planar oscillator
 
 [Note 2775](WORKING_NOTES/2775-game-script-vm-unwind-and-planar-oscillator-boundary-match-20261130.md):

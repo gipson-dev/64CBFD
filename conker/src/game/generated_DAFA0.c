@@ -40,6 +40,62 @@ s32 func_150AE35C(s32 arg0) {
     return 1;
 }
 
-s32 func_150AE36C() {
-    return 0;
+/* Partial view of the matrix builder's scale, orientation and translation. */
+typedef struct {
+    u8 retained00[0x18];
+    f32 scaleXZ, scaleY;
+    f32 orientation[3];
+    u8 retained2C[0x0C];
+    f32 translation[3];
+} QuadTransform150AE36C;
+
+extern f32 D_800DD1D8[], D_800DD1E8[];
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+void *memcpy(void *, const void *, u32);
+void func_15142914(f32 *, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+
+/* Transform the actor position and fill a view-aligned cached vertex quad. */
+Vtx *func_150AE36C(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 side, forward;
+    f32 z, y, x;
+    /* The final two workspace words retain their original unwritten bytes. */
+    struct { f32 values[4][4]; u32 retained40[2]; } matrix;
+    u8 fresh;
+
+    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
+            memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+    func_15142914((f32 *)matrix.values,
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->scaleXZ,
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->scaleY,
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->orientation[0],
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->orientation[1],
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->orientation[2],
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->translation[0],
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->translation[1],
+                 (*(QuadTransform150AE36C **)(actor + 0x160))->translation[2]);
+    func_150A7960((f32 *)matrix.values, *(f32 *)(actor + 0x34),
+                 *(f32 *)(actor + 0x38), *(f32 *)(actor + 0x3C), &x, &y, &z);
+    side = *(f32 *)(actor + 0x2C) * D_800DD1E8[view];
+    forward = *(f32 *)(actor + 0x2C) * D_800DD1D8[view];
+    cursor[0].v.flag = 0;
+    cursor[1].v.flag = 0;
+    cursor[2].v.flag = 0;
+    cursor[3].v.flag = 0;
+    cursor[0].v.ob[0] = cursor[3].v.ob[0] = (s32)(x + side);
+    cursor[0].v.ob[1] = cursor[1].v.ob[1] = (s32)y;
+    cursor[0].v.ob[2] = cursor[3].v.ob[2] = (s32)(z - forward);
+    cursor[1].v.ob[0] = cursor[2].v.ob[0] = (s32)(x - side);
+    cursor[2].v.ob[1] = cursor[3].v.ob[1] = (s32)(*(f32 *)(actor + 0x30) + y);
+    cursor[1].v.ob[2] = cursor[2].v.ob[2] = (s32)(z + forward);
+    return first;
 }
