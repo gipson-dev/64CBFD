@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Retail power routine direct byte match
+
+[Note 2778](WORKING_NOTES/2778-game-power-routine-direct-byte-match-20261130.md):
+`func_1504A400` directly matches 117 body words/frame32 with zero guards.
+Production **4,757/5,527 (86.07%)**, Game **4,084/4,854 (84.14%)**;
+zero drift, 770 different and **218 more to90%**. Both-root, installed C,
+caller/helper and zero-exclusion whole-image gates pass. The private decoder
+audit in [Note 2777](WORKING_NOTES/2777-game-visibility-bitplane-private-flow-fit-and-advisory-audit-20261130.md)
+adds no matching credit. Next: qualify `func_150C8730`.
+
 ## Transformed actor quad vertices
 
 [Note 2776](WORKING_NOTES/2776-game-transformed-actor-quad-vertices-direct-byte-match-20261130.md):

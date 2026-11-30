@@ -1,5 +1,11 @@
 # Documentation
 
+## Latest qualification - 2026-11-30
+
+- [x] [Power routine direct byte match, Note 2778](WORKING_NOTES/2778-game-power-routine-direct-byte-match-20261130.md): 4,757/5,527 (86.07%); 218 more to90%.
+- [x] [Private visibility-decoder flow audit, Note 2777](WORKING_NOTES/2777-game-visibility-bitplane-private-flow-fit-and-advisory-audit-20261130.md): no source installation or match credit.
+- [ ] Qualify `func_150C8730` under the existing matching gates.
+
 ## Transformed actor quad vertices
 
 [Note 2776](WORKING_NOTES/2776-game-transformed-actor-quad-vertices-direct-byte-match-20261130.md):
