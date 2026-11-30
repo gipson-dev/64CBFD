@@ -400,8 +400,65 @@ s32 func_151E2834() {
     return 0;
 }
 
-s32 func_151E30C4() {
-    return 0;
+extern u8 D_8008FDB4, D_8008FF04, D_800DD2C0, D_800E0BD1, D_8008FD70;
+extern s8 D_8008FF00, D_8008FDA8;
+extern u8 D_800D18A8;
+extern s16 D_8008FDAC;
+extern s32 D_800BE9F4, D_800BE3E4;
+s32 func_1509CF28(s32 resource, u32 *lastIndex);
+s32 func_1509D08C(s32 resource, s32 index, s32 *first, s32 *second);
+void func_1509D054(void);
+void func_15017790(void);
+void func_1509CC94(s32 resource);
+void func_1509CDDC(s32 resource);
+u16 func_1509CA30(s32 resource);
+s32 func_1509CA50(s32 resource);
+void func_15085710(s16 player, s32 command, s32 value);
+
+/* Load the selected scene resources and publish its single-player transition. */
+void func_151E30C4(void) {
+    u32 lastIndex;
+    s32 resource;
+    s32 parameter = 0;
+
+    if (D_8008FDB4 != 0) {
+        resource = D_8008FDAC;
+    } else {
+        func_1509CF28(D_8008FF00, &lastIndex);
+        func_1509D08C(D_8008FF00, D_8008FF04, &resource, &parameter);
+        func_1509D054();
+    }
+    func_15017790();
+    func_1509CC94(resource);
+    func_1509CDDC(resource);
+    D_800BE9F4 = func_1509CA30(resource);
+    func_15085710(0, 9, parameter);
+    D_800BE3E4 = parameter;
+    D_800DD2C0 = func_1509CA50(resource);
+    if (D_8008FDB4 == 2) {
+        D_800DD2C0 = D_800E0BD1;
+    }
+    D_8008FD70 = 0;
+    D_800D23A8 = 0;
+    D_8008FDBC = 0;
+    D_8008FDA8 = -1;
+    D_800E0B94 = 0;
+    D_800E0B99 = 1;
+    D_8008FD8C = 1;
+    D_8008FD90 = 1;
+    /* Retail changes only the first representation byte of this word. */
+    *(s8 *)&D_8008FD94 = 1;
+    *(s8 *)&D_800BE618 = 1;
+    D_80087260 = 3;
+    if (D_800E9D00 & 0x200) {
+        D_80087260 = 0x33;
+    }
+    D_80087270[0] = 0;
+    D_800D18A8 = 0;
+    *(s8 *)&D_800E0BB1 = 1;
+    func_151E7EF8();
+    D_800D2E40 = 1;
+    func_1501C730(6, D_800BE9F4, func_1509CA50(resource), 0, 1);
 }
 
 /* Reset scene flags, submit the saved transition, then run the integrity check. */

@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Scene resource start direct match
+
+[Note2790](WORKING_NOTES/2790-game-scene-resource-start-direct-match-20261130.md):
+`func_151E30C4` emits110 direct words/frame48 with zero new guards.
+Production **4765/5525(86.24%) total**, Game **4092/4852(84.34%)**;
+zero drift,760 different and **208 more to90%**. All59 neighbors/pools and
+guards are preserved; guest/native, full fade caller, actual Make, both tools
+roots and zero-exclusion whole-image gates pass. Continue `func_151925C4`.
+The closer111-word pulsed overlay remains private/uncredited; see Note2789.
+
 ## Triple-transform draw direct match
 
 [Note 2788](WORKING_NOTES/2788-game-triple-transform-draw-direct-match-20261130.md):

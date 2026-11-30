@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Scene resource start, Note2790](WORKING_NOTES/2790-game-scene-resource-start-direct-match-20261130.md):110 direct words/frame48, zero new guards;4765/5525(86.24%);208 more to90%.
+- [ ] Continue at `func_151925C4`; [pulsed overlay, Note2789](WORKING_NOTES/2789-pulsed-overlay-close-fit-still-private-20261130.md) stays private/uncredited.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Triple-transform draw, Note 2788](WORKING_NOTES/2788-game-triple-transform-draw-direct-match-20261130.md): 129 direct words/frame 48, zero new guards; 4,764/5,525 (86.23%); 209 more to 90%.
 - [ ] Continue qualifying remaining unmatched Game C functions.
 
