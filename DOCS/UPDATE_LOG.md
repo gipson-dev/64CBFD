@@ -1,5 +1,10 @@
 # Update Log
 
+## Private matching milestone - 2026-11-30
+
+- [x] [Actor snapshot renderer frame, Note 2784](WORKING_NOTES/2784-game-actor-snapshot-renderer-private-frame-recovery-20261130.md): private 109-word/frame144 screen; three literal homes recovered; six focused tests pass. No installed source or C-match credit; total remains 4,760/5,525 (86.15%), 213 more to 90%.
+- [ ] Finish saved-register/length fitting and the remaining acceptance gates.
+
 ## Latest qualification - 2026-11-30
 
 - [x] [Original Huffman parents, Note 2783](WORKING_NOTES/2783-game-handwritten-huffman-parent-restoration-20261130.md): 110/105 ASM words; zero C-match credit; corrected 4,760/5,525 (86.15%);213 more to 90%.

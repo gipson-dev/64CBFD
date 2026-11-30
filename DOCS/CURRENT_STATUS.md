@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Actor snapshot renderer: private frame recovered
+
+[Note 2784](WORKING_NOTES/2784-game-actor-snapshot-renderer-private-frame-recovery-20261130.md): `func_151895F4` has its 144-byte
+frame and three literal homes in a private screen. Its 109 words still exceed
+retail's 108; saved-register/scheduling differences remain. Six focused tests
+pass. No production install or match credit: **4,760/5,525 (86.15%) total**,
+Game **4,087/4,852 (84.23%)**, zero drift, 765 different and **213 more to 90%**.
+Continue allocation/length fitting and qualification; the wider goal stays active.
+
 ## Original handwritten Huffman parents restored
 
 [Note 2783](WORKING_NOTES/2783-game-handwritten-huffman-parent-restoration-20261130.md):
