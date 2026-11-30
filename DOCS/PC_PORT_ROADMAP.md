@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Record six-part effect initializer
+
+[Note 2770](WORKING_NOTES/2770-game-record-six-part-effect-initializer-guarded-byte-match-20261129.md):
+`func_15014B60` is byte-exact across 259 words (237 direct + 22 scheduling guards),
+with 216-byte frame and 31 unchanged neighbors. Six-child ownership, unwritten
+padding, both-root guest/native and zero-exclusion whole-image gates pass.
+Production **4,750/5,528 (85.93%)**, Game **4,077/4,855 (83.98%)**;
+zero drift and **226 more to 90%**. The overall goal remains active.
+
 ## Record quad-effect initializer
 
 [Note 2769](WORKING_NOTES/2769-game-record-quad-effect-initializer-guarded-byte-match-20261129.md):

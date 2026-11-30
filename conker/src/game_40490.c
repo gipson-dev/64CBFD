@@ -82,6 +82,21 @@ typedef struct {
 } QuadEffectPayload1501474C;
 extern f32 D_80096690, D_80096694;
 
+/* Tail padding is copied by retail but is not initialized by this callback. */
+typedef struct {
+    struct17 position, rotation;
+    f32 scale[3];
+    struct225 *children[6];
+    f32 finalScale;
+    DispatchRecord40490 *owner;
+    u8 enabled;
+} SixPartEffectPayload15014B60;
+extern f32 D_80096698, D_8009669C, D_800966A0, D_800966A4;
+extern f32 D_800966A8, D_800966AC, D_800966B0;
+extern u8 D_800A0938[];
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32,
+                       u8, u8, s32, u8, s32);
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
@@ -91,7 +106,7 @@ s32 func_15013DE8(struct16 *record);
 s32 func_150142EC(DispatchRecord40490 *record);
 s32 func_150144B8(DispatchRecord40490 *record);
 s32 func_1501474C(DispatchRecord40490 *record);
-s32 func_15014B60();
+s32 func_15014B60(DispatchRecord40490 *record);
 s32 func_15014F6C(DispatchRecord40490 *record);
 s32 func_150151D4();
 s32 func_15015354();
@@ -486,10 +501,61 @@ s32 func_1501474C(DispatchRecord40490 *record) {
     return 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_15014B60.s. */
-s32 func_15014B60() {
-    return 0;
+/* Build six child effects, transferring their ownership only on factory success. */
+s32 func_15014B60(DispatchRecord40490 *record) {
+    SixPartEffectPayload15014B60 packet;
+    s32 red, green;
+    Header2 position;
+    Header header;
+    u32 value;
+    s32 index;
+
+    ((u8 *)record)[0x16] |= 4;
+    packet.enabled = 1;
+    packet.owner = record;
+    packet.position.unk0 = *(s16 *)((u8 *)record + 0);
+    packet.position.unk4 = *(s16 *)((u8 *)record + 2);
+    packet.position.unk8 = *(s16 *)((u8 *)record + 4);
+    value = osGetCount();
+    packet.rotation.unk0 = (f32)(((u32)func_150ADA20() * value) & 0xFFFF) * D_80096698 * 360.0f;
+    value = osGetCount();
+    packet.rotation.unk4 = (f32)(((u32)func_150ADA20() * value) & 0xFFFF) * D_8009669C * 360.0f;
+    value = osGetCount();
+    packet.rotation.unk8 = (f32)(((u32)func_150ADA20() * value) & 0xFFFF) * D_800966A8 * 360.0f;
+    packet.scale[0] = (f32)(*(u32 *)((u8 *)record + 0x18) & 0xFFFF) * D_800966A0 * D_800966A4;
+    packet.scale[1] = (f32)((*(u32 *)((u8 *)record + 0x18) >> 16) & 0xFFFF) * D_800966A0 * D_800966A4;
+    packet.scale[2] = (f32)(*(u32 *)((u8 *)record + 0x1C) & 0xFFFF) * D_800966A0 * D_800966A4;
+    packet.finalScale = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 16) & 0xFFFF) * D_800966AC * D_800966B0;
+    position.unk0 = *(s16 *)((u8 *)record + 0);
+    position.unk4 = *(s16 *)((u8 *)record + 2);
+    position.unk8 = *(s16 *)((u8 *)record + 4);
+    for (index = 0; index < 6; index++) {
+        header.unk0 = 2;
+        header.unk1 = -1;
+        header.unk2 = 300;
+        header.unk4 = 0;
+        red = D_800BE9F0 == 0x40 ? 255 : D_800A0938[index * 3];
+        green = D_800BE9F0 == 0x40 ? 0 : D_800A0938[index * 3 + 1];
+        /* The counter word is reused for blue after all three samples. */
+        value = D_800BE9F0 == 0x40 ? 0 : D_800A0938[index * 3 + 2];
+        packet.children[index] = func_151602C0(&header, &position, 5,
+            red, green, value, 255, 0, 0, 255, 0);
+    }
+    /* The legacy factory's seventh pointer word carries the payload size. */
+    record = (DispatchRecord40490 *)func_15149130(300, -1, 0x2E, -1, 0, 0x29,
+                               (struct37 *)sizeof(packet), 255, 0);
+    if (record != NULL) {
+        memcpy((u8 *)record + 0x28, &packet, sizeof(packet));
+    } else {
+        for (index = 0; index < 6; index++) {
+            if (packet.children[index] != NULL) {
+                func_1516972C((struct102 *)packet.children[index]);
+            }
+        }
+    }
+    return 1;
 }
+
 typedef struct {
     u8 *owner;
     u32 minimum;
