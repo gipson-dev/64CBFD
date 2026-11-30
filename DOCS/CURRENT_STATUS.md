@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Record strip-span initializer
+
+[Note 2771](WORKING_NOTES/2771-game-record-strip-span-initializer-direct-byte-match-20261129.md):
+`func_150156F4` directly matches all 134 body words with zero guards; its separate
+alignment NOP and 31 neighbors are preserved. Mode gates, endpoint ties/NaNs,
+unwritten padding, both-root guest/native and strict whole-image gates pass.
+Production **4,751/5,528 (85.94%)**, Game **4,078/4,855 (84.00%)**;
+zero drift and **225 more to 90%**. The wider goal remains active.
+
 ## Record six-part effect initializer
 
 [Note 2770](WORKING_NOTES/2770-game-record-six-part-effect-initializer-guarded-byte-match-20261129.md):

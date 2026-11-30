@@ -97,6 +97,15 @@ extern u8 D_800A0938[];
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32,
                        u8, u8, s32, u8, s32);
 
+/* Six unwritten padding bytes remain part of the provider's36-byte copy. */
+typedef struct {
+    u8 selector;
+    struct17 upper, lower;
+    f32 height;
+    u8 flags;
+} StripSpanDescriptor150156F4;
+s32 func_151ACBD4(void *descriptor, s32 extraBytes);
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
@@ -110,7 +119,7 @@ s32 func_15014B60(DispatchRecord40490 *record);
 s32 func_15014F6C(DispatchRecord40490 *record);
 s32 func_150151D4();
 s32 func_15015354();
-s32 func_150156F4();
+s32 func_150156F4(DispatchRecord40490 *record);
 /* End generated placeholder declarations. */
 u8 *func_1515F1B0(u8 *arg0);
 void *func_1515D088(void *);
@@ -680,7 +689,40 @@ s32 func_15015644(u8 *arg0) {
     }
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_150156F4.s. */
-s32 func_150156F4() {
-    return 0;
+/* Submit independently selected upper/lower points for a vertical strip. */
+s32 func_150156F4(DispatchRecord40490 *record) {
+    struct17 points[2];
+    f32 matrix[4][4];
+    StripSpanDescriptor150156F4 packet;
+
+    if (D_800BE9F0 == 11) {
+        if (*(u32 *)((u8 *)record + 0x18) < 6) {
+            return 1;
+        }
+    } else if (D_800BE9F0 == 44) {
+        if (*(u32 *)((u8 *)record + 0x18) < 7) {
+            return 1;
+        }
+    } else if (D_800BE9F0 == 38) {
+        if (*(u32 *)((u8 *)record + 0x18) < 2) {
+            return 1;
+        }
+    }
+    func_150A8050(matrix, *(f32 *)((u8 *)record + 0x0C),
+                 *(f32 *)((u8 *)record + 0x10), 0.0f);
+    matrix[3][0] = *(s16 *)((u8 *)record + 0);
+    matrix[3][1] = *(s16 *)((u8 *)record + 2);
+    matrix[3][2] = *(s16 *)((u8 *)record + 4);
+    func_150A7960(matrix, 0.0f, *(s16 *)((u8 *)record + 8), 0.0f,
+                 &points[1].unk0, &points[1].unk4, &points[1].unk8);
+    points[0].unk0 = *(s16 *)((u8 *)record + 0);
+    points[0].unk4 = *(s16 *)((u8 *)record + 2);
+    points[0].unk8 = *(s16 *)((u8 *)record + 4);
+    packet.selector = *(u32 *)((u8 *)record + 0x18);
+    packet.upper = points[points[0].unk4 < points[1].unk4];
+    packet.lower = points[points[1].unk4 < points[0].unk4];
+    packet.height = fabsf(points[1].unk4 - points[0].unk4);
+    packet.flags = 0;
+    func_151ACBD4(&packet, 0);
+    return 1;
 }
