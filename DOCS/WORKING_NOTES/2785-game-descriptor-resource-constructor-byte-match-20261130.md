@@ -118,3 +118,19 @@ full-corpus extraction. Tools are committed before the consumer source/docs/pin,
 and the committed checkpoint is replayed. Next screen `func_151669A0` while
 preserving the unresolved renderer and other private candidates. The90% goal
 remains active.
+
+## Checkpoint replay correction
+
+The first committed replay correctly refused a stale copied function ID in
+the private native checkpoint checker. Its identity gate now checks this
+manifest's canonical `func_15157010`, and the exact corrected checker hash is
+repinned in both tools roots. The original committed bank remains immutable;
+a separate replay bank records the tooling-only repair. Both selected roots
+rerun the installed source/object/ELF, SDK32 C and caller tests. Six simulated
+drift controls include the original wrong-function identity, stale HEAD,
+live documentation/ELF changes, counterfeit bank data and corrupt graph gzip.
+The production C, four guards, object and ELF are unchanged by this repair.
+
+The next private `func_151669A0` screen now emits all108 retail words directly
+with its120-byte frame and no guards. It remains uninstalled and uncredited
+pending complete owner, ABI/caller, guest/native, full-image and production gates.
