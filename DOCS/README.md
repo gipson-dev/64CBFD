@@ -1,5 +1,14 @@
 # Documentation
 
+## Record column-effect initializer
+
+[Note 2772](WORKING_NOTES/2772-game-record-column-effect-initializer-guarded-byte-match-20261130.md):
+`func_15013778` matches 125 words (108 direct + 17 scheduling guards), preserving
+its 200-byte frame and 31 neighbors. Full column payload, independent positional
+sound, both-root guest/native and strict whole-image gates pass.
+Production **4,752/5,528 (85.96%)**, Game **4,079/4,855 (84.02%)**;
+zero drift and **224 more to 90%**. The wider goal remains active.
+
 ## Record strip-span initializer
 
 [Note 2771](WORKING_NOTES/2771-game-record-strip-span-initializer-direct-byte-match-20261129.md):

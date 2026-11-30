@@ -106,10 +106,22 @@ typedef struct {
 } StripSpanDescriptor150156F4;
 s32 func_151ACBD4(void *descriptor, s32 extraBytes);
 
+/* The factory copies all thirteen initialized floats, with no padding. */
+typedef struct {
+    struct17 position;
+    struct17 direction;
+    f32 diameter;
+    f32 width;
+    f32 rotationX, rotationY;
+    f32 zero;
+    f32 parameter0, parameter1;
+} ColumnEffectPayload15013778;
+extern f32 D_80096640, D_80096644;
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
-s32 func_15013778();
+s32 func_15013778(DispatchRecord40490 *record);
 s32 func_150139AC();
 s32 func_15013DE8(struct16 *record);
 s32 func_150142EC(DispatchRecord40490 *record);
@@ -172,11 +184,49 @@ s32 func_1501374C(struct16 *arg0) {
     return 1;
 }
 
-// fat struct definition:
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_15013778.s. */
-s32 func_15013778() {
-    return 0;
+/* Construct an oriented column and submit its positional sound independently. */
+s32 func_15013778(DispatchRecord40490 *record) {
+    struct260 *effect;
+    ColumnEffectPayload15013778 packet;
+    f32 matrix[4][4];
+    f32 inverse;
+
+    if (*(s16 *)((u8 *)record + 8) != 0) {
+        packet.diameter = (f32)*(s16 *)((u8 *)record + 8) * 2.0f;
+        inverse = 1.0f / packet.diameter;
+        packet.width = *(s16 *)((u8 *)record + 6);
+        packet.rotationX = *(f32 *)((u8 *)record + 0x0C);
+        packet.rotationY = *(f32 *)((u8 *)record + 0x10);
+        packet.zero = 0.0f;
+        packet.parameter0 = D_80096640;
+        packet.parameter1 = D_80096644;
+        packet.position.unk0 = *(s16 *)((u8 *)record + 0);
+        packet.position.unk4 = *(s16 *)((u8 *)record + 2);
+        packet.position.unk8 = *(s16 *)((u8 *)record + 4);
+        func_150A8050(matrix, *(f32 *)((u8 *)record + 0x0C),
+                     *(f32 *)((u8 *)record + 0x10), 0.0f);
+        func_150A7960(matrix, 0.0f, packet.diameter, 0.0f,
+                     &packet.direction.unk0, &packet.direction.unk4,
+                     &packet.direction.unk8);
+        packet.direction.unk0 *= inverse;
+        packet.direction.unk4 *= inverse;
+        packet.direction.unk8 *= inverse;
+        effect = func_15149130(300, -1, 0x19, -1, 0, 0x17,
+                              (struct37 *)sizeof(packet), 255, 0);
+        if (effect != NULL) {
+            memcpy((u8 *)effect + 0x28, &packet, sizeof(packet));
+        }
+        /* The legacy sound ABI carries its callback as a 32-bit address word. */
+        func_1000FA64(0x67C, *(s16 *)((u8 *)record + 0),
+                     (s16)(*(s16 *)((u8 *)record + 8) + *(s16 *)((u8 *)record + 2)),
+                     *(s16 *)((u8 *)record + 4), 12000,
+                     *(s16 *)((u8 *)record + 8) * 2,
+                     *(s16 *)((u8 *)record + 8) / 2,
+                     (s32)func_1000EF40, NULL, 0, 8, 0);
+    }
+    return 1;
 }
+
 
 s32 func_1501396C(struct16 *arg0) {
     u8 idx = arg0->unk17;
