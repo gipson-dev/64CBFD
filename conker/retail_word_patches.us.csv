@@ -45140,3 +45140,10 @@ game_40490,func_150130B4,0x60c,0x24180001,0x240b0001,-,-,Normalize proven descri
 game_40490,func_150130B4,0x610,0xafb80024,0xafab0024,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
 game_40490,func_150130B4,0x614,0xafab0020,0xafae0020,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
 game_40490,func_150130B4,0x618,0xafac001c,0xafb9001c,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
+generated_F5800,func_150C8730,0x05C,0x8CE30034,0x8CE50034,-,-,Normalize attached matrix-effect temporary allocation,,,false
+generated_F5800,func_150C8730,0x074,0x01E32821,0x00AF2821,-,-,Normalize attached matrix-effect temporary allocation,,,false
+generated_F5800,func_150C8730,0x170,0x460A4002,0x460A4402,-,-,Normalize attached matrix-effect temporary allocation,,,false
+generated_F5800,func_150C8730,0x174,0x4600040D,0x4600848D,-,-,Normalize attached matrix-effect temporary allocation,,,false
+generated_F5800,func_150C8730,0x178,0x44038000,0x440F9000,-,-,Normalize attached matrix-effect temporary allocation,,,false
+generated_F5800,func_150C8730,0x180,0xA4430076,0xA44F0076,-,-,Normalize attached matrix-effect temporary allocation,,,false
+generated_F5800,func_150C8730,0x184,0xA443007A,0xA44F007A,-,-,Normalize attached matrix-effect temporary allocation,,,false

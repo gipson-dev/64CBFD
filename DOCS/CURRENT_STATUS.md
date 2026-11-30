@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Attached matrix effect callback byte match
+
+[Note 2779](WORKING_NOTES/2779-game-attached-matrix-effect-byte-match-20261130.md):
+`func_150C8730` matches104 words/frame192:97 direct words and seven scoped
+allocation guards. Production **4,758/5,527 (86.09%)**, Game **4,085/4,854
+(84.16%)**; zero drift,769 different and **217 more to90%**. Both-root,
+production live-C/callback, guard and zero-exclusion full-image gates pass;
+18 neighbors and the16-byte pool are unchanged. Next: screen remaining small
+unmatched Game routines. The 90% goal remains active.
+
 ## Retail power routine direct byte match
 
 [Note 2778](WORKING_NOTES/2778-game-power-routine-direct-byte-match-20261130.md):

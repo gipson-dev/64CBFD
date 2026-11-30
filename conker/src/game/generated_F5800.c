@@ -107,7 +107,57 @@ Gfx *func_150C8600(Gfx *cursor) {
     return cursor;
 }
 
-s32 func_150C8730() {
+typedef struct { u8 reserved0[0x34]; Mtx *matrices; } MatrixContext150C8730;
+typedef struct { u8 reserved0[8]; f32 height; } Attachment150C8730;
+typedef struct { u8 reserved0[0x84]; u16 kind; u8 reserved86[0x24A]; Attachment150C8730 *attachment; } Actor150C8730;
+typedef struct {
+    u8 reserved0[0x14]; f32 position[3]; u8 reserved20[0x20]; f32 rotationY;
+    u8 reserved44[0x32]; s16 angle76; u8 reserved78[2]; s16 angle7A;
+    u8 reserved7C[0x3C]; f32 rotationX; u8 reservedBC[8]; f32 rotationZ;
+} MatrixEffect150C8730;
+extern u8 D_800BE9C0;
+extern f32 D_800A04F0,D_800A04F4,D_800A04F8,D_800A04FC;
+void func_1503E5F8(f32 [4][4],f32 *,f32 *,f32 *,f32 *,f32 *,f32 *,f32 *,f32 *,f32 *);
+MatrixEffect150C8730 *func_15073118(Actor150C8730 *,s32,s32,f32,f32,f32,f32,f32,f32,f32,s32);
+
+/* Construct the type-0x4E effect from the attachment transform. */
+s32 func_150C8730(MatrixContext150C8730 *context,Actor150C8730 *actor) {
+    MatrixEffect150C8730 *effect;
+    u8 buffer;
+    Mtx *selected;
+    Attachment150C8730 *attachment;
+    u32 kind;
+    f32 scaledAngle;
+    s32 effectType;
+    f32 matrix[4][4];
+    f32 x,y,z;
+    f32 sx,sy,sz;
+    f32 rx,ry,rz;
+    attachment = actor->attachment;
+    if (attachment == 0) return 0;
+    kind = actor->kind;
+    if ((kind == 20 && attachment->height > 10.0f) || kind == 35) {
+        buffer = D_800BE9C0;
+        selected = context->matrices;
+        guMtxL2F(matrix,selected + (buffer == 0));
+        matrix[0][3] = 0.0f;
+        matrix[1][3] = 0.0f;
+        matrix[2][3] = 0.0f;
+        matrix[3][3] = 1.0f;
+        func_1503E5F8(matrix,&x,&y,&z,&rx,&ry,&rz,&sx,&sy,&sz);
+        effectType = 0x4E;
+        effect = func_15073118(actor,-1,effectType,0.0f,0.0f,0.0f,0.0f,
+                             D_800A04F0,D_800A04F4,D_800A04F8,200);
+        effect->position[0] = x;
+        effect->position[1] = y;
+        effect->position[2] = z;
+        effect->rotationX = rx;
+        effect->rotationY = ry;
+        effect->rotationZ = rz;
+        scaledAngle = (effect->rotationY - 90.0f) * D_800A04FC;
+        effect->angle7A = effect->angle76 = (s32)scaledAngle;
+        return 1;
+    }
     return 0;
 }
 
