@@ -44863,3 +44863,9 @@ game_40490,func_15013DE8,0x160,0xe7b20048,0xe7aa0040,-,-,Reorder two independent
 game_40490,func_150142EC,0xd0,0x8e020020,0x8e030020,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
 game_40490,func_150142EC,0xd4,0x304effff,0x306effff,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
 game_40490,func_150142EC,0xdc,0x27c02,0x37c02,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
+game_40490,func_150144B8,0x18,0x27a40048,0x27a40044,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
+game_40490,func_150144B8,0x50,0x27b9003c,0x27b90038,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
+game_40490,func_150144B8,0x54,0x27a80040,0x27a8003c,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
+game_40490,func_150144B8,0x58,0x27a90044,0x27a90040,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
+game_40490,func_150144B8,0x70,0x27a40048,0x27a40044,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false
+game_40490,func_150144B8,0x7c,0x27a4003c,0x27a40038,-,-,Compact the closed 76-byte private point/matrix workspace immediately after the saved-register area,,,false

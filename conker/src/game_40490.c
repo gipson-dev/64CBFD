@@ -54,6 +54,23 @@ typedef struct {
 
 extern f32 D_80096680, D_80096684;
 
+/* Field widths and offsets are constrained by the original 56-byte copy. */
+typedef struct {
+    DispatchRecord40490 *owner;
+    u32 selected;
+    u32 minimum;
+    u32 extraRange;
+    u16 code0, code1;
+    f32 weight0, weight1;
+    f32 yaw, pitch;
+    f32 angle, value;
+    f32 duration, reciprocal, rate;
+} TransformedEffectPayload150144B8;
+
+extern f32 D_80096688, D_8009668C;
+void func_150A7960(f32 matrix[4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+void func_15145974(struct17 *, f32 *, f32 *);
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
@@ -61,7 +78,7 @@ s32 func_15013778();
 s32 func_150139AC();
 s32 func_15013DE8(struct16 *record);
 s32 func_150142EC(DispatchRecord40490 *record);
-s32 func_150144B8();
+s32 func_150144B8(DispatchRecord40490 *record);
 s32 func_1501474C();
 s32 func_15014B60();
 s32 func_15014F6C(DispatchRecord40490 *record);
@@ -371,10 +388,45 @@ s32 func_150142EC(DispatchRecord40490 *record) {
     return 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_150144B8.s. */
-s32 func_150144B8() {
-    return 0;
+/* Build the direction, snapshot the range, then submit the complete effect payload. */
+s32 func_150144B8(DispatchRecord40490 *record) {
+    TransformedEffectPayload150144B8 packet;
+    f32 matrix[4][4];
+    struct17 point;
+
+    ((u8 *)record)[0x16] |= 4;
+    if (D_80082FA0 >= 2) {
+        return 1;
+    }
+    func_150A8050(matrix, *(f32 *)((u8 *)record + 0x0C),
+                 *(f32 *)((u8 *)record + 0x10), 0.0f);
+    func_150A7960(matrix, 0.0f, 100.0f, 0.0f,
+                 &point.unk0, &point.unk4, &point.unk8);
+    func_15145974(&point, &packet.yaw, &packet.pitch);
+    packet.yaw *= D_80096688;
+    packet.pitch *= D_80096688;
+    packet.minimum = *(u32 *)((u8 *)record + 0x18) & 0xFF;
+    packet.extraRange = (*(u32 *)((u8 *)record + 0x18) >> 8) & 0xFF;
+    packet.selected = (u32)func_150ADA20() % (packet.extraRange + 1) + packet.minimum;
+    packet.owner = record;
+    packet.code0 = (*(u32 *)((u8 *)record + 0x18) >> 16) & 0xFF;
+    packet.code1 = (*(u32 *)((u8 *)record + 0x18) >> 24) & 0xFF;
+    packet.weight0 = (f32)(*(u32 *)((u8 *)record + 0x1C) & 0xFF) * (1.0f / 64.0f);
+    packet.weight1 = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 8) & 0xFF) * (1.0f / 64.0f);
+    packet.duration = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 24) & 0xFF);
+    packet.reciprocal = 1.0f / packet.duration;
+    packet.rate = (f32)*(s16 *)((u8 *)record + 8) * packet.reciprocal;
+    packet.angle = func_150484A0(*(s16 *)((u8 *)record + 6), *(s16 *)((u8 *)record + 8));
+    packet.value = (f32)((*(u32 *)((u8 *)record + 0x1C) >> 16) & 0xFF) * (1.0f / 256.0f) * D_8009668C;
+    /* The existing factory ABI carries the payload size in a pointer word. */
+    record = (DispatchRecord40490 *)func_15149130(300, -1, 0x2A, -1, 0, 0,
+                               (struct37 *)sizeof(packet), 0xFF, 0);
+    if (record != NULL) {
+        memcpy((u8 *)record + 0x28, &packet, sizeof(packet));
+    }
+    return 1;
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_40490/func_1501474C.s. */
 s32 func_1501474C() {
     return 0;

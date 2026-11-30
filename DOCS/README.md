@@ -1,5 +1,13 @@
 # Documentation
 
+## Record transformed-effect initializer - 2026-11-29
+
+[Note 2768](WORKING_NOTES/2768-game-record-transformed-effect-initializer-guarded-byte-match-20261129.md):
+`func_150144B8` now matches 165 words from semantic C with six derived private
+workspace guards. All 31 neighbors remain unchanged; both tools roots and
+production checks pass. Total **4,748 / 5,528 (85.89%)**, Game **4,075 / 4,855
+(83.93%)**; zero drift, **228 more to 90%**.
+
 ## Record scaled-effect initializer - 2026-11-29
 
 [Note 2767](WORKING_NOTES/2767-game-record-scaled-effect-initializer-guarded-byte-match-20261129.md):
