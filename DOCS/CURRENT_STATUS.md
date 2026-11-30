@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Record scaled-effect initializer - 2026-11-29
+
+[Note 2767](WORKING_NOTES/2767-game-record-scaled-effect-initializer-guarded-byte-match-20261129.md):
+`func_150142EC` now matches 115 words from semantic C with three derived
+register-role guards; all 31 neighbors remain unchanged. Both tools roots and
+production checks pass. Total **4,747 / 5,528 (85.87%)**, Game **4,074 / 4,855
+(83.91%)**; zero drift, **229 more to 90%**.
+
 ## Record radial-effect initializer - 2026-11-29
 
 [Note 2766](WORKING_NOTES/2766-game-record-radial-effect-initializer-guarded-byte-match-20261129.md):

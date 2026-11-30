@@ -42,13 +42,25 @@ extern f32 D_80096660, D_80096664, D_80096668, D_8009666C;
 extern f32 D_80096670, D_80096674, D_80096678;
 void *func_15149550(RadialEffectPacket15013DE8 *, u8, u8, u8, u8, s32);
 
+/* Only the fields copied into the factory payload are constrained here. */
+typedef struct {
+    DispatchRecord40490 *owner;
+    f32 scaledLow;
+    f32 scaledHigh;
+    f32 low;
+    f32 high;
+    f32 zero;
+} ScaledEffectPayload150142EC;
+
+extern f32 D_80096680, D_80096684;
+
 /* Generated placeholder declarations. */
 void func_15013000(void);
 s32 func_150130B4();
 s32 func_15013778();
 s32 func_150139AC();
 s32 func_15013DE8(struct16 *record);
-s32 func_150142EC();
+s32 func_150142EC(DispatchRecord40490 *record);
 s32 func_150144B8();
 s32 func_1501474C();
 s32 func_15014B60();
@@ -319,10 +331,46 @@ s32 func_150142AC(u8 *arg0) {
     return 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_150142EC.s. */
-s32 func_150142EC() {
-    return 0;
+/* Gate the record's scaled effect and attach its complete 24-byte payload. */
+s32 func_150142EC(DispatchRecord40490 *record) {
+    ScaledEffectPayload150142EC packet;
+    u32 packed;
+    f32 firstLow;
+    f32 firstHigh;
+    f32 secondLow;
+    f32 secondHigh;
+    f32 factor;
+    u8 *effect;
+
+    ((u8 *)record)[0x16] |= 4;
+    if (D_80082FA0 >= 2) {
+        return 1;
+    }
+    if ((((u8 *)D_800D2E4C)[0x11] & 4) && D_800BE9F0 == 0x13) {
+        return 1;
+    }
+    packed = *(u32 *)(((u8 *)record) + 0x1C);
+    firstLow = (f32)(packed & 0xFFFF) * D_80096680;
+    firstHigh = (f32)((packed >> 16) & 0xFFFF) * D_80096680;
+    packed = *(u32 *)(((u8 *)record) + 0x20);
+    secondLow = (f32)(packed & 0xFFFF) * D_80096680;
+    secondHigh = (f32)((packed >> 16) & 0xFFFF) * D_80096680;
+    factor = func_1514462C((struct134 *)record);
+    packet.owner = record;
+    packet.scaledLow = firstLow * factor * D_80096684;
+    packet.scaledHigh = firstHigh * factor * D_80096684;
+    packet.low = secondLow;
+    packet.high = secondHigh;
+    packet.zero = 0.0f;
+    /* The existing factory ABI carries the payload size in a pointer word. */
+    effect = (u8 *)func_15149130(300, -1, 0x29, -1, 0, 0,
+                               (struct37 *)sizeof(packet), 0xFF, 0);
+    if (effect != NULL) {
+        memcpy(effect + 0x28, &packet, sizeof(packet));
+    }
+    return 1;
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_40490/func_150144B8.s. */
 s32 func_150144B8() {
     return 0;

@@ -44860,3 +44860,6 @@ game_40490,func_15013DE8,0x4c,0xa7a80050,0xa7a90052,-,-,Reorder two independent 
 game_40490,func_15013DE8,0x50,0xa7a90052,0xa7a80050,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
 game_40490,func_15013DE8,0x15c,0xe7aa0040,0xe7b20048,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
 game_40490,func_15013DE8,0x160,0xe7b20048,0xe7aa0040,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
+game_40490,func_150142EC,0xd0,0x8e020020,0x8e030020,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
+game_40490,func_150142EC,0xd4,0x304effff,0x306effff,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
+game_40490,func_150142EC,0xdc,0x27c02,0x37c02,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
