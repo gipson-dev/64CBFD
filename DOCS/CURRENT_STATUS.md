@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Registered model renderer matched
+
+[Note 2807](WORKING_NOTES/2807-game-registered-model-renderer-guarded-match-20261201.md):
+func_15157420 matches all272 words/frame136 for resource types54/76/91.
+Its callback/visibility, escaped color outputs, lighting and SDK command loop
+are recovered;103 guards normalize proved registers and scheduling. Production
+**4,782/5,525 (86.55%) total**, Game **4,109/4,852 (84.69%)**; zero drift,
+743 different and **191 more to90%**. All25 neighbors and protected data stay
+unchanged.435 paths plus loop induction, original helpers/caller windows,
+guest/native, both padders, actual Make,16 rebases and strict whole-image gates
+pass in both tools roots. Next qualify func_151596BC in generated_185560.
+
 ## Tapered resource constructor matched
 
 [Note 2806](WORKING_NOTES/2806-game-tapered-resource-constructor-guarded-match-20261201.md):

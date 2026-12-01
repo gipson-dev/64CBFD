@@ -715,8 +715,100 @@ void func_151572D0(struct102 *object) {
     if (expired) func_1516972C(object);
 }
 
-s32 func_15157420() {
-    return 0;
+typedef struct {
+    u8 retained00[2];
+    s16 viewMask;
+} ModelVisibility15157420;
+typedef struct {
+    u8 retained00[0x3E8];
+    void *pages[4];
+} ModelAttachment15157420;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u8 retained00[0x10];
+    u8 flags, retained11[2];
+    s8 beforeDraw, afterDraw;
+    u8 retained15[11];
+    u32 textureFlags, renderFlags0, renderFlags1, textureIndex;
+    u8 retained30[3], material;
+    u32 textureFlags0, textureFlags1;
+    s8 environmentMode, primitiveMode;
+    u8 retained3E[2], colors[8], retained48[4];
+    u8 *lightingActor;
+    u8 lightingSlot, lightingMode, retained52[2];
+    struct17 lightingPosition;
+    ModelVisibility15157420 *visibility;
+    u8 retained64[4];
+    ModelAttachment15157420 *attachment;
+    Gfx **displayLists;
+    u8 displayListCount, retained71[3];
+    void *vertexSegment;
+    u8 retained78[0x84];
+    u8 lightingDescriptor[0x24];
+} ModelResource15157420;
+extern Gfx *(*D_8008ADBC[])(Gfx *, void *, s16, u8 *, u8 *);
+extern Gfx *(*D_8008ADCC[])(Gfx *, void *, s16, u8 *);
+extern Gfx D_80083740[], D_800838C0[], D_80083A40[], D_80083BC0[];
+/* The retail caller passes each signed mode as a full o32 argument word. */
+void func_151441A4(s16 *, s16 *, s16 *, s16 *,
+                  u8, u8, u8, u8, u8, u8, u8, u8, u8, s32);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *,
+                  u8, u8, u8, u8, u8, u8, u8, u8, u8, s32);
+Gfx *func_151462C8(Gfx *, void *, u8, u8 *, u8, s16, struct17 *, u8, s32);
+
+/* Run optional callbacks around the resource's state and display lists. */
+Gfx *func_15157420(Gfx *output, ModelResource15157420 *owner, s16 view) {
+    s32 index;
+    u8 sync = 1;
+    s16 environmentR, environmentG, environmentB, environmentA;
+    s16 primitiveR, primitiveG, primitiveB, primitiveA;
+    u8 accepted;
+
+    if (owner->beforeDraw != -1) {
+        output = D_8008ADBC[owner->beforeDraw](output, owner, view, &sync, &accepted);
+        if (accepted == 0) return output;
+    }
+    if ((owner->flags & 8) && owner->visibility != NULL) {
+        if (!(owner->visibility->viewMask & (1 << view))) return output;
+    }
+    output = func_15142B7C(output, owner->renderFlags0, owner->renderFlags1);
+    func_151441A4(&environmentR, &environmentG, &environmentB, &environmentA,
+        owner->colors[0], owner->colors[1], owner->colors[2], owner->colors[3],
+        owner->colors[4], owner->colors[5], owner->colors[6], owner->colors[7],
+        255, owner->environmentMode);
+    func_151442FC(&primitiveR, &primitiveG, &primitiveB, &primitiveA,
+        owner->colors[0], owner->colors[1], owner->colors[2], owner->colors[3],
+        owner->colors[4], owner->colors[5], owner->colors[6], owner->colors[7],
+        255, owner->primitiveMode);
+    output = func_15142C10(output, primitiveR, primitiveG, primitiveB, primitiveA, &sync);
+    output = func_15142CF0(output, 0, 0, environmentR, environmentG, environmentB, environmentA, &sync);
+    output = func_1513F4E4(output, owner->material, &sync);
+    output = func_15142FBC(output, owner->textureFlags | 0x82C00 | owner->textureFlags0 | owner->textureFlags1,
+        D_800A4AC8[owner->textureIndex * 2 + 1] | D_800A4AC8[owner->textureIndex * 2], &sync);
+    if (owner->flags & 2) {
+        output = func_151462C8(output, owner->lightingDescriptor,
+            owner->lightingMode, owner->lightingActor, owner->lightingSlot, view,
+            &owner->lightingPosition, (owner->flags & 4) ? 1 : 0, 0);
+    }
+    gDPPipeSync(output++);
+    gDPSetFogColor(output++, 0, 0, 0, 255);
+    gSPSegment(output++, 3, owner->attachment->pages[D_800BE9C0]);
+    gSPSegment(output++, 1, owner->vertexSegment);
+    if (owner->colors[3] < 255 || owner->colors[7] < 255) {
+        gSPSegment(output++, 8, (owner->flags & 0x40) ? D_80083A40 : D_80083740);
+    } else {
+        gSPSegment(output++, 8, (owner->flags & 0x40) ? D_80083BC0 : D_800838C0);
+    }
+    for (index = 0; index < owner->displayListCount; index++) {
+        gSPDisplayList(output++, owner->displayLists[index]);
+    }
+    if (owner->afterDraw != -1) {
+        output = D_8008ADCC[owner->afterDraw](output, owner, view, &sync);
+    }
+    return output;
 }
 
 s32 func_15157860(u8 *arg0) {

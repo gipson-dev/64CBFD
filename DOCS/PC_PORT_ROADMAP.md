@@ -2,8 +2,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Registered model renderer, Note 2807](WORKING_NOTES/2807-game-registered-model-renderer-guarded-match-20261201.md):272 words/frame136,103 proved guards;4,782/5,525 (86.55%);191 more to90%.
+- [ ] Qualify func_151596BC next; preserve parked candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Tapered resource constructor, Note 2806](WORKING_NOTES/2806-game-tapered-resource-constructor-guarded-match-20261201.md):126 words/frame72,50 proved register/spill/schedule guards;4,781/5,525 (86.53%);192 more to90%.
-- [ ] Qualify func_15157420 next; preserve parked candidates.
+- [x] Qualify func_15157420: completed in [Note 2807](WORKING_NOTES/2807-game-registered-model-renderer-guarded-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 
