@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Point-color shade wrapper matched
+
+[Note 2798](WORKING_NOTES/2798-game-point-color-shade-guarded-match-20261201.md):
+func_1515E278 matches all113 words with frame96. 95 words/bindings emit directly;
+18 guards normalize proved scheduling and loop-register names. Production
+**4,773/5,525 (86.39%) total**, Game **4,100/4,852 (84.50%)**; zero drift,
+752 different and **200 more to90%**. All34 owner neighbors, literal pools and
+GameData remain unchanged. Original helpers/caller windows, SDK32, both padders,
+16 rebases, actual five-stage Make and strict full-image prediction pass.
+Fresh suites agree across both isolated tools roots. Continue the Game queue;
+the unresolved interpolation family remains private and uncredited.
+
 ## Position burst dispatcher matched
 
 [Note 2797](WORKING_NOTES/2797-game-position-burst-dispatcher-guarded-match-20261201.md):

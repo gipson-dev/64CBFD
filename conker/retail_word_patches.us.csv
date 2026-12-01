@@ -45429,3 +45429,21 @@ generated_1355D0,func_15108120,0x148,0xE7B20058,0xE7B00058,-,-,Normalize proved 
 generated_1355D0,func_15108120,0x14c,0xE7A4005C,0xE7B2005C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
 generated_1355D0,func_15108120,0x150,0xE7A6006C,0xE7A4006C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
 generated_1355D0,func_15108120,0x158,0xE7A80010,0xE7A60010,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_18A8F0,func_1515E278,0x18,0x8FA40060,0x3C0E0000,-,R_MIPS_HI16:D_800DCD80,Normalize proved independent input-load schedule; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x1c,0x3C0E0000,0x8DCE0000,R_MIPS_HI16:D_800DCD80,R_MIPS_LO16:D_800DCD80,Normalize proved independent input-load schedule; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x20,0x8DCE0000,0x8FA40060,R_MIPS_LO16:D_800DCD80,-,Normalize proved independent input-load schedule; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x40,0x8FA40070,0x8FA90070,-,-,Normalize proved dead found-path output register; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x48,0xA0980000,0xA1380000,-,-,Normalize proved dead found-path output register; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x54,0xA08D0001,0xA12D0001,-,-,Normalize proved dead found-path output register; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x64,0xA0980002,0xA1380002,-,-,Normalize proved dead found-path output register; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x88,0x24420000,0x24630000,R_MIPS_LO16:D_800DCD20,R_MIPS_LO16:D_800DCD23,Normalize proved independent address-completion schedule; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x8c,0x24630000,0x24420000,R_MIPS_LO16:D_800DCD23,R_MIPS_LO16:D_800DCD20,Normalize proved independent address-completion schedule; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0xfc,0x27A70048,0x27A60048,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x128,0x24E70001,0x24C60001,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x154,0x90EFFFFF,0x90CFFFFF,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x194,0x01AF3021,0x01AF3821,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x198,0x28C10100,0x28E10100,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x1a0,0xA0860000,0xA0870000,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x1a4,0x01203025,0x01203825,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x1a8,0xA0860000,0xA0870000,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false
+generated_18A8F0,func_1515E278,0x1ac,0x14EBFFD7,0x14CBFFD7,-,-,Normalize proved closed A2/A3 loop-temporary renaming; preserve complete integer logic and private objects,,,false

@@ -468,6 +468,9 @@ endif
 
 ifeq ($(VERSION),us)
 .SECONDEXPANSION:
+# Preserve the point-color shader's byte loops; all 34 owner neighbors are unchanged.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: CFLAGS += -Wo,-loopunroll,0
+
 # Original assembly bodies in generated slices still need retail function padding.
 $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) $$(wildcard asm/nonmatchings/generated_$$*/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile

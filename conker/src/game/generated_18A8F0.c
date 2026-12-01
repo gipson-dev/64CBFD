@@ -126,8 +126,64 @@ s32 func_1515D914() {
     return 0;
 }
 
-s32 func_1515E278() {
-    return 0;
+extern LinkedNode *D_800DCD80;
+extern u8 D_800DCD23;
+void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
+
+/* Resolve a point's base RGB, then apply optional primary/secondary shading. */
+void func_1515E278(volatile s32 x, volatile s32 y, volatile s32 z, volatile s32 mask,
+                   u8 *volatile rgb, s32 shade, u32 options) {
+    s32 value;
+    s32 scale;
+    s32 i;
+    u8 temporary[3];
+    u8 primary[3];
+    u8 secondary[3];
+    u8 secondaryExtra;
+    u8 primaryExtra;
+    u8 factor;
+    u8 *record;
+    u8 *source;
+    u8 *end;
+    u8 *output;
+
+    record = func_1515EB84(x, y, z, mask, D_800DCD80);
+    /* Both branch paths reload the homed output pointer. */
+    output = rgb;
+    if (record != 0) {
+        output = rgb;
+        output[0] = (*(u32 *)(record + 0x18)) & 0xFF;
+        output[1] = (*(u32 *)(record + 0x18) >> 8) & 0xFF;
+        output[2] = (*(u32 *)(record + 0x18) >> 16) & 0xFF;
+    } else {
+        scale = 256 - ((((u32)shade >> 5) & 3) << 6);
+        source = D_800DCD20;
+        end = &D_800DCD23;
+        do {
+            *output++ = (*source++ * scale) >> 8;
+        } while (source != end);
+    }
+    /* Sample all three homed coordinates even when shading is disabled.
+     * Reuse the scalar scratch after the base-color phase. */
+    i = x;
+    scale = y;
+    value = z;
+    if (options & 0x10) {
+        func_1515E43C(i, scale, value, mask, primary, secondary,
+                      &secondaryExtra, &primaryExtra);
+        output = rgb;
+        for (i = 0; i != 3; i++) {
+            factor = (((255 - *output) * secondaryExtra) >> 8) + *output;
+            temporary[i] = (primary[i] * factor) >> 8;
+            factor = (((255 - *output) * primaryExtra) >> 8) + *output;
+            *output = (secondary[i] * factor) >> 8;
+            value = *output + ((temporary[i] * 7) >> 3);
+            if (value >= 256) {
+                value = 255;
+            }
+            *output++ = value;
+        }
+    }
 }
 
 /* Resolve packed record colors or copy the live default colors in byte order. */
