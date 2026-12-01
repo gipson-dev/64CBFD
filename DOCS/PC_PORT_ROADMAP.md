@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Path effect samples, Note 2801](WORKING_NOTES/2801-game-path-effect-samples-guarded-match-20261201.md): 110 body words plus two alignment words, frame 120, three scheduling guards; 4,776/5,525 (86.44%); 197 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Angle bounce step, Note 2800](WORKING_NOTES/2800-game-angle-bounce-step-guarded-match-20261201.md): 145 C words restored to 150, frame 64, 73 checks/five traffic insertions; 4,775/5,525 (86.43%); 198 more to 90%.
 - [ ] Continue the unmatched Game queue; preserve the unresolved private interpolation family.
 

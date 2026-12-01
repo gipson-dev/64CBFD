@@ -57,9 +57,9 @@ typedef struct {
 } DualDampedMotion15197AB4;
 extern f32 D_800BE9A4;
 
-/* Non-matching placeholders for the text-only asm slice asm/1C2C60.s. */
+/* Recovered C and remaining placeholders for assembly slice asm/1C2C60.s. */
 
-s32 func_1519CDB0(s32 arg0, f32 arg1, s32 arg2);
+void func_1519CDB0(u8 *actor, f32 spacingScale, s32 effect);
 
 s32 func_15199980();
 void func_100111C8(u16 arg0);
@@ -1497,17 +1497,17 @@ s32 func_1519C910(u8 *arg0, s32 arg1) {
     return 1;
 }
 
-s32 func_1519C948(s32 arg0) {
+s32 func_1519C948(u8 *arg0) {
     func_1519CDB0(arg0, 0.25f, 0x1C);
     return 0;
 }
 
-s32 func_1519C970(s32 arg0) {
+s32 func_1519C970(u8 *arg0) {
     func_1519CDB0(arg0, 0.5f, 0x1D);
     return 0;
 }
 
-s32 func_1519C998(s32 arg0) {
+s32 func_1519C998(u8 *arg0) {
     func_1519CDB0(arg0, 0.2f, 0x1D);
     return 0;
 }
@@ -1526,6 +1526,53 @@ void func_1519CD64(u8 *arg0) {
     }
 }
 
-s32 func_1519CDB0(s32 arg0, f32 arg1, s32 arg2) {
-    return 0;
+extern s32 func_1505D1C4(f32 x, f32 y, f32 z, s32 effect, s32 ownerIndex, u16 ownerId, s32 arg6, s32 arg7);
+
+/* Submit one interpolated effect sample for each eligible reverse path segment. */
+void func_1519CDB0(u8 *actor, f32 spacingScale, s32 effect) {
+    u8 *context = *(u8 **)(actor + 0x98);
+    u8 *records = *(u8 **)(actor + 0x94);
+    f32 *previous = (f32 *)(actor + 0x10);
+    u8 *record;
+    u8 *owner;
+    s32 index;
+    s32 ownerIndex;
+    f32 spacing;
+    f32 accumulated;
+    f32 nextSample;
+    f32 length;
+    f32 fraction;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    if (*(s8 *)(actor + 0x2C) >= 2) {
+        f32 zero = 0.0f;
+        accumulated = zero;
+        spacing = *(f32 *)(context + 0x14C) * spacingScale;
+        index = *(s8 *)(actor + 0x2E);
+        nextSample = zero;
+        do {
+            index--;
+            if (index < 0) {
+                index = *(u8 *)(actor + 0x25) - 1;
+            }
+            record = records + index * 0x28;
+            length = *(f32 *)(record + 0x1C);
+            accumulated += length;
+            if (nextSample <= accumulated) {
+                owner = *(u8 **)context;
+                fraction = (accumulated - nextSample) / length;
+                ownerIndex = (s32)((u32)owner - (u32)D_800CC2D0) / 0x32C;
+                x = (previous[0] - *(f32 *)record) * fraction + *(f32 *)record;
+                y = (previous[1] - *(f32 *)(record + 4)) * fraction +
+                    *(f32 *)(record + 4);
+                z = (previous[2] - *(f32 *)(record + 8)) * fraction +
+                    *(f32 *)(record + 8);
+                func_1505D1C4(x, y, z, effect, ownerIndex, *(u16 *)(owner + 0x76), 0, 0);
+                nextSample += spacing;
+            }
+            previous = (f32 *)record;
+        } while (index != *(s8 *)(actor + 0x2D));
+    }
 }

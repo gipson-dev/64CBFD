@@ -45556,3 +45556,6 @@ generated_142560,func_15117518,0x1e0,0x4610603C,0x4612603C,-,-,"Restore all-path
 generated_142560,func_15117518,0x1e4,0xC7AC002C,0x46007306,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
 generated_142560,func_15117518,0x1ec,0x46008086,0x46009086,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
 generated_142560,func_15117518,0x1f0,0x4610603C,0x4612603C,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
+generated_1C2C60,func_1519CDB0,0xc0,0x8249002D,0x02001825,-,-,Restore proved independent stop-byte load and previous-point move schedule on both loop paths,,,false
+generated_1C2C60,func_1519CDB0,0x164,0x8249002D,0x02001825,-,-,Restore proved independent stop-byte load and previous-point move schedule on both loop paths,,,false
+generated_1C2C60,func_1519CDB0,0x168,0x02001825,0x8249002D,-,-,Restore proved independent stop-byte load and previous-point move schedule on both loop paths,,,false

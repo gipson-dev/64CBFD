@@ -1,5 +1,16 @@
 # Current Decomp Status
 
+## Path effect samples matched
+
+[Note 2801](WORKING_NOTES/2801-game-path-effect-samples-guarded-match-20261201.md):
+func_1519CDB0 matches its 112-word slot: 110 C body words, two alignment words,
+frame 120 and three proved scheduling guards, with no insertions or omissions.
+Production **4,776/5,525 (86.44%) total**, Game **4,103/4,852 (84.56%)**;
+zero drift, 749 different and **197 more to 90%**. All 68 neighbors, literal
+bindings and GameData remain unchanged. Original wrappers/helper, SDK32, both
+padders, actual Make, 16 rebases and the strict image pass in both tools roots.
+Continue the unmatched Game queue; other private candidates stay uncredited.
+
 ## Angle bounce step matched
 
 [Note 2800](WORKING_NOTES/2800-game-angle-bounce-step-guarded-match-20261201.md):
