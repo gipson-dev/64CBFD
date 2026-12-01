@@ -558,8 +558,48 @@ void func_151174F0(u8 *arg0) {
     *(f32 *)(arg0 + 0) = func_151172D8(arg0, *(f32 *)(arg0 + 0));
 }
 
-f32 func_15117518(u8 *arg0, f32 arg1) {
-    return 0.0f;
+
+/* Advance an angular spring and reflect its velocity when it crosses target. */
+f32 func_15117518(u8 *actor, f32 angle) {
+    f32 damping = *(f32 *)(actor + 0x7C);
+    f32 acceleration = *(f32 *)(actor + 0x80) * (f32)D_800BE9E4;
+    s32 selector = *(s32 *)(actor + 0x3C);
+    f32 velocity = *(f32 *)(actor + 0x84);
+    f32 target = (f32)((s32)((u32)selector << 22) >> 22);
+    struct { f32 before, after; } error;
+
+    if (angle != target || velocity != 0.0f) {
+        selector >>= 10;
+        if (velocity == 0.0f && selector != 0) {
+            selector = D_80089260[selector].soundId;
+            if (selector != 0) {
+                func_15114D24(actor, selector, 24000, 200, 2500, 0);
+            }
+        }
+        error.before = func_15048A70(angle, target);
+        angle += velocity * (f32)D_800BE9E4;
+        error.after = func_15048A70(angle, target);
+        if ((error.after <= 0.0f && error.before > 0.0f) ||
+            (error.after >= 0.0f && error.before < 0.0f)) {
+            angle = target;
+            error.after = 0.0f;
+            velocity = -damping * velocity;
+        } else if (error.after > 0.0f) {
+            velocity += acceleration;
+        } else {
+            velocity -= acceleration;
+        }
+        if (fabsf(error.after) < 2.0f && fabsf(velocity) < 1.0f) {
+            angle = target;
+            velocity = 0.0f;
+        } else if (angle < 0.0f) {
+            angle += 360.0f;
+        } else if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        *(f32 *)(actor + 0x84) = velocity;
+    }
+    return angle;
 }
 
 void func_15117770(u8 *arg0) {

@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Angle bounce step matched
+
+[Note 2800](WORKING_NOTES/2800-game-angle-bounce-step-guarded-match-20261201.md):
+func_15117518 matches the 150-word slot with frame 64. Its 145-word C body uses
+73 checked rows and five restored traffic words, with no omitted instructions.
+The 545-path proof preserves ordered FP/public effects and call interfaces.
+Production **4,775/5,525 (86.43%) total**, Game **4,102/4,852 (84.54%)**;
+zero drift, 750 different and **198 more to 90%**. All 83 neighbors, pools and
+GameData stay unchanged. Original helpers/wrappers, SDK32, both padders, 16 rebases,
+actual five-stage Make and strict whole-image checks pass in both tools roots.
+Continue the unmatched Game queue; other private candidates remain uncredited.
+
 ## Angle spring step matched
 
 [Note 2799](WORKING_NOTES/2799-game-angle-spring-step-guarded-match-20261201.md):

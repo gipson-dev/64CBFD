@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Angle bounce step, Note 2800](WORKING_NOTES/2800-game-angle-bounce-step-guarded-match-20261201.md): 145 C words restored to 150, frame 64, 73 checks/five traffic insertions; 4,775/5,525 (86.43%); 198 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve the unresolved private interpolation family.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Angle spring step, Note 2799](WORKING_NOTES/2799-game-angle-spring-step-guarded-match-20261201.md): 114 words, frame56,36 checked guards; 4,774/5,525 (86.41%); 199 more to 90%.
 - [ ] Continue the unmatched Game queue; retain the unresolved interpolation family privately.
 
