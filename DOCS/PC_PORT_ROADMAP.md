@@ -2,8 +2,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Resource oscillation updater, Note 2808](WORKING_NOTES/2808-game-resource-oscillation-updater-direct-match-20261201.md): 117 direct words/frame56, zero guards; 4,783/5,525 (86.57%); 190 more to90%.
+- [ ] Qualify func_15158D2C next; preserve parked candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Registered model renderer, Note 2807](WORKING_NOTES/2807-game-registered-model-renderer-guarded-match-20261201.md):272 words/frame136,103 proved guards;4,782/5,525 (86.55%);191 more to90%.
-- [ ] Qualify func_151596BC next; preserve parked candidates.
+- [x] Qualify func_151596BC: completed in [Note 2808](WORKING_NOTES/2808-game-resource-oscillation-updater-direct-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 

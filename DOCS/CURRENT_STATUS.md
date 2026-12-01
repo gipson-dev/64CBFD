@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Resource oscillation updater matched
+
+[Note 2808](WORKING_NOTES/2808-game-resource-oscillation-updater-direct-match-20261201.md):
+func_151596BC emits all 117 words directly from C with frame56 and zero guards.
+Wrapped phase updates, cosine lookups, scalar/offset updates and return status
+are recovered. Production **4,783/5,525 (86.57%) total**, Game **4,110/4,852
+(84.71%)**; zero drift, 742 different and **190 more to90%**. All 36 neighbors,
+literal pools, historical guards and protected data remain unchanged. Both
+tools roots pass guest/native, original helper/caller, both-padder, five-stage
+actual Make,16 rebases and strict full-image gates with zero exclusions.
+Next qualify func_15158D2C in generated_185560; preserve parked candidates.
+
 ## Registered model renderer matched
 
 [Note 2807](WORKING_NOTES/2807-game-registered-model-renderer-guarded-match-20261201.md):

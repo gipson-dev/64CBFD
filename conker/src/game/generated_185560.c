@@ -525,8 +525,52 @@ s32 func_1515942C(u8 *actor, s16 first, s16 second, s16 third, s16 fourth, s16 f
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_15159594.s")
 
 
-s32 func_151596BC() {
-    return 0;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    f32 center;
+    u8 firstPhase, secondPhase;
+    s8 firstVelocity, secondVelocity;
+    f32 firstRadius, secondRadius;
+    f32 maximumHeight, heightScale;
+    u8 firstOffsetPhase, secondOffsetPhase;
+    u8 firstOffsetVelocity, secondOffsetVelocity;
+    f32 firstOffsetRadius, secondOffsetRadius, heightLimit;
+} OscillationPayload151596BC;
+/* Advance wrapped phases, apply oscillation and test the vertical limit. */
+s32 func_151596BC(u8 *owner, u8 *workspace) {
+    OscillationPayload151596BC *motion;
+    f32 first, second;
+    u8 eligible = 1;
+    f32 amplitude;
+
+    *(u8 *)(owner + 0xAC) += (u32)*(s8 *)(owner + 0xAE) * (u32)D_800BE9E4;
+    *(u8 *)(owner + 0xAD) += (u32)*(s8 *)(owner + 0xAF) * (u32)D_800BE9E4;
+    motion = (OscillationPayload151596BC *)(owner + 0xA8);
+    first = func_151423D8((u8)(motion->firstPhase - 64));
+    second = func_151423D8((u8)(motion->secondPhase - 64));
+    *(f32 *)(owner + 0x38) = motion->center + motion->firstRadius * first;
+    *(f32 *)(owner + 0x3C) = motion->center + motion->secondRadius * second;
+    if (*(f32 *)(owner + 0x5C) > 0.0f) {
+        if (motion->maximumHeight < *(f32 *)(owner + 0x5C)) {
+            *(f32 *)(owner + 0x5C) = motion->maximumHeight;
+        }
+        amplitude = *(f32 *)(owner + 0x5C) * motion->heightScale;
+        motion->firstOffsetPhase += (u32)motion->firstOffsetVelocity * (u32)D_800BE9E4;
+        motion->secondOffsetPhase += (u32)motion->secondOffsetVelocity * (u32)D_800BE9E4;
+        first = func_151423D8((u8)(motion->firstOffsetPhase - 64));
+        second = func_151423D8((u8)(motion->secondOffsetPhase - 64));
+        *(f32 *)(owner + 0x4C) = (motion->firstOffsetRadius * first) * amplitude;
+        *(f32 *)(owner + 0x54) = (motion->secondOffsetRadius * second) * amplitude;
+    }
+    if (*(u32 *)(owner + 0x68) & 0x2000) {
+        if (motion->heightLimit < *(f32 *)(owner + 0x44) + *(f32 *)(owner + 0x50)) {
+            eligible = 0;
+        }
+    }
+    return eligible;
 }
 
 s32 func_15159890() {
