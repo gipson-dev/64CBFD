@@ -124,3 +124,8 @@ The next target remains in the unmatched Game queue; the N147 interpolation
 family and other private candidates remain uncredited. The sibling host path
 has no root Git/CMake project. No host source or frozen Release was edited,
 built or launched. Guest/static matching is not gameplay acceptance.
+
+The committed-phase checkpoint checker explicitly binds `func_151172D8`. An
+inherited previous-target identifier was corrected and the checker fingerprint
+repinned; production source, object and ELF bytes are unchanged. The first
+committed bank is retained independently from the repaired replay bank.
