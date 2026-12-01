@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Tagged resource constructor matched
+
+[Note 2796](WORKING_NOTES/2796-game-tagged-resource-constructor-guarded-match-20261201.md):
+func_15011D60 matches all 109 body words and three alignment NOPs, with its
+216-byte frame. 95 body words emit directly; 14 checked guards normalize one
+independently proved schedule. Production **4,771/5,525 (86.35%) total**,
+Game **4,098/4,852 (84.46%)**; zero drift, 754 different and **202 more to 90%**.
+The unchanged neighbor, pools, guards and GameData pass. Connected original
+callback/query/helper checks, declared SDK32 objects, both padders, 16 rebases,
+actual three-stage Make and strict complete-image prediction pass. Fresh suites
+agree across both isolated tools roots. Continue the unmatched Game queue.
+
 ## Linked effect constructor matched
 
 [Note 2795](WORKING_NOTES/2795-game-linked-effect-constructor-guarded-match-20261130.md):

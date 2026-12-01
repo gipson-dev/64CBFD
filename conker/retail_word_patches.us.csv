@@ -45373,3 +45373,17 @@ generated_1FA770,func_151CD4C0,0x178,0xAFAB0028,0xAFAA0024,-,-,"Normalize closed
 generated_1FA770,func_151CD4C0,0x180,0xAFAA0024,0xAFAB0028,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1FA770,func_151CD4C0,0x190,0x27A50050,0x27A50048,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1FA770,func_151CD4C0,0x1a8,0x27BD00C0,0x27BD00B8,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
+game_3F1F0,func_15011D60,0xb4,0x93B90090,0xA7A000C8,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xbc,0x24180015,0xE7A000B8,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xc0,0x3C050000,0xE7A000BC,R_MIPS_HI16:D_800D3094,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xc4,0xA7A000C8,0xE7A000C0,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xc8,0xA3AF0061,0xE7A000C4,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xcc,0xA3B80063,0x93B90090,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xd0,0x8CA50000,0x24180015,R_MIPS_LO16:D_800D3094,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xd4,0x00002025,0x3C050000,-,R_MIPS_HI16:D_800D3094,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xd8,0x240611A0,0xA3AF0061,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xdc,0x27A7004C,0xA3B80063,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xe0,0xE7A000B8,0x8CA50000,-,R_MIPS_LO16:D_800D3094,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xe4,0xE7A000BC,0x00002025,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xe8,0xE7A000C0,0x240611A0,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+game_3F1F0,func_15011D60,0xec,0xE7A000C4,0x27A7004C,-,-,Normalize independently proved private stores and query argument scheduling,,,false

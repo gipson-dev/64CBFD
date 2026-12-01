@@ -1,5 +1,10 @@
 # PC Port Roadmap located in another project folder
 
+## Latest qualification - 2026-12-01
+
+- [x] [Tagged resource constructor, Note 2796](WORKING_NOTES/2796-game-tagged-resource-constructor-guarded-match-20261201.md): 109 body words +3 alignment NOPs, frame 216, 14 checked scheduling words; 4,771/5,525 (86.35%); 202 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
 ## Latest qualification - 2026-11-30
 
 - [x] [Linked effect constructor, Note 2795](WORKING_NOTES/2795-game-linked-effect-constructor-guarded-match-20261130.md): 109 words, normalized frame 184, 85 checked words; 4,770/5,525 (86.33%); 203 more to 90%.
