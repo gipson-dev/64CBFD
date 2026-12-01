@@ -130,8 +130,161 @@ s32 func_151564F8() {
     return 0;
 }
 
-s32 func_151568F8() {
-    return 0;
+typedef struct {
+    ResourceMotionVector position;
+    s16 countBase, countRange;
+    s16 firstAngleBase, secondAngleBase, firstAngleRange, secondAngleRange;
+    f32 firstValueBase, firstValueRange, secondValueBase, secondValueRange;
+    u8 copiedBytes[9];
+    u8 retained31;
+    s16 shortBase, shortRange;
+    u16 fixed36;
+    f32 floatBase, floatRange;
+    u8 byteBase, byteRange;
+    s16 fixed42, fixed44;
+    u8 wideKind, radialKind;
+    u16 radialModel;
+    u8 retained4A[2];
+    u32 command, zero50;
+    s16 duration;
+    u8 retained56[2];
+    u32 zero58, zero5C;
+    u8 colorBytes[9];
+    u8 retained69[3];
+    f32 value6C, value70;
+    s16 fixed74, fixed76, fixed78;
+    u8 retained7A[2];
+    f32 value7C;
+    u32 flags;
+    u8 field84, field85;
+    s8 field86, field87;
+    u8 mode, field89, field8A, field8B, field8C;
+} PointEffectDescriptor15156D24;
+
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    f32 first, second;
+} PointValuePair151568F8;
+
+typedef struct {
+    s16 countBase;
+    s16 countRange;
+    ResourceMotionVector origin;
+    s16 firstAngleBase;
+    s16 secondAngleBase;
+    s16 firstAngleRange;
+    s16 secondAngleRange;
+    f32 firstValueBase;
+    f32 firstValueRange;
+    f32 secondValueBase;
+    f32 secondValueRange;
+    u8 copiedBytes[9];
+    u8 private31;
+    s16 shortBase;
+    s16 shortRange;
+    u16 fixed36;
+    f32 floatBase;
+    f32 floatRange;
+    u8 byteBase;
+    u8 byteRange;
+    s16 fixed42;
+    s16 fixed44;
+    u8 kind;
+    u8 privateTail47;
+} WidePacket151568F8;
+
+typedef struct {
+    u32 command, zero04;
+    u16 model;
+    s16 duration;
+    u32 zero0C, zero10;
+    u8 colorBytes[9], kind;
+    s16 fixed1E, fixed20, fixed22;
+    f32 value24;
+    PointValuePair151568F8 values;
+    ResourceMotionVector position;
+    u8 retained3C[12];
+    ResourceMotionVector direction;
+    f32 zero54;
+    u32 flags;
+    u8 retained5C[4];
+    u8 field60, field61;
+    s8 field62, field63;
+    u8 retained64[12];
+} RadialPacket151568F8;
+void func_151539B4(WidePacket151568F8 *, u8);
+void *func_15130374(void *, u8, s32, u8, s32);
+
+/* Emit the wide packet before reading and submitting the radial fields. */
+void *func_151568F8(PointEffectDescriptor15156D24 *input, u8 slot) {
+    WidePacket151568F8 wide;
+    RadialPacket151568F8 radial;
+
+    wide.countBase = input->countBase;
+    wide.countRange = input->countRange;
+    wide.origin = input->position;
+    wide.firstAngleBase = input->firstAngleBase;
+    wide.firstAngleRange = input->firstAngleRange;
+    wide.secondAngleBase = input->secondAngleBase;
+    wide.secondAngleRange = input->secondAngleRange;
+    wide.firstValueBase = input->firstValueBase;
+    wide.firstValueRange = input->firstValueRange;
+    wide.secondValueBase = input->secondValueBase;
+    wide.secondValueRange = input->secondValueRange;
+    wide.copiedBytes[0] = input->copiedBytes[0];
+    wide.copiedBytes[1] = input->copiedBytes[1];
+    wide.copiedBytes[2] = input->copiedBytes[2];
+    wide.copiedBytes[3] = input->copiedBytes[3];
+    wide.copiedBytes[4] = input->copiedBytes[4];
+    wide.copiedBytes[5] = input->copiedBytes[5];
+    wide.copiedBytes[6] = input->copiedBytes[6];
+    wide.copiedBytes[7] = input->copiedBytes[7];
+    wide.copiedBytes[8] = input->copiedBytes[8];
+    wide.shortBase = input->shortBase;
+    wide.shortRange = input->shortRange;
+    wide.fixed36 = input->fixed36;
+    wide.floatBase = input->floatBase;
+    wide.floatRange = input->floatRange;
+    wide.byteBase = input->byteBase;
+    wide.byteRange = input->byteRange;
+    wide.fixed42 = input->fixed42;
+    wide.fixed44 = input->fixed44;
+    wide.kind = input->wideKind;
+    func_151539B4(&wide, slot);
+
+    radial.kind = input->radialKind;
+    radial.model = input->radialModel;
+    radial.zero04 = input->zero50;
+    radial.command = input->command;
+    radial.zero0C = input->zero58;
+    radial.zero10 = input->zero5C;
+    radial.colorBytes[0] = input->colorBytes[0];
+    radial.colorBytes[1] = input->colorBytes[1];
+    radial.colorBytes[2] = input->colorBytes[2];
+    radial.colorBytes[3] = input->colorBytes[3];
+    radial.colorBytes[4] = input->colorBytes[4];
+    radial.colorBytes[5] = input->colorBytes[5];
+    radial.colorBytes[6] = input->colorBytes[6];
+    radial.position = input->position;
+    radial.flags = input->flags;
+    radial.colorBytes[7] = input->colorBytes[7];
+    radial.colorBytes[8] = input->colorBytes[8];
+    radial.field62 = input->field86;
+    radial.field63 = input->field87;
+    radial.fixed1E = input->fixed74;
+    radial.fixed20 = input->fixed76;
+    radial.field60 = input->field84;
+    radial.field61 = input->field85;
+    radial.fixed22 = input->fixed78;
+    radial.value24 = input->value7C;
+    radial.duration = input->duration;
+    /* The original copies these adjacent float payloads with integer words. */
+    radial.values = *(PointValuePair151568F8 *)&input->value6C;
+    radial.direction.x = radial.direction.y = radial.direction.z = radial.zero54 = 0.0f;
+    return func_15130374(&radial, input->mode, 0, slot, 0);
 }
 
 typedef struct {
@@ -186,36 +339,6 @@ void func_15156B54(u8 *owner) {
     }
 }
 
-typedef struct {
-    ResourceMotionVector position;
-    s16 countBase, countRange;
-    s16 firstAngleBase, secondAngleBase, firstAngleRange, secondAngleRange;
-    f32 firstValueBase, firstValueRange, secondValueBase, secondValueRange;
-    u8 copiedBytes[9];
-    u8 retained31;
-    s16 shortBase, shortRange;
-    u16 fixed36;
-    f32 floatBase, floatRange;
-    u8 byteBase, byteRange;
-    s16 fixed42, fixed44;
-    u8 wideKind, radialKind;
-    u16 radialModel;
-    u8 retained4A[2];
-    u32 command, zero50;
-    s16 duration;
-    u8 retained56[2];
-    u32 zero58, zero5C;
-    u8 colorBytes[9];
-    u8 retained69[3];
-    f32 value6C, value70;
-    s16 fixed74, fixed76, fixed78;
-    u8 retained7A[2];
-    f32 value7C;
-    u32 flags;
-    u8 field84, field85;
-    s8 field86, field87;
-    u8 mode, field89, field8A, field8B, field8C;
-} PointEffectDescriptor15156D24;
 extern f32 D_800A6040, D_800A6044, D_800A6048, D_800A604C, D_800A6050;
 f32 func_150ADA68(void);
 void *memcpy(void *, const void *, size_t);

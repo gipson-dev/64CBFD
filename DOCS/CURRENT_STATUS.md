@@ -1,5 +1,16 @@
 # Current Decomp Status
 
+## Paired packet constructor matched
+
+[Note 2804](WORKING_NOTES/2804-game-paired-packet-constructor-direct-match-20261201.md):
+func_151568F8 emits all 151 words and frame 224 directly from C, with no new
+guards. Its wide/radial packet mapping, post-provider reads and pointer return
+are recovered. Production **4,779/5,525 (86.50%) total**, Game **4,106/4,852
+(84.62%)**; zero drift, 746 different and **194 more to 90%**. All 25 neighbors,
+historical guards and protected data remain unchanged. Guest/native, connected
+original caller/RNG/wrapper, both padders, actual Make, 16 rebases and the strict
+full-image gates pass in both isolated tools roots. Continue the Game queue.
+
 ## Point effect descriptor matched
 
 [Note 2803](WORKING_NOTES/2803-game-point-effect-descriptor-guarded-match-20261201.md):

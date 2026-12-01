@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Paired packet constructor, Note 2804](WORKING_NOTES/2804-game-paired-packet-constructor-direct-match-20261201.md): 151 words directly from C, frame 224, zero new guards; 4,779/5,525 (86.50%); 194 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve parked private candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Point effect descriptor, Note 2803](WORKING_NOTES/2803-game-point-effect-descriptor-guarded-match-20261201.md): 156 C words, frame 168, 16 proved initializer guards; 4,778/5,525 (86.48%); 195 more to 90%.
 - [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
 
