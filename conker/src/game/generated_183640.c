@@ -126,8 +126,99 @@ void func_151563B8(struct102 *object) {
 }
 
 
-s32 func_151564F8() {
-    return 0;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u8 prefix[0x10];
+    ResourceMotionVector start, startVelocity;
+    ResourceMotionVector end, endVelocity;
+    u8 flags, retained41;
+    s16 remaining;
+    u16 material;
+    u8 retained46[2];
+    f32 width;
+    u8 alpha, retained4D[11];
+    Vtx vertexTemplate[3];
+    Vtx *buffers[4];
+} TaperedTriangleOwner151564F8;
+extern u32 D_800A4AC8[];
+extern struct108 *D_800DBFF0;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+void *memcpy(void *, const void *, size_t);
+f32 sqrtf(f32);
+
+Gfx *func_151564F8(Gfx *output, TaperedTriangleOwner151564F8 *owner, s16 view) {
+    f32 length;
+    struct17 delta, ray, offset;
+    struct17 *camera;
+    f32 magnitude;
+    u8 sync;
+    s16 flags;
+    u32 renderFlags;
+    Vtx *cursor;
+    u8 materialLow, materialHigh, fresh;
+    f32 scale;
+
+    func_151D5D60(owner->buffers, view, 0x30, &cursor, &fresh);
+    if (fresh) {
+        memcpy(owner->buffers[view], owner->vertexTemplate, 0x30);
+        memcpy((u8 *)owner->buffers[view] + 0x30, owner->vertexTemplate, 0x30);
+    }
+    camera = (struct17 *)&D_800DBFF0[view].unk2F8;
+    sync = 1;
+    flags = owner->flags & 6;
+    materialHigh = (owner->material & 0xFF00) >> 8;
+    materialLow = owner->material;
+    renderFlags = 0;
+    if (flags & 2) renderFlags = 0x200;
+    if (flags & 4) renderFlags |= 0x400;
+    output = func_15142B7C(output, (renderFlags | 5) | 0x200000, 0x1F0600);
+    output = func_15142C10(output, 0, 0, 0, owner->alpha, &sync);
+    output = func_15142CF0(output, 0, 0, 0, 0, 0, 0, &sync);
+    output = func_1513F4E4(output, materialHigh, &sync);
+    output = func_15142FBC(output, 0x82CA0,
+        D_800A4AC8[materialLow * 2] | D_800A4AC8[materialLow * 2 + 1], &sync);
+
+    delta.unk0 = owner->start.x - owner->end.x;
+    delta.unk4 = owner->start.y - owner->end.y;
+    delta.unk8 = owner->start.z - owner->end.z;
+    ray.unk0 = owner->start.x - camera->unk0;
+    ray.unk4 = owner->start.y - camera->unk4;
+    ray.unk8 = owner->start.z - camera->unk8;
+    offset.unk0 = delta.unk4 * ray.unk8 - ray.unk4 * delta.unk8;
+    offset.unk4 = delta.unk8 * ray.unk0 - ray.unk8 * delta.unk0;
+    offset.unk8 = delta.unk0 * ray.unk4 - ray.unk0 * delta.unk4;
+    magnitude = offset.unk0 * offset.unk0 + offset.unk4 * offset.unk4 + offset.unk8 * offset.unk8;
+    if (magnitude == 0.0f) {
+        offset.unk0 = 0.0f;
+        offset.unk4 = 0.0f;
+        offset.unk8 = 0.0f;
+    } else {
+        length = sqrtf(magnitude);
+        scale = owner->width / length;
+        offset.unk0 = offset.unk0 * scale;
+        offset.unk4 = offset.unk4 * scale;
+        offset.unk8 = offset.unk8 * scale;
+    }
+    cursor[0].v.ob[0] = (s32)owner->end.x;
+    cursor[0].v.ob[1] = (s32)owner->end.y;
+    cursor[0].v.ob[2] = (s32)owner->end.z;
+    cursor[1].v.ob[0] = (s32)(owner->start.x + offset.unk0);
+    cursor[1].v.ob[1] = (s32)(owner->start.y + offset.unk4);
+    cursor[1].v.ob[2] = (s32)(owner->start.z + offset.unk8);
+    cursor[2].v.ob[0] = (s32)(owner->start.x - offset.unk0);
+    cursor[2].v.ob[1] = (s32)(owner->start.y - offset.unk4);
+    cursor[2].v.ob[2] = (s32)(owner->start.z - offset.unk8);
+    gSPVertex(output++, cursor, 3, 0);
+    gSP1Triangle(output++, 0, 1, 2, 0);
+    return output;
 }
 
 typedef struct {

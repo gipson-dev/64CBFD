@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Tapered triangle renderer matched
+
+[Note 2805](WORKING_NOTES/2805-game-tapered-triangle-renderer-guarded-match-20261201.md):
+func_151564F8 matches all 256 words with frame 152 for resource types 44/83.
+Its camera-facing geometry, cache/template path and SDK commands are recovered;
+108 guards normalize proved registers, spills and scheduling. Production
+**4,780/5,525 (86.52%) total**, Game **4,107/4,852 (84.65%)**; zero drift,
+745 different and **193 more to 90%**. All 25 neighbors and protected data stay
+unchanged. Symbolic/ABI, guest/native, original cache/call windows, both padders,
+actual Make, 16 rebases and strict full-image gates pass in both tools roots.
+Next qualify the resource constructor func_15156190. The wider goal stays active.
+
 ## Paired packet constructor matched
 
 [Note 2804](WORKING_NOTES/2804-game-paired-packet-constructor-direct-match-20261201.md):
