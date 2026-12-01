@@ -1,5 +1,18 @@
 # Current Decomp Status
 
+## Linked effect constructor matched
+
+[Note 2795](WORKING_NOTES/2795-game-linked-effect-constructor-guarded-match-20261130.md):
+func_151CD4C0 matches all 109 words. 24 emit directly; 85 checked guards normalize
+the closed frame/register/scheduling differences (raw 192, retail 184).
+Production **4,770/5,525 (86.33%) total**, Game **4,097/4,852 (84.44%)**;
+zero drift, 755 different and **203 more to 90%**. All 51 neighbors, pools,
+old guards and GameData are retained. Original factory/copy and connected
+caller checks, symbolic data-flow proof, SDK32 source checks, actual three-stage
+Make, rebases, both isolated roots and strict full-image prediction pass.
+Native checks cover initialized fields; guest/symbolic evidence separately
+qualifies unwritten bytes. Continue the unmatched Game queue.
+
 ## Segment child constructor matched
 
 [Note 2794](WORKING_NOTES/2794-game-segment-child-constructor-guarded-match-20261130.md):

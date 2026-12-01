@@ -36,7 +36,26 @@ typedef struct {
     u8 reservedD[27];
     EffectLinkRecord151CD3CC link;
 } EffectLinkOwner151CD3CC;
-void *func_151CD4C0();
+extern f32 D_800AAFB4, D_800AAFB8, D_800AAFBC;
+u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
+
+typedef struct { s16 x, y, z, width, height; } EffectSource151CD4C0;
+typedef struct {
+    f32 width0, width1, zero08, zero0C, parameter10, parameter14;
+    f32 x, z, zero20, width24, width28, zero2C, parameter30;
+    f32 width34, lower38, lower3C, zero40, y;
+    s32 identity;
+    u8 variant, reserved4D[3];
+} EffectPayload151CD4C0;
+typedef struct {
+    struct17 position;
+    s16 lifetime, parameter;
+    s32 kind;
+    u8 mode, selector, reserved16[2];
+    s32 zero18;
+} EffectRequest151CD4C0;
+u8 *func_151CD4C0(u8 *, u8, s32, u8, s32);
+
 void func_151CE47C(u8 *);
 
 /* Capture record state, attach the payload and return the allocated effect. */
@@ -93,9 +112,51 @@ void func_151CD3CC(EffectLinkOwner151CD3CC *owner, s32 *identity, u8 command) {
     }
 }
 
-void *func_151CD4C0() {
-    return 0;
+/* Create the linked effect and copy its eighty-byte payload on success. */
+u8 *func_151CD4C0(u8 *sourceBytes, u8 variant, s32 identity, u8 channel, s32 context) {
+    u8 *effect;
+    EffectRequest151CD4C0 request;
+    EffectPayload151CD4C0 payload;
+    EffectSource151CD4C0 *source = (EffectSource151CD4C0 *)sourceBytes;
+
+    f32 width = source->width;
+
+    request.selector = 35;
+    request.position.unk0 = source->x;
+    request.position.unk4 = source->y + source->height;
+    request.position.unk8 = source->z;
+    request.lifetime = 300;
+    request.parameter = 52;
+    request.kind = 11;
+    payload.width0 = width * 0.125f;
+    payload.width1 = width * 0.125f;
+    payload.parameter10 = D_800AAFB4;
+    payload.parameter14 = D_800AAFB8;
+    payload.zero08 = 0.0f;
+    payload.zero0C = 0.0f;
+    payload.x = request.position.unk0;
+    payload.z = request.position.unk8;
+    payload.width24 = width * 0.875f;
+    payload.width34 = payload.width24;
+    payload.width28 = width * 0.0625f;
+    payload.zero2C = 0.0f;
+    payload.parameter30 = D_800AAFBC;
+    payload.zero40 = 0.0f;
+    payload.identity = identity;
+    payload.lower38 = -16384.0f;
+    payload.lower3C = -16384.0f;
+    payload.zero20 = 0.0f;
+    payload.y = source->y;
+    payload.variant = variant;
+    request.zero18 = 0;
+    request.mode = 7;
+    effect = func_15147A80(&request, 80, 28, 9, 9, 9, 0, 0, NULL, channel, context);
+    if (effect != NULL) {
+        memcpy(*(void **)(effect + 0x98), &payload, 80);
+    }
+    return effect;
 }
+
 
 extern f32 D_800AAFC0, D_800AAFC4;
 typedef struct { f32 retained00, position, retained08, velocity; u8 retained10[12]; } MotionRingEntry151CD674;

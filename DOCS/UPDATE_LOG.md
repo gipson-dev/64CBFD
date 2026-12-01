@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Linked effect constructor, Note 2795](WORKING_NOTES/2795-game-linked-effect-constructor-guarded-match-20261130.md): 109 words, normalized frame 184, 85 checked words; 4,770/5,525 (86.33%); 203 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Segment child constructor, Note 2794](WORKING_NOTES/2794-game-segment-child-constructor-guarded-match-20261130.md): 115 words, normalized frame 240,93 checked words;4,769/5,525 (86.32%);204 more to 90%.
 - [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
 
