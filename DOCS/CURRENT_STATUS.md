@@ -1,5 +1,18 @@
 # Current Decomp Status
 
+## Segment child constructor matched
+
+[Note 2794](WORKING_NOTES/2794-game-segment-child-constructor-guarded-match-20261130.md):
+func_151C8FCC matches all 115 words. 22 emit directly; 93 checked guards normalize
+the closed frame/register/scheduling differences (raw 248, retail 240).
+Production **4,769/5,525 (86.32%) total**, Game **4,096/4,852 (84.42%)**;
+zero drift, 756 different and **204 more to 90%**. All 45 neighbors, pools,
+old guards and GameData are retained. Original factory/copy integration,
+symbolic byte proof, static caller ABI, SDK32 source checks, actual Make,
+rebases, both isolated roots and the strict full-image prediction pass.
+Native checks cover initialized fields; the full100-byte transfer and
+unwritten tail are qualified by guest evidence. Continue the Game queue.
+
 ## Owner segment sphere query matched
 
 [Note 2793](WORKING_NOTES/2793-game-owner-segment-sphere-query-guarded-match-20261130.md):

@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Segment child constructor, Note 2794](WORKING_NOTES/2794-game-segment-child-constructor-guarded-match-20261130.md): 115 words, normalized frame 240,93 checked words;4,769/5,525 (86.32%);204 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Owner segment sphere query, Note 2793](WORKING_NOTES/2793-game-owner-segment-sphere-query-guarded-match-20261130.md): 111 words, frame 176, 25 checked scheduling words; 4,768/5,525 (86.30%); 205 more to 90%.
 - [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
 
