@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Angle spring step, Note 2799](WORKING_NOTES/2799-game-angle-spring-step-guarded-match-20261201.md): 114 words, frame56,36 checked guards; 4,774/5,525 (86.41%); 199 more to 90%.
+- [ ] Continue the unmatched Game queue; retain the unresolved interpolation family privately.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Point-color shade wrapper, Note 2798](WORKING_NOTES/2798-game-point-color-shade-guarded-match-20261201.md): 113 words, frame96,18 checked guards; 4,773/5,525 (86.39%); 200 more to90%.
 - [ ] Continue the unmatched Game queue; retain the unresolved interpolation family privately.
 

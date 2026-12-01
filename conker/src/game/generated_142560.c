@@ -489,8 +489,61 @@ s32 func_15116EA4() {
     return 0;
 }
 
-f32 func_151172D8(u8 *arg0, f32 arg1) {
-    return 0.0f;
+typedef struct {
+    s16 soundId;
+    u8 retained02[10];
+} AngleSpringSound151172D8;
+extern AngleSpringSound151172D8 D_80089260[];
+extern f32 D_800A2FD8;
+f32 func_15048A70(f32 current, f32 target);
+s32 func_15114D24(u8 *actor, s32 soundId, s32 volume, s16 pitch, s16 range, s32 flags);
+
+/* Integrate the wrapped target angle and damp its stored angular velocity. */
+f32 func_151172D8(u8 *actor, f32 angle) {
+    const u32 *controlWord = (const u32 *)(actor + 0x3C);
+    f32 damping = *(f32 *)(actor + 0x7C);
+    f32 acceleration = *(f32 *)(actor + 0x80);
+    f32 velocity = *(f32 *)(actor + 0x84);
+    f32 target;
+    f32 difference;
+    f32 magnitude;
+    /* Decode the target and sound selector from one shared word read. */
+    s32 selector = (s32)*controlWord;
+
+    target = (f32)((s32)((u32)selector << 22) >> 22);
+
+    if (angle != target || velocity != 0.0f) {
+        /* Reuse the packed selector for its sound index, then its sound ID. */
+        selector >>= 10;
+        if (velocity == 0.0f && selector != 0) {
+            selector = D_80089260[selector].soundId;
+            if (selector != 0) {
+                func_15114D24(actor, selector, 24000, 200, 2500, 0);
+            }
+        }
+        angle += velocity * (f32)D_800BE9E4;
+        difference = func_15048A70(angle, target);
+        /* Keep the signed error for settling and its magnitude for acceleration. */
+        magnitude = fabsf(difference);
+        if (difference > 0.0f) {
+            velocity += magnitude * acceleration;
+        } else {
+            velocity -= magnitude * acceleration;
+        }
+        velocity *= damping;
+        /* Acceleration is dead after integration; reuse its scalar for the threshold. */
+        acceleration = D_800A2FD8;
+        if (fabsf(difference) < acceleration && fabsf(velocity) < acceleration) {
+            angle = target;
+            velocity = 0.0f;
+        } else if (angle < 0.0f) {
+            angle += 360.0f;
+        } else if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        *(f32 *)(actor + 0x84) = velocity;
+    }
+    return angle;
 }
 
 void func_151174A0(u8 *arg0) {

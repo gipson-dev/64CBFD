@@ -1,5 +1,16 @@
 # Current Decomp Status
 
+## Angle spring step matched
+
+[Note 2799](WORKING_NOTES/2799-game-angle-spring-step-guarded-match-20261201.md):
+func_151172D8 matches 114 words with frame 56. 78 words/bindings emit directly;
+36 guards normalize closed temporary roles and private float cells. Production
+**4,774/5,525 (86.41%) total**, Game **4,101/4,852 (84.52%)**; zero drift,
+751 different and **199 more to 90%**. All 83 neighbors, pools and GameData stay
+unchanged. Original wrappers/helpers, SDK32, both padders, 16 rebases, actual
+five-stage Make and strict full-image checks pass in both isolated tools roots.
+Continue the Game queue; unresolved private candidates remain uncredited.
+
 ## Point-color shade wrapper matched
 
 [Note 2798](WORKING_NOTES/2798-game-point-color-shade-guarded-match-20261201.md):
