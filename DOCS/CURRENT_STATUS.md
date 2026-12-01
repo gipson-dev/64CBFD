@@ -1,5 +1,19 @@
 # Current Decomp Status
 
+
+## Damped motion updater matched
+
+[Note 2810](WORKING_NOTES/2810-game-damped-motion-updater-guarded-match-20261201.md):
+func_15158684 matches all167words/frame48 with the recovered one-state-pointer
+update ABI. Full damping/integration/rotation behavior and the source-only
+caller argument repair are qualified.62guards normalize proved registers and
+independent scheduling. Production **4,785/5,525 (86.61%) total**, Game
+**4,112/4,852 (84.75%)**; zero drift,740different and **188more to90%**.
+All36neighbors, pools, historical guards and protected data remain unchanged.
+Both tools roots pass guest/native, original/repaired dispatcher, both padders,
+actual Make,16rebases and strict full-image gates with zero exclusions.
+Next qualify func_15159890; the wider goal stays active.
+
 ## Classification transition updater matched
 
 [Note 2809](WORKING_NOTES/2809-game-classification-transition-updater-guarded-match-20261201.md):
@@ -10,7 +24,7 @@ Production **4,784/5,525 (86.59%) total**, Game **4,111/4,852 (84.73%)**;
 zero drift,741 different and **189 more to90%**. All36 neighbors, pools,
 historical guards and protected data stay unchanged. Guest/native, original
 helpers/caller, both padders, actual Make,16 rebases and strict full-image gates
-pass in both tools roots with zero exclusions. Next qualify func_15158684.
+pass in both tools roots with zero exclusions. Completed in Note 2810.
 
 ## Resource oscillation updater matched
 

@@ -74,7 +74,7 @@ extern u16 D_8008B040;
 extern s32 D_80082FA0;
 extern f32 D_800A63A0;
 extern s32 D_800BE9E4;
-extern s32 (*D_8008AE00[])();
+extern s32 (*D_8008AE00[])(u8 *);
 void func_1516972C(u8 *arg0);
 void func_100043B4(s32 *, u32);
 
@@ -174,7 +174,7 @@ void func_15158224(u8 *arg0) {
     }
     if (remove == 0) {
         callbackIndex = *(s8 *)(arg0 + 0x12);
-        if ((callbackIndex != -1) && (D_8008AE00[callbackIndex]() == 0)) {
+        if ((callbackIndex != -1) && (D_8008AE00[callbackIndex](arg0) == 0)) {
             remove = 1;
         }
     }
@@ -209,8 +209,44 @@ s32 func_1515858C(Mtx *output, UniformMatrixState1515858C *state) {
     return 1;
 }
 
-s32 func_15158684() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} MotionVector15158684;
+
+typedef struct {
+    MotionVector15158684 rotation;
+    f32 retained0C;
+    MotionVector15158684 velocity;
+    MotionVector15158684 rotationRate;
+    f32 verticalAcceleration;
+    f32 damping;
+} MotionPayload15158684;
+extern f32 D_800BE9A8;
+
+/* Apply horizontal damping per tick, then integrate position and rotation. */
+s32 func_15158684(u8 *record) {
+    MotionPayload15158684 *motion = (MotionPayload15158684 *)(record + 0xF8);
+    MotionVector15158684 previous = motion->velocity;
+    u32 remaining;
+    f32 accelerationX;
+    f32 accelerationZ;
+    f32 halfAccelerationY;
+
+    for (remaining = (u32)D_800BE9E4; remaining != 0; remaining--) {
+        motion->velocity.x *= motion->damping;
+        motion->velocity.z *= motion->damping;
+    }
+    motion->velocity.y += motion->verticalAcceleration * D_800BE9A4;
+    accelerationX = (motion->velocity.x - previous.x) * D_800BE9A8;
+    accelerationZ = (motion->velocity.z - previous.z) * D_800BE9A8;
+    halfAccelerationY = 0.5f * motion->verticalAcceleration;
+    *(f32 *)(record + 0x48) += (previous.x + (0.5f * accelerationX) * D_800BE9A4) * D_800BE9A4;
+    *(f32 *)(record + 0x4C) += (previous.y + halfAccelerationY * D_800BE9A4) * D_800BE9A4;
+    *(f32 *)(record + 0x50) += (previous.z + (0.5f * accelerationZ) * D_800BE9A4) * D_800BE9A4;
+    motion->rotation.x += motion->rotationRate.x * D_800BE9A4;
+    motion->rotation.y += motion->rotationRate.y * D_800BE9A4;
+    motion->rotation.z += motion->rotationRate.z * D_800BE9A4;
+    return 1;
 }
 
 /* Build and submit the state's translated, byte-scaled matrix. */

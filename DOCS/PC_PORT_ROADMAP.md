@@ -1,9 +1,15 @@
 # PC Port Roadmap located in another project folder
 
+
+## Latest qualification - 2026-12-01
+
+- [x] [Damped motion updater, Note 2810](WORKING_NOTES/2810-game-damped-motion-updater-guarded-match-20261201.md):167words/frame48,62 proved register/scheduling guards;4,785/5,525 (86.61%);188more to90%.
+- [ ] Qualify func_15159890 next; preserve parked candidates.
+
 ## Latest qualification - 2026-12-01
 
 - [x] [Classification transition updater, Note 2809](WORKING_NOTES/2809-game-classification-transition-updater-guarded-match-20261201.md):158 words/frame80,10 proved private-storage guards;4,784/5,525 (86.59%);189 more to90%.
-- [ ] Qualify func_15158684 next; preserve parked candidates.
+- [x] Qualify func_15158684: completed in [Note 2810](WORKING_NOTES/2810-game-damped-motion-updater-guarded-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 
