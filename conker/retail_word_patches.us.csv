@@ -45978,3 +45978,16 @@ generated_185560,func_15159C08,0x440,0xc4300018,0xc4300000,R_MIPS_LO16:.rodata,R
 generated_185560,func_15159C08,0x464,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63E0,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
 generated_185560,func_15159C08,0x468,0xc430001c,0xc4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63E0,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
 generated_185560,func_15159C08,0x4bc,0x4501ff35,0x4501ff34,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_1515AB88,0x174,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A6414,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x178,0xc43a0020,0xc43a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6414,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x17c,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A6418,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x180,0xc4380024,0xc4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6418,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x184,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A641C,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x188,0xc4360028,0xc4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A641C,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x36c,0x1d17825,0x1d14025,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x370,0x35f8f000,0x3519f000,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x374,0xafb800f4,0xafb900f4,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x378,0x9269000c,0x926a000c,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x384,0xafa90010,0xafaa0010,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x388,0x92680001,0x926b0001,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false
+generated_185560,func_1515AB88,0x394,0xafa80014,0xafab0014,-,-,Bind verified paired-emitter literals and normalize one proved caller-saved register cycle,,,false

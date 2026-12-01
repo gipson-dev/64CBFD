@@ -1,6 +1,19 @@
 # Current Decomp Status
 
 
+## Paired oscillation emitter matched
+
+[Note 2813](WORKING_NOTES/2813-game-paired-oscillation-emitter-match-20261201.md):
+func_1515AB88 matches all257 instruction words plus one alignment NOP in its
+272-byte frame. Thirteen guards bind three verified literals and normalize a
+proved caller-saved register cycle; no insertions, omissions or profile changes.
+The callback ABI, strict rate drain,112-byte request and40-byte payload are recovered.
+All36 neighbors and protected data are unchanged. Production **4,788/5,525
+(86.66%) total**, Game **4,115/4,852 (84.81%)**; zero drift,737different and
+**185 more to90%**. Fresh primary/isolated suites, actual Make,16rebases and
+independent full-image gates pass with zero exclusions. Next qualify func_151582C8,
+the remaining177-word C placeholder in this owner; the wider goal stays active.
+
 ## Radial oscillation emitter matched
 
 [Note 2812](WORKING_NOTES/2812-game-radial-oscillation-emitter-match-20261201.md):
@@ -11,7 +24,7 @@ and36-byte payload are recovered. All36 neighbors and protected data are unchang
 Production **4,787/5,525 (86.64%) total**, Game **4,114/4,852 (84.79%)**;
 zero drift,738different and **186 more to90%**. Fresh primary/isolated suites,
 actual Make,16rebases and independent full-image gates pass with zero exclusions.
-Next qualify func_1515AB88 in the same owner (258-word slot/frame272);
+Completed in Note 2813;
 the wider goal stays active.
 
 ## Paired oscillation constructor matched

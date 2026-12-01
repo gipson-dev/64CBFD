@@ -471,9 +471,9 @@ ifeq ($(VERSION),us)
 # Preserve the point-color shader's byte loops; all 34 owner neighbors are unchanged.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: CFLAGS += -Wo,-loopunroll,0
 
-# Verify all eight radial-emitter literals and the complete compact owner before padding.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: RETAIL_POOL_CHECK := check_radial_oscillation_emitter_15159c08_pool.py
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: ../tools/check_radial_oscillation_emitter_15159c08_pool.py ../tools/experiments/game_radial_oscillation_emitter_15159c08_manifest.json
+# Verify the retained radial and new paired-emitter pool and complete owner before padding.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: RETAIL_POOL_CHECK := check_paired_oscillation_emitter_1515ab88_pool.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: ../tools/check_paired_oscillation_emitter_1515ab88_pool.py ../tools/experiments/game_paired_oscillation_emitter_1515ab88_manifest.json
 
 # Original assembly bodies in generated slices still need retail function padding.
 $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
