@@ -45170,3 +45170,28 @@ generated_193E50,func_15166B50,0x84,0xA7A00090,0xA3A8008F,-,-,Normalize closed p
 generated_193E50,func_15166B50,0x88,0xA7A00092,0xA7A00090,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
 generated_193E50,func_15166B50,0x8c,0xAFB80070,0xA7A00092,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
 generated_193E50,func_15166B50,0x90,0x44810000,0xAFB80070,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
+generated_1F4650,func_151C87E0,0x08C,0x468034A0,0x27A6006C,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x090,0x46124032,0x468034A0,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x094,0x00000000,0x27A70040,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x098,0x45020004,0x46124032,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x09C,0x44812000,0x00000000,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0A0,0x10000041,0x45020004,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0A4,0x00001025,0x44812000,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0A8,0x44812000,0x1000003F,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0AC,0xC48A0014,0x00001025,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0B0,0x27A6006C,0x44812000,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0B4,0x46049002,0xC48A0014,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0B8,0xE7AA0098,0x46049002,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0BC,0xC4860018,0xE7AA0098,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x0C0,0x27A70040,0xC4860018,-,-,Normalize closed segment-query address and branch schedule,,,false
+generated_1F4650,func_151C87E0,0x11C,0x02002825,0x46022182,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x120,0x46022182,0xC7A40088,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x124,0xC7A40088,0x460A3380,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x128,0x460A3380,0x46046181,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x12C,0x46046181,0xC7A40090,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x130,0xC7A40090,0x46087281,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x134,0x46087281,0xE7A60070,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x138,0xE7A60070,0x46048181,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x13C,0x46048181,0xE7AA0074,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x140,0xE7AA0074,0xE7A60078,-,-,Normalize independent segment-query normalizer argument schedule,,,false
+generated_1F4650,func_151C87E0,0x148,0xE7A60078,0x02002825,-,-,Normalize independent segment-query normalizer argument schedule,,,false

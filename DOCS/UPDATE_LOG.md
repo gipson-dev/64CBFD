@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Owner segment sphere query, Note 2793](WORKING_NOTES/2793-game-owner-segment-sphere-query-guarded-match-20261130.md): 111 words, frame 176, 25 checked scheduling words; 4,768/5,525 (86.30%); 205 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Surface-effect spawn, Note 2792](WORKING_NOTES/2792-game-surface-effect-spawn-direct-match-20261130.md): 109 direct words, frame 104, zero new guards; 4,767/5,525 (86.28%); 206 more to 90%.
 - [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
 

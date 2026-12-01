@@ -1,5 +1,11 @@
 #include <ultra64.h>
-s32 func_151C87E0();
+#include "structs.h"
+extern struct124 *D_800D1C90[187];
+void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+s32 func_151451F0(struct17 *, struct17 *, struct17 *, f32, f32,
+    struct17 *, struct17 *, f32 *, f32 *);
+s32 func_151C87E0(u8 *actor, u8 *owner);
 s32 func_151C899C();
 
 /* Non-matching placeholders for the text-only asm slice asm/1F4650.s. */
@@ -60,7 +66,7 @@ void func_151C86AC(u8 *owner, u8 *event, u8 eventCode) {
         state = *ownerHome + 0x110;
         if ((state[0x86] & 0x10) &&
                 *(s32 *)(state + 0x28) == *(s32 *)(event + 4) &&
-                func_151C87E0(*(s32 *)event, *ownerHome) != 0) {
+                func_151C87E0((u8 *)*(s32 *)event, *ownerHome) != 0) {
             func_151C899C(*(s32 *)event, *ownerHome);
             return;
         }
@@ -94,7 +100,57 @@ s32 func_151C87AC(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5, u16 *
     return 0;
 }
 
-s32 func_151C87E0() {
+/* Test the owner's segment against the actor's height-scaled sphere. */
+s32 func_151C87E0(u8 *actor, u8 *owner) {
+    f32 actorHeight;
+    f32 radius;
+    f32 halfHeight;
+    struct17 center;
+    f32 scale;
+    struct17 origin;
+    struct17 endpoint;
+    struct17 direction;
+    f32 length;
+    struct17 firstPoint;
+    struct17 secondPoint;
+    f32 firstDistance;
+    f32 secondDistance;
+    s16 height;
+    s16 baseRadius;
+    s16 objectRadius;
+    f32 reciprocal;
+
+    if (actor[4] < 0xBB && actor[4] != 0xFF) {
+        radius = *(f32 *)(actor + 0x14C) * D_800D1C90[actor[4]]->unk1A;
+    } else {
+        radius = 50.0f;
+    }
+    func_1507C3E0((struct127 *)actor, (u16 *)&height, (u16 *)&baseRadius, (u16 *)&objectRadius);
+    actorHeight = height;
+    if (actorHeight == 0.0f) {
+        return 0;
+    }
+    halfHeight = actorHeight * 0.5f;
+    center.unk0 = *(f32 *)(actor + 0x14);
+    center.unk4 = *(f32 *)(actor + 0x18) + halfHeight;
+    center.unk8 = *(f32 *)(actor + 0x1C);
+    scale = radius / halfHeight;
+    origin.unk0 = *(f32 *)(owner + 0x34);
+    origin.unk4 = (*(f32 *)(owner + 0x38) - center.unk4) * scale + center.unk4;
+    origin.unk8 = *(f32 *)(owner + 0x3C);
+    endpoint.unk0 = *(f32 *)(owner + 0x40);
+    endpoint.unk4 = (*(f32 *)(owner + 0x44) - center.unk4) * scale + center.unk4;
+    endpoint.unk8 = *(f32 *)(owner + 0x48);
+    direction.unk0 = endpoint.unk0 - origin.unk0;
+    direction.unk4 = endpoint.unk4 - origin.unk4;
+    direction.unk8 = endpoint.unk8 - origin.unk8;
+    if (!func_15145128(&direction, &direction, &length, &reciprocal)) {
+        return 0;
+    }
+    if (func_151451F0(&origin, &direction, &center, radius, length,
+            &firstPoint, &secondPoint, &firstDistance, &secondDistance)) {
+        return 1;
+    }
     return 0;
 }
 

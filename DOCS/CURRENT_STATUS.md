@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Owner segment sphere query matched
+
+[Note 2793](WORKING_NOTES/2793-game-owner-segment-sphere-query-guarded-match-20261130.md):
+`func_151C87E0` matches all 111 words with frame 176; 86 emit directly and 25
+checked guards normalize two closed schedules. Production **4,768/5,525
+(86.30%) total**, Game **4,095/4,852 (84.40%)**; zero drift, 757 different and
+**205 more to 90%**. Forty-five neighbors, pools, all old guard rows and
+GameData are preserved. The typed caller remains byte-identical. SDK32 C,
+the full original caller, bounded original helper integration, actual Make,
+both isolated roots and the zero-exclusion full-image gates pass. The existing
+unmatched dimension provider is unchanged. Continue the Game queue.
+
 ## Surface-effect spawn direct match
 
 [Note 2792](WORKING_NOTES/2792-game-surface-effect-spawn-direct-match-20261130.md):
