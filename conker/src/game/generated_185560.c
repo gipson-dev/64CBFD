@@ -344,8 +344,68 @@ s32 func_15158D00(u8 *arg0) {
     func_15169824(arg0);
 }
 
-s32 func_15158D2C() {
-    return 0;
+s32 func_15159084(u8 *, u8);
+s32 func_15159120(u8 *, u8);
+s32 func_15159184(u8 *, u8);
+s32 func_15159230(u8 *, f32 *, u8);
+s32 func_151592B8(u8 *, u8);
+extern void (*D_8008AFD0[])(OwnerEffectRecord15158BD0 *);
+extern s8 *D_8008B02C[];
+extern u32 D_800A6200[][2];
+
+/* Refresh classifications and dispatch rules matching old and new states.
+ * Initialized classification codes keep every shift count below 32. */
+void func_15158D2C(OwnerEffectRecord15158BD0 *record) {
+    u8 previous0 = record->class0;
+    u8 previous1 = record->class1;
+    u8 previous2 = record->class2;
+    u8 previous3 = record->class3;
+    u8 previous4 = record->zero;
+    s32 index;
+    u32 currentMask;
+    u32 previousMask;
+    s32 handler;
+
+    record->class0 = func_15159084(record->owner, record->classification);
+    if (record->class0 == 0) {
+        record->class1 = func_15159120(record->owner, record->classification);
+    } else {
+        record->class1 = 2;
+    }
+    if (record->class0 == 0) {
+        if (record->class1 == 0) {
+            record->class2 = 1;
+        } else {
+            record->class2 = func_15159184(record->owner, record->classification);
+        }
+    } else {
+        record->class2 = 0;
+    }
+    record->class3 = func_15159230(record->owner, &record->x, record->class3);
+    record->x = *(f32 *)(record->owner + 0x14);
+    record->y = *(f32 *)(record->owner + 0x18);
+    record->z = *(f32 *)(record->owner + 0x1C);
+    record->zero = func_151592B8(record->owner, record->classification);
+    if (record->enabled & 1) {
+        currentMask = (1U << record->class0) |
+            (1U << (record->class1 + 3)) |
+            (1U << (record->class2 + 6)) |
+            (1U << (record->class3 + 9)) |
+            (1U << (record->zero + 13));
+        for (index = 0; index != 28; index++) {
+            handler = D_8008B02C[record->classification][index];
+            if (handler != -1) {
+                previousMask = (1U << previous0) | (1U << (previous1 + 3)) |
+                    (1U << (previous2 + 6)) | (1U << (previous3 + 9)) |
+                    (1U << (previous4 + 13));
+                if ((D_800A6200[index][0] | previousMask) == D_800A6200[index][0]) {
+                    if ((D_800A6200[index][1] | currentMask) == D_800A6200[index][1]) {
+                        D_8008AFD0[handler](record);
+                    }
+                }
+            }
+        }
+    }
 }
 
 void func_1519F400(u8 *selection);

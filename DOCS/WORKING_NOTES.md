@@ -2,8 +2,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Classification transition updater, Note 2809](WORKING_NOTES/2809-game-classification-transition-updater-guarded-match-20261201.md):158 words/frame80,10 proved private-storage guards;4,784/5,525 (86.59%);189 more to90%.
+- [ ] Qualify func_15158684 next; preserve parked candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Resource oscillation updater, Note 2808](WORKING_NOTES/2808-game-resource-oscillation-updater-direct-match-20261201.md): 117 direct words/frame56, zero guards; 4,783/5,525 (86.57%); 190 more to90%.
-- [ ] Qualify func_15158D2C next; preserve parked candidates.
+- [x] Qualify func_15158D2C: completed in [Note 2809](WORKING_NOTES/2809-game-classification-transition-updater-guarded-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 

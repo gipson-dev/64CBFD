@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Classification transition updater matched
+
+[Note 2809](WORKING_NOTES/2809-game-classification-transition-updater-guarded-match-20261201.md):
+func_15158D2C matches all158 words with the recovered void type-46 update ABI.
+Five saved/refreshed states, coordinate copies and28 transition rules are
+recovered. Ten guards normalize proved private frame/snapshot storage only.
+Production **4,784/5,525 (86.59%) total**, Game **4,111/4,852 (84.73%)**;
+zero drift,741 different and **189 more to90%**. All36 neighbors, pools,
+historical guards and protected data stay unchanged. Guest/native, original
+helpers/caller, both padders, actual Make,16 rebases and strict full-image gates
+pass in both tools roots with zero exclusions. Next qualify func_15158684.
+
 ## Resource oscillation updater matched
 
 [Note 2808](WORKING_NOTES/2808-game-resource-oscillation-updater-direct-match-20261201.md):
