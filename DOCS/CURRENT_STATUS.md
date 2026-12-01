@@ -1,6 +1,19 @@
 # Current Decomp Status
 
 
+## Radial oscillation emitter matched
+
+[Note 2812](WORKING_NOTES/2812-game-radial-oscillation-emitter-match-20261201.md):
+func_15159C08 matches all325 words/frame400 from semantic C with34 guards,
+two NOP insertions and a verified32-byte literal pool. The registered struct260
+callback, camera gate, strict accumulator drain, randomized112-byte request
+and36-byte payload are recovered. All36 neighbors and protected data are unchanged.
+Production **4,787/5,525 (86.64%) total**, Game **4,114/4,852 (84.79%)**;
+zero drift,738different and **186 more to90%**. Fresh primary/isolated suites,
+actual Make,16rebases and independent full-image gates pass with zero exclusions.
+Next qualify func_1515AB88 in the same owner (258-word slot/frame272);
+the wider goal stays active.
+
 ## Paired oscillation constructor matched
 
 [Note 2811](WORKING_NOTES/2811-game-paired-oscillation-constructor-direct-match-20261201.md):
@@ -11,7 +24,7 @@ guards and protected data remain unchanged. Production **4,786/5,525 (86.62%)
 total**, Game **4,113/4,852 (84.77%)**; zero drift,739different and **187 more
 to90%**. Both tools roots pass guest/native, original helpers/callers, both
 padders, actual Make,16rebases and strict full-image gates with zero exclusions.
-Next qualify func_15159C08; the wider goal stays active.
+Completed in Note 2812; the wider goal stays active.
 
 ## Damped motion updater matched
 

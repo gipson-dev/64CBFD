@@ -471,6 +471,10 @@ ifeq ($(VERSION),us)
 # Preserve the point-color shader's byte loops; all 34 owner neighbors are unchanged.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: CFLAGS += -Wo,-loopunroll,0
 
+# Verify all eight radial-emitter literals and the complete compact owner before padding.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: RETAIL_POOL_CHECK := check_radial_oscillation_emitter_15159c08_pool.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: ../tools/check_radial_oscillation_emitter_15159c08_pool.py ../tools/experiments/game_radial_oscillation_emitter_15159c08_manifest.json
+
 # Original assembly bodies in generated slices still need retail function padding.
 $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) $$(wildcard asm/nonmatchings/generated_$$*/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
@@ -478,6 +482,7 @@ $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s

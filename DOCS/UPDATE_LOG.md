@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Radial oscillation emitter, Note 2812](WORKING_NOTES/2812-game-radial-oscillation-emitter-match-20261201.md): 325 retail words/frame400; 34 guards, two NOP insertions, verified 32-byte literal pool; 4,787/5,525 (86.64%); 186 more to90%.
+- [ ] Qualify func_1515AB88 next; preserve parked candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Paired oscillation constructor, Note 2811](WORKING_NOTES/2811-game-paired-oscillation-constructor-direct-match-20261201.md): 200 words/frame184, direct C with zero new guards; 4,786/5,525 (86.62%); 187 more to90%.
-- [ ] Qualify func_15159C08 next; preserve parked candidates.
+- [x] Qualify func_15159C08: completed in [Note 2812](WORKING_NOTES/2812-game-radial-oscillation-emitter-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 

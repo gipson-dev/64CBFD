@@ -772,8 +772,115 @@ u8 *func_15159BB0(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, u8
     return func_15159890(&position, &velocity, arg6[0xC], arg6[1]);
 }
 
-s32 func_15159C08() {
-    return 0;
+#include "structs.h"
+
+typedef struct {
+    struct17 position;
+    struct17 direction;
+    f32 lifetime, radius;
+    f32 angleX, angleY;
+    f32 accumulator, baseRate, randomRate;
+} RadialEmitter15159C08;
+
+typedef struct {
+    u32 flags, zero04;
+    u16 kind, randomSize;
+    u32 zero0C, zero10;
+    u8 channel[8];
+    u8 alpha, style;
+    s16 duration, count, zero22;
+    f32 zero24, scale0, scale1;
+    struct17 position, zeroVector, velocity;
+    f32 scalar;
+    u32 options, untouched5C;
+    u8 variant0, variant1, variant2;
+    s8 variant3;
+    u8 untouched64[12];
+} RadialRequest15159C08;
+
+extern u8 D_800BE9EB;
+s32 func_151454BC(u8, f32, struct17 *);
+f32 cosf(f32);
+void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+
+/* Emit randomized oscillating records while the accumulated rate exceeds one. */
+void func_15159C08(struct260 *record) {
+    u8 *created;
+    /* Retain the request word5C and tail64..6F; the factory copies all112 bytes. */
+    RadialRequest15159C08 request;
+    MotionPayload1515A11C payload;
+    f32 angle, radius, x, z, speed, reciprocalSpeed;
+    f32 matrix[4][4];
+    RadialEmitter15159C08 *emitter = (RadialEmitter15159C08 *)((u8 *)record + 0x28);
+    f32 circle, lifetime, duration;
+
+    if (!func_151454BC(D_800BE9EB, 3000.0f, &emitter->position)) return;
+    emitter->accumulator += (emitter->baseRate + func_150ADA68() * emitter->randomRate) * D_800BE9A4;
+    if (emitter->accumulator > 1.0f) {
+        request.style = 0x2F;
+        request.kind = 0xC01;
+        request.flags = 0x200005;
+        request.zero04 = 0;
+        request.channel[6] = 0;
+        request.channel[5] = 0;
+        request.channel[4] = 0;
+        request.channel[3] = 0;
+        request.channel[2] = 0;
+        request.channel[1] = 0;
+        request.channel[0] = 0;
+        request.zero10 = 0;
+        request.zero0C = 0;
+        request.alpha = 255;
+        request.zero22 = 0;
+        request.zero24 = 0.0f;
+        request.options = 0x1205;
+        request.variant0 = 5;
+        request.variant1 = 5;
+        request.variant2 = 12;
+        request.variant3 = -1;
+        request.position = emitter->position;
+        request.zeroVector.unk0 = 0.0f;
+        request.zeroVector.unk4 = 0.0f;
+        request.zeroVector.unk8 = 0.0f;
+        payload.firstPhase = 0;
+        payload.secondPhase = 0;
+        request.scalar = 0.0f;
+        /* Snapshot the full-circle constant once for this emission drain. */
+        circle = 6.283185482f;
+        do {
+            angle = func_150ADA68() * circle;
+            radius = func_150ADA68() * emitter->radius;
+            x = sinf(angle) * radius;
+            z = cosf(angle) * radius;
+            func_150A8050(matrix, emitter->angleX, emitter->angleY, 0.0f);
+            func_150A7960(matrix, x, 0.0f, z, &payload.scale[0], &payload.scale[1], &payload.scale[2]);
+            payload.phase = func_150ADA68() * circle;
+            payload.rate = (func_150ADA68() * 320.0f + -160.0f) * 0.001000000047f;
+            speed = (func_150ADA68() * 161.0f + 446.0f) * 0.009999999776f;
+            reciprocalSpeed = 1.0f / speed;
+            lifetime = emitter->lifetime * reciprocalSpeed;
+            duration = ((func_150ADA68() * 6596.0f + 2402.0f) * 0.1000000015f) * reciprocalSpeed;
+            request.velocity.unk0 = emitter->direction.unk0 * speed;
+            request.velocity.unk4 = emitter->direction.unk4 * speed;
+            request.velocity.unk8 = emitter->direction.unk8 * speed;
+            if (lifetime > 500.0f) request.randomSize = 500;
+            else request.randomSize = (s16)(duration * 0.5f + lifetime);
+            request.duration = (s16)duration;
+            request.count = 255 / request.duration;
+            request.options &= ~0xC0U;
+            if (func_150ADA20() & 1) request.options |= 0x40;
+            if (func_150ADA20() & 1) request.options |= 0x80;
+            request.channel[7] = (u32)func_150ADA20() % 51U + 124;
+            payload.center = request.scale0 = request.scale1 = func_150ADA68() * 100.0f + 240.0f;
+            payload.firstVelocity = (u32)func_150ADA20() % 5U + 4;
+            payload.secondVelocity = (u32)func_150ADA20() % 5U + 4;
+            payload.firstRadius = (func_150ADA68() * 0.25f + 0.150000006f) * payload.center;
+            payload.secondRadius = (func_150ADA68() * 0.25f + 0.150000006f) * payload.center;
+            created = func_151303BC(&request, 2, sizeof(payload));
+            if (created != 0) memcpy(created + 0xA8, &payload, sizeof(payload));
+            emitter->accumulator -= 1.0f;
+        } while (emitter->accumulator > 1.0f);
+    }
 }
 
 /* Advance two byte oscillators and the shared floating scale phase. */

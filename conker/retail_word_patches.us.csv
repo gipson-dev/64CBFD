@@ -45944,3 +45944,37 @@ generated_185560,func_15158684,0x284,0xc4680008,0xc4640008,-,-,Normalize damped 
 generated_185560,func_15158684,0x288,0x46062282,0x460a4182,-,-,Normalize damped motion register allocation and independent scheduling,,,false
 generated_185560,func_15158684,0x28c,0x460a4100,0x46062200,-,-,Normalize damped motion register allocation and independent scheduling,,,false
 generated_185560,func_15158684,0x290,0xe4640008,0xe4680008,-,-,Normalize damped motion register allocation and independent scheduling,,,false
+generated_185560,func_15159C08,0x64,0x50400118,0x5040011a,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0xe4,0x450200f8,0x450200fa,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0xec,0x4480e000,0x4480e000,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,0x0,-,false
+generated_185560,func_15159C08,0x12c,0xafa80174,0xe7bc0140,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x130,0xa3a9017c,0xafa80174,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x134,0xa3aa017d,0xa3a9017c,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x138,0xa3ab017e,0xa3aa017d,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x13c,0xa3ac017f,0xa3ab017e,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x140,0xe7bc0140,0xa3ac017f,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x174,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63C4,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x178,0xa3a000fc,0xe7bc0158,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x17c,0xa3a000fd,0xe7bc015c,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x180,0xc43e0000,0xe7bc0160,R_MIPS_LO16:.rodata,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x184,0xe7bc0158,0xa3a000fc,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x188,0xe7bc015c,0xa3a000fd,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x18c,0xe7bc0160,0xe7bc0170,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x190,0xe7bc0170,0xc43e0000,-,R_MIPS_LO16:D_800A63C4,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x228,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63C8,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x22c,0xc42a0004,0xc42a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63C8,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x238,0xc000000,0xe7b00118,R_MIPS_26:func_150ADA68,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x23c,0xe7b00118,0xc000000,-,R_MIPS_26:func_150ADA68,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,0x0,-,false
+generated_185560,func_15159C08,0x254,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63CC,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x258,0xc42a0008,0xc42a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63CC,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x278,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63D0,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x27c,0xc426000c,0xc4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63D0,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x280,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63D4,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x284,0xc4240010,0xc4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63D4,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x28c,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63D8,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x290,0xc42a0014,0xc42a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63D8,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x43c,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63DC,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x440,0xc4300018,0xc4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63DC,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x464,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A63E0,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x468,0xc430001c,0xc4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A63E0,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
+generated_185560,func_15159C08,0x4bc,0x4501ff35,0x4501ff34,-,-,Bind verified float literals and preserve proved emitter scheduling and two retail NOP slots,,,false
