@@ -45595,3 +45595,19 @@ generated_183640,func_15156B54,0x1a4,0x00006010,0x00005810,-,-,"Restore proved t
 generated_183640,func_15156B54,0x1a8,0x012C6821,0x016C6821,-,-,"Restore proved timed-point effect private stack layout, FP/integer register roles and independent schedule",,,false
 generated_183640,func_15156B54,0x1b0,0x15600002,0x15400002,-,-,"Restore proved timed-point effect private stack layout, FP/integer register roles and independent schedule",,,false
 generated_183640,func_15156B54,0x1c4,0x27BD0088,0x27BD0070,-,-,"Restore proved timed-point effect private stack layout, FP/integer register roles and independent schedule",,,false
+generated_183640,func_15156D24,0x3c,0x240F000A,0x240E000A,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x40,0x2418001E,0x240F001E,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x44,0x2419FFC1,0x2418FFC1,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x4c,0xA3AD00A3,0xA3AD0041,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x58,0x240E00FF,0xA7AE0024,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x5c,0xA7AF0024,0xA7AF0026,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x60,0xA7B80026,0xA7B8002A,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x64,0xA7B9002A,0x241900FF,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x80,0x240F00FF,0x240E00FF,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x88,0x241900FF,0x240F00FF,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x9c,0xA3AE0041,0xA7B9002C,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0xa0,0xA7A9002C,0xA3AB00A2,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0xa4,0xA3AA007C,0xA3AA0040,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0xa8,0xA3AB00A2,0xA3A9007C,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0xac,0xA3AC0040,0xA3AE00A3,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0xb0,0xA3AE007D,0xA3AC007D,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false

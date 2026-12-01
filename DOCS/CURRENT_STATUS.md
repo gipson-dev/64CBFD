@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Point effect descriptor matched
+
+[Note 2803](WORKING_NOTES/2803-game-point-effect-descriptor-guarded-match-20261201.md):
+func_15156D24 matches all 156 words with frame 168. Its 144-byte descriptor,
+five ordered RNG draws and unsigned slot ABI are recovered. Sixteen guards
+restore a proved initializer schedule; no words are inserted or omitted.
+Production **4,778/5,525 (86.48%) total**, Game **4,105/4,852 (84.60%)**;
+zero drift, 747 different and **195 more to 90%**. All 25 neighbors, including
+N152, and all protected data remain unchanged. Original RNG/caller/constructor,
+SDK32, both padders, actual Make,16 rebases and the strict full image pass in
+both tools roots. Continue the unmatched Game queue.
+
 ## Timed point effect matched
 
 [Note 2802](WORKING_NOTES/2802-game-timed-point-effect-guarded-match-20261201.md):

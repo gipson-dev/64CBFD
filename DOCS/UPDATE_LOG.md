@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Point effect descriptor, Note 2803](WORKING_NOTES/2803-game-point-effect-descriptor-guarded-match-20261201.md): 156 C words, frame 168, 16 proved initializer guards; 4,778/5,525 (86.48%); 195 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Timed point effect, Note 2802](WORKING_NOTES/2802-game-timed-point-effect-guarded-match-20261201.md): 116 C words, retail frame 112, 36 proved layout/scheduling guards; 4,777/5,525 (86.46%); 196 more to 90%.
 - [ ] Continue the unmatched Game queue; retain unresolved private candidates.
 

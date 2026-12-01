@@ -140,8 +140,7 @@ typedef struct {
 } ResourceEffectPoint15156B54;
 extern ResourceEffectPoint15156B54 D_800DCA30[3][10];
 s32 func_150ADA20(void);
-/* Unrecovered helper; the observed call passes a point and an unsigned byte. */
-s32 func_15156D24();
+void func_15156D24(ResourceEffectPoint15156B54 *, u8);
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
 
 /* Submit an effect at a registered point when the wrapped timer expires. */
@@ -187,8 +186,109 @@ void func_15156B54(u8 *owner) {
     }
 }
 
-s32 func_15156D24() {
-    return 0;
+typedef struct {
+    ResourceMotionVector position;
+    s16 countBase, countRange;
+    s16 firstAngleBase, secondAngleBase, firstAngleRange, secondAngleRange;
+    f32 firstValueBase, firstValueRange, secondValueBase, secondValueRange;
+    u8 copiedBytes[9];
+    u8 retained31;
+    s16 shortBase, shortRange;
+    u16 fixed36;
+    f32 floatBase, floatRange;
+    u8 byteBase, byteRange;
+    s16 fixed42, fixed44;
+    u8 wideKind, radialKind;
+    u16 radialModel;
+    u8 retained4A[2];
+    u32 command, zero50;
+    s16 duration;
+    u8 retained56[2];
+    u32 zero58, zero5C;
+    u8 colorBytes[9];
+    u8 retained69[3];
+    f32 value6C, value70;
+    s16 fixed74, fixed76, fixed78;
+    u8 retained7A[2];
+    f32 value7C;
+    u32 flags;
+    u8 field84, field85;
+    s8 field86, field87;
+    u8 mode, field89, field8A, field8B, field8C;
+} PointEffectDescriptor15156D24;
+extern f32 D_800A6040, D_800A6044, D_800A6048, D_800A604C, D_800A6050;
+f32 func_150ADA68(void);
+void *memcpy(void *, const void *, size_t);
+
+/* Build the paired wide/radial descriptor for the registered point. */
+void func_15156D24(ResourceEffectPoint15156B54 *point, u8 slot) {
+    PointEffectDescriptor15156D24 descriptor;
+
+    memcpy(&descriptor.position, point, sizeof(descriptor.position));
+    descriptor.secondValueBase = descriptor.secondValueRange = D_800A6040;
+    descriptor.firstValueBase = D_800A6044;
+    descriptor.firstValueRange = D_800A6048;
+    descriptor.copiedBytes[1] = 255;
+    descriptor.countBase = 10;
+    descriptor.countRange = 30;
+    descriptor.secondAngleBase = -63;
+    descriptor.secondAngleRange = 128;
+    descriptor.firstAngleRange = 255;
+    descriptor.colorBytes[4] = 255;
+    descriptor.field8A = 255;
+    descriptor.copiedBytes[0] = 255;
+    descriptor.field8B = 255;
+    descriptor.colorBytes[5] = 255;
+    descriptor.colorBytes[6] = 255;
+    descriptor.copiedBytes[2] = 255;
+    descriptor.field8C = 255;
+    descriptor.copiedBytes[3] = 255;
+    descriptor.copiedBytes[4] = 255;
+    descriptor.copiedBytes[5] = 255;
+    descriptor.copiedBytes[6] = 255;
+    descriptor.copiedBytes[7] = 255;
+    descriptor.copiedBytes[8] = 9;
+    descriptor.firstAngleBase = 0;
+    descriptor.shortBase = 5;
+    descriptor.shortRange = 10;
+    descriptor.fixed36 = 0x1601;
+    descriptor.floatBase = D_800A604C;
+    descriptor.floatRange = D_800A6050;
+    descriptor.byteBase = 100;
+    descriptor.byteRange = 155;
+    descriptor.fixed42 = 4;
+    descriptor.fixed44 = 63;
+    descriptor.wideKind = 0;
+    descriptor.radialKind = 43;
+    descriptor.radialModel = 0x1A01;
+    descriptor.command = 0x200005;
+    descriptor.zero50 = 0;
+    descriptor.duration = (u32)func_150ADA20() % 3 + 7;
+    descriptor.zero58 = 0;
+    descriptor.zero5C = 0;
+    descriptor.colorBytes[0] = 255;
+    descriptor.colorBytes[1] = 255;
+    descriptor.colorBytes[2] = 255;
+    descriptor.colorBytes[3] = 255;
+    /* Retail consumes this RNG result without using its value. */
+    func_150ADA20();
+    descriptor.colorBytes[7] = 255;
+    descriptor.colorBytes[8] = 255;
+    descriptor.value6C = descriptor.value70 = func_150ADA68() * 150.0f + 196.0f;
+    descriptor.fixed74 = 4;
+    descriptor.fixed76 = 63;
+    descriptor.fixed78 = 22;
+    descriptor.value7C = 1.25f;
+    descriptor.flags = 0xE01;
+    if (func_150ADA20() & 1) descriptor.flags |= 0x40;
+    if (func_150ADA20() & 1) descriptor.flags |= 0x80;
+    descriptor.field84 = 4;
+    descriptor.field85 = 4;
+    descriptor.field86 = -1;
+    descriptor.field87 = -1;
+    descriptor.mode = 1;
+    descriptor.field89 = 1;
+    func_151568F8(&descriptor, slot);
 }
 
 void func_15156F94(u8 *arg0) {
