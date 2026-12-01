@@ -1,6 +1,18 @@
 # Current Decomp Status
 
 
+## Paired oscillation constructor matched
+
+[Note 2811](WORKING_NOTES/2811-game-paired-oscillation-constructor-direct-match-20261201.md):
+func_15159890 emits all200 words/frame184 directly from semantic C with zero
+new guards. The112-byte request,40-byte payload, RNG sequence, pointer return
+and registered wrapper ABI are recovered. All36 neighbors, pools, historical
+guards and protected data remain unchanged. Production **4,786/5,525 (86.62%)
+total**, Game **4,113/4,852 (84.77%)**; zero drift,739different and **187 more
+to90%**. Both tools roots pass guest/native, original helpers/callers, both
+padders, actual Make,16rebases and strict full-image gates with zero exclusions.
+Next qualify func_15159C08; the wider goal stays active.
+
 ## Damped motion updater matched
 
 [Note 2810](WORKING_NOTES/2810-game-damped-motion-updater-guarded-match-20261201.md):
@@ -12,7 +24,7 @@ independent scheduling. Production **4,785/5,525 (86.61%) total**, Game
 All36neighbors, pools, historical guards and protected data remain unchanged.
 Both tools roots pass guest/native, original/repaired dispatcher, both padders,
 actual Make,16rebases and strict full-image gates with zero exclusions.
-Next qualify func_15159890; the wider goal stays active.
+Completed in Note 2811; the wider goal stays active.
 
 ## Classification transition updater matched
 

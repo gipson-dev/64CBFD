@@ -669,22 +669,107 @@ s32 func_151596BC(u8 *owner, u8 *workspace) {
     return eligible;
 }
 
-s32 func_15159890() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} OscillationVector15159890;
+
+typedef struct {
+    u32 flags, zero04;
+    u16 kind, randomSize;
+    u32 zero0C, zero10;
+    u8 channel[8];
+    u8 alpha, style;
+    s16 duration, count, zero22;
+    f32 zero24, scale0, scale1;
+    OscillationVector15159890 position, zeroVector, velocity;
+    f32 scalar;
+    u32 options, untouched5C;
+    u8 variant0, variant1, variant2;
+    s8 variant3;
+    u8 untouched64[12];
+} OscillationRequest15159890;
+
+extern f32 D_800A63A8, D_800A63AC, D_800A63B0, D_800A63B4;
+extern f32 D_800A63B8, D_800A63BC, D_800A63C0;
+f32 func_150ADA68(void);
+void *func_151303BC(void *, u8, s32);
+
+/* Create a randomized paired-oscillation effect and copy its 40-byte payload. */
+u8 *func_15159890(OscillationVector15159890 *position,
+                    OscillationVector15159890 *velocity,
+                    s32 unused2, s32 unused3) {
+    /* The allocator copies all 112 bytes, including the untouched request slots. */
+    OscillationRequest15159890 request;
+    u8 *created;
+    OscillationPayload151596BC payload;
+
+    request.style = 0x2F;
+    request.kind = 0xC01;
+    request.flags = 0x200005;
+    request.zero04 = 0;
+    request.channel[6] = 0;
+    request.channel[5] = 0;
+    request.channel[4] = 0;
+    request.channel[3] = 0;
+    request.channel[2] = 0;
+    request.channel[1] = 0;
+    request.channel[0] = 0;
+    request.zero10 = 0;
+    request.zero0C = 0;
+    request.alpha = 255;
+    request.zero22 = 0;
+    request.zero24 = 0.0f;
+    request.options = 0x3207;
+    request.variant0 = 5;
+    request.variant1 = 5;
+    request.variant2 = 4;
+    request.variant3 = -1;
+    request.position = *position;
+    request.zeroVector.x = 0.0f;
+    request.zeroVector.y = 0.0f;
+    request.zeroVector.z = 0.0f;
+    payload.firstPhase = 0;
+    payload.secondPhase = 0;
+    payload.firstOffsetPhase = 0;
+    payload.secondOffsetPhase = 0;
+    payload.heightLimit = 1000.0f;
+    payload.maximumHeight = 4.0f;
+    payload.heightScale = 0.25f;
+    request.velocity = *velocity;
+    if (func_150ADA20() & 1) request.options |= 0x40;
+    if (func_150ADA20() & 1) request.options |= 0x80;
+    request.randomSize = (u32)func_150ADA20() % 25U + 30;
+    request.duration = 30;
+    request.count = 8;
+    request.channel[7] = (u32)func_150ADA20() % 101U + 100;
+    payload.center = request.scale0 = request.scale1 = func_150ADA68() * 20.0f + 49.0f;
+    payload.firstVelocity = (u32)func_150ADA20() % 5U + 4;
+    payload.secondVelocity = (u32)func_150ADA20() % 5U + 4;
+    payload.firstRadius = (func_150ADA68() * 0.25f + D_800A63A8) * payload.center;
+    payload.secondRadius = (func_150ADA68() * 0.25f + D_800A63AC) * payload.center;
+    payload.firstOffsetVelocity = (u32)func_150ADA20() % 5U + 4;
+    payload.secondOffsetVelocity = (u32)func_150ADA20() % 5U + 4;
+    payload.firstOffsetRadius = (func_150ADA68() * D_800A63B0 + D_800A63B4) * payload.center;
+    payload.secondOffsetRadius = (func_150ADA68() * D_800A63B8 + D_800A63BC) * payload.center;
+    request.scalar = (func_150ADA68() * 254.0f + 108.0f) * D_800A63C0;
+    created = func_151303BC(&request, 2, sizeof(payload));
+    if (created != 0) {
+        memcpy(created + 0xA8, &payload, sizeof(payload));
+    }
+    return created;
 }
 
-s32 func_15159BB0(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 *arg6) {
-    f32 position[3];
-    f32 velocity[3];
+u8 *func_15159BB0(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 *arg6) {
+    OscillationVector15159890 position;
+    OscillationVector15159890 velocity;
 
-    position[0] = arg0;
-    position[1] = arg1;
-    position[2] = arg2;
-    velocity[0] = 0.0f;
-    velocity[1] = 0.0f;
-    velocity[2] = 0.0f;
-
-    return func_15159890(position, velocity, arg6[0xC], arg6[1]);
+    position.x = arg0;
+    position.y = arg1;
+    position.z = arg2;
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    velocity.z = 0.0f;
+    return func_15159890(&position, &velocity, arg6[0xC], arg6[1]);
 }
 
 s32 func_15159C08() {

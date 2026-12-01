@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Paired oscillation constructor, Note 2811](WORKING_NOTES/2811-game-paired-oscillation-constructor-direct-match-20261201.md): 200 words/frame184, direct C with zero new guards; 4,786/5,525 (86.62%); 187 more to90%.
+- [ ] Qualify func_15159C08 next; preserve parked candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Damped motion updater, Note 2810](WORKING_NOTES/2810-game-damped-motion-updater-guarded-match-20261201.md):167words/frame48,62 proved register/scheduling guards;4,785/5,525 (86.61%);188more to90%.
-- [ ] Qualify func_15159890 next; preserve parked candidates.
+- [x] Qualify func_15159890: completed in [Note 2811](WORKING_NOTES/2811-game-paired-oscillation-constructor-direct-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 
