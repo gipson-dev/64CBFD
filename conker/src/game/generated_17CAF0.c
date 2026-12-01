@@ -820,7 +820,7 @@ typedef struct {
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 f32 func_151423D8(s32 angle);
-void func_15156190(void *packet, u8 kind, s32 zero, u8 mode, s32 owner);
+void *func_15156190(void *packet, u8 kind, s32 zero, u8 mode, s32 owner);
 /* Emit randomized wide effect packets from a complete live input record. */
 void func_151539B4(WidePacketInput *input, u8 mode) {
     WidePacket packet;

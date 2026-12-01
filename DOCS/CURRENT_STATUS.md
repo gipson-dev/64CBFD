@@ -1,5 +1,17 @@
 # Current Decomp Status
 
+## Tapered resource constructor matched
+
+[Note 2806](WORKING_NOTES/2806-game-tapered-resource-constructor-guarded-match-20261201.md):
+func_15156190 matches all126 words with frame72. Its packet/allocation/partial
+vertex initialization and pointer return are recovered;50 guards normalize
+proved temporary registers, private storage and scheduling. Production
+**4,781/5,525 (86.53%) total**, Game **4,108/4,852 (84.67%)**; zero drift,
+744 different and **192 more to90%**. All25 neighbors/protected data and all41
+dependent-caller definitions remain unchanged. Symbolic/ABI, guest/native,
+original helper/caller windows, both padders, actual Make,16 rebases and strict
+full-image gates pass in both tools roots. Next qualify func_15157420.
+
 ## Tapered triangle renderer matched
 
 [Note 2805](WORKING_NOTES/2805-game-tapered-triangle-renderer-guarded-match-20261201.md):

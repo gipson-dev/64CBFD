@@ -2,8 +2,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Tapered resource constructor, Note 2806](WORKING_NOTES/2806-game-tapered-resource-constructor-guarded-match-20261201.md):126 words/frame72,50 proved register/spill/schedule guards;4,781/5,525 (86.53%);192 more to90%.
+- [ ] Qualify func_15157420 next; preserve parked candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Tapered triangle renderer, Note 2805](WORKING_NOTES/2805-game-tapered-triangle-renderer-guarded-match-20261201.md): 256 C words, frame 152, 108 proved register/spill/schedule guards; 4,780/5,525 (86.52%); 193 more to 90%.
-- [ ] Qualify func_15156190 next; preserve parked candidates.
+- [x] Qualify func_15156190: completed in [Note 2806](WORKING_NOTES/2806-game-tapered-resource-constructor-guarded-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 

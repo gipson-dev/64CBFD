@@ -68,14 +68,96 @@ __attribute__((__may_alias__))
 s32 func_151D5E30();
 void func_15157DEC(u8 *, void *);
 void func_15169260(s32, s32, s32, u8);
-s32 func_15156190(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4);
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    ResourceMotionVector position, direction;
+    f32 startSpeed, endSpeed;
+    u8 startColor[4], endColor[4], flags, retained29;
+    s16 remaining;
+    u16 material, retained2E;
+    f32 width;
+    u8 alpha, retained35;
+    s16 fadeStart, fadeRate;
+    u8 retained3A[2];
+} TaperedResourcePacket15156190;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u8 prefix[0x10];
+    ResourceMotionVector start, startVelocity, end, endVelocity;
+    u8 flags, retained41;
+    s16 remaining;
+    u16 material, retained46;
+    f32 width;
+    u8 alpha, retained4D;
+    s16 fadeStart, fadeRate;
+    u8 retained52[6];
+    Vtx vertexTemplate[3];
+    Vtx *buffers[4];
+} TaperedResource15156190;
+void *func_15167A68(s32, s32, s32, s32, u8, u8);
+
+
 extern u8 D_800A6060[];
 
-s32 func_15156190(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    return 0;
+/* Create a type 44/83 tapered resource, preserving uninitialized template bytes. */
+void *func_15156190(void *packet, u8 kind,
+                   s32 extraBytes, u8 slot, s32 context) {
+    TaperedResource15156190 *resource;
+    TaperedResourcePacket15156190 *input = packet;
+    s32 type;
+    ResourceMotionVector position;
+
+    switch (kind) {
+    case 0: type = 44; break;
+    case 1: type = 83; break;
+    default: type = 44; break;
+    }
+    resource = func_15167A68(type, context, (u32)extraBytes + 0x98, 1, slot, 1);
+    if (resource == NULL) return NULL;
+    resource->vertexTemplate[0].v.flag = 0;
+    resource->vertexTemplate[0].v.cn[0] = input->endColor[0];
+    resource->vertexTemplate[0].v.cn[1] = input->endColor[1];
+    resource->vertexTemplate[0].v.cn[2] = input->endColor[2];
+    resource->vertexTemplate[0].v.cn[3] = input->endColor[3];
+    resource->vertexTemplate[0].v.tc[0] = 0;
+    resource->vertexTemplate[0].v.tc[1] = 0;
+    resource->vertexTemplate[1].v.flag = 0;
+    resource->vertexTemplate[1].v.cn[0] = input->startColor[0];
+    resource->vertexTemplate[1].v.cn[1] = input->startColor[1];
+    resource->vertexTemplate[1].v.cn[2] = input->startColor[2];
+    resource->vertexTemplate[1].v.cn[3] = input->startColor[3];
+    resource->vertexTemplate[2].v.flag = 0;
+    resource->vertexTemplate[2].v.cn[0] = input->startColor[0];
+    resource->vertexTemplate[2].v.cn[1] = input->startColor[1];
+    resource->vertexTemplate[2].v.cn[2] = input->startColor[2];
+    resource->vertexTemplate[2].v.cn[3] = input->startColor[3];
+    position = input->position;
+    resource->end = position;
+    resource->start = position;
+    resource->startVelocity.x = input->direction.x * input->startSpeed;
+    resource->startVelocity.y = input->direction.y * input->startSpeed;
+    resource->startVelocity.z = input->direction.z * input->startSpeed;
+    resource->endVelocity.x = input->direction.x * input->endSpeed;
+    resource->endVelocity.y = input->direction.y * input->endSpeed;
+    resource->endVelocity.z = input->direction.z * input->endSpeed;
+    resource->flags = input->flags;
+    resource->remaining = input->remaining;
+    resource->material = input->material;
+    resource->width = input->width;
+    resource->alpha = input->alpha;
+    resource->fadeStart = input->fadeStart;
+    resource->fadeRate = input->fadeRate;
+    bzero(resource->buffers, 16);
+    return resource;
 }
 
-void func_15156388(s32 arg0, u8 arg1, s32 arg2) {
+void func_15156388(void *arg0, u8 arg1, s32 arg2) {
     func_15156190(arg0, arg1, arg2, 0xFF, 0);
 }
 
