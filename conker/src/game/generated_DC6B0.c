@@ -8,7 +8,7 @@ void func_1516972C(struct102 *);
 extern s32 D_800BE9F0;
 s32 func_150AF200(s32, u8);
 s32 func_15179008(s32);
-void func_151CF898(s32, f32, f32);
+void func_151CF898(u8 *, f32, f32);
 extern f32 D_800BE9A4;
 f32 func_15144B68(f32);
 u8 *func_151149AC(u8);
@@ -57,7 +57,7 @@ typedef struct {
 void func_150AF2E0(s32 arg0, u8 *arg1) {
     s32 temp_v0 = *(s16 *) (arg1 + 2);
 
-    func_151CF898(arg0, (f32) (*(s16 *) (arg1 + 8) + temp_v0), (f32) temp_v0);
+    func_151CF898((u8 *)arg0, (f32) (*(s16 *) (arg1 + 8) + temp_v0), (f32) temp_v0);
 }
 
 s32 func_150AF328() {

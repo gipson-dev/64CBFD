@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-11-30
 
+- [x] [Surface-effect spawn, Note 2792](WORKING_NOTES/2792-game-surface-effect-spawn-direct-match-20261130.md): 109 direct words, frame 104, zero new guards; 4,767/5,525 (86.28%); 206 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
+## Latest qualification - 2026-11-30
+
 - [x] [Ground-effect preset dispatcher, Note2791](WORKING_NOTES/2791-game-ground-effect-preset-dispatch-direct-match-20261130.md):110 direct words/frame80, zero new guards;4766/5525(86.26%);207 more to90%.
 - [ ] Continue qualifying remaining unmatched Game routines; preserve unresolved private candidates.
 

@@ -359,8 +359,63 @@ void func_151CF844(u8 *arg0, s32 arg1, u8 arg2) {
     }
 }
 
-s32 func_151CF898() {
-    return 0;
+typedef struct { f32 coordinates[3]; } SurfaceSpawnPoint151CF898;
+typedef struct { SurfaceSpawnPoint151CF898 point; f32 zero; } SurfaceSpawnPayload151CF898;
+typedef struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} HeightResult71820;
+extern f32 D_800AB020, D_800AB024;
+extern HeightResult71820 D_800D9860;
+f32 *func_15144B34(s32);
+f32 func_15144AA8(s32);
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+s32 func_150ADA20(void);
+
+/* Sample a point around the attached actor and spawn a surface effect.
+ * Sequence providers before loading the mutable values they can update. */
+void func_151CF898(u8 *owner, f32 height, f32 lowerBound) {
+    u8 *attachment;
+    SurfaceSpawnPoint151CF898 point;
+    f32 *origin;
+    f32 heading;
+    f32 angle;
+    f32 radius;
+    SurfaceSpawnPayload151CF898 packet;
+    u8 *created;
+
+    attachment = *(u8 **)(owner + 0x318);
+    if (attachment != NULL) {
+        heading = func_150ADA68();
+        if (heading < D_800AB020) {
+            origin = func_15144B34(attachment[0x23D]);
+            heading = func_15144AA8(attachment[0x23D]);
+            angle = func_150ADA68();
+            angle = angle * 80.0f + (heading - 40.0f);
+            angle *= D_800AB024;
+            radius = func_150ADA68() * 2000.0f;
+            heading = sinf(angle);
+            point.coordinates[0] = origin[0] - heading * radius;
+            point.coordinates[1] = height;
+            heading = cosf(angle);
+            point.coordinates[2] = origin[2] - heading * radius;
+            if (func_15046C80(point.coordinates, 0, lowerBound, &D_800D9860)) {
+                point.coordinates[1] = D_800D9860.height;
+                packet.point = point;
+                packet.zero = 0.0f;
+                created = (u8 *)func_15149130((s16)((u32)func_150ADA20() % 131U + 51),
+                    -1, 32, -1, 1, 0, sizeof(packet), 255, 1);
+                if (created != NULL) {
+                    memcpy(created + 0x28, &packet, sizeof(packet));
+                }
+            }
+        }
+    }
 }
 
 s32 func_151CFA4C() {

@@ -1,5 +1,16 @@
 # Current Decomp Status
 
+## Surface-effect spawn direct match
+
+[Note 2792](WORKING_NOTES/2792-game-surface-effect-spawn-direct-match-20261130.md):
+`func_151CF898` emits all 109 words directly with frame 104 and zero new guards.
+Production **4,767/5,525 (86.28%) total**, Game **4,094/4,852 (84.38%)**;
+zero drift, 758 different and **206 more to 90%**. All 51 neighbors, pools,
+GameData and guards are preserved. The typed caller rebuilds byte-identically.
+Explicit provider sequencing passes SDK32 mutation tests as well as retail
+matching. Actual Make, guest/native/callers, both isolated roots and the
+zero-exclusion full-image gates pass. Continue the unmatched Game queue.
+
 ## Ground-effect preset dispatcher direct match
 
 [Note2791](WORKING_NOTES/2791-game-ground-effect-preset-dispatch-direct-match-20261130.md):
