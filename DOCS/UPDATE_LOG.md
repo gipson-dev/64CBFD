@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Timed point effect, Note 2802](WORKING_NOTES/2802-game-timed-point-effect-guarded-match-20261201.md): 116 C words, retail frame 112, 36 proved layout/scheduling guards; 4,777/5,525 (86.46%); 196 more to 90%.
+- [ ] Continue the unmatched Game queue; retain unresolved private candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Path effect samples, Note 2801](WORKING_NOTES/2801-game-path-effect-samples-guarded-match-20261201.md): 110 body words plus two alignment words, frame 120, three scheduling guards; 4,776/5,525 (86.44%); 197 more to 90%.
 - [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
 

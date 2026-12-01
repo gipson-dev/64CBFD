@@ -1,5 +1,16 @@
 # Current Decomp Status
 
+## Timed point effect matched
+
+[Note 2802](WORKING_NOTES/2802-game-timed-point-effect-guarded-match-20261201.md):
+func_15156B54 matches all 116 words with retail frame 112. Its complete C body
+uses 36 proved layout/scheduling guards and no inserted or omitted words.
+Production **4,777/5,525 (86.46%) total**, Game **4,104/4,852 (84.58%)**;
+zero drift, 748 different and **196 more to 90%**. All 25 neighbors, pools and
+GameData remain unchanged. The six-byte opaque header, post-RNG reloads,
+original dispatcher/consumer, SDK32, both padders, actual Make, 16 rebases and
+strict full-image checks pass in both tools roots. Continue the Game queue.
+
 ## Path effect samples matched
 
 [Note 2801](WORKING_NOTES/2801-game-path-effect-samples-guarded-match-20261201.md):
