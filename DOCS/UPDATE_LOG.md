@@ -2,6 +2,11 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Position burst dispatcher, Note 2797](WORKING_NOTES/2797-game-position-burst-dispatcher-guarded-match-20261201.md): 105 body words +3 alignment NOPs, frame 136, 42 checked words/bindings; 4,772/5,525 (86.37%); 201 more to 90%.
+- [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Tagged resource constructor, Note 2796](WORKING_NOTES/2796-game-tagged-resource-constructor-guarded-match-20261201.md): 109 body words +3 alignment NOPs, frame 216, 14 checked scheduling words; 4,771/5,525 (86.35%); 202 more to 90%.
 - [ ] Continue the unmatched Game queue; preserve unresolved private candidates.
 

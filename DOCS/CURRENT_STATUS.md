@@ -1,5 +1,18 @@
 # Current Decomp Status
 
+## Position burst dispatcher matched
+
+[Note 2797](WORKING_NOTES/2797-game-position-burst-dispatcher-guarded-match-20261201.md):
+func_15108120 matches all 105 body words and three alignment NOPs, frame 136.
+63 words/bindings emit directly; 42 guards normalize proved FP names, scheduling
+and two HI16 bindings. Production **4,772/5,525 (86.37%) total**, Game
+**4,099/4,852 (84.48%)**; zero drift, 753 different and **201 more to 90%**.
+The source captures both positions before providers, submits the 60-byte burst
+packet and forwards the actor event. Compiler-frame provenance, connected original
+helpers/caller, SDK32, both padders, 16 rebases, actual Make and strict full-image
+prediction pass. Fresh suites agree across both isolated tools roots. Continue
+the unmatched Game queue.
+
 ## Tagged resource constructor matched
 
 [Note 2796](WORKING_NOTES/2796-game-tagged-resource-constructor-guarded-match-20261201.md):

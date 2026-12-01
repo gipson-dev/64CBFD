@@ -45387,3 +45387,45 @@ game_3F1F0,func_15011D60,0xe0,0xE7A000B8,0x8CA50000,-,R_MIPS_LO16:D_800D3094,Nor
 game_3F1F0,func_15011D60,0xe4,0xE7A000BC,0x00002025,-,-,Normalize independently proved private stores and query argument scheduling,,,false
 game_3F1F0,func_15011D60,0xe8,0xE7A000C0,0x240611A0,-,-,Normalize independently proved private stores and query argument scheduling,,,false
 game_3F1F0,func_15011D60,0xec,0xE7A000C4,0x27A7004C,-,-,Normalize independently proved private stores and query argument scheduling,,,false
+generated_1355D0,func_15108120,0x84,0xC4280000,0xC4200000,R_MIPS_LO16:D_800A2438,R_MIPS_LO16:D_800A2438,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x9c,0xE7A80064,0x8D210000,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xa0,0xE7A80068,0x27A8003C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xa4,0x8D210000,0x240D00FF,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xa8,0x27A8003C,0xAD010000,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xac,0x240D00FF,0x8D2C0004,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xb0,0xAD010000,0x240EFFC0,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xb4,0x8D2C0004,0x240F0029,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xb8,0x240EFFC0,0xAD0C0004,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xbc,0x240F0029,0x8D210008,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xc0,0xAD0C0004,0x24180027,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xc4,0x8D210008,0x24190014,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xc8,0x24180027,0xAD010008,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xcc,0x24190014,0x3C014100,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xd0,0xAD010008,0x44814000,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xd4,0x3C014100,0x3C014120,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xdc,0x3C014120,0x3C010000,-,R_MIPS_HI16:D_800A243C,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xe0,0x44818000,0xC4300000,-,R_MIPS_LO16:D_800A243C,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xe4,0x3C010000,0x3C010000,R_MIPS_HI16:D_800A243C,R_MIPS_HI16:D_800A2440,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xe8,0xC4320000,0xC4320000,R_MIPS_LO16:D_800A243C,R_MIPS_LO16:D_800A2440,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xec,0x3C010000,0x3C010000,R_MIPS_HI16:D_800A2440,R_MIPS_HI16:D_800A2444,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xf0,0xC4240000,0xC4240000,R_MIPS_LO16:D_800A2440,R_MIPS_LO16:D_800A2444,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xf4,0x3C010000,0x3C014220,R_MIPS_HI16:D_800A2444,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xf8,0xC4260000,0x44813000,R_MIPS_LO16:D_800A2444,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0xfc,0x3C014220,0x8FAA0090,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x100,0x44814000,0x93AB008F,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x104,0x8FAA0090,0x3C050000,-,R_MIPS_HI16:D_800A2430,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x108,0x93AB008F,0x3C060000,-,R_MIPS_HI16:D_800A2434,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x10c,0x3C050000,0xA7A00048,R_MIPS_HI16:D_800A2430,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x110,0x3C060000,0xA7AD004A,R_MIPS_HI16:D_800A2434,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x114,0xA7A00048,0xA7AE004C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x118,0xA7AD004A,0xA7AF004E,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x11c,0xA7AE004C,0xA7B80060,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x120,0xA7AF004E,0xA7B90062,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x124,0xA7B80060,0xE7A00064,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x128,0xA7B90062,0xE7A00068,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x140,0xE7AA0050,0xE7A80050,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x144,0xE7B00054,0xE7AA0054,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x148,0xE7B20058,0xE7B00058,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x14c,0xE7A4005C,0xE7B2005C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x150,0xE7A6006C,0xE7A4006C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
+generated_1355D0,func_15108120,0x158,0xE7A80010,0xE7A60010,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
