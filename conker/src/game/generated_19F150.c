@@ -40,8 +40,48 @@ void *func_15171CA0(s16 lifetime, u16 color, u8 imageIndex, s32 flags,
     return record;
 }
 
-s32 func_15171D4C() {
-    return 0;
+extern u8 *D_8008CA4C[];
+s32 func_15172B20(Vtx *, f32, f32, f32, f32, s32, s32, u8);
+void func_1516972C(struct102 *);
+
+/* Create an animated quad and place it on the ground or in the XZ plane. */
+void func_15171D4C(f32 x, f32 y, f32 z, s16 lifetime, u16 color,
+                   u8 imageIndex, f32 angle, s32 radius, s32 scale,
+                   s32 flags, s32 frameStep, s32 alternate, u8 slot,
+                   s32 context) {
+    QuadEffect19F150 *record;
+    f32 extent;
+    s32 scaleValue;
+    u32 width;
+
+    record = func_15171CA0(lifetime, color, imageIndex, flags,
+                          frameStep, alternate, slot, context);
+    if (record != NULL) {
+        scaleValue = scale;
+        if ((flags & 2) == 0) {
+            if (func_15172B20(record->vertices, x, y, z, angle, radius, scaleValue,
+                             *(u16 *)(D_8008CA4C[record->imageIndex] + 6)) == 0) {
+                func_1516972C((struct102 *)record);
+            }
+        } else {
+            extent = (f32)scaleValue;
+            record->vertices[0].v.ob[1] = record->vertices[1].v.ob[1] =
+                record->vertices[2].v.ob[1] = record->vertices[3].v.ob[1] = (s32)y;
+            record->vertices[0].v.ob[0] = record->vertices[3].v.ob[0] = (s32)(x - extent);
+            record->vertices[3].v.tc[0] = 0x2000;
+            record->vertices[1].v.ob[0] = record->vertices[2].v.ob[0] = (s32)(extent + x);
+            record->vertices[0].v.tc[0] = record->vertices[3].v.tc[0];
+            record->vertices[0].v.ob[2] = record->vertices[1].v.ob[2] = (s32)(z - extent);
+            record->vertices[2].v.ob[2] = record->vertices[3].v.ob[2] = (s32)(extent + z);
+            width = *(u16 *)(D_8008CA4C[imageIndex] + 6);
+            record->vertices[1].v.tc[1] = 0x2000;
+            record->vertices[1].v.tc[0] = record->vertices[2].v.tc[0] =
+                (width + 0x100) << 5;
+            record->vertices[0].v.tc[1] = record->vertices[1].v.tc[1];
+            record->vertices[2].v.tc[1] = record->vertices[3].v.tc[1] =
+                (*(u16 *)(D_8008CA4C[imageIndex] + 8) + 0x100) << 5;
+        }
+    }
 }
 
 extern s32 D_800BE9E4;

@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Animated quad placement matched
+
+[Note 2830](WORKING_NOTES/2830-game-animated-quad-placement-match-20261202.md):func_15171D4C now places projected or horizontal animated quads and releases failed placements. All110 retail words/frame48 match through68 proved replacements and one MFC1 latency NOP;41 raw words match after alignment. Width is captured before T-origin for overlapping headers. Source/ABI, guest/native, both padders, three-stage Make,16-link and zero-exclusion image gates pass. Production **4,805/5,525 (86.97%) total**, Game **4,132/4,852 (85.16%)**; zero drift,720 different, **168 more to90%**. The wider90% goal remains active.
+
 ## Actor matrix-history draw matched
 
 [Note 2829](WORKING_NOTES/2829-game-actor-matrix-history-draw-match-20261202.md):func_151895F4 now draws the actor matrix history with a temporary state override and live-pointer restoration. All108 words/frame144 match with40 direct words and68 proved register/home/schedule guards. The callback type exactly matches the existing caller table. Loop-inductive, guest/native, complete-caller, three-stage Make,16-link and zero-exclusion image gates pass. Production **4,804/5,525 (86.95%) total**, Game **4,131/4,852 (85.14%)**; zero drift,721 different, **169 more to90%**. The wider90% goal remains active.

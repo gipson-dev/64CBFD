@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Actor matrix-history draw, Note 2829](WORKING_NOTES/2829-game-actor-matrix-history-draw-match-20261202.md):108 words/frame144,40 direct plus68 proved guards;4,804/5,525 (86.95%);169 more to90%.
+- [x] [Animated quad placement, Note 2830](WORKING_NOTES/2830-game-animated-quad-placement-match-20261202.md):110 retail words/frame48;68 proved replacements and one scheduling NOP;4,805/5,525 (86.97%);168 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Actor matrix-history draw, Note 2829](WORKING_NOTES/2829-game-actor-matrix-history-draw-match-20261202.md):108 words/frame144,40 direct plus68 proved guards;4,804/5,525 (86.95%);169 more to90%.
+- [x] Qualified func_15171D4C in [Note 2830](WORKING_NOTES/2830-game-animated-quad-placement-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 
