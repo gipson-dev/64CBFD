@@ -1,6 +1,19 @@
 # Current Decomp Status
 
 
+## Record display-list renderer matched
+
+[Note 2814](WORKING_NOTES/2814-game-record-display-list-renderer-match-20261201.md):
+func_151582C8 matches all 177 words in its 112-byte frame. Semantic C recovers
+its matrix callback, color/state helpers, lighting and SDK display-list output;
+41 proved guards normalize register allocation and independent scheduling.
+No insertions, omissions or profile changes. Both registered callers, all 36
+neighbors, the retained pool and protected data are qualified. Production
+**4,789/5,525 (86.68%) total**, Game **4,116/4,852 (84.83%)**; zero drift,
+736 different and **184 more to90%**. Fresh primary/isolated suites, actual
+Make, 16 rebases and independent full-image gates pass with zero exclusions.
+Next qualify func_1515BBF0 in generated_188F90; the wider goal stays active.
+
 ## Paired oscillation emitter matched
 
 [Note 2813](WORKING_NOTES/2813-game-paired-oscillation-emitter-match-20261201.md):

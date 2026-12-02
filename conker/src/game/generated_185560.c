@@ -183,8 +183,81 @@ void func_15158224(u8 *arg0) {
     }
 }
 
-s32 func_151582C8() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} RecordPosition151582C8;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u8 header[0x10];
+    u8 flags, retained11;
+    s8 updateCallback, matrixCallback;
+    s16 timer;
+    u8 displayList, retained17;
+    u32 textureFlags, renderFlags0, renderFlags1, textureIndex;
+    u8 retained28[3], material;
+    u32 textureFlags0, textureFlags1;
+    s8 environmentMode, primitiveMode;
+    u8 retained36[2], directColor[4], inputColor[4];
+    u8 *lightingActor;
+    u8 lightingSlot, lightingMode, retained46[2];
+    RecordPosition151582C8 lightingPosition;
+    u8 retained54[4];
+    Mtx matrices[2];
+    u8 lightingDescriptor[0x24];
+} RenderRecord151582C8;
+extern s32 (*D_8008AE0C[])(Mtx *, void *);
+extern Gfx *D_8008AFB8[];
+extern u32 D_800A4AC8[];
+extern u8 D_800BE9C0;
+Gfx *func_15142B7C(Gfx *, u32, u32);
+void func_151441A4(s16 *, s16 *, s16 *, s16 *,
+    u8, u8, u8, u8, u8, u8, u8, u8, u8, s32);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *,
+    u8, u8, u8, u8, u8, u8, u8, u8, u8, s32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+Gfx *func_151462C8(Gfx *, void *, u8, u8 *, u8, s16,
+    RecordPosition151582C8 *, u8, s32);
+
+/* Apply the record's render state, then load its matrix and display list. */
+Gfx *func_151582C8(Gfx *output, RenderRecord151582C8 *record, s16 view) {
+    s32 retained; /* Retail's four-byte local gap; no recovered use. */
+    s16 environmentR, environmentG, environmentB, environmentA;
+    s16 primitiveR, primitiveG, primitiveB, primitiveA;
+    u8 sync = 1;
+
+    if (record->matrixCallback != -1 &&
+        D_8008AE0C[record->matrixCallback](&record->matrices[D_800BE9C0], record) == 0) {
+        return output;
+    }
+    output = func_15142B7C(output, record->renderFlags0, record->renderFlags1);
+    func_151441A4(&environmentR, &environmentG, &environmentB, &environmentA,
+        record->inputColor[0], record->inputColor[1], record->inputColor[2], record->inputColor[3],
+        record->directColor[0], record->directColor[1], record->directColor[2], record->directColor[3],
+        255, record->environmentMode);
+    func_151442FC(&primitiveR, &primitiveG, &primitiveB, &primitiveA,
+        record->inputColor[0], record->inputColor[1], record->inputColor[2], record->inputColor[3],
+        record->directColor[0], record->directColor[1], record->directColor[2], record->directColor[3],
+        255, record->primitiveMode);
+    output = func_15142C10(output, primitiveR, primitiveG, primitiveB, primitiveA, &sync);
+    output = func_15142CF0(output, 0, 0, environmentR, environmentG, environmentB, environmentA, &sync);
+    output = func_1513F4E4(output, record->material, &sync);
+    output = func_15142FBC(output,
+        record->textureFlags | 0x82C00 | record->textureFlags0 | record->textureFlags1,
+        D_800A4AC8[record->textureIndex * 2 + 1] | D_800A4AC8[record->textureIndex * 2], &sync);
+    if (record->flags & 2) {
+        output = func_151462C8(output, record->lightingDescriptor,
+            record->lightingMode, record->lightingActor, record->lightingSlot, view,
+            &record->lightingPosition, (record->flags & 4) ? 1 : 0, 0);
+    }
+    gSPMatrix(output++, &record->matrices[D_800BE9C0], G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPDisplayList(output++, D_8008AFB8[record->displayList]);
+    return output;
 }
 
 /* Build and submit the state's translated, uniformly scaled matrix. */

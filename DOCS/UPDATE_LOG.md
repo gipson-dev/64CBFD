@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Record display-list renderer, Note 2814](WORKING_NOTES/2814-game-record-display-list-renderer-match-20261201.md): 177 words/frame112; 41 proved guards, no insertions or omissions; 4,789/5,525 (86.68%); 184 more to90%.
+- [ ] Qualify func_1515BBF0 next; preserve parked candidates and frozen host Release.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Paired oscillation emitter, Note 2813](WORKING_NOTES/2813-game-paired-oscillation-emitter-match-20261201.md): 257 words plus one alignment NOP/frame272; 13 guards, no insertions or omissions; 4,788/5,525 (86.66%); 185 more to90%.
-- [ ] Qualify func_151582C8 next; preserve parked candidates and requalify pool ownership.
+- [x] Qualify func_151582C8: completed in [Note 2814](WORKING_NOTES/2814-game-record-display-list-renderer-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 
