@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Weighted vertex and channel state 0x21 matched
+
+[Note 2836](WORKING_NOTES/2836-game-weighted-channel-state21-match-20261202.md): func_1500BC7C emits weighted vertices and writes channel state0x21 after the final helper. All113 words/frame0x50 match with89 checked replacements and one proved positive-path reload omission. Frozen callback counts1..6 are qualified; zero-count C return parity is excluded. Guest/native, original caller, both padders, five-stage Make,16 links and the zero-exclusion image audit pass. Production **4,811/5,525 (87.08%) total**, Game **4,138/4,852 (85.28%)**; zero drift,714 different, **162 more to90%**. Goal active.
+
 ## Weighted vertex and channel state matched
 
 [Note 2835](WORKING_NOTES/2835-game-weighted-channel-state8-match-20261202.md):func_1500BAB8 now emits weighted vertices and writes channel state0x08 after the final helper. All113 words/frame0x50 match with89 checked replacements and one redundant positive-path return reload omission. Valid frozen callback counts1..7 are qualified; zero-count C return parity is explicitly excluded. Guest/native, original callback, both padders, five-stage Make,16 links and the zero-exclusion whole-image audit pass. Production **4,810/5,525 (87.06%) total**, Game **4,137/4,852 (85.26%)**; zero drift,716 different, **163 more to90%**. The wider goal stays active.
