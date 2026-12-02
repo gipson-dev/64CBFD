@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Triangle centroid vertex and sound matched
+
+[Note 2833](WORKING_NOTES/2833-game-triangle-centroid-sound-match-20261202.md):func_1500B714 now publishes a triangle-centroid vertex and submits sound0x4D with the captured unsigned intensity capped by the retail62.5f predicate. All120 words and frame0x58 match through75 checked replacements and one redundant x-argument copy. Guest/native, original callback, typed12-word sound ABI, both padders, five-stage Make,16 links and the zero-exclusion image audit pass. The native fixture startup alignment issue is corrected and retained separately. Production **4,808/5,525 (87.02%) total**, Game **4,135/4,852 (85.22%)**; zero drift,717 different, **165 more to90%**. The wider goal stays active.
+
 ## Interpolated vertex emitter matched
 
 [Note 2832](WORKING_NOTES/2832-game-interpolated-vertex-emitter-match-20261202.md):func_1500B1F4 now emits weighted three-point vertices through its nine-word publisher interface. All111 words and frame0x50 match with88 guarded register/FP scheduling replacements and no inserts or omissions. Symbolic induction, guest/native, original callback window, both padders, five-stage Make,16 links and a zero-exclusion image audit pass. Production **4,807/5,525 (87.00%) total**, Game **4,134/4,852 (85.20%)**; zero drift,718 different, **166 more to90%**. The wider90% goal stays active.

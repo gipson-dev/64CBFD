@@ -47,7 +47,6 @@ void func_1500AC14(void);
 void func_1500AD84(s32, u32, u32);
 s32 func_1500AF08();
 s32 func_1500B3B0();
-s32 func_1500B714();
 s32 func_1500B8F4();
 s32 func_1500BAB8();
 s32 func_1500BC7C();
@@ -643,9 +642,30 @@ s32 func_1500B1F4(s16 count, u8 flags, s32 channel, s32 texture,
 s32 func_1500B3B0() {
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500B714.s. */
-s32 func_1500B714() {
-    return 0;
+/* Emit a triangle-centroid vertex and start its positional sound. */
+s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
+                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+    const s16 *third;
+    const s16 *first;
+    const s16 *second;
+    s16 x, y, z;
+    u16 volume = amount;
+    s32 divisor = 3;
+
+    third = points->third;
+    first = points->first;
+    second = points->second;
+    x = (third[0] + first[0] + second[0]) / divisor;
+    y = (third[1] + first[1] + second[1]) / divisor;
+    z = (third[2] + first[2] + second[2]) / divisor;
+    vertexIndex = func_1500AF08(vertexIndex, channel, texture,
+                              x, y, z, 128, flags, vertexIndex);
+    if ((f32)(u32)(u16)amount > 62.5f) {
+        volume = 62;
+    }
+    func_1000FA64(0x4D, x, y, z, 0x8000, volume, volume >> 3,
+                  0, 0, 0, 0, 0);
+    return vertexIndex;
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500B8F4.s. */
 s32 func_1500B8F4() {

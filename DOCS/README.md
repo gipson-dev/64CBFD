@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Interpolated vertex emitter, Note 2832](WORKING_NOTES/2832-game-interpolated-vertex-emitter-match-20261202.md):111 words/frame0x50;88 guarded replacements without inserts/omissions;4,807/5,525 (87.00%);166 more to90%.
+- [x] [Triangle centroid vertex and sound, Note 2833](WORKING_NOTES/2833-game-triangle-centroid-sound-match-20261202.md):120 words/frame0x58;75 checked replacements and one x-argument copy;4,808/5,525 (87.02%);165 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Interpolated vertex emitter, Note 2832](WORKING_NOTES/2832-game-interpolated-vertex-emitter-match-20261202.md):111 words/frame0x50;88 guarded replacements without inserts/omissions;4,807/5,525 (87.00%);166 more to90%.
+- [x] Qualified func_1500B714 in [Note 2833](WORKING_NOTES/2833-game-triangle-centroid-sound-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 
