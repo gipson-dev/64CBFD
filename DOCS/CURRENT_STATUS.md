@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Weighted vertex and channel state matched
+
+[Note 2834](WORKING_NOTES/2834-game-weighted-channel-state-match-20261202.md):func_1500B8F4 now emits weighted vertices and writes channel state0x57 after the final helper. All113 words/frame0x50 match with89 checked replacements and one redundant positive-path return reload omission. Valid frozen callback counts1..7 are qualified; zero-count C return parity is explicitly excluded. Guest/native, original callback, both padders, five-stage Make,16 links and the zero-exclusion whole-image audit pass. Production **4,809/5,525 (87.04%) total**, Game **4,136/4,852 (85.24%)**; zero drift,716 different, **164 more to90%**. The wider goal stays active.
+
 ## Triangle centroid vertex and sound matched
 
 [Note 2833](WORKING_NOTES/2833-game-triangle-centroid-sound-match-20261202.md):func_1500B714 now publishes a triangle-centroid vertex and submits sound0x4D with the captured unsigned intensity capped by the retail62.5f predicate. All120 words and frame0x58 match through75 checked replacements and one redundant x-argument copy. Guest/native, original callback, typed12-word sound ABI, both padders, five-stage Make,16 links and the zero-exclusion image audit pass. The native fixture startup alignment issue is corrected and retained separately. Production **4,808/5,525 (87.02%) total**, Game **4,135/4,852 (85.22%)**; zero drift,717 different, **165 more to90%**. The wider goal stays active.

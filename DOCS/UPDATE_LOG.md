@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Triangle centroid vertex and sound, Note 2833](WORKING_NOTES/2833-game-triangle-centroid-sound-match-20261202.md):120 words/frame0x58;75 checked replacements and one x-argument copy;4,808/5,525 (87.02%);165 more to90%.
+- [x] [Weighted vertex and channel state, Note 2834](WORKING_NOTES/2834-game-weighted-channel-state-match-20261202.md):113 words/frame0x50;89 checked replacements and one redundant positive-path reload omission;4,809/5,525 (87.04%);164 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Triangle centroid vertex and sound, Note 2833](WORKING_NOTES/2833-game-triangle-centroid-sound-match-20261202.md):120 words/frame0x58;75 checked replacements and one x-argument copy;4,808/5,525 (87.02%);165 more to90%.
+- [x] Qualified func_1500B8F4 in [Note 2834](WORKING_NOTES/2834-game-weighted-channel-state-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

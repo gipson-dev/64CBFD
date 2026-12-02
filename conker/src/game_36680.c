@@ -47,7 +47,6 @@ void func_1500AC14(void);
 void func_1500AD84(s32, u32, u32);
 s32 func_1500AF08();
 s32 func_1500B3B0();
-s32 func_1500B8F4();
 s32 func_1500BAB8();
 s32 func_1500BC7C();
 s32 func_1500BEC0();
@@ -667,9 +666,44 @@ s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
                   0, 0, 0, 0, 0);
     return vertexIndex;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500B8F4.s. */
-s32 func_1500B8F4() {
-    return 0;
+/* Emit weighted vertices, then mark the channel state0x57.
+ * Retail dispatch uses positive counts1..7; the zero-count path does not
+ * establish a retail return value. Matching qualification excludes zero.
+ */
+s32 func_1500B8F4(s16 count, u8 flags, s32 channel, s32 texture,
+                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+    u32 index = 0;
+    const f32 (*weights)[2];
+    const s16 *first;
+    const s16 *second;
+    const s16 *third;
+    f32 edge, blend;
+    f32 baseX, baseY, baseZ;
+    s16 x;
+    s32 y, z;
+
+    if (count != 0) {
+        weights = D_80095C64;
+        do {
+            first = points->first;
+            second = points->second;
+            third = points->third;
+            edge = (*weights)[0];
+            blend = (*weights)[1];
+            baseX = (f32)(second[0] - first[0]) * edge + (f32)first[0];
+            baseY = (f32)(second[1] - first[1]) * edge + (f32)first[1];
+            x = (s32)(((f32)third[0] - baseX) * blend + baseX);
+            y = (s32)(((f32)third[1] - baseY) * blend + baseY);
+            baseZ = (f32)(second[2] - first[2]) * edge + (f32)first[2];
+            z = (s32)(((f32)third[2] - baseZ) * blend + baseZ);
+            vertexIndex = func_1500AF08(vertexIndex, channel, texture,
+                                      x, y, z, 0, flags, vertexIndex);
+            index++;
+            weights++;
+        } while (index != (u32)(s32)count);
+    }
+    D_800DDBD0[channel] = 0x57;
+    return vertexIndex;
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500BAB8.s. */
 s32 func_1500BAB8() {
