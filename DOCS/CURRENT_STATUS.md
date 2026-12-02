@@ -1,6 +1,18 @@
 # Current Decomp Status
 
 
+## Player ground ring spawner matched
+
+[Note 2816](WORKING_NOTES/2816-game-ground-ring-spawner-match-20261201.md):
+func_1515AF90 matches all163 words in its208-byte frame. Semantic C restores the
+RNG gate, ring coordinates, two48-byte collision queries and24-byte allocation
+payload. Seventy-six proved guards include four insertions and one dead private
+spill omission. All11 owner neighbors, the45-function dependent caller owner and
+protected data remain unchanged. Production **4,791/5,525 (86.71%) total**,
+Game **4,118/4,852 (84.87%)**; zero drift,734different and **182 more to90%**.
+Fresh paired suites, actual Make,16rebases and independent full-image gates pass
+with zero exclusions. Next qualify func_1515B674; the broader goal stays active.
+
 ## Timed packet renderer matched
 
 [Note2815](WORKING_NOTES/2815-game-timed-packet-renderer-match-20261201.md):

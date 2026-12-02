@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Player ground ring spawner, Note 2816](WORKING_NOTES/2816-game-ground-ring-spawner-match-20261201.md): 163 words/frame208; 76 proved guards, four insertions and one dead-spill omission; 4,791/5,525 (86.71%); 182 more to90%.
+- [ ] Qualify func_1515B674 next; preserve parked candidates and frozen host Release.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Timed packet renderer, Note 2815](WORKING_NOTES/2815-game-timed-packet-renderer-match-20261201.md): 152-word slot/frame120; 24 guards including one redundant-move omission and retained dead return; 4,790/5,525 (86.70%); 183 more to90%.
-- [ ] Qualify func_1515AF90 next; preserve parked candidates and frozen host Release.
+- [x] Qualify func_1515AF90: completed in [Note 2816](WORKING_NOTES/2816-game-ground-ring-spawner-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 
