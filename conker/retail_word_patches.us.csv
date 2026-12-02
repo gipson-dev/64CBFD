@@ -46032,3 +46032,27 @@ generated_185560,func_151582C8,0x29c,0x000FC080,0x0018C880,-,-,Restore proved re
 generated_185560,func_151582C8,0x2a0,0x0338C821,0x01194021,-,-,Restore proved record renderer caller-saved GPR allocation and independent constant schedule,,,false
 generated_185560,func_151582C8,0x2a4,0x8F390000,0x8D080000,R_MIPS_LO16:D_8008AFB8,R_MIPS_LO16:D_8008AFB8,Restore proved record renderer caller-saved GPR allocation and independent constant schedule,,,false
 generated_185560,func_151582C8,0x2ac,0xAC990004,0xAC880004,-,-,Restore proved record renderer caller-saved GPR allocation and independent constant schedule,,,false
+generated_188F90,func_1515BBF0,0x1d4,0x920B002B,0x920D002B,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1d8,0x3C0D0000,0x8D080000,R_MIPS_HI16:D_800A4AC8,R_MIPS_LO16:D_800D2C9C,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1dc,0x8D080000,0x3C0F0000,R_MIPS_LO16:D_800D2C9C,R_MIPS_HI16:D_800A4AC8,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1e0,0x25AD0000,0x25EF0000,R_MIPS_LO16:D_800A4AC8,R_MIPS_LO16:D_800A4AC8,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1e4,0x000B60C0,0x000D70C0,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1e8,0x018D1021,0x01CF1021,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1f0,0x8C4E0000,0x03285825,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1f4,0x8C4F0004,0x8C590000,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1f8,0x03282825,0x8C580004,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x1fc,0x34A92CA0,0x35652CA0,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x200,0x01202825,0x01202825,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,true
+generated_188F90,func_1515BBF0,0x20c,0x01CF3025,0x03193025,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x210,0x3C180100,0x3C080100,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x214,0x37184008,0x35084008,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x218,0x26190050,0x26090050,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x21c,0xAC590004,0xAC490004,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x220,0xAC580000,0xAC480000,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x224,0x3C080500,0x3C0A0500,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x228,0x35080204,0x354A0204,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x22c,0xAC480008,0xAC4A0008,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x234,0x3C090500,0x3C0B0500,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x238,0x35290406,0x356B0406,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x23c,0xAC490010,0xAC4B0010,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,,,false
+generated_188F90,func_1515BBF0,0x258,0x00000000,0x00000000,-,-,Restore proved packet renderer register/schedule roles; omit redundant argument move and retain unreachable retail return,0x03E00008,-,false

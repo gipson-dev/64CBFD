@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Timed packet renderer, Note 2815](WORKING_NOTES/2815-game-timed-packet-renderer-match-20261201.md): 152-word slot/frame120; 24 guards including one redundant-move omission and retained dead return; 4,790/5,525 (86.70%); 183 more to90%.
+- [ ] Qualify func_1515AF90 next; preserve parked candidates and frozen host Release.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Record display-list renderer, Note 2814](WORKING_NOTES/2814-game-record-display-list-renderer-match-20261201.md): 177 words/frame112; 41 proved guards, no insertions or omissions; 4,789/5,525 (86.68%); 184 more to90%.
-- [ ] Qualify func_1515BBF0 next; preserve parked candidates and frozen host Release.
+- [x] Qualify func_1515BBF0: completed in [Note 2815](WORKING_NOTES/2815-game-timed-packet-renderer-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 

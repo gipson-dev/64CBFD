@@ -124,8 +124,66 @@ void func_1515BAE0(TimedPacketRecord1515BAE0 *record) {
     }
 }
 
-s32 func_1515BBF0() {
-    return 0;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u8 header[0x10];
+    u8 texture, flags, command, retained13;
+    s16 timer;
+    u8 retained16[2];
+    s32 packedTexture;
+    u32 retained1C;
+    u8 inputColor[4], directColor[4];
+    u8 colorScale, environmentMode, primitiveMode, renderMode, material;
+    u8 retained2D[3];
+    u32 renderFlags0, renderFlags1;
+    u8 retained38[0x18];
+    Vtx vertices[4];
+} PacketRenderRecord1515BBF0;
+extern u8 D_80090B60[][12];
+extern u32 D_800A4AC8[], D_800D2C9C;
+void func_151441A4(s16 *, s16 *, s16 *, s16 *,
+    u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *,
+    u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, void *, u8 *, s32);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Apply the packet's colors and texture, then draw its four-vertex quad. */
+Gfx *func_1515BBF0(Gfx *output, PacketRenderRecord1515BBF0 *record, s16 view) {
+    s32 retained; /* Four-byte gap in the measured retail local layout. */
+    u8 sync = 1;
+    s16 environmentR, environmentG, environmentB, environmentA;
+    s16 primitiveR, primitiveG, primitiveB, primitiveA;
+    u32 additionalMode;
+
+    func_151441A4(&environmentR, &environmentG, &environmentB, &environmentA,
+        record->inputColor[0], record->inputColor[1], record->inputColor[2], record->inputColor[3],
+        record->directColor[0], record->directColor[1], record->directColor[2], record->directColor[3],
+        record->colorScale, record->environmentMode);
+    func_151442FC(&primitiveR, &primitiveG, &primitiveB, &primitiveA,
+        record->inputColor[0], record->inputColor[1], record->inputColor[2], record->inputColor[3],
+        record->directColor[0], record->directColor[1], record->directColor[2], record->directColor[3],
+        record->colorScale, record->primitiveMode);
+    output = func_15142B7C(output, record->renderFlags0, record->renderFlags1);
+    output = func_15142C10(output, primitiveR, primitiveG, primitiveB, primitiveA, &sync);
+    output = func_15142CF0(output, 0, 0, environmentR, environmentG, environmentB, environmentA, &sync);
+    output = func_15142E24(output, D_80090B60[record->texture], record->packedTexture,
+        0, 0, 0, record->texture, 0, NULL, &sync, 3);
+    output = func_1513F4E4(output, record->material, &sync);
+    additionalMode = (record->flags & 2) ? 0x100000 : 0;
+    output = func_15142FBC(output, additionalMode | 0x80000 | D_800D2C9C | 0x2CA0,
+        D_800A4AC8[record->renderMode * 2 + 1] | D_800A4AC8[record->renderMode * 2], &sync);
+    gSPVertex(output, record->vertices, 4, 0);
+    gSP1Triangle(output + 1, 0, 1, 2, 0);
+    gSP1Triangle(output + 2, 0, 2, 3, 0);
+    return output + 3;
 }
 
 /* Allocate a tracking record for an object request and seed both positions. */

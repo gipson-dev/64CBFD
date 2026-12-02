@@ -1,6 +1,18 @@
 # Current Decomp Status
 
 
+## Timed packet renderer matched
+
+[Note2815](WORKING_NOTES/2815-game-timed-packet-renderer-match-20261201.md):
+func_1515BBF0 matches its complete152-word slot with a120-byte frame. Semantic
+C restores color/state/texture setup and the four-vertex quad. Twenty-four
+proved guards include one redundant argument-move omission and preserve the
+unreachable retail return. All10 neighbors and protected data are unchanged.
+Production **4,790/5,525 (86.70%) total**, Game **4,117/4,852 (84.85%)**;
+zero drift,735different and **183 more to90%**. Fresh paired suites, actual
+Make,16rebases and independent full-image gates pass with zero exclusions.
+Next qualify func_1515AF90 in generated_188440; the wider goal stays active.
+
 ## Record display-list renderer matched
 
 [Note 2814](WORKING_NOTES/2814-game-record-display-list-renderer-match-20261201.md):
