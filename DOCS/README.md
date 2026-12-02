@@ -1,10 +1,15 @@
 # Documentation
 
 
+## Latest qualification - 2026-12-02
+
+- [x] [Attached-effect renderer, Note 2819](WORKING_NOTES/2819-game-attached-effect-renderer-match-20261202.md): 127 words/frame 104; 123 direct words and four proved guards; 4,794/5,525 (86.77%); 179 more to 90%.
+- [ ] Qualify adjacent resource updater func_1515589C; preserve parked candidates and frozen host Release.
+
 ## Latest qualification - 2026-12-01
 
 - [x] [Accumulator burst, Note 2818](WORKING_NOTES/2818-game-accumulator-burst-match-20261201.md):246words/frame264;130 proved guards, no insertions/omissions; checked shared pool;4,793/5,525 (86.75%);180 more to90%.
-- [ ] Audit the remaining Game unmatched inventory and qualify the next candidate.
+- [x] Qualified func_15155CFC in [Note 2819](WORKING_NOTES/2819-game-attached-effect-renderer-match-20261202.md).
 
 ## Latest qualification - 2026-12-01
 

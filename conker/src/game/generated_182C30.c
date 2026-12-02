@@ -64,8 +64,51 @@ s32 func_1515589C() {
     return 0;
 }
 
-s32 func_15155CFC() {
-    return 0;
+typedef struct {
+    u8 retained00[0x10];
+    u8 actorSlot, state, phase;
+    u8 retained13[5];
+    Mtx matrices[2];
+    f32 height;
+    u8 retained9C[4];
+} AttachedEffect15155CFC;
+extern struct127 D_800CC2D0[26];
+extern struct108 *D_800DBFF0;
+extern u8 D_800BE9C0;
+extern Gfx **D_800E03E0;
+u8 *func_15096934(u8 *);
+f32 func_15048A40(u8);
+void func_15043D90(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+
+/* Draw the active attached effect above its actor with the live frame matrix. */
+Gfx *func_15155CFC(Gfx *commands, AttachedEffect15155CFC *owner, s16 view) {
+    u32 state;
+    u32 actorSlot;
+    struct127 *actor;
+    f32 heading;
+    f32 heightOffset;
+    f32 wave;
+
+    state = owner->state;
+    actorSlot = owner->actorSlot;
+    if (state == 1 || state == 3) {
+        actor = &D_800CC2D0[actorSlot];
+        heightOffset = actor->unk31C->unk75 == 5 ? 85.0f : 0.0f;
+        heading = D_800DBFF0[view].unk380;
+        commands = (Gfx *)func_15096934((u8 *)commands);
+        wave = func_15048A40(owner->phase);
+        func_15043D90(&owner->matrices[D_800BE9C0],
+                     0.0f, heading, 0.0f, 2.25f, 2.25f, 2.25f,
+                     actor->x_position,
+                     wave * 15.0f + (actor->y_position + 160.0f + heightOffset + owner->height),
+                     actor->z_position);
+        gSPMatrix(commands++, &owner->matrices[D_800BE9C0],
+                  G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+        gSPClearGeometryMode(commands++, G_ZBUFFER);
+        gSPDisplayList(commands++, *D_800E03E0);
+        gSPSetGeometryMode(commands++, G_ZBUFFER);
+    }
+    return commands;
 }
 
 void func_15155EF8(u8 *arg0) {

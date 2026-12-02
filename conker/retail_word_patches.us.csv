@@ -46347,3 +46347,7 @@ generated_188440,func_1515B21C,0x384,0xe6120010,0xe60a0010,-,-,Bind verified emi
 generated_188440,func_1515B21C,0x388,0xc6040010,0xc6080010,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
 generated_188440,func_1515B21C,0x38c,0x4604f03c,0x4608e03c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
 generated_188440,func_1515B21C,0x394,0x4501ff8d,0x4501ff90,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_182C30,func_15155CFC,0xd0,0xe7a40058,0xe7a4005c,-,-,Normalize proved private heading spill and independent frame-load/zero-register schedule,,,false
+generated_182C30,func_15155CFC,0x12c,0x44807000,0x91ad0000,-,R_MIPS_LO16:D_800BE9C0,Normalize proved private heading spill and independent frame-load/zero-register schedule,,,false
+generated_182C30,func_15155CFC,0x130,0x91ad0000,0x44807000,R_MIPS_LO16:D_800BE9C0,-,Normalize proved private heading spill and independent frame-load/zero-register schedule,,,false
+generated_182C30,func_15155CFC,0x158,0x8fa60058,0x8fa6005c,-,-,Normalize proved private heading spill and independent frame-load/zero-register schedule,,,false

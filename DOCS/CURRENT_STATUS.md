@@ -1,6 +1,18 @@
 # Current Decomp Status
 
 
+## Attached-effect renderer matched
+
+[Note 2819](WORKING_NOTES/2819-game-attached-effect-renderer-match-20261202.md):
+func_15155CFC matches all 127 words in its 104-byte frame: 123 direct words and
+four proved guards, without insertions or omissions. Semantic SDK C preserves
+the state gate, cached actor offset/heading, live positions/frame, matrix call
+and four graphics commands. All eight neighbors, pools and protected data stay
+unchanged. Production **4,794/5,525 (86.77%) total**, Game **4,121/4,852 (84.93%)**;
+zero drift, 731 different, **179 more to 90%**. Paired suites, original callers
+and helpers, actual Make, 16 rebases and strict full-image gates pass. Next qualify
+the adjacent resource updater func_1515589C; the broader goal stays active.
+
 ## Accumulator burst matched
 
 [Note 2818](WORKING_NOTES/2818-game-accumulator-burst-match-20261201.md):
