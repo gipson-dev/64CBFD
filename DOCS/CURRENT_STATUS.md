@@ -1,6 +1,18 @@
 # Current Decomp Status
 
 
+## Actor slot link clearer matched
+
+[Note 2821](WORKING_NOTES/2821-game-actor-slot-link-clearer-match-20261202.md):
+func_15060D54 restores the occupied-actor link clear over slots0..24, including
+the wrapped one-based identity, unsigned link byte and four-record scan. All
+117 words match with no frame:114 raw words,31 proved guards and three
+insertions. All88 neighbors,18 GLOBAL_ASM references, pools and protected data
+remain unchanged. Production **4,796/5,525 (86.81%) total**, Game
+**4,123/4,852 (84.98%)**; zero drift,729 different, **177 more to90%**.
+Paired suites, original caller window, native C, five-stage Make,16 rebases and
+strict full-image gates pass. The 90% goal remains active.
+
 ## Attached-effect updater matched
 
 [Note 2820](WORKING_NOTES/2820-game-attached-effect-updater-match-20261202.md):

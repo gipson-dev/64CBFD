@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
+- [x] [Actor slot link clearer, Note 2821](WORKING_NOTES/2821-game-actor-slot-link-clearer-match-20261202.md): 117 retail words/frame 0; 114 raw words, 31 proved guards/three insertions; 88 neighbors preserved; 4,796/5,525 (86.81%); 177 more to 90%.
+- [ ] Qualify the next remaining Game candidate; retain parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
 - [x] [Attached-effect updater, Note 2820](WORKING_NOTES/2820-game-attached-effect-updater-match-20261202.md): 280 retail words/frame 80; 278 raw words, 16 proved guards and two scheduling insertions; 4,795/5,525 (86.79%); 178 more to 90%.
-- [ ] Audit the shortest remaining Game differences and qualify the next target; preserve parked candidates and frozen host Release.
+- [x] Qualified func_15060D54 in [Note 2821](WORKING_NOTES/2821-game-actor-slot-link-clearer-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

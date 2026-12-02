@@ -47,7 +47,7 @@ void func_1505F188(struct127 *object);
 s32 func_1505F298();
 void func_1506045C(struct127 *, u32, u32, f32, s32);
 void func_15060BE0(struct127 *);
-s32 func_15060D54();
+void func_15060D54(struct127 *);
 s32 func_150611E8(s32 arg0, s32 arg1);
 void func_150617BC(struct127 *);
 s32 func_150619A8();
@@ -1523,9 +1523,23 @@ void func_15060BE0(struct127 *actor) {
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15060D54.s. */
-s32 func_15060D54() {
-    return 0;
+extern struct127 D_800CC5FC[24];
+extern u8 D_800CC335;
+
+/* Clear occupied actors' one-based links, using the retail wrapped address difference. */
+void func_15060D54(struct127 *removed) {
+    s32 index;
+
+    if (D_800CC2D0[0].interaction_state != 0 &&
+        ((s32)((u32)removed - (u32)D_800CC2D0) / 0x32C) + 1 == D_800CC335) {
+        D_800CC335 = 0;
+    }
+    for (index = 0; index < 24; index++) {
+        if (D_800CC5FC[index].interaction_state != 0 &&
+            ((s32)((u32)removed - (u32)D_800CC2D0) / 0x32C) + 1 == D_800CC5FC[index].unk65) {
+            D_800CC5FC[index].unk65 = 0;
+        }
+    }
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15060F28.s. */
 void func_15060F28(struct127 *arg0, s32 arg1) {
