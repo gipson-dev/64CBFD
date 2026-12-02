@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Viewport dimension tables matched
+
+[Note 2831](WORKING_NOTES/2831-game-viewport-dimension-tables-match-20261202.md):func_15015FBC now initializes screen/subview dimensions and viewport center coordinates. The106-word body, three alignment NOPs and frame0 match through100 checked register/store/CSE replacements and four redundant setup words. This is heavily guarded exactness. All32-bit dimension proof, guest/native, actual Init call window, both padders, three-stage Make,16-link and zero-exclusion image gates pass. Production **4,806/5,525 (86.99%) total**, Game **4,133/4,852 (85.18%)**; zero drift,719 different, **167 more to90%**. The wider90% goal remains active.
+
 ## Animated quad placement matched
 
 [Note 2830](WORKING_NOTES/2830-game-animated-quad-placement-match-20261202.md):func_15171D4C now places projected or horizontal animated quads and releases failed placements. All110 retail words/frame48 match through68 proved replacements and one MFC1 latency NOP;41 raw words match after alignment. Width is captured before T-origin for overlapping headers. Source/ABI, guest/native, both padders, three-stage Make,16-link and zero-exclusion image gates pass. Production **4,805/5,525 (86.97%) total**, Game **4,132/4,852 (85.16%)**; zero drift,720 different, **168 more to90%**. The wider90% goal remains active.

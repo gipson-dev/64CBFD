@@ -4,10 +4,6 @@
 
 s32 func_151E5FAC(void);
 
-/* Generated placeholder declarations. */
-s32 func_15015FBC();
-/* End generated placeholder declarations. */
-
 void func_15015F40(s16 arg0, s32 arg1) {
     switch (arg1) {
         case 0x1A:
@@ -28,97 +24,72 @@ void func_15015F40(s16 arg0, s32 arg1) {
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_433F0/func_15015FBC.s. */
-s32 func_15015FBC() {
-    return 0;
+extern s32 D_800BE658, D_800BE65C, D_800BE660;
+extern s16 D_800BE668[];
+
+/* Set the screen dimensions, subview dimensions and viewport center table. */
+s32 func_15015FBC(s32 width, s32 height) {
+    s32 *widths;
+    s32 *heights;
+    s32 halfWidth, halfHeight, quarterWidth, quarterHeight;
+    s16 threeQuarterWidth, threeQuarterHeight;
+    s16 *points;
+
+    D_800BE638 = width;
+    D_800BE650 = height;
+    widths = D_800BE63C;
+    heights = D_800BE654;
+    do {
+        widths[0] = width;
+        heights[0] = height;
+        if ((u32)heights < (u32)&D_800BE660) {
+            if ((u32)heights >= (u32)&D_800BE658) {
+                widths[0] = width >> 1;
+            }
+            if ((u32)heights >= (u32)D_800BE654) {
+                heights[0] >>= 1;
+            }
+        }
+        widths[1] = width;
+        heights[1] = height;
+        if ((u32)heights < (u32)&D_800BE65C) {
+            if ((u32)heights >= (u32)D_800BE654) {
+                widths[1] = width >> 1;
+            }
+            if ((u32)heights >= (u32)&D_800BE650) {
+                heights[1] >>= 1;
+            }
+        }
+        heights += 2;
+        widths += 2;
+    } while (heights != D_800BE654 + 4);
+
+    quarterHeight = height >> 2;
+    threeQuarterHeight = quarterHeight * 3;
+    quarterWidth = width >> 2;
+    halfWidth = width >> 1;
+    halfHeight = height >> 1;
+    points = D_800BE668;
+    points[0] = halfWidth; points[1] = halfHeight;
+    points[2] = halfWidth; points[3] = halfHeight;
+    points[4] = halfWidth; points[5] = halfHeight;
+    points[6] = halfWidth; points[7] = halfHeight;
+    threeQuarterWidth = quarterWidth * 3;
+    points[8] = halfWidth; points[9] = halfHeight;
+    points[10] = halfWidth; points[11] = quarterHeight;
+    points[12] = halfWidth; points[13] = threeQuarterHeight;
+    points[14] = halfWidth; points[15] = halfHeight;
+    points[16] = 0; points[17] = 0;
+    points[18] = 0; points[19] = 0;
+    points[20] = quarterWidth; points[21] = quarterHeight;
+    points[22] = threeQuarterWidth; points[23] = quarterHeight;
+    points[24] = halfWidth; points[25] = threeQuarterHeight;
+    points[26] = halfWidth; points[27] = halfHeight;
+    points[28] = 0; points[29] = 0;
+    points[30] = quarterWidth; points[31] = quarterHeight;
+    points[32] = threeQuarterWidth; points[33] = quarterHeight;
+    points[34] = quarterWidth; points[35] = threeQuarterHeight;
+    points[36] = threeQuarterWidth; points[37] = threeQuarterHeight;
+    points[38] = halfWidth; points[39] = halfHeight;
+    return halfWidth;
 }
-// s32 func_15015FBC(s32 arg0, s32 arg1) {
-//     s16 temp_lo;
-//     s16 temp_lo_2;
-//     s32 temp_a1_2;
-//     s32 temp_a3;
-//     s32 temp_v0;
-//     s32 temp_v1;
-//     u32 temp_a1;
-//     void *phi_v1;
-//     u32 phi_a1;
-//
-//     D_800BE638 = arg0;
-//     D_800BE650 = arg1;
-//     phi_v1 = D_800BE63C;
-//     phi_a1 = D_800BE654;
-// loop_1:
-//     phi_v1->unk0 = arg0;
-//     phi_a1->unk0 = arg1;
-//     if (phi_a1 < D_800BE660) {
-//         if (phi_a1 >= D_800BE658) {
-//             phi_v1->unk0 = (s32) (arg0 >> 1);
-//         }
-//         if (phi_a1 >= D_800BE654) {
-//             phi_a1->unk0 = (s32) ((s32) phi_a1->unk0 >> 1);
-//         }
-//     }
-//     phi_v1->unk4 = arg0;
-//     phi_a1->unk4 = arg1;
-//     if (phi_a1 < D_800BE65C) {
-//         if (phi_a1 >= D_800BE654) {
-//             phi_v1->unk4 = (s32) (arg0 >> 1);
-//         }
-//         if (phi_a1 >= D_800BE650) {
-//             phi_a1->unk4 = (s32) ((s32) phi_a1->unk4 >> 1);
-//         }
-//     }
-//     temp_a1 = phi_a1 + 8;
-//     phi_v1 = phi_v1 + 8;
-//     phi_a1 = temp_a1;
-//     if (temp_a1 != D_800BE664) {
-//         goto loop_1;
-//     }
-//     temp_a3 = arg1 >> 2;
-//     temp_lo = temp_a3 * 3;
-//     temp_v1 = arg0 >> 2;
-//     temp_v0 = arg0 >> 1;
-//     temp_a1_2 = arg1 >> 1;
-//     D_800BE668->unk0 = (s16) temp_v0;
-//     D_800BE668->unk2 = (s16) temp_a1_2;
-//     D_800BE668->unk4 = (s16) temp_v0;
-//     D_800BE668->unk6 = (s16) temp_a1_2;
-//     D_800BE668->unk8 = (s16) temp_v0;
-//     D_800BE668->unkA = (s16) temp_a1_2;
-//     D_800BE668->unkC = (s16) temp_v0;
-//     D_800BE668->unkE = (s16) temp_a1_2;
-//     temp_lo_2 = temp_v1 * 3;
-//     D_800BE668->unk10 = (s16) temp_v0;
-//     D_800BE668->unk12 = (s16) temp_a1_2;
-//     D_800BE668->unk14 = (s16) temp_v0;
-//     D_800BE668->unk16 = (s16) temp_a3;
-//     D_800BE668->unk18 = (s16) temp_v0;
-//     D_800BE668->unk1A = temp_lo;
-//     D_800BE668->unk1C = (s16) temp_v0;
-//     D_800BE668->unk1E = (s16) temp_a1_2;
-//     D_800BE668->unk20 = (u16)0;
-//     D_800BE668->unk22 = (u16)0;
-//     D_800BE668->unk24 = (u16)0;
-//     D_800BE668->unk26 = (u16)0;
-//     D_800BE668->unk28 = (s16) temp_v1;
-//     D_800BE668->unk2A = (s16) temp_a3;
-//     D_800BE668->unk2C = temp_lo_2;
-//     D_800BE668->unk2E = (s16) temp_a3;
-//     D_800BE668->unk30 = (s16) temp_v0;
-//     D_800BE668->unk32 = temp_lo;
-//     D_800BE668->unk34 = (s16) temp_v0;
-//     D_800BE668->unk36 = (s16) temp_a1_2;
-//     D_800BE668->unk38 = (u16)0;
-//     D_800BE668->unk3A = (u16)0;
-//     D_800BE668->unk3C = (s16) temp_v1;
-//     D_800BE668->unk3E = (s16) temp_a3;
-//     D_800BE668->unk40 = temp_lo_2;
-//     D_800BE668->unk42 = (s16) temp_a3;
-//     D_800BE668->unk44 = (s16) temp_v1;
-//     D_800BE668->unk46 = temp_lo;
-//     D_800BE668->unk48 = temp_lo_2;
-//     D_800BE668->unk4A = temp_lo;
-//     D_800BE668->unk4C = (s16) temp_v0;
-//     D_800BE668->unk4E = (s16) temp_a1_2;
-//     return temp_v0;
-// }

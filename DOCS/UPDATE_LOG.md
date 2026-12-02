@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Animated quad placement, Note 2830](WORKING_NOTES/2830-game-animated-quad-placement-match-20261202.md):110 retail words/frame48;68 proved replacements and one scheduling NOP;4,805/5,525 (86.97%);168 more to90%.
+- [x] [Viewport dimension tables, Note 2831](WORKING_NOTES/2831-game-viewport-dimension-tables-match-20261202.md):106 body words/109-word slot/frame0; heavily guarded semantic C with100 replacements and four CSE setup words;4,806/5,525 (86.99%);167 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Animated quad placement, Note 2830](WORKING_NOTES/2830-game-animated-quad-placement-match-20261202.md):110 retail words/frame48;68 proved replacements and one scheduling NOP;4,805/5,525 (86.97%);168 more to90%.
+- [x] Qualified func_15015FBC in [Note 2831](WORKING_NOTES/2831-game-viewport-dimension-tables-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 
