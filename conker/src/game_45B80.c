@@ -20,7 +20,7 @@ void func_1510B690(void);
 void func_1510F800(s32);
 void func_15113180(void);
 s32 func_15113E54(s32);
-s32 func_15114188(void);
+void func_15114188(void);
 void func_15044A28(void);
 s32 func_150242F8(s32, s32);
 s32 func_1501EC38(s32);

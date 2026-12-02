@@ -266,8 +266,44 @@ s32 func_151140C4(u8 *record) {
     return 0;
 }
 
-s32 func_15114188() {
-    return 0;
+typedef void (*RecordActorCallback13D350)(u8 *, u8 *, u8 *);
+extern u8 D_800CC2D0[];
+void func_1511473C(u8 *, s32);
+
+/* Consume pending actor bits and synchronize each selected actor.
+ * Keep the live record base in the optional callback's third argument. */
+void func_15114188(void) {
+    s32 recordIndex = 0;
+    s32 actorIndex;
+    u8 *record;
+    RecordActorCallback13D350 callback;
+
+    if (D_800DBEF0 > 0) {
+        do {
+            if (D_800DBF94[recordIndex] != 0) {
+                for (actorIndex = 0;
+                     actorIndex < 25 && D_800DBF94[recordIndex] != 0;
+                     actorIndex++) {
+                    if (D_800DBF94[recordIndex] & (1U << actorIndex)) {
+                        D_800DBF94[recordIndex] ^= 1U << actorIndex;
+                        record = D_800DBEF4 + recordIndex * 0xA0;
+                        callback = *(RecordActorCallback13D350 *)(record + 0x78);
+                        if (callback != 0 && (record[0x92] != 0 ||
+                            D_800CC2D0[actorIndex * 0x32C + 0x127] != 0xFF)) {
+                            callback(record, D_800CC2D0 + actorIndex * 0x32C, D_800DBEF4);
+                        }
+                        record = D_800DBEF4 + recordIndex * 0xA0;
+                        if ((record[0x4F] & 4) == 4 && !(record[0x4F] & 8)) {
+                            func_1511473C(D_800CC2D0 + actorIndex * 0x32C, recordIndex);
+                        }
+                    }
+                }
+                record = D_800DBEF4 + recordIndex * 0xA0;
+                record[0x4F] &= ~0x8C;
+            }
+            recordIndex++;
+        } while (recordIndex < D_800DBEF0);
+    }
 }
 
 s32 func_15114348() {

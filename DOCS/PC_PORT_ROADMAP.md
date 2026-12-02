@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Actor effect and sound packet, Note 2827](WORKING_NOTES/2827-game-actor-effect-sound-packet-match-20261202.md):112 words/frame136,110 direct plus two independent schedule guards;4,802/5,525 (86.91%);171 more to90%.
+- [x] [Record and actor pending-mask dispatcher, Note 2828](WORKING_NOTES/2828-game-record-actor-mask-dispatch-match-20261202.md):112 words/frame64,33 direct plus79 proved guard words;4,803/5,525 (86.93%);170 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Actor effect and sound packet, Note 2827](WORKING_NOTES/2827-game-actor-effect-sound-packet-match-20261202.md):112 words/frame136,110 direct plus two independent schedule guards;4,802/5,525 (86.91%);171 more to90%.
+- [x] Qualified func_15114188 in [Note 2828](WORKING_NOTES/2828-game-record-actor-mask-dispatch-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 
