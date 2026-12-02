@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Record resource activation, Note 2823](WORKING_NOTES/2823-game-record-resource-activation-match-20261202.md): 115 words/frame72; 97 direct aligned words/19 proved guards, one unreachable clear omitted; caller prototype repaired with unchanged complete object; 4,798/5,525 (86.84%); 175 more to90%.
+- [x] [Actor pivot steering, Note 2824](WORKING_NOTES/2824-game-actor-pivot-steering-direct-match-20261202.md): 115 direct C words/frame32, one alignment word; no guards or profile changes; 4,799/5,525 (86.86%); 174 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Record resource activation, Note 2823](WORKING_NOTES/2823-game-record-resource-activation-match-20261202.md): 115 words/frame72; 97 direct aligned words/19 proved guards, one unreachable clear omitted; caller prototype repaired with unchanged complete object; 4,798/5,525 (86.84%); 175 more to90%.
+- [x] Qualified func_1512D390 in [Note 2824](WORKING_NOTES/2824-game-actor-pivot-steering-direct-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

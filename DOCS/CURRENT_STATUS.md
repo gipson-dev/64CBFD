@@ -1,6 +1,16 @@
 # Current Decomp Status
 
 
+## Actor pivot steering directly matched
+
+[Note 2824](WORKING_NOTES/2824-game-actor-pivot-steering-direct-match-20261202.md):
+func_1512D390 now accelerates/damps the actor steering angle and rotates the
+in-place point about its pivot. All115 body words/frame32 emit directly fromC;
+one alignment word is preserved, with no guards or profile changes. Guest/native,
+original caller, actualMake,16 carry links and strict full-image gates pass.
+Production **4,799/5,525 (86.86%) total**, Game **4,126/4,852 (85.04%)**;
+zero drift,726 different, **174 more to90%**. The wider90% goal remains active.
+
 ## Record resource activation matched
 
 [Note 2823](WORKING_NOTES/2823-game-record-resource-activation-match-20261202.md):
