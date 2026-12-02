@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor matrix-history draw matched
+
+[Note 2829](WORKING_NOTES/2829-game-actor-matrix-history-draw-match-20261202.md):func_151895F4 now draws the actor matrix history with a temporary state override and live-pointer restoration. All108 words/frame144 match with40 direct words and68 proved register/home/schedule guards. The callback type exactly matches the existing caller table. Loop-inductive, guest/native, complete-caller, three-stage Make,16-link and zero-exclusion image gates pass. Production **4,804/5,525 (86.95%) total**, Game **4,131/4,852 (85.14%)**; zero drift,721 different, **169 more to90%**. The wider90% goal remains active.
+
 ## Record and actor pending-mask dispatcher matched
 
 [Note 2828](WORKING_NOTES/2828-game-record-actor-mask-dispatch-match-20261202.md):func_15114188 now consumes pending actor bits with its complete callback and synchronization behavior. All112 words/frame64 match with33 direct words and79 guarded register-layout words. The caller object is unchanged after its local void prototype repair. Loop-inductive, guest/native, caller, five-stage Make,16-link relocation and zero-exclusion image gates pass. Production **4,803/5,525 (86.93%) total**, Game **4,130/4,852 (85.12%)**; zero drift,722 different, **170 more to90%**. The wider90% goal remains active.

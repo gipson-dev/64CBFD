@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Record and actor pending-mask dispatcher, Note 2828](WORKING_NOTES/2828-game-record-actor-mask-dispatch-match-20261202.md):112 words/frame64,33 direct plus79 proved guard words;4,803/5,525 (86.93%);170 more to90%.
+- [x] [Actor matrix-history draw, Note 2829](WORKING_NOTES/2829-game-actor-matrix-history-draw-match-20261202.md):108 words/frame144,40 direct plus68 proved guards;4,804/5,525 (86.95%);169 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Record and actor pending-mask dispatcher, Note 2828](WORKING_NOTES/2828-game-record-actor-mask-dispatch-match-20261202.md):112 words/frame64,33 direct plus79 proved guard words;4,803/5,525 (86.93%);170 more to90%.
+- [x] Qualified func_151895F4 in [Note 2829](WORKING_NOTES/2829-game-actor-matrix-history-draw-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

@@ -378,8 +378,66 @@ s32 func_151895CC(u8 *arg0) {
     func_100043B4(*(s32 **)(temp_a2 + 8), 2);
 }
 
-s32 func_151895F4() {
-    return 0;
+extern u8 D_800CC2D0[];
+extern Mtx *D_800DF7C0;
+extern u8 D_800DF7C4;
+s32 func_150849CC(u8 *, s32 *);
+s32 func_1503DA9C(u8 *, s32, s32, s32);
+Gfx *func_1502C974(Gfx *, s32, s32, s32, s32);
+
+/* Draw the owner's matrix history with a temporary actor-state override. */
+Gfx *func_151895F4(Gfx *cursor, ListNode15188A58 *draw, s16 view) {
+    s32 index;
+    s32 opacity;
+    u32 current;
+    s32 count;
+    s32 increment;
+    Gfx *next;
+    u8 step;
+    u8 stride;
+    s32 matrices;
+    s32 actorIndex;
+    s32 savedFlags;
+    s32 resolved;
+    s32 result;
+    s32 initialCount;
+    u32 page;
+    u32 start;
+
+    initialCount = draw->cleared;
+    if (initialCount == 0) {
+        return cursor;
+    }
+    result = func_150849CC(((u8 *)draw->key), &resolved);
+    func_1503DA9C(((u8 *)draw->key), result, resolved, 1);
+    stride = draw->kind;
+    step = draw->opacity;
+    matrices = func_1502DB20(((u8 *)draw->key)[4]);
+    page = D_800BE9C0;
+    start = page * (u32)matrices * stride;
+    actorIndex = (s32)((u32)((u8 *)draw->key) - (u32)D_800CC2D0) / 0x32C;
+    count = draw->cleared;
+    if (actorIndex >= 0 && actorIndex < 25) {
+        savedFlags = *(s32 *)(((u8 *)draw->key) + 0x94);
+        opacity = step * 96;
+        *(s32 *)(((u8 *)draw->key) + 0x94) = ((OwnerBufferNode15188810 *)draw)->cleared14;
+        index = 0;
+        increment = step << 5;
+        if (count > 0) {
+            current = start;
+            do {
+                D_800DF7C0 = (Mtx *)((u8 *)draw->buffer + (current << 6));
+                D_800DF7C4 = opacity >> 8;
+                next = func_1502C974(cursor, actorIndex, view, 4, 1);
+                index++;
+                opacity += increment;
+                current += matrices;
+                cursor = next;
+            } while (index != count);
+        }
+        *(s32 *)(((u8 *)draw->key) + 0x94) = savedFlags;
+    }
+    return cursor;
 }
 
 /* Draw matrix records with a temporary opacity ramp, then restore opacity. */
