@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
+- [x] [Attached-effect updater, Note 2820](WORKING_NOTES/2820-game-attached-effect-updater-match-20261202.md): 280 retail words/frame 80; 278 raw words, 16 proved guards and two scheduling insertions; 4,795/5,525 (86.79%); 178 more to 90%.
+- [ ] Audit the shortest remaining Game differences and qualify the next target; preserve parked candidates and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
 - [x] [Attached-effect renderer, Note 2819](WORKING_NOTES/2819-game-attached-effect-renderer-match-20261202.md): 127 words/frame 104; 123 direct words and four proved guards; 4,794/5,525 (86.77%); 179 more to 90%.
-- [ ] Qualify adjacent resource updater func_1515589C; preserve parked candidates and frozen host Release.
+- [x] Qualified func_1515589C in [Note 2820](WORKING_NOTES/2820-game-attached-effect-updater-match-20261202.md).
 
 ## Latest qualification - 2026-12-01
 

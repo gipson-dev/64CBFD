@@ -60,18 +60,108 @@ void func_151557FC(s32 key, s32 timer, f32 value) {
     }
 }
 
-s32 func_1515589C() {
-    return 0;
-}
-
 typedef struct {
-    u8 retained00[0x10];
+    u8 retained00[0xE];
+    s16 x, y, z;
+} AttachedChild1515589C;
+typedef struct {
+    u8 retained00[0xE];
+    s16 timer;
     u8 actorSlot, state, phase;
-    u8 retained13[5];
+    u8 retained13;
+    AttachedChild1515589C *child;
     Mtx matrices[2];
     f32 height;
     u8 retained9C[4];
 } AttachedEffect15155CFC;
+extern struct127 D_800CC2D0[26];
+extern s32 D_800BE9E4;
+extern u8 D_800D2E68;
+f32 func_15048A40(u8);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+void func_1515F10C(void *);
+AttachedChild1515589C *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+
+/* Advance the attached effect and keep its child at the actor's bobbing position. */
+void func_1515589C(AttachedEffect15155CFC *owner) {
+    struct127 *actor;
+    struct126 *actorState;
+    s32 actorSlot;
+    s32 kind;
+    s32 timer;
+    f32 heightOffset;
+    s32 state;
+    f32 wave;
+
+    actor = &D_800CC2D0[owner->actorSlot];
+    actorSlot = owner->actorSlot;
+    state = owner->state;
+    switch (state) {
+        case 0:
+            actorState = D_800CC2D0[actorSlot].unk31C;
+            kind = actorState != NULL ? actorState->unk75 : 0;
+            if (!(kind & 0x80) && kind != 0x2A && kind != 0x2B &&
+                (kind != 0x42 || !(D_800D2E68 & 4)) && kind != 0x2C &&
+                *((u8 *)actorState + 0x197) == 0 && kind != 0 &&
+                kind != 0x1F && actor->in_water == 0) {
+                owner->state = 1;
+                owner->timer = 120;
+                func_10010F30(0x1EB, 0x7FFF, 0x40, 0, 0);
+            } else if (owner->child != NULL) {
+                func_1515F10C(owner->child);
+                owner->child = NULL;
+            }
+            break;
+        case 1:
+            timer = owner->timer;
+            timer = (u32)timer - (u32)D_800BE9E4;
+            if (timer <= 0 || D_800CC2D0[actorSlot].unk31C->unk75 == 0) {
+                owner->state = 2;
+                timer = 0;
+            }
+            owner->timer = timer;
+            owner->phase = (u32)owner->phase + ((u32)D_800BE9E4 << 1);
+            if (owner->child != NULL) {
+                heightOffset = D_800CC2D0[actorSlot].unk31C->unk75 == 5 ? 85.0f : 0.0f;
+                owner->child->x = (s32)actor->x_position;
+                wave = func_15048A40(owner->phase);
+                owner->child->y = (s32)(wave * 15.0f + (actor->y_position + 160.0f + owner->height + heightOffset));
+                owner->child->z = (s32)actor->z_position;
+            } else {
+                owner->child = func_1515D5F8(0, 0, 0, 2, 255, 255, 255, 255, 0, 0);
+            }
+            break;
+        case 2:
+            if (D_800CC2D0[actorSlot].unk31C->unk75 == 0) {
+                owner->state = 0;
+            }
+            if (owner->child != NULL) {
+                func_1515F10C(owner->child);
+                owner->child = NULL;
+            }
+            break;
+        case 3:
+            timer = owner->timer;
+            timer = (u32)timer - (u32)D_800BE9E4;
+            if (timer <= 0) {
+                owner->state = 2;
+                owner->timer = 0;
+                break;
+            }
+            owner->timer = timer;
+            owner->phase = (u32)owner->phase + ((u32)D_800BE9E4 << 1);
+            if (owner->child != NULL) {
+                owner->child->x = (s32)actor->x_position;
+                wave = func_15048A40(owner->phase);
+                owner->child->y = (s32)(wave * 15.0f + (actor->y_position + 160.0f));
+                owner->child->z = (s32)actor->z_position;
+            } else {
+                owner->child = func_1515D5F8(0, 0, 0, 2, 255, 255, 255, 255, 0, 0);
+            }
+            break;
+    }
+}
+
 extern struct127 D_800CC2D0[26];
 extern struct108 *D_800DBFF0;
 extern u8 D_800BE9C0;

@@ -1,6 +1,19 @@
 # Current Decomp Status
 
 
+## Attached-effect updater matched
+
+[Note 2820](WORKING_NOTES/2820-game-attached-effect-updater-match-20261202.md):
+func_1515589C restores the four-state update, timer/phase arithmetic, child
+creation/removal and live position updates. Its 280 retail words match in the
+80-byte frame from 278 C words, 16 proved guards and two scheduling insertions.
+All nine routines in generated_182C30 now have restored C bodies; its renderer,
+other neighbors, pools and protected data remain unchanged. Production
+**4,795/5,525 (86.79%) total**, Game **4,122/4,852 (84.95%)**; zero drift,
+730 different, **178 more to 90%**. Paired suites, original caller/helpers,
+actual Make, 16 rebases and strict whole-image gates pass. Next qualify another
+Game candidate from the remaining inventory. The 90% goal remains active.
+
 ## Attached-effect renderer matched
 
 [Note 2819](WORKING_NOTES/2819-game-attached-effect-renderer-match-20261202.md):
