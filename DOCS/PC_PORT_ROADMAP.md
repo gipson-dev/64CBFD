@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Weighted vertex and channel state, Note 2834](WORKING_NOTES/2834-game-weighted-channel-state-match-20261202.md):113 words/frame0x50;89 checked replacements and one redundant positive-path reload omission;4,809/5,525 (87.04%);164 more to90%.
+- [x] [Weighted vertex and channel state, Note 2835](WORKING_NOTES/2835-game-weighted-channel-state8-match-20261202.md):113 words/frame0x50;89 checked replacements and one redundant positive-path reload omission;4,810/5,525 (87.06%);163 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Weighted vertex and channel state, Note 2834](WORKING_NOTES/2834-game-weighted-channel-state-match-20261202.md):113 words/frame0x50;89 checked replacements and one redundant positive-path reload omission;4,809/5,525 (87.04%);164 more to90%.
+- [x] Qualified func_1500BAB8 in [Note 2835](WORKING_NOTES/2835-game-weighted-channel-state8-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

@@ -3,6 +3,10 @@
 
 ## Weighted vertex and channel state matched
 
+[Note 2835](WORKING_NOTES/2835-game-weighted-channel-state8-match-20261202.md):func_1500BAB8 now emits weighted vertices and writes channel state0x08 after the final helper. All113 words/frame0x50 match with89 checked replacements and one redundant positive-path return reload omission. Valid frozen callback counts1..7 are qualified; zero-count C return parity is explicitly excluded. Guest/native, original callback, both padders, five-stage Make,16 links and the zero-exclusion whole-image audit pass. Production **4,810/5,525 (87.06%) total**, Game **4,137/4,852 (85.26%)**; zero drift,716 different, **163 more to90%**. The wider goal stays active.
+
+## Weighted vertex and channel state matched
+
 [Note 2834](WORKING_NOTES/2834-game-weighted-channel-state-match-20261202.md):func_1500B8F4 now emits weighted vertices and writes channel state0x57 after the final helper. All113 words/frame0x50 match with89 checked replacements and one redundant positive-path return reload omission. Valid frozen callback counts1..7 are qualified; zero-count C return parity is explicitly excluded. Guest/native, original callback, both padders, five-stage Make,16 links and the zero-exclusion whole-image audit pass. Production **4,809/5,525 (87.04%) total**, Game **4,136/4,852 (85.24%)**; zero drift,716 different, **164 more to90%**. The wider goal stays active.
 
 ## Triangle centroid vertex and sound matched
