@@ -32,6 +32,13 @@ extern u8 D_800DDBD0[], D_800DDBE0[], D_800DDBF0[], D_800DDBC0[], D_800DDC80[], 
 extern s16 D_800BE438[][2];
 extern u16 D_800BE478[];
 
+typedef struct {
+    const s16 *first;
+    const s16 *second;
+    const s16 *third;
+} InterpolationPoints36680;
+extern const f32 D_80095C64[12][2];
+
 /* Generated placeholder declarations. */
 s32 func_15009334(s32 arg0);
 void func_1500A6D8(struct226 *actor, s32 command);
@@ -39,7 +46,6 @@ void func_1500A7E8(struct226 *actor, s32 command);
 void func_1500AC14(void);
 void func_1500AD84(s32, u32, u32);
 s32 func_1500AF08();
-s32 func_1500B1F4();
 s32 func_1500B3B0();
 s32 func_1500B714();
 s32 func_1500B8F4();
@@ -593,9 +599,45 @@ void func_1500AD84(s32 slot, u32 preset, u32 options) {
 s32 func_1500AF08() {
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500B1F4.s. */
-s32 func_1500B1F4() {
-    return 0;
+/* Emit weighted vertices from three points, advancing the vertex index.
+ * The callback descriptor supplies count (0..12) and three signed xyz points.
+ * Preserve the retail nonzero/equality loop and reload points after each emit.
+ * The existing unprototyped publisher takes nine promoted argument words; its
+ * x coordinate is canonical signed16, while y/z travel as full truncations.
+ */
+s32 func_1500B1F4(s16 count, u8 flags, s32 channel, s32 texture,
+                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+    u32 index = 0;
+    const f32 (*weights)[2];
+    const s16 *first;
+    const s16 *second;
+    const s16 *third;
+    f32 edge, blend;
+    f32 baseX, baseY, baseZ;
+    s16 x;
+    s32 y, z;
+
+    if (count != 0) {
+        weights = D_80095C64;
+        do {
+            first = points->first;
+            second = points->second;
+            third = points->third;
+            edge = (*weights)[0];
+            blend = (*weights)[1];
+            baseX = (f32)(second[0] - first[0]) * edge + (f32)first[0];
+            baseY = (f32)(second[1] - first[1]) * edge + (f32)first[1];
+            x = (s32)(((f32)third[0] - baseX) * blend + baseX);
+            y = (s32)(((f32)third[1] - baseY) * blend + baseY);
+            baseZ = (f32)(second[2] - first[2]) * edge + (f32)first[2];
+            z = (s32)(((f32)third[2] - baseZ) * blend + baseZ);
+            vertexIndex = func_1500AF08(vertexIndex, channel, texture,
+                                      x, y, z, 128, flags, vertexIndex);
+            index++;
+            weights++;
+        } while (index != (u32)(s32)count);
+    }
+    return vertexIndex;
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500B3B0.s. */
 s32 func_1500B3B0() {

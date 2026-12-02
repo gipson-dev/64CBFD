@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Viewport dimension tables, Note 2831](WORKING_NOTES/2831-game-viewport-dimension-tables-match-20261202.md):106 body words/109-word slot/frame0; heavily guarded semantic C with100 replacements and four CSE setup words;4,806/5,525 (86.99%);167 more to90%.
+- [x] [Interpolated vertex emitter, Note 2832](WORKING_NOTES/2832-game-interpolated-vertex-emitter-match-20261202.md):111 words/frame0x50;88 guarded replacements without inserts/omissions;4,807/5,525 (87.00%);166 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Viewport dimension tables, Note 2831](WORKING_NOTES/2831-game-viewport-dimension-tables-match-20261202.md):106 body words/109-word slot/frame0; heavily guarded semantic C with100 replacements and four CSE setup words;4,806/5,525 (86.99%);167 more to90%.
+- [x] Qualified func_1500B1F4 in [Note 2832](WORKING_NOTES/2832-game-interpolated-vertex-emitter-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

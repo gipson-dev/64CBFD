@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Interpolated vertex emitter matched
+
+[Note 2832](WORKING_NOTES/2832-game-interpolated-vertex-emitter-match-20261202.md):func_1500B1F4 now emits weighted three-point vertices through its nine-word publisher interface. All111 words and frame0x50 match with88 guarded register/FP scheduling replacements and no inserts or omissions. Symbolic induction, guest/native, original callback window, both padders, five-stage Make,16 links and a zero-exclusion image audit pass. Production **4,807/5,525 (87.00%) total**, Game **4,134/4,852 (85.20%)**; zero drift,718 different, **166 more to90%**. The wider90% goal stays active.
+
 ## Viewport dimension tables matched
 
 [Note 2831](WORKING_NOTES/2831-game-viewport-dimension-tables-match-20261202.md):func_15015FBC now initializes screen/subview dimensions and viewport center coordinates. The106-word body, three alignment NOPs and frame0 match through100 checked register/store/CSE replacements and four redundant setup words. This is heavily guarded exactness. All32-bit dimension proof, guest/native, actual Init call window, both padders, three-stage Make,16-link and zero-exclusion image gates pass. Production **4,806/5,525 (86.99%) total**, Game **4,133/4,852 (85.18%)**; zero drift,719 different, **167 more to90%**. The wider90% goal remains active.
