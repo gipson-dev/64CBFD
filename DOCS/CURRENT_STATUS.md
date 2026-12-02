@@ -1,6 +1,17 @@
 # Current Decomp Status
 
 
+## Actor lifetime dispatcher matched
+
+[Note 2826](WORKING_NOTES/2826-game-actor-lifetime-dispatch-match-20261202.md):
+func_151321D0 now dispatches actor callbacks, updates lifetime/scaled-byte limits,
+checks position validity and handles removal. Its119-word body/frame40 has75
+direct words plus44 proved register-lifetime/schedule guards. Complete symbolic,
+guest/native, original caller-window, five-stage Make,16 relocation-link and
+zero-exclusion full-image gates pass. Production **4,801/5,525 (86.90%) total**,
+Game **4,128/4,852 (85.08%)**; zero drift,724 different, **172 more to90%**.
+The wider90% goal remains active.
+
 ## Actor matrix pulse matched
 
 [Note 2825](WORKING_NOTES/2825-game-actor-matrix-pulse-match-20261202.md):

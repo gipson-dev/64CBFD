@@ -46424,3 +46424,47 @@ generated_13D350,func_15113C88,0x138,0x00001025,0x00001025,-,-,Normalize proved 
 generated_13D350,func_15113C88,0x198,0x5420FFB1,0x5420FFB2,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,false
 generated_159940,func_1512D070,0x13c,0x46001382,0x46020382,-,-,Normalize finite binary32 matrix-pulse multiply operand order,,,false
 generated_159940,func_1512D070,0x168,0x46001282,0x46020282,-,-,Normalize finite binary32 matrix-pulse multiply operand order,,,false
+generated_15F680,func_151321D0,0xe8,0x00A01825,0x31CF0080,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0xec,0x31CF0080,0x51E0000C,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0xf0,0x51E0000C,0x8E0B0060,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0xf4,0x8E0B0060,0x14A00009,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0xf8,0x14A00009,0x3C080000,-,R_MIPS_HI16:D_800BE9E4,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0xfc,0x3C080000,0x86180064,R_MIPS_HI16:D_800BE9E4,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x100,0x86180064,0x8D080000,-,R_MIPS_LO16:D_800BE9E4,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x104,0x8D080000,0x03084823,R_MIPS_LO16:D_800BE9E4,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x108,0x03084823,0xA6090064,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x10c,0xA6090064,0x860A0064,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x110,0x860A0064,0x05430003,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x114,0x05430003,0x8E0B0060,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x118,0x8E0B0060,0x24050001,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x11c,0x24030001,0x8E0B0060,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x120,0x8E0B0060,0x316C2000,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x124,0x316C2000,0x11800010,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x128,0x11800010,0x00000000,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x12c,0x00000000,0x14A0000E,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x130,0x1460000E,0x00000000,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x134,0x00000000,0x86030064,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x138,0x86020064,0x860D0082,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x13c,0x860D0082,0x006D082A,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x140,0x004D082A,0x10200009,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x144,0x10200009,0x00000000,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x148,0x00000000,0x86190084,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x14c,0x86190084,0x920E0070,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x150,0x920E0070,0x00790019,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x154,0x03220019,0x00001012,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x158,0x00002012,0x004E082A,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x15c,0x008E082A,0x10200002,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x160,0x10200002,0x00000000,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x164,0x00000000,0xA2020070,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x168,0xA2040070,0x14A0000A,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x16c,0x14600009,0x00000000,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x170,0x00000000,0x8E0F0060,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x174,0x8E0F0060,0x000FC300,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x178,0x000FC300,0x07000006,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x17c,0x07000005,0x00000000,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x180,0x00000000,0x0C000000,-,R_MIPS_26:func_1514672C,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x184,0x0C000000,0x26040038,R_MIPS_26:func_1514672C,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x188,0x26040038,0x2C450001,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x18c,0x2C450001,0x30A800FF,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x190,0x30A300FF,0x01002825,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+generated_15F680,func_151321D0,0x194,0x5060000D,0x50A0000D,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false

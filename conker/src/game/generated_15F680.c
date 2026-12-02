@@ -94,8 +94,57 @@ void func_151424F4(Mtx *output, f32 row0, f32 row1, f32 rx, f32 ry, f32 rz,
 void func_15142838(Mtx *output, f32 row0, f32 row1, f32 rx, f32 ry, f32 rz,
     f32 tx, f32 ty, f32 tz);
 
-s32 func_151321D0() {
-    return 0;
+typedef s32 (*ActorLifetimeCallback15F680)(u8 *);
+extern ActorLifetimeCallback15F680 D_80089988[];
+extern ActorLifetimeCallback15F680 D_800898B0[];
+extern ActorLifetimeCallback15F680 D_80089914[];
+typedef void (*ActorRemovalCallback15F680)(u8 *);
+extern ActorRemovalCallback15F680 D_8008997C[];
+extern s32 D_800BE9E4;
+s32 func_1514672C(u8 *);
+
+/* Run active callbacks, update lifetime limits, and dispatch actor removal. */
+void func_151321D0(u8 *actor) {
+    s32 adjusted;
+    u8 expired = 0;
+
+    *(u32 *)(actor + 0x60) &= ~0x200000;
+    if ((*(u32 *)(actor + 0x60) & 0x10) && (actor[0x148] & 0x18)) {
+        if (D_80089988[actor[0x77]](actor) == 0) {
+            expired = 1;
+        }
+    } else if (actor[0x71] != 0) {
+        if (D_800898B0[actor[0x71]](actor) == 0) {
+            expired = 1;
+        }
+    }
+    if (actor[0x72] != 0 && expired == 0) {
+        if (D_80089914[actor[0x72]](actor) == 0) {
+            expired = 1;
+        }
+    }
+    if ((*(u32 *)(actor + 0x60) & 0x80) && expired == 0) {
+        *(s16 *)(actor + 0x64) = (u32)*(s16 *)(actor + 0x64) - (u32)D_800BE9E4;
+        if (*(s16 *)(actor + 0x64) < 0) {
+            expired = 1;
+        }
+    }
+    if ((*(u32 *)(actor + 0x60) & 0x2000) && expired == 0 &&
+        *(s16 *)(actor + 0x64) < *(s16 *)(actor + 0x82)) {
+        adjusted = *(s16 *)(actor + 0x64) * *(s16 *)(actor + 0x84);
+        if (adjusted < actor[0x70]) {
+            actor[0x70] = adjusted;
+        }
+    }
+    if (expired == 0 && !(*(u32 *)(actor + 0x60) & 0x80000)) {
+        expired = func_1514672C(actor + 0x38) == 0;
+    }
+    if (expired != 0) {
+        if (actor[0x76] != 0) {
+            D_8008997C[actor[0x76]](actor);
+        }
+        func_1516972C(actor);
+    }
 }
 
 s32 func_151323AC(u8 *arg0) {
