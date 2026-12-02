@@ -143,3 +143,15 @@ repository edits; no second review was needed. Call counts1/1 are not token usag
 
 Continue the remaining Game inventory while preserving parked candidates,
 frozen evidence and host Release. The90% goal remains active.
+
+## Committed replay checker correction
+
+The first post-commit replay failed closed before execution because its copied
+checkpoint assertion still named func_1512D390. The production body/image and
+pre-commit installed suites were unaffected. The original checker and receipts
+remain immutable; a separately pinned preflight_native_v2.py names func_1512D070,
+and the packet binds receipts to the selected checker. Both installed tools
+roots pass with the corrected checker before its follow-up commit. The original
+committed bank is preserved alongside a new replay bank; final committed replays
+and six process-local drift controls qualify that new checkpoint. No production
+C, guards, object, ELF or matching totals change. Replay tools commit: `3e4cad6a5148b190cab82b414cb536a776e6040b`.
