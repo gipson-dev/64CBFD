@@ -122,8 +122,82 @@ void func_1515B62C(u8 *arg0, s16 *arg1, u8 arg2) {
     }
 }
 
-s32 func_1515B674() {
-    return 0;
+typedef struct {
+    s16 slot;
+    u8 retained02[2];
+    f32 field04, field08, field0C, field10;
+    u32 retained14;
+} BurstPayload1515B674;
+typedef struct {
+    f32 x, y, scaleX, scaleY;
+    u8 resource, retained11;
+    s16 lifetime;
+    u16 flags;
+    s16 field16, field18;
+    u8 enabled, color1B, color1C, color1D, opacity, color1F;
+    u8 color20, color21, color22, color23;
+    s32 field24, field28, field2C, field30, field34, field38, field3C;
+    u8 mode40, mode41;
+    u8 retained42[2], slot, retained45[19];
+} BurstDescriptor1515B674;
+typedef struct {
+    BurstPayload1515B674 payload;
+    u32 retained98;
+    BurstDescriptor1515B674 descriptor;
+} BurstWorkspace1515B674;
+extern u8 (*D_8008FD04[])(void);
+u8 func_151D8E20(void);
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+
+/* Emit ten randomized transition particles; retain the packet flags between emissions. */
+void func_1515B674(s16 slot) {
+    u32 retained;
+    BurstWorkspace1515B674 work;
+    s16 remaining;
+    void *created;
+
+    func_150ADA20(); /* Retail advances the RNG before initializing either packet. */
+    work.descriptor.flags = 25;
+    work.descriptor.enabled = 1;
+    work.descriptor.field16 = 20;
+    work.descriptor.field18 = 12;
+    work.descriptor.color1B = 255;
+    work.descriptor.color1C = 255;
+    work.descriptor.color1D = 255;
+    work.descriptor.color1F = 255;
+    work.payload.slot = slot;
+    work.descriptor.slot = slot;
+    work.descriptor.color20 = 255;
+    work.descriptor.color21 = 255;
+    work.descriptor.color22 = 255;
+    work.descriptor.color23 = 255;
+    work.descriptor.field24 = 0;
+    work.descriptor.field28 = 0;
+    work.descriptor.field2C = 0;
+    work.descriptor.mode40 = 0;
+    work.descriptor.mode41 = 9;
+    work.descriptor.field30 = 7;
+    work.descriptor.field34 = 60;
+    work.descriptor.field38 = 128;
+    work.descriptor.field3C = 32;
+    remaining = 10;
+    while (remaining--) {
+        work.payload.field04 = (func_150ADA68() * 105.0f + 105.0f) * 0.001f;
+        work.payload.field08 = (func_150ADA68() * 3008.0f) * 0.001f;
+        work.payload.field0C = (func_150ADA68() * 1579.0f + 489.0f) * 0.01f;
+        work.descriptor.scaleX = work.payload.field0C;
+        work.descriptor.scaleY = work.payload.field0C;
+        work.payload.field10 = (func_150ADA68() * 301.0f + 94.0f) * 0.01f;
+        work.descriptor.x = func_150ADA68() * 200.0f + -100.0f;
+        work.descriptor.y = func_150ADA68() * 148.0f + -100.0f;
+        work.descriptor.resource = D_8008FD04[func_151D8E20()]();
+        work.descriptor.lifetime = (u32)func_150ADA20() % 51U + 50;
+        work.descriptor.opacity = (u32)func_150ADA20() % 101U + 100;
+        if (func_150ADA20() & 1) work.descriptor.flags |= 2;
+        if (func_150ADA20() & 1) work.descriptor.flags |= 4;
+        created = func_1515548C((u8 *)&work.descriptor, 2, NULL, 0, 24, 255, 1);
+        if (created != NULL) memcpy((u8 *)created + 0x70, &work.payload, 24);
+    }
 }
 
 s32 func_1515B994(u8 *arg0) {
@@ -154,7 +228,7 @@ void func_1515BA1C(s16 arg0) {
 void func_1515BA48(s32 arg0) {
 }
 
-s32 func_1515BA54(s16 arg0) {
+void func_1515BA54(s16 arg0) {
     func_1515B674(arg0);
 }
 

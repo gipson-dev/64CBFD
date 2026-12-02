@@ -475,6 +475,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: CFLAGS += -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: RETAIL_POOL_CHECK := check_record_display_list_renderer_151582c8_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: ../tools/check_record_display_list_renderer_151582c8_pool.py ../tools/experiments/game_record_display_list_renderer_151582c8_manifest.json
 
+# Verify the burst's five immutable literals and complete compact owner before padding.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: RETAIL_POOL_CHECK := check_ten_effect_burst_1515b674_pool.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: ../tools/check_ten_effect_burst_1515b674_pool.py ../tools/experiments/game_ten_effect_burst_1515b674_manifest.json
+
 # Original assembly bodies in generated slices still need retail function padding.
 $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) $$(wildcard asm/nonmatchings/generated_$$*/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
@@ -526,6 +530,7 @@ endif
 $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s

@@ -64,7 +64,7 @@ __attribute__((__may_alias__))
 void func_1515BA10(s32);
 void func_1515BA1C(s16);
 void func_1515BA48(s32);
-s32 func_1515BA54(s16);
+void func_1515BA54(s16);
 s32 func_1515BA80(s16);
 s32 func_1515BAAC(s16);
 void func_15124B18(struct108 *);

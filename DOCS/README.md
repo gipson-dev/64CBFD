@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Ten-effect burst, Note 2817](WORKING_NOTES/2817-game-ten-effect-burst-match-20261201.md): 200 words/frame248;85 proved guards/four insertions; checked literal gate;4,792/5,525 (86.73%);181 more to90%.
+- [ ] Qualify func_1515B21C next; preserve parked candidates and frozen host Release.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Player ground ring spawner, Note 2816](WORKING_NOTES/2816-game-ground-ring-spawner-match-20261201.md): 163 words/frame208; 76 proved guards, four insertions and one dead-spill omission; 4,791/5,525 (86.71%); 182 more to90%.
-- [ ] Qualify func_1515B674 next; preserve parked candidates and frozen host Release.
+- [x] Qualify func_1515B674: completed in [Note 2817](WORKING_NOTES/2817-game-ten-effect-burst-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 

@@ -1,6 +1,19 @@
 # Current Decomp Status
 
 
+## Ten-effect burst matched
+
+[Note 2817](WORKING_NOTES/2817-game-ten-effect-burst-match-20261201.md):
+func_1515B674 matches all200words in its248-byte frame. Semantic C restores ten
+emissions, persistent flags,13 callback entries, the88-byte descriptor and24-byte
+payload.85 proved guards include four insertions and no omissions. The new
+literal gate pins the complete owner and all32 compact pool bytes. All11 owner
+neighbors, the45-function dependent caller owner and protected data stay unchanged.
+Production **4,792/5,525 (86.73%) total**, Game **4,119/4,852 (84.89%)**;
+zero drift,733different and **181 more to90%**. Paired suites, actual Make,
+16rebases and independent full-image gates pass with zero exclusions. Next qualify
+func_1515B21C; the broader goal stays active.
+
 ## Player ground ring spawner matched
 
 [Note 2816](WORKING_NOTES/2816-game-ground-ring-spawner-match-20261201.md):
