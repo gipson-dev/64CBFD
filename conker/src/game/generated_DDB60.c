@@ -17,8 +17,40 @@ s32 func_150B06B0() {
     return 0;
 }
 
-s32 func_150B0A60() {
-    return 0;
+f32 func_150ADA68(void);
+extern f32 D_8009F870;
+
+/* Sample an oriented edge position and its heading around an owner. */
+void func_150B0A60(u8 *owner, u8 *context, f32 *forward, f32 *side,
+                   f32 *position, s16 *heading) {
+    f32 edge;
+    f32 fraction;
+    f32 offset;
+
+    *heading = (s32)(*(f32 *)(owner + 0x40) * D_8009F870 - 128.0f);
+    edge = func_150ADA68() * 248.0f;
+    fraction = func_150ADA68() + -0.5f;
+    if (edge < 122.0f) {
+        offset = -31.5f;
+        position[0] = forward[0] * offset + (side[0] * fraction) * 122.0f;
+        position[1] = 0.0f;
+        position[2] = forward[1] * offset + (side[1] * fraction) * 122.0f;
+    } else {
+        edge -= 122.0f;
+        offset = 61.0f;
+        if (edge < 63.0f) {
+            offset = -offset;
+            *heading += 64;
+        } else {
+            *heading -= 64;
+        }
+        position[0] = (forward[0] * 63.0f) * fraction + side[0] * offset;
+        position[1] = 0.0f;
+        position[2] = (forward[1] * 63.0f) * fraction + side[1] * offset;
+    }
+    position[0] += *(f32 *)(owner + 0x14);
+    position[1] += *(f32 *)(context + 0x118);
+    position[2] += *(f32 *)(owner + 0x1C);
 }
 
 void func_150B0C34(s32 arg0) {

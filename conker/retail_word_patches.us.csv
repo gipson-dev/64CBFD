@@ -46398,3 +46398,8 @@ game_83300,func_15060D54,0x17c,0xc812,0xc012,-,-,Normalize proved actor-table al
 game_83300,func_15060D54,0x180,0x272f0001,0x27190001,-,-,Normalize proved actor-table aliases and closed loop register/scheduling differences,,,false
 game_83300,func_15060D54,0x19c,0x17010002,0x15e10002,-,-,Normalize proved actor-table aliases and closed loop register/scheduling differences,,,false
 game_83300,func_15060D54,0x1a8,0x55e80003,0x57280003,-,-,Normalize proved actor-table aliases and closed loop register/scheduling differences,,,false
+generated_DDB60,func_150B0A60,0xf4,0x460E1081,0x3C01427C,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
+generated_DDB60,func_150B0A60,0xf8,0x3C01427C,0x44818000,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
+generated_DDB60,func_150B0A60,0xfc,0x44818000,0x3C014274,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
+generated_DDB60,func_150B0A60,0x100,0x3C014274,0x44819000,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
+generated_DDB60,func_150B0A60,0x104,0x44819000,0x460E1081,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false

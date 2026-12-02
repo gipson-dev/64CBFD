@@ -1,6 +1,18 @@
 # Current Decomp Status
 
 
+## Randomized owner edge sampler matched
+
+[Note 2822](WORKING_NOTES/2822-game-randomized-owner-edge-sampler-match-20261202.md):
+func_150B0A60 now samples an oriented owner-relative edge position and heading
+through the recovered six-argument ABI. All117 words/frame32 match:112 direct
+words plus five proved independent scheduling guards, without insertions,
+omissions or profile changes. Five neighbors, pools and protected data remain
+unchanged. Production **4,797/5,525 (86.82%) total**, Game
+**4,124/4,852 (85.00%)**; zero drift,728 different, **176 more to90%**.
+Guest/native, original RNG/caller, actualMake,16 rebases, paired suites and
+strict full-image gates pass. The wider90% goal remains active.
+
 ## Actor slot link clearer matched
 
 [Note 2821](WORKING_NOTES/2821-game-actor-slot-link-clearer-match-20261202.md):

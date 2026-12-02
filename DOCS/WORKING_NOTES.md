@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
+- [x] [Randomized owner edge sampler, Note 2822](WORKING_NOTES/2822-game-randomized-owner-edge-sampler-match-20261202.md): 117 words/frame32; 112 direct words/five proved scheduling guards; five neighbors preserved; 4,797/5,525 (86.82%); 176 more to90%.
+- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
 - [x] [Actor slot link clearer, Note 2821](WORKING_NOTES/2821-game-actor-slot-link-clearer-match-20261202.md): 117 retail words/frame 0; 114 raw words, 31 proved guards/three insertions; 88 neighbors preserved; 4,796/5,525 (86.81%); 177 more to 90%.
-- [ ] Qualify the next remaining Game candidate; retain parked work and frozen host Release.
+- [x] Qualified func_150B0A60 in [Note 2822](WORKING_NOTES/2822-game-randomized-owner-edge-sampler-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 
