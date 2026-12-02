@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Weighted vertex and channel state 0x21, Note 2836](WORKING_NOTES/2836-game-weighted-channel-state21-match-20261202.md): 113 words/frame0x50; 89 checked replacements and one proved reload omission; 4,811/5,525 (87.08%); 162 more to90%.
+- [x] [Object setup-mode dispatcher, Note 2837](WORKING_NOTES/2837-game-object-setup-mode-match-20261202.md): 121 words/frame0x20; ten checked replacements and one delay-load insertion; 4,812/5,525 (87.10%); 161 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Weighted vertex and channel state 0x21, Note 2836](WORKING_NOTES/2836-game-weighted-channel-state21-match-20261202.md): 113 words/frame0x50; 89 checked replacements and one proved reload omission; 4,811/5,525 (87.08%); 162 more to90%.
+- [x] Qualified func_15083384 in [Note 2837](WORKING_NOTES/2837-game-object-setup-mode-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

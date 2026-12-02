@@ -47218,3 +47218,13 @@ game_36680,func_1500BC7C,0x180,0x26100008,0x00409825,-,-,Restore proved weighted
 game_36680,func_1500BC7C,0x190,0x240D0021,0x240E0021,-,-,Restore proved weighted interpolation and final channel-state schedule; positive count contract,,,false
 game_36680,func_1500BC7C,0x194,0x8FA20060,0x8FA20060,-,-,Restore proved weighted interpolation and final channel-state schedule; positive count contract,,,true
 game_36680,func_1500BC7C,0x198,0xA02D0000,0xA02E0000,R_MIPS_LO16:D_800DDBD0,R_MIPS_LO16:D_800DDBD0,Restore proved weighted interpolation and final channel-state schedule; positive count contract,,,false
+generated_AEB40,func_15083384,0x14,0x10200067,0x10200068,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0x3c,0x5040005E,0x5040005F,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0x44,0x1000005B,0x1000005C,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0x54,0x10000057,0x10000058,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0x60,0x10000054,0x10000055,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0x6c,0x10000051,0x10000052,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0x84,0x1000004B,0x1000004C,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0xc4,0x5120003C,0x5120003D,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0xd8,0x10000036,0xAC8B0094,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,,,false
+generated_AEB40,func_15083384,0xdc,0xAC8B0094,0x10000037,-,-,Restore proved setup-mode delay-load clone and crossing branch distances,0x8FB9001C,,false

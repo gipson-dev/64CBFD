@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Object setup-mode dispatcher matched
+
+[Note 2837](WORKING_NOTES/2837-game-object-setup-mode-match-20261202.md): func_15083384 recovers full-word setup dispatch, flag masks, linked-byte initialization and animation requests. All121 words/frame0x20 match with ten checked replacements and one proved delay-load insertion. The30-entry table, both callers, SDK32 native/guest checks, both padders, eight Make stages,16 links and the zero-exclusion image audit pass. Production **4,812/5,525 (87.10%) total**, Game **4,139/4,852 (85.31%)**; zero drift,713 different, **161 more to90%**. Goal active.
+
 ## Weighted vertex and channel state 0x21 matched
 
 [Note 2836](WORKING_NOTES/2836-game-weighted-channel-state21-match-20261202.md): func_1500BC7C emits weighted vertices and writes channel state0x21 after the final helper. All113 words/frame0x50 match with89 checked replacements and one proved positive-path reload omission. Frozen callback counts1..6 are qualified; zero-count C return parity is excluded. Guest/native, original caller, both padders, five-stage Make,16 links and the zero-exclusion image audit pass. Production **4,811/5,525 (87.08%) total**, Game **4,138/4,852 (85.28%)**; zero drift,714 different, **162 more to90%**. Goal active.

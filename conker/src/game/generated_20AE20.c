@@ -123,7 +123,7 @@ void func_151E6BFC(void);
 void func_151E55A8(void);
 s32 func_1517EFDC(void);
 s32 func_15082A44(u8 *, s32, s32, s32, s32);
-void func_15083384(struct127 *, u8);
+void func_15083384(struct127 *, s32);
 void func_1505E650(struct127 *, u16, f32, f32, f32, f32, s32);
 
 void func_151DD970(void) {
@@ -956,7 +956,7 @@ void func_151E7F60(s32 arg0, s32 arg1) {
         if (object_id == 0x3B) {
             *(u8 *)&object->pad68 = arg0 + 1;
         }
-        func_15083384(object, object_entry->setup_id);
+        func_15083384(object, (u8)object_entry->setup_id);
         func_1505E650(object, 0xF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
     }
 }
