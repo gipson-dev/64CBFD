@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Actor pivot steering, Note 2824](WORKING_NOTES/2824-game-actor-pivot-steering-direct-match-20261202.md): 115 direct C words/frame32, one alignment word; no guards or profile changes; 4,799/5,525 (86.86%); 174 more to90%.
+- [x] [Actor matrix pulse, Note 2825](WORKING_NOTES/2825-game-actor-matrix-pulse-match-20261202.md): 114 words/frame184, 112 direct plus two multiply-order guards; 4,800/5,525 (86.88%); 173 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Actor pivot steering, Note 2824](WORKING_NOTES/2824-game-actor-pivot-steering-direct-match-20261202.md): 115 direct C words/frame32, one alignment word; no guards or profile changes; 4,799/5,525 (86.86%); 174 more to90%.
+- [x] Qualified func_1512D070 in [Note 2825](WORKING_NOTES/2825-game-actor-matrix-pulse-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

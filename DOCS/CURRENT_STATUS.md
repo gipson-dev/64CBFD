@@ -1,6 +1,16 @@
 # Current Decomp Status
 
 
+## Actor matrix pulse matched
+
+[Note 2825](WORKING_NOTES/2825-game-actor-matrix-pulse-match-20261202.md):
+func_1512D070 now updates the pulse phase/amplitude and concatenates its two-axis
+scale matrix. The114-word body/frame184 has112 direct words plus two proved
+finite multiply-order guards. Guest/native, three caller windows, actualMake,
+16 carry links and strict complete-image gates pass. Production
+**4,800/5,525 (86.88%) total**, Game **4,127/4,852 (85.06%)**;
+zero drift,725 different, **173 more to90%**. The wider90% goal remains active.
+
 ## Actor pivot steering directly matched
 
 [Note 2824](WORKING_NOTES/2824-game-actor-pivot-steering-direct-match-20261202.md):

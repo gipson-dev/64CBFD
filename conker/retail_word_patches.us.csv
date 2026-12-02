@@ -46422,3 +46422,5 @@ generated_13D350,func_15113C88,0x130,0x10000002,0x10000001,-,-,Normalize proved 
 generated_13D350,func_15113C88,0x134,0x24020001,0x00001025,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,false
 generated_13D350,func_15113C88,0x138,0x00001025,0x00001025,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,true
 generated_13D350,func_15113C88,0x198,0x5420FFB1,0x5420FFB2,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,false
+generated_159940,func_1512D070,0x13c,0x46001382,0x46020382,-,-,Normalize finite binary32 matrix-pulse multiply operand order,,,false
+generated_159940,func_1512D070,0x168,0x46001282,0x46020282,-,-,Normalize finite binary32 matrix-pulse multiply operand order,,,false
