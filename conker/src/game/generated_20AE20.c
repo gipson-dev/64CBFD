@@ -542,8 +542,56 @@ s32 func_151E43DC() {
     return 0;
 }
 
-s32 func_151E4BD8() {
-    return 0;
+extern u8 D_8008FE2C, D_800E0A86;
+extern s8 D_800AB68C[];
+extern u16 D_8008FDC0;
+extern s8 D_800E0AC0, D_800E0AC1, D_800E0AC2, D_800E0AC3;
+extern s16 D_800AB7BC[];
+/* Resolve the selected menu action after checking the active player slots. */
+void func_151E4BD8(void) {
+    s8 *menu;
+    s8 action;
+    s8 multiplePlayers = 0;
+    s32 sequence;
+
+    D_8008FE2C = 0;
+    D_800BEAC1 = 0;
+    D_8008FDA4 = 0;
+    menu = D_8008FDD4;
+    D_800E0A90 = 0;
+    action = D_800AB68C[menu[0x42] * 10 + 7];
+    D_8008FDC0 &= 0xF369;
+    if (D_800AB68C[menu[0x42] * 10 + 5] >= 0) {
+        if (D_800E0AC0 == 1) multiplePlayers++;
+        if (D_800E0AC1 == 1) multiplePlayers++;
+        if (D_800E0AC2 == 1) multiplePlayers++;
+        if (D_800E0AC3 == 1) multiplePlayers++;
+        multiplePlayers = multiplePlayers >= 2;
+    }
+    if (action < 0 || multiplePlayers != 0) {
+        if (action == -2 && (s8)D_800E0A86 == 0) {
+            D_800E0B94 = 6;
+            D_8008FD80 = 2;
+            D_8008FDC0 = 0;
+            return;
+        }
+        sequence = 29;
+        if (multiplePlayers == 0) {
+            D_800E0B94 = 3;
+        } else {
+            D_800E0B94 = 6;
+            D_8008FD80 = 4;
+        }
+    } else {
+        D_800E0B94 = 6;
+        sequence = D_800AB7BC[action * 2];
+        D_8008FD80 = 1;
+    }
+    D_800D2E40 = 0;
+    func_1501C730(6, sequence, 0, 0, 1);
+    func_151E557C();
+    D_8008FD8C = 1;
+    D_8008FD90 = 1;
 }
 
 void func_151E4DC4() {

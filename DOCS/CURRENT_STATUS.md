@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Menu-action dispatcher matched
+
+[Note 2838](WORKING_NOTES/2838-game-menu-action-dispatch-match-20261202.md): func_151E4BD8 restores signed menu/player selection, scene request and completion writes. All123 words/frame0x20 match with42 proved register/schedule replacements, no insertions or omissions. Both callers,224 table bytes,59 neighbors, guest/native checks, three actual Make stages,16 links and a closed zero-exclusion image audit pass. Production **4,813/5,525 (87.11%) total**, Game **4,140/4,852 (85.33%)**; zero drift,712 different, **160 more to90%**. Goal active.
+
 ## Object setup-mode dispatcher matched
 
 [Note 2837](WORKING_NOTES/2837-game-object-setup-mode-match-20261202.md): func_15083384 recovers full-word setup dispatch, flag masks, linked-byte initialization and animation requests. All121 words/frame0x20 match with ten checked replacements and one proved delay-load insertion. The30-entry table, both callers, SDK32 native/guest checks, both padders, eight Make stages,16 links and the zero-exclusion image audit pass. Production **4,812/5,525 (87.10%) total**, Game **4,139/4,852 (85.31%)**; zero drift,713 different, **161 more to90%**. Goal active.

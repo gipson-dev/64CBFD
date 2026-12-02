@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Object setup-mode dispatcher, Note 2837](WORKING_NOTES/2837-game-object-setup-mode-match-20261202.md): 121 words/frame0x20; ten checked replacements and one delay-load insertion; 4,812/5,525 (87.10%); 161 more to90%.
+- [x] [Menu-action dispatcher, Note 2838](WORKING_NOTES/2838-game-menu-action-dispatch-match-20261202.md): 123 words/frame0x20;42 checked register/schedule replacements;4,813/5,525 (87.11%);160 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Object setup-mode dispatcher, Note 2837](WORKING_NOTES/2837-game-object-setup-mode-match-20261202.md): 121 words/frame0x20; ten checked replacements and one delay-load insertion; 4,812/5,525 (87.10%); 161 more to90%.
+- [x] Qualified func_151E4BD8 in [Note 2838](WORKING_NOTES/2838-game-menu-action-dispatch-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 
