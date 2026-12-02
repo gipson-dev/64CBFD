@@ -1,6 +1,20 @@
 # Current Decomp Status
 
 
+## Accumulator burst matched
+
+[Note 2818](WORKING_NOTES/2818-game-accumulator-burst-match-20261201.md):
+func_1515B21C matches246words in its264-byte frame. Semantic C restores the
+strict floating threshold, retained flags,112-byte descriptor,40-byte payload
+and post-helper accumulator reload.130 proved guards have no insertions or
+omissions. The current owner gate verifies64 compact pool bytes and26 literal
+sites. Five prior expected literal offsets are rebased with unchanged values;
+all11 padded neighbors and protected data stay unchanged.
+Production **4,793/5,525 (86.75%) total**, Game **4,120/4,852 (84.91%)**;
+zero drift,732different and **180 more to90%**. Paired suites, actual Make,
+16rebases and independent full-image gates pass with zero exclusions. Continue
+the remaining Game inventory; the broader90% goal stays active.
+
 ## Ten-effect burst matched
 
 [Note 2817](WORKING_NOTES/2817-game-ten-effect-burst-match-20261201.md):

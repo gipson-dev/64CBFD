@@ -101,8 +101,106 @@ void func_1515AF90(s16 slot) {
     }
 }
 
-s32 func_1515B21C() {
-    return 0;
+typedef struct {
+    f32 scale;
+    u8 mode04, mode05, choice06, choice07;
+    f32 firstRate, secondRate, initialScale, inverseScale;
+    u8 mode18, mode19, choice1A, choice1B;
+    f32 firstVelocity, secondVelocity, upperHeight;
+} AccumulatorPayload1515B21C;
+typedef struct {
+    u32 flags;
+    s32 field04;
+    s16 mode08, lifetime;
+    s32 field0C, field10;
+    u8 color14, color15, color16, color17, color18, color19, color1A, opacity;
+    u8 alpha, resource;
+    s16 field1E, field20, field22;
+    f32 field24, scaleX, scaleY;
+    GroundPoint1515AF90 position;
+    f32 field3C, field40, field44, field48, angle, field50, field54;
+    u32 renderFlags;
+    u8 retained5C[4], mode60, mode61, mode62;
+    s8 mode63;
+    u8 retained64[12];
+} AccumulatorDescriptor1515B21C;
+typedef struct {
+    AccumulatorPayload1515B21C payload;
+    AccumulatorDescriptor1515B21C descriptor;
+} AccumulatorWorkspace1515B21C;
+extern const f32 D_800A6438, D_800A643C, D_800A6440, D_800A6444;
+extern const f32 D_800A6448, D_800A644C, D_800A6450, D_800A6454;
+void *func_151303BC(void *, u8, s32);
+
+/* Consume accumulated emissions, retaining the original strict FP threshold. */
+void func_1515B21C(struct260 *owner) {
+    u32 retained;
+    AccumulatorWorkspace1515B21C work;
+    GroundPayload1515AF90 *state;
+    void *created;
+
+    state = (GroundPayload1515AF90 *)((u8 *)owner + 0x28);
+    state->zero += state->scale * D_800BE9A4; /* zero is the emission accumulator. */
+    if (1.0f < state->zero) {
+        work.descriptor.resource = 47;
+        work.descriptor.mode08 = 0xC01;
+        work.descriptor.flags = 0x200005;
+        work.descriptor.field04 = 0;
+        work.descriptor.color1A = 0;
+        work.descriptor.color19 = 0;
+        work.descriptor.color18 = 0;
+        work.descriptor.color17 = 0;
+        work.descriptor.color16 = 0;
+        work.descriptor.color15 = 0;
+        work.descriptor.color14 = 0;
+        work.descriptor.field10 = 0;
+        work.descriptor.field0C = 0;
+        work.descriptor.alpha = 255;
+        work.descriptor.field22 = 0;
+        work.descriptor.field24 = 0.0f;
+        work.descriptor.renderFlags = 0x3207;
+        work.descriptor.mode60 = 5;
+        work.descriptor.mode61 = 5;
+        work.descriptor.mode62 = 4;
+        work.descriptor.mode63 = -1;
+        work.descriptor.position = state->position;
+        work.descriptor.field3C = 0.0f;
+        work.descriptor.field40 = 0.0f;
+        work.descriptor.field44 = 0.0f;
+        work.descriptor.field1E = 50;
+        work.descriptor.field20 = 5;
+        work.payload.mode04 = 0;
+        work.payload.mode05 = 0;
+        work.payload.mode18 = 0;
+        work.payload.mode19 = 0;
+        work.descriptor.field48 = 0.0f;
+        work.descriptor.field50 = 0.0f;
+        work.payload.initialScale = 1.2000000476837158f;
+        work.payload.inverseScale = 0.8333333134651184f;
+        work.payload.upperHeight = state->upperHeight;
+        if (func_150ADA20() & 1) work.descriptor.renderFlags |= 0x40;
+        if (func_150ADA20() & 1) work.descriptor.renderFlags |= 0x80;
+        do {
+            work.descriptor.angle = (func_150ADA68() * 12.0f) * 0.10000000149011612f;
+            work.descriptor.lifetime = (u32)func_150ADA20() % 152U + 150;
+            work.descriptor.opacity = (u32)func_150ADA20() % 151U + 55;
+            work.payload.scale = func_150ADA68() * 200.0f + 100.0f;
+            work.descriptor.scaleX = work.payload.scale;
+            work.descriptor.scaleY = work.payload.scale;
+            work.payload.choice06 = (u32)func_150ADA20() % 5U + 4;
+            work.payload.choice07 = (u32)func_150ADA20() % 5U + 4;
+            work.payload.firstRate = (func_150ADA68() * 0.25f + 0.15000000596046448f) * work.payload.scale;
+            work.payload.secondRate = (func_150ADA68() * 0.25f + 0.15000000596046448f) * work.payload.scale;
+            work.payload.choice1A = (func_150ADA20() & 3) + 2;
+            work.payload.choice1B = (func_150ADA20() & 3) + 2;
+            work.payload.firstVelocity = (func_150ADA68() * 0.07000000029802322f + 0.05999999865889549f) * work.payload.scale;
+            work.payload.secondVelocity = (func_150ADA68() * 0.07000000029802322f + 0.05999999865889549f) * work.payload.scale;
+            work.descriptor.field54 = (func_150ADA68() * 1005.0f + 600.0f) * 0.0010000000474974513f;
+            created = func_151303BC(&work.descriptor, 2, 40);
+            if (created != NULL) memcpy((u8 *)created + 0xA8, &work.payload, 40);
+            state->zero -= 1.0f;
+        } while (1.0f < state->zero);
+    }
 }
 
 void func_1515B5F4(arg0)

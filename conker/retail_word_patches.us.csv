@@ -46133,13 +46133,13 @@ generated_188440,func_1515AF90,0x23c,0xafae0014,0xafad0014,-,-,"Restore proved g
 generated_188440,func_1515AF90,0x240,0xafad0010,0xafac0010,-,-,"Restore proved ground-ring register and independent schedule roles; retain retail NOPs and payload reloads, omit dead cosine spill",,,false
 generated_188440,func_1515AF90,0x244,0xb2403,0xa2403,-,-,"Restore proved ground-ring register and independent schedule roles; retain retail NOPs and payload reloads, omit dead cosine spill",,,false
 generated_188440,func_1515B674,0x50,0x3c010000,0x240f0019,R_MIPS_HI16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
-generated_188440,func_1515B674,0x54,0xc43e0000,0x24180001,R_MIPS_LO16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
+generated_188440,func_1515B674,0x54,0xc43e0020,0x24180001,R_MIPS_LO16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x58,0x3c01453c,0x24190014,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x5c,0x4481e000,0x2408000c,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x60,0x3c01c2c8,0x240900ff,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x64,0x4481d000,0x240a00ff,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x68,0x3c010000,0x240b00ff,R_MIPS_HI16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
-generated_188440,func_1515B674,0x6c,0xc4380004,0x240c00ff,R_MIPS_LO16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",0x2403000a,-,false
+generated_188440,func_1515B674,0x6c,0xc4380024,0x240c00ff,R_MIPS_LO16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",0x2403000a,-,false
 generated_188440,func_1515B674,0x70,0x3c010000,0xa7af00b0,R_MIPS_HI16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x74,0x240f0019,0xa3b800b6,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x78,0x24180001,0xa7b900b2,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
@@ -46148,7 +46148,7 @@ generated_188440,func_1515B674,0x80,0x2408000c,0xa3a900b7,-,-,"Bind verified bur
 generated_188440,func_1515B674,0x84,0x240900ff,0xa3aa00b8,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x88,0x240a00ff,0xa3ab00b9,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x8c,0x240b00ff,0xa3ac00bb,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",0x2470ffff,-,false
-generated_188440,func_1515B674,0x90,0xc4360008,0x240d00ff,R_MIPS_LO16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
+generated_188440,func_1515B674,0x90,0xc4360028,0x240d00ff,R_MIPS_LO16:.rodata,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x94,0xa7af00b0,0x240e00ff,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x98,0xa3b800b6,0x240f00ff,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x9c,0xa7b900b2,0x241800ff,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
@@ -46188,9 +46188,9 @@ generated_188440,func_1515B674,0x120,0xafab00d8,0x3c110000,-,R_MIPS_HI16:D_8008F
 generated_188440,func_1515B674,0x124,0x26310000,0x4481a000,R_MIPS_LO16:D_8008FD04,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x128,0x24100009,0x26310000,-,R_MIPS_LO16:D_8008FD04,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x170,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A6464,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
-generated_188440,func_1515B674,0x174,0xc424000c,0xc4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6464,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
+generated_188440,func_1515B674,0x174,0xc424002c,0xc4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6464,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x190,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A6468,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
-generated_188440,func_1515B674,0x194,0xc4280010,0xc4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6468,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
+generated_188440,func_1515B674,0x194,0xc4280030,0xc4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6468,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x1ec,0x26080,0x27080,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x1f0,0x22c6821,0x22e7821,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x1f4,0x8db90000,0x8df90000,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
@@ -46217,3 +46217,133 @@ generated_188440,func_1515B674,0x294,0xafaf0014,0xafa80014,-,-,"Bind verified bu
 generated_188440,func_1515B674,0x298,0xafae0010,0xafb80010,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x2c8,0x104400,0x105400,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
 generated_188440,func_1515B674,0x2d0,0x88403,0xa8403,-,-,"Bind verified burst literals and restore proved private initialization, fixed-count loop setup and temporary registers",,,false
+generated_188440,func_1515B21C,0x4,0xf7be0038,0xf7bc0030,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xc,0x4481f000,0x4481e000,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2c,0xf7bc0030,0xf7be0038,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x8c,0x4612f03c,0x4612e03c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xa0,0xa3ae00b1,0x0,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xa4,0xa7af009c,0xa3ae00b1,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xa8,0xafb80094,0xa7af009c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xac,0xafa00098,0xafb80094,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xb0,0xa3a000ae,0xafa00098,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xb4,0xa3a000ad,0xa3a000ae,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xb8,0xa3a000ac,0xa3a000ad,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xbc,0xa3a000ab,0xa3a000ac,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xc0,0xa3a000aa,0xa3a000ab,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xc4,0xa3a000a9,0xa3a000aa,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xc8,0xa3a000a8,0xa3a000a9,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xcc,0xafa000a4,0xa3a000a8,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xd0,0xafa000a0,0xafa000a4,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xd4,0xa3b900b0,0xafa000a0,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xd8,0xa7a000b6,0xa3b900b0,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xdc,0xafa800ec,0xa7a000b6,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xe0,0xa3a900f4,0xe7a000b8,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xe4,0xa3aa00f5,0xafa800ec,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xe8,0xa3ab00f6,0xa3a900f4,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xec,0xa3ac00f7,0xa3aa00f5,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xf0,0xe7a000b8,0xa3ab00f6,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xf4,0x8e010000,0xa3ac00f7,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xf8,0x27ad00c4,0x8e010000,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0xfc,0x24190032,0x27ad00c4,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x100,0xada10000,0x24190032,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x104,0x8e180004,0xada10000,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x108,0x24080005,0x8e180004,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x10c,0xadb80004,0x24080005,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x110,0x8e010008,0xadb80004,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x114,0xada10008,0x8e010008,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x118,0x3c010000,0xada10008,R_MIPS_HI16:.rodata,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x11c,0xc4240000,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800A6438,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x120,0x3c010000,0xc4240000,R_MIPS_HI16:.rodata,R_MIPS_LO16:D_800A6438,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x124,0xc4260004,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800A643C,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x128,0xa7b900b2,0xc4260000,-,R_MIPS_LO16:D_800A643C,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x12c,0xa7a800b4,0xe7a000d0,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x130,0xa3a00070,0xe7a000d4,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x134,0xa3a00071,0xe7a000d8,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x138,0xa3a00084,0xa7b900b2,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x13c,0xa3a00085,0xa7a800b4,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x140,0xe7a000d0,0xa3a00070,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x144,0xe7a000d4,0xa3a00071,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x148,0xe7a000d8,0xa3a00084,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x14c,0xe7a000dc,0xa3a00085,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x150,0xe7a000e4,0xe7a000dc,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x154,0xe7a4007c,0xe7a000e4,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x158,0xe7a60080,0xe7a4007c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x15c,0xc60a0014,0xe7a60080,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x160,0xc000000,0xc60a0014,R_MIPS_26:func_150ADA20,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x164,0xe7aa0090,0xc000000,-,R_MIPS_26:func_150ADA20,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x168,0x30490001,0xe7aa0090,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x16c,0x11200003,0x30490001,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x170,0x8faa00ec,0x11200003,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x174,0x354b0040,0x8faa00ec,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x178,0xafab00ec,0x354b0040,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x17c,0xc000000,0xafab00ec,R_MIPS_26:func_150ADA20,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x180,0x0,0xc000000,-,R_MIPS_26:func_150ADA20,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x184,0x304c0001,0x0,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x188,0x11800004,0x304c0001,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x18c,0x3c010000,0x11800004,R_MIPS_HI16:.rodata,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x190,0x8faf00ec,0x3c014140,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x194,0x35ee0080,0x8faf00ec,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x198,0xafae00ec,0x35ee0080,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x19c,0xc43c0008,0xafae00ec,R_MIPS_LO16:.rodata,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1a0,0x3c010000,0x4481f000,R_MIPS_HI16:.rodata,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1a4,0xc43a000c,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800A6440,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1a8,0x3c010000,0xc43a0000,R_MIPS_HI16:.rodata,R_MIPS_LO16:D_800A6440,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1ac,0xc4380010,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800A6444,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1b0,0x3c013e80,0xc4380000,-,R_MIPS_LO16:D_800A6444,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1b4,0x4481b000,0x3c010000,-,R_MIPS_HI16:D_800A6448,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1b8,0x27b5006c,0xc4360000,-,R_MIPS_LO16:D_800A6448,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1bc,0x27b40094,0x3c013e80,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1c0,0x24130097,0x4481a000,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1c4,0x24120098,0x27b5006c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1c8,0x24110005,0x27b40094,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1cc,0xc000000,0x24130097,R_MIPS_26:func_150ADA68,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1d0,0x0,0x24120098,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1d4,0x3c014140,0x24110005,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1d8,0x44814000,0xc000000,-,R_MIPS_26:func_150ADA68,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1dc,0x3c010000,0x0,R_MIPS_HI16:.rodata,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1e0,0xc4320014,0x461e0202,R_MIPS_LO16:.rodata,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1e4,0x46080402,0x3c010000,-,R_MIPS_HI16:D_800A644C,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1e8,0x0,0xc4300000,-,R_MIPS_LO16:D_800A644C,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1ec,0x46128102,0x46104482,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x1f4,0xe7a400e0,0xe7b200e0,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x244,0x44813000,0x44812000,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x24c,0x44814000,0x44815000,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x250,0x46060282,0x46040182,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x254,0x46085500,0x460a3080,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x258,0xe7b400bc,0xe7a200bc,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x25c,0xe7b400c0,0xe7a2006c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x264,0xe7b4006c,0xe7a200c0,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2b0,0x46160402,0x46140202,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2b4,0xc7b4006c,0xc7b2006c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2b8,0x46188480,0x46164400,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2bc,0x46149102,0x46128102,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2c8,0x46160182,0x46140182,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2cc,0xc7b4006c,0xc7a8006c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2d0,0x46183280,0x46163280,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2d4,0x46145202,0x46085402,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x2dc,0xe7a80078,0xe7b00078,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x300,0x461a0402,0x46180482,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x304,0xc7b4006c,0xc7a6006c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x308,0x461c8480,0x461a9100,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x30c,0x46149102,0x46062282,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x314,0xe7a40088,0xe7aa0088,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x318,0x461a0182,0x46180202,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x31c,0xc7b4006c,0xc7b2006c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x320,0x461c3280,0x461a4400,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x324,0x46145202,0x46128102,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x32c,0xe7a8008c,0xe7a4008c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x330,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A6450,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x334,0xc4300018,0xc4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6450,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x33c,0x44812000,0x44814000,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x340,0x46100482,0x46060282,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x344,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A6454,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x348,0xc42a001c,0xc4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A6454,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x358,0x46049180,0x46085400,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x35c,0x460a3202,0x46128102,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x364,0xe7a800e8,0xe7a400e8,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x37c,0xc6100010,0xc6060010,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x380,0x461e8481,0x461c3281,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x384,0xe6120010,0xe60a0010,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x388,0xc6040010,0xc6080010,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x38c,0x4604f03c,0x4608e03c,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false
+generated_188440,func_1515B21C,0x394,0x4501ff8d,0x4501ff90,-,-,Bind verified emitter literals and normalize proved descriptor initialization and loop temporary scheduling,,,false

@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-01
 
+- [x] [Accumulator burst, Note 2818](WORKING_NOTES/2818-game-accumulator-burst-match-20261201.md):246words/frame264;130 proved guards, no insertions/omissions; checked shared pool;4,793/5,525 (86.75%);180 more to90%.
+- [ ] Audit the remaining Game unmatched inventory and qualify the next candidate.
+
+## Latest qualification - 2026-12-01
+
 - [x] [Ten-effect burst, Note 2817](WORKING_NOTES/2817-game-ten-effect-burst-match-20261201.md): 200 words/frame248;85 proved guards/four insertions; checked literal gate;4,792/5,525 (86.73%);181 more to90%.
-- [ ] Qualify func_1515B21C next; preserve parked candidates and frozen host Release.
+- [x] Qualify func_1515B21C: completed in [Note 2818](WORKING_NOTES/2818-game-accumulator-burst-match-20261201.md).
 
 ## Latest qualification - 2026-12-01
 

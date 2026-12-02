@@ -475,9 +475,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: CFLAGS += -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: RETAIL_POOL_CHECK := check_record_display_list_renderer_151582c8_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: ../tools/check_record_display_list_renderer_151582c8_pool.py ../tools/experiments/game_record_display_list_renderer_151582c8_manifest.json
 
-# Verify the burst's five immutable literals and complete compact owner before padding.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: RETAIL_POOL_CHECK := check_ten_effect_burst_1515b674_pool.py
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: ../tools/check_ten_effect_burst_1515b674_pool.py ../tools/experiments/game_ten_effect_burst_1515b674_manifest.json
+# Verify both emitters' thirteen immutable literals and complete owner before padding.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: RETAIL_POOL_CHECK := check_accumulator_burst_1515b21c_pool.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: ../tools/check_accumulator_burst_1515b21c_pool.py ../tools/experiments/game_accumulator_burst_1515b21c_manifest.json
 
 # Original assembly bodies in generated slices still need retail function padding.
 $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
