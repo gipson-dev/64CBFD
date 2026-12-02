@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Randomized owner edge sampler, Note 2822](WORKING_NOTES/2822-game-randomized-owner-edge-sampler-match-20261202.md): 117 words/frame32; 112 direct words/five proved scheduling guards; five neighbors preserved; 4,797/5,525 (86.82%); 176 more to90%.
+- [x] [Record resource activation, Note 2823](WORKING_NOTES/2823-game-record-resource-activation-match-20261202.md): 115 words/frame72; 97 direct aligned words/19 proved guards, one unreachable clear omitted; caller prototype repaired with unchanged complete object; 4,798/5,525 (86.84%); 175 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Randomized owner edge sampler, Note 2822](WORKING_NOTES/2822-game-randomized-owner-edge-sampler-match-20261202.md): 117 words/frame32; 112 direct words/five proved scheduling guards; five neighbors preserved; 4,797/5,525 (86.82%); 176 more to90%.
+- [x] Qualified func_15113C88 in [Note 2823](WORKING_NOTES/2823-game-record-resource-activation-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

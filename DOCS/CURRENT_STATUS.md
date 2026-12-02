@@ -1,6 +1,17 @@
 # Current Decomp Status
 
 
+## Record resource activation matched
+
+[Note 2823](WORKING_NOTES/2823-game-record-resource-activation-match-20261202.md):
+func_15113C88 now maintains each record's resource through live player/session
+gates. All115 words/frame72 match:97 direct aligned words plus19 proved guards,
+including one unreachable raw Boolean clear omission. The caller-local void
+declaration is repaired; its complete object is unchanged. Both owners, guest/
+native semantics, actualMake,16 rebases and strict full-image checks pass.
+Production **4,798/5,525 (86.84%) total**, Game **4,125/4,852 (85.02%)**;
+zero drift,727 different, **175 more to90%**. The wider90% goal remains active.
+
 ## Randomized owner edge sampler matched
 
 [Note 2822](WORKING_NOTES/2822-game-randomized-owner-edge-sampler-match-20261202.md):

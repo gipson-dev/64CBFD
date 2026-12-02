@@ -185,8 +185,54 @@ s32 func_151137D4() {
     return 0;
 }
 
-s32 func_15113C88() {
-    return 0;
+#include "structs.h"
+extern u8 D_800C3658, D_800C35EA;
+s32 func_150859AC(s16, s16);
+s32 func_15022B08(s32, s32);
+void *func_1510D970(s32, void *, s32, s32, s32);
+void func_1516972C(struct102 *);
+
+/* Maintain each record's resource using its player and session gates. */
+void func_15113C88(void) {
+    s32 index;
+    s32 player;
+    s32 blocked;
+    s32 enabled;
+    u32 offset;
+    u8 *record;
+
+    index = 0;
+    offset = 0;
+    if (D_800DBEF0 > 0) {
+        do {
+            record = D_800DBEF4 + offset;
+            blocked = 0;
+            for (player = 0; player < D_80082FA0; player++) {
+                if (func_150859AC((s16)player, 0) != 0 && record[0x8B + player] == 0) {
+                    blocked = 1;
+                    break;
+                }
+            }
+            if (!(record[0x70] & 8) && record[0x4C] != 0 &&
+                      (record[0x4F] & 0x10) != 0x10 && !blocked &&
+                      (D_800C3658 != 0 || D_800C35EA != 1 || func_15022B08(index, 0) != 0) &&
+                      (record[0x4F] & 1)) {
+                enabled = 1;
+            } else {
+                enabled = 0;
+            }
+            if (enabled) {
+                if (*(struct102 **)(record + 0x94) == NULL) {
+                    *(struct102 **)(record + 0x94) = func_1510D970(1, record, 0, 1, 0);
+                }
+            } else if (*(struct102 **)(record + 0x94) != NULL) {
+                func_1516972C(*(struct102 **)(record + 0x94));
+                *(struct102 **)(record + 0x94) = NULL;
+            }
+            index++;
+            offset += 0xA0;
+        } while (index < D_800DBEF0);
+    }
 }
 
 s32 func_15113E54() {
