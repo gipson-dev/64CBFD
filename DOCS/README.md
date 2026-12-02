@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Actor lifetime dispatcher, Note 2826](WORKING_NOTES/2826-game-actor-lifetime-dispatch-match-20261202.md): 119 words/frame40, 75 direct plus44 proved lifetime/schedule guards; 4,801/5,525 (86.90%); 172 more to90%.
+- [x] [Actor effect and sound packet, Note 2827](WORKING_NOTES/2827-game-actor-effect-sound-packet-match-20261202.md):112 words/frame136,110 direct plus two independent schedule guards;4,802/5,525 (86.91%);171 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Actor lifetime dispatcher, Note 2826](WORKING_NOTES/2826-game-actor-lifetime-dispatch-match-20261202.md): 119 words/frame40, 75 direct plus44 proved lifetime/schedule guards; 4,801/5,525 (86.90%); 172 more to90%.
+- [x] Qualified func_15138120 in [Note 2827](WORKING_NOTES/2827-game-actor-effect-sound-packet-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

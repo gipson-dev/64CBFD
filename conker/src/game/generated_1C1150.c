@@ -314,11 +314,13 @@ void func_15194AB4(u8 *arg0) {
     }
 }
 
+void func_15138120(struct102 *, s32, u8);
+
 void func_15194B1C(u8 *arg0) {
     s32 temp_v0 = func_15134070(arg0);
 
     if (temp_v0 != 0x63) {
-        func_15138120(arg0, temp_v0, 0);
+        func_15138120((struct102 *)arg0, temp_v0, 0);
     }
     func_15136C3C(arg0, 1, 1, 1, 1, 1, 0xFF, 1);
     func_15194AB4(arg0);

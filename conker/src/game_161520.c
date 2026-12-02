@@ -49,7 +49,7 @@ s32 func_15137C64();
 s32 func_15137E60();
 void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
     f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
-s32 func_15138120();
+void func_15138120(struct102 *, s32, u8);
 struct ActorEffectSurface;
 void func_151382E0(Position161520 *, s32, struct ActorEffectSurface *, u8, s32);
 s32 func_15138424();
@@ -561,9 +561,82 @@ s32 func_151380B4(struct102 *arg0, s32 arg1, s32 arg2) {
     func_15143134((arg1 << 4) + (s32)&D_800A3FD8, arg2, temp + 0x300, arg1);
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15138120.s. */
-s32 func_15138120() {
-    return 0;
+/* Actor-attached effect and positional sound packet. */
+typedef struct {
+    u8 ownerTag;
+    u8 pad01[3];
+    u8 *owner;
+    u8 attachment;
+    u8 pad09[3];
+    f32 parameters[6];
+    u8 mode;
+    u8 pad25;
+    s16 activeFrames;
+    s16 restartDelay;
+    s16 lifetime;
+    s16 soundHandle;
+    s8 startCallback;
+    s8 transformCallback;
+    s8 updateCallback;
+    u8 pad31[3];
+    f32 rate;
+    u8 flags;
+    s8 finishCallback;
+} ActorSoundEffect161520;
+extern u8 D_800A4058[], D_800A4068[];
+
+/* Attach the selected actor effect and keep its positional sound handle.
+ * Category 2 has no attached effect; special descriptors use actor lifetime flags.
+ * Unassigned packet padding retains its original guest stack contents. */
+void func_15138120(struct102 *actor, s32 type, u8 attached) {
+    ActorSoundEffect161520 packet;
+    u8 *descriptor = (u8 *)&D_800A3FD8 + type * 16;
+    s32 category = descriptor[0xE];
+
+    if (category == 2) {
+        return;
+    }
+    packet.ownerTag = ((u8 *)actor)[0x3B];
+    packet.owner = (u8 *)actor;
+    if (attached != 0) {
+        packet.attachment = 12;
+    } else {
+        packet.attachment = 1;
+    }
+    packet.parameters[0] = 0.0f;
+    packet.parameters[1] = 0.0f;
+    packet.parameters[2] = 0.0f;
+    packet.parameters[3] = 0.0f;
+    packet.parameters[5] = 0.0f;
+    packet.parameters[4] = 20.0f;
+    packet.mode = 2;
+    packet.activeFrames = 40;
+    packet.restartDelay = 16;
+    if (descriptor == D_800A4058 || descriptor == D_800A4068) {
+        if (*(u32 *)((u8 *)actor + 0x94) & 0xE) {
+            packet.lifetime = 120;
+        } else {
+            packet.lifetime = 240;
+        }
+    } else {
+        packet.lifetime = 600;
+    }
+    packet.startCallback = 5;
+    if (category == 0) {
+        packet.transformCallback = 5;
+    } else {
+        packet.transformCallback = 6;
+    }
+    packet.updateCallback = -1;
+    packet.flags = 0;
+    packet.finishCallback = -1;
+    packet.rate = 1.0f;
+    packet.soundHandle = func_1000FA64(0x4FE,
+        (s16)(s32)*(f32 *)((u8 *)actor + 0x14),
+        (s16)(s32)*(f32 *)((u8 *)actor + 0x18),
+        (s16)(s32)*(f32 *)((u8 *)actor + 0x1C),
+        24000, 600, 300, (s32)func_1000EBC4, (void *)120, 0, 0, 0);
+    func_15134DAC((s32)&packet, 0);
 }
 
 /* Point effect descriptor passed to the trail factory. */

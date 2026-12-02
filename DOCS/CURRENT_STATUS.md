@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor effect and sound packet matched
+
+[Note 2827](WORKING_NOTES/2827-game-actor-effect-sound-packet-match-20261202.md):func_15138120 now builds its actor effect packet and sound request. All112 words/frame136 match with110 direct words and two independent schedule guards. Typed caller repairs preserve all neighboring objects. Guest/native, original caller, six-stage Make, twelve relocation-link and zero-exclusion image gates pass. Production **4,802/5,525 (86.91%) total**, Game **4,129/4,852 (85.10%)**; zero drift,723 different, **171 more to90%**. The wider90% goal remains active.
+
 ## Actor lifetime dispatcher matched
 
 [Note 2826](WORKING_NOTES/2826-game-actor-lifetime-dispatch-match-20261202.md):

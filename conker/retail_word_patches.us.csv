@@ -46468,3 +46468,5 @@ generated_15F680,func_151321D0,0x188,0x26040038,0x2C450001,-,-,Normalize proved 
 generated_15F680,func_151321D0,0x18c,0x2C450001,0x30A800FF,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
 generated_15F680,func_151321D0,0x190,0x30A300FF,0x01002825,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
 generated_15F680,func_151321D0,0x194,0x5060000D,0x50A0000D,-,-,Normalize proved actor expiry register lifetime and independent copy schedule,,,false
+game_161520,func_15138120,0xb8,0x24190078,0x240800F0,-,-,Restore independent actor-effect lifetime constant-load schedule,,,false
+game_161520,func_15138120,0xbc,0x240800F0,0x24190078,-,-,Restore independent actor-effect lifetime constant-load schedule,,,false
