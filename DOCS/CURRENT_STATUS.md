@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor state update naturally matched
+
+[Note 2849](WORKING_NOTES/2849-game-actor-state-update-match-20261203.md): func_15052590 restores the complete actor-state callback,116 words/frame40 directly from C with no new guards. The SDK actor/caller boundary, two uncredited placeholder ABI repairs, execution, relocations and full production image qualify. Production **4,824/5,525 (87.31%) total**, Game **4,151/4,852 (85.55%)**; zero drift,701 different, **149 more to90%**. Goal active.
+
 ## Composite attachment preset matched
 
 [Note 2848](WORKING_NOTES/2848-game-composite-attachment-preset-match-20261203.md): func_150F0A24 restores the complete116-byte descriptor and original three-argument composite submission. All114 words/frame144 match with83 checked guards and no insertion/omission. Caller storage,43 neighbors, execution, ABI, relocations and every image byte qualify. Production **4,823/5,525 (87.29%) total**, Game **4,150/4,852 (85.53%)**; zero drift,702 different, **150 more to90%**. Goal active.

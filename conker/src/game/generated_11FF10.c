@@ -53,7 +53,9 @@ void func_150585F0(MovementActor34F4 *, f32);
 void func_15059140(MovementActor34F4 *);
 u16 func_1505A630(f32, f32, s32);
 f32 func_1505A5CC(MovementInput34F4 *);
-void func_15052590(MovementActor34F4 *);
+/* This callback consumes the SDK actor record behind the local movement view. */
+struct struct127;
+void func_15052590(struct struct127 *);
 void func_1506E8D8(void);
 void func_1506E5FC(void);
 void func_1505959C(MovementActor34F4 *, s32);
@@ -389,7 +391,7 @@ disabled_done:
             actor->animation = 8;
             actor->mode = 1;
         }
-        func_15052590(actor);
+        func_15052590((struct struct127 *)actor);
         if (D_800CC26D != 0) {
             if (actor->depth > 30.0f) {
                 D_800D1580 = 0xFF010074;

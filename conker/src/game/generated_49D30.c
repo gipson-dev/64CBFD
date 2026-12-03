@@ -603,7 +603,7 @@ s32 func_150242F8();
 s32 func_1501EC38();
 s32 func_15020EC4();
 s32 func_150229E4(struct127 *actor);
-s32 func_1502178C();
+s32 func_1502178C(struct127 *, s32, s32);
 s32 func_1501E81C();
 /* Advance the slot timestamp and refresh the 25 active actor records. */
 void func_1501DE18(s32 slot) {
@@ -877,7 +877,8 @@ s32 func_15020EC4() {
     return 0;
 }
 
-s32 func_1502178C() {
+/* Unfinished body; retain the original actor, slot and index input ABI. */
+s32 func_1502178C(struct127 *actor, s32 slot, s32 index) {
     return 0;
 }
 
@@ -1070,7 +1071,7 @@ void func_15022528(s32 group) {
             if (record->kind == 2) {
                 actor = func_15083E90(record->actorId);
                 if (actor != NULL) {
-                    func_1502178C(actor, group, index);
+                    func_1502178C((struct127 *)actor, group, index);
                 }
             }
             count = D_800C363A[group];

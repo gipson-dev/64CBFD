@@ -11,14 +11,26 @@ s32 func_1504CB98();
 s32 func_150511E8();
 s32 func_15051558();
 s32 func_15052260();
-s32 func_15052590();
+void func_15052590(struct127 *);
 s32 func_15052760();
 s32 func_150528C8();
-void func_15053750();
+void func_15053750(struct127 *);
 s32 func_150538CC();
 s32 func_15054A94();
-s32 func_15054F74();
+s32 func_15054F74(struct127 *);
 /* End generated placeholder declarations. */
+
+extern f32 D_80099344;
+void func_150AFC68(s32, s32, s32, s32, u8, s32);
+s32 func_150229E4(struct127 *);
+void func_1504BB88(struct127 *);
+s32 func_15056B08(s32);
+void func_150585F0(struct127 *, f32);
+void func_150597FC(struct127 *);
+s32 func_150562FC(struct127 *);
+s32 func_150535F4(struct127 *);
+s32 func_1502178C(struct127 *, s32, s32);
+
 
 void func_15052F9C(struct127 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9);
 void func_1505327C(struct127 *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4);
@@ -1110,8 +1122,51 @@ void func_1505250C(struct127 *arg0, s32 arg1) {
 }
 
 /* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15052590.s. */
-s32 func_15052590() {
-    return 0;
+/* Advance actor effects, movement, health gating and final state transitions. */
+void func_15052590(struct127 *actor) {
+    if (actor->unk25C & 0x80) {
+        actor->unk25C &= ~0x80;
+        func_150AFC68(D_800C3E78, 3, 0x3FC, 6, 255, 0);
+        func_150AFC68(D_800C3E78, 2, 0x3FC, 6, 255, 0);
+    }
+
+    if (D_800C35EA == 1) {
+        /* Retail reads the first byte of this legacy word declaration. */
+        if (((u8 *)&D_800C3654)[0] == 0) {
+            return;
+        }
+        if (func_150229E4(actor) != 0) {
+            return;
+        }
+    }
+
+    func_15053750(actor);
+    func_1504BB88(actor);
+    actor->unk80 = 10;
+    if (actor->stunned == 0) {
+        /* The unfinished callee retains its integer address parameter. */
+        func_15056B08((s32)actor);
+    } else if (actor->unk13D == 0) {
+        func_150585F0(actor, 0.05f);
+    }
+
+    actor->unk40 = (s16)(actor->unk7A + 0x4000) * 0.005493164f;
+    func_15059140(actor);
+    if ((0.0f == actor->unk28) && ((actor->unk184 & 0x1F) == 0xE)) {
+        actor->health = 0;
+    }
+
+    func_150597FC(actor);
+    if (actor->unk13D != 0) {
+        func_150562FC(actor);
+    } else {
+        actor->unkC4 += (0.0f - actor->unkC4) * D_80099344;
+    }
+
+    func_15054F74(actor);
+    if (func_150535F4(actor) == 0) {
+        func_1502178C(actor, 0, -1);
+    }
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15052760.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_77AD0/func_15052760.s")
@@ -1403,7 +1458,7 @@ s32 func_15054A94() {
 }
 
 /* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15054F74.s. */
-s32 func_15054F74() {
+s32 func_15054F74(struct127 *actor) {
     return 0;
 }
 // void func_15054F74(struct127 *arg0) {

@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Composite attachment preset, Note 2848](WORKING_NOTES/2848-game-composite-attachment-preset-match-20261203.md): func_150F0A24 restores all114 words/frame144 with83 checked guards, no insertion/omission, compatible caller position storage and43 fixed neighbors. Execution, ABI, relocation and strict production image checks passed. Total4,823/5,525 (87.29%);150 more to90%.
+- [x] [Actor state update, Note 2849](WORKING_NOTES/2849-game-actor-state-update-match-20261203.md): func_15052590 restores116 words/frame40 directly from C with no new guards. Actor/caller ABI, two explicitly uncredited placeholder repairs, execution, relocations and strict production image checks passed. Total4,824/5,525 (87.31%);149 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Composite attachment preset, Note 2848](WORKING_NOTES/2848-game-composite-attachment-preset-match-20261203.md): func_150F0A24 restores all114 words/frame144 with83 checked guards, no insertion/omission, compatible caller position storage and43 fixed neighbors. Execution, ABI, relocation and strict production image checks passed. Total4,823/5,525 (87.29%);150 more to90%.
+- [x] Qualified func_15052590 in [Note 2849](WORKING_NOTES/2849-game-actor-state-update-match-20261203.md).
 
 ## Latest qualification - 2026-12-03
 
