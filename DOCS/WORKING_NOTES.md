@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Actor state update, Note 2849](WORKING_NOTES/2849-game-actor-state-update-match-20261203.md): func_15052590 restores116 words/frame40 directly from C with no new guards. Actor/caller ABI, two explicitly uncredited placeholder repairs, execution, relocations and strict production image checks passed. Total4,824/5,525 (87.31%);149 more to90%.
+- [x] [Actor death/state dispatch, Note 2850](WORKING_NOTES/2850-game-actor-death-state-dispatch-match-20261203.md): func_15053430 restores111 semantic C words/frame56. Nine checked layout rows retain all113 retail words with two tail insertions and no omissions. Execution, ABI, boundary, relocation and strict production image checks passed. Total4,825/5,525 (87.33%);148 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Actor state update, Note 2849](WORKING_NOTES/2849-game-actor-state-update-match-20261203.md): func_15052590 restores116 words/frame40 directly from C with no new guards. Actor/caller ABI, two explicitly uncredited placeholder repairs, execution, relocations and strict production image checks passed. Total4,824/5,525 (87.31%);149 more to90%.
+- [x] Qualified func_15053430 in [Note 2850](WORKING_NOTES/2850-game-actor-death-state-dispatch-match-20261203.md).
 
 ## Latest qualification - 2026-12-03
 

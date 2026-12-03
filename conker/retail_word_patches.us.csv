@@ -47539,3 +47539,12 @@ generated_11C2B0,func_150F0A24,0x190,0x240500FF,0xA3A9008F,-,-,Normalize composi
 generated_11C2B0,func_150F0A24,0x194,0x24060001,0x27A4001C,-,-,Normalize composite attachment preset compiler register allocation and independent scheduling,,,false
 generated_11C2B0,func_150F0A24,0x198,0xE7A00030,0x240500FF,-,-,Normalize composite attachment preset compiler register allocation and independent scheduling,,,false
 generated_11C2B0,func_150F0A24,0x19c,0xE7A00034,0x24060001,-,-,Normalize composite attachment preset compiler register allocation and independent scheduling,,,false
+game_77AD0,func_15053430,0x30,0x1000005d,0x1000005f,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
+game_77AD0,func_15053430,0x60,0x10000051,0x10000053,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
+game_77AD0,func_15053430,0x108,0x10000027,0x10000029,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
+game_77AD0,func_15053430,0x124,0x10000020,0x10000022,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
+game_77AD0,func_15053430,0x13c,0x1000001a,0x1000001c,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
+game_77AD0,func_15053430,0x174,0x1000000c,0x1000000e,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
+game_77AD0,func_15053430,0x18c,0x10000006,0x10000008,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
+game_77AD0,func_15053430,0x1a0,0x24050001,0x24050001,-,-,Retain retail return branch before its existing result-one delay word,0x10000002,-,false
+game_77AD0,func_15053430,0x1a4,0x24020001,0x24020001,-,-,Retain unreachable retail fallback result after its existing result-one word,0x00001025,-,false

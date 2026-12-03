@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor death/state dispatch matched
+
+[Note 2850](WORKING_NOTES/2850-game-actor-death-state-dispatch-match-20261203.md): func_15053430 restores the actor transition callback with111 semantic C words/frame56. Nine checked layout rows restore all113 retail words, including two compiler-eliminated tail words; no omissions. SDK ABI, provider mutations, both256-entry tables, native/guest, caller windows and the complete production image qualify. Production **4,825/5,525 (87.33%) total**, Game **4,152/4,852 (85.57%)**; zero drift,700 different, **148 more to90%**. Goal active.
+
 ## Actor state update naturally matched
 
 [Note 2849](WORKING_NOTES/2849-game-actor-state-update-match-20261203.md): func_15052590 restores the complete actor-state callback,116 words/frame40 directly from C with no new guards. The SDK actor/caller boundary, two uncredited placeholder ABI repairs, execution, relocations and full production image qualify. Production **4,824/5,525 (87.31%) total**, Game **4,151/4,852 (85.55%)**; zero drift,701 different, **149 more to90%**. Goal active.

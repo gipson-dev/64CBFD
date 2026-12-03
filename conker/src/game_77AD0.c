@@ -20,6 +20,11 @@ s32 func_15054A94();
 s32 func_15054F74(struct127 *);
 /* End generated placeholder declarations. */
 
+void func_151669A0(s32, s32, s32, f32, u8, s32);
+s32 func_1507D754(struct127 *);
+void func_15055B0C(struct127 *, s32);
+
+
 extern f32 D_80099344;
 void func_150AFC68(s32, s32, s32, s32, u8, s32);
 s32 func_150229E4(struct127 *);
@@ -1332,8 +1337,57 @@ void func_15052F9C(struct127 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 // }
 
 s32 func_15053430(struct127 *arg0);
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15053430.s. */
-s32 func_15053430(struct127 *arg0) {
+/* Original assembly: asm/nonmatchings/game_77AD0/func_15053430.s. */
+/* Choose the actor death transition from the captured actor-definition flags. */
+s32 func_15053430(struct127 *actor) {
+    u8 flags;
+    s32 result;
+
+    if (actor->id == 0xFF) {
+        func_15060F28(actor, 1);
+        return 1;
+    } else {
+        flags = D_800D1C90[actor->id]->data.i.unk0;
+        if ((actor->unk10E != 0) && (actor->unk10E < 0xF0)) {
+            func_1505D2B8(actor, 9);
+            return 0;
+        }
+
+        result = 0;
+        if ((actor->unk10E < 0xF0) && (flags & 0x20)) {
+            func_151669A0((s32)actor->x_position,
+                         (s32)(actor->y_position + 50.0f),
+                         (s32)actor->z_position, 0.5f, 255, 0);
+        }
+        if (flags & 4) {
+            result = func_1507D754(actor);
+        }
+        if (flags & 2) {
+            actor->interaction_state = 42;
+            return 1;
+        }
+        if (flags & 0x80) {
+            func_15055B0C(actor, 1200);
+            return 1;
+        }
+        if (flags & 1) {
+            func_15053694(actor);
+            return 1;
+        }
+        if (flags & 0x40) {
+            D_800D2110[actor->unk13F] = 1250;
+            func_15060F28(actor, 1);
+            return 1;
+        }
+        if (result == 1) {
+            func_150536D0(actor);
+            return 1;
+        }
+        if (result == 0) {
+            func_15060F28(actor, 1);
+        }
+        return 1;
+    }
     return 0;
 }
 
