@@ -3,8 +3,12 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Stage threshold factory, Note 2851](WORKING_NOTES/2851-game-stage-threshold-factory-match-20261203.md): func_1516295C restores its13-argument SDK factory and explicit header/payload overlap. All115words/frame104 match with23checked FPR/local-read rows, no insertions or omissions. The typed caller keeps its full padded object unchanged. Native/guest, full original caller/helpers, relocation and zero-exclusion production checks pass. Total4,826/5,525 (87.35%);147more to90%.
+- [x] [Directional menu records, Note 2852](WORKING_NOTES/2852-game-directional-menu-records-match-20261203.md): `func_150B7220` restores four descriptor submissions. All 116 words and the 128-byte frame match using 106 checked replacement rows, with no insertions or omissions. The ordinary C/o32 relation, SDK/native/guest checks, complete original caller, relocations, and zero-exclusion production image qualify. Raw private-frame reflection remains an explicit limitation. Total **4,827 / 5,525 (87.37%)**; **146 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Stage threshold factory, Note 2851](WORKING_NOTES/2851-game-stage-threshold-factory-match-20261203.md): func_1516295C restores its13-argument SDK factory and explicit header/payload overlap. All115words/frame104 match with23checked FPR/local-read rows, no insertions or omissions. The typed caller keeps its full padded object unchanged. Native/guest, full original caller/helpers, relocation and zero-exclusion production checks pass. Total4,826/5,525 (87.35%);147more to90%.
 
 ## Latest qualification - 2026-12-03
 

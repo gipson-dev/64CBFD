@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Directional menu records matched
+
+[Note 2852](WORKING_NOTES/2852-game-directional-menu-records-match-20261203.md): `func_150B7220` restores four directional descriptor submissions and its four-word interface. All 116 words and the 128-byte frame match using 106 checked replacement rows, with no insertions or omissions. The ordinary C/o32 relation is explicit; literal padded fault and reflective states match retail. SDK/native/guest checks, the complete original caller, and the strict production image qualify. Production is **4,827 / 5,525 (87.37%) total**, Game **4,154 / 4,852 (85.61%)**; zero drift, 698 different, and **146 more to 90%**. Goal active.
+
 ## Stage threshold factory matched
 
 [Note 2851](WORKING_NOTES/2851-game-stage-threshold-factory-match-20261203.md): func_1516295C restores the13-argument factory and its overlapping header/48-byte payload. All115words/frame104 match using23checked FPR/local-read rows, zero insertions or omissions. The typed caller keeps all82owner routines and its complete padded object fixed. Actual production, SDK/native/guest, full retail caller/helpers and strict image qualify. Production **4,826/5,525 (87.35%) total**, Game **4,153/4,852 (85.59%)**; zero drift,699different, **147more to90%**. Goal active.

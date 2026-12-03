@@ -172,27 +172,6 @@ void func_150B71A8(u8 *arg0) {
     }
 }
 
-s32 func_150B7220() {
-    return 0;
-}
-
-void func_150B73F0(u8 *arg0) {
-    s32 scale;
-    s32 x;
-    s32 y;
-
-    scale = (*(s16 *)(arg0 + 0x24) << 16) / *(s32 *)(arg0 + 0x1C);
-    x = (((*(s16 *)(arg0 + 0x20) - *(s16 *)(arg0 + 0x18)) * scale) >> 16) +
-        *(s16 *)(arg0 + 0x18);
-    y = (((*(s16 *)(arg0 + 0x22) - *(s16 *)(arg0 + 0x1A)) * scale) >> 16) +
-        *(s16 *)(arg0 + 0x1A);
-    *(f32 *)(arg0 + 0x2C) = (f32)x;
-    *(f32 *)(arg0 + 0x30) = (f32)y;
-}
-
-extern u8 D_800918DC[];
-void *func_15169968(void *);
-
 typedef struct {
     u8 *asset;
     u8 *secondaryAsset;
@@ -223,6 +202,92 @@ typedef struct {
     u8 field39;
     u8 reserved3A[2];
 } MenuRecordDescriptorE4070;
+
+extern s32 D_800BE638;
+extern u8 D_80091924[];
+void *func_15169900(void *, s32);
+
+/* Submit four directional menu records using the shared descriptor. */
+void func_150B7220(s32 x, s32 y, s32 duration, s32 priority) {
+    MenuRecordDescriptorE4070 descriptor;
+    s32 centerY = y;
+    s32 extent;
+    s32 coordinate;
+    u32 packedX;
+    u32 packedY;
+
+    packedX = (u32)x << 16;
+    packedY = (u16)centerY;
+    descriptor.asset = D_80091924;
+    descriptor.field08 = packedX | packedY;
+    descriptor.field0C = duration;
+    descriptor.field14 = duration;
+    descriptor.field18 = 0;
+    descriptor.field24 = 0;
+    descriptor.field26 = 0;
+    descriptor.field28 = 0x1000;
+    descriptor.field2A = 0x1000;
+    descriptor.field2C = 16;
+    descriptor.field2E = 16;
+    descriptor.field30 = 7;
+    descriptor.field31 = 2;
+    descriptor.field32 = 255;
+    descriptor.field33 = 0;
+    descriptor.field34 = 0;
+    descriptor.field35 = 255;
+    descriptor.field36 = 7;
+    descriptor.field37 = 17;
+    extent = x;
+    if (x < (D_800BE638 >> 1)) {
+        extent = (s32)((u32)D_800BE638 - (u32)x);
+    }
+    coordinate = (s32)((u32)centerY - (u32)extent);
+    descriptor.field10 = packedX | ((u32)coordinate & 0xFFFF);
+    descriptor.field39 = 0;
+    descriptor.field16 = 0;
+    descriptor.field1C = (f32)x;
+    descriptor.field20 = (f32)coordinate;
+    func_15169900(&descriptor, priority);
+
+    coordinate = (s32)((u32)centerY + (u32)extent);
+    descriptor.field10 = packedX | ((u32)coordinate & 0xFFFF);
+    descriptor.field39 = 8;
+    descriptor.field20 = (f32)coordinate;
+    func_15169900(&descriptor, priority);
+
+    coordinate = (s32)((u32)x - (u32)extent);
+    descriptor.field1C = (f32)coordinate;
+    descriptor.field10 = ((u32)coordinate << 16) | packedY;
+    descriptor.field39 = 4;
+    descriptor.field16 = 0x100;
+    descriptor.field20 = (f32)centerY;
+    func_15169900(&descriptor, priority);
+
+    coordinate = (s32)((u32)x + (u32)extent);
+    descriptor.field10 = ((u32)coordinate << 16) | packedY;
+    descriptor.field39 = 0;
+    descriptor.field1C = (f32)coordinate;
+    func_15169900(&descriptor, priority);
+}
+
+void func_150B73F0(u8 *arg0) {
+    s32 scale;
+    s32 x;
+    s32 y;
+
+    scale = (*(s16 *)(arg0 + 0x24) << 16) / *(s32 *)(arg0 + 0x1C);
+    x = (((*(s16 *)(arg0 + 0x20) - *(s16 *)(arg0 + 0x18)) * scale) >> 16) +
+        *(s16 *)(arg0 + 0x18);
+    y = (((*(s16 *)(arg0 + 0x22) - *(s16 *)(arg0 + 0x1A)) * scale) >> 16) +
+        *(s16 *)(arg0 + 0x1A);
+    *(f32 *)(arg0 + 0x2C) = (f32)x;
+    *(f32 *)(arg0 + 0x30) = (f32)y;
+}
+
+extern u8 D_800918DC[];
+void *func_15169968(void *);
+
+
 
 /* Replace the menu record from its fixed descriptor, then select state 3. */
 void func_150B7484(void) {
