@@ -970,8 +970,56 @@ s32 func_1511D9E4() {
     return 0;
 }
 
-s32 func_1511DBC4() {
-    return 0;
+extern f32 D_800A3210, D_800A3214;
+s32 allocate_memory(s32, s32, s32, s32);
+f32 cosf(f32);
+
+/* Update the object's four-mode angle state and retained phase. */
+void func_1511DBC4(u8 *object) {
+    s32 mode;
+    f32 *state;
+    f32 *existing = *(f32 **)(object + 0x7C);
+
+    if (existing == NULL) {
+        existing = (f32 *)allocate_memory(16, 1, 0, 0);
+        *(f32 **)(object + 0x7C) = existing;
+        existing[0] = 0.0f;
+        existing[1] = 0.0f;
+        existing[2] = 0.0f;
+        existing[3] = D_800A3210;
+        state = existing;
+    } else {
+        state = existing;
+    }
+    mode = object[0x73] & 3;
+    if (mode == 0) {
+        *(f32 *)(object + 8) = 0.0f;
+    } else if (mode == 3) {
+        *(f32 *)(object + 8) = 90.0f;
+        *(f32 *)(object + 8) += cosf(state[0] * D_800A3214) * 0.5f;
+        state[0] += 3.0f * (f32)D_800BE9E4;
+    } else if (mode == 2) {
+        if (*(f32 *)(object + 8) == 0.0f) {
+            state[1] = 0.0f;
+            state[2] = 0.0f;
+        }
+        state[2] += state[3];
+        state[1] += state[2];
+        *(f32 *)(object + 8) += state[1];
+        if (90.0f <= *(f32 *)(object + 8)) {
+            mode = 3;
+            *(f32 *)(object + 8) = 90.0f;
+        }
+    } else {
+        if ((f32)D_800BE9E4 < *(f32 *)(object + 8)) {
+            *(f32 *)(object + 8) -= (f32)D_800BE9E4;
+        } else {
+            *(f32 *)(object + 8) = 0.0f;
+            mode = 0;
+        }
+    }
+    object[0x73] &= ~3;
+    object[0x73] |= mode;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_1511DD98.s")

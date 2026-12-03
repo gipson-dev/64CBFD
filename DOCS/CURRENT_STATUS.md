@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Object angle modes matched
+
+[Object angle modes, Note 2853](WORKING_NOTES/2853-game-object-angle-modes-match-20261203.md): `func_1511DBC4` emits all 117 words and its 40-byte frame directly from C, with zero guards. SDK, native/guest, original callback dispatcher, GNU rebases, and the zero-exclusion production image qualify. Total **4,828 / 5,525 (87.38%)**; **145 more to 90%**.
+
 
 ## Directional menu records matched
 

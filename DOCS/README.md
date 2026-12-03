@@ -1,10 +1,14 @@
 # Documentation
 
+## Latest qualification - 2026-12-03
+
+- [x] [Object angle modes, Note 2853](WORKING_NOTES/2853-game-object-angle-modes-match-20261203.md): `func_1511DBC4` emits all 117 words and its 40-byte frame directly from C, with zero guards. SDK, native/guest, original callback dispatcher, GNU rebases, and the zero-exclusion production image qualify. Total **4,828 / 5,525 (87.38%)**; **145 more to 90%**.
+- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
 
 ## Latest qualification - 2026-12-03
 
 - [x] [Directional menu records, Note 2852](WORKING_NOTES/2852-game-directional-menu-records-match-20261203.md): `func_150B7220` restores four descriptor submissions. All 116 words and the 128-byte frame match using 106 checked replacement rows, with no insertions or omissions. The ordinary C/o32 relation, SDK/native/guest checks, complete original caller, relocations, and zero-exclusion production image qualify. Raw private-frame reflection remains an explicit limitation. Total **4,827 / 5,525 (87.37%)**; **146 more to 90%**.
-- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
 
 ## Latest qualification - 2026-12-03
 
