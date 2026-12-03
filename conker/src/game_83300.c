@@ -30,7 +30,7 @@ void func_15056A00(void *, u8, u8);
 s32 func_15056B08(s32 arg0);
 void func_150597FC(struct127 *);
 s32 func_15059C84(s32 arg0);
-s32 func_1505A770(s32 arg0);
+void func_1505A770(struct127 *);
 s32 func_1505A9AC();
 s32 func_1505C7D8(void *arg0, s32 arg1);
 s32 func_1505D408();
@@ -964,9 +964,31 @@ f32 func_1505A72C(struct127 *arg0, struct127 *arg1) {
     y *= y;
     return sqrtf(x + z + y);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505A770.s. */
-s32 func_1505A770(s32 arg0) {
-    return 0;
+extern f32 D_800994DC;
+
+/* Advance height and vertical velocity before clamping falling speed. */
+void func_1505A770(struct127 *actor) {
+    s32 steps;
+    s32 index;
+    f32 decrement;
+
+    if (actor->unk28 != 0.0f || actor->y_velocity > 0.0f) {
+        decrement = actor->gravity * D_800994DC;
+        steps = (s32)(D_800D1550[0] / D_800994DC);
+        for (index = 0; index < steps; index++) {
+            actor->y_velocity -= decrement;
+            actor->y_position += actor->y_velocity * 0.05f;
+        }
+        if (actor->y_velocity < -500.0f) {
+            actor->y_velocity = -500.0f;
+        }
+    } else {
+        actor->y_velocity -= actor->gravity * D_800D1550[0];
+        actor->y_position += actor->y_velocity * D_800D1550[0] * 0.5f;
+        if (actor->y_velocity < -500.0f) {
+            actor->y_velocity = -500.0f;
+        }
+    }
 }
 // a big one, but could be ok
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505A9AC.s. */

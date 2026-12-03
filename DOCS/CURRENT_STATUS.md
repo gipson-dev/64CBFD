@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Vertical motion matched
+
+[Note 2844](WORKING_NOTES/2844-game-vertical-motion-match-20261203.md): func_1505A770 restores height/velocity integration and falling-speed clamp. All143 words/frame0 emit naturally from C with no guards; the existing literal-parent padder option preserves runtime data. Both complete padders,88 neighbors, seven caller contracts, guest/native aliases, GNU rebases and every-byte image prediction pass. Production **4,819/5,525 (87.22%) total**, Game **4,146/4,852 (85.45%)**; zero drift,706 different, **154 more to90%**. Goal active.
+
 ## Actor interaction request matched
 
 [Note 2843](WORKING_NOTES/2843-game-actor-interaction-request-match-20261203.md): func_150597FC restores the masked player scan and gated actor request. All115 words/frame0x18 match through six proved guards, one restored pure comparison and no omissions. The new attachment halfword preserves97 existing offsets and all non-padding widths; all305 conservative C owners/312 compiler commands and complete debugger type records are audited. Both padders,88 neighbors, caller/ABI, guest/native, independent rebases and every-byte image prediction pass. Production **4,818/5,525 (87.20%) total**, Game **4,145/4,852 (85.43%)**; zero drift,707 different, **155 more to90%**. Goal active.
