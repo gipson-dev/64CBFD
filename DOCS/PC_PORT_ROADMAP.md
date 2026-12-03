@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Actor-link flag pass, Note 2839](WORKING_NOTES/2839-game-actor-link-flag-direct-match-20261202.md): 105 direct words/frame0x80; zero guards;4,814/5,525 (87.13%);159 more to90%.
+- [x] [Actor effect-handle manager, Note 2840](WORKING_NOTES/2840-game-actor-effect-handle-match-20261202.md): 119 final words/frame0x48; 10 replacements plus one NOP; 4,815/5,525 (87.15%); 158 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Actor-link flag pass, Note 2839](WORKING_NOTES/2839-game-actor-link-flag-direct-match-20261202.md): 105 direct words/frame0x80; zero guards;4,814/5,525 (87.13%);159 more to90%.
+- [x] Qualified func_1502C1A4 in [Note 2840](WORKING_NOTES/2840-game-actor-effect-handle-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

@@ -41,7 +41,7 @@ void func_1502BEE4(void);
 s32 func_150A0D8C(void);
 s32 func_15113218(void);
 void func_151738C4(s32);
-s32 func_1502C1A4(void);
+void func_1502C1A4(void);
 void func_15113C88(void);
 s32 func_150636F0(void);
 void func_15183D28(void);

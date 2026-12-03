@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 extern u8 *D_8008CA4C[];
 extern s32 D_80082FA0;
 typedef struct { u32 address; u32 reserved[2]; } ActorSegmentRow58F80;
@@ -27,9 +28,22 @@ typedef struct ActorDisplay58F80 {
     s32 active;
     u8 id;
     u8 state;
-    u8 pad6[0x17E];
+    u8 pad6[0x5F];
+    u8 unk65;
+    u8 flags66;
+    u8 pad67[0x21];
+    u8 unk88;
+    u8 pad89[0x43];
+    s16 unkCC;
+    u8 padCE[0x55];
+    u8 unk123;
+    u8 pad124[0x3C];
+    u16 unk160;
+    u8 pad162[0x22];
     u32 flags;
-    u8 pad188[0x1A4];
+    u8 pad188[0x14C];
+    struct102 *effect;
+    u8 pad2D8[0x54];
 } ActorDisplay58F80;
 
 extern ActorDisplay58F80 D_800CC2D0[26];
@@ -293,8 +307,55 @@ void func_1502BEE4(void) {
     D_800C3E70 = 0;
 }
 
-s32 func_1502C1A4() {
-    return 0;
+extern u8 D_800C3638, D_800C3656;
+s32 func_150229E4(struct127 *);
+void *func_1510D970(s32, void *, s32, s32, s32);
+void func_1516972C(struct102 *);
+
+/* Keep each active actor's effect handle in step with its visible views. */
+void func_1502C1A4(void) {
+    ActorDisplay58F80 *actor;
+    s32 visible;
+    s32 view;
+    s32 mode, variant;
+    s32 id;
+
+    actor = D_800CC2D0;
+    do {
+        id = actor->active;
+        if (id != 0) {
+            id = actor->id;
+            visible = 0;
+            if (actor->state != 3 && id != 255 &&
+                actor->unk123 == 0 && (actor->flags66 & 0x10) != 0x10 &&
+                actor->unk160 != 0 && actor->unk65 == 0 &&
+                (D_800C3638 == 0 || D_800C3656 != 0 ||
+                 func_150229E4((struct127 *)actor) != 0) &&
+                (actor->unk88 == 0 || actor->unkCC >= -150)) {
+                for (view = 0; view <= D_80082FA0; view = (s32)((u32)view + 1)) {
+                    if (func_1506196C(actor, view) != 0) {
+                        visible = 1;
+                    }
+                }
+            }
+            if (visible != 0) {
+                if (actor->effect == NULL) {
+                    if (actor->id == 0x4D) {
+                        mode = 2;
+                        variant = 1;
+                    } else {
+                        mode = 0;
+                        variant = 0;
+                    }
+                    actor->effect = func_1510D970(0, actor, mode, 0, variant);
+                }
+            } else if (actor->effect != NULL) {
+                func_1516972C(actor->effect);
+                actor->effect = NULL;
+            }
+        }
+        actor++;
+    } while (actor != (ActorDisplay58F80 *)D_800D121C);
 }
 
 void func_1502C380(void) {

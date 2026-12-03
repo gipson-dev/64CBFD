@@ -47270,3 +47270,13 @@ generated_20AE20,func_151E4BD8,0x1bc,0xAFA20010,0xAFA30010,-,-,Restore proved me
 generated_20AE20,func_151E4BD8,0x1c8,0x24020001,0x24030001,-,-,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x1d0,0xA0220000,0xA0230000,R_MIPS_LO16:D_8008FD8C,R_MIPS_LO16:D_8008FD8C,Restore proved menu-action register carriers and independent address/constant schedule,,,false
 generated_20AE20,func_151E4BD8,0x1d8,0xA0220000,0xA0230000,R_MIPS_LO16:D_8008FD90,R_MIPS_LO16:D_8008FD90,Restore proved menu-action register carriers and independent address/constant schedule,,,false
+generated_58F80,func_1502C1A4,0x3c,0x26310000,0x26730000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_80082FA0,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x40,0x26730000,0x26F70000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_800C3638,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x44,0x26F70000,0x27DE0000,R_MIPS_LO16:D_800C3638,R_MIPS_LO16:D_800C3656,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x48,0x27DE0000,0x26310000,R_MIPS_LO16:D_800C3656,R_MIPS_LO16:D_800CC2D0,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x5c,0x1040004D,0x1040004E,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x130,0x52400013,0x52400014,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x144,0x17000013,0x17000014,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x174,0x10000007,0xAE2202D4,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false
+generated_58F80,func_1502C1A4,0x178,0xAE2202D4,0x10000007,-,-,Preserve proved independent address order and result-store branch-delay schedule,0x00000000,-,false
+generated_58F80,func_1502C1A4,0x1a0,0x5628FFAE,0x5628FFAD,-,-,Preserve proved independent address order and result-store branch-delay schedule,,,false

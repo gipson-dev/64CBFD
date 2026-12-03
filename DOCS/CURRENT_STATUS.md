@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor effect-handle manager matched
+
+[Note 2840](WORKING_NOTES/2840-game-actor-effect-handle-match-20261202.md): func_1502C1A4 restores per-actor visibility queries and effect-handle creation/disposal. The final 119-word/frame0x48 slot uses 10 derived replacements and one NOP, with no omissions. All 37 neighbors, 16 caller functions, guest/native checks, 16 actual Make stages, 16 links and a zero-exclusion whole-image audit pass. Production **4,815/5,525 (87.15%) total**, Game **4,142/4,852 (85.37%)**; zero drift, 710 different, **158 more to90%**. Goal active.
+
 ## Actor-link flag pass directly matched
 
 [Note 2839](WORKING_NOTES/2839-game-actor-link-flag-direct-match-20261202.md): func_150619A8 restores the active-actor update and one ordered link propagation pass. All105 words/frame0x80 emit directly with zero guards;88 neighbors,16 caller functions, guest/native checks,16 actual Make stages,16 links and every-byte whole-image audit pass. Production **4,814/5,525 (87.13%) total**, Game **4,141/4,852 (85.35%)**; zero drift,711 different, **159 more to90%**. Goal active.
