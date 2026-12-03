@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor-link flag pass directly matched
+
+[Note 2839](WORKING_NOTES/2839-game-actor-link-flag-direct-match-20261202.md): func_150619A8 restores the active-actor update and one ordered link propagation pass. All105 words/frame0x80 emit directly with zero guards;88 neighbors,16 caller functions, guest/native checks,16 actual Make stages,16 links and every-byte whole-image audit pass. Production **4,814/5,525 (87.13%) total**, Game **4,141/4,852 (85.35%)**; zero drift,711 different, **159 more to90%**. Goal active.
+
 ## Menu-action dispatcher matched
 
 [Note 2838](WORKING_NOTES/2838-game-menu-action-dispatch-match-20261202.md): func_151E4BD8 restores signed menu/player selection, scene request and completion writes. All123 words/frame0x20 match with42 proved register/schedule replacements, no insertions or omissions. Both callers,224 table bytes,59 neighbors, guest/native checks, three actual Make stages,16 links and a closed zero-exclusion image audit pass. Production **4,813/5,525 (87.11%) total**, Game **4,140/4,852 (85.33%)**; zero drift,712 different, **160 more to90%**. Goal active.

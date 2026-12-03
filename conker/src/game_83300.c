@@ -50,7 +50,7 @@ void func_15060BE0(struct127 *);
 void func_15060D54(struct127 *);
 s32 func_150611E8(s32 arg0, s32 arg1);
 void func_150617BC(struct127 *);
-s32 func_150619A8();
+void func_150619A8(void);
 s32 func_15061B4C();
 s32 func_150623F4();
 void func_150626EC(struct127 *, s32);
@@ -1677,9 +1677,49 @@ s32 func_1506196C(u8 *arg0, s32 arg1) {
     }
     return result;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_150619A8.s. */
-s32 func_150619A8() {
-    return 0;
+/* Refresh active-actor flags, then make one ordered pass over queued links. */
+void func_150619A8(void) {
+    struct127 *actor;
+    struct127 *linked;
+    u8 pending[25];
+    s32 count = 0;
+    s32 i, j, index;
+
+    for (i = 0; i < 25; i++) {
+        actor = &D_800CC2D0[i];
+        if (actor->interaction_state != 0) {
+            if (((u8 *)actor)[0x2FD] != 0) {
+                ((u8 *)actor)[0x2FD]--;
+            }
+            func_150617BC(actor);
+            if (func_150623F4(actor) != 0) {
+                actor->unk2FA |= 1;
+            } else {
+                actor->unk2FA &= ~1;
+                if (((u8 *)actor)[0x20B] != 0 ||
+                    ((u8 *)actor)[0x20C] != 0 ||
+                    ((u8 *)actor)[0x20D] != 0 ||
+                    ((u8 *)actor)[0x20E] != 0) {
+                    pending[count++] = i;
+                }
+            }
+        }
+    }
+    if (count != 0) {
+        for (i = 0; i < count; i++) {
+            index = pending[i];
+            actor = &D_800CC2D0[index];
+            for (j = 0; j < 4; j++) {
+                if (((u8 *)actor)[0x20B + j] != 0) {
+                    linked = func_15083E90(((u8 *)actor)[0x20B + j]);
+                    if (linked != 0 && (linked->unk2FA & 1) != 0) {
+                        actor->unk2FA |= 1;
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15061B4C.s. */
 s32 func_15061B4C() {
