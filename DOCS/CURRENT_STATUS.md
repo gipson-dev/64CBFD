@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Composite attachment preset matched
+
+[Note 2848](WORKING_NOTES/2848-game-composite-attachment-preset-match-20261203.md): func_150F0A24 restores the complete116-byte descriptor and original three-argument composite submission. All114 words/frame144 match with83 checked guards and no insertion/omission. Caller storage,43 neighbors, execution, ABI, relocations and every image byte qualify. Production **4,823/5,525 (87.29%) total**, Game **4,150/4,852 (85.53%)**; zero drift,702 different, **150 more to90%**. Goal active.
+
 ## Actor record request callback matched
 
 [Note 2847](WORKING_NOTES/2847-game-actor-record-request-match-20261203.md): func_15071FDC restores actor selection, typed parameter copies, seven-word request ABI and post-call attachment/camera updates. All114 words/frame64 and bindings match with45 guarded words, no insertion/omission. Shared-layout,572 production objects, execution, original indirect caller, relocations and every image byte qualify. Production **4,822/5,525 (87.28%) total**, Game **4,149/4,852 (85.51%)**; zero drift,703 different, **151 more to90%**. Goal active.

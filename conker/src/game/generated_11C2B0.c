@@ -5,6 +5,72 @@ typedef struct {
     f32 x, y, z;
 } EffectRayVector;
 
+typedef EffectRayVector CompositeEffectPosition;
+/* Array transforms and the composite packet share this actual position object. */
+typedef union {
+    CompositeEffectPosition vector;
+    f32 array[3];
+} CompositePositionStorage150F0A24;
+
+typedef struct {
+    s32 baseCount;
+    s32 countRange;
+    CompositeEffectPosition position;
+    f32 field14Base;
+    f32 field18Range;
+    f32 field1CBase;
+    f32 field20Range;
+    f32 radiusBase;
+    f32 radiusRange;
+    s16 firstBase;
+    s16 firstRange;
+    s16 secondBase;
+    s16 secondRange;
+    s32 headerByteBase;
+    s32 headerByteRange;
+    s16 headerShortBase;
+    s16 headerShortRange;
+    u16 field40;
+    u8 fixed42;
+    u8 fixed43;
+    u8 fixed44;
+    u8 byteBase45;
+    u8 byteBase46;
+    u8 byteBase47;
+    u8 byteBase48;
+    u8 byteRange49;
+    u8 byteRange4A;
+    u8 byteRange4B;
+    u8 byteRange4C;
+    u8 byteBase4D;
+    u8 byteBase4E;
+    u8 byteBase4F;
+    u8 byteBase50;
+    u8 byteRange51;
+    u8 byteRange52;
+    u8 byteRange53;
+    u8 byteRange54;
+    u8 byteBase55;
+    u8 byteRange56;
+    u8 fixed57;
+    u8 fixed58;
+    u8 padding59[3];
+    s32 field5C;
+    s32 field60;
+    s16 field64;
+    s16 field66;
+    s16 field68;
+    u8 field6A;
+    u8 padding6B;
+    f32 field6C;
+    s8 field70;
+    s8 field71;
+    u8 privateTail72[2];
+} CompositeEffectInput;
+
+extern f32 D_800A1854, D_800A1858, D_800A185C;
+void func_15152B38(CompositeEffectInput *, u8, s32);
+
 typedef struct {
     u8 opaque0[0x18];
     u8 active;
@@ -55,27 +121,27 @@ extern u8 D_800A1638[4];
 extern f32 D_800A15F0[12];
 s32 func_150EEF80(u8 *, u8, u8, s32);
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
-s32 func_150F0A24();
+void func_150F0A24(CompositePositionStorage150F0A24 *position);
 /* Submit an effect at the selected attachment when its owner mask permits it. */
 /* Retail indexes the four-entry tables without a bounds check. */
 void func_150EEE00(u8 *owner, u8 selector) {
-    f32 position[3];
+    CompositePositionStorage150F0A24 position;
     Header header;
     Header2 coordinates;
     if (!(*(u32 *)(owner + 0x94) & D_800A163C[selector])) {
         func_150EEF80(owner, selector, 0xFF, 1);
         if (*(u8 **)(owner + 0x1D4) != NULL) {
-            func_15143134((f32 *)((u8 *)D_800A15F0 + selector * 12), position,
+            func_15143134((f32 *)((u8 *)D_800A15F0 + selector * 12), position.array,
                 *(u8 **)(owner + 0x1D4) + (D_800A1638[selector] << 6));
             header.unk0 = 3;
             header.unk1 = -1;
             header.unk2 = (u32)func_150ADA20() % 3 + 4;
             header.unk4 = 0;
-            coordinates.unk0 = position[0];
-            coordinates.unk4 = position[1];
-            coordinates.unk8 = position[2];
+            coordinates.unk0 = position.array[0];
+            coordinates.unk4 = position.array[1];
+            coordinates.unk8 = position.array[2];
             func_151602C0(&header, &coordinates, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
-            func_150F0A24(position);
+            func_150F0A24(&position);
         }
     }
 }
@@ -419,8 +485,63 @@ void func_150F0938(s32 context) {
     func_15160A58((u8 *)context, 2, &D_800A1680, 2, 0x12C, 0xD, 0xFF, 0xFF, 0xFF, 0xFF, 0, -1, 0, 0, 0xFF, 1);
 }
 
-s32 func_150F0A24() {
-    return 0;
+/* Submit the fixed nine-plus-random composite effect at the attachment position. */
+void func_150F0A24(CompositePositionStorage150F0A24 *position) {
+    CompositeEffectInput packet;
+    f32 coefficient = D_800A1854;
+    packet.baseCount=9;
+    packet.countRange=6;
+    packet.position=position->vector;
+    packet.field14Base=coefficient;
+    packet.secondBase=-31;
+    packet.headerByteRange=4;
+    packet.secondRange=80;
+    packet.headerByteBase=3;
+    packet.headerShortBase=20;
+    packet.headerShortRange=30;
+    packet.field40=1;
+    packet.fixed42=4;
+    packet.fixed43=2;
+    packet.byteBase46=255;
+    packet.byteBase47=255;
+    packet.firstRange=255;
+    packet.fixed44=3;
+    packet.byteBase45=255;
+    packet.byteBase48=255;
+    packet.byteBase4D=255;
+    packet.byteBase4E=255;
+    packet.byteBase4F=255;
+    packet.byteBase50=255;
+    packet.byteBase55=255;
+    packet.firstBase=0;
+    packet.byteRange49=0;
+    packet.byteRange4A=0;
+    packet.byteRange4B=0;
+    packet.byteRange4C=0;
+    packet.byteRange51=0;
+    packet.byteRange52=0;
+    packet.byteRange53=0;
+    packet.byteRange54=0;
+    packet.byteRange56=0;
+    packet.fixed57=3;
+    packet.fixed58=36;
+    packet.field5C=0x200005;
+    packet.field60=0x60600;
+    packet.field64=8;
+    packet.field66=31;
+    packet.field68=1;
+    packet.field6A=0;
+    packet.field70=-1;
+    packet.field71=0;
+    ((s8 *)packet.privateTail72)[0]=-1;
+    ((s8 *)packet.privateTail72)[1]=-1;
+    packet.field18Range=coefficient;
+    packet.field1CBase=D_800A1858;
+    packet.field20Range=D_800A185C;
+    packet.radiusBase=39.0f;
+    packet.radiusRange=35.0f;
+    packet.field6C=1.0f;
+    func_15152B38(&packet,255,1);
 }
 
 s32 func_150F0BEC() {
