@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Framebuffer marker, Note 2845](WORKING_NOTES/2845-game-framebuffer-marker-match-20261203.md): all140 words and named bindings emit naturally from C, frame8, no guards or shared changes; carried buffer aliases, both padders and every image byte qualified. Total4,820/5,525 (87.24%);153 more to90%.
+- [x] [Framebuffer outline, Note 2846](WORKING_NOTES/2846-game-framebuffer-outline-match-20261203.md): all180 words and bindings emit naturally, frame16, no guards/shared changes; scoped indices and row-bias lifetimes, captured aliases and every image byte qualified. Total4,821/5,525 (87.26%);152 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Framebuffer marker, Note 2845](WORKING_NOTES/2845-game-framebuffer-marker-match-20261203.md): all140 words and named bindings emit naturally from C, frame8, no guards or shared changes; carried buffer aliases, both padders and every image byte qualified. Total4,820/5,525 (87.24%);153 more to90%.
+- [x] Qualified func_15040FCC in [Note 2846](WORKING_NOTES/2846-game-framebuffer-outline-match-20261203.md).
 
 ## Latest qualification - 2026-12-03
 

@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Framebuffer outline matched
+
+[Note 2846](WORKING_NOTES/2846-game-framebuffer-outline-match-20261203.md): func_15040FCC restores the captured-buffer8x8 outline and interior clear. All180 words/frame16 and bindings emit naturally from the retail profile, with scoped pixel indices and hoisted row bias; no guards or shared changes. Three neighbors,720 protected data owners, two saved-register lifetimes, captured aliases, native32, GNU rebases and every image byte qualified. Production **4,821/5,525 (87.26%) total**, Game **4,148/4,852 (85.49%)**; zero drift,704 different, **152 more to90%**. Goal active.
+
 ## Framebuffer marker matched
 
 [Note 2845](WORKING_NOTES/2845-game-framebuffer-marker-match-20261203.md): func_15040D9C restores the8x8 carried-pointer pixel marker. All140 words/frame8 and exact named bindings emit naturally from C; no guards or shared file changes. Three neighbors, all720 protected data owners, buffer aliases, register/stack lifetime, native32, actual GNU rebases and every image byte are qualified. Production **4,820/5,525 (87.24%) total**, Game **4,147/4,852 (85.47%)**; zero drift,705 different, **153 more to90%**. Goal active.

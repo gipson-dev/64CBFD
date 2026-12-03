@@ -4,7 +4,7 @@
 
 /* Generated placeholder declarations. */
 void func_15040D9C(u32);
-s32 func_15040FCC();
+void func_15040FCC(u32);
 /* End generated placeholder declarations. */
 
 void func_15040D90(s32 arg0) {
@@ -29,9 +29,52 @@ void func_15040D9C(u32 column) {
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_6E240/func_15040FCC.s. */
-s32 func_15040FCC() {
-    return 0;
+/* Draw an outline in the captured framebuffers and clear its interior. */
+void func_15040FCC(u32 column) {
+    s32 column_index;
+    s32 row_index;
+    u32 pixel_row;
+    u16 *other;
+    u16 *current;
+    u16 *scratch;
+
+    other = (u16 *)D_8002AAE8[!D_800BE9C0];
+    current = (u16 *)D_8002AAE8[D_800BE9C0];
+    scratch = (u16 *)D_800BE9C4;
+    for (column_index = 0; column_index < 8; column_index++) {
+        u32 pixel_index = column + column_index + (u32)D_800BE620 * 225 + 200;
+        other[pixel_index] = 0xF800;
+        current[pixel_index] = 0xF800;
+        scratch[pixel_index] = 0;
+    }
+    for (row_index = 1; row_index < 7; row_index++) {
+        for (column_index = 0; column_index < 14; column_index += 7) {
+            u32 pixel_index;
+            pixel_row = row_index + 225;
+            pixel_index = column + column_index + (u32)D_800BE620 * pixel_row + 200;
+            other[pixel_index] = 0xF800;
+            current[pixel_index] = 0xF800;
+            scratch[pixel_index] = 0;
+        }
+    }
+    for (row_index = 1; row_index < 7; row_index++) {
+        for (column_index = 1; column_index < 7; column_index++) {
+            u32 pixel_index;
+            pixel_row = row_index + 225;
+            pixel_index = column + column_index + (u32)D_800BE620 * pixel_row + 200;
+            other[pixel_index] = 0;
+            current[pixel_index] = 0;
+            scratch[pixel_index] = 0;
+        }
+    }
+    for (column_index = 0; column_index < 8; column_index++) {
+        u32 pixel_index;
+        pixel_row = row_index + 225;
+        pixel_index = column + column_index + (u32)D_800BE620 * pixel_row + 200;
+        other[pixel_index] = 0xF800;
+        current[pixel_index] = 0xF800;
+        scratch[pixel_index] = 0;
+    }
 }
 
 void func_1504129C(void) {
