@@ -58,6 +58,14 @@ void func_150A7960(f32 matrix[4][4], f32, f32, f32, f32 *, f32 *, f32 *);
 
 
 
+/* The copied 0x30-byte payload includes the first four header bytes. */
+typedef struct {
+    f32 unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C, unk20;
+    s8 unk24, unk25, unk26, unk27, unk28;
+    u8 retained29[3];
+    Header header;
+} StageThresholdPayload1516295C;
+
 /* Generated placeholder declarations. */
 s32 func_151604A0();
 s32 func_151606A8(struct225 *arg0);
@@ -69,7 +77,7 @@ void func_151618BC(u16, s16, u8, s32, struct17 *, s16, s16);
 s32 func_151621B8();
 struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
 s32 func_15162510();
-s32 func_1516295C();
+struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category);
 s32 func_15162B28();
 s32 func_151630F4();
 s32 func_15163504(struct225 *arg0);
@@ -906,9 +914,52 @@ struct225 *func_1516284C(Header *header, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     }
     return temp_v0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_18D770/func_1516295C.s. */
-s32 func_1516295C() {
-    return 0;
+/* Original assembly: asm/nonmatchings/game_18D770/func_1516295C.s. */
+struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category) {
+    struct225 *record;
+    StageThresholdPayload1516295C src;
+    f32 secondThreshold;
+    f32 thresholdStep;
+
+    if (selector >= 5) {
+        return NULL;
+    }
+    src.unk25 = tag0;
+    src.unk26 = tag1;
+    src.unk27 = tag2;
+    src.unk28 = tag3;
+    src.unk0 = D_800A6880[selector];
+    src.unk4 = D_800A6894[selector];
+    src.unk8 = src.unk0 - src.unk4;
+    src.unkC = D_800A68A8[selector];
+    src.unk10 = D_800A68BC[selector];
+    thresholdStep = D_800A68D0[selector];
+
+    src.unk14 = thresholdStep + src.unk10;
+    secondThreshold = D_800A68E4[selector] + (thresholdStep + src.unk10);
+    src.unk18 = secondThreshold;
+    src.unk1C = thresholdStep + secondThreshold;
+    if (src.unkC < src.unk10) {
+        src.unk24 = 0;
+    } else if (src.unkC < src.unk14) {
+        src.unk24 = 1;
+    } else if (src.unkC < src.unk18) {
+        src.unk24 = 2;
+    } else if (src.unkC < src.unk1C) {
+        src.unk24 = 3;
+    } else {
+        src.unk24 = 4;
+    }
+    src.header.unk0 = flags;
+    src.header.unk1 = callback;
+    src.header.unk2 = duration;
+    src.header.unk4 = kind;
+    src.unk20 = 1.0f / thresholdStep;
+    record = func_1516037C(&src.header, owner, (s32)((u32)extraSize + 0x30u), priority, category);
+    if (record != NULL) {
+        memcpy(&record->unk18, &src, 0x30);
+    }
+    return record;
 }
 // s32 func_1516295C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, s8 arg6, s8 arg7, s8 arg8, s8 arg9, s32 argA, u8 argB, s32 argC) {
 //     struct225 *temp_v0;

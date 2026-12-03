@@ -4,6 +4,7 @@
 #include "variables.h"
 
 struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
+struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category);
 
 u32 func_1502B8E0(void *buffer, u32 cap, u32 depth, ...);
 
@@ -185,13 +186,14 @@ void func_15009944(s32 arg0, s32 arg1) {
 }
 
 void func_15009990(s32 arg0, s32 arg1) {
-    struct132 * temp_v0;
+    struct225 *record;
     u8 sp40[4];
 
     sp40[0] = D_80095B50[arg1];
-    temp_v0 = func_1516295C(arg0, D_80095B48[arg1], D_80095B4C[arg1], 2, 300, 12, -1, 0, -1, 1, 1, 255, 1);
-    if (temp_v0 != 0) {
-        memcpy(&temp_v0->unk48, &sp40, 1);
+    record = func_1516295C((struct226 *)arg0, D_80095B48[arg1], D_80095B4C[arg1], 2, 300, 12, -1, 0, -1, 1, 1, 255, 1);
+    if (record != 0) {
+        /* extraSize=1 reserves this byte after the 0x30-byte payload. */
+        memcpy((u8 *)record + 0x48, &sp40, 1);
     }
 }
 

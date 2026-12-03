@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Actor death/state dispatch, Note 2850](WORKING_NOTES/2850-game-actor-death-state-dispatch-match-20261203.md): func_15053430 restores111 semantic C words/frame56. Nine checked layout rows retain all113 retail words with two tail insertions and no omissions. Execution, ABI, boundary, relocation and strict production image checks passed. Total4,825/5,525 (87.33%);148 more to90%.
+- [x] [Stage threshold factory, Note 2851](WORKING_NOTES/2851-game-stage-threshold-factory-match-20261203.md): func_1516295C restores its13-argument SDK factory and explicit header/payload overlap. All115words/frame104 match with23checked FPR/local-read rows, no insertions or omissions. The typed caller keeps its full padded object unchanged. Native/guest, full original caller/helpers, relocation and zero-exclusion production checks pass. Total4,826/5,525 (87.35%);147more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Actor death/state dispatch, Note 2850](WORKING_NOTES/2850-game-actor-death-state-dispatch-match-20261203.md): func_15053430 restores111 semantic C words/frame56. Nine checked layout rows retain all113 retail words with two tail insertions and no omissions. Execution, ABI, boundary, relocation and strict production image checks passed. Total4,825/5,525 (87.33%);148 more to90%.
+- [x] Qualified func_1516295C in [Note 2851](WORKING_NOTES/2851-game-stage-threshold-factory-match-20261203.md).
 
 ## Latest qualification - 2026-12-03
 

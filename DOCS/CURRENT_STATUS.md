@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Stage threshold factory matched
+
+[Note 2851](WORKING_NOTES/2851-game-stage-threshold-factory-match-20261203.md): func_1516295C restores the13-argument factory and its overlapping header/48-byte payload. All115words/frame104 match using23checked FPR/local-read rows, zero insertions or omissions. The typed caller keeps all82owner routines and its complete padded object fixed. Actual production, SDK/native/guest, full retail caller/helpers and strict image qualify. Production **4,826/5,525 (87.35%) total**, Game **4,153/4,852 (85.59%)**; zero drift,699different, **147more to90%**. Goal active.
+
 ## Actor death/state dispatch matched
 
 [Note 2850](WORKING_NOTES/2850-game-actor-death-state-dispatch-match-20261203.md): func_15053430 restores the actor transition callback with111 semantic C words/frame56. Nine checked layout rows restore all113 retail words, including two compiler-eliminated tail words; no omissions. SDK ABI, provider mutations, both256-entry tables, native/guest, caller windows and the complete production image qualify. Production **4,825/5,525 (87.33%) total**, Game **4,152/4,852 (85.57%)**; zero drift,700 different, **148 more to90%**. Goal active.

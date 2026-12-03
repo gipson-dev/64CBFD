@@ -47548,3 +47548,26 @@ game_77AD0,func_15053430,0x174,0x1000000c,0x1000000e,-,-,Restore return-branch d
 game_77AD0,func_15053430,0x18c,0x10000006,0x10000008,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
 game_77AD0,func_15053430,0x1a0,0x24050001,0x24050001,-,-,Retain retail return branch before its existing result-one delay word,0x10000002,-,false
 game_77AD0,func_15053430,0x1a4,0x24020001,0x24020001,-,-,Retain unreachable retail fallback result after its existing result-one word,0x00001025,-,false
+game_18D770,func_1516295C,0x40,0xc42e0000,0xc4220000,R_MIPS_LO16:D_800A6880,R_MIPS_LO16:D_800A6880,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0x4c,0xc4300000,0xc42c0000,R_MIPS_LO16:D_800A6894,R_MIPS_LO16:D_800A6894,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0x64,0xc4220000,0xc4200000,R_MIPS_LO16:D_800A68BC,R_MIPS_LO16:D_800A68BC,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0x74,0x46107101,0x460c1101,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0x80,0x46029000,0x46009380,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0x90,0x46004300,0x460e4400,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xa0,0x4602203c,0x4600203c,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xa8,0x460c9280,0x46109280,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xb0,0xe7a00044,0xe7ae0044,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xb4,0xe7ac0048,0xe7b00048,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xbc,0xe7ae0030,0xe7a20030,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xc0,0xe7b00034,0xe7ac0034,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xc4,0xe7a20040,0xe7a00040,-,-,Normalize closed initial threshold FPR allocation,,,false
+game_18D770,func_1516295C,0xf4,0x0,0xc7a40048,-,-,Restore initialized second-threshold local read eliminated by compiler CSE,,,false
+game_18D770,func_1516295C,0xfc,0x460c503c,0x4604503c,-,-,Use the restored local second-threshold FPR value,,,false
+game_18D770,func_1516295C,0x108,0x460c503c,0x4604503c,-,-,Use the restored local second-threshold FPR value,,,false
+game_18D770,func_1516295C,0x110,0xc7a4003c,0xc7a6003c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
+game_18D770,func_1516295C,0x114,0xc7a6004c,0xc7a8004c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
+game_18D770,func_1516295C,0x11c,0x4606203c,0x4608303c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
+game_18D770,func_1516295C,0x128,0x4606203c,0x4608303c,-,-,Normalize closed last-threshold comparison FPR allocation,,,false
+game_18D770,func_1516295C,0x14c,0x44814000,0x44815000,-,-,Normalize closed reciprocal FPR allocation,,,false
+game_18D770,func_1516295C,0x158,0x46124283,0x46125103,-,-,Normalize closed reciprocal FPR allocation,,,false
+game_18D770,func_1516295C,0x194,0xe7aa0050,0xe7a40050,-,-,Normalize closed reciprocal FPR allocation,,,false
