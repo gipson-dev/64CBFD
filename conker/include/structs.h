@@ -1382,7 +1382,11 @@ struct struct127 {
     s8  unk2CB;
     s32 unk2CC;
     struct197 *unk2D0;
-    u8  pad2D4[0x10];
+    u8  pad2D4[0x4];
+    /* Parameters copied by func_15071FDC; retain their floating-point types. */
+    /* 0x2D8 */ f32 unk2D8;
+    /* 0x2DC */ f32 unk2DC;
+    /* 0x2E0 */ f32 unk2E0;
     s32 unk2E4;
     s32 unk2E8;
     s32 unk2EC;

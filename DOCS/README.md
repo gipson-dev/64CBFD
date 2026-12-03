@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Framebuffer outline, Note 2846](WORKING_NOTES/2846-game-framebuffer-outline-match-20261203.md): all180 words and bindings emit naturally, frame16, no guards/shared changes; scoped indices and row-bias lifetimes, captured aliases and every image byte qualified. Total4,821/5,525 (87.26%);152 more to90%.
+- [x] [Actor record request callback, Note 2847](WORKING_NOTES/2847-game-actor-record-request-match-20261203.md): func_15071FDC restores all114 words/frame64 with45 guarded words, no insertion/omission, three typed float fields and327 fixed neighbors; all header owners, execution, relocation and full-image checks passed. Total4,822/5,525 (87.28%);151 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Framebuffer outline, Note 2846](WORKING_NOTES/2846-game-framebuffer-outline-match-20261203.md): all180 words and bindings emit naturally, frame16, no guards/shared changes; scoped indices and row-bias lifetimes, captured aliases and every image byte qualified. Total4,821/5,525 (87.26%);152 more to90%.
+- [x] Qualified func_15071FDC in [Note 2847](WORKING_NOTES/2847-game-actor-record-request-match-20261203.md).
 
 ## Latest qualification - 2026-12-03
 

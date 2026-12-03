@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor record request callback matched
+
+[Note 2847](WORKING_NOTES/2847-game-actor-record-request-match-20261203.md): func_15071FDC restores actor selection, typed parameter copies, seven-word request ABI and post-call attachment/camera updates. All114 words/frame64 and bindings match with45 guarded words, no insertion/omission. Shared-layout,572 production objects, execution, original indirect caller, relocations and every image byte qualify. Production **4,822/5,525 (87.28%) total**, Game **4,149/4,852 (85.51%)**; zero drift,703 different, **151 more to90%**. Goal active.
+
 ## Framebuffer outline matched
 
 [Note 2846](WORKING_NOTES/2846-game-framebuffer-outline-match-20261203.md): func_15040FCC restores the captured-buffer8x8 outline and interior clear. All180 words/frame16 and bindings emit naturally from the retail profile, with scoped pixel indices and hoisted row bias; no guards or shared changes. Three neighbors,720 protected data owners, two saved-register lifetimes, captured aliases, native32, GNU rebases and every image byte qualified. Production **4,821/5,525 (87.26%) total**, Game **4,148/4,852 (85.49%)**; zero drift,704 different, **152 more to90%**. Goal active.

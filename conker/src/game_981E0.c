@@ -43,7 +43,7 @@ s32 func_15070898();
 s32 func_15070D24();
 s32 func_15070F60(s32 arg0);
 s32 func_15071B18();
-s32 func_15071FDC();
+void func_15071FDC(void);
 s32 func_15072420();
 void func_1507266C(void);
 s32 func_150727F0();
@@ -59,6 +59,7 @@ s32 func_15074C80();
 s32 func_1507515C();
 /* End generated placeholder declarations. */
 
+extern f32 D_80099F48;
 extern f32 D_8009A108;
 extern f32 D_8009A10C;
 extern f32 D_8009A110;
@@ -1692,9 +1693,70 @@ void func_15071FB0(void) {
         D_800D154C->unk10C = (u16)0;
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15071FDC.s. */
-s32 func_15071FDC() {
-    return 0;
+/* Retail symbols alias fields of the first actor-table record. */
+extern f32 D_800CC2F0;
+extern f32 D_800CC2F4;
+extern u16 D_800CC346;
+extern u8 D_800CC351;
+extern f32 D_800CC49C;
+extern u8 D_800CC544;
+extern struct108 *D_800CC5E8;
+extern struct126 *D_800CC5EC;
+
+/* Copy the selected actor parameters before issuing the record request. */
+void func_15071FDC(void) {
+    s32 index;
+    s32 selected_index;
+    struct127 *record;
+    struct127 *volatile *actor_slot;
+    s32 request_flag = 1;
+    u32 request_id = 0x194;
+
+    actor_slot = &D_800D154C;
+
+    if (D_800D1580 == 0) {
+        s32 player_id = D_800C3E78 + 1;
+        selected_index = -1;
+        for (index = 0, record = D_800CC2D0; index < 25; index++, record++) {
+            if (record->unk65 == player_id) {
+                selected_index = index;
+                break;
+            }
+        }
+        if (selected_index + 1 != D_800CC544) return;
+        D_800CC346 = (*actor_slot)->unk76 + 0x8000;
+        D_800CC49C = D_80099F48;
+        goto copy_parameters;
+    }
+    {
+        s32 actor_counter = 0x32;
+        struct127 *actor = *actor_slot;
+        if (actor->unk2E8 >= 0x71) {
+            actor->unk2E0 = 0.0f;
+            request_id = 0x2E5;
+            actor = *actor_slot;
+        } else {
+            D_800CC346 = actor->unk76;
+            actor = *actor_slot;
+            request_id = 0x32;
+            request_flag = 0;
+            if (actor->unk251 != 0) {
+                D_800CC49C = D_800CC2E8[0] + 800.0f;
+                actor = *actor_slot;
+            }
+        }
+        actor->unk2E4 = actor_counter;
+    }
+copy_parameters:
+    D_800CC2F0 = (*actor_slot)->unk2D8;
+    D_800CC2F4 = (*actor_slot)->unk2DC;
+    D_800CC30C[0] = (*actor_slot)->unk2E0;
+    D_800CC351 = 1;
+    func_1505E650(&D_800CC2D0[0], (u16)request_id, 1.0f, 2.0f, 6.0f, 0.0f, 0);
+    D_800CC5EC->unk31 = request_flag;
+    if (D_800CC5E8 != 0) {
+        D_800CC5E8->unk5F0 |= 0x400;
+    }
 }
 // IDO stages the packed-byte arguments through two redundant register
 // moves. Guarded word normalization removes those moves and preserves retail's
