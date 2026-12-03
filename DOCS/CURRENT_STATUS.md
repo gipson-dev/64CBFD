@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Framebuffer marker matched
+
+[Note 2845](WORKING_NOTES/2845-game-framebuffer-marker-match-20261203.md): func_15040D9C restores the8x8 carried-pointer pixel marker. All140 words/frame8 and exact named bindings emit naturally from C; no guards or shared file changes. Three neighbors, all720 protected data owners, buffer aliases, register/stack lifetime, native32, actual GNU rebases and every image byte are qualified. Production **4,820/5,525 (87.24%) total**, Game **4,147/4,852 (85.47%)**; zero drift,705 different, **153 more to90%**. Goal active.
+
 ## Vertical motion matched
 
 [Note 2844](WORKING_NOTES/2844-game-vertical-motion-match-20261203.md): func_1505A770 restores height/velocity integration and falling-speed clamp. All143 words/frame0 emit naturally from C with no guards; the existing literal-parent padder option preserves runtime data. Both complete padders,88 neighbors, seven caller contracts, guest/native aliases, GNU rebases and every-byte image prediction pass. Production **4,819/5,525 (87.22%) total**, Game **4,146/4,852 (85.45%)**; zero drift,706 different, **154 more to90%**. Goal active.

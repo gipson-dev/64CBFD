@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Vertical motion, Note 2844](WORKING_NOTES/2844-game-vertical-motion-match-20261203.md): all143 words emit naturally from C, frame0, no guards or header changes; both padders and complete image match. Total4,819/5,525 (87.22%);154 more to90%.
+- [x] [Framebuffer marker, Note 2845](WORKING_NOTES/2845-game-framebuffer-marker-match-20261203.md): all140 words and named bindings emit naturally from C, frame8, no guards or shared changes; carried buffer aliases, both padders and every image byte qualified. Total4,820/5,525 (87.24%);153 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Vertical motion, Note 2844](WORKING_NOTES/2844-game-vertical-motion-match-20261203.md): all143 words emit naturally from C, frame0, no guards or header changes; both padders and complete image match. Total4,819/5,525 (87.22%);154 more to90%.
+- [x] Qualified func_15040D9C in [Note 2845](WORKING_NOTES/2845-game-framebuffer-marker-match-20261203.md).
 
 ## Latest qualification - 2026-12-03
 
