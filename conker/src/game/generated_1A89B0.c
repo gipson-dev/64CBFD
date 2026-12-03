@@ -24,7 +24,49 @@ extern PositionQueueEntry D_800DDD28[];
 extern struct108 *D_800DBFF0;
 extern u8 D_800DDD1C;
 
-s32 func_1517B500() {
+typedef struct {
+    s16 position[3];
+    u8 pad6[2];
+    u8 tableIndex;
+    u8 pad9[4];
+    s8 unkD;
+} PositionRecord1A89B0;
+
+extern u8 D_80095CE1[];
+s32 func_151EF610(void);
+
+/* Advance the wrapped counter and perturb the record's signed byte near 41. */
+s32 func_1517B500(PositionRecord1A89B0 *input, s16 *output, s32 *counter, u8 *unused) {
+    s32 range;
+    s32 value;
+    s32 firstRandom;
+    s32 secondRandom;
+
+    *counter = (s32)((u32)*counter * 3u) / 2;
+    value = *counter;
+    range = D_80095CE1[input->tableIndex * 10];
+    if (value >= (range << 8)) {
+        *counter = value - (range << 8);
+    }
+    output[0] = input->position[0];
+    output[1] = input->position[1];
+    output[2] = input->position[2];
+    range = 41 - input->unkD;
+    if (range == 0) {
+        firstRandom = func_151EF610();
+        input->unkD = input->unkD - firstRandom % 8 + 4;
+    } else if (range < 0) {
+        firstRandom = func_151EF610();
+        secondRandom = func_151EF610();
+        input->unkD = input->unkD - ((secondRandom % -range) >> 1) - firstRandom % 8 + 4;
+    } else {
+        firstRandom = func_151EF610();
+        secondRandom = func_151EF610();
+        input->unkD = input->unkD + ((secondRandom % range) >> 1) + firstRandom % 8 - 4;
+    }
+    output[0] = input->position[0];
+    output[1] = input->position[1];
+    output[2] = input->position[2];
     return 0;
 }
 
