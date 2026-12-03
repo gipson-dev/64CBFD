@@ -47405,3 +47405,9 @@ generated_1A89B0,func_1517DE5C,0x1cc,0x11800006,0x11200006,-,-,"Normalize proved
 generated_1A89B0,func_1517DE5C,0x1d4,0x904E003C,0x904B003C,-,-,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
 generated_1A89B0,func_1517DE5C,0x1d8,0x15C00003,0x15600003,-,-,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
 generated_1A89B0,func_1517DE5C,0x1e8,0x1485FFD8,0x1486FFD8,-,-,"Normalize proved register roles, pure address schedule and fixed record-field aliases",,,false
+game_83300,func_150597FC,0x1c,0x18E00020,0x18E00021,-,-,Restore proved bounded signed loop test and independent current-player load schedule,,,false
+game_83300,func_150597FC,0x8c,0x14CE0004,0x14CE0005,-,-,Restore proved bounded signed loop test and independent current-player load schedule,,,false
+game_83300,func_150597FC,0x94,0x24A50001,0x24A50001,-,-,Restore proved bounded signed loop test and independent current-player load schedule,0x00A7082A,-,false
+game_83300,func_150597FC,0x98,0x54A7FFE8,0x5420FFE7,-,-,Restore proved bounded signed loop test and independent current-player load schedule,,,false
+game_83300,func_150597FC,0x19c,0xE440003C,0x916B0000,-,R_MIPS_LO16:D_800C3E78,Restore proved bounded signed loop test and independent current-player load schedule,,,false
+game_83300,func_150597FC,0x1a0,0x916B0000,0xE440003C,R_MIPS_LO16:D_800C3E78,-,Restore proved bounded signed loop test and independent current-player load schedule,,,false

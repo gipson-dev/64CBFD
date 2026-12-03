@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Actor interaction request matched
+
+[Note 2843](WORKING_NOTES/2843-game-actor-interaction-request-match-20261203.md): func_150597FC restores the masked player scan and gated actor request. All115 words/frame0x18 match through six proved guards, one restored pure comparison and no omissions. The new attachment halfword preserves97 existing offsets and all non-padding widths; all305 conservative C owners/312 compiler commands and complete debugger type records are audited. Both padders,88 neighbors, caller/ABI, guest/native, independent rebases and every-byte image prediction pass. Production **4,818/5,525 (87.20%) total**, Game **4,145/4,852 (85.43%)**; zero drift,707 different, **155 more to90%**. Goal active.
+
 ## Resource-slot activity matched
 
 [Note 2842](WORKING_NOTES/2842-game-resource-slot-activity-match-20261202.md): func_1517DE5C restores the fifteen-slot activity clear and conditional destination/pending cleanup. All 128 words/frame0x28 match through 71 proved word/binding guards with no insertion/omission. The typed dispatcher placeholder is separately audited and remains unmatched. Both padders, twelve unaffected neighbors, caller/ABI, guest/native execution, six Make stages, twenty links and every-byte image prediction pass. Production **4,817/5,525 (87.19%) total**, Game **4,144/4,852 (85.41%)**; zero drift,708 different, **156 more to90%**. Goal active.

@@ -1,10 +1,15 @@
 # Update Log
 
 
+## Latest qualification - 2026-12-03
+
+- [x] [Actor interaction request, Note 2843](WORKING_NOTES/2843-game-actor-interaction-request-match-20261203.md): 115 words/frame0x18; six proved guards, one restored comparison, no omissions; all305 conservative C owners audited; 4,818/5,525 (87.20%); 155 more to90%.
+- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
 ## Latest qualification - 2026-12-02
 
 - [x] [Resource-slot activity, Note 2842](WORKING_NOTES/2842-game-resource-slot-activity-match-20261202.md): 128 words/frame0x28; 71 proved word/binding guards; typed companion remains unmatched; 4,817/5,525 (87.19%); 156 more to90%.
-- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+- [x] Qualified func_150597FC in [Note 2843](WORKING_NOTES/2843-game-actor-interaction-request-match-20261203.md).
 
 ## Latest qualification - 2026-12-02
 

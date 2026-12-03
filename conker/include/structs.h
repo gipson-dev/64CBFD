@@ -947,7 +947,10 @@ typedef struct {
     s16 unk12;
     u16 unk14;
     u8  unk16;
-    u8  pad17[0x5];
+    u8  pad17[0x1];
+    /* 0x18: cleared when an actor interaction is accepted. */
+    u16 unk18;
+    u8  pad1A[0x2];
     f32 unk1C;
     u8  pad20[0x6];
     s8  unk26;
