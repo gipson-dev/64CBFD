@@ -3,8 +3,13 @@
 
 ## Latest qualification - 2026-12-02
 
-- [x] [Position-record jitter callback, Note 2841](WORKING_NOTES/2841-game-position-record-jitter-match-20261202.md): 122 words/frame0x30; 54 proved register-field replacements; 4,816/5,525 (87.17%); 157 more to90%.
+- [x] [Resource-slot activity, Note 2842](WORKING_NOTES/2842-game-resource-slot-activity-match-20261202.md): 128 words/frame0x28; 71 proved word/binding guards; typed companion remains unmatched; 4,817/5,525 (87.19%); 156 more to90%.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-02
+
+- [x] [Position-record jitter callback, Note 2841](WORKING_NOTES/2841-game-position-record-jitter-match-20261202.md): 122 words/frame0x30; 54 proved register-field replacements; 4,816/5,525 (87.17%); 157 more to90%.
+- [x] Qualified func_1517DE5C in [Note 2842](WORKING_NOTES/2842-game-resource-slot-activity-match-20261202.md).
 
 ## Latest qualification - 2026-12-02
 

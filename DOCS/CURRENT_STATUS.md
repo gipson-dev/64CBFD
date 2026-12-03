@@ -1,6 +1,10 @@
 # Current Decomp Status
 
 
+## Resource-slot activity matched
+
+[Note 2842](WORKING_NOTES/2842-game-resource-slot-activity-match-20261202.md): func_1517DE5C restores the fifteen-slot activity clear and conditional destination/pending cleanup. All 128 words/frame0x28 match through 71 proved word/binding guards with no insertion/omission. The typed dispatcher placeholder is separately audited and remains unmatched. Both padders, twelve unaffected neighbors, caller/ABI, guest/native execution, six Make stages, twenty links and every-byte image prediction pass. Production **4,817/5,525 (87.19%) total**, Game **4,144/4,852 (85.41%)**; zero drift,708 different, **156 more to90%**. Goal active.
+
 ## Position-record jitter callback matched
 
 [Note 2841](WORKING_NOTES/2841-game-position-record-jitter-match-20261202.md): func_1517B500 restores wrapped counter scaling, RNG jitter and ordered coordinate copies. All 122 words/frame0x30 match through 54 derived register-field replacements, with no insertion/omission. Both complete padders, 13 neighbors, live-range/ABI, 96 original callback windows, guest/native execution, actual Make, 16 links and a zero-exclusion image audit pass. Production **4,816/5,525 (87.17%) total**, Game **4,143/4,852 (85.39%)**; zero drift,709 different, **157 more to90%**. Goal active.

@@ -137,12 +137,17 @@ s32 func_1517B89C() {
     return 0;
 }
 
-s32 func_1517BBAC() {
+s32 func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 viewY, s32 viewZ) {
     return 0;
 }
 
 /* Consume pending pointers from the shared resource-slot table. */
-extern s32 D_800DD478;
+/* Destinations are the first word in fifteen records at a 0x68-byte stride. */
+typedef struct {
+    void *destination;
+    u8 retained[100];
+} ResourceDestination1A89B0;
+extern ResourceDestination1A89B0 D_800DD478[15];
 extern u32 D_8003809C;
 s32 func_10006240(void *, void *, u32);
 void func_10004074(void *);
@@ -228,8 +233,35 @@ s32 func_1517D7B0() {
     return 0;
 }
 
-s32 func_1517DE5C() {
-    return 0;
+extern s32 D_800DDD20;
+extern struct127 D_800CC2D0[];
+extern u8 D_800DDB80[];
+
+/* Clear activity before the position pass, then retire inactive slot references. */
+void func_1517DE5C(void) {
+    ResourceSlot *record;
+    s32 index;
+
+    if (D_800DDD20 != 0) {
+        record = D_800DDA90;
+        do {
+            record->state = 0;
+            record++;
+        } while ((u32)record < (u32)D_800DDB80);
+        func_1517BBAC((s32)D_800CC2D0[0].x_position,
+                     (s32)D_800CC2D0[0].y_position,
+                     (s32)D_800CC2D0[0].z_position, 1500,
+                     D_800DBFF0->unk380,
+                     (s32)D_800DBFF0->unk2F8,
+                     (s32)D_800DBFF0->unk2FC,
+                     (s32)D_800DBFF0->unk300);
+        for (index = 0; index < 15; index++) {
+            if (D_800DD478[index].destination != NULL && D_800DDA90[index].state == 0) {
+                D_800DD478[index].destination = NULL;
+                D_800DDA90[index].pending = NULL;
+            }
+        }
+    }
 }
 
 void func_1517E05C(s32 arg0, s32 arg1, s32 arg2) {
