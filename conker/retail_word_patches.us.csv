@@ -48054,3 +48054,10 @@ generated_18A8F0,func_1515D6D0,0x21c,0xACB90000,0xACAE0000,-,-,Normalize closed 
 generated_18A8F0,func_1515D6D0,0x220,0x8C69000C,0x8C79000C,-,-,Normalize closed coefficient-packing temporary register allocation,,,false
 generated_18A8F0,func_1515D6D0,0x22c,0x00097C00,0x00196400,-,-,Normalize closed coefficient-packing temporary register allocation,,,false
 generated_18A8F0,func_1515D6D0,0x230,0xACAF0004,0xACAC0004,-,-,Normalize closed coefficient-packing temporary register allocation,,,false
+generated_1EF500,func_151C4820,0x070,0x45020079,0x4502007A,-,-,Normalize proved independent phase updates and loop-test schedule; retain retail compare-latency NOP,,,false
+generated_1EF500,func_151C4820,0x220,0xC6100028,0x460AE700,-,-,Normalize proved independent phase updates and loop-test schedule; retain retail compare-latency NOP,,,false
+generated_1EF500,func_151C4820,0x224,0x460AE700,0x4606C601,-,-,Normalize proved independent phase updates and loop-test schedule; retain retail compare-latency NOP,,,false
+generated_1EF500,func_151C4820,0x228,0x4610F03C,0xC6100028,-,-,Normalize proved independent phase updates and loop-test schedule; retain retail compare-latency NOP,,,false
+generated_1EF500,func_151C4820,0x22C,0x4606C601,0x4610F03C,-,-,Normalize proved independent phase updates and loop-test schedule; retain retail compare-latency NOP,,,false
+generated_1EF500,func_151C4820,0x230,0x4501FFA7,0x00000000,-,-,Normalize proved independent phase updates and loop-test schedule; retain retail compare-latency NOP,,,false
+generated_1EF500,func_151C4820,0x234,0x00000000,0x4501FFA6,-,-,Normalize proved independent phase updates and loop-test schedule; retain retail compare-latency NOP,0x00000000,-,false

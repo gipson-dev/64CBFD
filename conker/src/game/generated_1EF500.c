@@ -122,8 +122,70 @@ void func_151C4644(struct260 *record) {
     }
 }
 
-s32 func_151C4820() {
-    return 0;
+extern f32 D_800BE9A4;
+f32 sinf(f32);
+void func_151436B4(f32, f32, f32, vertex *);
+f32 func_15144B68(f32);
+void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
+    f32, f32, f32, f32, f32, u8, s32, u8, u8, u8, u8, u8, u8,
+    s8, s32, f32, u8, s8, s32, u8, s32);
+
+/* Accumulate emissions and advance the two sine phases for each particle. */
+void func_151C4820(struct260 *record) {
+    f32 *data = (f32 *)((u8 *)record + 0x28);
+    f32 reciprocal;
+    f32 age;
+    f32 ageStep;
+    f32 phase0;
+    f32 phase1;
+    f32 delta0;
+    f32 delta1;
+    f32 phaseStep0;
+    f32 phaseStep1;
+    vertex point;
+    f32 sine0;
+    f32 sine1;
+    f32 angle0;
+    f32 angle1;
+    f32 random0;
+    f32 random1;
+    u32 randomValue;
+
+    data[10] += data[9] * D_800BE9A4;
+    if (data[10] > 1.0f) {
+        reciprocal = 1.0f / data[10];
+        age = data[8] + D_800BE9A4;
+        ageStep = age * reciprocal;
+        delta0 = data[6] * D_800BE9A4;
+        delta1 = data[7] * D_800BE9A4;
+        phase0 = data[4];
+        phase1 = data[5];
+        phaseStep0 = delta0 * reciprocal;
+        phaseStep1 = delta1 * reciprocal;
+        do {
+            sine0 = sinf(phase0);
+            sine1 = sinf(phase1);
+            angle0 = sine0 * data[2] + data[0];
+            angle1 = sine1 * data[3] + data[1];
+            func_151436B4(angle0, angle1, 5.0f, &point);
+            random0 = func_150ADA68();
+            random1 = func_150ADA68();
+            randomValue = (u32)func_150ADA20();
+            func_151C229C(data + 11, &point, NULL, NULL, 0, NULL,
+                data[14], data[15], random0 * 40.0f + 55.0f,
+                random1 * 300.0f + 250.0f, data[16],
+                randomValue % 56U + 200U, 0, 0, 0, 0, 0, 0, 0,
+                -1, 0, age, 255, -1, 0,
+                ((u8 *)record)[0xC], ((u8 *)record)[1]);
+            phase0 += phaseStep0;
+            phase1 += phaseStep1;
+            age -= ageStep;
+            data[10] -= 1.0f;
+        } while (data[10] > 1.0f);
+        data[4] = func_15144B68(phase0);
+        data[5] = func_15144B68(phase1);
+        data[8] = age;
+    }
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C4AB0.s")

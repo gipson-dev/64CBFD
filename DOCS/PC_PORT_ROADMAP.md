@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [Timed particle emitter, Note 2869](WORKING_NOTES/2869-game-timed-particle-emitter-direct-match-20261204.md): `func_151C4644` recovers the typed timer, complete 68-byte particle packet, allocation and rearm. All 119 words/frame 144 and 15 bindings emit directly from C; zero guards. All 18 neighbors and 14 GLOBAL_ASM bodies remain fixed. Guest/native, original callback, canonical ABI, actual Make and strict production qualify. Total **4,844 / 5,525 (87.67%)**; **129 more to 90%**.
+- [x] [Sine particle stream, Note 2870](WORKING_NOTES/2870-game-sine-particle-stream-guarded-match-20261204.md): `func_151C4820` recovers the typed emission counter, two sine phases, point and 27-word factory call. C emits 163 words/frame 296; seven guards and one retail NOP reproduce all 164 words and 11 bindings. All 18 neighbors and 14 GLOBAL_ASM bodies remain fixed. Guest/native, original callback, ABI, actual Make and strict production qualify. Total **4,845 / 5,525 (87.69%)**; **128 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [Timed particle emitter, Note 2869](WORKING_NOTES/2869-game-timed-particle-emitter-direct-match-20261204.md): `func_151C4644` recovers the typed timer, complete 68-byte particle packet, allocation and rearm. All 119 words/frame 144 and 15 bindings emit directly from C; zero guards. All 18 neighbors and 14 GLOBAL_ASM bodies remain fixed. Guest/native, original callback, canonical ABI, actual Make and strict production qualify. Total **4,844 / 5,525 (87.67%)**; **129 more to 90%**.
 
 ## Latest qualification - 2026-12-04
 
