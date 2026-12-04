@@ -47992,3 +47992,9 @@ generated_1A0E60,func_151739B0,0x25c,0x8e380008,0x8e180008,-,-,Normalize proved 
 generated_1A0E60,func_151739B0,0x260,0x178082a,0x138082a,-,-,Normalize proved two-sided independent schedules and register allocation,,,false
 generated_1A0E60,func_151739B0,0x274,0x2631000c,0x2610000c,-,-,Normalize proved two-sided independent schedules and register allocation,,,false
 generated_1A0E60,func_151739B0,0x27c,0x8e380008,0x8e180008,-,-,Normalize proved two-sided independent schedules and register allocation,,,false
+generated_B21B0,func_15085710,0x1c,0x1020009c,0x1020009d,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,,,false
+generated_B21B0,func_15085710,0x24,0x1020009a,0x1020009b,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,,,false
+generated_B21B0,func_15085710,0x108,0x15600061,0x15600062,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,,,false
+generated_B21B0,func_15085710,0x230,0x15800017,0x15800018,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,,,false
+generated_B21B0,func_15085710,0x250,0x3e00008,0xac59000c,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,,,false
+generated_B21B0,func_15085710,0x254,0xac59000c,0x3e00008,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,0x00000000,,false

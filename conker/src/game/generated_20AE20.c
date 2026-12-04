@@ -413,7 +413,7 @@ void func_1509CC94(s32 resource);
 void func_1509CDDC(s32 resource);
 u16 func_1509CA30(s32 resource);
 s32 func_1509CA50(s32 resource);
-void func_15085710(s16 player, s32 command, s32 value);
+void func_15085710(s16 player, s16 command, s32 value);
 
 /* Load the selected scene resources and publish its single-player transition. */
 void func_151E30C4(void) {

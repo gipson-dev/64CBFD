@@ -3875,7 +3875,7 @@ extern s32 D_800BE9F0;
 extern s32 D_800D2E48;
 extern s8 D_8008FD94;
 s32 func_150859AC(s16, s16);
-void func_15085710(s16, s32, s32);
+void func_15085710(s16 slot, s16 field, s32 value);
 void func_15062800(u8 *, u8 *);
 u8 *func_1509B570(s32);
 void func_15128774(u8 *, u8 *);
