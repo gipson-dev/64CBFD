@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/50D80.s. */
+/* Retail C recoveries and remaining placeholders for asm/50D80.s. */
 
 typedef struct {
     s32 unk0;
@@ -20,8 +20,80 @@ s32 func_150238D8() {
     return 0;
 }
 
-s32 func_15023BB0() {
-    return 0;
+typedef struct {
+    s8 tag;
+    u8 delta;
+    s16 value;
+    s8 filter4;
+    s8 filter5;
+    s16 mode;
+} SequenceSearchRecord50D80;
+/* Keep the existing caller's output view and eleven-word function type. */
+typedef struct {
+    u8 pad00[5];
+    s8 colorIndex;
+    s16 mode;
+} SequenceEvent49D30;
+extern SequenceSearchRecord50D80 *D_800C3688[][30];
+extern u16 *D_800C35D8[];
+extern s32 D_800C3640[];
+
+s32 func_15023BB0(u8 *previous, s32 tag, s32 index, SequenceEvent49D30 **output,
+                 s32 check_value, s32 value, s32 check4, s32 value4,
+                 s32 check5, s32 value5, s32 slot) {
+    SequenceSearchRecord50D80 *base;
+    SequenceSearchRecord50D80 *current;
+    u32 count;
+    s32 time;
+    s32 delta;
+    s32 offset;
+
+    base = D_800C3688[slot][index];
+    if (base != NULL) {
+        count = D_800C35D8[slot][index];
+        current = base + 4;
+        offset = (s32)((u8 *)current - (u8 *)base);
+        time = base->value;
+        while ((u32)(offset >> 3) < count) {
+            delta = current->delta;
+            if (delta == 0 && current->tag == 0) {
+                time = current->value;
+            } else {
+                if ((u32)previous < (u32)current && current->tag == tag &&
+                    (check_value == 0 || (check_value == 1 && current->value == value)) &&
+                    (check4 == 0 || (check4 == 1 && current->filter4 == value4)) &&
+                    (check5 == 0 || (check5 == 1 && current->filter5 == value5))) {
+                    *output = (SequenceEvent49D30 *)current;
+                    return time;
+                }
+                while (delta == 0) {
+                    if (current->tag == 0) {
+                        time = current->value;
+                        break;
+                    }
+                    offset += 8;
+                    current++;
+                    if ((u32)(offset >> 3) >= count) {
+                        delta = current->delta;
+                        break;
+                    }
+                    if ((u32)previous < (u32)current && current->tag == tag &&
+                        (check_value == 0 || (check_value == 1 && current->value == value)) &&
+                        (check4 == 0 || (check4 == 1 && current->filter4 == value4)) &&
+                        (check5 == 0 || (check5 == 1 && current->filter5 == value5))) {
+                        *output = (SequenceEvent49D30 *)current;
+                        return time;
+                    }
+                    delta = current->delta;
+                }
+                time += delta;
+            }
+            offset += 8;
+            current++;
+        }
+    }
+    *output = NULL;
+    return D_800C3640[slot];
 }
 
 s32 func_15023DE0() {

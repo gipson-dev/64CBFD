@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [Sequence resource cleanup, Note 2858](WORKING_NOTES/2858-game-sequence-resource-cleanup-direct-match-20261204.md): `func_1501E540` emits all 127 words/frame 80 directly from C, zero guards. Guest/native, the original one-argument caller window, both complete padders and zero-exclusion production qualify. Total **4,833 / 5,525 (87.48%)**; **140 more to 90%**.
+- [x] [Sequence event search, Note 2859](WORKING_NOTES/2859-game-sequence-event-search-guarded-match-20261204.md): `func_15023BB0` recovers the eleven-argument parser. Semantic C emits 141 words/frame 16; 18 proved guards, including one duplicate-word omission, reproduce all 140 retail words. Both owner profiles, guest/native, two full original callers and zero-exclusion production qualify. Total **4,834 / 5,525 (87.49%)**; **139 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [Sequence resource cleanup, Note 2858](WORKING_NOTES/2858-game-sequence-resource-cleanup-direct-match-20261204.md): `func_1501E540` emits all 127 words/frame 80 directly from C, zero guards. Guest/native, the original one-argument caller window, both complete padders and zero-exclusion production qualify. Total **4,833 / 5,525 (87.48%)**; **140 more to 90%**.
 
 ## Latest qualification - 2026-12-03
 

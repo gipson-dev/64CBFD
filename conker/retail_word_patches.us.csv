@@ -47728,3 +47728,21 @@ generated_13D350,func_15113E54,0x180,0x00973021,0x00772821,-,-,Normalize proved 
 generated_13D350,func_15113E54,0x184,0x94C50002,0x94A40002,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
 generated_13D350,func_15113E54,0x1A4,0x0225082A,0x0224082A,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
 generated_13D350,func_15113E54,0x1C8,0x24C60018,0x24A50018,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_50D80,func_15023BB0,0x44,0x10400070,0x1040006f,-,-,Rebase null-root branch across the single omitted duplicate cursor word,,,false
+generated_50D80,func_15023BB0,0x54,0x423823,0x24440020,-,-,Move cursor materialization into the proved closed entry window,,,false
+generated_50D80,func_15023BB0,0x5c,0x95c30000,0x95c70000,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x60,0x24e50020,0x822823,-,-,Derive the same byte distance by cursor minus root instead of zero plus 32,,,false
+generated_50D80,func_15023BB0,0x68,0x1e3082b,0x1e7082b,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x6c,0x24440020,0x24440020,-,-,Omit duplicate cursor materialization moved to entry word21; all live values preserved,,,true
+generated_50D80,func_15023BB0,0x74,0x84480002,0x84430002,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x8c,0x8fa70024,0x8fa80024,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0xb4,0x84880002,0x84830002,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0xe0,0x14ee0013,0x150e0013,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x124,0x1001025,0x601025,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x134,0x1024021,0x621821,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x148,0x84880002,0x84830002,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x154,0x1e3082b,0x1e7082b,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x194,0x54f90014,0x55190014,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x1d8,0x1001025,0x601025,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x1f0,0x1024021,0x621821,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023BB0,0x1fc,0x323082b,0x327082b,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
