@@ -747,8 +747,59 @@ void func_151193F4(u8 *record) {
     }
 }
 
-s32 func_151194D4() {
-    return 0;
+/* Propagate a group through connected mesh vertices beyond the XZ threshold.
+ * A vertex command establishes the base before triangle commands use it.
+ */
+void func_151194D4(u8 *mesh, s16 *position, s32 squared_threshold, s32 group) {
+    Gfx *commands = *(Gfx **)(mesh + 0x1C);
+    u32 packed;
+    u32 vertex_base;
+    u32 indices;
+    u32 i;
+    s32 found;
+    Vtx *vertex;
+
+    while (((s8 *)commands)[0] != -0x21) {
+        switch (((s8 *)commands)[0]) {
+        case 1:
+            vertex_base = commands->words.w1;
+            vertex_base = (vertex_base & 0xFFFFFFU) >> 4;
+            break;
+        case 5:
+            packed = commands->words.w1;
+            found = 0;
+            indices = packed;
+            for (i = 0; i < 3U; i++) {
+                vertex = &(*(Vtx **)(mesh + 0x28))[(indices & 0xFF) / 10U + vertex_base];
+                if ((vertex->v.ob[0] == position[0]) &&
+                    (vertex->v.ob[1] == position[1]) &&
+                    (vertex->v.ob[2] == position[2])) {
+                    found = 1;
+                    vertex->v.flag = (u16)group;
+                } else {
+                    /* Retail repeats a matching probe; only mismatches advance. */
+                    indices >>= 8;
+                }
+            }
+            if (found != 0) {
+                indices = packed;
+                i = 0;
+                do {
+                    vertex = &(*(Vtx **)(mesh + 0x28))[(indices & 0xFF) / 10U + vertex_base];
+                    if ((vertex->v.flag == 0) &&
+                        (squared_threshold < (s32)((u32)(vertex->v.ob[0] * vertex->v.ob[0]) +
+                                                  (u32)(vertex->v.ob[2] * vertex->v.ob[2])))) {
+                        vertex->v.flag = (u16)group;
+                        func_151194D4(mesh, vertex->v.ob, squared_threshold, group);
+                    }
+                    i++;
+                    indices >>= 8;
+                } while (i != 3U);
+            }
+            break;
+        }
+        commands++;
+    }
 }
 
 s32 func_151196D4() {

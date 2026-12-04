@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Fading HUD text list, Note 2854](WORKING_NOTES/2854-game-hud-text-list-match-20261203.md): `func_151EB96C` restores the `Gfx *` callback, wrapped timer/cursor arithmetic, centered rows, and helper reloads. All 121 words/frame 72 match with 34 proved scratch-register guards and no insertions or omissions. Original helpers/caller, native/guest, GNU rebases, and the zero-exclusion production image qualify. Total **4,829 / 5,525 (87.40%)**; **144 more to 90%**.
+- [x] [Mesh vertex group propagation, Note 2855](WORKING_NOTES/2855-game-mesh-vertex-group-propagation-match-20261203.md): `func_151194D4` restores its four-argument recursive traversal. All 128 words/frame 80 emit directly from C, zero guards. Guest/native, original caller with bounded zero-angle service, both padders, GNU links and zero-exclusion production qualify. Total **4,830 / 5,525 (87.42%)**; **143 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Fading HUD text list, Note 2854](WORKING_NOTES/2854-game-hud-text-list-match-20261203.md): `func_151EB96C` restores the `Gfx *` callback, wrapped timer/cursor arithmetic, centered rows, and helper reloads. All 121 words/frame 72 match with 34 proved scratch-register guards and no insertions or omissions. Original helpers/caller, native/guest, GNU rebases, and the zero-exclusion production image qualify. Total **4,829 / 5,525 (87.40%)**; **144 more to 90%**.
 
 ## Latest qualification - 2026-12-03
 
