@@ -226,7 +226,7 @@ s32 func_1501878C(void) {
                 Gfx *savedCommands;
                 savedCommands = D_800BE9D0;
                 D_80082FA4 = D_800BE630[view];
-                D_800BE9D0 = (Gfx *)func_1515D6D0((s32)D_800BE9D0, D_80082FA4);
+                D_800BE9D0 = func_1515D6D0((Gfx *)(s32)D_800BE9D0, D_80082FA4);
                 D_800BE9D0 = (Gfx *)func_150195A0(D_800BE9D0, (s16)D_80082FA4);
                 if (((D_800BE9D0 - ((Gfx **)&D_800BE9C8)[D_800BE9C0]) > D_800BEBA4) ? 1 : 0) {
                     D_800BE9D0 = savedCommands;
@@ -237,7 +237,7 @@ s32 func_1501878C(void) {
             D_800BE9D0 = (Gfx *)func_150198FC(D_800BE9D0);
             for (view = 0; view <= D_80082FA0; view++) {
                 D_80082FA4 = D_800BE630[view];
-                D_800BE9D0 = (Gfx *)func_1515D6D0((s32)D_800BE9D0, D_80082FA4);
+                D_800BE9D0 = func_1515D6D0((Gfx *)(s32)D_800BE9D0, D_80082FA4);
                 D_800BE9D0 = (Gfx *)func_15019CC8(D_800BE9D0, D_80082FA4);
                 if (D_800BEAC0 == 0 && D_80082FA0 > 0) {
                     D_800BE9D0 = (Gfx *)func_15019BB8(D_800BE9D0, D_80082FA4);
@@ -452,6 +452,8 @@ void func_15019414(void) {
     }
 }
 
+/* The coefficient-command calls retain the retail cursor's 32-bit word
+ * conversion before passing it through the recovered Gfx pointer interface. */
 /* Set up the selected view and append its enabled render passes. */
 Gfx *func_15019464(Gfx *commands, s16 view) {
     func_1510B958(view);
@@ -467,7 +469,7 @@ Gfx *func_15019464(Gfx *commands, s16 view) {
     if (func_1517EFAC(view) != 0 || (D_800D18A0 & (1U << view)) != 0) {
         return commands;
     }
-    commands = (Gfx *)func_1515D6D0((s32)commands, view);
+    commands = func_1515D6D0((Gfx *)(s32)commands, view);
     commands = func_1510B9D0(commands, view);
     return commands;
 }
@@ -487,7 +489,7 @@ s32 func_150195A0(Gfx *commands, s16 view) {
     }
     if (D_80082FA0 > 0) {
         commands = (Gfx *)func_1510B7B4((s32)commands, view);
-        commands = (Gfx *)func_1515D6D0((s32)commands, view);
+        commands = func_1515D6D0((Gfx *)(s32)commands, view);
         func_1510B958(view);
         gSPViewport(commands++, (view * 0x180) + D_800BE628 + (D_800BE9C0 * 0x10) + 0x40);
         commands = (Gfx *)func_1501A490((s32)commands, view, 0, 0, 0, 0);

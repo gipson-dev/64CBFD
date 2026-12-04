@@ -118,8 +118,32 @@ void func_1515D69C(void) {
 void func_1515D6C8() {
 }
 
-s32 func_1515D6D0() {
-    return 0;
+extern s32 D_800BE628;
+extern u8 D_800BE9C0;
+void func_1515EF74(u8 *);
+
+/* Append the view's matrix coefficients to the display list.
+ * Reload each coefficient after the command-word store for guest alias order. */
+Gfx *func_1515D6D0(Gfx *gfx, s32 view) {
+
+    gSPNumLights(gfx++, 0);
+    gSPSetGeometryMode(gfx++, G_LIGHTING);
+    func_1515EF74((u8 *)((u32)D_800BE628 + (u32)view * 0x180U +
+                         D_800BE9C0 * 0x40U + 0x100U));
+    /* Index 0x10 is the retail microcode's coefficient command index. */
+    gMoveWd(gfx++, 0x10, 0, ((u32)(D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF));
+    gMoveWd(gfx++, 0x10, 8, ((u32)(D_800DCD10[0] >> 16) << 16) | ((D_800DCD10[1] >> 16) & 0xFFFF));
+    gMoveWd(gfx++, 0x10, 4, (u32)(D_800DCD10[2] >> 16) << 16);
+    gMoveWd(gfx++, 0x10, 12, (u32)(D_800DCD10[2] >> 16) << 16);
+    gMoveWd(gfx++, 0x10, 16, ((u32)D_800DCD10[0] << 16) | (D_800DCD10[1] & 0xFFFF));
+    gMoveWd(gfx++, 0x10, 24, ((u32)D_800DCD10[0] << 16) | (D_800DCD10[1] & 0xFFFF));
+    gMoveWd(gfx++, 0x10, 20, (u32)D_800DCD10[2] << 16);
+    gMoveWd(gfx++, 0x10, 28, (u32)D_800DCD10[2] << 16);
+    gMoveWd(gfx++, 0x10, 32, 0);
+    gMoveWd(gfx++, 0x10, 36, (u32)D_800DCD10[3] << 16);
+    gMoveWd(gfx++, 0x10, 40, 0);
+    gMoveWd(gfx++, 0x10, 44, (u32)D_800DCD10[3] << 16);
+    return gfx;
 }
 
 s32 func_1515D914() {

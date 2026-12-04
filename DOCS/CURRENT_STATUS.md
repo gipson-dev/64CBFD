@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## View coefficient commands matched
+
+[View coefficient commands, Note 2868](WORKING_NOTES/2868-game-view-coefficient-commands-guarded-match-20261204.md): `func_1515D6D0` recovers its typed display-list cursor and twelve coefficient commands. C emits 145 words/frame 24; 45 guards normalize register allocation, with no insertion or omission. All 34 neighbors and 16 caller functions remain fixed; all 198 header consumers are qualified. Guest/native, four original call windows, actual Make and strict production qualify. Total **4,843 / 5,525 (87.66%)**; **130 more to 90%**.
+
 ## View actor display pass matched
 
 [View actor display pass, Note 2867](WORKING_NOTES/2867-game-view-actor-display-pass-guarded-match-20261204.md): `func_151135C4` recovers the typed view draw loop and advanced cursor. C emits 132 words/frame 80; nine guards normalize one closed setup schedule, with no insertions or omissions. All 33 neighbors, 21 jump labels and the 16-function caller owner stay fixed. Guest/native, all three original caller sites, both padders, actual Make and strict production qualify. Total **4,842 / 5,525 (87.64%)**; **131 more to 90%**.
