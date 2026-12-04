@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [Sine particle stream, Note 2870](WORKING_NOTES/2870-game-sine-particle-stream-guarded-match-20261204.md): `func_151C4820` recovers the typed emission counter, two sine phases, point and 27-word factory call. C emits 163 words/frame 296; seven guards and one retail NOP reproduce all 164 words and 11 bindings. All 18 neighbors and 14 GLOBAL_ASM bodies remain fixed. Guest/native, original callback, ABI, actual Make and strict production qualify. Total **4,845 / 5,525 (87.69%)**; **128 more to 90%**.
+- [x] [Owner sine outputs, Note 2871](WORKING_NOTES/2871-game-owner-sine-output-direct-match-20261204.md): `func_150F0E48` matches all 118 words/frame 32 and 12 bindings directly from typed C, with no new guards. All 43 neighbors and metadata remain fixed. Guest/native, original callback, actual Make and strict whole-image checks qualify. Total **4,846 / 5,525 (87.71%)**; **127 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [Sine particle stream, Note 2870](WORKING_NOTES/2870-game-sine-particle-stream-guarded-match-20261204.md): `func_151C4820` recovers the typed emission counter, two sine phases, point and 27-word factory call. C emits 163 words/frame 296; seven guards and one retail NOP reproduce all 164 words and 11 bindings. All 18 neighbors and 14 GLOBAL_ASM bodies remain fixed. Guest/native, original callback, ABI, actual Make and strict production qualify. Total **4,845 / 5,525 (87.69%)**; **128 more to 90%**.
 
 ## Latest qualification - 2026-12-04
 

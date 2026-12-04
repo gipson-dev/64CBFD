@@ -548,8 +548,56 @@ s32 func_150F0BEC() {
     return 0;
 }
 
-s32 func_150F0E48() {
-    return 0;
+typedef struct {
+    u8 reserved0[0x14];
+    EffectRayVector position;
+    u8 reserved20[0x1B];
+    u8 identity;
+} SineEffectSource150F0E48;
+
+typedef struct {
+    SineEffectSource150F0E48 *source;
+    u8 identity;
+    u8 reserved5[3];
+    f32 phase[3];
+} SineEffectState150F0E48;
+
+typedef struct {
+    u8 reserved0[0x2B];
+    u8 alpha;
+    u8 reserved2C[0xC];
+    f32 first;
+    f32 second;
+    EffectRayVector position;
+    u8 reserved4C[0x5C];
+    SineEffectState150F0E48 state;
+} SineEffect150F0E48;
+
+extern f32 D_800BE9A4, D_800A1870, D_800A1874;
+f32 sinf(f32);
+f32 func_15144B68(f32);
+
+/* Follow the same owner instance while cycling the effect's sine outputs. */
+s32 func_150F0E48(SineEffect150F0E48 *effect, void *unused) {
+    SineEffectSource150F0E48 *source = effect->state.source;
+    SineEffectState150F0E48 *state = &effect->state;
+
+    if (source->identity != effect->state.identity) {
+        return 0;
+    }
+    effect->position.x = source->position.x;
+    effect->position.y = source->position.y;
+    effect->position.z = source->position.z;
+    state->phase[0] += D_800A1870 * D_800BE9A4;
+    state->phase[1] += D_800A1874 * D_800BE9A4;
+    state->phase[2] += 0.25f * D_800BE9A4;
+    state->phase[0] = func_15144B68(state->phase[0]);
+    state->phase[1] = func_15144B68(state->phase[1]);
+    state->phase[2] = func_15144B68(state->phase[2]);
+    effect->first = sinf(state->phase[0]) * 243.0f + 780.0f;
+    effect->second = sinf(state->phase[1]) * 243.0f + 780.0f;
+    effect->alpha = (u32)(sinf(state->phase[2]) * 50.0f + 200.0f);
+    return 1;
 }
 
 /* Only the payload's identity word and saved key are exposed. */
