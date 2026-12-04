@@ -128,7 +128,7 @@ void func_1517EE40(s32, s32, s32, s32, s8, s32);
 
 
 
-/* Non-matching placeholders for the text-only asm slice asm/49D30.s. */
+/* Retail C recoveries and remaining placeholders for asm/49D30.s. */
 
 extern struct163 D_800C3CA0[3];
 extern struct163 D_800C3D48;
@@ -772,8 +772,46 @@ void func_1501E400(s32 slot) {
     }
 }
 
-s32 func_1501E540() {
-    return 0;
+void func_10004074(void *);
+/* Release a slot's runtime groups, row buffers and descriptor bundle.
+ * The first loop refreshes the cached count only after the paired releases.
+ * Keep the four auxiliary tables published until all four are released. */
+void func_1501E540(s32 slot) {
+    SequenceHeader49D30 *header;
+    s32 i;
+    s32 count;
+
+    if (D_800C3668[slot] != 0) {
+        header = (SequenceHeader49D30 *)((SequenceDescriptor49D30 *)D_800C3668[slot])[0].data;
+        count = header->activeCount;
+        for (i = 0; i < count; i++) {
+            if (D_800C35C8[slot][i] != 0) {
+                func_10004074(D_800C3A50[slot][i].items);
+                func_10004074(D_800C3A50[slot][i].scratch);
+                count = header->activeCount;
+            }
+        }
+        func_10004074(D_800C3A50[slot]);
+        D_800C3A50[slot] = NULL;
+        func_10004074(D_800C3958[slot]);
+        D_800C3958[slot] = NULL;
+        for (i = 0; i < header->activeCount; i++) {
+            func_10004074(D_800C3960[slot][i]);
+            D_800C3960[slot][i] = NULL;
+        }
+        func_10004074(D_800C35C8[slot]);
+        func_10004074(D_800C35D0[slot]);
+        func_10004074(D_800C35D8[slot]);
+        func_10004074(D_800C35E0[slot]);
+        D_800C35C8[slot] = NULL;
+        D_800C35D0[slot] = NULL;
+        D_800C35D8[slot] = NULL;
+        D_800C35E0[slot] = NULL;
+        func_10004074(D_800C3D50);
+        D_800C3D50 = NULL;
+        func_10004074((void *)D_800C3668[slot]);
+        D_800C3668[slot] = 0;
+    }
 }
 
 void func_1507EABC(u8 *);

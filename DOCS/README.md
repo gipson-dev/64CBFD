@@ -1,9 +1,13 @@
 # Documentation
 
+## Latest qualification - 2026-12-04
+
+- [x] [Sequence resource cleanup, Note 2858](WORKING_NOTES/2858-game-sequence-resource-cleanup-direct-match-20261204.md): `func_1501E540` emits all 127 words/frame 80 directly from C, zero guards. Guest/native, the original one-argument caller window, both complete padders and zero-exclusion production qualify. Total **4,833 / 5,525 (87.48%)**; **140 more to 90%**.
+- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
 ## Latest qualification - 2026-12-03
 
 - [x] [Byte choice filter, Note 2857](WORKING_NOTES/2857-game-byte-choice-filter-direct-match-20261203.md): `func_1507EC38` emits all 136 words/frame 72 directly from C, zero guards. Guest/native, the five-argument original caller window, both complete padders and zero-exclusion production qualify. Total **4,832 / 5,525 (87.46%)**; **141 more to 90%**.
-- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
 
 ## Latest qualification - 2026-12-03
 
