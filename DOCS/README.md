@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [Framebuffer tile blit, Note 2865](WORKING_NOTES/2865-game-framebuffer-tile-blit-guarded-match-20261204.md): `func_151D5E90` recovers the typed SDK renderer and advanced display-list return. C emits 200 words/frame 152; two independent stack-store guards reproduce all retail words. The caller type repair preserves all 16 owner functions. Both padders, actual Make, guest/native, both full original callers and strict production qualify. Total **4,840 / 5,525 (87.60%)**; **133 more to 90%**.
+- [x] [Framebuffer capture pass, Note 2866](WORKING_NOTES/2866-game-framebuffer-capture-pass-direct-match-20261204.md): `func_151D6778` recovers the typed capture pass and advanced display-list return. All 125 body words and 28 bindings emit directly from C, with a separate zero alignment word. All five owner functions / 696 words now match retail. Both original callers, raw metadata transition, actual Make, guest/native and strict production qualify. Total **4,841 / 5,525 (87.62%)**; **132 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [Framebuffer tile blit, Note 2865](WORKING_NOTES/2865-game-framebuffer-tile-blit-guarded-match-20261204.md): `func_151D5E90` recovers the typed SDK renderer and advanced display-list return. C emits 200 words/frame 152; two independent stack-store guards reproduce all retail words. The caller type repair preserves all 16 owner functions. Both padders, actual Make, guest/native, both full original callers and strict production qualify. Total **4,840 / 5,525 (87.60%)**; **133 more to 90%**.
 
 ## Latest qualification - 2026-12-04
 

@@ -11,7 +11,7 @@ void func_100043B4(s32 *, u32);
 extern s32 D_800BE620;
 extern s32 D_800BE624;
 
-/* Retail C recoveries and remaining placeholders for asm/203340.s. */
+/* Retail C recoveries for asm/203340.s. */
 
 /* Copy the RGBA5551 framebuffer in clipped 128-by-16 texture tiles.
  * Keep the source as an encoded address and return the advanced cursor.
@@ -155,6 +155,45 @@ void func_151D66F0(s32 arg0, s32 arg1) {
     }
 }
 
-s32 func_151D6778() {
-    return 0;
+extern u8 D_800BEAC0;
+extern u8 D_800BE9C0;
+extern u32 D_8002AAE8[];
+s32 allocate_memory(s32, s32, s32, s32);
+Gfx *func_1501A680(Gfx *);
+
+/* Capture or blend the RGBA5551 framebuffer, then restore render state.
+ * Snapshot alpha after the gate and the encoded capture address after sync.
+ * Helpers may change the dimensions or capture state; preserve the reloads. */
+Gfx *func_151D6778(Gfx *gfx) {
+    u32 alpha;
+
+    if ((D_800BE574 == 0 && D_800BE9F0 != 50 && D_800BE9F0 != 51) || D_800BEAC0 != 0) {
+        return gfx;
+    }
+    alpha = D_800BE574;
+    if (alpha != 0) {
+        u32 capture;
+        gDPPipeSync(gfx++);
+        capture = (u32)D_800BE570;
+        if (capture != 0) {
+            gfx = func_151D6418(gfx, capture, 0, alpha);
+        } else {
+            D_800BE570 = allocate_memory((u32)D_800BE620 * (u32)D_800BE624 * 2u, 1, 3, 1);
+            if (D_800BE570 == 0) {
+                return gfx;
+            }
+        }
+        gDPSetColorImage(gfx++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_800BE620, D_800BE570);
+        gDPSetScissor(gfx++, G_SC_NON_INTERLACE, 0, 0, D_800BE620, D_800BE624);
+        gfx = func_151D5E90(gfx, D_8002AAE8[D_800BE9C0], 0, 4);
+        gDPSetOtherMode(gfx++, G_PM_NPRIMITIVE | G_CYC_1CYCLE | G_TP_PERSP |
+            G_TD_CLAMP | G_TL_TILE | G_TT_NONE | G_TF_BILERP | G_TC_FILT |
+            G_CK_NONE | G_CD_MAGICSQ | G_AD_DISABLE | (15u << G_MDSFT_BLENDMASK),
+            GBL_c1(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM) |
+            GBL_c2(G_BL_CLR_IN, G_BL_A_IN, G_BL_CLR_MEM, G_BL_A_MEM) |
+            Z_CMP | Z_UPD | CVG_DST_FULL | ALPHA_CVG_SEL);
+        gSPSetGeometryMode(gfx++, G_ZBUFFER | G_SHADE | G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
+        gfx = func_1501A680(gfx);
+    }
+    return gfx;
 }

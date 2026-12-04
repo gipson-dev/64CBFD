@@ -124,7 +124,7 @@ s32  func_15180580(s32 arg0, s32 arg1);
 s32  func_1507DB6C(s32 arg0, s32 arg1);
 s32  func_1510B7B4(s32 arg0, s32 arg1);
 s32  func_151135C4(s32 arg0, s32 arg1, s16 arg2);
-s32  func_151D6778(s32 arg0);
+Gfx *func_151D6778(Gfx *commands);
 s32  func_15186794(s32 arg0, s32 arg1);
 Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view);
 Gfx *func_15035FE8(Gfx *commands, s32 view);
@@ -494,7 +494,7 @@ s32 func_150195A0(Gfx *commands, s16 view) {
     }
     commands = (Gfx *)func_151135C4((s32)commands, 1, view);
     if (D_800BE575 == 2) {
-        commands = (Gfx *)func_151D6778((s32)commands);
+        commands = func_151D6778(commands);
     }
     commands = (Gfx *)func_151674F8(commands, 6, view, 0);
     commands = (Gfx *)func_151674F8(commands, 6, view, 1);
@@ -522,7 +522,7 @@ s32 func_150195A0(Gfx *commands, s16 view) {
 /* Append shared overlays and capture/redraw the disabled framebuffer. */
 s32 func_150198FC(Gfx *commands) {
     if (D_800BE575 == 1) {
-        commands = (Gfx *)func_151D6778((s32)commands);
+        commands = func_151D6778(commands);
     }
     if (D_80082FA0 != 0) {
         D_80082FA4 = (s32)((u32)D_80082FA0 + 1U);
