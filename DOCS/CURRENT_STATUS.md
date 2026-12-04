@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Actor corner bursts matched
+
+[Actor corner bursts, Note 2874](WORKING_NOTES/2874-game-actor-corner-burst-matching-20261204.md): `func_1506E0EC` matches all 120 words/frame 224 from complete semantic C and 73 proved role/schedule guards (two omissions, one finite-NEG repeat). All 327 neighbors remain fixed; guest/native, complete original parent/bridges, actual Make and strict whole-image checks pass. Total **4,849 / 5,525 (87.76%)**; **124 more to 90%**.
+
+
 ## Startup motion preset matched
 
 [Startup motion preset, Note 2873](WORKING_NOTES/2873-game-startup-motion-preset-matching-20261204.md): `func_1500E8C0` matches all 120 words/frame 144 using complete semantic C and 48 closed scheduling guards. Five neighbors, both owner profiles, guest/native, original callback window, actual Make and strict whole-image checks qualify. Total **4,848 / 5,525 (87.75%)**; **125 more to 90%**.
