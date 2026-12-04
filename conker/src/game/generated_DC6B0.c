@@ -133,8 +133,50 @@ void func_150AFDB0(void) {
     D_800DD190--;
 }
 
-s32 func_150AFE64() {
-    return 0;
+extern struct127 *D_800D154C;
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+void func_150E1AB0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32,
+    s16, u16, s8, s16, s16, void *, u8, u8, s32, u8, u8,
+    f32, f32, f32, f32, f32, f32);
+void func_150E2DB4(void *, u8, s16, s32, f32, f32, f32, f32, f32, f32,
+    s16, s16, u16, u8);
+
+/* Transform two points from the selected actor matrix and submit both effects. */
+void func_150AFE64(s32 selector) {
+    f32 firstX;
+    f32 firstY;
+    f32 firstZ;
+    f32 secondX;
+    f32 secondY;
+    f32 secondZ;
+    s32 matrixIndex;
+    f32 *matrix;
+    f32 zero;
+
+    if (D_800D154C->unk1D4 != NULL) {
+        if (selector == 0) {
+            matrixIndex = 3;
+        } else {
+            matrixIndex = 2;
+        }
+        zero = 0.0f;
+        /* Keep this selected matrix across both transform callbacks. */
+        matrix = (f32 *)((u8 *)D_800D154C->unk1D4 + matrixIndex * 64);
+        firstX = zero;
+        firstY = zero;
+        firstZ = -20.0f;
+        func_150A7960(matrix, firstX, firstY, firstZ, &firstX, &firstY, &firstZ);
+        secondX = zero;
+        secondY = zero;
+        secondZ = -150.0f;
+        func_150A7960(matrix, secondX, secondY, secondZ, &secondX, &secondY, &secondZ);
+        func_150E1AB0(0, firstX, firstY, firstZ, secondX, secondY, secondZ,
+            40.0f, zero, 2.0f, 120.0f, 60, 35, 0, 0, 0, NULL,
+            0, 0, 0, 0, 0, zero, zero, zero, zero, zero, zero);
+        /* The factory callback may replace the current actor. */
+        func_150E2DB4(D_800D154C, D_800D154C->unique_id, (s16)matrixIndex, -1,
+            zero, zero, -39.0f, zero, zero, -150.0f, 3, 255, 4, 0);
+    }
 }
 
 /* Select the command pair, with the extra setup call in category 6. */

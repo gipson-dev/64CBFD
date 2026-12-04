@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
+- [x] [Actor matrix effects, Note 2875](WORKING_NOTES/2875-game-actor-matrix-effect-direct-match-20261204.md): `func_150AFE64` matches all 118 words/frame 168 and eight bindings directly from typed C, with zero guards. All 17 neighbors stay fixed; guest/native, both complete original parent cases/bridges, actual Make and strict image checks pass. Total **4,850 / 5,525 (87.78%)**; **123 more to 90%**.
+- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+
+## Latest qualification - 2026-12-04
+
 - [x] [Actor corner bursts, Note 2874](WORKING_NOTES/2874-game-actor-corner-burst-matching-20261204.md): `func_1506E0EC` matches all 120 words/frame 224 from complete semantic C and 73 proved role/schedule guards (two omissions, one finite-NEG repeat). All 327 neighbors remain fixed; guest/native, complete original parent/bridges, actual Make and strict whole-image checks pass. Total **4,849 / 5,525 (87.76%)**; **124 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
 
