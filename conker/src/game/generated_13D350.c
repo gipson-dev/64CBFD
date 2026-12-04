@@ -235,8 +235,74 @@ void func_15113C88(void) {
     }
 }
 
-s32 func_15113E54() {
-    return 0;
+typedef struct {
+    u16 unknown0;
+    u16 count;
+    u32 unknown4;
+    /* Eight inline words fix the retail stride; count controls the stream. */
+#if defined(__GNUC__) && __GNUC__ >= 13
+    u16 keys[8] __attribute__((strict_flex_array(0)));
+#else
+    u16 keys[8];
+#endif
+} ObjectCallbackGroup13D350;
+
+extern u32 D_800DBF98;
+extern u32 D_80087380;
+extern u8 *D_800D23C0;
+
+/* Dispatch active object callbacks, sharing the first item's group fields. */
+void func_15113E54(s32 unused) {
+    s32 count;
+    s32 index;
+    s32 saved_x = 0;
+    s32 saved_y = 0;
+    s32 saved_z = 0;
+    s32 saved_value = 0;
+    s32 member;
+    u32 object_offset;
+    u16 packed;
+    u8 *record;
+
+    count = (s32)((u32)D_800DBEF0 - D_800DBF98);
+    index = 0;
+    if (count > 0) {
+        object_offset = 0;
+        do {
+            record = object_offset + D_800DBEF4;
+            if (((record[0x6F] & 0x40) == 0x40) && (record[0x6E] == 0)) {
+                (*(void (**)(u8 *))(record + 0x38))(record);
+            }
+            index++;
+            object_offset += 0xA0U;
+        } while (index != count);
+        index = 0;
+    }
+    for (index = 0; index < (s32)D_80087380; index++) {
+        if ((((ObjectCallbackGroup13D350 *)D_800D23C0)[index].keys[0] >> 12) == 2) {
+            for (member = 0; member < ((ObjectCallbackGroup13D350 *)D_800D23C0)[index].count; member++) {
+                packed = ((ObjectCallbackGroup13D350 *)D_800D23C0)[index].keys[member];
+                if ((packed >> 12) == 2) {
+                    record = D_800DBEF4 + (packed & 0xFFF) * 0xA0;
+                    if (((record[0x6F] & 0x40) == 0x40) && (record[0x6E] == 0)) {
+                        if (member != 0) {
+                            *(s16 *)(record + 0x5A) = (s16)saved_x;
+                            *(s16 *)(record + 0x5C) = (s16)saved_y;
+                            *(s16 *)(record + 0x5E) = (s16)saved_z;
+                            *(s32 *)(record + 0x80) = saved_value;
+                        }
+                        (*(void (**)(u8 *))(record + 0x38))(record);
+                    }
+                    if (member == 0) {
+                        saved_x = *(s16 *)(record + 0x5A);
+                        saved_y = *(s16 *)(record + 0x5C);
+                        saved_z = *(s16 *)(record + 0x5E);
+                        saved_value = *(s32 *)(record + 0x80);
+                    }
+                }
+            }
+        }
+    }
 }
 
 s32 func_15114050(u8 *arg0, s32 arg1) {

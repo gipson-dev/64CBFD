@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Object group callback dispatcher matched
+
+[Object group callbacks, Note 2856](WORKING_NOTES/2856-game-object-group-callback-dispatch-match-20261203.md): `func_15113E54` restores its 127-word/frame 64 dispatcher with 17 register-allocation guards and a compatible caller declaration. Actual registered callback, counted streams, guest/native, complete caller, both owners/padders and zero-exclusion production qualify. Total **4,831 / 5,525 (87.44%)**; **142 more to 90%**.
+
 ## Mesh vertex group propagation matched
 
 [Mesh vertex group propagation, Note 2855](WORKING_NOTES/2855-game-mesh-vertex-group-propagation-match-20261203.md): `func_151194D4` restores its four-argument recursive traversal. All 128 words/frame 80 emit directly from C, zero guards. Guest/native, original caller with bounded zero-angle service, both padders, GNU links and zero-exclusion production qualify. Total **4,830 / 5,525 (87.42%)**; **143 more to 90%**.

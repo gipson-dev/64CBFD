@@ -47711,3 +47711,20 @@ generated_215960,func_151EB96C,0x1A0,0x01CD7821,0x030FC821,-,-,Normalize proved 
 generated_215960,func_151EB96C,0x1A4,0x8DE70000,0x8F270000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
 generated_215960,func_151EB96C,0x1AC,0x90F80000,0x90E90000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
 generated_215960,func_151EB96C,0x1B0,0x5658FFEC,0x5649FFEC,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_13D350,func_15113E54,0xB4,0x3C040000,0x3C030000,R_MIPS_HI16:D_800D23C0,R_MIPS_HI16:D_800D23C0,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xC0,0x8C840000,0x8C630000,R_MIPS_LO16:D_800D23C0,R_MIPS_LO16:D_800D23C0,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xC8,0x24070002,0x24060002,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xCC,0x00803025,0x00602825,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xD0,0x94CA0008,0x94AA0008,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xD8,0x54EB0038,0x54CB0038,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xE0,0x94C50002,0x94A40002,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xEC,0x18A00032,0x18800032,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0xFC,0x008C6821,0x006C6821,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x110,0x14EF0023,0x14CF0023,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x174,0x3C040000,0x3C030000,R_MIPS_HI16:D_800D23C0,R_MIPS_HI16:D_800D23C0,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x178,0x8C840000,0x8C630000,R_MIPS_LO16:D_800D23C0,R_MIPS_LO16:D_800D23C0,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x17C,0x24070002,0x24060002,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x180,0x00973021,0x00772821,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x184,0x94C50002,0x94A40002,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x1A4,0x0225082A,0x0224082A,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
+generated_13D350,func_15113E54,0x1C8,0x24C60018,0x24A50018,-,-,Normalize proved one-argument callback dispatcher register allocation,,,false
