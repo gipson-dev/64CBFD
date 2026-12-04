@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [Framebuffer softening, Note 2861](WORKING_NOTES/2861-game-framebuffer-softening-guarded-match-20261204.md): `func_151D61B0` recovers the RGBA5551 original-neighbor filter with its existing integer-address ABI. Raw C: 155 words, 16-byte frame; 103 proved guards (one omission) reproduce all 154 retail words. Both padders, actual Make, guest/native, original caller and zero-exclusion production qualify. Total **4,836 / 5,525 (87.53%)**; **137 more to 90%**.
+- [x] [Vertex colour blend, Note 2862](WORKING_NOTES/2862-game-vertex-colour-blend-guarded-match-20261204.md): `func_151739B0` recovers grouped RGB interpolation and its five-word void interface. Raw C: 172 words, 64-byte frame; 70 proved register/schedule guards reproduce all 172 retail words with no insertion or omission. Both padders, actual Make, guest/native, both original wrappers and zero-exclusion production qualify. Total **4,837 / 5,525 (87.55%)**; **136 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [Framebuffer softening, Note 2861](WORKING_NOTES/2861-game-framebuffer-softening-guarded-match-20261204.md): `func_151D61B0` recovers the RGBA5551 original-neighbor filter with its existing integer-address ABI. Raw C: 155 words, 16-byte frame; 103 proved guards (one omission) reproduce all 154 retail words. Both padders, actual Make, guest/native, original caller and zero-exclusion production qualify. Total **4,836 / 5,525 (87.53%)**; **137 more to 90%**.
 
 ## Latest qualification - 2026-12-04
 
