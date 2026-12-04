@@ -47998,3 +47998,5 @@ generated_B21B0,func_15085710,0x108,0x15600061,0x15600062,-,-,Restore proved ret
 generated_B21B0,func_15085710,0x230,0x15800017,0x15800018,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,,,false
 generated_B21B0,func_15085710,0x250,0x3e00008,0xac59000c,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,,,false
 generated_B21B0,func_15085710,0x254,0xac59000c,0x3e00008,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,0x00000000,,false
+generated_203340,func_151D5E90,0x144,0xAFA3008C,0xAFA50084,-,-,Normalize independent framebuffer-tile row and height stack spills,,,false
+generated_203340,func_151D5E90,0x148,0xAFA50084,0xAFA3008C,-,-,Normalize independent framebuffer-tile row and height stack spills,,,false

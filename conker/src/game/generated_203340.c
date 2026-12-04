@@ -8,14 +8,61 @@ extern s32 D_800BE9F0;
 
 void func_100043B4(s32 *, u32);
 
-/* Retail C recoveries and remaining placeholders for asm/203340.s. */
-
-s32 func_151D5E90() {
-    return 0;
-}
-
 extern s32 D_800BE620;
 extern s32 D_800BE624;
+
+/* Retail C recoveries and remaining placeholders for asm/203340.s. */
+
+/* Copy the RGBA5551 framebuffer in clipped 128-by-16 texture tiles.
+ * Keep the source as an encoded address and return the advanced cursor.
+ * The two legacy argument words are homed but unused by the retail body. */
+Gfx *func_151D5E90(Gfx *gfx, u32 texture_address, u32 unused0, u32 unused1) {
+    u32 row_end;
+    u32 width = (u32)D_800BE620;
+    u32 height = (u32)D_800BE624;
+    u32 y;
+    u32 rows;
+    u32 x;
+    u32 columns;
+
+    gDPPipeSync(gfx++);
+    gDPSetCombineMode(gfx++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+    gDPSetOtherMode(gfx++, G_PM_NPRIMITIVE | G_CYC_1CYCLE | G_TP_NONE |
+        G_TD_CLAMP | G_TL_TILE | G_TT_NONE | G_TF_POINT | G_TC_FILT |
+        G_CK_NONE | G_CD_DISABLE | G_AD_DISABLE | (15u << G_MDSFT_BLENDMASK),
+        G_RM_PASS | GBL_c2(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) | FORCE_BL);
+    gSPClearGeometryMode(gfx++, 0xFFFFFFFF);
+    gSPTexture(gfx++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+    rows = 16;
+    for (y = 0; y < height; y += rows) {
+        row_end = y + rows;
+        if (row_end > height) {
+            rows = height - y;
+        }
+        x = 0;
+        columns = 128;
+        for (; x < width; x += columns) {
+            if (x + columns > width) {
+                columns = width - x;
+            }
+            gDPLoadTextureTile(gfx++, texture_address,
+                G_IM_FMT_RGBA, G_IM_SIZ_16b, width, height,
+                x, y, x + columns - 1, y + rows - 1, 0,
+                G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK,
+                G_TX_NOLOD, G_TX_NOLOD);
+            gSPTextureRectangle(gfx++, x << 2, y << 2,
+                (x + columns) << 2, (y + rows) << 2,
+                G_TX_RENDERTILE, x << 5, y << 5, 1 << 10, 1 << 10);
+            gDPPipeSync(gfx++);
+        }
+    }
+    gDPSetOtherMode(gfx++, G_PM_NPRIMITIVE | G_CYC_1CYCLE | G_TP_PERSP |
+        G_TD_CLAMP | G_TL_TILE | G_TT_NONE | G_TF_POINT | G_TC_FILT |
+        G_CK_NONE | G_CD_MAGICSQ | G_AD_DISABLE | (15u << G_MDSFT_BLENDMASK),
+        G_RM_PASS | GBL_c2(G_BL_CLR_IN, G_BL_0, G_BL_CLR_IN, G_BL_1) | FORCE_BL);
+    return gfx;
+}
+
 
 /* Soften the captured RGBA5551 framebuffer using cached original neighbors.
  * Retail keeps the two leading pixels and reads one backed trailing pixel.

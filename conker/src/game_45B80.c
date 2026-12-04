@@ -129,7 +129,7 @@ s32  func_15186794(s32 arg0, s32 arg1);
 Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view);
 Gfx *func_15035FE8(Gfx *commands, s32 view);
 s32  func_15188D00(s32 arg0, s32 arg1, s16 arg2);
-s32  func_151D5E90(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+Gfx *func_151D5E90(Gfx *commands, u32 texture_address, u32 unused0, u32 unused1);
 s32  func_151D61B0(s32 arg0);
 s32  func_1501A680(s32 arg0);
 Gfx *func_1517E28C(Gfx *commands, s32 category);
@@ -535,14 +535,14 @@ s32 func_150198FC(Gfx *commands) {
         if (D_80082F90 == 0) {
             gDPSetColorImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_800BE620, D_800BE9C4);
             gDPSetScissor(commands++, G_SC_NON_INTERLACE, 0, 0, D_800BE620, D_800BE624);
-            commands = (Gfx *)func_151D5E90((s32)commands, (&D_8002AAEC)[-(s32)D_800BE9C0], 0, 1);
+            commands = func_151D5E90(commands, (u32)(&D_8002AAEC)[-(s32)D_800BE9C0], 0, 1);
             commands = (Gfx *)func_1501A680((s32)commands);
             D_80082F90 = 1;
         } else if (D_80082F90 < 5) {
             D_80082F90++;
             func_151D61B0(D_800BE9C4);
         }
-        commands = (Gfx *)func_151D5E90((s32)commands, D_800BE9C4, 0, 1);
+        commands = func_151D5E90(commands, (u32)D_800BE9C4, 0, 1);
     } else {
         D_80082F90 = 0;
     }

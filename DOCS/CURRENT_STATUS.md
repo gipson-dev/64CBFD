@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Framebuffer tile blit matched
+
+[Framebuffer tile blit, Note 2865](WORKING_NOTES/2865-game-framebuffer-tile-blit-guarded-match-20261204.md): `func_151D5E90` recovers the typed SDK renderer and advanced display-list return. C emits 200 words/frame 152; two independent stack-store guards reproduce all retail words. The caller type repair preserves all 16 owner functions. Both padders, actual Make, guest/native, both full original callers and strict production qualify. Total **4,840 / 5,525 (87.60%)**; **133 more to 90%**.
+
 ## Framebuffer texture strips matched
 
 [Framebuffer texture strips, Note 2864](WORKING_NOTES/2864-game-framebuffer-texture-strips-direct-match-20261204.md): `func_151D6418` recovers the four-argument SDK renderer and returns its advanced display-list cursor. All 182 words/frame 64 emit directly from C, with zero guards or profile changes. Both padders, four neighbors, actual Make, guest/native, the complete original parent and zero-exclusion production qualify. Total **4,839 / 5,525 (87.58%)**; **134 more to 90%**.
