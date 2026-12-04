@@ -71,8 +71,55 @@ void func_151C4510(u8 *arg0, f32 *arg1, f32 arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C455C.s")
 
-s32 func_151C4644() {
-    return 0;
+#include "structs.h"
+extern s32 D_800BE9E4;
+extern f32 D_800AAA80, D_800AAA84;
+f32 func_150ADA68(void);
+s32 func_150ADA20(void);
+struct260 *func_15149130(s16, s8, s8, s8, u8, u8, struct37 *, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Emit a complete particle packet when the timer expires, then rearm it.
+ * The legacy factory carries its payload size in a pointer-sized address word. */
+void func_151C4644(struct260 *record) {
+    struct260 *created;
+    f32 packet[17];
+    u8 *data = (u8 *)record + 0x28;
+    u32 randomValue;
+
+    *(u32 *)(data + 4) -= (u32)D_800BE9E4;
+    if (*(s32 *)(data + 4) < 0) {
+        packet[0] = *(f32 *)(data + 0x1C);
+        packet[1] = *(f32 *)(data + 0x20);
+        packet[2] = *(f32 *)(data + 0x24) * func_150ADA68();
+        packet[3] = *(f32 *)(data + 0x24) * func_150ADA68();
+        packet[4] = func_150ADA68() * D_800AAA80;
+        packet[5] = func_150ADA68() * D_800AAA84;
+        packet[6] = *(f32 *)(data + 0x28);
+        packet[7] = *(f32 *)(data + 0x28);
+        packet[8] = 0.0f;
+        packet[9] = *(f32 *)(data + 0x14) +
+                    *(f32 *)(data + 0x18) * func_150ADA68();
+        packet[10] = 0.0f;
+        packet[11] = (*(s16 **)data)[0];
+        packet[12] = (*(s16 **)data)[1];
+        packet[13] = (*(s16 **)data)[2];
+        packet[14] = *(f32 *)(data + 0x2C);
+        packet[15] = *(f32 *)(data + 0x30);
+        packet[16] = *(f32 *)(data + 0x34);
+        randomValue = (u32)func_150ADA20();
+        created = func_15149130(
+            (s16)((u32)*(s16 *)(data + 0x10) +
+                  randomValue % (u32)(*(s16 *)(data + 0x12) + 1)),
+            -1, 0x2B, -1, 1, 0, (struct37 *)sizeof(packet),
+            ((u8 *)record)[0xC], ((u8 *)record)[1]);
+        if (created != NULL) {
+            memcpy((u8 *)created + 0x28, packet, sizeof(packet));
+        }
+        randomValue = (u32)func_150ADA20();
+        *(u32 *)(data + 4) = *(u32 *)(data + 8) +
+                            randomValue % (*(u32 *)(data + 0xC) + 1U);
+    }
 }
 
 s32 func_151C4820() {

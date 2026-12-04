@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [View coefficient commands, Note 2868](WORKING_NOTES/2868-game-view-coefficient-commands-guarded-match-20261204.md): `func_1515D6D0` recovers its typed display-list cursor and twelve coefficient commands. C emits 145 words/frame 24; 45 guards normalize register allocation, with no insertion or omission. All 34 neighbors and 16 caller functions remain fixed; all 198 header consumers are qualified. Guest/native, four original call windows, actual Make and strict production qualify. Total **4,843 / 5,525 (87.66%)**; **130 more to 90%**.
+- [x] [Timed particle emitter, Note 2869](WORKING_NOTES/2869-game-timed-particle-emitter-direct-match-20261204.md): `func_151C4644` recovers the typed timer, complete 68-byte particle packet, allocation and rearm. All 119 words/frame 144 and 15 bindings emit directly from C; zero guards. All 18 neighbors and 14 GLOBAL_ASM bodies remain fixed. Guest/native, original callback, canonical ABI, actual Make and strict production qualify. Total **4,844 / 5,525 (87.67%)**; **129 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [View coefficient commands, Note 2868](WORKING_NOTES/2868-game-view-coefficient-commands-guarded-match-20261204.md): `func_1515D6D0` recovers its typed display-list cursor and twelve coefficient commands. C emits 145 words/frame 24; 45 guards normalize register allocation, with no insertion or omission. All 34 neighbors and 16 caller functions remain fixed; all 198 header consumers are qualified. Guest/native, four original call windows, actual Make and strict production qualify. Total **4,843 / 5,525 (87.66%)**; **130 more to 90%**.
 
 ## Latest qualification - 2026-12-04
 
