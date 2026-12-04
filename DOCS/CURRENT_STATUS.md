@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Framebuffer softening matched
+
+[Framebuffer softening, Note 2861](WORKING_NOTES/2861-game-framebuffer-softening-guarded-match-20261204.md): `func_151D61B0` recovers the RGBA5551 original-neighbor filter with its existing integer-address ABI. Raw C: 155 words, 16-byte frame; 103 proved guards (one omission) reproduce all 154 retail words. Both padders, actual Make, guest/native, original caller and zero-exclusion production qualify. Total **4,836 / 5,525 (87.53%)**; **137 more to 90%**.
+
 ## Sequence time bracket matched
 
 [Sequence time bracket, Note 2860](WORKING_NOTES/2860-game-sequence-time-bracket-guarded-match-20261204.md): `func_15023DE0` recovers the twelve-word void interface and timestamp-bracketing scan. Raw C213/frame32; 73 proved guards (one omission) reproduce all212 retail words. Both owner profiles, guest/native, the full original caller on its target path and zero-exclusion production qualify. Total **4,835 / 5,525 (87.51%)**; **138 more to 90%**.
