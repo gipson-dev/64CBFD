@@ -47746,3 +47746,76 @@ generated_50D80,func_15023BB0,0x194,0x54f90014,0x55190014,-,-,Normalize proved s
 generated_50D80,func_15023BB0,0x1d8,0x1001025,0x601025,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
 generated_50D80,func_15023BB0,0x1f0,0x1024021,0x621821,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
 generated_50D80,func_15023BB0,0x1fc,0x323082b,0x327082b,-,-,Normalize proved staged count/value/time register allocation cycle,,,false
+generated_50D80,func_15023DE0,0x50,0x8fac0030,0x8fab0030,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x74,0xc7080,0xb7080,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x84,0x8ceb0000,0x8cec0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x90,0x116000a7,0x118000a6,-,-,Preserve null-root branch target across the omitted duplicate cursor word,,,false
+generated_50D80,func_15023DE0,0x9c,0xc4840,0xb4840,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0xa0,0x16b6823,0x25820020,-,-,Move cursor materialization into the symbolically proved entry window,,,false
+generated_50D80,func_15023DE0,0xac,0x25a30020,0x4c1823,-,-,Use the same modulo32 byte distance by cursor minus root,,,false
+generated_50D80,func_15023DE0,0xb8,0x25620020,0x25620020,-,-,Omit duplicate cursor materialization already proved at entry word40,,,true
+generated_50D80,func_15023DE0,0xc0,0x85650002,0x85850002,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0xe8,0x904b0001,0x90590001,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0xf0,0x15600006,0x17200006,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0xf8,0x80590000,0x804e0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0xfc,0x17200003,0x15c00003,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x114,0x804e0000,0x804f0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x118,0x55ae0016,0x55af0016,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x130,0x844f0002,0x84580002,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x134,0x564f000f,0x5658000f,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x14c,0x80580004,0x80590004,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x150,0x56980008,0x56990008,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x178,0x8d0e0000,0x8d180000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x17c,0x80590000,0x804e0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x180,0x55b90015,0x55ae0015,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x184,0x8d0e0000,0x8d180000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x194,0x8d0e0000,0x8d180000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x198,0x844e0002,0x844f0002,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x19c,0x564e000e,0x564f000e,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1a0,0x8d0e0000,0x8d180000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1a8,0x8fb80024,0x8fb90024,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1b0,0x8d0e0000,0x8d180000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1b4,0x804f0004,0x80580004,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1b8,0x568f0007,0x56980007,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1bc,0x8d0e0000,0x8d180000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1c0,0x8fb80024,0x8fb90024,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1c4,0xaf020000,0xaf220000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1c8,0x8fb9002c,0x8fae002c,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1d0,0xaf250000,0xadc50000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1d4,0x8d0e0000,0x8d180000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1dc,0x8cf80000,0x8cef0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1e0,0x1c97821,0x309c821,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1e4,0x95e40000,0x97240000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1ec,0x581823,0x4f1823,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1f0,0x80590000,0x804e0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1f4,0x2ca7821,0x2cac021,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x1f8,0x57200004,0x55c00004,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x20c,0x370c3,0x378c3,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x210,0x1c4082b,0x1e4082b,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x224,0x8deb0000,0x8f0b0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x234,0x80580000,0x80590000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x238,0x55b8001c,0x55b9001c,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x250,0x84590002,0x844e0002,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x254,0x56590015,0x564e0015,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x26c,0x804e0004,0x804f0004,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x270,0x568e000e,0x568f000e,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x288,0x8d0f0000,0x8d190000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x290,0x8d0f0000,0x8d190000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x294,0x8cf90000,0x8cf80000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x298,0x1e9c021,0x3297021,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x29c,0x97040000,0x95c40000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2a4,0x591823,0x581823,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2b4,0x804e0000,0x804f0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2b8,0x55ae0015,0x55af0015,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2d0,0x844f0002,0x84580002,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2d4,0x564f000e,0x5658000e,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2e0,0x8fb90024,0x8fae0024,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2ec,0x80580004,0x80590004,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2f0,0x56980007,0x56990007,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2f8,0x8fb90024,0x8fae0024,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x2fc,0xaf220000,0xadc20000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x300,0x8fae002c,0x8faf002c,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x308,0xadc50000,0xade50000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x314,0x80590000,0x804e0000,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x320,0x378c3,0x3c0c3,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false
+generated_50D80,func_15023DE0,0x324,0x1e4082b,0x304082b,-,-,Normalize register allocation proved by closed operand equality and delay-slot CFG,,,false

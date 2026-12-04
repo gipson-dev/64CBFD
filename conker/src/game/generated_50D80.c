@@ -96,8 +96,99 @@ s32 func_15023BB0(u8 *previous, s32 tag, s32 index, SequenceEvent49D30 **output,
     return D_800C3640[slot];
 }
 
-s32 func_15023DE0() {
-    return 0;
+extern s32 D_800C35B0[];
+
+/* Publish the last matching event at/before time and the first later event. */
+void func_15023DE0(SequenceSearchRecord50D80 **before,
+                  SequenceSearchRecord50D80 **after, s32 *before_time,
+                  s32 *after_time, s32 index, s32 tag,
+                  s32 check_value, s32 value, s32 check4, s32 value4,
+                  s32 current_time, s32 slot) {
+    SequenceSearchRecord50D80 *base;
+    SequenceSearchRecord50D80 *current;
+    u32 count;
+    s32 time;
+    s32 delta;
+    s32 offset;
+    s32 inner_time;
+
+    if (before != NULL) {
+        *before = NULL;
+    }
+    *after = NULL;
+    if (before_time != NULL) {
+        *before_time = 0;
+    }
+    *after_time = D_800C3640[slot];
+    base = D_800C3688[slot][index];
+    if (base != NULL) {
+        count = D_800C35D8[slot][index];
+        current = base + 4;
+        offset = (s32)((u8 *)current - (u8 *)base);
+        time = base->value;
+        while ((u32)(offset >> 3) < count) {
+            delta = current->delta;
+            if (delta == 0 && current->tag == 0) {
+                time = current->value;
+            } else {
+                if (current_time >= time && current->tag == tag &&
+                    (check_value == 0 || (check_value == 1 && current->value == value)) &&
+                    (check4 == 0 || (check4 == 1 && current->filter4 == value4))) {
+                    if (before != NULL) {
+                        *before = current;
+                    }
+                    if (before_time != NULL) {
+                        *before_time = time;
+                    }
+                }
+                if (current_time < time && current->tag == tag &&
+                    (check_value == 0 || (check_value == 1 && current->value == value)) &&
+                    (check4 == 0 || (check4 == 1 && current->filter4 == value4))) {
+                    *after = current;
+                    *after_time = time;
+                    return;
+                }
+                count = D_800C35D8[slot][index];
+                offset = (s32)((u8 *)current - (u8 *)D_800C3688[slot][index]);
+                delta = current->delta;
+                while (delta == 0) {
+                    if (current->tag == 0) {
+                        time = current->value;
+                        break;
+                    }
+                    offset += 8;
+                    current++;
+                    if ((u32)(offset >> 3) >= count) {
+                        delta = current->delta;
+                        break;
+                    }
+                    inner_time = D_800C35B0[slot];
+                    if (inner_time >= time && current->tag == tag &&
+                        (check_value == 0 || (check_value == 1 && current->value == value)) &&
+                        (check4 == 0 || (check4 == 1 && current->filter4 == value4))) {
+                        if (before != NULL) {
+                            *before = current;
+                        }
+                        if (before_time != NULL) {
+                            *before_time = time;
+                        }
+                        count = D_800C35D8[slot][index];
+                        offset = (s32)((u8 *)current - (u8 *)D_800C3688[slot][index]);
+                    } else if (inner_time < time && current->tag == tag &&
+                        (check_value == 0 || (check_value == 1 && current->value == value)) &&
+                        (check4 == 0 || (check4 == 1 && current->filter4 == value4))) {
+                        *after = current;
+                        *after_time = time;
+                        return;
+                    }
+                    delta = current->delta;
+                }
+                time += delta;
+            }
+            offset += 8;
+            current++;
+        }
+    }
 }
 
 void func_15024130(s32 count, s32 arg1) {

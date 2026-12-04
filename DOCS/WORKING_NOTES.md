@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [Sequence event search, Note 2859](WORKING_NOTES/2859-game-sequence-event-search-guarded-match-20261204.md): `func_15023BB0` recovers the eleven-argument parser. Semantic C emits 141 words/frame 16; 18 proved guards, including one duplicate-word omission, reproduce all 140 retail words. Both owner profiles, guest/native, two full original callers and zero-exclusion production qualify. Total **4,834 / 5,525 (87.49%)**; **139 more to 90%**.
+- [x] [Sequence time bracket, Note 2860](WORKING_NOTES/2860-game-sequence-time-bracket-guarded-match-20261204.md): `func_15023DE0` recovers the twelve-word void interface and timestamp-bracketing scan. Raw C213/frame32; 73 proved guards (one omission) reproduce all212 retail words. Both owner profiles, guest/native, the full original caller on its target path and zero-exclusion production qualify. Total **4,835 / 5,525 (87.51%)**; **138 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [Sequence event search, Note 2859](WORKING_NOTES/2859-game-sequence-event-search-guarded-match-20261204.md): `func_15023BB0` recovers the eleven-argument parser. Semantic C emits 141 words/frame 16; 18 proved guards, including one duplicate-word omission, reproduce all 140 retail words. Both owner profiles, guest/native, two full original callers and zero-exclusion production qualify. Total **4,834 / 5,525 (87.49%)**; **139 more to 90%**.
 
 ## Latest qualification - 2026-12-04
 
