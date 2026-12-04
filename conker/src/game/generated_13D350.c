@@ -177,12 +177,68 @@ s32 func_15113218() {
     return 0;
 }
 
-s32 func_151135C4() {
-    return 0;
-}
+typedef struct {
+    u16 actor_index;
+    u16 parameter;
+} ViewDrawItem151135C4;
+extern u8 D_800BE9C0;
+extern u8 D_800D9BD0[];
+extern s32 D_800D9E10[];
+extern u8 D_800D9E20, D_800D9E21;
+extern u16 D_800DBEE8[];
+extern ViewDrawItem151135C4 **D_80089240[];
+extern Mtx **D_80089250[];
+extern Mtx D_80089470;
+Gfx *func_151733D8(Gfx *, s32);
+Gfx *func_1515E544(Gfx *, s32, u8, u8, u8 *);
+Gfx *func_151137D4();
 
-s32 func_151137D4() {
-    return 0;
+/* Read the current pair through the mutable view root; helpers may replace it. */
+#define VIEW_DRAW_ITEM_151135C4(view, byte_offset) \
+    ((ViewDrawItem151135C4 *)((u8 *)*D_80089240[(view)] + (byte_offset)))
+
+/* Draw this view's actor list and restore the identity matrix/geometry state.
+ * Keep the count, page and record roots reloaded around drawing helpers. */
+Gfx *func_151135C4(Gfx *gfx, s32 mode, s16 view) {
+    s32 index;
+    s32 flags;
+    s32 offset;
+    Gfx *next;
+
+    if (mode == 0) {
+        flags = 0;
+    } else {
+        flags = 16;
+    }
+    gfx = func_151733D8(gfx, 0);
+    /* Preserve the retail microcode's unnamed 0x00400000 geometry bit. */
+    gSPClearGeometryMode(gfx++, G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | 0x00400000);
+    gSPSetGeometryMode(gfx++, G_LIGHTING);
+    gfx = func_1515E544(gfx, D_800D9E10[view], D_800D9E20, D_800D9E21,
+                       D_800D9BD0 + view * 16 + D_800BE9C0 * 8);
+    index = 0;
+    if (D_800DBEE8[view] > 0) {
+        offset = 0;
+        do {
+            next = func_151137D4(gfx,
+                D_800DBEF4 + VIEW_DRAW_ITEM_151135C4(view, offset)->actor_index * 0xA0,
+                *D_80089250[D_800BE9C0] + VIEW_DRAW_ITEM_151135C4(view, offset)->actor_index,
+                view, VIEW_DRAW_ITEM_151135C4(view, offset)->parameter, flags);
+            index++;
+            offset += 4;
+            gfx = next;
+        } while (index < D_800DBEE8[view]);
+    }
+    gSPMatrix(gfx++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPClearGeometryMode(gfx++, G_LOD | G_CULL_FRONT | 0x00400000);
+    gSPSetGeometryMode(gfx++, G_LIGHTING);
+    return gfx;
+}
+#undef VIEW_DRAW_ITEM_151135C4
+
+/* Typed return only; the six-word retail helper body remains a placeholder. */
+Gfx *func_151137D4() {
+    return NULL;
 }
 
 #include "structs.h"

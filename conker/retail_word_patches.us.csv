@@ -48000,3 +48000,12 @@ generated_B21B0,func_15085710,0x250,0x3e00008,0xac59000c,-,-,Restore proved retu
 generated_B21B0,func_15085710,0x254,0xac59000c,0x3e00008,-,-,Restore proved return store/JR/NOP packet and mapped branch targets,0x00000000,,false
 generated_203340,func_151D5E90,0x144,0xAFA3008C,0xAFA50084,-,-,Normalize independent framebuffer-tile row and height stack spills,,,false
 generated_203340,func_151D5E90,0x148,0xAFA50084,0xAFA3008C,-,-,Normalize independent framebuffer-tile row and height stack spills,,,false
+generated_13D350,func_151135C4,0xf0,0x00008825,0x3C190000,-,R_MIPS_HI16:D_80089240,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0xf4,0x3C190000,0x27390000,R_MIPS_HI16:D_80089240,R_MIPS_LO16:D_80089240,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0xf8,0x27390000,0x02D9A021,R_MIPS_LO16:D_80089240,-,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0xfc,0x02D9A021,0x3C1E0000,-,R_MIPS_HI16:D_80089250,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0x100,0x3C1E0000,0x3C170000,R_MIPS_HI16:D_80089250,R_MIPS_HI16:D_800DBEF4,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0x104,0x3C170000,0x26F70000,R_MIPS_HI16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0x108,0x26F70000,0x27DE0000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_80089250,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0x10c,0x27DE0000,0x241600A0,R_MIPS_LO16:D_80089250,-,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false
+generated_13D350,func_151135C4,0x110,0x241600A0,0x00008825,-,-,Normalize independent view-draw cursor initialization and invariant root setup schedule,,,false

@@ -123,7 +123,7 @@ s32  func_1517F3A0(s32 arg0, s32 arg1);
 s32  func_15180580(s32 arg0, s32 arg1);
 s32  func_1507DB6C(s32 arg0, s32 arg1);
 s32  func_1510B7B4(s32 arg0, s32 arg1);
-s32  func_151135C4(s32 arg0, s32 arg1, s16 arg2);
+Gfx *func_151135C4(Gfx *commands, s32 mode, s16 view);
 Gfx *func_151D6778(Gfx *commands);
 s32  func_15186794(s32 arg0, s32 arg1);
 Gfx *func_1502BAD0(Gfx *commands, s32 mode, s16 view);
@@ -492,7 +492,7 @@ s32 func_150195A0(Gfx *commands, s16 view) {
         gSPViewport(commands++, (view * 0x180) + D_800BE628 + (D_800BE9C0 * 0x10) + 0x40);
         commands = (Gfx *)func_1501A490((s32)commands, view, 0, 0, 0, 0);
     }
-    commands = (Gfx *)func_151135C4((s32)commands, 1, view);
+    commands = func_151135C4(commands, 1, view);
     if (D_800BE575 == 2) {
         commands = func_151D6778(commands);
     }
@@ -505,11 +505,11 @@ s32 func_150195A0(Gfx *commands, s16 view) {
     gSPMatrix(commands++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     if (state->unk5F0 & 1) {
         commands = (Gfx *)func_15018E88(commands, view);
-        commands = (Gfx *)func_151135C4((s32)commands, 0, view);
+        commands = func_151135C4(commands, 0, view);
         commands = (Gfx *)func_15018F08(commands, view);
     } else {
         commands = (Gfx *)func_15018F08(commands, view);
-        commands = (Gfx *)func_151135C4((s32)commands, 0, view);
+        commands = func_151135C4(commands, 0, view);
         commands = (Gfx *)func_15018E88(commands, view);
     }
     commands = (Gfx *)func_15188D00((s32)commands, 0, view);
