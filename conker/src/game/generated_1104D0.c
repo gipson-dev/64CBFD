@@ -26,10 +26,79 @@ s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 
 /* Restored functions and remaining placeholders for asm/1104D0.s. */
 
-s32 func_150E3020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
-                  s32 arg6, f32 arg7, s32 arg8, f32 arg9, f32 arg10,
-                  f32 arg11, s32 arg12, s16 arg13) {
-    return 0;
+typedef struct {
+    Generated1104D0Actor header;
+    f32 target[3];
+    f32 soundPosition[3];
+    f32 step;
+    f32 initialY;
+    s32 context;
+    s32 kind;
+    s32 timer;
+    u8 slot;
+    u8 reserved49;
+    u16 soundHandle;
+    f32 field4C;
+    f32 field50;
+    f32 field54;
+    u8 reserved58[0x14];
+    s32 field6C;
+    u8 field70;
+    u8 field71;
+    u8 reserved72[2];
+    s32 field74;
+    s32 field78;
+    s16 selector;
+    u8 reserved7E[2];
+} SlotEffect150E3020;
+
+void *func_15167A68(s32, s32, s32, s32, u8, u8);
+extern f32 D_800A1030;
+
+/* Initialize an effect and use its first free slot, retaining the full-table fallback. */
+s32 func_150E3020(s32 x, s32 y, s32 z, s32 targetX, s32 targetY, s32 targetZ,
+                  s32 kind, f32 step, s32 context, f32 soundX, f32 soundY,
+                  f32 soundZ, s32 field78, s16 selector) {
+    SlotEffect150E3020 *effect;
+    s32 i;
+
+    effect = func_15167A68(0x27, 0, 0x80, 1, 255, 1);
+    if (effect == NULL) {
+        return 0;
+    }
+    effect->field4C = 0.0f;
+    effect->field50 = 0.0f;
+    effect->field54 = D_800A1030;
+    effect->field6C = 0;
+    effect->field70 = 0;
+    effect->field71 = 0;
+    effect->field74 = 0;
+    effect->selector = selector;
+    effect->field78 = field78;
+    effect->header.x = (f32)x;
+    effect->header.y = (f32)y;
+    effect->header.z = (f32)z;
+    effect->target[0] = (f32)targetX;
+    effect->target[1] = (f32)targetY;
+    effect->target[2] = (f32)targetZ;
+    effect->soundPosition[0] = soundX;
+    effect->soundPosition[1] = soundY;
+    effect->soundPosition[2] = soundZ;
+    effect->step = step;
+    effect->initialY = (f32)y;
+    effect->context = context;
+    effect->kind = kind;
+    effect->timer = 0;
+    effect->soundHandle = 0;
+    for (i = 0; i < 8; i++) {
+        if (D_800D99D0[i] == NULL) {
+            D_800D99D0[i] = &effect->header;
+            effect->slot = i;
+            return (s32)effect;
+        }
+    }
+    effect->slot = 0;
+    return (s32)effect;
 }
 
 /* Create a distance-scaled effect and return its one-based slot handle. */

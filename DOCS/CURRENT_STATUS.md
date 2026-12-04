@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Eight-slot effect constructor matched
+
+[Eight-slot effect constructor, Note 2872](WORKING_NOTES/2872-game-eight-slot-effect-constructor-direct-match-20261204.md): `func_150E3020` matches all 122 words/frame 32 and five bindings directly from typed C, with no guards. All 12 neighbors remain fixed. Guest/native, all four original wrappers, actual Make and strict whole-image checks qualify. Total **4,847 / 5,525 (87.73%)**; **126 more to 90%**.
+
 ## Owner sine-output callback matched
 
 [Owner sine outputs, Note 2871](WORKING_NOTES/2871-game-owner-sine-output-direct-match-20261204.md): `func_150F0E48` matches all 118 words/frame 32 and 12 bindings directly from typed C, with no new guards. All 43 neighbors and metadata remain fixed. Guest/native, original callback, actual Make and strict whole-image checks qualify. Total **4,846 / 5,525 (87.71%)**; **127 more to 90%**.
