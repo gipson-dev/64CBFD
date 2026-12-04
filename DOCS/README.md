@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
-- [x] [Player-status setter, Note 2863](WORKING_NOTES/2863-game-player-status-setter-guarded-match-20261204.md): `func_15085710` recovers all twelve status updates and its signed-halfword selectors. Six guarded replacements and one retail NOP reproduce all 167 words from 166-word C. The shared getter pool, all caller owners, actual Make, guest/native and strict production image qualify. Total **4,838 / 5,525 (87.57%)**; **135 more to 90%**.
+- [x] [Framebuffer texture strips, Note 2864](WORKING_NOTES/2864-game-framebuffer-texture-strips-direct-match-20261204.md): `func_151D6418` recovers the four-argument SDK renderer and returns its advanced display-list cursor. All 182 words/frame 64 emit directly from C, with zero guards or profile changes. Both padders, four neighbors, actual Make, guest/native, the complete original parent and zero-exclusion production qualify. Total **4,839 / 5,525 (87.58%)**; **134 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-04
+
+- [x] [Player-status setter, Note 2863](WORKING_NOTES/2863-game-player-status-setter-guarded-match-20261204.md): `func_15085710` recovers all twelve status updates and its signed-halfword selectors. Six guarded replacements and one retail NOP reproduce all 167 words from 166-word C. The shared getter pool, all caller owners, actual Make, guest/native and strict production image qualify. Total **4,838 / 5,525 (87.57%)**; **135 more to 90%**.
 
 ## Latest qualification - 2026-12-04
 

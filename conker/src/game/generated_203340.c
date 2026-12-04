@@ -54,8 +54,36 @@ s32 func_151D61B0(s32 framebuffer_address) {
     return width;
 }
 
-s32 func_151D6418() {
-    return 0;
+/* Blend the captured RGBA5551 framebuffer in four-row texture strips.
+ * Keep texture arithmetic in 32-bit encoded-address space and return the
+ * advanced display-list cursor. The primitive alpha uses its low byte. */
+Gfx *func_151D6418(Gfx *gfx, u32 texture_address, u32 crop, u32 alpha) {
+    u32 y;
+    u32 width = (u32)D_800BE620;
+    u32 height = (u32)D_800BE624;
+    u32 texture_stride = width << 3;
+    u32 texture_cursor = texture_address;
+
+    gDPSetPrimColor(gfx++, 0, 0, 255, 255, 255, alpha);
+    gDPSetCombineMode(gfx++, G_CC_MODULATEI_PRIM, G_CC_MODULATEI_PRIM);
+    /* Preserve all four low legacy blend-mask bits from the retail mode. */
+    gDPSetOtherMode(gfx++, G_PM_NPRIMITIVE | G_CYC_1CYCLE | G_TP_NONE |
+        G_TD_CLAMP | G_TL_TILE | G_TT_NONE | G_TF_POINT | G_TC_FILT |
+        G_CK_NONE | G_CD_DISABLE | G_AD_DISABLE | (15u << G_MDSFT_BLENDMASK),
+        G_AC_NONE | G_ZS_PIXEL | G_RM_XLU_SURF | G_RM_XLU_SURF2 | CVG_DST_SAVE);
+    gSPClearGeometryMode(gfx++, 0xFFFFFFFF);
+    gSPTexture(gfx++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+    for (y = 0; y < height; y += 4) {
+        gDPLoadTextureBlock(gfx++, texture_cursor + 0x80000000u,
+            G_IM_FMT_RGBA, G_IM_SIZ_16b, width, 4, 0,
+            G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK,
+            G_TX_NOLOD, G_TX_NOLOD);
+        gSPTextureRectangle(gfx++, 0, y << 2, (width - crop) << 2,
+            (y + 4) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+        gDPPipeSync(gfx++);
+        texture_cursor += texture_stride;
+    }
+    return gfx;
 }
 
 void func_151D66F0(s32 arg0, s32 arg1) {
