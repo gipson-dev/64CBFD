@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/AC030.s. */
+/* Retail C recoveries and remaining placeholders for asm/AC030.s. */
 
 extern u8 D_800B85A4[];
 void func_1505E650(u8 *, u16, f32, f32, f32, f32, s32);
@@ -34,8 +34,71 @@ void func_1507EBB8(u8 *arg0, s32 *arg1, s32 arg2) {
     }
 }
 
-s32 func_1507EC38() {
-    return 0;
+/* Append unique input bytes that are not among the five excluded keys.
+ * If none survive, copy the last max(1, matching_keys / 2) nonzero matching
+ * keys in reverse order. Only this keyed fallback returns 1; the single
+ * zero-byte default and the ordinary filtered result both return 0. */
+s32 func_1507EC38(u8 *input, s32 input_count, u8 *output,
+                  s32 *output_count, u8 *keys) {
+    s32 index;
+    s32 scan;
+    s32 found;
+    s32 fallback_count;
+    s32 result = 0;
+    u8 fallback[5];
+    s32 copy_count;
+
+    *output_count = 0;
+    for (index = 0; index < input_count; index++) {
+        found = 0;
+        for (scan = 0; scan < *output_count; scan++) {
+            if (output[scan] == input[index]) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found) {
+            for (scan = 0; scan != 5; scan++) {
+                if (keys[scan] == input[index]) {
+                    found = 1;
+                    break;
+                }
+            }
+            if (!found) {
+                output[*output_count] = input[index];
+                *output_count = (s32)((u32)*output_count + 1U);
+            }
+        }
+    }
+    if (*output_count == 0) {
+        fallback_count = 0;
+        for (index = 0; index < 5; index++) {
+            if (keys[index] != 0) {
+                for (scan = 0; scan < input_count; scan++) {
+                    if (keys[index] == input[scan]) {
+                        fallback[fallback_count] = keys[index];
+                        fallback_count++;
+                        break;
+                    }
+                }
+            }
+        }
+        if (fallback_count == 0) {
+            output[0] = 0;
+            *output_count = 1;
+        } else {
+            copy_count = fallback_count >> 1;
+            if (copy_count == 0) {
+                copy_count = 1;
+            }
+            for (; copy_count != 0; copy_count--, fallback_count--) {
+                output[*output_count] = fallback[fallback_count - 1];
+                *output_count = (s32)((u32)*output_count + 1U);
+            }
+            result = 1;
+        }
+    }
+    return result;
 }
 
 void func_1507EE58(u8 arg0, u8 *arg1) {

@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Object group callbacks, Note 2856](WORKING_NOTES/2856-game-object-group-callback-dispatch-match-20261203.md): `func_15113E54` restores its 127-word/frame 64 dispatcher with 17 register-allocation guards and a compatible caller declaration. Actual registered callback, counted streams, guest/native, complete caller, both owners/padders and zero-exclusion production qualify. Total **4,831 / 5,525 (87.44%)**; **142 more to 90%**.
+- [x] [Byte choice filter, Note 2857](WORKING_NOTES/2857-game-byte-choice-filter-direct-match-20261203.md): `func_1507EC38` emits all 136 words/frame 72 directly from C, zero guards. Guest/native, the five-argument original caller window, both complete padders and zero-exclusion production qualify. Total **4,832 / 5,525 (87.46%)**; **141 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Object group callbacks, Note 2856](WORKING_NOTES/2856-game-object-group-callback-dispatch-match-20261203.md): `func_15113E54` restores its 127-word/frame 64 dispatcher with 17 register-allocation guards and a compatible caller declaration. Actual registered callback, counted streams, guest/native, complete caller, both owners/padders and zero-exclusion production qualify. Total **4,831 / 5,525 (87.44%)**; **142 more to 90%**.
 
 ## Latest qualification - 2026-12-03
 
