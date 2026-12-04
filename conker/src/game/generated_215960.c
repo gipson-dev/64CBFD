@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "variables.h"
+void func_1504332C(u8, u8, u8, u8);
+void func_15042D94(s32, s32, u8, s32, ...);
 s32 func_150859AC(s16 slot, s16 field);
 extern s16 D_8008FDCC;
 extern s32 D_800E0A90;
@@ -84,7 +86,7 @@ Gfx *func_151E84B0(Gfx *commands) {
 
     if (index != 0) {
         func_1504332C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_15042D94(0x94, 0xC8, 0x81, D_800E0BD8[index]);
+        func_15042D94(0x94, 0xC8, 0x81, (s32)D_800E0BD8[index]);
     }
 
     D_8003C8E0 = 0;
@@ -755,8 +757,8 @@ Gfx *func_151E9D18(Gfx *display_list, s32 arg1, s32 arg2) {
                                  texture_t + texture_s_right, 0x400, 0x400);
     func_1504332C(0xC0, 0xC0, 0xC0, 0xFF);
     text_y = (panel_y >> 2) + 1;
-    func_15042D94(0x4F, text_y, 0x80, &D_800ABAA0, right_total);
-    func_15042D94(0xD3, text_y, 0x80, &D_800ABAA4, left_total);
+    func_15042D94(0x4F, text_y, 0x80, (s32)&D_800ABAA0, right_total);
+    func_15042D94(0xD3, text_y, 0x80, (s32)&D_800ABAA4, left_total);
     return display_list;
 }
 
@@ -781,8 +783,63 @@ u8 *func_151EB930(u8 *arg0) {
     return arg0;
 }
 
-s32 func_151EB96C() {
-    return 0;
+/* Draw a centered, fading list of text up to its '*' terminator. */
+Gfx *func_151EB96C(Gfx *commands) {
+    extern s16 D_800E0A80;
+    s32 y;
+    s16 index;
+    s32 rows;
+    s32 initial_y;
+    s32 spacing;
+    u8 *text;
+    s16 opacity;
+    u8 alpha;
+
+    if (D_800E0A80 < 0) {
+        return commands;
+    }
+    /* Arithmetic wraps before the original signed-halfword narrowing. */
+    if (D_800E0A90 < 360) {
+        opacity = (s16)((u32)D_800E0A90 << 2);
+        if (opacity >= 256) {
+            opacity = 255;
+        }
+    } else {
+        opacity = (s16)((425U - (u32)D_800E0A90) << 2);
+        if (opacity < 0) {
+            opacity = 0;
+        }
+        if (opacity >= 256) {
+            opacity = 255;
+        }
+    }
+    alpha = opacity;
+    index = D_800E0A80;
+    rows = 0;
+    while (D_800E0BD8[index][0] != '*') {
+        index = (s16)(index + 1);
+        rows++;
+    }
+    if (rows >= 14) {
+        spacing = 11;
+    } else {
+        spacing = 17;
+    }
+    func_1504332C(255, 0, 0, (u8)alpha);
+    index = D_800E0A80;
+    y = (208 - rows * spacing) >> 1;
+    initial_y = y;
+    while ((text = D_800E0BD8[index])[0] != '*') {
+        func_15042D94(148, y, 1, (s32)text);
+        func_1504332C(255, 255, 255, (u8)alpha);
+        /* The first row receives an additional gap after it is drawn. */
+        if (y == initial_y) {
+            y = (s32)((u32)y + 12U);
+        }
+        index = (s16)(index + 1);
+        y = (s32)((u32)y + (u32)spacing);
+    }
+    return commands;
 }
 
 s32 func_151EBB50() {
@@ -802,7 +859,7 @@ Gfx *func_151EC178(Gfx *display_list) {
             alpha = 0xFF;
         }
         func_1504332C(0xFF, 0xFF, 0xFF, (u8) alpha);
-        func_15042D94(0xDC, 0x130, 1, D_800E0BD8[0x74]);
+        func_15042D94(0xDC, 0x130, 1, (s32)D_800E0BD8[0x74]);
     }
     return display_list;
 }

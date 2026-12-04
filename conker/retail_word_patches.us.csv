@@ -47677,3 +47677,37 @@ generated_E4070,func_150B7220,0x1b8,0xE7B20060,0x8FBF0024,-,-,Restore proved dir
 generated_E4070,func_150B7220,0x1bc,0x8FBF001C,0x8FB00018,-,-,Restore proved directional descriptor register roles private homes and schedule,,,false
 generated_E4070,func_150B7220,0x1c0,0x8FB00014,0x8FB1001C,-,-,Restore proved directional descriptor register roles private homes and schedule,,,false
 generated_E4070,func_150B7220,0x1c4,0x8FB10018,0x8FB20020,-,-,Restore proved directional descriptor register roles private homes and schedule,,,false
+generated_215960,func_151EB96C,0x84,0x0302C823,0x03025023,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x88,0x00194C80,0x000A5C80,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x8C,0x00094403,0x000B4403,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xB0,0x00115C03,0x00116C03,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xB4,0x000B6080,0x000D7080,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xB8,0x006C6821,0x006E7821,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xBC,0x8DAE0000,0x8DF80000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xC4,0x01608825,0x01A08825,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xC8,0x91CF0000,0x93190000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xD4,0x124F000B,0x1259000B,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xE0,0x0011C400,0x00114C00,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xE4,0x00188C03,0x00098C03,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xE8,0x00114880,0x00115880,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xEC,0x00695021,0x006B6021,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xF0,0x8D4B0000,0x8D8D0000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xF8,0x916C0000,0x91AE0000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0xFC,0x564CFFF8,0x564EFFF8,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x134,0x8ED80000,0x8EC90000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x138,0x0011C880,0x00115080,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x13C,0x240E00D0,0x241800D0,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x140,0x03194821,0x012A5821,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x144,0x8D270000,0x8D670000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x148,0x90EA0000,0x90EC0000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x14C,0x00006812,0x00007812,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x150,0x01CD9823,0x030F9823,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x158,0x124A0017,0x124C0017,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x190,0x8ECE0000,0x8ED80000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x194,0x00115C00,0x00116C00,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x198,0x000B8C03,0x000D8C03,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x19C,0x00116880,0x00117880,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x1A0,0x01CD7821,0x030FC821,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x1A4,0x8DE70000,0x8F270000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x1AC,0x90F80000,0x90E90000,-,-,Normalize proved HUD text-list scratch-register allocation,,,false
+generated_215960,func_151EB96C,0x1B0,0x5658FFEC,0x5649FFEC,-,-,Normalize proved HUD text-list scratch-register allocation,,,false

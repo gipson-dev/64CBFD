@@ -2,8 +2,12 @@
 
 ## Latest qualification - 2026-12-03
 
-- [x] [Object angle modes, Note 2853](WORKING_NOTES/2853-game-object-angle-modes-match-20261203.md): `func_1511DBC4` emits all 117 words and its 40-byte frame directly from C, with zero guards. SDK, native/guest, original callback dispatcher, GNU rebases, and the zero-exclusion production image qualify. Total **4,828 / 5,525 (87.38%)**; **145 more to 90%**.
+- [x] [Fading HUD text list, Note 2854](WORKING_NOTES/2854-game-hud-text-list-match-20261203.md): `func_151EB96C` restores the `Gfx *` callback, wrapped timer/cursor arithmetic, centered rows, and helper reloads. All 121 words/frame 72 match with 34 proved scratch-register guards and no insertions or omissions. Original helpers/caller, native/guest, GNU rebases, and the zero-exclusion production image qualify. Total **4,829 / 5,525 (87.40%)**; **144 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+## Latest qualification - 2026-12-03
+
+- [x] [Object angle modes, Note 2853](WORKING_NOTES/2853-game-object-angle-modes-match-20261203.md): `func_1511DBC4` emits all 117 words and its 40-byte frame directly from C, with zero guards. SDK, native/guest, original callback dispatcher, GNU rebases, and the zero-exclusion production image qualify. Total **4,828 / 5,525 (87.38%)**; **145 more to 90%**.
 
 
 ## Latest qualification - 2026-12-03
