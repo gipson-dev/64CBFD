@@ -567,7 +567,7 @@ extern f32 D_800961B8;
 extern f32 D_800961BC;
 extern f32 D_800961C0;
 
-extern s32 D_80096210;
+extern f32 D_80096210;
 extern f32 D_80096214;
 extern f32 D_80096218;
 extern f32 D_8009621C;

@@ -9,7 +9,7 @@ extern f32 D_800DCA24, D_800DCA2C;
 /* Generated placeholder declarations. */
 void func_1500E5C0(void);
 void func_1500E738(void);
-s32 func_1500E8C0();
+void func_1500E8C0(void);
 /* End generated placeholder declarations. */
 
 void func_15012470(void);
@@ -78,49 +78,85 @@ void func_1500E890(void) {
     func_15008E10(1);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_3BA70/func_1500E8C0.s. */
-s32 func_1500E8C0() {
-    return 0;
+/* The copy provider reads this aligned descriptor through memcpy only. */
+typedef struct {
+    u8 retained00[0x08];
+    f32 positionX;
+    f32 positionY;
+    f32 positionZ;
+    f32 velocityX;
+    f32 velocityY;
+    f32 velocityZ;
+    u8 retained20[0x30];
+} MotionEffectDescriptor15189900;
+
+typedef struct {
+    u16 field00;
+    u16 field02;
+    s16 field04;
+    u16 field06;
+    f32 positionX;
+    f32 positionY;
+    f32 positionZ;
+    f32 velocityX;
+    f32 velocityY;
+    f32 velocityZ;
+    f32 field20;
+    f32 field24;
+    f32 field28;
+    f32 field2C;
+    f32 field30;
+    f32 field34;
+    s16 field38;
+    s16 field3A;
+    f32 field3C;
+    f32 field40;
+    s16 field44;
+    s16 field46;
+    s32 field48;
+    s32 field4C;
+} StartupMotionFields1500E8C0;
+
+void func_15189900(MotionEffectDescriptor15189900 *, u8);
+
+/* Stage both startup channels, submit the motion preset and start its sound. */
+void func_1500E8C0(void) {
+    StartupMotionFields1500E8C0 preset;
+    s32 soundPosition;
+
+    func_15195AA8(D_800B0E00[0], D_800902E8, 0, -1, 0, 0, 0, -6);
+    func_15195AA8(D_800B0E04, D_800902E8, 0, -1, 0, 1, 0, -6);
+    preset.field28 = D_80096210;
+    preset.field30 = 5.0f;
+    preset.field34 = 6.0f;
+    preset.field20 = 8.0f;
+    preset.field24 = 7.0f;
+    preset.field2C = preset.velocityY = preset.velocityX = 0.0f;
+    preset.field48 = 3;
+    preset.field4C = 2;
+    preset.field00 = 0x34;
+    preset.field02 = 0x12;
+    preset.field04 = -0x28;
+    preset.field06 = 0xF;
+    preset.field38 = 0x9B;
+    preset.field3A = 0x64;
+    preset.field44 = 0x29;
+    preset.field46 = 0x29;
+    preset.positionZ = 400.0f;
+    preset.field3C = D_80096214;
+    preset.field40 = D_80096218;
+    preset.positionX = 800.0f;
+    preset.positionY = D_8009621C;
+    preset.velocityZ = 900.0f - preset.positionZ;
+    func_15189900((MotionEffectDescriptor15189900 *)&preset, 1);
+    if (D_800BE9F0 == 6) {
+        soundPosition = 52;
+    } else {
+        soundPosition = 7;
+    }
+    func_1000FA64(0x61F, (s16)soundPosition, 0, 0, 12000, 1000, 400,
+                  (s32)func_1000EF40, NULL, 0, 72, 0);
 }
-// NON-MATCHING: fair bit to figure out
-// void func_1500E8C0(void) {
-//     struct145 tmp;
-//     s32 phi_v0;
-//
-//     func_15195AA8(D_800B0E00[0], D_800902E8, 0, -1, 0, 0, 0, -6);
-//     func_15195AA8(D_800B0E00[1], D_800902E8, 0, -1, 0, 1, 0, -6);
-//     tmp.unk28 = D_80096210; // 0.2142857164144516
-//     tmp.unk30 = 5.0f;
-//     tmp.unk34 = 6.0f;
-//     tmp.unk20 = 8.0f;
-//     tmp.unk24 = 7.0f;
-//     tmp.unk14 = 0.0f;
-//     tmp.unk18 = 0.0f;
-//     tmp.unk2C = 0.0f;
-//     tmp.unk48 = 3;
-//     tmp.unk4C = 2;
-//     tmp.unk0 = 0x34;
-//     tmp.unk2 = 0x12;
-//     tmp.unk4 = -0x28;
-//     tmp.unk6 = 0xF;
-//     tmp.unk38 = 0x9B;
-//     tmp.unk3A = 0x64;
-//     tmp.unk44 = 0x29;
-//     tmp.unk46 = 0x29;
-//     tmp.unk10 = 400.0f;
-//     tmp.unk1C = 900.0f - 400.0f;
-//     tmp.unk3C = D_80096214; // 0.6000000238418579
-//     tmp.unk40 = D_80096218;
-//     tmp.unkC = D_8009621C;
-//     tmp.unk8 = 800.0f;
-//     func_15189900(&tmp, 1);
-//     if (D_800BE9F0 == 6) {
-//         phi_v0 = 52;
-//     } else {
-//         phi_v0 = 7;
-//     }
-//     func_1000FA64(1567, (s16)phi_v0, 0, 0, 12000, 1000, 400, func_1000EF40, 0, 0, 72, 0);
-// }
 
 void func_1500EAA0(void) {
     func_15195AA8(D_800B0E00[0], D_80090320, 0, -1, 0, 0, 0, -8);

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Startup motion preset matched
+
+[Startup motion preset, Note 2873](WORKING_NOTES/2873-game-startup-motion-preset-matching-20261204.md): `func_1500E8C0` matches all 120 words/frame 144 using complete semantic C and 48 closed scheduling guards. Five neighbors, both owner profiles, guest/native, original callback window, actual Make and strict whole-image checks qualify. Total **4,848 / 5,525 (87.75%)**; **125 more to 90%**.
+
 ## Eight-slot effect constructor matched
 
 [Eight-slot effect constructor, Note 2872](WORKING_NOTES/2872-game-eight-slot-effect-constructor-direct-match-20261204.md): `func_150E3020` matches all 122 words/frame 32 and five bindings directly from typed C, with no guards. All 12 neighbors remain fixed. Guest/native, all four original wrappers, actual Make and strict whole-image checks qualify. Total **4,847 / 5,525 (87.73%)**; **126 more to 90%**.
