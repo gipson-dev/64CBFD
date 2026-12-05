@@ -20,6 +20,9 @@ s32 func_15054A94();
 s32 func_15054F74(struct127 *);
 /* End generated placeholder declarations. */
 
+/* The effect constructor receives the three adjacent actor coordinates. */
+void *func_1514AD9C(struct17 *, u8, s32);
+
 void func_151669A0(s32, s32, s32, f32, u8, s32);
 s32 func_1507D754(struct127 *);
 void func_15055B0C(struct127 *, s32);
@@ -1590,7 +1593,7 @@ void func_1505528C(struct127 *arg0) {
     s32 temp_v0;
     u8 temp_t3;
     u8 temp_v1;
-    s32 temp_a0;
+    struct17 *temp_a0;
     struct108 *temp_a0_2;
     f32 phi_f0;
     s32 phi_a2;
@@ -1661,7 +1664,7 @@ void func_1505528C(struct127 *arg0) {
     }
     func_1505B5F8(arg0, arg0->unk180);
     if (arg0->unk28 <= sp70) {
-        temp_a0 = arg0->x_position;
+        temp_a0 = (struct17 *)&arg0->x_position;
         arg0->unk7F = (u8) (arg0->unk7F + 1);
         sp6C = sp6C | 2;
         if ((arg0->unk184 & 0x1F) == 0xE) {

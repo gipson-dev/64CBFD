@@ -48421,3 +48421,5 @@ generated_176A00,func_1514BC08,0x6c,0x46003202,0x46060202,-,-,Preserve retail ra
 generated_176A00,func_1514BC08,0x100,0x46009102,0x46120102,-,-,Preserve retail random-target floating multiply operand order after explicit callback sequencing,,,false
 generated_176A00,func_1514BC08,0x120,0x46005402,0x460A0402,-,-,Preserve retail random-target floating multiply operand order after explicit callback sequencing,,,false
 generated_176A00,func_1514BC08,0x1a0,0x46003202,0x46060202,-,-,Preserve retail random-target floating multiply operand order after explicit callback sequencing,,,false
+generated_176A00,func_1514AD9C,0x18,0xA7AE0050,0xA7AF0052,-,-,Preserve retail ordering of independent random-effect resource halfword stores,,,false
+generated_176A00,func_1514AD9C,0x1c,0xA7AF0052,0xA7AE0050,-,-,Preserve retail ordering of independent random-effect resource halfword stores,,,false

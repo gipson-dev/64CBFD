@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Random effect constructor, Note 2883](WORKING_NOTES/2883-game-random-effect-constructor-guarded-match-20261205.md): `func_1514AD9C` restores the 118-word/frame-120 constructor with two guarded private stores. Its caller now passes the coordinate pointer; the caller and allocator placeholder receive no extra match credit. Guest/native, original RNG, caller, actual Make and strict image gates pass. Total **4,858 / 5,525 (87.93%)**; **115 more to 90%**.
+- [ ] Audit the next remaining Game routine; preserve parked work and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Actor random-target updater, Note 2882](WORKING_NOTES/2882-game-actor-random-target-updater-guarded-match-20261205.md): `func_1514BC08` restores three random target timers, smoothing and the signed actor output. Its 126-word/frame-32 C body uses four commutative operand guards. Complete callers, original RNG helpers, guest/native, actual Make and strict image gates pass. Total **4,857 / 5,525 (87.91%)**; **116 more to 90%**.
 - [ ] Audit the next remaining Game routine; preserve parked work and frozen host Release.
 

@@ -14,8 +14,9 @@ extern f32 D_800BE9A4;
 
 s32 func_1514BC08(u8 *, u8 *);
 
-s32 func_15149550() {
-    return 0;
+/* ABI-only return recovery: this allocator body remains a placeholder. */
+void *func_15149550() {
+    return NULL;
 }
 
 s32 func_15149838() {
@@ -325,8 +326,58 @@ s32 func_1514AB5C() {
     return 0;
 }
 
-s32 func_1514AD9C() {
-    return 0;
+extern f32 D_800A57CC, D_800A57D0, D_800A57D4, D_800A57D8, D_800A57DC;
+extern f32 D_800A57E0, D_800A57E4, D_800A57E8, D_800A57EC, D_800A57F0;
+extern f32 D_800A57F4, D_800A57F8, D_800A57FC, D_800A5800, D_800A5804;
+
+typedef struct {
+    struct17 position;
+    f32 velocityX, accelerationX, velocityZ, accelerationY, accelerationZ;
+    s16 resource0, resource1, lifetime;
+    u8 red, green, blue, alpha;
+    s16 flags;
+    u8 shade, secondaryAlpha, option, variant;
+    u32 extra;
+    u8 category, retainedPadding[3];
+    f32 rate, phase, coefficient0, coefficient1;
+} RandomEffectParams1514AD9C;
+
+void *func_1514AD9C(struct17 *position, u8 opacity, s32 group) {
+    RandomEffectParams1514AD9C params;
+    f32 firstScale;
+    f32 secondScale;
+    f32 sample;
+
+    params.resource0 = 0x6231;
+    params.resource1 = 0x1A4D;
+    params.position = *position;
+    params.red = 0;
+    params.green = 0;
+    params.blue = 0;
+    params.alpha = 0xFF;
+    params.secondaryAlpha = 0xFF;
+    params.option = 0;
+    params.variant = 1;
+    params.extra = 0;
+    params.flags = 1;
+    params.category = 0x1C;
+    params.phase = 0.0f;
+    params.coefficient0 = D_800A57CC;
+    params.coefficient1 = D_800A57D0;
+    sample = func_150ADA68();
+    firstScale = (sample * D_800A57D4 + D_800A57D8) * D_800A57DC;
+    sample = func_150ADA68();
+    params.velocityX = D_800A57E0 * firstScale;
+    params.velocityZ = D_800A57E4 * firstScale;
+    secondScale = (sample * D_800A57E8 + D_800A57EC) * D_800A57F0;
+    params.accelerationX = D_800A57F4 * secondScale;
+    params.accelerationY = D_800A57F8 * secondScale;
+    params.accelerationZ = D_800A57FC * secondScale;
+    params.lifetime = (u32)func_150ADA20() % 17U + 16;
+    sample = func_150ADA68();
+    params.rate = (sample * D_800A5800 + 50.0f) * D_800A5804;
+    params.shade = (u32)func_150ADA20() % 156U + 100;
+    return func_15149550(&params, 10, 0, 0, opacity, group);
 }
 
 /* Damp billboard extents and integrate position before advancing vertical velocity. */
