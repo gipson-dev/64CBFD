@@ -1,5 +1,10 @@
 # Update Log
 
+## Private linked-emission callback screen - 2026-12-05
+
+[Linked-emission callback private recovery, Note 2885](WORKING_NOTES/2885-linked-emitter-private-recovery-and-rng-sequencing-20261205.md) records the tested complete candidate, corrected callback/count ordering, division-qualified reference and remaining byte/frame gap. Accepted totals are unchanged.
+
+
 ## Latest qualification - 2026-12-05
 
 - [x] [Matrix-position query, Note 2884](WORKING_NOTES/2884-game-matrix-position-query-guarded-match-20261205.md): `func_15037698` restores matrix mutation, the angle query and strict point acceptance. Its 122-word/frame-104 C body uses 75 guarded scheduling/binding rows. Both padders, all six incoming routes, guest/native, actual Make and strict image gates pass. Total **4,859 / 5,525 (87.95%)**; **114 more to 90%**.

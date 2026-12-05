@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Linked-emission callback remains private
+
+[Linked-emission callback private recovery, Note 2885](WORKING_NOTES/2885-linked-emitter-private-recovery-and-rng-sequencing-20261205.md): `func_150FAAEC` passes finite guest/native and real-dispatcher screens after fixing RNG/count evaluation order. Raw C is 131 words/frame 200 versus retail 126/frame 176. No installation or credit; total remains **4,859 / 5,525 (87.95%)**.
+
+
 ## Matrix-position query matched
 
 [Matrix-position query, Note 2884](WORKING_NOTES/2884-game-matrix-position-query-guarded-match-20261205.md): `func_15037698` restores matrix mutation, the angle query and strict point acceptance. Its 122-word/frame-104 C body uses 75 guarded scheduling/binding rows. Both padders, all six incoming routes, guest/native, actual Make and strict image gates pass. Total **4,859 / 5,525 (87.95%)**; **114 more to 90%**.
