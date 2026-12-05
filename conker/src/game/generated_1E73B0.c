@@ -508,8 +508,89 @@ s32 func_151BEC94(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     return arg0;
 }
 
-s32 func_151BECB8() {
-    return 0;
+typedef struct {
+    f32 value;
+    struct17 position;
+    u8 tag;
+} ResourceHitVolume151BECB8;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u8 field00, field01;
+    u8 retained02[0xA];
+    u8 field0C;
+    u8 retained0D[3];
+    u8 flags;
+    u8 retained11[0x37];
+    u8 mode;
+    u8 retained49[0xB];
+    struct17 position;
+    s32 field60;
+    u8 retained64[0x98];
+    s32 fieldFC;
+    u8 retained100[0x1B];
+    u8 field11B;
+    u8 retained11C[4];
+    ResourceHitVolume151BECB8 volume;
+} ResourceHitOwner151BECB8;
+extern MaskEffectOwner1E73B0 D_800D1548[];
+s32 func_151BEE94(u8 *);
+void func_1515C1A0(struct127 *, struct17 *, f32 *, f32 *);
+f32 func_15143E64(f32 *);
+void func_15085710(s16, s16, s32);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+s32 func_151BF340(u8, s32);
+s32 func_151BF0C8(struct17 *);
+void *func_151BEEE0(f32, struct17 *, s32, u8, u8, u8, s32, u8, s32);
+
+/* Return zero after any actor hit, retaining all ordered hit effects. */
+s32 func_151BECB8(u8 *object) {
+    ResourceHitOwner151BECB8 *owner = (ResourceHitOwner151BECB8 *)object;
+    MaskEffectOwner1E73B0 *actor;
+    ResourceHitVolume151BECB8 *volume;
+    struct17 *hitPosition;
+    f32 radius;
+    f32 height;
+    struct17 position;
+    f32 delta[3];
+    s32 noHit = 1;
+    s32 mode;
+    struct17 *effectPosition;
+
+    /* The volume address is fixed; its fields remain callback-live. */
+    volume = &owner->volume;
+    actor = D_800CC2D0;
+    do {
+        if (func_151BEE94((u8 *)actor)) {
+            func_1515C1A0((struct127 *)actor, &position, &radius, &height);
+            delta[0] = position.unk0 - volume->position.unk0;
+            delta[1] = position.unk4 - volume->position.unk4;
+            delta[2] = position.unk8 - volume->position.unk8;
+            if (func_15143E64(delta) - radius < 43.0f) {
+                hitPosition = &volume->position;
+                effectPosition = &owner->position;
+                noHit = 0;
+                func_15085710(((u8 *)actor)[0x127], 3, volume->tag);
+                func_10010F30(0x511, 32000, 64, 0, 0);
+                func_151BF340(owner->field0C, owner->field01);
+                func_151BF0C8(hitPosition);
+                switch (owner->mode) {
+                    case 1: mode = 1; break;
+                    case 2: mode = 2; break;
+                    case 0:
+                    case 3: mode = 0; break;
+                    default: mode = 0; break;
+                }
+                func_151BEEE0(volume->value, effectPosition, owner->fieldFC,
+                    owner->field11B, mode, owner->flags & 0x10, owner->field60,
+                    owner->field0C, owner->field01);
+            }
+        }
+        actor++;
+    } while (actor != D_800D1548);
+    return noHit;
 }
 
 s32 func_151BEE94(u8 *arg0) {
@@ -527,15 +608,18 @@ s32 func_151BEE94(u8 *arg0) {
     return 1;
 }
 
-s32 func_151BEEE0() {
+/* ABI-only placeholder: provider behavior is not reconstructed here. */
+void *func_151BEEE0(f32 value, struct17 *position, s32 fieldFC, u8 field11B, u8 mode, u8 flag, s32 field60, u8 field0C, s32 field01) {
     return 0;
 }
 
-s32 func_151BF0C8() {
+/* ABI-only placeholder: provider behavior is not reconstructed here. */
+s32 func_151BF0C8(struct17 *position) {
     return 0;
 }
 
-s32 func_151BF340() {
+/* ABI-only placeholder: provider behavior is not reconstructed here. */
+s32 func_151BF340(u8 selector, s32 value) {
     return 0;
 }
 

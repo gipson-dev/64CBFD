@@ -48182,3 +48182,20 @@ game_981E0,func_1506E0EC,0x16c,0xC450014C,0xC444014C,-,-,Normalize proved pointe
 game_981E0,func_1506E0EC,0x178,0x4406C000,0x44061000,-,-,Normalize proved pointer roles and schedule; reuse loads and repeat the source finite Z negation,,,false
 game_981E0,func_1506E0EC,0x190,0x03C02025,0x27A40094,-,-,Normalize proved pointer roles and schedule; reuse loads and repeat the source finite Z negation,,,false
 game_981E0,func_1506E0EC,0x19c,0xE7B00010,0xE7A40010,-,-,Normalize proved pointer roles and schedule; reuse loads and repeat the source finite Z negation,,,false
+generated_1E73B0,func_151BECB8,0x34,0x3C01422C,0x24150001,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x38,0x3C130000,0x3C01422C,R_MIPS_HI16:D_800CC2D0,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x3c,0x4481A000,0x3C130000,-,R_MIPS_HI16:D_800CC2D0,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x40,0x24150001,0x4481A000,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0xd4,0x0000A825,0x92640127,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0xd8,0x92640127,0x92260010,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0xe0,0x92260010,0x0000A825,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x110,0x92030048,0x92020048,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x118,0x00001025,0x00001825,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x11c,0x1060000D,0x1040000D,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x124,0x10610007,0x10410007,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x12c,0x10610007,0x10410007,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x134,0x10610007,0x10410007,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x138,0x00001025,0x00001825,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x148,0x24020001,0x24030001,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x150,0x24020002,0x24030002,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
+generated_1E73B0,func_151BECB8,0x160,0xAFA20010,0xAFA30010,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false

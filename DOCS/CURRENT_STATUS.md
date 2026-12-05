@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Actor resource hit scan matched
+
+[Actor resource hit scan, Note 2876](WORKING_NOTES/2876-game-actor-resource-hit-scan-match-20261204.md): `func_151BECB8` matches all 119 words/frame 176 with 17 source-derived guards. All 53 other payloads stay fixed; three ABI-only typed stubs remain uncredited. Guest/native, full original resource dispatcher, actual Make and strict image checks pass. Total **4,851 / 5,525 (87.80%)**; **122 more to 90%**.
+
+
 ## Actor matrix effects matched
 
 [Actor matrix effects, Note 2875](WORKING_NOTES/2875-game-actor-matrix-effect-direct-match-20261204.md): `func_150AFE64` matches all 118 words/frame 168 and eight bindings directly from typed C, with zero guards. All 17 neighbors stay fixed; guest/native, both complete original parent cases/bridges, actual Make and strict image checks pass. Total **4,850 / 5,525 (87.78%)**; **123 more to 90%**.
