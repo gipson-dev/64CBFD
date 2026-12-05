@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Timed HUD panel, Note 2887](WORKING_NOTES/2887-game-timed-hud-panel-guarded-match-20261205.md): `func_151EC1F0` restores the timed three-panel HUD and post-finalizer counter reload. All 126 retail words/frame 40 match; raw C is 125 words with ten proved guards and one relocated shift insertion. The image-draw helper stays unrecovered. Both tools namespaces, guest/native, complete caller/finalizer, actual five-stage Make and strict image checks pass. Total **4,861 / 5,525 (87.98%)**; **112 more to 90%**.
+- [ ] Qualify the next unmatched Game routine; preserve parked candidates, frozen evidence banks and host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Linked-emission callback, Note 2886](WORKING_NOTES/2886-game-linked-emission-callback-guarded-match-20261205.md): `func_150FAAEC` restores the linked-position/resource emission loop and matches all 126 retail words/frame 176. Raw C is 127 words/frame 184; 83 proved guards normalize resource addresses, register roles and scheduling. The typed emission placeholder stays byte-identical and receives zero credit. Both tools namespaces, loop induction, original helpers/dispatcher, guest/native, actual Make and strict image gates pass. Total **4,860 / 5,525 (87.96%)**; **113 more to 90%**.
 - [ ] Audit and qualify the next ordinary unmatched Game routine; preserve parked candidates and frozen host Release.
 

@@ -864,8 +864,48 @@ Gfx *func_151EC178(Gfx *display_list) {
     return display_list;
 }
 
-s32 func_151EC1F0() {
-    return 0;
+extern u8 D_800917F8[], D_80091804[], D_80091810[];
+extern s32 D_800E0A74;
+extern u8 D_800E0B96, D_800E0B97;
+Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
+u8 *func_15096934(u8 *);
+
+/* Draw the timed HUD panels and update the following fade after submission. */
+Gfx *func_151EC1F0(Gfx *commands) {
+    s32 alpha;
+    s32 timer;
+
+    if (D_800BE9F0 == 0x21) {
+        return commands;
+    }
+    gSPDisplayList(commands++, &D_80090028);
+    timer = D_800E0A90;
+    if (timer >= 301) {
+        alpha = (s32)((428u - (u32)timer) << 1);
+        if (alpha < 0) alpha = 0;
+    } else {
+        alpha = (s32)((u32)timer << 3);
+        if (alpha >= 256) alpha = 255;
+    }
+    if (alpha != 0) {
+        gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+        commands = func_151ED430(commands, D_800917F8, 146, 99, 5, 6, 1.0f, 0);
+    }
+    gDPSetEnvColor(commands++, 255, 255, 255, 255);
+    commands = func_151ED430(commands, D_80091804, 146, 203, 5, 2, 1.0f, 0);
+    gDPSetCombine(commands++, 0xFFD3FF, 0xFFA6FF7F);
+    gDPSetEnvColor(commands++, 32, 255, 32, D_800E0B97);
+    commands = func_151ED430(commands, D_80091810, 146, 203, 5, 2, 1.0f, 0);
+    commands = (Gfx *)func_15096934((u8 *)commands);
+    alpha = (s32)(490u - (u32)D_800E0A74);
+    if (alpha < 0) {
+        alpha = 0;
+    } else {
+        alpha = (s32)((u32)alpha << 4);
+        if (alpha >= 256) alpha = 255;
+    }
+    D_800E0B96 = 255u - (u32)alpha;
+    return commands;
 }
 
 s32 func_151EC3E8() {
