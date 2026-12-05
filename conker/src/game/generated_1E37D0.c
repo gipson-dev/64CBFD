@@ -182,8 +182,76 @@ void func_151B70B4(u8 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 
-s32 func_151B7144() {
-    return 0;
+
+typedef struct { u8 retained00[0x14]; ActorPosition151B6320 position; } ParticleActor151B7144;
+typedef struct {
+    u32 flags00, zero04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    ActorPosition151B6320 position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, retained5C;
+    u8 value60, value61;
+    s8 value62, value63, value64, value65;
+    u8 retained66[2];
+    s16 retained68;
+    u8 retained6A[2];
+    f32 retained6C;
+} ParticleDefinition151B7144;
+extern f32 D_800AA47C;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void *func_15130280(ParticleDefinition151B7144 *, u8, void *, s32, u8, s32);
+
+/* Submit one randomized particle at the actor's current position. */
+void func_151B7144(ParticleActor151B7144 *actor, u8 priority, s32 context) {
+    ParticleDefinition151B7144 packet;
+    u32 firstFlag;
+
+    packet.paletteIndex = 0x29;
+    packet.code08 = 0x0E03;
+    packet.flags00 = 0x200005;
+    packet.zero04 = 0;
+    packet.zero0C = 0;
+    packet.zero10 = 0;
+    packet.value1E = 0x12;
+    packet.value20 = 0x0E;
+    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+    packet.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | 1 | firstFlag | 0x1CE00;
+    packet.value60 = 3;
+    packet.value61 = 3;
+    packet.value62 = -1;
+    packet.value63 = -1;
+    packet.value64 = -1;
+    packet.value65 = 0;
+    packet.value22 = 0x28;
+    packet.rgba14[0] = 0xDD;
+    packet.rgba14[1] = 0xD3;
+    packet.rgba14[2] = 0xCD;
+    packet.rgba14[3] = 0xFF;
+    packet.rgba18[0] = 0x57;
+    packet.rgba18[1] = 0x55;
+    packet.rgba18[2] = 0x5A;
+    packet.value1C = 0xFF;
+    packet.parameter = 0.0f;
+    packet.scale = D_800AA47C;
+    packet.position.x = actor->position.x;
+    packet.position.y = actor->position.y;
+    packet.position.z = actor->position.z;
+    packet.velocity.x = 0.0f;
+    packet.velocity.y = 0.0f;
+    packet.velocity.z = 0.0f;
+    packet.rgba18[3] = (u32)func_150ADA20() % 56U + 200;
+    packet.lifetime = (u32)func_150ADA20() % 10U + 30;
+    packet.extentX = packet.extentY = func_150ADA68() * 50.0f + 89.0f;
+    packet.acceleration.x = 0.0f;
+    packet.acceleration.y = 0.0f;
+    packet.acceleration.z = 0.0f;
+    func_15130280(&packet, 1, NULL, 0, priority, context);
 }
 
 s32 func_151B7328() {

@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Randomized actor particle matched
+
+[Randomized actor particle, Note 2892](WORKING_NOTES/2892-game-randomized-actor-particle-guarded-match-20261205.md): `func_151B7144` now matches all 121 words/frame 152, with 45 proved guards and no inserted or omitted words. Total **4,866 / 5,525 (88.07%)**; **107 more to 90%**.
+
+
 ## Menu resource renderer matched
 
 [Menu resource renderer, Note 2891](WORKING_NOTES/2891-game-menu-resource-renderer-guarded-match-20261205.md): `func_151EDBDC` now matches all 220 words/frame 40, with 26 proved guards and no inserted or omitted words. Total **4,865 / 5,525 (88.05%)**; **108 more to 90%**.
