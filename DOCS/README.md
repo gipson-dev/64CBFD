@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
+- [x] [Number-popup updater, Note 2878](WORKING_NOTES/2878-game-number-popup-updater-direct-match-20261204.md): `func_151BF81C` emits all 196 words/frame 40 directly from C, with zero new guards. All 56 neighboring payloads and the guard ledger stay fixed. Guest/native, complete resource dispatcher, actual Make and strict image checks pass. Total **4,853 / 5,525 (87.84%)**; **120 more to 90%**.
+- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+
+## Latest qualification - 2026-12-04
+
 - [x] [Number popup, Note 2877](WORKING_NOTES/2877-game-number-popup-match-20261204.md): `func_151BF340` matches all 311 words/frame 376 with 83 source-operation guards. All 56 neighboring payloads stay fixed. Guest/native, both original incoming edges, actual Make and strict image checks pass. Total **4,852 / 5,525 (87.82%)**; **121 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
 

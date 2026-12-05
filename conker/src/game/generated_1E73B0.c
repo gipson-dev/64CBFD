@@ -791,8 +791,72 @@ void func_151BF340(u8 selector, s32 owner) {
     }
 }
 
-s32 func_151BF81C() {
-    return 0;
+typedef struct {
+    u8 retained00[0x0D];
+    u8 flags;
+    s16 lifetime;
+    u8 retained10[0x18];
+    NumberPopupState151BF340 popup;
+} NumberPopupOwner151BF81C;
+
+typedef struct {
+    u8 retained00[0x54];
+    f32 x, y;
+} NumberPopupModelObject151BF81C;
+
+typedef struct {
+    u8 retained00[0x10];
+    f32 x, y;
+} NumberPopupGlyphObject151BF81C;
+
+extern u8 D_800BEAC1, D_800BEAC0, D_800C35EA, D_800BE9B4;
+extern f32 D_800AA918, D_800AA91C, D_800AA920;
+extern f32 D_800AA924, D_800AA928, D_800AA92C, D_800BE9A4;
+s32 func_15181CC8(s32);
+s32 func_1517EF00(s32);
+
+/* Animate the popup after its gates open, then expire its resource. */
+void func_151BF81C(NumberPopupOwner151BF81C *owner) {
+    NumberPopupState151BF340 *state = &owner->popup;
+    f32 wave;
+
+    if (D_800BEAC1 || D_800BEAC0) {
+        owner->lifetime = -1;
+        owner->flags |= 1;
+    } else {
+        if (!(state->flags & 1)) {
+            if (D_800C35EA == 1) return;
+            if (!func_15181CC8(0)) return;
+            if (func_1517EF00(0)) return;
+            if (D_800BE9B4) return;
+            state->flags |= 1;
+        }
+        if (state->height < D_800AA918) {
+            wave = sinf((state->height * D_800AA91C) * D_800AA920);
+        } else if (D_800AA924 < state->height) {
+            wave = sinf(((110.0f - state->height) * D_800AA928) * D_800AA92C);
+        } else {
+            wave = state->wobble;
+        }
+        if (state->model != NULL) {
+            ((NumberPopupModelObject151BF81C *)state->model)->x = wave * -85.0f + 150.0f;
+            ((NumberPopupModelObject151BF81C *)state->model)->y = D_800D2458 ? 32.0f : 79.0f;
+        }
+        /* Preserve the retail coordinate normalization and its unit divisor. */
+        if (state->digits[0] != NULL) {
+            ((NumberPopupGlyphObject151BF81C *)state->digits[0])->x = (((wave * -85.0f + 150.0f) / 1.0f) + 48.0f) - 12.0f;
+            ((NumberPopupGlyphObject151BF81C *)state->digits[0])->y = D_800D2458 ? -15.0f : -62.0f;
+        }
+        if (state->digits[1] != NULL) {
+            ((NumberPopupGlyphObject151BF81C *)state->digits[1])->x = (((wave * -85.0f + 150.0f) / 1.0f) + 48.0f) + 12.0f;
+            ((NumberPopupGlyphObject151BF81C *)state->digits[1])->y = D_800D2458 ? -15.0f : -62.0f;
+        }
+        state->height -= D_800BE9A4;
+        if (state->height < 0.0f) {
+            owner->lifetime = -1;
+            owner->flags |= 1;
+        }
+    }
 }
 
 void func_151BFB2C(u8 *arg0) {
