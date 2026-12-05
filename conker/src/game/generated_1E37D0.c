@@ -140,9 +140,114 @@ s32 func_151B6420(TrailFadeOwner151B6420 *owner) {
 }
 
 
-s32 func_151B65D4() {
-    return 0;
+
+typedef struct {
+    u32 active;
+    u8 retained04[0x10];
+    ActorPosition151B6320 position;
+    u8 retained20[0x1B];
+    u8 identity;
+    f32 speed;
+} TrailActor151B65D4;
+typedef struct {
+    TrailActor151B65D4 *actor;
+    u8 identity;
+    u8 retained05[3];
+    ActorPosition151B6320 position;
+    f32 fraction, age, textureEnd, texture, distance;
+    u32 retained28;
+} TrailPayload151B65D4;
+typedef struct {
+    ActorPosition151B6320 position;
+    f32 lifetime;
+    u8 opacity, retained11[3];
+    f32 texture, distance;
+} TrailPoint151B65D4;
+typedef struct {
+    u8 retained00[0x10];
+    ActorPosition151B6320 position;
+    u8 retained1C[2];
+    u16 flags;
+    u8 retained20[5], capacity, retained26[6];
+    s8 count, tail, head;
+    u8 retained2F, state, retained31[0x63];
+    TrailPoint151B65D4 *records;
+    TrailPayload151B65D4 *payload;
+} TrailOwner151B65D4;
+extern f32 D_800AA474, D_800AA478;
+f32 func_15143E64(f32 *);
+
+/* Add interpolated trail points while the linked actor remains valid and moving. */
+s32 func_151B65D4(TrailOwner151B65D4 *owner) {
+    TrailPayload151B65D4 *payload = owner->payload;
+    TrailPoint151B65D4 *records = owner->records;
+    TrailActor151B65D4 *actor = payload->actor;
+    f32 difference[3];
+    ActorPosition151B6320 point;
+    ActorPosition151B6320 step;
+    TrailPoint151B65D4 *record;
+    f32 distance, reciprocal, age, ageStep, texture, textureStep;
+    f32 emittedDistance, distanceStep, textureGap;
+
+    if (actor->active == 0 || actor->identity != payload->identity || actor->speed < 15.0f) {
+        owner->state = 0;
+        owner->flags |= 8;
+        return 1;
+    }
+    owner->position.x = actor->position.x;
+    owner->position.y = actor->position.y;
+    owner->position.z = actor->position.z;
+    difference[0] = owner->position.x - payload->position.x;
+    difference[1] = owner->position.y - payload->position.y;
+    difference[2] = owner->position.z - payload->position.z;
+    distance = func_15143E64(difference);
+    payload->fraction += distance * D_800AA474 * D_800BE9A4;
+    payload->textureEnd += distance * D_800AA478;
+    if (payload->fraction > 1.0f) {
+        reciprocal = 1.0f / payload->fraction;
+        point = payload->position;
+        age = payload->age + D_800BE9A4;
+        texture = payload->texture;
+        textureGap = payload->textureEnd - texture;
+        emittedDistance = payload->distance;
+        ageStep = -(age * reciprocal);
+        step.x = difference[0] * reciprocal;
+        step.y = difference[1] * reciprocal;
+        step.z = difference[2] * reciprocal;
+        textureStep = textureGap * reciprocal;
+        distanceStep = distance * reciprocal;
+        do {
+            record = &records[owner->head];
+            record->position = point;
+            record->opacity = 155;
+            record->texture = texture;
+            record->lifetime = 13.0f - age;
+            age += ageStep;
+            while (record->texture > 16384.0f) record->texture -= 32768.0f;
+            record->distance = emittedDistance;
+            owner->head++;
+            if (owner->head == owner->capacity) owner->head = 0;
+            owner->count++;
+            if (owner->tail == owner->head) {
+                owner->tail++;
+                if (owner->tail == owner->capacity) owner->tail = 0;
+                owner->count--;
+            }
+            point.x += step.x;
+            point.y += step.y;
+            point.z += step.z;
+            texture += textureStep;
+            emittedDistance += distanceStep;
+            payload->fraction -= 1.0f;
+        } while (payload->fraction > 1.0f);
+        payload->position = point;
+        payload->texture = texture;
+        payload->distance = emittedDistance;
+        payload->age = age;
+    }
+    return 1;
 }
+
 
 s32 func_151B6928() {
     return 0;

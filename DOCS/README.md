@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Actor trail interpolation updater, Note 2894](WORKING_NOTES/2894-game-actor-trail-interpolation-updater-guarded-match-20261205.md): `func_151B65D4` now matches all 213 words/frame 184, with 66 proved guards, three guarded insertions and no omitted words. Total **4,868 / 5,525 (88.11%)**; **105 more to 90%**.
+- [ ] Qualify the next unmatched Game routine; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Callback particle constructor, Note 2893](WORKING_NOTES/2893-game-callback-particle-constructor-guarded-match-20261205.md): `func_151B7328` now matches all 212 words/frame 256, with 28 proved guards and no inserted or omitted words. Total **4,867 / 5,525 (88.09%)**; **106 more to 90%**.
 - [ ] Qualify the next unmatched Game routine; preserve parked candidates, evidence banks and frozen host Release.
 
