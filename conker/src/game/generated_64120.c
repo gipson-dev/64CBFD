@@ -52,7 +52,56 @@ s32 func_15036F34() {
     return 0;
 }
 
-s32 func_15037698() {
+typedef struct {
+    f32 (*matrices)[4][4];
+    u8 retained04[0x328];
+} MatrixQueryActorSlot15037698;
+extern MatrixQueryActorSlot15037698 D_800CC4A4[];
+
+/* Publish the original point only when its matrix-derived angle is accepted. */
+s32 func_15037698(s32 actorIndex, s32 sourceIndex, s32 basisIndex,
+                  f32 x, f32 y, f32 z, f32 *output,
+                  f32 limit, s32 bypass, s32 mode) {
+    f32 (*source)[4];
+    f32 (*basis)[4];
+    f32 work[10]; /* Angle result, retained orientation and position delta. */
+    f32 secondAngle;
+    s32 *actorIndexAddress = &actorIndex;
+    f32 unusedScratch[2]; /* Retain the retail scratch-frame extent. */
+
+    if (bypass) {
+        output[0] = x;
+        output[1] = y;
+        output[2] = z;
+        return 1;
+    }
+    basis = (f32 (*)[4])D_800CC4A4[(u32)*actorIndexAddress].matrices;
+    if (basis != NULL) {
+        source = basis + ((u32)sourceIndex << 2);
+        basis += (u32)basisIndex << 2;
+        basis[0][3] = basis[1][3] = basis[2][3] = 0.0f;
+        source[0][3] = 0.0f;
+        source[1][3] = 0.0f;
+        source[2][3] = 0.0f;
+        basis[3][3] = 1.0f;
+        source[3][3] = 1.0f;
+        work[4] = source[1][0];
+        work[5] = source[1][1];
+        work[6] = source[1][2];
+        work[7] = x - source[3][0];
+        work[8] = y - source[3][1];
+        work[9] = z - source[3][2];
+        func_15038468(&work[0], &secondAngle,
+            (work[7] * basis[0][0] + work[8] * basis[0][1]) + basis[0][2] * work[9],
+            (work[7] * basis[1][0] + work[8] * basis[1][1]) + basis[1][2] * work[9],
+            (work[7] * basis[2][0] + work[8] * basis[2][1]) + basis[2][2] * work[9], mode);
+        if (work[0] < limit && -limit < work[0]) {
+            output[0] = x;
+            output[1] = y;
+            output[2] = z;
+            return 1;
+        }
+    }
     return 0;
 }
 

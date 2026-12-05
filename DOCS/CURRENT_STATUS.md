@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Matrix-position query matched
+
+[Matrix-position query, Note 2884](WORKING_NOTES/2884-game-matrix-position-query-guarded-match-20261205.md): `func_15037698` restores matrix mutation, the angle query and strict point acceptance. Its 122-word/frame-104 C body uses 75 guarded scheduling/binding rows. Both padders, all six incoming routes, guest/native, actual Make and strict image gates pass. Total **4,859 / 5,525 (87.95%)**; **114 more to 90%**.
+
+
 ## Random effect constructor matched
 
 [Random effect constructor, Note 2883](WORKING_NOTES/2883-game-random-effect-constructor-guarded-match-20261205.md): `func_1514AD9C` restores the 118-word/frame-120 constructor with two guarded private stores. Its caller now passes the coordinate pointer; the caller and allocator placeholder receive no extra match credit. Guest/native, original RNG, caller, actual Make and strict image gates pass. Total **4,858 / 5,525 (87.93%)**; **115 more to 90%**.
