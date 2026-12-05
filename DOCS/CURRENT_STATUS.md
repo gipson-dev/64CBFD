@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Display-list resource constructor matched
+
+[Display-list resource constructor, Note 2889](WORKING_NOTES/2889-game-display-list-resource-constructor-guarded-match-20261205.md): `func_151ED90C` restores resource loading, embedded matrices and two-pass display-list copying with EF/FC patching and failure cleanup. All147 retail words/frame64 match; raw C is147 words with44 proved temporary-register guards and no insertions or omissions. The complete168-byte owner, native32/caller, both tools namespaces, actual Make and zero-exclusion image gates pass. Total **4,863 /5,525 (88.02%)**; **110 more to90%**.
+
+
 ## Selected-record HUD panel matched
 
 [Selected-record HUD panel, Note 2888](WORKING_NOTES/2888-game-record-hud-panel-guarded-match-20261205.md): `func_151EC3E8` restores its alternate/status/image rendering paths and live post-render record lookup. All 152 retail words/frame 48 match; raw C is 153 words with 74 proved guards, two insertions and three omissions. The two typed helper placeholders remain unchanged and uncredited after three unused-home omissions. Both tools namespaces, guest/native, complete dispatcher, actual Make and strict image gates pass. Total **4,862 / 5,525 (88.00%)**; **111 more to 90%**.

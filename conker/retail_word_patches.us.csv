@@ -48672,3 +48672,47 @@ generated_215960,func_151EC3E8,0x224,0x00035900,0x00055900,-,-,"Normalize proved
 generated_215960,func_151EE184,0x0,0xAFA40000,0xAFA40000,-,-,Omit unused incoming argument home from typed unrecovered HUD service placeholder,,,true
 generated_215960,func_151EEBE8,0x0,0xAFA40000,0xAFA40000,-,-,Omit unused incoming argument home from typed unrecovered HUD service placeholder,,,true
 generated_215960,func_151EEBE8,0x4,0xAFA50004,0xAFA50004,-,-,Omit unused incoming argument home from typed unrecovered HUD service placeholder,,,true
+generated_215960,func_151ED90C,0xb4,0x8EAC0024,0x8EAA0024,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0xc0,0xAD9003E0,0xAD5003E0,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0xc4,0x8EAD0024,0x8EAB0024,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0xcc,0xADB103E4,0xAD7103E4,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0xe4,0x92A30014,0x92A20014,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0xf0,0x18600027,0x18400027,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0xfc,0x8EAE0000,0x8EAC0000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x108,0x01D37821,0x01936821,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x10c,0x8DE30000,0x8DA30000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x110,0x8C670000,0x8C640000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x11c,0x0007C602,0x00047602,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x120,0x331900FF,0x31CF00FF,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x124,0x5639FFFB,0x55F1FFFB,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x128,0x8C670000,0x8C640000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x174,0x92A30014,0x92A20014,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x180,0x0243082A,0x0242082A,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x190,0x18600024,0x18400024,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x198,0x3C0A0050,0x3C080050,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x19c,0x3C09FFFE,0x3C07FFFE,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1a0,0x3529FFFF,0x34E7FFFF,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1a4,0x354A41C8,0x350841C8,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1b0,0x240B00FC,0x240900FC,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1b4,0x240800EF,0x240600EF,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1b8,0x8EAC0000,0x8EB80000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1bc,0x8E840004,0x8E820004,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1c0,0x01936821,0x0313C821,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1c4,0x8DA30000,0x8F230000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1c8,0x8C650000,0x8C6A0000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1d0,0xAC850000,0xAC4A0000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1d4,0x8C6EFFFC,0x8C6BFFFC,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1d8,0x00051602,0x000A2602,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1dc,0x304600FF,0x308C00FF,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1e0,0x304700FF,0x01802025,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1e4,0x15060004,0x15860004,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1e8,0xAC8E0004,0xAC4B0004,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1ec,0x00A97824,0x01476824,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1f0,0xAC8F0000,0xAC4D0000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1f4,0xAC8A0004,0xAC480004,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x1f8,0x15660002,0x14890002,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x200,0xAC800000,0xAC400000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x204,0x1627FFF0,0x1491FFF0,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x208,0x24840008,0x24420008,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x20c,0x92B80014,0x92AE0014,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
+generated_215960,func_151ED90C,0x218,0x0258082A,0x024E082A,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false

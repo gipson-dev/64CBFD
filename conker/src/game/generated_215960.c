@@ -43,11 +43,15 @@ Gfx *func_151E9D18(Gfx *, s32, s32);
 void func_1503F7B8(u8 *);
 
 typedef struct {
-    s32 pad0;
-    s32 entries[4];
+    u8 *sourceLists;
+    u32 *entries[4];
     u8 count;
-    u8 pad15[0xF];
+    u8 active;
+    u8 pad16[6];
+    u8 *source;
+    u8 *transform;
     u8 *resource;
+    f32 matrices[2][4][4];
 } ResourceOwner215960;
 
 /* Non-matching placeholders for the text-only asm slice asm/215960.s. */
@@ -1086,8 +1090,72 @@ Gfx *func_151ED430(Gfx *commands, u8 *image, s32 x, s32 y, s32 width, s32 height
     return 0;
 }
 
-s32 func_151ED90C() {
-    return 0;
+void *allocate_memory(s32, s32, s32, s32);
+void func_10004074(void *);
+s32 func_1503F62C(s32, s32, u8 **, u8 *, u8 **, u8 **, u8 **);
+s32 func_1503F5B8(u8 *, s32, s32, f32, f32, s32);
+
+/* Copy a loaded resource's display lists into privately patched buffers. */
+ResourceOwner215960 *func_151ED90C(s32 kind, s32 selector, s32 mode, f32 scale) {
+    ResourceOwner215960 *owner;
+    u32 *source;
+    u32 *destination;
+    s32 index;
+    s32 bytes;
+    u32 command;
+    u8 opcode;
+
+    owner = allocate_memory(0xA8, 1, 0, 1);
+    if (owner == NULL) return NULL;
+    owner->active = 1;
+    if (func_1503F62C(kind, selector, &owner->sourceLists, &owner->count,
+            &owner->source, &owner->transform, &owner->resource) != 0) {
+        func_10004074(owner);
+        return NULL;
+    }
+    guMtxIdentF(owner->matrices[0]);
+    guMtxIdentF(owner->matrices[1]);
+    *(void **)(owner->resource + 0x3E0) = owner->matrices[0];
+    *(void **)(owner->resource + 0x3E4) = owner->matrices[1];
+    func_1503F5B8(owner->resource, 1, mode, scale, 0.0f, 0);
+
+    /* Allocate every destination before copying any list. The count stays live. */
+    for (index = 0; index < owner->count; index++) {
+        source = ((u32 **)owner->sourceLists)[index];
+        bytes = 0;
+        do {
+            opcode = *source >> 24;
+            source += 2;
+            bytes = (s32)((u32)bytes + 8u);
+        } while (opcode != 0xDF);
+        owner->entries[index] = allocate_memory(bytes, 1, 1, 1);
+        if (owner->entries[index] == NULL) {
+            for (bytes = 0; bytes < index; bytes++) {
+                func_10004074(owner->entries[bytes]);
+            }
+            func_10004074(owner);
+            return NULL;
+        }
+    }
+
+    for (index = 0; index < owner->count; index++) {
+        source = ((u32 **)owner->sourceLists)[index];
+        destination = owner->entries[index];
+        do {
+            command = source[0];
+            destination[0] = command;
+            destination[1] = source[1];
+            opcode = command >> 24;
+            if (opcode == 0xEF) {
+                destination[0] = command & 0xFFFEFFFF;
+                destination[1] = 0x005041C8;
+            }
+            if (opcode == 0xFC) destination[0] = 0;
+            source += 2;
+            destination += 2;
+        } while (opcode != 0xDF);
+    }
+    return owner;
 }
 
 void func_151EDB58(ResourceOwner215960 *arg0) {
