@@ -3,7 +3,7 @@
 ## Latest qualification - 2026-12-05
 
 - [x] [Actor trail interpolation updater, Note 2894](WORKING_NOTES/2894-game-actor-trail-interpolation-updater-guarded-match-20261205.md): `func_151B65D4` now matches all 213 words/frame 184, with 66 proved guards, three guarded insertions and no omitted words. Total **4,868 / 5,525 (88.11%)**; **105 more to 90%**.
-- [ ] Qualify the next unmatched Game routine; preserve parked candidates, evidence banks and frozen host Release.
+- [ ] Complete `func_151B7998` instruction correspondence and qualification; [private recovery, Note 2895](WORKING_NOTES/2895-game-trail-history-private-recovery-and-frame-observation-20261205.md) adds no matching credit.
 
 
 ## Latest qualification - 2026-12-05
