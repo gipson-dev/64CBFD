@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Menu resource initializer matched
+
+[Menu resource initializer, Note 2890](WORKING_NOTES/2890-game-menu-resource-initializer-guarded-match-20261205.md): `func_151EDF4C` restores the thirty-resource menu initializer, variadic loading, live table lookups, vertex relocation/color writes and FC/EF display-list patching. All142 retail words/frame112 match; raw C is142 words with72 proved guards and no insertions or omissions. Both tools namespaces, native32/caller, actual Make and zero-exclusion image gates pass. Total **4,864 /5,525 (88.04%)**; **109 more to90%**.
+
+
 ## Display-list resource constructor matched
 
 [Display-list resource constructor, Note 2889](WORKING_NOTES/2889-game-display-list-resource-constructor-guarded-match-20261205.md): `func_151ED90C` restores resource loading, embedded matrices and two-pass display-list copying with EF/FC patching and failure cleanup. All147 retail words/frame64 match; raw C is147 words with44 proved temporary-register guards and no insertions or omissions. The complete168-byte owner, native32/caller, both tools namespaces, actual Make and zero-exclusion image gates pass. Total **4,863 /5,525 (88.02%)**; **110 more to90%**.

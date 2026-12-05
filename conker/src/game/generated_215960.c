@@ -1175,8 +1175,81 @@ s32 func_151EDBDC() {
     return 0;
 }
 
-s32 func_151EDF4C() {
-    return 0;
+typedef struct {
+    u32 *commands;
+    u32 *allocation;
+    s32 textures;
+} MenuResource151EDF4C;
+extern MenuResource151EDF4C *D_80090138;
+extern u8 *D_800E0C7C;
+extern u8 D_800E0C80;
+extern u8 D_800E0C81;
+extern u8 D_800E0C82;
+extern u8 D_800E0C83;
+extern u8 D_800E0C84;
+void *func_1502B6BC(s32 *, s32, s32 *, s32, ...);
+s32 func_1510CE60(void *, s32, s32, s32, s32 *);
+
+void func_151EDF4C(void) {
+    u32 *resource;
+    volatile u32 *command;
+    u8 *vertices;
+    u32 word;
+    u8 opcode;
+    u32 otherMode;
+    u32 vertexFlag;
+    s32 resourceId;
+
+    D_80090138 = NULL;
+    D_800E0C7C = allocate_memory(0x1A8, 1, 0, 0);
+    if (D_800E0C7C != NULL) {
+        D_80090138 = (MenuResource151EDF4C *)(D_800E0C7C + 0x40);
+        vertexFlag = 0x00100000;
+        for (resourceId = 0x1C5; resourceId < 0x1E3; resourceId++) {
+            resource = func_1502B6BC(NULL, 1, NULL, 2, 9, resourceId);
+            D_80090138[resourceId - 0x1C5].allocation = resource;
+            D_80090138[resourceId - 0x1C5].commands = (u32 *)resource[0];
+            func_1510CE60(D_80090138[resourceId - 0x1C5].commands,
+                0, 1, 0x3E,
+                &D_80090138[resourceId - 0x1C5].textures);
+            otherMode = 0x0F0A4000;
+            command = D_80090138[resourceId - 0x1C5].commands;
+            do {
+                opcode = *command >> 24;
+                if (opcode == 1) {
+                    command[1] += (u32)resource;
+                    /* Retail reads the relocated word back before vertex writes. */
+                    vertices = (u8 *)(command[1] | 0x80000000);
+                    vertices[12] = 0;
+                    vertices[13] = 0;
+                    vertices[14] = 0;
+                    vertices[15] = 0xFF;
+                    vertices += 0x10;
+                    vertices[12] = 0;
+                    vertices[13] = 0;
+                    vertices[14] = 0;
+                    vertices[15] = 0xFF;
+                }
+                if (opcode == 0xFC) {
+                    command[0] = 0xFC127E05;
+                    command[1] = 0xFFFFF3F8;
+                }
+                if (opcode == 0xEF) {
+                    word = command[0];
+                    command[1] = otherMode;
+                    command[0] = word | vertexFlag;
+                }
+                command += 2;
+            } while (opcode != 0xDF);
+        }
+        D_800E0C80 = 0;
+        D_800E0C81 = 0;
+        D_800E0C82 = 0;
+        D_800E0C83 = 0;
+        D_800E0C7C[0] = 0;
+        D_800E0C7C[0x20] = 0;
+        D_800E0C84 = 0;
+    }
 }
 
 Gfx *func_151EE184(Gfx *commands) {
