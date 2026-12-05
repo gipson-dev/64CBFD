@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Linked-emission callback, Note 2886](WORKING_NOTES/2886-game-linked-emission-callback-guarded-match-20261205.md): `func_150FAAEC` restores the linked-position/resource emission loop and matches all 126 retail words/frame 176. Raw C is 127 words/frame 184; 83 proved guards normalize resource addresses, register roles and scheduling. The typed emission placeholder stays byte-identical and receives zero credit. Both tools namespaces, loop induction, original helpers/dispatcher, guest/native, actual Make and strict image gates pass. Total **4,860 / 5,525 (87.96%)**; **113 more to 90%**.
+- [ ] Audit and qualify the next ordinary unmatched Game routine; preserve parked candidates and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Matrix-position query, Note 2884](WORKING_NOTES/2884-game-matrix-position-query-guarded-match-20261205.md): `func_15037698` restores matrix mutation, the angle query and strict point acceptance. Its 122-word/frame-104 C body uses 75 guarded scheduling/binding rows. Both padders, all six incoming routes, guest/native, actual Make and strict image gates pass. Total **4,859 / 5,525 (87.95%)**; **114 more to 90%**.
 - [ ] Audit the next remaining Game routine; preserve parked work and frozen host Release.
 

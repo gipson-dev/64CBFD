@@ -95,8 +95,57 @@ void func_150FAA40(u8 code, s32 value) {
     }
 }
 
-s32 func_150FAAEC() {
-    return 0;
+typedef struct {
+    void *first;
+    void *second;
+    f32 accumulator;
+} LinkedEmitterPayload150FAAEC;
+
+typedef struct {
+    u8 count;
+    u8 reserved[3];
+    u16 *identifiers;
+    f32 *scales;
+} LinkedEmissionResources150FAAEC;
+extern LinkedEmissionResources150FAAEC D_80088B2C;
+extern f32 D_800A1DB8, D_800A1DBC, D_800BE9A4;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_1514470C(void *, void *);
+s32 func_150F4570(f32 *, f32 *, u8, f32, f32, f32, u8, s32, u8, s32);
+
+void func_150FAAEC(struct260 *record) {
+    f32 variationUnit;
+    f32 firstPosition[3];
+    f32 secondPosition[3];
+    LinkedEmitterPayload150FAAEC *payload;
+    f32 duration;
+    f32 variation;
+    u8 selection;
+    u32 variants = 3;
+    u32 lifetime;
+
+    variation = func_150ADA68();
+    payload = (LinkedEmitterPayload150FAAEC *)((u8 *)record + 0x28);
+    payload->accumulator += (D_800A1DB8 + variation * D_800A1DBC) * D_800BE9A4;
+    if (payload->accumulator > 1.0f) {
+        variationUnit = 1;
+        do {
+            func_1514470C(payload->first, firstPosition);
+            func_1514470C(payload->second, secondPosition);
+            /* The draw can change the count: retain retail's post-call read. */
+            lifetime = (u32)func_150ADA20();
+            selection = lifetime % D_80088B2C.count;
+            duration = func_150ADA68() * 25.0f + 30.0f;
+            variation = func_150ADA68();
+            lifetime = (u32)func_150ADA20() % variants + 750;
+            func_150F4570(firstPosition, secondPosition, D_80088B2C.identifiers[selection],
+                duration, 1.0f / duration,
+                (variation * variationUnit + variationUnit) * D_80088B2C.scales[selection],
+                1, lifetime, ((u8 *)record)[0xC], ((u8 *)record)[1]);
+            payload->accumulator -= 1.0f;
+        } while (payload->accumulator > 1.0f);
+    }
 }
 
 void func_150FACE4(u8 *arg0, u8 arg1, u8 arg2) {

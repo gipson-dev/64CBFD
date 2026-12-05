@@ -1,8 +1,14 @@
 # Working Notes
 
+## Latest qualification - 2026-12-05
+
+- [x] [Linked-emission callback, Note 2886](WORKING_NOTES/2886-game-linked-emission-callback-guarded-match-20261205.md): `func_150FAAEC` restores the linked-position/resource emission loop and matches all 126 retail words/frame 176. Raw C is 127 words/frame 184; 83 proved guards normalize resource addresses, register roles and scheduling. The typed emission placeholder stays byte-identical and receives zero credit. Both tools namespaces, loop induction, original helpers/dispatcher, guest/native, actual Make and strict image gates pass. Total **4,860 / 5,525 (87.96%)**; **113 more to 90%**.
+- [ ] Audit and qualify the next ordinary unmatched Game routine; preserve parked candidates and frozen host Release.
+
+
 ## Latest private recovery - 2026-12-05
 
-- [ ] [Linked-emission callback private recovery, Note 2885](WORKING_NOTES/2885-linked-emitter-private-recovery-and-rng-sequencing-20261205.md): complete C behavior and sequenced RNG read are screened; close the five-word/24-byte-frame gap and complete adoption gates. Zero new matching credit.
+- [x] [Linked-emission callback private recovery, Note 2885](WORKING_NOTES/2885-linked-emitter-private-recovery-and-rng-sequencing-20261205.md): the private recovery is preserved and its remaining adoption gates are completed in Note 2886.
 
 
 ## Latest qualification - 2026-12-05

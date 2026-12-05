@@ -1,8 +1,13 @@
 # Current Decomp Status
 
-## Linked-emission callback remains private
+## Linked-emission callback matched
 
-[Linked-emission callback private recovery, Note 2885](WORKING_NOTES/2885-linked-emitter-private-recovery-and-rng-sequencing-20261205.md): `func_150FAAEC` passes finite guest/native and real-dispatcher screens after fixing RNG/count evaluation order. Raw C is 131 words/frame 200 versus retail 126/frame 176. No installation or credit; total remains **4,859 / 5,525 (87.95%)**.
+[Linked-emission callback, Note 2886](WORKING_NOTES/2886-game-linked-emission-callback-guarded-match-20261205.md): `func_150FAAEC` restores the linked-position/resource emission loop and matches all 126 retail words/frame 176. Raw C is 127 words/frame 184; 83 proved guards normalize resource addresses, register roles and scheduling. The typed emission placeholder stays byte-identical and receives zero credit. Both tools namespaces, loop induction, original helpers/dispatcher, guest/native, actual Make and strict image gates pass. Total **4,860 / 5,525 (87.96%)**; **113 more to 90%**.
+
+
+## Earlier private checkpoint
+
+[Note 2885](WORKING_NOTES/2885-linked-emitter-private-recovery-and-rng-sequencing-20261205.md) preserves the original private recovery and RNG-ordering evidence. Its remaining matching and adoption work is completed by Note 2886.
 
 
 ## Matrix-position query matched

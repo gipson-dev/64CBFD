@@ -16,7 +16,9 @@ typedef struct {
     u8 padA[2];
 } Func150F4D5CPayload;
 
-s32 func_150F4570() {
+s32 func_150F4570(f32 *firstPosition, f32 *secondPosition, u8 resource,
+                     f32 duration, f32 reciprocalDuration, f32 scale,
+                     u8 enabled, s32 lifetime, u8 slot, s32 context) {
     return 0;
 }
 
