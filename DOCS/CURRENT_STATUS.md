@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Actor-hit provider matched
+
+[Actor-hit provider, Note 2879](WORKING_NOTES/2879-game-actor-hit-provider-guarded-match-20261204.md): `func_151BEEE0` is recovered as complete 122-word/frame-200 semantic C. Eleven expected-word guards normalize private store order and one equal pointer register; all 56 neighbors remain fixed. Guest/native, both incoming call windows, actual Make and strict image gates pass. Total **4,854 / 5,525 (87.86%)**; **119 more to 90%**.
+
+
 ## Number-popup updater matched
 
 [Number-popup updater, Note 2878](WORKING_NOTES/2878-game-number-popup-updater-direct-match-20261204.md): `func_151BF81C` emits all 196 words/frame 40 directly from C, with zero new guards. All 56 neighboring payloads and the guard ledger stay fixed. Guest/native, complete resource dispatcher, actual Make and strict image checks pass. Total **4,853 / 5,525 (87.84%)**; **120 more to 90%**.

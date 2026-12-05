@@ -611,9 +611,87 @@ s32 func_151BEE94(u8 *arg0) {
     return 1;
 }
 
-/* ABI-only placeholder: provider behavior is not reconstructed here. */
+typedef struct { u8 entries[3]; } ActorHitKinds151BEEE0;
+typedef struct {
+    f32 scaleX, scaleY, shape0, shape1;
+    struct17 angle, scale, position;
+    f32 field34, field38, field3C, field40, field44, field48, field4C;
+    u32 flags;
+    s16 lifetime, type;
+    u8 resource, retained59[3];
+    s32 value;
+    u8 field60, field61, field62, field63;
+    u8 field64, field65, field66, field67;
+    u8 field68, retained69, field6A, retained6B;
+    s32 field6C;
+    u8 field70, retained71;
+    s16 field72, field74;
+    u8 retained76[2];
+    u32 retained78;
+} ActorHitDescriptor151BEEE0;
+extern ActorHitKinds151BEEE0 D_8008FBC0;
+extern f32 D_800AA8E4;
+extern s32 D_800BE9F0;
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+s32 func_15133760(u8 *, u8 *);
+
+/* Create the selected actor-hit effect and initialize both matrix buffers. */
 void *func_151BEEE0(f32 value, struct17 *position, s32 fieldFC, u8 field11B, u8 mode, u8 flag, s32 field60, u8 field0C, s32 field01) {
-    return 0;
+    u8 *created;
+    ActorHitKinds151BEEE0 kinds = D_8008FBC0;
+    ActorHitDescriptor151BEEE0 descriptor;
+    u8 *matrix;
+    s32 offset;
+
+    if (mode >= 3) return NULL;
+    descriptor.scaleX = 1.0f;
+    descriptor.scaleY = 1.0f;
+    descriptor.shape1 = D_800AA8E4;
+    descriptor.shape0 = D_800AA8E4;
+    descriptor.angle.unk0 = 0.0f;
+    descriptor.angle.unk4 = value;
+    descriptor.angle.unk8 = 0.0f;
+    descriptor.scale.unk0 = 1.0f;
+    descriptor.scale.unk4 = 1.0f;
+    descriptor.scale.unk8 = 1.0f;
+    descriptor.position = *position;
+    descriptor.field34 = 0.0f;
+    descriptor.field38 = 0.0f;
+    descriptor.field3C = 0.0f;
+    descriptor.field40 = 0.0f;
+    descriptor.field44 = 0.0f;
+    descriptor.field48 = 0.0f;
+    descriptor.field4C = 0.0f;
+    descriptor.flags = (flag ? 0x4000 : 0) | 0x1D00 | 0x80000 | 0x40000;
+    descriptor.lifetime = 300;
+    descriptor.type = 0x26;
+    descriptor.resource = kinds.entries[mode];
+    descriptor.value = field60;
+    descriptor.field60 = 255;
+    descriptor.field61 = D_800BE9F0 == 7 ? 24 : 0;
+    descriptor.field62 = 0;
+    descriptor.field63 = 0;
+    descriptor.field64 = 0;
+    descriptor.field65 = 0;
+    descriptor.field66 = 0;
+    descriptor.field67 = 0;
+    descriptor.field68 = 2;
+    descriptor.field6A = 0;
+    descriptor.field6C = 0;
+    descriptor.field70 = 0;
+    descriptor.field72 = 1;
+    descriptor.field74 = 255;
+    created = func_15132A4C(&descriptor, fieldFC, field11B, 0, field0C, field01);
+    if (created != NULL) {
+        offset = 0;
+        matrix = created + 0x90;
+        do {
+            func_15133760(matrix, created);
+            offset += 0x40;
+            matrix += 0x40;
+        } while (offset != 0x80);
+    }
+    return created;
 }
 
 /* ABI-only placeholder: provider behavior is not reconstructed here. */

@@ -48282,3 +48282,14 @@ generated_1E73B0,func_151BF340,0x49c,0x02B16021,0x29A10002,-,-,Normalize bijecti
 generated_1E73B0,func_151BF340,0x4a0,0x29A10002,0x02B16021,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x4a4,0xAD820004,0x01A08025,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x4ac,0x01A08025,0xAD820004,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
+generated_1E73B0,func_151BEEE0,0x70,0xE7AE0058,0xE7A20044,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x74,0xE7A20044,0xE7A20048,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x78,0xE7A20048,0xE7AC0050,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x7c,0xE7A20060,0xE7AC004C,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x80,0xE7A20064,0xE7A00054,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x84,0xE7A20068,0xE7AE0058,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x88,0xE7AC0050,0xE7A0005C,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x8c,0xE7AC004C,0xE7A20060,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x90,0xE7A00054,0xE7A20064,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x94,0xE7A0005C,0xE7A20068,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
+generated_1E73B0,func_151BEEE0,0x1a8,0x24510090,0x26710090,-,-,Normalize bijective actor-hit independent private descriptor stores and equal pointer register,,,false
