@@ -545,7 +545,7 @@ f32 func_15143E64(f32 *);
 void func_15085710(s16, s16, s32);
 u16 func_10010F30(s32, u16, u8, s16, u8);
 void func_151BF340(u8, s32);
-s32 func_151BF0C8(struct17 *);
+void func_151BF0C8(struct17 *);
 void *func_151BEEE0(f32, struct17 *, s32, u8, u8, u8, s32, u8, s32);
 
 /* Return zero after any actor hit, retaining all ordered hit effects. */
@@ -694,9 +694,109 @@ void *func_151BEEE0(f32 value, struct17 *position, s32 fieldFC, u8 field11B, u8 
     return created;
 }
 
-/* ABI-only placeholder: provider behavior is not reconstructed here. */
-s32 func_151BF0C8(struct17 *position) {
-    return 0;
+typedef struct {
+    s32 countBase, countRange;
+    struct17 position;
+    f32 field14, field18;
+    s16 minimum1C, range1E, minimum20, range22;
+    f32 field24, field28, field2C, field30, field34, field38;
+    u8 mode, retained3D;
+    s16 value3E, value40;
+    u8 retained42[2];
+} PositionPointEffect151BF0C8;
+typedef struct {
+    s16 count, countRange;
+    u8 kind, retained05;
+    u16 field06;
+    u32 header, field0C;
+    s16 field10, field12;
+    u32 field14, field18;
+    u8 field1C, field1D, field1E, field1F;
+    u8 field20, field21, field22, field23, field24, field25;
+    s16 field26, field28, field2A;
+    f32 field2C, field30, field34;
+    struct17 position;
+    s16 field44, field46, field48, field4A;
+    f32 field4C, field50, field54, field58;
+    u32 flags;
+    s8 field60, field61;
+    u8 field62, field63, field64;
+    u8 retained65[3];
+    f32 payloadValue;
+} PositionEmission151BF0C8;
+extern f32 D_800AA8E8, D_800AA8EC, D_800AA8F0, D_800AA8F4, D_800AA8F8, D_800AA8FC;
+extern f32 D_800AA900, D_800AA904, D_800AA908, D_800AA90C;
+void func_15150F90(PositionPointEffect151BF0C8 *, u8, u8, s32);
+void func_15153634(PositionEmission151BF0C8 *, u8, u8, s32);
+
+/* Submit the point effect, then reread the position for the emission preset. */
+void func_151BF0C8(struct17 *position) {
+    PositionPointEffect151BF0C8 point;
+    PositionEmission151BF0C8 emission;
+
+    point.countBase = 24;
+    point.countRange = 10;
+    point.position = *position;
+    point.field14 = D_800AA8E8;
+    point.field18 = D_800AA8EC;
+    point.minimum1C = 0;
+    point.range1E = 255;
+    point.minimum20 = -50;
+    point.range22 = 60;
+    point.field24 = 13.0f;
+    point.field28 = 13.0f;
+    point.mode = 3;
+    point.value3E = 65;
+    point.value40 = 30;
+    point.field2C = D_800AA8F0;
+    point.field30 = D_800AA8F4;
+    point.field34 = D_800AA8F8;
+    point.field38 = D_800AA8FC;
+    func_15150F90(&point, 1, 255, 1);
+
+    emission.field2C = D_800AA900;
+    emission.count = 20;
+    emission.countRange = 8;
+    emission.kind = 108;
+    emission.field06 = 0x5103;
+    emission.header = 0x200005;
+    emission.field10 = 40;
+    emission.field12 = 40;
+    emission.field1F = 255;
+    emission.field1C = 255;
+    emission.field0C = 0;
+    emission.field14 = 0;
+    emission.field18 = 0;
+    emission.field1D = 145;
+    emission.field1E = 6;
+    emission.field20 = 255;
+    emission.field21 = 255;
+    emission.field22 = 0;
+    emission.field23 = 20;
+    emission.field24 = 200;
+    emission.field25 = 255;
+    emission.field26 = 50;
+    emission.field28 = 5;
+    emission.field2A = 50;
+    emission.field30 = 175.0f;
+    emission.field34 = 160.0f;
+    emission.position = *position;
+    emission.field44 = 0;
+    emission.field46 = -51;
+    emission.field48 = 255;
+    emission.field4A = 80;
+    emission.flags = 0x840E07;
+    emission.field60 = 16;
+    emission.field61 = -1;
+    emission.field62 = 8;
+    emission.field63 = 6;
+    emission.field64 = 1;
+    emission.field4C = 4.0f;
+    emission.field50 = 13.0f;
+    emission.field54 = D_800AA904;
+    emission.field58 = D_800AA908;
+    emission.payloadValue = D_800AA90C;
+    func_15153634(&emission, 255, 255, 1);
 }
 
 typedef struct {

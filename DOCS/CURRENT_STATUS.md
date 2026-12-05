@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Position-effect provider matched
+
+[Position-effect provider, Note 2880](WORKING_NOTES/2880-game-position-effect-provider-direct-match-20261204.md): `func_151BF0C8` emits all 158 words/frame 200 directly from semantic C. Its corrected void interface retires ten obsolete caller guards; all 56 padded neighbors stay fixed. Guest/native, complete changed-caller regression, actual Make and strict image gates pass. Total **4,855 / 5,525 (87.87%)**; **118 more to 90%**.
+
+
 ## Actor-hit provider matched
 
 [Actor-hit provider, Note 2879](WORKING_NOTES/2879-game-actor-hit-provider-guarded-match-20261204.md): `func_151BEEE0` is recovered as complete 122-word/frame-200 semantic C. Eleven expected-word guards normalize private store order and one equal pointer register; all 56 neighbors remain fixed. Guest/native, both incoming call windows, actual Make and strict image gates pass. Total **4,854 / 5,525 (87.86%)**; **119 more to 90%**.
