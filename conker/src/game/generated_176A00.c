@@ -12,7 +12,7 @@ void func_1513F680(struct171 *, u8, u8, u8, u8);
 
 extern f32 D_800BE9A4;
 
-s32 func_1514BC08();
+s32 func_1514BC08(u8 *, u8 *);
 
 s32 func_15149550() {
     return 0;
@@ -388,8 +388,39 @@ s32 func_1514B8E4() {
     return 0;
 }
 
-s32 func_1514BC08() {
-    return 0;
+extern f32 D_800A5888, D_800A588C, D_800A5890;
+
+/* Refresh expired random targets, then smooth the actor fields in order. */
+s32 func_1514BC08(u8 *actor, u8 *state) {
+    f32 sample;
+    *(f32 *)(state + 0x1C) -= D_800BE9A4;
+    if (*(f32 *)(state + 0x1C) < 0.0f) {
+        *(f32 *)(state + 0x1C) = func_150ADA68() * 4.0f;
+        sample = func_150ADA68();
+        *(f32 *)(state + 0x10) = *(f32 *)(state + 0) + *(f32 *)(state + 8) * sample;
+    }
+    *(f32 *)(actor + 0x2C) += (*(f32 *)(state + 0x10) - *(f32 *)(actor + 0x2C)) * D_800A5888;
+    *(f32 *)(state + 0x20) -= D_800BE9A4;
+    if (*(f32 *)(state + 0x20) < 0.0f) {
+        *(f32 *)(state + 0x20) = func_150ADA68() * 9.0f;
+        if (func_150ADA20() & 1) {
+            sample = func_150ADA68();
+            *(f32 *)(state + 0x14) = *(f32 *)(state + 4) + *(f32 *)(state + 0xC) * sample;
+        } else {
+            sample = func_150ADA68();
+            *(f32 *)(state + 0x14) = *(f32 *)(state + 4) + *(f32 *)(state + 0x18) * sample;
+        }
+    }
+    *(f32 *)(actor + 0x30) += (*(f32 *)(state + 0x14) - *(f32 *)(actor + 0x30)) * D_800A588C;
+    *(f32 *)(state + 0x30) -= D_800BE9A4;
+    if (*(f32 *)(state + 0x30) < 0.0f) {
+        *(f32 *)(state + 0x30) = func_150ADA68() * 7.0f;
+        sample = func_150ADA68();
+        *(f32 *)(state + 0x2C) = *(f32 *)(state + 0x24) + *(f32 *)(state + 0x28) * sample;
+    }
+    *(f32 *)(state + 0x34) += (*(f32 *)(state + 0x2C) - *(f32 *)(state + 0x34)) * D_800A5890;
+    *(s32 *)(actor + 0x24) = (s32)*(f32 *)(state + 0x34);
+    return 1;
 }
 
 void func_1514BE00(register u8 *arg0) {

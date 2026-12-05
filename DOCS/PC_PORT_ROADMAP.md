@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Actor random-target updater, Note 2882](WORKING_NOTES/2882-game-actor-random-target-updater-guarded-match-20261205.md): `func_1514BC08` restores three random target timers, smoothing and the signed actor output. Its 126-word/frame-32 C body uses four commutative operand guards. Complete callers, original RNG helpers, guest/native, actual Make and strict image gates pass. Total **4,857 / 5,525 (87.91%)**; **116 more to 90%**.
+- [ ] Audit the next remaining Game routine; preserve parked work and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Surface-effect constructor, Note 2881](WORKING_NOTES/2881-game-surface-effect-constructor-guarded-match-20261205.md): `func_151BE850` restores the complete 180-word/frame-200 constructor. Its 181-word C body uses 134 guarded rows and one no-op omission. The typed C caller preserves all 32 owner functions; guest/native, complete caller, actual Make and strict image gates pass. Total **4,856 / 5,525 (87.89%)**; **117 more to 90%**.
 - [ ] Audit the next remaining Game routine; preserve parked work and frozen host Release.
 

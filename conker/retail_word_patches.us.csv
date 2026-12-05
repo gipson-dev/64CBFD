@@ -48417,3 +48417,7 @@ generated_1E73B0,func_151BE850,0x2c4,0x8FB00030,0x27BD00C8,-,-,Normalize effect 
 generated_1E73B0,func_151BE850,0x2c8,0x27BD00C8,0x03E00008,-,-,Normalize effect constructor register scheduling and remove its one redundant delay no-op,,,false
 generated_1E73B0,func_151BE850,0x2cc,0x03E00008,0x00000000,-,-,Normalize effect constructor register scheduling and remove its one redundant delay no-op,,,false
 generated_1E73B0,func_151BE850,0x2d0,0x00000000,0x00000000,-,-,Normalize effect constructor register scheduling and remove its one redundant delay no-op,,,true
+generated_176A00,func_1514BC08,0x6c,0x46003202,0x46060202,-,-,Preserve retail random-target floating multiply operand order after explicit callback sequencing,,,false
+generated_176A00,func_1514BC08,0x100,0x46009102,0x46120102,-,-,Preserve retail random-target floating multiply operand order after explicit callback sequencing,,,false
+generated_176A00,func_1514BC08,0x120,0x46005402,0x460A0402,-,-,Preserve retail random-target floating multiply operand order after explicit callback sequencing,,,false
+generated_176A00,func_1514BC08,0x1a0,0x46003202,0x46060202,-,-,Preserve retail random-target floating multiply operand order after explicit callback sequencing,,,false
