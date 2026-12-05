@@ -254,9 +254,101 @@ void func_151B7144(ParticleActor151B7144 *actor, u8 priority, s32 context) {
     func_15130280(&packet, 1, NULL, 0, priority, context);
 }
 
-s32 func_151B7328() {
-    return 0;
+
+typedef struct {
+    ActorPosition151B6320 position;
+    s16 duration;
+    u16 flags;
+    s32 kind;
+    u8 mode, count;
+    u8 retained16[6]; /* The factory copies all 28 request bytes. */
+} CallbackRequest151B7328;
+typedef struct {
+    void *particle;
+    void *payload;
+    u8 callback;
+    u8 retained09[7]; /* Payload data begins after the 16-byte prefix. */
+} CallbackPayload151B7328;
+typedef struct { s32 entries[4]; } ParticlePalette151B7328;
+extern ActorPosition151B6320 D_800A5480;
+extern ParticlePalette151B7328 D_800AA460;
+extern f32 D_800AA480;
+extern s32 (*D_8008FB90[])(void *, void *);
+void func_1516972C(u8 *);
+
+/* Create a callback-owned record and attach its randomized particle. */
+u8 *func_151B7328(const void *payload, u8 callbackIndex, s32 payloadBytes,
+    u8 priority, s32 context) {
+    CallbackRequest151B7328 request;
+    CallbackPayload151B7328 initial;
+    CallbackPayload151B7328 *saved;
+    ParticleDefinition151B7144 packet;
+    ParticlePalette151B7328 palette;
+    u32 firstFlag;
+    u8 *record;
+
+    initial.particle = NULL;
+    initial.payload = NULL;
+    initial.callback = callbackIndex;
+    request.count = 20;
+    request.position = D_800A5480;
+    request.duration = 300;
+    request.flags = 20;
+    request.kind = 16;
+    request.mode = 2;
+    record = func_15147A80(&request, (u32)payloadBytes + 16U, 20,
+        0, 14, 14, 0, 0, NULL, priority, context);
+    if (record != NULL) {
+        saved = *(CallbackPayload151B7328 **)(record + 0x98);
+        memcpy(saved, &initial, 12);
+        saved->payload = (u8 *)saved + 16;
+        memcpy(saved->payload, payload, payloadBytes);
+        if (D_8008FB90[callbackIndex](record,
+                (ActorPosition151B6320 *)(record + 0x10)) == 0) {
+            func_1516972C(record);
+            return NULL;
+        }
+        palette = D_800AA460;
+        packet.paletteIndex = palette.entries[func_150ADA20() & 3];
+        packet.code08 = 0x1303;
+        packet.flags00 = 0x200005;
+        packet.zero04 = 0;
+        packet.lifetime = 300;
+        packet.zero0C = 0;
+        packet.zero10 = 0;
+        packet.rgba14[0] = 255;
+        packet.rgba14[1] = 255;
+        packet.rgba14[2] = 255;
+        packet.rgba14[3] = 255;
+        packet.rgba18[0] = 255;
+        packet.rgba18[1] = 255;
+        packet.rgba18[2] = 255;
+        packet.rgba18[3] = 255;
+        packet.value1C = 255;
+        packet.extentX = packet.extentY = func_150ADA68() * 800.0f + D_800AA480;
+        packet.position = request.position;
+        packet.velocity = D_800A5480;
+        packet.acceleration = D_800A5480;
+        packet.value1E = 1;
+        packet.value20 = 255;
+        packet.value22 = 1;
+        packet.parameter = 0.0f;
+        packet.scale = 1.0f;
+        firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+        packet.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | firstFlag | 0x4C000;
+        packet.value60 = 6;
+        packet.value61 = 5;
+        packet.value62 = -1;
+        packet.value63 = -1;
+        packet.value64 = -1;
+        packet.value65 = 0;
+        packet.retained5C = 0;
+        packet.retained66[0] = 255;
+        saved->particle = func_15130280(&packet, 1, NULL, 0, priority, context);
+    }
+    return record;
 }
+
 
 typedef struct {
     ActorPosition151B6320 position;

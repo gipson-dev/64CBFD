@@ -48859,3 +48859,31 @@ generated_1E37D0,func_151B7144,0x198,0x93AC009F,0x93B9009F,-,-,"Normalize proved
 generated_1E37D0,func_151B7144,0x19c,0x8FAD00A0,0x8FA800A0,-,-,"Normalize proved particle roles, private flag home and associative OR expression",,,false
 generated_1E37D0,func_151B7144,0x1c8,0xAFAC0010,0xAFB90010,-,-,"Normalize proved particle roles, private flag home and associative OR expression",,,false
 generated_1E37D0,func_151B7144,0x1d0,0xAFAD0014,0xAFA80014,-,-,"Normalize proved particle roles, private flag home and associative OR expression",,,false
+generated_1E37D0,func_151B7328,0xd4,0x8FA300D0,0x8FA700D0,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0xd8,0x24640010,0x24E40010,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0xdc,0xAC640004,0xACE40004,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2a4,0xAFA3004C,0xAFA30048,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2b0,0x8FA3004C,0x8FA30048,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2c0,0x3C010004,0x00435025,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2c4,0x93AF010F,0x354BC000,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2c8,0x8FAE0110,0x8FAA0110,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2cc,0x3421C000,0x93B8010F,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2d0,0x0043C025,0x3C010004,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2d4,0x03015025,0x01614825,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2d8,0x240B0006,0x24190006,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2dc,0x24090005,0x240C0005,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2e0,0x2419FFFF,0x240DFFFF,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2e4,0x240CFFFF,0x2408FFFF,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2e8,0x240DFFFF,0x240FFFFF,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2ec,0x240800FF,0x240E00FF,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2f0,0xAFAA00B8,0xAFA900B8,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2f4,0xA3AB00C0,0xA3B900C0,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2f8,0xA3A900C1,0xA3AC00C1,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x2fc,0xA3B900C2,0xA3AD00C2,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x300,0xA3AC00C3,0xA3A800C3,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x304,0xA3AD00C4,0xA3AF00C4,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x310,0xA3A800C6,0xA3AE00C6,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x324,0xAFAF0010,0xAFAA0014,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x32c,0xAFAE0014,0xAFB80010,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x330,0x8FB800D0,0x8FAB00D0,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
+generated_1E37D0,func_151B7328,0x334,0xAF020000,0xAD620000,-,-,"Normalize proved callback constructor roles, hidden flag home and independent OR/ABI schedule",,,false
