@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Trail distance trimming and opacity, Note 2896](WORKING_NOTES/2896-game-trail-distance-trimming-and-opacity-guarded-match-20261205.md): `func_151B7998` now matches all 168 words/frame 72 from 166-word/frame-80 semantic C, with 79 proved guards, three insertions and one omission. Total **4,869 / 5,525 (88.13%)**; **104 more to 90%**.
+- [ ] Qualify `func_150E03F8` from its read-only original; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Actor trail interpolation updater, Note 2894](WORKING_NOTES/2894-game-actor-trail-interpolation-updater-guarded-match-20261205.md): `func_151B65D4` now matches all 213 words/frame 184, with 66 proved guards, three guarded insertions and no omitted words. Total **4,868 / 5,525 (88.11%)**; **105 more to 90%**.
-- [ ] Complete `func_151B7998` instruction correspondence and qualification; [private recovery, Note 2895](WORKING_NOTES/2895-game-trail-history-private-recovery-and-frame-observation-20261205.md) adds no matching credit.
+- [x] Complete `func_151B7998` correspondence, qualification and adoption; see [Trail distance trimming and opacity, Note 2896](WORKING_NOTES/2896-game-trail-distance-trimming-and-opacity-guarded-match-20261205.md).
 
 
 ## Latest qualification - 2026-12-05

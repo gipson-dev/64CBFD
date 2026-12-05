@@ -1,5 +1,12 @@
 # Trail distance trimming and opacity - private recovery
 
+> Historical recovery checkpoint. Adoption and the remaining gates are
+> completed in [Note 2896](2896-game-trail-distance-trimming-and-opacity-guarded-match-20261205.md).
+> Its connected-caller test corrects the JALR/result-consumer addresses
+> below to 0x15147898/0x151478A4; return PC is 0x151478A0. The sealed
+> private checkpoint is retained unchanged. Totals and pending statements
+> below describe the earlier recovery checkpoint.
+
 `func_151B7998` remains an uninstalled, uncredited private candidate. The
 accepted checkpoint is **4,868 / 5,525 (88.11%)**, Game **4,195 / 4,852
 (86.46%)**, Init 492/492 and Debugger 181/181, with zero address drift.
@@ -18,8 +25,8 @@ Each record is **20 bytes**: three position floats, distance at 0xC, opacity
 at 0x10 and three retained bytes. This differs from Note 2894's 28-byte ring.
 
 The original 100-word `func_15147740` invokes this function as its **third
-callback**, through **D_8008A284[2]**, JALR `0x15147890`, with the result
-consumed at `0x1514789C`. Flag 0x10 and signed action byte two select it.
+callback**, through **D_8008A284[2]**, JALR `0x15147898`, with the result
+consumed at `0x151478A4`. Flag 0x10 and signed action byte two select it.
 It is absent from both earlier callback tables. The whole-ROM aligned
 literal census finds only ROM `0x22ED4C`; no aligned direct J/JAL encoding
 is found. These are bounded static census results. Original parent and
@@ -105,13 +112,13 @@ hardware trap, timing, full caller coverage or gameplay acceptance is claimed.
 - [x] Freeze the accepted source, tools, object, ELF and prior evidence banks.
 - [x] Pin the complete original, third callback route and actual 20-record producer.
 - [x] Bank the 24 source screens and qualified compiler frame observations.
-- [ ] Derive the closed 166-to-168 instruction correspondence, six-pair roles,
+- [x] Derive the closed 166-to-168 instruction correspondence, six-pair roles,
   branch/delay-slot updates and the eight-byte private frame mapping.
-- [ ] Prove semantics and loops; run guest, SDK32 and original caller fixtures
+- [x] Prove semantics and loops; run guest, SDK32 and original caller fixtures
   including capacity 20, four rounding modes and meaningful negative controls.
-- [ ] Qualify both padders/guards, relocations, metadata, actual complete-owner
+- [x] Qualify both padders/guards, relocations, metadata, actual complete-owner
   Make and the independent whole-image prediction with zero exclusions.
-- [ ] Install only after those gates; recount, update aggregate rows and detailed
+- [x] Install only after those gates; recount, update aggregate rows and detailed
   notes, refresh Graphify and commit tools before consumer adoption.
 
 Private task: `conker/build/game-trail-history-update-151b7998-n247-private`.

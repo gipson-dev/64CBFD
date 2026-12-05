@@ -558,9 +558,74 @@ s32 func_151B77F4(TrailOwner151B77F4 *owner) {
 }
 
 
-s32 func_151B7998() {
-    return 0;
+extern f32 D_800AA484;
+
+/* Limit the trail's accumulated distance and fade its remaining ring points. */
+s32 func_151B7998(TrailOwner151B77F4 *owner) {
+    TrailRecord151B77F4 *records = owner->records;
+    s32 index, previous;
+    f32 total, reciprocal, remaining, opacityScale;
+    f32 distance, ratio, limit;
+    f32 x0, y0, z0, x1, y1, z1;
+    f32 dx, dy, dz;
+
+    if (owner->count >= 2) {
+        total = 0.0f;
+        index = owner->head - 1;
+        if (index < 0) index = owner->capacity - 1;
+        if (index != owner->tail) {
+            limit = D_800AA484;
+            do {
+            previous = index;
+            index--;
+            if (index < 0) index = owner->capacity - 1;
+            distance = records[previous].distance;
+            total += distance;
+            if (total > limit) {
+                if (distance != 0.0f) {
+                    ratio = (total - limit) / distance;
+                    x0 = records[previous].position.x;
+                    y0 = records[previous].position.y;
+                    z0 = records[previous].position.z;
+                    x1 = records[index].position.x;
+                    y1 = records[index].position.y;
+                    z1 = records[index].position.z;
+                    dx = x1 - x0;
+                    dy = y1 - y0;
+                    dz = z1 - z0;
+                    records[index].position.x = x1 - dx * ratio;
+                    records[index].position.y = y1 - dy * ratio;
+                    records[index].position.z = z1 - dz * ratio;
+                    records[previous].distance *= 1.0f - ratio;
+                }
+                total = limit;
+                while (index != owner->tail) {
+                    owner->tail++;
+                    if (owner->tail == owner->capacity) owner->tail = 0;
+                    owner->count--;
+                }
+            }
+            } while (index != owner->tail);
+        }
+        if (total != 0.0f) reciprocal = 1.0f / total;
+        else reciprocal = 0.0f;
+    }
+    if (owner->count >= 2) {
+        remaining = total;
+        opacityScale = 255.0f * reciprocal;
+        index = owner->head - 1;
+        do {
+            distance = remaining * opacityScale;
+            if (index < 0) index = owner->capacity - 1;
+            records[index].opacity = (u32)distance;
+            remaining -= records[index].distance;
+            if (index == owner->tail) break;
+            index--;
+        } while (1);
+    }
+    return 1;
 }
+
 
 s32 func_151B7C38() {
     return 0;

@@ -1,11 +1,18 @@
 # Current Decomp Status
 
+## Trail distance trimming and opacity matched
+
+[Trail distance trimming and opacity, Note 2896](WORKING_NOTES/2896-game-trail-distance-trimming-and-opacity-guarded-match-20261205.md): `func_151B7998` now matches all 168 words/frame 72 from 166-word/frame-80 semantic C, with 79 proved guards, three insertions and one omission. Total **4,869 / 5,525 (88.13%)**; **104 more to 90%**.
+
+Next read-only lead: `func_150E03F8` in `generated_10CD70`, 128 words/frame 144. Recover its incoming float/owner ABI, RNG order, vector provider and particle packet; no added credit.
+
+
 ## Actor trail interpolation updater matched
 
 [Actor trail interpolation updater, Note 2894](WORKING_NOTES/2894-game-actor-trail-interpolation-updater-guarded-match-20261205.md): `func_151B65D4` now matches all 213 words/frame 184, with 66 proved guards, three guarded insertions and no omitted words. Total **4,868 / 5,525 (88.11%)**; **105 more to 90%**.
 
 
-Next private target: [trail distance trimming and opacity, Note 2895](WORKING_NOTES/2895-game-trail-history-private-recovery-and-frame-observation-20261205.md). Its actual third callback and 20-record producer are pinned; instruction correspondence and qualification remain open. No additional matching credit.
+The earlier private trail recovery is completed by Note 2896 above.
 
 ## Callback particle constructor matched
 
