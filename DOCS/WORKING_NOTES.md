@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-04
 
+- [x] [Number popup, Note 2877](WORKING_NOTES/2877-game-number-popup-match-20261204.md): `func_151BF340` matches all 311 words/frame 376 with 83 source-operation guards. All 56 neighboring payloads stay fixed. Guest/native, both original incoming edges, actual Make and strict image checks pass. Total **4,852 / 5,525 (87.82%)**; **121 more to 90%**.
+- [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
+
+
+## Latest qualification - 2026-12-04
+
 - [x] [Actor resource hit scan, Note 2876](WORKING_NOTES/2876-game-actor-resource-hit-scan-match-20261204.md): `func_151BECB8` matches all 119 words/frame 176 with 17 source-derived guards. All 53 other payloads stay fixed; three ABI-only typed stubs remain uncredited. Guest/native, full original resource dispatcher, actual Make and strict image checks pass. Total **4,851 / 5,525 (87.80%)**; **122 more to 90%**.
 - [ ] Audit and qualify the next remaining Game routine; preserve parked work and frozen host Release.
 

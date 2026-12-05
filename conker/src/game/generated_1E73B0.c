@@ -1,6 +1,9 @@
 #include <ultra64.h>
 #include "structs.h"
 
+void func_151494E0(s32, u8);
+void *memcpy(void *, const void *, unsigned int);
+
 typedef struct {
     u8 retained00[0x3B];
     u8 identity;
@@ -403,7 +406,7 @@ s32 func_151BD7F4(u8 *arg0) {
 
     temp.ptr = arg0;
     temp.value = *(u8 *)(arg0 + 0x3B);
-    func_151494E0(&temp, 0x3B);
+    func_151494E0((s32)&temp, 0x3B);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BD828.s")
@@ -541,7 +544,7 @@ void func_1515C1A0(struct127 *, struct17 *, f32 *, f32 *);
 f32 func_15143E64(f32 *);
 void func_15085710(s16, s16, s32);
 u16 func_10010F30(s32, u16, u8, s16, u8);
-s32 func_151BF340(u8, s32);
+void func_151BF340(u8, s32);
 s32 func_151BF0C8(struct17 *);
 void *func_151BEEE0(f32, struct17 *, s32, u8, u8, u8, s32, u8, s32);
 
@@ -618,9 +621,174 @@ s32 func_151BF0C8(struct17 *position) {
     return 0;
 }
 
-/* ABI-only placeholder: provider behavior is not reconstructed here. */
-s32 func_151BF340(u8 selector, s32 value) {
-    return 0;
+typedef struct {
+    void *model;
+    void *digits[2];
+    f32 height, wobble;
+    u8 flags;
+} NumberPopupState151BF340;
+
+typedef struct {
+    u8 flags;
+    s8 callback;
+    u8 kind, material, field04;
+    u8 retained05;
+    s16 lifetime;
+    s32 resource, field0C, flags10, flags14, flags18;
+    s32 mode, width, alpha, count;
+    u8 field2C, field2D;
+    u8 retained2E[2];
+    u8 firstColor[4], secondColor[4];
+    u8 field38, retained39[3];
+    s32 field3C;
+    u8 field40, field41, retained42[2];
+    struct17 position;
+    f32 retained50;
+    s16 field54, field56;
+} NumberPopupModel151BF340;
+
+typedef struct {
+    f32 x, y, width, height;
+    u8 resource, retained11;
+    s16 lifetime;
+    u16 flags;
+    s16 field16, field18;
+    u8 enabled, field1B, field1C, field1D;
+    u8 color1E, color1F, color20, color21, color22, color23;
+    s32 field24, flags28, flags2C, field30, field34, field38, field3C;
+    u8 field40, field41, retained42[2];
+    u8 field44, retained45[3];
+    f32 scaleX, scaleY, velocityX, velocityY;
+} NumberPopupGlyph151BF340;
+
+typedef struct { s32 digits[10]; } NumberPopupDigitTable151BF340;
+typedef struct { struct17 position; f32 first, second; } NumberPopupTransform151BF340;
+extern NumberPopupDigitTable151BF340 D_800AA8B4;
+extern struct17 D_800A5480;
+extern f32 D_800AA910, D_800AA914;
+extern u8 D_800D2458;
+s32 func_150859AC(s16, s16);
+f32 sinf(f32);
+u8 *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
+s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+
+/* Create the model and one or two decimal digits for the status popup. */
+void func_151BF340(u8 selector, s32 owner) {
+    NumberPopupState151BF340 initial;
+    u8 *created;
+    u8 *child;
+    s32 digits[2];
+    s32 value;
+    NumberPopupModel151BF340 model;
+    NumberPopupTransform151BF340 transform;
+    u8 index;
+    NumberPopupGlyph151BF340 glyph;
+    NumberPopupDigitTable151BF340 table;
+    NumberPopupState151BF340 *state;
+
+    func_151494E0(0, 0x57);
+    value = func_150859AC(0, 3);
+    if (value != 0) value = (s32)((u32)value - 1);
+    if (value >= 100) value = 99;
+    digits[0] = value / 10;
+    digits[1] = value % 10;
+    initial.model = NULL;
+    bzero(initial.digits, 8);
+    initial.height = 110.0f;
+    initial.wobble = sinf(D_800AA910);
+    initial.flags = 0;
+    created = func_15149130(300, -1, 0x60, -1, 0, 0x49, 24, selector, owner);
+    if (created != NULL) {
+        state = (NumberPopupState151BF340 *)(created + 0x28);
+        memcpy(state, &initial, 24);
+        /* Preserve retail descriptor writes and its untouched padding. */
+        model.resource = 0xA3;
+        model.flags = 0xC0;
+        model.callback = -1;
+        model.kind = 5;
+        model.material = 3;
+        model.firstColor[1] = 255;
+        model.lifetime = 300;
+        model.field0C = 8;
+        model.flags10 = 0x100000;
+        model.flags18 = 0x60601;
+        model.field2D = 8;
+        model.mode = 1;
+        model.width = 0x38;
+        model.alpha = 0x80;
+        model.count = 0x20;
+        model.field38 = 0;
+        model.field04 = 0;
+        model.flags14 = 0x200004;
+        model.field2C = 0;
+        model.firstColor[0] = 255;
+        model.firstColor[2] = 255;
+        model.firstColor[3] = 255;
+        model.secondColor[0] = 255;
+        model.secondColor[1] = 255;
+        model.secondColor[2] = 255;
+        model.secondColor[3] = 255;
+        model.field3C = 0;
+        model.field40 = 0;
+        model.field41 = 1;
+        model.field54 = 1;
+        model.field56 = 255;
+        model.position.unk0 = 300.0f;
+        model.position.unk4 = D_800D2458 ? 32.0f : 79.0f;
+        model.position.unk8 = 0.0f;
+        /* Capture the scale before the three shared vector reads. */
+        transform.first = D_800AA914;
+        transform.position = D_800A5480;
+        transform.second = D_800AA914;
+        child = (u8 *)func_15157010((s32)&model, 0, 1.0f, 0, 0, 20, selector, owner);
+        state->model = child;
+        if (child != NULL) memcpy(child + 0x120, &transform, 20);
+        /* Keep this local table snapshot across both digit callbacks. */
+        table = D_800AA8B4;
+        glyph.x = -500.0f;
+        /* Reload the viewport byte after model creation. */
+        glyph.y = D_800D2458 ? -15.0f : -62.0f;
+        glyph.width = glyph.height = 16.0f;
+        glyph.lifetime = 300;
+        glyph.flags = 0x20;
+        glyph.field16 = 1;
+        glyph.field18 = 255;
+        glyph.enabled = 0;
+        glyph.field1B = 255;
+        glyph.field1C = 255;
+        glyph.field1D = 255;
+        glyph.color1E = 255;
+        glyph.color1F = 255;
+        glyph.color20 = 255;
+        glyph.color21 = 255;
+        glyph.color22 = 255;
+        glyph.color23 = 255;
+        glyph.field24 = 0;
+        glyph.flags28 = 0x200004;
+        glyph.flags2C = 0x9F0601;
+        glyph.field30 = 0x19;
+        glyph.field34 = 0x13;
+        glyph.field38 = 0x80;
+        glyph.field3C = 0x20;
+        glyph.field40 = 0;
+        glyph.field41 = 0;
+        glyph.field44 = 0;
+        glyph.scaleX = glyph.scaleY = 1.0f;
+        glyph.velocityX = glyph.velocityY = 0.0f;
+        if (digits[0] == 0) {
+            glyph.resource = table.digits[digits[1]];
+            state->digits[0] = func_1515548C((u8 *)&glyph, 0, NULL, 0, 0, selector, owner);
+            state->digits[1] = NULL;
+        } else {
+            index = 0;
+            do {
+                glyph.resource = table.digits[digits[index]];
+                state->digits[index] = func_1515548C((u8 *)&glyph, 0, NULL, 0, 0, selector, owner);
+                index++;
+            } while (index < 2);
+        }
+    }
 }
 
 s32 func_151BF81C() {
