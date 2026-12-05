@@ -1,5 +1,10 @@
 # Current Decomp Status
 
+## Surface-effect constructor matched
+
+[Surface-effect constructor, Note 2881](WORKING_NOTES/2881-game-surface-effect-constructor-guarded-match-20261205.md): `func_151BE850` restores the complete 180-word/frame-200 constructor. Its 181-word C body uses 134 guarded rows and one no-op omission. The typed C caller preserves all 32 owner functions; guest/native, complete caller, actual Make and strict image gates pass. Total **4,856 / 5,525 (87.89%)**; **117 more to 90%**.
+
+
 ## Position-effect provider matched
 
 [Position-effect provider, Note 2880](WORKING_NOTES/2880-game-position-effect-provider-direct-match-20261204.md): `func_151BF0C8` emits all 158 words/frame 200 directly from semantic C. Its corrected void interface retires ten obsolete caller guards; all 56 padded neighbors stay fixed. Guest/native, complete changed-caller regression, actual Make and strict image gates pass. Total **4,855 / 5,525 (87.87%)**; **118 more to 90%**.

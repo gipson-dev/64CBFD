@@ -481,8 +481,95 @@ s32 func_151BE824(s32 arg0) {
     func_151411C4(arg0);
 }
 
-s32 func_151BE850() {
-    return 0;
+typedef struct { u8 entries[3]; } EffectKinds151BE850;
+typedef struct {
+    u8 flags, callback, kind, material;
+    s8 field04;
+    u8 retained05;
+    s16 lifetime;
+    s32 resource, field0C, zero10, flags14, flags18;
+    s32 mode, width, alpha, count;
+    u8 field2C, field2D, retained2E[2];
+    u8 colors[8];
+    u8 effectKind, retained39[3];
+    s32 zero3C;
+    u8 zero40, zero41, retained42[2];
+    struct17 position;
+    u8 *surface;
+    u32 retained54;
+} EffectResourceDescriptor151BE850;
+typedef struct {
+    f32 angle;
+    struct17 launchPosition;
+    u8 field10, retained11[3];
+    EffectResourceDescriptor151BE850 descriptor;
+} EffectConstruction151BE850;
+extern EffectKinds151BE850 D_800AA8B0;
+extern f32 D_800AA8DC;
+extern u8 *D_800D2E4C;
+extern s32 D_800BE9F0;
+void func_1510F800(s32);
+u8 *func_1510FD20(s32, s32);
+void func_151436B4(f32, f32, f32, struct17 *);
+s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
+void *func_151BEEE0(f32, struct17 *, s32, u8, u8, u8, s32, u8, s32);
+void *memcpy(void *, const void *, unsigned int);
+
+/* Select the surface effect and preserve its overlapping construction payload. */
+void *func_151BE850(struct17 *position, f32 angle, u8 field64, u8 flag, u8 mode, u8 unused5, u8 unused6) {
+    u8 *created;
+    u8 *surface;
+    EffectConstruction151BE850 context;
+
+    func_1510F800(0);
+    surface = func_1510FD20((s32)position->unk0, (s32)position->unk8);
+    if (mode >= 3) return NULL;
+    if ((D_800D2E4C[0x19] & 4) || mode == 2) {
+        EffectKinds151BE850 kinds = D_800AA8B0;
+        struct17 offset;
+        context.angle = angle;
+        context.descriptor.zero3C = 0;
+        context.descriptor.zero40 = 0;
+        context.descriptor.zero41 = 0;
+        context.descriptor.position = *position;
+        context.field10 = field64;
+        func_151436B4(angle * D_800AA8DC, 0.0f, 39.0f, &offset);
+        context.launchPosition.unk0 = position->unk0 + offset.unk0;
+        context.launchPosition.unk4 = (position->unk4 + offset.unk4) - 40.0f;
+        context.launchPosition.unk8 = position->unk8 + offset.unk8;
+        context.descriptor.effectKind = kinds.entries[mode];
+        context.descriptor.flags = (flag ? 0x10 : 0) | 0xE;
+        context.descriptor.callback = 1;
+        context.descriptor.kind = D_800BE9F0 == 7 ? 6 : 2;
+        context.descriptor.material = 0;
+        context.descriptor.field04 = -1;
+        context.descriptor.lifetime = 300;
+        context.descriptor.resource = 162;
+        context.descriptor.field0C = 8;
+        context.descriptor.flags14 = 0x620405;
+        context.descriptor.flags18 = 0x40200;
+        context.descriptor.mode = 20;
+        context.descriptor.width = 55;
+        context.descriptor.alpha = 128;
+        context.descriptor.count = 32;
+        context.descriptor.field2D = 8;
+        context.descriptor.colors[0] = 255;
+        context.descriptor.colors[2] = 255;
+        context.descriptor.zero10 = 0;
+        context.descriptor.field2C = 0;
+        context.descriptor.colors[1] = 255;
+        context.descriptor.colors[3] = 255;
+        context.descriptor.colors[4] = 255;
+        context.descriptor.colors[5] = 255;
+        context.descriptor.colors[6] = 255;
+        context.descriptor.colors[7] = 255;
+        context.descriptor.surface = surface;
+        created = (u8 *)func_15157010((s32)&context.descriptor, 0, 1.0f, 3, 255, 24, 255, 1);
+        if (created != NULL) memcpy(created + 0x120, &context, 24);
+    } else {
+        created = func_151BEEE0(angle, position, 3, 255, mode, flag, (s32)surface, 255, 1);
+    }
+    return created;
 }
 
 /* Rebuild the selected matrix, copy translation, and scale its rotation. */

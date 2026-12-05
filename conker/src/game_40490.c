@@ -223,7 +223,7 @@ u8 *func_1515F1B0(u8 *arg0);
 void *func_1515D088(void *);
 void *func_151CD2C0(void *source, u8 variant, s32 parameter);
 
-s32 func_151BE850(struct17 *arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
+void *func_151BE850(struct17 *arg0, f32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
 void func_151A9390(u8 arg0, u8 arg1, const void *position, const f32 *floatPosition, f32 arg4, f32 arg5, s32 arg6, u8 arg7, s32 arg8);
 
 void func_15012FE0(void) {
@@ -549,7 +549,7 @@ s32 func_15013D38(u8 *arg0) {
     storedValue = *(s32 *)(arg0 + 0x18);
     value = storedValue != 0 ? storedValue : 1;
 
-    func_151BE850(&tmp, *(s32 *)(arg0 + 0x10), value, arg0[0x1F], 1, 0xFF, 1);
+    func_151BE850(&tmp, *(f32 *)(arg0 + 0x10), value, arg0[0x1F], 1, 0xFF, 1);
     return 1;
 }
 
