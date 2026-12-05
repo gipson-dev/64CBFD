@@ -908,8 +908,80 @@ Gfx *func_151EC1F0(Gfx *commands) {
     return commands;
 }
 
-s32 func_151EC3E8() {
-    return 0;
+typedef struct {
+    f32 phase;
+    u8 pad04[4];
+    f32 progress;
+    u8 pad0C[0x20];
+    s8 style;
+    u8 pad2D[0x11];
+    s8 state;
+} HudPanelState151EC3E8;
+
+typedef struct {
+    u32 resource;
+    u8 remaining[8];
+} HudPanelImage151EC3E8;
+
+extern u8 D_800900D4, D_800E0A95;
+extern s8 D_8008FEF8;
+extern u32 D_800900BC[];
+extern HudPanelImage151EC3E8 D_80090060;
+Gfx *func_151EC648(Gfx *);
+Gfx *func_151EE184(Gfx *);
+Gfx *func_151EEBE8(Gfx *, s32);
+
+/* Render the selected record's HUD and append its active menu indicator. */
+Gfx *func_151EC3E8(Gfx *commands) {
+    HudPanelState151EC3E8 *record;
+    s32 alpha;
+    s32 style;
+    u8 *selection;
+
+    if (D_800C35EA == 1) {
+        D_800900D4 = 0;
+        return commands;
+    }
+    alpha = (s32)((u32)D_800900D4 + ((u32)D_800BE9E4 << 2));
+    if (alpha >= 256) alpha = 255;
+    D_800900D4 = alpha;
+    gSPDisplayList(commands++, &D_80090028);
+    record = (HudPanelState151EC3E8 *)D_8008FDD4;
+    if (record->state == 1) {
+        return func_151EC648(commands);
+    }
+    if (record->state == 0) {
+        style = record->style;
+        if (style == 1 && D_8008FEF8 != 0) {
+            commands = func_151EE184(commands);
+        } else {
+            alpha = (s32)((record->phase - 0.5f) * 512.0f);
+            if (alpha < 0) alpha = (s32)(0u - (u32)alpha);
+            if (alpha >= 256) alpha = 255;
+            if (D_800900D4 < alpha) alpha = D_800900D4;
+            if (style == 1) {
+                alpha = (s32)((u32)D_800E0A95 * (u32)alpha) >> 8;
+                if (alpha >= 254) alpha = 255;
+            }
+            gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+            gDPSetOtherMode(commands++, 0x00002C3F, 0x00504244);
+            D_80090060.resource = D_800900BC[((HudPanelState151EC3E8 *)D_8008FDD4)->style];
+            commands = func_151ED430(commands, (u8 *)&D_80090060, 148, 30, 3, 1, 1.0f, 0);
+        }
+        /* A renderer may replace the selected record; reload it afterward. */
+        record = (HudPanelState151EC3E8 *)D_8008FDD4;
+        if (record->progress >= 0.5f) {
+            style = record->style;
+            if (style >= 3) {
+                /* Three 16-byte selection slots have status at +8 and icon at +12. */
+                selection = (u8 *)&D_800BE3F8 + ((style - 3) * 16);
+                if (*(s32 *)(selection + 8) != -1) {
+                    commands = func_151EEBE8(commands, selection[12]);
+                }
+            }
+        }
+    }
+    return commands;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_215960/func_151EC648.s")
@@ -1039,11 +1111,11 @@ s32 func_151EDF4C() {
     return 0;
 }
 
-s32 func_151EE184() {
+Gfx *func_151EE184(Gfx *commands) {
     return 0;
 }
 
-s32 func_151EEBE8() {
+Gfx *func_151EEBE8(Gfx *commands, s32 icon) {
     return 0;
 }
 

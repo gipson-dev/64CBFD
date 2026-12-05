@@ -2,6 +2,12 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Selected-record HUD panel, Note 2888](WORKING_NOTES/2888-game-record-hud-panel-guarded-match-20261205.md): `func_151EC3E8` restores its alternate/status/image rendering paths and live post-render record lookup. All 152 retail words/frame 48 match; raw C is 153 words with 74 proved guards, two insertions and three omissions. The two typed helper placeholders remain unchanged and uncredited after three unused-home omissions. Both tools namespaces, guest/native, complete dispatcher, actual Make and strict image gates pass. Total **4,862 / 5,525 (88.00%)**; **111 more to 90%**.
+- [ ] Qualify the next unmatched Game routine; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Timed HUD panel, Note 2887](WORKING_NOTES/2887-game-timed-hud-panel-guarded-match-20261205.md): `func_151EC1F0` restores the timed three-panel HUD and post-finalizer counter reload. All 126 retail words/frame 40 match; raw C is 125 words with ten proved guards and one relocated shift insertion. The image-draw helper stays unrecovered. Both tools namespaces, guest/native, complete caller/finalizer, actual five-stage Make and strict image checks pass. Total **4,861 / 5,525 (87.98%)**; **112 more to 90%**.
 - [ ] Qualify the next unmatched Game routine; preserve parked candidates, frozen evidence banks and host Release.
 
