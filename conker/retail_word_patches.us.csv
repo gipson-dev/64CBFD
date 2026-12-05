@@ -48788,3 +48788,29 @@ generated_215960,func_151EDF4C,0x1f0,0x8C590000,0x8C4E0000,-,-,"Normalize proved
 generated_215960,func_151EDF4C,0x1f8,0xA3200000,0xA1C00000,-,-,"Normalize proved menu-resource affine cursor, constant roles and private homes",,,false
 generated_215960,func_151EDF4C,0x1fc,0x8C4E0000,0x8C4D0000,-,-,"Normalize proved menu-resource affine cursor, constant roles and private homes",,,false
 generated_215960,func_151EDF4C,0x200,0xA1C00020,0xA1A00020,-,-,"Normalize proved menu-resource affine cursor, constant roles and private homes",,,false
+generated_215960,func_151EDBDC,0x264,0x922A0014,0x922D0014,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x268,0x92220015,0x92380015,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x26c,0x2442FFFF,0x2709FFFF,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x270,0x304400FF,0x312300FF,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x274,0x14800007,0x14600007,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x278,0xA2240015,0xA2290015,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x284,0x3043007F,0x3059007F,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x288,0x2463000F,0x272A000F,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x28c,0xA2230015,0xA22A0015,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x290,0x306400FF,0x314300FF,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x294,0x28810007,0x28610007,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x2d8,0x3C09DB06,0x3C0BDB06,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x2dc,0x35290018,0x356B0018,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x2e0,0xAC690000,0xAC6B0000,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x2f0,0x3C19DB06,0x3C0CDB06,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x2f4,0x3739001C,0x358C001C,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x2f8,0xAC990000,0xAC8C0000,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x304,0x922A0014,0x922D0014,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x308,0x3C0D0000,0x3C180000,R_MIPS_HI16:D_80090128,R_MIPS_HI16:D_80090128,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x310,0x1940000D,0x19A0000D,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x314,0x25AD0000,0x27180000,R_MIPS_LO16:D_80090128,R_MIPS_LO16:D_80090128,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x324,0x8C8B0004,0x8C8E0004,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x32c,0xAC4B0004,0xAC4E0004,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x330,0x922C0014,0x922F0014,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x33c,0x006C082A,0x006F082A,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false
+generated_215960,func_151EDBDC,0x350,0xAC6D0004,0xAC780004,-,-,Normalize proved menu-renderer temporary roles and equivalent countdown byte,,,false

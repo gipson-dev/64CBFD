@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "variables.h"
+u32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_1504332C(u8, u8, u8, u8);
 void func_15042D94(s32, s32, u8, s32, ...);
 s32 func_150859AC(s16 slot, s16 field);
@@ -46,7 +47,7 @@ typedef struct {
     u8 *sourceLists;
     u32 *entries[4];
     u8 count;
-    u8 active;
+    u8 textureCountdown;
     u8 pad16[6];
     u8 *source;
     u8 *transform;
@@ -268,7 +269,7 @@ Gfx *func_151E89A0(Gfx *display_list, s32 arg1, s32 alpha) {
 
     selected = selected_value;
     if (hud_flags & 9) {
-        texture = func_1510D0EC(&D_D14, 0, 3, 0);
+        texture = func_1510D0EC((s32)(u32)&D_D14, 0, 3, 0);
         if (texture != 0x80000000) {
             command = display_list++;
             command->words.w1 = texture;
@@ -356,7 +357,7 @@ Gfx *func_151E89A0(Gfx *display_list, s32 arg1, s32 alpha) {
         } else {
             resource = &D_D16;
         }
-        texture = func_1510D0EC(resource, 0, 3, 0);
+        texture = func_1510D0EC((s32)(u32)resource, 0, 3, 0);
         if (texture != 0x80000000) {
             command = display_list++;
             command->words.w0 = 0xFD500000;
@@ -432,7 +433,7 @@ Gfx *func_151E89A0(Gfx *display_list, s32 arg1, s32 alpha) {
         } else {
             resource = &D_D10;
         }
-        texture = func_1510D0EC(resource, 0, 3, 0);
+        texture = func_1510D0EC((s32)(u32)resource, 0, 3, 0);
         if (texture != 0x80000000) {
             command = display_list++;
             command->words.w0 = 0xE7000000;
@@ -512,7 +513,7 @@ Gfx *func_151E966C(Gfx *display_list, s32 y, s32 selected_row,
 
     hidden_mask = 0;
     if (load_texture != 0) {
-        texture = func_1510D0EC(&D_D14, 0, 3, 0);
+        texture = func_1510D0EC((s32)(u32)&D_D14, 0, 3, 0);
         if (texture == 0x80000000) {
             return display_list;
         }
@@ -598,7 +599,7 @@ Gfx *func_151E966C(Gfx *display_list, s32 y, s32 selected_row,
     }
 
     if (hidden_mask != 0) {
-        texture = func_1510D0EC(&D_D16 + 1, 0, 3, 0);
+        texture = func_1510D0EC((s32)(u32)(&D_D16 + 1), 0, 3, 0);
         if (texture == 0x80000000) {
             return display_list;
         }
@@ -678,7 +679,7 @@ Gfx *func_151E9D18(Gfx *display_list, s32 arg1, s32 arg2) {
         texture_s_right = 0;
     }
 
-    texture = func_1510D0EC(resource, 0, 3, 0);
+    texture = func_1510D0EC((s32)(u32)resource, 0, 3, 0);
     if (texture == 0x80000000) {
         return display_list;
     }
@@ -1107,7 +1108,7 @@ ResourceOwner215960 *func_151ED90C(s32 kind, s32 selector, s32 mode, f32 scale) 
 
     owner = allocate_memory(0xA8, 1, 0, 1);
     if (owner == NULL) return NULL;
-    owner->active = 1;
+    owner->textureCountdown = 1;
     if (func_1503F62C(kind, selector, &owner->sourceLists, &owner->count,
             &owner->source, &owner->transform, &owner->resource) != 0) {
         func_10004074(owner);
@@ -1171,8 +1172,71 @@ void func_151EDB58(ResourceOwner215960 *arg0) {
     }
 }
 
-s32 func_151EDBDC() {
-    return 0;
+void func_1503F4B0(u8 *);
+s32 func_150ADA20(void);
+extern Mtx D_80089470;
+extern Mtx D_800E0C38;
+extern Gfx D_80090110[];
+extern Gfx D_80090128[];
+extern s16 D_800E0C30;
+/* Each matrix-field store observes the live page byte again. */
+#define ResourcePage151EDBDC (*(volatile u8 *)&D_800BE9C0)
+
+Gfx *func_151EDBDC(Gfx *commands, ResourceOwner215960 *owner, f32 x, f32 y, f32 scale) {
+    /* Linker aliases encode the two fixed numeric texture IDs. */
+    extern u8 D_507;
+    extern u8 D_508;
+    s32 index;
+    Gfx *original;
+    u32 texture;
+    s32 countdown;
+
+    original = commands;
+    if (D_8008FE1C != 1.0f) {
+        x *= D_8008FE1C;
+        y *= D_8008FE20;
+        scale *= D_8008FE1C;
+    }
+    guMtxIdentF(owner->matrices[ResourcePage151EDBDC]);
+    owner->matrices[ResourcePage151EDBDC][3][0] = x;
+    owner->matrices[ResourcePage151EDBDC][3][1] = y;
+    owner->matrices[ResourcePage151EDBDC][3][2] = -100.0f;
+    owner->matrices[ResourcePage151EDBDC][0][0] = scale;
+    owner->matrices[ResourcePage151EDBDC][1][1] = scale;
+    owner->matrices[ResourcePage151EDBDC][2][2] = scale;
+    func_1503F4B0(owner->resource);
+
+    gSPMatrix(commands++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix(commands++, &D_800E0C38, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPDisplayList(commands++, D_80090110);
+    gDPSetCombineLERP(commands++, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, ENVIRONMENT,
+        TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, ENVIRONMENT);
+    gSPClearGeometryMode(commands++, 0xFFFFFFFF);
+    gSPSetGeometryMode(commands++, G_SHADE | G_SHADING_SMOOTH | G_CULL_BACK);
+    gDPSetPrimColor(commands++, 0, 0, 255, 255, 255, 255);
+    gDPSetEnvColor(commands++, 255, 255, 255, D_800E0C30);
+    gDPSetFogColor(commands++, 0, 0, 0, 255);
+    gSPSegment(commands++, 3, ((u8 **)(owner->resource + 0x3E8))[ResourcePage151EDBDC]);
+    gSPSegment(commands++, 1, owner->source);
+
+    if (owner == (ResourceOwner215960 *)D_80090058) {
+        countdown = (owner->textureCountdown = owner->textureCountdown - 1);
+        if (countdown == 0) {
+            countdown = (func_150ADA20() & 0x7F) + 15;
+            countdown = (owner->textureCountdown = countdown);
+        }
+        texture = func_1510D0EC(countdown < 7 ? (s32)(u32)&D_507 : (s32)(u32)&D_508, NULL, 3, 0);
+        /* Failure rolls the cursor back; the matrix/packet writes already happened. */
+        if (texture == 0x80000000) return original;
+        gSPSegment(commands++, 6, texture);
+        gSPSegment(commands++, 7, texture);
+    }
+
+    for (index = 0; index < owner->count; index++) {
+        gSPDisplayList(commands++, owner->entries[index]);
+    }
+    gSPDisplayList(commands++, D_80090128);
+    return commands;
 }
 
 typedef struct {
