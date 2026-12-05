@@ -207,9 +207,49 @@ void *func_150E0348(u8 *owner, u8 selector, s32 category) {
     return func_1513418C(&descriptor, 0, selector, category);
 }
 
-s32 func_150E03F8() {
-    return 0;
+#include "structs.h"
+extern f32 D_800BE9A8;
+extern f32 D_800A0FBC, D_800A0FC0, D_800A0FC4, D_800A0FC8, D_800A0FCC;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_15143794(s16, s16, f32, vertex *);
+void func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32,
+                  s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+
+/* Add a randomized velocity offset and submit the directional particle. */
+void func_150E03F8(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *owner) {
+    vertex position, velocity, zero;
+    f32 first, second, speed, multiplier;
+    u32 integer0, integer1;
+
+    position.x = x;
+    position.y = y;
+    position.z = z;
+    integer0 = (u32)func_150ADA20();
+    integer1 = (u32)func_150ADA20();
+    first = func_150ADA68();
+    func_15143794(integer0 & 0xFF, integer1 % 65 - 32,
+                  first * D_800A0FBC, &velocity);
+    first = func_150ADA68();
+    multiplier = D_800BE9A8;
+    speed = first * D_800A0FC0 + D_800A0FC4;
+    zero.x = 0.0f;
+    zero.y = 0.0f;
+    zero.z = 0.0f;
+    velocity.x += -dx * multiplier * speed;
+    velocity.y += -dy * multiplier * speed;
+    velocity.z += -dz * multiplier * speed;
+    first = func_150ADA68();
+    second = func_150ADA68();
+    integer0 = (u32)func_150ADA20();
+    integer1 = (u32)func_150ADA20();
+    func_151A26EC(&position, &zero, &velocity, 0.986890971660614f,
+                  first * D_800A0FC8 + D_800A0FCC,
+                  second * 200.0f + 150.0f,
+                  integer0 % 26 + 40, integer1 % 201 + 55,
+                  30, 20, 0, -1, 0x34, 0x35, 0x34, owner[0xC], owner[1]);
 }
+
 
 extern u8 *D_800DBFF0;
 

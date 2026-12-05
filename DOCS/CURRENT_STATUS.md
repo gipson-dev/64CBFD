@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Directional randomized particle matched
+
+[Directional randomized particle, Note 2897](WORKING_NOTES/2897-game-directional-randomized-particle-guarded-match-20261205.md): `func_150E03F8` now matches all 128 words/frame 144, with 16 proved private-cell/FP-role guards and no insertions or omissions. Total **4,870 / 5,525 (88.14%)**; **103 more to 90%**.
+
+Next read-only lead: `func_150DF920`, same owner, 172 words/frame 112. Recover resource/table state, loops and incoming ABI; no additional credit.
+
+
 ## Trail distance trimming and opacity matched
 
 [Trail distance trimming and opacity, Note 2896](WORKING_NOTES/2896-game-trail-distance-trimming-and-opacity-guarded-match-20261205.md): `func_151B7998` now matches all 168 words/frame 72 from 166-word/frame-80 semantic C, with 79 proved guards, three insertions and one omission. Total **4,869 / 5,525 (88.13%)**; **104 more to 90%**.
 
-Next read-only lead: `func_150E03F8` in `generated_10CD70`, 128 words/frame 144. Recover its incoming float/owner ABI, RNG order, vector provider and particle packet; no added credit.
+This earlier directional-particle lead is accepted in Note 2897 above.
 
 
 ## Actor trail interpolation updater matched

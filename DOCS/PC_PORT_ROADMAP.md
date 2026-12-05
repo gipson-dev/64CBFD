@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Directional randomized particle, Note 2897](WORKING_NOTES/2897-game-directional-randomized-particle-guarded-match-20261205.md): `func_150E03F8` now matches all 128 words/frame 144, with 16 proved private-cell/FP-role guards and no insertions or omissions. Total **4,870 / 5,525 (88.14%)**; **103 more to 90%**.
+- [ ] Recover and qualify `func_150DF920`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Trail distance trimming and opacity, Note 2896](WORKING_NOTES/2896-game-trail-distance-trimming-and-opacity-guarded-match-20261205.md): `func_151B7998` now matches all 168 words/frame 72 from 166-word/frame-80 semantic C, with 79 proved guards, three insertions and one omission. Total **4,869 / 5,525 (88.13%)**; **104 more to 90%**.
-- [ ] Qualify `func_150E03F8` from its read-only original; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_150E03F8`; see [Directional randomized particle, Note 2897](WORKING_NOTES/2897-game-directional-randomized-particle-guarded-match-20261205.md).
 
 
 ## Latest qualification - 2026-12-05
