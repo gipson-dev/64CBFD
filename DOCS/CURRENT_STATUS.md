@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Per-view vertex texture projection matched
+
+[Per-view vertex texture projection, Note 2904](WORKING_NOTES/2904-game-per-view-vertex-texture-projection-guarded-match-20261206.md): `func_15109120` matches all 185 body words with its 264-byte frame and 101 proved scheduling/SSA guards; the 188-word slot retains three alignment NOPs. Total **4,877 / 5,525 (88.27%)**; **96 more to 90%**.
+
+Next read-only lead: `func_151094FC` in `generated_1368C0.c`, 211 words/frame 200. Recover the complete body, incoming ABI and helper contracts; no added credit.
+
+
 ## Projected-position callback matched
 
 [Projected-position callback, Note 2903](WORKING_NOTES/2903-game-projected-position-callback-guarded-match-20261205.md): `func_15108E10` matches all 123 words/frame 200 with 27 proved scheduling/FP-allocation guards. Total **4,876 / 5,525 (88.25%)**; **97 more to 90%**.
 
-Next read-only lead: `func_15109120` in `generated_135D00.c`, 185 words/frame 264. Recover the complete body, incoming ABI and helper contracts; no added credit.
+This earlier vertex-projection lead is accepted in Note 2904 above.
 
 
 ## Sequential point trail emitter matched
