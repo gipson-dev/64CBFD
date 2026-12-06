@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-06
 
+- [x] [Sampled sprite callback, Note 2907](WORKING_NOTES/2907-game-sampled-sprite-emitter-direct-match-20261206.md): `func_15109C20` matches all 173 words/frame 168 directly from C, with no guards and all nine owner neighbors fixed. Total **4,880 / 5,525 (88.33%)**; **93 more to 90%**.
+- [ ] Recover and qualify `func_15109FB8`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-06
+
 - [x] [Sampled particle/composite callback, Note 2906](WORKING_NOTES/2906-game-sampled-particle-composite-burst-guarded-match-20261206.md): `func_15109848` matches all 246 words/frame 272; 152 direct C words and 94 proved register/schedule guards preserve both complete descriptors and their live helper interfaces. Total **4,879 / 5,525 (88.31%)**; **94 more to 90%**.
-- [ ] Recover and qualify `func_15109C20`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_15109C20`; see [Sampled sprite callback, Note 2907](WORKING_NOTES/2907-game-sampled-sprite-emitter-direct-match-20261206.md).
 
 
 ## Latest qualification - 2026-12-06

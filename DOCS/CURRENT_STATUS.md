@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Sampled sprite callback matched directly
+
+[Sampled sprite callback, Note 2907](WORKING_NOTES/2907-game-sampled-sprite-emitter-direct-match-20261206.md): `func_15109C20` matches all 173 words/frame 168 directly from C, with no guards and all nine owner neighbors fixed. Total **4,880 / 5,525 (88.33%)**; **93 more to 90%**.
+
+Next read-only lead: `func_15109FB8` in `generated_1368C0.c`, 227 words/frame 272. Recover the complete other weighted emitter producer beyond its checked dispatch window; no added credit.
+
+
 ## Sampled particle and composite callback matched
 
 [Sampled particle/composite callback, Note 2906](WORKING_NOTES/2906-game-sampled-particle-composite-burst-guarded-match-20261206.md): `func_15109848` matches all 246 words/frame 272; 152 direct C words and 94 proved register/schedule guards preserve both complete descriptors and their live helper interfaces. Total **4,879 / 5,525 (88.31%)**; **94 more to 90%**.
 
-Next read-only lead: `func_15109C20` in `generated_1368C0.c`, 173 words/frame 168. Recover the complete second emitter callback, its six-word incoming ABI and helper contracts; no added credit.
+This earlier sampled sprite lead is accepted in Note 2907 above.
 
 
 ## Owner-weighted emitter matched

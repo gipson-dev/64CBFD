@@ -323,9 +323,79 @@ void func_15109848(u8 *effect, OwnerEffectVector1368C0 *position,
 }
 
 
-s32 func_15109C20() {
-    return 0;
+typedef struct {
+    f32 field00, field04, sizeStart, sizeEnd;
+    CompositeEffectPosition rotation, scale, position, direction;
+    f32 field40, field44, field48, field4C;
+    u32 flags50;
+    s16 lifetime, style;
+    u8 field58, padding59[3];
+    u32 field5C;
+    u8 rgba60[4], rgba64[4], field68, padding69, kind, padding6B;
+    u8 *owner;
+    u8 ownerId, padding71;
+    s16 field72, field74;
+    u8 padding76[6];
+} SampledSpriteDescriptor1368C0;
+
+extern f32 D_800A2650, D_800A2654, D_800A2658;
+extern f32 D_800A265C, D_800A2660, D_800A2664;
+extern f32 D_800A2668, D_800A266C, D_800A2670;
+extern f32 D_800A2674, D_800A2678, D_800A267C, D_800A2680;
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+
+/* Emit a randomized sprite from the sampled position and direction. */
+void func_15109C20(u8 *effect, OwnerEffectVector1368C0 *position,
+                   OwnerEffectVector1368C0 *start, OwnerEffectVector1368C0 *end,
+                   OwnerEffectVector1368C0 *reference, OwnerEffectVector1368C0 *direction) {
+    OwnerEmissionState1368C0 *state;
+    u8 *owner;
+    f32 speed;
+    SampledSpriteDescriptor1368C0 sprite;
+
+    state = (OwnerEmissionState1368C0 *)(effect + 0x28);
+    owner = state->owner;
+    speed = (func_150ADA68() * D_800A2650 + D_800A2654) * D_800A2658;
+    sprite.field00 = 1.0f;
+    sprite.field04 = 1.0f;
+    sprite.sizeStart = sprite.sizeEnd =
+        (func_150ADA68() * D_800A265C + D_800A2660) * D_800A2664;
+    sprite.rotation.x = func_150ADA68() * 360.0f;
+    sprite.rotation.y = func_150ADA68() * 360.0f;
+    sprite.rotation.z = func_150ADA68() * 360.0f;
+    sprite.scale.x = 1.0f;
+    sprite.scale.y = 1.0f;
+    sprite.scale.z = 1.0f;
+    sprite.position = position->composite;
+    sprite.direction.x = direction->xyz[0] * speed;
+    sprite.direction.y = direction->xyz[1] * speed;
+    sprite.direction.z = direction->xyz[2] * speed;
+    sprite.field40 = (func_150ADA68() * D_800A2668 + D_800A266C) * D_800A2670;
+    sprite.field44 = 0.0f;
+    sprite.field48 = (func_150ADA68() * D_800A2674 + D_800A2678) * D_800A267C;
+    sprite.field4C = (func_150ADA68() * 124.0f + -231.0f) * D_800A2680;
+    sprite.flags50 = 0x29E8;
+    sprite.lifetime = (u32)func_150ADA20() % 15U + 20;
+    sprite.style = (func_150ADA20() & 1) ? 35 : 36;
+    sprite.field58 = 0;
+    sprite.field5C = 0;
+    sprite.rgba60[0] = 255;
+    sprite.rgba60[1] = 8;
+    sprite.rgba60[2] = 0;
+    sprite.rgba60[3] = 0;
+    sprite.rgba64[0] = 0;
+    sprite.rgba64[1] = 0;
+    sprite.rgba64[2] = 0;
+    sprite.rgba64[3] = 0;
+    sprite.field68 = 2;
+    sprite.kind = effect[0x13] == 0x1A ? 1 : 2;
+    sprite.owner = owner;
+    sprite.ownerId = owner[0x3B];
+    sprite.field72 = 10;
+    sprite.field74 = 25;
+    func_15132A4C(&sprite, 3, 255, 0, effect[0xC], effect[1]);
 }
+
 
 /* Create an owner payload with the requested value and signed settings. */
 void *func_15109ED4(u8 *owner, s16 lifetime, s8 first, s8 second, f32 value,
