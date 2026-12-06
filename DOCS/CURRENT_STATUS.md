@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Projected-position callback matched
+
+[Projected-position callback, Note 2903](WORKING_NOTES/2903-game-projected-position-callback-guarded-match-20261205.md): `func_15108E10` matches all 123 words/frame 200 with 27 proved scheduling/FP-allocation guards. Total **4,876 / 5,525 (88.25%)**; **97 more to 90%**.
+
+Next read-only lead: `func_15109120` in `generated_135D00.c`, 185 words/frame 264. Recover the complete body, incoming ABI and helper contracts; no added credit.
+
+
 ## Sequential point trail emitter matched
 
 [Sequential point trail emitter, Note 2902](WORKING_NOTES/2902-game-sequential-point-trail-emitter-guarded-match-20261205.md): `func_151072BC` matches all 210 words/frame 168 from its complete emitter with two multiply-operand guards. Total **4,875 / 5,525 (88.24%)**; **98 more to 90%**.
 
-Next read-only lead: `func_15108E10` in `generated_135D00.c`, 123 words/frame 200. Recover the complete body, incoming ABI and helper contracts; no added credit.
+This earlier projected-position lead is accepted in Note 2903 above.
 
 
 ## Matrix-linked trail factory matched

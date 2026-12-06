@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Projected-position callback, Note 2903](WORKING_NOTES/2903-game-projected-position-callback-guarded-match-20261205.md): `func_15108E10` matches all 123 words/frame 200 with 27 proved scheduling/FP-allocation guards. Total **4,876 / 5,525 (88.25%)**; **97 more to 90%**.
+- [ ] Recover and qualify `func_15109120`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Sequential point trail emitter, Note 2902](WORKING_NOTES/2902-game-sequential-point-trail-emitter-guarded-match-20261205.md): `func_151072BC` matches all 210 words/frame 168 from its complete emitter with two multiply-operand guards. Total **4,875 / 5,525 (88.24%)**; **98 more to 90%**.
-- [ ] Recover and qualify `func_15108E10`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_15108E10`; see [Projected-position callback, Note 2903](WORKING_NOTES/2903-game-projected-position-callback-guarded-match-20261205.md).
 
 
 ## Latest qualification - 2026-12-05
