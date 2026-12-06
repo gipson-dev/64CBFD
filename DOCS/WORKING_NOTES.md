@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Activity-controlled tile origins, Note 2898](WORKING_NOTES/2898-game-activity-controlled-tile-origins-guarded-match-20261205.md): `func_150DF920` now matches all 172 words/frame 112, with 51 proved private-frame/register/scheduling guards and no insertions or omissions. Total **4,871 / 5,525 (88.16%)**; **102 more to 90%**.
+- [ ] Recover and qualify `func_150DFEFC`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Directional randomized particle, Note 2897](WORKING_NOTES/2897-game-directional-randomized-particle-guarded-match-20261205.md): `func_150E03F8` now matches all 128 words/frame 144, with 16 proved private-cell/FP-role guards and no insertions or omissions. Total **4,870 / 5,525 (88.14%)**; **103 more to 90%**.
-- [ ] Recover and qualify `func_150DF920`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_150DF920`; see [Activity-controlled tile origins, Note 2898](WORKING_NOTES/2898-game-activity-controlled-tile-origins-guarded-match-20261205.md).
 
 
 ## Latest qualification - 2026-12-05

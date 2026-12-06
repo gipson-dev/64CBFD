@@ -23,9 +23,95 @@ s32 func_150DF8C0(s32 arg0) {
     return 0;
 }
 
-s32 func_150DF920() {
-    return 0;
+#include "structs.h"
+extern s32 D_800B0E00[2];
+extern u8 D_800D9950[];
+extern s32 D_800BE9E4;
+void func_151749A0(s32 timerLimit, s32 counterLimit);
+u8 *func_15083E90(u8 selector);
+void func_150A2864(u32 effectSlot, s32 disabled);
+void func_150A3444(s32 effectSlot, s16 x, s16 y, s16 z);
+
+/* Update linked effect origins and the three activity-controlled tile origins. */
+void func_150DF920(s32 view) {
+    struct127 *actor;
+    Gfx *commands;
+    u8 *fade;
+    s32 i, selector, effectSlot, enabled, cursor;
+    s32 opcode;
+    f32 x, y, z;
+    s32 ix, iy, iz;
+    u32 upper, lower, word;
+
+    if (view != 0) return;
+    func_151749A0(5, 4);
+    selector = 6;
+    effectSlot = 3;
+    for (i = 0; i < 2; i++) {
+        actor = (struct127 *)func_15083E90((u8)selector);
+        selector = 7;
+        if (actor != NULL) {
+            func_150A2864(effectSlot, 0);
+            y = actor->y_position + 200.0f;
+            x = actor->x_position;
+            z = actor->z_position;
+            ix = (s32)x;
+            iy = (s32)y;
+            iz = (s32)z;
+            func_150A3444(effectSlot, (s16)ix, (s16)iy, (s16)iz);
+            effectSlot = 4;
+        } else {
+            func_150A2864(effectSlot, 1);
+            effectSlot = 4;
+        }
+    }
+    /* Keep the list selected after the two actor updates for all three slots. */
+    commands = (Gfx *)D_800B0E00[0];
+    fade = D_800D9950;
+    for (i = 0; i < 3; i++, fade++) {
+        enabled = func_150DF8C0(i);
+        if (enabled) {
+            if (*fade < 96) {
+                /* The retail fade narrows to a byte before its upper clamp. */
+                *fade = (u32)*fade + (u32)D_800BE9E4;
+                if (*fade > 96) *fade = 96;
+            }
+        } else {
+            *fade = 0;
+        }
+        /* SDK command bytes use the original signed, big-endian layout. */
+        cursor = -1;
+        do {
+            cursor++;
+            opcode = ((Gfx *)((u32)commands + ((u32)cursor << 3)))->dma.cmd;
+            while (opcode != -3 && opcode != -33) {
+                cursor++;
+                opcode = ((Gfx *)((u32)commands + ((u32)cursor << 3)))->dma.cmd;
+            }
+            if (opcode == -33) {
+                cursor = -1;
+                break;
+            }
+        } while (commands[cursor].words.w1 !=
+                 0x02000000U + ((u32)i << 24));
+        if (cursor != -1) {
+            while (((Gfx *)((u32)commands + ((u32)cursor << 3)))->dma.cmd != -14) cursor++;
+            if (cursor != -1) {
+                if (enabled) {
+                    word = commands[cursor].words.w0;
+                    upper = (word >> 12) & 0xFFF;
+                    lower = word & 0xFFF;
+                    lower += (*fade / 16) * (u32)D_800BE9E4;
+                } else {
+                    upper = lower = 2;
+                }
+                commands[cursor].words.w0 = 0xF2000000U |
+                    ((upper & 0xFFF) << 12) | (lower & 0xFFF);
+            }
+        }
+    }
 }
+
 
 extern u8 D_800DD405;
 extern s32 D_80090324[];

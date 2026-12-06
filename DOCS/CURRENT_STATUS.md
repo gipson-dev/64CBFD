@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Activity-controlled tile origins matched
+
+[Activity-controlled tile origins, Note 2898](WORKING_NOTES/2898-game-activity-controlled-tile-origins-guarded-match-20261205.md): `func_150DF920` now matches all 172 words/frame 112, with 51 proved private-frame/register/scheduling guards and no insertions or omissions. Total **4,871 / 5,525 (88.16%)**; **102 more to 90%**.
+
+Next read-only lead: `func_150DFEFC`, same owner, 241 words/frame 176. Recover the full body, incoming ABI and helper contracts; no added credit.
+
+
 ## Directional randomized particle matched
 
 [Directional randomized particle, Note 2897](WORKING_NOTES/2897-game-directional-randomized-particle-guarded-match-20261205.md): `func_150E03F8` now matches all 128 words/frame 144, with 16 proved private-cell/FP-role guards and no insertions or omissions. Total **4,870 / 5,525 (88.14%)**; **103 more to 90%**.
 
-Next read-only lead: `func_150DF920`, same owner, 172 words/frame 112. Recover resource/table state, loops and incoming ABI; no additional credit.
+This earlier activity-tile lead is accepted in Note 2898 above.
 
 
 ## Trail distance trimming and opacity matched
