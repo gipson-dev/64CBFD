@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Owner-weighted emitter matched
+
+[Owner-weighted emitter, Note 2905](WORKING_NOTES/2905-game-owner-weighted-emitter-guarded-match-20261206.md): `func_151094FC` matches all 211 words/frame 200; 205 words emit directly from C and six guards normalize the proved shared-table address block and independent schedule. Total **4,878 / 5,525 (88.29%)**; **95 more to 90%**.
+
+Next read-only lead: `func_15109848` in `generated_1368C0.c`, 246 words/frame 272. Recover the complete emitter callback, six-word incoming ABI and helper contracts; no added credit.
+
+
 ## Per-view vertex texture projection matched
 
 [Per-view vertex texture projection, Note 2904](WORKING_NOTES/2904-game-per-view-vertex-texture-projection-guarded-match-20261206.md): `func_15109120` matches all 185 body words with its 264-byte frame and 101 proved scheduling/SSA guards; the 188-word slot retains three alignment NOPs. Total **4,877 / 5,525 (88.27%)**; **96 more to 90%**.
 
-Next read-only lead: `func_151094FC` in `generated_1368C0.c`, 211 words/frame 200. Recover the complete body, incoming ABI and helper contracts; no added credit.
+This earlier owner-weighted emitter lead is accepted in Note 2905 above.
 
 
 ## Projected-position callback matched

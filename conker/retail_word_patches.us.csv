@@ -49279,3 +49279,9 @@ generated_135D00,func_15109120,0x284,0x44082000,0x440A5000,-,-,Normalize proved 
 generated_135D00,func_15109120,0x288,0x440A4000,0xA6080008,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x28c,0xA6080008,0xA60A000A,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x294,0xA60A000A,0x00000000,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
+generated_1368C0,func_151094FC,0xd8,0x3C010000,0x3C030000,R_MIPS_HI16:D_800A251C,R_MIPS_HI16:D_800A2504,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
+generated_1368C0,func_151094FC,0xdc,0xC4280000,0x24630000,R_MIPS_LO16:D_800A251C,R_MIPS_LO16:D_800A2504,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
+generated_1368C0,func_151094FC,0xe0,0x3C010000,0xC4680018,R_MIPS_HI16:D_800A2504,-,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
+generated_1368C0,func_151094FC,0xe4,0xC42A0000,0xC46A0000,R_MIPS_LO16:D_800A2504,-,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
+generated_1368C0,func_151094FC,0xe8,0x46080082,0x3C0A0000,-,R_MIPS_HI16:D_800A2504,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
+generated_1368C0,func_151094FC,0xec,0x3C0A0000,0x46004082,R_MIPS_HI16:D_800A2504,-,Normalize proved aliased weight address pairs and independent multiply schedule,,,false
