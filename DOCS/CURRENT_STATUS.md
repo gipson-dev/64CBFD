@@ -1,17 +1,25 @@
 # Current Decomp Status
 
+## Visibility bitplane decoder matched - 2026-12-06
+
+[Visibility bitplane decoder, Note 2915](WORKING_NOTES/2915-game-visibility-bitplane-decoder-guarded-match-20261206.md): `func_150A6760` matches all 62 retail words/frame 0, with its interior export retained and all 15 real neighbors fixed. Total **4,887 / 5,525 (88.45%)**; **86 more to 90%**.
+
+- [x] Complete source, loop/alias, caller, two-namespace guest/native, object, relocation, actual Make and strict-image gates.
+- [ ] Recover and qualify `func_150A70C0` in a fresh N269 packet; no new credit for that lead.
+
+
 ## Visibility decoder owner support qualified
 
 [Visibility decoder owner support, Note 2914](WORKING_NOTES/2914-visibility-decoder-internal-label-owner-support-20261206.md): checked opt-in metadata retains `func_150A67D0` inside `func_150A6760`, exposing the full 64-word slot. Both tool namespaces and the unchanged complete default build pass. **No new C match**; total remains **4,886 / 5,525 (88.43%)**, **87 more to 90%**.
 
-Next: qualify the decoder's complete word, loop/alias and SDK32 correspondence before installation. Private packet: `conker/build/game-next-function-150a6760-n267-private/`.
+The decoder is accepted in Note 2915 above; its earlier ownership checkpoint is retained here.
 
 
 ## Record-mode registry matched
 
 [Record-mode registry, Note 2913](WORKING_NOTES/2913-game-record-mode-registry-guarded-match-20261206.md): `func_1511F990` matches 162 words/frame 0 using 74 direct C words and 88 proved guards; its reset neighbor remains fixed. Total **4,886 / 5,525 (88.43%)**; **87 more to 90%**.
 
-The visibility decoder owner has been audited in Note 2914 above; its body remains private and uncredited.
+The visibility decoder is now accepted in Note 2915 above.
 
 
 ## Staged coordinate transition matched

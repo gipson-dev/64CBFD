@@ -1,15 +1,23 @@
 # PC Port Roadmap located in another project folder
 
+## Visibility bitplane decoder matched - 2026-12-06
+
+[Visibility bitplane decoder, Note 2915](WORKING_NOTES/2915-game-visibility-bitplane-decoder-guarded-match-20261206.md): `func_150A6760` matches all 62 retail words/frame 0, with its interior export retained and all 15 real neighbors fixed. Total **4,887 / 5,525 (88.45%)**; **86 more to 90%**.
+
+- [x] Complete source, loop/alias, caller, two-namespace guest/native, object, relocation, actual Make and strict-image gates.
+- [ ] Recover and qualify `func_150A70C0` in a fresh N269 packet; no new credit for that lead.
+
+
 ## Latest tooling qualification - 2026-12-06
 
 - [x] [Visibility decoder owner support, Note 2914](WORKING_NOTES/2914-visibility-decoder-internal-label-owner-support-20261206.md): original exports and the full decoder slot are supported explicitly; 22 checks pass in each namespace and the complete default image is unchanged. **Zero C matching credit**; total **4,886 / 5,525 (88.43%)**, **87 more to 90%**.
-- [ ] Complete `func_150A6760` instruction, loop/alias, native and image qualification before adoption.
+- [x] Complete `func_150A6760` qualification and adoption; see Note 2915 above.
 
 
 ## Latest qualification - 2026-12-06
 
 - [x] [Record-mode registry, Note 2913](WORKING_NOTES/2913-game-record-mode-registry-guarded-match-20261206.md): `func_1511F990` matches 162 words/frame 0 using 74 direct C words and 88 proved guards; its reset neighbor remains fixed. Total **4,886 / 5,525 (88.43%)**; **87 more to 90%**.
-- [x] Audit `func_150A6760` owner boundaries and qualify explicit internal-label tooling; body matching remains open in Note 2914 above.
+- [x] Audit `func_150A6760` owner boundaries and qualify explicit internal-label tooling; body matching is accepted in Note 2915 above.
 
 
 ## Latest qualification - 2026-12-06

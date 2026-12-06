@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/D3040.s. */
+/* Recovered visibility decoding and retained routines from asm/D3040.s. */
 
 s32 func_150A5B90() {
     return 0;
@@ -67,10 +67,78 @@ s32 func_150A6500(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A6568.s")
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A66FC.s")
 
-s32 func_150A6760() {
-    return 0;
+/* Per-category bitstream position: unsigned byte offset, signed bit count. */
+typedef struct {
+    u16 byteOffset;
+    s16 remainingBits;
+} VisibilityBitCursor;
+typedef struct VisibilityOutputNode {
+    s16 flags;
+    u8 unidentified02[2];
+    s16 alternateOffset;
+    u8 unidentified06[6];
+    s16 nextOffset;
+    u8 unidentified0E[2];
+} VisibilityOutputNode;
+extern u8 *D_800BE5D0;
+extern VisibilityBitCursor *D_800BE5D4;
+extern u8 *D_800BE5D8;
+extern s16 D_800DBE30[];
+extern VisibilityOutputNode *D_800DBE48;
+/* Decode one visibility plane across the signed-relative output-node chain. */
+void func_150A6760(s32 plane) {
+    u8 *stream;
+    VisibilityOutputNode *output;
+    u32 clearMask;
+    s32 bit, symbol;
+    u8 *tree, *cursor;
+    u32 current;
+    u32 remaining;
+    s32 offset, next, alternate;
+    VisibilityBitCursor *entry;
+
+    stream = D_800BE5D0;
+    if (stream == NULL) return;
+    clearMask = ~(1U << (plane & 31));
+    output = D_800DBE48;
+    bit = 0;
+    symbol = 0;
+    entry = D_800BE5D4 + D_800DBE30[plane];
+    offset = entry->byteOffset;
+    /* Preserve the R4300 decrement and shift behavior for every signed count. */
+    remaining = entry->remainingBits;
+    stream += offset;
+    current = *stream;
+    tree = D_800BE5D8;
+    if (output == NULL) return;
+
+/* Each decoded nonnegative leaf supplies the next eight output bits. */
+next_node:
+    if (bit != 0) goto emit_bit;
+    cursor = tree;
+decode_symbol:
+    symbol = *(s16 *)cursor;
+    if (symbol >= 0) goto emit_bit;
+    if (remaining-- == 0) {
+        stream++;
+        current = *stream;
+        remaining = 7;
+    }
+    offset = *(s16 *)(cursor + 2 + (((current >> (remaining & 31)) & 1) << 1));
+    cursor = tree + offset;
+    goto decode_symbol;
+
+emit_bit:
+    output->flags = (output->flags & clearMask) | ((((u32)symbol >> bit) & 1) << (plane & 31));
+    bit = (bit + 1) & 7;
+    /* Read both links and prefer the primary signed displacement. */
+    next = output->nextOffset;
+    alternate = output->alternateOffset;
+    if (next == 0) next = alternate;
+    if (next != 0) {
+        output = (VisibilityOutputNode *)((u8 *)output + next);
+        goto next_node;
+    }
 }
 
-s32 func_150A67D0() {
-    return 0;
-}
+/* The original loop export func_150A67D0 belongs to this complete decoder. */
