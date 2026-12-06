@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Visibility decoder owner support qualified
+
+[Visibility decoder owner support, Note 2914](WORKING_NOTES/2914-visibility-decoder-internal-label-owner-support-20261206.md): checked opt-in metadata retains `func_150A67D0` inside `func_150A6760`, exposing the full 64-word slot. Both tool namespaces and the unchanged complete default build pass. **No new C match**; total remains **4,886 / 5,525 (88.43%)**, **87 more to 90%**.
+
+Next: qualify the decoder's complete word, loop/alias and SDK32 correspondence before installation. Private packet: `conker/build/game-next-function-150a6760-n267-private/`.
+
+
 ## Record-mode registry matched
 
 [Record-mode registry, Note 2913](WORKING_NOTES/2913-game-record-mode-registry-guarded-match-20261206.md): `func_1511F990` matches 162 words/frame 0 using 74 direct C words and 88 proved guards; its reset neighbor remains fixed. Total **4,886 / 5,525 (88.43%)**; **87 more to 90%**.
 
-Next read-only lead: `func_150A6760` in `generated_D3040.c`, 62 body words / 64-word slot, frameless leaf. Recover its complete semantics and interfaces; no added credit.
+The visibility decoder owner has been audited in Note 2914 above; its body remains private and uncredited.
 
 
 ## Staged coordinate transition matched

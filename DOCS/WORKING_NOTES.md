@@ -1,9 +1,15 @@
 # Working Notes
 
+## Latest tooling qualification - 2026-12-06
+
+- [x] [Visibility decoder owner support, Note 2914](WORKING_NOTES/2914-visibility-decoder-internal-label-owner-support-20261206.md): original exports and the full decoder slot are supported explicitly; 22 checks pass in each namespace and the complete default image is unchanged. **Zero C matching credit**; total **4,886 / 5,525 (88.43%)**, **87 more to 90%**.
+- [ ] Complete `func_150A6760` instruction, loop/alias, native and image qualification before adoption.
+
+
 ## Latest qualification - 2026-12-06
 
 - [x] [Record-mode registry, Note 2913](WORKING_NOTES/2913-game-record-mode-registry-guarded-match-20261206.md): `func_1511F990` matches 162 words/frame 0 using 74 direct C words and 88 proved guards; its reset neighbor remains fixed. Total **4,886 / 5,525 (88.43%)**; **87 more to 90%**.
-- [ ] Recover and qualify `func_150A6760`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Audit `func_150A6760` owner boundaries and qualify explicit internal-label tooling; body matching remains open in Note 2914 above.
 
 
 ## Latest qualification - 2026-12-06
