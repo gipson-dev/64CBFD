@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Actor-linked traced trail factory matched
+
+[Actor-linked traced trail factory, Note 2900](WORKING_NOTES/2900-game-actor-linked-traced-trail-factory-guarded-match-20261205.md): `func_15107700` now matches all 121 words/frame 288 from its complete semantic factory, with 42 proved scheduling guards and no insertions or omissions. Total **4,873 / 5,525 (88.20%)**; **100 more to 90%**.
+
+Next read-only lead: `func_15107C1C`, same owner, 139 words/frame 296. Recover the complete body, incoming ABI and helper contracts; no added credit.
+
+
 ## Linked actor timer effects matched
 
 [Linked actor timer effects, Note 2899](WORKING_NOTES/2899-game-linked-actor-timer-effects-guarded-match-20261205.md): `func_150DFEFC` now matches all 241 words/frame 176, with eight proved guards and one expanded pointer copy. The burst factory has a corrected ABI but remains unmatched and uncredited. Total **4,872 / 5,525 (88.18%)**; **101 more to 90%**.
 
-Next read-only lead: `func_15107700`, 121 words/frame 288 in `generated_133190.c`. Recover the full factory body and qualify all callers; its ABI-only placeholder has zero credit.
+This earlier traced-trail factory lead is accepted in Note 2900 above.
 
 
 ## Activity-controlled tile origins matched

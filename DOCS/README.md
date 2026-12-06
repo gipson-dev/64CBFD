@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Actor-linked traced trail factory, Note 2900](WORKING_NOTES/2900-game-actor-linked-traced-trail-factory-guarded-match-20261205.md): `func_15107700` now matches all 121 words/frame 288 from its complete semantic factory, with 42 proved scheduling guards and no insertions or omissions. Total **4,873 / 5,525 (88.20%)**; **100 more to 90%**.
+- [ ] Recover and qualify `func_15107C1C`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Linked actor timer effects, Note 2899](WORKING_NOTES/2899-game-linked-actor-timer-effects-guarded-match-20261205.md): `func_150DFEFC` now matches all 241 words/frame 176, with eight proved guards and one expanded pointer copy. The burst factory has a corrected ABI but remains unmatched and uncredited. Total **4,872 / 5,525 (88.18%)**; **101 more to 90%**.
-- [ ] Recover and qualify `func_15107700`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_15107700`; see [Actor-linked traced trail factory, Note 2900](WORKING_NOTES/2900-game-actor-linked-traced-trail-factory-guarded-match-20261205.md).
 
 
 ## Latest qualification - 2026-12-05

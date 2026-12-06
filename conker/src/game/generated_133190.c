@@ -396,12 +396,72 @@ void func_151076A4(u8 *arg0, s32 arg1, u8 arg2) {
     }
 }
 
-/* Unmatched factory body; preserve its recovered twelve-word input ABI. */
+/* Actor-linked trail factory with its recovered twelve-word input ABI. */
+typedef struct {u8 bytes[4];} TrailColor15107700;
+
+typedef struct {
+    struct127 *actor;
+    u8 selector, reserved05;
+    s16 heading, pitch, reserved0A;
+} TrailActorLink15107700;
+
+typedef struct {
+    u8 reserved00[8];
+    MapTrailPoint hitPoint;
+    u8 reserved14[0x45];
+    u8 hit;
+    u8 reserved5A[0xA];
+} TrailTrace15107700;
+
+void func_15107A20(struct127 *, s16, s16, vertex *, struct17 *);
+void func_15107AE0(const f32 *, const f32 *, f32 *, f32 *);
+void func_15081690(struct127 *, f32, f32, f32, f32, f32, f32,
+                  TrailTrace15107700 *, f32, s32, s32, s32, s32, s32, s32);
+
+/* Create an actor-linked trail ending at the traced collision point. */
 void *func_15107700(struct127 *actor, s16 heading, s16 pitch, s16 duration,
                     s32 kind, f32 speed, f32 size, s16 mode, s16 count,
                     u8 *color, u8 priority, s32 context) {
-    return NULL;
+    TrailActorLink15107700 link;
+    MapTrailRecord133190 *record;
+    MapTrailPacket packet;
+    TrailTrace15107700 trace;
+    struct17 origin;
+    s32 enabled;
+
+    if (actor->unk1D4 == NULL) return NULL;
+    link.actor = actor;
+    link.selector = actor->unique_id;
+    link.heading = heading;
+    link.pitch = pitch;
+    if (duration == -1) packet.duration = 300;
+    else packet.duration = duration;
+    enabled = duration == -1 ? 0 : 1;
+    packet.enabled = enabled;
+    packet.flag = 0;
+    packet.pieces = kind;
+    packet.width = speed;
+    packet.spread = size;
+    packet.minimum = mode;
+    packet.maximum = count;
+    /* Character aggregates retain the unaligned four-byte component copy. */
+    *(TrailColor15107700 *)&packet.red = *(TrailColor15107700 *)color;
+    packet.state = 2;
+    func_15107A20(actor, heading, pitch, (vertex *)&packet.points[0], &origin);
+    func_15081690(actor, packet.points[0].x, packet.points[0].y, packet.points[0].z,
+                  packet.points[0].x - origin.unk0,
+                  packet.points[0].y - origin.unk4,
+                  packet.points[0].z - origin.unk8,
+                  &trace, 0.0f, 0, 1, 1, -1, 0, 0);
+    if (trace.hit == 0) return NULL;
+    packet.points[3] = trace.hitPoint;
+    func_15107AE0((f32 *)&packet.points[0], (f32 *)&packet.points[3],
+                  (f32 *)&packet.points[1], (f32 *)&packet.points[2]);
+    record = func_15105CE0(&packet, 12, priority, context);
+    if (record != NULL) memcpy(record->extra, &link, 12);
+    return record;
 }
+
 
 void func_151078E4(u8 *arg0, s32 arg1, u8 arg2) {
     u8 *target = *(u8 **) (arg0 + 0x60);
