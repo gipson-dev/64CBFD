@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-06
 
+- [x] [Vertex UV oscillator, Note 2911](WORKING_NOTES/2911-game-vertex-uv-oscillator-guarded-match-20261206.md): `func_1511D7BC` matches all 138 words/frame 72 with 60 proved scheduling/GPR guards, 78 direct C words and 83 fixed owner neighbors. Total **4,884 / 5,525 (88.40%)**; **89 more to 90%**.
+- [ ] Recover and qualify `func_1511A494`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-06
+
 - [x] [Vertex UV initializer, Note 2910](WORKING_NOTES/2910-game-vertex-uv-initializer-guarded-match-20261206.md): `func_1511D9E4` matches all 120 words/frame 48 with 57 proved GPR guards, 63 direct C words and 83 fixed owner neighbors. Total **4,883 / 5,525 (88.38%)**; **90 more to 90%**.
-- [ ] Recover and qualify `func_1511D7BC`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_1511D7BC`; see [Vertex UV oscillator, Note 2911](WORKING_NOTES/2911-game-vertex-uv-oscillator-guarded-match-20261206.md).
 
 
 ## Latest qualification - 2026-12-06

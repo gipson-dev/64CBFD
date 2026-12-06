@@ -1013,8 +1013,66 @@ s32 func_1511D394() {
     return 0;
 }
 
-s32 func_1511D7BC() {
-    return 0;
+s32 allocate_memory(s32, s32, s32, s32);
+typedef struct {
+    s16 *coordinates;
+    s32 material;
+    s32 animation;
+} VertexUVOffsetState1511D7BC;
+f32 func_150489B0(u8);
+
+/* Retain original UVs and apply lookup-driven offsets to the active vertex bank. */
+void func_1511D7BC(u8 *record) {
+    VertexUVOffsetState1511D7BC *existing;
+    s32 index;
+    s16 *coordinates;
+    s32 amplitudeS;
+    s32 amplitudeT;
+    u32 rate;
+    f32 cosine;
+    f32 sine;
+    u8 angle;
+    VertexUVOffsetState1511D7BC *state;
+
+    existing = *(VertexUVOffsetState1511D7BC **)(record + 0x7C);
+    state = existing;
+    if (existing == NULL) {
+        state = (VertexUVOffsetState1511D7BC *)allocate_memory(12, 1, 0, 0);
+        *(VertexUVOffsetState1511D7BC **)(record + 0x7C) = state;
+        state->material = 0;
+        state->animation = 0;
+        coordinates = (s16 *)allocate_memory(*(u16 *)(record + 0x16) * 4, 1, 0, 0);
+        index = 0;
+        state->coordinates = coordinates;
+        if (*(u16 *)(record + 0x16) > 0) {
+            do {
+                coordinates[index * 2] = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + index * 16 + 8);
+                coordinates[index * 2 + 1] = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + index * 16 + 10);
+                index++;
+            } while (index < *(u16 *)(record + 0x16));
+            index = 0;
+        }
+    } else {
+        index = 0;
+        coordinates = state->coordinates;
+    }
+    amplitudeS = *(s32 *)(record + 0x3C) & 0xFFF;
+    amplitudeT = (*(s32 *)(record + 0x3C) >> 12) & 0xFFF;
+    rate = (*(s32 *)(record + 0x3C) >> 24) & 0xFF;
+    angle = (*(s32 *)(record + 0x80) >> 4) & 0xFF;
+    sine = func_15048A40(angle);
+    cosine = func_150489B0(angle);
+    *(u32 *)(record + 0x80) += rate * (u32)D_800BE9E4;
+    if (*(u16 *)(record + 0x16) > 0) {
+        amplitudeS = (s16)(s32)((f32)amplitudeS * cosine);
+        amplitudeT = (s16)(s32)((f32)amplitudeT * sine);
+        do {
+            *(s16 *)((u8 *)*(Vtx **)(record + 0x20 + D_800BE9C0 * 4) + index * 16 + 8) = coordinates[index * 2] + amplitudeS;
+            *(s16 *)((u8 *)*(Vtx **)(record + 0x20 + D_800BE9C0 * 4) + index * 16 + 10) = coordinates[index * 2 + 1] + amplitudeT;
+            index++;
+        } while (index < *(u16 *)(record + 0x16));
+    }
+    func_1511A494(record, &state->material, &state->animation);
 }
 
 extern f64 D_800A3208;

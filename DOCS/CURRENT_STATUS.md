@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Vertex UV oscillator matched
+
+[Vertex UV oscillator, Note 2911](WORKING_NOTES/2911-game-vertex-uv-oscillator-guarded-match-20261206.md): `func_1511D7BC` matches all 138 words/frame 72 with 60 proved scheduling/GPR guards, 78 direct C words and 83 fixed owner neighbors. Total **4,884 / 5,525 (88.40%)**; **89 more to 90%**.
+
+Next read-only lead: `func_1511A494` in `generated_142560.c`, 154 words/frame 104. Recover its complete material/animation state update and provider/caller interfaces; no added credit.
+
+
 ## Vertex UV initializer matched
 
 [Vertex UV initializer, Note 2910](WORKING_NOTES/2910-game-vertex-uv-initializer-guarded-match-20261206.md): `func_1511D9E4` matches all 120 words/frame 48 with 57 proved GPR guards, 63 direct C words and 83 fixed owner neighbors. Total **4,883 / 5,525 (88.38%)**; **90 more to 90%**.
 
-Next read-only lead: `func_1511D7BC` in `generated_142560.c`, 138 words/frame 72. Recover its complete lookup-driven vertex UV update and provider/caller interfaces; no added credit.
+This earlier vertex UV oscillator lead is accepted in Note 2911 above.
 
 
 ## Two-segment particle emitter matched
