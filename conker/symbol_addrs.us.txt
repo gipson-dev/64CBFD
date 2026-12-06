@@ -282,3 +282,4 @@ func_1510F8CC = 0x1510F8CC; // type:func defined:true
 func_150C851C = 0x150C851C; // type:func defined:true
 func_150A29C8 = 0x150A29C8; // type:func defined:true
 func_15178EFC = 0x15178EFC; // type:func defined:true
+func_1515FDA0 = 0x1515FDA0; // type:func defined:true

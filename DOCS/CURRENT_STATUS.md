@@ -1,11 +1,19 @@
 # Current Decomp Status
 
+## FDA0 progress inventory corrected - 2026-12-06
+
+[Function inventory, Note 2917](WORKING_NOTES/2917-function-inventory-fda0-absolute-symbol-correction-20261206.md): an existing unmatched C function now has its own progress row. Total **4,888 / 5,526 (88.45%)**; **86 more to the current 90% threshold**. Zero additional matching credit; all code and 712 objects stay fixed.
+
+- [x] Qualify the standalone FDA0 owner, durable Splat declaration, corrected FC60 span and exact two-byte ELF metadata change.
+- [ ] Classify the other 28 absolute C stubs and remaining layout discrepancies before final 90% acceptance, then resume Game matching.
+
+
 ## Timed palette overlay matched - 2026-12-06
 
 [Timed palette overlay, Note 2916](WORKING_NOTES/2916-game-timed-palette-overlay-guarded-match-20261206.md): `func_1517F564` matches all 111 retail words/frame 48 with its original stale-stack blend behavior retained. Total **4,888 / 5,525 (88.47%)**; **85 more to the current 90% threshold**.
 
 - [x] Complete source/caller, two-namespace guest/native, object, relocation, actual Make, strict-image and production gates.
-- [ ] Audit the overlapping `func_1515FC60` / missing `func_1515FDA0` progress inventory before further matching credit or the final 90% claim.
+- [x] Audit and correct the FC60/FDA0 inventory; see Note 2917 above. Broader inventory classification remains open.
 
 
 
