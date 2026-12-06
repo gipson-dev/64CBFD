@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Matrix-linked trail factory, Note 2901](WORKING_NOTES/2901-game-matrix-linked-trail-factory-direct-match-20261205.md): `func_15107C1C` matches all 139 words/frame 296 directly from its complete semantic factory, with no new guards. Total **4,874 / 5,525 (88.22%)**; **99 more to 90%**.
+- [ ] Recover and qualify `func_151072BC`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Actor-linked traced trail factory, Note 2900](WORKING_NOTES/2900-game-actor-linked-traced-trail-factory-guarded-match-20261205.md): `func_15107700` now matches all 121 words/frame 288 from its complete semantic factory, with 42 proved scheduling guards and no insertions or omissions. Total **4,873 / 5,525 (88.20%)**; **100 more to 90%**.
-- [ ] Recover and qualify `func_15107C1C`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_15107C1C`; see [Matrix-linked trail factory, Note 2901](WORKING_NOTES/2901-game-matrix-linked-trail-factory-direct-match-20261205.md).
 
 
 ## Latest qualification - 2026-12-05

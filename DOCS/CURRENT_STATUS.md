@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Matrix-linked trail factory matched
+
+[Matrix-linked trail factory, Note 2901](WORKING_NOTES/2901-game-matrix-linked-trail-factory-direct-match-20261205.md): `func_15107C1C` matches all 139 words/frame 296 directly from its complete semantic factory, with no new guards. Total **4,874 / 5,525 (88.22%)**; **99 more to 90%**.
+
+Next read-only lead: `func_151072BC`, same owner, 210 words/frame 168. Recover the complete body, incoming ABI and helper contracts; no added credit.
+
+
 ## Actor-linked traced trail factory matched
 
 [Actor-linked traced trail factory, Note 2900](WORKING_NOTES/2900-game-actor-linked-traced-trail-factory-guarded-match-20261205.md): `func_15107700` now matches all 121 words/frame 288 from its complete semantic factory, with 42 proved scheduling guards and no insertions or omissions. Total **4,873 / 5,525 (88.20%)**; **100 more to 90%**.
 
-Next read-only lead: `func_15107C1C`, same owner, 139 words/frame 296. Recover the complete body, incoming ABI and helper contracts; no added credit.
+This earlier matrix-trail factory lead is accepted in Note 2901 above.
 
 
 ## Linked actor timer effects matched

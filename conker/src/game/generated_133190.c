@@ -536,9 +536,65 @@ void func_15107AE0(const f32 start[3], const f32 end[3], f32 first[3], f32 secon
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_133190/func_15107B78.s")
 
-s32 func_15107C1C() {
-    return 0;
+typedef struct {
+    struct127 *actor;
+    u8 selector;
+    u8 reserved05[3];
+    MapTrailPoint point;
+    u8 attachment;
+    u8 reserved15[3];
+} MatrixTrailLink15107C1C;
+
+void func_15107F54(u8 *, u8, u8 *, u8 *);
+
+/* Create an attachment-linked trail, keeping a full-range endpoint on a miss. */
+void *func_15107C1C(struct127 *actor, u8 attachment, MapTrailPoint *point,
+                    s16 heading, s16 pitch, s16 duration, s32 pieces,
+                    f32 width, f32 spread, s16 minimum, s16 maximum,
+                    u8 *color, u8 priority, s32 context) {
+    MatrixTrailLink15107C1C link;
+    MapTrailRecord133190 *record;
+    MapTrailPacket packet;
+    TrailTrace15107700 trace;
+    vertex direction;
+    s32 enabled;
+
+    if (actor->unk1D4 == NULL) return NULL;
+    link.actor = actor;
+    link.selector = actor->unique_id;
+    link.point = *point;
+    link.attachment = attachment;
+    if (duration == -1) packet.duration = 300;
+    else packet.duration = duration;
+    enabled = duration == -1 ? 0 : 1;
+    packet.enabled = enabled;
+    packet.flag = 1;
+    packet.pieces = pieces;
+    packet.width = width;
+    packet.spread = spread;
+    packet.minimum = minimum;
+    packet.maximum = maximum;
+    *(TrailColor15107700 *)&packet.red = *(TrailColor15107700 *)color;
+    packet.state = 3;
+    func_15107F54((u8 *)actor, attachment, (u8 *)point, (u8 *)&packet.points[0]);
+    func_15143794(heading, pitch, 1.0f, &direction);
+    func_15081690(actor, packet.points[0].x, packet.points[0].y, packet.points[0].z,
+                  direction.x, direction.y, direction.z, &trace,
+                  300.0f, 0, 1, 1, -1, 0, 0);
+    if (trace.hit == 0) {
+        packet.points[3].x = packet.points[0].x + direction.x * 300.0f;
+        packet.points[3].y = packet.points[0].y + direction.y * 300.0f;
+        packet.points[3].z = packet.points[0].z + direction.z * 300.0f;
+    } else {
+        packet.points[3] = trace.hitPoint;
+    }
+    func_15107AE0((f32 *)&packet.points[0], (f32 *)&packet.points[3],
+                  (f32 *)&packet.points[1], (f32 *)&packet.points[2]);
+    record = func_15105CE0(&packet, 24, priority, context);
+    if (record != NULL) memcpy(record->extra, &link, 24);
+    return record;
 }
+
 
 void func_15107F54(u8 *, u8, u8 *, u8 *);
 
