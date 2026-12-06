@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Owner-matrix emitter matched
+
+[Owner-matrix emitter, Note 2908](WORKING_NOTES/2908-game-owner-matrix-emitter-guarded-match-20261206.md): `func_15109FB8` matches all 227 words/frame 272 with eight proved guards, 219 direct C words and nine fixed owner neighbors. Total **4,881 / 5,525 (88.34%)**; **92 more to 90%**.
+
+Next read-only lead: `func_1510A40C` in `generated_1368C0.c`, 281 words/frame 328. Recover the complete producer, callback ABI and private lifetimes; no added credit.
+
+
 ## Sampled sprite callback matched directly
 
 [Sampled sprite callback, Note 2907](WORKING_NOTES/2907-game-sampled-sprite-emitter-direct-match-20261206.md): `func_15109C20` matches all 173 words/frame 168 directly from C, with no guards and all nine owner neighbors fixed. Total **4,880 / 5,525 (88.33%)**; **93 more to 90%**.
 
-Next read-only lead: `func_15109FB8` in `generated_1368C0.c`, 227 words/frame 272. Recover the complete other weighted emitter producer beyond its checked dispatch window; no added credit.
+This earlier owner-matrix emitter lead is accepted in Note 2908 above.
 
 
 ## Sampled particle and composite callback matched

@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-06
 
+- [x] [Owner-matrix emitter, Note 2908](WORKING_NOTES/2908-game-owner-matrix-emitter-guarded-match-20261206.md): `func_15109FB8` matches all 227 words/frame 272 with eight proved guards, 219 direct C words and nine fixed owner neighbors. Total **4,881 / 5,525 (88.34%)**; **92 more to 90%**.
+- [ ] Recover and qualify `func_1510A40C`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-06
+
 - [x] [Sampled sprite callback, Note 2907](WORKING_NOTES/2907-game-sampled-sprite-emitter-direct-match-20261206.md): `func_15109C20` matches all 173 words/frame 168 directly from C, with no guards and all nine owner neighbors fixed. Total **4,880 / 5,525 (88.33%)**; **93 more to 90%**.
-- [ ] Recover and qualify `func_15109FB8`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_15109FB8`; see [Owner-matrix emitter, Note 2908](WORKING_NOTES/2908-game-owner-matrix-emitter-guarded-match-20261206.md).
 
 
 ## Latest qualification - 2026-12-06

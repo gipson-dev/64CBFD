@@ -4,10 +4,10 @@ struct260 *func_15149130(s16, s8, s8, s8, u8, u8, struct37 *, u8, s32);
 void *memcpy(void *, const void *, u32);
 typedef struct {
     u8 *owner;
-    f32 zero;
-    f32 value;
-    s8 first, second;
-} OwnerValuePayload1368C0;
+    f32 phase;
+    f32 rate;
+    s8 updateCallback, emitCallback;
+} OwnerMatrixEmissionState1368C0;
 
 
 /* Non-matching placeholders for the text-only asm slice asm/1368C0.s. */
@@ -397,11 +397,11 @@ void func_15109C20(u8 *effect, OwnerEffectVector1368C0 *position,
 }
 
 
-/* Create an owner payload with the requested value and signed settings. */
-void *func_15109ED4(u8 *owner, s16 lifetime, s8 first, s8 second, f32 value,
+/* Create a matrix-emission payload with its rate and signed callbacks. */
+void *func_15109ED4(u8 *owner, s16 lifetime, s8 updateCallback, s8 emitCallback, f32 rate,
                    u32 extraBytes, u8 selector, s32 category) {
     u8 *created;
-    OwnerValuePayload1368C0 payload;
+    OwnerMatrixEmissionState1368C0 payload;
     s16 duration;
     u8 flags;
 
@@ -415,10 +415,10 @@ void *func_15109ED4(u8 *owner, s16 lifetime, s8 first, s8 second, f32 value,
         flags = 1;
         duration = lifetime;
     }
-    payload.zero = 0.0f;
-    payload.value = value;
-    payload.first = first;
-    payload.second = second;
+    payload.phase = 0.0f;
+    payload.rate = rate;
+    payload.updateCallback = updateCallback;
+    payload.emitCallback = emitCallback;
     payload.owner = owner;
     created = (u8 *)func_15149130(duration, -1, 0x1B, -1, flags, 0x1B,
                                  (struct37 *)(extraBytes + sizeof(payload)), selector, category);
@@ -428,9 +428,70 @@ void *func_15109ED4(u8 *owner, s16 lifetime, s8 first, s8 second, f32 value,
     return created;
 }
 
-s32 func_15109FB8() {
-    return 0;
+extern f32 D_800A2568[][3];
+extern f32 D_800A25BC[][3];
+void func_1511490C(f32 matrix[4][4], u8 *owner);
+void func_150A7960(f32 matrix[4][4], f32 x, f32 y, f32 z,
+                   f32 *outX, f32 *outY, f32 *outZ);
+
+/* Emit weighted samples through the owner's rebuilt floating-point transform. */
+void func_15109FB8(u8 *effect) {
+    f32 remaining;
+    f32 matrix[4][4];
+    OwnerEffectVector1368C0 position;
+    OwnerEffectVector1368C0 start;
+    OwnerEffectVector1368C0 end;
+    OwnerEffectVector1368C0 reference;
+    OwnerEffectVector1368C0 direction;
+    f32 x, y, z;
+    f32 sample;
+    OwnerMatrixEmissionState1368C0 *state;
+    s32 segment;
+    f32 (*point)[3];
+
+    state = (OwnerMatrixEmissionState1368C0 *)(effect + 0x28);
+    state->phase += state->rate * D_800A251C * D_800BE9A4;
+    if (state->emitCallback != -1) {
+        while (state->phase > 1.0f) {
+            func_1511490C(matrix, state->owner);
+            remaining = func_150ADA68();
+            remaining = D_800A251C * remaining;
+            segment = 0;
+            while (D_800A2504[segment] < remaining) {
+                remaining -= D_800A2504[segment];
+                segment++;
+            }
+            sample = func_150ADA68();
+            point = &D_800A2568[segment];
+            x = point[0][0] + (point[1][0] - point[0][0]) * sample;
+            y = point[0][1] + (point[1][1] - point[0][1]) * sample;
+            z = point[0][2] + (point[1][2] - point[0][2]) * sample;
+            func_150A7960(matrix, x, y, z,
+                &position.xyz[0], &position.xyz[1], &position.xyz[2]);
+            func_150A7960(matrix, point[0][0], point[0][1], point[0][2],
+                &start.xyz[0], &start.xyz[1], &start.xyz[2]);
+            func_150A7960(matrix, point[1][0], point[1][1], point[1][2],
+                &end.xyz[0], &end.xyz[1], &end.xyz[2]);
+            func_150A7960(matrix, D_800A25BC[segment][0], D_800A25BC[segment][1], D_800A25BC[segment][2],
+                &reference.xyz[0], &reference.xyz[1], &reference.xyz[2]);
+            sample = func_150ADA68();
+            direction.xyz[0] = (reference.xyz[0] - end.xyz[0]) * sample + end.xyz[0] - start.xyz[0];
+            direction.xyz[1] = (reference.xyz[1] - end.xyz[1]) * sample + end.xyz[1] - start.xyz[1];
+            direction.xyz[2] = (reference.xyz[2] - end.xyz[2]) * sample + end.xyz[2] - start.xyz[2];
+            func_15145128(&direction.vector, &direction.vector, NULL, NULL);
+            D_80088C64[state->emitCallback](effect, &position, &start, &end, &reference, &direction);
+            state->phase -= 1.0f;
+        }
+    } else {
+        while (state->phase > 1.0f) {
+            state->phase -= 1.0f;
+        }
+    }
+    if (state->updateCallback != -1) {
+        D_80088C60[state->updateCallback](effect);
+    }
 }
+
 
 typedef struct {
     u8 *owner;
