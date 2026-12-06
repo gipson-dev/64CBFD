@@ -396,8 +396,11 @@ void func_151076A4(u8 *arg0, s32 arg1, u8 arg2) {
     }
 }
 
-s32 func_15107700() {
-    return 0;
+/* Unmatched factory body; preserve its recovered twelve-word input ABI. */
+void *func_15107700(struct127 *actor, s16 heading, s16 pitch, s16 duration,
+                    s32 kind, f32 speed, f32 size, s16 mode, s16 count,
+                    u8 *color, u8 priority, s32 context) {
+    return NULL;
 }
 
 void func_151078E4(u8 *arg0, s32 arg1, u8 arg2) {

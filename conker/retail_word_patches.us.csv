@@ -49099,3 +49099,11 @@ generated_10CD70,func_150DF920,0x26c,0x30CD0FFF,0x30690FFF,-,-,"Normalize proved
 generated_10CD70,func_150DF920,0x270,0x016D7025,0x01095025,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x274,0xAC6E0000,0xAC8A0000,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
 generated_10CD70,func_150DF920,0x2ac,0x27BD0048,0x27BD0070,-,-,"Normalize proved tile-origin private frame, closed FP and integer temporary roles",,,false
+generated_10CD70,func_150DFEFC,0x6c,0x100000C5,0x100000C6,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
+generated_10CD70,func_150DFEFC,0x190,0x0721005C,0x0721005D,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
+generated_10CD70,func_150DFEFC,0x224,0x00409025,0x00409825,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
+generated_10CD70,func_150DFEFC,0x234,0x00409825,0x00409025,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
+generated_10CD70,func_150DFEFC,0x248,0x0277001B,0x0257001B,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
+generated_10CD70,func_150DFEFC,0x278,0x324500FF,0x326500FF,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
+generated_10CD70,func_150DFEFC,0x2f4,0x8FA20078,0x8FAE0078,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,,,false
+generated_10CD70,func_150DFEFC,0x300,0xA4480008,0xA5C80008,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,0x01C01025,-,false

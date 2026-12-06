@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Linked actor timer effects matched
+
+[Linked actor timer effects, Note 2899](WORKING_NOTES/2899-game-linked-actor-timer-effects-guarded-match-20261205.md): `func_150DFEFC` now matches all 241 words/frame 176, with eight proved guards and one expanded pointer copy. The burst factory has a corrected ABI but remains unmatched and uncredited. Total **4,872 / 5,525 (88.18%)**; **101 more to 90%**.
+
+Next read-only lead: `func_15107700`, 121 words/frame 288 in `generated_133190.c`. Recover the full factory body and qualify all callers; its ABI-only placeholder has zero credit.
+
+
 ## Activity-controlled tile origins matched
 
 [Activity-controlled tile origins, Note 2898](WORKING_NOTES/2898-game-activity-controlled-tile-origins-guarded-match-20261205.md): `func_150DF920` now matches all 172 words/frame 112, with 51 proved private-frame/register/scheduling guards and no insertions or omissions. Total **4,871 / 5,525 (88.16%)**; **102 more to 90%**.
 
-Next read-only lead: `func_150DFEFC`, same owner, 241 words/frame 176. Recover the full body, incoming ABI and helper contracts; no added credit.
+This earlier linked-timer lead is accepted in Note 2899 above.
 
 
 ## Directional randomized particle matched

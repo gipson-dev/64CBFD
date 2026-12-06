@@ -235,9 +235,93 @@ s32 func_150DFDD0(TileOwner150DFDD0 *owner, TileFade150DFDD0 *fade) {
     return 0;
 }
 
-s32 func_150DFEFC() {
-    return 0;
+typedef struct {
+    struct127 *actor;
+    u8 selector;
+    u8 reserved05;
+    s16 firstDelay;
+    s16 burstDelay;
+    s16 lastDelay;
+} LinkedEffectState150DFEFC;
+
+typedef struct {
+    struct260 header;
+    u8 reserved24[4];
+    LinkedEffectState150DFEFC state;
+} LinkedEffect150DFEFC;
+
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32,
+                       u8, u8, s32, u8, s32);
+void *func_15107700(struct127 *, s16, s16, s16, s32, f32, f32,
+                    s16, s16, u8 *, u8, s32);
+void func_15107B78(struct127 *, s16, s16, u8, s32);
+
+/* Update three effect countdowns while the attached actor/selector is valid. */
+void func_150DFEFC(struct260 *base) {
+    LinkedEffectState150DFEFC *state = &((LinkedEffect150DFEFC *)base)->state;
+    struct127 *actor = state->actor;
+    Header header;
+    Header2 position;
+    u32 random0;
+    u8 color[4];
+    u32 random1, random2;
+    f32 sample;
+    s8 count;
+
+    if (actor->interaction_state == 0 || actor->unique_id != state->selector) {
+        base->unkE = -1;
+        return;
+    }
+    state->firstDelay = (u32)state->firstDelay - (u32)D_800BE9E4;
+    if (state->firstDelay < 0) {
+        position.unk0 = (s32)actor->x_position;
+        position.unk4 = (s32)actor->y_position;
+        position.unk8 = (s32)actor->z_position;
+        header.unk0 = 3;
+        header.unk1 = -1;
+        header.unk2 = (u32)func_150ADA20() % 11U + 5;
+        header.unk4 = 0;
+        random0 = func_150ADA20();
+        /* Record header bytes 1 and C carry this record's context and priority. */
+        func_151602C0(&header, &position, random0 % 121U + 50,
+                      255, 255, 255, 255, 0, 0,
+                      base->pad0[0xC], base->pad0[1]);
+        state->firstDelay = (u32)func_150ADA20() % 81U + 69;
+    }
+    state->burstDelay = (u32)state->burstDelay - (u32)D_800BE9E4;
+    if (state->burstDelay < 0) {
+        count = (u32)func_150ADA20() % 3U + 2;
+        do {
+            color[0] = 174;
+            color[1] = 210;
+            color[2] = 255;
+            color[3] = (u32)func_150ADA20() % 61U + 150;
+            random0 = func_150ADA20();
+            random1 = func_150ADA20();
+            random2 = func_150ADA20();
+            sample = func_150ADA68();
+            func_15107700(actor, (s16)(random0 & 255),
+                          (s16)(random1 % 129U - 63),
+                          (s16)(random2 % 21U + 10), 4, 40.0f,
+                          sample * 20.0f + 25.0f, 0, 2, color,
+                          base->pad0[0xC], base->pad0[1]);
+            count--;
+        } while (count > 0);
+        state->burstDelay = (u32)func_150ADA20() % 141U + 25;
+    }
+    state->lastDelay = (u32)state->lastDelay - (u32)D_800BE9E4;
+    if (state->lastDelay < 0) {
+        random1 = func_150ADA20();
+        random2 = func_150ADA20();
+        func_15107B78(actor, (s16)(random1 & 255),
+                      (s16)((random2 & 127) - 64),
+                      base->pad0[0xC], base->pad0[1]);
+        state->lastDelay = (u32)func_150ADA20() % 26U + 15;
+    }
 }
+
 
 void func_150E02C0(u8 *arg0, s32 arg1, u8 arg2) {
     func_15149514(arg1, arg2, (s32) (arg0 + 0x28), (s32) (arg0 + 0x2C), (s32) arg0);

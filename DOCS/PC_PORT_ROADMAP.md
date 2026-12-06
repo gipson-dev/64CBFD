@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-05
 
+- [x] [Linked actor timer effects, Note 2899](WORKING_NOTES/2899-game-linked-actor-timer-effects-guarded-match-20261205.md): `func_150DFEFC` now matches all 241 words/frame 176, with eight proved guards and one expanded pointer copy. The burst factory has a corrected ABI but remains unmatched and uncredited. Total **4,872 / 5,525 (88.18%)**; **101 more to 90%**.
+- [ ] Recover and qualify `func_15107700`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-05
+
 - [x] [Activity-controlled tile origins, Note 2898](WORKING_NOTES/2898-game-activity-controlled-tile-origins-guarded-match-20261205.md): `func_150DF920` now matches all 172 words/frame 112, with 51 proved private-frame/register/scheduling guards and no insertions or omissions. Total **4,871 / 5,525 (88.16%)**; **102 more to 90%**.
-- [ ] Recover and qualify `func_150DFEFC`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_150DFEFC`; see [Linked actor timer effects, Note 2899](WORKING_NOTES/2899-game-linked-actor-timer-effects-guarded-match-20261205.md).
 
 
 ## Latest qualification - 2026-12-05
