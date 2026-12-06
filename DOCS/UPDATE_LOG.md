@@ -1,5 +1,14 @@
 # Update Log
 
+## Timed palette overlay matched - 2026-12-06
+
+[Timed palette overlay, Note 2916](WORKING_NOTES/2916-game-timed-palette-overlay-guarded-match-20261206.md): `func_1517F564` matches all 111 retail words/frame 48 with its original stale-stack blend behavior retained. Total **4,888 / 5,525 (88.47%)**; **85 more to the current 90% threshold**.
+
+- [x] Complete source/caller, two-namespace guest/native, object, relocation, actual Make, strict-image and production gates.
+- [ ] Audit the overlapping `func_1515FC60` / missing `func_1515FDA0` progress inventory before further matching credit or the final 90% claim.
+
+
+
 ## Visibility bitplane decoder matched - 2026-12-06
 
 [Visibility bitplane decoder, Note 2915](WORKING_NOTES/2915-game-visibility-bitplane-decoder-guarded-match-20261206.md): `func_150A6760` matches all 62 retail words/frame 0, with its interior export retained and all 15 real neighbors fixed. Total **4,887 / 5,525 (88.45%)**; **86 more to 90%**.

@@ -179,9 +179,39 @@ s32 func_1517F4D8(s32 arg0, s32 arg1) {
     return (s32)func_1517F08C((Gfx *)arg0, D_800DDD9C[arg1], ptr[0], ptr[1], ptr[2], arg1);
 }
 
-s32 func_1517F564() {
-    return 0;
+extern f32 func_15048A40(u8);
+extern u8 D_8008D010[][6];
+
+/* Append the timed full-screen palette overlay, with optional sine opacity.
+ * Retail reads an untouched blend home when sine mode is disabled. The local
+ * layout preserves that N64 stack read; this branch has no portable C value.
+ * Keep it for matching rather than silently initializing it to zero. */
+Gfx *func_1517F564(Gfx *commands) {
+    s32 alpha;
+    f32 initialBlend[3];
+    f32 blend;
+    u32 initialAlpha;
+    u8 *colors;
+    s32 red, green, blue;
+
+    if (D_800DDE08 == 0) return commands;
+    initialAlpha = D_800DDD8B;
+    if (initialAlpha == 0) return commands;
+    alpha = initialAlpha;
+    if (D_800DDD8C != 0) {
+        alpha = (s32)((f32)(u32)D_800DDD8B *
+            ((func_15048A40(D_800DDD89) + 1.0f) * 0.5f));
+        blend = 0.0f;
+    } else {
+        blend = initialBlend[0];
+    }
+    colors = D_8008D010[D_800DDD8A];
+    red = (s32)((f32)(u32)colors[0] + blend * (f32)(colors[3] - colors[0]));
+    green = (s32)((f32)(u32)colors[1] + blend * (f32)(colors[4] - colors[1]));
+    blue = (s32)((f32)(u32)colors[2] + blend * (f32)(colors[5] - colors[2]));
+    return func_1517F08C(commands, alpha, red, green, blue, 0);
 }
+
 
 void func_1517F720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     D_800DDE08 = arg1;
