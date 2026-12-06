@@ -1017,8 +1017,65 @@ s32 func_1511D7BC() {
     return 0;
 }
 
-s32 func_1511D9E4() {
-    return 0;
+extern f64 D_800A3208;
+s32 allocate_memory(s32, s32, s32, s32);
+void func_15094AB8(Vtx *, s16 *, s32, f32, s32, s32);
+
+/* Retain original UV pairs, initialize both vertex banks, and advance their phase. */
+void func_1511D9E4(u8 *record) {
+    s16 *coordinates;
+    f32 angularSpeed;
+    s32 packed;
+    s32 textureSpanT;
+    s32 textureSpanS;
+    s32 index;
+    s32 uvOffset;
+    s32 positionOffset;
+    u8 *existing;
+    u8 *created;
+    u8 *cursor;
+
+    existing = *(u8 **)(record + 0x7C);
+    if (existing == NULL) {
+        created = (u8 *)allocate_memory(*(u16 *)(record + 0x16) * 4, 1, 0, 0);
+        *(u8 **)(record + 0x7C) = created;
+        coordinates = (s16 *)created;
+        index = 0;
+        uvOffset = 0;
+        cursor = created;
+        if (*(u16 *)(record + 0x16) > 0) {
+            do {
+                index++;
+                cursor += 4;
+                *(s16 *)(cursor - 4) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + uvOffset + 8) - 0x2000;
+                *(s16 *)(cursor - 2) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + uvOffset + 10) - 0x2000;
+                uvOffset += 16;
+            } while (index < *(u16 *)(record + 0x16));
+            index = 0;
+        }
+        positionOffset = 0;
+        if (*(u16 *)(record + 0x16) > 0) {
+            do {
+                index++;
+                *(s16 *)((u8 *)*(Vtx **)(record + 0x20) + positionOffset) =
+                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset) + *(s16 *)(record + 0x10);
+                *(s16 *)((u8 *)*(Vtx **)(record + 0x20) + positionOffset + 2) =
+                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset + 2) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset + 2) + *(s16 *)(record + 0x12);
+                *(s16 *)((u8 *)*(Vtx **)(record + 0x20) + positionOffset + 4) =
+                    *(s16 *)((u8 *)*(Vtx **)(record + 0x24) + positionOffset + 4) = *(s16 *)((u8 *)*(Vtx **)(record + 0x28) + positionOffset + 4) + *(s16 *)(record + 0x14);
+                positionOffset += 16;
+            } while (index < *(u16 *)(record + 0x16));
+        }
+    } else {
+        coordinates = (s16 *)existing;
+    }
+    packed = *(s32 *)(record + 0x3C);
+    textureSpanT = packed >> 16;
+    textureSpanS = packed >> 24;
+    angularSpeed = (f32)((f64)(f32)(s16)packed * D_800A3208);
+    *(f32 *)(record + 0x80) = *(f32 *)(record + 0x80) + angularSpeed * (f32)D_800BE9E4;
+    func_15094AB8(*(Vtx **)(record + 0x20 + D_800BE9C0 * 4), coordinates,
+                  *(u16 *)(record + 0x16), *(f32 *)(record + 0x80), textureSpanS, textureSpanT & 0xFF);
 }
 
 extern f32 D_800A3210, D_800A3214;

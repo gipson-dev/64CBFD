@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-06
 
+- [x] [Vertex UV initializer, Note 2910](WORKING_NOTES/2910-game-vertex-uv-initializer-guarded-match-20261206.md): `func_1511D9E4` matches all 120 words/frame 48 with 57 proved GPR guards, 63 direct C words and 83 fixed owner neighbors. Total **4,883 / 5,525 (88.38%)**; **90 more to 90%**.
+- [ ] Recover and qualify `func_1511D7BC`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-06
+
 - [x] [Two-segment particle emitter, Note 2909](WORKING_NOTES/2909-game-two-segment-particle-emitter-guarded-match-20261206.md): `func_1510A40C` matches all 281 words/frame 328 with four proved guards, 277 direct C words and nine fixed owner neighbors. Total **4,882 / 5,525 (88.36%)**; **91 more to 90%**.
-- [ ] Recover and qualify `func_1511D9E4`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Qualify and adopt `func_1511D9E4`; see [Vertex UV initializer, Note 2910](WORKING_NOTES/2910-game-vertex-uv-initializer-guarded-match-20261206.md).
 
 
 ## Latest qualification - 2026-12-06
