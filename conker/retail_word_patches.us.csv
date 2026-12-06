@@ -49387,3 +49387,7 @@ generated_1368C0,func_15109FB8,0xcc,0x46003082,0x3C0F0000,-,R_MIPS_HI16:D_800A25
 generated_1368C0,func_15109FB8,0xd0,0x3C0F0000,0x46003082,R_MIPS_HI16:D_800A2504,-,Normalize proved weight-address fusion and conditional loop delay-slot copy,,,false
 generated_1368C0,func_15109FB8,0x2e4,0x4503FF70,0x4501FF6F,-,-,Normalize proved weight-address fusion and conditional loop delay-slot copy,,,false
 generated_1368C0,func_15109FB8,0x2e8,0x02802025,0x00000000,-,-,Normalize proved weight-address fusion and conditional loop delay-slot copy,,,false
+generated_1368C0,func_1510A40C,0xd4,0x27A50128,0x24500240,-,-,Normalize proved matrix branch-delay scheduling and low-bit Boolean identity,,,false
+generated_1368C0,func_1510A40C,0xd8,0x24500240,0x27A50128,-,-,Normalize proved matrix branch-delay scheduling and low-bit Boolean identity,,,false
+generated_1368C0,func_1510A40C,0x300,0x30500001,0x00408025,-,-,Normalize proved matrix branch-delay scheduling and low-bit Boolean identity,,,false
+generated_1368C0,func_1510A40C,0x304,0x0010482B,0x32090001,-,-,Normalize proved matrix branch-delay scheduling and low-bit Boolean identity,,,false

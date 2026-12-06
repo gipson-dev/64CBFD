@@ -496,37 +496,136 @@ void func_15109FB8(u8 *effect) {
 typedef struct {
     u8 *owner;
     u8 ownerId;
-    f32 value0;
-    f32 value1;
-    f32 value2;
-} OwnerFloatPayload;
+    f32 phase;
+    f32 baseRate;
+    f32 rateRange;
+} OwnerParticleEmissionState1368C0;
 extern f32 D_800A2684;
 extern f32 D_800A2688;
 void *memcpy(void *, const void *, u32);
 
-/* Create an owner-linked payload with three initial float values. */
-void *func_1510A344(u8 *owner, s16 lifetime, u8 priority, s32 arg3) {
+/* Create a random-rate particle emitter with the owner's captured identity. */
+void *func_1510A344(u8 *owner, s16 lifetime, u8 priority, s32 category) {
     u8 *created;
-    OwnerFloatPayload payload;
+    OwnerParticleEmissionState1368C0 payload;
 
     if (owner == NULL) {
         return NULL;
     }
     payload.owner = owner;
     payload.ownerId = owner[0x3B];
-    payload.value0 = 0.0f;
-    payload.value1 = D_800A2684;
-    payload.value2 = D_800A2688;
+    payload.phase = 0.0f;
+    payload.baseRate = D_800A2684;
+    payload.rateRange = D_800A2688;
     created = (u8 *)func_15149130(lifetime, -1, 0x1C, -1, 1, 0x1C,
-                           (struct37 *)sizeof(payload), priority, arg3);
+                           (struct37 *)sizeof(payload), priority, category);
     if (created != NULL) {
         memcpy(created + 0x28, &payload, sizeof(payload));
     }
     return created;
 }
 
-s32 func_1510A40C() {
-    return 0;
+extern f32 D_800A2604[3], D_800A2610[3];
+extern f32 D_800A261C[3], D_800A2628[3];
+extern f32 D_800A268C, D_800A2690, D_800A2694;
+
+/* Emit particles from two cached transforms while consuming the owner's phase. */
+void func_1510A40C(u8 *effect) {
+    f32 speedScale;
+    f32 sample;
+    OwnerEffectVector1368C0 origins[2];
+    OwnerEffectVector1368C0 directions[2];
+    f32 speed;
+    SampledParticleDescriptor1368C0 particle;
+    f32 extra;
+    OwnerParticleEmissionState1368C0 *state;
+    u8 *owner;
+    u8 *matrix;
+    u8 *created;
+    u32 selected;
+
+    state = (OwnerParticleEmissionState1368C0 *)(effect + 0x28);
+    owner = state->owner;
+    if (*(s32 *)owner == 0 || state->ownerId != owner[0x3B]) {
+        *(s16 *)(effect + 0x0E) = -1;
+        return;
+    }
+    sample = func_150ADA68();
+    state->phase += (state->baseRate + sample * state->rateRange) * D_800BE9A4;
+    if (state->phase > 1.0f && (matrix = *(u8 **)(owner + 0x1D4)) != NULL) {
+        owner = matrix + 0x240;
+        func_15143134(D_800A2604, origins[0].xyz, owner);
+        func_15143134(D_800A2610, origins[1].xyz, owner);
+        func_15143134(D_800A261C, directions[0].xyz, owner);
+        func_15143134(D_800A2628, directions[1].xyz, owner);
+        directions[0].xyz[0] -= origins[0].xyz[0];
+        directions[0].xyz[1] -= origins[0].xyz[1];
+        directions[0].xyz[2] -= origins[0].xyz[2];
+        directions[1].xyz[0] -= origins[1].xyz[0];
+        directions[1].xyz[1] -= origins[1].xyz[1];
+        directions[1].xyz[2] -= origins[1].xyz[2];
+        extra = D_800A268C;
+        particle.paletteIndex = 0x29;
+        particle.code08 = 0xE03;
+        particle.flags00 = 0x200005;
+        particle.value1E = 25;
+        particle.value20 = 10;
+        particle.flags58 = 0xCE05;
+        particle.value60 = 3;
+        particle.value61 = 3;
+        particle.value62 = 16;
+        particle.value63 = -1;
+        particle.value64 = -1;
+        particle.flags04 = 0;
+        particle.zero0C = 0;
+        particle.zero10 = 0;
+        particle.value65 = 0;
+        particle.value22 = 25;
+        particle.rgba14[0] = 221;
+        particle.rgba14[1] = 211;
+        particle.rgba14[2] = 205;
+        particle.rgba14[3] = 255;
+        particle.rgba18[0] = 87;
+        particle.rgba18[1] = 85;
+        particle.rgba18[2] = 90;
+        particle.rgba18[3] = 255;
+        particle.value1C = 255;
+        particle.scale = D_800A2690;
+        speedScale = D_800A2694;
+        particle.velocity.x = 0.0f;
+        particle.velocity.y = 0.0f;
+        particle.velocity.z = 0.0f;
+        particle.parameter = 0.0f;
+        do {
+            if (func_150ADA20() & 1) {
+                particle.flags58 |= 0x40;
+            } else {
+                particle.flags58 &= ~0x40;
+            }
+            if (func_150ADA20() & 1) {
+                particle.flags58 |= 0x80;
+            } else {
+                particle.flags58 &= ~0x80;
+            }
+            selected = (func_150ADA20() & 1) != 0;
+            speed = (func_150ADA68() * 203.0f + 96.0f) * speedScale;
+            particle.lifetime = (func_150ADA20() & 15) + 20;
+            particle.extentX = particle.extentY = func_150ADA68() * 60.0f + 60.0f;
+            particle.position = origins[selected].composite;
+            particle.acceleration.x = directions[selected].xyz[0] * speed;
+            particle.acceleration.y = directions[selected].xyz[1] * speed;
+            particle.acceleration.z = directions[selected].xyz[2] * speed;
+            created = (u8 *)func_15130374(&particle, 1, 4, effect[0xC], effect[1]);
+            if (created != NULL) {
+                memcpy(created + 0xA8, &extra, sizeof(extra));
+            }
+            state->phase -= 1.0f;
+        } while (state->phase > 1.0f);
+    } else {
+        while (state->phase > 1.0f) {
+            state->phase -= 1.0f;
+        }
+    }
 }
 
 // Matched with guarded commutative branch operand normalization.

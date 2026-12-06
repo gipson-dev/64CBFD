@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Two-segment particle emitter matched
+
+[Two-segment particle emitter, Note 2909](WORKING_NOTES/2909-game-two-segment-particle-emitter-guarded-match-20261206.md): `func_1510A40C` matches all 281 words/frame 328 with four proved guards, 277 direct C words and nine fixed owner neighbors. Total **4,882 / 5,525 (88.36%)**; **91 more to 90%**.
+
+Next read-only lead: `func_1511D9E4` in `generated_142560.c`, 120 words/frame 48. Recover its complete vertex/UV producer and provider/caller interfaces; no added credit.
+
+
 ## Owner-matrix emitter matched
 
 [Owner-matrix emitter, Note 2908](WORKING_NOTES/2908-game-owner-matrix-emitter-guarded-match-20261206.md): `func_15109FB8` matches all 227 words/frame 272 with eight proved guards, 219 direct C words and nine fixed owner neighbors. Total **4,881 / 5,525 (88.34%)**; **92 more to 90%**.
 
-Next read-only lead: `func_1510A40C` in `generated_1368C0.c`, 281 words/frame 328. Recover the complete producer, callback ABI and private lifetimes; no added credit.
+This earlier two-segment particle emitter lead is accepted in Note 2909 above.
 
 
 ## Sampled sprite callback matched directly
