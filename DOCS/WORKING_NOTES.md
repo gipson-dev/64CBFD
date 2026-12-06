@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-06
 
+- [x] [Record-mode registry, Note 2913](WORKING_NOTES/2913-game-record-mode-registry-guarded-match-20261206.md): `func_1511F990` matches 162 words/frame 0 using 74 direct C words and 88 proved guards; its reset neighbor remains fixed. Total **4,886 / 5,525 (88.43%)**; **87 more to 90%**.
+- [ ] Recover and qualify `func_150A6760`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-06
+
 - [x] [Staged coordinate transition, Note 2912](WORKING_NOTES/2912-game-staged-coordinate-transition-guarded-match-20261206.md): `func_1511F4D0` matches all 166 words with 61 direct C words, 105 proved scheduling/frame/GPR guards and 83 fixed neighbors. Total **4,885 / 5,525 (88.42%)**; **88 more to 90%**.
-- [ ] Recover and qualify `func_1511F990`; preserve parked candidates, evidence banks and frozen host Release.
+- [x] Recover and qualify `func_1511F990`; accepted in Note 2913 above.
 
 
 ## Latest qualification - 2026-12-06

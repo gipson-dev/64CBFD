@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Record-mode registry matched
+
+[Record-mode registry, Note 2913](WORKING_NOTES/2913-game-record-mode-registry-guarded-match-20261206.md): `func_1511F990` matches 162 words/frame 0 using 74 direct C words and 88 proved guards; its reset neighbor remains fixed. Total **4,886 / 5,525 (88.43%)**; **87 more to 90%**.
+
+Next read-only lead: `func_150A6760` in `generated_D3040.c`, 62 body words / 64-word slot, frameless leaf. Recover its complete semantics and interfaces; no added credit.
+
+
 ## Staged coordinate transition matched
 
 [Staged coordinate transition, Note 2912](WORKING_NOTES/2912-game-staged-coordinate-transition-guarded-match-20261206.md): `func_1511F4D0` matches all 166 words with 61 direct C words, 105 proved scheduling/frame/GPR guards and 83 fixed neighbors. Total **4,885 / 5,525 (88.42%)**; **88 more to 90%**.
 
-Next read-only lead: `func_1511F990` in `generated_14CE30.c`, 162 body words / 164-word slot, no frame or calls. Recover its complete leaf semantics; no added credit.
+This record-mode registry lead is accepted in Note 2913 above.
 
 
 ## Vertex UV oscillator matched
