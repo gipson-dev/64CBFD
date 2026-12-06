@@ -53,13 +53,24 @@ void *func_15109410(u8 *owner, s16 lifetime, s8 first, s8 second, f32 value,
 }
 
 
+typedef struct {
+    f32 x, y, z;
+} CompositeEffectPosition;
+
+/* Transform arrays and typed descriptor copies share these actual vector objects. */
+typedef union {
+    CompositeEffectPosition composite;
+    struct17 vector;
+    f32 xyz[3];
+} OwnerEffectVector1368C0;
+
 extern f32 D_800A24B0[][3];
 extern f32 D_800A2504[];
 extern f32 D_800A251C;
 extern f32 D_800A2520[][3];
 extern f32 D_800BE9A4;
 extern void (*D_80088C60[])(u8 *);
-extern void (*D_80088C64[])(u8 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+extern void (*D_80088C64[])(u8 *, OwnerEffectVector1368C0 *, OwnerEffectVector1368C0 *, OwnerEffectVector1368C0 *, OwnerEffectVector1368C0 *, OwnerEffectVector1368C0 *);
 f32 func_150ADA68(void);
 void func_15143134(f32 *, f32 *, u8 *);
 s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
@@ -68,11 +79,11 @@ s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
 void func_151094FC(u8 *effect) {
     f32 remaining;
     u8 *owner;
-    f32 position[3];
-    f32 start[3];
-    f32 end[3];
-    f32 reference[3];
-    union { struct17 vector; f32 xyz[3]; } direction;
+    OwnerEffectVector1368C0 position;
+    OwnerEffectVector1368C0 start;
+    OwnerEffectVector1368C0 end;
+    OwnerEffectVector1368C0 reference;
+    OwnerEffectVector1368C0 direction;
     f32 local[3];
     OwnerEmissionState1368C0 *state;
     s32 segment;
@@ -101,16 +112,16 @@ void func_151094FC(u8 *effect) {
             local[1] = point[0][1] + (point[1][1] - point[0][1]) * sample;
             local[2] = point[0][2] + (point[1][2] - point[0][2]) * sample;
             matrix = *(u8 **)(owner + 0x1D4) + 0x240;
-            func_15143134(local, position, matrix);
-            func_15143134(point[0], start, matrix);
-            func_15143134(point[1], end, matrix);
-            func_15143134(D_800A2520[segment], reference, matrix);
+            func_15143134(local, position.xyz, matrix);
+            func_15143134(point[0], start.xyz, matrix);
+            func_15143134(point[1], end.xyz, matrix);
+            func_15143134(D_800A2520[segment], reference.xyz, matrix);
             sample = func_150ADA68();
-            direction.xyz[0] = (reference[0] - end[0]) * sample + end[0] - start[0];
-            direction.xyz[1] = (reference[1] - end[1]) * sample + end[1] - start[1];
-            direction.xyz[2] = (reference[2] - end[2]) * sample + end[2] - start[2];
+            direction.xyz[0] = (reference.xyz[0] - end.xyz[0]) * sample + end.xyz[0] - start.xyz[0];
+            direction.xyz[1] = (reference.xyz[1] - end.xyz[1]) * sample + end.xyz[1] - start.xyz[1];
+            direction.xyz[2] = (reference.xyz[2] - end.xyz[2]) * sample + end.xyz[2] - start.xyz[2];
             func_15145128(&direction.vector, &direction.vector, NULL, NULL);
-            D_80088C64[state->emitCallback](effect, position, start, end, reference, direction.xyz);
+            D_80088C64[state->emitCallback](effect, &position, &start, &end, &reference, &direction);
             state->phase -= 1.0f;
         }
     } else {
@@ -124,9 +135,193 @@ void func_151094FC(u8 *effect) {
 }
 
 
-s32 func_15109848() {
-    return 0;
+
+typedef struct {
+    s32 baseCount;
+    s32 countRange;
+    CompositeEffectPosition position;
+    f32 field14Base;
+    f32 field18Range;
+    f32 field1CBase;
+    f32 field20Range;
+    f32 radiusBase;
+    f32 radiusRange;
+    s16 firstBase;
+    s16 firstRange;
+    s16 secondBase;
+    s16 secondRange;
+    s32 headerByteBase;
+    s32 headerByteRange;
+    s16 headerShortBase;
+    s16 headerShortRange;
+    u16 field40;
+    u8 fixed42;
+    u8 fixed43;
+    u8 fixed44;
+    u8 byteBase45;
+    u8 byteBase46;
+    u8 byteBase47;
+    u8 byteBase48;
+    u8 byteRange49;
+    u8 byteRange4A;
+    u8 byteRange4B;
+    u8 byteRange4C;
+    u8 byteBase4D;
+    u8 byteBase4E;
+    u8 byteBase4F;
+    u8 byteBase50;
+    u8 byteRange51;
+    u8 byteRange52;
+    u8 byteRange53;
+    u8 byteRange54;
+    u8 byteBase55;
+    u8 byteRange56;
+    u8 fixed57;
+    u8 fixed58;
+    u8 padding59[3];
+    s32 field5C;
+    s32 field60;
+    s16 field64;
+    s16 field66;
+    s16 field68;
+    u8 field6A;
+    u8 padding6B;
+    f32 field6C;
+    s8 field70;
+    s8 field71;
+    u8 privateTail72[2];
+} CompositeEffectInput;
+
+extern f32 D_800A2634, D_800A2638, D_800A263C;
+extern f32 D_800A2640, D_800A2644, D_800A2648, D_800A264C;
+s32 func_150ADA20(void);
+void *func_15130374(void *, u8, s32, u8, s32);
+void func_15152B38(CompositeEffectInput *, u8, s32);
+
+typedef struct {
+    u32 flags00, flags04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    CompositeEffectPosition position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, reserved5C;
+    u8 value60, value61;
+    s8 value62, value63, value64, value65;
+    u8 reserved66[2];
+    s16 reserved68;
+    u8 reserved6A[2];
+    f32 reserved6C;
+} SampledParticleDescriptor1368C0;
+
+/* Submit a particle and a composite burst at the sampled position. */
+void func_15109848(u8 *effect, OwnerEffectVector1368C0 *position,
+                   OwnerEffectVector1368C0 *start, OwnerEffectVector1368C0 *end,
+                   OwnerEffectVector1368C0 *reference, OwnerEffectVector1368C0 *direction) {
+    SampledParticleDescriptor1368C0 particle;
+    f32 speed;
+    CompositeEffectInput burst;
+    s32 secondFlag, firstFlag;
+
+    speed = (func_150ADA68() * D_800A2634 + D_800A2638) * D_800A263C;
+    particle.paletteIndex = 0x2B;
+    particle.code08 = 0x4401;
+    particle.flags00 = 0x200005;
+    particle.flags04 = 0x20000;
+    particle.lifetime = (func_150ADA20() & 15) + 10;
+    particle.zero0C = 0;
+    particle.zero10 = 0;
+    particle.rgba14[0] = 255;
+    particle.rgba14[1] = 255;
+    particle.rgba14[2] = 255;
+    particle.rgba14[3] = 255;
+    particle.rgba18[0] = 255;
+    particle.rgba18[1] = 255;
+    particle.rgba18[2] = 255;
+    particle.rgba18[3] = 255;
+    particle.value1C = 255;
+    particle.extentX = particle.extentY = func_150ADA68() * 25.0f + 35.0f;
+    particle.position = position->composite;
+    particle.velocity.x = 0.0f;
+    particle.velocity.y = 0.0f;
+    particle.velocity.z = 0.0f;
+    particle.acceleration.x = direction->xyz[0] * speed;
+    particle.acceleration.y = direction->xyz[1] * speed;
+    particle.acceleration.z = direction->xyz[2] * speed;
+    particle.value1E = 5;
+    particle.value20 = 51;
+    particle.value22 = 1;
+    particle.parameter = 0.0f;
+    particle.scale = 1.0f;
+    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+    secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+    particle.flags58 = secondFlag | 5 | firstFlag | 0xC200;
+    particle.value60 = 6;
+    particle.value61 = 6;
+    particle.value62 = -1;
+    particle.value63 = -1;
+    particle.value64 = -1;
+    particle.value65 = 4;
+    func_15130374(&particle, 1, 0, effect[0xC], effect[1]);
+
+    burst.baseCount = 1;
+    burst.countRange = 4;
+    burst.position = position->composite;
+    burst.field14Base = D_800A2640;
+    burst.field18Range = D_800A2644;
+    burst.field1CBase = D_800A2648;
+    burst.field20Range = D_800A264C;
+    burst.radiusBase = 2.0f;
+    burst.radiusRange = 6.0f;
+    burst.firstBase = 0;
+    burst.firstRange = 255;
+    burst.secondBase = -64;
+    burst.secondRange = 46;
+    burst.headerByteBase = 4;
+    burst.headerByteRange = 3;
+    burst.headerShortBase = 20;
+    burst.headerShortRange = 15;
+    burst.field40 = 1;
+    burst.fixed42 = 12;
+    burst.fixed43 = 2;
+    burst.fixed44 = 3;
+    burst.byteBase45 = 255;
+    burst.byteBase46 = 255;
+    burst.byteBase47 = 255;
+    burst.byteBase48 = 255;
+    burst.byteRange49 = 0;
+    burst.byteRange4A = 0;
+    burst.byteRange4B = 0;
+    burst.byteRange4C = 0;
+    burst.byteBase4D = 255;
+    burst.byteBase4E = 255;
+    burst.byteBase4F = 255;
+    burst.byteBase50 = 255;
+    burst.byteRange51 = 0;
+    burst.byteRange52 = 0;
+    burst.byteRange53 = 0;
+    burst.byteRange54 = 0;
+    burst.byteBase55 = 255;
+    burst.byteRange56 = 0;
+    burst.fixed57 = 3;
+    burst.fixed58 = 36;
+    burst.field5C = 0x200005;
+    burst.field60 = 0x60600;
+    burst.field64 = 10;
+    burst.field66 = 25;
+    burst.field68 = 1;
+    burst.field6A = 0;
+    burst.field6C = 1.0f;
+    burst.field70 = -1;
+    burst.field71 = 0;
+    ((s8 *)burst.privateTail72)[0] = -1;
+    ((s8 *)burst.privateTail72)[1] = -1;
+    func_15152B38(&burst, effect[0xC], effect[1]);
 }
+
 
 s32 func_15109C20() {
     return 0;

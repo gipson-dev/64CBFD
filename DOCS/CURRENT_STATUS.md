@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Sampled particle and composite callback matched
+
+[Sampled particle/composite callback, Note 2906](WORKING_NOTES/2906-game-sampled-particle-composite-burst-guarded-match-20261206.md): `func_15109848` matches all 246 words/frame 272; 152 direct C words and 94 proved register/schedule guards preserve both complete descriptors and their live helper interfaces. Total **4,879 / 5,525 (88.31%)**; **94 more to 90%**.
+
+Next read-only lead: `func_15109C20` in `generated_1368C0.c`, 173 words/frame 168. Recover the complete second emitter callback, its six-word incoming ABI and helper contracts; no added credit.
+
+
 ## Owner-weighted emitter matched
 
 [Owner-weighted emitter, Note 2905](WORKING_NOTES/2905-game-owner-weighted-emitter-guarded-match-20261206.md): `func_151094FC` matches all 211 words/frame 200; 205 words emit directly from C and six guards normalize the proved shared-table address block and independent schedule. Total **4,878 / 5,525 (88.29%)**; **95 more to 90%**.
 
-Next read-only lead: `func_15109848` in `generated_1368C0.c`, 246 words/frame 272. Recover the complete emitter callback, six-word incoming ABI and helper contracts; no added credit.
+This earlier sampled particle/composite lead is accepted in Note 2906 above.
 
 
 ## Per-view vertex texture projection matched
