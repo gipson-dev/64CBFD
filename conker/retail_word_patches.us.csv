@@ -49149,3 +49149,5 @@ generated_133190,func_15107700,0xcc,0xBB010003,0xA3AB010C,-,-,Normalize proved c
 generated_133190,func_15107700,0xd0,0xA3AB010C,0x27A700C4,-,-,Normalize proved closed actor-trail initialization and argument schedule permutation,,,false
 generated_133190,func_15107700,0xd4,0xAFA40120,0xAFAC0010,-,-,Normalize proved closed actor-trail initialization and argument schedule permutation,,,false
 generated_133190,func_15107700,0xdc,0xAFAC0010,0xAFA40120,-,-,Normalize proved closed actor-trail initialization and argument schedule permutation,,,false
+generated_133190,func_151072BC,0x128,0x46009102,0x46120102,-,-,Preserve retail commutative floating-multiply operand order in sequential trail radius,,,false
+generated_133190,func_151072BC,0x1d0,0x46002182,0x46040182,-,-,Preserve retail commutative floating-multiply operand order in sequential trail radius,,,false

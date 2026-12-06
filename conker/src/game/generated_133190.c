@@ -359,9 +359,85 @@ void func_15106F50(u8 *arg0, s32 arg1, u8 arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_133190/func_151070F8.s")
 
-s32 func_151072BC() {
-    return 0;
+typedef struct {
+    f32 spreadBase, spreadRange, width, radiusBase, radiusRange;
+    s16 angleRange, minimum, maximum, durationBase, durationRange;
+    u8 reserved1E[2];
+    s32 piecesBase, piecesRange;
+    u8 red, green, blue, alphaBase, alphaRange;
+    u8 reserved2D[3];
+} TrailEmitterParameters151072BC;
+
+typedef struct {
+    s32 pointCount, index;
+    MapTrailRecord133190 *active;
+    MapTrailPoint *points;
+    TrailEmitterParameters151072BC parameters;
+} TrailEmitterState151072BC;
+
+void func_15143794(s16, s16, f32, vertex *);
+
+/* Emit the next randomized trail between adjacent control points when idle. */
+void func_151072BC(u8 *owner) {
+    TrailEmitterState151072BC *state = (TrailEmitterState151072BC *)(owner + 0x28);
+    MapTrailPacket packet;
+    u8 *capturedOwner;
+    vertex direction;
+    TrailEmitterParameters151072BC *parameters;
+    f32 sample;
+    u32 second, first;
+
+    if (state->active != NULL) return;
+    if (state->index >= state->pointCount - 1) {
+        *(s16 *)(owner + 0xE) = -1;
+        owner[0xD] |= 1;
+        return;
+    }
+    capturedOwner = owner;
+    packet.enabled = 1;
+    packet.flag = -1;
+    parameters = &state->parameters;
+    packet.spread = func_150ADA68() * parameters->spreadRange + parameters->spreadBase;
+    packet.width = parameters->width;
+    packet.minimum = parameters->minimum;
+    packet.maximum = parameters->maximum;
+    packet.points[0] = state->points[state->index];
+    packet.points[3] = state->points[state->index + 1];
+    first = func_150ADA20();
+    second = func_150ADA20();
+    sample = func_150ADA68();
+    func_15143794((s16)(first & 255),
+                  (s16)(second % ((u32)parameters->angleRange + 1) -
+                        (parameters->angleRange >> 1) - 64),
+                  sample * parameters->radiusRange + parameters->radiusBase, &direction);
+    packet.points[1].x = packet.points[0].x + direction.x;
+    packet.points[1].y = packet.points[0].y + direction.y;
+    packet.points[1].z = packet.points[0].z + direction.z;
+    first = func_150ADA20();
+    second = func_150ADA20();
+    sample = func_150ADA68();
+    func_15143794((s16)(first & 255),
+                  (s16)(second % ((u32)parameters->angleRange + 1) -
+                        (parameters->angleRange >> 1) - 64),
+                  sample * parameters->radiusRange + parameters->radiusBase, &direction);
+    packet.points[2].x = packet.points[3].x + direction.x;
+    packet.points[2].y = packet.points[3].y + direction.y;
+    packet.points[2].z = packet.points[3].z + direction.z;
+    packet.red = parameters->red;
+    packet.green = parameters->green;
+    packet.blue = parameters->blue;
+    first = func_150ADA20();
+    packet.duration = first % ((u32)parameters->durationRange + 1) + parameters->durationBase;
+    first = func_150ADA20();
+    packet.alpha = first % ((u32)parameters->alphaRange + 1) + parameters->alphaBase;
+    packet.state = 1;
+    first = func_150ADA20();
+    packet.pieces = first % ((u32)parameters->piecesRange + 1) + parameters->piecesBase;
+    state->active = func_15105CE0(&packet, 4, owner[0xC], owner[1]);
+    if (state->active != NULL) memcpy(state->active->extra, &capturedOwner, 4);
+    state->index++;
 }
+
 
 void func_15107604(u8 *arg0) {
     u8 *temp_v0 = *(u8 **)(arg0 + 0x60);

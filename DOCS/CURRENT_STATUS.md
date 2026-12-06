@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Sequential point trail emitter matched
+
+[Sequential point trail emitter, Note 2902](WORKING_NOTES/2902-game-sequential-point-trail-emitter-guarded-match-20261205.md): `func_151072BC` matches all 210 words/frame 168 from its complete emitter with two multiply-operand guards. Total **4,875 / 5,525 (88.24%)**; **98 more to 90%**.
+
+Next read-only lead: `func_15108E10` in `generated_135D00.c`, 123 words/frame 200. Recover the complete body, incoming ABI and helper contracts; no added credit.
+
+
 ## Matrix-linked trail factory matched
 
 [Matrix-linked trail factory, Note 2901](WORKING_NOTES/2901-game-matrix-linked-trail-factory-direct-match-20261205.md): `func_15107C1C` matches all 139 words/frame 296 directly from its complete semantic factory, with no new guards. Total **4,874 / 5,525 (88.22%)**; **99 more to 90%**.
 
-Next read-only lead: `func_151072BC`, same owner, 210 words/frame 168. Recover the complete body, incoming ABI and helper contracts; no added credit.
+This earlier sequential-emitter lead is accepted in Note 2902 above.
 
 
 ## Actor-linked traced trail factory matched
