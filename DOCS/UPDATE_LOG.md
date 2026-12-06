@@ -2,8 +2,14 @@
 
 ## Latest qualification - 2026-12-06
 
+- [x] [Staged coordinate transition, Note 2912](WORKING_NOTES/2912-game-staged-coordinate-transition-guarded-match-20261206.md): `func_1511F4D0` matches all 166 words with 61 direct C words, 105 proved scheduling/frame/GPR guards and 83 fixed neighbors. Total **4,885 / 5,525 (88.42%)**; **88 more to 90%**.
+- [ ] Recover and qualify `func_1511F990`; preserve parked candidates, evidence banks and frozen host Release.
+
+
+## Latest qualification - 2026-12-06
+
 - [x] [Vertex UV oscillator, Note 2911](WORKING_NOTES/2911-game-vertex-uv-oscillator-guarded-match-20261206.md): `func_1511D7BC` matches all 138 words/frame 72 with 60 proved scheduling/GPR guards, 78 direct C words and 83 fixed owner neighbors. Total **4,884 / 5,525 (88.40%)**; **89 more to 90%**.
-- [ ] Recover and qualify `func_1511A494`; preserve parked candidates, evidence banks and frozen host Release.
+- [ ] Resolve `func_1511A494` resource-failure stack lifetime; retain its uncredited 471-artifact private bank.
 
 
 ## Latest qualification - 2026-12-06

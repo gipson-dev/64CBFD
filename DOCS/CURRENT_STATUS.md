@@ -1,10 +1,17 @@
 # Current Decomp Status
 
+## Staged coordinate transition matched
+
+[Staged coordinate transition, Note 2912](WORKING_NOTES/2912-game-staged-coordinate-transition-guarded-match-20261206.md): `func_1511F4D0` matches all 166 words with 61 direct C words, 105 proved scheduling/frame/GPR guards and 83 fixed neighbors. Total **4,885 / 5,525 (88.42%)**; **88 more to 90%**.
+
+Next read-only lead: `func_1511F990` in `generated_14CE30.c`, 162 body words / 164-word slot, no frame or calls. Recover its complete leaf semantics; no added credit.
+
+
 ## Vertex UV oscillator matched
 
 [Vertex UV oscillator, Note 2911](WORKING_NOTES/2911-game-vertex-uv-oscillator-guarded-match-20261206.md): `func_1511D7BC` matches all 138 words/frame 72 with 60 proved scheduling/GPR guards, 78 direct C words and 83 fixed owner neighbors. Total **4,884 / 5,525 (88.40%)**; **89 more to 90%**.
 
-Next read-only lead: `func_1511A494` in `generated_142560.c`, 154 words/frame 104. Recover its complete material/animation state update and provider/caller interfaces; no added credit.
+The material helper `func_1511A494` remains private and uncredited: its unwritten-extent failure path needs the original physical stack home. See Note 2912 above.
 
 
 ## Vertex UV initializer matched

@@ -1228,8 +1228,83 @@ void func_1511F31C(u8 *object) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_1511F3E8.s")
 
-s32 func_1511F4D0() {
-    return 0;
+/* Advance two staged coordinate offsets for four linked records. */
+void func_1511F4D0(u8 *record) {
+    s32 mode;
+    s32 span;
+    s32 first;
+    s32 second;
+    s32 packed;
+    s32 existing;
+    s32 base[2];
+    s32 next;
+    s32 divisor;
+    s32 quotient;
+
+    mode = record[0x73] & 3;
+    if ((record[0x73] & 4) == 4) {
+        if (mode == 2) {
+            mode = 0;
+        } else if (mode == 1) {
+            mode = 3;
+        }
+    }
+    span = (s32)(*(f32 *)(record + 0x30) * (f32)*(s32 *)(record + 0x3C));
+    packed = *(s32 *)(record + 0x84);
+    first = packed & 0xFFFF;
+    second = (packed >> 16) & 0xFFFF;
+    existing = *(s32 *)(record + 0x7C);
+    if (existing == 0) {
+        packed = ((u32)*(s16 *)(record + 0x12) << 16) | (*(s16 *)(record + 0x10) & 0xFFFF);
+        *(s32 *)(record + 0x7C) = packed;
+        if (mode == 3) {
+            first = 13;
+            second = 13;
+            existing = packed;
+        } else {
+            first = 0;
+            second = 0;
+            existing = *(s32 *)(record + 0x7C);
+        }
+    }
+    base[0] = (s16)existing;
+    base[1] = (s16)((*(s32 *)(record + 0x7C) >> 16) & 0xFFFF);
+    if (mode == 2) {
+        next = (s32)((u32)first + (u32)D_800BE9E4);
+        first = next < 13 ? next : 13;
+        if (first >= 9) {
+            next = (s32)((u32)second + (u32)D_800BE9E4);
+            second = 13;
+            if (next < 13) {
+                second = next;
+            } else {
+                mode = 3;
+            }
+        }
+    } else if (mode == 1) {
+        next = (s32)((u32)second - (u32)D_800BE9E4);
+        second = next > 0 ? next : 0;
+        if (second < 4) {
+            next = (s32)((u32)first - (u32)D_800BE9E4);
+            first = 0;
+            if (next > 0) {
+                first = next;
+            } else {
+                mode = 0;
+            }
+        }
+    }
+    divisor = 13;
+    quotient = (s32)((u32)first * (u32)span) / divisor;
+    *(s16 *)(record + 0x12) = (s32)((u32)base[1] + (u32)quotient);
+    quotient = (s32)(((u32)span + 1) * (u32)first) / divisor;
+    *(s16 *)(record + 0xB2) = (s32)((u32)base[1] - (u32)quotient);
+    quotient = (s32)((u32)second * (u32)span) / divisor;
+    *(s16 *)(record + 0x150) = (s32)((u32)base[0] - (u32)quotient);
+    record[0x73] &= ~3;
+    *(s16 *)(record + 0x1F0) = (s32)((u32)base[0] + (u32)quotient);
+    *(u32 *)(record + 0x84) = ((u32)first & 0xFFFF) | (((u32)second & 0xFFFF) << 16);
+    record[0x73] |= mode;
 }
 
 void func_1511F768(u8 *arg0, s32 arg1) {
