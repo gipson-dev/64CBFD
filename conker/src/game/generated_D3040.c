@@ -50,12 +50,13 @@ s32 func_150A6360() {
 /* Shared return for the entity scans, including the empty-list path. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A64B8.s")
 
-s32 func_150A64C8() {
-    return 0;
-}
-
 s32 func_150A6568(s32 x, s32 z, s32 *secondaryCount, s32 selector,
                   s32 xEnd, s32 zEnd, s32 yMin, s32 yMax);
+
+/* Scan one X/Z point with a fixed lower bound and caller-supplied upper bound. */
+s32 func_150A64C8(s32 x, s32 z, s32 *secondaryCount, s32 yMax) {
+    return func_150A6568(x, z, secondaryCount, 0, x, z, -10000, yMax);
+}
 
 s32 func_150A6500(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return func_150A6568(arg0, arg1, arg2, arg3, arg0, arg1, -10000, 20000);

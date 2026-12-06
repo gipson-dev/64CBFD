@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Point entity-scan wrapper matched - 2026-12-06
+
+[Point entity-scan wrapper, Note 2918](WORKING_NOTES/2918-game-point-entity-scan-wrapper-guarded-match-20261206.md): `func_150A64C8` now matches all 14 retail words/frame 40, with both caller interfaces and its durable inventory row qualified. Total **4,889 / 5,527 (88.46%)**; **86 more to the current 90% threshold**.
+
+- [x] Qualify the full-width wrapper, explicit caller narrowing, scanner protocol, both padding paths, guest/SDK32 checks, relocations, actual Make, whole-image prediction and production recount.
+- [ ] Finish the remaining 27 absolute-stub classifications and layout audit before final 90% acceptance; continue Game C recovery.
+
+
 ## FDA0 progress inventory corrected - 2026-12-06
 
 [Function inventory, Note 2917](WORKING_NOTES/2917-function-inventory-fda0-absolute-symbol-correction-20261206.md): an existing unmatched C function now has its own progress row. Total **4,888 / 5,526 (88.45%)**; **86 more to the current 90% threshold**. Zero additional matching credit; all code and 712 objects stay fixed.
