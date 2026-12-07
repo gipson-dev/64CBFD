@@ -12,8 +12,67 @@ typedef struct { s32 val; } OneWord18D250;
 extern void (*D_8008B0E4[])(u8 *, s32, u8);
 void *func_15167A68(s32, s32, s32, s32, u8, u8);
 
-s32 func_1515FDA0() {
-    return 0;
+typedef struct FrameEffectNode1515FDA0 FrameEffectNode1515FDA0;
+struct FrameEffectNode1515FDA0 {
+    u8 retained00[8];
+    FrameEffectNode1515FDA0 *next;
+    u8 retained0C[2];
+    u8 flags;
+    u8 retained0F;
+    s8 callbackIndex;
+};
+typedef struct {
+    FrameEffectNode1515FDA0 *head;
+    u8 retained04[0x19C];
+} FrameEffectList1515FDA0;
+extern FrameEffectList1515FDA0 D_800DCF20[];
+extern s8 D_800DD190;
+extern void *D_800DD198[];
+extern u8 D_800C35EA;
+extern void (*D_8008B0D8[])(FrameEffectNode1515FDA0 *, void *);
+s32 func_15181CC8(s32);
+s32 func_1517EF00(s32);
+
+/* Run both framebuffer effect lists through their shared traversal cursors.
+ * The byte callback index uses -1 as its sole sentinel. Incrementing and
+ * narrowing it makes that sentinel zero without narrowing the table index. */
+void func_1515FDA0(void *framebuffer) {
+    u8 group;
+    FrameEffectNode1515FDA0 *node;
+    s32 run;
+    void **cursor;
+
+    for (group = 0; group < 2; group++) {
+        node = D_800DCF20[group].head;
+        D_800DD190++;
+        if (node != NULL) {
+            cursor = &D_800DD198[D_800DD190];
+            do {
+                *cursor = node->next;
+                if ((node->flags & 4) != 0) {
+                    /* Bit 2 is set here: toggle it off and defer this node. */
+                    node->flags ^= 4;
+                    cursor = &D_800DD198[D_800DD190];
+                } else if ((u8)(node->callbackIndex + 1) != 0) {
+                    run = 1;
+                    if ((node->flags & 2) != 0 && D_800C35EA == 1) {
+                        run = 0;
+                    }
+                    if ((node->flags & 8) != 0) {
+                        if (func_15181CC8(0) == 0 || func_1517EF00(0) != 0) {
+                            run = 0;
+                        }
+                    }
+                    if (run != 0) {
+                        D_8008B0D8[node->callbackIndex](node, framebuffer);
+                    }
+                    cursor = &D_800DD198[D_800DD190];
+                }
+                node = *cursor;
+            } while (node != NULL);
+        }
+        D_800DD190--;
+    }
 }
 
 void *func_1515FF74(void *source, s32 offset, u8 selector, s32 category) {

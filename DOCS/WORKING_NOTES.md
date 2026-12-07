@@ -1,5 +1,13 @@
 # Working Notes
 
+## Framebuffer effect traversal matched - 2026-12-06
+
+[Framebuffer effect traversal, Note 2919](WORKING_NOTES/2919-game-framebuffer-effect-traversal-guarded-match-20261206.md): `func_1515FDA0` now matches all 117 retail words/frame 64, with its complete scheduler caller and both original transition queries qualified. Total **4,890 / 5,527 (88.47%)**; **85 more to the current 90% threshold**.
+
+- [x] Qualify source/API, shared cursor lifetimes, guest/SDK32 checks, both padding paths, relocations, all 1,454 linked inputs, strict image prediction and production recount.
+- [ ] Continue Game matching at `func_150183D0`; retain the remaining 27 absolute-stub/layout classifications before final 90% acceptance.
+
+
 ## Point entity-scan wrapper matched - 2026-12-06
 
 [Point entity-scan wrapper, Note 2918](WORKING_NOTES/2918-game-point-entity-scan-wrapper-guarded-match-20261206.md): `func_150A64C8` now matches all 14 retail words/frame 40, with both caller interfaces and its durable inventory row qualified. Total **4,889 / 5,527 (88.46%)**; **86 more to the current 90% threshold**.

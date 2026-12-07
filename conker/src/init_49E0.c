@@ -3,6 +3,9 @@
 #include "functions.h"
 #include "variables.h"
 
+/* Run framebuffer effects before handing the completed task to VI. */
+void func_1515FDA0(void *framebuffer);
+
 /* Generated placeholder declarations. */
 void func_10004DB0(void);
 /* End generated placeholder declarations. */
