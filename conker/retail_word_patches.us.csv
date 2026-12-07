@@ -49850,3 +49850,7 @@ generated_18D250,func_1515FDA0,0x174,0x25F8FFFF,0x29410002,-,-,"Normalize qualif
 generated_18D250,func_1515FDA0,0x178,0x0100F025,0x1420FFAC,-,-,"Normalize qualified framebuffer effect traversal saved roles, rematerialized cursor bases, equivalent byte gates and independent schedule",,,false
 generated_18D250,func_1515FDA0,0x17c,0x1420FFB6,0x0140F025,-,-,"Normalize qualified framebuffer effect traversal saved roles, rematerialized cursor bases, equivalent byte gates and independent schedule",,,false
 generated_18D250,func_1515FDA0,0x180,0xA2580000,0xA2580000,-,-,"Normalize qualified framebuffer effect traversal saved roles, rematerialized cursor bases, equivalent byte gates and independent schedule",,,true
+generated_1C2C60,func_15199A10,0x10c,0x8e850148,0x24150028,-,-,Normalize ring-state attachment pointer allocation and independent stride rematerialization schedule,,,false
+generated_1C2C60,func_15199A10,0x110,0x24150028,0x8e860148,-,-,Normalize ring-state attachment pointer allocation and independent stride rematerialization schedule,,,false
+generated_1C2C60,func_15199A10,0x114,0x50a00019,0x50c00019,-,-,Normalize ring-state attachment pointer allocation and independent stride rematerialization schedule,,,false
+generated_1C2C60,func_15199A10,0x130,0x8ca30014,0x8cc30014,-,-,Normalize ring-state attachment pointer allocation and independent stride rematerialization schedule,,,false

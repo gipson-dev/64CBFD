@@ -1293,8 +1293,76 @@ s32 func_15199980(u8 *arg0) {
     }
 }
 
-s32 func_15199A10() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} KinematicVector;
+
+typedef struct {
+    KinematicVector position;
+    KinematicVector velocity;
+    f32 value18;
+    u8 retained1C[0x0C];
+} RingPoint15199A10;
+
+void func_1519BE1C(KinematicVector *, KinematicVector *, f32, f32);
+extern s32 (*D_8008F8C4[])(u8 *);
+extern void (*D_8008F8BC[])(PointSoundOwner *);
+
+/* Advance pending ring points, refresh an attachment and publish the head position. */
+s32 func_15199A10(u8 *state) {
+    u8 *descriptor = *(u8 **)(state + 0x98);
+    RingPoint15199A10 *points = *(RingPoint15199A10 **)(state + 0x94);
+    RingPoint15199A10 *point;
+    u8 *attachment;
+    u8 *attachmentPosition;
+    s32 cursor;
+    s32 head;
+    s32 selector;
+
+    descriptor[0x150] &= ~0x10;
+    if (*(s8 *)(state + 0x2C) < 2 && (*(u16 *)(state + 0x1E) & 8)) {
+        return 0;
+    }
+    selector = *(s8 *)(descriptor + 0x48);
+    if (selector != -1 && D_8008F8C4[selector](state) == 0) {
+        return 0;
+    }
+    cursor = *(s8 *)(state + 0x2E);
+    head = *(s8 *)(state + 0x2D);
+    if (cursor != head) {
+        do {
+            cursor--;
+            if (cursor < 0) {
+                cursor = state[0x25] - 1;
+            }
+            point = &points[cursor];
+            func_1519BE1C(&point->position, &point->velocity,
+                *(f32 *)(descriptor + 0x20), D_800BE9A4);
+            point->value18 += *(f32 *)(descriptor + 0x30) * D_800BE9A4;
+            head = *(s8 *)(state + 0x2D);
+        } while (cursor != head);
+    }
+    attachment = *(u8 **)(descriptor + 0x148);
+    if (attachment != NULL && *(s8 *)(state + 0x2C) >= 2) {
+        attachmentPosition = *(u8 **)(attachment + 0x14);
+        point = &points[head];
+        *(s16 *)(attachmentPosition + 0x0E) = (s32)point->position.x;
+        *(s16 *)(attachmentPosition + 0x10) = (s32)point->position.y;
+        *(s16 *)(attachmentPosition + 0x12) = (s32)point->position.z;
+    }
+    selector = *(s8 *)(descriptor + 0x38);
+    if (selector != -1) {
+        D_8008F8BC[selector]((PointSoundOwner *)state);
+    }
+    descriptor[0x150] &= ~1;
+    if (*(s8 *)(state + 0x2C) > 0) {
+        *(KinematicVector *)(state + 0x54) = points[*(s8 *)(state + 0x2D)].position;
+    } else {
+        ((KinematicVector *)(state + 0x54))->x = 0.0f;
+        ((KinematicVector *)(state + 0x54))->y = 0.0f;
+        ((KinematicVector *)(state + 0x54))->z = 0.0f;
+    }
+    return 1;
 }
 
 s32 func_15199C34() {
@@ -1308,10 +1376,6 @@ s32 func_1519A9A4() {
 s32 func_1519B4B8() {
     return 0;
 }
-
-typedef struct {
-    f32 x, y, z;
-} KinematicVector;
 
 /* Advance position from saved velocity and apply vertical acceleration. */
 void func_1519BE1C(KinematicVector *position, KinematicVector *velocity,
@@ -1483,14 +1547,15 @@ s32 func_1519C56C() {
     return 0;
 }
 
-// Matched with guarded equality-operand normalization.
-s32 func_1519C910(u8 *arg0, s32 arg1) {
-    u8 *temp_v0 = *(u8 **) (arg0 + 0x98);
-    u8 *temp_v1 = *(u8 **) temp_v0;
+/* Compare the current owner ID with either retained descriptor ID. */
+s32 func_1519C910(u8 *owner) {
+    u32 ownerId;
+    u8 *descriptor = *(u8 **) (owner + 0x98);
+    u8 *object = *(u8 **) descriptor;
 
-    arg1 = *(u16 *) (temp_v1 + 0x84);
-    if (*(u32 *) (temp_v0 + 0x158) != arg1) {
-        if (*(u32 *) (temp_v0 + 0x15C) != arg1) {
+    ownerId = *(u16 *) (object + 0x84);
+    if (*(u32 *) (descriptor + 0x158) != ownerId) {
+        if (*(u32 *) (descriptor + 0x15C) != ownerId) {
             return 0;
         }
     }

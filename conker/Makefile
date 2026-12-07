@@ -523,9 +523,9 @@ endif
 # This actor/ring callback has one verified 2500.0f literal and twelve zero alignment bytes.
 # Bind only after checking the complete compact owner, all functions, pool and relocations.
 ifeq ($(VERSION),us)
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1C2C60.c.o: $(SRC_DIR)/game/generated_1C2C60.c asm/1C2C60.s include/structs.h ../tools/check_actor_ring_proximity_151987cc_pool.py ../tools/experiments/game_actor_ring_proximity_151987cc_manifest.json ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1C2C60.c.o: $(SRC_DIR)/game/generated_1C2C60.c asm/1C2C60.s include/structs.h ../tools/check_actor_ring_proximity_151987cc_pool.py ../tools/experiments/game_actor_ring_proximity_151987cc_manifest.json ../tools/experiments/game_particle_ring_state_15199a10_owner.json ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
-	$(PYTHON) ../tools/check_actor_ring_proximity_151987cc_pool.py $@.compact --bind-assembly $@.bound.s
+	$(PYTHON) ../tools/check_actor_ring_proximity_151987cc_pool.py $@.compact --bind-assembly $@.bound.s --owner-manifest ../tools/experiments/game_particle_ring_state_15199a10_owner.json
 	$(AS) $(ASFLAGS) -o $@.bound.compact $@.bound.s
 	$(PYTHON) ../tools/pad_generated_object.py $@.bound.compact asm/1C2C60.s $@.padded.s --word-patches retail_word_patches.us.csv --filename generated_1C2C60
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
