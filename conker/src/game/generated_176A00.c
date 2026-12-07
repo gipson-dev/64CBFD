@@ -567,8 +567,46 @@ void func_1514C2F0(f32 x, f32 y, f32 z, f32 radius, u8 start, s8 step, s16 count
     }
 }
 
-s32 func_1514C470() {
-    return 0;
+/* Dispatch evenly spaced points until the selected constructor stops the line. */
+void func_1514C470(f32 x, f32 y, f32 z, f32 endX, f32 endY, f32 endZ,
+                   f32 count, s32 selector, s32 arg8, f32 arg9, void *context, u8 arg11) {
+    s16 index = 0;
+    f32 pointY, pointZ;
+    f32 stepX, stepY, stepZ, reciprocal;
+    RadialCallback176A00 *entry = &D_8008AA00[(u8)selector];
+    RadialCallback176A00 callback;
+
+    if (count < 2.0f) {
+        return;
+    }
+    pointY = y;
+    if ((s32)count & 1) {
+        reciprocal = 1.0f / (count - 1.0f);
+        stepX = (endX - x) * reciprocal;
+        stepY = (endY - y) * reciprocal;
+        stepZ = (endZ - z) * reciprocal;
+    } else {
+        reciprocal = 1.0f / (count - 1.0f);
+        stepX = (endX - x) * reciprocal;
+        stepY = (endY - y) * reciprocal;
+        stepZ = (endZ - z) * reciprocal;
+    }
+    endX = x;
+    pointZ = z;
+    do {
+        callback = *entry;
+        if (callback != 0) {
+            if (!callback(0, index, endX, pointY, pointZ,
+                          x, y, z, 0, 0, 0.0f, arg8, arg9, (s32)context, arg11)) {
+                return;
+            }
+        }
+        count -= 1.0f;
+        index++;
+        endX += stepX;
+        pointY += stepY;
+        pointZ += stepZ;
+    } while (count > 0.0f);
 }
 
 /* Note 313: original ROM implementation, retained as assembly until C conversion. */

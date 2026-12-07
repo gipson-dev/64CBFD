@@ -1,6 +1,14 @@
 # Current Decomp Status
 
 
+## Line effect dispatcher matched - 2026-12-07
+
+[Line effect dispatcher, Note2930](WORKING_NOTES/2930-game-line-effect-dispatcher-match-20261207.md): `func_1514C470` matches130 words/frame168, with95 direct words and35 checked allocation/schedule guards. Total **4,901 /5,527 (88.67%)**; **74 more to the current90% threshold**.
+
+- [x] Qualify all four calls, both live vector contexts, arbitrary loop-state induction, guest/SDK32 boundaries, whole owner/padders, guards/rebases/faults, strict image and production recount.
+- [ ] Continue at `func_1514C858`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Linked actor position callback matched - 2026-12-07
 
 [Linked actor position, Note2929](WORKING_NOTES/2929-game-linked-actor-position-match-20261207.md): `func_150B17DC` matches129 words/frame64, with96 direct words and33 checked FPR/private-index guards. Total **4,900 /5,527 (88.66%)**; **75 more to the current90% threshold**.
