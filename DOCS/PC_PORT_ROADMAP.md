@@ -1,6 +1,14 @@
 # PC Port Roadmap located in another project folder
 
 
+## Packed oscillation updater matched - 2026-12-07
+
+[Packed oscillation updater, Note 2924](WORKING_NOTES/2924-game-packed-oscillation-updater-match-20261207.md): `func_15115368` matches all 150 words/frame 64 from 149 raw C words, 65 unmodified source words, 84 guards and one saved-RA insertion. Total **4,895 /5,527 (88.57%)**; **80 more to the current 90% threshold**.
+
+- [x] Qualify real installer/parent/sine APIs, symbolic and guest/SDK32 behavior, complete owner, both padders, guard controls, GNU rebases/faults, all 1,454 link inputs, strict image and production recount.
+- [ ] Continue the Game queue; preserve private compiler investigations, decoder ABI, N269 rounding and 27 absolute-stub/layout questions.
+
+
 ## Particle ring-state updater matched - 2026-12-07
 
 [Particle ring-state updater, Note 2923](WORKING_NOTES/2923-game-particle-ring-state-match-20261207.md): `func_15199A10` matches all137 words/frame56, with133 direct words and four closed compiler guards. Total **4,894 / 5,527 (88.55%)**; **81 more to the current 90% threshold**.

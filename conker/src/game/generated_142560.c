@@ -103,8 +103,80 @@ void func_151152A8(u8 *record) {
     }
 }
 
-s32 func_15115368() {
-    return 0;
+#include "structs.h"
+extern f32 D_800A2F90;
+extern f32 D_800A2F94;
+extern struct127 D_800CC2D0[26];
+
+/* Apply the packed delay, oscillation and descent; reset beyond the player radius. */
+void func_15115368(u8 *state) {
+    s32 packed;
+    s32 duration = (s8)(*(s32 *)(state + 0x3C) >> 8);
+    f32 elapsed;
+    s32 lead = *(s32 *)(state + 0x3C) >> 24;
+    s32 advancing;
+    s32 end;
+    s32 origin;
+    f32 two = 2.0f;
+    f32 angle;
+    f32 dx;
+    f32 dz;
+
+    if (state[0x4F] & 4) {
+        *(s32 *)(state + 0x80) = (s32)((u32)*(s32 *)(state + 0x80) + (u32)D_800BE9E4);
+    }
+    advancing = state[0x4F] & 4;
+    end = lead + duration;
+    if ((*(s32 *)(state + 0x80)) <= lead) {
+        if (!advancing && (*(s32 *)(state + 0x80)) != 0) {
+            *(s32 *)(state + 0x80) = lead;
+        }
+        return;
+    }
+    if ((*(s32 *)(state + 0x80)) <= end) {
+        if (!advancing) {
+            *(s32 *)(state + 0x80) = end;
+        }
+        return;
+    }
+    if (!advancing) {
+        (*(s32 *)(state + 0x80)) = (s32)((u32)(*(s32 *)(state + 0x80)) + (u32)D_800BE9E4);
+    }
+    elapsed = (f32)(s32)((u32)(*(s32 *)(state + 0x80)) - (u32)lead - (u32)duration);
+    if (*(s32 *)(state + 0x84) == 0) {
+        angle = elapsed * D_800A2F90;
+        *(f32 *)(state + 0x00) = -3.0f * sinf(angle * two);
+        *(f32 *)(state + 0x08) = two * sinf(angle * 3.0f);
+        if (elapsed > 10.0f) {
+            origin = *(s32 *)(state + 0x7C);
+            if (origin == 0) {
+                origin = *(s16 *)(state + 0x12);
+                *(s32 *)(state + 0x7C) = origin;
+            }
+            packed = *(s32 *)(state + 0x3C);
+            *(s16 *)(state + 0x12) = (u32)*(s16 *)(state + 0x12) -
+                (u32)(s8)(packed >> 16) * (u32)D_800BE9E4;
+            if ((s32)((u32)origin - (u32)*(s16 *)(state + 0x12)) > ((packed & 255) << 4)) {
+                *(s32 *)(state + 0x84) = 1;
+                state[0x4F] &= ~0x61;
+                state[0x4F] |= 0x20;
+            }
+        }
+    } else {
+        dx = D_800CC2D0[0].x_position - (f32)*(s16 *)(state + 0x10);
+        dz = D_800CC2D0[0].z_position - (f32)*(s16 *)(state + 0x14);
+        dx *= dx;
+        dz *= dz;
+        if (dx + dz > D_800A2F94) {
+            state[0x4F] &= ~0x61;
+            state[0x4F] |= 1;
+            origin = *(s32 *)(state + 0x7C);
+            *(s32 *)(state + 0x7C) = 0;
+            *(s32 *)(state + 0x84) = 0;
+            *(s32 *)(state + 0x80) = 0;
+            *(s16 *)(state + 0x12) = origin;
+        }
+    }
 }
 
 typedef struct HeightState151155C0 HeightState151155C0;
