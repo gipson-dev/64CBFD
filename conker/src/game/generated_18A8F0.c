@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "structs.h"
+s32 func_1505D024(struct127 *, s32, u16, s32);
 s32 func_10003C6C(s32, s32, s32, s32, s32);
 f32 func_1514462C(struct134 *);
 f32 func_15144598(struct134 *);
@@ -368,7 +369,7 @@ void func_1515F270(u8 *arg0, u8 *arg1) {
 }
 
 void func_1515F2B8(u8 *arg0, s32 arg1) {
-    func_1505D024(arg0, 0x6001D, *(u16 *) (arg0 + 0x7A), -1);
+    func_1505D024((struct127 *)arg0, 0x6001D, *(u16 *) (arg0 + 0x7A), -1);
 }
 
 void func_1515F2E8(u8 *arg0, u8 *arg1) {
@@ -398,7 +399,7 @@ s32 func_1515F850() {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515FB70.s")
 
 void func_1515FB94(u8 *arg0, s32 arg1) {
-    func_1505D024(arg0, 0x6002D, *(u16 *) (arg0 + 0x7A), -1);
+    func_1505D024((struct127 *)arg0, 0x6002D, *(u16 *) (arg0 + 0x7A), -1);
 }
 
 void func_1515FBC4(u8 *arg0, s32 arg1) {
@@ -414,13 +415,82 @@ void func_1515FBC4(u8 *arg0, s32 arg1) {
     } else {
         index = -1;
     }
-    func_1505D024(arg0, 0x6002E, *(u16 *) (arg0 + 0x7A), index);
+    func_1505D024((struct127 *)arg0, 0x6002E, *(u16 *) (arg0 + 0x7A), index);
 }
 
 void func_1515FC34(s32 arg0, u8 arg1) {
-    func_1505D024(arg0, 0x33, 0xC000, -1);
+    func_1505D024((struct127 *)arg0, 0x33, 0xC000, -1);
 }
 
-s32 func_1515FC60() {
-    return 0;
+typedef struct {
+    u8 retained00[0x120];
+    u8 disabled;
+} TriggerGate1515FC60;
+
+typedef struct {
+    u8 retained00[0x14];
+    f32 positionX;
+    u8 retained18[4];
+    f32 positionZ;
+    u8 retained20[0xC4];
+    s16 comparisonOffset;
+    u8 retainedE6[0x236];
+    TriggerGate1515FC60 *condition;
+} TriggerActor1515FC60;
+
+typedef struct {
+    s16 originX;
+    u8 retained02[2];
+    s16 originZ;
+    s16 thresholdUnits;
+    u8 retained08[0x10];
+    s32 handlerIndex;
+    u32 scaleUnits;
+} TriggerDescription1515FC60;
+
+extern f32 D_800A6534;
+s32 func_150AD960(s32, s32, s32, s32);
+void func_15136C3C(void *, u8, u8, u8, u8, u8, u8, s32);
+void func_15145A50(struct127 *);
+s32 func_1507CD64(struct127 *, s32);
+
+/* IDO rounds the signed word first, then adds 2^32 for a negative word.
+ * A direct native unsigned cast can round differently near 0x80000000. */
+#if defined(__sgi)
+#define triggerUnsignedFloat1515FC60(value) ((f32)(value))
+#else
+static f32 triggerUnsignedFloat1515FC60(u32 value) {
+    volatile f32 converted = (f32)(s32)value;
+
+    if ((s32)value < 0) {
+        converted += 4294967296.0f;
+    }
+    return converted;
+}
+#endif
+
+/* Apply the activation sequence when the linked gate and scaled distance pass. */
+void func_1515FC60(u8 *actorArg, u8 *trigger) {
+    TriggerActor1515FC60 *actor = (TriggerActor1515FC60 *)actorArg;
+    s32 measured;
+    f32 scale;
+    f32 threshold;
+
+    if (actor->condition == NULL || actor->condition->disabled != 0) {
+        return;
+    }
+    if (((TriggerDescription1515FC60 *)trigger)->scaleUnits != 0) {
+        scale = triggerUnsignedFloat1515FC60(((TriggerDescription1515FC60 *)trigger)->scaleUnits) * D_800A6534;
+        measured = func_150AD960(((TriggerDescription1515FC60 *)trigger)->originX, ((TriggerDescription1515FC60 *)trigger)->originZ,
+                                (s32)actor->positionX, (s32)actor->positionZ);
+        threshold = (f32)((TriggerDescription1515FC60 *)trigger)->thresholdUnits * scale -
+                    (f32)actor->comparisonOffset;
+        if ((f32)measured < threshold) {
+            return;
+        }
+    }
+    func_1505D024((struct127 *)actorArg, 0x2F, 0, -1);
+    func_15136C3C(actorArg, 1, 1, 1, 1, 0, 255, 1);
+    func_15145A50((struct127 *)actorArg);
+    func_1507CD64((struct127 *)actorArg, 6);
 }

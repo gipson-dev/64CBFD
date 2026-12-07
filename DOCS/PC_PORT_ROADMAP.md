@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Actor distance trigger matched - 2026-12-06
+
+[Actor distance trigger, Note 2920](WORKING_NOTES/2920-game-actor-distance-trigger-direct-match-20261206.md): `func_1515FC60` emits all 78 retail words/frame 64 directly from C, with the original dispatcher and distance helper qualified. Total **4,891 / 5,527 (88.49%)**; **84 more to the current 90% threshold**. Old build/evidence contents were preserved through verified compression.
+
+- [x] Qualify source/API, unsigned rounding, guest/SDK32 behavior, both padders, relocations, all 1,454 link inputs, full image and production recount.
+- [ ] Continue at `func_15008BF0`; retain the coupled decoder ABI, N269 rounding and remaining 27 absolute-stub/layout questions for final 90% acceptance.
+
+
 ## Framebuffer effect traversal matched - 2026-12-06
 
 [Framebuffer effect traversal, Note 2919](WORKING_NOTES/2919-game-framebuffer-effect-traversal-guarded-match-20261206.md): `func_1515FDA0` now matches all 117 retail words/frame 64, with its complete scheduler caller and both original transition queries qualified. Total **4,890 / 5,527 (88.47%)**; **85 more to the current 90% threshold**.
