@@ -1,6 +1,14 @@
 # Current Decomp Status
 
 
+## Mesh grouping and centroid rotation matched - 2026-12-07
+
+[Mesh centroid rotation, Note 2925](WORKING_NOTES/2925-game-mesh-centroid-rotation-match-20261207.md): `func_151196D4` matches all 153 words/frame64, with 101 direct words and 52 guards. Total **4,896 /5,527 (88.58%)**; **79 more to the current 90% threshold**.
+
+- [x] Qualify original caller/provider APIs, guest/SDK32 behavior, whole owner, both padders, guard controls, GNU rebases/faults, all 1,454 link inputs, complete image and production recount.
+- [ ] Continue Game matching; preserve private compiler investigations, decoder ABI, N269 rounding and 27 absolute-stub/layout questions.
+
+
 ## Packed oscillation updater matched - 2026-12-07
 
 [Packed oscillation updater, Note 2924](WORKING_NOTES/2924-game-packed-oscillation-updater-match-20261207.md): `func_15115368` matches all 150 words/frame 64 from 149 raw C words, 65 unmodified source words, 84 guards and one saved-RA insertion. Total **4,895 /5,527 (88.57%)**; **80 more to the current 90% threshold**.

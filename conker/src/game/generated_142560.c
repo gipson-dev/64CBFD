@@ -874,8 +874,81 @@ void func_151194D4(u8 *mesh, s16 *position, s32 squared_threshold, s32 group) {
     }
 }
 
-s32 func_151196D4() {
-    return 0;
+extern f32 D_800A315C;
+f32 func_150489B0(u8 angle);
+
+/* Group connected vertices, then rotate XZ positions by each group's centroid angle. */
+void func_151196D4(u8 *mesh) {
+    Vtx *vertices;
+    Vtx *cursor;
+    s32 index;
+    s32 group;
+    s32 threshold;
+    s32 pointX;
+    s32 pointZ;
+    s32 x;
+    s32 z;
+    s32 angle;
+    u8 inverseAngle;
+    f32 sine;
+    f32 cosine;
+    f32 scale;
+    f32 oldX;
+    f32 oldZ;
+
+    threshold = 100;
+    cursor = *(Vtx **)(mesh + 0x28);
+    if (*(u16 *)(mesh + 0x54) == 0x21 || *(u16 *)(mesh + 0x54) == 0x22) {
+        threshold = 400;
+    }
+    *(s32 *)(mesh + 0x84) = 1;
+    group = 0;
+    for (index = 0; index < *(u16 *)(mesh + 0x16); index++, cursor++) {
+        if (cursor->v.flag == 0) {
+            pointX = cursor->v.ob[0];
+            pointZ = cursor->v.ob[2];
+            if (threshold < (s32)((u32)(pointZ * pointZ) + (u32)(pointX * pointX))) {
+                group++;
+                cursor->v.flag = group;
+                func_151194D4(mesh, cursor->v.ob, threshold, group);
+            }
+        }
+    }
+    if (group != 0) {
+        scale = D_800A315C;
+        do {
+            vertices = *(Vtx **)(mesh + 0x28);
+            x = 0;
+            z = 0;
+            for (index = 0, cursor = vertices;
+                 index < *(u16 *)(mesh + 0x16); index++, cursor++) {
+                if (cursor->v.flag == group) {
+                    x = (s32)((u32)x + (u32)cursor->v.ob[0]);
+                    z = (s32)((u32)z + (u32)cursor->v.ob[2]);
+                }
+            }
+            if (x != 0 || z != 0) {
+                cursor = vertices;
+                angle = (u8)(s32)(func_150484A0((f32)x, (f32)z) * scale);
+                if (group < angle) {
+                    inverseAngle = -angle;
+                    sine = func_15048A40(inverseAngle);
+                    cosine = func_150489B0(inverseAngle);
+                    for (index = 0;
+                         index < *(u16 *)(mesh + 0x16); index++, cursor++) {
+                        if (cursor->v.flag == group) {
+                            oldZ = cursor->v.ob[2];
+                            oldX = cursor->v.ob[0];
+                            cursor->v.flag = (((group - 1) & 3) << 8) | angle;
+                            cursor->v.ob[0] = (s32)(oldZ * sine + oldX * cosine);
+                            cursor->v.ob[2] = (s32)(oldZ * cosine - oldX * sine);
+                        }
+                    }
+                }
+            }
+            group--;
+        } while (group != 0);
+    }
 }
 
 s32 func_15119938() {
