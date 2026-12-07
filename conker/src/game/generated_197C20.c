@@ -74,8 +74,61 @@ s32 func_1516CC58() {
     return 0;
 }
 
-s32 func_1516D0CC() {
-    return 0;
+typedef struct {
+    u8 reserved00[0x28];
+    f32 scale;
+    u8 reserved2C[0x0C];
+    f32 width;
+    f32 height;
+    u8 reserved40[0x18];
+    f32 angle;
+    f32 x;
+    f32 y;
+} TextClampRecord;
+typedef struct {
+    u8 reserved00[0x24];
+    f32 top, bottom, left, right;
+} TextClampBounds;
+extern u16 D_80090562, D_80090582;
+extern f32 D_800A6DE4, D_800A6DE8;
+/* The SDK stores the viewport base as a 32-bit address word. */
+extern s32 D_800BE628;
+#define TEXT_CLAMP_BOUNDS ((TextClampBounds *)(u32)D_800BE628)
+f32 cosf(f32);
+
+/* Keep the scaled, rotated text rectangle inside the current viewport. */
+void func_1516D0CC(TextClampRecord *record, f32 *x, f32 *y, f32 *unusedAngle) {
+    /* Retain all four rectangle edges while clipping each coordinate. */
+    enum { EDGE_RIGHT, EDGE_LEFT, EDGE_BOTTOM, EDGE_TOP };
+    f32 edges[4];
+    f32 margin, cosine, halfWidth, center, height, originalX;
+
+    margin = (((record->width / (f32)(u32)D_80090562) *
+               (f32)(u32)D_80090582) * 0.25f) * record->scale;
+    cosine = cosf(record->angle + D_800A6DE4);
+    halfWidth = record->width * 0.5f;
+    height = record->height;
+    originalX = *x;
+    edges[EDGE_BOTTOM] = *y;
+    center = (((cosine * halfWidth) * D_800A6DE8) * record->scale + originalX) - margin;
+    edges[EDGE_LEFT] = center - halfWidth;
+    edges[EDGE_RIGHT] = halfWidth + center;
+    edges[EDGE_TOP] = edges[EDGE_BOTTOM] - height;
+    if (record != 0) {
+        if (edges[EDGE_TOP] < TEXT_CLAMP_BOUNDS->top) {
+            *y = TEXT_CLAMP_BOUNDS->top + height;
+        } else if (TEXT_CLAMP_BOUNDS->bottom < edges[EDGE_BOTTOM]) {
+            *y = TEXT_CLAMP_BOUNDS->bottom;
+        }
+        originalX = *x;
+        if (edges[EDGE_LEFT] < TEXT_CLAMP_BOUNDS->left) {
+            *x = originalX - (edges[EDGE_LEFT] - TEXT_CLAMP_BOUNDS->left);
+        } else if (TEXT_CLAMP_BOUNDS->right < edges[EDGE_RIGHT]) {
+            *x = originalX + (TEXT_CLAMP_BOUNDS->right - edges[EDGE_RIGHT]);
+        }
+        *x = (f32)(s32)*x;
+        *y = (f32)(s32)*y;
+    }
 }
 
 void func_1516D2E0(u8 *arg0) {

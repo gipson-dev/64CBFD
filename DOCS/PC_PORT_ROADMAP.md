@@ -1,6 +1,14 @@
 # PC Port Roadmap located in another project folder
 
 
+## Text coordinate clamp matched - 2026-12-07
+
+[Text coordinate clamp, Note 2928](WORKING_NOTES/2928-game-text-coordinate-clamp-match-20261207.md): `func_1516D0CC` matches 133 words/frame 48 from 128 C words, 60 retained words, 70 guards and five scheduling/tail insertions. Total **4,899 / 5,527 (88.64%)**; **76 more to the current 90% threshold**.
+
+- [x] Qualify the four-argument API, both original callers and real cosine, guest/SDK32 aliases, owners/padders, guards/rebases/faults, full image and production recount.
+- [ ] Continue Game matching; preserve private investigations, coupled decoder ABI, N269 rounding and absolute-stub/layout questions.
+
+
 ## Swimming proximity callback matched - 2026-12-07
 
 [Swimming proximity, Note2927](WORKING_NOTES/2927-game-swimming-proximity-match-20261207.md): `func_150B10F0` matches131 words/frame88 from139 C words,83 retained words,56 guards and eight folded representation spills. Total **4,898 /5,527 (88.62%)**; **77 more to the current90% threshold**.
