@@ -50154,3 +50154,36 @@ generated_197C20,func_1516D0CC,0x1e8,0x46805220,0x468041a0,-,-,Normalize closed 
 generated_197C20,func_1516D0CC,0x1ec,0xe4c80000,0xe4c60000,-,-,Normalize closed rectangle FPR allocation and edge materialization schedule; retain retail pipeline delay and unreachable return tail,,,false
 generated_197C20,func_1516D0CC,0x1f8,0x3e00008,0x3e00008,-,-,Normalize closed rectangle FPR allocation and edge materialization schedule; retain retail pipeline delay and unreachable return tail,0x0,-,false
 generated_197C20,func_1516D0CC,0x1fc,0x0,0x3e00008,-,-,Normalize closed rectangle FPR allocation and edge materialization schedule; retain retail pipeline delay and unreachable return tail,0x0,-,false
+generated_DE5A0,func_150B17DC,0x1c,0x27a50038,0x27a5003c,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xa8,0x46805420,0x46805320,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xac,0x44812000,0x44818000,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xb4,0x46048400,0x46106300,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xbc,0xc4320000,0xc4240000,R_MIPS_LO16:D_8009F8C8,R_MIPS_LO16:D_8009F8C8,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xc0,0x46128302,0x46046302,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xd0,0x44813000,0x44819000,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xd8,0x46060202,0x46120182,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xe0,0xe60800b8,0xe60600b8,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xe8,0x44812000,0x44815000,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xec,0xc62a0018,0xc6280018,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xf4,0x44813000,0x44819000,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xf8,0xc61200b8,0xc60400b8,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0xfc,0x46045401,0x460a4401,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x104,0x46069202,0x46122182,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x124,0x44054000,0x44053000,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x140,0xc62a0014,0xc6280014,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x144,0xc7a40034,0xc7aa0034,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x150,0x46045400,0x460a4400,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x160,0xc7a60030,0xc7b20030,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x164,0xc632001c,0xc624001c,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x168,0x46069200,0x46122180,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x16c,0xe608001c,0xe606001c,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1a8,0xc44a0014,0xc4480014,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1ac,0xc452001c,0xc444001c,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1b0,0xc6240014,0xc62a0014,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1bc,0x46045301,0x460a4301,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1c4,0x46128381,0x46048381,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1d4,0x448d3000,0x448d9000,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1dc,0x44815000,0x44814000,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1e0,0x46803220,0x468091a0,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1e8,0x460a4102,0x46083282,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false
+generated_DE5A0,func_150B17DC,0x1ec,0xe6240040,0xe62a0040,-,-,Normalize closed linked-actor FPR allocation and private unused selector-index cell,,,false

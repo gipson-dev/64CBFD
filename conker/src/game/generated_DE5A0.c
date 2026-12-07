@@ -92,8 +92,45 @@ s32 func_150B1484() {
     return 0;
 }
 
-s32 func_150B17DC() {
-    return 0;
+extern f32 D_8009F8C4, D_8009F8C8;
+extern u8 D_800C3E78, D_800BE9A0;
+struct127 *func_1505EEB0(s32, s32 *);
+f32 func_150AD78C(f32);
+void func_1505A770(struct127 *);
+
+/* Position the linked actor, advance its phase and face the current player. */
+void func_150B17DC(struct127 *actor) {
+    struct127 *linked;
+    s32 index;
+    f32 x, z, y;
+
+    linked = func_1505EEB0(10, &index);
+    func_15056B08((s32)actor);
+    if (actor->unk1E5 == 2) {
+        actor->x_position = linked->x_position;
+        actor->z_position = linked->z_position;
+        actor->y_position = linked->y_position + ((f32)(actor->unk21C / 5) + 160.0f);
+        actor->y_velocity = 0.0f;
+        actor->gravity = D_8009F8C4;
+        actor->unk7E = 0;
+    } else {
+        linked->unkB8 = func_150AD78C((f32)(u32)actor->unk7E * D_8009F8C8) * 6.0f;
+        func_1505A770(actor);
+        linked->y_position = actor->y_position - 170.0f;
+        linked->unk13C = D_800C3E78 + 100;
+        func_1505A184(linked->unk7A, linked->unkB8 * -7.0f, 0.0f, &x, &z, &y);
+        linked->x_position = actor->x_position + x;
+        linked->z_position = actor->z_position + z;
+        linked->unk7A += D_800BE9A0 << 8;
+        actor->unk7E += D_800BE9A0;
+        linked->in_water = 0;
+        linked->xz_velocity = 0.0f;
+        linked->unk16C = 0.0f;
+        linked->unk170 = 0.0f;
+    }
+    actor->unk7A = func_1505A630(D_800CC2D0[0].x_position - actor->x_position,
+                         actor->z_position - D_800CC2D0[0].z_position, 0);
+    actor->unk40 = (f32)(s16)(actor->unk7A + 0x4000) * 0.0054931640625f;
 }
 
 s32 func_150B19E0() {

@@ -1,6 +1,14 @@
 # PC Port Roadmap located in another project folder
 
 
+## Linked actor position callback matched - 2026-12-07
+
+[Linked actor position, Note2929](WORKING_NOTES/2929-game-linked-actor-position-match-20261207.md): `func_150B17DC` matches129 words/frame64, with96 direct words and33 checked FPR/private-index guards. Total **4,900 /5,527 (88.66%)**; **75 more to the current90% threshold**.
+
+- [x] Qualify the actual dispatch, typed helpers and real selector, structural/guest/SDK32 aliases, both owners/padders, guards/rebases/faults, strict image and production recount.
+- [ ] Continue Game matching; keep cache-maintenance/frame investigations, decoder ABI, N269 rounding and absolute-stub/layout questions open.
+
+
 ## Text coordinate clamp matched - 2026-12-07
 
 [Text coordinate clamp, Note 2928](WORKING_NOTES/2928-game-text-coordinate-clamp-match-20261207.md): `func_1516D0CC` matches 133 words/frame 48 from 128 C words, 60 retained words, 70 guards and five scheduling/tail insertions. Total **4,899 / 5,527 (88.64%)**; **76 more to the current 90% threshold**.
