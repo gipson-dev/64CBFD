@@ -1,6 +1,14 @@
 # PC Port Roadmap located in another project folder
 
 
+## Depth clear and dividers matched - 2026-12-07
+
+[Depth clear and dividers, Note 2922](WORKING_NOTES/2922-game-depth-clear-dividers-direct-match-20261207.md): `func_151106A8` emits all 135 retail words/frame 32 directly from C, with no guards. Total **4,893 / 5,527 (88.53%)**; **82 more to the current 90% threshold**.
+
+- [x] Qualify command words/cursor, real caller window, original integer helpers, SDK32 behavior, both padders, relocations, all 1,454 link inputs, strict image and production recount.
+- [ ] Continue the ordinary Game queue. Keep `func_1502C408` and `func_15008BF0` private on their compiler mismatches; retain the decoder ABI, N269 rounding and 27 absolute-stub/layout questions.
+
+
 ## Framebuffer resampler matched - 2026-12-06
 
 [Framebuffer resampler, Note 2921](WORKING_NOTES/2921-game-framebuffer-resampler-direct-match-20261206.md): `func_150CE450` emits all 145 retail words/frame 48 directly from C, with no guards. Total **4,892 / 5,527 (88.51%)**; **83 more to the current 90% threshold**.

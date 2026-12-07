@@ -103,8 +103,41 @@ Gfx *func_15110600(Gfx *commands, f32 unusedX, f32 unusedY, f32 unusedZ) {
     return commands;
 }
 
-s32 func_151106A8() {
-    return 0;
+extern s32 D_800BE9C4;
+extern u8 D_800BEAC2;
+
+/* Clear depth once for the frame, then append the active split-screen dividers. */
+Gfx *func_151106A8(Gfx *commands) {
+    if (D_80082FA4 == 0) {
+        gDPPipeSync(commands++);
+        gDPSetOtherMode(commands++, G_CYC_FILL | G_TF_BILERP | G_TC_FILT | 0xF,
+        G_AC_NONE | G_ZS_PRIM | G_RM_NOOP | G_RM_NOOP2);
+        gDPSetCombineMode(commands++, G_CC_SHADE, G_CC_SHADE);
+        gDPSetColorImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b,
+        (u32)D_800BE620, D_800BE9C4);
+        gDPSetFillColor(commands++, ((u32)GPACK_ZDZ(G_MAXFBZ, 0) << 16) |
+        GPACK_ZDZ(G_MAXFBZ, 0));
+        commands = (Gfx *)func_1501A490(commands, 0xFF, 0, 0, 0, 0);
+        gDPFillRectangle(commands++, 2, 0, (u32)D_800BE620 - 2, D_800BE624);
+        gDPPipeSync(commands++);
+        commands = func_1501A680(commands);
+        if (D_80082FA0 != 0) {
+            gDPPipeSync(commands++);
+            commands = (Gfx *)func_1501A490(commands, 0xFF, 0, 0, 0, 0);
+            gDPSetFillColor(commands++, ((u32)GPACK_RGBA5551(0, 0, 0, 1) << 16) |
+            GPACK_RGBA5551(0, 0, 0, 1));
+            commands = func_1501A6CC(commands, 0, (D_800BE624 >> 1) - 6,
+            D_800BE620, (D_800BE624 >> 1) + 6);
+            if (D_80082FA0 != 1) {
+                commands = func_1501A6CC(commands, (D_800BE620 >> 1) - 1, 0,
+                (D_800BE620 >> 1) + 1, D_800BE624);
+            }
+            if (D_800BEAC2 != 0) {
+                commands = func_1501A6CC(commands, 0, 0, D_800BE620, D_800BE624);
+            }
+        }
+    }
+    return commands;
 }
 
 s32 func_151108C4() {
