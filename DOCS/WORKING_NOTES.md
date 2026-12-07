@@ -1,12 +1,20 @@
 # Working Notes
 
 
+## Randomized vector emitter matched - 2026-12-07
+
+[Randomized vector emitter, Note2933](WORKING_NOTES/2933-game-randomized-vector-emitter-match-20261207.md): `func_1514FF44` matches141 words/frame184:133 direct words and eight checked replacements, with explicit callback order and a proved12-byte vector mapping. Total **4,904 /5,527 (88.73%)**; **71 more to the current90% threshold**.
+
+- [x] Qualify both complete callers, actual vector providers, guest/SDK32, both padders, guards/rebases/faults, strict image and production recount.
+- [ ] Continue with `func_1518A3C0`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Extended owner effect packet matched - 2026-12-07
 
 [Extended owner effect packet, Note2932](WORKING_NOTES/2932-game-extended-owner-effect-packet-match-20261207.md): `func_1514EECC` matches145 words/frame288 through a proved unused frame gap, bit-transfer roles and independent initialization:75 direct words,70 checked replacements. Total **4,903 /5,527 (88.71%)**; **72 more to the current90% threshold**.
 
 - [x] Qualify the complete slot28 dispatcher, actual overlapping record extents, guest/SDK32, both padders, guards/rebases/faults, strict image and production recount.
-- [ ] Continue with `func_1514FF44`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_1514FF44` (Note2933); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Random-angle effect dispatcher matched - 2026-12-07

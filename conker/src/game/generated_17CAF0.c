@@ -27,7 +27,24 @@ extern u8 D_800A6038[];
 extern u8 D_800A5FE0[][3];
 void func_15169260(void *, s32, void *, u8);
 s32 func_150ADA20(void);
-s32 func_1514FF44(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4);
+typedef struct {
+    f32 position[3];
+    s16 countBase, countRange;
+    f32 radiusBase, radiusRange;
+    s16 durationBase, durationRange;
+    f32 valueBase1C, valueRange20;
+    u8 alphaBase, alphaRange, reserved26[2];
+    f32 valueBase28, valueRange2C;
+    u8 reserved30, selector, reserved32[2];
+    f32 chance34;
+    u8 mode38, reserved39[3];
+    f32 chance3C;
+} EffectEmitterSettings1514FF44;
+extern f32 D_800A5FF0;
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                  f32, f32, u8, s32, u8, u8, u8, s32);
+void func_1514FF44(CachedVectorBasis17CAF0 *, EffectEmitterSettings1514FF44 *,
+                   s32, u8, s32);
 
 /* Build triangle vectors and orient the normal toward the source vector. */
 void func_1514F640(u8 *source, u8 *output) {
@@ -95,11 +112,56 @@ void func_1514FEFC(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     u8 temp[0x2C];
 
     func_1514F640((u8 *)arg0, temp);
-    func_1514FF44(temp, arg1, arg2, arg3, arg4);
+    func_1514FF44((CachedVectorBasis17CAF0 *)temp,
+                   (EffectEmitterSettings1514FF44 *)arg1, arg2, arg3, arg4);
 }
 
-s32 func_1514FF44(u8 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    return 0;
+/* Emit randomized requests through the cached local vector basis. */
+void func_1514FF44(CachedVectorBasis17CAF0 *basis,
+                   EffectEmitterSettings1514FF44 *settings,
+                   s32 context, u8 channel, s32 extra) {
+    f32 velocity[3];
+    f32 radiusSample;
+    f32 valueSample1C;
+    f32 valueSample28;
+    f32 chanceSample34;
+    f32 chanceSample3C;
+    f32 cachedParameter;
+    u32 durationRandom;
+    u32 alphaRandom;
+    u32 remaining;
+
+    if (func_1514F6E8(basis) != 0) {
+        durationRandom = (u32)func_150ADA20();
+        remaining = durationRandom % ((u32)settings->countRange + 1U)
+                    + settings->countBase;
+        if (remaining != 0) {
+            cachedParameter = D_800A5FF0;
+            do {
+                radiusSample = func_150ADA68();
+                func_1514F808((f32 *)basis,
+                    radiusSample * settings->radiusRange + settings->radiusBase,
+                    velocity);
+                valueSample1C = func_150ADA68();
+                durationRandom = (u32)func_150ADA20();
+                alphaRandom = (u32)func_150ADA20();
+                valueSample28 = func_150ADA68();
+                chanceSample34 = func_150ADA68();
+                chanceSample3C = func_150ADA68();
+                func_151D9014(settings, velocity, settings->selector,
+                    valueSample1C * settings->valueRange20 + settings->valueBase1C,
+                    durationRandom % ((u32)settings->durationRange + 1U)
+                        + settings->durationBase,
+                    alphaRandom % ((u32)settings->alphaRange + 1U)
+                        + settings->alphaBase,
+                    valueSample28 * settings->valueRange2C + settings->valueBase28,
+                    chanceSample34 < settings->chance34,
+                    cachedParameter, cachedParameter, 1, context, settings->mode38,
+                    chanceSample3C < settings->chance3C, channel, extra);
+                remaining--;
+            } while (remaining != 0);
+        }
+    }
 }
 
 /* ABI-only placeholder; the 162-word effect-band helper remains unrecovered. */

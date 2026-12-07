@@ -50309,3 +50309,11 @@ generated_179F30,func_1514EECC,0x218,0xa3a000c4,0xa3a000bf,-,-,"Normalize proved
 generated_179F30,func_1514EECC,0x21c,0xa3b9006e,0xe7a200b0,-,-,"Normalize proved unused frame gap, preserved absolute packet addresses, COP1 bit-transfer roles and independent initialization",,,false
 generated_179F30,func_1514EECC,0x220,0xe7ac00b8,0xa3b90066,-,-,"Normalize proved unused frame gap, preserved absolute packet addresses, COP1 bit-transfer roles and independent initialization",,,false
 generated_179F30,func_1514EECC,0x238,0x27bd0128,0x27bd0120,-,-,"Normalize proved unused frame gap, preserved absolute packet addresses, COP1 bit-transfer roles and independent initialization",,,false
+generated_17CAF0,func_1514FF44,0x0,0x27bdff40,0x27bdff48,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
+generated_17CAF0,func_1514FF44,0x4c,0xafa700cc,0xafa700c4,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
+generated_17CAF0,func_1514FF44,0x90,0x8fb500d0,0x8fb500c8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
+generated_17CAF0,func_1514FF44,0x98,0x27b400b4,0x27b400a8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
+generated_17CAF0,func_1514FF44,0xb4,0x46002182,0x46040182,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
+generated_17CAF0,func_1514FF44,0x12c,0x46188482,0x4610c482,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
+generated_17CAF0,func_1514FF44,0x150,0x46144282,0x4608a282,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
+generated_17CAF0,func_1514FF44,0x230,0x27bd00c0,0x27bd00b8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
