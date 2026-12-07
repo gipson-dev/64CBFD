@@ -1,9 +1,56 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/DE5A0.s. */
+/* Recovered routines and remaining placeholders for asm/DE5A0.s. */
 
-s32 func_150B10F0() {
-    return 0;
+#include "structs.h"
+extern struct127 D_800CC2D0[];
+extern f32 D_800D1550[];
+/* The retail store alias is player zero's Y coordinate. */
+extern f32 D_800CC2E8;
+extern f32 D_8009F8A0, D_8009F8A4, D_8009F8A8;
+extern f32 D_8009F8AC, D_8009F8B0, D_8009F8B4, D_8009F8B8;
+f32 func_1505A6F8(struct127 *, struct127 *);
+u16 func_1505A630(f32, f32, s32);
+void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+void func_1505E650(struct127 *, u16, f32, f32, f32, f32, s32);
+
+/* Save the emitter position and draw a nearby swimming player inward. */
+void func_150B10F0(struct127 *actor) {
+    /* Preserve float representations in the SDK's integer snapshot fields. */
+    union { f32 value; u32 bits; } savedX, savedZ;
+    f32 distance, height, remaining;
+    f32 velocityX, velocityZ, velocityY;
+    u16 angle;
+
+    savedX.value = actor->x_position;
+    savedZ.value = actor->z_position;
+    actor->pad174 = savedX.bits;
+    actor->pad178 = savedZ.bits;
+    actor->immune = 100;
+    actor->unk40 = (f32)(s16)(actor->unk7A + 0x4000) * 0.0054931640625f;
+    if (func_1505A6F8(&D_800CC2D0[0], actor) < D_8009F8A0) {
+        distance = func_1505A6F8(actor, &D_800CC2D0[0]);
+        height = actor->y_position - D_800CC2D0[0].y_position;
+        if (height < 0.0f) height = 1000.0f;
+        else height = D_8009F8A4 - height * D_8009F8A8;
+        if (distance < height && D_800CC2D0[0].in_water == 1) {
+            savedX.bits = actor->pad174;
+            savedZ.bits = actor->pad178;
+            angle = func_1505A630(savedX.value - D_800CC2D0[0].x_position,
+                                 D_800CC2D0[0].z_position - savedZ.value, 0);
+            remaining = D_8009F8AC - distance;
+            if (remaining > D_8009F8B0) {
+                D_800CC2E8 = D_800CC2D0[0].y_position -
+                    ((remaining - 820.0f) * D_8009F8B4) * D_800D1550[0];
+            }
+            func_1505A184((u16)(angle - 0x3000),
+                         remaining * D_8009F8B8 + 5.0f, 0.0f,
+                         &velocityX, &velocityZ, &velocityY);
+            D_800CC2D0[0].unk164 = velocityX;
+            D_800CC2D0[0].unk168 = velocityZ;
+        }
+    }
+    func_1505E650(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 
 #include "structs.h"

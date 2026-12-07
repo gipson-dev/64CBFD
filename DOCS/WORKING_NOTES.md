@@ -1,6 +1,14 @@
 # Working Notes
 
 
+## Swimming proximity callback matched - 2026-12-07
+
+[Swimming proximity, Note2927](WORKING_NOTES/2927-game-swimming-proximity-match-20261207.md): `func_150B10F0` matches131 words/frame88 from139 C words,83 retained words,56 guards and eight folded representation spills. Total **4,898 /5,527 (88.62%)**; **77 more to the current90% threshold**.
+
+- [x] Qualify the original callback/helper APIs, guest/SDK32 behavior, whole owner, both padders, guards, GNU rebases/faults, complete image and production recount.
+- [ ] Continue Game matching; preserve private investigations, coupled decoder ABI, N269 rounding and absolute-stub/layout questions.
+
+
 ## Ring player reaction callback matched - 2026-12-07
 
 [Ring player reaction, Note2926](WORKING_NOTES/2926-game-ring-player-reaction-match-20261207.md): `func_150C9BDC` matches122 words/frame104 from121 C words,84 retained words,38 guards and one duplicated address word. Total **4,897 /5,527 (88.60%)**; **78 more to the current90% threshold**.
