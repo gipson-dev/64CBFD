@@ -1,5 +1,13 @@
 # Documentation
 
+
+## Framebuffer resampler matched - 2026-12-06
+
+[Framebuffer resampler, Note 2921](WORKING_NOTES/2921-game-framebuffer-resampler-direct-match-20261206.md): `func_150CE450` emits all 145 retail words/frame 48 directly from C, with no guards. Total **4,892 / 5,527 (88.51%)**; **83 more to the current 90% threshold**.
+
+- [x] Qualify callback/API, guest/SDK32 behavior, original dispatcher/copy routine, both padders, relocations, all 1,454 link inputs, strict image and production recount.
+- [ ] Continue at `func_1502C408`; `func_15008BF0` stays private on its frame mismatch. Retain the decoder ABI, N269 rounding and remaining 27 absolute-stub/layout questions.
+
 ## Actor distance trigger matched - 2026-12-06
 
 [Actor distance trigger, Note 2920](WORKING_NOTES/2920-game-actor-distance-trigger-direct-match-20261206.md): `func_1515FC60` emits all 78 retail words/frame 64 directly from C, with the original dispatcher and distance helper qualified. Total **4,891 / 5,527 (88.49%)**; **84 more to the current 90% threshold**. Old build/evidence contents were preserved through verified compression.

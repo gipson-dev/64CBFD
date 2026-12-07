@@ -57,8 +57,75 @@ s32 func_150CE200() {
     return 0;
 }
 
-s32 func_150CE450() {
-    return 0;
+typedef struct {
+    u8 retained00[0x10];
+    u32 step;
+    u8 enabled;
+    u8 retained15[3];
+    s32 firstX;
+    s32 firstY;
+    s32 lastX;
+    s32 lastY;
+    u8 retained28[8];
+    s16 sourceX[640];
+    s16 sourceY[480];
+} FrameRemapPayload150CE450;
+
+struct FrameEffectNode1515FDA0;
+extern s32 D_800BE620;
+
+/* Build the fixed-point source maps, then resample the framebuffer backwards. */
+void func_150CE450(struct FrameEffectNode1515FDA0 *record, void *framebuffer) {
+    FrameRemapPayload150CE450 *payload =
+        (FrameRemapPayload150CE450 *)((u8 *)record + 0x18);
+    u16 *pixels = (u16 *)framebuffer;
+    u32 fraction;
+    u32 sample;
+    u32 index;
+    s32 row;
+    s32 column;
+    s16 *xMap;
+    s16 *yMap;
+
+    if ((payload->enabled & 1) == 0) {
+        return;
+    }
+    xMap = payload->sourceX;
+    yMap = payload->sourceY;
+    fraction = 0;
+    sample = payload->firstX;
+    for (index = payload->firstX; index <= (u32)payload->lastX; index++) {
+        xMap[index] = sample;
+        fraction += payload->step;
+        if (fraction >= 0x10000) {
+            sample = index;
+            fraction -= 0x10000;
+        }
+    }
+    fraction = 0;
+    sample = payload->firstY;
+    for (index = payload->firstY; index <= (u32)payload->lastY; index++) {
+        yMap[index] = sample;
+        fraction += payload->step;
+        if (fraction >= 0x10000) {
+            sample = index;
+            fraction -= 0x10000;
+        }
+    }
+    for (row = payload->lastY; row >= payload->firstY; row--) {
+        if (row != payload->lastY &&
+            yMap[row + 1] == yMap[row]) {
+            memcpy((u8 *)framebuffer + (row * D_800BE620 + payload->firstX) * 2,
+                   (u8 *)framebuffer + ((row + 1) * D_800BE620 + payload->firstX) * 2,
+                   (payload->lastX - payload->firstX) * 2 + 2);
+        } else {
+            for (column = payload->lastX; column >= payload->firstX; column--) {
+                pixels[row * D_800BE620 + column] =
+                    pixels[yMap[row] * D_800BE620 +
+                           xMap[column]];
+            }
+        }
+    }
 }
 
 /* Retarget an embedded owner reference or release a matching reference. */
