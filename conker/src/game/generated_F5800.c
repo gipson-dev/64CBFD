@@ -354,8 +354,52 @@ void func_150C99B4(RingUpdate150C8A68 *owner,vertex *point,u8 angle,f32 unusedSi
 }
 
 
-s32 func_150C9BDC() {
-    return 0;
+extern struct127 D_800CC2D0[26];
+extern s32 D_800D121C;
+f32 sqrtf(f32 value);
+s32 func_1505D024(struct127 *player, s32 event, u16 angle, s32 value);
+
+/* React to players crossed by the ring; previousRadius is unused by retail. */
+void func_150C9BDC(RingUpdate150C8A68 *owner, f32 previousRadius) {
+    struct127 *player;
+    s32 state;
+    s32 type;
+    f32 x;
+    f32 z;
+    f32 distance;
+    f32 innerRadius;
+    f32 gap;
+
+    player = D_800CC2D0;
+    do {
+        state = player->interaction_state;
+        if (state != 0 && player->unk28 < 20.0f && player->immune == 0) {
+            type = player->id;
+            if (type == 0x53 || state == 1) {
+                x = player->x_position - owner->x;
+                z = player->z_position - owner->z;
+                distance = sqrtf(x * x + z * z);
+                innerRadius = distance - 100.0f;
+                if (type == 0x53 && player->unk13C == 0) {
+                    innerRadius -= 150.0f;
+                }
+                gap = owner->radius - innerRadius;
+                if (gap >= 0.0f && gap < 250.0f) {
+                    if (type == 0x53) {
+                        player->disable_run = 10;
+                        player->unk218 = 0;
+                        player->unk232 = 19;
+                        if (D_800CC2D0[player->unk124].unk65 != 0) {
+                            player->unk232 = 20;
+                        }
+                    } else {
+                        func_1505D024(player, 0x6000E, player->unk7A, -1);
+                    }
+                }
+            }
+        }
+        player++;
+    } while (player != (struct127 *)&D_800D121C);
 }
 
 typedef struct {

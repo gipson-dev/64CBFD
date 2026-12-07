@@ -49990,3 +49990,41 @@ generated_142560,func_151196D4,0x218,0xa60f0004,0xa60d0004,-,-,Normalize mesh gr
 generated_142560,func_151196D4,0x21c,0x96820016,0x96830016,-,-,Normalize mesh grouping register allocation and independent field/multiply scheduling,,,false
 generated_142560,func_151196D4,0x220,0x222082a,0x223082a,-,-,Normalize mesh grouping register allocation and independent field/multiply scheduling,,,false
 generated_142560,func_151196D4,0x234,0x96820016,0x96830016,-,-,Normalize mesh grouping register allocation and independent field/multiply scheduling,,,false
+generated_F5800,func_150C9BDC,0x4,0xafb3004c,0xafb10044,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x8,0x3c130000,0x808825,R_MIPS_HI16:D_800CC2D0,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0xc,0xafb10044,0xafbf0064,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x10,0x808825,0xafbe0060,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x14,0x26730000,0xafb7005c,R_MIPS_LO16:D_800CC2D0,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x18,0xafbf0064,0xafb60058,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x1c,0xafbe0060,0xafb50054,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x20,0xafb7005c,0xafb40050,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x24,0xafb60058,0xafb3004c,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x28,0xafb50054,0xafb20048,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x2c,0xafb40050,0xafb00040,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x30,0xafb20048,0xf7bc0038,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x34,0xafb00040,0xf7ba0030,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x38,0xf7bc0038,0xf7b80028,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x3c,0xf7ba0030,0xf7b60020,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x40,0xf7b80028,0xf7b40018,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x44,0xf7b60020,0xafa5006c,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x48,0xf7b40018,0x3c01437a,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x4c,0xafa5006c,0x4481e000,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x50,0x3c01437a,0x3c014316,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x54,0x4481e000,0x4481c000,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x58,0x3c014316,0x3c0142c8,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x5c,0x4481c000,0x4481b000,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x60,0x3c0142c8,0x3c0141a0,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x64,0x4481b000,0x3c100000,-,R_MIPS_HI16:D_800CC2D0,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x68,0x3c0141a0,0x3c160000,-,R_MIPS_HI16:D_800CC2D0,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x70,0x4480d000,0x4480d000,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",0x26d60000,R_MIPS_LO16:D_800CC2D0,false
+generated_F5800,func_150C9BDC,0x74,0x2608025,0x26100000,-,R_MIPS_LO16:D_800CC2D0,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x80,0x24160013,0x24150013,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x84,0x2415000a,0x2414000a,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x88,0x24140001,0x24130001,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0xc0,0x50720004,0x52430004,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0xc8,0x14540030,0x16620030,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x104,0x14720005,0x16430005,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x140,0x1472000d,0x1643000d,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x14c,0xa2150089,0xa2140089,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x158,0xa2160232,0xa2150232,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false
+generated_F5800,func_150C9BDC,0x160,0x2794021,0x2d94021,-,-,"Normalize player scan opening address schedule, closed saved-register allocation and commutative comparisons",,,false

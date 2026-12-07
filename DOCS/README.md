@@ -1,6 +1,14 @@
 # Documentation
 
 
+## Ring player reaction callback matched - 2026-12-07
+
+[Ring player reaction, Note2926](WORKING_NOTES/2926-game-ring-player-reaction-match-20261207.md): `func_150C9BDC` matches122 words/frame104 from121 C words,84 retained words,38 guards and one duplicated address word. Total **4,897 /5,527 (88.60%)**; **78 more to the current90% threshold**.
+
+- [x] Qualify the original callback/event APIs, guest/SDK32 behavior, whole owner and ring pool, both padders, guard controls, GNU rebases/faults, complete image and production recount.
+- [ ] Continue Game matching; preserve private investigations, coupled decoder ABI, N269 rounding and absolute-stub/layout questions.
+
+
 ## Mesh grouping and centroid rotation matched - 2026-12-07
 
 [Mesh centroid rotation, Note 2925](WORKING_NOTES/2925-game-mesh-centroid-rotation-match-20261207.md): `func_151196D4` matches all 153 words/frame64, with 101 direct words and 52 guards. Total **4,896 /5,527 (88.58%)**; **79 more to the current 90% threshold**.
