@@ -1,12 +1,20 @@
 # Working Notes
 
 
+## Extended owner effect packet matched - 2026-12-07
+
+[Extended owner effect packet, Note2932](WORKING_NOTES/2932-game-extended-owner-effect-packet-match-20261207.md): `func_1514EECC` matches145 words/frame288 through a proved unused frame gap, bit-transfer roles and independent initialization:75 direct words,70 checked replacements. Total **4,903 /5,527 (88.71%)**; **72 more to the current90% threshold**.
+
+- [x] Qualify the complete slot28 dispatcher, actual overlapping record extents, guest/SDK32, both padders, guards/rebases/faults, strict image and production recount.
+- [ ] Continue with `func_1514FF44`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Random-angle effect dispatcher matched - 2026-12-07
 
 [Random-angle effect dispatcher, Note2931](WORKING_NOTES/2931-game-random-angle-effect-dispatcher-match-20261207.md): `func_1514C858` matches135 body words/frame216, with118 direct words and17 checked role guards;3 alignment words remain fixed. The paired C caller is instruction-identical. Total **4,902 /5,527 (88.69%)**; **73 more to the current90% threshold**.
 
 - [x] Qualify signed formals/start words, original sine/RNG, both caller boundaries, guest/SDK32, both owners/padders, guard/rebase/fault/image and production gates.
-- [ ] Continue with `func_1514EECC`; retain the parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_1514EECC` (Note2932); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Line effect dispatcher matched - 2026-12-07
