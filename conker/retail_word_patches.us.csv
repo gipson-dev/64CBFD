@@ -50222,3 +50222,20 @@ generated_176A00,func_1514C470,0x1bc,0x4616e03c,0xb8403,-,-,"Normalize closed li
 generated_176A00,func_1514C470,0x1c0,0x4602c600,0x461ae03c,-,-,"Normalize closed line-dispatch FPR allocation, independent schedule and private delta spills",,,false
 generated_176A00,func_1514C470,0x1c4,0x460cd680,0x460cb580,-,-,"Normalize closed line-dispatch FPR allocation, independent schedule and private delta spills",,,false
 generated_176A00,func_1514C470,0x1cc,0x460ea500,0x460ec600,-,-,"Normalize closed line-dispatch FPR allocation, independent schedule and private delta spills",,,false
+generated_176A00,func_1514C858,0x4,0xf7ba0060,0xf7bc0068,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0xc,0xf7bc0068,0xf7ba0060,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x18,0x4486d000,0x4486e000,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x20,0x46007706,0x46007686,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0xe8,0x18d9021,0x18da021,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0xec,0x809825,0x809025,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0xf0,0xa0a025,0xa09825,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0xf8,0xe7a400a0,0xe7a400a4,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x10c,0x53001b,0x52001b,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x114,0x1d42021,0x1d32021,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x120,0x16600002,0x16400002,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x148,0xc7a800a0,0xc7a800a4,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x14c,0x8e420000,0x8e820000,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x16c,0x461a5300,0x461c5300,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x188,0xe7bc0018,0xe7ba0018,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x18c,0x4610e481,0x4610d481,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false
+generated_176A00,func_1514C858,0x190,0xe7ba001c,0xe7bc001c,-,-,"Normalize closed random-angle GPR/FPR roles, independent saved-pair order and private baseZ cell",,,false

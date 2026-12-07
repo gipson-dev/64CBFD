@@ -612,6 +612,48 @@ void func_1514C470(f32 x, f32 y, f32 z, f32 endX, f32 endY, f32 endZ,
 /* Note 313: original ROM implementation, retained as assembly until C conversion. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_176A00/func_1514C678.s")
 
-s32 func_1514C858() {
-    return 0;
+typedef s32 (*AngularCallback176A00)(s32, s16, f32, f32, f32, f32, f32, f32, s32, s32, f32, s32, f32, s32, u8);
+s32 func_150ADA20(void);
+
+/* Sample random angles while retaining the constructor's full start-angle word. */
+void func_1514C858(f32 x, f32 y, f32 z, f32 radius, s16 start,
+                   s16 low, s16 high, s16 count, u8 selector, s32 arg9,
+                   f32 arg10, s32 context, u8 channel) {
+    s16 span, minimum, index;
+    u8 angle;
+    f32 initialQuarter, initialSample, quarter, sample, baseX, baseZ, pointX, pointZ;
+    RadialCallback176A00 *entry;
+    AngularCallback176A00 callback;
+
+    initialQuarter = func_151423D8((u8)((s16)start - 64));
+    initialSample = func_151423D8((u8)start);
+    if ((s16)high < (s16)low) {
+        span = (s16)((s16)low - (s16)high + 1);
+        minimum = (s16)high;
+    } else {
+        span = (s16)((s16)high - (s16)low + 1);
+        minimum = (s16)low;
+    }
+    index = 0;
+    if ((s16)count > 0) {
+        baseX = radius * initialQuarter;
+        baseZ = radius * initialSample;
+        entry = &D_8008AA00[(u8)selector];
+        do {
+            angle = (u32)func_150ADA20() % (u32)(s32)span + (s32)minimum;
+            quarter = func_151423D8((u8)(angle - 64));
+            sample = func_151423D8(angle);
+            pointX = baseX * sample + x;
+            pointZ = baseZ * sample + z;
+            callback = (AngularCallback176A00)*entry;
+            if (callback != 0) {
+                if (!callback(3, index, pointX, y - radius * quarter, pointZ,
+                              x, y, z, angle, (s16)start, radius,
+                              arg9, arg10, context, (u8)channel)) {
+                    return;
+                }
+            }
+            index++;
+        } while (index < (s16)count);
+    }
 }

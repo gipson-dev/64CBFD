@@ -10,7 +10,7 @@ extern f32 D_8009FBC0[];
 void func_1512D748(void *, s32, s32);
 void func_15143134(f32 *, f32 *, u8 *);
 s32 func_150ADA20(void);
-void func_1514C858(f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+void func_1514C858(f32, f32, f32, f32, s16, s16, s16, s16, u8, s32, f32, s32, u8);
 u8 *func_151D8868(u8 *, s32, u8, s32);
 void func_151D3FF4(f32 *, u8, s32);
 /* Dispatch actor-linked effects; retain the retail slot-byte reloads. */

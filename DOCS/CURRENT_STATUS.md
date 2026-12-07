@@ -1,12 +1,20 @@
 # Current Decomp Status
 
 
+## Random-angle effect dispatcher matched - 2026-12-07
+
+[Random-angle effect dispatcher, Note2931](WORKING_NOTES/2931-game-random-angle-effect-dispatcher-match-20261207.md): `func_1514C858` matches135 body words/frame216, with118 direct words and17 checked role guards;3 alignment words remain fixed. The paired C caller is instruction-identical. Total **4,902 /5,527 (88.69%)**; **73 more to the current90% threshold**.
+
+- [x] Qualify signed formals/start words, original sine/RNG, both caller boundaries, guest/SDK32, both owners/padders, guard/rebase/fault/image and production gates.
+- [ ] Continue with `func_1514EECC`; retain the parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Line effect dispatcher matched - 2026-12-07
 
 [Line effect dispatcher, Note2930](WORKING_NOTES/2930-game-line-effect-dispatcher-match-20261207.md): `func_1514C470` matches130 words/frame168, with95 direct words and35 checked allocation/schedule guards. Total **4,901 /5,527 (88.67%)**; **74 more to the current90% threshold**.
 
 - [x] Qualify all four calls, both live vector contexts, arbitrary loop-state induction, guest/SDK32 boundaries, whole owner/padders, guards/rebases/faults, strict image and production recount.
-- [ ] Continue at `func_1514C858`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_1514C858` (Note2931); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Linked actor position callback matched - 2026-12-07
