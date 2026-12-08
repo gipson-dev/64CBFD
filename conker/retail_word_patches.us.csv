@@ -50425,3 +50425,24 @@ generated_15F680,func_151332DC,0x1e4,0x46081102,0x46121182,-,-,"Normalize all-pa
 generated_15F680,func_151332DC,0x1e8,0x46045180,0x46064280,-,-,"Normalize all-path-proved FP/register allocation, private spill permutation and repeated constants",,,false
 generated_15F680,func_151332DC,0x1ec,0x10000007,0xe60a0040,-,-,"Normalize all-path-proved FP/register allocation, private spill permutation and repeated constants",,,false
 generated_15F680,func_151332DC,0x1f0,0xe6060040,0x10000008,-,-,"Normalize all-path-proved FP/register allocation, private spill permutation and repeated constants",0x24020001,-,false
+game_32740,func_15005290,0xfc,0x3c160000,0x3c120000,R_MIPS_HI16:D_800DC2A0,R_MIPS_HI16:D_800DC2A0,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x100,0x26d60000,0x26520000,R_MIPS_LO16:D_800DC2A0,R_MIPS_LO16:D_800DC2A0,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x104,0xaec20000,0xae420000,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x11c,0xaec20004,0xae420004,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x128,0x3c160000,0x3c120000,R_MIPS_HI16:D_800BE620,R_MIPS_HI16:D_800BE2B0,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x12c,0x3c120000,0x3c130000,R_MIPS_HI16:D_800BE2B0,R_MIPS_HI16:D_800DBFF4,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x130,0x3c130000,0x3c160000,R_MIPS_HI16:D_800DBFF4,R_MIPS_HI16:D_800BE620,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x134,0x8025,0x26d60000,-,R_MIPS_LO16:D_800BE620,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x138,0x8825,0x26730000,-,R_MIPS_LO16:D_800DBFF4,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x13c,0x26730000,0x26520000,R_MIPS_LO16:D_800DBFF4,R_MIPS_LO16:D_800BE2B0,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x140,0x26520000,0x320a825,R_MIPS_LO16:D_800BE2B0,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x144,0x26d60000,0x8025,R_MIPS_LO16:D_800BE620,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x148,0x320a825,0x8825,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x16c,0x111a021,0x228a021,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x190,0x8fcb0000,0xa2600000,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x194,0x26100001,0x8fcb0000,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x198,0xa2600000,0x26100001,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x19c,0x170082b,0x263109a0,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x1a0,0x26520004,0x170082b,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x1a4,0x26730001,0x26520004,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false
+game_32740,func_15005290,0x1ac,0x263109a0,0x26730001,-,-,Normalize proved pointer-register lifetime and independent player-setup/loop scheduling,,,false

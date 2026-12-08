@@ -1,12 +1,20 @@
 # Documentation
 
 
+## Player storage setup matched - 2026-12-07
+
+[Player storage setup, Note2936](WORKING_NOTES/2936-game-player-storage-setup-match-20261207.md): `func_15005290` matches141 words/frame112:120 direct words and21 checked replacements, with the live allocation/loop ABI qualified. Total **4,907 /5,527 (88.78%)**; **68 more to the current90% threshold**.
+
+- [x] Qualify the complete caller, symbolic transfers, guest/SDK32, generic padder, guards/rebases/cuts, strict image and production recount.
+- [ ] Recover `func_150054C4`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Actor pulse callback matched - 2026-12-07
 
 [Actor pulse callback, Note2935](WORKING_NOTES/2935-game-actor-pulse-callback-match-20261207.md): `func_151332DC` matches141 words/frame56:62 retained words,75 checked replacements and four constant insertions. The actual lifetime callback ABI, live return and private float-slot mapping are qualified. Total **4,906 /5,527 (88.76%)**; **69 more to the current90% threshold**.
 
 - [x] Qualify the complete lifetime dispatcher, all-path spill proof, actual trig/copy, guest/SDK32, both padders, guards/rebases/faults, full image and production recount.
-- [ ] Continue with `func_15005290`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_15005290` (Note2936); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Tagged dynamics constructor matched - 2026-12-07

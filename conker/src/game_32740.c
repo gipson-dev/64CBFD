@@ -1,49 +1,69 @@
 #include <ultra64.h>
 
 #include "functions.h"
-#include "variables.h"
+/* Original setup storage: four player slots and two direct pointer slots. */
+extern struct108 *D_800DBFF0;
+extern u8 D_800DBFF4[4];
+extern void *D_800BE2B0[4];
+extern void *D_800DC020;
+extern void *D_800DC2B0;
+extern void *D_800DC2A0[2];
+extern void *D_800DC010;
+extern s32 D_80082FA0, D_800BE620, D_800894B0;
+extern s16 D_80089550;
 
-/* Generated placeholder declarations. */
-s32 func_15005290();
-s32 func_150054C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void *func_1502B5C8(s32 *byteSize, u32 depth, ...);
+s32 allocate_memory(s32 size, s32 region, s32 policy, s32 flag);
+void func_1512ABF8(void);
+void func_1512D238(void);
+
+/* Remaining unmatched neighbors. */
+s32 func_150054C4(struct108 *arg0, u32 arg1, s16 arg2, s32 arg3);
 s32 func_15005818();
-/* End generated placeholder declarations. */
 
-/* Non-matching C placeholders for asm/nonmatchings/game_32740/func_15005290.s. */
-s32 func_15005290() {
-    return 0;
+/* Load the player resource and initialize each allocated player record.
+ * Allocation counts are captured once; the loop bound and final size stay live.
+ * setupMode retains its incoming argument home across initialization calls.
+ */
+void func_15005290(s32 resourceKey, volatile s32 setupMode) {
+    /* The four-byte size output occupies its original eight-byte-aligned home. */
+    union {
+        s32 bytes;
+        u64 alignment;
+    } resourceSize;
+    u32 count;
+    u32 index;
+    u32 byteOffset;
+    struct108 *record;
+
+    D_800DC020 = func_1502B5C8(&resourceSize.bytes, 3, (s32)12, resourceKey, (s32)8);
+    D_80089550 = (s16)((u32)resourceSize.bytes / 24U);
+    count = (u32)D_80082FA0 + 1U;
+    D_800DBFF0 = (struct108 *)allocate_memory((s32)(count * 0x9A0U), 1, 1, 0);
+    D_800DC2B0 = (void *)allocate_memory((s32)(count * 0xB0U), 1, 0, 0);
+    D_800DC2A0[0] = (void *)allocate_memory((s32)(count << 6), 1, 1, 0);
+    D_800DC2A0[1] = (void *)allocate_memory((s32)(count << 6), 1, 1, 0);
+
+    index = 0;
+    byteOffset = 0;
+    do {
+        record = (struct108 *)((u8 *)D_800DBFF0 + byteOffset);
+        D_800BE2B0[index] = (void *)allocate_memory(
+            (s32)((u32)D_800BE620 << 1), 1, 2, 0);
+        func_150054C4(record, index, (s16)resourceKey, setupMode);
+        D_800DBFF4[index] = 0;
+        ++index;
+        byteOffset += 0x9A0U;
+    } while ((u32)D_80082FA0 >= index);
+
+    func_1512ABF8();
+    func_1512D238();
+    D_800894B0 = 0;
+    D_800DC010 = (void *)allocate_memory(
+        (s32)((u32)D_80082FA0 * 0x9A0U + 0x9A0U), 1, 2, 0);
 }
-// NON-MATCHING: first half ok, second half needs work
-// void func_15005290(s32 arg0, s32 arg1) {
-//     s32 pad0;
-//     s32 sp68;
-//     s32 pad1;
-//     s32 temp_s0;
-//     s32 i;
-//
-//     D_800DC020 = func_1502B5C8(&sp68, 3, 12, arg0, 8);
-//     D_80089550 = (sp68 / 24U);
-//     temp_s0 = D_80082FA0 + 1;
-//     D_800DBFF0 = allocate_memory(temp_s0 * 0x9A0, 1, 1, 0);
-//     D_800DC2B0 = allocate_memory(temp_s0 * 0xB0, 1, 0, 0);
-//     D_800DC2A0->unk0 = allocate_memory(temp_s0 << 6, 1, 1, 0);
-//     D_800DC2A0->unk4 = allocate_memory(temp_s0 << 6, 1, 1, 0);
-//
-//     i = 0;
-//     do {
-//         D_800BE2B0[i] = allocate_memory(D_800BE620 * 2, 1, 2, 0);
-//         func_150054C4(&D_800DBFF0[i], i, arg0, arg1);
-//         D_800DBFF4[i] = 0;
-//     } while (D_80082FA0 >= i++) ;
-//
-//     func_1512ABF8();
-//     func_1512D238();
-//     D_800894B0 = 0;
-//     D_800DC010 = allocate_memory((D_80082FA0 * 0x9A0) + 0x9A0, 1, 2, 0);
-// }
-
 /* Non-matching C placeholders for asm/nonmatchings/game_32740/func_150054C4.s. */
-s32 func_150054C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_150054C4(struct108 *arg0, u32 arg1, s16 arg2, s32 arg3) {
     return 0;
 }
 // NON-MATCHING: not a terrible start.
