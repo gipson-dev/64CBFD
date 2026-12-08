@@ -1,12 +1,20 @@
 # Documentation
 
 
+## Tagged dynamics constructor matched - 2026-12-07
+
+[Tagged dynamics constructor, Note2934](WORKING_NOTES/2934-game-tagged-dynamics-constructor-match-20261207.md): `func_1518A3C0` matches141 words/frame176:107 retained words,33 checked replacements and one repeated constant insertion. All124 escaped bytes and the13-argument ABI are qualified. Total **4,905 /5,527 (88.75%)**; **70 more to the current90% threshold**.
+
+- [x] Qualify all three complete parents, all-path symbolic records, actual RNG/factory/copies, guest/SDK32, both padders, guards/rebases/faults, strict image and production recount.
+- [ ] Continue with `func_151332DC`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Randomized vector emitter matched - 2026-12-07
 
 [Randomized vector emitter, Note2933](WORKING_NOTES/2933-game-randomized-vector-emitter-match-20261207.md): `func_1514FF44` matches141 words/frame184:133 direct words and eight checked replacements, with explicit callback order and a proved12-byte vector mapping. Total **4,904 /5,527 (88.73%)**; **71 more to the current90% threshold**.
 
 - [x] Qualify both complete callers, actual vector providers, guest/SDK32, both padders, guards/rebases/faults, strict image and production recount.
-- [ ] Continue with `func_1518A3C0`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_1518A3C0` (Note2934); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Extended owner effect packet matched - 2026-12-07
