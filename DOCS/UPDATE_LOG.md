@@ -1,12 +1,19 @@
 # Update Log
 
+## Animation-event walker private qualification - 2026-12-08
+
+[Note 2940](WORKING_NOTES/2940-game-animation-event-walker-private-qualification-20261208.md): `func_1506AD30` has a private candidate of 145 words with an 80-byte frame, with guest/SDK32, guard/rebase and access-boundary evidence. It is uncredited pending symbolic transformation, complete callers, shared-header dependencies and strict-image/production adoption. Accepted total remains **4,910 / 5,527 (88.84%)**, **65 more to 90%**.
+
+- [x] Freeze and independently bank the private candidate and completed focused evidence.
+- [ ] Finish the remaining gates before source/header/guard adoption and matching credit.
 
 ## Actor placement matched - 2026-12-08
 
 [Actor placement, Note2939](WORKING_NOTES/2939-game-actor-placement-match-20261208.md): `func_15085430` matches 184 words/frame 128 through 148 direct words and 36 checked replacements. All three original callers, connected camera/event routines and both ABI companion owners are qualified. Total **4,910 / 5,527 (88.84%)**; **65 more to the current 90% threshold**.
 
 - [x] Qualify source/layouts/ABI, symbolic transfer, guest/SDK32, complete callers, guards/rebases/access cuts, strict image and production recount.
-- [ ] Freeze this baseline and qualify `func_1506AD30`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Freeze the accepted baseline and begin private qualification of `func_1506AD30` (Note2940).
+- [ ] Finish its adoption gates; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
 
 
 
