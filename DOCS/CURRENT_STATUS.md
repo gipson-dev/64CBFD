@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Radial-motion emitter C match - 2026-12-08
+
+[Note 2942](WORKING_NOTES/2942-game-radial-motion-emitter-match-20261208.md): `func_151BC370` matches all 132 words/frame 144 through 112 direct words and twenty proved scheduling guards. Guest/native, the complete 178-word caller, all owner neighbors and the strict production image pass. Total **4,912 / 5,527 (88.87%)**, Game **4,239 / 4,854 (87.33%)**; zero drift and **63 more to 90%**.
+
+- [x] Qualify the registered six-float/state interface and full integer result.
+- [x] Complete semantic C, scheduling proof, guard/rebase and original-caller gates.
+- [x] Audit actual Make, independent whole image, production and both tools namespaces.
+- [ ] Continue the ordinary Game queue and retain the final inventory audit.
+
 ## Animation-event walker matched - 2026-12-08
 
 [Note 2941](WORKING_NOTES/2941-game-animation-event-walker-match-20261208.md): `func_1506AD30` matches all 145 words/frame 80 through 83 direct words and 62 proved replacements. All complete original callers, both C caller owners, the 698-owner SDK audit and strict production image pass. Total **4,911 / 5,527 (88.85%)**, Game **4,238 / 4,854 (87.31%)**; zero drift and **64 more to 90%**.

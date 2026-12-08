@@ -50610,3 +50610,23 @@ game_981E0,func_1506AD30,0x1e0,0x1831021,0x4b1821,-,-,Normalize animation-event 
 game_981E0,func_1506AD30,0x1e4,0xc4400000,0xc4600000,-,-,Normalize animation-event walker register allocation and equivalent payload transfer; cutpoint and caller proofs,,,false
 game_981E0,func_1506AD30,0x1f8,0x8d0e0000,0x8ced0000,-,-,Normalize animation-event walker register allocation and equivalent payload transfer; cutpoint and caller proofs,,,false
 game_981E0,func_1506AD30,0x1fc,0x55c0ffbf,0x55a0ffbf,-,-,Normalize animation-event walker register allocation and equivalent payload transfer; cutpoint and caller proofs,,,false
+generated_1E73B0,func_151BC370,0x90,0x3c01434a,0x3c010000,-,R_MIPS_HI16:D_800BE9A8,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0x94,0x44819000,0xc42c0000,-,R_MIPS_LO16:D_800BE9A8,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0x98,0x3c014350,0x3c01434a,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0x9c,0x44813000,0x44819000,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xa0,0x46120102,0x3c014350,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xa4,0x3c010000,0x44813000,R_MIPS_HI16:D_800AA838,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xa8,0xc42a0000,0x46120102,R_MIPS_LO16:D_800AA838,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xac,0xc7b2009c,0x3c010000,-,R_MIPS_HI16:D_800AA838,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xb0,0x3c010000,0xc42a0000,R_MIPS_HI16:D_800BE9A8,R_MIPS_LO16:D_800AA838,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xb4,0xc42c0000,0xc7b2009c,R_MIPS_LO16:D_800BE9A8,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xbc,0x46062200,0x44807000,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xc0,0x44807000,0x46062200,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xc4,0x46009107,0xe7ae006c,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xc8,0x460a4082,0xe7ae0070,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xcc,0xc7b2007c,0x46009107,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xd0,0xe7ae006c,0x460a4082,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xd4,0x460c2182,0xc7b2007c,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xd8,0xc7a400a0,0xe7ae0074,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xdc,0xe7ae0070,0x460c2182,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+generated_1E73B0,func_151BC370,0xe0,0xe7ae0074,0xc7a400a0,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
