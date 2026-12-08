@@ -20,8 +20,8 @@ void func_151B5BA0(struct127 *owner, struct127 *carried);
 void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_151700D8(f32 *, f32, f32, s32, f32, s32, s32, s32, u8, s32);
 
-/* Generated placeholder declarations. */
-s32 func_1506AD30();
+/* Owner-local forward declarations. */
+f32 func_1506AD30(struct127 *, f32, u8);
 void func_1506B3B8(void);
 void func_1506B634(u8 choiceCount);
 void func_1506BCC8(void);
@@ -57,7 +57,7 @@ s32 func_15073FA0();
 void func_150746F0(void);
 s32 func_15074C80();
 s32 func_1507515C();
-/* End generated placeholder declarations. */
+/* End owner-local forward declarations. */
 
 extern f32 D_80099F48;
 extern f32 D_8009A108;
@@ -75,9 +75,71 @@ void func_15103E40(struct127 *arg0, struct127 *arg1, struct17 *arg2, u8 arg3, s3
 void func_15143134(f32 *arg0, struct17 *arg1, s32 arg2);
 void func_151C329C(struct17 *arg0, s32 arg1, s32 arg2);
 void func_151DC484(struct17 *arg0, struct17 *arg1, s32 arg2, s32 arg3, s32 arg4);
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506AD30.s. */
-s32 func_1506AD30() {
-    return 0;
+/* Animation commands are twelve-byte records; the payload has raw word bits. */
+typedef struct {
+    f32 frame;
+    u8 retained04[3];
+    u8 command;
+    union { u32 word; f32 floating; } payload;
+} AnimationEvent1506AD30;
+
+extern void (*D_800863FC[])(void);
+extern u8 D_80099A30[];
+extern u8 D_800C365E;
+
+/* Execute due commands, restarting at a changed sequence's current frame. */
+f32 func_1506AD30(struct127 *actor, f32 frame, u8 mode) {
+    AnimationEvent1506AD30 *events;
+    AnimationEvent1506AD30 *event;
+    struct197 *state;
+
+    u32 sequence;
+    u8 command;
+    u8 allowed;
+    u8 *filter;
+
+
+    if (actor->unk5 == 4) {
+        return 0.0f;
+    }
+    D_800D1878 = 0.0f;
+    if (frame < actor->animationFrame) {
+        actor->unk138 = 0;
+    }
+    D_800D1880 = 1;
+    while ((events = (AnimationEvent1506AD30 *)actor->pad1C4) != 0 && (event = &events[actor->unk138])->frame <= frame &&
+           D_800D1880 != 0) {
+        if (event->frame < 900.0f) {
+            D_800D1580 = event->payload.word;
+            D_800D1874 = event->payload.floating;
+            state = actor->unk2D0;
+            sequence = state->animation.sequence;
+            if (D_800C35EA == 0 || D_800C365E != 0) {
+                command = ((AnimationEvent1506AD30 *)actor->pad1C4)[actor->unk138].command;
+                if (mode) {
+                    for (filter = D_80099A30; mode; filter++) {
+                        allowed = *filter;
+                        if (allowed == 0) {
+                            command = 0;
+                        }
+                        if (command == allowed) {
+                            break;
+                        }
+                    }
+                }
+                if (command != 0) {
+                    D_800863FC[command]();
+                    state = actor->unk2D0;
+                }
+            }
+            if (sequence != state->animation.sequence) {
+                frame = state->unk8;
+            } else {
+                actor->unk138++;
+            }
+        }
+    }
+    return D_800D1878;
 }
 void func_1506AF74(void) {
     if ((D_800D154C->unk100 & 8) != 0) {

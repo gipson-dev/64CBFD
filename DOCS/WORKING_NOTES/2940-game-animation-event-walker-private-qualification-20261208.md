@@ -1,5 +1,7 @@
 # Animation-event walker private qualification - 2026-12-08
 
+> Superseded by [Note 2941](2941-game-animation-event-walker-match-20261208.md): the candidate is now adopted. The timeline owner `generated_A9260.c` is also a semantic C caller; its qualification supersedes the original interface receipt's single-caller wording. The private checkpoint below records the earlier boundary.
+
 `func_1506AD30` has a complete private semantic C candidate with the retail
 **145-word / 580-byte** length and **80-byte frame**. **83 words emit directly**;
 62 expected-word replacements form a private normalization trial. There are

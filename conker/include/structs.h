@@ -1063,7 +1063,13 @@ typedef struct {
     f32 unk10;
     u8  pad14[0x4];
     f32 unk18;
-    u8  pad1C[0x20];
+    union {
+        u8 pad1C[0x20];
+        struct {
+            u8 retained1C[0x0C];
+            u32 sequence; /* 0x28: current animation sequence identity. */
+        } animation;
+    };
     s16 unk3C;
 } struct197;
 
@@ -1160,7 +1166,10 @@ struct struct127 {
     s8  unkB0;
     u8  padB1;
     u16 unkB2;  // (oxygen?)
-    s32 padB4;
+    union {
+        s32 padB4;
+        f32 animationFrame; /* 0xB4: previous animation-event frame. */
+    };
     f32 unkB8;  // used
     u32 padBC;
     /* 0xC0 */  f32 target_speed;

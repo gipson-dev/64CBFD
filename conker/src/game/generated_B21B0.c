@@ -11,7 +11,7 @@ typedef struct { struct127 *actor; u8 identity; } ActorPlacementEvent;
 extern struct127 *D_800D154C;
 extern u8 D_800C3E78;
 extern u8 D_800BE616;
-f32 func_1506AD30(struct127 *, f32, s32);
+f32 func_1506AD30(struct127 *, f32, u8);
 void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
 s32 func_1505D6F0(s32, s32);
 void func_15005818(struct108 *, struct127 *, PlayerSetupVector *);

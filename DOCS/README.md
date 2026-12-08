@@ -1,11 +1,18 @@
 # Documentation
 
+## Animation-event walker matched - 2026-12-08
+
+[Note 2941](WORKING_NOTES/2941-game-animation-event-walker-match-20261208.md): `func_1506AD30` matches all 145 words/frame 80 through 83 direct words and 62 proved replacements. All complete original callers, both C caller owners, the 698-owner SDK audit and strict production image pass. Total **4,911 / 5,527 (88.85%)**, Game **4,238 / 4,854 (87.31%)**; zero drift and **64 more to 90%**.
+
+- [x] Close symbolic, complete-caller, shared-header, tools replay, strict image and production adoption gates.
+- [ ] Continue Game matching; retain the parked ABI/frame/rounding and final inventory/layout audits.
+
 ## Animation-event walker private qualification - 2026-12-08
 
 [Note 2940](WORKING_NOTES/2940-game-animation-event-walker-private-qualification-20261208.md): `func_1506AD30` has a private candidate of 145 words with an 80-byte frame, with guest/SDK32, guard/rebase and access-boundary evidence. It is uncredited pending symbolic transformation, complete callers, shared-header dependencies and strict-image/production adoption. Accepted total remains **4,910 / 5,527 (88.84%)**, **65 more to 90%**.
 
 - [x] Freeze and independently bank the private candidate and completed focused evidence.
-- [ ] Finish the remaining gates before source/header/guard adoption and matching credit.
+- [x] Completed source/header/guard adoption and matching credit in Note 2941.
 
 ## Actor placement matched - 2026-12-08
 
@@ -13,7 +20,8 @@
 
 - [x] Qualify source/layouts/ABI, symbolic transfer, guest/SDK32, complete callers, guards/rebases/access cuts, strict image and production recount.
 - [x] Freeze the accepted baseline and begin private qualification of `func_1506AD30` (Note2940).
-- [ ] Finish its adoption gates; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Finish `func_1506AD30` adoption gates (Note2941).
+- [ ] Retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
 
 
 

@@ -5,7 +5,7 @@
 extern f32 D_8009B688;
 extern u8 D_800B85A4[];
 extern s32 func_150229E4(struct127 *actor);
-extern f32 func_1506AD30(struct127 *actor, f32 frame, s32 mode);
+extern f32 func_1506AD30(struct127 *actor, f32 frame, u8 mode);
 extern u8 D_800BEA0C;
 extern u8 D_800C365E[];
 
@@ -169,7 +169,7 @@ void func_1507BDB0(struct197 *input, f32 step, struct127 *actor, s32 mode) {
             func_1506AD30(D_800D154C, state->frame, 0);
         }
         /* The final event helper can replace the frame before publication. */
-        *(f32 *)&actor->padB4 = state->frame;
+        actor->animationFrame = state->frame;
     }
 }
 
