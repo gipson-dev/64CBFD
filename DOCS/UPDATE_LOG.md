@@ -1,5 +1,9 @@
 # Update Log
 
+## Matrix-to-quaternion private qualification - 2026-12-08
+
+[Note 2946](WORKING_NOTES/2946-game-matrix-quaternion-private-qualification-and-build-cleanup-20261208.md): banked the semantic `func_15049CB8` recovery and passing guest/SDK32 evidence without installing its oversized candidate. Old-build compression reduced stored size by 1.217 GB with all file hashes preserved. Matching credit is unchanged at **4,915 / 5,527 (88.93%)**.
+
 ## Terrain-scatter C match - 2026-12-08
 
 [Note 2945](WORKING_NOTES/2945-game-terrain-scatter-match-20261208.md): `func_150E42F8` matches all 135 words/frame 128 through 128 direct words and seven proved scheduling/role guards. Guest/SDK32, the complete original caller, all eight owner neighbors and strict production image pass. The old-build cleanup preserves independent recovery copies. Total **4,915 / 5,527 (88.93%)**, Game **4,242 / 4,854 (87.39%)**; zero drift and **60 more to 90%**.
