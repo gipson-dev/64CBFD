@@ -1,4 +1,5 @@
 #include <ultra64.h>
+void *memcpy(void *, const void *, unsigned int);
 typedef void (*LinkedEventCallback15F680)(u8 *, u8 *, u8);
 extern LinkedEventCallback15F680 D_800899F8[];
 void func_151B9660(u8 *);
@@ -369,9 +370,80 @@ s32 func_15132DDC() {
     return 0;
 }
 
-s32 func_151332DC() {
-    return 0;
+
+typedef struct {
+    u8 retained00[0x10];
+    f32 displacementScale, field14;
+    u8 retained18[8];
+    f32 xRotation, yRotation, zRotation;
+    f32 xScale, yScale, zScale;
+    f32 xPosition, yPosition, zPosition;
+    u8 retained44[12];
+    f32 xAngularVelocity, yAngularVelocity, zAngularVelocity;
+    u8 retained5C[4];
+    u32 flags;
+    u8 retained64[0xD0];
+    f32 baseX, baseY, baseZ;
+    u8 retained140[4];
+    f32 field144;
+    u8 pulseFlags, phase;
+    s8 heading;
+} ActorPulse151332DC;
+extern f32 D_800BE9A4;
+f32 func_151423D8(u8);
+
+/* Advance the actor's pulse scale/offset and optional angular motion. */
+s32 func_151332DC(u8 *actor) {
+    ActorPulse151332DC *state = (ActorPulse151332DC *)actor;
+    f32 wave;
+    f32 plus;
+    f32 minus;
+    f32 quarter;
+    f32 sample;
+    f32 displacement;
+    u8 phase;
+
+    state->xScale = 1.0f;
+    state->yScale = 1.0f;
+    state->zScale = 1.0f;
+    if (state->flags & 0x40) {
+        state->xRotation += state->xAngularVelocity * D_800BE9A4;
+        state->yRotation += state->yAngularVelocity * D_800BE9A4;
+        state->zRotation += state->zAngularVelocity * D_800BE9A4;
+    }
+    phase = state->phase += (u32)(s32)(576.0f * state->field144) *
+        (u32)D_800BE9E4;
+    if (phase < 0x80) {
+        sample = func_151423D8((u8)(phase - 0x40));
+        wave = (1.0f - state->field14) * (1.0f - state->field144) * sample;
+        if (state->pulseFlags & 8) {
+            plus = 1.0f + wave;
+            minus = 1.0f - wave;
+            state->xScale *= plus;
+            state->yScale *= minus;
+            state->zScale *= plus;
+            state->yPosition = state->baseY - wave * state->displacementScale;
+        }
+        if (state->pulseFlags & 0x10) {
+            plus = 1.0f + wave;
+            minus = 1.0f - wave;
+            quarter = func_151423D8((u8)(state->heading - 0x40));
+            sample = func_151423D8((u8)state->heading);
+            state->xScale *= minus;
+            state->yScale *= plus;
+            state->zScale *= minus;
+            displacement = wave * state->displacementScale;
+            state->xPosition = state->baseX - displacement * sample;
+            state->zPosition = state->baseZ + displacement * quarter;
+        }
+    } else {
+        memcpy(&state->xPosition, &state->baseX, 12);
+        state->phase = 0;
+        state->pulseFlags &= ~0x18;
+    }
+    return 1;
 }
+
 
 s32 func_15133510(Mtx *output, u8 *source) {
     func_151424F4(output,

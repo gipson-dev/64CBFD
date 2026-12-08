@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
 
+## Actor pulse callback matched - 2026-12-07
+
+[Actor pulse callback, Note2935](WORKING_NOTES/2935-game-actor-pulse-callback-match-20261207.md): `func_151332DC` matches141 words/frame56:62 retained words,75 checked replacements and four constant insertions. The actual lifetime callback ABI, live return and private float-slot mapping are qualified. Total **4,906 /5,527 (88.76%)**; **69 more to the current90% threshold**.
+
+- [x] Qualify the complete lifetime dispatcher, all-path spill proof, actual trig/copy, guest/SDK32, both padders, guards/rebases/faults, full image and production recount.
+- [ ] Continue with `func_15005290`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Tagged dynamics constructor matched - 2026-12-07
 
 [Tagged dynamics constructor, Note2934](WORKING_NOTES/2934-game-tagged-dynamics-constructor-match-20261207.md): `func_1518A3C0` matches141 words/frame176:107 retained words,33 checked replacements and one repeated constant insertion. All124 escaped bytes and the13-argument ABI are qualified. Total **4,905 /5,527 (88.75%)**; **70 more to the current90% threshold**.
 
 - [x] Qualify all three complete parents, all-path symbolic records, actual RNG/factory/copies, guest/SDK32, both padders, guards/rebases/faults, strict image and production recount.
-- [ ] Continue with `func_151332DC`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_151332DC` (Note2935); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Randomized vector emitter matched - 2026-12-07
