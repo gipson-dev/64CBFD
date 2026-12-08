@@ -26,6 +26,21 @@ extern s32 D_800A4260;
 extern f32 D_800A4264;
 void func_15152190(Configuration161520 *, s32 *, f32 *, s32, f32, u8, u8, s32);
 
+
+typedef struct {
+    u8 kind, identity, reserved02[10], priority, reserved0D[3];
+    f32 extent, damping, firstExtent, secondExtent;
+    u8 reserved20[12];
+    f32 timer, mode;
+    u8 reserved34[4];
+    f32 position[3];
+    f32 velocity[3];
+    f32 rotationVelocity[3];
+    f32 friction;
+    u32 flags;
+} ReboundEffect161520;
+extern f32 D_800A486C, D_800A4870;
+
 /* Generated placeholder declarations. */
 s32 func_15134070(u8 *actor);
 s32 func_1513418C();
@@ -53,7 +68,7 @@ void func_15138120(struct102 *, s32, u8);
 struct ActorEffectSurface;
 void func_151382E0(Position161520 *, s32, struct ActorEffectSurface *, u8, s32);
 s32 func_15138424();
-s32 func_151389A8();
+s32 func_151389A8(ReboundEffect161520 *, f32, f32, f32, f32, s32);
 void func_15138BC0(struct102 *actor, u8 group, s32 context);
 s32 func_15138C80();
 s32 func_15138E98();
@@ -693,10 +708,54 @@ void func_151382E0(Position161520 *position, s32 type, struct ActorEffectSurface
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15138424.s. */
 s32 func_15138424() {
     return 0;
-}/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_151389A8.s. */
-s32 func_151389A8() {
-    return 0;
 }
+
+
+/* Damp a ground rebound, stop small motion and emit the contact effect. */
+s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
+                 f32 previousZ, f32 groundHeight, s32 surfaceAddress) {
+    struct17 point;
+    u32 second;
+    u32 first;
+    f32 noise;
+    s32 kind;
+
+    state->position[1] = state->extent + groundHeight;
+    state->velocity[0] *= state->damping;
+    state->velocity[1] *= -state->damping;
+    state->velocity[2] *= state->damping;
+    state->rotationVelocity[0] *= state->damping;
+    state->rotationVelocity[1] *= state->damping;
+    state->rotationVelocity[2] *= state->damping;
+    if (fabsf(state->velocity[1]) < 4.0f) {
+        state->velocity[0] = 0.0f;
+        state->flags &= 0xFFFFFF96U;
+        state->velocity[1] = 0.0f;
+        state->velocity[2] = 0.0f;
+        state->rotationVelocity[0] = 0.0f;
+        state->rotationVelocity[1] = 0.0f;
+        state->rotationVelocity[2] = 0.0f;
+        state->friction = 0.0f;
+    }
+    if (state->mode != 2.0f) {
+        point.unk0 = state->position[0];
+        point.unk4 = groundHeight;
+        point.unk8 = state->position[2];
+        if (state->mode == 0.0f) kind = 0;
+        else kind = 1;
+        noise = func_150ADA68();
+        first = (u32)func_150ADA20();
+        second = (u32)func_150ADA20();
+        func_151D9B8C((u8)kind,
+            (noise * D_800A486C + D_800A4870) *
+                ((state->firstExtent + state->secondExtent) * 0.5f),
+            (u8)(first % 101U + 100U), surfaceAddress, &point,
+            (s16)(second % 101U + 80U), 1, 1, 0, state->priority, state->identity);
+        state->timer = 0.0f;
+    }
+    return 1;
+}
+
 
 /* Actor point effects are compiled in game/translation_units/161520_actor_point_effects.c. */
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15138C80.s. */

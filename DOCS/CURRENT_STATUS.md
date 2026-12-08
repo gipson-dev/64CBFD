@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Ground-rebound effect C match - 2026-12-08
+
+[Note 2943](WORKING_NOTES/2943-game-ground-rebound-effect-match-20261208.md): `func_151389A8` matches all 134 words/frame 96 through 104 direct words and thirty proved allocation/scheduling guards. Guest/native, both complete original callers, all owner neighbors and the strict production image pass. Total **4,913 / 5,527 (88.89%)**, Game **4,240 / 4,854 (87.35%)**; zero drift and **62 more to 90%**.
+
+- [x] Qualify all six callback arguments, full surface address and constant integer result.
+- [x] Complete C, universal transfer, guest/native, caller and guard/rebase gates.
+- [x] Audit the two-compiler Make recipe, whole image, production and both tools namespaces.
+- [ ] Qualify `func_15084A18` next; retain the final symbol/span inventory audit.
+
 ## Radial-motion emitter C match - 2026-12-08
 
 [Note 2942](WORKING_NOTES/2942-game-radial-motion-emitter-match-20261208.md): `func_151BC370` matches all 132 words/frame 144 through 112 direct words and twenty proved scheduling guards. Guest/native, the complete 178-word caller, all owner neighbors and the strict production image pass. Total **4,912 / 5,527 (88.87%)**, Game **4,239 / 4,854 (87.33%)**; zero drift and **63 more to 90%**.

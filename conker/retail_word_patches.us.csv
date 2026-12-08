@@ -50630,3 +50630,33 @@ generated_1E73B0,func_151BC370,0xd4,0x460c2182,0xc7b2007c,-,-,Normalize independ
 generated_1E73B0,func_151BC370,0xd8,0xc7a400a0,0xe7ae0074,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
 generated_1E73B0,func_151BC370,0xdc,0xe7ae0070,0x460c2182,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
 generated_1E73B0,func_151BC370,0xe0,0xe7ae0074,0xc7a400a0,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
+game_161520,func_151389A8,0xd0,0x44801000,0x46128032,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xd4,0x46128032,0x0,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xd8,0x0,0x4503004a,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xdc,0x45030049,0x24020001,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xe0,0x24020001,0xc6040038,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xe4,0xc6040038,0xe7ac0058,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xe8,0xe7ac0058,0x44804000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xec,0x24180001,0xe7a40054,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xf0,0xe7a40054,0xc6060040,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xf4,0xc6060040,0x24180001,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0xfc,0xc6080030,0xc60a0030,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x100,0x46081032,0x460a4032,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x108,0x45020004,0x45030004,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x10c,0xafb80044,0xafa00044,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x114,0xafa00044,0xafb80044,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x118,0xafb80044,0xafa00044,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x148,0xc4300000,0xc4320000,R_MIPS_LO16:D_800A486C,R_MIPS_LO16:D_800A486C,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x14c,0xc7aa0048,0xc7b00048,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x154,0x46105482,0x46128102,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x15c,0xc4240000,0xc4260000,R_MIPS_LO16:D_800A4870,R_MIPS_LO16:D_800A4870,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x160,0xc60a001c,0xc610001c,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x164,0xc6080018,0xc60a0018,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x170,0x46049180,0x46062200,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x174,0x44819000,0x44812000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x17c,0x460a4400,0x46105480,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x18c,0x46128102,0x46049182,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x1a8,0x46043202,0x46064282,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x1b8,0x44801000,0x30c800ff,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x1bc,0x30c800ff,0x44801000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
+game_161520,func_151389A8,0x1c4,0x44054000,0x44055000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
