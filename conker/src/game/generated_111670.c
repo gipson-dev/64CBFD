@@ -39,9 +39,8 @@ void func_150E41C0(void) {
     D_800D99F0[1] = y;
 }
 
-s32 func_150E42F8() {
-    return 0;
-}
+/* Defined in game/translation_units/111670_ground_scatter.c. */
+void func_150E42F8(s32 attempts);
 
 void func_150E4514(s32 arg0) {
     func_150E41C0();

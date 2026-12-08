@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Terrain-scatter C match - 2026-12-08
+
+[Note 2945](WORKING_NOTES/2945-game-terrain-scatter-match-20261208.md): `func_150E42F8` matches all 135 words/frame 128 through 128 direct words and seven proved scheduling/role guards. Guest/SDK32, the complete original caller, all eight owner neighbors and strict production image pass. The old-build cleanup preserves independent recovery copies. Total **4,915 / 5,527 (88.93%)**, Game **4,242 / 4,854 (87.39%)**; zero drift and **60 more to 90%**.
+
+- [x] Recover signed terrain sampling, retained triangle output and the complete typed call interface.
+- [x] Qualify the split owner, instruction relation, guest/native, parent and guard/rebase gates.
+- [x] Verify actual Make, strict image, production and both tools namespaces; clean archived old builds.
+- [ ] Qualify `func_15049CB8` next and retain the final symbol/span inventory audit.
+
 ## Shared-resource expiration C match - 2026-12-08
 
 [Note 2944](WORKING_NOTES/2944-game-shared-resource-expiration-match-20261208.md): `func_15084A18` matches all 134 words/frame 120 through complete semantic C and 84 proved normalization rows. Guest/native, the complete 412-word frame driver, all owner neighbors and the strict production image pass. Its caller's void declaration is repaired without changing its object. Total **4,914 / 5,527 (88.91%)**, Game **4,241 / 4,854 (87.37%)**; zero drift and **61 more to 90%**.
@@ -7,7 +16,7 @@
 - [x] Recover the resource/timer cleanup and qualify its void interface and complete caller.
 - [x] Complete symbolic, guest/SDK32, guard/rebase and all owner gates.
 - [x] Verify actual two-owner Make, strict image, production and both tools namespaces.
-- [ ] Qualify `func_150E42F8` next; retain the final symbol/span inventory audit.
+- [x] Qualify `func_150E42F8` in Note 2945; retain the final symbol/span inventory audit.
 
 ## Ground-rebound effect C match - 2026-12-08
 

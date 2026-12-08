@@ -900,3 +900,18 @@ endif
 
 # Ground-effect presets retain the original seventeen-entry switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A811C
+
+
+ifeq ($(VERSION),us)
+# Keep the unrecovered effect emitter's placeholder unchanged while giving
+# terrain scatter its recovered mixed float/integer call prototype.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
+        $(SRC_DIR)/game/generated_111670.c $(SRC_DIR)/game/translation_units/111670_ground_scatter.c \
+        $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.scatter.compact $(SRC_DIR)/game/translation_units/111670_ground_scatter.c
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) generated_111670 $@.padded.s \
+		--function-object func_150E42F8=$@.scatter.compact --word-patches retail_word_patches.us.csv
+	$(AS) $(ASFLAGS) -o $@ $@.padded.s
+	rm -f $@.compact $@.scatter.compact $@.padded.s
+endif
