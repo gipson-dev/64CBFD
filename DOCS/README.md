@@ -1,12 +1,20 @@
 # Documentation
 
 
+## Player position setup matched - 2026-12-08
+
+[Player position setup, Note2938](WORKING_NOTES/2938-game-player-position-setup-match-20261208.md): `func_15005818` emits all 145 words directly from C, frame 80, with no guards. The original query wrapper, command queue and complete parent are qualified. Total **4,909 / 5,527 (88.82%)**; **66 more to the current 90% threshold**.
+
+- [x] Qualify interfaces/layouts, direct original identity, guest/SDK32, complete parent, rebases/access cuts, strict image and production recount.
+- [ ] Qualify and recover `func_15085430`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Player record setup matched - 2026-12-08
 
 [Player record setup, Note2937](WORKING_NOTES/2937-game-player-record-setup-match-20261208.md): `func_150054C4` matches 213 words/frame 40 through 148 direct words, 65 checked replacements and one pipeline-NOP omission. Both complete callers and execution of the final C are qualified. Total **4,908 / 5,527 (88.80%)**; **67 more to the current 90% threshold**.
 
 - [x] Qualify local layouts, symbolic transfers, guest/SDK32, complete callers, guards/rebases/cuts, strict image and production recount.
-- [ ] Recover `func_15005818`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_15005818` (Note2938); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Player storage setup matched - 2026-12-07

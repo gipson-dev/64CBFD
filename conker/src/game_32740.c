@@ -124,9 +124,56 @@ typedef struct {
     u8 pad8C0[0xE0];
 } PlayerSetupView;
 
-/* Remaining unmatched neighbors. */
+/* This view retains the position routine's measured field representations. */
+typedef struct {
+    u8 pad000[0x23C];
+    /* 0x23C */ u8 unk23C;
+    u8 pad23D[0x3F];
+    /* 0x27C */ PlayerSetupVector unk27C;
+    u8 pad288[0x1C];
+    /* 0x2A4 */ PlayerSetupVector unk2A4;
+    /* 0x2B0 */ PlayerSetupVector unk2B0;
+    /* 0x2BC */ PlayerSetupVector unk2BC;
+    u8 pad2C8[0x18];
+    /* 0x2E0 */ PlayerSetupVector unk2E0;
+    /* 0x2EC */ PlayerSetupVector unk2EC;
+    /* 0x2F8 */ PlayerSetupVector unk2F8;
+    /* 0x304 */ PlayerSetupVector unk304;
+    u8 pad310[0x38];
+    /* 0x348 */ f32 unk348;
+    /* 0x34C */ f32 unk34C;
+    u8 pad350[0x4];
+    /* 0x354 */ f32 unk354;
+    /* 0x358 */ f32 unk358;
+    /* 0x35C */ f32 unk35C;
+    /* 0x360 */ f32 unk360;
+    u8 pad364[0x10];
+    /* 0x374 */ f32 unk374;
+    u8 pad378[0x4];
+    /* 0x37C */ f32 unk37C;
+    u8 pad380[0x270];
+    /* 0x5F0 */ s32 unk5F0;
+    u8 pad5F4[0x4C];
+    /* 0x640 */ s32 unk640;
+    /* 0x644 */ s32 unk644;
+    /* 0x648 */ s16 unk648[3];
+    u8 pad64E[0x352];
+} PlayerPositionView;
+
+/* Command 8 writes the heading at +0x0C of the inline 0x60-byte payload. */
+typedef struct { u8 pad0[0xC]; f32 heading; u8 pad10[0x50]; } PlayerPositionCommand;
+extern PlayerPositionCommand D_800C3600;
+extern f32 D_800959F0;
+extern s32 D_800BE9F0;
+extern u8 D_800C35EA;
+f32 sqrtf(f32);
+void func_15123070(struct108 *);
+void func_1512D560(u8 *, s32, void *);
+void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
+
+/* Interfaces used by the player setup routines. */
 void func_150054C4(struct108 *record, u32 index, s16 resourceKey, s32 setupMode);
-s32 func_15005818();
+void func_15005818(struct108 *, struct127 *, PlayerSetupVector *);
 
 /* Load the player resource and initialize each allocated player record.
  * Allocation counts are captured once; the loop bound and final size stay live.
@@ -251,70 +298,46 @@ void func_150054C4(struct108 *base, u32 index, s16 resourceKey, s32 setupMode) {
     record->unk23C = 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_32740/func_15005818.s. */
-s32 func_15005818() {
-    return 0;
+/* Initialize the view position, query its height and queue setup commands.
+ * Keep component copies sequential and preserve the measured FP schedule.
+ */
+void func_15005818(struct108 *base, struct127 *actor,
+                   PlayerSetupVector *position) {
+    ((PlayerPositionView *)base)->unk23C = 1;
+    ((PlayerPositionView *)base)->unk2F8.x = position->x;
+    ((PlayerPositionView *)base)->unk2F8.y = position->y;
+    ((PlayerPositionView *)base)->unk2F8.z = position->z;
+    ((PlayerPositionView *)base)->unk27C = ((PlayerPositionView *)base)->unk2F8;
+    ((PlayerPositionView *)base)->unk304 = ((PlayerPositionView *)base)->unk2F8;
+    func_1510E7A4((s32)&((PlayerPositionView *)base)->unk644, (s32)&((PlayerPositionView *)base)->unk648[0],
+        (s32)&((PlayerPositionView *)base)->unk354, (s32)&((PlayerPositionView *)base)->unk360, (s32)&((PlayerPositionView *)base)->unk640, 0,
+        ((PlayerPositionView *)base)->unk2F8.x, ((PlayerPositionView *)base)->unk2F8.y, ((PlayerPositionView *)base)->unk2F8.z, ((PlayerPositionView *)base)->unk2F8.y,
+        0, 0, D_800959F0, ((PlayerPositionView *)base)->unk2F8.y);
+    ((PlayerPositionView *)base)->unk358 = ((PlayerPositionView *)base)->unk354;
+    ((PlayerPositionView *)base)->unk35C = ((PlayerPositionView *)base)->unk354;
+    ((PlayerPositionView *)base)->unk2A4.x = actor->x_position;
+    ((PlayerPositionView *)base)->unk2A4.y = actor->y_position;
+    ((PlayerPositionView *)base)->unk2A4.z = actor->z_position;
+    ((PlayerPositionView *)base)->unk2BC = ((PlayerPositionView *)base)->unk2A4;
+    ((PlayerPositionView *)base)->unk2B0 = ((PlayerPositionView *)base)->unk2A4;
+    ((PlayerPositionView *)base)->unk374 = sqrtf((((PlayerPositionView *)base)->unk2A4.x - ((PlayerPositionView *)base)->unk2F8.x) *
+                         (((PlayerPositionView *)base)->unk2A4.x - ((PlayerPositionView *)base)->unk2F8.x) +
+                         (((PlayerPositionView *)base)->unk2A4.z - ((PlayerPositionView *)base)->unk2F8.z) *
+                         (((PlayerPositionView *)base)->unk2A4.z - ((PlayerPositionView *)base)->unk2F8.z));
+    ((PlayerPositionView *)base)->unk34C = ((PlayerPositionView *)base)->unk2F8.y - ((PlayerPositionView *)base)->unk354;
+    ((PlayerPositionView *)base)->unk348 = ((PlayerPositionView *)base)->unk34C;
+    ((PlayerPositionView *)base)->unk2E0 = ((PlayerPositionView *)base)->unk2BC;
+    ((PlayerPositionView *)base)->unk2EC = ((PlayerPositionView *)base)->unk2F8;
+    func_15124B18(base);
+    func_15125330(base);
+    func_1512523C(base);
+    func_15123070(base);
+    ((PlayerPositionView *)base)->unk5F0 |= 4;
+    if (D_800BE9F0 != 0x21 && D_800C35EA != 1) {
+        func_1512D560((u8 *)base, 5, 0);
+        /* Set command 8's heading before its payload is submitted. */
+        func_1512D560((u8 *)base, 8,
+            (D_800C3600.heading = ((PlayerPositionView *)base)->unk37C, &D_800C3600));
+        func_1512D560((u8 *)base, 6, 0);
+    }
 }
-// void func_15005818(struct108 *arg0, void *arg1, void *arg2) {
-//     void *sp48;
-//     f32 temp_f0;
-//     f32 temp_f12;
-//     f32 temp_f14;
-//     f32 temp_f2;
-//     f32 temp_f2_2;
-//     void *temp_a1;
-//     void *temp_v0;
-//     void *temp_v1;
-//
-//     arg0->unk23C = (u8)1;
-//     temp_v1 = arg0->unk2F8;
-//     arg0->unk2F8 = (f32) arg2->unk0;
-//     arg0->unk2FC = (f32) arg2->unk4;
-//     arg0->unk300 = (f32) arg2->unk8;
-//     arg0->unk27C = (s32) temp_v1->unk0;
-//     arg0->unk280 = (s32) temp_v1->unk4;
-//     arg0->unk284 = (s32) temp_v1->unk8;
-//     arg0->unk304 = (s32) temp_v1->unk0;
-//     arg0->unk308 = (s32) temp_v1->unk4;
-//     arg0->unk30C = (s32) temp_v1->unk8;
-//     temp_f0 = arg0->unk2FC;
-//     sp48 = temp_v1;
-//     func_1510E7A4(arg0->unk644, arg0->unk648, arg0->unk354, arg0->unk360, arg0->unk640, 0, arg0->unk2F8, temp_f0, arg0->unk300, temp_f0, 0, 0, D_800959F0, temp_f0);
-//     temp_f2 = arg0->unk354;
-//     arg0->unk358 = temp_f2;
-//     arg0->unk35C = temp_f2;
-//     temp_v0 = arg0->unk2A4;
-//     temp_a1 = arg0->unk2BC;
-//     arg0->unk2A4 = (f32) arg1->unk14;
-//     arg0->unk2A8 = (f32) arg1->unk18;
-//     arg0->unk2AC = (f32) arg1->unk1C;
-//     temp_a1->unk0 = (s32) temp_v0->unk0;
-//     temp_a1->unk4 = (s32) temp_v0->unk4;
-//     temp_a1->unk8 = (s32) temp_v0->unk8;
-//     temp_f12 = arg0->unk2A4 - arg0->unk2F8;
-//     temp_f14 = arg0->unk2AC - arg0->unk300;
-//     arg0->unk2B0 = (s32) temp_v0->unk0;
-//     arg0->unk2B4 = (s32) temp_v0->unk4;
-//     temp_f2_2 = arg0->unk2FC - arg0->unk354;
-//     arg0->unk2B8 = (s32) temp_v0->unk8;
-//     arg0->unk34C = temp_f2_2;
-//     arg0->unk348 = temp_f2_2;
-//     arg0->unk374 = sqrtf((temp_f12 * temp_f12) + (temp_f14 * temp_f14));
-//     arg0->unk2E0 = (s32) temp_a1->unk0;
-//     arg0->unk2E4 = (s32) temp_a1->unk4;
-//     arg0->unk2E8 = (s32) temp_a1->unk8;
-//     arg0->unk2EC = (s32) temp_v1->unk0;
-//     arg0->unk2F0 = (s32) temp_v1->unk4;
-//     arg0->unk2F4 = (s32) temp_v1->unk8;
-//     func_15124B18(temp_f12, temp_f14, arg0, temp_a1);
-//     func_15125330(arg0);
-//     func_1512523C(arg0);
-//     func_15123070(arg0);
-//     arg0->unk5F0 = (s32) (arg0->unk5F0 | 4);
-//     if ((D_800BE9F0 != 0x21) && (D_800C35EA != 1)) {
-//         func_1512D560(arg0, 5, 0);
-//         D_800C3600->unkC = (f32) arg0->unk37C;
-//         func_1512D560(arg0, 8, D_800C3600);
-//         func_1512D560(arg0, 6, 0);
-//     }
-// }
