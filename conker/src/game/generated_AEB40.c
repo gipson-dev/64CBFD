@@ -748,9 +748,71 @@ s32 func_150849CC(u8 *arg0, s32 *arg1) {
     return (*(u8 **) (arg0 + 0x2C4))[index];
 }
 
-s32 func_15084A18() {
-    return 0;
+
+typedef struct {
+    u32 tag;
+    s32 handle;
+    u32 reserved;
+} ResourceReleaseEntryAEB40;
+extern ResourceReleaseEntryAEB40 *D_800C5338[];
+extern u16 D_800C5628[];
+extern s32 D_800C5C08[];
+extern u8 D_800D2040[];
+extern s32 D_800D121C;
+void func_1510D720(s32);
+
+/* Expire unreferenced shared resources and detach their actor references. */
+void func_15084A18(void) {
+    register s32 identity;
+    u8 **resource;
+    u8 *record;
+    s32 slot;
+    s32 offset;
+    u8 *cursor;
+    u8 *timer;
+
+    for (timer = D_800D2040, identity = 0;
+         identity != 187; identity++, timer++) {
+        if (*timer != 255 && *timer != 0) {
+            if (*timer == 1) {
+                resource = &D_800D19A0[identity];
+                if (*resource != NULL && D_800C5C08[identity] == 0) {
+                    record = D_800CC2D0;
+                    do {
+                        cursor = record;
+                        if (*(u32 *)record != 0) {
+                            for (slot = 0;
+                                 slot < cursor[0x2C9]; slot++) {
+                                offset = 0;
+                                do {
+                                    if (*(u8 **)(record + slot * 8 + offset + 0x28C) == *resource) {
+                                        *(u8 **)(record + slot * 8 + offset + 0x28C) = NULL;
+                                    }
+                                    offset += 4;
+                                } while (offset != 8);
+                                if ((*(u8 **)(record + 0x2C4))[slot] == identity) {
+                                    func_150843AC(record, slot);
+                                }
+                            }
+                        }
+                        record += 0x32C;
+                    } while ((u32)record < (u32)&D_800D121C);
+                    for (offset = 0, cursor = (u8 *)D_800C5338[identity];
+                         offset < D_800C5628[identity]; offset++, cursor += sizeof(ResourceReleaseEntryAEB40)) {
+                        if (((ResourceReleaseEntryAEB40 *)cursor)->tag >= 0x10000000U) {
+                            func_1510D720(((ResourceReleaseEntryAEB40 *)cursor)->handle);
+                        }
+                    }
+                    func_10004074(*resource - 0x38);
+                    D_800D1F80[identity] = 0;
+                    *resource = NULL;
+                }
+            }
+            (*timer)--;
+        }
+    }
 }
+
 
 void func_15084C30(struct127 *arg0) {
     register struct197 *record;

@@ -1,5 +1,14 @@
 # Update Log
 
+## Shared-resource expiration C match - 2026-12-08
+
+[Note 2944](WORKING_NOTES/2944-game-shared-resource-expiration-match-20261208.md): `func_15084A18` matches all 134 words/frame 120 through complete semantic C and 84 proved normalization rows. Guest/native, the complete 412-word frame driver, all owner neighbors and the strict production image pass. Its caller's void declaration is repaired without changing its object. Total **4,914 / 5,527 (88.91%)**, Game **4,241 / 4,854 (87.37%)**; zero drift and **61 more to 90%**.
+
+- [x] Recover the resource/timer cleanup and qualify its void interface and complete caller.
+- [x] Complete symbolic, guest/SDK32, guard/rebase and all owner gates.
+- [x] Verify actual two-owner Make, strict image, production and both tools namespaces.
+- [ ] Qualify `func_150E42F8` next; retain the final symbol/span inventory audit.
+
 ## Ground-rebound effect C match - 2026-12-08
 
 [Note 2943](WORKING_NOTES/2943-game-ground-rebound-effect-match-20261208.md): `func_151389A8` matches all 134 words/frame 96 through 104 direct words and thirty proved allocation/scheduling guards. Guest/native, both complete original callers, all owner neighbors and the strict production image pass. Total **4,913 / 5,527 (88.89%)**, Game **4,240 / 4,854 (87.35%)**; zero drift and **62 more to 90%**.
@@ -7,7 +16,7 @@
 - [x] Qualify all six callback arguments, full surface address and constant integer result.
 - [x] Complete C, universal transfer, guest/native, caller and guard/rebase gates.
 - [x] Audit the two-compiler Make recipe, whole image, production and both tools namespaces.
-- [ ] Qualify `func_15084A18` next; retain the final symbol/span inventory audit.
+- [x] Qualify `func_15084A18` in Note 2944; retain the final symbol/span inventory audit.
 
 ## Radial-motion emitter C match - 2026-12-08
 
