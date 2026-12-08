@@ -26,7 +26,7 @@ void func_1512D66C(u8 *record);
 void func_1512D6F0(u8 *record);
 void func_15125924(struct108 *record);
 void func_151298C0(struct108 *record, s32 resourceKey);
-s32 func_15085430(struct127 *object, s32 setupMode, s32 flag);
+void func_15085430(struct127 *object, s32 setupMode, s32 flag);
 
 /* Retail setup uses float fields and two complete three-word vector copies.
  * Keep this narrow view local while shared struct108 types remain provisional. */

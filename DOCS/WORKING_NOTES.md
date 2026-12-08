@@ -1,12 +1,21 @@
 # Working Notes
 
 
+## Actor placement matched - 2026-12-08
+
+[Actor placement, Note2939](WORKING_NOTES/2939-game-actor-placement-match-20261208.md): `func_15085430` matches 184 words/frame 128 through 148 direct words and 36 checked replacements. All three original callers, connected camera/event routines and both ABI companion owners are qualified. Total **4,910 / 5,527 (88.84%)**; **65 more to the current 90% threshold**.
+
+- [x] Qualify source/layouts/ABI, symbolic transfer, guest/SDK32, complete callers, guards/rebases/access cuts, strict image and production recount.
+- [ ] Freeze this baseline and qualify `func_1506AD30`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
+
 ## Player position setup matched - 2026-12-08
 
 [Player position setup, Note2938](WORKING_NOTES/2938-game-player-position-setup-match-20261208.md): `func_15005818` emits all 145 words directly from C, frame 80, with no guards. The original query wrapper, command queue and complete parent are qualified. Total **4,909 / 5,527 (88.82%)**; **66 more to the current 90% threshold**.
 
 - [x] Qualify interfaces/layouts, direct original identity, guest/SDK32, complete parent, rebases/access cuts, strict image and production recount.
-- [ ] Qualify and recover `func_15085430`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_15085430` (Note2939); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Player record setup matched - 2026-12-08

@@ -7,7 +7,7 @@ extern s8 D_800DD2B0[];
 extern u8 D_800DD2C0[];
 extern u8 D_800BE9B4;
 extern s32 D_800BE9F0;
-s32 func_15085430();
+void func_15085430(struct127 *actor, s32 setupMode, s32 flag);
 void func_1517EE40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4,
                     s32 arg5);
 extern struct127 D_800CC2D0[];
@@ -37,7 +37,7 @@ void func_15172CA8(s32 arg0) {
 void func_15172D28(u8 *arg0, s32 arg1) {
     u8 *target;
 
-    func_15085430(arg0, arg1, 1);
+    func_15085430((struct127 *)arg0, arg1, 1);
     *(u16 *) (arg0 + 0x2F8) &= ~0x10;
 
     if (D_800BE9B4 == 0) {

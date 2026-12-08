@@ -50512,3 +50512,39 @@ game_32740,func_150054C4,0x23c,0xc62403a0,0xe62003f4,-,-,Normalize proved player
 game_32740,func_150054C4,0x240,0x8e2f03d4,0xe62003f8,-,-,Normalize proved player-record setup GP/FP register and independent store scheduling,,,false
 game_32740,func_150054C4,0x244,0xe62007bc,0xe62207bc,-,-,Normalize proved player-record setup GP/FP register and independent store scheduling,,,false
 game_32740,func_150054C4,0x254,0xe5e0018c,0xe5e2018c,-,-,Normalize proved player-record setup GP/FP register and independent store scheduling,,,false
+generated_B21B0,func_15085430,0xfc,0xc6020018,0xc6060018,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x108,0xe6020030,0xe6060030,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x110,0x44818000,0xe612001c,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x114,0x3c014334,0xc608001c,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x118,0x44816000,0x44819000,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x11c,0x3c0143b4,0x3c014334,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x120,0xe612001c,0xe6080034,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x124,0xc606001c,0x93a3006a,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x128,0xe6060034,0x44816000,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x12c,0x93a9006a,0x3c0143b4,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x130,0x91200,0x31200,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x140,0x448d4000,0x448d5000,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x14c,0x468042a0,0x46805420,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x154,0x46105482,0x46128102,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x158,0xe6120040,0xe6040040,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x180,0x44982000,0x44983000,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x188,0x468021a0,0x46803220,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x18c,0xe60600b8,0xe60800b8,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x19c,0x4502000c,0x4502000b,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1ac,0x46020201,0x46020281,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1b0,0xe60800b8,0xe60a00b8,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1c4,0x46020201,0x46020281,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1c8,0xc6020018,0x8e02031c,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1cc,0x8e02031c,0x44801000,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1d0,0x44800000,0xc6000018,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1d4,0xe6020180,0x24450114,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1d8,0x10400007,0xe6020028,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1dc,0xe6000028,0x10400006,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1e0,0x24450114,0xe6000180,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1f0,0x44800000,0x44801000,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x1f4,0xc6020018,0xc6000018,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x210,0xe60201cc,0xe60001cc,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x21c,0xe6000164,0xe6020164,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x220,0xe6000168,0xe6020168,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x224,0xe600016c,0xe602016c,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false
+generated_B21B0,func_15085430,0x22c,0xe6000170,0xe6020170,-,-,Normalize proved actor-placement register allocation and late Y-load/store schedule,,,false

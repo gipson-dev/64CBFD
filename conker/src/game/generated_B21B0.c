@@ -5,6 +5,18 @@ extern struct127 D_800CC2D0[26];
 extern u8 D_800D18A8;
 
 
+/* Actor placement uses the existing SDK actor and linked-state layouts. */
+typedef struct { f32 x, y, z; } PlayerSetupVector;
+typedef struct { struct127 *actor; u8 identity; } ActorPlacementEvent;
+extern struct127 *D_800D154C;
+extern u8 D_800C3E78;
+extern u8 D_800BE616;
+f32 func_1506AD30(struct127 *, f32, s32);
+void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
+s32 func_1505D6F0(s32, s32);
+void func_15005818(struct108 *, struct127 *, PlayerSetupVector *);
+void func_15169040(s32, u8);
+
 /* Non-matching placeholders for the text-only asm slice asm/B21B0.s. */
 
 typedef struct {
@@ -36,6 +48,9 @@ s32 func_15084D00(u8 *arg0) {
     return value;
 }
 
+/* The original 11-word placement boundary is qualified; its unfinished
+ * provider body remains unchanged. Explicit SDK word/pointer casts at its
+ * call preserve the promoted parameter types of this legacy declaration. */
 s32 func_15084D70() {
     return 0;
 }
@@ -48,8 +63,74 @@ u8 func_15085420(GeneratedB21B0Owner *arg0) {
     return arg0->target->value;
 }
 
-s32 func_15085430() {
-    return 0;
+/* Place the actor, restore the current-actor context and refresh its view. */
+void func_15085430(struct127 *actor, s32 setupMode, s32 flag) {
+    s16 coordinates[3];
+    PlayerSetupVector viewPosition;
+    u8 heading;
+    u8 movingAngle;
+    s32 state;
+    s32 unused;
+    struct127 *previousActor;
+    s32 previousSlot;
+    ActorPlacementEvent event;
+    s32 slot;
+
+    func_15084D70((s32)actor->unk127, setupMode, (s32)D_800D18A8, coordinates,
+        &viewPosition.x, &heading, &movingAngle, &unused, &state, flag, (s32 *)0);
+    slot = actor - D_800CC2D0;
+    previousActor = D_800D154C;
+    previousSlot = D_800C3E78;
+    D_800D154C = actor;
+    D_800C3E78 = slot;
+    func_1506AD30(actor, 800.0f, 1);
+    D_800D154C = previousActor;
+    D_800C3E78 = previousSlot;
+    actor->x_position = (f32)coordinates[0];
+    actor->y_position = (f32)coordinates[1];
+    actor->z_position = (f32)coordinates[2];
+    actor->old_x_position = actor->x_position;
+    actor->old_y_position = actor->y_position;
+    actor->old_z_position = actor->z_position;
+    actor->unk7A = movingAngle << 8;
+    actor->unk78 = actor->unk7A;
+    actor->unk76 = actor->unk7A;
+    actor->unk40 = (f32)(s16)(actor->unk7A + 0x4000) * 0.0054931640625f;
+    actor->unkB8 = (f32)((heading * 360) >> 8);
+    while (actor->unkB8 > 180.0f) {
+        actor->unkB8 -= 360.0f;
+    }
+    actor->unk28 = 0.0f;
+    actor->unk180 = actor->y_position;
+    if (actor->unk31C != 0) {
+        func_1507C3E0(actor, &actor->unk31C->unk114,
+            &actor->unk31C->unk116, &actor->unk31C->unk118);
+    }
+    actor->unk1CC = actor->y_position;
+    actor->unk2F8 &= ~0x10;
+    actor->unk22C |= 0x200;
+    actor->unk164 = 0.0f;
+    actor->unk168 = 0.0f;
+    actor->unk16C = 0.0f;
+    actor->unk170 = 0.0f;
+    if (actor->unk127 != 0xFF) {
+        ((u8 *)actor->unk31C)[0x23] = state;
+        if (D_800BE616 != 0 && D_800D18A8 != 0) {
+            func_1505D6F0((s32)actor, slot);
+        }
+        if (actor->unk31C->unk78 == 0 && actor->unk31C->unk19B != 4 &&
+            actor->unk31C->unk19B != 7) {
+            actor->unk83 = 0;
+        }
+    } else {
+        actor->unk83 = 0;
+    }
+    if (actor->camera != 0) {
+        func_15005818(actor->camera, actor, &viewPosition);
+    }
+    event.actor = actor;
+    event.identity = actor->unique_id;
+    func_15169040((s32)&event, 4);
 }
 
 /* The six field labels are offset views of 0x1C-byte status records. */
