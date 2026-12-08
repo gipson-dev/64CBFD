@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
 
+## Player record setup matched - 2026-12-08
+
+[Player record setup, Note2937](WORKING_NOTES/2937-game-player-record-setup-match-20261208.md): `func_150054C4` matches 213 words/frame 40 through 148 direct words, 65 checked replacements and one pipeline-NOP omission. Both complete callers and execution of the final C are qualified. Total **4,908 / 5,527 (88.80%)**; **67 more to the current 90% threshold**.
+
+- [x] Qualify local layouts, symbolic transfers, guest/SDK32, complete callers, guards/rebases/cuts, strict image and production recount.
+- [ ] Recover `func_15005818`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+
+
 ## Player storage setup matched - 2026-12-07
 
 [Player storage setup, Note2936](WORKING_NOTES/2936-game-player-storage-setup-match-20261207.md): `func_15005290` matches141 words/frame112:120 direct words and21 checked replacements, with the live allocation/loop ABI qualified. Total **4,907 /5,527 (88.78%)**; **68 more to the current90% threshold**.
 
 - [x] Qualify the complete caller, symbolic transfers, guest/SDK32, generic padder, guards/rebases/cuts, strict image and production recount.
-- [ ] Recover `func_150054C4`; retain parked frame/decoder/rounding and absolute-stub/layout audit boundaries.
+- [x] Recover `func_150054C4` (Note2937); parked frame/decoder/rounding and absolute-stub/layout audits remain open.
 
 
 ## Actor pulse callback matched - 2026-12-07
