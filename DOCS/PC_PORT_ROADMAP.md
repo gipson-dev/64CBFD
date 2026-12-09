@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Sprite draw callback C match - 2026-12-09
+
+[Note 2951](WORKING_NOTES/2951-game-sprite-draw-callback-match-20261209.md): `func_15169A48` matches its 135-word body and three alignment words with frame 104, 104 direct words and 31 qualified rows. The signed-view callback, actual objects, complete original dispatcher/range and all four providers pass. The related primitive declaration is repaired; its body remains an unmatched placeholder with no extra credit. Total **4,920 / 5,527 (89.02%)**, Game **4,247 / 4,854 (87.49%)**; zero drift and **55 more to 90%**.
+
+- [x] Recover sprite state, fixed scales, source extents, texture offsets and the complete cursor.
+- [x] Qualify the callback/provider interfaces, complete original execution, guest/native and guards/rebases.
+- [x] Verify both owner recipes, explicit ABI-only placeholder delta, full image, production and both tools namespaces.
+- [ ] Qualify `func_1516FE1C` next; keep the quaternion lead parked and complete the final symbol/span inventory audit.
+
 ## Particle request builder C match - 2026-12-08
 
 [Note 2950](WORKING_NOTES/2950-game-particle-request-builder-match-20261208.md): `func_1518CA80` matches all 138 words/frame 104 with 93 direct words and 45 closed GP/add guards. The full nullable pointer result, actual 52-byte descriptor/56-byte packet, four original callers and allocation wrapper are qualified. A compatible shared header preserves both existing caller owners byte for byte; its dependency rebuilds exactly three users. Total **4,919 / 5,527 (89.00%)**, Game **4,246 / 4,854 (87.47%)**; zero drift and **56 more to 90%**.
@@ -7,7 +16,7 @@
 - [x] Recover both coordinate forms, scaled colors, packed carry and the complete returned pointer.
 - [x] Qualify actual objects, all four callers, provider, guest/native and guard/rebase controls.
 - [x] Verify the three-owner Make dependency, whole image, production and both tools namespaces.
-- [ ] Qualify `func_15169A48` next; keep the quaternion lead parked and complete the final symbol/span inventory audit.
+- [x] Qualified `func_15169A48` in Note 2951; the parked quaternion and final symbol/span audit remain open.
 
 ## Nearby target query C match - 2026-12-08
 

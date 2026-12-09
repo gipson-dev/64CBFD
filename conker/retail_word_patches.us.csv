@@ -50954,3 +50954,34 @@ generated_1B9F30,func_1518CA80,0x1f8,0x92090031,0x920c0031,-,-,Normalize tempora
 generated_1B9F30,func_1518CA80,0x204,0xafab0014,0xafae0014,-,-,Normalize temporary GP allocation and commutative packed-word addition,,,false
 generated_1B9F30,func_1518CA80,0x208,0xafaa0010,0xafad0010,-,-,Normalize temporary GP allocation and commutative packed-word addition,,,false
 generated_1B9F30,func_1518CA80,0x210,0xa3a9005b,0xa3ac005b,-,-,Normalize temporary GP allocation and commutative packed-word addition,,,false
+generated_196DB0,func_15169A48,0x124,0x3c190000,0x3c0b0000,R_MIPS_HI16:D_800A4AC8,R_MIPS_HI16:D_800D2C9C,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x148,0x27390000,0x3c0a0000,R_MIPS_LO16:D_800A4AC8,R_MIPS_HI16:D_800A4AC8,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x150,0x3c0f0000,0x254a0000,R_MIPS_HI16:D_800D2C9C,R_MIPS_LO16:D_800A4AC8,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x160,0x920e0046,0x92090046,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x164,0x8def0000,0x8d6b0000,R_MIPS_LO16:D_800D2C9C,R_MIPS_LO16:D_800D2C9C,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x168,0x27a7005f,0xafa80060,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x16c,0xec0c0,0x960c0,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x170,0x3191021,0x18a1021,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x174,0x8c4c0000,0x6bc825,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x178,0x8c4a0004,0x8c4b0000,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x17c,0x35e92ca0,0x8c4d0004,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x180,0x1232825,0x37252ca0,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x184,0x18a3025,0x27a7005f,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x188,0x34cd0004,0x1ab3025,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x18c,0x1a03025,0x34ce0004,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x194,0xafa80060,0x1c03025,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x19c,0x860b0038,0x86180038,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1a0,0x860e003a,0x8619003a,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1b4,0x448b2000,0x44982000,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1bc,0x9618003c,0x960f003c,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1c0,0x448e3000,0x44993000,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1c8,0xafb80018,0xafaf0018,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1cc,0x9619003e,0x9609003e,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1d8,0xafb9001c,0xafa9001c,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1dc,0x860f0034,0x860c0034,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1e8,0xafaf0024,0xafac0024,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1ec,0x86090036,0x860a0036,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1f0,0xafa90028,0xafaa0028,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1f4,0x860c0026,0x860d0026,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x1fc,0xc5203,0xd5a03,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_196DB0,func_15169A48,0x204,0xafaa002c,0xafab002c,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false

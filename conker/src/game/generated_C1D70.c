@@ -416,7 +416,12 @@ s32 func_15095D34(Gfx *output, ProjectedPacket95B08 *packet, s32 sOffset, s32 in
     return (s32)output;
 }
 
-s32 func_1509629C() {
+/* Signature recovered from callers; the renderer body is still a placeholder. */
+Gfx *func_1509629C(Gfx *output, structC1D70Source *texture,
+                   f32 scaleX, f32 scaleY,
+                   f32 screenX, f32 screenY,
+                   s32 sourceWidth, s32 sourceHeight, s32 flags,
+                   s32 textureOffsetX, s32 textureOffsetY, s32 frame) {
     return 0;
 }
 
