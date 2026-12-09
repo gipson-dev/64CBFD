@@ -154,3 +154,35 @@ Fresh replay, with a new owned output child:
 CBFD_GROUND_CONTACT_15192358_OUT="$PWD/conker/build/game-next-function-15192358-n304-private/fresh-replay" \
 python3 -B -m unittest tools.tests.test_game_ground_contact_15192358_match -v
 ```
+
+## Storage and publication closeout
+
+The later old-build pass removes **3,940 terminal generated outputs**
+from N299..N302 only after independently re-reading their archive/file-bank
+copies and matching each size and SHA-256. It also replaces **631 exact
+duplicate completed ELF/map products** with shared immutable storage while
+preserving every named path and byte. These two passes release
+**1,051,591,560 stored bytes (about 1.05 GB)**. This is separate from the earlier
+1,217,189,588-byte compression reduction. Free-space readings vary with
+other allocations and graph publication; they are not the storage-reduction
+metric. Completed image paths now share backing: make an independent copy
+before an intentional edit of such an old image.
+
+The finished N304 sibling validation overlay's **10,198 file entries** are
+also retired only after fresh per-file retained-copy proof. All source,
+canonical selected inputs, frozen baseline bytes, recovery banks, real
+sibling dirty work and host Release are preserved. The old replay outputs
+are reproducible in a fresh child; their independently verified banks remain
+available for byte-level restoration. Exact plans, journals and hashes are
+in the private N304 `retired-*-v35/v41/v46` and `deduplicated-*-v48/v49`
+receipts. The bounded old-product LZX survey finds no further reduction.
+
+Graph publication initially runs out of temporary space while preserving
+the current graph and complete compressed stage. After cleanup, publication
+succeeds with semantically identical compact JSON: **98,361 nodes /
+306,712 links**, all **98,267 old IDs** and all seven neighbor
+qualifications retained. Both actual post-commit graph worker IDs are
+observed terminal before publication. This is scoped AST retention, not a
+full-corpus extraction. The current graph SHA-256 is
+`cefe822b44fd7a02fdfdf5335877223ae22c07b23ef10eb0708ea5624f62816c`. The documentation closeout adds no matching credit;
+the accepted total remains **4,916 / 5,527 (88.95%)**, **59 more to 90%**.
