@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "effect_descriptor_1518ca80.h"
 #include "structs.h"
 
 typedef s32 (*RadialCallback176A00)(s32, s16, f32, f32, f32, f32, f32, f32, u8, u8, f32, s32, f32, s32, u8);
@@ -111,19 +112,10 @@ Vtx *func_15149D18(u8 *actor, s16 view) {
 }
 
 
-typedef struct { f32 x, y, z; } EffectPosition176A00;
-typedef struct {
-    EffectPosition176A00 position;
-    u8 retained0C[10];
-    s16 value16, value18, value1A, value1C, value1E, value20;
-    s16 value22, value24, value26;
-    u8 firstRGB[3], secondRGB[3], alpha, value2F;
-    s8 value30;
-    u8 flags;
-} EffectDescriptor176A00;
+typedef EffectPosition1518CA80 EffectPosition176A00;
+typedef EffectDescriptor1518CA80 EffectDescriptor176A00;
 s32 func_150ADA20(void);
 void func_151429E0(u8, u8 *, u8 *, u8 *);
-void func_1518CA80(EffectDescriptor176A00 *, u8);
 
 /* Submit a position snapshot with ordered random fields and two color rows. */
 s32 func_15149EC4(u8 *actor) {

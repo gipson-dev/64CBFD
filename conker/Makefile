@@ -915,3 +915,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.scatter.compact $@.padded.s
 endif
+
+
+# Rebuild all users of the shared particle request descriptor together.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B9F30.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EEE70.c.o: include/effect_descriptor_1518ca80.h

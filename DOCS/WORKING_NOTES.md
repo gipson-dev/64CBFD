@@ -1,5 +1,14 @@
 # Working Notes
 
+## Particle request builder C match - 2026-12-08
+
+[Note 2950](WORKING_NOTES/2950-game-particle-request-builder-match-20261208.md): `func_1518CA80` matches all 138 words/frame 104 with 93 direct words and 45 closed GP/add guards. The full nullable pointer result, actual 52-byte descriptor/56-byte packet, four original callers and allocation wrapper are qualified. A compatible shared header preserves both existing caller owners byte for byte; its dependency rebuilds exactly three users. Total **4,919 / 5,527 (89.00%)**, Game **4,246 / 4,854 (87.47%)**; zero drift and **56 more to 90%**.
+
+- [x] Recover both coordinate forms, scaled colors, packed carry and the complete returned pointer.
+- [x] Qualify actual objects, all four callers, provider, guest/native and guard/rebase controls.
+- [x] Verify the three-owner Make dependency, whole image, production and both tools namespaces.
+- [ ] Qualify `func_15169A48` next; keep the quaternion lead parked and complete the final symbol/span inventory audit.
+
 ## Nearby target query C match - 2026-12-08
 
 [Note 2949](WORKING_NOTES/2949-game-nearby-target-query-match-20261208.md): `func_1507FFD8` matches its 135-word body and three alignment words. Semantic C emits 133 words/frame 168; 66 proved guards recover retail frame 176 and two required F24 preservation instructions. Typed objects, the complete 289-word caller, original area/matrix providers, 15 neighbors and strict production image pass. Total **4,918 / 5,527 (88.98%)**, Game **4,245 / 4,854 (87.45%)**; zero drift and **57 more to 90%**.
@@ -7,7 +16,7 @@
 - [x] Recover the nearby query, snapshots, list traversal and actual object extents.
 - [x] Qualify the complete relation, required preservation pair, caller, providers, guest/native and guard/rebase controls.
 - [x] Verify actual Make, full image, production and both tools namespaces.
-- [ ] Qualify `func_1518CA80` next; keep the quaternion lead parked and complete the final symbol/span inventory audit.
+- [x] Qualified `func_1518CA80` in Note 2950; the parked quaternion and final symbol/span audit remain open.
 
 ## Owner-ray constructor C match - 2026-12-08
 

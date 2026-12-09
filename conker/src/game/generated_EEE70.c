@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "effect_descriptor_1518ca80.h"
 
 /* Non-matching placeholders for the text-only asm slice asm/EEE70.s. */
 
@@ -25,28 +26,19 @@ s32 func_150C1A40() {
     return 0;
 }
 
-typedef struct {
-    f32 position[3];
-    u8 retained0C[10];
-    s16 value16, value18, value1A, value1C, value1E, value20;
-    s16 value22, value24, value26;
-    u8 firstRGB[3], secondRGB[3], alpha, value2F;
-    s8 value30;
-    u8 flags;
-} EffectDescriptor150C1E34;
+typedef EffectDescriptor1518CA80 EffectDescriptor150C1E34;
 extern f64 D_800A0228;
 void func_151429E0(u8, u8 *, u8 *, u8 *);
 s32 func_150ADA20(void);
-void func_1518CA80(EffectDescriptor150C1E34 *, u8);
 
 s32 func_150C1E34(s32 type, s32 index, f32 x, f32 y, f32 z,
                   f32 previousX, f32 previousY, f32 previousZ,
                   s32 angle, s32 originalAngle, f32 radius,
                   s32 unused, f32 scale, s32 extra, s32 flags) {
     EffectDescriptor150C1E34 descriptor;
-    descriptor.position[0] = x;
-    descriptor.position[1] = y;
-    descriptor.position[2] = z;
+    descriptor.position.x = x;
+    descriptor.position.y = y;
+    descriptor.position.z = z;
     descriptor.value16 = (s16)(s32)scale;
     descriptor.value18 = (s16)(s32)scale;
     descriptor.value1A = (s16)(s32)(scale * D_800A0228);
