@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Dual height-effect constructor C match - 2026-12-09
+
+[Note 2954](WORKING_NOTES/2954-game-dual-height-effect-constructor-match-20261209.md): `func_151D69B4` matches all146 words/frame224. Its complete C builds the actual36-byte height record and two76/72-byte effect configurations; 96 checked rows close the compiler's redundant private address spill, frame and scheduling. The complete276-word original caller, actual providers, SDK32, both padders/rebases, actual Make, strict image and both tools namespaces pass. Total **4,923 /5,527 (89.07%)**, Game **4,250 /4,854 (87.56%)**; zero drift and **52 more to the current 90% threshold**.
+
+- [x] Recover the source/actor API, signed positions, real height record, configurations and live rereads.
+- [x] Qualify caller, guest/native, effective controls, guard relation, relocation seams and whole production image.
+- [x] Verify both tools namespaces pre/post installation; preserve real dirty sibling and host Release.
+- [ ] Recover `func_151D6BFC` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Angular request emitter C match - 2026-12-09
 
 [Note 2953](WORKING_NOTES/2953-game-angular-request-emitter-match-20261209.md): `func_15150178` now matches all 162 words/frame 184: 154 direct words and eight proved frame/vector and multiply-order replacements. All seven original callers, SDK32, providers, both padders/rebases, actual Make, full image, production and both tools namespaces pass. Total **4,922 / 5,527 (89.05%)**, Game **4,249 / 4,854 (87.54%)**; zero drift and **53 more to the current 90% threshold**.
@@ -7,7 +16,7 @@
 - [x] Recover the live angular/settings records, complete RNG order, cached parameter, narrow arguments and unsigned loop.
 - [x] Qualify all seven caller boundaries and executions, actual objects/providers, guest/native, guards/rebases and full production image.
 - [x] Verify both tools namespaces before and after installation; preserve the real dirty sibling and host Release.
-- [ ] Recover `func_151D69B4` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_151D69B4` in Note 2954; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Companion presets C match - 2026-12-09
 

@@ -124,7 +124,7 @@ constant (v8 measures 154); the native fixture's unused reader was removed
 with warnings still errors; parent entry snapshots were restored after child
 checks; the existing bounded conversion oracle supplied missing CFC1 support;
 and one control was restricted to the actual child setup instead of an
-earlier identical matrix-context load. None required a candidate C change.
+earlier identical context load. None required a candidate C change.
 The final source differs from v3 by one owner comment only; all C tokens,
 41 runtime functions, bindings/non-debug sections and padded object are
 identical. Both public namespaces compile that final source freshly.
@@ -164,8 +164,10 @@ Function narratives stay here; root README receives only aggregate rows.
 Next: **`func_151D69B4`**, `generated_203E20`, VA **151D69B4..151D6BFC**,
 ROM **203E64..2040AC**, **146 words / frame 224**, no alignment. Its current
 three-word zero-return C placeholder is unchanged and uncredited. Original
-entry forwards incoming A1 to a matrix helper and reads signed halfwords
+entry forwards incoming A1 to the actor height-result builder and reads signed halfwords
 at A0+16/+18/+20; complete API, caller, data/provider and compiler recovery
 still requires a fresh packet after these commits. Preserve the parked
 quaternion, inherited-SP-4 and other documented holds and final inventory
 audit; they are not completion credit.
+
+Follow-up: the complete `func_151D69B4` C body is now matched in [Note 2954](2954-game-dual-height-effect-constructor-match-20261209.md). The prior matrix label was provisional; the actual helper produces a 36-byte height record. N311 banked service contracts remain explicitly bounded and unchanged.
