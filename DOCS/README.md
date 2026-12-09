@@ -1,5 +1,14 @@
 # Documentation
 
+## Cash resource and label constructor C match - 2026-12-09
+
+[Note 2955](WORKING_NOTES/2955-game-cash-label-constructor-match-20261209.md): `func_151D6BFC` matches all153 words/frame168. Complete C builds the88-byte model and20-byte text/payload composite, retaining live status/script ordering and signed low-word arithmetic.84 checked rows close the proved integer prefix and private layout plus one timing no-op. The full2,146-word nested dispatcher, five actual providers, SDK32, both padders/rebases, actual Make, strict image and both tools namespaces pass. Total **4,924 /5,527 (89.09%)**, Game **4,251 /4,854 (87.58%)**; zero drift and **51 more to the current 90% threshold**.
+
+- [x] Recover the actor/channel/owner API, model/label layouts, signed script arithmetic and live captures.
+- [x] Qualify the nested caller route, actual providers, guest/native, effective controls, guards and whole production image.
+- [x] Verify both tools namespaces pre/post installation; preserve the real dirty sibling and host Release.
+- [ ] Recover `func_151C9BA0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Dual height-effect constructor C match - 2026-12-09
 
 [Note 2954](WORKING_NOTES/2954-game-dual-height-effect-constructor-match-20261209.md): `func_151D69B4` matches all146 words/frame224. Its complete C builds the actual36-byte height record and two76/72-byte effect configurations; 96 checked rows close the compiler's redundant private address spill, frame and scheduling. The complete276-word original caller, actual providers, SDK32, both padders/rebases, actual Make, strict image and both tools namespaces pass. Total **4,923 /5,527 (89.07%)**, Game **4,250 /4,854 (87.56%)**; zero drift and **52 more to the current 90% threshold**.
@@ -7,7 +16,7 @@
 - [x] Recover the source/actor API, signed positions, real height record, configurations and live rereads.
 - [x] Qualify caller, guest/native, effective controls, guard relation, relocation seams and whole production image.
 - [x] Verify both tools namespaces pre/post installation; preserve real dirty sibling and host Release.
-- [ ] Recover `func_151D6BFC` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_151D6BFC` in Note 2955; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Angular request emitter C match - 2026-12-09
 

@@ -1,4 +1,6 @@
 #include <ultra64.h>
+#include "structs.h"
+#include <string.h>
 void func_150432CC(s32, s32);
 void func_1504332C(u8, u8, u8, u8);
 void func_15042D78(u8);
@@ -143,8 +145,110 @@ void func_151D69B4(EffectPosition151D69B4 *source, HeightActor71820 *actor) {
     func_15150178(&band.angles, &band.settings, (s32)&height, 255, 1);
 }
 
-s32 func_151D6BFC() {
-    return 0;
+typedef struct {
+    u8 flags;
+    s8 firstTick, secondTick, beforeDraw, afterDraw;
+    u8 retained05;
+    s16 lifetime;
+    s32 resource, field0C, flags10, flags14, flags18;
+    s32 mode, width, alpha, count;
+    u8 field2C, field2D, retained2E[2];
+    u8 firstColor[4], secondColor[4];
+    u8 field38, retained39[3];
+    u8 *actor;
+    u8 identity, enabled, retained42[2];
+    struct17 position;
+    u8 retained50[4];
+    s16 fadeStart, fadeRate;
+} CashModel151D6BFC;
+
+typedef struct {
+    u8 *actor;
+    u8 identity, retained05[3];
+    u32 amount;
+    s16 fadeStart, fadeRate;
+} CashLabel151D6BFC;
+
+typedef struct {
+    u32 textWord;
+    CashLabel151D6BFC payload;
+} CashText151D6BFC;
+
+extern struct17 D_800A5480;
+extern u32 D_800AB250;
+s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
+s32 func_150859AC(s16, s16);
+u16 *func_1509B570(s32);
+void *func_150CFF10(u8, u8 *, s16, s32, s8, u8, u8, s32);
+
+/* Create the resource and an attached cash label using the live status value. */
+void func_151D6BFC(u8 *actor, u8 channel, s32 owner) {
+    CashModel151D6BFC model;
+    CashText151D6BFC text;
+    u8 *event;
+    u8 *created;
+    s32 state;
+
+    model.beforeDraw = 1;
+    model.afterDraw = -1;
+    model.flags = 0x27;
+    model.firstTick = -1;
+    model.secondTick = 3;
+    model.alpha = 128;
+    model.count = 32;
+    model.lifetime = 150;
+    model.resource = 165;
+    model.field0C = 23;
+    model.flags14 = 0x220405;
+    model.flags18 = 0x40200;
+    model.field2D = 8;
+    model.mode = 1;
+    model.width = 0x38;
+    model.field38 = 0;
+    model.flags10 = 0;
+    model.field2C = 0;
+    model.firstColor[0] = 255;
+    model.firstColor[1] = 255;
+    model.firstColor[2] = 255;
+    model.firstColor[3] = 255;
+    model.secondColor[0] = 255;
+    model.secondColor[1] = 255;
+    model.secondColor[2] = 255;
+    model.secondColor[3] = 255;
+    model.actor = actor;
+    model.identity = actor[0x3B];
+    model.enabled = 1;
+    model.position = D_800A5480;
+    model.fadeStart = 8;
+    model.fadeRate = 31;
+    func_15157010((s32)&model, 0, 1.0f, 0, 0, 0, channel, owner);
+
+    text.payload.actor = actor;
+    /* The retail four-byte word contains the terminated string "500". */
+    text.textWord = D_800AB250;
+    text.payload.identity = actor[0x3B];
+    text.payload.fadeStart = 8;
+    text.payload.fadeRate = 31;
+    text.payload.amount = (u32)func_150859AC(0, 6);
+    event = (u8 *)func_1509B570(0x83);
+    if (event != NULL) {
+        /* Preserve the retail low-word increment and signed comparison. */
+        state = (s32)((u32)*(s32 *)(event + 0x64) + 1U);
+        if (state == 255) {
+            text.payload.amount += 100U;
+        } else if (state == 0) {
+            text.payload.amount = 0;
+        } else if (state < 3) {
+            /* Multiply modulo 32 bits, then divide the signed low word. */
+            text.payload.amount = (u32)((s32)(text.payload.amount * (u32)state) / 3);
+        }
+    } else {
+        text.payload.amount = 0;
+    }
+    created = func_150CFF10(99, (u8 *)&text.textWord, 150, 16, 3, 1, channel, owner);
+    if (created != NULL) {
+        memcpy(*(void **)(created + 0x48), &text.payload, 16);
+    }
 }
 
 typedef struct {
