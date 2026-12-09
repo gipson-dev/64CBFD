@@ -314,9 +314,165 @@ s32 func_150EFB80() {
     return 0;
 }
 
-s32 func_150EFEC8() {
-    return 0;
+
+typedef struct {
+    u8 *owner;
+    u8 identity;
+    u8 selector;
+    u8 reserved6[2];
+    s32 value;
+} OwnerRayPayload11C2B0;
+
+typedef struct {
+    u8 preset;
+    u8 kind;
+    s16 flags;
+    s16 duration;
+    u8 reserved6[2];
+    s32 zero8;
+    s32 zeroC;
+    u8 component10;
+    u8 component11;
+    u8 component12;
+    u8 alpha;
+    f32 sizeX;
+    f32 sizeY;
+    f32 zero1C;
+    f32 zero20;
+    f32 zero24;
+    f32 zero28;
+    f32 zero2C;
+    f32 zero30;
+    f32 one34;
+    f32 one38;
+    f32 one3C;
+    u32 flags40;
+    u8 byte44;
+    u8 byte45;
+    u8 byte46;
+    u8 byte47;
+    s32 zero48;
+    u8 reserved4C[12];
+} OwnerRayDescriptor11C2B0;
+
+typedef struct {
+    f32 first;
+    f32 second;
+    f32 third;
+    f32 fourth;
+    f32 half10;
+    f32 half14;
+    f32 one18;
+    f32 factor1C;
+    f32 factor20;
+    s32 absent24;
+    s32 absent28;
+    s32 absent2C;
+    s32 absent30;
+    s32 absent34;
+    s32 absent38;
+    s32 absent3C;
+    s32 absent40;
+    s32 zero44;
+    f32 one48;
+    s16 zero4C;
+    s16 zero4E;
+    s16 zero50;
+    s16 zero52;
+    u8 byte54;
+    u8 byte55;
+    u8 byte56;
+    u8 byte57;
+    u8 byte58;
+    s8 selector59;
+    u8 reserved5A[2];
+    s32 reserved5C;
+    OwnerRayPayload11C2B0 ownerLink;
+} OwnerRayParameters11C2B0;
+
+extern u8 (*D_8008FD00)(void);
+extern f32 D_800A1830, D_800A1834;
+u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Create the ray effect and attach the snapshotted owner identity and selector.
+ * The allocator copies the full 0x58-byte descriptor and 0x6C-byte payload.
+ * Reserved descriptor bytes are unspecified. The payload tail holds the owner
+ * snapshot until its final copy to the created effect. */
+u8 *func_150EFEC8(u8 *owner, u8 selector, u8 component10, u8 component11, u8 component12,
+                  s32 value, u8 channel, s32 context) {
+    OwnerRayParameters11C2B0 parameters;
+    OwnerRayDescriptor11C2B0 descriptor;
+    u8 *created;
+
+    parameters.ownerLink.owner = owner;
+    parameters.ownerLink.identity = owner[0x3B];
+    parameters.ownerLink.selector = selector;
+    parameters.ownerLink.value = value;
+    descriptor.preset = D_8008FD00();
+    descriptor.kind = 3;
+    descriptor.flags = 0x2203;
+    descriptor.duration = 300;
+    descriptor.zero8 = 0;
+    descriptor.zeroC = 0;
+    descriptor.component10 = component10;
+    descriptor.component11 = component11;
+    descriptor.component12 = component12;
+    descriptor.alpha = 255;
+    descriptor.sizeX = 100.0f;
+    descriptor.sizeY = 100.0f;
+    descriptor.zero1C = 0.0f;
+    descriptor.zero20 = 0.0f;
+    descriptor.zero24 = 0.0f;
+    descriptor.zero28 = 0.0f;
+    descriptor.zero2C = 0.0f;
+    descriptor.zero30 = 0.0f;
+    descriptor.one34 = 1.0f;
+    descriptor.one38 = 1.0f;
+    descriptor.one3C = 1.0f;
+    descriptor.flags40 = 0xCD2002;
+    descriptor.byte44 = 255;
+    descriptor.byte45 = 255;
+    descriptor.byte46 = 0;
+    descriptor.byte47 = 6;
+    descriptor.zero48 = 0;
+    parameters.first = 160.0f;
+    parameters.second = 160.0f;
+    parameters.third = 80.0f;
+    parameters.fourth = 80.0f;
+    parameters.half10 = 0.5f;
+    parameters.half14 = 0.5f;
+    parameters.one18 = 1.0f;
+    parameters.factor1C = D_800A1830;
+    parameters.factor20 = D_800A1834;
+    parameters.absent24 = -1;
+    parameters.absent28 = -1;
+    parameters.absent2C = -1;
+    parameters.absent30 = -1;
+    parameters.absent34 = -1;
+    parameters.absent38 = -1;
+    parameters.absent3C = -1;
+    parameters.absent40 = -1;
+    parameters.zero44 = 0;
+    parameters.one48 = 1.0f;
+    parameters.zero4C = 0;
+    parameters.zero4E = 0;
+    parameters.zero50 = 0;
+    parameters.zero52 = 0;
+    parameters.byte54 = 255;
+    parameters.byte55 = 255;
+    parameters.byte56 = 255;
+    parameters.byte57 = 255;
+    parameters.byte58 = 10;
+    parameters.selector59 = -1;
+    created = func_151407D0(&parameters, 0x6C, (u8 *)&descriptor, 30,
+                           0, 0, 0, -1, channel, context);
+    if (created != NULL) {
+        memcpy(created + 0x170, &parameters.ownerLink, sizeof(parameters.ownerLink));
+    }
+    return created;
 }
+
 
 /* Follow the active owner's position and project its direction by 500 units. */
 s32 func_150F00EC(OwnerRayEffect *effect) {
