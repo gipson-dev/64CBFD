@@ -50985,3 +50985,36 @@ generated_196DB0,func_15169A48,0x1f0,0xafa90028,0xafaa0028,-,-,"Normalize sprite
 generated_196DB0,func_15169A48,0x1f4,0x860c0026,0x860d0026,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
 generated_196DB0,func_15169A48,0x1fc,0xc5203,0xd5a03,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
 generated_196DB0,func_15169A48,0x204,0xafaa002c,0xafab002c,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
+generated_209B50,func_151DC6A0,0xa0,0x8fac0080,0x27a50040,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xa4,0x27a50040,0x8fac0080,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xac,0x8d810000,0x2418000c,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xb0,0x2418000c,0x8d810000,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xb8,0xaca10000,0x2409ffc0,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xbc,0x8d8f0004,0xaca10000,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xc0,0x2409ffc0,0x8d8f0004,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xc8,0xacaf0004,0x240b0024,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xcc,0x8d810008,0xacaf0004,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xd0,0x240b0024,0x8d810008,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xd8,0xaca10008,0x240d00c8,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xdc,0x3c014100,0xaca10008,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xe0,0x44818000,0x3c014100,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xe4,0x3c014120,0x44818000,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xe8,0x44819000,0x3c014120,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xec,0x3c010000,0x44819000,R_MIPS_HI16:D_800AB51C,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xf0,0xc4240000,0x3c010000,R_MIPS_LO16:D_800AB51C,R_MIPS_HI16:D_800AB51C,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xf4,0x3c010000,0xc4240000,R_MIPS_HI16:D_800AB520,R_MIPS_LO16:D_800AB51C,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xf8,0xc4260000,0x3c010000,R_MIPS_LO16:D_800AB520,R_MIPS_HI16:D_800AB520,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0xfc,0x3c01438c,0xc4260000,-,R_MIPS_LO16:D_800AB520,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x100,0x44814000,0x3c01438c,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x104,0x3c0143c3,0x44814000,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x108,0x44815000,0x3c0143c3,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x10c,0x3c010000,0x44815000,R_MIPS_HI16:D_800AB524,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x110,0xe7b00050,0x3c010000,-,R_MIPS_HI16:D_800AB524,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x114,0xc4300000,0xe7b00050,R_MIPS_LO16:D_800AB524,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x118,0xa7b9004e,0xc4300000,-,R_MIPS_LO16:D_800AB524,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x11c,0x3c013f80,0xa7b9004e,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x120,0xe7b20054,0x3c013f80,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x124,0x44819000,0xe7b20054,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x128,0x8fb90088,0x44819000,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x12c,0xa7b8004c,0x8fb90088,-,-,Normalize proven companion preset independent setup schedule,,,false
+generated_209B50,func_151DC6A0,0x130,0x240d00c8,0xa7b8004c,-,-,Normalize proven companion preset independent setup schedule,,,false

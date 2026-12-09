@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Companion presets C match - 2026-12-09
+
+[Note 2952](WORKING_NOTES/2952-game-companion-presets-c-match-20261209.md): `func_151DC6A0` matches all 135 words/frame 128, with 102 direct words and 33 proved scheduling rows. The complete caller, actual SDK32 interfaces, full guest/native states, guards, rebases, actual Make and strict image pass. The band helper remains an unfinished ABI placeholder with no extra credit. Total **4,921 / 5,527 (89.04%)**, Game **4,248 / 4,854 (87.52%)**; zero drift and **54 more to the current 90% threshold**.
+
+- [x] Recover the unsigned RNG choices, live position snapshot, 72-byte descriptor, payload alias and complete group/context forwards.
+- [x] Qualify the complete caller, native types, scheduling relation, both padders/rebases, full image, production and both tools namespaces.
+- [x] Re-audit `func_1516FE1C` and retain its inherited-stack C deferral without credit.
+- [ ] Recover `func_15150178` next; retain the inherited-stack/quaternion deferrals and finish the final symbol/span inventory audit.
+
 ## Sprite draw callback C match - 2026-12-09
 
 [Note 2951](WORKING_NOTES/2951-game-sprite-draw-callback-match-20261209.md): `func_15169A48` matches its 135-word body and three alignment words with frame 104, 104 direct words and 31 qualified rows. The signed-view callback, actual objects, complete original dispatcher/range and all four providers pass. The related primitive declaration is repaired; its body remains an unmatched placeholder with no extra credit. Total **4,920 / 5,527 (89.02%)**, Game **4,247 / 4,854 (87.49%)**; zero drift and **55 more to 90%**.
@@ -7,7 +16,7 @@
 - [x] Recover sprite state, fixed scales, source extents, texture offsets and the complete cursor.
 - [x] Qualify the callback/provider interfaces, complete original execution, guest/native and guards/rebases.
 - [x] Verify both owner recipes, explicit ABI-only placeholder delta, full image, production and both tools namespaces.
-- [ ] Qualify `func_1516FE1C` next; keep the quaternion lead parked and complete the final symbol/span inventory audit.
+- [x] Audited `func_1516FE1C` in N309; its inherited-stack C deferral remains open without credit (Note 1413 / Note 2952).
 
 ## Particle request builder C match - 2026-12-08
 
