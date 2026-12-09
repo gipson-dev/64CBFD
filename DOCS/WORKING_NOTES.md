@@ -1,5 +1,14 @@
 # Working Notes
 
+## Nearby target query C match - 2026-12-08
+
+[Note 2949](WORKING_NOTES/2949-game-nearby-target-query-match-20261208.md): `func_1507FFD8` matches its 135-word body and three alignment words. Semantic C emits 133 words/frame 168; 66 proved guards recover retail frame 176 and two required F24 preservation instructions. Typed objects, the complete 289-word caller, original area/matrix providers, 15 neighbors and strict production image pass. Total **4,918 / 5,527 (88.98%)**, Game **4,245 / 4,854 (87.45%)**; zero drift and **57 more to 90%**.
+
+- [x] Recover the nearby query, snapshots, list traversal and actual object extents.
+- [x] Qualify the complete relation, required preservation pair, caller, providers, guest/native and guard/rebase controls.
+- [x] Verify actual Make, full image, production and both tools namespaces.
+- [ ] Qualify `func_1518CA80` next; keep the quaternion lead parked and complete the final symbol/span inventory audit.
+
 ## Owner-ray constructor C match - 2026-12-08
 
 [Note 2948](WORKING_NOTES/2948-game-owner-ray-constructor-match-20261208.md): `func_150EFEC8` matches all 137 words/frame 248 through semantic C and 64 proved stack/store guards. Actual 108-byte payload and 88-byte descriptor objects, guest/SDK32, the complete 259-word caller, original selector/RNG/factory/copy helpers, 43 owner neighbors and strict production image pass. Total **4,917 / 5,527 (88.96%)**, Game **4,244 / 4,854 (87.43%)**; zero drift and **58 more to 90%**.
@@ -7,7 +16,7 @@
 - [x] Recover the complete eight-argument pointer constructor and actual copied object extents.
 - [x] Qualify lifetimes, instruction relation, guest/native, caller, helpers and guard/rebase controls.
 - [x] Verify actual Make, complete image, production and both tools namespaces.
-- [ ] Qualify `func_1507FFD8` next; keep the quaternion lead parked and complete the final symbol/span inventory audit.
+- [x] Qualified `func_1507FFD8` in Note 2949; the parked quaternion and final symbol/span audit remain open.
 
 ## Ground-contact effect C match - 2026-12-08
 

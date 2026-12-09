@@ -298,6 +298,69 @@ void func_1507FF94(u8 *arg0) {
     func_151494E0(rec_ptr, 0xD);
 }
 
-s32 func_1507FFD8() {
+typedef struct {
+    f32 x, y, z;
+} NearbyPositionAC030;
+
+typedef struct {
+    u8 retained0[0x14];
+    NearbyPositionAC030 position;
+    u8 retained20[0x30C];
+} NearbyActorAC030;
+
+typedef struct NearbyNodeAC030 {
+    u8 retained0[8];
+    struct NearbyNodeAC030 *next;
+    u8 retainedC[0x8C];
+    NearbyPositionAC030 position;
+} NearbyNodeAC030;
+
+typedef struct { s32 values[3]; } NearbyGroupsAC030;
+extern NearbyGroupsAC030 D_80086C50;
+extern NearbyNodeAC030 *D_800DCE50[];
+extern u8 D_800CC2D0[];
+extern f32 D_8009BD04;
+void *func_150A3194(s32, s32, s32, s32, s32);
+s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
+
+/* Find a nearby list node accepted by the actor's matrix-angle query. */
+s32 func_1507FFD8(NearbyActorAC030 *actor) {
+    f32 output[3];
+    NearbyGroupsAC030 groups;
+    NearbyNodeAC030 *node;
+    s32 *group;
+    s32 *end;
+    f32 rangeSquared;
+    f32 dx, dy, dz;
+    f32 distanceSquared;
+    f32 x, y, z;
+
+    if (func_150A3194(4, 5, (s32)actor->position.x,
+            (s32)actor->position.y, (s32)actor->position.z) != NULL ||
+        func_150A3194(4, 11, (s32)actor->position.x,
+            (s32)actor->position.y, (s32)actor->position.z) != NULL) {
+        groups = D_80086C50;
+        rangeSquared = D_8009BD04;
+        end = groups.values + 3;
+        for (group = groups.values; group != end; group++) {
+            node = D_800DCE50[*group];
+            while (node != NULL) {
+                x = node->position.x;
+                y = node->position.y;
+                z = node->position.z;
+                dx = x - actor->position.x;
+                dy = y - actor->position.y;
+                dz = z - actor->position.z;
+                distanceSquared = (dx * dx + dy * dy) + dz * dz;
+                if (distanceSquared < rangeSquared) {
+                    if (func_15037698((s32)((u32)actor - (u32)D_800CC2D0) / 0x32C,
+                            0, 0, x, y, z, output, 90.0f, 0, 0)) {
+                        return 1;
+                    }
+                }
+                node = node->next;
+            }
+        }
+    }
     return 0;
 }
