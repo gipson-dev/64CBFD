@@ -1,5 +1,13 @@
 # Update Log
 
+## Attached actor effect dispatcher C match - 2026-12-09
+
+[Note 2956](WORKING_NOTES/2956-game-actor-effect-dispatcher-match-20261209.md): `func_151C9BA0` matches all **146 words / frame40** directly from semantic C. Four checked binding rows preserve its51-entry table and equivalent SDK actor-pool alias; no scheduling guards or inserted words. Four original caller interfaces, guest/native, both padders/rebases, actual Make, strict image and both tools namespaces pass. Total **4,925 / 5,527 (89.11%)**, Game **4,252 / 4,854 (87.60%)**; zero drift and **50 more to the current 90% threshold**. The called `func_151CAD28` stub remains unchanged and uncredited.
+
+- [x] Recover the live owner/command API, attached-actor lookup, reset ordering and complete switch.
+- [x] Qualify the full owner and production image; verify both tools namespaces before and after installation.
+- [ ] Recover `func_150BDF0C` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Cash resource and label constructor C match - 2026-12-09
 
 [Note 2955](WORKING_NOTES/2955-game-cash-label-constructor-match-20261209.md): `func_151D6BFC` matches all153 words/frame168. Complete C builds the88-byte model and20-byte text/payload composite, retaining live status/script ordering and signed low-word arithmetic.84 checked rows close the proved integer prefix and private layout plus one timing no-op. The full2,146-word nested dispatcher, five actual providers, SDK32, both padders/rebases, actual Make, strict image and both tools namespaces pass. Total **4,924 /5,527 (89.09%)**, Game **4,251 /4,854 (87.58%)**; zero drift and **51 more to the current 90% threshold**.
@@ -7,7 +15,7 @@
 - [x] Recover the actor/channel/owner API, model/label layouts, signed script arithmetic and live captures.
 - [x] Qualify the nested caller route, actual providers, guest/native, effective controls, guards and whole production image.
 - [x] Verify both tools namespaces pre/post installation; preserve the real dirty sibling and host Release.
-- [ ] Recover `func_151C9BA0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_151C9BA0` in Note 2956; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Dual height-effect constructor C match - 2026-12-09
 

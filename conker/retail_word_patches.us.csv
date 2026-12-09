@@ -51206,3 +51206,7 @@ generated_203E20,func_151D6BFC,0x210,0x8fad00a8,0x8fad00b0,-,-,Normalize proved 
 generated_203E20,func_151D6BFC,0x224,0x27a50034,0x27a50038,-,-,Normalize proved descriptor schedule and private text/frame layout; preserve control flow and unsigned product,,,false
 generated_203E20,func_151D6BFC,0x240,0x27a50038,0x27a5003c,-,-,Normalize proved descriptor schedule and private text/frame layout; preserve control flow and unsigned product,,,false
 generated_203E20,func_151D6BFC,0x254,0x27bd00a0,0x27bd00a8,-,-,Normalize proved descriptor schedule and private text/frame layout; preserve control flow and unsigned product,,,false
+generated_1F4650,func_151C9BA0,0x24,0x3c030000,0x3c030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CBFA8,Bind proved 51-entry switch table and equivalent SDK actor-pool base alias; no scheduling changes,,,false
+generated_1F4650,func_151C9BA0,0x58,0x9063fcd8,0x90630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CBFA8,Bind proved 51-entry switch table and equivalent SDK actor-pool base alias; no scheduling changes,,,false
+generated_1F4650,func_151C9BA0,0x84,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AADBC,Bind proved 51-entry switch table and equivalent SDK actor-pool base alias; no scheduling changes,,,false
+generated_1F4650,func_151C9BA0,0x8c,0x8c380000,0x8c380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AADBC,Bind proved 51-entry switch table and equivalent SDK actor-pool base alias; no scheduling changes,,,false

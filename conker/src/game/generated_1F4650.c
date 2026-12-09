@@ -394,8 +394,77 @@ s32 func_151C9B64(u8 *arg0, u8 *arg1) {
     return 1;
 }
 
-s32 func_151C9BA0() {
-    return 0;
+extern struct127 D_800CC2D0[26];
+extern s32 D_800BE9F0;
+extern s32 D_80082FA0;
+void func_151C9ED4(void *);
+void func_151C9F38(void *, s32, u8, s8, u8);
+void func_151CA6A0(void *, u8);
+s32 func_151CAD28();
+void func_151CCE94(void *);
+void func_151C9DE8(void *, u8, s8, u8, s32);
+void func_151CC524(void *, s32, s32, s32, u8, u8);
+void func_151CC840(void *, s32, s32, s32, u8, u8);
+void func_151CCD1C(void *, s32, s32, s32);
+void func_151CB5FC(void *, s32, u8, s8, u8);
+void func_151CAB78(void *, u8);
+
+/* Reset tagged effects, then dispatch using the live attached-actor kind. */
+void func_151C9BA0(struct108 *owner, s32 command) {
+    s32 slot;
+    s32 kind;
+
+    func_151C9ED4(owner);
+    slot = owner->unk3D0->unk65;
+    if (slot != 0) {
+        kind = D_800CC2D0[slot - 1].id;
+        if (kind == 0x23 || kind == 0x8A) {
+            command = 27;
+        }
+    }
+    switch (command) {
+    case 35:
+        func_151C9F38(owner, 1, 1, -1, 255);
+        func_151CA6A0(owner, 0);
+        break;
+    case 31:
+    case 41:
+        func_151C9F38(owner, 2, 1, -1, 255);
+        func_151CAD28(owner, 0);
+        break;
+    case 12:
+    case 22:
+        func_151CAD28(owner, 0);
+        func_151CCE94(owner);
+        break;
+    case 27:
+        if (D_800BE9F0 == 0x27) {
+            func_151C9DE8(owner, 1, -1, 255, 1);
+        } else {
+            if (D_80082FA0 == 0) {
+                func_151CC524(owner, 255, 0, 0, 1, 255);
+                func_151CC840(owner, 255, 0, 0, 1, 255);
+            } else {
+                func_151CCD1C(owner, 255, 0, 0);
+            }
+            func_151C9F38(owner, 3, 1, -1, 255);
+            func_151CB5FC(owner, 1, 1, -1, 255);
+        }
+        break;
+    case 36:
+        func_151C9F38(owner, 0, 1, -1, 255);
+        func_151CA6A0(owner, 0);
+        break;
+    case 9:
+    default:
+        func_151CAB78(owner, 0);
+        break;
+    case 18:
+    case 24:
+    case 56:
+    case 59:
+        break;
+    }
 }
 
 extern s32 D_800BE9F0;
