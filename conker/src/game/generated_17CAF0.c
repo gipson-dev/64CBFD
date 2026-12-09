@@ -20,7 +20,7 @@ f32 func_15144A74(f32 *, f32 *);
 
 typedef struct { s32 a, b; } TwoWord17CAF0;
 
-/* Non-matching placeholders for the text-only asm slice asm/17CAF0.s. */
+/* Vector basis, randomized effect emitters and remaining slices of asm/17CAF0.s. */
 
 extern void (*D_8008AD04[])(u8 *, s32, u8);
 extern u8 D_800A6038[];
@@ -164,8 +164,59 @@ void func_1514FF44(CachedVectorBasis17CAF0 *basis,
     }
 }
 
-/* ABI-only placeholder; the 162-word effect-band helper remains unrecovered. */
+typedef struct {
+    s16 firstBase, firstRange, secondBase, secondRange;
+} AngularEmitterDirection15150178;
+
+extern f32 D_800A5FF4;
+void func_15143794(s16, s16, f32, f32 *);
+
+/* Emit requests from live angular ranges and the shared randomized settings. */
 void func_15150178(void *descriptor, void *payload, s32 context, u8 channel, s32 extra) {
+    f32 velocity[3];
+    f32 radiusSample;
+    f32 valueSample1C;
+    f32 valueSample28;
+    f32 chanceSample34;
+    f32 chanceSample3C;
+    f32 cachedParameter;
+    u32 first;
+    u32 second;
+    u32 remaining;
+    AngularEmitterDirection15150178 *direction = descriptor;
+    EffectEmitterSettings1514FF44 *settings = payload;
+
+    first = (u32)func_150ADA20();
+    remaining = first % ((u32)settings->countRange + 1U) + settings->countBase;
+    if (remaining != 0) {
+        cachedParameter = D_800A5FF4;
+        do {
+            first = (u32)func_150ADA20();
+            second = (u32)func_150ADA20();
+            radiusSample = func_150ADA68();
+            func_15143794((s16)(first % ((u32)direction->firstRange + 1U)
+                                   + direction->firstBase),
+                          (s16)(second % ((u32)direction->secondRange + 1U)
+                                    + direction->secondBase),
+                          radiusSample * settings->radiusRange + settings->radiusBase,
+                          velocity);
+            valueSample1C = func_150ADA68();
+            first = (u32)func_150ADA20();
+            second = (u32)func_150ADA20();
+            valueSample28 = func_150ADA68();
+            chanceSample34 = func_150ADA68();
+            chanceSample3C = func_150ADA68();
+            func_151D9014(settings, velocity, settings->selector,
+                valueSample1C * settings->valueRange20 + settings->valueBase1C,
+                first % ((u32)settings->durationRange + 1U) + settings->durationBase,
+                second % ((u32)settings->alphaRange + 1U) + settings->alphaBase,
+                valueSample28 * settings->valueRange2C + settings->valueBase28,
+                chanceSample34 < settings->chance34,
+                cachedParameter, cachedParameter, 1, context, settings->mode38,
+                chanceSample3C < settings->chance3C, channel, extra);
+            remaining--;
+        } while (remaining != 0);
+    }
 }
 
 

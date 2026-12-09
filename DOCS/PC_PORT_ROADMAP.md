@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Angular request emitter C match - 2026-12-09
+
+[Note 2953](WORKING_NOTES/2953-game-angular-request-emitter-match-20261209.md): `func_15150178` now matches all 162 words/frame 184: 154 direct words and eight proved frame/vector and multiply-order replacements. All seven original callers, SDK32, providers, both padders/rebases, actual Make, full image, production and both tools namespaces pass. Total **4,922 / 5,527 (89.05%)**, Game **4,249 / 4,854 (87.54%)**; zero drift and **53 more to the current 90% threshold**.
+
+- [x] Recover the live angular/settings records, complete RNG order, cached parameter, narrow arguments and unsigned loop.
+- [x] Qualify all seven caller boundaries and executions, actual objects/providers, guest/native, guards/rebases and full production image.
+- [x] Verify both tools namespaces before and after installation; preserve the real dirty sibling and host Release.
+- [ ] Recover `func_151D69B4` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Companion presets C match - 2026-12-09
 
 [Note 2952](WORKING_NOTES/2952-game-companion-presets-c-match-20261209.md): `func_151DC6A0` matches all 135 words/frame 128, with 102 direct words and 33 proved scheduling rows. The complete caller, actual SDK32 interfaces, full guest/native states, guards, rebases, actual Make and strict image pass. The band helper remains an unfinished ABI placeholder with no extra credit. Total **4,921 / 5,527 (89.04%)**, Game **4,248 / 4,854 (87.52%)**; zero drift and **54 more to the current 90% threshold**.
@@ -7,7 +16,7 @@
 - [x] Recover the unsigned RNG choices, live position snapshot, 72-byte descriptor, payload alias and complete group/context forwards.
 - [x] Qualify the complete caller, native types, scheduling relation, both padders/rebases, full image, production and both tools namespaces.
 - [x] Re-audit `func_1516FE1C` and retain its inherited-stack C deferral without credit.
-- [ ] Recover `func_15150178` next; retain the inherited-stack/quaternion deferrals and finish the final symbol/span inventory audit.
+- [x] Recovered `func_15150178` in Note 2953; all deferrals and the final symbol/span inventory audit remain open.
 
 ## Sprite draw callback C match - 2026-12-09
 
