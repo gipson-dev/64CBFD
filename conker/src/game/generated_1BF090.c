@@ -85,16 +85,84 @@ s32 func_15192308(u8 *arg0, s32 arg1) {
     return 1;
 }
 
-s32 func_15192358() {
-    return 0;
+typedef struct {
+    f32 scale;
+    u8 reserved4[0xC];
+    f32 groundHeight;
+    u8 burstInput[0x12];
+    u8 preset;
+} GroundContactMotion1BF090;
+
+typedef struct {
+    u8 reserved0;
+    u8 context;
+    u8 reserved2[0xA];
+    u8 channel;
+    u8 reservedD[0x1E];
+    u8 mode;
+    u8 reserved2C[0x14];
+    vertex position;
+    u8 reserved4C[0x5C];
+    GroundContactMotion1BF090 motion;
+} GroundContactEffect1BF090;
+
+extern f32 D_800A80FC, D_800A8100, D_800A8104, D_800A8108;
+extern f32 D_800A810C, D_800A8110, D_800A8114, D_800A8118;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_151436B4(f32, f32, f32, vertex *);
+void func_151D9B8C(u8, f32, u8, s32, struct17 *, s16, u8, u8, u8, u8, s32);
+u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
+    f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+
+/* End the effect at ground contact and publish its burst and randomized trail. */
+s32 func_15192358(GroundContactEffect1BF090 *effect, s32 context) {
+    u8 keep;
+    struct17 position;
+    vertex velocity;
+    f32 first;
+    f32 second;
+    f32 third;
+    f32 scale;
+    u32 durationSample;
+    u32 selectorSample;
+    GroundContactMotion1BF090 *motion;
+
+    keep = 1;
+    motion = &effect->motion;
+    if (effect->position.y < motion->groundHeight) {
+        keep = 0;
+        position.unk0 = effect->position.x;
+        position.unk4 = motion->groundHeight + 2.0f;
+        position.unk8 = effect->position.z;
+        func_151D9B8C(motion->preset, motion->scale * D_800A80FC,
+            effect->mode, (s32)motion->burstInput, &position,
+            100, 0, 1, 0, effect->channel, effect->context);
+        first = func_150ADA68();
+        second = func_150ADA68();
+        third = func_150ADA68();
+        func_151436B4(first * D_800A8104,
+            (second * 1000.0f + D_800A8108) * D_800A8100,
+            (third * D_800A810C + D_800A8110) * D_800A8100, &velocity);
+        scale = func_150ADA68();
+        durationSample = (u32)func_150ADA20();
+        selectorSample = (u32)func_150ADA20();
+        func_151DA6F8(&position, &velocity, scale * D_800A8114 + D_800A8114,
+            (s16)(durationSample % 21U + 35U), effect->mode,
+            motion->scale * D_800A8118, selectorSample % 7U + 5U,
+            0, 1.0f, 1.0f, 1, motion->preset, 0, 16, 15, 0,
+            effect->channel, effect->context);
+    }
+    return keep;
 }
 
-s32 func_1519257C(s32 arg0, s32 arg1) {
+
+s32 func_1519257C(u8 *arg0, s32 arg1) {
     s32 call_result = func_15192308(arg0, arg1);
     u8 result = call_result;
 
     if (call_result != 0) {
-        result = func_15192358(arg0, arg1);
+        result = func_15192358((GroundContactEffect1BF090 *)arg0, arg1);
     }
 
     return result;

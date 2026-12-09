@@ -1,5 +1,14 @@
 # Working Notes
 
+## Ground-contact effect C match - 2026-12-08
+
+[Note 2947](WORKING_NOTES/2947-game-ground-contact-effect-match-20261208.md): `func_15192358` matches all 137 words through 110 direct words and 28 proved frame/load guards. Guest/SDK32, the complete direct caller, registered dispatch window, original RNG/direction helpers, seven owner neighbors and strict production image pass. Total **4,916 / 5,527 (88.95%)**, Game **4,243 / 4,854 (87.41%)**; zero drift and **59 more to 90%**.
+
+- [x] Recover the typed ground-contact burst/trail behavior and full caller interfaces.
+- [x] Qualify closed frame allocation, guest/native, helpers, guards and independent links.
+- [x] Verify actual Make, full image, production and both tools namespaces.
+- [ ] Qualify `func_150EFEC8` next; keep the quaternion lead parked and finish the final symbol/span audit.
+
 ## Matrix-to-quaternion private qualification - 2026-12-08
 
 [Note 2946](WORKING_NOTES/2946-game-matrix-quaternion-private-qualification-and-build-cleanup-20261208.md): full mathematical recovery, guest/SDK32 checks, immutable evidence bank and old-build compression. The 138-word candidate remains private pending its 137-word slot, caller and production gates. Total stays **4,915 / 5,527 (88.93%)**.
