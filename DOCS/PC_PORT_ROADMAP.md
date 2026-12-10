@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Actor orientation phase C match - 2026-12-10
+
+[Note 2959](WORKING_NOTES/2959-game-actor-orientation-phase-match-20261210.md): `func_15036CE8` matches all **147 retail words / frame 120**. Complete C emits **151 / frame 88**; **106 checked rows** restore private homes, integer scheduling, switch bindings and two closed calls, omitting four address words. All 64 table entries, 18 neighbors and 218 prior guards are accounted for. Guest/native, ABI, controls, both padders, strict Make/image and both tools namespaces pass. Total **4,928 / 5,527 (89.16%)**, Game **4,255 / 4,854 (87.66%)**, zero drift; **47 more to the current 90% threshold**. Both called providers remain unmatched, bounded and uncredited; an actual indirect caller is not established.
+
+- [x] Recover phase behavior, minimum ABI, actual switch ownership and private-value lifetimes without padding locals.
+- [x] Qualify complete guest/native, controls, owner/image, production and both tools namespaces before/after installation.
+- [ ] Recover `func_151B5BF0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Phase and scale model constructor C match - 2026-12-10
 
 [Note 2958](WORKING_NOTES/2958-game-phase-scale-model-constructor-match-20261210.md): `func_151B6010` matches all **145 words /frame176**. Complete C preserves14 argument lanes,124-byte descriptor,8-byte phase/scale payload and created-pointer return.121 bound words are direct;24 checked rows normalize integer scheduling/allocation, without frame, FP, insertion or omission changes. Actual wrapper/copy, static update-table association, SDK32, both padders, strict Make/image and both tools namespaces pass. Total **4,927 /5,527 (89.14%)**, Game **4,254 /4,854 (87.64%)**, zero drift; **48 more to the current90% threshold**. The called256-word resource core remains unmatched, bounded and uncredited.
 
 - [x] Recover the minimum constructor ABI, real private objects, descriptor fields, phase payload and pointer return.
 - [x] Qualify source/ABI, guest/native, effective controls, complete owner/image and both tools namespaces before/after installation.
-- [ ] Recover `func_15036CE8` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_15036CE8` in Note 2959; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Timed owner effect callback C match - 2026-12-10
 

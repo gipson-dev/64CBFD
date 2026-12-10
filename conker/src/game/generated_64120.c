@@ -44,8 +44,91 @@ void func_15036C70(u8 *arg0) {
     }
 }
 
-s32 func_15036CE8() {
-    return 0;
+extern u8 D_800C35EA;
+extern u8 *D_800D154C;
+extern f32 D_800C3FE8[];
+extern f32 D_80098354, D_80098358, D_8009835C;
+
+/* Minimum typed call views; the provider placeholders remain unchanged. */
+typedef s32 (*OrientationPhaseQuery15036CE8)(f32 *, s32, s32, s32, f32, s32, s32);
+typedef s32 (*OrientationPhaseApply15036CE8)(s32, s32, f32 *, s32, s32, s32,
+                                           s32, s32, s32, s32, s32, s32, s32);
+s32 func_150379DC();
+s32 func_15038620();
+
+/* Advance the current actor's orientation-query phase. */
+void func_15036CE8(void) {
+    u8 *actor;
+    u8 *state;
+    s32 firstPass;
+    s32 followingPass;
+    s32 queryKind;
+    f32 fallback;
+
+    actor = D_800CC2D0 + (u32)D_800C3E78 * 0x32CU;
+    state = *(u8 **)(actor + 0x324);
+    if (state == NULL) {
+        return;
+    }
+    switch (actor[4]) {
+    case 59:
+    case 117:
+    case 128:
+    case 136:
+    case 144:
+    case 150:
+    case 152:
+    case 156:
+    case 157:
+    case 159:
+    case 160:
+    case 176:
+    case 177:
+    case 178:
+    case 180:
+        if (D_800C3FFA == 0) {
+            D_800C3FFA = 1;
+            return;
+        }
+        break;
+    }
+    if (D_800C35EA == 1 && D_800C3FFA == 0) {
+        D_800C3FFA = 1;
+        return;
+    }
+    firstPass = 0;
+    followingPass = 1;
+    if (D_800C3FFA == 0) {
+        queryKind = 7;
+        followingPass = 0;
+        firstPass = 1;
+        if (*(u16 *)(D_800D154C + 0x2F8) & 0x100) {
+            *(s16 *)(state + 0x3A) = 45;
+            *(s16 *)(state + 0x40) = 64;
+            fallback = D_80098354;
+        } else {
+            fallback = D_80098358;
+            if (*(f32 *)state == fallback) {
+                D_800C3FFA = 1;
+                return;
+            }
+        }
+    } else {
+        queryKind = 12;
+        fallback = D_8009835C;
+    }
+    if (D_800C3FFA == 0 && !(*(u16 *)(D_800D154C + 0x2F8) & 0x100)) {
+        D_800C3FE8[0] = fallback;
+        D_800C3FE8[1] = fallback;
+        D_800C3FE8[2] = fallback;
+    } else {
+        ((OrientationPhaseQuery15036CE8)func_150379DC)(
+            D_800C3FE8, queryKind, 0, D_800C3E78, 90.0f, 255, 0);
+    }
+    ((OrientationPhaseApply15036CE8)func_15038620)(
+        queryKind, 0, D_800C3FE8, D_800C3E78, firstPass, 0, D_800C3FFA,
+        3, 0, 0, 0, followingPass, 0);
+    D_800C3FFA++;
 }
 
 s32 func_15036F34() {
