@@ -294,8 +294,111 @@ s32 func_150B031C(s32 arg0) {
     func_1513259C(arg0);
 }
 
-s32 func_150B0348() {
-    return 0;
+typedef struct {
+    s16 count, countRange;
+    u8 kind, retained05;
+    u16 field06;
+    u32 header, field0C;
+    s16 field10, field12;
+    u32 field14, field18;
+    u8 field1C, field1D, field1E, field1F;
+    u8 field20, field21, field22, field23, field24, field25;
+    s16 field26, field28, field2A;
+    f32 field2C, field30, field34;
+    struct17 position;
+    s16 field44, field46, field48, field4A;
+    f32 field4C, field50, field54, field58;
+    u32 flags;
+    s8 field60, field61;
+    u8 field62, field63, field64, retained65[3];
+    f32 payloadValue;
+} ActorEmission150B0348;
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} ActorBurst150B0348;
+extern f32 D_8009F7DC, D_8009F7E0, D_8009F7E4, D_8009F7E8, D_8009F7EC;
+extern f32 D_8009F7F0, D_8009F7F4, D_8009F7F8, D_8009F7FC, D_8009F800;
+extern s32 D_8009F790[5];
+extern f32 D_8009F7A4[5];
+void func_15153634(ActorEmission150B0348 *, u8, u8, s32);
+void func_15152190(ActorBurst150B0348 *, s32 *, f32 *, s32, f32, u8, u8, s32);
+
+/* Snapshot the actor position once and submit emission and burst presets.
+ * The second preset keeps that snapshot across the first effect callback. */
+void func_150B0348(u8 *actor, u8 priority, s32 context) {
+    struct17 position;
+    ActorEmission150B0348 emission;
+    ActorBurst150B0348 burst;
+
+    position.unk0 = *(f32 *)(actor + 0x14);
+    position.unk4 = *(f32 *)(actor + 0x18) + 30.0f;
+    position.unk8 = *(f32 *)(actor + 0x1C);
+    emission.count = 10;
+    emission.countRange = 7;
+    emission.kind = 108;
+    emission.field06 = 0x5103;
+    emission.header = 0x200005;
+    emission.field10 = 30;
+    emission.field12 = 15;
+    emission.field1F = 255;
+    emission.field1C = 127;
+    emission.field0C = 0;
+    emission.field14 = 0;
+    emission.field18 = 0;
+    emission.field1D = 75;
+    emission.field1E = 6;
+    emission.field20 = 128;
+    emission.field21 = 83;
+    emission.field22 = 0;
+    emission.field23 = 100;
+    emission.field24 = 100;
+    emission.field25 = 255;
+    emission.field26 = 32;
+    emission.field28 = 7;
+    emission.field2A = 32;
+    emission.field2C = D_8009F7DC;
+    emission.field30 = D_8009F7E0;
+    emission.field34 = 200.0f;
+    emission.position = position;
+    emission.field44 = 0;
+    emission.field46 = -25;
+    emission.field48 = 255;
+    emission.field4A = 21;
+    emission.flags = 0x40E07;
+    emission.field60 = 16;
+    emission.field61 = -1;
+    emission.field62 = 8;
+    emission.field63 = 6;
+    emission.field64 = 1;
+    emission.field4C = 5.0f;
+    emission.field50 = 25.0f;
+    emission.field54 = D_8009F7E4;
+    emission.field58 = D_8009F7E8;
+    emission.payloadValue = D_8009F7EC;
+    func_15153634(&emission, 255, priority, context);
+
+    burst.count = 36;
+    burst.countRange = 10;
+    burst.position = position;
+    burst.angle = 0;
+    burst.angleRange = 255;
+    burst.pitch = -40;
+    burst.pitchRange = 20;
+    burst.speed = 11.0f;
+    burst.speedRange = 8.0f;
+    burst.vertical = D_8009F7F0;
+    burst.verticalRange = D_8009F7F4;
+    burst.lifetime = 34;
+    burst.lifetimeRange = 15;
+    burst.scale = D_8009F7F8;
+    burst.scaleRange = D_8009F7FC;
+    burst.spread = D_8009F800;
+    func_15152190(&burst, D_8009F790, D_8009F7A4, 5, 65.0f, 0, priority, context);
 }
 
 s32 func_150B060C(u8 arg0, UnkB060C *arg1) {

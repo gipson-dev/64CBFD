@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Actor emission pair C match - 2026-12-10
+
+[Note 2964](WORKING_NOTES/2964-game-actor-emission-pair-match-20261210.md): `func_150B0348` matches all **177 words / frame224**. Complete C preserves the retained actor snapshot, live globals, emission/burst descriptors and four/eight-lane provider calls. The raw body has124 direct words;53 checked rows normalize one closed initialization permutation, preserving every instruction/operand/home/call position with no inserts/omits. SDK32,27 C controls, the original caller window, both original providers/copy, complete owner/image and both tools namespaces pass. Only the root earns credit. Total **4,933 / 5,527 (89.25%)**, Game **4,260 / 4,854 (87.76%)**, zero drift; **42 more to the current 90% threshold**. The parent/emission GLOBAL_ASM and unrecovered burst-provider C remain open.
+
+- [x] Recover the three-lane void API, retained position snapshot, typed packets, live globals and five-entry arrays.
+- [x] Qualify source/ABI, closed schedule, guest/native, controls, caller/providers/copy, complete owner/image and both tools namespaces.
+- [ ] Recover `func_15152190` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Directed model attachment C match - 2026-12-10
 
 [Note 2963](WORKING_NOTES/2963-game-directed-model-attachment-match-20261210.md): `func_150B0094` matches all **139 words / frame 208**. Complete C restores vector normalization, the live descriptor, seven-lane model submission and eight-byte attachment payload. There are 122 direct bound words; 17 checked rows normalize only two closed volatile FP allocations. All object homes/non-FP words/scheduling stay fixed, with no inserts/omits. SDK32, 27 C controls, the original 35-word caller window, actual memcpy, complete owner/image and both tools namespaces pass. The 3,451-word parent and 256-word model provider remain unmatched and uncredited. Total **4,932 / 5,527 (89.23%)**, Game **4,259 / 4,854 (87.74%)**, zero drift; **43 more to the current 90% threshold**.
 
 - [x] Recover the four-lane void API, typed descriptor/payload, live reads and saved attachment pointer.
 - [x] Qualify source/ABI, FP phases, guest/native, controls, caller window/copy, complete owner/image and both tools namespaces.
-- [ ] Recover `func_150B0348` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_150B0348` in Note 2964; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Actor burst C match - 2026-12-10
 
