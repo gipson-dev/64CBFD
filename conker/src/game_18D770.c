@@ -76,7 +76,7 @@ s32 func_15160E30();
 void func_151618BC(u16, s16, u8, s32, struct17 *, s16, s16);
 s32 func_151621B8();
 struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
-s32 func_15162510();
+s32 func_15162510(struct225 *state);
 struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category);
 s32 func_15162B28();
 s32 func_151630F4();
@@ -842,25 +842,20 @@ struct225 *func_151623F4(struct226 *actor, u8 selector, u8 flags, u8 headerId,
     }
     return result;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_18D770/func_15162510.s. */
-s32 func_15162510() {
-    return 0;
+/* Apply the phase's sine to the three actor bytes, then advance and wrap it. */
+s32 func_15162510(struct225 *arg0) {
+    struct235 *state;
+    f32 sample;
+
+    state = (struct235 *)((u8 *)arg0 + 0x18);
+    sample = sinf(state->unk18);
+    arg0->unk14->unk5 = state->unk0 + sample * state->unkC;
+    arg0->unk14->unk6 = state->unk4 + sample * state->unk10;
+    arg0->unk14->unk7 = state->unk8 + sample * state->unk14;
+    state->unk18 += state->unk1C * D_800BE9A4;
+    state->unk18 = func_15144B68(state->unk18);
+    return 1;
 }
-// s32 func_15162510(struct237 *arg0) {
-//     struct235 *temp_v1;
-//     f32 temp_f0;
-//
-//     temp_f0 = sinf(arg0->unk18.unk18);
-//     temp_v1 = &arg0->unk18;
-//
-//     arg0->unk14->unk5 = temp_v1->unk0 + (temp_f0 * arg0->unk0[2]);
-//     arg0->unk14->unk6 = temp_v1->unk4 + (temp_f0 * temp_v1->unk10);
-//     arg0->unk14->unk7 = temp_v1->unk8 + (temp_f0 * temp_v1->unk14);
-//
-//     temp_v1->unk18 += temp_v1->unk1C * D_800BE9A4;
-//     temp_v1->unk18 = func_15144B68(temp_v1->unk18);
-//     return 1;
-// }
 
 struct225 *func_15162740(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5, u8 arg6, s32 arg7) {
     struct225 *temp_v0;

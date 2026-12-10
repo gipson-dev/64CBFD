@@ -1,11 +1,18 @@
 # Update Log
 
+## Sine-driven actor-byte callback matched - 2026-12-10
+
+[Note 2967](WORKING_NOTES/2967-game-sine-driven-actor-byte-callback-direct-match-20261210.md): `func_15162510` emits all **140 words/frame40 directly from C**, with the actual registered callback API, live byte/phase updates and no guards.77 neighbors, the original dispatcher/sine/wrap, guest/SDK32 controls, both owner routes, whole image and both tools namespaces pass. Total **4,935 / 5,527 (89.29%)**, Game **4,262 / 4,854 (87.80%)**, zero drift; **40 more** to the current90% threshold. N324 and the final27 symbol/span audit remain open.
+
+- [x] Recover and qualify the callback, real payload lifetime/API, complete owner/image and both tools namespaces.
+- [ ] Qualify `func_151621B8` next; preserve the N324 type/copy boundary and complete the final symbol/span inventory audit.
+
 ## Actor height-effect type boundary - 2026-12-10
 
 [Note 2966](WORKING_NOTES/2966-game-actor-height-effect-type-copy-boundary-20261210.md): `func_150B06B0` remains private and uncredited. Its promising236-word variant has an incompatible burst-position aggregate type; the corrected array/subobject source emits232 words and needs new scheduling qualification. Earlier guest/native/guard/image passes apply only to their pinned variant. Production remains **4,934 / 5,527 (89.27%)**, **41 more** to the current90% threshold; sources, tools pin and ELF are unchanged.
 
 - [x] Bank the complete N324 investigation and record the actual provider-type boundary.
-- [ ] Qualify `func_15162510` next; retain N324 and the final27 symbol/span audit as open work.
+- [x] Matched `func_15162510` in Note 2967; N324 and the final27 symbol/span audit remain open.
 
 ## Randomized model burst C match - 2026-12-10
 
