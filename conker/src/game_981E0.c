@@ -4,6 +4,7 @@
 #include "variables.h"
 
 void func_150B3AB0(u8 *, u8);
+void func_150AEEB0(u8 *actor, u8 flags);
 void *func_151925C4(u8 *, s16, u8, s32);
 
 s32 func_151EF610(void);
@@ -1273,7 +1274,7 @@ void func_1506F14C(s32 arg0) {
 }
 
 void func_1506F17C(s32 arg0) {
-    func_150AEEB0(D_800D154C, 0xFF);
+    func_150AEEB0((u8 *)D_800D154C, 0xFF);
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506F1A8.s. */
 s32 func_1506F1A8() {

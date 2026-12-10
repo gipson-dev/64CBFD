@@ -1,12 +1,20 @@
 # Working Notes
 
+## Actor burst C match - 2026-12-10
+
+[Note 2962](WORKING_NOTES/2962-game-actor-burst-match-20261210.md): `func_150AEEB0` matches all **196 words / frame 288**. Complete C preserves the 30-attempt cap, allocation stop, live positions, snapshot alpha and persistent packets. The raw 196-word/frame-304 body has 124 direct bound words; 72 checked rows normalize private homes and scheduling with no insertions/omissions. Both actual callers, factory and byte copy, SDK32, 22 semantic controls, complete owner/image and both tools namespaces pass. The older caller gains a local prototype/cast with all 328 raw functions and its padded owner fixed. Total **4,931 / 5,527 (89.22%)**, Game **4,258 / 4,854 (87.72%)**, zero drift; **44 more to the current 90% threshold**. Existing providers stay unchanged and uncredited.
+
+- [x] Recover the root API, byte-angle loop, real packet layouts, live position reads and persistent defaults.
+- [x] Qualify both actual callers, factory/copy, source/ABI, guest/native, controls, complete owners/image and both tools namespaces.
+- [ ] Recover `func_150B0094` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Actor edge-effect C match - 2026-12-10
 
 [Note 2961](WORKING_NOTES/2961-game-actor-edge-effect-match-20261210.md): `func_150BD740` matches all **133 words / frame 312**. Complete C preserves the three-argument interface, twelve transforms, live matrix reloads and both sampled edges. The raw 133-word/frame-288 body has 89 direct bound words; 44 checked rows restore real private homes and integer scheduling, with no insertions or omissions. Both escaped direction buffers pass through the actual line dispatcher. SDK32, 19 semantic controls, owner/image and both tools namespaces pass. Total **4,930 / 5,527 (89.20%)**, Game **4,257 / 4,854 (87.70%)**, zero drift; **45 more to the current 90% threshold**. Existing providers stay unchanged and uncredited.
 
 - [x] Recover the caller/root ABI, point arrays, private directions, live matrix loads and mixed-float call lanes.
 - [x] Qualify both actual line calls and escaped vectors, source/ABI, guest/native, controls, complete owner/image and both tools namespaces.
-- [ ] Recover `func_150AEEB0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_150AEEB0` in Note 2962; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Pulse model constructor and checksum C match - 2026-12-10
 

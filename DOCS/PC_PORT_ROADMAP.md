@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Actor burst C match - 2026-12-10
+
+[Note 2962](WORKING_NOTES/2962-game-actor-burst-match-20261210.md): `func_150AEEB0` matches all **196 words / frame 288**. Complete C preserves the 30-attempt cap, allocation stop, live positions, snapshot alpha and persistent packets. The raw 196-word/frame-304 body has 124 direct bound words; 72 checked rows normalize private homes and scheduling with no insertions/omissions. Both actual callers, factory and byte copy, SDK32, 22 semantic controls, complete owner/image and both tools namespaces pass. The older caller gains a local prototype/cast with all 328 raw functions and its padded owner fixed. Total **4,931 / 5,527 (89.22%)**, Game **4,258 / 4,854 (87.72%)**, zero drift; **44 more to the current 90% threshold**. Existing providers stay unchanged and uncredited.
+
+- [x] Recover the root API, byte-angle loop, real packet layouts, live position reads and persistent defaults.
+- [x] Qualify both actual callers, factory/copy, source/ABI, guest/native, controls, complete owners/image and both tools namespaces.
+- [ ] Recover `func_150B0094` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Actor edge-effect C match - 2026-12-10
 
 [Note 2961](WORKING_NOTES/2961-game-actor-edge-effect-match-20261210.md): `func_150BD740` matches all **133 words / frame 312**. Complete C preserves the three-argument interface, twelve transforms, live matrix reloads and both sampled edges. The raw 133-word/frame-288 body has 89 direct bound words; 44 checked rows restore real private homes and integer scheduling, with no insertions or omissions. Both escaped direction buffers pass through the actual line dispatcher. SDK32, 19 semantic controls, owner/image and both tools namespaces pass. Total **4,930 / 5,527 (89.20%)**, Game **4,257 / 4,854 (87.70%)**, zero drift; **45 more to the current 90% threshold**. Existing providers stay unchanged and uncredited.
 
 - [x] Recover the caller/root ABI, point arrays, private directions, live matrix loads and mixed-float call lanes.
 - [x] Qualify both actual line calls and escaped vectors, source/ABI, guest/native, controls, complete owner/image and both tools namespaces.
-- [ ] Recover `func_150AEEB0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_150AEEB0` in Note 2962; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Pulse model constructor and checksum C match - 2026-12-10
 
@@ -7131,7 +7139,8 @@ incomplete camera transition remain private/uncredited.
 - [x] Reproduce the complete pre-install ELF prediction: 127 changed code/extent bytes, symbol size 12 -> 168, no extra metadata changes, every other byte / 87 inputs fixed, protected 189,088 bytes / 720 owners exact. Refresh Game 2,917/4,828 (60.42%), total 3,590/5,501 (65.26%), different 1,911, zero drift; README aggregate rows only.
 - [x] Bank tools 166a8a1 before consumer C/pin/docs, preserve all 782 original mirror hashes / 787 final paths and pass both copies' syntax/shared padder tests plus tools-check. No push or host/frozen Release action.
 - [x] Recover func_1516D400 in Note 1431, all 58 words / 232 bytes direct, after qualifying its four-counter array, conditional increment reads and current callback/result contract.
-- [ ] Restore the external effect helpers func_150AEEB0, func_150BD740 and func_150CDBB0, plus caller func_150265CC. Keep func_15169C70, func_1511C638, inherited-stack func_1516FE1C and all wider Game/additional-source/raw-matching queues active.
+- [x] Restored external effect helpers func_150AEEB0, func_150BD740 and func_150CDBB0 (Notes 2962/2961/2342).
+- [ ] Restore caller func_150265CC. Keep func_15169C70, func_1511C638, inherited-stack func_1516FE1C and all wider Game/additional-source/raw-matching queues active.
 
 ## Rectangle Preset Dispatch Direct Match - 2026-10-16
 
