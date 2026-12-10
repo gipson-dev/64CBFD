@@ -1,12 +1,20 @@
 # Working Notes
 
+## Directed model attachment C match - 2026-12-10
+
+[Note 2963](WORKING_NOTES/2963-game-directed-model-attachment-match-20261210.md): `func_150B0094` matches all **139 words / frame 208**. Complete C restores vector normalization, the live descriptor, seven-lane model submission and eight-byte attachment payload. There are 122 direct bound words; 17 checked rows normalize only two closed volatile FP allocations. All object homes/non-FP words/scheduling stay fixed, with no inserts/omits. SDK32, 27 C controls, the original 35-word caller window, actual memcpy, complete owner/image and both tools namespaces pass. The 3,451-word parent and 256-word model provider remain unmatched and uncredited. Total **4,932 / 5,527 (89.23%)**, Game **4,259 / 4,854 (87.74%)**, zero drift; **43 more to the current 90% threshold**.
+
+- [x] Recover the four-lane void API, typed descriptor/payload, live reads and saved attachment pointer.
+- [x] Qualify source/ABI, FP phases, guest/native, controls, caller window/copy, complete owner/image and both tools namespaces.
+- [ ] Recover `func_150B0348` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Actor burst C match - 2026-12-10
 
 [Note 2962](WORKING_NOTES/2962-game-actor-burst-match-20261210.md): `func_150AEEB0` matches all **196 words / frame 288**. Complete C preserves the 30-attempt cap, allocation stop, live positions, snapshot alpha and persistent packets. The raw 196-word/frame-304 body has 124 direct bound words; 72 checked rows normalize private homes and scheduling with no insertions/omissions. Both actual callers, factory and byte copy, SDK32, 22 semantic controls, complete owner/image and both tools namespaces pass. The older caller gains a local prototype/cast with all 328 raw functions and its padded owner fixed. Total **4,931 / 5,527 (89.22%)**, Game **4,258 / 4,854 (87.72%)**, zero drift; **44 more to the current 90% threshold**. Existing providers stay unchanged and uncredited.
 
 - [x] Recover the root API, byte-angle loop, real packet layouts, live position reads and persistent defaults.
 - [x] Qualify both actual callers, factory/copy, source/ABI, guest/native, controls, complete owners/image and both tools namespaces.
-- [ ] Recover `func_150B0094` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_150B0094` in Note 2963; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Actor edge-effect C match - 2026-12-10
 
