@@ -251,8 +251,103 @@ void func_15151A38(void *descriptor, u8 channel, s32 context) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_15151D6C.s")
 
-s32 func_15152190() {
-    return 0;
+typedef struct {
+    s32 count, countRange;
+    f32 position[3];
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} BurstConfiguration15152190;
+typedef struct {
+    f32 field00, field04, field08, field0C;
+    f32 rotation[3], scale[3], position[3], velocity[3], field40[3];
+    f32 field4C;
+    u32 flags;
+    s16 duration, resource;
+    u8 field58, retained59[3];
+    void *spatialLeaf;
+    u8 field60, field61, field62, field63, field64, field65, field66, field67, field68;
+    u8 retained69, field6A, retained6B;
+    u32 field6C;
+    u8 field70, retained71;
+    s16 field72, field74;
+    u8 retained76[2];
+    u32 retained78;
+} BurstModelDescriptor15152190;
+f32 func_150ADA68(void);
+void func_15143794(s16, s16, f32, f32 *);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+
+/* Emit randomized models from live configuration fields and paired tables.
+ * The factory copies the complete 0x7C-byte descriptor. Initialize its actual
+ * defaults once; the other members remain unwritten unless a callback sets them. */
+void func_15152190(BurstConfiguration15152190 *input, s32 *resources, f32 *scales,
+    s32 variants, f32 radius, u8 mode, u8 priority, s32 context) {
+    BurstModelDescriptor15152190 descriptor;
+    u32 remaining;
+    u32 random;
+    s16 angle;
+    s16 pitch;
+    u32 selected;
+    f32 sample;
+
+    descriptor.field00 = 1.0f;
+    descriptor.field04 = 1.0f;
+    descriptor.scale[0] = 1.0f;
+    descriptor.scale[1] = 1.0f;
+    descriptor.scale[2] = 1.0f;
+    descriptor.field40[1] = 0.0f;
+    descriptor.flags = (mode != 0 ? 0x100000U : 0U) | 0x29E8U;
+    descriptor.field58 = 0;
+    descriptor.spatialLeaf = NULL;
+    descriptor.field60 = 255;
+    descriptor.field61 = 8;
+    descriptor.field62 = 0;
+    descriptor.field63 = 0;
+    descriptor.field64 = 0;
+    descriptor.field65 = 0;
+    descriptor.field66 = 0;
+    descriptor.field67 = 0;
+    descriptor.field68 = 2;
+    descriptor.field6A = 0;
+    descriptor.field6C = 0;
+    descriptor.field70 = 0;
+    descriptor.field72 = 12;
+    descriptor.field74 = 21;
+    random = (u32)func_150ADA20();
+    remaining = random % ((u32)input->countRange + 1U) + (u32)input->count;
+    while (remaining != 0) {
+        random = (u32)func_150ADA20();
+        angle = (s16)(random % (u32)(input->angleRange + 1) + input->angle);
+        random = (u32)func_150ADA20();
+        pitch = (s16)(random % (u32)(input->pitchRange + 1) + input->pitch);
+        descriptor.rotation[0] = func_150ADA68() * 360.0f;
+        descriptor.rotation[1] = func_150ADA68() * 360.0f;
+        descriptor.rotation[2] = func_150ADA68() * 360.0f;
+        sample = func_150ADA68();
+        func_15143794(angle, pitch, sample * input->speedRange + input->speed, descriptor.velocity);
+        sample = func_150ADA68();
+        descriptor.field40[0] = sample * (input->spread + input->spread) - input->spread;
+        sample = func_150ADA68();
+        descriptor.field40[2] = sample * (input->spread + input->spread) - input->spread;
+        sample = func_150ADA68();
+        descriptor.field4C = sample * input->verticalRange + input->vertical;
+        random = (u32)func_150ADA20();
+        descriptor.duration = (s16)(random % (u32)(input->lifetimeRange + 1) + input->lifetime);
+        func_15143794(angle, pitch, radius, descriptor.position);
+        descriptor.position[0] += input->position[0];
+        descriptor.position[1] += input->position[1];
+        descriptor.position[2] += input->position[2];
+        random = (u32)func_150ADA20();
+        selected = random % (u32)variants;
+        descriptor.resource = (s16)resources[selected];
+        sample = func_150ADA68();
+        descriptor.field0C = scales[selected] * (input->scale + sample * input->scaleRange);
+        descriptor.field08 = descriptor.field0C;
+        func_15132A4C(&descriptor, 3, 255, 0, priority, context);
+        remaining--;
+    }
 }
 
 typedef struct {

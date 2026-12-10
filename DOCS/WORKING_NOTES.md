@@ -1,12 +1,20 @@
 # Working Notes
 
+## Randomized model burst C match - 2026-12-10
+
+[Note 2965](WORKING_NOTES/2965-game-randomized-model-burst-match-20261210.md): `func_15152190` matches all **228 words / frame240**. Complete C preserves the snapshotted attempt count, live configuration/tables, persistent124-byte descriptor, callback timing and eight-lane API. The raw227/frame248 body uses69 checked normalization rows, including one measured missing delay-slot NOP; no omitted words or dummy locals. SDK32,26 C controls, the full177-word caller, actual model wrapper,40 neighbors, whole image and both tools namespaces pass. Total **4,934 / 5,527 (89.27%)**, Game **4,261 / 4,854 (87.78%)**, zero drift; **41 more to the current 90% threshold**. The final27 symbol/span audit remains open.
+
+- [x] Recover the burst body, complete descriptor, live table timing and real eight-lane void API.
+- [x] Qualify source/ABI, guest/native, controls, caller/wrapper, complete owner/image and both tools namespaces.
+- [ ] Recover `func_150B06B0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Actor emission pair C match - 2026-12-10
 
 [Note 2964](WORKING_NOTES/2964-game-actor-emission-pair-match-20261210.md): `func_150B0348` matches all **177 words / frame224**. Complete C preserves the retained actor snapshot, live globals, emission/burst descriptors and four/eight-lane provider calls. The raw body has124 direct words;53 checked rows normalize one closed initialization permutation, preserving every instruction/operand/home/call position with no inserts/omits. SDK32,27 C controls, the original caller window, both original providers/copy, complete owner/image and both tools namespaces pass. Only the root earns credit. Total **4,933 / 5,527 (89.25%)**, Game **4,260 / 4,854 (87.76%)**, zero drift; **42 more to the current 90% threshold**. The parent/emission GLOBAL_ASM and unrecovered burst-provider C remain open.
 
 - [x] Recover the three-lane void API, retained position snapshot, typed packets, live globals and five-entry arrays.
 - [x] Qualify source/ABI, closed schedule, guest/native, controls, caller/providers/copy, complete owner/image and both tools namespaces.
-- [ ] Recover `func_15152190` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_15152190` in Note 2965; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Directed model attachment C match - 2026-12-10
 
