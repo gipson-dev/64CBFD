@@ -1,11 +1,20 @@
 # Working Notes
 
+## Interior-label and layout inventory audit completed - 2026-12-10
+
+[Note 2970](WORKING_NOTES/2970-game-interior-label-inventory-and-retail-layout-reconciliation-20261210.md): all27 absolute C stubs are original interior labels; six already-counted functions and one Init rename now have correct layout rows. All6,051 layout entries agree with actual progress. Normal production Make (695 IDOs), all1,455 objects and the complete ELF/map/progress are unchanged. **4,936 / 5,527 (89.31%)**, **39 more** to the current90% threshold; zero new matching credit.
+
+- [x] Complete the bounded27-symbol and seven-name layout audit with original protocol and full-image evidence.
+- [ ] Continue Game C matching at the1519D030/1519D240 owner; preserve the N324 deferral.
+
+
 ## Color-phase callback and canonical submit API matched - 2026-12-10
 
 [Note 2969](WORKING_NOTES/2969-game-color-phase-callback-and-canonical-submit-api-match-20261210.md): `func_151621B8` emits all **143 words/frame40 directly from C**, using the actual void registry interface and corrected color-submit declarations. All200 affected owners,77 root neighbors, guest/SDK32 controls, complete image and both tools namespaces pass. Total **4,936 / 5,527 (89.31%)**, Game **4,263 / 4,854 (87.82%)**, zero drift; **39 more** to the current90% threshold. N324 and the final27 symbol/span audit remain open.
 
 - [x] Recover the callback, correct its used helper declarations and complete the owner/image/repository gates.
-- [ ] Continue the remaining Game matches; retain N324 and the final27 inventory audit as open work.
+- [x] Closed the bounded final27 inventory audit in Note 2970.
+- [ ] Continue the remaining Game matches and retain N324 as open work.
 
 ## Actor-byte output coverage measured - 2026-12-10
 
