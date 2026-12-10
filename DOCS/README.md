@@ -1,12 +1,20 @@
 # Documentation
 
+## Phase and scale model constructor C match - 2026-12-10
+
+[Note 2958](WORKING_NOTES/2958-game-phase-scale-model-constructor-match-20261210.md): `func_151B6010` matches all **145 words /frame176**. Complete C preserves14 argument lanes,124-byte descriptor,8-byte phase/scale payload and created-pointer return.121 bound words are direct;24 checked rows normalize integer scheduling/allocation, without frame, FP, insertion or omission changes. Actual wrapper/copy, static update-table association, SDK32, both padders, strict Make/image and both tools namespaces pass. Total **4,927 /5,527 (89.14%)**, Game **4,254 /4,854 (87.64%)**, zero drift; **48 more to the current90% threshold**. The called256-word resource core remains unmatched, bounded and uncredited.
+
+- [x] Recover the minimum constructor ABI, real private objects, descriptor fields, phase payload and pointer return.
+- [x] Qualify source/ABI, guest/native, effective controls, complete owner/image and both tools namespaces before/after installation.
+- [ ] Recover `func_15036CE8` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Timed owner effect callback C match - 2026-12-10
 
 [Note 2957](WORKING_NOTES/2957-game-timed-owner-effect-callback-match-20261210.md): `func_150BDF0C` matches all **145 words / frame240**. Complete C recovers the signed timer, two88-byte wire objects, live owner/rate reads and child allocation/copies.42 checked rows restore the proved context and private layout, including three context instructions; no omissions or FP changes. Actual RNG, factory, memcpy and full45-word parent, SDK32, both owner profiles/padders, strict Make/image and both tools namespaces pass. Total **4,926 /5,527 (89.13%)**, Game **4,253 /4,854 (87.62%)**, zero drift; **49 more to the current90% threshold**.
 
 - [x] Recover the callback, owner context, timer wrap, unsigned RNG ranges and assigned wire fields.
 - [x] Qualify actual providers/parent, effective controls, both compiler profiles, full image and both tools namespaces before/after installation.
-- [ ] Recover `func_151B6010` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_151B6010` in Note 2958; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Attached actor effect dispatcher C match - 2026-12-09
 

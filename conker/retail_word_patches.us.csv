@@ -51252,3 +51252,27 @@ generated_EB340,func_150BDF0C,0x1cc,0x27a40090,0x27a40094,-,-,Restore proved own
 generated_EB340,func_150BDF0C,0x214,0x41001b,0x41001b,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,0x8fa80034,-,false
 generated_EB340,func_150BDF0C,0x220,0xa619002c,0xa5190004,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
 generated_EB340,func_150BDF0C,0x22c,0x27bd00e8,0x27bd00f0,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_1E34C0,func_151B6010,0x6c,0x24070008,0x24190100,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x70,0xadc10008,0x24070008,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x74,0xe7a2004c,0xadc10008,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x78,0xe7a20050,0xe7a2004c,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x7c,0xe7a20054,0xe7a20050,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x80,0x8c810000,0xe7a20054,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x84,0x240e3980,0x8c810000,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0xc4,0x93b900db,0x93ae00db,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0xc8,0x240a0100,0x24093980,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0xcc,0xafae0080,0xafa90080,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0xd0,0x32a1007,0x1d91007,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0xd4,0xc24821,0xc25021,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0xd8,0xa7a90084,0xa7aa0084,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0xe0,0x240e0006,0x24190006,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x13c,0x8c6a0004,0x8c6e0004,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x140,0xaf0a0004,0xaf0e0004,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x14c,0x8fb90080,0x8faa0080,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x150,0x37290040,0x35490040,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x170,0x240a0002,0x240e0002,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x178,0x241900ff,0x240a00ff,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x188,0x322001a,0x142001a,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x1a8,0xa3ae0091,0xa3b90091,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x1c4,0xa3aa0098,0xa3ae0098,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
+generated_1E34C0,func_151B6010,0x1f8,0x17210002,0x15410002,-,-,Normalize constructor integer schedule and scratch allocation; preserve FP and private object layout,,,false
