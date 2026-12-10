@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Pulse model constructor and checksum C match - 2026-12-10
+
+[Note 2960](WORKING_NOTES/2960-game-pulse-model-constructor-checksum-match-20261210.md): `func_151B5BF0` matches all **169 words /frame200**. Complete C preserves14 O32 lanes,124-byte descriptor,8-byte phase payload, pointer return and the original86-word code checksum.67 bound words are direct;102 checked rows normalize integer scheduling and retain the unreachable two-word return tail. Guest/native,21 semantic controls, SDK32, both owner padders, strict Make/image and both tools namespaces pass. Total **4,929 /5,527 (89.18%)**, Game **4,256 /4,854 (87.68%)**, zero drift; **46 more to the current90% threshold**. The resource core stays bounded and uncredited.
+
+- [x] Recover the constructor ABI, real private objects, descriptor, checksum and pointer-return behavior.
+- [x] Qualify complete source, ABI, guest/native, controls, owner/image and both tools namespaces before/after adoption.
+- [ ] Recover `func_150BD740` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Actor orientation phase C match - 2026-12-10
 
 [Note 2959](WORKING_NOTES/2959-game-actor-orientation-phase-match-20261210.md): `func_15036CE8` matches all **147 retail words / frame 120**. Complete C emits **151 / frame 88**; **106 checked rows** restore private homes, integer scheduling, switch bindings and two closed calls, omitting four address words. All 64 table entries, 18 neighbors and 218 prior guards are accounted for. Guest/native, ABI, controls, both padders, strict Make/image and both tools namespaces pass. Total **4,928 / 5,527 (89.16%)**, Game **4,255 / 4,854 (87.66%)**, zero drift; **47 more to the current 90% threshold**. Both called providers remain unmatched, bounded and uncredited; an actual indirect caller is not established.
 
 - [x] Recover phase behavior, minimum ABI, actual switch ownership and private-value lifetimes without padding locals.
 - [x] Qualify complete guest/native, controls, owner/image, production and both tools namespaces before/after installation.
-- [ ] Recover `func_151B5BF0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_151B5BF0` in Note 2960; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Phase and scale model constructor C match - 2026-12-10
 
