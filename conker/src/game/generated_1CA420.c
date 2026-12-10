@@ -1,4 +1,54 @@
 #include <ultra64.h>
+
+typedef struct { f32 v[3]; } OwnerEffectPoint1519D030;
+
+typedef struct {
+    struct struct127 *owner;
+    u8 ownerIdentity;
+    u8 matrixIndex;
+    u8 flags;
+    u8 reserved7;
+    OwnerEffectPoint1519D030 point;
+} MatrixPointBinding;
+
+typedef struct {
+    f32 firstScale, secondScale;
+    u8 field08, reserved09[3];
+    s32 count;
+    u8 matrixIndex, reserved11[3];
+    OwnerEffectPoint1519D030 point;
+    s16 field20, field22, field24;
+    u8 reserved26[2];
+    f32 field28, field2C, field30, field34;
+    s16 field38, field3A;
+    u8 color[4];
+} OwnerEffectPreset1519D030;
+
+typedef struct {
+    MatrixPointBinding binding;
+    OwnerEffectPoint1519D030 position;
+    f32 field20, firstScale, secondScale, field2C;
+    f32 field30, field34, field38, field3C;
+    u8 field40, reserved41;
+    s16 field42, field44, field46, field48, field4A;
+    u8 presetIndex, reserved4D[3];
+    OwnerEffectPoint1519D030 ownerPosition;
+    u8 color[4];
+} OwnerEffectPayload1519D030;
+
+typedef struct {
+    OwnerEffectPoint1519D030 point;
+    s16 duration;
+    u16 flags;
+    s32 kind;
+    u8 reserved14, count, reserved16[2];
+    s32 reserved18;
+} OwnerEffectRequest1519D030;
+
+extern OwnerEffectPreset1519D030 D_800A8B80[];
+s32 func_1519E304(MatrixPointBinding *, f32 *, f32, f32, f32, f32);
+u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
+
 typedef struct {
     u8 *owner;
     u8 identity;
@@ -16,8 +66,9 @@ typedef struct {
     u8 reserved10[24];
     OwnerEffectPayload1519E464 payload;
 } OwnerEffectRecord1519E464;
-s32 func_1514ED3C();
-s32 func_1514EC1C();
+struct GameListNode;
+s32 func_1514ED3C(struct GameListNode *, s32, struct GameListNode **);
+s32 func_1514EC1C(s32 object, s32 ownerAddress, s16 key);
 
 #include "structs.h"
 void func_1516972C(struct102 *);
@@ -32,7 +83,7 @@ void func_1519E688(void);
 extern u8 *D_800E0920;
 extern s32 D_800BE9E4;
 struct260 *func_151491F4(s16, s8, s8, u8, u8, s32, u8, s32);
-void *memcpy(void *, const void *, u32);
+void *memcpy(void *, const void *, size_t);
 /* Retail copies the three untouched alignment bytes after code. */
 typedef struct {
     u8 *object;
@@ -71,8 +122,65 @@ void func_1519D000(u8 *arg0) {
     func_15147928(arg0);
 }
 
-s32 func_1519D030() {
-    return 0;
+/* Build a preset effect at its transformed owner attachment point. */
+u8 *func_1519D030(u8 *owner, s32 presetIndex, s16 duration,
+                  u8 persistent, u8 channel, s32 context) {
+    OwnerEffectRequest1519D030 request;
+    OwnerEffectPayload1519D030 payload;
+    u8 *created;
+    OwnerEffectPreset1519D030 *preset;
+    struct127 *actor;
+    u16 flags;
+
+    if (owner == NULL) {
+        return NULL;
+    }
+    actor = (struct127 *)owner;
+    preset = &D_800A8B80[presetIndex];
+    payload.field20 = 0.0f;
+    payload.ownerPosition.v[0] = actor->x_position;
+    payload.ownerPosition.v[1] = actor->y_position;
+    payload.ownerPosition.v[2] = actor->z_position;
+    payload.binding.owner = actor;
+    payload.binding.ownerIdentity = actor->unique_id;
+    payload.binding.flags = 2;
+    payload.binding.reserved7 = 0;
+    payload.presetIndex = presetIndex;
+    request.duration = duration;
+    payload.field2C = 0.0f;
+    flags = persistent != 0 ? 1 : 0;
+    request.flags = flags | 2;
+    payload.firstScale = preset->firstScale;
+    payload.secondScale = preset->secondScale;
+    payload.field40 = preset->field08;
+    request.count = preset->count;
+    payload.binding.matrixIndex = preset->matrixIndex;
+    payload.binding.point = preset->point;
+    payload.field42 = preset->field20;
+    payload.field44 = preset->field22;
+    payload.field46 = preset->field24;
+    payload.field38 = preset->field28;
+    payload.field34 = preset->field2C;
+    payload.field30 = preset->field30;
+    payload.field3C = preset->field34;
+    payload.field48 = preset->field38;
+    payload.field4A = preset->field3A;
+    payload.color[0] = preset->color[0];
+    payload.color[1] = preset->color[1];
+    payload.color[2] = preset->color[2];
+    payload.color[3] = preset->color[3];
+    if (func_1519E304(&payload.binding, request.point.v,
+                      0.0f, 0.0f, 0.0f, 1.0f) != 0) {
+        payload.position = request.point;
+        request.flags |= 4;
+    }
+    request.kind = 4;
+    created = func_15147A80(&request, 0x60, 0x24, 3, 3, 3,
+        0, 0, NULL, channel, context);
+    if (created != NULL) {
+        memcpy(*(void **)(created + 0x98), &payload, sizeof(payload));
+    }
+    return created;
 }
 
 s32 func_1519D240() {
@@ -117,26 +225,19 @@ void func_1519E1F4(u8 *record, s32 eventAddress, u8 command) {
     }
 }
 
-typedef struct {
-    u8 *owner;
-    u8 reserved4;
-    u8 matrixIndex;
-    u8 reserved6[2];
-    f32 point[3];
-} MatrixPointBinding;
 void func_15143134(f32 *, f32 *, u8 *);
 
 /* Transform the bound point, then interpolate each coordinate from the origin. */
 s32 func_1519E304(MatrixPointBinding *binding, f32 *output,
                  f32 x, f32 y, f32 z, f32 amount) {
     f32 transformed[3];
-    u8 (*matrices)[64] = *(u8 (**)[64])(binding->owner + 0x1D4);
+    struct255 *matrices = binding->owner->unk1D4;
 
     if (matrices == NULL) {
         return 0;
     }
-    func_15143134(binding->point, transformed,
-                  matrices[binding->matrixIndex]);
+    func_15143134(binding->point.v, transformed,
+                  (u8 *)matrices + (u32)binding->matrixIndex * 64);
     output[0] = (transformed[0] - x) * amount + x;
     output[1] = (transformed[1] - y) * amount + y;
     output[2] = (transformed[2] - z) * amount + z;
@@ -146,9 +247,8 @@ s32 func_1519E304(MatrixPointBinding *binding, f32 *output,
 /* Reset the effect group and start both presets with their controller. */
 void func_1519E3BC(u8 *actor, s16 duration, u8 slot, s32 context) {
     func_1519E688();
-    /* Promote the slot explicitly at the legacy builder boundary. */
-    func_1519D030(actor, 3, 300, 0, (u32)slot, context);
-    func_1519D030(actor, 4, 300, 0, (u32)slot, context);
+    func_1519D030(actor, 3, 300, 0, slot, context);
+    func_1519D030(actor, 4, 300, 0, slot, context);
     func_151491F4(duration, 6, -1, 1, 3, 0, slot, context);
 }
 
@@ -162,22 +262,22 @@ void func_1519E464(OwnerEffectRecord1519E464 *record) {
 
     retire = 0;
     payload = &record->payload;
-    if (*(s32 *)record->payload.owner == 0) {
+    if (((struct127 *)record->payload.owner)->interaction_state == 0) {
         retire = 1;
     }
     owner = payload->owner;
-    if (payload->identity != owner[0x3B]) {
+    if (payload->identity != ((struct127 *)owner)->unique_id) {
         retire = 1;
     }
-    if (retire == 0 && *(u8 **)(owner + 0x1D4) != NULL) {
-        maskedFlags = record->flags;
+    if (retire == 0 && ((struct127 *)owner)->unk1D4 != NULL) {
+        maskedFlags = record->flags & 1;
         retire = 1;
-        effect = (u8 *)func_1519D030(owner, payload->preset,
-            record->duration, maskedFlags & 1, record->slot, record->context);
+        effect = func_1519D030(owner, payload->preset,
+            record->duration, maskedFlags, record->slot, record->context);
         if (effect != NULL) {
-            if (func_1514ED3C(*(u8 **)(payload->owner + 0x2F4),
-                    (u8 *)record, 0) != 0) {
-                func_1514EC1C(effect, payload->owner, 0x10, effect);
+            if (func_1514ED3C(*(struct GameListNode **)(payload->owner + 0x2F4),
+                    (s32)record, NULL) != 0) {
+                func_1514EC1C((s32)effect, (s32)payload->owner, 0x10);
             }
         }
     }

@@ -1,11 +1,19 @@
 # Update Log
 
+## Owner attachment-effect constructor matched - 2026-12-10
+
+[Note 2971](WORKING_NOTES/2971-game-owner-attachment-effect-constructor-match-20261210.md): `func_1519D030` emits all **132 words/frame200 directly from C**, with the actual preset, factory and SDK copy interfaces. The existing callback remains exact with12 checked guards, down from28. Both focused namespaces, normal production Make (704 IDOs), all1,455 objects and the complete image pass. Total **4,937 / 5,527 (89.33%)**, Game **4,264 / 4,854 (87.85%)**, zero drift; **38 more** to90%.
+
+- [x] Recover and qualify the constructor, existing caller ABI, complete owner/image and repository gates.
+- [ ] Continue `func_1519D240`; preserve N324 as deferred work and the final27 inventory as closed.
+
+
 ## Interior-label and layout inventory audit completed - 2026-12-10
 
 [Note 2970](WORKING_NOTES/2970-game-interior-label-inventory-and-retail-layout-reconciliation-20261210.md): all27 absolute C stubs are original interior labels; six already-counted functions and one Init rename now have correct layout rows. All6,051 layout entries agree with actual progress. Normal production Make (695 IDOs), all1,455 objects and the complete ELF/map/progress are unchanged. **4,936 / 5,527 (89.31%)**, **39 more** to the current90% threshold; zero new matching credit.
 
 - [x] Complete the bounded27-symbol and seven-name layout audit with original protocol and full-image evidence.
-- [ ] Continue Game C matching at the1519D030/1519D240 owner; preserve the N324 deferral.
+- [x] Matched func_1519D030 in Note 2971; continue func_1519D240 and preserve the N324 deferral.
 
 
 ## Color-phase callback and canonical submit API matched - 2026-12-10
