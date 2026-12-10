@@ -1,12 +1,20 @@
 # Working Notes
 
+## Timed owner effect callback C match - 2026-12-10
+
+[Note 2957](WORKING_NOTES/2957-game-timed-owner-effect-callback-match-20261210.md): `func_150BDF0C` matches all **145 words / frame240**. Complete C recovers the signed timer, two88-byte wire objects, live owner/rate reads and child allocation/copies.42 checked rows restore the proved context and private layout, including three context instructions; no omissions or FP changes. Actual RNG, factory, memcpy and full45-word parent, SDK32, both owner profiles/padders, strict Make/image and both tools namespaces pass. Total **4,926 /5,527 (89.13%)**, Game **4,253 /4,854 (87.62%)**, zero drift; **49 more to the current90% threshold**.
+
+- [x] Recover the callback, owner context, timer wrap, unsigned RNG ranges and assigned wire fields.
+- [x] Qualify actual providers/parent, effective controls, both compiler profiles, full image and both tools namespaces before/after installation.
+- [ ] Recover `func_151B6010` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Attached actor effect dispatcher C match - 2026-12-09
 
 [Note 2956](WORKING_NOTES/2956-game-actor-effect-dispatcher-match-20261209.md): `func_151C9BA0` matches all **146 words / frame40** directly from semantic C. Four checked binding rows preserve its51-entry table and equivalent SDK actor-pool alias; no scheduling guards or inserted words. Four original caller interfaces, guest/native, both padders/rebases, actual Make, strict image and both tools namespaces pass. Total **4,925 / 5,527 (89.11%)**, Game **4,252 / 4,854 (87.60%)**; zero drift and **50 more to the current 90% threshold**. The called `func_151CAD28` stub remains unchanged and uncredited.
 
 - [x] Recover the live owner/command API, attached-actor lookup, reset ordering and complete switch.
 - [x] Qualify the full owner and production image; verify both tools namespaces before and after installation.
-- [ ] Recover `func_150BDF0C` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_150BDF0C` in Note 2957; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Cash resource and label constructor C match - 2026-12-09
 

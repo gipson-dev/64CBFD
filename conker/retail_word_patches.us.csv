@@ -51210,3 +51210,45 @@ generated_1F4650,func_151C9BA0,0x24,0x3c030000,0x3c030000,R_MIPS_HI16:D_800CC2D0
 generated_1F4650,func_151C9BA0,0x58,0x9063fcd8,0x90630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CBFA8,Bind proved 51-entry switch table and equivalent SDK actor-pool base alias; no scheduling changes,,,false
 generated_1F4650,func_151C9BA0,0x84,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AADBC,Bind proved 51-entry switch table and equivalent SDK actor-pool base alias; no scheduling changes,,,false
 generated_1F4650,func_151C9BA0,0x8c,0x8c380000,0x8c380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AADBC,Bind proved 51-entry switch table and equivalent SDK actor-pool base alias; no scheduling changes,,,false
+generated_EB340,func_150BDF0C,0x0,0x27bdff18,0x27bdff10,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x28,0x723007f,0x7230082,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x58,0xe7b00094,0xe7b00098,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x64,0xe7aa0090,0xe7aa0094,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x84,0xe7a80098,0xe7a8009c,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xc4,0xe7a4009c,0xe7a400a0,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xc8,0xa3a800a0,0xa3a800a4,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xcc,0xa7a900a2,0xa7a900a6,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xd0,0xa7aa00a4,0xa7aa00a8,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xd4,0xa7ab00a6,0xa7ab00aa,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xd8,0xa7ac00a8,0xa7ac00ac,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xdc,0xa3ad00aa,0xa3ad00ae,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xe0,0xa3ae00ab,0xa3ae00af,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xe4,0xa3af00ac,0xa3af00b0,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0xec,0xa3b800ad,0xa3b800b1,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x110,0xa3a800ae,0xa3a800b2,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x114,0xa3a900af,0xa3a900b3,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x118,0xa3aa00b0,0xa3aa00b4,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x14c,0xa3ab00b1,0xa3ab00b5,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x150,0xa3ac00b2,0xa3ac00b6,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x154,0xa3ad00b3,0xa3ad00b7,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x158,0xafa000b4,0xafa000b8,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x15c,0xafae00b8,0xafae00bc,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x160,0xafaf00bc,0xafaf00c0,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x164,0xafb800c0,0xafb800c4,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x168,0xafb900c4,0xafb900c8,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x16c,0xafa800c8,0xafa800cc,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x170,0xafa900cc,0xafa900d0,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x174,0xa3a000d0,0xa3a000d4,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x178,0xa3aa00d1,0xa3aa00d5,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,0x26030028,-,false
+generated_EB340,func_150BDF0C,0x17c,0x8e0b0028,0x8c6b0000,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x188,0xe7a000d8,0xe7a000dc,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x18c,0xe7a000dc,0xe7a000e0,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x190,0xa3ac00d4,0xa3ac00d8,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x194,0xe7a200e0,0xe7a200e4,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x198,0xe7a200e4,0xe7a200e8,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x19c,0x8e0d0028,0x8c6d0000,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x1a4,0xa3a00044,0xa3a00044,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,0xafa30034,-,false
+generated_EB340,func_150BDF0C,0x1cc,0x27a40090,0x27a40094,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x214,0x41001b,0x41001b,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,0x8fa80034,-,false
+generated_EB340,func_150BDF0C,0x220,0xa619002c,0xa5190004,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false
+generated_EB340,func_150BDF0C,0x22c,0x27bd00e8,0x27bd00f0,-,-,Restore proved owner-context materialization and private config/payload frame layout; preserve FP operations,,,false

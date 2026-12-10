@@ -26,8 +26,84 @@ void func_150BDE90(void *arg0, u8 arg1, s32 arg2) {
     }
 }
 
-s32 func_150BDF0C() {
-    return 0;
+f32 func_150ADA68(void);
+s32 func_150ADA20(void);
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+extern f32 D_800A0000;
+extern f32 D_800A0004;
+
+typedef struct {
+    f32 x, y, extentX, extentY;
+    u8 resource, retained11;
+    u16 lifetime, flags14, value16, value18;
+    u8 value1A, bytes1B[9];
+    u32 value24, bits28, bits2C;
+    s32 value30, value34, value38, value3C;
+    u8 value40, value41, retained42[2], owner44, retained45[3];
+    f32 scale48, scale4C, value50, value54;
+} TimedEffectConfig88;
+
+typedef struct {
+    void *owner;
+    u8 retained04[8];
+    u8 value0C, value0D, retained0E[2];
+    f32 rate;
+    u8 retained14[68];
+} TimedEffectPayload88;
+
+/* Emit the configured effect when the owner's signed timer expires. */
+void func_150BDF0C(u8 *record) {
+    TimedEffectConfig88 config;
+    TimedEffectPayload88 payload;
+    GeneratedEB340Owner *context;
+    void *created;
+
+    *(u16 *)(record + 0x2C) = (u16)((u32)(s32)*(s16 *)(record + 0x2C) - (u32)D_800BE9E4);
+    if (*(s16 *)(record + 0x2C) < 0) {
+        config.x = func_150ADA68() * 270.0f + -135.0f;
+        config.y = -120.0f;
+        config.extentX = func_150ADA68() * 10.0f + 3.0f;
+        config.extentY = func_150ADA68() * 17.0f + 9.0f;
+        config.resource = 0xAB;
+        config.lifetime = 1000;
+        config.flags14 = 0x31;
+        config.value16 = 1;
+        config.value18 = 255;
+        config.value1A = 7;
+        config.bytes1B[0] = 255;
+        config.bytes1B[1] = 255;
+        config.bytes1B[2] = 255;
+        config.bytes1B[3] = (u32)func_150ADA20() % 156 + 100;
+        config.bytes1B[4] = 255;
+        config.bytes1B[5] = 255;
+        config.bytes1B[6] = 255;
+        config.bytes1B[7] = 255;
+        config.bytes1B[8] = 255;
+        config.value24 = 0;
+        config.bits28 = 0x200004;
+        config.bits2C = 0x1F0601;
+        config.value30 = 3;
+        config.value34 = 34;
+        config.value38 = 128;
+        config.value3C = 32;
+        config.value40 = 0;
+        config.value41 = 7;
+        context = (GeneratedEB340Owner *)(record + 0x28);
+        config.owner44 = ((u8 *)context->owner)[0x23D];
+        config.scale48 = 1.0f;
+        config.scale4C = 1.0f;
+        config.value50 = 0.0f;
+        config.value54 = 0.0f;
+        payload.owner = context->owner;
+        payload.value0D = 0;
+        payload.value0C = 0;
+        payload.rate = func_150ADA68() * D_800A0000 + D_800A0004;
+        created = func_1515548C((u8 *)&config, 10, NULL, 0, sizeof(payload), record[0xC], 0);
+        if (created != NULL) {
+            memcpy((u8 *)created + 0x70, &payload, sizeof(payload));
+        }
+        context->state = (s16)((u32)func_150ADA20() % 151 + 25);
+    }
 }
 
 void func_150BE150(u8 *arg0, u8 **arg1, u8 arg2) {
