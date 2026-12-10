@@ -41,6 +41,9 @@ not claimed. The destructor is a bounded leaf in expired-record cases.
 
 ## Focused qualification and limits
 
+The output-coverage label is strengthened in [Note 2968](2968-game-actor-byte-output-coverage-refinement-20261210.md). Earlier initialized byte bases were not themselves proof of every observed output value; the revised fixtures measure all256 outputs directly. Source, whole image and matching credit are unchanged.
+
+
 The actual five-stage GLOBAL_ASM Make recipe keeps O2/g3/mips2/o32. All77 raw
 and padded neighbors,73 prior owner guards and pools remain unchanged. The
 owner contains76 C definitions and2 retained GLOBAL_ASM references. Both the

@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor-byte output coverage measured - 2026-12-10
+
+[Note 2968](WORKING_NOTES/2968-game-actor-byte-output-coverage-refinement-20261210.md): the `func_15162510` guest and native fixtures now assert **all256 actual output byte values**. The earlier label counted initialized bases despite callback overwrites; it is superseded. Both focused namespaces pass with unchanged case counts, production source/image and progress: **4,935 / 5,527 (89.29%)**, **40 more** to the current90% threshold. No new matching credit.
+
 ## Sine-driven actor-byte callback matched - 2026-12-10
 
 [Note 2967](WORKING_NOTES/2967-game-sine-driven-actor-byte-callback-direct-match-20261210.md): `func_15162510` emits all **140 words/frame40 directly from C**, with the actual registered callback API, live byte/phase updates and no guards.77 neighbors, the original dispatcher/sine/wrap, guest/SDK32 controls, both owner routes, whole image and both tools namespaces pass. Total **4,935 / 5,527 (89.29%)**, Game **4,262 / 4,854 (87.80%)**, zero drift; **40 more** to the current90% threshold. N324 and the final27 symbol/span audit remain open.
