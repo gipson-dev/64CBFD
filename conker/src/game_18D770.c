@@ -74,7 +74,7 @@ s32 func_15160B74();
 
 s32 func_15160E30();
 void func_151618BC(u16, s16, u8, s32, struct17 *, s16, s16);
-s32 func_151621B8();
+void func_151621B8(struct260 *record);
 struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
 s32 func_15162510(struct225 *state);
 struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category);
@@ -791,32 +791,17 @@ void func_15162110(s32 arg0) {
         memcpy(&temp_v0->unk28, &src, sizeof(src));
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_18D770/func_151621B8.s. */
-s32 func_151621B8() {
-    return 0;
+/* Submit the three oscillating byte channels from the registered +0x28 payload. */
+void func_151621B8(struct260 *record) {
+    struct235 *state;
+    f32 sample;
+
+    state = (struct235 *)((u8 *)record + 0x28);
+    sample = sinf(state->unk18);
+    func_1515D4D4((u8)(state->unk0 + sample * state->unkC), (u8)(state->unk4 + sample * state->unk10), (u8)(state->unk8 + sample * state->unk14), 0);
+    state->unk18 += state->unk1C * D_800BE9A4;
+    state->unk18 = func_15144B68(state->unk18);
 }
-// NON-MATCHING: not quite right here
-// struct235 *func_151621B8(struct236 *arg0) {
-//     struct235 *temp_v0;
-//     f32 temp_f0;
-//     u8 temp_a0;
-//     u8 temp_a1;
-//     u8 temp_a2;
-//
-//     temp_v0 = &arg0->unk28;
-//     temp_f0 = sinf(temp_v0->unk18);
-//
-//     temp_a0 = temp_v0->unk0 + (temp_f0 * temp_v0->unkC);
-//     temp_a1 = temp_v0->unk4 + (temp_f0 * temp_v0->unk10);
-//     temp_a2 = temp_v0->unk8 + (temp_f0 * temp_v0->unk14);
-//
-//
-//     func_1515D4D4(temp_a0, temp_a1, temp_a2, 0);
-//     temp_v0->unk18 += temp_v0->unk1C * D_800BE9A4;
-//     temp_v0->unk18 = func_15144B68(temp_v0->unk18);
-//
-//     return temp_v0;
-// }
 
 /* Build a 32-byte payload from one of the three preset table rows. */
 struct225 *func_151623F4(struct226 *actor, u8 selector, u8 flags, u8 headerId,

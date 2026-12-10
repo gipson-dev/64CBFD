@@ -1133,7 +1133,7 @@ f32  func_1514462C(struct134 *arg0);
 f32  func_15144B68(f32 arg0);
 s32 func_1514D3B0(u8 *owner, s16 root, s32 first, s32 second);
 Gfx *func_1515D6D0(Gfx *commands, s32 view);
-void func_1515D4D4(u8, u8, u8, s32);
+void func_1515D4D4(s32 red, s32 green, s32 blue, u8 priority);
 void func_15169260(void *, s32, s32, u8);
 void func_1516944C(s32, s32, u8);
 void func_15169850(s32, u8, s32, s32, s32);

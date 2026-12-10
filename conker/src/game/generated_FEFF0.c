@@ -7,7 +7,7 @@ extern u8 D_800DCD20[];
 
 s32 func_1509BE40(s32, ...);
 void func_151467A4(f32 *, f32, f32 *, f32, f32, f32, f32, f32 *);
-void func_1515D4D4(s32, s32, s32, s32);
+void func_1515D4D4(s32, s32, s32, u8);
 
 void func_150D1B40(u8 *arg0) {
     f32 *color = (f32 *)(arg0 + 0x28);

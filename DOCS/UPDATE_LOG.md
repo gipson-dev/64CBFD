@@ -1,5 +1,12 @@
 # Update Log
 
+## Color-phase callback and canonical submit API matched - 2026-12-10
+
+[Note 2969](WORKING_NOTES/2969-game-color-phase-callback-and-canonical-submit-api-match-20261210.md): `func_151621B8` emits all **143 words/frame40 directly from C**, using the actual void registry interface and corrected color-submit declarations. All200 affected owners,77 root neighbors, guest/SDK32 controls, complete image and both tools namespaces pass. Total **4,936 / 5,527 (89.31%)**, Game **4,263 / 4,854 (87.82%)**, zero drift; **39 more** to the current90% threshold. N324 and the final27 symbol/span audit remain open.
+
+- [x] Recover the callback, correct its used helper declarations and complete the owner/image/repository gates.
+- [ ] Continue the remaining Game matches; retain N324 and the final27 inventory audit as open work.
+
 ## Actor-byte output coverage measured - 2026-12-10
 
 [Note 2968](WORKING_NOTES/2968-game-actor-byte-output-coverage-refinement-20261210.md): the `func_15162510` guest and native fixtures now assert **all256 actual output byte values**. The earlier label counted initialized bases despite callback overwrites; it is superseded. Both focused namespaces pass with unchanged case counts, production source/image and progress: **4,935 / 5,527 (89.29%)**, **40 more** to the current90% threshold. No new matching credit.
@@ -9,7 +16,8 @@
 [Note 2967](WORKING_NOTES/2967-game-sine-driven-actor-byte-callback-direct-match-20261210.md): `func_15162510` emits all **140 words/frame40 directly from C**, with the actual registered callback API, live byte/phase updates and no guards.77 neighbors, the original dispatcher/sine/wrap, guest/SDK32 controls, both owner routes, whole image and both tools namespaces pass. Total **4,935 / 5,527 (89.29%)**, Game **4,262 / 4,854 (87.80%)**, zero drift; **40 more** to the current90% threshold. N324 and the final27 symbol/span audit remain open.
 
 - [x] Recover and qualify the callback, real payload lifetime/API, complete owner/image and both tools namespaces.
-- [ ] Qualify `func_151621B8` next; preserve the N324 type/copy boundary and complete the final symbol/span inventory audit.
+- [x] Matched `func_151621B8` in Note 2969.
+- [ ] Preserve the N324 type/copy boundary and complete the final symbol/span inventory audit.
 
 ## Actor height-effect type boundary - 2026-12-10
 

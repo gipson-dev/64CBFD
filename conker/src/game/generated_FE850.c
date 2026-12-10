@@ -7,7 +7,7 @@ extern f32 D_800A08C0;
 extern u8 D_800DCD20[];
 void func_15059C84(u8 *arg0);
 void func_151467A4(f32 *, f32, f32 *, f32, f32, f32, f32, f32 *);
-void func_1515D4D4(s32, s32, s32, s32);
+void func_1515D4D4(s32, s32, s32, u8);
 
 typedef struct {
     u8 pad0[0x3C];
