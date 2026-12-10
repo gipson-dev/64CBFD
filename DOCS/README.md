@@ -1,12 +1,20 @@
 # Documentation
 
+## Actor edge-effect C match - 2026-12-10
+
+[Note 2961](WORKING_NOTES/2961-game-actor-edge-effect-match-20261210.md): `func_150BD740` matches all **133 words / frame 312**. Complete C preserves the three-argument interface, twelve transforms, live matrix reloads and both sampled edges. The raw 133-word/frame-288 body has 89 direct bound words; 44 checked rows restore real private homes and integer scheduling, with no insertions or omissions. Both escaped direction buffers pass through the actual line dispatcher. SDK32, 19 semantic controls, owner/image and both tools namespaces pass. Total **4,930 / 5,527 (89.20%)**, Game **4,257 / 4,854 (87.70%)**, zero drift; **45 more to the current 90% threshold**. Existing providers stay unchanged and uncredited.
+
+- [x] Recover the caller/root ABI, point arrays, private directions, live matrix loads and mixed-float call lanes.
+- [x] Qualify both actual line calls and escaped vectors, source/ABI, guest/native, controls, complete owner/image and both tools namespaces.
+- [ ] Recover `func_150AEEB0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+
 ## Pulse model constructor and checksum C match - 2026-12-10
 
 [Note 2960](WORKING_NOTES/2960-game-pulse-model-constructor-checksum-match-20261210.md): `func_151B5BF0` matches all **169 words /frame200**. Complete C preserves14 O32 lanes,124-byte descriptor,8-byte phase payload, pointer return and the original86-word code checksum.67 bound words are direct;102 checked rows normalize integer scheduling and retain the unreachable two-word return tail. Guest/native,21 semantic controls, SDK32, both owner padders, strict Make/image and both tools namespaces pass. Total **4,929 /5,527 (89.18%)**, Game **4,256 /4,854 (87.68%)**, zero drift; **46 more to the current90% threshold**. The resource core stays bounded and uncredited.
 
 - [x] Recover the constructor ABI, real private objects, descriptor, checksum and pointer-return behavior.
 - [x] Qualify complete source, ABI, guest/native, controls, owner/image and both tools namespaces before/after adoption.
-- [ ] Recover `func_150BD740` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Recovered `func_150BD740` in Note 2961; documented deferrals and final symbol/span inventory audit remain open.
 
 ## Actor orientation phase C match - 2026-12-10
 

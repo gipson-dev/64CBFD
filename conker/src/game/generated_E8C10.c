@@ -170,8 +170,65 @@ s32 func_150BD070() {
     return 0;
 }
 
-s32 func_150BD740() {
-    return 0;
+typedef struct { f32 axis[3]; } EdgeEffectPoint150BD740;
+extern EdgeEffectPoint150BD740 D_8009FF40[4], D_8009FF70[4], D_8009FFA0[4];
+void func_15143134(f32 *, f32 *, u8 *);
+void func_1514C470(f32, f32, f32, f32, f32, f32, f32, s32, s32, f32, void *, u8);
+
+/* Transform three four-point sets, then sample their last two edges. */
+/* Retail homes the third incoming word but does not use its value. */
+void func_150BD740(u8 *actor, u8 flags, s32 unusedMode) {
+    EdgeEffectPoint150BD740 first[4];
+    EdgeEffectPoint150BD740 second[4];
+    EdgeEffectPoint150BD740 third[4];
+    EdgeEffectPoint150BD740 secondDirection;
+    EdgeEffectPoint150BD740 firstDirection;
+    const EdgeEffectPoint150BD740 *firstInput;
+    EdgeEffectPoint150BD740 *firstOutput;
+    const EdgeEffectPoint150BD740 *secondInput;
+    EdgeEffectPoint150BD740 *secondOutput;
+    const EdgeEffectPoint150BD740 *thirdInput;
+    EdgeEffectPoint150BD740 *thirdOutput;
+    EdgeEffectPoint150BD740 *limit;
+    f32 sampleCount;
+
+    if (actor != NULL && *(u8 **)(actor + 0x1D4) != NULL) {
+        firstInput = D_8009FF40;
+        firstOutput = first;
+        secondInput = D_8009FF70;
+        secondOutput = second;
+        thirdInput = D_8009FFA0;
+        thirdOutput = third;
+        limit = third + 4;
+        do {
+            func_15143134((f32 *)firstInput->axis, firstOutput->axis,
+                         *(u8 **)(actor + 0x1D4));
+            func_15143134((f32 *)secondInput->axis, secondOutput->axis,
+                         *(u8 **)(actor + 0x1D4));
+            func_15143134((f32 *)thirdInput->axis, thirdOutput->axis,
+                         *(u8 **)(actor + 0x1D4));
+            thirdOutput++;
+            firstInput++;
+            firstOutput++;
+            secondInput++;
+            secondOutput++;
+            thirdInput++;
+        } while (thirdOutput != limit);
+        firstDirection.axis[0] = third[2].axis[0] - second[2].axis[0];
+        firstDirection.axis[1] = third[2].axis[1] - second[2].axis[1];
+        firstDirection.axis[2] = third[2].axis[2] - second[2].axis[2];
+        sampleCount = func_150ADA68() * 6.0f + 14.0f;
+        func_1514C470(first[2].axis[0], first[2].axis[1], first[2].axis[2],
+                      first[3].axis[0], first[3].axis[1], first[3].axis[2],
+                      sampleCount, 13, 0, 0.0f, &firstDirection, flags);
+        secondDirection.axis[0] = third[3].axis[0] - second[3].axis[0];
+        secondDirection.axis[1] = third[3].axis[1] - second[3].axis[1];
+        secondDirection.axis[2] = third[3].axis[2] - second[3].axis[2];
+        sampleCount = func_150ADA68() * 6.0f + 14.0f;
+        func_1514C470(first[3].axis[0], first[3].axis[1], first[3].axis[2],
+                      first[0].axis[0], first[0].axis[1], first[0].axis[2],
+                      sampleCount, 13, 0, 0.0f, &secondDirection, flags);
+    }
 }
 
 #include "structs.h"
