@@ -1,12 +1,19 @@
 # Current Decomp Status
 
+## Actor height-effect type boundary - 2026-12-10
+
+[Note 2966](WORKING_NOTES/2966-game-actor-height-effect-type-copy-boundary-20261210.md): `func_150B06B0` remains private and uncredited. Its promising236-word variant has an incompatible burst-position aggregate type; the corrected array/subobject source emits232 words and needs new scheduling qualification. Earlier guest/native/guard/image passes apply only to their pinned variant. Production remains **4,934 / 5,527 (89.27%)**, **41 more** to the current90% threshold; sources, tools pin and ELF are unchanged.
+
+- [x] Bank the complete N324 investigation and record the actual provider-type boundary.
+- [ ] Qualify `func_15162510` next; retain N324 and the final27 symbol/span audit as open work.
+
 ## Randomized model burst C match - 2026-12-10
 
 [Note 2965](WORKING_NOTES/2965-game-randomized-model-burst-match-20261210.md): `func_15152190` matches all **228 words / frame240**. Complete C preserves the snapshotted attempt count, live configuration/tables, persistent124-byte descriptor, callback timing and eight-lane API. The raw227/frame248 body uses69 checked normalization rows, including one measured missing delay-slot NOP; no omitted words or dummy locals. SDK32,26 C controls, the full177-word caller, actual model wrapper,40 neighbors, whole image and both tools namespaces pass. Total **4,934 / 5,527 (89.27%)**, Game **4,261 / 4,854 (87.78%)**, zero drift; **41 more to the current 90% threshold**. The final27 symbol/span audit remains open.
 
 - [x] Recover the burst body, complete descriptor, live table timing and real eight-lane void API.
 - [x] Qualify source/ABI, guest/native, controls, caller/wrapper, complete owner/image and both tools namespaces.
-- [ ] Recover `func_150B06B0` next; retain documented deferrals and complete the final symbol/span inventory audit.
+- [x] Screened `func_150B06B0` in Note 2966; its compatible type/copy scheduling and final symbol/span audit remain open.
 
 ## Actor emission pair C match - 2026-12-10
 
