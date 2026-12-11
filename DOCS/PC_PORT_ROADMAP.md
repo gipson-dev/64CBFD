@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Radial sprite emitter private lifetime hold - 2026-12-11
+
+[Note 2982](WORKING_NOTES/2982-game-radial-sprite-emitter-private-recovery-and-lifetime-hold-20261211.md): `func_151B9690` has a private 181-word/frame144 C recovery, 82 direct words and 99 differences. Twelve ordinary guest cases agree across 47 defined packet bytes; eight fired incoming-home probes expose a speed snapshot mismatch across RNG2. The corrected packet color order and 70-word texture table are banked. No source/guards/credit changed. Accepted total remains **4,945 / 5,527 (89.47%)**, Game **4,272 / 4,854 (88.01%)**, zero drift; **30 more** to90%.
+
+- [x] Recover and bank the private body, original interfaces and concrete lifetime counterexamples.
+- [ ] Finish the captured-value lifetime, actual argument types and full qualification before adoption; continue ordinary matching with the complete caller `func_151B9CB0`.
+
+
 ## Region transition and moving-piece callback match - 2026-12-11
 
 [Note 2981](WORKING_NOTES/2981-game-region-motion-callback-guarded-match-20261211.md): `func_150C79BC` matches181 words with its96-byte frame;90 words emit directly and91 checked guards preserve proved temporary roles/private home/schedules. Actual callback/provider types, full dispatcher, both padders, symbolic/guest/native tests, both namespaces, normal Make and the zero-exclusion image audit pass. Accepted total **4,945 /5,527 (89.47%)**, Game **4,272 /4,854 (88.01%)**, zero drift; **30 more** to90%.
