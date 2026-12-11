@@ -1,11 +1,18 @@
 # PC Port Roadmap located in another project folder
 
+## Directional callback emitter match - 2026-12-11
+
+[Note 2980](WORKING_NOTES/2980-game-directional-callback-emitter-match-20261211.md): `func_150E68B0` is byte-exact across181 words with its168-byte frame. Semantic C emits179 words directly; two checked guards exchange only EQ.S operands. Actual SDK/callback types, complete owner/caller, guest/native, both namespaces, normal Make and the zero-exclusion image audit pass. Accepted total **4,944 / 5,527 (89.45%)**, Game **4,271 / 4,854 (87.99%)**, zero drift; **31 more** to90%.
+
+- [x] Recover and qualify the directional callback emitter, align actual local interfaces, bank evidence, adopt and recount production output.
+- [ ] Continue ordinary Game matching at `func_150C79BC`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+
 ## Actor effect selector match - 2026-12-11
 
 [Note 2979](WORKING_NOTES/2979-game-actor-effect-selector-match-20261211.md): `func_15070F60` is byte-exact across180 instructions and the original152-byte frame. Sequenced C emits127 words directly;53 checked guards normalize closed GPR allocation/private scheduling. Symbolic paths, SDK, complete guest/callers, native32, both namespaces, normal Make and the zero-exclusion image audit pass. Accepted total **4,943 / 5,527 (89.43%)**, Game **4,270 / 4,854 (87.97%)**, zero drift; **32 more** to90%.
 
 - [x] Recover and qualify both selector modes, four submissions and all12 top-level calls; bank, adopt and recount production output.
-- [ ] Continue ordinary Game matching at `func_150E68B0`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+- [x] Continue ordinary Game matching at `func_150E68B0` (Note 2980); N332/N330 stay private/uncredited and the final27 audit remains closed.
 
 ## Callback effect pair match - 2026-12-11
 

@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include <string.h>
 extern f32 *D_80088A3C, *D_80088A40;
 extern f32 D_800A130C;
 
@@ -298,7 +299,7 @@ void func_150E90DC(void);
 void func_15169260(void *pair, s32 count, s32 payload, u8 kind);
 void *func_15149130(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4,
                     u8 arg5, s32 arg6, u8 arg7, s32 arg8);
-void *func_151491F4(s16 arg0, s8 arg1, s8 arg2, u8 arg3, u8 arg4,
+struct260 *func_151491F4(s16 arg0, s8 arg1, s8 arg2, u8 arg3, u8 arg4,
                     s32 arg5, u8 arg6, s32 arg7);
 void func_1512D748(void *actor, s32 arg1, s32 arg2);
 f32 func_15142A80(f32 parameter);
@@ -308,9 +309,102 @@ f32 func_15142B44(f32 parameter);
 
 /* Non-matching placeholders for the text-only asm slice asm/113D60.s. */
 
-s32 func_150E68B0() {
-    return 0;
+typedef union EffectPoint113D60 {
+    WorldPosition113D60 position;
+    f32 coordinates[3];
+} EffectPoint113D60;
+
+typedef struct DirectionalEffectDescriptor113D60 {
+    f32 probability;
+    s8 origin;
+    s8 target;
+    s8 basis;
+    u8 reserved07;
+    s16 size0;
+    s16 size1;
+    u8 kind;
+    u8 reserved0D[3];
+} DirectionalEffectDescriptor113D60;
+
+typedef struct DirectionalEffectPayload113D60 {
+    f32 basis[8];
+    f32 parameters[3];
+    WorldPosition113D60 position;
+    f32 scale;
+    s16 size0;
+    s16 size1;
+    u8 kind;
+    u8 reserved41[3];
+} DirectionalEffectPayload113D60;
+
+extern u8 D_800C35E8;
+extern u8 D_800C35EA;
+extern DirectionalEffectDescriptor113D60 D_800A1190[4];
+extern void (*D_80088A20[3])(f32 *);
+extern void (*D_80088A2C[2])(f32 *, u8 *);
+extern void (*D_80088A34[2])(s32, s32, f32 *, f32 *);
+extern f32 D_800A12F8;
+extern f32 D_800A12FC;
+extern f32 D_800A1300;
+
+/* Build one directional effect from the current descriptor and live callback points. */
+void func_150E68B0(struct127 *actor, s32 unusedSelector, void *unusedRecord, u8 index) {
+    void *record;
+    EffectPoint113D60 target;
+    EffectPoint113D60 origin;
+    EffectPoint113D60 direction;
+    DirectionalEffectPayload113D60 payload;
+    DirectionalEffectDescriptor113D60 *descriptor;
+
+    if (actor == NULL) return;
+    if (D_800C35EA == 1 && D_800C35E8 == 9) return;
+    if (!(func_150ADA68() < (descriptor = &D_800A1190[index])->probability)) return;
+    if (descriptor->origin == -1) return;
+
+    if (descriptor->target != -1) {
+        D_80088A2C[descriptor->target](target.coordinates, (u8 *)actor);
+    } else {
+        target.coordinates[0] = 0.0f;
+        target.coordinates[1] = 0.0f;
+        target.coordinates[2] = 0.0f;
+    }
+    if (descriptor->origin != -1) {
+        D_80088A20[descriptor->origin](origin.coordinates);
+    } else {
+        origin.coordinates[0] = 0.0f;
+        origin.coordinates[1] = 0.0f;
+        origin.coordinates[2] = 0.0f;
+    }
+    direction.coordinates[0] = target.coordinates[0] - origin.coordinates[0];
+    direction.coordinates[1] = target.coordinates[1] - origin.coordinates[1];
+    direction.coordinates[2] = target.coordinates[2] - origin.coordinates[2];
+    if (direction.coordinates[0] == 0 && direction.coordinates[2] == 0) return;
+
+    if (descriptor->basis != -1) {
+        /* These first two callback slots carry unused O32 pointer words. */
+        D_80088A34[descriptor->basis]((s32)origin.coordinates,
+            (s32)target.coordinates, direction.coordinates, payload.basis);
+    } else {
+        payload.basis[0] = 0.0f;
+        payload.basis[2] = 0.0f;
+        payload.basis[4] = 0.0f;
+        payload.basis[1] = 0.0f;
+        payload.basis[3] = 0.0f;
+        payload.basis[5] = 0.0f;
+    }
+    payload.parameters[1] = func_150ADA68() * D_800A12F8 + D_800A12FC;
+    payload.parameters[2] = 0.0f;
+    payload.position = origin.position;
+    payload.parameters[0] = 0.0f;
+    payload.scale = (func_150ADA68() * 100.0f + 150.0f) * D_800A1300;
+    payload.size0 = descriptor->size0;
+    payload.size1 = descriptor->size1;
+    payload.kind = descriptor->kind;
+    record = func_151491F4((s16)(func_150ADA68() * 70.0f + 30.0f),
+        -1, 15, 1, 11, sizeof(payload), 255, 1);
+    if (record != NULL) memcpy((u8 *)record + 0x28, &payload, sizeof(payload));
 }
+
 
 s32 func_150E6B84() {
     return 0;
@@ -332,7 +426,7 @@ void func_150E6E34(f32 *output) {
     output[2] = range[2] + (range[5] - range[2]) * fraction;
 }
 
-void func_150E6ED8(u8 *arg0) {
+void func_150E6ED8(f32 *arg0) {
     func_1514470C(D_800D9A20[func_150ADA20() & 1], arg0);
 }
 
@@ -569,7 +663,7 @@ void *func_150E7994(s16 count, f32 value, u8 slot, s32 context) {
     payload.count = count;
     payload.cursor = 0;
     payload.progress = 0.0f;
-    record = func_151491F4(300, -1, 16, 1, 12, count * 8 + 16, slot, context);
+    record = (u8 *)func_151491F4(300, -1, 16, 1, 12, count * 8 + 16, slot, context);
     if (record != NULL) {
         memcpy(record + 0x28, &payload, sizeof(payload));
         controls[0].x = -146.0f;

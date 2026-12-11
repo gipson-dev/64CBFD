@@ -322,7 +322,7 @@ extern u8 D_800D3090;
 extern s32 D_800BE9E4;
 extern u8 D_800D9EB8[][3];
 void func_150E7290(u8, u8, s32);
-s32 func_150E68B0(struct127 *, s32, GeneratedCDE80Record *, u8);
+void func_150E68B0(struct127 *, s32, void *, u8);
 s32 func_10010344(u16, void *, s32, s16, u16);
 void func_151C8674(s32, s32);
 void func_1515F270(u8 *, u8 *);
