@@ -183,8 +183,79 @@ u8 *func_1519D030(u8 *owner, s32 presetIndex, s16 duration,
     return created;
 }
 
-s32 func_1519D240() {
-    return 0;
+typedef struct {
+    OwnerEffectPoint1519D030 position;
+    f32 velocity[3];
+    f32 scale;
+    s16 remaining, delay;
+    u8 opacity, reserved21[3];
+} AttachmentParticle1519D240;
+extern f32 D_800BE9A4;
+
+/* Integrate the active ring and retire its expired prefix. */
+s32 func_1519D240(u8 *effect) {
+    OwnerEffectPayload1519D030 *payload = *(OwnerEffectPayload1519D030 **)(effect + 0x98);
+    AttachmentParticle1519D240 *entries = *(AttachmentParticle1519D240 **)(effect + 0x94);
+    s32 count = *(s8 *)(effect + 0x2C);
+    s32 cursor;
+    s32 front;
+    AttachmentParticle1519D240 *particle;
+    s32 delay;
+
+    if (count < 2 && (payload->binding.flags & 1)) {
+        return 0;
+    }
+    cursor = *(s8 *)(effect + 0x2E);
+    front = *(s8 *)(effect + 0x2D);
+    if (cursor != front) {
+        do {
+            cursor--;
+            if (cursor < 0) {
+                cursor = effect[0x25] - 1;
+            }
+            particle = &entries[cursor];
+            particle->opacity = 255;
+            particle->velocity[0] *= payload->field30;
+            particle->velocity[1] += payload->firstScale * D_800BE9A4;
+            particle->velocity[2] *= payload->field30;
+            particle->position.v[0] += entries[cursor].velocity[0] * D_800BE9A4;
+            particle->position.v[1] += entries[cursor].velocity[1] * D_800BE9A4;
+            particle->position.v[2] += entries[cursor].velocity[2] * D_800BE9A4;
+            delay = particle->delay;
+            if (delay > 0) {
+                particle->delay = (u32)delay - (u32)D_800BE9E4;
+            } else {
+                particle->remaining -= (u32)D_800BE9E4 * (s32)payload->field46;
+            }
+            particle->scale += D_800BE9A4 * payload->field34;
+            if (particle->remaining < 0) {
+                payload->binding.flags &= ~2;
+                front = *(s8 *)(effect + 0x2D);
+                while (cursor != front) {
+                    *(s8 *)(effect + 0x2D) = front + 1;
+                    front = *(s8 *)(effect + 0x2D);
+                    if (effect[0x25] == front) {
+                        *(s8 *)(effect + 0x2D) = 0;
+                        front = *(s8 *)(effect + 0x2D);
+                    }
+                    (*(s8 *)(effect + 0x2C))--;
+                }
+                entries[front].remaining = 0;
+            }
+            front = *(s8 *)(effect + 0x2D);
+        } while (cursor != front);
+        count = *(s8 *)(effect + 0x2C);
+    }
+    if (count > 0) {
+        *(f32 *)(effect + 0x54) = entries[front].position.v[0];
+        *(f32 *)(effect + 0x58) = entries[front].position.v[1];
+        *(f32 *)(effect + 0x5C) = entries[front].position.v[2];
+    } else {
+        *(f32 *)(effect + 0x54) = 0.0f;
+        *(f32 *)(effect + 0x58) = 0.0f;
+        *(f32 *)(effect + 0x5C) = 0.0f;
+    }
+    return 1;
 }
 
 s32 func_1519D454() {

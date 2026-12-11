@@ -51723,3 +51723,11 @@ generated_17CAF0,func_15152190,0x338,0xc7b20088,0xafb40010,-,-,"Normalize burst 
 generated_17CAF0,func_15152190,0x340,0xe7b20084,0xafb50014,-,-,"Normalize burst frame, real descriptor home, four commutative FP operands and closed call scheduling; restore the measured retail delay-slot NOP",,,false
 generated_17CAF0,func_15152190,0x348,0x1660ff77,0x1660ff76,-,-,"Normalize burst frame, real descriptor home, four commutative FP operands and closed call scheduling; restore the measured retail delay-slot NOP",,,false
 generated_17CAF0,func_15152190,0x388,0x27bd00f8,0x27bd00f0,-,-,"Normalize burst frame, real descriptor home, four commutative FP operands and closed call scheduling; restore the measured retail delay-slot NOP",,,false
+generated_1CA420,func_1519D240,0x180,0x54ef0004,0x55e70004,-,-,Normalize symmetric ring-capacity equality operand order,,,false
+generated_1CA420,func_1519D240,0x1d0,0x791021,0x79c021,-,-,"Allocate the closed 12-byte float position copy to retail integer registers; preserve all access widths, bits and order",,,false
+generated_1CA420,func_1519D240,0x1d4,0xc4520000,0x8f010000,-,-,"Allocate the closed 12-byte float position copy to retail integer registers; preserve all access widths, bits and order",,,false
+generated_1CA420,func_1519D240,0x1d8,0xe4920054,0xac810054,-,-,"Allocate the closed 12-byte float position copy to retail integer registers; preserve all access widths, bits and order",,,false
+generated_1CA420,func_1519D240,0x1dc,0xc4460004,0x8f0f0004,-,-,"Allocate the closed 12-byte float position copy to retail integer registers; preserve all access widths, bits and order",,,false
+generated_1CA420,func_1519D240,0x1e0,0xe4860058,0xac8f0058,-,-,"Allocate the closed 12-byte float position copy to retail integer registers; preserve all access widths, bits and order",,,false
+generated_1CA420,func_1519D240,0x1e4,0xc44a0008,0x8f010008,-,-,"Allocate the closed 12-byte float position copy to retail integer registers; preserve all access widths, bits and order",,,false
+generated_1CA420,func_1519D240,0x1ec,0xe48a005c,0xac81005c,-,-,"Allocate the closed 12-byte float position copy to retail integer registers; preserve all access widths, bits and order",,,false

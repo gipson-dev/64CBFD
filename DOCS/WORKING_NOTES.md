@@ -1,11 +1,19 @@
 # Working Notes
 
+## Attachment particle-ring updater matched - 2026-12-10
+
+[Note 2972](WORKING_NOTES/2972-game-attachment-ring-updater-match-20261210.md): `func_1519D240` matches all **133 words/frame8**, with125 direct words and eight checked comparison/copy allocation guards. The actual registry/dispatcher, factory array types, guest/native controls, both tools namespaces and normal704-IDO production build pass. Total **4,938 / 5,527 (89.34%)**, Game **4,265 / 4,854 (87.87%)**, zero drift; **37 more** to90%.
+
+- [x] Recover and qualify the updater, actual caller lifetime, complete owner/image and repository gates.
+- [ ] Continue `func_1519D454`; preserve N324 as deferred work and the final27 inventory as closed.
+
+
 ## Owner attachment-effect constructor matched - 2026-12-10
 
 [Note 2971](WORKING_NOTES/2971-game-owner-attachment-effect-constructor-match-20261210.md): `func_1519D030` emits all **132 words/frame200 directly from C**, with the actual preset, factory and SDK copy interfaces. The existing callback remains exact with12 checked guards, down from28. Both focused namespaces, normal production Make (704 IDOs), all1,455 objects and the complete image pass. Total **4,937 / 5,527 (89.33%)**, Game **4,264 / 4,854 (87.85%)**, zero drift; **38 more** to90%.
 
 - [x] Recover and qualify the constructor, existing caller ABI, complete owner/image and repository gates.
-- [ ] Continue `func_1519D240`; preserve N324 as deferred work and the final27 inventory as closed.
+- [x] Matched func_1519D240 in Note 2972; continue func_1519D454 and preserve the existing deferral/inventory boundaries.
 
 
 ## Interior-label and layout inventory audit completed - 2026-12-10
