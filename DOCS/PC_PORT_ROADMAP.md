@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Camera-relative bone update private hold - 2026-12-11
+
+[Note 2988](WORKING_NOTES/2988-game-camera-relative-bone-update-private-recovery-and-signed-zero-hold-20261211.md): `func_15036310` stays uninstalled and uncredited. The149-word recovery fails88/256 signed-zero cases; the arithmetic-preserving153/frame128 body still misses original149/frame120. SDK16 pins/50 rejects pass; both advisory controls are rejected. Accepted total **4,949 / 5,527 (89.54%)**, Game **4,276 / 4,854 (88.09%)**, zero drift; **26 more** reach90%.
+
+- [x] Preserve the private recovery, effective failures and independently read-back bank.
+- [ ] Resolve the strict FP/frame/length hold; continue ordinary matching with `func_15108850`.
+
+
 ## Path-history clipping and wave callback guarded match - 2026-12-11
 
 [Note 2987](WORKING_NOTES/2987-game-path-history-clipping-wave-callback-guarded-match-20261211.md): `func_151CF120` matches all 152 words/frame96, with 85 direct C words and 67 derived guards. Actual byte-pointer callback typing, all-word target guest coverage and 99-reachable-word complete parent coverage, native O0/O2/O3, both padders, four namespace runs, normal 704-IDOs production and the zero-exclusion image audit pass. Total **4,949 / 5,527 (89.54%)**, Game **4,276 / 4,854 (88.09%)**, zero drift; **26 more** reach 90%.
