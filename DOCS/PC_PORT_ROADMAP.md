@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Radial sprite callback private recovery and build cleanup - 2026-12-11
+
+[Note 2984](WORKING_NOTES/2984-game-radial-sprite-callback-private-recovery-and-build-cleanup-20261211.md): `func_151B9964` has a banked private 163-word/frame112 C recovery, 110 exact words and 53 differences. SDK, guest/native and the complete connected caller pass; source fitting and adoption gates remain open. Four completed replay trees (1,260 files) are retained in a verified archive. Production remains **4,946 / 5,527 (89.49%)**, zero drift; **29 more** to90%.
+
+- [x] Recover and bank the private callback; safely archive the completed replay builds.
+- [ ] Finish exact fitting, callback type and the remaining adoption gates before credit.
+
+
 ## Radial burst emitter update direct match - 2026-12-11
 
 [Note 2983](WORKING_NOTES/2983-game-radial-burst-emitter-update-direct-match-20261211.md): `func_151B9CB0` matches all147 instructions directly, plus its alignment NOP, with the original120-byte frame and zero new guards. Actual SDK/type-7 dispatcher, guest/native, both complete padders, four namespace runs, normal production and the zero-exclusion image audit pass. The neighboring typed placeholder's four ABI home stores are explicitly audited and receive no credit. Accepted total **4,946 / 5,527 (89.49%)**, Game **4,273 / 4,854 (88.03%)**, zero drift; **29 more** to90%.
