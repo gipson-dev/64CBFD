@@ -1,5 +1,13 @@
 # Working Notes
 
+## Radial burst emitter update direct match - 2026-12-11
+
+[Note 2983](WORKING_NOTES/2983-game-radial-burst-emitter-update-direct-match-20261211.md): `func_151B9CB0` matches all147 instructions directly, plus its alignment NOP, with the original120-byte frame and zero new guards. Actual SDK/type-7 dispatcher, guest/native, both complete padders, four namespace runs, normal production and the zero-exclusion image audit pass. The neighboring typed placeholder's four ABI home stores are explicitly audited and receive no credit. Accepted total **4,946 / 5,527 (89.49%)**, Game **4,273 / 4,854 (88.03%)**, zero drift; **29 more** to90%.
+
+- [x] Recover, qualify, bank, adopt and recount the complete radial emitter callback and its local ABI repair.
+- [ ] Continue ordinary matching at `func_151B9964`; N339/N332/N330 stay private/uncredited and the final27 inventory remains closed.
+
+
 ## Radial sprite emitter private lifetime hold - 2026-12-11
 
 [Note 2982](WORKING_NOTES/2982-game-radial-sprite-emitter-private-recovery-and-lifetime-hold-20261211.md): `func_151B9690` has a private 181-word/frame144 C recovery, 82 direct words and 99 differences. Twelve ordinary guest cases agree across 47 defined packet bytes; eight fired incoming-home probes expose a speed snapshot mismatch across RNG2. The corrected packet color order and 70-word texture table are banked. No source/guards/credit changed. Accepted total remains **4,945 / 5,527 (89.47%)**, Game **4,272 / 4,854 (88.01%)**, zero drift; **30 more** to90%.
