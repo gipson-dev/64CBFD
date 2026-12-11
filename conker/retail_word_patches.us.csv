@@ -51979,3 +51979,20 @@ generated_1E6B40,func_151B9964,0x150,0x00044C03,0x00084C03,-,-,Normalize radial 
 generated_1E6B40,func_151B9964,0x154,0x0125082A,0x0122082A,-,-,Normalize radial sprite scalar roles and independent field/private-byte schedules; preserve captured angle radius and ground,,,false
 generated_1E6B40,func_151B9964,0x15C,0x01201025,0x01202025,-,-,Normalize radial sprite scalar roles and independent field/private-byte schedules; preserve captured angle radius and ground,,,false
 generated_1E6B40,func_151B9964,0x25C,0x00A21823,0x00441823,-,-,Normalize radial sprite scalar roles and independent field/private-byte schedules; preserve captured angle radius and ground,,,false
+generated_1E6260,func_151B9408,0x11C,0x3C014282,0x26040018,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x120,0x26030018,0x3C014282,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x160,0x8E04001C,0x8C830004,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x164,0x50800037,0x50600037,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x188,0xC4680008,0xC4880008,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x1D8,0xE4840034,0xE4640034,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x1E0,0x8C780004,0x8C980004,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x1F8,0x8C790004,0x8C990004,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x208,0x8C620004,0x8C830004,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x20C,0xC44A0034,0xC46A0034,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x218,0xE4460040,0xE4660040,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x21C,0x8C620004,0x8C830004,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x220,0xC4480038,0xC4680038,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x22C,0xE4440044,0xE4640044,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x230,0x8C620004,0x8C830004,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x234,0xC446003C,0xC466003C,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false
+generated_1E6260,func_151B9408,0x23C,0xE44A0048,0xE46A0048,-,-,Normalize closed component and endpoint register roles plus independent address/constant scheduling,,,false

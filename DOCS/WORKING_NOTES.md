@@ -1,5 +1,13 @@
 # Working Notes
 
+## Scaled point and endpoints callback guarded match - 2026-12-11
+
+[Note 2986](WORKING_NOTES/2986-game-scaled-point-endpoints-callback-guarded-match-20261211.md): `func_151B9408` matches all 150 words/frame168, with 133 direct C words and 17 derived guards. Actual generic callback typing, all-word guest/caller/point-helper coverage, native O0/O2/O3, both padders, four namespace runs, normal 704-IDOs production and the zero-exclusion image audit pass. Total **4,948 / 5,527 (89.52%)**, Game **4,275 / 4,854 (88.07%)**, zero drift; **27 more** reach 90%.
+
+- [x] Recover, qualify, bank, adopt and recount the scaled point and endpoints callback.
+- [ ] Continue ordinary Game matching; N330/N332/N339 stay private and uncredited, and the final27 assembly inventory remains closed.
+
+
 ## Radial sprite callback guarded match - 2026-12-11
 
 [Note 2985](WORKING_NOTES/2985-game-radial-sprite-callback-guarded-match-20261211.md): `func_151B9964` matches all 163 words/frame112, with 110 direct C words and 53 derived, relocation-aware guards. Actual callback typing, guest/native/caller, both padders, four namespace runs, normal 704-IDOs production and the zero-exclusion complete-image audit pass. Total **4,947 / 5,527 (89.51%)**, Game **4,274 / 4,854 (88.05%)**, zero drift; **28 more** reach 90%.
