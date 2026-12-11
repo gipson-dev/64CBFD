@@ -1,11 +1,18 @@
 # PC Port Roadmap located in another project folder
 
+## Callback effect pair match - 2026-12-11
+
+[Note 2978](WORKING_NOTES/2978-game-callback-effect-pair-match-20261211.md): `func_15070D24` is byte-exact across143 instructions with the original144-byte frame. Semantic C emits139 words directly; four checked guards preserve the two private RNG lifetimes. SDK, root/caller/neighbor guest execution, native32, both namespaces, normal Make and the complete-image audit pass. Accepted total is **4,942 / 5,527 (89.42%)**, Game **4,269 / 4,854 (87.95%)**, zero drift; **33 more** to90%.
+
+- [x] Recover and qualify the callback effect pair and actual local provider interfaces, bank evidence, adopt and recount production output.
+- [ ] Continue ordinary Game matching at `func_15070F60`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+
 ## Resource record effect pair match - 2026-12-11
 
 [Note 2977](WORKING_NOTES/2977-game-resource-effect-pair-match-20261211.md): `func_150EBC80` is byte-exact across142 instructions and its8-byte alignment tail, with the original152-byte frame. Semantic C emits136 words directly; six checked guards normalize a closed floating-register cycle. SDK, guest, the full100-word caller, native32, both namespaces, normal Make and the complete-image audit pass. Accepted total is **4,941 / 5,527 (89.40%)**, Game **4,268 / 4,854 (87.93%)**, zero drift; **34 more** to90%.
 
 - [x] Recover and qualify the two-height effect sequence, bank evidence, adopt and recount production output.
-- [ ] Continue ordinary Game matching at `func_15070D24`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+- [x] Continue ordinary Game matching at `func_15070D24` (Note 2978); N332/N330 stay private/uncredited and the final27 audit remains closed.
 
 ## Projected framebuffer bounds match - 2026-12-11
 

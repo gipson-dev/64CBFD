@@ -1,7 +1,30 @@
 #include <ultra64.h>
 
 #include "functions.h"
+/* This owner consumes the complete three-float constant, while the shared
+ * legacy declaration names only its first component. Keep the view local. */
+#define D_800A5480 D_800A5480_legacyScalarDeclaration981E0
 #include "variables.h"
+#undef D_800A5480
+extern f32 D_800A5480[3];
+
+typedef union {
+    struct17 point;
+    f32 coordinates[3];
+} ActorEffectPoint15070D24;
+/* The RNG words are consumed by the first submission. Only then does the
+ * integer-position member become live for the second submission. */
+typedef union {
+    u32 randoms[2];
+    Header2 position;
+} ActorEffectScratch15070D24;
+extern struct17 D_80099B88, D_80099B94;
+extern f32 D_80099F2C;
+void *func_15102B38(struct127 *, u8, struct17 *, struct17 *, f32 *, s16, u8,
+                   f32, struct17 *, u8, s32, s16, u8, s32);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32,
+                       u8, u8, s32, u8, s32);
+
 
 void func_150B3AB0(u8 *, u8);
 void func_150AEEB0(u8 *actor, u8 flags);
@@ -41,7 +64,7 @@ s32 func_1506F54C();
 void func_1506FD30(s32 arg0);
 s32 func_15070300();
 s32 func_15070898();
-s32 func_15070D24();
+void func_15070D24(s32);
 s32 func_15070F60(s32 arg0);
 s32 func_15071B18();
 void func_15071FDC(void);
@@ -65,7 +88,7 @@ extern f32 D_8009A108;
 extern f32 D_8009A10C;
 extern f32 D_8009A110;
 extern s32 D_80099BB8;
-extern f32 D_80099BBC;
+extern f32 D_80099BBC[3];
 
 void func_150F2230(struct127 *, u8, s32);
 void func_150F10D4(void *source);
@@ -73,7 +96,7 @@ void func_150BA4C0(void *source, u8 variant, s32 parameter);
 void func_151AB930(u8 *actor);
 void func_15131D4C(s32 *arg0, s32 arg1);
 void func_15103E40(struct127 *arg0, struct127 *arg1, struct17 *arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6);
-void func_15143134(f32 *arg0, struct17 *arg1, s32 arg2);
+void func_15143134(f32 *point, f32 *output, u8 *matrix);
 void func_151C329C(struct17 *arg0, s32 arg1, s32 arg2);
 void func_151DC484(struct17 *arg0, struct17 *arg1, s32 arg2, s32 arg3, s32 arg4);
 /* Animation commands are twelve-byte records; the payload has raw word bits. */
@@ -1451,17 +1474,18 @@ void func_150701F4(s32 arg0) {
 }
 
 void func_15070224(s32 arg0) {
-    s8 sp50[5];
-    s32 sp44[3];
+    Header header;
+    Header2 position;
 
-    sp50[0] = 3;
-    sp50[1] = -1;
-    *(s16 *)&sp50[2] = (func_150ADA20() % 5U) + 4;
-    sp50[4] = 0;
-    sp44[0] = D_800D154C->x_position;
-    sp44[1] = D_800D154C->y_position;
-    sp44[2] = D_800D154C->z_position;
-    func_151602C0(sp50, sp44, (func_150ADA20() % 3U) + 4, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 1);
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (s16)((u32)func_150ADA20() % 5U + 4U);
+    header.unk4 = 0;
+    position.unk0 = (s32)D_800D154C->x_position;
+    position.unk4 = (s32)D_800D154C->y_position;
+    position.unk8 = (s32)D_800D154C->z_position;
+    func_151602C0(&header, &position, (u32)func_150ADA20() % 3U + 4U,
+                 255, 255, 255, 255, 0, 0, 255, 1);
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15070300.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15070300.s")
@@ -1532,9 +1556,41 @@ void func_15070CDC(s32 arg0) {
 void func_15070D00(s32 arg0) {
     func_15070C40(0);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15070D24.s. */
-s32 func_15070D24() {
-    return 0;
+/* Copy both local effect vectors before checking the current actor's gates.
+ * The callback argument is retained by the ABI but unused by this command.
+ * Keep both integer RNG draws before the following float RNG draw. */
+void func_15070D24(s32 unused) {
+    ActorEffectPoint15070D24 first;
+    struct17 second;
+    f32 parameters[2];
+    ActorEffectPoint15070D24 position;
+    Header header;
+    ActorEffectScratch15070D24 scratch;
+    f32 sample;
+
+    first.point = D_80099B88;
+    second = D_80099B94;
+    if (D_800D154C->unk1D4 != NULL && (D_800D154C->unk74 & 0xF) != 0xF) {
+        parameters[0] = func_150ADA68() * 101.0f + 151.0f;
+        parameters[1] = func_150ADA68() * 4.0f + 4.0f;
+        func_15143134(first.coordinates, position.coordinates,
+                     (u8 *)D_800D154C->unk1D4 + 0x40);
+        scratch.randoms[0] = (u32)func_150ADA20();
+        scratch.randoms[1] = (u32)func_150ADA20();
+        sample = func_150ADA68();
+        func_15102B38(D_800D154C, 1, &first.point, &second, parameters,
+                     (s16)(scratch.randoms[0] % 6U + 5U), (u8)(scratch.randoms[1] % 156U + 100U),
+                     sample * 2496.0f + D_80099F2C, &position.point, 255, 0, -1, 255, 0);
+        header.unk0 = 3;
+        header.unk1 = -1;
+        header.unk2 = (s16)((u32)func_150ADA20() % 6U + 10U);
+        header.unk4 = 0;
+        scratch.position.unk0 = (s32)position.point.unk0;
+        scratch.position.unk4 = (s32)position.point.unk4;
+        scratch.position.unk8 = (s32)position.point.unk8;
+        func_151602C0(&header, &scratch.position, (u32)func_150ADA20() % 201U + 55U,
+                     255, 255, 255, 255, 0, 0, 255, 0);
+    }
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15070F60.s. */
 s32 func_15070F60(s32 arg0) {
@@ -1696,15 +1752,15 @@ void func_15071888(s32 arg0) {
 }
 
 void func_150718E4(s32 arg0) {
-    struct17 sp24;
+    ActorEffectPoint15070D24 sp24;
     s32 sp20 = D_80099BB8;
     u8 temp_t1;
 
     if ((D_800D154C->unk1D4 != NULL) || ((D_800D154C->unk74 & 0xF) == 0xF)) {
         temp_t1 = ((u8 *)&sp20)[func_150ADA20() & 3];
-        func_15143134(&D_800A5480, &sp24, (s32)D_800D154C->unk1D4 + (temp_t1 << 6));
-        sp24.unk4 = D_800D154C->unk180 + 20.0f;
-        func_151C329C(&sp24, 0xFF, 1);
+        func_15143134(D_800A5480, sp24.coordinates, (u8 *)D_800D154C->unk1D4 + (temp_t1 << 6));
+        sp24.point.unk4 = D_800D154C->unk180 + 20.0f;
+        func_151C329C(&sp24.point, 0xFF, 1);
     }
 }
 
@@ -1725,15 +1781,15 @@ void func_15071A34(s32 arg0) {
 }
 
 void func_15071A64(s32 arg0) {
-    struct17 sp4C;
+    ActorEffectPoint15070D24 sp4C;
     u32 sp28[9];
 
     if ((func_150ADA20() & 1) == 0) {
         if ((D_800D154C->unk1D4 != NULL) && ((D_800D154C->unk74 & 0xF) != 0xF) &&
             (D_800CC2D0[0].stunned != 0) && (D_800CC2D0[0].health > 0)) {
             func_1504715C(&sp28, D_800D154C);
-            func_15143134(&D_80099BBC, &sp4C, (s32)D_800D154C->unk1D4 + 0x3C0);
-            func_151DC484(&sp4C, &sp28, 0, 0xFF, 1);
+            func_15143134(D_80099BBC, sp4C.coordinates, (u8 *)D_800D154C->unk1D4 + 0x3C0);
+            func_151DC484(&sp4C.point, &sp28, 0, 0xFF, 1);
         }
     }
 }
