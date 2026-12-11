@@ -1,5 +1,12 @@
 # PC Port Roadmap located in another project folder
 
+## Camera framing scan matching hold - 2026-12-10
+
+[Note 2975](WORKING_NOTES/2975-game-camera-framing-scan-matching-hold-20261210.md): `func_151219D0` stays private and uncredited at 138 words/frame 24/21 direct words versus retail 140. A 140-word draft adds a count read and is rejected. The local caller prototype/cast preserves all 45 raw functions and the complete padded owner. Evidence is independently banked. Production remains **4,939 / 5,527 (89.36%)**, Game **4,266 / 4,854 (87.89%)**, zero drift; **36 more** to 90%.
+
+- [x] Audit the complete scan, actual SDK/caller and compiler profile; bank the fitting boundary without changing production.
+- [ ] Finish source fitting and all behavioral/adoption gates before credit; continue ordinary Game work at `func_150CE200`.
+
 ## Oscillation envelope initializer match - 2026-12-10
 
 [Note 2974](WORKING_NOTES/2974-game-oscillation-envelope-initializer-match-20261210.md): `func_1512D748` is byte-exact across 142 words with its 16-byte frame and initialized SP+4 lifetime. Semantic C emits 117 words directly;25 checked guards normalize a closed scheduling/register block. SDK, guest, connected wrappers, native 32, both namespaces, normal Make and the strict complete-image audit pass. Accepted total is **4,939 / 5,527 (89.36%)**, Game **4,266 / 4,854 (87.89%)**, zero drift; **36 more** to 90%.
