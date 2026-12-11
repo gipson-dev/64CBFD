@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Radial sprite callback guarded match - 2026-12-11
+
+[Note 2985](WORKING_NOTES/2985-game-radial-sprite-callback-guarded-match-20261211.md): `func_151B9964` matches all 163 words/frame112, with 110 direct C words and 53 derived, relocation-aware guards. Actual callback typing, guest/native/caller, both padders, four namespace runs, normal 704-IDOs production and the zero-exclusion complete-image audit pass. Total **4,947 / 5,527 (89.51%)**, Game **4,274 / 4,854 (88.05%)**, zero drift; **28 more** reach 90%.
+
+- [x] Recover, qualify, bank, adopt and recount the complete radial sprite callback.
+- [ ] Continue ordinary Game matching at `func_151B9408`; N339/N332/N330 stay private/uncredited and the final27 inventory remains closed.
+
+
 ## Radial sprite callback private recovery and build cleanup - 2026-12-11
 
 [Note 2984](WORKING_NOTES/2984-game-radial-sprite-callback-private-recovery-and-build-cleanup-20261211.md): `func_151B9964` has a banked private 163-word/frame112 C recovery, 110 exact words and 53 differences. SDK, guest/native and the complete connected caller pass; source fitting and adoption gates remain open. Four completed replay trees (1,260 files) are retained in a verified archive. Production remains **4,946 / 5,527 (89.49%)**, zero drift; **29 more** to90%.

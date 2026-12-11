@@ -1,6 +1,20 @@
 #include <ultra64.h>
 #include "structs.h"
 
+/* The shared callback registry uses this view; the callback decodes its compact sprite below. */
+typedef struct {
+    u8 unidentified00[0x98];
+    s16 phase;
+    s16 speed;
+    u8 unidentified9C[0xC];
+    u16 flags;
+    u8 unidentifiedAA[6];
+    u8 textureIndex;
+    u8 unidentifiedB1;
+    s8 callbackIndex;
+    u8 unidentifiedB3[5];
+} SpriteFrameState;
+
 /* Recovered emitter constructor/update and remaining placeholders from asm/1E6B40.s. */
 
 /* The callee is still a placeholder. Scaled vertical parameters use word ABI. */
@@ -11,8 +25,94 @@ s32 func_151B9690(s32 textureIndex, s32 orientation, s16 x, s16 y, s16 z,
     return 0;
 }
 
-s32 func_151B9964() {
-    return 0;
+typedef struct {
+    u8 kind, owner;
+    u8 unknown02[10];
+    u8 view;
+    u8 unknown0D[3];
+    u32 textureAddress;
+    s32 renderSettings;
+    s32 orientation;
+    s16 phase, rate;
+    s16 x, y, z;
+    s16 velocityX, velocityZ;
+    s16 radius;
+    u8 fractionX, fractionZ, fractionY;
+    s8 callbackIndex;
+    s16 velocityY, accelerationY;
+    s16 width, height, remaining;
+    s8 fadeStep;
+    u8 randomByte;
+    u8 red, green, blue, alpha;
+} RadialSprite1E6B40;
+
+extern s32 D_800BE9E4;
+extern f32 D_800AA584, D_800AA588, D_800AA58C;
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+s32 func_150ADA20(void);
+void func_15171D4C(f32, f32, f32, s16, u16, u8, f32, s32, s32,
+                  s32, s32, s32, u8, s32);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+
+/* Animate the sprite shape and trigger ground particles, sound and fading. */
+void func_151B9964(SpriteFrameState *base) {
+    RadialSprite1E6B40 *record = (RadialSprite1E6B40 *)base;
+    s32 settings;
+    s32 width;
+    s32 minimumWidth;
+    f32 radius;
+    s16 groundY;
+    s32 value;
+    s32 orientation = record->orientation;
+    u8 angle;
+
+    if (orientation == 1) {
+        f32 wave;
+        value = (u32)record->randomByte + ((u32)D_800BE9E4 << 2) + ((u32)D_800BE9E4 << 1);
+        value &= 0xFF;
+        record->randomByte = value;
+        angle = value;
+        record->radius = (s32)(record->radius * D_800AA584);
+        radius = record->radius;
+        wave = func_15048A40(angle);
+        value = (&angle)[0];
+        record->width = (s32)((wave + 3.0f) * radius * D_800AA588);
+        record->height = (s32)((func_150489B0((u8)value) + 3.0f) * radius * D_800AA58C);
+    } else {
+        settings = record->renderSettings;
+        minimumWidth = settings >> 16;
+        width = record->width;
+        if (minimumWidth != width) {
+            value = (s32)((u32)width - ((u32)D_800BE9E4 << 2));
+            if (value < minimumWidth) {
+                value = minimumWidth;
+            }
+            record->width = record->height = value;
+        }
+    }
+    settings = record->renderSettings;
+    value = (s16)settings;
+    if (value >= record->y) {
+        record->remaining = 0;
+        if (orientation == 0) {
+            groundY = value;
+            if ((func_150ADA20() & 0xFF) < 64) {
+                func_15171D4C(record->x, (&groundY)[0], record->z, 10, 0, 19, 0.0f,
+                              0, 50, 15, 256, 0, record->view, record->owner);
+            }
+            if ((func_150ADA20() & 0xFF) < 15) {
+                func_150ADA20();
+                func_10010F88(0x70, 5000, 0, 0, 0, record->x, (&groundY)[0],
+                              record->z, 500, 2000);
+            }
+        }
+    } else if (record->velocityY < 0) {
+        settings = record->y - value;
+        if (settings < 64) {
+            record->alpha = settings << 2;
+        }
+    }
 }
 
 typedef struct {
