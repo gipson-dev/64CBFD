@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 /* Recovered record queries and remaining placeholders from asm/1188E0.s. */
 
@@ -31,7 +32,7 @@ extern f32 D_80088AD0;
 u8 *func_15083E90(u8);
 s32 func_150A34B0(u8 *, f32 *, f32 *, f32 *);
 void func_150A2864(u32, s32);
-s32 func_150EBC80(u8 *, u8, s32);
+void func_150EBC80(GeneratedCDE80Record *, u8, s32);
 
 s32 func_150EB484(f32 *, f32 *, f32 *);
 
@@ -60,7 +61,7 @@ s32 func_150EB484(f32 *start, f32 *end, f32 *output) {
             if (func_150A34B0((u8 *)&D_800D3098[index], start, end, output)) {
                 func_150A2864(index, 1);
                 *(s32 *)(context + 0x2E8) = i + 1;
-                func_150EBC80((u8 *)&D_800D3098[index], 255, 1);
+                func_150EBC80(&D_800D3098[index], 255, 1);
                 return 1;
             }
         }
@@ -86,6 +87,51 @@ s32 func_150EB8C4() {
     return 0;
 }
 
-s32 func_150EBC80(u8 *record, u8 effect, s32 active) {
-    return 0;
+typedef struct {
+    u8 flags, reserved1;
+    s16 duration;
+    u8 level, players;
+    s8 callback;
+    u8 reserved7;
+} TimedLevelRequest1188E0;
+
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_150E83AC(struct17 *, s16, u8, s32);
+u8 *func_151D8868(u8 *, s32, u8, s32);
+void func_15164F0C(u8, u8, s32, u8, s32);
+void func_151D3FF4(struct17 *, u8, s32);
+void func_151D5514(struct17 *, u8, s32);
+u8 *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
+extern f32 D_800A14FC;
+
+/* Snapshot the resource and submit its paired effects at two vertical offsets. */
+void func_150EBC80(GeneratedCDE80Record *record, u8 effect, s32 active) {
+    struct17 position;
+    f32 halfHeight;
+    f32 sample;
+    TimedLevelRequest1188E0 request;
+    f32 burstParameter;
+    u8 i;
+    position.unk0 = (f32)record->origin0;
+    position.unk4 = (f32)record->origin1;
+    position.unk8 = (f32)record->origin2;
+    halfHeight = (f32)record->heightOffset * 0.5f;
+    func_150E83AC(&position, (s16)((u32)func_150ADA20() % 101U + 300U), effect, active);
+    request.flags = 1;
+    request.duration = (s16)((u32)func_150ADA20() % 21U + 15U);
+    request.level = 0;
+    request.callback = -1;
+    request.players = 1;
+    func_151D8868((u8 *)&request, 0, effect, active);
+    func_15164F0C(0, 0, 0, effect, active);
+    burstParameter = D_800A14FC;
+    for (i = 0; i < 2; i++) {
+        func_151D3FF4(&position, effect, active);
+        func_151D5514(&position, effect, active);
+        sample = func_150ADA68();
+        func_151541B8(&position, sample * 4.0f + 12.0f, burstParameter,
+                     (f32)((u32)func_150ADA20() % 56U + 200U), 0.0f, effect, active);
+        position.unk4 += halfHeight;
+    }
 }
