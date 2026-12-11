@@ -1,5 +1,12 @@
 # Documentation
 
+## Projected framebuffer bounds match - 2026-12-11
+
+[Note 2976](WORKING_NOTES/2976-game-projected-framebuffer-bounds-match-20261211.md): `func_150CE200` is byte-exact across 148 words with its 80-byte frame. Semantic C emits 134 words directly; 14 checked guards preserve closed schedules and the verified 291.0f literal binding. SDK, guest, actual callback dispatcher, native32, both namespaces, normal Make and the complete-image audit pass. Accepted total is **4,940 / 5,527 (89.38%)**, Game **4,267 / 4,854 (87.91%)**, zero drift; **35 more** to 90%.
+
+- [x] Qualify the callback and literal gate, bank evidence and adopt/recount production output.
+- [ ] Continue ordinary Game matching at `func_150EBC80`; N332/N330 remain private and uncredited, and the final 27 audit stays closed.
+
 ## Camera framing scan matching hold - 2026-12-10
 
 [Note 2975](WORKING_NOTES/2975-game-camera-framing-scan-matching-hold-20261210.md): `func_151219D0` stays private and uncredited at 138 words/frame 24/21 direct words versus retail 140. A 140-word draft adds a count read and is rejected. The local caller prototype/cast preserves all 45 raw functions and the complete padded owner. Evidence is independently banked. Production remains **4,939 / 5,527 (89.36%)**, Game **4,266 / 4,854 (87.89%)**, zero drift; **36 more** to 90%.

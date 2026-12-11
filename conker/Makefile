@@ -481,6 +481,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: ../tools/check_record_display
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: RETAIL_POOL_CHECK := check_accumulator_burst_1515b21c_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_188440.c.o: ../tools/check_accumulator_burst_1515b21c_pool.py ../tools/experiments/game_accumulator_burst_1515b21c_manifest.json
 
+# Verify the projected bounds literal and complete owner before retaining retail data.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: RETAIL_POOL_CHECK := check_framebuffer_bounds_150ce200_pool.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: ../tools/check_framebuffer_bounds_150ce200_pool.py ../tools/experiments/game_framebuffer_bounds_150ce200_pool_manifest.json
+
 # Retain the visibility decoder loop export inside its complete C owner.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --internal-label func_150A67D0=func_150A6760+0x70
 

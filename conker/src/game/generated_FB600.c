@@ -18,9 +18,14 @@ typedef struct {
 typedef struct {
     u8 *owner;
     u8 identity, reserved5[3];
+    /* Owner-space horizontal and vertical radii, scaled by reciprocal depth. */
     f32 first, second;
     s32 limit;
-    u8 enabled, reserved15[0x8DB];
+    u8 enabled, reserved15[3];
+    s32 firstX, firstY, lastX, lastY;
+    f32 projected[2];
+    s16 sourceX[640];
+    s16 sourceY[480];
 } LargeOwnerPayloadFB600;
 
 extern f32 D_800A07FC;
@@ -53,8 +58,67 @@ void *func_150CE150(u8 *owner, s16 duration, u8 selector, s32 category) {
     return record;
 }
 
-s32 func_150CE200() {
-    return 0;
+extern f32 D_800A07F0[3];
+extern s32 D_80082FA4;
+void func_15143134(f32 *, f32 *, u8 *);
+s32 func_15144CEC(struct17 *, f32 *, f32 *, f32 *, f32 *, volatile u8);
+
+/* The transform writes an array; projection reads the same float representations. */
+typedef union {
+    f32 coordinates[3];
+    struct17 point;
+} FrameProjectionPoint150CE200;
+
+/* Validate the owner and project, clip or disable its framebuffer bounds. */
+s32 func_150CE200(u8 *record) {
+    LargeOwnerPayloadFB600 *payload;
+    FrameProjectionPoint150CE200 transformed;
+    f32 depth;
+    f32 homogeneousW;
+    f32 reciprocal;
+    f32 halfWidth;
+    f32 halfHeight;
+
+    payload = (LargeOwnerPayloadFB600 *)(record + 0x18);
+    if (((struct127 *)payload->owner)->interaction_state == 0) {
+        return 0;
+    }
+    if (payload->identity != ((struct127 *)payload->owner)->unique_id) {
+        return 0;
+    }
+    if (((struct127 *)payload->owner)->unk1D4 == NULL) {
+        payload->enabled &= ~1;
+    } else {
+        func_15143134(D_800A07F0, transformed.coordinates, (u8 *)((struct127 *)payload->owner)->unk1D4 + 0xD00);
+        if (func_15144CEC(&transformed.point, payload->projected, &depth,
+                         &homogeneousW, &reciprocal, (u8)D_80082FA4) != 0) {
+            halfWidth = payload->first * reciprocal;
+            halfHeight = payload->second * reciprocal;
+            payload->firstX = (s32)(payload->projected[0] - halfWidth);
+            payload->firstY = (s32)(payload->projected[1] - halfHeight);
+            payload->lastX = (s32)(payload->projected[0] + halfWidth);
+            payload->lastY = (s32)(payload->projected[1] + halfHeight);
+            /* 291.0f uses the retained retail literal at D_800A0800. */
+            if (291.0f < (f32)payload->firstX ||
+                (f32)payload->lastX < 0.0f ||
+                (f32)payload->firstY > 215.0f ||
+                (f32)payload->lastY < 0.0f) {
+                payload->enabled &= ~1;
+            } else {
+                if ((f32)payload->firstX < 0.0f) {
+                    payload->firstX = 0;
+                }
+                if ((f32)payload->firstY < 0.0f) payload->firstY = 0;
+                if (291.0f < (f32)payload->lastX) payload->lastX = 291;
+                if (215.0f < (f32)payload->lastY) payload->lastY = 215;
+                payload->enabled |= 1;
+                return 1;
+            }
+        } else {
+            payload->enabled &= ~1;
+        }
+    }
+    return 1;
 }
 
 typedef struct {
