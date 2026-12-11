@@ -6,7 +6,7 @@ typedef struct { s32 a, b, c; } ThreeWord1FA770;
 extern ThreeWord1FA770 D_800AAF9C[];
 extern f32 D_800BE9A4;
 
-/* Non-matching placeholders for the text-only asm slice asm/1FA770.s. */
+/* Recovered effect callbacks and remaining placeholders from asm/1FA770.s. */
 
 s32 func_151D10E4(u8 *, void *, u8);
 void func_151D13E0(u8 *);
@@ -404,8 +404,103 @@ s32 func_151CEC54() {
     return 0;
 }
 
-s32 func_151CF120() {
-    return 0;
+typedef struct {
+    f32 x, y, z, segmentLength;
+    u8 retained10[4];
+    f32 waveOffset;
+    u8 retained18[16];
+} PathHistoryRecord151CF120;
+
+typedef struct {
+    u8 retained00[0x20];
+    f32 lengthLimit;
+    f32 wavePhase;
+} PathHistoryState151CF120;
+
+typedef struct {
+    u8 retained00[0x25];
+    u8 capacity;
+    u8 retained26[6];
+    s8 activeCount, first, last;
+    u8 retained2F[0x65];
+    PathHistoryRecord151CF120 *records;
+    PathHistoryState151CF120 *state;
+} PathHistoryOwner151CF120;
+
+extern f32 D_800AB014, D_800AB018, D_800AB01C;
+f32 sinf(f32);
+
+/* Clip old path segments, update their wave offsets and advance the phase.
+ * Keep the byte-pointer dispatcher API and capture the two typed child pointers.
+ * Reverse wave iteration includes the first retained record. */
+s32 func_151CF120(u8 *base) {
+    PathHistoryState151CF120 *state = (*(PathHistoryState151CF120 **)(base + 0x98));
+    PathHistoryRecord151CF120 *records = (*(PathHistoryRecord151CF120 **)(base + 0x94));
+    PathHistoryRecord151CF120 *current;
+    PathHistoryRecord151CF120 *previous;
+    s32 index, currentIndex, waveIndex;
+    f32 accumulated, limit, length, fraction;
+    f32 currentX, currentY, currentZ;
+    f32 previousX, previousY, previousZ;
+    f32 amplitude, phase, phaseScale, amplitudeScale;
+
+    if ((*(s8 *)(base + 0x2C)) >= 2) {
+        index = (*(s8 *)(base + 0x2E)) - 1;
+        accumulated = 0.0f;
+        if (index < 0) index = base[0x25] - 1;
+        if (index != (*(s8 *)(base + 0x2D))) {
+            limit = state->lengthLimit;
+            do {
+                currentIndex = index;
+                index--;
+                if (index < 0) index = base[0x25] - 1;
+                current = &records[currentIndex];
+                length = current->segmentLength;
+                accumulated += length;
+                if (limit < accumulated) {
+                    if (0.0f != length) {
+                        previous = &records[index];
+                        currentX = current->x;
+                        currentY = current->y;
+                        currentZ = current->z;
+                        previousX = previous->x;
+                        previousY = previous->y;
+                        previousZ = previous->z;
+                        fraction = (accumulated - limit) / length;
+                        previous->x = previousX - (previousX - currentX) * fraction;
+                        previous->y = previousY - (previousY - currentY) * fraction;
+                        previous->z = previousZ - (previousZ - currentZ) * fraction;
+                        current->segmentLength *= 1.0f - fraction;
+                    }
+                    while (index != (*(s8 *)(base + 0x2D))) {
+                        (*(s8 *)(base + 0x2D))++;
+                        if ((*(s8 *)(base + 0x2D)) == base[0x25]) (*(s8 *)(base + 0x2D)) = 0;
+                        (*(s8 *)(base + 0x2C))--;
+                    }
+                    limit = state->lengthLimit;
+                    accumulated = limit;
+                }
+            } while (index != (*(s8 *)(base + 0x2D)));
+        }
+    }
+    if ((*(s8 *)(base + 0x2C)) >= 2) {
+        phaseScale = D_800AB014;
+        amplitude = 0.0f;
+        phase = state->wavePhase;
+        amplitudeScale = D_800AB018;
+        waveIndex = (*(s8 *)(base + 0x2E));
+        do {
+            waveIndex--;
+            if (waveIndex < 0) waveIndex = base[0x25] - 1;
+            current = &records[waveIndex];
+            current->waveOffset = sinf(phase) * amplitude;
+            length = current->segmentLength;
+            amplitude += length * amplitudeScale;
+            phase += length * phaseScale;
+        } while (waveIndex != (*(s8 *)(base + 0x2D)));
+    }
+    state->wavePhase += D_800AB01C * D_800BE9A4;
+    return 1;
 }
 
 s32 func_151CF380() {
