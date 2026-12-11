@@ -1,11 +1,18 @@
 # Update Log
 
+## Region transition and moving-piece callback match - 2026-12-11
+
+[Note 2981](WORKING_NOTES/2981-game-region-motion-callback-guarded-match-20261211.md): `func_150C79BC` matches181 words with its96-byte frame;90 words emit directly and91 checked guards preserve proved temporary roles/private home/schedules. Actual callback/provider types, full dispatcher, both padders, symbolic/guest/native tests, both namespaces, normal Make and the zero-exclusion image audit pass. Accepted total **4,945 /5,527 (89.47%)**, Game **4,272 /4,854 (88.01%)**, zero drift; **30 more** to90%.
+
+- [x] Recover, qualify, bank, adopt and recount the complete region callback.
+- [ ] Continue ordinary Game matching at `func_151B9690`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+
 ## Directional callback emitter match - 2026-12-11
 
 [Note 2980](WORKING_NOTES/2980-game-directional-callback-emitter-match-20261211.md): `func_150E68B0` is byte-exact across181 words with its168-byte frame. Semantic C emits179 words directly; two checked guards exchange only EQ.S operands. Actual SDK/callback types, complete owner/caller, guest/native, both namespaces, normal Make and the zero-exclusion image audit pass. Accepted total **4,944 / 5,527 (89.45%)**, Game **4,271 / 4,854 (87.99%)**, zero drift; **31 more** to90%.
 
 - [x] Recover and qualify the directional callback emitter, align actual local interfaces, bank evidence, adopt and recount production output.
-- [ ] Continue ordinary Game matching at `func_150C79BC`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+- [x] Continue ordinary Game matching at `func_150C79BC` (Note 2981); N332/N330 stay private/uncredited and the final27 audit remains closed.
 
 ## Actor effect selector match - 2026-12-11
 

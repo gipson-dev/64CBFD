@@ -1,4 +1,15 @@
 #include <ultra64.h>
+#include "structs.h"
+extern struct108 *D_800DBFF0;
+extern s32 D_800887F4;
+extern f32 D_800A04D0, D_800A04D4;
+void func_1000D96C(s32, s32, s32);
+void func_1000DE1C(s32, s32);
+s32 func_150ADA20(void);
+f32 func_150489B0(u8);
+f32 func_15048A40(u8);
+void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
+
 extern u8 *D_800D2E4C;
 extern u8 *D_800DBEF4;
 void func_1511650C(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
@@ -42,8 +53,45 @@ void func_150C7968(u8 *arg0) {
     }
 }
 
-s32 func_150C79BC() {
-    return 0;
+/* Update the region transition and occasionally spawn a moving piece. */
+void func_150C79BC(s32 view) {
+    s32 x;
+    s32 z;
+    s32 y;
+
+    x = (s32)((u32)(s32)D_800DBFF0[view].unk2F8 + 2418);
+    y = D_800DBFF0[view].unk2FC;
+    z = (s32)((u32)(s32)D_800DBFF0[view].unk300 - 1775);
+    if ((s32)((u32)y - 2500) >= -199 &&
+        (s32)((u32)x * (u32)x + (u32)z * (u32)z) < 1440000) {
+        if (D_800887F4 == 0) {
+            func_1000D96C(95, 15, 6);
+            func_1000DE1C(16, 4);
+            D_800887F4 = 1;
+            y = D_800DBFF0[view].unk2FC;
+        }
+    } else if (D_800887F4 != 0) {
+        func_1000D96C(15, 95, 4);
+        func_1000D96C(16, 0, 3);
+        D_800887F4 = 0;
+        y = D_800DBFF0[view].unk2FC;
+    }
+    if ((s32)((u32)y - 1583) < 0 &&
+        (s32)((u32)x * (u32)x + (u32)z * (u32)z) < 810000 &&
+        ((u32)func_150ADA20() & 0xFFFF) < 8192U) {
+        s32 radius;
+        f32 distance;
+        u8 angle;
+
+        radius = (u32)func_150ADA20() % 900;
+        angle = func_150ADA20();
+        distance = radius;
+        x = func_150489B0(angle) * distance + D_800A04D0;
+        z = func_15048A40(angle) * distance + D_800A04D4;
+        func_15179FE0((u8)(s32)((f32)((u32)(func_150ADA20() & 0xFFFF) * 2) *
+                              (1.0f / 65536.0f)),
+                      x, 1583, z, 7, 1200, 37, 10, 30, 3, 8);
+    }
 }
 
 u8 *func_151149AC(u8);
