@@ -1,5 +1,13 @@
 # Documentation
 
+## Attachment particle producer private recovery - 2026-12-10
+
+[Note 2973](WORKING_NOTES/2973-game-attachment-particle-producer-private-recovery-20261210.md): `func_1519D454` has a complete private360-word/frame248 recovery,191 direct words and169 remaining differences. SDK32, connected guest, actual dispatcher and native O0/O2/O3 checks pass; literal packet pointers and all12 seeded packet bytes agree. It is **uninstalled and uncredited**. Accepted total stays **4,938 / 5,527 (89.34%)**, Game **4,265 / 4,854 (87.87%)**, zero drift; **37 more** to90%.
+
+- [x] Recover and qualify the private producer, real types/caller and packet boundary; independently bank the evidence.
+- [ ] Finish169 matching words and all remaining adoption gates before credit.
+- [ ] Continue ordinary Game matching at `func_1512D748`; retain existing deferrals and the closed final27 inventory.
+
 ## Attachment particle-ring updater matched - 2026-12-10
 
 [Note 2972](WORKING_NOTES/2972-game-attachment-ring-updater-match-20261210.md): `func_1519D240` matches all **133 words/frame8**, with125 direct words and eight checked comparison/copy allocation guards. The actual registry/dispatcher, factory array types, guest/native controls, both tools namespaces and normal704-IDO production build pass. Total **4,938 / 5,527 (89.34%)**, Game **4,265 / 4,854 (87.87%)**, zero drift; **37 more** to90%.
