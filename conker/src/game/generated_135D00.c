@@ -1,4 +1,6 @@
 #include <ultra64.h>
+#include "structs.h"
+#include <string.h>
 
 extern f32 D_800BE9A4;
 extern f32 D_800A2470, D_800A2474, D_800A2478, D_800A247C;
@@ -16,10 +18,111 @@ typedef struct { s32 a, b; u8 c; } EventPayload135D00;
 extern s32 D_800BE9E4;
 extern u8 D_80088C50[];
 
-/* Non-matching placeholders for the text-only asm slice asm/135D00.s. */
+/* Recovered effect callbacks and remaining placeholders from asm/135D00.s. */
 
-s32 func_15108850() {
-    return 0;
+typedef struct {
+    u8 field0, field1, field2, pad3;
+    s16 field4;
+    u8 pad6[2];
+    s32 field8, fieldC, field10, field14, field18, field1C, field20;
+    u8 field24, field25, pad26[10];
+    s32 field30, field34;
+    u8 field38;
+} EffectDescriptor1513BAE8;
+
+typedef struct {
+    f32 offsetX, offsetY, phaseX, phaseY, scale;
+    s32 lookupIndex;
+    u8 tag, retained19[3];
+    s32 countdown;
+    u8 active, retained21[3];
+} PhaseEffectState15108850;
+
+/* The linked owner word precedes the child header in one scratch object. */
+typedef struct { u8 *owner; Header header; } PhaseEffectLink135D00;
+
+s32 func_1513B5E0(EffectDescriptor1513BAE8 *, u8, s32, u8, s32);
+struct225 *func_1516037C(Header *, struct226 *, s32, u8, s32);
+
+/* Create asset427/428 phase states and link a child to the first successful root.
+ * Keep retained descriptor/state bytes untouched for the original byte copies. */
+void func_15108850(s32 sourceWord) {
+    u8 *created;
+    EffectDescriptor1513BAE8 firstDescriptor;
+    PhaseEffectState15108850 firstState;
+    PhaseEffectLink135D00 childLink;
+    struct225 *child;
+    f32 zero = 0.0f;
+    EffectDescriptor1513BAE8 secondDescriptor;
+    PhaseEffectState15108850 secondState;
+
+    firstState.lookupIndex = 999;
+    firstState.scale = 226.0f;
+    firstState.tag = 255;
+    firstState.countdown = -1;
+    firstState.active = 1;
+    firstDescriptor.field2 = 1;
+    firstDescriptor.field4 = 300;
+    firstDescriptor.field30 = 9;
+    firstState.offsetX = zero;
+    firstState.offsetY = zero;
+    firstState.phaseX = zero;
+    firstState.phaseY = zero;
+    firstDescriptor.field0 = 0;
+    firstDescriptor.field1 = 0;
+    firstDescriptor.field34 = 427;
+    firstDescriptor.field8 = 1;
+    firstDescriptor.fieldC = 0x220205;
+    firstDescriptor.field10 = 0x40600;
+    firstDescriptor.field24 = 0;
+    firstDescriptor.field25 = 0;
+    firstDescriptor.field14 = 1;
+    firstDescriptor.field18 = 54;
+    firstDescriptor.field1C = 128;
+    firstDescriptor.field20 = 32;
+    firstDescriptor.field38 = 1;
+    created = (u8 *)(u32)func_1513B5E0(&firstDescriptor, 1, sizeof(firstState), 255, 1);
+    if (created != NULL) {
+        memcpy(created + *(u32 *)(created + 0x50) + 0xF8, &firstState, sizeof(firstState));
+        childLink.owner = created;
+        childLink.header.unk0 = 2;
+        childLink.header.unk1 = 8;
+        childLink.header.unk2 = 300;
+        childLink.header.unk4 = 19;
+        child = func_1516037C(&childLink.header, (struct226 *)(u32)sourceWord, sizeof(childLink.owner), 255, 1);
+        if (child != NULL) {
+            memcpy((u8 *)child + 0x18, &childLink.owner, sizeof(childLink.owner));
+        }
+    }
+    secondState.lookupIndex = 999;
+    secondState.tag = 255;
+    secondState.scale = 226.0f;
+    secondState.countdown = -1;
+    secondState.active = 1;
+    secondDescriptor.field1 = 1;
+    secondDescriptor.field2 = 4;
+    secondDescriptor.field4 = 300;
+    secondDescriptor.field30 = 9;
+    secondState.offsetX = zero;
+    secondState.offsetY = zero;
+    secondState.phaseX = zero;
+    secondState.phaseY = zero;
+    secondDescriptor.field0 = 0;
+    secondDescriptor.field34 = 428;
+    secondDescriptor.field8 = 1;
+    secondDescriptor.fieldC = 0x220205;
+    secondDescriptor.field10 = 0x40600;
+    secondDescriptor.field24 = 0;
+    secondDescriptor.field25 = 0;
+    secondDescriptor.field14 = 1;
+    secondDescriptor.field18 = 54;
+    secondDescriptor.field1C = 128;
+    secondDescriptor.field20 = 32;
+    secondDescriptor.field38 = 1;
+    created = (u8 *)(u32)func_1513B5E0(&secondDescriptor, 1, sizeof(secondState), 255, 1);
+    if (created != NULL) {
+        memcpy(created + *(u32 *)(created + 0x50) + 0xF8, &secondState, sizeof(secondState));
+    }
 }
 
 /* Advance the two phases and derive their sine-scaled offsets.

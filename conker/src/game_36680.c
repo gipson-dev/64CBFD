@@ -165,6 +165,8 @@ void func_15009844(s32 arg0, s32 arg1) {
     func_151B8DB0(arg0, 1, 0xFF, 1);
 }
 
+void func_15108850(s32);
+
 void func_15009870(s32 arg0, s32 arg1) {
     func_15108850(arg0);
 }

@@ -1,5 +1,13 @@
 # Documentation
 
+## Paired phase-state effect constructor guarded match - 2026-12-11
+
+[Note 2989](WORKING_NOTES/2989-game-paired-phase-state-effect-constructor-guarded-match-20261211.md): `func_15108850` matches all 153 words/frame256, with 136 direct C words and 17 derived guards. Actual SDK47/118 rejects, complete target/caller guest coverage, native O0/O2/O3, both padders, both namespace suites before/after adoption and normal 704-IDOs production pass. All 1,455 objects and the complete image are audited without exclusions; the explicitly typed caller owner remains byte-identical. Total **4,950 / 5,527 (89.56%)**, Game **4,277 / 4,854 (88.11%)**, zero drift; **25 more** reach 90%.
+
+- [x] Recover, qualify, bank, adopt and recount the paired phase-state effect constructor.
+- [ ] Continue ordinary Game matching; N330/N332/N339/N344 stay private and uncredited, and the final27 assembly inventory remains closed.
+
+
 ## Camera-relative bone update private hold - 2026-12-11
 
 [Note 2988](WORKING_NOTES/2988-game-camera-relative-bone-update-private-recovery-and-signed-zero-hold-20261211.md): `func_15036310` stays uninstalled and uncredited. The149-word recovery fails88/256 signed-zero cases; the arithmetic-preserving153/frame128 body still misses original149/frame120. SDK16 pins/50 rejects pass; both advisory controls are rejected. Accepted total **4,949 / 5,527 (89.54%)**, Game **4,276 / 4,854 (88.09%)**, zero drift; **26 more** reach90%.
