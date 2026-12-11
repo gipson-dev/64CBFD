@@ -1,5 +1,12 @@
 # Update Log
 
+## Oscillation envelope initializer match - 2026-12-10
+
+[Note 2974](WORKING_NOTES/2974-game-oscillation-envelope-initializer-match-20261210.md): `func_1512D748` is byte-exact across 142 words with its 16-byte frame and initialized SP+4 lifetime. Semantic C emits 117 words directly;25 checked guards normalize a closed scheduling/register block. SDK, guest, connected wrappers, native 32, both namespaces, normal Make and the strict complete-image audit pass. Accepted total is **4,939 / 5,527 (89.36%)**, Game **4,266 / 4,854 (87.89%)**, zero drift; **36 more** to 90%.
+
+- [x] Recover and qualify the initializer, bank evidence and adopt/recount the production image.
+- [ ] Continue ordinary Game matching at `func_151219D0`; N330 stays private/uncredited and the final 27 inventory remains closed.
+
 ## Attachment particle producer private recovery - 2026-12-10
 
 [Note 2973](WORKING_NOTES/2973-game-attachment-particle-producer-private-recovery-20261210.md): `func_1519D454` has a complete private360-word/frame248 recovery,191 direct words and169 remaining differences. SDK32, connected guest, actual dispatcher and native O0/O2/O3 checks pass; literal packet pointers and all12 seeded packet bytes agree. It is **uninstalled and uncredited**. Accepted total stays **4,938 / 5,527 (89.34%)**, Game **4,265 / 4,854 (87.87%)**, zero drift; **37 more** to90%.
