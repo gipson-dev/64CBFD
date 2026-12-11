@@ -1,11 +1,18 @@
 # PC Port Roadmap located in another project folder
 
+## Actor effect selector match - 2026-12-11
+
+[Note 2979](WORKING_NOTES/2979-game-actor-effect-selector-match-20261211.md): `func_15070F60` is byte-exact across180 instructions and the original152-byte frame. Sequenced C emits127 words directly;53 checked guards normalize closed GPR allocation/private scheduling. Symbolic paths, SDK, complete guest/callers, native32, both namespaces, normal Make and the zero-exclusion image audit pass. Accepted total **4,943 / 5,527 (89.43%)**, Game **4,270 / 4,854 (87.97%)**, zero drift; **32 more** to90%.
+
+- [x] Recover and qualify both selector modes, four submissions and all12 top-level calls; bank, adopt and recount production output.
+- [ ] Continue ordinary Game matching at `func_150E68B0`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+
 ## Callback effect pair match - 2026-12-11
 
 [Note 2978](WORKING_NOTES/2978-game-callback-effect-pair-match-20261211.md): `func_15070D24` is byte-exact across143 instructions with the original144-byte frame. Semantic C emits139 words directly; four checked guards preserve the two private RNG lifetimes. SDK, root/caller/neighbor guest execution, native32, both namespaces, normal Make and the complete-image audit pass. Accepted total is **4,942 / 5,527 (89.42%)**, Game **4,269 / 4,854 (87.95%)**, zero drift; **33 more** to90%.
 
 - [x] Recover and qualify the callback effect pair and actual local provider interfaces, bank evidence, adopt and recount production output.
-- [ ] Continue ordinary Game matching at `func_15070F60`; N332/N330 stay private/uncredited and the final27 audit remains closed.
+- [x] Continue ordinary Game matching at `func_15070F60` (Note 2979); N332/N330 stay private/uncredited and the final27 audit remains closed.
 
 ## Resource record effect pair match - 2026-12-11
 

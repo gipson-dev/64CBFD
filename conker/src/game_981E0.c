@@ -19,6 +19,8 @@ typedef union {
     Header2 position;
 } ActorEffectScratch15070D24;
 extern struct17 D_80099B88, D_80099B94;
+extern struct17 D_80099BA0, D_80099BAC;
+void func_151D5334(struct17 *, f32, f32, f32, s32, s32, s32);
 extern f32 D_80099F2C;
 void *func_15102B38(struct127 *, u8, struct17 *, struct17 *, f32 *, s16, u8,
                    f32, struct17 *, u8, s32, s16, u8, s32);
@@ -65,7 +67,7 @@ void func_1506FD30(s32 arg0);
 s32 func_15070300();
 s32 func_15070898();
 void func_15070D24(s32);
-s32 func_15070F60(s32 arg0);
+void func_15070F60(volatile u8);
 s32 func_15071B18();
 void func_15071FDC(void);
 s32 func_15072420();
@@ -1592,9 +1594,47 @@ void func_15070D24(s32 unused) {
                      255, 255, 255, 255, 0, 0, 255, 0);
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15070F60.s. */
-s32 func_15070F60(s32 arg0) {
-    return 0;
+/* Select both effect modes from the low argument byte, and sequence the
+ * integer draws before the float draw. Retain the live point through all
+ * four submissions, with integer coordinates captured before the last draw. */
+void func_15070F60(volatile u8 choice) {
+    ActorEffectPoint15070D24 first;
+    struct17 second;
+    f32 parameters[2];
+    ActorEffectPoint15070D24 position;
+    Header header;
+    Header2 integerPosition;
+    u32 secondRandom;
+    f32 sample;
+    u32 firstRandom;
+    s32 mode;
+
+    first.point = D_80099BA0;
+    second = D_80099BAC;
+    if (D_800D154C->unk1D4 != NULL && (D_800D154C->unk74 & 0xF) != 0xF) {
+        parameters[0] = func_150ADA68() * 180.0f + 150.0f;
+        parameters[1] = func_150ADA68() * 2.0f + 2.5f;
+        func_15143134(first.coordinates, position.coordinates,
+                     (u8 *)D_800D154C->unk1D4 + ((choice != 0 ? 1 : 2) << 6));
+        mode = choice != 0 ? 1 : 2;
+        firstRandom = (u32)func_150ADA20();
+        secondRandom = (u32)func_150ADA20();
+        sample = func_150ADA68();
+        func_15102B38(D_800D154C, mode, &first.point, &second, parameters,
+                     (s16)(firstRandom % 5U + 5U), (u8)(secondRandom % 156U + 100U),
+                     sample * 4000.0f + 4000.0f, &position.point, 255, 0, -1, 255, 0);
+        header.unk0 = 3;
+        header.unk1 = -1;
+        header.unk2 = (s16)((u32)func_150ADA20() % 5U + 3U);
+        header.unk4 = 0;
+        integerPosition.unk0 = (s32)position.point.unk0;
+        integerPosition.unk4 = (s32)position.point.unk4;
+        integerPosition.unk8 = (s32)position.point.unk8;
+        func_151602C0(&header, &integerPosition, (u32)func_150ADA20() % 201U + 55U,
+                     255, 255, 255, 255, 0, 0, 255, 0);
+        func_151D5404(&position.point, 506.0f, 1013.0f, 0.000987166888f, 15, 20, 255, 0);
+        func_151D5334(&position.point, 506.0f, 1013.0f, 0.000987166888f, 5, 255, 0);
+    }
 }
 void func_15071230(s32 arg0) {
     func_15070F60(0);
