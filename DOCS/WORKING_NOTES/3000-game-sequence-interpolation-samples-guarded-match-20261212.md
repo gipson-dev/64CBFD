@@ -94,7 +94,7 @@ function-pointer literals. Both complete original parents agree with the ROM:
 These legs and the complete child pass 288 cases and 864 executions. They check
 the float bits in a1, the fifth stack argument, group/index, both private output
 arrays, return bits and saved ABI state. The position leg's real delay-slot time
-store is retained. The continuations stop before unrecovered parent behavior.
+store is retained. The continuations stop before executing the remainder of either parent.
 
 ## Guest, literal and native evidence
 
