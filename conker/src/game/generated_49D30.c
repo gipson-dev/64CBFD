@@ -2,6 +2,8 @@
 #include "structs.h"
 #include <PR/sched.h>
 
+s32 func_15020878();
+
 extern u8 D_800C35C3, D_800C3683;
 void func_15169040(s32, u8);
 void func_150235DC(struct127 *);
@@ -31,7 +33,7 @@ void func_150227BC(s32);
 void func_150228E4(s32);
 
 
-extern f32 D_800969D4, D_800969D8, D_800969DC;
+extern f32 D_800969D0, D_800969D4, D_800969D8, D_800969DC;
 f32 func_150484A0(f32, f32);
 s32 func_1501FFE8(f32 (*)[3], u8 *, s32, s32);
 typedef struct {
@@ -114,9 +116,10 @@ typedef struct {
 typedef struct {
     f32 duration;
     u32 *items;
-    u8 pad08[0x30];
+    f32 coefficients[4][3];
     u8 *scratch;
-    u8 pad3C[4];
+    u8 cachedFrame;
+    u8 pad3D[3];
 } SequenceRuntime49D30;
 extern u8 D_800C35C4, D_800C35C5, D_800C35E8[], D_800C3C90, D_800C3C98;
 extern s8 D_800C35A8;
@@ -988,8 +991,79 @@ s32 func_1501EC38() {
     return 0;
 }
 
+/* Locate a sequence key and produce the two interpolation sample points. */
 s32 func_1501F72C(s32 index, f32 time, f32 (*points)[3], s32 group, s32 *frame) {
-    return 0;
+    s32 selected;
+    u8 output;
+    s32 step;
+    s32 interval;
+    f32 matrix[4][3];
+    s32 low;
+    s32 high;
+    f32 span;
+    s32 flag;
+    f32 *times;
+
+    high = D_800C35C8[group][index] - 1;
+    low = 0;
+    if (high >= 0) {
+        times = (f32 *)D_800C3A50[group][index].items;
+        do {
+            selected = (low + high) / 2;
+            if (time < times[selected]) high = selected - 1;
+            else low = selected + 1;
+            if (times[selected] <= time && time <= times[selected + 1]) break;
+        } while (high >= low);
+    }
+    *frame = selected;
+    if (selected != D_800C3A50[group][index].cachedFrame) {
+        func_15020878(index, selected, group);
+    }
+    flag = ((SequenceFrameKey49D30 *)D_800C3868[group][index])[selected].flag;
+    func_1501FFE8(matrix, D_800C3868[group][index], selected, D_800C35C8[group][index]);
+    if (flag == 0) {
+        high = 100;
+        low = 0;
+        times = (f32 *)D_800C3A50[group][index].scratch;
+        do {
+            interval = (low + high) / 2;
+            if (time < times[interval]) high = interval - 1;
+            else low = interval + 1;
+            if (times[interval] <= time && time <= times[interval + 1]) break;
+        } while (high >= low);
+        time = D_800969D0;
+        for (output = 0, step = 0; step < 2; step++, output ^= 1) {
+            span = (f32)(interval + step) * time;
+            points[output][0] = ((D_800C3A50[group][index].coefficients[3][0] * span
+                + D_800C3A50[group][index].coefficients[2][0]) * span
+                + D_800C3A50[group][index].coefficients[1][0]) * span
+                + D_800C3A50[group][index].coefficients[0][0];
+            points[output][1] = ((D_800C3A50[group][index].coefficients[3][1] * span
+                + D_800C3A50[group][index].coefficients[2][1]) * span
+                + D_800C3A50[group][index].coefficients[1][1]) * span
+                + D_800C3A50[group][index].coefficients[0][1];
+            points[output][2] = ((D_800C3A50[group][index].coefficients[3][2] * span
+                + D_800C3A50[group][index].coefficients[2][2]) * span
+                + D_800C3A50[group][index].coefficients[1][2]) * span
+                + D_800C3A50[group][index].coefficients[0][2];
+        }
+    } else {
+        times = (f32 *)D_800C3A50[group][index].items;
+        span = times[selected + 1] - times[selected];
+        time -= times[selected];
+        if (span != 0.0f) {
+            time /= span;
+        } else {
+            time = 0.0f;
+        }
+        for (output = 0, step = 0; step < 2; step++, output ^= 1) {
+            points[output][0] = (matrix[2][0] - matrix[1][0]) * time + matrix[1][0];
+            points[output][1] = (matrix[2][1] - matrix[1][1]) * time + matrix[1][1];
+            points[output][2] = (matrix[2][2] - matrix[1][2]) * time + matrix[1][2];
+        }
+    }
+    /* Retail does not define this return on the linear branch. */
+    return interval;
 }
 
 /* Write the sequence position at a clamped percentage when two keys exist. */

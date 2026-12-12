@@ -1,5 +1,13 @@
 # Documentation
 
+## Sequence interpolation sample provider match - 2026-12-12
+
+[Note 3000](WORKING_NOTES/3000-game-sequence-interpolation-samples-guarded-match-20261212.md): `func_1501F72C` matches all 344 retail words with its 136-byte frame, 24 proved guards and one original NOP. Both real caller legs, guest/native checks and the complete image audit pass; indeterminate-value domains are recorded explicitly. Total **4,961 / 5,527 (89.76%)**, Game **4,288 / 4,854 (88.34%)**, zero drift; **290 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the sequence interpolation sample provider.
+- [ ] Continue ordinary Game matching; qualify the control-vector provider and retain private holds uncredited.
+
+
 ## Sequence slot completion match - 2026-12-12
 
 [Note 2999](WORKING_NOTES/2999-game-sequence-slot-completion-guarded-match-20261212.md): `func_1501E81C` matches all 127 words with its 72-byte frame and 53 proved register/scheduling guards. Three real caller legs, guest/native runs and the complete image audit pass; the inherited undefined saved-scene boundary is recorded separately. Total **4,960 / 5,527 (89.74%)**, Game **4,287 / 4,854 (88.32%)**, zero drift; **291 more** to the active 95% threshold.

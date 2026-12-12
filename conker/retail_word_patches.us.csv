@@ -52634,3 +52634,27 @@ generated_49D30,func_1501E81C,0x1ac,0x91080000,0x914A0000,R_MIPS_LO16:D_800C3C8B
 generated_49D30,func_1501E81C,0x1b0,0x00002025,0x11400007,-,-,Normalize proved sequence completion register roles and independent schedule,,,false
 generated_49D30,func_1501E81C,0x1b4,0x00002825,0x00002025,-,-,Normalize proved sequence completion register roles and independent schedule,,,false
 generated_49D30,func_1501E81C,0x1b8,0x11000005,0x00002825,-,-,Normalize proved sequence completion register roles and independent schedule,,,false
+generated_49D30,func_1501F72C,0x260,0xC42C0000,0x00002025,R_MIPS_LO16:D_800969D0,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x264,0x00002025,0xC42C0000,-,R_MIPS_LO16:D_800969D0,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x38c,0x31E400FF,0x24C60001,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x390,0x24C60001,0x31E400FF,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x414,0x1000004C,0x1000004D,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x420,0x00106880,0x00107880,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x424,0x44807000,0x44808000,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x42c,0x8F040004,0x8F0D0004,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x430,0x00002825,0x00002025,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x434,0x24080002,0x00002825,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x438,0x008D1021,0x01AF1021,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x444,0x00002025,0x24080002,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x454,0x460E1032,0x46101032,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x460,0x46007306,0x44806000,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x464,0x10000002,0x10000003,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x46c,0x46007306,0x44806000,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",0x00000000,-,false
+generated_49D30,func_1501F72C,0x494,0x00007812,0x00007012,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x498,0x022F1821,0x022E1821,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x49c,0x388E0001,0x38990001,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x4ac,0x31C400FF,0x332400FF,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x4fc,0x00007812,0x00007012,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x500,0x022F1821,0x022E1821,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x504,0x388E0001,0x38990001,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
+generated_49D30,func_1501F72C,0x514,0x31C400FF,0x332400FF,-,-,"Normalize proved sequence sample scheduling, closed register roles and zero materialization",,,false
