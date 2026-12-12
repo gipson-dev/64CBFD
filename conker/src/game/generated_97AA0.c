@@ -117,8 +117,10 @@ void func_1506A79C(u8 *actor, s32 arg1) {
     func_151D3480(position, difference, NULL, 0, 0xFF, 1);
 }
 
-s32 func_1506A83C(s32 arg0, s32 arg1) {
-    func_151BC104(arg0, 0xFF, 1);
+void func_151BC104(u8 *, u8, s32);
+
+void func_1506A83C(s32 arg0, s32 arg1) {
+    func_151BC104((u8 *)(u32)arg0, 0xFF, 1);
 }
 
 void func_1506A864(u8 *actor, s32 arg1) {

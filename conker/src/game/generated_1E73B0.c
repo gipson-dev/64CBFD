@@ -1,8 +1,9 @@
 #include <ultra64.h>
 #include "structs.h"
+#include <string.h>
 
 void func_151494E0(s32, u8);
-void *memcpy(void *, const void *, unsigned int);
+
 
 typedef struct {
     u8 retained00[0x3B];
@@ -173,9 +174,102 @@ s32 func_151BC074(s32 arg0) {
     }
 }
 
-s32 func_151BC104() {
-    return 0;
+
+extern s32 D_80082FA0;
+extern s8 D_8008FD8C;
+extern f32 D_800AA830, D_800DCA24;
+void *func_15134908(void *, s32, u8, s32);
+u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
+struct225 *func_15163414(Header *, f32 *, f32 *, f32 *, s8, u8, u8, u8, u8, u8, u8, u8, s32, u8, s32);
+typedef struct {
+    f32 *x, *y, *z;
+    f32 radius, scale;
+    s16 lifetime;
+    u8 field16, field17, field18, field19, retained1A[2];
+} LinkedPositionRequest151BC104;
+typedef struct { u8 *owner; u8 identity, retained5[3]; } OwnerIdentity151BC104;
+typedef struct { f32 x, y, z; } EffectPosition151BC104;
+typedef struct {
+    EffectPosition151BC104 position;
+    s16 lifetime;
+    u16 mode;
+    u32 flags;
+    u8 retained14, capacity, retained16[6];
+} TrailRequest151BC104;
+typedef struct {
+    u8 *owner;
+    u8 identity, retained5[3];
+    EffectPosition151BC104 position;
+    f32 first, second, minimum, maximum;
+} TrailState151BC104;
+
+/* Submit the gated position effect, a trail, and a linked sprite in order.
+ * Keep descriptor, identity and header padding untouched for the retail copies.
+ * Preserve the request/pointer-local order used by the retail scratch layout. */
+void func_151BC104(u8 *owner, u8 priority, s32 context) {
+    u8 *created;
+    LinkedPositionRequest151BC104 linked;
+    OwnerIdentity151BC104 linkedOwner;
+    TrailRequest151BC104 trail;
+    f32 *positionX;
+    TrailState151BC104 trailState;
+    OwnerIdentity151BC104 childOwner;
+    f32 *positionY;
+    Header childHeader;
+    f32 *positionZ;
+
+    if (D_80082FA0 < 2 && D_8008FD8C < 5) {
+        linked.x = (f32 *)(owner + 0x14);
+        linked.y = (f32 *)(owner + 0x18);
+        linked.z = (f32 *)(owner + 0x1C);
+        linked.radius = 15.0f;
+        linked.lifetime = 300;
+        linked.scale = D_800AA830 * D_800DCA24;
+        linked.field16 = 4;
+        linked.field17 = 4;
+        linked.field18 = 1;
+        linked.field19 = 0;
+        linkedOwner.owner = owner;
+        linkedOwner.identity = owner[0x3B];
+        created = (u8 *)func_15134908(&linked, 8, priority, context);
+        if (created != NULL) {
+            memcpy(created + 0x40, &linkedOwner, sizeof(linkedOwner));
+        }
+    }
+    trailState.minimum = -16384.0f;
+    trailState.maximum = -16384.0f;
+    trailState.first = 0.0f;
+    trailState.second = 0.0f;
+    trail.capacity = 40;
+    trail.position.x = *(f32 *)(owner + 0x14);
+    trail.position.y = *(f32 *)(owner + 0x18);
+    trail.position.z = *(f32 *)(owner + 0x1C);
+    trail.lifetime = 300;
+    trail.mode = 6;
+    trail.flags = 12;
+    trailState.owner = owner;
+    trailState.identity = owner[0x3B];
+    trailState.position = trail.position;
+    positionZ = (f32 *)(owner + 0x1C);
+    positionY = (f32 *)(owner + 0x18);
+    positionX = (f32 *)(owner + 0x14);
+    created = func_15147A80(&trail, 40, 20, 10, 10, 10, 0, 0, NULL, priority, context);
+    if (created != NULL) {
+        memcpy(*(u8 **)(created + 0x98), &trailState, sizeof(trailState));
+    }
+    childOwner.owner = owner;
+    childOwner.identity = owner[0x3B];
+    childHeader.unk0 = 2;
+    childHeader.unk1 = 14;
+    childHeader.unk2 = 300;
+    childHeader.unk4 = 31;
+    created = (u8 *)func_15163414(&childHeader, positionX, positionY, positionZ,
+        0, 0, 40, 255, 255, 255, 255, 0, 8, priority, context);
+    if (created != NULL) {
+        memcpy(created + 0x28, &childOwner, sizeof(childOwner));
+    }
 }
+
 
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
@@ -554,7 +648,7 @@ u8 *func_1510FD20(s32, s32);
 void func_151436B4(f32, f32, f32, struct17 *);
 s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
 void *func_151BEEE0(f32, struct17 *, s32, u8, u8, u8, s32, u8, s32);
-void *memcpy(void *, const void *, unsigned int);
+
 
 /* Select the surface effect and preserve its overlapping construction payload. */
 void *func_151BE850(struct17 *position, f32 angle, u8 field64, u8 flag, u8 mode, u8 unused5, u8 unused6) {
