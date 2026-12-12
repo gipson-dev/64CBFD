@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Sequence-position query guarded match - 2026-12-12
+
+[Note 2997](WORKING_NOTES/2997-game-sequence-position-query-guarded-match-20261212.md): `func_1501FC8C` matches all 119 words with the original 96-byte frame, 36 proved guards and one separate FP zero materialization. Its six-argument caller leg, 1,680 direct guest cases, 13,200 native calls and zero-exclusion image audit pass. Total **4,958 / 5,527 (89.71%)**, Game **4,285 / 4,854 (88.28%)**, zero drift. The active **95%** goal needs **293 more** to the current 5,251-function threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the sequence-position query.
+- [ ] Continue ordinary Game matching toward 95%; qualify the remaining sequence-owner routines and keep private holds uncredited.
+
+
 ## Record motion emitter guarded match - 2026-12-12
 
 [Note 2996](WORKING_NOTES/2996-game-record-motion-emitter-guarded-match-20261212.md): `func_15008BF0` matches its complete 117-word body and 120-word slot, with 101 proved guards and one return-delay NOP. The recovered descriptor, exact dispatcher API, 2,624 direct guest cases, complete 16-word dispatcher, 13,056 native executions and zero-exclusion image audit pass. Total **4,957 / 5,527 (89.69%)**, Game **4,284 / 4,854 (88.26%)**, zero drift. The active **95%** goal needs **294 more** to reach the current 5,251-function threshold.

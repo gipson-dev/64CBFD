@@ -2,7 +2,7 @@
 #include "structs.h"
 #include <PR/sched.h>
 
-extern f32 D_800969D8, D_800969DC;
+extern f32 D_800969D4, D_800969D8, D_800969DC;
 f32 func_150484A0(f32, f32);
 s32 func_1501FFE8(f32 (*)[3], u8 *, s32, s32);
 typedef struct {
@@ -865,8 +865,39 @@ s32 func_1501F72C(s32 index, f32 time, f32 (*points)[3], s32 group, s32 *frame) 
     return 0;
 }
 
-s32 func_1501FC8C() {
-    return 0;
+/* Write the sequence position at a clamped percentage when two keys exist. */
+void func_1501FC8C(s32 index, f32 percentage, f32 *outX, f32 *outY,
+    f32 *outZ, s32 group) {
+    f32 time;
+    s32 frame;
+    f32 points[2][3];
+    s32 interval;
+    f32 *times;
+    f32 span;
+    f32 fraction;
+
+    if (D_800C35C8[group][index] >= 2) {
+        if (percentage > 100.0f) {
+            percentage = 100.0f;
+        }
+        if (percentage < 0.0f) {
+            percentage = 0.0f;
+        }
+        time = D_800C3A50[group][index].duration * percentage * D_800969D4;
+        interval = func_1501F72C(index, time, points, group, &frame);
+        if (((SequenceFrameKey49D30 *)D_800C3868[group][index])[frame].flag == 0) {
+            times = (f32 *)D_800C3A50[group][index].scratch;
+            span = times[interval + 1] - times[interval];
+            fraction = span != 0.0f ? (time - times[interval]) / span : 0.0f;
+            *outX = (points[1][0] - points[0][0]) * fraction + points[0][0];
+            *outY = (points[1][1] - points[0][1]) * fraction + points[0][1];
+            *outZ = (points[1][2] - points[0][2]) * fraction + points[0][2];
+        } else {
+            *outX = points[0][0];
+            *outY = points[0][1];
+            *outZ = points[0][2];
+        }
+    }
 }
 
 /* Write the sequence direction at a clamped percentage, when two keys exist. */

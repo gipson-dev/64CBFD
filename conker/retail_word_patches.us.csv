@@ -52543,3 +52543,39 @@ game_360A0,func_15008BF0,0x1c0,0x8FB00018,0x8FBF001C,-,-,"Normalize proved emitt
 game_360A0,func_15008BF0,0x1c4,0x27BD0080,0x8FB00018,-,-,"Normalize proved emitter private-frame padding, register roles, coefficient address materialization and independent schedule",,,false
 game_360A0,func_15008BF0,0x1c8,0x03E00008,0x27BD0078,-,-,"Normalize proved emitter private-frame padding, register roles, coefficient address materialization and independent schedule",,,false
 game_360A0,func_15008BF0,0x1cc,0x00000000,0x03E00008,-,-,"Normalize proved emitter private-frame padding, register roles, coefficient address materialization and independent schedule",0x00000000,-,false
+generated_49D30,func_1501FC8C,0x48,0x1420005F,0x14200060,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0xb0,0x27A60040,0x27A6003C,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x114,0x15E00025,0x15E00026,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x120,0x00025080,0x00026080,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",0x44809000,-,false
+generated_49D30,func_1501FC8C,0x124,0xC7A4004C,0x0309C821,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x128,0x0309C821,0x8F2A0038,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x12c,0x8F240038,0xC7A40048,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x130,0xC7A60040,0xC7A6003C,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x134,0x008A1821,0x014C1821,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x138,0xC46E0000,0xC4600000,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x144,0x460E5301,0x46005301,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x148,0x46106032,0x46001381,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x14c,0x00000000,0x46126032,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x150,0x45030005,0x00000000,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x154,0x46008006,0x45030004,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x158,0x460E1481,0x46008006,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x160,0x460C9003,0x460C7003,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x16c,0x460A3480,0x46065480,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x174,0xC7A80044,0xC7A80040,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x178,0xC7A40050,0xC7A4004C,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x17c,0x46082181,0x46082281,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x180,0x46003282,0x46005182,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x184,0x460A4480,0x46083480,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x18c,0xC7A60048,0xC7AA0044,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x190,0xC7A40054,0xC7A40050,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x194,0x8FAC0070,0x8FAB0070,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x198,0x46062201,0x460A2181,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x19c,0x46004282,0x46003202,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1a0,0x460A3480,0x460A4480,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1a8,0xE5920000,0xE5720000,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1ac,0xC7A40040,0xC7A4003C,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1b4,0xC7A80044,0xC7A60040,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1b8,0xE4C80000,0xE4C60000,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1bc,0x8FAB0070,0x8FAD0070,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1c0,0xC7A60048,0xC7A80044,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501FC8C,0x1c4,0xE5660000,0xE5A80000,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
