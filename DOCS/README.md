@@ -1,5 +1,13 @@
 # Documentation
 
+## Sequence slot completion match - 2026-12-12
+
+[Note 2999](WORKING_NOTES/2999-game-sequence-slot-completion-guarded-match-20261212.md): `func_1501E81C` matches all 127 words with its 72-byte frame and 53 proved register/scheduling guards. Three real caller legs, guest/native runs and the complete image audit pass; the inherited undefined saved-scene boundary is recorded separately. Total **4,960 / 5,527 (89.74%)**, Game **4,287 / 4,854 (88.32%)**, zero drift; **291 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount sequence slot completion.
+- [ ] Continue ordinary Game matching; qualify remaining sequence-key work and keep private holds uncredited.
+
+
 ## Sequence camera and actor reset match - 2026-12-12
 
 [Note 2998](WORKING_NOTES/2998-game-sequence-camera-actor-reset-guarded-match-20261212.md): `func_1501EA18` matches all 136 words with its original 40-byte frame and two proved scheduling guards. Guest/native, real queue connection and complete image audits pass. Total **4,959 / 5,527 (89.72%)**, Game **4,286 / 4,854 (88.30%)**, zero drift; **292 more** to the active 95% threshold.

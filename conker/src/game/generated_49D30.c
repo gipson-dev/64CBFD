@@ -2,6 +2,13 @@
 #include "structs.h"
 #include <PR/sched.h>
 
+extern u8 D_800C35C3, D_800C3683;
+void func_15169040(s32, u8);
+void func_150235DC(struct127 *);
+void func_150233E4(void);
+void func_1501EA18(s32);
+void func_1510B32C(s32, f32, f32, f32);
+
 /* Inline camera-command storage; the unused tail retains the other command views. */
 typedef struct {
     s32 active;
@@ -127,7 +134,7 @@ s32 func_15020388();
 s32 func_150238D0();
 void func_15022234(s32);
 void func_15022248(s32);
-s32 func_1501E81C();
+void func_1501E81C(s32, s32);
 s32 func_150242F8();
 s32 func_1501EC38();
 void func_15022848(s32 index);
@@ -626,7 +633,7 @@ s32 func_1501EC38();
 s32 func_15020EC4();
 s32 func_150229E4(struct127 *actor);
 s32 func_1502178C(struct127 *, s32, s32);
-s32 func_1501E81C();
+void func_1501E81C(s32, s32);
 /* Advance the slot timestamp and refresh the 25 active actor records. */
 void func_1501DE18(s32 slot) {
     struct127 *actor;
@@ -871,8 +878,54 @@ advance:
     }
 }
 
-s32 func_1501E81C() {
-    return 0;
+/* Finish a sequence slot and optionally start its requested successor. */
+void func_1501E81C(s32 mode, s32 group) {
+    struct108 *camera = D_800DBFF0;
+    u8 event[4];
+    s32 command;
+    s32 savedScene;
+    s32 requestedScene;
+
+    if (D_800C35EA[group] != 0) {
+        event[0] = D_800C35E8[group];
+        command = mode != 0 ? 15 : 16;
+        func_15169040((s32)event, command);
+        D_800C35B8[group] = -100;
+        D_800C35B0[group] = (u16)D_800C3C8E;
+        func_1501D258(D_800BE9F0, D_800C35E8[group]);
+        D_800C35EA[group] = 0;
+        D_800C3638 = 0;
+        func_1501E73C(group);
+        func_150233E4();
+        D_800C3662 = 0;
+        D_800C3683 = 0;
+        func_150235DC((struct127 *)(u32)group);
+        func_1501EA18(group);
+        func_1501E540(group);
+        D_800C3648 = 0.0f;
+        D_800C364C = 0.0f;
+        D_800C3650 = 0.0f;
+        func_1510B32C(0, camera->unk19C, camera->unk1A0, 1.0f);
+        if (D_800C35C2 != 0) {
+            D_800C35EA[group] = 2;
+            requestedScene = D_800C35C3;
+            if (requestedScene == 0x25) {
+                savedScene = D_800BE9F0;
+                D_800BE9F0 = 0x25;
+                requestedScene = 0x25;
+            }
+            D_800C3671 = 0;
+            func_1501D348(requestedScene, D_800C35C2 - 1, group,
+                D_800C3C90, D_800C3C94);
+            /* Retail defines this value only on the matching pre-call scene. */
+            if (D_800C35C3 == 0x25) D_800BE9F0 = savedScene;
+        } else {
+            if (D_800C3C8B != 0) func_1517EE40(0, 0, 0, 30, 0, 0);
+            D_8008FD84 = 0;
+            D_800C3670 = 0;
+            D_800C3671 = 0;
+        }
+    }
 }
 
 /* Queue the sequence camera setup, then reset matching actors and group state. */
