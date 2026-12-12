@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Record motion emitter guarded match - 2026-12-12
+
+[Note 2996](WORKING_NOTES/2996-game-record-motion-emitter-guarded-match-20261212.md): `func_15008BF0` matches its complete 117-word body and 120-word slot, with 101 proved guards and one return-delay NOP. The recovered descriptor, exact dispatcher API, 2,624 direct guest cases, complete 16-word dispatcher, 13,056 native executions and zero-exclusion image audit pass. Total **4,957 / 5,527 (89.69%)**, Game **4,284 / 4,854 (88.26%)**, zero drift. The active **95%** goal needs **294 more** to reach the current 5,251-function threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the record motion emitter.
+- [ ] Continue matching toward 95%; keep private holds uncredited and retain the final27 assembly inventory boundaries.
+
+
 ## Plane-slope solver guarded match - 2026-12-12
 
 [Note 2995](WORKING_NOTES/2995-game-plane-slope-solver-guarded-match-20261212.md): `func_1510E388` matches all 171 words/frame40, with 126 direct words and 45 proved guards. The 562-path proof, 5,768 direct guest cases, full 43-word caller plus all four other call windows, 7,332 native cases at O0/O2/O3 and complete zero-exclusion image audit pass. Total **4,956 / 5,527 (89.67%)**, Game **4,283 / 4,854 (88.24%)**, zero drift. The active goal is **95%**: **295 more** reach the current 5,251-function threshold.
