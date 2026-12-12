@@ -2,7 +2,7 @@
 #include "structs.h"
 #include <PR/sched.h>
 
-s32 func_15020878();
+void func_15020878(s32, s32, s32);
 
 extern u8 D_800C35C3, D_800C3683;
 void func_15169040(s32, u8);
@@ -1257,8 +1257,71 @@ void func_15020388(s32 index, s32 group) {
     }
 }
 
-s32 func_15020878() {
-    return 0;
+/* Cache the selected segment's coefficients and per-sample distance table. */
+void func_15020878(s32 index, s32 frame, s32 group) {
+    f32 total;
+    u8 sample;
+    f32 points[4][3];
+    f32 positions[2][3];
+    s32 axis;
+    f32 base[3];
+    f32 tangent[3];
+    f32 quadratic[3];
+    f32 cubic[3];
+    f32 parameter;
+    s32 flag;
+
+    if (frame < D_800C35C8[group][index] - 1) {
+        total = ((f32 *)D_800C3A50[group][index].items)[frame];
+        flag = ((SequenceFrameKey49D30 *)D_800C3868[group][index])[frame].flag;
+        sample = 0;
+        func_1501FFE8(points, D_800C3868[group][index], frame, D_800C35C8[group][index]);
+        if (flag == 0) {
+            for (axis = 0; axis < 3; axis++) {
+                cubic[axis] = points[3][axis] * 0.5f +
+                    ((-0.5f * points[0][axis] + 1.5f * points[1][axis]) +
+                     -1.5f * points[2][axis]);
+                quadratic[axis] = points[3][axis] * -0.5f +
+                    ((points[0][axis] + -2.5f * points[1][axis]) +
+                     (points[2][axis] + points[2][axis]));
+                tangent[axis] = points[2][axis] * 0.5f + -0.5f * points[0][axis];
+                base[axis] = points[1][axis];
+                D_800C3A50[group][index].coefficients[0][axis] = base[axis];
+                D_800C3A50[group][index].coefficients[1][axis] = tangent[axis];
+                D_800C3A50[group][index].coefficients[2][axis] = quadratic[axis];
+                D_800C3A50[group][index].coefficients[3][axis] = cubic[axis];
+            }
+            ((f32 *)D_800C3A50[group][index].scratch)[0] = total;
+            for (axis = 0; axis < 3; axis++) positions[1][axis] = base[axis];
+            axis = 1;
+            for (parameter = 0.01f; parameter <= 1.0f; parameter += 0.01f) {
+                f32 dx, dy, dz, squared;
+                positions[sample][0] = base[0] +
+                    ((cubic[0] * parameter + quadratic[0]) * parameter + tangent[0]) * parameter;
+                positions[sample][1] = base[1] +
+                    ((cubic[1] * parameter + quadratic[1]) * parameter + tangent[1]) * parameter;
+                positions[sample][2] = base[2] +
+                    ((cubic[2] * parameter + quadratic[2]) * parameter + tangent[2]) * parameter;
+                dx = positions[sample][0] - positions[!sample][0];
+                dx *= dx;
+                dy = positions[sample][1] - positions[!sample][1];
+                dy *= dy;
+                dz = positions[sample][2] - positions[!sample][2];
+                dz *= dz;
+                squared = dx + (dy + dz);
+                if (squared != 0.0f) total += sqrtf(squared);
+                sample ^= 1;
+                ((f32 *)D_800C3A50[group][index].scratch)[axis++] = total;
+            }
+        } else {
+            /* Retail uses a relative ramp with the original divisor of 101. */
+            total = ((f32 *)D_800C3A50[group][index].items)[frame + 1] - total;
+            for (axis = 0; axis < 101; axis++) {
+                ((f32 *)D_800C3A50[group][index].scratch)[axis] = (f32)axis * total / 101.0f;
+            }
+        }
+        D_800C3A50[group][index].cachedFrame = frame;
+    }
 }
 
 s32 func_15020EC4() {

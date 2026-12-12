@@ -1,11 +1,19 @@
 # Current Decomp Status
 
+## Segment-cache builder match - 2026-12-12
+
+[Note 3003](WORKING_NOTES/3003-game-segment-cache-guarded-match-20261212.md): `func_15020878` matches all 403 words with its natural 288-byte frame and 335 checked scheduling/capture/literal-binding rows. The real coordinate child and evaluator cache gate, guest/native checks, complete image and all-object audits pass. Total **4,964 / 5,527 (89.81%)**, Game **4,291 / 4,854 (88.40%)**, zero drift; **287 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the segment-cache builder.
+- [ ] Continue ordinary Game matching; qualify `func_15020EC4` and retain private holds uncredited.
+
+
 ## Cumulative path-length initializer match - 2026-12-12
 
 [Note 3002](WORKING_NOTES/3002-game-cumulative-path-lengths-guarded-match-20261212.md): `func_15020388` matches all 316 words with its original 352-byte frame and 164 checked register/scheduling/literal-binding rows. The real coordinate helper and controller loop, guest/native runs, complete image and all-object audits pass. Total **4,963 / 5,527 (89.80%)**, Game **4,290 / 4,854 (88.38%)**, zero drift; **288 more** to the active 95% threshold.
 
 - [x] Recover, qualify, bank, adopt and recount the cumulative path-length initializer.
-- [ ] Continue ordinary Game matching; qualify `func_15020878` and retain private holds uncredited.
+- [x] Qualified `func_15020878`; see Note 3003. Private holds remain uncredited.
 
 ## Coordinate-key window match - 2026-12-12
 

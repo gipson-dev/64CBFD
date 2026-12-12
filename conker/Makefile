@@ -932,7 +932,7 @@ ifeq ($(VERSION),us)
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: $(SRC_DIR)/game/generated_49D30.c $$(call generated_slice_asm,49D30) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) -O2 -g3 $(MIPSBIT) -o $@.unrolled.compact $<
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,49D30) $@.padded.s --function-object func_1501FFE8=$@.unrolled.compact --word-patches retail_word_patches.us.csv --filename generated_49D30 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,49D30) $@.padded.s --function-object func_1501FFE8=$@.unrolled.compact --function-object func_15020878=$@.unrolled.compact --word-patches retail_word_patches.us.csv --filename generated_49D30 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.unrolled.compact $@.padded.s
 endif
