@@ -1,5 +1,13 @@
 # Update Log
 
+## Script-query dispatcher guarded match - 2026-12-12
+
+[Note 2993](WORKING_NOTES/2993-game-script-query-dispatcher-guarded-match-20261212.md): `func_1509E3DC` matches all 151 body words plus two alignment words/frame24. Semantic C, 32 checked guards and retirement of three placeholder-only rows recover its 22-entry switch; the complete 92-word variadic caller stays fixed. Both namespace suites, native O0/O2/O3, normal 704-IDOs production and the complete zero-exclusion image audit pass. Total **4,954 / 5,527 (89.63%)**, Game **4,281 / 4,854 (88.20%)**, zero drift; **21 more** reach 90%.
+
+- [x] Recover, qualify, bank, adopt and recount the script-query dispatcher.
+- [ ] Continue ordinary Game matching; N330/N332/N339/N344 stay private and uncredited, and the final27 assembly inventory remains closed.
+
+
 ## Nearby-leaf visibility collector guarded match - 2026-12-12
 
 [Note 2992](WORKING_NOTES/2992-game-visibility-collector-guarded-match-20261212.md): `func_1518652C` matches all 154 retail words/frame880 from semantic C plus 110 checked guards and two phi insertions. The allocation proof covers the transformed schedule; raw C has 152 words and separate bounded guest/native qualification. Both namespace suites, caller window, normal 704-IDOs production and complete zero-exclusion image audit pass. Total **4,953 / 5,527 (89.61%)**, Game **4,280 / 4,854 (88.17%)**, zero drift; **22 more** reach 90%.

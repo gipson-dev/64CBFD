@@ -30873,9 +30873,6 @@ generated_CD860,func_150A04D8,0x8,0xafa60008,0x00000000,-,-,Omit unused placehol
 generated_CCD00,func_1509FE0C,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_CCD00,func_1509FE0C,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_CCD00,func_1509FE0C,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CB3D0,func_1509E3DC,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CB3D0,func_1509E3DC,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CB3D0,func_1509E3DC,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_C9EC0,func_1509DBBC,0x40,0x14c10042,0x14c1003f,-,-,Restore retail list traversal and branch scheduling,,,false
 generated_C9EC0,func_1509DBBC,0x48,0x15c20040,0x15c2003d,-,-,Restore retail list traversal and branch scheduling,,,false
 generated_C9EC0,func_1509DBBC,0xbc,0x0,0x601025,-,-,Restore retail list traversal and branch scheduling,,,false
@@ -52252,3 +52249,35 @@ generated_1B1600,func_1518652C,0x214,0x006C7021,0xAC390000,-,R_MIPS_LO16:D_800DF
 generated_1B1600,func_1518652C,0x218,0xAC2E0000,0x02002025,R_MIPS_LO16:D_800DF0F4,-,"Normalize proved visibility collector phi, cursor schedule and register allocation",,,false
 generated_1B1600,func_1518652C,0x22C,0x8FB9037C,0x8FAD037C,-,-,"Normalize proved visibility collector phi, cursor schedule and register allocation",,,false
 generated_1B1600,func_1518652C,0x234,0x00591023,0x004D1023,-,-,"Normalize proved visibility collector phi, cursor schedule and register allocation",,,false
+generated_CB3D0,func_1509E3DC,0x010,0x1020008E,0x1020008D,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x014,0x00001025,0x00000000,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,true
+generated_CB3D0,func_1509E3DC,0x01C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F370_game,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x024,0x8C2E0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F370_game,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x044,0x10000082,0x10000083,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x098,0x1000006D,0x1000006E,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x0A8,0x10000069,0x1000006A,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x0B8,0x10000065,0x10000066,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x0CC,0x10000060,0x10000061,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x0D8,0x1000005C,0x1000005D,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x0E8,0x10000059,0x1000005A,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x0F8,0x10000055,0x10000056,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x100,0x10000052,0x10000053,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x110,0x1000004F,0x10000050,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x120,0x1000004B,0x1000004C,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x130,0x10000047,0x10000048,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x140,0x10000043,0x10000044,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x154,0x1000003E,0x1000003F,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x164,0x1000003A,0x1000003B,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x178,0x10000034,0x10000035,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x18C,0x1000002F,0x10000030,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x19C,0x1000002C,0x1000002D,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x1D0,0x1000001F,0x10000020,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x1F8,0x44044000,0x44034000,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x1FC,0x44058000,0x44048000,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x200,0x00045C00,0x00035C00,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x204,0x30ACFFFF,0x308CFFFF,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x208,0x10000010,0x10000011,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x210,0x1000000E,0x1000000F,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x23C,0x10000003,0x10000004,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x244,0x10000001,0x10000002,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x248,0x00001025,0x00001025,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",0x00001025,-,false
