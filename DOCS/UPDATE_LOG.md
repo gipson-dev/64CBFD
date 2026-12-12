@@ -1,5 +1,13 @@
 # Update Log
 
+## Textured-quad factory guarded match - 2026-12-11
+
+[Note 2991](WORKING_NOTES/2991-game-textured-quad-factory-guarded-match-20261211.md): `func_150E1AB0` matches all 153 words/frame72, with 143 direct C words and ten derived guards. Actual SDK58/252 rejects, complete target/caller guest coverage, native O0/O2/O3, both padders, both namespace suites before/after adoption and normal 704-IDOs production pass. All 1,455 objects and the complete image are audited without exclusions; the two existing typed forwarders remain byte-identical. Total **4,952 / 5,527 (89.60%)**, Game **4,279 / 4,854 (88.15%)**, zero drift; **23 more** reach 90%.
+
+- [x] Recover, qualify, bank, adopt and recount the textured-quad factory.
+- [ ] Continue ordinary Game matching; N330/N332/N339/N344 stay private and uncredited, and the final27 assembly inventory remains closed.
+
+
 ## Linked position, trail and sprite constructor guarded match - 2026-12-11
 
 [Note 2990](WORKING_NOTES/2990-game-linked-trail-sprite-constructor-guarded-match-20261211.md): `func_151BC104` matches all 155 words/frame224, with 103 direct C words and 52 derived guards. Actual SDK53/134 rejects, complete target/caller guest coverage, native O0/O2/O3, both padders, both namespace suites before/after adoption and normal 704-IDOs production pass. All 1,455 objects and the complete image are audited without exclusions; the explicitly typed 16-function caller owner remains byte-identical. Total **4,951 / 5,527 (89.58%)**, Game **4,278 / 4,854 (88.13%)**, zero drift; **24 more** reach 90%.

@@ -602,8 +602,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.effects.compact $@.padded.s
 
-# Keep the unrecovered factory's output unchanged. Its two restored callers
-# need a complete ABI prototype, isolated from the old zero-return definition.
+# Keep the factory and its forwarders in their established compiler contexts.
+# Select both forwarders from the separately compiled wrapper object.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10EF60.c.o: \
 		$(SRC_DIR)/game/generated_10EF60.c $(SRC_DIR)/game/translation_units/10EF60_wrappers.c \
 		$(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
