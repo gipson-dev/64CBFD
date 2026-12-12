@@ -1,5 +1,13 @@
 # Working Notes
 
+## Plane-slope solver guarded match - 2026-12-12
+
+[Note 2995](WORKING_NOTES/2995-game-plane-slope-solver-guarded-match-20261212.md): `func_1510E388` matches all 171 words/frame40, with 126 direct words and 45 proved guards. The 562-path proof, 5,768 direct guest cases, full 43-word caller plus all four other call windows, 7,332 native cases at O0/O2/O3 and complete zero-exclusion image audit pass. Total **4,956 / 5,527 (89.67%)**, Game **4,283 / 4,854 (88.24%)**, zero drift. The active goal is **95%**: **295 more** reach the current 5,251-function threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the signed-vertex plane-slope solver.
+- [ ] Continue matching toward 95%; keep private holds uncredited and retain the final27 assembly inventory boundaries.
+
+
 ## Double-bank quad renderer guarded match - 2026-12-12
 
 [Note 2994](WORKING_NOTES/2994-game-double-bank-quad-renderer-guarded-match-20261212.md): `func_1510E120` matches all 154 words/frame40. Semantic SDK graphics macros, 116 checked guards and the factory kind0/1 domain recover its banked matrix/vertex output, resource cache and alpha handling. The complete 348-word caller, 47-word range helper and 13-word after-hook remain fixed. Both namespace suites, native O0/O2/O3, normal 704-IDOs production and the complete zero-exclusion image audit pass. Total **4,955 / 5,527 (89.65%)**, Game **4,282 / 4,854 (88.22%)**, zero drift; **20 more** reach 90%.

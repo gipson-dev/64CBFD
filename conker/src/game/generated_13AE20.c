@@ -101,8 +101,74 @@ Gfx *func_1510E120(Gfx *g, void *record, s16 index) {
 }
 
 
-s32 func_1510E388() {
-    return 0;
+/* Solve two plane slopes from packed vertices or three vertex pointers.
+ * Retail tries both edge orders and treats the sixth attempt as failure. */
+s32 func_1510E388(void *indirectVertices, void *packedVertices,
+                  f32 *first, f32 *second) {
+    s16 *a;
+    s16 *b;
+    s16 *c;
+    s32 i = 0;
+    s32 j;
+    s32 next;
+    s32 last;
+    s32 accepted;
+    f32 x1, y1, z1, x2, y2, z2;
+    f32 right, left;
+    f32 result;
+
+    if (indirectVertices == NULL && packedVertices == NULL) {
+        *second = 0.0f;
+        *first = 0.0f;
+        return 0;
+    }
+    do {
+        accepted = 1;
+        if (i >= 3) j = i - 3; else j = i;
+        if (j != 2) next = j + 1; else next = 0;
+        if (next != 2) last = next + 1; else last = 0;
+        if (packedVertices != NULL) {
+            b = (s16 *)((u8 *)packedVertices + next * 6);
+            a = (s16 *)((u8 *)packedVertices + j * 6);
+            c = (s16 *)((u8 *)packedVertices + last * 6);
+            x1 = (s32)b[0] - a[0];
+            y1 = (s32)b[1] - a[1];
+            z1 = (s32)b[2] - a[2];
+            x2 = (s32)c[0] - a[0];
+            y2 = (s32)c[1] - a[1];
+            z2 = (s32)c[2] - a[2];
+        } else {
+            b = ((s16 **)indirectVertices)[next];
+            a = ((s16 **)indirectVertices)[j];
+            c = ((s16 **)indirectVertices)[last];
+            x1 = (s32)b[0] - a[0];
+            y1 = (s32)b[1] - a[1];
+            z1 = (s32)b[2] - a[2];
+            x2 = (s32)c[0] - a[0];
+            y2 = (s32)c[1] - a[1];
+            z2 = (s32)c[2] - a[2];
+        }
+        if (i >= 3) {
+            right = x1; x1 = x2; x2 = right;
+            right = y1; y1 = y2; y2 = right;
+            right = z1; z1 = z2; z2 = right;
+        }
+        left = x1 * z2;
+        right = x2 * z1;
+        if (left == right) accepted = 0;
+        if (x2 == 0.0f) accepted = 0;
+        i++;
+        if (i == 6) accepted = 2;
+    } while (accepted == 0);
+    if (accepted == 2) {
+        *first = 0.0f;
+        *second = 0.0f;
+        return 0;
+    }
+    result = (x2 * y1 - x1 * y2) / (right - left);
+    *second = result;
+    *first = (y2 - result * z2) / x2;
+    return 1;
 }
 
 /* Note 317: guarded expansion preserves the retail display-list cursor lifetime. */
