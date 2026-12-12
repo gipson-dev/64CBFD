@@ -1,5 +1,13 @@
 # Working Notes
 
+## Double-bank quad renderer guarded match - 2026-12-12
+
+[Note 2994](WORKING_NOTES/2994-game-double-bank-quad-renderer-guarded-match-20261212.md): `func_1510E120` matches all 154 words/frame40. Semantic SDK graphics macros, 116 checked guards and the factory kind0/1 domain recover its banked matrix/vertex output, resource cache and alpha handling. The complete 348-word caller, 47-word range helper and 13-word after-hook remain fixed. Both namespace suites, native O0/O2/O3, normal 704-IDOs production and the complete zero-exclusion image audit pass. Total **4,955 / 5,527 (89.65%)**, Game **4,282 / 4,854 (88.22%)**, zero drift; **20 more** reach 90%.
+
+- [x] Recover, qualify, bank, adopt and recount the double-bank quad renderer.
+- [ ] Continue ordinary Game matching; N330/N332/N339/N344 stay private and uncredited, and the final27 assembly inventory remains closed.
+
+
 ## Script-query dispatcher guarded match - 2026-12-12
 
 [Note 2993](WORKING_NOTES/2993-game-script-query-dispatcher-guarded-match-20261212.md): `func_1509E3DC` matches all 151 body words plus two alignment words/frame24. Semantic C, 32 checked guards and retirement of three placeholder-only rows recover its 22-entry switch; the complete 92-word variadic caller stays fixed. Both namespace suites, native O0/O2/O3, normal 704-IDOs production and the complete zero-exclusion image audit pass. Total **4,954 / 5,527 (89.63%)**, Game **4,281 / 4,854 (88.20%)**, zero drift; **21 more** reach 90%.
