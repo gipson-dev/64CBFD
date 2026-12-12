@@ -1,5 +1,13 @@
 # Update Log
 
+## Sequence camera and actor reset match - 2026-12-12
+
+[Note 2998](WORKING_NOTES/2998-game-sequence-camera-actor-reset-guarded-match-20261212.md): `func_1501EA18` matches all 136 words with its original 40-byte frame and two proved scheduling guards. Guest/native, real queue connection and complete image audits pass. Total **4,959 / 5,527 (89.72%)**, Game **4,286 / 4,854 (88.30%)**, zero drift; **292 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the camera setup and actor reset.
+- [ ] Continue with `func_1501E81C`; qualify its saved-scene lifetime and keep private holds uncredited.
+
+
 ## Sequence-position query guarded match - 2026-12-12
 
 [Note 2997](WORKING_NOTES/2997-game-sequence-position-query-guarded-match-20261212.md): `func_1501FC8C` matches all 119 words with the original 96-byte frame, 36 proved guards and one separate FP zero materialization. Its six-argument caller leg, 1,680 direct guest cases, 13,200 native calls and zero-exclusion image audit pass. Total **4,958 / 5,527 (89.71%)**, Game **4,285 / 4,854 (88.28%)**, zero drift. The active **95%** goal needs **293 more** to the current 5,251-function threshold.

@@ -2,6 +2,28 @@
 #include "structs.h"
 #include <PR/sched.h>
 
+/* Inline camera-command storage; the unused tail retains the other command views. */
+typedef struct {
+    s32 active;
+    s32 group;
+    u8 retained08[4];
+    f32 commandValue;
+    s32 commandMode;
+    f32 x, y, z;
+    f32 zero20;
+    f32 angle24;
+    f32 heading28;
+    u8 retained2C[0x34];
+} SequenceCameraSetup49D30;
+extern SequenceCameraSetup49D30 D_800C3600;
+extern struct108 *D_800DBFF0;
+extern u8 D_800C3671;
+extern f32 D_800969C4, D_800969C8;
+void func_1512D560(u8 *, s32, void *);
+void func_150227BC(s32);
+void func_150228E4(s32);
+
+
 extern f32 D_800969D4, D_800969D8, D_800969DC;
 f32 func_150484A0(f32, f32);
 s32 func_1501FFE8(f32 (*)[3], u8 *, s32, s32);
@@ -853,8 +875,60 @@ s32 func_1501E81C() {
     return 0;
 }
 
-s32 func_1501EA18() {
-    return 0;
+/* Queue the sequence camera setup, then reset matching actors and group state. */
+void func_1501EA18(s32 group) {
+    struct108 *camera = D_800DBFF0;
+    struct127 *actor;
+
+    D_800C3600.active = 1;
+    D_800C3600.group = group;
+    D_800C3600.x = camera->unk2F8;
+    D_800C3600.y = camera->unk2FC;
+    D_800C3600.z = camera->unk300;
+    D_800C3600.zero20 = 0.0f;
+    D_800C3600.angle24 = camera->unk388;
+    D_800C3600.heading28 = camera->unk37C;
+    if (D_800C3671 == 0) {
+        func_1512D560((u8 *)camera, 7, &D_800C3600);
+        if (D_800C3674 != D_800969C4) {
+            D_800C3600.commandValue = D_800C3674;
+            func_1512D560((u8 *)camera, 8, &D_800C3600);
+        }
+        if (D_800C3678 != D_800969C8) {
+            D_800C3600.commandValue = D_800C3678;
+            D_800C3600.commandMode = D_800C367C;
+            func_1512D560((u8 *)camera, 10, &D_800C3600);
+        }
+    }
+    if (D_800C35C2 == 0 && D_800C3671 == 0) {
+        if (D_800C3680 == 0) {
+            func_1512D560((u8 *)camera, 6, (void *)(u32)group);
+        } else {
+            D_800C3680 = 0;
+        }
+    }
+    if (D_800C365A[group] == 0) {
+        func_150228E4(group);
+    }
+    func_150227BC(group);
+    actor = D_800CC2D0;
+    do {
+        if (actor->interaction_state != 0 && func_150229E4(actor) != 0) {
+            /* A4 is an individual byte inside the SDK's retained word. */
+            *((u8 *)actor + 0xA4) = 0;
+            actor->unkB8 = 0.0f;
+            actor->unkC4 = 0.0f;
+        }
+        actor++;
+    } while (actor != (struct127 *)&D_800D121C);
+    if (D_800C35C2 == 0) {
+        D_800C3A58 = 2;
+        D_800C3663 = 0;
+        D_800C3594 = D_800C35A0;
+        D_800C358C[0] = D_800C3598[0];
+        D_800C358C[1] = D_800C3598[1];
+        D_800C358C[2] = D_800C3598[2];
+    }
 }
 
 s32 func_1501EC38() {

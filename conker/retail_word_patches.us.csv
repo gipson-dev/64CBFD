@@ -52579,3 +52579,5 @@ generated_49D30,func_1501FC8C,0x1b8,0xE4C80000,0xE4C60000,-,-,"Normalize proved 
 generated_49D30,func_1501FC8C,0x1bc,0x8FAB0070,0x8FAD0070,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
 generated_49D30,func_1501FC8C,0x1c0,0xC7A60048,0xC7A80044,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
 generated_49D30,func_1501FC8C,0x1c4,0xE5660000,0xE5A80000,-,-,"Normalize proved sequence point local offset, FP/register roles and independent schedule",,,false
+generated_49D30,func_1501EA18,0x174,0x26100000,0x26310000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Normalize proved independent actor range address initialization order,,,false
+generated_49D30,func_1501EA18,0x178,0x26310000,0x26100000,R_MIPS_LO16:D_800D121C,R_MIPS_LO16:D_800CC2D0,Normalize proved independent actor range address initialization order,,,false
