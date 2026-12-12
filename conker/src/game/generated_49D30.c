@@ -37,7 +37,7 @@ extern f32 D_800969D0, D_800969D4, D_800969D8, D_800969DC;
 f32 func_150484A0(f32, f32);
 s32 func_1501FFE8(f32 (*)[3], u8 *, s32, s32);
 typedef struct {
-    u8 pad00[6];
+    s16 x, y, z;
     u16 flag;
 } SequenceFrameKey49D30;
 
@@ -1131,8 +1131,46 @@ void func_1501FE68(s32 index, f32 percentage, f32 *output, s32 group) {
     }
 }
 
+/* Gather neighboring signed-coordinate keys and duplicate missing endpoints. */
+/* Gather signed XYZ keys for interpolation, repeating missing endpoints. */
 s32 func_1501FFE8(f32 (*matrix)[3], u8 *keys, s32 frame, s32 count) {
-    return 0;
+    s32 flags = 6;
+    s32 first;
+    s32 previous = frame - 1;
+    s32 length;
+    s32 destination;
+    s32 current;
+
+    if (previous >= 0) {
+        flags = 7;
+        first = previous;
+        length = 3;
+        destination = 0;
+    } else {
+        first = frame;
+        length = 2;
+        destination = 1;
+    }
+    if (frame + 2 < count) {
+        flags |= 8;
+        length++;
+    }
+    for (current = first; current < first + length; current++, destination++) {
+        matrix[destination][0] = ((SequenceFrameKey49D30 *)keys)[current].x;
+        matrix[destination][1] = ((SequenceFrameKey49D30 *)keys)[current].y;
+        matrix[destination][2] = ((SequenceFrameKey49D30 *)keys)[current].z;
+    }
+    if (!(flags & 1)) {
+        matrix[0][0] = matrix[1][0];
+        matrix[0][1] = matrix[1][1];
+        matrix[0][2] = matrix[1][2];
+    }
+    if (!(flags & 8)) {
+        matrix[3][0] = matrix[2][0];
+        matrix[3][1] = matrix[2][1];
+        matrix[3][2] = matrix[2][2];
+    }
+    return flags;
 }
 
 s32 func_15020388() {

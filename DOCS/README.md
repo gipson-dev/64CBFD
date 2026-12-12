@@ -1,4 +1,12 @@
 # Documentation
+## Coordinate-key window match - 2026-12-12
+
+[Note 3001](WORKING_NOTES/3001-game-coordinate-key-window-guarded-match-20261212.md): `func_1501FFE8` matches all 232 words with its eight-byte frame and 25 proved guards. A root-only unrolled profile preserves all 56 neighbors. All four real caller windows, guest/native runs and complete image/object audits pass. Total **4,962 / 5,527 (89.78%)**, Game **4,289 / 4,854 (88.36%)**, zero drift; **289 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the signed-coordinate key window.
+- [ ] Continue ordinary Game matching; qualify `func_15020388` and keep private holds uncredited.
+
+
 
 ## Sequence interpolation sample provider match - 2026-12-12
 
