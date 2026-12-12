@@ -1,10 +1,18 @@
 # Working Notes
+
+## Cumulative path-length initializer match - 2026-12-12
+
+[Note 3002](WORKING_NOTES/3002-game-cumulative-path-lengths-guarded-match-20261212.md): `func_15020388` matches all 316 words with its original 352-byte frame and 164 checked register/scheduling/literal-binding rows. The real coordinate helper and controller loop, guest/native runs, complete image and all-object audits pass. Total **4,963 / 5,527 (89.80%)**, Game **4,290 / 4,854 (88.38%)**, zero drift; **288 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount the cumulative path-length initializer.
+- [ ] Continue ordinary Game matching; qualify `func_15020878` and retain private holds uncredited.
+
 ## Coordinate-key window match - 2026-12-12
 
 [Note 3001](WORKING_NOTES/3001-game-coordinate-key-window-guarded-match-20261212.md): `func_1501FFE8` matches all 232 words with its eight-byte frame and 25 proved guards. A root-only unrolled profile preserves all 56 neighbors. All four real caller windows, guest/native runs and complete image/object audits pass. Total **4,962 / 5,527 (89.78%)**, Game **4,289 / 4,854 (88.36%)**, zero drift; **289 more** to the active 95% threshold.
 
 - [x] Recover, qualify, bank, adopt and recount the signed-coordinate key window.
-- [ ] Continue ordinary Game matching; qualify `func_15020388` and keep private holds uncredited.
+- [x] Qualified `func_15020388`; see Note 3002. Private holds remain uncredited.
 
 
 

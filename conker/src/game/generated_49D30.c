@@ -133,7 +133,7 @@ extern void (*D_800840FC[])(s32, s32, s32, s32);
 s32 allocate_memory(s32, s32, s32, s32);
 void func_1501C730(s32, s32, s32, s32, s32);
 s32 func_15022BA4();
-s32 func_15020388();
+void func_15020388(s32, s32);
 s32 func_150238D0();
 void func_15022234(s32);
 void func_15022248(s32);
@@ -1173,8 +1173,88 @@ s32 func_1501FFE8(f32 (*matrix)[3], u8 *keys, s32 frame, s32 count) {
     return flags;
 }
 
-s32 func_15020388() {
-    return 0;
+/* Build the cumulative length table for one group's signed-coordinate key path.
+ * A nonzero key flag selects a straight segment; zero selects the cubic curve.
+ * Accumulate the parameter as float: integer sample/100 changes the distances.
+ * Keep the two ordered sums below: curved X+(Y+Z), straight Z+(X+Y).
+ */
+void func_15020388(s32 index, s32 group) {
+    s32 frame;
+    u8 sample;
+    f32 points[4][3];
+    f32 positions[2][3];
+    s32 axis;
+    f32 base[3];
+    f32 tangent[3];
+    f32 quadratic[3];
+    f32 cubic[3];
+    f32 total;
+    f32 parameter;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 squared;
+    u16 count;
+    u16 flag;
+
+    if (D_800C35C8[group][index] >= 2) {
+        D_800C3A50[group][index].cachedFrame = 255;
+        total = 0.0f;
+        sample = 0;
+        frame = 0;
+        count = D_800C35C8[group][index];
+        if (count - 1 > 0) {
+            do {
+                flag = ((SequenceFrameKey49D30 *)D_800C3868[group][index])[frame].flag;
+                func_1501FFE8(points, D_800C3868[group][index], frame, count);
+                ((f32 *)D_800C3A50[group][index].items)[frame] = total;
+                if (flag == 0) {
+                    for (axis = 0; axis < 3; axis++) {
+                        cubic[axis] = points[3][axis] * 0.5f +
+                            ((points[0][axis] * -0.5f + points[1][axis] * 1.5f) +
+                             points[2][axis] * -1.5f);
+                        quadratic[axis] = points[3][axis] * -0.5f +
+                            ((points[0][axis] + points[1][axis] * -2.5f) +
+                             (points[2][axis] + points[2][axis]));
+                        tangent[axis] = points[2][axis] * 0.5f + points[0][axis] * -0.5f;
+                        base[axis] = points[1][axis];
+                    }
+                    for (axis = 0; axis < 3; axis++) {
+                        positions[!sample][axis] = base[axis];
+                    }
+                    for (parameter = 0.01f; parameter <= 1.0f; parameter += 0.01f) {
+                            positions[sample][0] = base[0] +
+                                ((cubic[0] * parameter + quadratic[0]) * parameter + tangent[0]) * parameter;
+                            positions[sample][1] = base[1] +
+                                ((cubic[1] * parameter + quadratic[1]) * parameter + tangent[1]) * parameter;
+                            positions[sample][2] = base[2] +
+                                ((cubic[2] * parameter + quadratic[2]) * parameter + tangent[2]) * parameter;
+                            dx = positions[sample][0] - positions[!sample][0];
+                            dy = positions[sample][1] - positions[!sample][1];
+                            dz = positions[sample][2] - positions[!sample][2];
+                            dx *= dx;
+                            dy *= dy;
+                            dz *= dz;
+                            squared = dx + (dy + dz);
+                            if (squared != 0.0f) {
+                                total += sqrtf(squared);
+                            }
+                            sample ^= 1;
+                    }
+                } else {
+                    dz = points[2][2] - points[1][2];
+                    dx = points[2][0] - points[1][0];
+                    dy = points[2][1] - points[1][1];
+                    total += sqrtf(dz * dz + (dx * dx + dy * dy));
+                }
+                frame++;
+                count = D_800C35C8[group][index];
+            } while (frame < count - 1);
+        }
+        ((f32 *)D_800C3A50[group][index].items)[frame] = total;
+        D_800C3A50[group][index].duration = total;
+        D_800C3A50[group][index].cachedFrame = 255;
+    }
 }
 
 s32 func_15020878() {
