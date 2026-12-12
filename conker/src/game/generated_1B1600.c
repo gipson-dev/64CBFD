@@ -27,7 +27,7 @@ typedef struct {
     u8 retained[2];
 } ClipVertex;
 
-/* Non-matching placeholders for the text-only asm slice asm/1B1600.s. */
+/* Recovered functions and remaining placeholders for asm/1B1600.s. */
 
 extern f32 D_800D3688;
 extern f32 D_800D368C;
@@ -312,7 +312,70 @@ s32 func_15185F24() {
     return 0;
 }
 
-s32 func_1518652C() {
+extern u8 D_800DE041;
+extern u8 *D_800D3668;
+extern u32 *D_800D3694;
+extern s32 D_800DBE3C, D_800D3690;
+extern s32 D_800DF0E8, D_800DF0EC, D_800DF0F0, D_800DF0F4;
+void func_1510F800(s32);
+s32 func_1510F720(s32, s32, s32, u8 **);
+ClipVertex *func_150A5B90(u32 *, ClipVertex *, f32 [4][4], ClipVertex *);
+/* Decode nearby leaf visibility streams into a temporary bit set. */
+s32 func_1518652C(s32 x, s32 z, s32 radius, ClipVertex *out,
+                 f32 transform[4][4], ClipVertex *limit) {
+    u8 *selected[16];
+    s32 count;
+    u32 visible[187];
+    u32 maximum = 0;
+    u8 *stream;
+    u32 index;
+    u8 byte;
+
+    func_1510F800(0);
+    count = func_1510F720(x, z, radius, selected);
+    if (count == 0) goto empty;
+    bzero(visible, sizeof(visible));
+    for (; count != 0; count--) {
+        stream = selected[count - 1] + 14;
+        index = 0;
+        if (D_800DE041 != 0) {
+            while ((byte = *stream) != 0) {
+                if (byte & 0x80) {
+                    index = ((byte << 8) | stream[1]) & 0x7FFF;
+                    stream += 2;
+                } else {
+                    index += byte;
+                    stream++;
+                }
+                if (index < 0x1760 && D_800D3668[index] == 1) {
+                    visible[index >> 5] |= 1u << (index & 31);
+                    if (maximum < index) maximum = index;
+                }
+            }
+        } else {
+            while ((byte = *stream) != 0) {
+                if (byte & 0x80) {
+                    index = ((byte << 8) | stream[1]) & 0x7FFF;
+                    stream += 2;
+                } else {
+                    index += byte;
+                    stream++;
+                }
+                if (index < 0x1760) {
+                    visible[index >> 5] |= 1u << (index & 31);
+                    if (maximum < index) maximum = index;
+                }
+            }
+        }
+    }
+    D_800D3690 = D_800DBE3C;
+    D_800D3694 = visible + (maximum >> 5) + 1;
+    D_800DF0E8 = (s32)((u32)x - (u32)radius);
+    D_800DF0EC = (s32)((u32)x + (u32)radius);
+    D_800DF0F0 = (s32)((u32)z - (u32)radius);
+    D_800DF0F4 = (s32)((u32)z + (u32)radius);
+    return func_150A5B90(visible, out, transform, limit) - out;
+empty:
     return 0;
 }
 
