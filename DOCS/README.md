@@ -1,11 +1,19 @@
 # Documentation
 
+## Path-coordinate transform match - 2026-12-13
+
+[Note 3007](WORKING_NOTES/3007-game-path-coordinate-transform-guarded-match-20261213.md): `func_15022BA4` matches all 432 retail words from complete semantic C with its natural 184-byte frame, 387 checked rows and fourteen address/cursor/spill insertions. Both owner profiles, actual caller/setter, guest/native and full-image audits pass. Total **4,968 / 5,527 (89.89%)**, Game **4,295 / 4,854 (88.48%)**, zero drift; **283 more** to active 95%.
+
+- [x] Recover, qualify, bank, adopt and recount the path-coordinate transform.
+- [ ] Continue ordinary Game matching at `func_150238D8`; retain private holds and the ASM inventory audit.
+
+
 ## Actor focus query match - 2026-12-12
 
 [Note 3006](WORKING_NOTES/3006-game-actor-focus-query-guarded-match-20261212.md): `func_15021DB8` matches all 155 words with its natural eight-byte frame and 130 checked scheduling/loop/binding rows. Both owner profiles, the authentic six-argument caller, guest/native checks and full-image/object audits pass. Total **4,967 / 5,527 (89.87%)**, Game **4,294 / 4,854 (88.46%)**, zero drift; **284 more** to the active 95% threshold.
 
 - [x] Recover, qualify, bank, adopt and recount actor focus query.
-- [ ] Continue ordinary Game matching; qualify `func_15022BA4` and retain private holds uncredited.
+- [x] Qualified `func_15022BA4`; see Note 3007. Private holds remain uncredited.
 
 
 ## Actor channel application match - 2026-12-12

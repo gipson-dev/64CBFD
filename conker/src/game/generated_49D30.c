@@ -133,7 +133,7 @@ extern s16 D_800C3C9A;
 extern void (*D_800840FC[])(s32, s32, s32, s32);
 s32 allocate_memory(s32, s32, s32, s32);
 void func_1501C730(s32, s32, s32, s32, s32);
-s32 func_15022BA4();
+void func_15022BA4(s32);
 void func_15020388(s32, s32);
 s32 func_150238D0();
 void func_15022234(s32);
@@ -2093,8 +2093,157 @@ s32 func_15022B08(s32 recordIndex, s32 category) {
     return 0;
 }
 
-s32 func_15022BA4() {
-    return 0;
+/* Angle directives are eight-byte events with a float value and byte kind. */
+typedef struct {
+    f32 angle;
+    u8 retained04;
+    u8 kind;
+    u8 retained06[2];
+} SequenceAngleEvent49D30;
+extern f32 D_80096A18;
+f32 cosf(f32);
+f32 sinf(f32);
+
+/* Apply the first translation/rotation directive to every live point track. */
+void func_15022BA4(s32 group) {
+    s32 index;
+    s32 channel;
+    s32 point;
+    s32 count;
+    s32 skipAngles;
+    u16 **preferredCounts;
+    u16 *searchCount;
+    u8 **pointRow;
+    u8 **pointCell;
+    u8 **eventCell;
+    SequenceApplyDescriptor49D30 *directive;
+    SequenceFrameKey49D30 *key;
+    SequenceAngleEvent49D30 *angleEvent;
+    struct127 *actor;
+    SequenceLinkedObject49D30 *linked;
+    f32 x, y, z;
+    f32 deltaAngle;
+    f32 cosine;
+    f32 sine;
+    f32 dx, dy, dz;
+    s16 originX;
+
+    count = D_800C363A[group];
+    if (count <= 0) return;
+    searchCount = D_800C35C8[group];
+    index = 0;
+    do {
+        if (*searchCount == 0) goto nextDirective;
+        directive = &((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index];
+        if (directive->kind == 6) {
+            if (D_800C3663 == 0) {
+                key = (SequenceFrameKey49D30 *)D_800C3868[group][index];
+                func_15022190(key->x, key->y, key->z, 0.0f);
+                directive = &((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index];
+            }
+            if (directive->argument == 0) {
+                actor = (struct127 *)func_15083E90((u8)directive->reference);
+                if (actor == NULL) return;
+                x = actor->x_position;
+                y = actor->y_position;
+                z = actor->z_position;
+                pointRow = D_800C3868[group];
+                goto translate;
+            } else if (directive->argument == 1) {
+                linked = (SequenceLinkedObject49D30 *)func_151149AC(directive->reference & 0xFF);
+                if (linked == NULL) return;
+                x = (f32)linked->x;
+                y = (f32)linked->y;
+                z = (f32)linked->z;
+                pointRow = D_800C3868[group];
+            } else return;
+translate:
+            key = (SequenceFrameKey49D30 *)pointRow[index];
+            dx = x - (f32)key->x;
+            dy = y - (f32)key->y;
+            dz = z - (f32)key->z;
+            for (channel = 0; channel < D_800C363A[group]; channel++) {
+                pointCell = &pointRow[channel];
+                for (point = 0; point < D_800C35C8[group][channel]; point++) {
+                    key = &((SequenceFrameKey49D30 *)*pointCell)[point];
+                    key->x = (s16)(s32)((f32)key->x + dx);
+                    key = &((SequenceFrameKey49D30 *)*pointCell)[point];
+                    key->y = (s16)(s32)((f32)key->y + dy);
+                    key = &((SequenceFrameKey49D30 *)*pointCell)[point];
+                    key->z = (s16)(s32)((f32)key->z + dz);
+                }
+            }
+            return;
+        }
+        if (directive->kind != 7) goto nextDirective;
+        /* Capture the first starting angle before the optional origin call. */
+        deltaAngle = 0.0f;
+        count = D_800C35D0[group][index];
+        angleEvent = (SequenceAngleEvent49D30 *)D_800C3778[group][index];
+        channel = 0;
+        if (count > 0) {
+angleSearch:
+            angleEvent = &((SequenceAngleEvent49D30 *)D_800C3778[group][index])[channel];
+            channel++;
+            if (angleEvent->kind == 7) {
+                deltaAngle = angleEvent->angle;
+            } else if (channel < count) goto angleSearch;
+            channel = 0;
+        }
+        if (D_800C3663 == 0) {
+            key = (SequenceFrameKey49D30 *)D_800C3868[group][index];
+            func_15022190(key->x, key->y, key->z, deltaAngle);
+        }
+        /* The same work value now retains the requested angular change. */
+        deltaAngle = D_800C3594 - deltaAngle;
+        pointRow = D_800C3868[group];
+        D_800C35A4 = deltaAngle;
+        key = (SequenceFrameKey49D30 *)pointRow[index];
+        y = (f32)key->y;
+        x = (f32)key->x;
+        z = (f32)key->z;
+        /* Keep one radians snapshot across both opaque math calls. */
+        dy = deltaAngle * D_80096A18;
+        cosine = cosf(dy);
+        sine = sinf(dy);
+        /* Radians is dead; retain the vertical translation for all points. */
+        dy = (f32)D_800C358C[1] - y;
+        preferredCounts = &D_800C35D8[group];
+        for (; channel < D_800C363A[group]; channel++) {
+            pointCell = &pointRow[channel];
+            skipAngles = 0;
+            for (point = 0; point < D_800C35C8[group][channel]; point++) {
+                originX = D_800C358C[0];
+                key = &((SequenceFrameKey49D30 *)*pointCell)[point];
+                dx = (f32)key->x - x;
+                dz = (f32)key->z - z;
+                y = (dx * cosine) + (dz * sine);
+                dz = (-dx * sine) + (dz * cosine);
+                key->x = (s16)(s32)((f32)originX + y);
+                key = &((SequenceFrameKey49D30 *)*pointCell)[point];
+                key->y = (s16)(s32)((f32)key->y + dy);
+                key = &((SequenceFrameKey49D30 *)*pointCell)[point];
+                key->z = (s16)(s32)((f32)D_800C358C[2] + dz);
+            }
+            if (((*preferredCounts)[channel] != 0) &&
+                (((s8 *)D_800C3688[group][channel])[0x20] == 7)) skipAngles = 1;
+            if (skipAngles == 0) {
+                count = D_800C35D0[group][channel];
+                eventCell = &D_800C3778[group][channel];
+                for (point = 0; point < count; point++) {
+                    angleEvent = &((SequenceAngleEvent49D30 *)*eventCell)[point];
+                    if (angleEvent->kind == 7) {
+                        angleEvent->angle += deltaAngle;
+                        count = D_800C35D0[group][channel];
+                    }
+                }
+            }
+        }
+        return;
+nextDirective:
+        index++;
+        searchCount++;
+    } while (index < count);
 }
 
 /* Select the closest command event, or the first default group entry. */
