@@ -1330,7 +1330,8 @@ typedef struct {
     f32 x, y, z;
     f32 rotationX, rotationY, rotationZ;
     f32 scaleX, scaleY, scaleZ;
-    u8 retained24[0x10];
+    f32 directSecond, directFirst, directThird;
+    u8 retained30[4];
     f32 parameter34;
     f32 verticalOffset;
     f32 parameter3C, parameter40;
@@ -1663,7 +1664,68 @@ void func_1502178C(void *expectedActor, s32 group, s32 index) {
     D_800C3638 = 1;
 }
 
-s32 func_15021DB8() {
+typedef struct {
+    u8 retained00[5];
+    s8 reference;
+    s16 verticalOffset;
+} SequenceFocusKey49D30;
+
+/* Return direct outputs when selected; otherwise fill the channel focus point. */
+s32 func_15021DB8(f32 *first, f32 *second, f32 *third,
+        f32 *focus, s32 actorIndex, s32 group) {
+    s32 index;
+    s32 count;
+    u16 *active;
+    SequenceApplyDescriptor49D30 *descriptor;
+    u8 *header;
+    SequenceFocusKey49D30 *key;
+    s32 reference;
+    struct108 *camera;
+    s32 rowOffset;
+    s32 columnOffset;
+
+    if (D_800C35EA[group] != 1) return 0;
+    count = D_800C363A[group];
+    index = 0;
+    if (count > 0) {
+        active = D_800C35C8[group];
+        for (; index < count; index++, active++) {
+            if (*active != 0) {
+                descriptor = &((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index];
+                if (descriptor->kind == 2 && D_800CC2D0[actorIndex].unique_id == descriptor->argument) {
+                    rowOffset = group * 120;
+                    columnOffset = index * 4;
+                    header = *(u8 **)((u8 *)D_800C3960 + rowOffset + columnOffset);
+                    if (header[2] != 255) {
+                        key = &((SequenceFocusKey49D30 *)*(RecordMaximum49D30 **)((u8 *)D_800C3688 + rowOffset + columnOffset))[header[2]];
+                        reference = key->reference;
+                        focus[0] = ((SequenceAppliedValues49D30 *)D_800C3958[group])[reference].x;
+                        focus[1] = ((SequenceAppliedValues49D30 *)D_800C3958[group])[reference].y + (f32)key->verticalOffset;
+                        focus[2] = ((SequenceAppliedValues49D30 *)D_800C3958[group])[reference].z;
+                        return 0;
+                    }
+                    if (header[1] != 255) {
+                        key = &((SequenceFocusKey49D30 *)D_800C3688[group][index])[header[1]];
+                        if (key->reference == 0) {
+                            *first = ((SequenceAppliedValues49D30 *)D_800C3958[group])[index].directFirst;
+                            *second = ((SequenceAppliedValues49D30 *)D_800C3958[group])[index].directSecond;
+                            *third = ((SequenceAppliedValues49D30 *)D_800C3958[group])[index].directThird;
+                            return 1;
+                        }
+                        camera = D_800DBFF0;
+                        focus[0] = camera->unk2F8;
+                        focus[1] = camera->unk2FC + (f32)key->verticalOffset;
+                        focus[2] = camera->unk300;
+                        return 0;
+                    }
+                    focus[0] = -99999.0f;
+                    focus[1] = -99999.0f;
+                    focus[2] = -99999.0f;
+                    return 0;
+                }
+            }
+        }
+    }
     return 0;
 }
 

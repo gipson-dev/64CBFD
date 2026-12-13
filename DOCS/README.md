@@ -1,11 +1,19 @@
 # Documentation
 
+## Actor focus query match - 2026-12-12
+
+[Note 3006](WORKING_NOTES/3006-game-actor-focus-query-guarded-match-20261212.md): `func_15021DB8` matches all 155 words with its natural eight-byte frame and 130 checked scheduling/loop/binding rows. Both owner profiles, the authentic six-argument caller, guest/native checks and full-image/object audits pass. Total **4,967 / 5,527 (89.87%)**, Game **4,294 / 4,854 (88.46%)**, zero drift; **284 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount actor focus query.
+- [ ] Continue ordinary Game matching; qualify `func_15022BA4` and retain private holds uncredited.
+
+
 ## Actor channel application match - 2026-12-12
 
 [Note 3005](WORKING_NOTES/3005-game-actor-channel-application-guarded-match-20261212.md): `func_1502178C` matches all 395 words with its natural 232-byte frame and 264 checked scheduling/capture/binding rows. Four C owners, thirteen original caller windows, guest/native checks and whole-image/object audits pass. Total **4,966 / 5,527 (89.85%)**, Game **4,293 / 4,854 (88.44%)**, zero drift; **285 more** to the active 95% threshold.
 
 - [x] Recover, qualify, bank, adopt and recount actor channel application.
-- [ ] Continue ordinary Game matching; qualify `func_15021DB8` and retain private holds uncredited.
+- [x] Qualified `func_15021DB8`; see Note 3006. Private holds remain uncredited.
 
 
 ## Two-pass sequence application match - 2026-12-12
