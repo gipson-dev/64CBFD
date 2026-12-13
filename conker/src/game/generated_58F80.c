@@ -50,7 +50,7 @@ extern ActorDisplay58F80 D_800CC2D0[26];
 extern Gfx D_80084160[], D_80084190[];
 extern s32 D_8003C8E0;
 s32 func_1506196C(ActorDisplay58F80 *actor, s32 view);
-Gfx *func_1502C408();
+Gfx *func_1502C408(Gfx *, s32);
 Gfx *func_1502C974();
 Gfx *func_150368C4(Gfx *commands, s32 slot, s32 view);
 Gfx *func_15030E08(Gfx *commands, s32 view, s32 mode);
@@ -378,8 +378,96 @@ s32 func_1502C3BC(s32 arg0) {
     return temp_v1;
 }
 
-Gfx *func_1502C408() {
-    return 0;
+typedef struct {
+    u32 unk0;
+    u8 unk4;
+    u8 pad5;
+    u16 unk6;
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+} structC1D70Source;
+
+typedef struct {
+    u32 unk0;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8;
+    u8 unk9;
+    u8 unkA;
+    u8 padB;
+} structC1D70Descriptor;
+
+typedef struct {
+    s16 coordinates[3];
+    s16 extentX, extentY;
+    u8 alpha;
+    u8 animationStep;
+    u8 animationFrame;
+    u8 flipFlags;
+    u8 paddingE[2];
+    structC1D70Descriptor *descriptor;
+} ProjectedPacket95B08;
+
+typedef struct {
+    s32 active;
+    u8 identity, state, pad6, alpha;
+    u8 pad8[0xC];
+    f32 x, y, z;
+    u8 pad20[0x40];
+    s16 frame;
+    u8 pad62[0xC0];
+    u8 width;
+    u8 pad123[0x209];
+} ProjectedActorC40858F80;
+extern u8 D_800873D0[], D_80087408[];
+s32 func_15094F70(s32, structC1D70Source *, s32, u8 *, s32, s32, s32, s32, s32);
+Gfx *func_15095760(Gfx *, s16 *);
+
+/* Emit a projected actor sprite, preserving the helper-populated packet. */
+Gfx *func_1502C408(Gfx *commands, s32 slot) {
+    ProjectedPacket95B08 packet;
+    ProjectedActorC40858F80 *actor;
+    s32 alpha;
+    s32 width;
+    s16 frame;
+    s32 extentX;
+    s32 extentY;
+    s32 index;
+
+    if (D_800BEAC0 != 0) {
+        return commands;
+    }
+    actor = (ProjectedActorC40858F80 *)((u8 *)D_800CC2D0 + (u32)slot * 0x32C);
+    alpha = actor->alpha;
+    width = actor->width;
+    frame = actor->frame;
+    if (alpha == 0) {
+        return commands;
+    }
+    extentX = width * 19;
+    extentY = extentX;
+    if (actor->active == 3) {
+        extentX = width * 15;
+        extentY = extentX;
+    }
+    index = func_1502C3BC(slot);
+    gSPDisplayList(commands++, D_800873D0);
+    gDPPipeSync(commands++);
+    commands = (Gfx *)func_15094F70((s32)commands,
+        (structC1D70Source *)D_8008CA4C[index], frame, (u8 *)&packet,
+        0, 0, 0, 2, 3);
+    /* Retail truncates to a signed word before retaining the low halfword. */
+    packet.coordinates[0] = (s16)(s32)actor->x;
+    packet.coordinates[1] = (s16)(s32)(actor->y + (f32)(width / 2));
+    packet.coordinates[2] = (s16)(s32)actor->z;
+    packet.extentX = extentY;
+    packet.extentY = extentX;
+    packet.alpha = alpha;
+    packet.flipFlags = 0;
+    commands = func_15095760(commands, packet.coordinates);
+    gSPDisplayList(commands++, D_80087408);
+    return commands;
 }
 
 void func_1502C608(s32 slot) {
