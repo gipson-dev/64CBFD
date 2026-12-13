@@ -636,7 +636,7 @@ s32 func_150242F8();
 s32 func_1501EC38();
 void func_15020EC4(s32);
 s32 func_150229E4(struct127 *actor);
-s32 func_1502178C(struct127 *, s32, s32);
+void func_1502178C(void *, s32, s32);
 void func_1501E81C(s32, s32);
 /* Advance the slot timestamp and refresh the 25 active actor records. */
 void func_1501DE18(s32 slot) {
@@ -1538,9 +1538,129 @@ nextRecord:
     D_800C3638 = 1;
 }
 
-/* Unfinished body; retain the original actor, slot and index input ABI. */
-s32 func_1502178C(struct127 *actor, s32 slot, s32 index) {
-    return 0;
+typedef struct { f32 doubledSpeed; } SequenceMotionFeedback49D30;
+/* The SDK names a word; this query reads and writes only its first byte. */
+extern s32 D_800D35DC;
+#define ACTOR_PROBE_SLOT_49D30 (*(u8 *)&D_800D35DC)
+void func_1510E7A4(s32,s32,s32,s32,s32,s32,f32,f32,f32,f32,u16,s32,f32,f32);
+void func_15062BDC(struct127 *, f32, f32);
+void func_1506160C(struct127 *, u8, u8, u8, u8);
+
+/* Apply enabled type-two channels to one actor, then refresh its motion state. */
+void func_1502178C(void *expectedActor, s32 group, s32 index) {
+    s32 cursor;
+    f32 probeHeight;
+    f32 probeY;
+    s32 limit;
+    struct127 *actor;
+    f32 previousPosition[3];
+    s32 scaleChanged;
+    SequenceAppliedValues49D30 *value;
+    f32 angle;
+    u8 probeSlot;
+    u16 **activeCounts;
+    f32 distance;
+
+    if (D_800C35EA[group] != 1) return;
+    D_800C3638 = 0;
+    if (index != -1) {
+        cursor = index;
+        limit = (s32)((u32)index + 1U);
+    } else {
+        cursor = 0;
+        limit = D_800C363A[group];
+    }
+    activeCounts = &D_800C35C8[group];
+    for (; cursor < limit; cursor++) {
+        if ((*activeCounts)[cursor] == 0) continue;
+        if (((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[cursor].kind != 2) continue;
+        actor = (struct127 *)func_15083E90(((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[cursor].argument);
+        if (actor == NULL || actor != expectedActor) continue;
+        probeSlot = ((struct127 *)expectedActor - D_800CC2D0) + 1;
+        /* Capture XYZ before applying the channel position. */
+        previousPosition[0] = actor->x_position;
+        previousPosition[1] = actor->y_position;
+        previousPosition[2] = actor->z_position;
+        actor->x_position = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].x;
+        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor];
+        actor->y_position = value->verticalOffset + value->y;
+        actor->unk1CC = actor->y_position;
+        actor->z_position = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].z;
+        scaleChanged = 0;
+        if (D_800C3C88 == 0) {
+            actor->xz_velocity =
+                (actor->z_position - previousPosition[2]) * (actor->z_position - previousPosition[2]) +
+                (actor->x_position - previousPosition[0]) * (actor->x_position - previousPosition[0]);
+            if (actor->xz_velocity != 0.0f) {
+                distance = sqrtf(actor->xz_velocity);
+                actor->xz_velocity = distance + distance;
+            }
+        } else {
+            actor->xz_velocity = 0.0f;
+        }
+        if (actor->unk31C != NULL) {
+            ((SequenceMotionFeedback49D30 *)actor->unk31C)->doubledSpeed =
+                actor->xz_velocity + actor->xz_velocity;
+        }
+        actor->pad54 = 0.0f;
+        actor->unkCC = 0;
+        ACTOR_PROBE_SLOT_49D30 = probeSlot;
+        probeY = actor->y_position;
+        func_1510E7A4((s32)&actor->pad188, (s32)&actor->unk18C,
+            (s32)&probeHeight, (s32)&actor->unk118, (s32)&actor->unk184,
+            (s32)((u8 *)actor + 0x1A2), actor->x_position, probeY,
+            actor->z_position, probeY, 0, (s32)actor, -10000.0f,
+            ((struct127 *)expectedActor)->y_position);
+        ACTOR_PROBE_SLOT_49D30 = 0;
+        actor->unk180 = probeHeight;
+        probeY = actor->y_position;
+        actor->unkD0 = 0;
+        actor->unk28 = probeY - actor->unk180;
+        if (actor->interaction_state == 1) {
+            if (actor->unk118 != -10000.0f && probeY < actor->unk118) {
+                actor->in_water = 1;
+            } else {
+                actor->in_water = 0;
+                actor->unkB2 = 0;
+            }
+        }
+        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor];
+        if (value->scaleX != -9999.0f) {
+            actor->xz_scale = value->scaleX * 0.01f;
+            actor->unk154 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].scaleX * 0.01f;
+            scaleChanged = 1;
+            value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor];
+        }
+        if (value->scaleY != -9999.0f) {
+            actor->y_scale = value->scaleY * 0.01f;
+            actor->unk158 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].scaleY * 0.01f;
+            scaleChanged = 1;
+        }
+        if (scaleChanged != 0) func_15062BDC(actor, actor->xz_scale, actor->y_scale);
+        actor->unkB8 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].rotationX;
+        angle = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].rotationY + 180.0f;
+        if (angle >= 360.0f) {
+            do { angle -= 360.0f; } while (angle >= 360.0f);
+        }
+        if (angle < 0.0f) {
+            do { angle += 360.0f; } while (angle < 0.0f);
+        }
+        /* Retail converts through unsigned word before the quarter-turn bias. */
+        actor->unk78 = (u16)((u32)(angle * 182.04445f) - 0x4000U);
+        actor->unk7A = actor->unk78;
+        actor->unk76 = actor->unk78;
+        actor->unk40 = angle;
+        actor->unkC4 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].rotationZ;
+        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor];
+        if (value->parameter34 < 0.0f) value->parameter34 = 0.0f;
+        else value->parameter34 = value->parameter34 > 255.0f ? 255.0f : value->parameter34;
+        func_1506160C(actor, 1,
+            (u8)(u32)((SequenceAppliedValues49D30 *)D_800C3958[group])[cursor].parameter34, 0, 0);
+        actor->old_x_position = actor->x_position;
+        actor->old_y_position = actor->y_position;
+        actor->old_z_position = actor->z_position;
+    }
+    D_800C3638 = 1;
 }
 
 s32 func_15021DB8() {

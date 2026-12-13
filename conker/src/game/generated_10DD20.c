@@ -44,7 +44,7 @@ extern s32 func_15056B08(TimedMotionActor *);
 extern void func_150585F0(TimedMotionActor *, f32);
 extern void func_15059140(TimedMotionActor *);
 extern s32 func_150535F4(TimedMotionActor *);
-extern s32 func_1502178C(TimedMotionActor *, s32, s32);
+void func_1502178C(void *, s32, s32);
 
 /* Non-matching placeholder retained for the other routine in asm/10DD20.s. */
 s32 func_150E0870() {

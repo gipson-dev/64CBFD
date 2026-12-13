@@ -60,7 +60,7 @@ void func_15058EA4(struct127 *, f32, f32, f32, f32, f32, f32);
 s32 func_15056B08(s32);
 void func_15059140(struct127 *);
 s32 func_150535F4(struct127 *);
-s32 func_1502178C();
+void func_1502178C(void *, s32, s32);
 
 /* Apply vertical limits, then smooth the wrapped movement-angle correction. */
 void func_150B12FC(struct127 *actor) {

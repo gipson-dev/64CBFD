@@ -1,11 +1,19 @@
 # Working Notes
 
+## Actor channel application match - 2026-12-12
+
+[Note 3005](WORKING_NOTES/3005-game-actor-channel-application-guarded-match-20261212.md): `func_1502178C` matches all 395 words with its natural 232-byte frame and 264 checked scheduling/capture/binding rows. Four C owners, thirteen original caller windows, guest/native checks and whole-image/object audits pass. Total **4,966 / 5,527 (89.85%)**, Game **4,293 / 4,854 (88.44%)**, zero drift; **285 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount actor channel application.
+- [ ] Continue ordinary Game matching; qualify `func_15021DB8` and retain private holds uncredited.
+
+
 ## Two-pass sequence application match - 2026-12-12
 
 [Note 3004](WORKING_NOTES/3004-game-two-pass-sequence-application-guarded-match-20261212.md): `func_15020EC4` matches all 562 words with its natural 200-byte frame and 416 checked scheduling/capture/binding rows. Both source owners, four original caller windows, guest/native checks and complete image/object audits pass. Total **4,965 / 5,527 (89.83%)**, Game **4,292 / 4,854 (88.42%)**, zero drift; **286 more** to the active 95% threshold.
 
 - [x] Recover, qualify, bank, adopt and recount two-pass sequence application.
-- [ ] Continue ordinary Game matching; qualify `func_1502178C` and retain private holds uncredited.
+- [x] Qualified `func_1502178C`; see Note 3005. Private holds remain uncredited.
 
 
 ## Segment-cache builder match - 2026-12-12
