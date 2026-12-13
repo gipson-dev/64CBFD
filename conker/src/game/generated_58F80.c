@@ -236,6 +236,7 @@ void func_1502F948(ActorCopy58F80 *actor);
 s32 func_15030468();
 s32 func_1507C22C();
 
+/* Update roots first, then dependency levels in stable actor-slot order. */
 void func_1502BEE4(void) {
     ActorUpdate58F80 *actor;
     ActorUpdate58F80 *cursor;
@@ -250,6 +251,7 @@ void func_1502BEE4(void) {
     D_800C3E90 = 0;
     D_800C3E74 = 0;
     maxDepth = 0;
+    /* Every slot contributes to the mask, including inactive actors. */
     actor = ((ActorUpdate58F80 *)D_800CC2D0);
     do {
         if (actor->maskId != 0) {
@@ -263,6 +265,7 @@ void func_1502BEE4(void) {
     do {
         if (actor->active != 0) {
             if (actor->predecessor != 0) {
+                /* Parent slots are one based; cache depths before later callbacks. */
                 cursor = actor;
                 depths[slot] = 0;
                 while (cursor->predecessor != 0) {
@@ -292,6 +295,7 @@ void func_1502BEE4(void) {
             func_1502BD84(((ActorUpdate58F80 *)D_800CC2D0) + ordered[slot], ordered[slot]);
         }
     }
+    /* Attachment work can change the live active flags for the copy pass. */
     func_1502F3C8();
     actor = ((ActorUpdate58F80 *)D_800CC2D0);
     do {
@@ -301,6 +305,7 @@ void func_1502BEE4(void) {
         actor++;
     } while (actor != D_800D121C);
     func_15030468();
+    /* Read the gate after post-update work, then clear the frame flag. */
     if (D_800BEAC0 == 0) {
         func_1507C22C(0);
     }

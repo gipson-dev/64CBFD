@@ -1,11 +1,19 @@
 # Documentation
 
+## Actor dependency-order match - 2026-12-13
+
+[Note 3010](WORKING_NOTES/3010-game-actor-dependency-order-guarded-match-20261213.md): `func_1502BEE4` matches all 176 retail words from its existing semantic C, natural 136-byte frame, 88 checked rows and one register-only insertion. Whole-owner, caller, guest/native and complete-image checks pass. Total **4,971 / 5,527 (89.94%)**, Game **4,298 / 4,854 (88.55%)**, zero drift; **280 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the actor dependency-order routine.
+- [ ] Continue ordinary Game matching at `func_1502C408`; retain private holds and the ASM inventory audit.
+
+
 ## Sequence-event dispatch match - 2026-12-13
 
 [Note 3009](WORKING_NOTES/3009-game-sequence-event-dispatch-guarded-match-20261213.md): `func_150242F8` matches all 197 retail words with its natural 152-byte frame and 137 checked rows, with no insertion or omission. Both real queue helpers, all seven caller sites, both source owners, guest/native and complete-image checks pass. Total **4,970 / 5,527 (89.92%)**, Game **4,297 / 4,854 (88.52%)**, zero drift; **281 more** to active 95%.
 
 - [x] Recover, qualify, bank, adopt and recount the sequence-event dispatcher.
-- [ ] Continue ordinary Game matching at `func_1502BEE4`; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_1502BEE4`; see Note 3010. Private holds remain uncredited.
 
 
 ## Sequence-sound callback match - 2026-12-13
