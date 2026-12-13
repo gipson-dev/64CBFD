@@ -1,11 +1,19 @@
 # Update Log
 
+## Segment emitter callback match - 2026-12-13
+
+[Note 3016](WORKING_NOTES/3016-game-segment-emitter-callback-match-20261213.md): `func_150B6110` replaces its zero-return stub with the complete 208-word segment callback and 200-byte frame. Thirteen checked slots move only two independent descriptor stores; no insertion, omission or profile change. Caller, SDK32, guest/native, both padders and complete-image checks pass. Total **4,977 / 5,527 (90.05%)**, Game **4,304 / 4,854 (88.67%)**, zero drift; **274 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the segment emitter callback.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Particle preset packet natural match - 2026-12-13
 
 [Note 3015](WORKING_NOTES/3015-game-particle-preset-packet-natural-match-20261213.md): `func_150B648C` replaces its zero-return stub with the complete typed particle-preset packet. All 148 body words and the 112-byte frame match naturally with zero guards; the four-byte count stride is recovered as two halfwords. All 11 neighbors, actual helpers/caller, SDK32, guest/native, both padders and complete-image checks pass. Total **4,976 / 5,527 (90.03%)**, Game **4,303 / 4,854 (88.65%)**, zero drift; **275 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the particle preset packet.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150B6110`; see Note 3016. Active 95% continues; private holds remain uncredited.
 
 
 ## White view overlay natural match - 2026-12-13

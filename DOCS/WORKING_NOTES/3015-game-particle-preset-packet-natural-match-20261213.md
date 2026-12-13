@@ -169,5 +169,5 @@ called fresh. The scoped screening packet is banked without source changes
 or matching credit; an undefined C local was not installed.
 
 - [x] Qualify, bank, adopt and recount `func_150B648C`.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_150B6110`; see [Note 3016](3016-game-segment-emitter-callback-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.

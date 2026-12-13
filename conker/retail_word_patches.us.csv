@@ -54855,3 +54855,16 @@ generated_E4070,func_150B6E3C,0x210,0x46006201,0x46001201,-,-,Normalize proven m
 generated_E4070,func_150B6E3C,0x214,0x46006281,0x46001281,-,-,Normalize proven menu callback register allocation and branch-delay scheduling; body extent and zero frame unchanged,,,false
 generated_E4070,func_150B6E3C,0x22c,0x46006201,0x46001201,-,-,Normalize proven menu callback register allocation and branch-delay scheduling; body extent and zero frame unchanged,,,false
 generated_E4070,func_150B6E3C,0x244,0x016C1823,0x01CC1823,-,-,Normalize proven menu callback register allocation and branch-delay scheduling; body extent and zero frame unchanged,,,false
+generated_E2DA0,func_150B6110,0x11c,0xA7A000A2,0xE7A0008C,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x120,0xA7A800A4,0xE7A00090,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x124,0xA7A900A6,0xA7A000A2,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x128,0xA7AA00A8,0xA7A800A4,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x12c,0xAFAB00AC,0xA7A900A6,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x130,0xAFAC00B0,0xA7AA00A8,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x134,0xA3AD00B4,0xAFAB00AC,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x138,0xA3AE00B5,0xAFAC00B0,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x13c,0xA3AF00B6,0xA3AD00B4,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x140,0xA3B800B7,0xA3AE00B5,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x144,0xA3B900B8,0xA3AF00B6,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x148,0xE7A0008C,0xA3B800B7,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_E2DA0,func_150B6110,0x14c,0xE7A00090,0xA3B900B8,-,-,Normalize two independent disjoint segment descriptor float stores,,,false

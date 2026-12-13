@@ -325,8 +325,94 @@ void func_150B60E0(u8 *arg0, f32 *arg1) {
     func_15143134(&D_8009FC30, arg1, *(s32 *) (arg0 + 0x1D4) + 0x140);
 }
 
-s32 func_150B6110() {
-    return 0;
+typedef struct {
+    f32 parameters[5];
+    s16 duration, zero16, step, enabled, count;
+    u16 reserved1E;
+    s32 kind, mode;
+    u8 red, green, blue, alpha, state;
+    u8 reserved2D[3];
+} SegmentPacket150B6110;
+
+typedef struct {
+    u8 *actor;
+    f32 accumulator;
+    u8 previousState;
+} SegmentEmitter150B6110;
+
+typedef struct {
+    struct260 header;
+    u8 reserved24[4];
+    SegmentEmitter150B6110 emitter;
+} SegmentRecord150B6110;
+
+extern f32 D_8009FCBC, D_8009FCC0, D_8009FCC4, D_8009FCC8;
+extern f32 D_800BE9A4;
+void func_151494E0(void *, u8);
+void func_1514373C(f32, f32, f32 *, f32 *);
+void *func_15106F98(CompositeEffectPosition *, CompositeEffectPosition *, s32,
+    SegmentPacket150B6110 *, f32, u8, u8, s32);
+
+/* Emit segments around an attached source, or signal entry into state one. */
+void func_150B6110(struct260 *record) {
+    SegmentEmitter150B6110 *emitter;
+    u8 *actor;
+    f32 randomValue;
+    SegmentPacket150B6110 packet;
+    CompositeEffectPosition firstPoint, secondPoint;
+    u8 previousState;
+    u8 angle;
+    f32 width;
+
+    emitter = &((SegmentRecord150B6110 *)record)->emitter;
+    actor = emitter->actor;
+    previousState = ((u8 *)record)[0x30];
+    ((u8 *)record)[0x30] = actor[0x14];
+    if (actor[0x14] == 1) {
+        if (previousState != ((u8 *)record)[0x30]) {
+            func_151494E0(0, 0x4A);
+        }
+    } else {
+        randomValue = func_150ADA68();
+        emitter->accumulator += (D_8009FCBC + randomValue * D_8009FCC0) * D_800BE9A4;
+        if (emitter->accumulator > 1.0f) {
+            packet.parameters[0] = 35.0f;
+            packet.parameters[1] = 35.0f;
+            packet.duration = 40;
+            packet.zero16 = 0;
+            packet.step = 4;
+            packet.enabled = 3;
+            packet.count = 7;
+            packet.kind = 4;
+            packet.mode = 3;
+            packet.red = 0x7E;
+            packet.green = 0xF9;
+            packet.blue = 0xFF;
+            packet.alpha = 0x7F;
+            packet.state = 0x80;
+            packet.parameters[2] = 76.0f;
+            packet.parameters[3] = 103.0f;
+            packet.parameters[4] = D_8009FCC4;
+            firstPoint.y = *(s16 *)(actor + 8) + *(s16 *)(actor + 2);
+            secondPoint.y = *(s16 *)(actor + 8) + *(s16 *)(actor + 2);
+            width = D_8009FCC8;
+            do {
+                angle = func_150ADA20();
+                func_1514373C((f32)(u32)angle, *(s16 *)(actor + 6),
+                    &firstPoint.x, &firstPoint.z);
+                firstPoint.x += *(s16 *)(actor + 0);
+                firstPoint.z += *(s16 *)(actor + 4);
+                angle += (u32)func_150ADA20() % 129U + 64;
+                func_1514373C((f32)(u32)angle, *(s16 *)(actor + 6),
+                    &secondPoint.x, &secondPoint.z);
+                secondPoint.x += *(s16 *)(actor + 0);
+                secondPoint.z += *(s16 *)(actor + 4);
+                func_15106F98(&firstPoint, &secondPoint, 4, &packet, width,
+                    1, ((u8 *)record)[0xC], ((u8 *)record)[1]);
+                emitter->accumulator -= 1.0f;
+            } while (emitter->accumulator > 1.0f);
+        }
+    }
 }
 
 void func_150B6450(u8 *arg0, u8 arg1, u8 arg2) {
