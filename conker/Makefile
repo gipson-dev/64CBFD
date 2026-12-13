@@ -936,3 +936,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: $(SRC_DIR)/game/generated_49D3
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.unrolled.compact $@.padded.s
 endif
+
+ifeq ($(VERSION),us)
+# Bind only the verified seven-literal radial burst pool to retained retail data.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_RODATA_SYMBOL := D_800A57B0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_POOL_CHECK := check_radial_burst_1514ab5c_pool.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: ../tools/check_radial_burst_1514ab5c_pool.py ../tools/experiments/game_radial_burst_1514ab5c_pool_manifest.json
+endif

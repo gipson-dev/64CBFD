@@ -157,5 +157,5 @@ provenance; host files, frozen Release and saves remain unchanged. Six private
 holds, C deferrals and the 27-function original ASM boundary audit stay open.
 
 - [x] Qualify, bank, adopt and recount `func_150E1860`.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_1514AB5C`; see [Note 3018](3018-game-radial-effect-burst-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.

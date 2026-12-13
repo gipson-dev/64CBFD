@@ -64,7 +64,7 @@ extern f32 D_800A8DC0;
 extern f32 D_800A8DC4;
 
 void func_1516972C(u32);
-void func_1514AB5C(f32, f32, s32, f32, s32, f32, f32, f32, f32, s16, s16, u8);
+void func_1514AB5C(f32, f32, f32, f32, s16, f32, f32, f32, f32, s16, s16, u8);
 
 extern f32 D_800BE9A8;
 extern f32 D_800A8DC8, D_800A8DCC, D_800A8DD0;
@@ -200,7 +200,7 @@ s32 func_151A73EC(u8 *arg0) {
     return 1;
 }
 
-s32 func_151A743C(u8 *actor, f32 arg1, s32 unused, s32 context, f32 arg4) {
+s32 func_151A743C(u8 *actor, f32 arg1, s32 unused, f32 coordinateZ, f32 arg4) {
     BurstExtra1D43B0 *extra = (BurstExtra1D43B0 *)(actor + 0x170);
     u8 variant;
     u32 count;
@@ -227,7 +227,7 @@ s32 func_151A743C(u8 *actor, f32 arg1, s32 unused, s32 context, f32 arg4) {
                 variant = 1;
             }
             count = (u32)func_150ADA20() % 3 + 2;
-            func_1514AB5C(arg1, arg4, context, *(f32 *)(actor + 0x18) * 35.0f, count,
+            func_1514AB5C(arg1, arg4, coordinateZ, *(f32 *)(actor + 0x18) * 35.0f, count,
                 *(f32 *)(actor + 0x18), *(f32 *)(actor + 0x18) * 0.5f, *(f32 *)(actor + 0x18), *(f32 *)(actor + 0x18) * 0.5f, extra->field0A, extra->field0C, variant);
         }
     } else {

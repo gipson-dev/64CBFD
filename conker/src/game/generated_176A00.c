@@ -314,8 +314,69 @@ s32 func_1514A6A0() {
     return 0;
 }
 
-s32 func_1514AB5C() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+    f32 velocityX, accelerationX, velocityZ, accelerationY, accelerationZ;
+    s16 resource0, resource1, lifetime;
+    u8 red, green, blue, alpha;
+    s16 flags;
+    u8 shade, secondaryAlpha, option, variant;
+    u32 extra;
+    u8 category, retainedPadding[3];
+    f32 rate, retainedPhase, coefficient0, coefficient1;
+} RadialBurstParams1514AB5C;
+
+/* Emit count radial particles, retaining the original per-burst descriptor state. */
+void func_1514AB5C(f32 x, f32 y, f32 coordinateZ, f32 radiusRange, s16 count,
+                   f32 baseScale, f32 scaleRange, f32 baseDrift, f32 driftRange,
+                   s16 minimumLifetime, s16 lifetimeRange, u8 variant) {
+    RadialBurstParams1514AB5C params;
+    u8 angle;
+    f32 quarter;
+    f32 sample;
+    f32 radius;
+    f32 scale;
+    f32 drift;
+    s32 span;
+
+    if (count > 0) {
+        params.resource0 = 0x6231;
+        params.resource1 = 0x1A4D;
+        params.red = 0;
+        params.green = 0;
+        params.blue = 0;
+        params.alpha = 255;
+        params.flags = 1;
+        params.shade = 255;
+        params.secondaryAlpha = 255;
+        params.extra = 0;
+        params.option = 0;
+        params.variant = variant;
+        params.category = 15;
+        params.y = y;
+        params.rate = 0.0f;
+        params.coefficient0 = 0.045f;
+        params.coefficient1 = 0.7f;
+        span = lifetimeRange + 1;
+        do {
+            angle = func_150ADA20();
+            quarter = func_151423D8((u8)(angle - 64));
+            sample = func_151423D8(angle);
+            radius = func_150ADA68() * radiusRange;
+            scale = func_150ADA68() * scaleRange + baseScale;
+            drift = func_150ADA68() * driftRange + baseDrift;
+            params.x = radius * quarter + x;
+            params.z = radius * sample + coordinateZ;
+            params.velocityX = 22.6f * scale;
+            params.velocityZ = 13.786f * scale;
+            params.accelerationX = 57.969f * drift;
+            params.accelerationY = 42.714f * drift;
+            params.accelerationZ = 118.763f * drift;
+            params.lifetime = (u32)func_150ADA20() % (u32)span + minimumLifetime;
+            func_15149550(&params, 10, 0, 0, 255, 1);
+            count--;
+        } while (count != 0);
+    }
 }
 
 extern f32 D_800A57CC, D_800A57D0, D_800A57D4, D_800A57D8, D_800A57DC;

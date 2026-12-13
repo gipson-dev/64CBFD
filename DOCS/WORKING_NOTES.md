@@ -1,11 +1,19 @@
 # Working Notes
 
+## Radial effect burst match - 2026-12-13
+
+[Note 3018](WORKING_NOTES/3018-game-radial-effect-burst-match-20261213.md): `func_1514AB5C` now emits its complete 144-word burst with a 208-byte frame, 139 direct C words and five checked scheduling guards. A fail-closed pool check reuses its seven original literals; the caller's corrected float Z/signed count interface leaves all seven caller-owner functions byte fixed. Guest/native, original caller, both padders, actual Make and complete-image checks pass. Total **4,979 / 5,527 (90.09%)**, Game **4,306 / 4,854 (88.71%)**, zero drift; **272 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the radial burst and its caller ABI repair.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Four-channel view callback match - 2026-12-13
 
 [Note 3017](WORKING_NOTES/3017-game-four-channel-view-callback-match-20261213.md): `func_150E1860` replaces its zero-return stub with the complete 147-word callback, 104-byte frame and one alignment word. Seventeen checked rows normalize a saved-register cycle, independent schedules and a legal array-end binding; no insertion, omission or profile change. Original script wrappers/smoother, caller, SDK32, guest/native, both padders and complete-image checks pass. Total **4,978 / 5,527 (90.07%)**, Game **4,305 / 4,854 (88.69%)**, zero drift; **273 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the four-channel callback.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_1514AB5C`; see Note 3018. Active 95% continues; private holds remain uncredited.
 
 
 ## Segment emitter callback match - 2026-12-13

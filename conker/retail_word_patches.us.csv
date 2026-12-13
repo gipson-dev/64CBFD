@@ -54885,3 +54885,8 @@ generated_10ED10,func_150E1860,0xE4,0xE7B80010,0xC6A407B4,-,-,Normalize view cha
 generated_10ED10,func_150E1860,0xE8,0xC6A407B4,0x4407B000,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
 generated_10ED10,func_150E1860,0xEC,0x4407B000,0x8E050000,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
 generated_10ED10,func_150E1860,0x1B0,0x16C00006,0x17C00006,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_176A00,func_1514AB5C,0x80,0xA7AE00A8,0xA7AF00AA,-,-,Normalize radial burst independent resource stores and RNG byte setup schedule,,,false
+generated_176A00,func_1514AB5C,0x84,0xA7AF00AA,0xA7AE00A8,-,-,Normalize radial burst independent resource stores and RNG byte setup schedule,,,false
+generated_176A00,func_1514AB5C,0xE4,0x2484FFC0,0x309000FF,-,-,Normalize radial burst independent resource stores and RNG byte setup schedule,,,false
+generated_176A00,func_1514AB5C,0xE8,0x308C00FF,0x2484FFC0,-,-,Normalize radial burst independent resource stores and RNG byte setup schedule,,,false
+generated_176A00,func_1514AB5C,0xEC,0x305000FF,0x308C00FF,-,-,Normalize radial burst independent resource stores and RNG byte setup schedule,,,false
