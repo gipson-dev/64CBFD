@@ -1,11 +1,19 @@
 # Documentation
 
+## Menu frame and opacity callback match - 2026-12-13
+
+[Note 3013](WORKING_NOTES/3013-game-menu-frame-opacity-callback-match-20261213.md): `func_150B6E3C` replaces its zero-return stub with a typed menu animation callback. Its 152-word body and zero-byte frame match with 114 checked rows, no insertion or omission. Four authentic registry callers, SDK32, guest/native, both padders and complete-image checks pass. Total **4,974 / 5,527 (89.99%)**, Game **4,301 / 4,854 (88.61%)**, zero drift; **277 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the menu frame/opacity callback.
+- [ ] Continue ordinary Game matching; retain private holds and the ASM inventory audit.
+
+
 ## Orientation matrix natural match - 2026-12-13
 
 [Note 3012](WORKING_NOTES/3012-game-orientation-matrix-natural-match-20261213.md): `func_150440A0` replaces its zero-return stub with the complete semantic orientation-matrix routine. All 135 body words, the 72-byte frame and alignment match naturally with zero guards. Three real SDK square-root calls, all three callers, both padders, guest/native and complete-image checks pass. Total **4,973 / 5,527 (89.98%)**, Game **4,300 / 4,854 (88.59%)**, zero drift; **278 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the orientation matrix routine.
-- [ ] Continue ordinary Game matching; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150B6E3C`; see Note 3013. Private holds remain uncredited.
 
 
 ## Projected actor sprite recovery - 2026-12-13

@@ -132,9 +132,106 @@ void func_150B6DFC(u8 *arg0) {
     }
 }
 
-s32 func_150B6E3C() {
-    return 0;
+typedef struct {
+    u8 retained00[0x10];
+    void *image;
+    u8 retained14[4];
+    s32 frameGate;
+    s32 targetY;
+    s32 transitionPhase;
+    u8 retained24[2];
+    s16 frameCursor;
+    u8 retained28[8];
+    f32 yPosition;
+    u8 retained34[8];
+    s16 width;
+    s16 height;
+    u8 callbackIndex;
+    u8 frameLimit;
+    u8 retained42[3];
+    u8 opacity;
+} SlidingMenuRecord150B6E3C;
+extern u8 D_80091918[];
+
+/* Move the menu record, advance its frame cursor, and settle its opacity.
+ * frameGate is the word compared with the signed fixed-point frame cursor;
+ * its wider meaning is not inferred from this callback alone. */
+void func_150B6E3C(void *data) {
+    SlidingMenuRecord150B6E3C *record = data;
+    f32 target;
+    f32 distance;
+    s32 step;
+    s32 opacity;
+    s32 amount;
+
+    if (record->transitionPhase != 0 && record->frameCursor == record->frameGate) {
+        target = (f32)record->targetY;
+        if (record->yPosition < target) {
+            distance = -(record->yPosition - target);
+        } else {
+            distance = record->yPosition - target;
+        }
+        step = D_800BE9E4 * 3;
+        if (!((f32)step < distance)) {
+            goto settled;
+        }
+    }
+
+    step = D_800BE9E4 * 3;
+    record->yPosition -= (f32)step;
+    if (record->yPosition <= 140.0f) {
+        record->frameCursor = record->frameCursor + 256;
+        if (record->frameCursor >= (record->frameLimit << 8)) {
+            record->frameCursor = 0;
+        }
+        record->yPosition = 200.0f - (140.0f - record->yPosition);
+    }
+    if (record->yPosition < 170.0f) {
+        amount = (s32)-(record->yPosition - 170.0f);
+    } else {
+        amount = (s32)(record->yPosition - 170.0f);
+    }
+    opacity = (s32)(255U - ((u32)amount << 3));
+    if (opacity < 0) {
+        opacity = 0;
+    }
+    record->opacity = opacity;
+    return;
+
+settled:
+    record->yPosition = target;
+    if (record->targetY == 170) {
+        opacity = (s32)((u32)record->opacity + ((u32)D_800BE9E4 << 3));
+        if (opacity >= 256) {
+            opacity = 0;
+            record->transitionPhase = (s32)((u32)record->transitionPhase + 1U);
+            if (record->transitionPhase == 3) {
+                record->image = D_80091918;
+                record->callbackIndex = 8;
+                record->opacity = 255;
+                record->width = 128;
+                record->height = 16;
+                record->frameCursor = 0;
+                record->frameGate = 0;
+                return;
+            }
+        }
+        record->opacity = opacity;
+        return;
+    }
+    if (record->yPosition < 170.0f) {
+        amount = (s32)-(record->yPosition - 170.0f);
+    } else {
+        amount = (s32)(record->yPosition - 170.0f);
+    }
+    opacity = (s32)(255U - ((u32)amount * 9U));
+    if (opacity < 0) {
+        opacity = 0;
+    }
+    record->opacity = opacity;
+    return;
 }
+
 
 /* Advance the diagonal menu entry and pulse its terminal opacity. */
 void func_150B709C(DiagonalMenuRecord150B709C *record) {
