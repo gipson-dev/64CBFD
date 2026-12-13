@@ -142,5 +142,5 @@ and final 27 ASM boundary audit remain open and uncredited.
 
 - [x] Qualify, bank, adopt and recount `func_15172F70`.
 - [x] Reach intermediate 90% with a fully accepted checkpoint.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_150B648C`; see [Note 3015](3015-game-particle-preset-packet-natural-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds and the original ASM boundary audit.

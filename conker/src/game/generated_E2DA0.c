@@ -335,8 +335,84 @@ void func_150B6450(u8 *arg0, u8 arg1, u8 arg2) {
     }
 }
 
-s32 func_150B648C() {
-    return 0;
+/* A complete 64-byte source packet; the provider copies every byte. */
+typedef union {
+    struct {
+        vertex direction;
+        f32 field0C;
+        u8 field10;
+        u8 retained11[3];
+        f32 field14;
+        f32 field18;
+        u8 field1C;
+        u8 retained1D[3];
+        f32 field20;
+        u8 field24;
+        u8 retained25;
+        s16 field26;
+        f32 field28;
+        f32 field2C;
+        u8 field30;
+        u8 field31;
+        u8 field32;
+        u8 field33;
+        u8 field34;
+        u8 field35;
+        s16 field36;
+        u8 field38;
+        u8 retained39[3];
+        f32 field3C;
+    } fields;
+    f32 words[16];
+} ParticlePresetPacket150B648C;
+extern vertex D_8009FC3C[];
+extern f32 D_8009FC60[], D_8009FC6C[], D_8009FC78[];
+extern s16 D_8009FC84[], D_8009FC8E[][2];
+extern f32 D_8009FCCC, D_8009FCD0, D_8009FCD4;
+extern f32 D_8009FCD8, D_8009FCDC, D_8009FCE0, D_8009FCE4;
+f32 func_151423D8(u8 angle);
+void func_15143794(s16 heading, s16 pitch, f32 radius, vertex *direction);
+u8 *func_150B3F5C(f32 *source, vertex *position, s16 count);
+
+/* Build the selected particle preset, preserving the provider's 64-byte view. */
+void func_150B648C(u8 preset) {
+    ParticlePresetPacket150B648C packet;
+    vertex position;
+
+    if (preset == 0) {
+        packet.fields.direction.x = func_151423D8(0xAA) * 10.0f;
+        packet.fields.direction.y = 3.0f;
+        packet.fields.direction.z = func_151423D8(0xEA) * 10.0f;
+        position.x = D_8009FCCC - func_151423D8(0xAA) * 150.0f;
+        position.y = D_8009FCD0;
+        position.z = D_8009FCD4 - func_151423D8(0xEA) * 150.0f;
+    } else if (preset == 1) {
+        func_15143794(-69, 28, 9.34999943f, &packet.fields.direction);
+        position = D_8009FC3C[preset];
+    } else {
+        func_15143794(24, 15, 9.34999943f, &packet.fields.direction);
+        position = D_8009FC3C[preset];
+    }
+    packet.fields.field0C = D_8009FC60[preset];
+    packet.fields.field10 = 4;
+    packet.fields.field14 = D_8009FCD8;
+    packet.fields.field18 = D_8009FCDC;
+    packet.fields.field1C = 6;
+    packet.fields.field20 = D_8009FCE0;
+    packet.fields.field24 = 128;
+    packet.fields.field26 = 255;
+    packet.fields.field28 = D_8009FC6C[preset];
+    packet.fields.field2C = D_8009FC78[preset];
+    packet.fields.field30 = 2;
+    packet.fields.field31 = 5;
+    packet.fields.field32 = 5;
+    packet.fields.field33 = 0x33;
+    packet.fields.field34 = 3;
+    packet.fields.field35 = 0x55;
+    packet.fields.field36 = D_8009FC84[preset];
+    packet.fields.field38 = 0;
+    packet.fields.field3C = D_8009FCE4;
+    func_150B3F5C(packet.words, &position, D_8009FC8E[preset][0]);
 }
 
 s32 func_150B66DC(u8 *arg0) {

@@ -1,11 +1,19 @@
 # Working Notes
 
+## Particle preset packet natural match - 2026-12-13
+
+[Note 3015](WORKING_NOTES/3015-game-particle-preset-packet-natural-match-20261213.md): `func_150B648C` replaces its zero-return stub with the complete typed particle-preset packet. All 148 body words and the 112-byte frame match naturally with zero guards; the four-byte count stride is recovered as two halfwords. All 11 neighbors, actual helpers/caller, SDK32, guest/native, both padders and complete-image checks pass. Total **4,976 / 5,527 (90.03%)**, Game **4,303 / 4,854 (88.65%)**, zero drift; **275 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the particle preset packet.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## White view overlay natural match - 2026-12-13
 
 [Note 3014](WORKING_NOTES/3014-game-white-view-overlay-natural-match-20261213.md): `func_15172F70` replaces its zero-return stub with the complete white view overlay. All 219 body words, zero-byte frame and alignment match naturally with zero guards. The typed caller repair preserves its entire 16-function object; SDK32, caller, guest/native, both padders and complete-image checks pass. Total **4,975 / 5,527 (90.01%)**, Game **4,302 / 4,854 (88.63%)**, zero drift; intermediate 90% reached and **276 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the white view overlay; reach intermediate 90%.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150B648C`; see Note 3015. Active 95% continues; private holds remain uncredited.
 
 
 ## Menu frame and opacity callback match - 2026-12-13
