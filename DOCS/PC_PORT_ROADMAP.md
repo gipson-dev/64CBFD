@@ -1,11 +1,19 @@
 # PC Port Roadmap located in another project folder
 
+## Orientation matrix natural match - 2026-12-13
+
+[Note 3012](WORKING_NOTES/3012-game-orientation-matrix-natural-match-20261213.md): `func_150440A0` replaces its zero-return stub with the complete semantic orientation-matrix routine. All 135 body words, the 72-byte frame and alignment match naturally with zero guards. Three real SDK square-root calls, all three callers, both padders, guest/native and complete-image checks pass. Total **4,973 / 5,527 (89.98%)**, Game **4,300 / 4,854 (88.59%)**, zero drift; **278 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the orientation matrix routine.
+- [ ] Continue ordinary Game matching; retain private holds and the ASM inventory audit.
+
+
 ## Projected actor sprite recovery - 2026-12-13
 
 [Note 3011](WORKING_NOTES/3011-game-projected-actor-sprite-recovery-match-20261213.md): `func_1502C408` replaces its zero-return stub with the complete semantic sprite renderer and matches all 128 retail words. Its 118-word C output uses 79 checked rows, 12 insertions and two omitted latency NOPs; ten additional retail private stack accesses are explicitly qualified. Whole-owner, caller, guest/native and complete-image checks pass. Total **4,972 / 5,527 (89.96%)**, Game **4,299 / 4,854 (88.57%)**, zero drift; **279 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the projected actor sprite routine.
-- [ ] Continue ordinary Game matching; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150440A0`; see Note 3012. Private holds remain uncredited.
 
 
 ## Actor dependency-order match - 2026-12-13

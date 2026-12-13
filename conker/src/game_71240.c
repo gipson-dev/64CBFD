@@ -3,9 +3,9 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-s32 func_150440A0();
-/* End generated placeholder declarations. */
+void func_150440A0(f32 matrix[4][4], f32 eyeX, f32 eyeY, f32 eyeZ,
+                   f32 targetX, f32 targetY, f32 targetZ,
+                   f32 upX, f32 upY, f32 upZ);
 
 void func_15043D90(Mtx *m, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
     f32 sp18[4][4];
@@ -71,7 +71,56 @@ void func_15043FF0(vertex *arg0, struct113 *arg1) {
     arg0->z += arg1->unk3C * 0.000015258789f;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_71240/func_150440A0.s. */
-s32 func_150440A0() {
-    return 0;
+/* Retail calls the SDK square-root leaf for each normalization. */
+#pragma function sqrtf
+/* Build orthonormal right/up/back rows and retain the direct eye translation. */
+void func_150440A0(f32 matrix[4][4], f32 eyeX, f32 eyeY, f32 eyeZ,
+                   f32 targetX, f32 targetY, f32 targetZ,
+                   f32 upX, f32 upY, f32 upZ) {
+    f32 inverse;
+    f32 forwardX, forwardY, forwardZ;
+    f32 rightX, rightY, rightZ;
+
+    forwardX = targetX - eyeX;
+    forwardY = targetY - eyeY;
+    forwardZ = targetZ - eyeZ;
+    inverse = -1.0f / sqrtf(forwardX * forwardX + forwardY * forwardY + forwardZ * forwardZ);
+    forwardX *= inverse;
+    forwardY *= inverse;
+    forwardZ *= inverse;
+
+    rightX = upY * forwardZ - upZ * forwardY;
+    rightY = upZ * forwardX - upX * forwardZ;
+    rightZ = upX * forwardY - upY * forwardX;
+    inverse = 1.0f / sqrtf(rightX * rightX + rightY * rightY + rightZ * rightZ);
+    rightX *= inverse;
+    rightY *= inverse;
+    rightZ *= inverse;
+
+    upX = forwardY * rightZ - forwardZ * rightY;
+    upY = forwardZ * rightX - forwardX * rightZ;
+    upZ = forwardX * rightY - forwardY * rightX;
+    inverse = 1.0f / sqrtf(upX * upX + upY * upY + upZ * upZ);
+    upX *= inverse;
+    upY *= inverse;
+    upZ *= inverse;
+
+    matrix[0][0] = rightX;
+    matrix[1][0] = upX;
+    matrix[2][0] = forwardX;
+    matrix[3][0] = eyeX;
+    matrix[0][1] = rightY;
+    matrix[1][1] = upY;
+    matrix[2][1] = forwardY;
+    matrix[3][1] = eyeY;
+    matrix[0][2] = rightZ;
+    matrix[1][2] = upZ;
+    matrix[2][2] = forwardZ;
+    matrix[3][2] = eyeZ;
+    matrix[0][3] = 0.0f;
+    matrix[1][3] = 0.0f;
+    matrix[2][3] = 0.0f;
+    matrix[3][3] = 1.0f;
 }
+
+#pragma intrinsic (sqrtf)
