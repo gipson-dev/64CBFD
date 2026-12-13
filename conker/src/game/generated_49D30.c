@@ -15,14 +15,15 @@ void func_1510B32C(s32, f32, f32, f32);
 typedef struct {
     s32 active;
     s32 group;
-    u8 retained08[4];
+    f32 adjustment08;
     f32 commandValue;
     s32 commandMode;
     f32 x, y, z;
     f32 zero20;
     f32 angle24;
     f32 heading28;
-    u8 retained2C[0x34];
+    f32 adjustment2C, adjustment30, adjustment34;
+    u8 retained38[0x28];
 } SequenceCameraSetup49D30;
 extern SequenceCameraSetup49D30 D_800C3600;
 extern struct108 *D_800DBFF0;
@@ -143,7 +144,7 @@ s32 func_1501EC38();
 void func_15022848(s32 index);
 void func_15022754(s32);
 void func_15022528(s32);
-s32 func_15020EC4();
+void func_15020EC4(s32);
 void func_1501DAAC(s32 slot);
 typedef struct {
     u8 pad00[5];
@@ -633,7 +634,7 @@ extern struct127 D_800CC2D0[];
 extern u8 D_800C3E78;
 s32 func_150242F8();
 s32 func_1501EC38();
-s32 func_15020EC4();
+void func_15020EC4(s32);
 s32 func_150229E4(struct127 *actor);
 s32 func_1502178C(struct127 *, s32, s32);
 void func_1501E81C(s32, s32);
@@ -1324,8 +1325,217 @@ void func_15020878(s32 index, s32 frame, s32 group) {
     }
 }
 
-s32 func_15020EC4() {
-    return 0;
+/* Applied channel values have the original 0x44-byte stride. */
+typedef struct {
+    f32 x, y, z;
+    f32 rotationX, rotationY, rotationZ;
+    f32 scaleX, scaleY, scaleZ;
+    u8 retained24[0x10];
+    f32 parameter34;
+    f32 verticalOffset;
+    f32 parameter3C, parameter40;
+} SequenceAppliedValues49D30;
+typedef struct {
+    u16 kind;
+    u8 argument;
+    s8 reference;
+    s16 verticalOffset;
+    u8 retained06[2];
+} SequenceApplyDescriptor49D30;
+/* Minimum accessed view of the linked-object lookup result. */
+typedef struct {
+    f32 rotationX, rotationY, rotationZ;
+    u8 retained0C[4];
+    s16 x, y, z;
+    u8 retained16[0x16];
+    f32 scaleX, scaleY, scaleZ;
+    u8 retained38[0x16];
+    u8 status4E;
+    u8 retained4F[0x20];
+    u8 flags6F;
+    u8 retained70[0x1A];
+    u8 intensity;
+    u8 retained8B;
+} SequenceLinkedObject49D30;
+extern f32 D_800C3620, D_800C3624, D_800C3628;
+s32 func_15128CB0(u8 *);
+void func_1517D5FC(s16, s16, s16, s32, s32, s32);
+
+s32 func_15023264(s32, s32);
+
+/* Apply live object channels first, then update the selected camera channel. */
+void func_15020EC4(s32 group) {
+    s32 pass;
+    s32 index;
+    s32 limit;
+    s32 intensity;
+    s32 retainedTriplet[3];
+    f32 parameter3C;
+    f32 parameter40;
+    u8 *count;
+    SequenceApplyDescriptor49D30 *descriptor;
+    SequenceAppliedValues49D30 *value;
+    struct108 *camera;
+    struct127 *actor;
+    SequenceLinkedObject49D30 *linked;
+
+    (void)retainedTriplet;
+    if (D_800C35EA[group] != 1) return;
+    D_800C3638 = 0;
+    if (D_800C35F8 == 255) {
+        D_800C35F8 = func_15023264(group, D_800C35B0[group]);
+    }
+    count = &D_800C363A[group];
+    limit = *count;
+    pass = 0;
+    do {
+        index = 0;
+        if (limit > 0) {
+            do {
+                if (D_800C35D0[group][index] == 0 || D_800C35C8[group][index] == 0) goto nextRecord;
+
+                descriptor = &((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index];
+                if (pass == 0) {
+                    if (descriptor->kind == 1) goto nextRecord;
+                } else {
+                    if (descriptor->kind != 1) goto nextRecord;
+                }
+                if (descriptor->kind == 1) {
+                    camera = D_800DBFF0;
+                    if (index != D_800C35F8) goto nextRecord;
+
+                    if (!(camera->unk2C & 0x40000)) {
+                        if (D_800C3671 == 0) func_1512D560((u8 *)camera, 5, (void *)(u32)group);
+                        func_15128CB0((u8 *)camera);
+                    }
+                    value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                    if (value->parameter34 == -9999.0f) {
+                        D_800C3600.adjustment08 = 0.0f;
+                    } else {
+                        if (value->parameter34 < -20.0f) value->parameter34 = -20.0f;
+                        else value->parameter34 = value->parameter34 > 40.0f ? 40.0f : value->parameter34;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                        D_800C3600.adjustment08 = value->parameter34;
+                    }
+                    if (value->parameter3C == -9999.0f) {
+                        parameter3C = 0.0f;
+                    } else {
+                        if (value->parameter3C < -20.0f) value->parameter3C = -20.0f;
+                        else value->parameter3C = value->parameter3C > 40.0f ? 40.0f : value->parameter3C;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                        parameter3C = value->parameter3C;
+                    }
+                    if (value->parameter40 == -9999.0f) {
+                        parameter40 = 0.0f;
+                    } else {
+                        if (value->parameter40 < -20.0f) value->parameter40 = -20.0f;
+                        else value->parameter40 = value->parameter40 > 40.0f ? 40.0f : value->parameter40;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                        parameter40 = value->parameter40;
+                    }
+                    D_800C3600.group = group;
+                    descriptor = &((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index];
+                    D_800C3600.x = value->x;
+                    D_800C3600.y = value->y;
+                    D_800C3600.z = value->z;
+                    if (descriptor->argument == 1) {
+                        D_800C3600.active = 0;
+                        D_800C3600.zero20 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].x;
+                        D_800C3600.angle24 = value->verticalOffset +
+                            (((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].y + (f32)descriptor->verticalOffset);
+                        D_800C3600.heading28 = ((SequenceAppliedValues49D30 *)D_800C3958[group])[descriptor->reference].z;
+                        D_800C3600.adjustment30 = parameter3C;
+                        D_800C3600.adjustment34 = parameter40;
+                        D_800C3600.adjustment2C = -value->rotationZ;
+                    } else if (descriptor->argument == 2) {
+                        actor = (struct127 *)func_15083E90((u8)descriptor->reference);
+                        if (actor == NULL) goto reloadCount;
+                        D_800C3600.active = 0;
+                        D_800C3620 = actor->x_position;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                        D_800C3624 = value->verticalOffset + (actor->y_position +
+                            (f32)((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index].verticalOffset);
+                        D_800C3628 = actor->z_position;
+                        D_800C3600.adjustment30 = parameter3C;
+                        D_800C3600.adjustment34 = parameter40;
+                        D_800C3600.adjustment2C = -value->rotationZ;
+                    } else if (descriptor->argument == 3) {
+                        linked = (SequenceLinkedObject49D30 *)func_151149AC((u8)descriptor->reference);
+                        if (linked == NULL) goto reloadCount;
+                        D_800C3600.active = 0;
+                        D_800C3620 = (f32)linked->x;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                        D_800C3624 = value->verticalOffset + (f32)(linked->y +
+                            ((SequenceApplyDescriptor49D30 *)D_800C35F0[group])[index].verticalOffset);
+                        D_800C3628 = (f32)linked->z;
+                        D_800C3600.adjustment30 = parameter3C;
+                        D_800C3600.adjustment34 = parameter40;
+                        D_800C3600.adjustment2C = -value->rotationZ;
+                    } else if (descriptor->argument == 0) {
+                        D_800C3600.active = 1;
+                        D_800C3600.zero20 = -value->rotationZ;
+                        D_800C3600.angle24 = value->rotationX;
+                        D_800C3600.heading28 = value->rotationY;
+                        D_800C3600.adjustment2C = parameter3C;
+                        D_800C3600.adjustment30 = parameter40;
+                        D_800C3600.y += value->verticalOffset;
+                    }
+                    if (D_800C3671 == 0) func_1512D560((u8 *)camera, 7, &D_800C3600);
+                } else if (descriptor->kind == 3) {
+                    linked = (SequenceLinkedObject49D30 *)func_151149AC(descriptor->argument);
+                    if (linked == NULL) goto reloadCount;
+                    linked->status4E = 0;
+                    /* Retail performs this byte-mask store twice. */
+                    linked->flags6F &= 0x7F;
+                    linked->flags6F &= 0x7F;
+
+                    linked->x = (s16)(s32)((SequenceAppliedValues49D30 *)D_800C3958[group])[index].x;
+                    value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                    linked->y = (s16)(s32)(value->verticalOffset + value->y);
+                    linked->z = (s16)(s32)((SequenceAppliedValues49D30 *)D_800C3958[group])[index].z;
+                    linked->rotationX = ((SequenceAppliedValues49D30 *)D_800C3958[group])[index].rotationX;
+                    linked->rotationY = ((SequenceAppliedValues49D30 *)D_800C3958[group])[index].rotationY;
+                    linked->rotationZ = ((SequenceAppliedValues49D30 *)D_800C3958[group])[index].rotationZ;
+                    value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                    if (value->scaleX != -9999.0f) {
+                        linked->scaleX = value->scaleX * 0.01f;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                    }
+                    if (value->scaleY != -9999.0f) {
+                        linked->scaleY = value->scaleY * 0.01f;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                    }
+                    if (value->scaleZ != -9999.0f) {
+                        linked->scaleZ = value->scaleZ * 0.01f;
+                        value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                    }
+                    intensity = (s32)value->parameter34;
+                    if (intensity >= 256) linked->intensity = 255;
+                    else if (intensity < 0) linked->intensity = 0;
+                    else linked->intensity = intensity;
+                } else if (descriptor->kind == 2) {
+                    func_1502178C((struct127 *)func_15083E90(descriptor->argument), group, index);
+                } else if (descriptor->kind == 4) {
+                    /* Preserve the local triplet that retail does not publish. */
+                    retainedTriplet[0] = descriptor->argument;
+                    retainedTriplet[1] = descriptor->argument;
+                    retainedTriplet[2] = descriptor->argument;
+                    goto nextRecord;
+                } else if (descriptor->kind == 5) {
+                    value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
+                    if (!(value->parameter34 >= 1.0f)) goto nextRecord;
+                    func_1517D5FC((s16)(s32)value->x, (s16)(s32)value->y, (s16)(s32)value->z,
+                        0, (s32)value->scaleX, (s32)value->scaleY);
+                }
+reloadCount:
+                limit = *count;
+nextRecord:
+                index++;
+            } while (index < limit);
+        }
+        pass++;
+    } while (pass != 2);
+    D_800C3638 = 1;
 }
 
 /* Unfinished body; retain the original actor, slot and index input ABI. */

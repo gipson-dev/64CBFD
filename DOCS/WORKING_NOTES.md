@@ -1,11 +1,19 @@
 # Working Notes
 
+## Two-pass sequence application match - 2026-12-12
+
+[Note 3004](WORKING_NOTES/3004-game-two-pass-sequence-application-guarded-match-20261212.md): `func_15020EC4` matches all 562 words with its natural 200-byte frame and 416 checked scheduling/capture/binding rows. Both source owners, four original caller windows, guest/native checks and complete image/object audits pass. Total **4,965 / 5,527 (89.83%)**, Game **4,292 / 4,854 (88.42%)**, zero drift; **286 more** to the active 95% threshold.
+
+- [x] Recover, qualify, bank, adopt and recount two-pass sequence application.
+- [ ] Continue ordinary Game matching; qualify `func_1502178C` and retain private holds uncredited.
+
+
 ## Segment-cache builder match - 2026-12-12
 
 [Note 3003](WORKING_NOTES/3003-game-segment-cache-guarded-match-20261212.md): `func_15020878` matches all 403 words with its natural 288-byte frame and 335 checked scheduling/capture/literal-binding rows. The real coordinate child and evaluator cache gate, guest/native checks, complete image and all-object audits pass. Total **4,964 / 5,527 (89.81%)**, Game **4,291 / 4,854 (88.40%)**, zero drift; **287 more** to the active 95% threshold.
 
 - [x] Recover, qualify, bank, adopt and recount the segment-cache builder.
-- [ ] Continue ordinary Game matching; qualify `func_15020EC4` and retain private holds uncredited.
+- [x] Qualified `func_15020EC4`; see Note 3004. Private holds remain uncredited.
 
 
 ## Cumulative path-length initializer match - 2026-12-12
