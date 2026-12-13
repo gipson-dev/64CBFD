@@ -1,11 +1,20 @@
 # Update Log
 
+## Mesh vertex updater held for stack contract - 2026-12-13
+
+[Note 3019](WORKING_NOTES/3019-game-mesh-vertex-update-stack-contract-hold-20261213.md): `func_1511B7D4` has a private natural 148-word / 144-byte candidate, with all 83 neighbors fixed. The original dispatcher admits a path that consumes uninitialized parent/cursor stack slots; eight complete original guest runs expose the priming dependency. It remains uninstalled and uncredited. Seven private holds are preserved. Total stays **4,979 / 5,527 (90.09%)**, zero drift; **272 more** to active 95%.
+
+- [x] Bank the candidate, one packet-only review and original caller witnesses.
+- [ ] Resolve the mesh updater's nonzero+3C stack/source contract before adoption.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Radial effect burst match - 2026-12-13
 
 [Note 3018](WORKING_NOTES/3018-game-radial-effect-burst-match-20261213.md): `func_1514AB5C` now emits its complete 144-word burst with a 208-byte frame, 139 direct C words and five checked scheduling guards. A fail-closed pool check reuses its seven original literals; the caller's corrected float Z/signed count interface leaves all seven caller-owner functions byte fixed. Guest/native, original caller, both padders, actual Make and complete-image checks pass. Total **4,979 / 5,527 (90.09%)**, Game **4,306 / 4,854 (88.71%)**, zero drift; **272 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the radial burst and its caller ABI repair.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Screened and banked `func_1511B7D4` as an uncredited hold; see Note 3019. Active 95% continues.
 
 
 ## Four-channel view callback match - 2026-12-13
