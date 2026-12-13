@@ -1,11 +1,19 @@
 # PC Port Roadmap located in another project folder
 
+## Sequence-event dispatch match - 2026-12-13
+
+[Note 3009](WORKING_NOTES/3009-game-sequence-event-dispatch-guarded-match-20261213.md): `func_150242F8` matches all 197 retail words with its natural 152-byte frame and 137 checked rows, with no insertion or omission. Both real queue helpers, all seven caller sites, both source owners, guest/native and complete-image checks pass. Total **4,970 / 5,527 (89.92%)**, Game **4,297 / 4,854 (88.52%)**, zero drift; **281 more** to active 95%.
+
+- [x] Recover, qualify, bank, adopt and recount the sequence-event dispatcher.
+- [ ] Continue ordinary Game matching at `func_1502BEE4`; retain private holds and the ASM inventory audit.
+
+
 ## Sequence-sound callback match - 2026-12-13
 
 [Note 3008](WORKING_NOTES/3008-game-sequence-sound-callback-guarded-match-20261213.md): `func_150238D8` matches all 182 retail words from complete semantic C, its natural 24-byte frame, 58 checked rows and one register-copy insertion. Actual indirect registration/dispatch, both owner profiles, guest/native and whole-image audits pass. Total **4,969 / 5,527 (89.90%)**, Game **4,296 / 4,854 (88.50%)**, zero drift; **282 more** to active 95%.
 
 - [x] Recover, qualify, bank, adopt and recount the sequence-sound callback.
-- [ ] Continue ordinary Game matching at `func_150242F8`; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150242F8`; see Note 3009. Private holds remain uncredited.
 
 
 ## Path-coordinate transform match - 2026-12-13

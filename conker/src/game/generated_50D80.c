@@ -338,8 +338,99 @@ void func_150241B4(Struct15024130 *entries, s32 *count, s32 value,
     *count = *count + 1;
 }
 
-s32 func_150242F8() {
-    return 0;
+extern u8 D_800C3C8C, D_800C35EA[], D_800C3638, D_800C363A[], D_800C35C0[];
+extern s32 D_800C35B8[];
+
+/* Submit crossed sequence events in the opcode-0x11 or ordinary-event pass.
+ * A capacity flush drops the event that triggered it, as the original helper does.
+ */
+void func_150242F8(s32 pass, s32 group) {
+    SequenceSearchRecord50D80 **streamCell;
+    SequenceSearchRecord50D80 *base;
+    SequenceSearchRecord50D80 *event;
+    s32 queuedCount;
+    s32 time;
+    s32 now;
+    s32 channel;
+    /* The command index dies before the same word carries its next byte delta. */
+    s32 indexOrDelta;
+    s32 offset;
+    u32 count;
+    s32 channels;
+
+    if (D_800C3C8C == 2 || D_800C35EA[group] != 1 || D_800C3C9A == 0) return;
+    D_800C3638 = 0;
+    queuedCount = 0;
+    channels = D_800C363A[group];
+    channel = 0;
+    if (channels > 0) {
+        streamCell = D_800C3688[group];
+        do {
+            base = *streamCell;
+            if (base != NULL) {
+                now = D_800C35B0[group];
+                if (D_800C35B8[group] != now) {
+                    event = base + 4;
+                    count = D_800C35D8[group][channel];
+                    offset = (s32)((u8 *)event - (u8 *)base);
+                    indexOrDelta = offset >> 3;
+                    /* Markers are signed halfwords; accumulated event time is 32 bits. */
+                    time = base->value;
+                    if ((u32)indexOrDelta < count) {
+                        do {
+                            if (event->delta == 0 && event->tag == 0) {
+                                time = event->value;
+                            } else {
+                                if (now >= time && D_800C35B8[group] < time) {
+                                    while ((u32)indexOrDelta < count) {
+                                        if ((pass == 0 && event->tag != 0x11) ||
+                                            (pass == 1 && event->tag == 0x11)) {
+                                            func_150241B4(D_800C3D50, &queuedCount, (s32)event,
+                                                channel, indexOrDelta, time, group);
+                                        }
+                                        indexOrDelta = event->delta;
+                                        if (indexOrDelta != 0 || (indexOrDelta == 0 && event->tag == 0)) break;
+                                        event++;
+                                        offset = (s32)((u8 *)event - (u8 *)*streamCell);
+                                        count = D_800C35D8[group][channel];
+                                        indexOrDelta = offset >> 3;
+                                    }
+                                    /* Dispatch can change the live clock and sequence tables. */
+                                    now = D_800C35B0[group];
+                                }
+                                if (now < time) break;
+                                indexOrDelta = event->delta;
+                                count = D_800C35D8[group][channel];
+                                offset = (s32)((u8 *)event - (u8 *)*streamCell);
+                                if (indexOrDelta == 0) {
+                                    do {
+                                        if (event->tag == 0) {
+                                            time = event->value;
+                                            break;
+                                        }
+                                        offset += 8;
+                                        event++;
+                                        indexOrDelta = event->delta;
+                                        if ((u32)(offset >> 3) >= count) break;
+                                    } while (indexOrDelta == 0);
+                                }
+                                time = (s32)((u32)time + indexOrDelta);
+                            }
+                            offset += 8;
+                            indexOrDelta = offset >> 3;
+                            event++;
+                        } while ((u32)indexOrDelta < count);
+                        channels = D_800C363A[group];
+                    }
+                }
+            }
+            channel++;
+            streamCell++;
+        } while (channel < channels);
+    }
+    func_15024130(queuedCount, group);
+    D_800C3638 = 1;
+    if (pass == 0) D_800C35C0[group] = 1;
 }
 
 s32 func_1502460C() {

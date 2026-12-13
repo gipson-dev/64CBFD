@@ -139,7 +139,7 @@ s32 func_150238D0();
 void func_15022234(s32);
 void func_15022248(s32);
 void func_1501E81C(s32, s32);
-s32 func_150242F8();
+void func_150242F8(s32, s32);
 s32 func_1501EC38();
 void func_15022848(s32 index);
 void func_15022754(s32);
@@ -632,7 +632,7 @@ void func_1501DAAC(s32 slot) {
 extern s32 D_800C3640[], D_800C35B0[], D_800BEA08;
 extern struct127 D_800CC2D0[];
 extern u8 D_800C3E78;
-s32 func_150242F8();
+void func_150242F8(s32, s32);
 s32 func_1501EC38();
 void func_15020EC4(s32);
 s32 func_150229E4(struct127 *actor);
