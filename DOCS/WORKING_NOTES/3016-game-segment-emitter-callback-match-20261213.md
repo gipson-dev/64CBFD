@@ -174,5 +174,5 @@ files, frozen Release or saves change. Six private holds, known C deferrals
 and the 27-function original ASM boundary audit remain open and uncredited.
 
 - [x] Qualify, bank, adopt and recount `func_150B6110`.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_150E1860`; see [Note 3017](3017-game-four-channel-view-callback-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.

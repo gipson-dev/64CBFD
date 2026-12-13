@@ -1,11 +1,19 @@
 # Documentation
 
+## Four-channel view callback match - 2026-12-13
+
+[Note 3017](WORKING_NOTES/3017-game-four-channel-view-callback-match-20261213.md): `func_150E1860` replaces its zero-return stub with the complete 147-word callback, 104-byte frame and one alignment word. Seventeen checked rows normalize a saved-register cycle, independent schedules and a legal array-end binding; no insertion, omission or profile change. Original script wrappers/smoother, caller, SDK32, guest/native, both padders and complete-image checks pass. Total **4,978 / 5,527 (90.07%)**, Game **4,305 / 4,854 (88.69%)**, zero drift; **273 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the four-channel callback.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Segment emitter callback match - 2026-12-13
 
 [Note 3016](WORKING_NOTES/3016-game-segment-emitter-callback-match-20261213.md): `func_150B6110` replaces its zero-return stub with the complete 208-word segment callback and 200-byte frame. Thirteen checked slots move only two independent descriptor stores; no insertion, omission or profile change. Caller, SDK32, guest/native, both padders and complete-image checks pass. Total **4,977 / 5,527 (90.05%)**, Game **4,304 / 4,854 (88.67%)**, zero drift; **274 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the segment emitter callback.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150E1860`; see Note 3017. Active 95% continues; private holds remain uncredited.
 
 
 ## Particle preset packet natural match - 2026-12-13

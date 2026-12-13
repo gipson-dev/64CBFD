@@ -54868,3 +54868,20 @@ generated_E2DA0,func_150B6110,0x140,0xA3B800B7,0xA3AE00B5,-,-,Normalize two inde
 generated_E2DA0,func_150B6110,0x144,0xA3B900B8,0xA3AF00B6,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x148,0xE7A0008C,0xA3B800B7,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
 generated_E2DA0,func_150B6110,0x14c,0xE7A00090,0xA3B900B8,-,-,Normalize two independent disjoint segment descriptor float stores,,,false
+generated_10ED10,func_150E1860,0x74,0x3C170000,0x3C170000,R_MIPS_HI16:D_800889D0,R_MIPS_HI16:D_800889E0,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x78,0x3C1E8002,0x3C168002,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x84,0xAEAF0084,0x0000F025,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x88,0x0000B025,0xAEAF0084,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x8C,0x26730000,0x36D61010,R_MIPS_LO16:D_800889C0,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x90,0x26100000,0x26F70000,R_MIPS_LO16:D_800889A0,R_MIPS_LO16:D_800889E0,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x94,0x26310000,0x26520000,R_MIPS_LO16:D_80088990,R_MIPS_LO16:D_800889D0,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x9C,0x26520000,0x26310000,R_MIPS_LO16:D_800889D0,R_MIPS_LO16:D_80088990,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xA0,0x26F70010,0x26100000,R_MIPS_LO16:D_800889D0,R_MIPS_LO16:D_800889A0,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xA4,0x37DE1010,0x26730000,-,R_MIPS_LO16:D_800889C0,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xCC,0x24160001,0x241E0001,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xD0,0x031EC825,0x0316C825,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xE0,0x8E050000,0xE7B80010,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xE4,0xE7B80010,0xC6A407B4,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xE8,0xC6A407B4,0x4407B000,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0xEC,0x4407B000,0x8E050000,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
+generated_10ED10,func_150E1860,0x1B0,0x16C00006,0x17C00006,-,-,Normalize view channel saved-register cycle and independent setup schedule,,,false
