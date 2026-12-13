@@ -1,11 +1,19 @@
 # PC Port Roadmap located in another project folder
 
+## Sequence-sound callback match - 2026-12-13
+
+[Note 3008](WORKING_NOTES/3008-game-sequence-sound-callback-guarded-match-20261213.md): `func_150238D8` matches all 182 retail words from complete semantic C, its natural 24-byte frame, 58 checked rows and one register-copy insertion. Actual indirect registration/dispatch, both owner profiles, guest/native and whole-image audits pass. Total **4,969 / 5,527 (89.90%)**, Game **4,296 / 4,854 (88.50%)**, zero drift; **282 more** to active 95%.
+
+- [x] Recover, qualify, bank, adopt and recount the sequence-sound callback.
+- [ ] Continue ordinary Game matching at `func_150242F8`; retain private holds and the ASM inventory audit.
+
+
 ## Path-coordinate transform match - 2026-12-13
 
 [Note 3007](WORKING_NOTES/3007-game-path-coordinate-transform-guarded-match-20261213.md): `func_15022BA4` matches all 432 retail words from complete semantic C with its natural 184-byte frame, 387 checked rows and fourteen address/cursor/spill insertions. Both owner profiles, actual caller/setter, guest/native and full-image audits pass. Total **4,968 / 5,527 (89.89%)**, Game **4,295 / 4,854 (88.48%)**, zero drift; **283 more** to active 95%.
 
 - [x] Recover, qualify, bank, adopt and recount the path-coordinate transform.
-- [ ] Continue ordinary Game matching at `func_150238D8`; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150238D8`; see Note 3008. Private holds remain uncredited.
 
 
 ## Actor focus query match - 2026-12-12

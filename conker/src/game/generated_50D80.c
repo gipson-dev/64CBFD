@@ -16,7 +16,117 @@ s32 func_1502A8A0();
 void func_150238D0() {
 }
 
-s32 func_150238D8() {
+typedef struct {
+    u8 group;
+    u8 channel;
+    u8 stopAtSequenceEnd;
+    u8 retained03;
+    u16 remaining;
+    u16 duration;
+    u16 fadeIn;
+    u16 fadeOut;
+    u16 volume;
+    u8 sequenceId;
+    u8 retained0F;
+} SequenceSoundState50D80;
+
+typedef struct {
+    u16 soundId;
+    s16 x, y, z;
+    u16 range;
+    s16 falloff;
+    s32 volume;
+    u32 flags;
+    s32 callback;
+    SequenceSoundState50D80 *state;
+    s32 userData;
+    s16 cents;
+    u8 pan, mix;
+    u16 handle, retained26;
+    s32 retained28;
+    f32 pitch;
+} SequenceSoundRecord50D80;
+
+typedef struct {
+    f32 x, y, z;
+    u8 retained0C[0x2C];
+    f32 verticalOffset;
+    u8 retained3C[8];
+} SequenceSoundValues50D80;
+
+extern s32 D_800C35B0[], D_800C3640[], D_800BE9E4;
+extern u8 D_800C35E8[], D_800C3C88, D_800C3C89;
+extern u8 *D_800C3958[];
+void func_10004074(void *allocation);
+
+/* func_1000FA64 registers this callback with the sound state at record+0x18.
+ * func_10011624 supplies volume and sound-ID outputs in words three and seven.
+ * Return one after releasing the state, asking that dispatcher to remove it.
+ */
+s32 func_150238D8(SequenceSoundRecord50D80 *record, s32 *callbackValue,
+        s32 *volume, s32 *pan, s32 *cents, s32 *mix, u16 *soundId) {
+    SequenceSoundState50D80 *state;
+    SequenceSoundValues50D80 *values;
+    s32 remaining;
+    s32 fade;
+    s32 duration;
+    u32 baseVolume;
+
+    state = record->state;
+    if ((state->stopAtSequenceEnd != 0 &&
+         D_800C35B0[state->group] >= D_800C3640[state->group]) ||
+        (record->flags & 0x80) != 0) {
+        *volume = 0;
+        *soundId = 0;
+        func_10004074(state);
+        return 1;
+    }
+    /* D_800C35E8 holds the active sequence ID for each group. */
+    if (state->sequenceId == D_800C35E8[state->group] &&
+        D_800C3958[state->group] != NULL) {
+        record->x = (s16)(s32)((SequenceSoundValues50D80 *)D_800C3958[state->group])[state->channel].x;
+        values = &((SequenceSoundValues50D80 *)D_800C3958[state->group])[state->channel];
+        record->y = (s16)(s32)(values->verticalOffset + values->y);
+        record->z = (s16)(s32)((SequenceSoundValues50D80 *)D_800C3958[state->group])[state->channel].z;
+    }
+    remaining = state->remaining;
+    if (remaining != 0xFFFF) {
+        if (D_800BE9E4 < remaining) {
+            /* The retail SUBU and SH wrap even for a negative frame step. */
+            state->remaining = (u32)remaining - (u32)D_800BE9E4;
+        } else {
+            *volume = 0;
+            *soundId = 0;
+            func_10004074(state);
+            return 1;
+        }
+    }
+    baseVolume = state->volume;
+    *volume = baseVolume;
+    fade = state->fadeOut;
+    remaining = state->remaining;
+    if (remaining < fade) {
+        if (remaining != 0) {
+            *volume = (baseVolume * (u32)remaining) / (u32)fade;
+        }
+    } else {
+        fade = state->fadeIn;
+        if (fade != 0) {
+            duration = state->duration;
+            if (duration - fade < remaining) {
+                *volume = ((u32)*volume * ((u32)duration - (u32)remaining)) / (u32)fade;
+            }
+        }
+    }
+    if (state->remaining != 0xFFFF && D_800C3C88 != 0) {
+        *volume = ((u32)*volume * D_800C3C89) / 30U;
+        if (D_800BE9E4 >= D_800C3C89) {
+            *volume = 0;
+            *soundId = 0;
+            func_10004074(state);
+            return 1;
+        }
+    }
     return 0;
 }
 
