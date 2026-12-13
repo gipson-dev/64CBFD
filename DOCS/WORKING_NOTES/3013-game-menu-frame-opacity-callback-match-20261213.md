@@ -138,5 +138,5 @@ and the final 27 ASM boundary audit remain open. There is no hardware,
 gameplay, full-other-parent or all-FCSR acceptance claim.
 
 - [x] Qualify, bank, adopt and recount `func_150B6E3C`.
-- [ ] Qualify the next ordinary Game routine toward intermediate 90% and active 95%.
+- [x] Qualified `func_15172F70` and reached intermediate 90%; see [Note 3014](3014-game-white-view-overlay-natural-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds and the original ASM boundary audit.

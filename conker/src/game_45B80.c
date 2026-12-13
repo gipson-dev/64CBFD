@@ -133,7 +133,7 @@ Gfx *func_151D5E90(Gfx *commands, u32 texture_address, u32 unused0, u32 unused1)
 s32  func_151D61B0(s32 arg0);
 s32  func_1501A680(s32 arg0);
 Gfx *func_1517E28C(Gfx *commands, s32 category);
-s32  func_15172F70(s32 arg0);
+Gfx *func_15172F70(Gfx *commands);
 s32  func_15181EE0(s32 arg0);
 Gfx *func_1517F564(Gfx *commands);
 s32  func_1508FD38(s32 arg0);
@@ -550,7 +550,7 @@ s32 func_150198FC(Gfx *commands) {
     }
     if (func_1517EFAC(0) == 0) {
         commands = func_1517E28C(commands, D_800BE9F0);
-        commands = (Gfx *)func_15172F70((s32)commands);
+        commands = func_15172F70(commands);
         commands = (Gfx *)func_15181EE0((s32)commands);
     }
     commands = func_1517F564(commands);

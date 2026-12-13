@@ -1,11 +1,19 @@
 # Working Notes
 
+## White view overlay natural match - 2026-12-13
+
+[Note 3014](WORKING_NOTES/3014-game-white-view-overlay-natural-match-20261213.md): `func_15172F70` replaces its zero-return stub with the complete white view overlay. All 219 body words, zero-byte frame and alignment match naturally with zero guards. The typed caller repair preserves its entire 16-function object; SDK32, caller, guest/native, both padders and complete-image checks pass. Total **4,975 / 5,527 (90.01%)**, Game **4,302 / 4,854 (88.63%)**, zero drift; intermediate 90% reached and **276 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the white view overlay; reach intermediate 90%.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Menu frame and opacity callback match - 2026-12-13
 
 [Note 3013](WORKING_NOTES/3013-game-menu-frame-opacity-callback-match-20261213.md): `func_150B6E3C` replaces its zero-return stub with a typed menu animation callback. Its 152-word body and zero-byte frame match with 114 checked rows, no insertion or omission. Four authentic registry callers, SDK32, guest/native, both padders and complete-image checks pass. Total **4,974 / 5,527 (89.99%)**, Game **4,301 / 4,854 (88.61%)**, zero drift; **277 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the menu frame/opacity callback.
-- [ ] Continue ordinary Game matching; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_15172F70`; see Note 3014. Intermediate 90% reached; private holds remain uncredited.
 
 
 ## Orientation matrix natural match - 2026-12-13
