@@ -1,11 +1,19 @@
 # Documentation
 
+## Per-player effect reset match - 2026-12-14
+
+[Note 3028](WORKING_NOTES/3028-game-per-player-effect-reset-match-20261214.md): `func_150006E0` matches its 150-word body, two alignment words and original 48-byte frame. The 136 unguarded words and 14 register/relocation rows pass guest/native, both actual caller windows, five GNU carry layouts, both padders and complete-image gates. All three neighbors stay fixed. Total **4,988 / 5,527 (90.25%)**, Game **4,315 / 4,854 (88.90%)**, zero drift; **263 more** to active 95%. Private holds and frozen host Release/saves remain protected.
+
+- [x] Qualify, bank, adopt and recount the per-player effect reset.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Attached owner effect factory match - 2026-12-14
 
 [Note 3027](WORKING_NOTES/3027-game-attached-owner-effect-factory-match-20261214.md): `func_150F0BEC` matches all 151 words with its original 176-byte frame, 127 direct C words and 24 derived register-allocation guards. Guest/native, the actual 31-word caller, both padders and complete-image gates pass. The rebuilt caller owner and 43 root neighbors stay fixed. Total **4,987 / 5,527 (90.23%)**, Game **4,314 / 4,854 (88.88%)**, zero drift; **264 more** to active 95%. Private holds and frozen host Release/saves remain protected.
 
 - [x] Qualify, bank, adopt and recount the attached owner effect factory.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150006E0`; see Note 3028. The active 95% goal and private holds continue.
 
 
 ## Transformed vertex quad match - 2026-12-14
