@@ -55156,3 +55156,5 @@ generated_EB340,func_150BE494,0x2D8,0xa7af005a,0xa7b90086,-,-,Restore independen
 generated_EB340,func_150BE494,0x2DC,0x240a0003,0xa7af005a,-,-,Restore independent argument setup order for the actor effect trails,,,false
 generated_EB340,func_150BE494,0x334,0x02002825,0x27a40058,-,-,Restore independent argument setup order for the actor effect trails,,,false
 generated_EB340,func_150BE494,0x338,0x27a40058,0x02002825,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_11C2B0,func_150F1D10,0x164,0xe7a0005c,0xe7a00058,-,-,Retain private random scale spill at the original stack offset,,,false
+generated_11C2B0,func_150F1D10,0x168,0xc7b2005c,0xc7b20058,-,-,Reload private random scale from the original stack offset,,,false

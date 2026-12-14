@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Elevated effect bursts - 2026-12-14
+
+[Note 3043](WORKING_NOTES/3043-game-elevated-effect-bursts-match-20261214.md) covers `func_150F1D10`. The original 248-word slot matches. IDO emits 246 words directly, with two checked offsets for the random scale's stack slot.
+
+Total **5,003 / 5,527 (90.52%)**, Game **4,330 / 4,854 (89.20%)**, zero address drift. **248 more** matches reach 95%.
+
+- [x] Verify the elevated origin, audio request, two random draws for the burst and both output records.
+- [ ] Check `func_151D22B0` against the current build. Keep the 95% goal and the private holds open.
+
 ## Actor effect bursts - 2026-12-14
 
 [Note 3042](WORKING_NOTES/3042-game-actor-effect-bursts-match-20261214.md) covers `func_150BE494`. IDO emits 207 of 238 body words directly. Scheduling guards move five independent instructions across 31 positions. The final body and its alignment word match the original.
@@ -7,7 +16,7 @@
 Total **5,002 / 5,527 (90.50%)**, Game **4,329 / 4,854 (89.18%)**, zero address drift. **249 more** matches reach 95%.
 
 - [x] Verify the original actor call, point and model bursts, and trail selectors 0, 2 and 10.
-- [ ] Check `func_150F1D10` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_150F1D10` in Note 3043. The 95% goal continues.
 
 ## Clipped effect rectangles - 2026-12-14
 

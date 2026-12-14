@@ -1006,8 +1006,101 @@ void func_150F1CB0(u8 *arg0) {
     }
 }
 
-s32 func_150F1D10() {
-    return 0;
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread, alternateChance;
+    u8 identity;
+} ExtendedPointConfiguration161520;
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} BurstConfiguration15152190;
+typedef struct { s32 kind; u16 value; u8 command; s32 count; } PointModifier161520;
+extern s32 D_800A18C0[], D_800A18D8[];
+extern f32 D_800A18CC[], D_800A18E0[];
+extern f32 D_800A18FC, D_800A1900, D_800A1904, D_800A1908;
+extern f32 D_800A190C, D_800A1910, D_800A1914, D_800A1918;
+void func_151D5404(f32 *, f32, f32, f32, s32, s32, u8, s32);
+void func_151D5334(f32 *, f32, f32, f32, s32, u8, s32);
+void func_151D5514(f32 *, u8, s32);
+void func_151D3FF4(f32 *, u8, s32);
+u8 *func_151541B8(f32 *, f32, f32, f32, f32, u8, s32);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_1515080C(ExtendedPointConfiguration161520 *, s32 *, f32 *, s32,
+    PointModifier161520 *, s32, u8, u8, s8, void *, f32, u8, u8, u8, s32);
+void func_15152190(BurstConfiguration15152190 *, s32 *, f32 *, s32, f32, u8, u8, s32);
+
+/* Raise the effect origin before submitting the position, sound and burst requests. */
+void func_150F1D10(struct127 *actor, u8 channel, s32 context) {
+    union { struct17 point; f32 v[3]; } origin;
+    f32 scale;
+    ExtendedPointConfiguration161520 points;
+    BurstConfiguration15152190 models;
+
+    if (actor == NULL) return;
+    origin.v[0] = actor->x_position;
+    origin.v[1] = actor->y_position + 20.0f;
+    origin.v[2] = actor->z_position;
+    scale = (actor->xz_scale + actor->y_scale) * 0.5f;
+    func_151D5404(origin.v, 506.0f, 1013.0f, 0.00098716683f, 15, 20, channel, context);
+    func_151D5334(origin.v, 506.0f, 1013.0f, 0.00098716683f, 5, channel, context);
+    func_151D5514(origin.v, channel, context);
+    func_10010F88((func_150ADA20() & 8) + 0x2B6, 0x7FFF, 0, 0, 0,
+                  (s32)origin.v[0], (s32)origin.v[1], (s32)origin.v[2], 4000, 6000);
+    func_151D3FF4(origin.v, channel, context);
+    {
+        /* Sample the scale before drawing the unsigned radius. */
+        f32 randomScale = func_150ADA68();
+        func_151541B8(origin.v, randomScale * 4.0f + 12.0f, 1.6409999f,
+                      ((u32)func_150ADA20() % 56U) + 200U, 0.0f, channel, context);
+    }
+
+    points.count = 3;
+    points.countRange = 0;
+    points.position = origin.point;
+    points.angle = 0;
+    points.angleRange = 255;
+    points.pitch = -64;
+    points.pitchRange = 44;
+    points.speed = 30.0f;
+    points.speedRange = 20.0f;
+    points.vertical = D_800A18FC;
+    points.verticalRange = D_800A1900;
+    points.lifetime = 60;
+    points.lifetimeRange = 20;
+    points.scale = (f32)1 * scale;
+    points.scaleRange = (f32)0 * scale;
+    points.spread = D_800A1904;
+    points.alternateChance = 0.0f;
+    points.identity = 12;
+    func_1515080C(&points, D_800A18C0, D_800A18CC, 3, NULL, 0, 0, 1, -1,
+                  NULL, 0.0f, 0, 0, channel, context);
+
+    models.count = 5;
+    models.countRange = 3;
+    models.position = origin.point;
+    models.angle = 0;
+    models.angleRange = 255;
+    models.pitch = -64;
+    models.pitchRange = 30;
+    models.speed = 25.0f;
+    models.speedRange = 15.0f;
+    models.vertical = D_800A1908;
+    models.verticalRange = D_800A190C;
+    models.lifetime = 70;
+    models.lifetimeRange = 20;
+    models.scale = D_800A1910;
+    models.scaleRange = D_800A1914;
+    models.spread = D_800A1918;
+    func_15152190(&models, D_800A18D8, D_800A18E0, 2, 0.0f, 0, channel, context);
 }
 
 extern struct127 D_800CC2D0[26];
