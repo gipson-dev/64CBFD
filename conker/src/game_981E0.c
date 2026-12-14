@@ -57,7 +57,7 @@ s32 func_1506CE6C();
 s32 func_1506D2E8();
 s32 func_1506D584();
 void func_1506D958(void);
-s32 func_1506DE84();
+void func_1506DE84(void);
 void func_1506E0EC(void);
 void func_1506E2CC(void);
 s32 func_1506E46C(s32 arg0, s32 arg1, s32 arg2);
@@ -842,15 +842,72 @@ void func_1506DE04(void) {
     }
 }
 
-// jump table
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506DE84.s. */
-s32 func_1506DE84() {
-    return 0;
+extern f32 D_80099D8C, D_80099D90, D_80099D94;
+s32 func_151875E0(f32, f32, f32, s32, s32, s32, f32, f32);
+void func_1516F1C0(s32, s32, s32, s32);
+void func_1516F2F8(s32, s32, s32, s32, s32, s32);
+void func_150AFE64(s32);
+void func_150AFDB0(void);
+
+/* Animation command 0x4E selects an effect from the event payload.
+ * The random variant replaces the payload before invoking the next handler. */
+void func_1506DE84(void) {
+    switch (D_800D1580) {
+    case 0:
+        if (0.0f == D_800D154C->unk28) {
+            f32 scale = D_80099D8C;
+            func_151875E0(D_800D154C->x_position, D_800D154C->y_position,
+                          D_800D154C->z_position, 30, 30, 7, scale, scale);
+        }
+        break;
+    case 1:
+        if ((func_150ADA20() & 0xFF) < 64U) {
+            func_151875E0(D_800D154C->x_position, D_800D154C->y_position,
+                          D_800D154C->z_position, 10, 20, 7, D_80099D90, D_80099D94);
+            D_800D1580 = 0x106;
+            func_1506BA4C(300, 1800);
+        }
+        break;
+    case 2:
+        func_1516F1C0(D_800C3E78, 16, 255, 0);
+        break;
+    case 3:
+        func_1516F1C0(D_800C3E78, 40, 255, 0);
+        break;
+    case 4:
+        func_1516F1C0(D_800C3E78, 40, 255, 0);
+        break;
+    case 5:
+        func_1516F2F8(D_800C3E78, 30, 20, 2, 255, 0);
+        break;
+    case 6:
+        func_1516F2F8(D_800C3E78, 18, 12, 2, 255, 0);
+        break;
+    case 7:
+        func_1516F2F8(D_800C3E78, 60, 120, 2, 255, 0);
+        break;
+    case 8:
+        func_1506E0EC();
+        break;
+    case 9:
+        func_150AFE64(0);
+        break;
+    case 10:
+        func_150AFE64(1);
+        break;
+    case 11:
+        func_1506E2CC();
+        break;
+    case 12:
+        func_1516F2F8(D_800C3E78, 18, 12, 0, 255, 0);
+        break;
+    case 13:
+        func_150AFDB0();
+        break;
+    }
 }
 
-
 extern f32 D_80099D98, D_80099D9C;
-s32 func_151875E0(f32, f32, f32, s32, s32, s32, f32, f32);
 
 /* Emit four corner effects and a quad at the captured actor height.
  * Reload actor and matrix pointers around the callbacks.

@@ -1,5 +1,14 @@
 # Documentation
 
+## Animation effect dispatcher - 2026-12-14
+
+[Note 3032](WORKING_NOTES/3032-game-animation-effect-dispatch-match-20261214.md) covers `func_1506DE84`. All 154 words match directly from C. The animation walker dispatches command `0x4E` through the original 14-way effect table.
+
+Total **4,992 / 5,527 (90.32%)**, Game **4,319 / 4,854 (88.98%)**, zero address drift. **259 more** matches reach 95%.
+
+- [x] Qualify, bank, install and recount the animation effect dispatcher.
+- [ ] Check `func_1510C8A8` against the current build. Keep the 95% goal and the private holds open.
+
 ## Material animation updater - 2026-12-14
 
 [Note 3031](WORKING_NOTES/3031-game-material-animation-match-20261214.md) covers the 154-word match for `func_1511A494`, including the queue behavior on allocation failure. IDO emits 152 words directly. Two guards reorder independent address additions. The other 83 functions in the object are unchanged.
@@ -7,7 +16,7 @@
 Total **4,991 / 5,527 (90.30%)**, Game **4,318 / 4,854 (88.96%)**, zero address drift. **260 more** matches reach 95%.
 
 - [x] Qualify, bank, install and recount the material animation updater.
-- [ ] Continue Game matching toward 95% and preserve the private holds and ASM audit.
+- [x] Qualified `func_1506DE84` in Note 3032. The 95% goal continues.
 
 ## Actor water and script flags match - 2026-12-14
 
