@@ -151,5 +151,5 @@ and saves are unchanged. All seven private holds, C deferrals and the27-function
 original ASM boundary audit remain open.
 
 - [x] Qualify, bank, adopt and recount `func_1513A24C`.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_1509EFF0`; see [Note3023](3023-game-script-sound-dispatcher-natural-match-20261213.md). Active95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.

@@ -12,8 +12,87 @@ s32 func_1509ED74(s32 arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-s32 func_1509EFF0() {
-    return 0;
+extern s32 D_800D3840;
+u16 func_10010F30();
+u32 func_1509F354();
+s32 func_1509F47C();
+u16 func_1509F4E8();
+u16 func_1509F5A8();
+void func_1509F5F4();
+u16 func_1509F6B0();
+s32 func_1509F6E8();
+void func_15103C14();
+
+/* These promoted interfaces preserve full O32 words at the script boundary;
+ * each provider narrows its named byte/halfword parameters on entry.
+ * Dispatch the sound record and wrap ordinary handles in the script tag. */
+u32 func_1509EFF0(s32 sound, s32 *record) {
+    u32 result;
+    s32 pitch;
+    s32 pan;
+    s32 forced;
+
+    if (D_800D3840 == 1) {
+        result = func_1509F6B0(sound, 0x7FFF, 0, 0x40);
+    } else {
+        result = record[1];
+        switch (result) {
+            case 1:
+                pan = 0x40;
+                if (D_800D3840 >= 4) {
+                    pitch = record[3];
+                    if (D_800D3840 == 5) {
+                        pan = record[4];
+                    }
+                } else {
+                    pitch = 0;
+                }
+                result = func_1509F6B0(sound, record[2], pitch, pan);
+                break;
+            case 0:
+                switch (record[5] & 0xF000) {
+                    case 0x2000:
+                        return func_1509F354(sound, record[2] & 0xFFF,
+                            record[3], record[4], record[5] & 0xFFF,
+                            record[6], record[7]);
+                    case 0x3000:
+                        func_1509F47C(sound, record[2] & 0xFFF, record[4],
+                            record[5] & 0xFFF, record[6], record[7]);
+                        return 0;
+                    case 0x4000:
+                        return func_1509F4E8(sound, record[2] & 0xFFF,
+                            record[4], record[5] & 0xFFF, record[6]);
+                    default:
+                        result = func_1509F5A8(sound, record[2] & 0xFFF, record[4]);
+                        break;
+                }
+                break;
+            case 2:
+                forced = 0;
+                if (D_800D3840 >= 7) {
+                    if (record[6] != 0) {
+                        forced = 1;
+                    }
+                }
+                func_1509F5F4(sound & 0xFFF, record[2], record[3] & 0xFFF,
+                    record[4], record[5], forced);
+                result = 0;
+                break;
+            case 3:
+                result = func_1509F6E8(sound, record[3] & 0xFFF,
+                    record[2], record[4], record[5]);
+                break;
+            case 4:
+                func_15103C14(sound, record[3] & 0xFFF, record[2], record[4], record[5]);
+                return 0x7000;
+            default:
+                return 0;
+        }
+    }
+    if (result != 0) {
+        result = (result << 16) | 0x7000;
+    }
+    return result;
 }
 
 // Matched with the explicit unsigned halfword narrowing used by retail.
@@ -57,8 +136,15 @@ s32 func_10010344(u16, void *, s32, s16, u16);
  * Sound offsets wrap to u16; shift indices follow the N64 modulo-32 rule.
  * A zero byte span retains the original divide trap; an unreachable mask retries.
  * Distance words remain live until the successful selection is submitted. */
-u32 func_1509F354(u32 first, u32 last, u32 mask, u32 volume,
-                  s32 actorKey, s16 distance, u32 farDistance) {
+u32 func_1509F354(first, last, mask, volume, actorKey, distance, farDistance)
+u32 first;
+u32 last;
+u32 mask;
+u32 volume;
+s32 actorKey;
+s16 distance;
+u32 farDistance;
+{
     struct struct127 *actor;
     u8 span;
     u8 selected;
@@ -81,7 +167,14 @@ u32 func_1509F354(u32 first, u32 last, u32 mask, u32 volume,
     return mask;
 }
 
-s32 func_1509F47C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s32 arg5) {
+s32 func_1509F47C(arg0, arg1, arg2, arg3, arg4, arg5)
+s32 arg0;
+s32 arg1;
+s32 arg2;
+s32 arg3;
+s16 arg4;
+s32 arg5;
+{
     s32 temp_v0 = func_151149AC((u8) arg3);
     return func_15114D24(temp_v0, func_1000F568(arg0, (u8) (arg1 - arg0 + 1)), arg2, arg4, arg5, 0);
 }
@@ -93,7 +186,13 @@ typedef struct {
 extern RecordSoundEntry *D_800D3098;
 
 /* Select a sound and submit it at the record position with a bounded distance. */
-u16 func_1509F4E8(s32 first, s32 last, u16 volume, s32 index, u32 distance) {
+u16 func_1509F4E8(first, last, volume, index, distance)
+s32 first;
+s32 last;
+u16 volume;
+s32 index;
+u32 distance;
+{
     RecordSoundEntry *record = &D_800D3098[index];
     s32 limit = record->distanceLimit;
     s32 selected;
@@ -105,11 +204,23 @@ u16 func_1509F4E8(s32 first, s32 last, u16 volume, s32 index, u32 distance) {
     return func_10010F88(selected, volume, 0, 0, 0, record->x, record->y, record->z, distance, limit);
 }
 
-void func_1509F5A8(s32 arg0, s32 arg1, u16 arg2) {
-    func_10010F30(func_1000F568(arg0, (u8) (arg1 - arg0 + 1)), arg2, 0x40, 0, 0);
+/* Forward the playback handle consumed by the script dispatcher. */
+u16 func_1509F5A8(arg0, arg1, arg2)
+s32 arg0;
+s32 arg1;
+u16 arg2;
+{
+    return func_10010F30(func_1000F568(arg0, (u8) (arg1 - arg0 + 1)), arg2, 0x40, 0, 0);
 }
 
-void func_1509F5F4(u16 arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
+void func_1509F5F4(arg0, arg1, arg2, arg3, arg4, arg5)
+u16 arg0;
+s32 arg1;
+s32 arg2;
+s16 arg3;
+s32 arg4;
+s32 arg5;
+{
     void *object = (void *) func_1505EEF4(arg2);
 
     if (object != 0) {
@@ -132,11 +243,23 @@ void func_1509F660(s32 arg0, s32 arg1) {
 }
 
 // Matched with guarded incoming-argument spill/reload scheduling.
-void func_1509F6B0(s32 arg0, u16 arg1, s16 arg2, u8 arg3) {
-    func_10010F30(arg0, arg1, arg3, arg2, 0);
+/* Forward the playback handle consumed by the script dispatcher. */
+u16 func_1509F6B0(arg0, arg1, arg2, arg3)
+s32 arg0;
+u16 arg1;
+s16 arg2;
+u8 arg3;
+{
+    return func_10010F30(arg0, arg1, arg3, arg2, 0);
 }
 
-s32 func_1509F6E8(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4) {
+s32 func_1509F6E8(arg0, arg1, arg2, arg3, arg4)
+s32 arg0;
+s32 arg1;
+u16 arg2;
+s32 arg3;
+s32 arg4;
+{
     u8 *object = (u8 *)func_1505EEF4(arg1);
     s32 x, y, z;
 

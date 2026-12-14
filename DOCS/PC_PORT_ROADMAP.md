@@ -1,11 +1,19 @@
 # PC Port Roadmap located in another project folder
 
+## Script sound dispatcher natural match - 2026-12-13
+
+[Note 3023](WORKING_NOTES/3023-game-script-sound-dispatcher-natural-match-20261213.md): `func_1509EFF0` emits all 150 words naturally with its original 48-byte frame and zero new guards. The original table, VM call window, both returned-handle wrappers, guest/native, SDK32 and complete-image gates pass; all 16 neighbors and 41 existing guards stay fixed. Total **4,983 / 5,527 (90.16%)**, Game **4,310 / 4,854 (88.79%)**, zero drift; **268 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the script sound dispatcher.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Extended point-effect configuration natural match - 2026-12-13
 
 [Note 3022](WORKING_NOTES/3022-game-extended-point-effect-configuration-natural-match-20261213.md): `func_1513A24C` now emits all144 words naturally with the original176-byte frame and zero new guards. SDK32, independent guest/native, original provider/command, both caller setup windows and complete-image gates pass; all64 padded neighbors and63 prior guards remain fixed. Total **4,982 / 5,527 (90.14%)**, Game **4,309 / 4,854 (88.77%)**, zero drift; **269 more** to active95%. The provider C remains a placeholder.
 
 - [x] Qualify, bank, adopt and recount the extended point-effect configuration.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_1509EFF0`; see Note3023. Active95% and private holds continue.
 
 
 ## Queued event router natural match - 2026-12-13
