@@ -55157,3 +55157,5 @@ generated_113480,func_150E5FD0,0x04C,0xA3B800A7,0xA3B900A7,-,-,Normalize closed 
 generated_113480,func_150E5FD0,0x050,0xA3B900D9,0xA3A900D9,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
 generated_113480,func_150E5FD0,0x058,0xA7A80098,0xA7B80098,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
 generated_113480,func_150E5FD0,0x05C,0xA3A900D8,0xA3A800D8,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_1308E0,func_15103430,0x064,0x1443000F,0x1462000F,-,-,Normalize symmetric category equality branch operand order,,,false
+generated_1308E0,func_15103430,0x1FC,0x14430010,0x14620010,-,-,Normalize symmetric category equality branch operand order,,,false

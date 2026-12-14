@@ -1,11 +1,19 @@
 # Update Log
 
+## Actor water and script flags match - 2026-12-14
+
+[Note 3030](WORKING_NOTES/3030-game-actor-water-script-flags-match-20261214.md): `func_15103430` matches its 149-word body, three alignment words and original 40-byte frame. The 147 direct words and two symmetric branch-operand guards pass guest/native, the complete original dispatcher, both padders and complete-image gates. The existing integer address callback and variadic query interfaces stay intact. Total **4,990 / 5,527 (90.28%)**, Game **4,317 / 4,854 (88.94%)**, zero drift; **261 more** to active 95%. Private holds and frozen host Release/saves remain protected.
+
+- [x] Qualify, bank, adopt and recount the actor water and script flags callback.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Crossing effect constructor match - 2026-12-14
 
 [Note 3029](WORKING_NOTES/3029-game-crossing-effect-constructor-match-20261214.md): `func_150E5FD0` matches all 152 words with its original 240-byte frame, 144 direct C words and eight derived register guards. Guest/native, the actual eleven-argument caller window, both padders and complete-image gates pass; four neighbors and 29 prior owner guards stay fixed. Total **4,989 / 5,527 (90.27%)**, Game **4,316 / 4,854 (88.92%)**, zero drift; **262 more** to active 95%. N388 remains private and uncredited; host Release/saves remain frozen.
 
 - [x] Qualify, bank, adopt and recount the crossing effect constructor.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_15103430`; see Note 3030. The active 95% goal and private holds continue.
 
 
 ## Per-player effect reset match - 2026-12-14
