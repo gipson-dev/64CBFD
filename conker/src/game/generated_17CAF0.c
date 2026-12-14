@@ -341,8 +341,145 @@ void func_15150400(EffectPresetEC420 *input, EffectAnglesEC420 *angles, u8 chann
     }
 }
 
-s32 func_1515080C() {
-    return 0;
+typedef struct { f32 x, y, z; } Position161520;
+typedef struct {
+    s32 count;
+    s32 countRange;
+    Position161520 position;
+    s16 angle;
+    s16 angleRange;
+    s16 pitch;
+    s16 pitchRange;
+    f32 speed;
+    f32 speedRange;
+    f32 vertical;
+    f32 verticalRange;
+    s16 lifetime;
+    s16 lifetimeRange;
+    f32 scale;
+    f32 scaleRange;
+    f32 spread;
+    f32 alternateChance;
+    u8 identity;
+} ExtendedPointConfiguration161520;
+
+typedef struct {
+    s32 kind;
+    u16 value;
+    u8 command;
+    s32 count;
+} PointModifier161520;
+
+extern f32 D_800A5FF8;
+s32 allocate_memory(s32, s32, s32, s32);
+
+/* Emit at most one point per selector. Each draw ranks the unused slots. */
+void func_1515080C(ExtendedPointConfiguration161520 *input, s32 *selectors, f32 *scales, s32 limit,
+    PointModifier161520 *modifier, s32 size, u8 kind, u8 flag80, s8 variant,
+    void *transform, f32 radius, u8 flag4000, u8 flag100000, u8 channel, s32 context) {
+    s32 remaining;
+    PresetRequest15150400 request;
+    s16 first, second;
+    u8 *created;
+    u8 *used;
+    s32 index, found, available;
+
+    used = (u8 *)allocate_memory(limit, 2, 2, 1);
+    if (used == 0) {
+        return;
+    }
+    {
+        s32 i;
+        for (i = 0; i < limit; i++) {
+            used[i] = 0;
+        }
+    }
+    available = limit;
+    request.field00 = 1.0f;
+    request.scale[0] = 1.0f;
+    request.scale[1] = 1.0f;
+    request.scale[2] = 1.0f;
+    request.field04 = D_800A5FF8;
+    request.field40[1] = 0.0f;
+    /* Keep the individual flag terms in the order used to assemble the mask. */
+    request.flags = (flag4000 ? 0x4000 : 0)
+        | (0x10000 | (0x100 | (0x800 | (0x1000 | (0x2000
+        | ((flag80 ? 0x80 : 0) | (0x68 | (flag100000 ? 0x100000 : 0))))))));
+    remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U) + input->count;
+    if (limit < remaining) {
+        remaining = limit;
+    }
+    request.field58 = kind;
+    request.spatialLeaf = 0;
+    request.field60 = 255;
+    request.field62 = 0;
+    request.field64 = 0;
+    request.field65 = 0;
+    request.field66 = 0;
+    request.field67 = 0;
+    request.field68 = 2;
+    request.field6A = 0;
+    request.field6C = 0;
+    request.field70 = 0;
+    request.field72 = 12;
+    request.field74 = 21;
+    request.field69 = variant;
+    while (remaining != 0) {
+        first = (s16)((u32)func_150ADA20() % ((u32)input->angleRange + 1U) + input->angle);
+        second = (s16)((u32)func_150ADA20() % ((u32)input->pitchRange + 1U) + input->pitch);
+        func_15143794(first, second, func_150ADA68() * input->speedRange + input->speed, request.velocity);
+        func_15143794(first, second, radius, request.position);
+        request.position[0] += input->position.x;
+        request.position[1] += input->position.y;
+        request.position[2] += input->position.z;
+        request.rotation[0] = func_150ADA68() * 360.0f;
+        request.rotation[1] = func_150ADA68() * 360.0f;
+        request.rotation[2] = func_150ADA68() * 360.0f;
+        request.field40[0] = func_150ADA68() * (input->spread + input->spread) - input->spread;
+        request.field40[2] = func_150ADA68() * (input->spread + input->spread) - input->spread;
+        request.field4C = func_150ADA68() * input->verticalRange + input->vertical;
+        request.duration = (s16)((u32)func_150ADA20() % ((u32)input->lifetimeRange + 1U) + input->lifetime);
+        {
+            /* Skip occupied entries without consuming a rank. */
+            u32 rank = (u32)func_150ADA20() % (u32)available;
+            index = 0;
+            found = 0;
+            do {
+                while (used[index]) {
+                    index++;
+                }
+                if (rank != 0) {
+                    rank--;
+                    index++;
+                    if (index >= limit) {
+                        index = 0;
+                    }
+                } else {
+                    found = 1;
+                }
+            } while (!found);
+            request.resource = (s16)selectors[index];
+            request.field0C = (input->scale + func_150ADA68() * input->scaleRange) * scales[index];
+            request.field08 = request.field0C;
+            used[index] = 1;
+            available--;
+        }
+        if (func_150ADA68() < input->alternateChance) {
+            request.flags |= 1;
+            request.field63 = input->identity;
+            request.field61 = 13;
+        } else {
+            request.flags &= ~1;
+            request.field63 = 0;
+            request.field61 = 8;
+        }
+        /* The slot stays used even if the factory returns null. */
+        created = func_1513264C((u8 *)&request, 3, 255, transform, size, channel, context);
+        if (modifier != 0 && created != 0) {
+            memcpy(created + 0x170, modifier, size);
+        }
+        remaining--;
+    }
 }
 
 typedef struct {
