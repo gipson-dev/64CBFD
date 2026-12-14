@@ -1,5 +1,14 @@
 # Documentation
 
+## Actor effect bursts - 2026-12-14
+
+[Note 3042](WORKING_NOTES/3042-game-actor-effect-bursts-match-20261214.md) covers `func_150BE494`. IDO emits 207 of 238 body words directly. Scheduling guards move five independent instructions across 31 positions. The final body and its alignment word match the original.
+
+Total **5,002 / 5,527 (90.50%)**, Game **4,329 / 4,854 (89.18%)**, zero address drift. **249 more** matches reach 95%.
+
+- [x] Verify the original actor call, point and model bursts, and trail selectors 0, 2 and 10.
+- [ ] Check `func_150F1D10` against the current build. Keep the 95% goal and the private holds open.
+
 ## Clipped effect rectangles - 2026-12-14
 
 [Note 3041](WORKING_NOTES/3041-game-effect-rectangle-match-20261214.md) covers `func_15154D80`, the draw callback for effect kinds 87 and 93. IDO matches all 451 words directly from C with no new guards.
@@ -7,7 +16,7 @@
 Total **5,001 / 5,527 (90.48%)**, Game **4,328 / 4,854 (89.16%)**, zero address drift. **250 more** matches reach 95%.
 
 - [x] Verify both registrations, the visibility gates, clipped texture coordinates and the returned display-list cursor.
-- [ ] Check `func_150BE494` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_150BE494` in Note 3042. The 95% goal continues.
 
 ## Point selector - 2026-12-14
 

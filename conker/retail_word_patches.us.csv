@@ -55125,3 +55125,34 @@ generated_1308E0,func_15103430,0x1FC,0x14430010,0x14620010,-,-,Normalize symmetr
 generated_142560,func_1511A494,0x028,0x24E70000,0x24C60000,R_MIPS_LO16:D_80089324,R_MIPS_LO16:D_800BE9F0,Schedule independent animation table and category address additions,,,false
 generated_142560,func_1511A494,0x030,0x24C60000,0x24E70000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_80089324,Schedule independent animation table and category address additions,,,false
 generated_17CAF0,func_15150400,0x80,0x30b8ffff,0x00a0c025,-,-,Normalize redundant halfword mask on flag selected from zero and 0x800 to retail register copy,,,false
+generated_EB340,func_150BE494,0x260,0x27ae0154,0x27b00060,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x264,0x8dc10000,0x27ae0154,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x268,0x27b00060,0x8dc10000,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x270,0xae010000,0x24190003,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x274,0x8dcc0004,0xae010000,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x278,0x24190003,0x8dcc0004,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x280,0xae0c0004,0x2418ffd5,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x284,0x8dc10008,0xae0c0004,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x288,0x2418ffd5,0x8dc10008,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x290,0xae010008,0x240a0003,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x294,0x3c010000,0xae010008,R_MIPS_HI16:D_800A008C,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x298,0xc4300000,0x3c010000,R_MIPS_LO16:D_800A008C,R_MIPS_HI16:D_800A008C,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x29C,0x3c010000,0xc4300000,R_MIPS_HI16:D_800A0090,R_MIPS_LO16:D_800A008C,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2A0,0xc4320000,0x3c010000,R_MIPS_LO16:D_800A0090,R_MIPS_HI16:D_800A0090,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2A4,0x3c010000,0xc4320000,R_MIPS_HI16:D_800A0094,R_MIPS_LO16:D_800A0090,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2A8,0xc4240000,0x3c010000,R_MIPS_LO16:D_800A0094,R_MIPS_HI16:D_800A0094,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2AC,0x3c010000,0xc4240000,R_MIPS_HI16:D_800A0098,R_MIPS_LO16:D_800A0094,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2B0,0xc4260000,0x3c010000,R_MIPS_LO16:D_800A0098,R_MIPS_HI16:D_800A0098,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2B4,0x3c010000,0xc4260000,R_MIPS_HI16:D_800A009C,R_MIPS_LO16:D_800A0098,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2B8,0xc4280000,0x3c010000,R_MIPS_LO16:D_800A009C,R_MIPS_HI16:D_800A009C,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2BC,0x3c010000,0xc4280000,R_MIPS_HI16:D_800A00A0,R_MIPS_LO16:D_800A009C,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2C0,0xc42a0000,0x3c010000,R_MIPS_LO16:D_800A00A0,R_MIPS_HI16:D_800A00A0,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2C4,0x3c013f00,0xc42a0000,-,R_MIPS_LO16:D_800A00A0,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2C8,0xe7b0006c,0x3c013f00,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2CC,0x44818000,0xe7b0006c,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2D0,0xa7a80084,0x44818000,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2D4,0xa7b90086,0xa7a80084,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2D8,0xa7af005a,0xa7b90086,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x2DC,0x240a0003,0xa7af005a,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x334,0x02002825,0x27a40058,-,-,Restore independent argument setup order for the actor effect trails,,,false
+generated_EB340,func_150BE494,0x338,0x27a40058,0x02002825,-,-,Restore independent argument setup order for the actor effect trails,,,false
