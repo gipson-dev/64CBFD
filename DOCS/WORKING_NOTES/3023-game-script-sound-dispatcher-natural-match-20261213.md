@@ -142,5 +142,5 @@ source, frozen Release and saves are unchanged. All seven private holds,
 C deferrals and the 27-function original ASM boundary audit stay open.
 
 - [x] Qualify, bank, adopt and recount `func_1509EFF0`.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_15149838`; see [Note 3024](3024-game-timed-billboard-updater-natural-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.

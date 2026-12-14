@@ -1,11 +1,19 @@
 # Working Notes
 
+## Timed billboard updater natural match - 2026-12-13
+
+[Note 3024](WORKING_NOTES/3024-game-timed-billboard-updater-natural-match-20261213.md): `func_15149838` emits all 151 words naturally with its original 40-byte frame and zero new guards. Guest/native, original callback table/setter, settled predecessor, SDK32 and complete-image gates pass; 35 neighbors, 159 prior guards and the literal pool remain fixed. Only its identity advances in the unchanged pool checker's manifest. Total **4,984 / 5,527 (90.18%)**, Game **4,311 / 4,854 (88.81%)**, zero drift; **267 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the timed billboard updater.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Script sound dispatcher natural match - 2026-12-13
 
 [Note 3023](WORKING_NOTES/3023-game-script-sound-dispatcher-natural-match-20261213.md): `func_1509EFF0` emits all 150 words naturally with its original 48-byte frame and zero new guards. The original table, VM call window, both returned-handle wrappers, guest/native, SDK32 and complete-image gates pass; all 16 neighbors and 41 existing guards stay fixed. Total **4,983 / 5,527 (90.16%)**, Game **4,310 / 4,854 (88.79%)**, zero drift; **268 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the script sound dispatcher.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_15149838`; see Note 3024. Active 95% and private holds continue.
 
 
 ## Extended point-effect configuration natural match - 2026-12-13

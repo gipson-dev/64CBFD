@@ -20,8 +20,64 @@ void *func_15149550() {
     return NULL;
 }
 
-s32 func_15149838() {
-    return 0;
+typedef struct {
+    f32 widthUpper, widthLower, widthTarget;
+    s16 widthTimer, widthPeriod;
+    f32 widthBlend;
+    f32 heightMiddle, heightLower, heightUpper, heightTarget;
+    s16 heightTimer, heightPeriod;
+    f32 heightBlend;
+    s32 valueUpper, valueLower, valueTarget;
+    s16 valueTimer, valuePeriod;
+    f32 valueBlend;
+    f32 retained40, retained44;
+    u8 nextKind;
+    u8 retained49[7];
+} TimedBillboardTargets15149838;
+
+extern s32 D_800BE9E4;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+
+/* Refresh three independent targets and approach their current actor values. */
+s32 func_15149838(u8 *actor) {
+    TimedBillboardTargets15149838 *params = (TimedBillboardTargets15149838 *)(actor + 0x110);
+    u32 delay;
+    s32 current;
+
+    *(s16 *)(actor + 0x11C) = (s16)((u32)(s32)*(s16 *)(actor + 0x11C) - (u32)D_800BE9E4);
+    if (*(s16 *)(actor + 0x11C) < 0) {
+        delay = (u32)func_150ADA20();
+        params->widthTimer = delay % (u32)(s32)params->widthPeriod;
+        params->widthTarget = func_150ADA68() * (params->widthUpper - params->widthLower) + params->widthLower;
+    }
+    *(f32 *)(actor + 0x2C) += (params->widthTarget - *(f32 *)(actor + 0x2C)) * params->widthBlend;
+    params->heightTimer = (s16)((u32)(s32)params->heightTimer - (u32)D_800BE9E4);
+    if (params->heightTimer < 0) {
+        delay = (u32)func_150ADA20();
+        params->heightTimer = delay % (u32)(s32)params->heightPeriod;
+        if (((u32)func_150ADA20() & 3u) != 0) {
+            params->heightTarget = func_150ADA68() * (params->heightMiddle - params->heightLower) + params->heightLower;
+        } else {
+            params->heightTarget = func_150ADA68() * (params->heightUpper - params->heightMiddle) + params->heightMiddle;
+        }
+    }
+    *(f32 *)(actor + 0x30) += (params->heightTarget - *(f32 *)(actor + 0x30)) * params->heightBlend;
+    params->valueTimer = (s16)((u32)(s32)params->valueTimer - (u32)D_800BE9E4);
+    if (params->valueTimer < 0) {
+        delay = (u32)func_150ADA20();
+        params->valueTimer = delay % (u32)(s32)params->valuePeriod;
+        delay = (u32)func_150ADA20();
+        params->valueTarget = delay % ((u32)params->valueUpper - (u32)params->valueLower + 1u) + (u32)params->valueLower;
+    }
+    current = *(s32 *)(actor + 0x24);
+    *(s32 *)(actor + 0x24) = (s32)((u32)current + (u32)(s32)(((f32)params->valueTarget - (f32)current) * params->valueBlend));
+    if (*(s16 *)(actor + 0x1C) < 5) {
+        func_1513F680((struct171 *)actor, actor[0x70], params->nextKind, actor[0x72], actor[0x73]);
+        *(s16 *)(actor + 0x1C) = 300;
+        *(u32 *)(actor + 0x58) &= ~1u;
+    }
+    return 1;
 }
 
 extern f32 D_800A578C, D_800A5790;
