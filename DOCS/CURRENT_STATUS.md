@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Surface burst - 2026-12-14
+
+[Note 3038](WORKING_NOTES/3038-game-surface-burst-match-20261214.md) covers `func_151511FC`. The emitter draws a burst on a triangle and copies motion into each object the factory creates. All 285 instructions compile directly from C.
+
+Total **4,998 / 5,527 (90.43%)**, Game **4,325 / 4,854 (89.10%)**, zero address drift. **253 more** matches reach 95%.
+
+- [x] Verify the caller, object creation and motion copy, then recount the production build.
+- [ ] Check `func_15150400` against the current build. Keep the 95% goal and the private holds open.
+
 ## Impact spray - 2026-12-14
 
 [Note 3037](WORKING_NOTES/3037-game-impact-spray-match-20261214.md) covers `func_15151670`. The emitter orients a spray from the impact triangle and the supplied velocity. All 242 instructions compile directly from C.
@@ -7,7 +16,7 @@
 Total **4,997 / 5,527 (90.41%)**, Game **4,324 / 4,854 (89.08%)**, zero address drift. **254 more** matches reach 95%.
 
 - [x] Check the impact caller, qualify the emitter and recount the production build.
-- [ ] Check `func_151511FC` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151511FC` in Note 3038. The 95% goal continues.
 
 ## Spray effects - 2026-12-14
 

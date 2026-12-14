@@ -368,8 +368,148 @@ void func_15150F90(PointEffect15150F90 *input, u8 alternate, u8 mode, s32 parame
 #undef POINT_RANDOM_F32
 }
 
-s32 func_151511FC() {
-    return 0;
+typedef struct { f32 x, y, z; } SurfacePoint151511FC;
+typedef struct {
+    s16 countBase, countRange;
+    SurfacePoint151511FC position;
+    f32 direction[3];
+    s16 triangle[9];
+    u8 reserved2E[2];
+    f32 radius;
+    u8 category, field35;
+    u16 field36;
+    s16 durationBase, durationRange;
+    f32 sizeBase, sizeRange;
+    u32 flags;
+    u8 alphaBase, alphaRange, reserved4A[2];
+    f32 gravityBase, gravityRange, speedBase, speedRange;
+    u8 field5C, field5D, reserved5E[2];
+    s32 resource, extra;
+    s16 field68, field6A;
+    f32 field6C, spread;
+} SurfaceInput151511FC;
+
+typedef struct {
+    u8 category, field01;
+    u16 field02;
+    s16 duration;
+    u8 retained06[2];
+    s32 field08, field0C;
+    u8 color[4];
+    f32 width, height;
+    SurfacePoint151511FC position, rotation, scale;
+    u32 flags;
+    u8 alpha, field45, field46, field47;
+    u8 retained48[12];
+    s16 field54, field56;
+} SurfaceRequest151511FC;
+
+typedef struct {
+    f32 velocity[3], gravity, field10, drift[3];
+} SurfaceMotion151511FC;
+
+extern s32 D_800A4AA0;
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Combine a random offset in the contact plane with the oriented normal. */
+void func_151511FC(void *descriptor, u8 channel, s32 context) {
+    u32 remaining;
+    struct17 first;
+    f32 firstLength, firstReciprocal;
+    struct17 second;
+    f32 secondLength, secondReciprocal;
+    struct17 normal;
+    f32 normalLength, normalReciprocal;
+    SurfaceRequest151511FC request;
+    SurfaceMotion151511FC motion;
+    f32 speed;
+    f32 y, x;
+    s32 *table;
+    s32 variantHigh;
+    u8 *created;
+#if !defined(__sgi) || defined(__GNUC__)
+    s32 angle, variantLow;
+#endif
+
+#define SURFACE_INPUT ((SurfaceInput151511FC *)descriptor)
+
+    request.field54 = SURFACE_INPUT->field68;
+    request.field56 = SURFACE_INPUT->field6A;
+    request.category = SURFACE_INPUT->category;
+    request.field01 = SURFACE_INPUT->field35;
+    request.field02 = SURFACE_INPUT->field36;
+    request.field08 = 0;
+    request.field0C = 0;
+    request.color[0] = 255;
+    request.color[1] = 255;
+    request.color[2] = 255;
+    request.color[3] = 255;
+    request.position = SURFACE_INPUT->position;
+    request.scale.x = 1.0f;
+    request.scale.y = 1.0f;
+    request.scale.z = 1.0f;
+    request.flags = SURFACE_INPUT->flags | 0x08000000;
+    request.field45 = 255;
+    request.field46 = SURFACE_INPUT->field5C;
+    request.field47 = SURFACE_INPUT->field5D;
+    motion.field10 = SURFACE_INPUT->field6C;
+    if (func_15144E80(SURFACE_INPUT->triangle, (f32 *)&first, (f32 *)&second, (f32 *)&normal)) {
+        func_15145128(&first, &first, &firstLength, &firstReciprocal);
+        func_15145128(&second, &second, &secondLength, &secondReciprocal);
+        func_15145128(&normal, &normal, &normalLength, &normalReciprocal);
+        if (func_15144A74((f32 *)&normal, SURFACE_INPUT->direction) < 0.0f) {
+            normal.unk0 = -normal.unk0;
+            normal.unk4 = -normal.unk4;
+            normal.unk8 = -normal.unk8;
+        }
+        normal.unk0 *= 1000.0f;
+        normal.unk4 *= 1000.0f;
+        normal.unk8 *= 1000.0f;
+        motion.drift[1] = 0.0f;
+        remaining = (u32)func_150ADA20() % ((u32)SURFACE_INPUT->countRange + 1U) + SURFACE_INPUT->countBase;
+        if (remaining != 0) {
+            table = &D_800A4AA0;
+            do {
+                /* Keep the angle draw ahead of the radius draw on native compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+                func_15143874((s16)(func_150ADA20() & 255), func_150ADA68() * SURFACE_INPUT->radius, &x, &y);
+#else
+                angle = func_150ADA20();
+                func_15143874((s16)(angle & 255), func_150ADA68() * SURFACE_INPUT->radius, &x, &y);
+#endif
+                speed = func_150ADA68() * SURFACE_INPUT->speedRange + SURFACE_INPUT->speedBase;
+                request.duration = (s32)(func_150ADA68() * SURFACE_INPUT->durationRange + SURFACE_INPUT->durationBase);
+                request.width = request.height = func_150ADA68() * SURFACE_INPUT->sizeRange + SURFACE_INPUT->sizeBase;
+                request.rotation.x = func_150ADA68() * 360.0f;
+                request.rotation.y = func_150ADA68() * 360.0f;
+                request.rotation.z = func_150ADA68() * 360.0f;
+                request.alpha = (u32)func_150ADA20() % ((u32)SURFACE_INPUT->alphaRange + 1U) + SURFACE_INPUT->alphaBase;
+                motion.velocity[0] = (first.unk0 * x + second.unk0 * y + normal.unk0) * speed;
+                motion.velocity[1] = (first.unk4 * x + second.unk4 * y + normal.unk4) * speed;
+                motion.velocity[2] = (first.unk8 * x + second.unk8 * y + normal.unk8) * speed;
+                motion.gravity = func_150ADA68() * SURFACE_INPUT->gravityRange + SURFACE_INPUT->gravityBase;
+                motion.drift[0] = func_150ADA68() * (SURFACE_INPUT->spread + SURFACE_INPUT->spread) - SURFACE_INPUT->spread;
+                motion.drift[2] = func_150ADA68() * (SURFACE_INPUT->spread + SURFACE_INPUT->spread) - SURFACE_INPUT->spread;
+                variantHigh = func_150ADA20();
+#if defined(__sgi) && !defined(__GNUC__)
+                created = func_1513D2F0(&request, (s32)table, 0x19, 0, 0, 0x17,
+                                      (func_150ADA20() & 1) + ((variantHigh & 1) << 1), SURFACE_INPUT->resource, SURFACE_INPUT->extra,
+                                      sizeof(motion), channel, context);
+#else
+                variantLow = func_150ADA20();
+                created = func_1513D2F0(&request, (s32)table, 0x19, 0, 0, 0x17,
+                                      (variantLow & 1) + ((variantHigh & 1) << 1), SURFACE_INPUT->resource, SURFACE_INPUT->extra,
+                                      sizeof(motion), channel, context);
+#endif
+                if (created != 0) {
+                    memcpy(created + 0x110, &motion, sizeof(motion));
+                }
+                remaining--;
+            } while (remaining != 0);
+        }
+    }
+#undef SURFACE_INPUT
 }
 
 typedef struct { f32 x, y, z; } SprayPosition15151A38;
