@@ -1,11 +1,20 @@
 # Update Log
 
+## Material animation updater - 2026-12-14
+
+[Note 3031](WORKING_NOTES/3031-game-material-animation-match-20261214.md) covers the 154-word match for `func_1511A494`, including the queue behavior on allocation failure. IDO emits 152 words directly. Two guards reorder independent address additions. The other 83 functions in the object are unchanged.
+
+Total **4,991 / 5,527 (90.30%)**, Game **4,318 / 4,854 (88.96%)**, zero address drift. **260 more** matches reach 95%.
+
+- [x] Qualify, bank, install and recount the material animation updater.
+- [ ] Continue Game matching toward 95% and preserve the private holds and ASM audit.
+
 ## Actor water and script flags match - 2026-12-14
 
 [Note 3030](WORKING_NOTES/3030-game-actor-water-script-flags-match-20261214.md): `func_15103430` matches its 149-word body, three alignment words and original 40-byte frame. The 147 direct words and two symmetric branch-operand guards pass guest/native, the complete original dispatcher, both padders and complete-image gates. The existing integer address callback and variadic query interfaces stay intact. Total **4,990 / 5,527 (90.28%)**, Game **4,317 / 4,854 (88.94%)**, zero drift; **261 more** to active 95%. Private holds and frozen host Release/saves remain protected.
 
 - [x] Qualify, bank, adopt and recount the actor water and script flags callback.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_1511A494` in Note 3031. The 95% goal continues.
 
 
 ## Crossing effect constructor match - 2026-12-14

@@ -980,15 +980,106 @@ s32 func_1511A410(s8 *records, s32 *second_index) {
     return matches[0];
 }
 
-s32 func_1511A494() {
-    return 0;
+typedef struct {
+    s32 *resources;
+    u8 frameCount;
+    u8 material;
+    s8 category;
+    u8 period;
+    u8 bounce;
+    u8 padding[3];
+} MaterialAnimationEntry1511A494;
+
+extern MaterialAnimationEntry1511A494 D_80089324[24];
+extern MaterialAnimationEntry1511A494 D_80089444[];
+u32 func_1510D0EC(s32 id, s32 *extent, s32 priority, s32 retain);
+void func_1510D874(s32 record, s32 address, s32 palette, s32 bank, s32 paletteBank);
+
+/* Find the material animation, advance its phase and queue its resource banks. */
+void func_1511A494(u8 *record, s32 *materialOutput, s32 *animationOutput) {
+    MaterialAnimationEntry1511A494 *end;
+    s32 extent;
+    MaterialAnimationEntry1511A494 *entry;
+    MaterialAnimationEntry1511A494 *selected = NULL;
+    s32 priority;
+    s32 phase;
+    s32 direction;
+    s32 secondIndex;
+    s32 material;
+    u32 address;
+    u32 palette;
+    s32 duration;
+    s32 index;
+
+    /* Category-specific material IDs use bit 15. A material of 0xFF matches any ID. */
+    entry = D_80089324;
+    end = D_80089444;
+    do {
+        material = entry->material;
+        if (-1 != entry->category) {
+            if (D_800BE9F0 != entry->category) {
+                continue;
+            }
+            if (material != 0xFF) {
+                material |= 0x8000;
+            }
+        }
+        if (material != 0xFF && material != *(u16 *)(record + 0x54)) {
+            continue;
+        }
+        selected = entry;
+        break;
+    } while (++entry != end);
+    if (selected != NULL) {
+        /* Cache the first two texture command indices in one word. */
+        if (*materialOutput == 0) {
+            index = func_1511A410(*(s8 **)(record + 0x1C), &secondIndex);
+            *materialOutput = ((u32)secondIndex << 16) | (u32)index;
+        } else {
+            secondIndex = (*materialOutput >> 16) & 0xFFFF;
+        }
+
+        /* The signed step occupies the high half of the animation word. */
+        direction = (s16)((*animationOutput >> 16) & 0xFFFF);
+        phase = *animationOutput & 0xFFFF;
+        if (direction == 0) {
+            direction = 1;
+        }
+        phase += direction;
+        if (selected->bounce) {
+            if (phase < 0) {
+                phase = selected->period;
+                direction = 1;
+            } else if (phase >= selected->frameCount * selected->period) {
+                phase = (selected->frameCount - 1) * selected->period;
+                direction = -1;
+            }
+        } else {
+            duration = selected->frameCount * selected->period;
+            if (phase >= duration) {
+                phase -= duration;
+                direction = 1;
+            }
+        }
+
+        index = selected->resources[phase / selected->period];
+        palette = 0;
+        priority = (D_800BE9F0 == 6 || D_800BE9F0 == 0x3B) ? 3 : 0x3E;
+        address = func_1510D0EC(index, &extent, priority, 0);
+        /* Retail reads the previous stack contents here if allocation left extent unwritten. */
+        if (secondIndex != 0) {
+            palette = (u32)extent + address - 0x20U;
+        }
+        func_1510D874((s32)record, address, palette, 4, 5);
+        *animationOutput = ((u32)direction << 16) | (u32)phase;
+    }
 }
 
 void func_1511A6FC(u8 *arg0) {
     if (*(s32 *) (arg0 + 0x3C) != 0) {
         func_15116110(arg0);
     }
-    func_1511A494(arg0, arg0 + 0x80, arg0 + 0x84);
+    func_1511A494(arg0, (s32 *)(arg0 + 0x80), (s32 *)(arg0 + 0x84));
 }
 
 void func_1511A738(u8 *arg0) {
@@ -1000,7 +1091,7 @@ void func_1511A738(u8 *arg0) {
     }
 
     func_151162D4((CosineHeightRecord *)arg0);
-    func_1511A494(arg0, arg0 + 0x80, arg0 + 0x84);
+    func_1511A494(arg0, (s32 *)(arg0 + 0x80), (s32 *)(arg0 + 0x84));
 }
 
 void func_1511A7C0(u8 *arg0) {
