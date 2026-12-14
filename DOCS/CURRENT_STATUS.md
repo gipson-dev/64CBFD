@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Impact spray - 2026-12-14
+
+[Note 3037](WORKING_NOTES/3037-game-impact-spray-match-20261214.md) covers `func_15151670`. The emitter orients a spray from the impact triangle and the supplied velocity. All 242 instructions compile directly from C.
+
+Total **4,997 / 5,527 (90.41%)**, Game **4,324 / 4,854 (89.08%)**, zero address drift. **254 more** matches reach 95%.
+
+- [x] Check the impact caller, qualify the emitter and recount the production build.
+- [ ] Check `func_151511FC` against the current build. Keep the 95% goal and the private holds open.
+
 ## Spray effects - 2026-12-14
 
 [Note 3036](WORKING_NOTES/3036-game-spray-emitter-match-20261214.md) covers `func_15151A38` and `func_15152F70`. Both compile directly from C. The spray emitter adds one match. Removing 37 word patches from the second routine preserves its existing match.
@@ -7,7 +16,7 @@
 Total **4,996 / 5,527 (90.39%)**, Game **4,323 / 4,854 (89.06%)**, zero address drift. **255 more** matches reach 95%.
 
 - [x] Qualify, bank, install and recount the spray emitter and check the direct match for its neighbor.
-- [ ] Check `func_15151670` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_15151670` in Note 3037. The 95% goal continues.
 
 ## Surface effects - 2026-12-14
 

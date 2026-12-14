@@ -372,10 +372,6 @@ s32 func_151511FC() {
     return 0;
 }
 
-s32 func_15151670() {
-    return 0;
-}
-
 typedef struct { f32 x, y, z; } SprayPosition15151A38;
 typedef struct {
     SprayPosition15151A38 position;
@@ -408,6 +404,83 @@ typedef struct {
 f32 func_151423D8(u8 angle);
 u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32,
                   s32, s32, void *, s32, u8, s32);
+
+typedef struct {
+    SprayPosition15151A38 position;
+    f32 velocity[3];
+    s16 triangle[9];
+    u8 reserved2A[2];
+    f32 radius, gravityBase, gravityRange, thresholdBase, thresholdRange;
+    f32 speedBase, speedRange;
+    s16 countBase, countRange, entryBase, entryRange, durationBase, durationRange;
+    u8 kind, mode, flags, reserved57;
+    s32 active, first, second, third, fourth, fifth;
+    u8 layer, alphaBase, alphaRange, reserved73;
+    s32 fadeFlag, fadeAlpha;
+    s32 render[8];
+    s16 field9C, field9E;
+    u32 fieldA0;
+} ImpactInput15151670;
+
+/* Orient the spray along the face normal that points toward the supplied velocity. */
+void func_15151670(void *descriptor, u8 channel, s32 context) {
+    SprayRequest15151A38 request;
+    SprayMotion15151A38 motion;
+    u32 remaining;
+    struct17 first;
+    f32 firstLength, firstReciprocal;
+    struct17 second;
+    f32 secondLength, secondReciprocal;
+    struct17 normal;
+    f32 normalLength, normalReciprocal;
+    f32 speed;
+    f32 y, x;
+    s32 angle;
+    ImpactInput15151670 *input = descriptor;
+
+    if (func_15144E80(input->triangle, (f32 *)&first, (f32 *)&second, (f32 *)&normal)) {
+        func_15145128(&first, &first, &firstLength, &firstReciprocal);
+        func_15145128(&second, &second, &secondLength, &secondReciprocal);
+        func_15145128(&normal, &normal, &normalLength, &normalReciprocal);
+        if (func_15144A74((f32 *)&normal, input->velocity) < 0.0f) {
+            normal.unk0 = -normal.unk0;
+            normal.unk4 = -normal.unk4;
+            normal.unk8 = -normal.unk8;
+        }
+        normal.unk0 *= 1000.0f;
+        normal.unk4 *= 1000.0f;
+        normal.unk8 *= 1000.0f;
+        request.active = 1;
+        request.mode = input->mode;
+        motion.kind = input->kind;
+        motion.layer = input->layer;
+        motion.flags = input->flags;
+        motion.field1C = input->field9C;
+        motion.field1E = input->field9E;
+        request.position = input->position;
+        request.field18 = input->fieldA0;
+        remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U) + input->countBase;
+        if (remaining != 0) {
+            do {
+                angle = func_150ADA20();
+                func_15143874((s16)(angle & 255), func_150ADA68() * input->radius, &x, &y);
+                speed = func_150ADA68() * input->speedRange + input->speedBase;
+                motion.alpha = (u32)func_150ADA20() % ((u32)input->alphaRange + 1U) + input->alphaBase;
+                request.entryCount = (u32)func_150ADA20() % ((u32)input->entryRange + 1U) + input->entryBase;
+                request.duration = (u32)func_150ADA20() % ((u32)input->durationRange + 1U) + input->durationBase;
+                motion.gravity = func_150ADA68() * input->gravityRange + input->gravityBase;
+                motion.threshold = func_150ADA68() * input->thresholdRange + input->thresholdBase;
+                motion.velocity[0] = (first.unk0 * x + second.unk0 * y + normal.unk0) * speed;
+                motion.velocity[1] = (first.unk4 * x + second.unk4 * y + normal.unk4) * speed;
+                motion.velocity[2] = (first.unk8 * x + second.unk8 * y + normal.unk8) * speed;
+                func_15147DA0(&request, &motion, 0, input->active, input->first, input->second,
+                              input->third, input->fourth, input->fifth, input->fadeFlag,
+                              input->fadeAlpha, input->render, 0, channel, context);
+                remaining--;
+            } while (remaining != 0);
+        }
+    }
+}
 
 /* Cache the position and fixed spray fields, then sample each motion independently. */
 void func_15151A38(void *descriptor, u8 channel, s32 context) {
