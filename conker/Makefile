@@ -214,6 +214,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: Makefile
 # Fractional points use their two original adjacent coefficient literals.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_133190.c.o: RETAIL_RODATA_SYMBOL := D_800A2420
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: RETAIL_RODATA_SYMBOL := D_800A2CC0
 # The map emitter and constructor share the same packet ABI.
 $(BUILD_DIR)/$(SRC_DIR)/game_131F30.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_133190.c.o: include/game/map_trail.h
 # Actor-choice switch retains its original nine-entry pool.

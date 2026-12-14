@@ -324,6 +324,65 @@ s32 func_1510C4AC() {
     return 0;
 }
 
-s32 func_1510C8A8() {
-    return 0;
+typedef struct {
+    s16 s, t;
+} BaseTexCoord1510C8A8;
+
+typedef struct {
+    BaseTexCoord1510C8A8 *first;
+    BaseTexCoord1510C8A8 *second;
+    u8 firstCount, secondCount;
+    u8 firstStart, secondStart;
+    u8 mode;
+    u8 reserved0D;
+    u16 phase, step, radius;
+} VertexScroll1510C8A8;
+
+extern VertexScroll1510C8A8 *D_800D9E60[];
+extern u8 D_800D9E64;
+extern Vtx *D_800B0E10[4];
+extern s32 D_800BE9E4;
+
+/* Apply a circular texture offset to the saved coordinates of both vertex runs.
+ * Only the primary run advances the phase and supplies the shared offsets. */
+void func_1510C8A8(void) {
+    s32 i;
+    s32 j;
+    VertexScroll1510C8A8 *scroll;
+    Vtx *vertices;
+    f32 angle;
+    /* A secondary run without a primary inherits the preceding offsets.
+     * On the first entry retail reads unwritten stack halfwords in this case. */
+    s16 offsetS;
+    s16 offsetT;
+    f32 sine;
+    f32 cosine;
+
+    for (i = 0; i < D_800D9E64; i++) {
+        scroll = D_800D9E60[i];
+        if (scroll->mode == 0) {
+            if (scroll->first != NULL) {
+                scroll->phase += scroll->step * (u32) D_800BE9E4;
+                vertices = D_800B0E10[0];
+                vertices += scroll->firstStart;
+                angle = scroll->phase * (6.283185307179586f / 65536.0f);
+                sine = sinf(angle);
+                cosine = cosf(angle);
+                offsetS = (s16) (s32) (scroll->radius * sine);
+                offsetT = (s16) (s32) (scroll->radius * cosine);
+                for (j = 0; j < scroll->firstCount; j++) {
+                    vertices[j].v.tc[0] = scroll->first[j].s + offsetS;
+                    vertices[j].v.tc[1] = scroll->first[j].t + offsetT;
+                }
+            }
+            if (scroll->second != NULL) {
+                vertices = D_800B0E10[1];
+                vertices += scroll->secondStart;
+                for (j = 0; j < scroll->secondCount; j++) {
+                    vertices[j].v.tc[0] = scroll->second[j].s + offsetS;
+                    vertices[j].v.tc[1] = scroll->second[j].t + offsetT;
+                }
+            }
+        }
+    }
 }

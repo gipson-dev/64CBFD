@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Vertex texture scrolling - 2026-12-14
+
+[Note 3033](WORKING_NOTES/3033-game-vertex-texture-scroll-match-20261214.md) covers `func_1510C8A8`. All 151 instructions match directly from C. The primary vertex run advances the phase and supplies both texture offsets. A synthetic secondary-only run exposed an unwritten stack read in the original code.
+
+Total **4,993 / 5,527 (90.34%)**, Game **4,320 / 4,854 (89.00%)**, zero address drift. **258 more** matches reach 95%.
+
+- [x] Qualify, bank, install and recount the vertex texture scroll update.
+- [ ] Check `func_15150F90` against the current build. Keep the 95% goal and the private holds open.
+
 ## Animation effect dispatcher - 2026-12-14
 
 [Note 3032](WORKING_NOTES/3032-game-animation-effect-dispatch-match-20261214.md) covers `func_1506DE84`. All 154 words match directly from C. The animation walker dispatches command `0x4E` through the original 14-way effect table.
@@ -7,7 +16,7 @@
 Total **4,992 / 5,527 (90.32%)**, Game **4,319 / 4,854 (88.98%)**, zero address drift. **259 more** matches reach 95%.
 
 - [x] Qualify, bank, install and recount the animation effect dispatcher.
-- [ ] Check `func_1510C8A8` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_1510C8A8` in Note 3033. The 95% goal continues.
 
 ## Material animation updater - 2026-12-14
 
