@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Randomized point effects - 2026-12-14
+
+[Note 3034](WORKING_NOTES/3034-game-point-effect-emitter-match-20261214.md) covers `func_15150F90`. All 155 instructions match directly from C. The emitter preserves the order of random draws for angles, speed, scale and duration on both IDO and the native test builds.
+
+Total **4,994 / 5,527 (90.36%)**, Game **4,321 / 4,854 (89.02%)**, zero address drift. **257 more** matches reach 95%.
+
+- [x] Qualify, bank, install and recount the point effect emitter.
+- [ ] Check `func_15150D1C` against the current build. Keep the 95% goal and the private holds open.
+
 ## Vertex texture scrolling - 2026-12-14
 
 [Note 3033](WORKING_NOTES/3033-game-vertex-texture-scroll-match-20261214.md) covers `func_1510C8A8`. All 151 instructions match directly from C. The primary vertex run advances the phase and supplies both texture offsets. A synthetic secondary-only run exposed an unwritten stack read in the original code.
@@ -7,7 +16,7 @@
 Total **4,993 / 5,527 (90.34%)**, Game **4,320 / 4,854 (89.00%)**, zero address drift. **258 more** matches reach 95%.
 
 - [x] Qualify, bank, install and recount the vertex texture scroll update.
-- [ ] Check `func_15150F90` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_15150F90` in Note 3034. The 95% goal continues.
 
 ## Animation effect dispatcher - 2026-12-14
 

@@ -232,8 +232,79 @@ s32 func_15150D1C() {
     return 0;
 }
 
-s32 func_15150F90() {
-    return 0;
+typedef struct { f32 x, y, z; } EffectPoint15150F90;
+typedef struct {
+    s32 countBase, countRange;
+    EffectPoint15150F90 position;
+    f32 scaleBase, scaleRange;
+    s16 firstBase, firstRange, secondBase, secondRange;
+    f32 speedBase, speedRange;
+    f32 spread;
+    f32 valueBase, valueRange, value38;
+    u8 kind, reserved3D;
+    s16 durationBase, durationRange;
+    u8 reserved42[2];
+} PointEffect15150F90;
+void *func_1518A3C0(EffectPoint15150F90 *, EffectPoint15150F90 *, f32,
+                    EffectPoint15150F90 *, EffectPoint15150F90 *, f32, f32,
+                    u8, s16, u8, s32, u8, s32);
+
+/* Emit point effects with random orientation, velocity and horizontal acceleration. */
+void func_15150F90(PointEffect15150F90 *input, u8 alternate, u8 mode, s32 parameter) {
+    EffectPoint15150F90 acceleration;
+    f32 width;
+    u32 remaining;
+    EffectPoint15150F90 rotation;
+    EffectPoint15150F90 velocity;
+
+    /* The original IDO build evaluates arguments left to right. Sequence
+     * draws explicitly elsewhere so both builds advance the same RNG. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define POINT_RANDOM_U32(sample) ((u32)func_150ADA20())
+#define POINT_RANDOM_F32(sample) func_150ADA68()
+#else
+    u32 firstAngle, secondAngle, duration;
+    f32 speed, scale, value;
+#define POINT_RANDOM_U32(sample) (sample)
+#define POINT_RANDOM_F32(sample) (sample)
+#endif
+
+    width = input->spread * 2.0f;
+    acceleration.y = 0.0f;
+    remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U) + input->countBase;
+    if (remaining != 0) {
+        do {
+            rotation.x = func_150ADA68() * 360.0f;
+            rotation.y = func_150ADA68() * 360.0f;
+            rotation.z = func_150ADA68() * 360.0f;
+#if !defined(__sgi) || defined(__GNUC__)
+            firstAngle = (u32)func_150ADA20();
+            secondAngle = (u32)func_150ADA20();
+            speed = func_150ADA68();
+#endif
+            func_15143794((s16)(POINT_RANDOM_U32(firstAngle) % ((u32)input->firstRange + 1U) + input->firstBase),
+                          (s16)(POINT_RANDOM_U32(secondAngle) % ((u32)input->secondRange + 1U) + input->secondBase),
+                          POINT_RANDOM_F32(speed) * input->speedRange + input->speedBase, &velocity.x);
+            acceleration.x = func_150ADA68() * width - input->spread;
+            acceleration.z = func_150ADA68() * width - input->spread;
+#if !defined(__sgi) || defined(__GNUC__)
+            scale = func_150ADA68();
+            value = func_150ADA68();
+            duration = (u32)func_150ADA20();
+#endif
+            func_1518A3C0(&input->position, &rotation,
+                          POINT_RANDOM_F32(scale) * input->scaleRange + input->scaleBase,
+                          &velocity, &acceleration,
+                          POINT_RANDOM_F32(value) * input->valueRange + input->valueBase,
+                          input->value38, input->kind,
+                          POINT_RANDOM_U32(duration) % ((u32)input->durationRange + 1U) + input->durationBase,
+                          alternate, 0, mode, parameter);
+            remaining--;
+        } while (remaining != 0);
+    }
+
+#undef POINT_RANDOM_U32
+#undef POINT_RANDOM_F32
 }
 
 s32 func_151511FC() {
