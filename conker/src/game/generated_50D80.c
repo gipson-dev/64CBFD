@@ -11,7 +11,7 @@ typedef struct {
 } Struct15024130;
 
 extern Struct15024130 *D_800C3D50;
-s32 func_1502A8A0();
+void func_1502A8A0(s32, s32, s32, s32, s32);
 
 void func_150238D0() {
 }
@@ -445,6 +445,65 @@ s32 func_15029BB8() {
     return 0;
 }
 
-s32 func_1502A8A0() {
-    return 0;
+typedef struct {
+    u16 kind;
+    u8 reference;
+    u8 retained03[5];
+} SequenceDispatchDescriptor50D80;
+
+extern u8 *D_800C35F0[];
+u8 *func_15083E90(u8 selector);
+u8 *func_151149AC(u8 selector);
+
+/* Resolve the channel's object and route one queued event through its handlers. */
+void func_1502A8A0(s32 value, s32 channel, s32 parameter, s32 priority, s32 group) {
+    u8 *primary = NULL;
+    u8 *secondary = NULL;
+    u8 *record = NULL;
+    SequenceDispatchDescriptor50D80 *descriptor;
+    /* Preserve the group flags across object lookup and handler callbacks. */
+    s32 flags = D_800C35E8[group];
+
+    descriptor = &((SequenceDispatchDescriptor50D80 *)D_800C35F0[group])[channel];
+    if (descriptor->kind == 2) {
+        primary = func_15083E90(descriptor->reference);
+        if (primary == NULL) {
+            return;
+        }
+        /* The primary object supplies its inline record. */
+        record = primary + 0x14;
+    } else if (descriptor->kind == 3) {
+        secondary = func_151149AC(descriptor->reference);
+        if (secondary == NULL) {
+            return;
+        }
+    }
+    if (record == NULL) {
+        record = D_800C3958[group] + channel * 0x44;
+    }
+    /* State two skips the middle handler and selects the final special mode. */
+    if (D_800C3C88 != 2) {
+        if (func_1502460C(value, channel, parameter, priority, group,
+                         primary, secondary, record, flags) != 0) {
+            return;
+        }
+        if (func_150265CC(value, channel, parameter, priority, group,
+                         primary, secondary, record, flags) != 0) {
+            return;
+        }
+        if (func_15029BB8(value, channel, parameter, priority, group,
+                         primary, secondary, record, flags, 0) != 0) {
+            return;
+        }
+    } else {
+        if (func_1502460C(value, channel, parameter, priority, group,
+                         primary, secondary, record, flags) != 0) {
+            return;
+        }
+        if (func_15029BB8(value, channel, parameter, priority, group,
+                         primary, secondary, record, flags, 1) != 0) {
+            return;
+        }
+    }
 }
+

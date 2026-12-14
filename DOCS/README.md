@@ -1,11 +1,19 @@
 # Documentation
 
+## Queued event router natural match - 2026-12-13
+
+[Note 3021](WORKING_NOTES/3021-game-queued-event-router-natural-match-20261213.md): `func_1502A8A0` now emits all 147 words naturally, with the original 72-byte frame, final alignment word and zero new guards. The actual caller, both lookup routines, SDK32, guest/native, both padders and complete image pass; all ten neighbors and 331 prior guards remain fixed. Total **4,981 / 5,527 (90.12%)**, Game **4,308 / 4,854 (88.75%)**, zero drift; **270 more** to active 95%. Three event-handler bodies remain placeholders.
+
+- [x] Qualify, bank, adopt and recount the queued event router.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Selective display-list interpreter match - 2026-12-13
 
 [Note 3020](WORKING_NOTES/3020-game-selective-display-list-interpreter-match-20261213.md): `func_15040A78` now emits its complete 148-word interpreter with the natural 184-byte frame, 54 direct words and 96 checked allocation/scheduling/binding rows. Its scoped pool check reuses the six original switch targets. Guest/native, both padders, GNU carry boundaries, actual Make and complete-image gates pass; all 64 neighbors and protected data stay fixed. Total **4,980 / 5,527 (90.10%)**, Game **4,307 / 4,854 (88.73%)**, zero drift; **271 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the selective display-list interpreter.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_1502A8A0`; see Note 3021. Active 95% and private holds continue.
 
 
 ## Mesh vertex updater held for stack contract - 2026-12-13

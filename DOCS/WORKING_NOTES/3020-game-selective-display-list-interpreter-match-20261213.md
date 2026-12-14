@@ -115,5 +115,5 @@ provenance established; host Release and saves remain frozen. All seven
 private holds, C deferrals and the 27-function original ASM audit stay open.
 
 - [x] Qualify, bank, adopt and recount `func_15040A78`.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_1502A8A0`; see [Note 3021](3021-game-queued-event-router-natural-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.
