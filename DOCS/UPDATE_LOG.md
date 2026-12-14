@@ -1,11 +1,19 @@
 # Update Log
 
+## Actor display renderer match - 2026-12-14
+
+[Note 3025](WORKING_NOTES/3025-game-actor-display-renderer-match-20261214.md): `func_15132B80` matches all 151 words with its original 112-byte frame, 82 direct C words and 69 derived allocation guards. Three existing callbacks gain explicit graphics-cursor returns without changing their instruction bodies. Guest/native, actual dispatcher windows, SDK32 and complete-image gates pass; 30 neighbors, four assembly providers and every prior guard stay fixed. Total **4,985 / 5,527 (90.19%)**, Game **4,312 / 4,854 (88.83%)**, zero drift; **266 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the actor display renderer.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Timed billboard updater natural match - 2026-12-13
 
 [Note 3024](WORKING_NOTES/3024-game-timed-billboard-updater-natural-match-20261213.md): `func_15149838` emits all 151 words naturally with its original 40-byte frame and zero new guards. Guest/native, original callback table/setter, settled predecessor, SDK32 and complete-image gates pass; 35 neighbors, 159 prior guards and the literal pool remain fixed. Only its identity advances in the unchanged pool checker's manifest. Total **4,984 / 5,527 (90.18%)**, Game **4,311 / 4,854 (88.81%)**, zero drift; **267 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the timed billboard updater.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_15132B80`; see Note 3025. Active 95% and private holds continue.
 
 
 ## Script sound dispatcher natural match - 2026-12-13

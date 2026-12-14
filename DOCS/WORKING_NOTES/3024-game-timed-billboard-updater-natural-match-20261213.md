@@ -149,5 +149,5 @@ seven private holds, C deferrals and the 27-function original ASM audit stay
 open. Guest/model matching is not visible gameplay acceptance.
 
 - [x] Qualify, bank, adopt and recount func_15149838.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_15132B80`; see [Note 3025](3025-game-actor-display-renderer-match-20261214.md). Active 95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.

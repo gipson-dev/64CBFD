@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 void *memcpy(void *, const void *, unsigned int);
 typedef void (*LinkedEventCallback15F680)(u8 *, u8 *, u8);
 extern LinkedEventCallback15F680 D_800899F8[];
@@ -362,8 +363,75 @@ void func_15132A88(ActorMatrixDispatch15F680 *actor) {
     }
 }
 
-s32 func_15132B80() {
-    return 0;
+typedef Gfx *(*ActorDrawCallback15132B80)(Gfx *, u8 *, s32);
+extern ActorDrawCallback15132B80 D_800899A4[];
+extern Gfx D_80083740[], D_800838C0[];
+typedef struct {
+    s32 capacity;
+    u8 count, pad5[3];
+    u8 *lights[4];
+    u8 *ambient;
+    s32 channels;
+} GameLightingDescriptor;
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_151462C8(Gfx *, GameLightingDescriptor *, u8, u8 *, u8, s16, struct17 *, u8, s32);
+
+typedef struct {
+    u8 retained00[0x38];
+    struct17 position;
+    u8 retained44[0x1C];
+    u32 flags;
+    u8 retained64[12];
+    u8 alpha, retained71[8];
+    s8 callback;
+    u8 lightingMode, retained7B;
+    u8 *lightingActor;
+    u8 lightingSlot, retained81[11];
+    ExtendedResourceNode15F680 *resourceNode;
+    Mtx matrices[2];
+    u8 retained110[0x18];
+    s32 extra;
+    u8 retained12C[0x20];
+    GameLightingDescriptor lighting;
+    u8 retained16C[0x14];
+} ActorRender15132B80;
+
+/* Append the active actor's callback, graphics state, matrix and display list. */
+Gfx *func_15132B80(Gfx *commands, void *inputActor, s16 view) {
+    ActorRender15132B80 *actor = (ActorRender15132B80 *)inputActor;
+    u8 sync;
+    u32 flags;
+
+    flags = actor->flags;
+    if (!(flags & 0x200000)) return commands;
+    if (flags & 0x20000) return commands;
+    if (!(flags & 0x40000)) return commands;
+    sync = 1;
+    if (actor->alpha < 255) {
+        gSPSegment(commands++, 8, D_80083740);
+    } else {
+        gSPSegment(commands++, 8, D_800838C0);
+    }
+    if ((actor->flags & 0x10000) && actor->callback != -1) {
+        commands = D_800899A4[actor->callback](commands, (u8 *)actor, view);
+    }
+    commands = func_15142C10(commands, 0, 0, 0, actor->alpha, &sync);
+    flags = actor->flags;
+    commands = func_15142B7C(commands,
+        ((flags & 0x800) ? 0x20000 : 0) | ((flags & 0x1000) ? 0x400000 : 0) | 5 | 0x200000,
+        ((flags & 0x800) ? 0 : 0x20000) | ((flags & 0x1000) ? 0 : 0x400000) | 0x600 | 0x10000 | 0x40000 | 0x80000);
+    flags = actor->flags;
+    if (flags & 0x800) {
+        commands = func_151462C8(commands, &actor->lighting,
+            actor->lightingMode, actor->lightingActor, actor->lightingSlot, view,
+            &actor->position, (flags & 0x1000) ? 1 : 0,
+            actor->extra);
+    }
+    gSPMatrix(commands++, &actor->matrices[D_800BE9C0],
+        G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPDisplayList(commands++, actor->resourceNode->resource->data);
+    return commands;
 }
 
 s32 func_15132DDC() {
@@ -624,12 +692,12 @@ void func_15133E3C(s32 arg0, u8 arg1) {
     func_15169260(&tmp, 2, arg0, arg1);
 }
 
-s32 func_15133E84(s32 arg0, u8 *arg1, s32 arg2) {
-    func_15133EEC((Gfx *)arg0, *(u16 *)(arg1 + 0x170), *(u8 *)(arg1 + 0x172), *(s32 *)(arg1 + 0x174));
+Gfx *func_15133E84(Gfx *arg0, u8 *arg1, s32 arg2) {
+    return func_15133EEC(arg0, *(u16 *)(arg1 + 0x170), *(u8 *)(arg1 + 0x172), *(s32 *)(arg1 + 0x174));
 }
 
-s32 func_15133EB8(s32 arg0, u8 *arg1, s32 arg2) {
-    func_15133EEC((Gfx *)arg0, *(u16 *)(arg1 + 0x174), *(u8 *)(arg1 + 0x176), *(s32 *)(arg1 + 0x178));
+Gfx *func_15133EB8(Gfx *arg0, u8 *arg1, s32 arg2) {
+    return func_15133EEC(arg0, *(u16 *)(arg1 + 0x174), *(u8 *)(arg1 + 0x176), *(s32 *)(arg1 + 0x178));
 }
 
 /* Load a texture resource and append its one or two segment bindings. */
@@ -652,13 +720,13 @@ Gfx *func_15133EEC(Gfx *cursor, u16 index, u8 segment, s32 priority) {
     return cursor;
 }
 
-s32 func_15133FD8(s32 arg0, u8 *arg1, s32 arg2) {
+Gfx *func_15133FD8(Gfx *arg0, u8 *arg1, s32 arg2) {
     u8 *entries = arg1 + 0x170;
     s32 i;
 
     i = 0;
     while (i < entries[0]) {
-        arg0 = (s32)func_15133EEC((Gfx *)arg0, *(u16 *)(entries + i * 8 + 4),
+        arg0 = func_15133EEC(arg0, *(u16 *)(entries + i * 8 + 4),
                              entries[i * 8 + 6],
                              *(s32 *)(entries + i * 8 + 8));
         i = (i + 1) & 0xFF;
