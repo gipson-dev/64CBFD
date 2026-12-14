@@ -376,8 +376,96 @@ s32 func_15151670() {
     return 0;
 }
 
-/* ABI-only placeholder; the 205-word spray helper remains unrecovered. */
+typedef struct { f32 x, y, z; } SprayPosition15151A38;
+typedef struct {
+    SprayPosition15151A38 position;
+    f32 gravityBase, gravityRange, thresholdBase, thresholdRange;
+    f32 speedBase, speedRange;
+    s16 countBase, countRange, yawBase, yawRange, pitchBase, pitchRange;
+    s16 entryBase, entryRange, durationBase, durationRange;
+    u8 kind, mode, flags, reserved3B;
+    s32 active, first, second, third, fourth, fifth;
+    u8 layer, alphaBase, alphaRange, reserved57;
+    s32 fadeFlag, fadeAlpha;
+    s32 render[8];
+    s16 field80, field82;
+    u32 field84;
+} SprayInput15151A38;
+typedef struct {
+    SprayPosition15151A38 position;
+    s16 duration, mode;
+    s32 active;
+    u8 retained14, entryCount;
+    u8 retained16[2];
+    u32 field18;
+} SprayRequest15151A38;
+typedef struct {
+    f32 gravity, velocity[3], threshold;
+    u8 retained14[4], flags, kind, layer, alpha;
+    s16 field1C, field1E;
+} SprayMotion15151A38;
+
+f32 func_151423D8(u8 angle);
+u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32,
+                  s32, s32, void *, s32, u8, s32);
+
+/* Cache the position and fixed spray fields, then sample each motion independently. */
 void func_15151A38(void *descriptor, u8 channel, s32 context) {
+    SprayRequest15151A38 request;
+    SprayMotion15151A38 motion;
+    f32 speed;
+    f32 pitchPrimary;
+    f32 pitchQuarter;
+    f32 yawPrimary;
+    f32 yawQuarter;
+    s16 yaw;
+    s16 pitch;
+    u32 remaining;
+    SprayInput15151A38 *input = descriptor;
+
+    request.active = 1;
+    request.mode = input->mode;
+    motion.kind = input->kind;
+    motion.layer = input->layer;
+    motion.flags = input->flags;
+    request.position = input->position;
+    motion.field1C = input->field80;
+    motion.field1E = input->field82;
+    /* Some callers leave this last word in the input untouched. */
+#if defined(__sgi) && !defined(__GNUC__)
+    request.field18 = input->field84;
+#else
+    {
+        u32 i;
+        for (i = 0; i < sizeof(request.field18); i++) {
+            ((u8 *)&request.field18)[i] = ((u8 *)&input->field84)[i];
+        }
+    }
+#endif
+    remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U) + input->countBase;
+    if (remaining != 0) {
+        do {
+            yaw = (u32)func_150ADA20() % ((u32)input->yawRange + 1U) + input->yawBase;
+            pitch = (u32)func_150ADA20() % ((u32)input->pitchRange + 1U) + input->pitchBase;
+            pitchPrimary = func_151423D8((u8)pitch);
+            pitchQuarter = func_151423D8((u8)(pitch - 0x40));
+            yawPrimary = func_151423D8((u8)yaw);
+            yawQuarter = func_151423D8((u8)(yaw - 0x40));
+            speed = func_150ADA68() * input->speedRange + input->speedBase;
+            motion.alpha = (u32)func_150ADA20() % ((u32)input->alphaRange + 1U) + input->alphaBase;
+            request.entryCount = (u32)func_150ADA20() % ((u32)input->entryRange + 1U) + input->entryBase;
+            request.duration = (u32)func_150ADA20() % ((u32)input->durationRange + 1U) + input->durationBase;
+            motion.gravity = func_150ADA68() * input->gravityRange + input->gravityBase;
+            motion.threshold = func_150ADA68() * input->thresholdRange + input->thresholdBase;
+            motion.velocity[0] = (speed * pitchPrimary) * yawQuarter;
+            motion.velocity[1] = -speed * pitchQuarter;
+            motion.velocity[2] = (speed * pitchPrimary) * yawPrimary;
+            func_15147DA0(&request, &motion, 0, input->active, input->first, input->second,
+                          input->third, input->fourth, input->fifth, input->fadeFlag,
+                          input->fadeAlpha, input->render, 0, channel, context);
+            remaining--;
+        } while (remaining != 0);
+    }
 }
 
 
@@ -888,7 +976,7 @@ typedef struct {
     s32 field18;
     u8 field1C;
     u8 field1D;
-    u8 privateTail1E[6];
+    u8 privateTail1E[2];
 } OrientedEffectDescriptor;
 
 typedef struct {
@@ -910,7 +998,7 @@ typedef struct {
     s32 constant10;
     u8 private14;
     s8 random15;
-    u8 privateTail16[2];
+    u8 privateTail16[6];
 } OrientedEffectHeader;
 
 typedef struct {
@@ -921,22 +1009,19 @@ typedef struct {
 
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
-f32 func_151423D8(s32 angle);
-void func_15147DA0();
-/* Emit oriented randomized effect packets from live input fields using complete private scratch extents. */
+/* The factory copies 28 request bytes, 32 motion bytes and 32 render bytes. */
 void func_15152F70(OrientedEffectInput *input, u8 mode) {
     OrientedEffectHeader header;
     OrientedEffectMotion motion;
+    s32 remaining;
     OrientedEffectDescriptor descriptor;
     f32 speed;
     f32 secondPrimary;
     f32 secondQuarter;
     f32 firstPrimary;
     f32 firstQuarter;
-    f32 product;
     s16 firstAngle;
     s16 secondAngle;
-    s32 remaining;
 
     header.constant10 = 1;
     header.constantE = 1;
@@ -967,12 +1052,11 @@ void func_15152F70(OrientedEffectInput *input, u8 mode) {
             header.random15 = (u32)func_150ADA20() % ((u32)input->byteRange + 1U) + input->byteBase;
             header.randomC = (u32)func_150ADA20() % ((u32)input->shortRange + 1U) + input->shortBase;
             motion.field0 = func_150ADA68() * input->field10Range + input->fieldCBase;
-            product = speed * secondPrimary;
             motion.field10 = func_150ADA68() * input->field18Range + input->field14Base;
-            motion.direction[0] = product * firstQuarter;
+            motion.direction[0] = (speed * secondPrimary) * firstQuarter;
             motion.direction[1] = -speed * secondQuarter;
-            motion.direction[2] = product * firstPrimary;
-            func_15147DA0(&header.position, &motion.field0, 0,
+            motion.direction[2] = (speed * secondPrimary) * firstPrimary;
+            func_15147DA0(&header, &motion, 0,
                           input->argument3C, input->argument40, input->argument44,
                           input->argument48, input->argument4C, input->argument50,
                           0, 0, &descriptor, 0, mode, 1);
@@ -1049,7 +1133,6 @@ typedef struct {
 
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
-f32 func_151423D8(s32 angle);
 u8 *func_15167D84(void *packet, s32 kind, s32 offset, s8 marker, u8 mode, s32 owner);
 /* Emit randomized short-form effect packets from a complete live input record. */
 void func_15153298(ShortPacketInput *input, u8 mode, s32 owner) {
@@ -1159,7 +1242,6 @@ typedef struct {
 
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
-f32 func_151423D8(s32 angle);
 void *func_15156190(void *packet, u8 kind, s32 zero, u8 mode, s32 owner);
 /* Emit randomized wide effect packets from a complete live input record. */
 void func_151539B4(WidePacketInput *input, u8 mode) {

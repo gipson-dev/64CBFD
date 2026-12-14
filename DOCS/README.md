@@ -1,5 +1,14 @@
 # Documentation
 
+## Spray effects - 2026-12-14
+
+[Note 3036](WORKING_NOTES/3036-game-spray-emitter-match-20261214.md) covers `func_15151A38` and `func_15152F70`. Both compile directly from C. The spray emitter adds one match. Removing 37 word patches from the second routine preserves its existing match.
+
+Total **4,996 / 5,527 (90.39%)**, Game **4,323 / 4,854 (89.06%)**, zero address drift. **255 more** matches reach 95%.
+
+- [x] Qualify, bank, install and recount the spray emitter and check the direct match for its neighbor.
+- [ ] Check `func_15151670` against the current build. Keep the 95% goal and the private holds open.
+
 ## Surface effects - 2026-12-14
 
 [Note 3035](WORKING_NOTES/3035-game-surface-effect-emitter-match-20261214.md) covers `func_15150D1C`. All 157 instructions match directly from C. The emitter traces a random direction and calls the surface effect factory only for an eligible hit below the threshold.
@@ -7,7 +16,7 @@
 Total **4,995 / 5,527 (90.37%)**, Game **4,322 / 4,854 (89.04%)**, zero address drift. **256 more** matches reach 95%.
 
 - [x] Qualify, bank, install and recount the surface effect emitter.
-- [ ] Check `func_15151A38` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_15151A38` in Note 3036. The 95% goal continues.
 
 ## Randomized point effects - 2026-12-14
 
