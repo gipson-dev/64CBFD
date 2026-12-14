@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Preset emitter - 2026-12-14
+
+[Note 3039](WORKING_NOTES/3039-game-preset-emitter-match-20261214.md) covers `func_15150400`. The emitter selects a resource, projects the position and velocity and copies an optional payload. IDO matches 258 of 259 words. One guard replaces a redundant mask with the original register copy.
+
+Total **4,999 / 5,527 (90.45%)**, Game **4,326 / 4,854 (89.12%)**, zero address drift. **252 more** matches reach 95%.
+
+- [x] Verify both caller setups, check the guard across all flag bytes and recount the production build.
+- [ ] Check `func_1515080C` against the current build. Keep the 95% goal and the private holds open.
+
 ## Surface burst - 2026-12-14
 
 [Note 3038](WORKING_NOTES/3038-game-surface-burst-match-20261214.md) covers `func_151511FC`. The emitter draws a burst on a triangle and copies motion into each object the factory creates. All 285 instructions compile directly from C.
@@ -7,7 +16,7 @@
 Total **4,998 / 5,527 (90.43%)**, Game **4,325 / 4,854 (89.10%)**, zero address drift. **253 more** matches reach 95%.
 
 - [x] Verify the caller, object creation and motion copy, then recount the production build.
-- [ ] Check `func_15150400` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_15150400` in Note 3039. The 95% goal continues.
 
 ## Impact spray - 2026-12-14
 

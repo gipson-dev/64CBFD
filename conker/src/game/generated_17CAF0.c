@@ -220,8 +220,125 @@ void func_15150178(void *descriptor, void *payload, s32 context, u8 channel, s32
 }
 
 
-s32 func_15150400() {
-    return 0;
+typedef struct { f32 x, y, z; } EffectPositionEC420;
+struct ExtendedState15F680;
+typedef struct EffectPresetEC420 {
+    s32 countBase;
+    s32 countRange;
+    EffectPositionEC420 position;
+    f32 speedBase;
+    f32 speedRange;
+    f32 verticalBase;
+    f32 verticalRange;
+    s16 lifetimeBase;
+    s16 lifetimeRange;
+    f32 sizeBase;
+    f32 sizeRange;
+    f32 jitter;
+    struct ExtendedState15F680 *state;
+    f32 chance;
+    f32 offsetBase;
+    f32 offsetRange;
+    f32 aspect;
+    s32 *resources;
+    f32 *sizes;
+    s32 resourceCount;
+    f32 radius;
+    u8 flags;
+    u8 kind;
+    u16 padding;
+    s32 extraSize;
+    void *extraData;
+} EffectPresetEC420;
+typedef struct { s16 first, firstRange, second, secondRange; } EffectAnglesEC420;
+typedef struct {
+    f32 field00, field04, field08, field0C;
+    f32 rotation[3], scale[3], position[3], velocity[3], field40[3];
+    f32 field4C;
+    u32 flags;
+    s16 duration, resource;
+    u8 field58, retained59[3];
+    void *spatialLeaf;
+    u8 field60, field61, field62, field63, field64, field65, field66, field67, field68;
+    signed char field69;
+    u8 field6A, retained6B;
+    u32 field6C;
+    u8 field70, retained71;
+    s16 field72, field74;
+    u8 retained76[2];
+    u32 field78;
+} PresetRequest15150400;
+void *func_1513264C(u8 *, s32, s32, struct ExtendedState15F680 *, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Select a resource, orient the burst, then attach any caller payload. */
+void func_15150400(EffectPresetEC420 *input, EffectAnglesEC420 *angles, u8 channel, s32 context) {
+    u32 remaining;
+    PresetRequest15150400 request;
+    s16 first, second;
+    u8 *created;
+
+    request.scale[0] = 1.0f;
+    request.scale[1] = 1.0f;
+    request.scale[2] = 1.0f;
+    request.field40[1] = 0.0f;
+    /* Only bit 11 varies in the low half of the request flags. */
+    request.flags = (u16)((input->flags & 1) ? 0x800 : 0) | 0x21E9 | 0x10000;
+    request.field58 = 0;
+    request.spatialLeaf = 0;
+    request.field60 = 255;
+    request.field62 = 0;
+    request.field64 = 0;
+    request.field65 = 0;
+    request.field66 = 0;
+    request.field67 = 0;
+    request.field68 = 2;
+    request.field69 = -1;
+    request.field6A = 0;
+    request.field6C = 0;
+    request.field70 = 0;
+    request.field72 = 12;
+    request.field74 = 21;
+    request.field78 = 0;
+    remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U) + input->countBase;
+    while (remaining != 0) {
+        first = (s16)((u32)func_150ADA20() % ((u32)angles->firstRange + 1U) + angles->first);
+        second = (s16)((u32)func_150ADA20() % ((u32)angles->secondRange + 1U) + angles->second);
+        if (func_150ADA68() < input->chance) {
+            request.field61 = 13;
+            request.field63 = input->kind;
+        } else {
+            request.field61 = 8;
+            request.field63 = 0;
+        }
+        request.field04 = func_150ADA68() * input->offsetRange + input->offsetBase;
+        request.rotation[0] = func_150ADA68() * 360.0f;
+        request.rotation[1] = func_150ADA68() * 360.0f;
+        request.rotation[2] = func_150ADA68() * 360.0f;
+        func_15143794(first, second, func_150ADA68() * input->speedRange + input->speedBase, request.velocity);
+        request.field40[0] = func_150ADA68() * (input->jitter + input->jitter) - input->jitter;
+        request.field40[2] = func_150ADA68() * (input->jitter + input->jitter) - input->jitter;
+        request.field4C = func_150ADA68() * input->verticalRange + input->verticalBase;
+        request.duration = (s16)((u32)func_150ADA20() % ((u32)input->lifetimeRange + 1U) + input->lifetimeBase);
+        func_15143794(first, second, input->radius, request.position);
+        request.position[0] += input->position.x;
+        request.position[1] += input->position.y;
+        request.position[2] += input->position.z;
+        {
+            u32 selected = (u32)func_150ADA20() % (u32)input->resourceCount;
+            request.resource = (s16)input->resources[selected];
+            request.field0C = (input->sizeBase + func_150ADA68() * input->sizeRange) * input->sizes[selected];
+        }
+        request.field08 = request.field0C;
+        request.field00 = input->aspect * request.field0C;
+        created = func_1513264C((u8 *)&request, (input->flags & 1) ? 3 : 0, 255, input->state,
+                                input->extraSize, channel, context);
+        /* Check the signed length again after the factory returns. */
+        if ((s32)(u32)input->extraSize > 0 && created != 0) {
+            memcpy(created + 0x170, input->extraData, input->extraSize);
+        }
+        remaining--;
+    }
 }
 
 s32 func_1515080C() {
