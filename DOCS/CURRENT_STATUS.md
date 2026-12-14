@@ -1,11 +1,19 @@
 # Current Decomp Status
 
+## Crossing effect constructor match - 2026-12-14
+
+[Note 3029](WORKING_NOTES/3029-game-crossing-effect-constructor-match-20261214.md): `func_150E5FD0` matches all 152 words with its original 240-byte frame, 144 direct C words and eight derived register guards. Guest/native, the actual eleven-argument caller window, both padders and complete-image gates pass; four neighbors and 29 prior owner guards stay fixed. Total **4,989 / 5,527 (90.27%)**, Game **4,316 / 4,854 (88.92%)**, zero drift; **262 more** to active 95%. N388 remains private and uncredited; host Release/saves remain frozen.
+
+- [x] Qualify, bank, adopt and recount the crossing effect constructor.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Per-player effect reset match - 2026-12-14
 
 [Note 3028](WORKING_NOTES/3028-game-per-player-effect-reset-match-20261214.md): `func_150006E0` matches its 150-word body, two alignment words and original 48-byte frame. The 136 unguarded words and 14 register/relocation rows pass guest/native, both actual caller windows, five GNU carry layouts, both padders and complete-image gates. All three neighbors stay fixed. Total **4,988 / 5,527 (90.25%)**, Game **4,315 / 4,854 (88.90%)**, zero drift; **263 more** to active 95%. Private holds and frozen host Release/saves remain protected.
 
 - [x] Qualify, bank, adopt and recount the per-player effect reset.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150E5FD0`; see Note 3029. The active 95% goal and private holds continue.
 
 
 ## Attached owner effect factory match - 2026-12-14

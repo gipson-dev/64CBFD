@@ -55149,3 +55149,11 @@ game_2D4B0,func_150006E0,0x210,0x3C0B0000,0x3C0E0000,R_MIPS_HI16:D_800D9AF8,R_MI
 game_2D4B0,func_150006E0,0x214,0x25620000,0x25C20000,R_MIPS_LO16:D_800D9AF8,R_MIPS_LO16:D_800D9AF8,Normalize closed reset-loop scratch register allocation,,,false
 game_2D4B0,func_150006E0,0x218,0x000560C0,0x000578C0,-,-,Normalize closed reset-loop scratch register allocation,,,false
 game_2D4B0,func_150006E0,0x21C,0x01821821,0x01E21821,-,-,Normalize closed reset-loop scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x014,0x87A80116,0x87B80116,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x018,0x93A90113,0x93A80113,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x028,0x241800FF,0x241900FF,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x02C,0x241900FF,0x240900FF,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x04C,0xA3B800A7,0xA3B900A7,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x050,0xA3B900D9,0xA3A900D9,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x058,0xA7A80098,0xA7B80098,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
+generated_113480,func_150E5FD0,0x05C,0xA3A900D8,0xA3A800D8,-,-,Normalize closed crossing-effect opening scratch register allocation,,,false
