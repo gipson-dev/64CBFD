@@ -906,6 +906,160 @@ s32 func_151D2284(s32 arg0) {
     func_15147928(arg0);
 }
 
-s32 func_151D22B0() {
-    return 0;
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread, alternateChance;
+    u8 identity;
+} ExtendedPointConfiguration161520;
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} BurstConfiguration15152190;
+typedef struct { s32 kind; u16 value; u8 command; s32 count; } PointModifier161520;
+typedef struct HeightActor71820 HeightActor71820;
+typedef struct {
+    struct17 position;
+    f32 gravityBase, gravityRange, thresholdBase, thresholdRange;
+    f32 speedBase, speedRange;
+    s16 countBase, countRange, yawBase, yawRange, pitchBase, pitchRange;
+    s16 entryBase, entryRange, durationBase, durationRange;
+    u8 kind, mode, flags, reserved3B;
+    s32 active, first, second, third, fourth, fifth;
+    u8 layer, alphaBase, alphaRange, reserved57;
+    s32 fadeFlag, fadeAlpha;
+    s32 render[7];
+    u8 renderMode, renderFlags, reserved7E[2];
+    s16 field80, field82;
+    u32 field84;
+} ActorSpray151D22B0;
+extern s32 D_800AB0B0[], D_800AB110[];
+extern f32 D_800AB0E0[], D_800AB114[];
+extern f32 D_800AB118, D_800AB11C, D_800AB120, D_800AB124, D_800AB128;
+extern f32 D_800AB12C, D_800AB130, D_800AB134, D_800AB138, D_800AB13C;
+s32 func_10010154(u16, void *, u16, s16, u16);
+void func_10010A3C(struct127 *);
+void func_1515C244(struct127 *, struct17 *, f32 *, f32 *);
+void func_1504715C(HeightResult71820 *, HeightActor71820 *);
+void func_1515080C(ExtendedPointConfiguration161520 *, s32 *, f32 *, s32,
+    PointModifier161520 *, s32, u8, u8, s8, void *, f32, u8, u8, u8, s32);
+void func_15152190(BurstConfiguration15152190 *, s32 *, f32 *, s32, f32, u8, u8, s32);
+void func_15151A38(void *, u8, s32);
+
+/* Submit the actor sound first, then use the sampled origin for all three bursts. */
+void func_151D22B0(struct127 *actor, u8 channel, s32 context) {
+    struct17 origin;
+    f32 width, height;
+    f32 scale;
+    HeightResult71820 ground;
+
+    if (actor == NULL) return;
+    func_10010154(0xAA, actor, 0x7FFF, 1000, 3000);
+    func_10010A3C(actor);
+    scale = (actor->xz_scale + actor->y_scale) * 0.5f;
+    func_1515C244(actor, &origin, &width, &height);
+    func_1504715C(&ground, (HeightActor71820 *)actor);
+
+    {
+        ExtendedPointConfiguration161520 points;
+
+        points.count = 5;
+        points.countRange = 5;
+        points.position = origin;
+        points.angle = 0;
+        points.angleRange = 255;
+        points.pitch = -60;
+        points.pitchRange = 52;
+        points.speed = 15.0f;
+        points.speedRange = 20.0f;
+        points.vertical = D_800AB118;
+        points.verticalRange = D_800AB11C;
+        points.lifetime = 80;
+        points.lifetimeRange = 30;
+        points.scale = (f32)1 * scale;
+        points.scaleRange = (f32)0 * scale;
+        points.spread = D_800AB120;
+        points.alternateChance = 1.0f;
+        points.identity = 11;
+        func_1515080C(&points, D_800AB0B0, D_800AB0E0, 12, NULL, 0, 0, 1, -1,
+                      &ground, 20.0f, 0, 0, channel, context);
+    }
+
+    {
+        BurstConfiguration15152190 models;
+
+        models.count = 15;
+        models.countRange = 7;
+        models.position = origin;
+        models.angle = 0;
+        models.angleRange = 255;
+        models.pitch = -29;
+        models.pitchRange = 20;
+        models.speed = 30.0f;
+        models.speedRange = 10.0f;
+        models.vertical = D_800AB124;
+        models.verticalRange = D_800AB128;
+        models.lifetime = 32;
+        models.lifetimeRange = 18;
+        models.scale = D_800AB12C;
+        models.scaleRange = D_800AB130;
+        models.spread = D_800AB134;
+        func_15152190(&models, D_800AB110, D_800AB114, 1, 0.0f, 0, channel, context);
+    }
+
+    {
+        ActorSpray151D22B0 spray;
+
+        spray.position = origin;
+        spray.gravityBase = 5.0f;
+        spray.gravityRange = 10.0f;
+        spray.thresholdBase = D_800AB138;
+        spray.thresholdRange = D_800AB13C;
+        spray.speedBase = 20.0f;
+        spray.speedRange = 25.0f;
+        spray.countBase = 10;
+        spray.countRange = 7;
+        spray.yawBase = 0;
+        spray.yawRange = 255;
+        spray.pitchBase = -50;
+        spray.pitchRange = 30;
+        spray.entryBase = 3;
+        spray.entryRange = 3;
+        spray.durationBase = 35;
+        spray.durationRange = 15;
+        spray.kind = 0;
+        spray.mode = 1;
+        spray.flags = 72;
+        spray.active = 1;
+        spray.first = 0;
+        spray.second = 0;
+        spray.third = 0;
+        spray.fourth = 0;
+        spray.fifth = 0;
+        spray.layer = 0;
+        spray.alphaBase = 200;
+        spray.alphaRange = 55;
+        spray.fadeFlag = 3;
+        spray.fadeAlpha = 255;
+        spray.render[0] = 0;
+        spray.render[1] = 0x220005;
+        spray.render[2] = 0x1D0600;
+        spray.render[3] = 3;
+        spray.render[4] = 0x3B;
+        spray.render[5] = 0x80;
+        spray.render[6] = 0x20;
+        spray.renderMode = 0;
+        spray.renderFlags = 7;
+        spray.field80 = 12;
+        spray.field82 = 21;
+        /* Retail leaves the final word at +0x84 untouched. */
+        func_15151A38(&spray, channel, context);
+    }
 }

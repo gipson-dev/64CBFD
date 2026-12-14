@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Actor sound and spray - 2026-12-14
+
+[Note 3044](WORKING_NOTES/3044-game-actor-sound-spray-match-20261214.md) covers `func_151D22B0`. All 259 instructions match directly from C. The final alignment word also matches.
+
+Total **5,004 / 5,527 (90.54%)**, Game **4,331 / 4,854 (89.23%)**, zero address drift. **247 more** matches reach 95%.
+
+- [x] Verify the actor sound calls, all three effect descriptors and untouched spray bytes.
+- [ ] Check `func_151CFA4C` against the current build. Keep the 95% goal and the private holds open.
+
 ## Elevated effect bursts - 2026-12-14
 
 [Note 3043](WORKING_NOTES/3043-game-elevated-effect-bursts-match-20261214.md) covers `func_150F1D10`. The original 248-word slot matches. IDO emits 246 words directly, with two checked offsets for the random scale's stack slot.
@@ -7,7 +16,7 @@
 Total **5,003 / 5,527 (90.52%)**, Game **4,330 / 4,854 (89.20%)**, zero address drift. **248 more** matches reach 95%.
 
 - [x] Verify the elevated origin, audio request, two random draws for the burst and both output records.
-- [ ] Check `func_151D22B0` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151D22B0` in Note 3044. The 95% goal continues.
 
 ## Actor effect bursts - 2026-12-14
 
