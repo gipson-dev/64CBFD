@@ -1,11 +1,19 @@
 # Current Decomp Status
 
+## Transformed vertex quad match - 2026-12-14
+
+[Note 3026](WORKING_NOTES/3026-game-transformed-vertex-quad-match-20261214.md): `func_150CD59C` matches all151 words with its original216-byte frame, 95 direct C words and56 derived scheduling guards. Guest/native, actual slot17 caller, both padders and complete-image gates pass; four neighbors and every old guard stay fixed. Total **4,986 / 5,527 (90.21%)**, Game **4,313 / 4,854 (88.85%)**, zero drift; **265 more** to active95%. N384 remains private and uncredited; host Release/saves remain frozen.
+
+- [x] Qualify, bank, adopt and recount the transformed vertex quad.
+- [ ] Continue ordinary Game matching toward95%; retain private holds and the ASM inventory audit.
+
+
 ## Actor display renderer match - 2026-12-14
 
 [Note 3025](WORKING_NOTES/3025-game-actor-display-renderer-match-20261214.md): `func_15132B80` matches all 151 words with its original 112-byte frame, 82 direct C words and 69 derived allocation guards. Three existing callbacks gain explicit graphics-cursor returns without changing their instruction bodies. Guest/native, actual dispatcher windows, SDK32 and complete-image gates pass; 30 neighbors, four assembly providers and every prior guard stay fixed. Total **4,985 / 5,527 (90.19%)**, Game **4,312 / 4,854 (88.83%)**, zero drift; **266 more** to active 95%.
 
 - [x] Qualify, bank, adopt and recount the actor display renderer.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_150CD59C`; see Note 3026. Active95% and private holds continue.
 
 
 ## Timed billboard updater natural match - 2026-12-13
