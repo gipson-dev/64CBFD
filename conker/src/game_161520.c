@@ -75,7 +75,7 @@ s32 func_15138E98();
 s32 func_15139578();
 s32 func_15139768();
 s32 func_15139D74();
-s32 func_1513A24C();
+void func_1513A24C(Position161520 *, s32 *, f32 *, s32, f32, u8, u8, u8 *, void *, u8, s32);
 void func_1513A48C(Position161520 *position, u8 channel, s32 context);
 s32 func_1513A5E0(s32 arg0, u8 arg1, s32 arg2);
 s32 func_1513A6E0();
@@ -773,9 +773,108 @@ s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15139D74.s. */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15139D74.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_1513A24C.s. */
-s32 func_1513A24C() {
-    return 0;
+typedef struct {
+    s32 count;
+    s32 countRange;
+    Position161520 position;
+    s16 angle;
+    s16 angleRange;
+    s16 pitch;
+    s16 pitchRange;
+    f32 speed;
+    f32 speedRange;
+    f32 vertical;
+    f32 verticalRange;
+    s16 lifetime;
+    s16 lifetimeRange;
+    f32 scale;
+    f32 scaleRange;
+    f32 spread;
+    f32 alternateChance;
+    u8 identity;
+} ExtendedPointConfiguration161520;
+
+typedef struct {
+    s32 kind;
+    u16 value;
+    u8 command;
+    s32 count;
+} PointModifier161520;
+
+typedef struct { u16 values[4]; } PointChoiceTable161520;
+extern PointChoiceTable161520 D_800A4258;
+extern f32 D_800A4938, D_800A493C, D_800A4940;
+extern f32 D_800A4944, D_800A4948, D_800A494C;
+void func_1515080C(ExtendedPointConfiguration161520 *, s32 *, f32 *, s32,
+    PointModifier161520 *, s32, u8, u8, s8, void *, f32, u8, u8, u8, s32);
+void func_15133E3C(s32, u8);
+
+/* Build the selected point effect and its optional actor-dependent modifier. */
+void func_1513A24C(Position161520 *position, s32 *selectors, f32 *scales,
+    s32 limit, f32 scale, u8 kind, u8 identity, u8 *actor,
+    void *transform, u8 channel, s32 context) {
+    ExtendedPointConfiguration161520 packet;
+    PointModifier161520 modifier;
+    s32 variant;
+
+    packet.count = 40;
+    packet.countRange = 0;
+    packet.position = *position;
+    packet.angle = 0;
+    packet.angleRange = 255;
+    packet.lifetime = 480;
+    packet.lifetimeRange = 240;
+    /* Keep these scalar updates: IDO retains both signed-zero products. */
+    packet.scale = 1.0;
+    packet.scaleRange = 0.0;
+    packet.scale *= scale;
+    packet.scaleRange *= scale;
+    packet.alternateChance = 1.0f;
+    packet.identity = identity;
+    modifier.kind = 4;
+    variant = -1;
+    packet.pitch = -64;
+    packet.pitchRange = 12;
+    packet.speed = 13.0f;
+    packet.speedRange = 5.0f;
+    packet.vertical = D_800A4938;
+    packet.verticalRange = D_800A493C;
+    packet.spread = D_800A4940;
+
+    switch (kind) {
+        case 19:
+            if (D_800BE9F0 == 60) {
+                packet.alternateChance = 0.0f;
+            }
+            break;
+        case 13:
+            packet.pitch = -46;
+            packet.pitchRange = 20;
+            packet.speed = 15.0f;
+            packet.speedRange = 8.0f;
+            packet.vertical = D_800A4944;
+            packet.verticalRange = D_800A4948;
+            packet.spread = D_800A494C;
+            break;
+        case 1: {
+            PointChoiceTable161520 choices = D_800A4258;
+            s32 index;
+            index = actor[0x128];
+            if (index >= 4) {
+                index = 3;
+            }
+            modifier.value = choices.values[index];
+            modifier.command = 6;
+            modifier.count = 3;
+            variant = 1;
+            break;
+        }
+    }
+    /* The modifier's remaining object bytes are unset outside kind one. */
+    func_1515080C(&packet, selectors, scales, limit, &modifier, 12,
+        6, 1, variant, transform, 5.0f, 1,
+        D_800BE616 ? 1 : 0, channel, context);
+    func_15133E3C(0, 0x45);
 }
 /* Submit a copied position and fixed effect parameters for this channel. */
 void func_1513A48C(Position161520 *position, u8 channel, s32 context) {

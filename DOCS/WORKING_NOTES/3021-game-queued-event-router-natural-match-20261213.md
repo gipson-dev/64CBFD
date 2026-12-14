@@ -131,5 +131,5 @@ aggregate rows. Host source, frozen Release and saves are unchanged. Seven
 private holds, C deferrals and the 27-function original ASM audit stay open.
 
 - [x] Qualify, bank, adopt and recount `func_1502A8A0`.
-- [ ] Qualify the next ordinary Game function toward active 95%.
+- [x] Qualified `func_1513A24C`; see [Note 3022](3022-game-extended-point-effect-configuration-natural-match-20261213.md). Active 95% continues.
 - [ ] Continue private holds, C deferrals and the original ASM boundary audit.

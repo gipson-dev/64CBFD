@@ -1,11 +1,19 @@
 # Update Log
 
+## Extended point-effect configuration natural match - 2026-12-13
+
+[Note 3022](WORKING_NOTES/3022-game-extended-point-effect-configuration-natural-match-20261213.md): `func_1513A24C` now emits all144 words naturally with the original176-byte frame and zero new guards. SDK32, independent guest/native, original provider/command, both caller setup windows and complete-image gates pass; all64 padded neighbors and63 prior guards remain fixed. Total **4,982 / 5,527 (90.14%)**, Game **4,309 / 4,854 (88.77%)**, zero drift; **269 more** to active95%. The provider C remains a placeholder.
+
+- [x] Qualify, bank, adopt and recount the extended point-effect configuration.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Queued event router natural match - 2026-12-13
 
 [Note 3021](WORKING_NOTES/3021-game-queued-event-router-natural-match-20261213.md): `func_1502A8A0` now emits all 147 words naturally, with the original 72-byte frame, final alignment word and zero new guards. The actual caller, both lookup routines, SDK32, guest/native, both padders and complete image pass; all ten neighbors and 331 prior guards remain fixed. Total **4,981 / 5,527 (90.12%)**, Game **4,308 / 4,854 (88.75%)**, zero drift; **270 more** to active 95%. Three event-handler bodies remain placeholders.
 
 - [x] Qualify, bank, adopt and recount the queued event router.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_1513A24C`; see Note 3022. Active 95% and private holds continue.
 
 
 ## Selective display-list interpreter match - 2026-12-13
