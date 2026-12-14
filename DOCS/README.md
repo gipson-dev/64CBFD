@@ -1,5 +1,14 @@
 # Documentation
 
+## Clipped effect rectangles - 2026-12-14
+
+[Note 3041](WORKING_NOTES/3041-game-effect-rectangle-match-20261214.md) covers `func_15154D80`, the draw callback for effect kinds 87 and 93. IDO matches all 451 words directly from C with no new guards.
+
+Total **5,001 / 5,527 (90.48%)**, Game **4,328 / 4,854 (89.16%)**, zero address drift. **250 more** matches reach 95%.
+
+- [x] Verify both registrations, the visibility gates, clipped texture coordinates and the returned display-list cursor.
+- [ ] Check `func_150BE494` against the current build. Keep the 95% goal and the private holds open.
+
 ## Point selector - 2026-12-14
 
 [Note 3040](WORKING_NOTES/3040-game-point-selector-match-20261214.md) covers `func_1515080C`. The point emitter draws from unused selector slots and optionally copies a modifier into the created object. All 324 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,000 / 5,527 (90.46%)**, Game **4,327 / 4,854 (89.14%)**, zero address drift. **251 more** matches reach 95%.
 
 - [x] Verify all four caller setups, allocation failure and selection without replacement, then recount the production build.
-- [ ] Check `func_15154D80` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_15154D80` in Note 3041. The 95% goal continues.
 
 ## Preset emitter - 2026-12-14
 

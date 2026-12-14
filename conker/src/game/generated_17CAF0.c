@@ -2149,8 +2149,130 @@ void func_15154C90(u8 *owner) {
     if (expired) func_1516972C(owner);
 }
 
-s32 func_15154D80() {
-    return 0;
+typedef struct {
+    u32 unk0;
+    u8 unk4, pad5;
+    u16 unk6, unk8;
+    u8 unkA, unkB;
+} GameTextureSource;
+typedef struct {
+    u8 link[0x10];
+    f32 x, y, halfWidth, halfHeight;
+    u8 texture, reserved21[3];
+    u16 flags;
+    u8 reserved26[5];
+    u8 direct[4], color[4], opacity;
+    u32 renderFlags, geometry0, geometry1;
+    s32 renderIndex;
+    u8 reserved44[3], material;
+    u32 extra0, extra1;
+    s8 primitiveMode, environmentMode;
+    u8 reserved52[2], view, reserved55[3];
+    f32 scaleX, scaleY, offsetS, offsetT;
+} RectEffect15154D80;
+typedef struct {
+    u8 reserved00[0x14];
+    f32 scaleX, scaleY;
+    u8 reserved1C[0x18];
+    f32 centerX, centerY;
+    u8 reserved3C[0x144];
+} RectViewport15154D80;
+
+extern s32 D_80082FA4;
+extern RectViewport15154D80 *D_800BE628;
+extern u8 D_800C35EA;
+extern GameTextureSource D_80090B60[];
+extern u32 D_800D2C9C, D_800A4AC8[][2];
+s32 func_15181CC8(s32);
+s32 func_1517EF00(s32);
+Gfx *func_15142E24(Gfx *, GameTextureSource *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+/* Pass signed mode bytes as full o32 words. Both helpers consume the low byte. */
+void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, s32);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, s32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Draw a view-filtered effect as a clipped texture rectangle. */
+Gfx *func_15154D80(Gfx *output, void *record, s16 view) {
+    RectEffect15154D80 *node = record;
+    u8 sync = 1;
+    s32 s, t, dsdx, dtdy;
+    f32 xl, yl, xh, yh;
+    f32 x, y, halfWidth, halfHeight;
+    f32 texWidth, texHeight;
+    f32 width, height;
+    s16 primitiveR, primitiveG, primitiveB, primitiveA;
+    s16 environmentR, environmentG, environmentB, environmentA;
+    RectViewport15154D80 *viewport = &D_800BE628[D_80082FA4];
+
+    if ((node->flags & 0x10) && view != node->view) return output;
+    if ((node->flags & 0x40) && D_800C35EA == 1) return output;
+    /* The dispatcher supplies a view index from 0 through 3. */
+    if ((node->flags & (1U << (view + 11))) &&
+        (!func_15181CC8(view) || func_1517EF00(view) > 200)) return output;
+
+    /* 0xFF skips the bind. Its dimensions still drive the texture steps below. */
+    if (node->texture != 255) {
+        output = func_15142E24(output, &D_80090B60[node->texture], 0,
+            (node->flags & 0x200) ? 0 : 2, 0, 0, node->texture, 0, NULL, &sync,
+            (node->flags & 0x400) ? 62 : 3);
+    }
+    output = func_15142B7C(output, node->geometry0, node->geometry1);
+    func_151441A4(&primitiveR, &primitiveG, &primitiveB, &primitiveA,
+        node->color[0], node->color[1], node->color[2], node->color[3],
+        node->direct[0], node->direct[1], node->direct[2], node->direct[3],
+        node->opacity, node->primitiveMode);
+    func_151442FC(&environmentR, &environmentG, &environmentB, &environmentA,
+        node->color[0], node->color[1], node->color[2], node->color[3],
+        node->direct[0], node->direct[1], node->direct[2], node->direct[3],
+        node->opacity, node->environmentMode);
+    output = func_15142C10(output, environmentR, environmentG, environmentB, environmentA, &sync);
+    output = func_15142CF0(output, 0, 0, primitiveR, primitiveG, primitiveB, primitiveA, &sync);
+    output = func_1513F4E4(output, node->material, &sync);
+    output = func_15142FBC(output,
+        node->renderFlags | D_800D2C9C | G_TF_BILERP | G_TC_FILT | node->extra0 | node->extra1,
+        D_800A4AC8[node->renderIndex][0] | D_800A4AC8[node->renderIndex][1], &sync);
+
+    /* The bounds are in quarter pixels. Both endpoints count toward the span. */
+    x = viewport->centerX + node->x * viewport->scaleX;
+    y = viewport->centerY + node->y * viewport->scaleY;
+    halfWidth = node->halfWidth * viewport->scaleX;
+    halfHeight = node->halfHeight * viewport->scaleY;
+    texWidth = D_80090B60[node->texture].unk6;
+    xl = (x - halfWidth) * 4.0f;
+    yl = (y - halfHeight) * 4.0f;
+    xh = (x + halfWidth) * 4.0f;
+    yh = (y + halfHeight) * 4.0f;
+    texHeight = D_80090B60[node->texture].unk8;
+    width = xh - xl + 1.0f;
+    height = yh - yl + 1.0f;
+    if (node->flags & 0x80) {
+        width *= node->scaleX;
+        height *= node->scaleY;
+    }
+    dsdx = width != 0.0f ? (s32)(4096.0f * texWidth / width) : 0;
+    dtdy = height != 0.0f ? (s32)(4096.0f * texHeight / height) : 0;
+    /* Flips start on the last texel. The SDK adjusts S and T for clipping. */
+    s = 0;
+    t = 0;
+    if (node->flags & 2) {
+        s = (D_80090B60[node->texture].unk6 - 1U) << 5;
+        dsdx = (0U - (u32)dsdx) & 0xFFFF;
+    }
+    if (node->flags & 4) {
+        t = (D_80090B60[node->texture].unk8 - 1U) << 5;
+        dtdy = (0U - (u32)dtdy) & 0xFFFF;
+    }
+    if (node->flags & 0x100) {
+        s += node->offsetS;
+        t += node->offsetT;
+    }
+    gSPScisTextureRectangle(output++, (s32)xl, (s32)yl, (s32)xh, (s32)yh,
+        G_TX_RENDERTILE, s, t, dsdx, dtdy);
+    return output;
 }
 
 extern s32 D_800A6030[2];
