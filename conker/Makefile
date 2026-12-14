@@ -139,7 +139,7 @@ RETAIL_PAD_O_FILES := $(foreach file,$(RETAIL_PAD_C_FILES),$(BUILD_DIR)/$(file:.
 RETAIL_PAD_GLOBAL_ASM_O_FILES := $(filter-out $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o,$(filter $(GLOBAL_ASM_O_FILES),$(RETAIL_PAD_O_FILES)))
 RETAIL_PAD_PLAIN_O_FILES := $(filter-out \
 	$(GLOBAL_ASM_O_FILES) $(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o $(BUILD_DIR)/$(SRC_DIR)/init_8F90.c.o \
-	$(BUILD_DIR)/$(SRC_DIR)/init_EB00.c.o $(BUILD_DIR)/$(SRC_DIR)/game_221290.c.o $(BUILD_DIR)/$(SRC_DIR)/game_476D0.c.o $(BUILD_DIR)/$(SRC_DIR)/game_33990.c.o, \
+	$(BUILD_DIR)/$(SRC_DIR)/init_EB00.c.o $(BUILD_DIR)/$(SRC_DIR)/game_221290.c.o $(BUILD_DIR)/$(SRC_DIR)/game_476D0.c.o $(BUILD_DIR)/$(SRC_DIR)/game_33990.c.o $(BUILD_DIR)/$(SRC_DIR)/game_6D800.c.o, \
 	$(RETAIL_PAD_O_FILES))
 UNPADDED_GLOBAL_ASM_O_FILES := $(filter-out $(RETAIL_PAD_O_FILES) $(MIXED_PROFILE_GENERATED_SLICE_O_FILES) $(GLOBAL_ASM_GENERATED_SLICE_O_FILES),$(GLOBAL_ASM_O_FILES))
 else
@@ -942,4 +942,16 @@ ifeq ($(VERSION),us)
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_RODATA_SYMBOL := D_800A57B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_POOL_CHECK := check_radial_burst_1514ab5c_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: ../tools/check_radial_burst_1514ab5c_pool.py ../tools/experiments/game_radial_burst_1514ab5c_pool_manifest.json
+endif
+
+ifeq ($(VERSION),us)
+# Reuse only the verified six-entry interpreter switch; retain the normal profile.
+$(BUILD_DIR)/$(SRC_DIR)/game_6D800.c.o: \
+        $(SRC_DIR)/game_6D800.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile \
+        ../tools/check_display_list_interpreter_15040a78_pool.py ../tools/experiments/game_display_list_interpreter_15040a78_pool_manifest.json
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(PYTHON) ../tools/check_display_list_interpreter_15040a78_pool.py $@.compact
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_6D800 $@.padded.s --word-patches retail_word_patches.us.csv --rodata-symbol jtbl_80098A94_game
+	$(AS) $(ASFLAGS) -o $@ $@.padded.s
+	rm -f $@.compact $@.padded.s
 endif

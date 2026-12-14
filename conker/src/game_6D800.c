@@ -3,9 +3,9 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-s32 func_15040A78();
-/* End generated placeholder declarations. */
+/* Selective display-list interpreter interface. */
+void func_15040A78(Gfx *, Gfx *, Gfx *);
+
 
 void func_15040350(void *arg0, u32 arg1) {
     s32 i;
@@ -224,11 +224,102 @@ void func_15040A60(s32 arg0) {
 void func_15040A6C(s32 arg0) {
 }
 
-// contains delay slot
-/* Non-matching C placeholders for asm/nonmatchings/game_6D800/func_15040A78.s. */
-s32 func_15040A78() {
-    return 0;
+/* Interpret nested display lists and dispatch the inclusive selected range. */
+/* N64 commands store the opcode in their first big-endian byte. */
+#if defined(__BYTE_ORDER__) && (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#define DISPLAY_LIST_OPCODE_6D800(command) ((u8)((command)->words.w0 >> 24))
+#else
+#define DISPLAY_LIST_OPCODE_6D800(command) (*(u8 *)(command))
+#endif
+
+void func_15040A78(Gfx *start, Gfx *executeFrom, Gfx *executeThrough) {
+    /* Balanced nested calls use this bounded twenty-entry workspace. */
+    Gfx *returns[20];
+    Gfx *cursor;
+    s32 depth = 0;
+    u8 active;
+    s32 opcode;
+    u32 address;
+    u32 offsetMask, virtualBase;
+    u32 header0, header1;
+    s32 segment;
+    u8 fieldType;
+    u16 byteOffset;
+    s32 i, count;
+
+    for (i = 0; i < 16; i++) {
+        D_800C6860[i] = -1;
+    }
+    D_800C6860[0] = 0;
+    active = 0;
+    if ((u32)executeThrough < (u32)start) {
+        return;
+    }
+    cursor = start;
+    do {
+        offsetMask = 0xFFFFFFU;
+        virtualBase = 0x80000000U;
+        if (cursor == executeFrom) {
+            active = 1;
+        }
+        opcode = DISPLAY_LIST_OPCODE_6D800(cursor);
+        if (active != 0) {
+            D_800844B0[opcode]((s32)cursor);
+        }
+        if (cursor == executeThrough) {
+            active = 0;
+        }
+        switch (opcode) {
+            case 0:
+                cursor++;
+                break;
+            case 0xDF:
+                cursor = returns[--depth];
+                break;
+            case 0xDE:
+                returns[depth++] = cursor + 1;
+                address = cursor->words.w1;
+                cursor++;
+                segment = (address >> 24) & 15;
+                if (D_800C6860[segment] != -1) {
+                    cursor = (Gfx *)(((address & offsetMask) + ((u32 *)D_800C6860)[segment]) | virtualBase);
+                } else {
+                    depth--;
+                }
+                break;
+            case 0xDB:
+                header0 = cursor->words.w0;
+                header1 = cursor->words.w1;
+                fieldType = (header0 >> 16) & 255;
+                byteOffset = header0 & 65535;
+                if (fieldType == 6) {
+                    D_800C6860[byteOffset >> 2] = header1;
+                }
+                cursor++;
+                break;
+            case 1:
+                if (active != 0) {
+                    count = (cursor->words.w0 >> 12) & 255;
+                    /* Retain the empty retail vertex delay. */
+                    for (i = 0; i < count; i++) {
+                    }
+                }
+                cursor++;
+                break;
+            case 0xDA:
+                cursor++;
+                break;
+            case 0xDC:
+                cursor++;
+                break;
+            default:
+                cursor++;
+                break;
+        }
+    } while ((u32)cursor <= (u32)executeThrough || depth > 0);
 }
+
+#undef DISPLAY_LIST_OPCODE_6D800
 
 void func_15040CC8(u8 *arg0) {
     s32 i;

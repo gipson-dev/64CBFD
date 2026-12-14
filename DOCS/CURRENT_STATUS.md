@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Selective display-list interpreter match - 2026-12-13
+
+[Note 3020](WORKING_NOTES/3020-game-selective-display-list-interpreter-match-20261213.md): `func_15040A78` now emits its complete 148-word interpreter with the natural 184-byte frame, 54 direct words and 96 checked allocation/scheduling/binding rows. Its scoped pool check reuses the six original switch targets. Guest/native, both padders, GNU carry boundaries, actual Make and complete-image gates pass; all 64 neighbors and protected data stay fixed. Total **4,980 / 5,527 (90.10%)**, Game **4,307 / 4,854 (88.73%)**, zero drift; **271 more** to active 95%.
+
+- [x] Qualify, bank, adopt and recount the selective display-list interpreter.
+- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+
+
 ## Mesh vertex updater held for stack contract - 2026-12-13
 
 [Note 3019](WORKING_NOTES/3019-game-mesh-vertex-update-stack-contract-hold-20261213.md): `func_1511B7D4` has a private natural 148-word / 144-byte candidate, with all 83 neighbors fixed. The original dispatcher admits a path that consumes uninitialized parent/cursor stack slots; eight complete original guest runs expose the priming dependency. It remains uninstalled and uncredited. Seven private holds are preserved. Total stays **4,979 / 5,527 (90.09%)**, zero drift; **272 more** to active 95%.
 
 - [x] Bank the candidate, one packet-only review and original caller witnesses.
 - [ ] Resolve the mesh updater's nonzero+3C stack/source contract before adoption.
-- [ ] Continue ordinary Game matching toward 95%; retain private holds and the ASM inventory audit.
+- [x] Qualified `func_15040A78`; see Note 3020. Active 95% continues; the mesh and other private holds remain uncredited.
 
 
 ## Radial effect burst match - 2026-12-13
