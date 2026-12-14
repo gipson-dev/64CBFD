@@ -1757,6 +1757,8 @@ void func_150716EC(s32 arg0) {
     func_151D5404(&tmp, 1502.0f, 3000.0f, 0.00033333332976326346f, 0xC, 0xF, 0xFF, 0);
 }
 
+void func_150F0BEC(struct127 *);
+
 void func_15071764(s32 arg0) {
     struct127 *sp34 = func_15083E90(18);
     if (sp34 != NULL) {

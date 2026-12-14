@@ -700,8 +700,95 @@ void func_150F0A24(CompositePositionStorage150F0A24 *position) {
     func_15152B38(&packet,255,1);
 }
 
-s32 func_150F0BEC() {
-    return 0;
+
+typedef struct {
+    u32 flags;
+    s32 field04;
+    s16 mode08, lifetime;
+    s32 field0C, field10;
+    u8 color14, color15, color16, color17, color18;
+    u8 color19, color1A, color1B, color1C, mode1D;
+    s16 enabled1E, opacity20, enabled22;
+    f32 scale, width, height;
+    EffectRayVector position, velocity, acceleration;
+    f32 field54;
+    u32 renderFlags;
+    s32 field5C;
+    s8 startCallback, transformCallback, updateCallback, callback63;
+    s8 callback64, callback65;
+    u8 callback66;
+    u8 retained67;
+    s16 field68;
+    u8 retained6A[2];
+    f32 field6C;
+} AttachedEffectDescriptor150F0BEC;
+
+typedef struct {
+    struct127 *owner;
+    u8 identity;
+    u8 retained05[3];
+    f32 first, second, third;
+} AttachedEffectPayload150F0BEC;
+extern EffectRayVector D_800A5480;
+extern f32 D_800A1860, D_800A1864, D_800A1868, D_800A186C;
+f32 func_150ADA68(void);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Create the attached effect and keep the owner's identity with its random parameters. */
+void func_150F0BEC(struct127 *owner) {
+    AttachedEffectDescriptor150F0BEC descriptor;
+    AttachedEffectPayload150F0BEC payload;
+    void *created;
+
+    descriptor.mode1D = 43;
+    descriptor.mode08 = 0x4403;
+    descriptor.flags = 0x200005;
+    descriptor.field04 = 0x70600;
+    descriptor.lifetime = 300;
+    descriptor.field0C = 0;
+    descriptor.field10 = 0;
+    descriptor.color14 = 255;
+    descriptor.color15 = 255;
+    descriptor.color16 = 255;
+    descriptor.color17 = 255;
+    descriptor.color18 = 255;
+    descriptor.color19 = 217;
+    descriptor.color1A = 160;
+    descriptor.color1B = 255;
+    descriptor.color1C = 255;
+    descriptor.height = 250.0f;
+    descriptor.width = 250.0f;
+    descriptor.position.x = owner->x_position;
+    descriptor.position.y = owner->y_position;
+    descriptor.position.z = owner->z_position;
+    descriptor.velocity = D_800A5480;
+    descriptor.acceleration = D_800A5480;
+    descriptor.enabled1E = 1;
+    descriptor.opacity20 = 255;
+    descriptor.enabled22 = 1;
+    descriptor.field54 = 0.0f;
+    descriptor.scale = 1.0f;
+    descriptor.renderFlags = ((((func_150ADA20() & 1) ? 0x40 : 0) | ((func_150ADA20() & 1) ? 0x80 : 0)) | 0xC000) | 0x40000;
+    descriptor.startCallback = 6;
+    descriptor.transformCallback = 6;
+    descriptor.updateCallback = 37;
+    descriptor.callback63 = -1;
+    descriptor.callback64 = -1;
+    descriptor.callback65 = 10;
+    descriptor.field5C = 0;
+    descriptor.callback66 = 255;
+    descriptor.field68 = 0;
+    payload.owner = owner;
+    descriptor.field6C = D_800A1860;
+    payload.identity = owner->unique_id;
+    payload.first = (func_150ADA68() * 2.0f) * D_800A1864;
+    payload.second = (func_150ADA68() * 2.0f) * D_800A1868;
+    payload.third = (func_150ADA68() * 2.0f) * D_800A186C;
+    created = func_15130280(&descriptor, 1, NULL, 20, 255, 1);
+    if (created != NULL) {
+        memcpy((u8 *)created + 0xA8, &payload, 20);
+    }
 }
 
 typedef struct {

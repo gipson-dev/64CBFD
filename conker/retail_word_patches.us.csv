@@ -55111,3 +55111,27 @@ generated_FA360,func_150CD59C,0x220,0xA5600006,0x8FAC00D0,-,-,Normalize closed q
 generated_FA360,func_150CD59C,0x224,0x8FAC00D0,0x258D0010,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
 generated_FA360,func_150CD59C,0x228,0x258D0010,0xAFAD00D0,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
 generated_FA360,func_150CD59C,0x230,0xAFAD00D0,0x01C08025,-,-,Normalize closed quad join schedules and actor-to-loop saved-role lifetime,,,false
+generated_11C2B0,func_150F0BEC,0x160,0x00435825,0x00437025,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x164,0x356EC000,0x35CDC000,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x16C,0x01C16825,0x01A16025,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x178,0x240C0006,0x240F0006,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x17C,0x240F0006,0x24180006,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x180,0x24180025,0x24190025,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x184,0x2419FFFF,0x240AFFFF,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x188,0x240AFFFF,0x2409FFFF,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x18C,0x2409000A,0x2408000A,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x190,0x240800FF,0x240B00FF,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x194,0xAFAD0098,0xAFAC0098,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x198,0xA3AC00A0,0xA3AF00A0,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x19C,0xA3AF00A1,0xA3B800A1,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x1A0,0xA3B800A2,0xA3B900A2,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x1A4,0xA3B900A3,0xA3AA00A3,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x1A8,0xA3AA00A4,0xA3A900A4,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x1AC,0xA3A900A5,0xA3A800A5,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x1B4,0xA3A800A6,0xA3AB00A6,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x1C4,0x908B003B,0x908E003B,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x1CC,0xA3AB0030,0xA3AE0030,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x20C,0x240E00FF,0x240D00FF,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x210,0x240D0001,0x240C0001,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x218,0xAFAD0014,0xAFAC0014,-,-,Normalize closed attached-effect scratch register allocation,,,false
+generated_11C2B0,func_150F0BEC,0x21C,0xAFAE0010,0xAFAD0010,-,-,Normalize closed attached-effect scratch register allocation,,,false
