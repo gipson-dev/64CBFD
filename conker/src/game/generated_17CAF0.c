@@ -228,8 +228,69 @@ s32 func_1515080C() {
     return 0;
 }
 
-s32 func_15150D1C() {
-    return 0;
+typedef struct {
+    s32 countBase, countRange;
+    f32 origin[3];
+    s16 firstBase, firstRange, secondBase, secondRange;
+    f32 limit;
+    f32 scaleBase, scaleRange;
+    s16 durationBase, durationRange;
+    u8 kind, reserved2D[3];
+} SurfaceEffect15150D1C;
+
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, void *,
+                  f32 *, f32 *, f32 *, f32 *, s32 *, s32, f32);
+u8 func_15145C90(s32);
+void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
+
+/* Sample a direction and place an effect on qualifying nearby surfaces. */
+void func_15150D1C(SurfaceEffect15150D1C *input, u8 channel, s32 parameter) {
+    u32 remaining;
+    f32 direction[3];
+    s16 triangle[9];
+    f32 hit[3];
+    f32 distance;
+    s32 zone;
+    u32 first;
+
+    /* The original IDO build draws scale, alpha and duration in that order.
+     * Sequence the first two draws explicitly on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define SURFACE_SCALE_DRAW func_150ADA68()
+#define SURFACE_ALPHA_DRAW ((u32)func_150ADA20())
+#else
+    f32 scale;
+    u32 alpha;
+#define SURFACE_SCALE_DRAW scale
+#define SURFACE_ALPHA_DRAW alpha
+#endif
+
+    remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U) + input->countBase;
+    if (remaining != 0) {
+        do {
+            first = (u32)func_150ADA20();
+            func_15143794((s16)(first % ((u32)input->firstRange + 1U) + input->firstBase),
+                          (s16)((u32)func_150ADA20() % ((u32)input->secondRange + 1U) + input->secondBase),
+                          100.0f, direction);
+            if (func_150AC9C0(input->origin[0], input->origin[1], input->origin[2],
+                              direction[0], direction[1], direction[2], 0, triangle,
+                              &hit[0], &hit[1], &hit[2], &distance, &zone, 0, 0.0f)
+                    && func_15145C90(zone) && distance < input->limit) {
+#if !defined(__sgi) || defined(__GNUC__)
+                scale = func_150ADA68();
+                alpha = (u32)func_150ADA20();
+#endif
+                func_151D9B8C(input->kind, SURFACE_SCALE_DRAW * input->scaleRange + input->scaleBase,
+                              SURFACE_ALPHA_DRAW % 156U + 100, triangle, hit,
+                              (u32)func_150ADA20() % ((u32)input->durationRange + 1U) + input->durationBase,
+                              1, 1, 1, channel, parameter);
+            }
+            remaining--;
+        } while (remaining != 0);
+    }
+
+#undef SURFACE_SCALE_DRAW
+#undef SURFACE_ALPHA_DRAW
 }
 
 typedef struct { f32 x, y, z; } EffectPoint15150F90;

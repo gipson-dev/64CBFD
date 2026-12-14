@@ -1,5 +1,14 @@
 # Documentation
 
+## Surface effects - 2026-12-14
+
+[Note 3035](WORKING_NOTES/3035-game-surface-effect-emitter-match-20261214.md) covers `func_15150D1C`. All 157 instructions match directly from C. The emitter traces a random direction and calls the surface effect factory only for an eligible hit below the threshold.
+
+Total **4,995 / 5,527 (90.37%)**, Game **4,322 / 4,854 (89.04%)**, zero address drift. **256 more** matches reach 95%.
+
+- [x] Qualify, bank, install and recount the surface effect emitter.
+- [ ] Check `func_15151A38` against the current build. Keep the 95% goal and the private holds open.
+
 ## Randomized point effects - 2026-12-14
 
 [Note 3034](WORKING_NOTES/3034-game-point-effect-emitter-match-20261214.md) covers `func_15150F90`. All 155 instructions match directly from C. The emitter preserves the order of random draws for angles, speed, scale and duration on both IDO and the native test builds.
@@ -7,7 +16,7 @@
 Total **4,994 / 5,527 (90.36%)**, Game **4,321 / 4,854 (89.02%)**, zero address drift. **257 more** matches reach 95%.
 
 - [x] Qualify, bank, install and recount the point effect emitter.
-- [ ] Check `func_15150D1C` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_15150D1C` in Note 3035. The 95% goal continues.
 
 ## Vertex texture scrolling - 2026-12-14
 
