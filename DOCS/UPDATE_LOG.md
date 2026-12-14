@@ -1,5 +1,14 @@
 # Update Log
 
+## Seven actor pieces and spray - 2026-12-14
+
+[Note 3045](WORKING_NOTES/3045-game-actor-piece-spray-match-20261214.md) covers `func_151CFA4C`. All 374 words match after register and literal relocation checks. IDO emits 256 matching words directly.
+
+Total **5,005 / 5,527 (90.56%)**, Game **4,332 / 4,854 (89.25%)**, zero address drift. **246 more** matches reach 95%.
+
+- [x] Verify both caller windows, the seven piece submissions, random draws and surface requests.
+- [ ] Check `func_151D09A8` against the current build. Keep the 95% goal and the private holds open.
+
 ## Actor sound and spray - 2026-12-14
 
 [Note 3044](WORKING_NOTES/3044-game-actor-sound-spray-match-20261214.md) covers `func_151D22B0`. All 259 instructions match directly from C. The final alignment word also matches.
@@ -7,7 +16,7 @@
 Total **5,004 / 5,527 (90.54%)**, Game **4,331 / 4,854 (89.23%)**, zero address drift. **247 more** matches reach 95%.
 
 - [x] Verify the actor sound calls, all three effect descriptors and untouched spray bytes.
-- [ ] Check `func_151CFA4C` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151CFA4C` in Note 3045. The 95% goal continues.
 
 ## Elevated effect bursts - 2026-12-14
 

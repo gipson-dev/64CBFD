@@ -3,7 +3,7 @@
 void func_1516972C(struct102 *);
 typedef struct { s32 a, b, c; } ThreeWord1FA770;
 
-extern ThreeWord1FA770 D_800AAF9C[];
+extern f32 D_800AAF9C[][3];
 extern f32 D_800BE9A4;
 
 /* Recovered effect callbacks and remaining placeholders from asm/1FA770.s. */
@@ -574,8 +574,213 @@ void func_151CF898(u8 *owner, f32 height, f32 lowerBound) {
     }
 }
 
-s32 func_151CFA4C() {
-    return 0;
+typedef struct HeightActor71820 HeightActor71820;
+typedef struct {
+    struct17 position;
+    f32 gravityBase, gravityRange, thresholdBase, thresholdRange;
+    f32 speedBase, speedRange;
+    s16 countBase, countRange, yawBase, yawRange, pitchBase, pitchRange;
+    s16 entryBase, entryRange, durationBase, durationRange;
+    u8 kind, mode, flags, reserved3B;
+    s32 active, first, second, third, fourth, fifth;
+    u8 layer, alphaBase, alphaRange, reserved57;
+    s32 fadeFlag, fadeAlpha;
+    s32 render[7];
+    u8 renderMode, renderFlags, reserved7E[2];
+    s16 field80, field82;
+    u32 field84;
+} ActorSpray151D22B0;
+
+typedef union { struct17 point; f32 v[3]; } EffectOrigin151CFA4C;
+typedef struct { s32 ids[7]; } EffectResources151CFA4C;
+typedef struct {
+    f32 factor, parameter04, scaleX, scaleY;
+    struct17 rotation;
+    f32 base[3], position[3];
+    vertex velocity;
+    f32 rateX, rateY, rateZ, parameter4C;
+    u32 flags;
+    s16 lifetime;
+    u16 resource;
+    u8 mode, reserved59[3];
+    s32 value5C;
+    u8 alpha, kind, layer, selector;
+    u8 fields64[4], field68, reserved69, field6A, reserved6B;
+    struct127 *owner;
+    u8 ownerId, reserved71;
+    s16 field72, field74;
+    u8 tail[6];
+} EffectPiece151CFA4C;
+typedef struct {
+    s32 countBase, countRange;
+    f32 origin[3];
+    s16 firstBase, firstRange, secondBase, secondRange;
+    f32 limit;
+    f32 scaleBase, scaleRange;
+    s16 durationBase, durationRange;
+    u8 kind, reserved2D[3];
+} SurfaceEffect15150D1C;
+
+extern f32 D_800AAEEC[][3];
+extern EffectResources151CFA4C D_800AAF40;
+void func_1503F404(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void func_15143134(f32 *, f32 *, u8 *);
+void func_15143794(s16, s16, f32, vertex *);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void func_15151A38(void *, u8, s32);
+void func_15150D1C(SurfaceEffect15150D1C *, u8, s32);
+void func_1504715C(HeightResult71820 *, HeightActor71820 *);
+void func_151A9834(f32 *, f32, f32, HeightResult71820 *, s32, u8, u8 *, u8, s32);
+
+/* Emit seven pieces in actor space before the spray and two surface requests. */
+void func_151CFA4C(struct127 *actor, u8 channel, s32 context) {
+    struct17 rotation;
+    EffectOrigin151CFA4C origin;
+    struct17 translation, scales;
+    EffectPiece151CFA4C piece;
+
+    origin.v[0] = actor->x_position;
+    origin.v[1] = actor->y_position + 200.0f;
+    origin.v[2] = actor->z_position;
+    if (actor->unk1D4 == NULL) return;
+
+    func_1503F404(actor->unk1D4, &translation.unk0, &translation.unk4, &translation.unk8,
+                  &rotation.unk0, &rotation.unk4, &rotation.unk8, &scales.unk0, &scales.unk4, &scales.unk8);
+    {
+        EffectResources151CFA4C resources = D_800AAF40;
+        u8 i;
+        ActorSpray151D22B0 spray;
+        SurfaceEffect15150D1C surface;
+        HeightResult71820 ground;
+        u8 tag;
+
+        /* Only the fields initialized by the retail effect are written. */
+        piece.factor = 1.0f;
+        piece.parameter04 = 0.64900005f;
+        piece.scaleX = piece.scaleY = (actor->xz_scale + actor->y_scale) * 0.5f;
+        piece.rotation = rotation;
+        piece.base[0] = 1.0f;
+        piece.base[1] = 0.0f;
+        piece.base[2] = 1.0f;
+        piece.rateY = 0.0f;
+        piece.mode = 0;
+        piece.value5C = 0;
+        piece.alpha = 255;
+        piece.layer = 0;
+        piece.fields64[0] = 0;
+        piece.fields64[1] = 0;
+        piece.fields64[2] = 0;
+        piece.fields64[3] = 0;
+        piece.field6A = 1;
+        piece.owner = actor;
+        piece.ownerId = actor->unique_id;
+        piece.field72 = 12;
+        piece.field74 = 21;
+        piece.flags = 0x39E9;
+        piece.kind = 13;
+        piece.field68 = 2;
+        piece.selector = 7;
+
+        for (i = 0; i < 7; i++) {
+            s32 yaw;
+#if !defined(__sgi) || defined(__GNUC__)
+            u32 pitchDraw;
+#endif
+
+            piece.resource = resources.ids[i];
+            func_15143134(D_800AAEEC[i], piece.position, (u8 *)actor->unk1D4);
+            yaw = func_150ADA20();
+            /* Draw pitch before speed on all compilers. IDO already orders the calls. */
+#if defined(__sgi) && !defined(__GNUC__)
+            func_15143794(yaw & 255, (s16)((u32)func_150ADA20() % 25U - 64),
+                          func_150ADA68() * 11.45f + 16.93f, &piece.velocity);
+#else
+            pitchDraw = (u32)func_150ADA20();
+            func_15143794(yaw & 255, (s16)(pitchDraw % 25U - 64),
+                          func_150ADA68() * 11.45f + 16.93f, &piece.velocity);
+#endif
+            piece.rateX = func_150ADA68() * 19.752f + (-9.876f);
+            piece.rateZ = func_150ADA68() * 19.752f + (-9.876f);
+            piece.parameter4C = func_150ADA68() * 0.518f + (-1.539f);
+            piece.lifetime = (u32)func_150ADA20() % 101U + 100;
+            func_15132A4C(&piece, 3, 255, 0, channel, context);
+        }
+
+        {
+            ActorSpray151D22B0 *output = &spray;
+
+            spray.position = origin.point;
+            spray.gravityBase = 8.0f;
+            spray.gravityRange = 13.0f;
+            spray.thresholdBase = 0.8f;
+            spray.thresholdRange = 0.4f;
+            spray.speedBase = 23.0f;
+            spray.speedRange = 7.0f;
+            spray.countBase = 13;
+            spray.countRange = 6;
+            spray.yawBase = 0;
+            spray.yawRange = 255;
+            spray.pitchBase = -64;
+            spray.pitchRange = 50;
+            spray.entryBase = 3;
+            spray.entryRange = 2;
+            spray.durationBase = 40;
+            spray.durationRange = 25;
+            spray.kind = 9;
+            spray.mode = 1;
+            spray.flags = 72;
+            spray.active = 1;
+            spray.first = 0;
+            spray.second = 0;
+            spray.third = 0;
+            spray.fourth = 0;
+            spray.fifth = 0;
+            spray.layer = 0;
+            spray.alphaBase = 150;
+            spray.alphaRange = 105;
+            spray.fadeFlag = 3;
+            spray.fadeAlpha = 255;
+            spray.render[0] = 0;
+            spray.render[1] = 0x220005;
+            spray.render[2] = 0x1D0600;
+            spray.render[3] = 3;
+            spray.render[4] = 0x3B;
+            spray.render[5] = 0x80;
+            spray.render[6] = 0x20;
+            spray.renderMode = 0;
+            spray.renderFlags = 7;
+            spray.field80 = 10;
+            spray.field82 = 25;
+            /* Retail leaves the final word at +0x84 untouched. */
+            func_15151A38(output, channel, context);
+        }
+
+        surface.countBase = 15;
+        surface.countRange = 6;
+#if defined(__sgi) && !defined(__GNUC__)
+        *(struct17 *)surface.origin = origin.point;
+#else
+        surface.origin[0] = origin.v[0];
+        surface.origin[1] = origin.v[1];
+        surface.origin[2] = origin.v[2];
+#endif
+        surface.firstBase = 0;
+        surface.firstRange = 255;
+        surface.secondBase = -29;
+        surface.secondRange = 40;
+        surface.limit = 375.0f;
+        surface.scaleBase = 20.0f;
+        surface.scaleRange = 40.0f;
+        surface.durationBase = 120;
+        surface.durationRange = 120;
+        surface.kind = 2;
+        func_15150D1C(&surface, channel, context);
+
+        func_1504715C(&ground, (HeightActor71820 *)actor);
+        tag = 2;
+        func_151A9834(origin.v, origin.v[1] - 2000.0f, 200.0f, &ground,
+                      (func_150ADA20() & 3) + 7, 0, &tag, channel, context);
+    }
 }
 
 s32 func_151D0024(u8 *arg0) {
@@ -730,7 +935,7 @@ s32 func_151D10E4(u8 *owner, void *output, u8 mode) {
     if (target == NULL) {
         return 0;
     }
-    func_15143134(&D_800AAF9C[mode], output, target);
+    func_15143134(D_800AAF9C[mode], output, target);
     return 1;
 }
 
@@ -924,22 +1129,6 @@ typedef struct {
     f32 scale, scaleRange, spread;
 } BurstConfiguration15152190;
 typedef struct { s32 kind; u16 value; u8 command; s32 count; } PointModifier161520;
-typedef struct HeightActor71820 HeightActor71820;
-typedef struct {
-    struct17 position;
-    f32 gravityBase, gravityRange, thresholdBase, thresholdRange;
-    f32 speedBase, speedRange;
-    s16 countBase, countRange, yawBase, yawRange, pitchBase, pitchRange;
-    s16 entryBase, entryRange, durationBase, durationRange;
-    u8 kind, mode, flags, reserved3B;
-    s32 active, first, second, third, fourth, fifth;
-    u8 layer, alphaBase, alphaRange, reserved57;
-    s32 fadeFlag, fadeAlpha;
-    s32 render[7];
-    u8 renderMode, renderFlags, reserved7E[2];
-    s16 field80, field82;
-    u32 field84;
-} ActorSpray151D22B0;
 extern s32 D_800AB0B0[], D_800AB110[];
 extern f32 D_800AB0E0[], D_800AB114[];
 extern f32 D_800AB118, D_800AB11C, D_800AB120, D_800AB124, D_800AB128;
@@ -947,11 +1136,9 @@ extern f32 D_800AB12C, D_800AB130, D_800AB134, D_800AB138, D_800AB13C;
 s32 func_10010154(u16, void *, u16, s16, u16);
 void func_10010A3C(struct127 *);
 void func_1515C244(struct127 *, struct17 *, f32 *, f32 *);
-void func_1504715C(HeightResult71820 *, HeightActor71820 *);
 void func_1515080C(ExtendedPointConfiguration161520 *, s32 *, f32 *, s32,
     PointModifier161520 *, s32, u8, u8, s8, void *, f32, u8, u8, u8, s32);
 void func_15152190(BurstConfiguration15152190 *, s32 *, f32 *, s32, f32, u8, u8, s32);
-void func_15151A38(void *, u8, s32);
 
 /* Submit the actor sound first, then use the sampled origin for all three bursts. */
 void func_151D22B0(struct127 *actor, u8 channel, s32 context) {

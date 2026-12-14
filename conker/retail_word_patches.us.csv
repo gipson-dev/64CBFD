@@ -55158,3 +55158,141 @@ generated_EB340,func_150BE494,0x334,0x02002825,0x27a40058,-,-,Restore independen
 generated_EB340,func_150BE494,0x338,0x27a40058,0x02002825,-,-,Restore independent argument setup order for the actor effect trails,,,false
 generated_11C2B0,func_150F1D10,0x164,0xe7a0005c,0xe7a00058,-,-,Retain private random scale spill at the original stack offset,,,false
 generated_11C2B0,func_150F1D10,0x168,0xc7b2005c,0xc7b20058,-,-,Reload private random scale from the original stack offset,,,false
+generated_1FA770,func_151CFA4C,0x90,0x8e7001d4,0x8e6201d4,-,-,Preserve actor matrix temporary,,,false
+generated_1FA770,func_151CFA4C,0x9C,0x1200013c,0x1040013c,-,-,Preserve actor matrix temporary,,,false
+generated_1FA770,func_151CFA4C,0xA0,0x02002025,0x00402025,-,-,Preserve actor matrix temporary,,,false
+generated_1FA770,func_151CFA4C,0xDC,0x27ac01ac,0x27ad01ac,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0xE0,0x241800ff,0x241900ff,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0xE8,0x8d2b0004,0x8d2c0004,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0xEC,0x24190001,0x24080001,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0xF4,0xae8b0004,0xae8c0004,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0xFC,0x240e000d,0x240f000d,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x100,0x240d0002,0x240e0002,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x108,0x8d2b000c,0x8d2c000c,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x114,0xae8b000c,0xae8c000c,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x128,0x8d2b0014,0x8d2c0014,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x134,0xae8b0014,0xae8c0014,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x140,0x240b39e9,0x240c39e9,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x148,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB028,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x14C,0xc4320000,0xc4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB028,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x17C,0xad810000,0xada10000,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x180,0x8e2f0004,0x8e380004,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x184,0xad8f0004,0xadb80004,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x18C,0xad810008,0xada10008,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x190,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB02C,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x194,0xc43e0004,0xc43e0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB02C,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x198,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB030,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1B4,0xa3b801fc,0xa3b901fc,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x1CC,0xa3b90206,0xa3a80206,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x1D4,0xc43c0008,0xc43c0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB030,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1D8,0x9268003b,0x926b003b,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x1DC,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB034,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1E0,0xc43a000c,0xc43a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB034,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1E4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB038,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1E8,0xc4380010,0xc4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB038,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1EC,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB03C,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1F0,0xc4360014,0xc4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB03C,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x1F4,0x240c0007,0x240d0007,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x1F8,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB040,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x204,0xafab01ec,0xafac01ec,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x208,0xa3ae01fd,0xa3af01fd,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x20C,0xa3ad0204,0xa3ae0204,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x210,0xa3ac01ff,0xa3ad01ff,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x214,0xc4340018,0xc4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB040,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x218,0xa3a8020c,0xa3ab020c,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x220,0x00107880,0x0010c080,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x224,0x028fc021,0x0298c821,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x228,0x8f190000,0x8f280000,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x230,0xa7b901f2,0xa7a801f2,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x238,0x00004012,0x00005812,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x23C,0x02a82021,0x02ab2021,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x278,0x00055c00,0x00056400,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x298,0x000b2c03,0x000c2c03,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x2E4,0x93af024f,0x93b8024f,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x2E8,0x8fb80250,0x8fb90250,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x2EC,0x00006810,0x00007010,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x2F0,0x25ac0064,0x25cd0064,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x2F4,0xa7ac01f0,0xa7ad01f0,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x308,0xafaf0010,0xafb80010,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x310,0xafb80014,0xafb90014,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x318,0x321900ff,0x320800ff,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x31C,0x2b210007,0x29010007,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x324,0x03208025,0x01008025,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x348,0x240b0006,0x240c0006,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x360,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB044,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x364,0xc42a001c,0xc42a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB044,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x368,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB048,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x36C,0xc4300020,0xc4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB048,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x374,0x240e00ff,0x240f00ff,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x378,0x240dffc0,0x240effc0,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x37C,0x240c0032,0x240d0032,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x388,0xa7ab011a,0xa7ac011a,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x38C,0xa7ae011e,0xa7af011e,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x390,0xa7ad0120,0xa7ae0120,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x394,0xa7ac0122,0xa7ad0122,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x398,0x240f0003,0x24180003,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x39C,0x24190028,0x24080028,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3A0,0x24080019,0x240b0019,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3A8,0x24180002,0x24190002,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3AC,0xa7b90128,0xa7a80128,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3B0,0xa7a8012a,0xa7ab012a,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3BC,0x240b0048,0x240c0048,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3C0,0x240e0001,0x240f0001,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3C4,0x240d0096,0x240e0096,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3C8,0x240c0069,0x240d0069,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3D0,0xa7af0124,0xa7b80124,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3D4,0xa7b80126,0xa7b90126,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3E0,0xa3ab012e,0xa3ac012e,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3E4,0xafae0130,0xafaf0130,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3E8,0xa3ad0149,0xa3ae0149,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3EC,0xa3ac014a,0xa3ad014a,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3F0,0xafaf014c,0xafb8014c,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3F4,0x3c190022,0x3c080022,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3F8,0x3c08001d,0x3c0b001d,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x3FC,0x241800ff,0x241900ff,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x400,0x37390005,0x35080005,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x404,0x35080600,0x356b0600,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x410,0x240b0080,0x240c0080,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x414,0x240e0020,0x240f0020,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x418,0x240d0007,0x240e0007,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x41C,0x240c000a,0x240d000a,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x420,0x240f0019,0x24180019,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x440,0xafb80150,0xafb90150,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x448,0xafb90158,0xafa80158,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x44C,0xafa8015c,0xafab015c,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x458,0xafab0168,0xafac0168,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x45C,0xafae016c,0xafaf016c,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x464,0xa3ad0171,0xa3ae0171,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x468,0xa7ac0174,0xa7ad0174,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x46C,0xa7af0176,0xa7b80176,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x494,0x2418000f,0x2419000f,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x498,0x24190006,0x24080006,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x49C,0xafb800c4,0xafb900c4,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4A0,0xafb900c8,0xafa800c8,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4A8,0x27a800cc,0x27ab00cc,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4AC,0x240e00ff,0x240f00ff,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4B0,0xad010000,0xad610000,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4B4,0x8e0b0004,0x8e0c0004,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4B8,0x240dffe3,0x240effe3,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4BC,0x240c0028,0x240d0028,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4C0,0xad0b0004,0xad6c0004,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4C8,0x240f0078,0x24180078,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4CC,0x24180078,0x24190078,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4D0,0xad010008,0xad610008,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4D4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB04C,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x4D8,0xc4260024,0xc4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB04C,Bind actor piece float pool to original literal,,,false
+generated_1FA770,func_151CFA4C,0x4EC,0x24190002,0x24080002,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4F4,0xa7ae00da,0xa7af00da,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4F8,0xa7ad00dc,0xa7ae00dc,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x4FC,0xa7ac00de,0xa7ad00de,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x500,0xa7af00ec,0xa7b800ec,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x504,0xa7b800ee,0xa7b900ee,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x508,0xa3b900f0,0xa3a800f0,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x550,0x93ae024f,0x93af024f,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x554,0x8fad0250,0x8fae0250,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x560,0x25480007,0x254b0007,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x564,0x27ab009f,0x27ac009f,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x56C,0xafab0018,0xafac0018,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x570,0xafa80010,0xafab0010,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x584,0xafae001c,0xafaf001c,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151CFA4C,0x58C,0xafad0020,0xafae0020,-,-,Preserve actor piece caller-saved register allocation,,,false
