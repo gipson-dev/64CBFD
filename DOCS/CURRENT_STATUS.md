@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Trail history - 2026-12-14
+
+[Note 3047](WORKING_NOTES/3047-game-trail-history-match-20261214.md) covers `func_151D197C`. IDO emits all 199 words directly with the original 72-byte frame and no new guards.
+
+Total **5,007 / 5,527 (90.59%)**, Game **4,334 / 4,854 (89.29%)**, zero address drift. **244 more** matches reach 95%.
+
+- [x] Verify trail clipping, the width and level calculations, and the action 6 dispatcher.
+- [ ] Check `func_151CDB94` against the current build. Keep the 95% goal and the private holds open.
+
 ## Seven actor trail - 2026-12-14
 
 [Note 3046](WORKING_NOTES/3046-game-actor-trail-match-20261214.md) covers `func_151D09A8`. All 332 words match after 67 checks for scheduling and literal relocations. IDO emits 287 matching words directly.
@@ -7,7 +16,7 @@
 Total **5,006 / 5,527 (90.57%)**, Game **4,333 / 4,854 (89.27%)**, zero address drift. **245 more** matches reach 95%.
 
 - [x] Verify the actor matrix, both emitters, the allocation loop and its caller.
-- [ ] Check `func_151D197C` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151D197C` in Note 3047. The 95% goal continues.
 
 ## Seven actor pieces and spray - 2026-12-14
 

@@ -1297,8 +1297,119 @@ s32 func_151D15D0() {
     return 0;
 }
 
-s32 func_151D197C() {
-    return 0;
+typedef struct {
+    f32 x, y, z, segmentLength;
+    u8 private10[4];
+    u8 level;
+    u8 private15[7];
+    f32 width;
+    u8 private20[8];
+} TrailSample151D197C;
+
+/* Clip the oldest segment to the trail limit, then grade each retained sample
+ * by distance from the clipped endpoint. The oldest sample is included. */
+s32 func_151D197C(u8 *base) {
+    LinkedEffectConfig151D1448 *state = (*(LinkedEffectConfig151D1448 **)(base + 0x98));
+    TrailSample151D197C *records = (*(TrailSample151D197C **)(base + 0x94));
+    f32 accumulated, inverse;
+
+#if !defined(__sgi) || defined(__GNUC__)
+    /* Native compilers may not infer that clipping can only reduce the count. */
+    accumulated = inverse = 0.0f;
+#endif
+
+    if (state->owner != NULL) {
+        u8 *linked = *(u8 **)(state->owner + 0x28);
+        state->parameters[4] = *(f32 *)(linked + 0x14C);
+    }
+
+    /* The ring stores its capacity at +0x25 and its signed count, oldest
+     * index and next free index at +0x2C, +0x2D and +0x2E respectively. */
+    if ((*(s8 *)(base + 0x2C)) >= 2) {
+        s32 index, currentIndex;
+        f32 length, fraction;
+        TrailSample151D197C *current;
+
+        /* Walk backward from the newest sample until the trail fits the limit. */
+        accumulated = 0;
+        index = (*(s8 *)(base + 0x2E)) - 1;
+        if (index < 0) index = base[0x25] - 1;
+        if (index != (*(s8 *)(base + 0x2D))) {
+            f32 zero = 0.0f;
+            do {
+                currentIndex = index;
+                index--;
+                if (index < 0) index = base[0x25] - 1;
+                current = &records[currentIndex];
+                length = current->segmentLength;
+                accumulated += length;
+                if (state->parameters[0] < accumulated) {
+                    if (zero != length) {
+                        f32 dx, dy, dz, x, y, z;
+                        TrailSample151D197C *previous = &records[index];
+                        fraction = (accumulated - state->parameters[0]) / length;
+                        x = previous->x;
+                        y = previous->y;
+                        z = previous->z;
+                        dx = x - current->x;
+                        dy = y - current->y;
+                        dz = z - current->z;
+                        previous->x = x - dx * fraction;
+                        previous->y = y - dy * fraction;
+                        previous->z = z - dz * fraction;
+                        current->segmentLength *= 1.0f - fraction;
+                    }
+                    /* Retire samples before the clipped endpoint. */
+                    while (index != (*(s8 *)(base + 0x2D))) {
+                        (*(s8 *)(base + 0x2D))++;
+                        if (base[0x25] == (*(s8 *)(base + 0x2D))) (*(s8 *)(base + 0x2D)) = 0;
+                        (*(s8 *)(base + 0x2C))--;
+                    }
+                    accumulated = state->parameters[0];
+                }
+            } while (index != (*(s8 *)(base + 0x2D)));
+        }
+        if (0.0f != accumulated) inverse = 1.0f / accumulated;
+        else inverse = 0;
+    }
+
+    if ((*(s8 *)(base + 0x2C)) >= 2) {
+        f32 distance, widthSlope, levelSlope;
+        s32 sampleIndex = (*(s8 *)(base + 0x2E));
+        TrailSample151D197C *current;
+
+        /* The linked effect parameters hold the length limit, initial width,
+         * width range, intensity range and owner scale, in that order. */
+        distance = accumulated;
+        widthSlope = state->parameters[4] * state->parameters[2] * inverse;
+        levelSlope = state->parameters[3] * inverse;
+        do {
+            u8 fade;
+            sampleIndex--;
+            if (sampleIndex < 0) sampleIndex = base[0x25] - 1;
+            current = &records[sampleIndex];
+            current->width = state->parameters[4] * state->parameters[1] + distance * widthSlope;
+#if defined(__sgi) && !defined(__GNUC__)
+            fade = (u32)(distance * levelSlope);
+#else
+            /* The guest unsigned conversion returns all ones on invalid input. */
+            {
+                f32 value = distance * levelSlope;
+                fade = (value > -1.0f && value < 4294967296.0f) ? (u8)(u32)value : 255;
+            }
+#endif
+            current->level = fade;
+            distance -= current->segmentLength;
+        } while (sampleIndex != (*(s8 *)(base + 0x2D)));
+    }
+    {
+        u16 flags = *(u16 *)(base + 0x1E);
+
+        if ((flags & 1) && (flags & 8)) {
+            state->level = *(s16 *)(base + 0x1C) * 6;
+        }
+    }
+    return 1;
 }
 
 s32 func_151D1C98() {
