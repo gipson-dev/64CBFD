@@ -1,5 +1,14 @@
 # Documentation
 
+## Per-tick motion integration - 2026-12-15
+
+[Note 3076](WORKING_NOTES/3076-game-midpoint-motion-match-20261215.md) covers `func_1514BF9C`. All 175 words match. Eleven guards reorder existing instructions and their bindings.
+
+Total **5,038 / 5,527 (91.15%)**, Game **4,365 / 4,854 (89.93%)**, zero address drift. **213 more** matches reach 95%.
+
+- [x] Check damping, acceleration and position updates through both callers.
+- [ ] Inspect the 157-word `func_1507FC2C` and its caller `func_1507FEA0`.
+
 ## Directional particle constructor - 2026-12-15
 
 [Note 3075](WORKING_NOTES/3075-game-directional-particle-constructor-match-20261215.md) covers `func_151C5F44`. All 151 words match directly from C. The corrected caller still produces the same object.
@@ -7,7 +16,7 @@
 Total **5,037 / 5,527 (91.13%)**, Game **4,364 / 4,854 (89.91%)**, zero address drift. **214 more** matches reach 95%.
 
 - [x] Verify the particle descriptor, the failure path and both success-only copies.
-- [ ] Inspect the 175-word `func_1514BF9C` and both of its retail call sites.
+- [x] Inspect the 175-word `func_1514BF9C` and both of its retail call sites.
 
 ## Mode 1 point initializer - 2026-12-15
 

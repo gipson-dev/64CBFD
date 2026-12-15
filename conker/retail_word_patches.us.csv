@@ -57328,3 +57328,14 @@ generated_13D350,func_15111858,0x23C,0x17C00002,0x00000000,-,-,Schedule the poin
 generated_13D350,func_15111858,0x240,0x00000000,0x0007000D,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
 generated_13D350,func_15111858,0x244,0x0007000D,0x26310001,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
 generated_13D350,func_15111858,0x248,0xA2090006,0x24011F40,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
+generated_176A00,func_1514BF9C,0x1E0,0x3C030000,0x3C013F00,R_MIPS_HI16:D_800BE9A4,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x1E4,0x24630000,0x3C030000,R_MIPS_LO16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x1E8,0x24820110,0x44819000,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x1EC,0xC4480044,0x24630000,-,R_MIPS_LO16:D_800BE9A4,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x1F0,0xC46A0000,0x24820110,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x1F4,0xC446003C,0xC4480044,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x1F8,0x3C013F00,0xC46A0000,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x1FC,0x460A4102,0xC446003C,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x200,0xC44A0038,0x3C010000,-,R_MIPS_HI16:D_800BE9A8,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x204,0x44819000,0x460A4102,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_176A00,func_1514BF9C,0x208,0x3C010000,0xC44A0038,R_MIPS_HI16:D_800BE9A8,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false

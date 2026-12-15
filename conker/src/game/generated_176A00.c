@@ -625,19 +625,50 @@ void func_1514BF7C(register u8 *arg0) {
     func_1514BC08(arg0, arg0 + 0x110);
 }
 
-s32 func_1514BF9C() {
-    return 0;
+extern f32 D_800BE9A8;
+
+typedef struct {
+    u8 reserved[0x38];
+    struct17 velocity;
+    f32 verticalAcceleration;
+    f32 damping;
+} Motion1514BF9C;
+
+/* Apply damping once per tick and integrate the midpoint velocity. */
+void func_1514BF9C(u8 *actor) {
+    Motion1514BF9C *motion = (Motion1514BF9C *)(actor + 0x110);
+    struct17 oldVelocity;
+    struct17 change;
+    u32 ticks;
+
+    oldVelocity = motion->velocity;
+    ticks = D_800BE9E4;
+    while (ticks != 0) {
+        motion->velocity.unk0 *= motion->damping;
+        motion->velocity.unk4 *= motion->damping;
+        motion->velocity.unk8 *= motion->damping;
+        ticks--;
+    }
+
+    motion->velocity.unk4 += motion->verticalAcceleration * D_800BE9A4;
+    change.unk0 = (motion->velocity.unk0 - oldVelocity.unk0) * D_800BE9A8;
+    change.unk4 = (motion->velocity.unk4 - oldVelocity.unk4) * D_800BE9A8;
+    change.unk8 = (motion->velocity.unk8 - oldVelocity.unk8) * D_800BE9A8;
+
+    *(f32 *)(actor + 0x34) += (oldVelocity.unk0 + 0.5f * change.unk0 * D_800BE9A4) * D_800BE9A4;
+    *(f32 *)(actor + 0x38) += (oldVelocity.unk4 + 0.5f * change.unk4 * D_800BE9A4) * D_800BE9A4;
+    *(f32 *)(actor + 0x3C) += (oldVelocity.unk8 + 0.5f * change.unk8 * D_800BE9A4) * D_800BE9A4;
 }
 
 s32 func_1514C258(s32 arg0) {
-    func_1514BF9C(arg0);
+    func_1514BF9C((u8 *)arg0);
     func_1514BE20((u8 *)arg0);
     return 1;
 }
 
 s32 func_1514C288(s32 arg0) {
-    func_1514BF9C(arg0);
-    func_1514BF50(arg0);
+    func_1514BF9C((u8 *)arg0);
+    func_1514BF50((u8 *)arg0);
     return 1;
 }
 
