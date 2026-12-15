@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Paired attachment constructor - 2026-12-15
+
+[Note 3087](WORKING_NOTES/3087-game-paired-attachment-match-20261215.md) covers `func_150F6DE4`. The linked routine matches all 162 retail instructions. IDO places 73 directly at their retail offsets. The guards reorder the other 89 without adding or dropping instructions.
+
+Total **5,049 / 5,527 (91.35%)**, Game **4,376 / 4,854 (90.15%)**, zero address drift. **202 more** matches reach 95%.
+
+- [x] Check the retail caller, parent allocation, retained payload bytes and both child submissions.
+- [ ] Trace the table entry at 0x8008A5F4 and recover `func_150F706C`.
+
 ## Composite burst callback - 2026-12-15
 
 [Note 3086](WORKING_NOTES/3086-game-composite-burst-callback-match-20261215.md) covers `func_150F85A0`. The linked callback matches all 171 words. IDO emits 168 directly and three guards restore the order of independent stores.
@@ -7,7 +16,7 @@
 Total **5,048 / 5,527 (91.33%)**, Game **4,375 / 4,854 (90.13%)**, zero address drift. **203 more** matches reach 95%.
 
 - [x] Check both table dispatchers, both random draws and the composite packet.
-- [ ] Verify the caller interface for `func_150F6DE4` at 0x1509D2D8 and recover the 162-word body.
+- [x] Verify the caller interface for `func_150F6DE4` at 0x1509D2D8 and recover the 162-word body.
 
 ## Two-endpoint motion callback - 2026-12-15
 
