@@ -55296,3 +55296,70 @@ generated_1FA770,func_151CFA4C,0x56C,0xafab0018,0xafac0018,-,-,Preserve actor pi
 generated_1FA770,func_151CFA4C,0x570,0xafa80010,0xafab0010,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x584,0xafae001c,0xafaf001c,-,-,Preserve actor piece caller-saved register allocation,,,false
 generated_1FA770,func_151CFA4C,0x58C,0xafad0020,0xafae0020,-,-,Preserve actor piece caller-saved register allocation,,,false
+generated_1FA770,func_151D09A8,0xC0,0x02002825,0xe7a801d8,-,-,Restore independent actor trail schedule from word 50,,,false
+generated_1FA770,func_151D09A8,0xC8,0xe7a801d8,0x02002825,-,-,Restore independent actor trail schedule from word 48,,,false
+generated_1FA770,func_151D09A8,0xCC,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB06C,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0xD0,0xc4360028,0xc4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB06C,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0xD4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB070,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0xD8,0xc43a002c,0xc43a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB070,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x118,0x27a50130,0x27b60180,-,-,Restore independent actor trail schedule from word 77,,,false
+generated_1FA770,func_151D09A8,0x134,0x27b60180,0x27a50130,-,-,Restore independent actor trail schedule from word 70,,,false
+generated_1FA770,func_151D09A8,0x188,0x324700ff,0xad010008,-,-,Restore independent actor trail schedule from word 99,,,false
+generated_1FA770,func_151D09A8,0x18C,0xad010008,0x8e810000,-,-,Restore independent actor trail schedule from word 100,,,false
+generated_1FA770,func_151D09A8,0x190,0x8e810000,0x8e980004,-,-,Restore independent actor trail schedule from word 101,,,false
+generated_1FA770,func_151D09A8,0x194,0x8e980004,0x24080064,-,-,Restore independent actor trail schedule from word 102,,,false
+generated_1FA770,func_151D09A8,0x198,0x24080064,0xaca10000,-,-,Restore independent actor trail schedule from word 103,,,false
+generated_1FA770,func_151D09A8,0x19C,0xaca10000,0x8e810008,-,-,Restore independent actor trail schedule from word 104,,,false
+generated_1FA770,func_151D09A8,0x1A0,0x8e810008,0xacb80004,-,-,Restore independent actor trail schedule from word 105,,,false
+generated_1FA770,func_151D09A8,0x1A4,0xacb80004,0x324700ff,-,-,Restore independent actor trail schedule from word 98,,,false
+generated_1FA770,func_151D09A8,0x1AC,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB074,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1B0,0xc42a0030,0xc42a0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB074,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1B4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB078,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1B8,0xc4300034,0xc4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB078,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1BC,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB07C,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1C0,0xc4320038,0xc4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB07C,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1C4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB080,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1C8,0xc424003c,0xc4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB080,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1CC,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB084,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1D0,0xc4260040,0xc4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB084,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x1DC,0xa7a90148,0xe7ba0140,-,-,Restore independent actor trail schedule from word 128,,,false
+generated_1FA770,func_151D09A8,0x1E0,0xa7aa014a,0xa7a90148,-,-,Restore independent actor trail schedule from word 119,,,false
+generated_1FA770,func_151D09A8,0x1E4,0xa3b90154,0xa7aa014a,-,-,Restore independent actor trail schedule from word 120,,,false
+generated_1FA770,func_151D09A8,0x1E8,0xa3a80155,0xa3b90154,-,-,Restore independent actor trail schedule from word 121,,,false
+generated_1FA770,func_151D09A8,0x1EC,0xa3ac0160,0xa3a80155,-,-,Restore independent actor trail schedule from word 122,,,false
+generated_1FA770,func_151D09A8,0x1F0,0xa3ad0161,0xa3ac0160,-,-,Restore independent actor trail schedule from word 123,,,false
+generated_1FA770,func_151D09A8,0x1F4,0xa3ab0168,0xa3ad0161,-,-,Restore independent actor trail schedule from word 124,,,false
+generated_1FA770,func_151D09A8,0x1F8,0xafb30010,0xe7b40164,-,-,Restore independent actor trail schedule from word 129,,,false
+generated_1FA770,func_151D09A8,0x1FC,0xe7b601a8,0xa3ab0168,-,-,Restore independent actor trail schedule from word 125,,,false
+generated_1FA770,func_151D09A8,0x200,0xe7ba0140,0xe7b4016c,-,-,Restore independent actor trail schedule from word 130,,,false
+generated_1FA770,func_151D09A8,0x204,0xe7b40164,0xe7b601a8,-,-,Restore independent actor trail schedule from word 127,,,false
+generated_1FA770,func_151D09A8,0x208,0xe7b4016c,0xafb30010,-,-,Restore independent actor trail schedule from word 126,,,false
+generated_1FA770,func_151D09A8,0x224,0x8e810000,0x27a500ec,-,-,Restore independent actor trail schedule from word 138,,,false
+generated_1FA770,func_151D09A8,0x228,0x27a500ec,0x8e810000,-,-,Restore independent actor trail schedule from word 137,,,false
+generated_1FA770,func_151D09A8,0x230,0xaca10000,0x2409000f,-,-,Restore independent actor trail schedule from word 143,,,false
+generated_1FA770,func_151D09A8,0x234,0x8e810008,0xaca10000,-,-,Restore independent actor trail schedule from word 140,,,false
+generated_1FA770,func_151D09A8,0x238,0xacae0004,0x8e810008,-,-,Restore independent actor trail schedule from word 141,,,false
+generated_1FA770,func_151D09A8,0x23C,0x2409000f,0xacae0004,-,-,Restore independent actor trail schedule from word 142,,,false
+generated_1FA770,func_151D09A8,0x240,0xaca10008,0x240a0008,-,-,Restore independent actor trail schedule from word 158,,,false
+generated_1FA770,func_151D09A8,0x244,0x3c014120,0xaca10008,-,-,Restore independent actor trail schedule from word 144,,,false
+generated_1FA770,func_151D09A8,0x248,0x44814000,0x3c014120,-,-,Restore independent actor trail schedule from word 145,,,false
+generated_1FA770,func_151D09A8,0x24C,0x3c0141c8,0x44814000,-,-,Restore independent actor trail schedule from word 146,,,false
+generated_1FA770,func_151D09A8,0x250,0x44815000,0x3c0141c8,-,-,Restore independent actor trail schedule from word 147,,,false
+generated_1FA770,func_151D09A8,0x254,0x3c010000,0x44815000,R_MIPS_HI16:.rodata,-,Restore independent actor trail schedule from word 148,,,false
+generated_1FA770,func_151D09A8,0x258,0xc4300044,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800AB088,Restore independent actor trail schedule from word 149,,,false
+generated_1FA770,func_151D09A8,0x25C,0x3c010000,0xc4300000,R_MIPS_HI16:.rodata,R_MIPS_LO16:D_800AB088,Restore independent actor trail schedule from word 150,,,false
+generated_1FA770,func_151D09A8,0x260,0xc4320048,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800AB08C,Restore independent actor trail schedule from word 151,,,false
+generated_1FA770,func_151D09A8,0x264,0x3c010000,0xc4320000,R_MIPS_HI16:.rodata,R_MIPS_LO16:D_800AB08C,Restore independent actor trail schedule from word 152,,,false
+generated_1FA770,func_151D09A8,0x268,0xc424004c,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800AB090,Restore independent actor trail schedule from word 153,,,false
+generated_1FA770,func_151D09A8,0x26C,0x3c010000,0xc4240000,R_MIPS_HI16:.rodata,R_MIPS_LO16:D_800AB090,Restore independent actor trail schedule from word 154,,,false
+generated_1FA770,func_151D09A8,0x270,0xc4260050,0x3c010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800AB094,Restore independent actor trail schedule from word 155,,,false
+generated_1FA770,func_151D09A8,0x274,0xa7a90110,0xc4260000,-,R_MIPS_LO16:D_800AB094,Restore independent actor trail schedule from word 156,,,false
+generated_1FA770,func_151D09A8,0x278,0x240a0008,0xa7a90110,-,-,Restore independent actor trail schedule from word 157,,,false
+generated_1FA770,func_151D09A8,0x3E4,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB098,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x3E8,0xc4300054,0xc4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB098,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x454,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB09C,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x458,0xc4380058,0xc4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB09C,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x45C,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB0A0,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x460,0xc436005c,0xc4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A0,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x464,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB0A4,Bind actor trail float literal,,,false
+generated_1FA770,func_151D09A8,0x468,0xc4340060,0xc4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A4,Bind actor trail float literal,,,false

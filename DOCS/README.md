@@ -1,5 +1,14 @@
 # Documentation
 
+## Seven actor trail - 2026-12-14
+
+[Note 3046](WORKING_NOTES/3046-game-actor-trail-match-20261214.md) covers `func_151D09A8`. All 332 words match after 67 checks for scheduling and literal relocations. IDO emits 287 matching words directly.
+
+Total **5,006 / 5,527 (90.57%)**, Game **4,333 / 4,854 (89.27%)**, zero address drift. **245 more** matches reach 95%.
+
+- [x] Verify the actor matrix, both emitters, the allocation loop and its caller.
+- [ ] Check `func_151D197C` against the current build. Keep the 95% goal and the private holds open.
+
 ## Seven actor pieces and spray - 2026-12-14
 
 [Note 3045](WORKING_NOTES/3045-game-actor-piece-spray-match-20261214.md) covers `func_151CFA4C`. All 374 words match after register and literal relocation checks. IDO emits 256 matching words directly.
@@ -7,7 +16,7 @@
 Total **5,005 / 5,527 (90.56%)**, Game **4,332 / 4,854 (89.25%)**, zero address drift. **246 more** matches reach 95%.
 
 - [x] Verify both caller windows, the seven piece submissions, random draws and surface requests.
-- [ ] Check `func_151D09A8` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151D09A8` in Note 3046. The 95% goal continues.
 
 ## Actor sound and spray - 2026-12-14
 

@@ -857,8 +857,223 @@ void func_151D08F0(struct260 *record, s32 eventAddress, u8 command) {
     }
 }
 
-s32 func_151D09A8() {
-    return 0;
+typedef struct { f32 x, y, z; } PositionVector151D0F60;
+extern PositionVector151D0F60 D_800A5480;
+extern struct17 D_800AAF84, D_800AAF90;
+
+typedef struct {
+    u8 flags;
+    u8 reserved[3];
+    struct17 direction;
+    struct17 tangent;
+    struct17 bitangent;
+    f32 radius;
+} CachedVectorBasis17CAF0;
+
+typedef struct {
+    f32 position[3];
+    s16 countBase, countRange;
+    f32 radiusBase, radiusRange;
+    s16 durationBase, durationRange;
+    f32 valueBase1C, valueRange20;
+    u8 alphaBase, alphaRange, reserved26[2];
+    f32 valueBase28, valueRange2C;
+    u8 reserved30, selector, reserved32[2];
+    f32 chance34;
+    u8 mode38, reserved39[3];
+    f32 chance3C;
+} EffectEmitterSettings1514FF44;
+
+typedef struct {
+    struct { f32 x, y, z; } position;
+    f32 timeBase;
+    f32 timeRange;
+    f32 scaleBase;
+    f32 scaleRange;
+    f32 radiusBase;
+    f32 radiusRange;
+    s16 countBase;
+    s16 countRange;
+    s16 requestSelectorBase;
+    s16 requestSelectorRange;
+    s16 durationBase;
+    s16 durationRange;
+    s16 modeBase;
+    s16 modeRange;
+    u8 selector;
+    u8 private35[3];
+    f32 opaqueChance;
+    s16 firstValue;
+    s16 secondValue;
+    s32 requestValue;
+} LocalizedTrailInput;
+
+typedef struct {
+    s32 renderMode, renderValue;
+    s16 material, lifetime;
+    s32 first, second;
+    u8 color[4], secondary[4], alpha, kind;
+    s16 enabled, intensity, layer;
+    f32 scale, extra28, extra2C;
+    struct17 origin;
+    PositionVector151D0F60 offset;
+    f32 velocity[3], rate;
+    u32 flags;
+    s32 state;
+    u8 mode, selector;
+    s8 tint[3];
+    u8 entry, opacity, reserved67;
+    s16 field68;
+    u8 reserved6A[2];
+    f32 limit;
+} TrailParticle151D09A8;
+
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+void func_1514FF44(CachedVectorBasis17CAF0 *, EffectEmitterSettings1514FF44 *, s32, u8, s32);
+void func_15153CCC(void *, LocalizedTrailInput *, s32, s32, s32);
+s32 func_1514F6E8(void *);
+void func_1514F808(f32 *, f32, f32 *);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Transform two actor points to place the emitters and orient their particle trail. */
+void func_151D09A8(struct127 *actor, u8 channel, s32 context) {
+    struct17 origin;
+    struct17 direction;
+    HeightResult71820 ground;
+    CachedVectorBasis17CAF0 basis;
+    struct17 *source[2];
+    struct17 *output[2];
+    EffectEmitterSettings1514FF44 emitter;
+    LocalizedTrailInput trail;
+    u8 *created;
+    TrailParticle151D09A8 particle;
+    u32 remaining;
+    HeightResult71820 *surface;
+
+    if (actor->unk1D4 == NULL) return;
+    source[0] = &D_800AAF84;
+    source[1] = &D_800AAF90;
+    output[0] = &origin;
+    output[1] = &direction;
+    func_15145EA4(source, output, (u8 *)actor->unk1D4 + 0x80, 2);
+    direction.unk0 -= origin.unk0;
+    direction.unk4 -= origin.unk4;
+    direction.unk8 -= origin.unk8;
+    surface = &ground;
+    func_1504715C(surface, (HeightActor71820 *)actor);
+
+    basis.flags = 0;
+    basis.direction = direction;
+    /* IDO copies each point as three words. Use byte copies across types on native builds. */
+#if defined(__sgi) && !defined(__GNUC__)
+    basis.tangent = basis.bitangent = *(struct17 *)&D_800A5480;
+    *(struct17 *)emitter.position = origin;
+#else
+    __builtin_memcpy(&basis.bitangent, &D_800A5480, sizeof(basis.bitangent));
+    basis.tangent = basis.bitangent;
+    __builtin_memcpy(emitter.position, &origin, sizeof(origin));
+#endif
+    emitter.countBase = 6;
+    emitter.countRange = 8;
+    emitter.radiusBase = 0.04f;
+    emitter.radiusRange = 0.03f;
+    emitter.durationBase = 30;
+    emitter.durationRange = 30;
+    emitter.valueBase1C = -1.4670001f;
+    emitter.valueRange20 = 0.75600004f;
+    emitter.alphaBase = 155;
+    emitter.alphaRange = 100;
+    emitter.valueBase28 = 403.0f;
+    emitter.valueRange2C = 455.0f;
+    emitter.reserved30 = 1;
+    emitter.selector = 2;
+    emitter.chance34 = 0.0f;
+    emitter.mode38 = 1;
+    emitter.chance3C = 0.0f;
+    basis.radius = 750.0f;
+    func_1514FF44(&basis, &emitter, (s32)surface, channel, context);
+
+#if defined(__sgi) && !defined(__GNUC__)
+    *(struct17 *)&trail.position = origin;
+#else
+    __builtin_memcpy(&trail.position, &origin, sizeof(origin));
+#endif
+    trail.timeBase = 10.0f;
+    trail.timeRange = 25.0f;
+    trail.scaleBase = 1.253f;
+    trail.scaleRange = 0.823f;
+    trail.radiusBase = 0.035f;
+    trail.radiusRange = 0.031999998f;
+    trail.countBase = 15;
+    trail.countRange = 8;
+    trail.requestSelectorBase = 3;
+    trail.requestSelectorRange = 2;
+    trail.durationBase = 30;
+    trail.durationRange = 25;
+    trail.modeBase = 155;
+    trail.modeRange = 100;
+    trail.opaqueChance = 0.0f;
+    trail.firstValue = 16;
+    trail.secondValue = 15;
+    trail.requestValue = 0;
+    trail.selector = 2;
+    basis.radius = 750.0f;
+    func_15153CCC(&basis, &trail, (s32)surface, channel & 255, context);
+
+    if (!func_1514F6E8(&basis)) return;
+    basis.radius = 1000.0f;
+    remaining = (u32)func_150ADA20() % 6U + 5;
+    /* The allocator copies 0x70 bytes. Leave the padding gaps untouched. */
+    particle.kind = 62;
+    particle.material = 0x2203;
+    particle.renderMode = 0x200005;
+    particle.renderValue = 0;
+    particle.first = 0;
+    particle.second = 0;
+    particle.color[0] = 0;
+    particle.color[1] = 0;
+    particle.color[2] = 0;
+    particle.color[3] = 255;
+    particle.secondary[0] = 0;
+    particle.secondary[1] = 0;
+    particle.secondary[2] = 0;
+    particle.secondary[3] = 0;
+    particle.alpha = 255;
+    particle.origin = origin;
+    particle.offset = D_800A5480;
+    particle.layer = 1;
+    particle.scale = 1.0f;
+    particle.flags = 0xC007;
+    particle.lifetime = (u32)func_150ADA20() % 11U + 40;
+    particle.enabled = 1;
+    particle.intensity = 255;
+    particle.mode = 6;
+    particle.selector = 8;
+    particle.tint[2] = -1;
+    particle.tint[0] = -1;
+    particle.tint[1] = -1;
+    particle.entry = 11;
+    particle.state = 0;
+    particle.opacity = 255;
+    particle.field68 = 0;
+    particle.extra28 = particle.extra2C = 0.0f;
+    particle.limit = 10000.0f;
+
+    while (remaining) {
+        func_1514F808((f32 *)&basis, func_150ADA68() * 0.04f + 0.049999997f, particle.velocity);
+        particle.rate = func_150ADA68() * 1.34f + (-2.329f);
+        created = func_15130280(&particle, 1, NULL, 4, channel, context);
+        if (created != NULL) {
+            /* The four extra bytes requested above hold the attachment pointer. */
+#if defined(__sgi) && !defined(__GNUC__)
+            *(u8 **)(created + 0xA8) = func_151CEAAC(NULL, created, 0, channel, context);
+#else
+            u8 *attachment = func_151CEAAC(NULL, created, 0, channel, context);
+            __builtin_memcpy(created + 0xA8, &attachment, sizeof(attachment));
+#endif
+        }
+        remaining--;
+    }
 }
 
 s32 func_151D0ED8(u8 *arg0) {
@@ -879,7 +1094,6 @@ s32 func_151D0F34(s32 arg0) {
     func_1513175C(arg0);
 }
 
-typedef struct { f32 x, y, z; } PositionVector151D0F60;
 typedef struct {
     u8 *owner;
     u8 ownerId;
@@ -889,7 +1103,6 @@ typedef struct {
     u8 selector;
 } PositionPayload151D0F60;
 extern s32 (*D_8008FC30[])(u8 *, PositionVector151D0F60 *);
-extern PositionVector151D0F60 D_800A5480;
 
 /* Capture the position callback result and attach its duplicated payload. */
 void func_151D0F60(u8 *owner, u8 selector, u8 priority, s32 context) {
