@@ -1,5 +1,14 @@
 # Documentation
 
+## Quaternion interpolation - 2026-12-15
+
+[Note 3084](WORKING_NOTES/3084-game-quaternion-interpolation-match-20261215.md) covers `func_15049EDC`. The two linear limits and sine-weighted blend match all 153 words directly from C.
+
+Total **5,046 / 5,527 (91.30%)**, Game **4,373 / 4,854 (90.09%)**, zero address drift. **205 more** matches reach 95%.
+
+- [x] Test the threshold boundaries, helper sequence and in-place updates.
+- [ ] Inspect `func_1516D738` in `generated_19A8B0.c` and its three direct calls.
+
 ## Queued camera events - 2026-12-15
 
 [Note 3083](WORKING_NOTES/3083-game-queued-camera-event-match-20261215.md) covers `func_15096A68`. The recovered C starts and completes queued camera events. All 168 retail words match with 12 guarded adjustments.
@@ -7,7 +16,7 @@
 Total **5,045 / 5,527 (91.28%)**, Game **4,372 / 4,854 (90.07%)**, zero address drift. **206 more** matches reach 95%.
 
 - [x] Verify the event lifetime, command ordering and the caller that scans the queue.
-- [ ] Check the 153-word `func_15049EDC` in `generated_770F0.c` against its caller and four direct calls.
+- [x] Check the 153-word `func_15049EDC` in `generated_770F0.c` against its caller and four direct calls.
 
 ## Look-at matrix normalization - 2026-12-15
 

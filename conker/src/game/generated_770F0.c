@@ -18,8 +18,47 @@ s32 func_15049CB8() {
     return 0;
 }
 
-s32 func_15049EDC() {
-    return 0;
+extern f32 D_80099094, D_80099098;
+f32 func_15048360(f32);
+f32 sinf(f32);
+
+/* Interpolate four quaternion components, using linear blends near either pole. */
+void func_15049EDC(f32 *from, f32 *to, f32 t, f32 *out) {
+    f32 dotOrAngle;
+    f32 remaining;
+
+    dotOrAngle = (from[0] * to[0] + from[1] * to[1] + from[2] * to[2]) +
+        from[3] * to[3];
+    if (dotOrAngle < D_80099094) {
+        remaining = 1.0f - t;
+        out[0] = remaining * from[0] - to[0] * t;
+        out[1] = remaining * from[1] - to[1] * t;
+        out[2] = remaining * from[2] - to[2] * t;
+        out[3] = remaining * from[3] - to[3] * t;
+    } else if (dotOrAngle <= D_80099098) {
+        f32 fromAngle;
+        f32 toAngle;
+        f32 denominator;
+        f32 fromWeight;
+        f32 toWeight;
+
+        dotOrAngle = func_15048360(dotOrAngle);
+        fromAngle = (1.0f - t) * dotOrAngle;
+        toAngle = t * dotOrAngle;
+        denominator = sinf(dotOrAngle);
+        fromWeight = sinf(fromAngle) / denominator;
+        toWeight = sinf(toAngle) / denominator;
+        out[0] = fromWeight * from[0] + to[0] * toWeight;
+        out[1] = fromWeight * from[1] + to[1] * toWeight;
+        out[2] = fromWeight * from[2] + to[2] * toWeight;
+        out[3] = fromWeight * from[3] + to[3] * toWeight;
+    } else {
+        remaining = 1.0f - t;
+        out[0] = remaining * from[0] + to[0] * t;
+        out[1] = remaining * from[1] + to[1] * t;
+        out[2] = remaining * from[2] + to[2] * t;
+        out[3] = remaining * from[3] + to[3] * t;
+    }
 }
 
 /* Write a scalar-first quaternion's rotation while preserving translation. */
