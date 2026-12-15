@@ -32,7 +32,7 @@ s32 func_150ADAF0(void *node, s32 command);
 void func_1509B810(ScriptNodeC8950 *node);
 struct248 *func_1509B950(struct248 *block);
 void func_1509BA04(s32);
-s32 func_1509BBA0();
+void func_1509BBA0(s32 mode);
 s32 func_1509BE40(s32, ...);
 /* End generated placeholder declarations. */
 
@@ -272,9 +272,76 @@ void func_1509BA04(s32 force) {
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_C8950/func_1509BBA0.s. */
-s32 func_1509BBA0() {
-    return 0;
+extern s32 D_800D2E48;
+extern s32 D_800D2F58;
+extern s16 D_800BE9F2;
+void func_15096D08(void);
+
+/* Dispatch scripts for this mode. Keep the original head across setup, but
+ * follow the live next link and count after handlers change the list. */
+void func_1509BBA0(s32 mode) {
+    ScriptNodeC8950 *node;
+    u16 key;
+    s32 id;
+    s32 i;
+
+    node = (ScriptNodeC8950 *)D_800D2F48.unk4;
+    func_15096D08();
+    if (!D_800BE616 && D_800BE9F0 != 50 && !func_1509BE40(0, 0x2000, 0x93) && mode == 2) {
+        return;
+    }
+    func_1509C228();
+    for (i = 0; i < D_800D2F48.length; i++) {
+        key = node->kind & 0x3FF;
+        D_800D2E48 = key;
+        id = key;
+        if (node->kind & 0x8000) {
+            node = node->next;
+            continue;
+        }
+        if (mode == 4) {
+            if (*((id >> 3) + (u8 *)D_800D2E4C) & (1 << (id & 7))) {
+                D_8003C8E0 = 0x06000002;
+                func_150ADAF0(node, 4);
+                D_8003C8E0 = 0;
+                ((u8 *)&D_800D2E70)[key] = 3;
+                node->kind |= 0x8000;
+                node = node->next;
+                continue;
+            }
+        } else if (!(*((id >> 3) + (u8 *)D_800D2E4C) & (1 << (id & 7)))) {
+            if (node->kind & 0x4000) {
+                D_8003C8E0 = 0x06000003;
+                func_150ADAF0(node, 1);
+                D_8003C8E0 = 0;
+                node->kind &= ~0x4000;
+            }
+            if (node->kind & 0x8000) {
+                node = node->next;
+                continue;
+            }
+            if (!(node->kind & 0x2000) || D_800BE9F0 == node->stamp) {
+                if (mode == 2 || (mode == 1 && !(node->kind & 0x400))) {
+                    D_8003C8E0 = 0x06000004;
+                    func_150ADAF0(node, mode);
+                    D_8003C8E0 = 0;
+                }
+                if (mode == 2) {
+                    ((u8 *)&D_800D2E70)[key] = 1;
+                }
+            } else {
+                ((u8 *)&D_800D2E70)[key] = 2;
+            }
+        } else {
+            ((u8 *)&D_800D2E70)[key] = 3;
+        }
+        node = node->next;
+    }
+    if (D_800D2F58) {
+        D_800D2F58 = 0;
+        func_1509B4A0(D_800BE9F2, 0);
+    }
+    D_800D3858 = 0;
 }
 
 //

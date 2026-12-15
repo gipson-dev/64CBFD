@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Script mode dispatch - 2026-12-15
+
+[Note 3091](WORKING_NOTES/3091-game-script-mode-dispatch-match-20261215.md) covers `func_1509BBA0`. All 168 words match directly from C, including the live list traversal after callbacks.
+
+Total **5,053 / 5,527 (91.42%)**, Game **4,380 / 4,854 (90.23%)**, zero address drift. **198 more** matches reach 95%.
+
+- [x] Verify the mode gates, script state writes and callback changes to the list.
+- [ ] Check the resource layout and recover `func_15004FE0` in `game_32490.c`.
+
 ## Player overlay renderer - 2026-12-15
 
 [Note 3090](WORKING_NOTES/3090-game-player-overlay-draw-match-20261215.md) covers `func_1507DB6C`. All 184 words match directly from C. The typed caller still produces the same object.
@@ -7,7 +16,7 @@
 Total **5,052 / 5,527 (91.41%)**, Game **4,379 / 4,854 (90.21%)**, zero address drift. **199 more** matches reach 95%.
 
 - [x] Verify the display-list cursor, player mask and both size transitions.
-- [ ] Check all three call sites and recover `func_1509BBA0` in `game_C8950.c`.
+- [x] Check all three call sites and recover `func_1509BBA0` in `game_C8950.c`.
 
 ## Player status resolution - 2026-12-15
 
