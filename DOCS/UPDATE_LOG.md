@@ -1,5 +1,14 @@
 # Update Log
 
+## Look-at matrix normalization - 2026-12-15
+
+[Note 3082](WORKING_NOTES/3082-game-look-at-matrix-match-20261215.md) closes `func_15047390`. Keeping the length and inverse length separate makes all 190 instructions match directly from C.
+
+Total **5,044 / 5,527 (91.26%)**, Game **4,371 / 4,854 (90.05%)**, zero address drift. **207 more** matches reach 95%.
+
+- [x] Verify the zero-length fallbacks, fixed-matrix wrapper and two exact callers.
+- [ ] Inspect the 168-word camera event routine `func_15096A68` and its direct callers.
+
 ## Color effect allocation - 2026-12-15
 
 [Note 3081](WORKING_NOTES/3081-game-color-effect-match-20261215.md) covers `func_150CCEB0`. All 179 instructions match directly from C. The caller’s compiled object stayed identical after its packet layout and pointer return declaration were updated.
@@ -8,7 +17,7 @@ Total **5,043 / 5,527 (91.24%)**, Game **4,370 / 4,854 (90.03%)**, zero address 
 
 - [x] Check the color effect on allocation success and failure.
 - [ ] Resolve the two extra instructions and register differences in the best private `func_1511B51C` trial.
-- [ ] Check the matrix routine `func_15047390` against its exact callers.
+- [x] Check the matrix routine `func_15047390` against its exact callers.
 
 ## Vertex texture scaling - 2026-12-15
 

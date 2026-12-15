@@ -1184,9 +1184,10 @@ void func_150472C0(HeightResult71820 *result, HeightDescriptor71820 *descriptor)
 
 #pragma function sqrtf
 
+/* Keep the measured length separate from its signed normalization factor. */
 void func_15047390(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt,
                    f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp) {
-    f32 len;
+    f32 len, inverseLength;
     f32 xLook;
     f32 yLook;
     f32 zLook;
@@ -1202,10 +1203,10 @@ void func_15047390(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt,
     if (len == 0.0f) {
         len = D_80098D60;
     }
-    len = -1.0f / len;
-    xLook *= len;
-    yLook *= len;
-    zLook *= len;
+    inverseLength = -1.0f / len;
+    xLook *= inverseLength;
+    yLook *= inverseLength;
+    zLook *= inverseLength;
 
     xRight = yUp * zLook - zUp * yLook;
     yRight = zUp * xLook - xUp * zLook;
@@ -1214,10 +1215,10 @@ void func_15047390(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt,
     if (len == 0.0f) {
         len = D_80098D64;
     }
-    len = 1.0f / len;
-    xRight *= len;
-    yRight *= len;
-    zRight *= len;
+    inverseLength = 1.0f / len;
+    xRight *= inverseLength;
+    yRight *= inverseLength;
+    zRight *= inverseLength;
 
     xUp = yLook * zRight - zLook * yRight;
     yUp = zLook * xRight - xLook * zRight;
@@ -1226,10 +1227,10 @@ void func_15047390(f32 mf[4][4], f32 xEye, f32 yEye, f32 zEye, f32 xAt,
     if (len == 0.0f) {
         len = D_80098D68;
     }
-    len = 1.0f / len;
-    xUp *= len;
-    yUp *= len;
-    zUp *= len;
+    inverseLength = 1.0f / len;
+    xUp *= inverseLength;
+    yUp *= inverseLength;
+    zUp *= inverseLength;
 
     mf[0][0] = xRight;
     mf[1][0] = yRight;
