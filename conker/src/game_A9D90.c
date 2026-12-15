@@ -8,8 +8,7 @@ void func_15143134(f32 *, f32 *, u8 *);
 /* Generated placeholder declarations. */
 s32 func_1507C8FC();
 s32 func_1507CD64();
-s32 func_1507D1D8(s32 arg0);
-s32 func_1507D4F8();
+void func_1507D1D8(struct127 *actor);
 s32 func_1507D754();
 s32 func_1507DB6C();
 void func_1507DFE4();
@@ -50,57 +49,59 @@ void func_1507D158(s32 actorIndex, s32 value0, s32 value1, s32 value2, s32 value
 /* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507D1D8.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A9D90/func_1507D1D8.s")
 
-/* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507D4F8.s. */
-s32 func_1507D4F8() {
-    return 0;
+void func_1509C3A0(void);
+void func_1501C730(s32, s32, s32, s32, s32);
+
+/* Resolve the player's status and update the actor or request a transition. */
+void func_1507D4F8(s32 index) {
+    struct126 *state;
+    struct127 *actor;
+
+    /* Status helpers take a signed halfword. Actor addressing uses the full index. */
+    if (!(D_8008FDBC & 1)) {
+        func_15085710(index, 4, 1);
+    }
+    if (func_150859AC(index, 3)) {
+        func_15085710(index, 5, D_8008726C);
+        actor = &D_800CC2D0[index];
+        actor->unkB2 = 0;
+        if (D_800BE616) {
+            if (*(s8 *)&D_800E0C20 == 0) {
+                func_1507D1D8(actor);
+                return;
+            }
+            actor->unk31C->unk120 = 10;
+        } else {
+            D_800D18A8 = 1;
+            if (!(D_800D2E4C->unk19 & 4) && D_8008FDA8 >= 0) {
+                func_1501C730(1, 0x22, 0, 0, 0);
+                return;
+            }
+            func_1501C730(2, (s8)D_800BE3DF, D_800BE3E0, 0, 0);
+        }
+        return;
+    }
+
+    if (!D_800BE616) {
+        D_800D2E43 = 1;
+        func_1509C3A0();
+        D_800D18A8 = 1;
+        func_15085710(index, 5, D_8008726C);
+        func_15085710(index, 2, D_80087260);
+        func_1501C730(1, 0x18, 0, 0, 0);
+    } else {
+        D_800D18A0 |= 1U << index;
+    }
+    actor = &D_800CC2D0[index];
+    state = actor->unk31C;
+    if (!state->unk84) {
+        /* Retail commits the byte decrement before reloading the actor state. */
+        *(volatile s8 *)&D_8008FD94 = *(s8 *)&D_8008FD94 - 1;
+        state = ((volatile struct127 *)actor)->unk31C;
+    }
+    state->unk120 = 10;
+    D_800BE618--;
 }
-// NON-MATCHING: pretty far away!
-// void func_1507D4F8(s16 arg0) { // struct126 *
-//     // ?32 sp24;
-//     struct127 *temp_a0;
-//
-//     if ((D_8008FDBC & 1) == 0) {
-//         func_15085710(arg0, 4, 1);
-//     }
-//     // sp24 = (?32) arg0;
-//     if (func_150859AC(arg0, 3) != 0) {
-//         func_15085710(arg0, 5, D_8008726C); //temp_ret =
-//         temp_a0 = &D_800CC2D0[arg0];
-//         temp_a0->unkB2 = (u16)0;
-//         if (D_800BE616 == 0) {
-//             D_800D18A8 = (u8)1;
-//             if (((D_800D2E4C->unk19 & 4) != 0) || (D_8008FDA8 < 0)) {
-//                 func_1501C730(2, D_800BE3DF, D_800BE3E0, 0, 0);
-//                 return;
-//             }
-//             func_1501C730(1, 0x22, 0, 0, 0);
-//             return;
-//         }
-//         if (D_800E0C20 != 0) {
-//             temp_a0->unk31C->unk120 = (u8)0xA;
-//             return; // temp_ret;
-//         }
-//         func_1507D1D8(temp_a0);
-//         return;
-//     }
-//     if (D_800BE616 == 0) {
-//         D_800D2E43 = (u8)1;
-//         func_1509C3A0();
-//         D_800D18A8 = (u8)1;
-//         func_15085710(arg0, 5, D_8008726C);
-//         func_15085710(arg0, 2, D_80087260);
-//         func_1501C730(1, 0x18, 0, 0, 0);
-//     } else {
-//         D_800D18A0 = (u16) (D_800D18A0 | (1 << (s32) arg0));
-//     }
-//     // temp_a0 = &D_800CC2D0[arg0];
-//     if (temp_a0->unk31C->unk84 == 0) {
-//         D_8008FD94 -= 1; //(s8) (D_8008FD94 - 1);
-//     }
-//     temp_a0->unk31C->unk120 = (u8)0xA;
-//     D_800BE618 -= 1; //(s8) (D_800BE618 - 1);
-//     //return temp_a0_2->unk31C;
-// }
 
 /* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507D754.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A9D90/func_1507D754.s")

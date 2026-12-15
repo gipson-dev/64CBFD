@@ -1,5 +1,14 @@
 # Working Notes
 
+## Player status resolution - 2026-12-15
+
+[Note 3089](WORKING_NOTES/3089-game-player-status-resolution-match-20261215.md) covers `func_1507D4F8`. All 151 words match directly from C.
+
+Total **5,051 / 5,527 (91.39%)**, Game **4,378 / 4,854 (90.19%)**, zero address drift. **200 more** matches reach 95%.
+
+- [x] Verify the full actor index, signed status arguments and transition calls.
+- [ ] Check the two arguments from `func_15019BB8` and recover `func_1507DB6C`.
+
 ## Attachment trace callback - 2026-12-15
 
 [Note 3088](WORKING_NOTES/3088-game-attachment-trace-match-20261215.md) covers `func_150F706C`. All 169 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,050 / 5,527 (91.37%)**, Game **4,377 / 4,854 (90.17%)**, zero address drift. **201 more** matches reach 95%.
 
 - [x] Check the slot 0x43 dispatch, trace results and both child updates.
-- [ ] Verify the signed index and recover `func_1507D4F8` in `game_A9D90.c`.
+- [x] Verify the signed index and recover `func_1507D4F8` in `game_A9D90.c`.
 
 ## Paired attachment constructor - 2026-12-15
 
