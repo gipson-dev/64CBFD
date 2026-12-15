@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Textured trail renderer - 2026-12-14
+
+[Note 3053](WORKING_NOTES/3053-game-textured-trail-match-20261214.md) covers `func_151D1C98`. The renderer keeps the texture continuous when the sample phase wraps. All 361 words match with 208 guards.
+
+Total **5,013 / 5,527 (90.70%)**, Game **4,340 / 4,854 (89.41%)**, zero address drift. **238 more** matches reach 95%.
+
+- [x] Verify selector 18, allocation failure, ring wraparound and both vertex pairs at a texture seam.
+- [ ] Check `func_151CDE20` against the current build. Keep the 95% goal and the private holds open.
+
 ## Ribbon strip renderer - 2026-12-14
 
 [Note 3052](WORKING_NOTES/3052-game-ribbon-strip-match-20261214.md) covers `func_151CF380`. The renderer walks the sample ring backwards and draws two triangles per segment. All 305 words match with 127 guards.
@@ -7,7 +16,7 @@
 Total **5,012 / 5,527 (90.68%)**, Game **4,339 / 4,854 (89.39%)**, zero address drift. **239 more** matches reach 95%.
 
 - [x] Verify selector 15, ring wraparound, vertex positions and display list output.
-- [ ] Check `func_151D1C98` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151D1C98` in Note 3053. The 95% goal continues.
 
 ## Motion sample ring - 2026-12-14
 

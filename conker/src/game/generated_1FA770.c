@@ -1395,10 +1395,6 @@ s32 func_151D197C(u8 *base) {
     return 1;
 }
 
-s32 func_151D1C98() {
-    return 0;
-}
-
 void func_151D223C(u8 *arg0) {
     u8 *temp_v0 = *(u8 **)(arg0 + 0x98);
     u8 *temp_v1 = *(u8 **)temp_v0;
@@ -2034,3 +2030,125 @@ u8 *func_151CF380(u8 *actor, u8 *commands, s16 view) {
     } while (index != *(s8 *)(actor + 0x2D));
     return (u8 *)dl;
 }
+
+typedef struct {
+    u32 unk0;
+    u8 unk4, pad5;
+    u16 unk6, unk8;
+    u8 unkA, unkB;
+} GameTextureSource;
+extern GameTextureSource D_80091430;
+Gfx *func_15142E24(Gfx *, GameTextureSource *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+
+/* The updater writes the first three floats as a single position. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define LOAD_POSITION_151D1C98(dst, src) ((dst) = *(PositionVector151D0F60 *)(src))
+#else
+#define LOAD_POSITION_151D1C98(dst, src) __builtin_memcpy(&(dst), (src), sizeof(dst))
+#endif
+
+/* Draw the trail backwards. At a wrap the next segment keeps the copied
+ * pair. Shift the original pair back one period for the current segment. */
+u8 *func_151D1C98(u8 *actor, u8 *commands, s16 view) {
+    LinkedEffectConfig151D1448 *state;
+    PositionVector151D0F60 previous, current;
+    TrailSample151D197C *points, *sample;
+    Gfx *dl = (Gfx *)commands;
+    u8 sync;
+    f32 dx, dz, nextX, nextZ;
+    s32 index, older;
+    u8 level, nextLevel;
+    Vtx *v;
+    f32 phase, nextPhase;
+    f32 width;
+
+    if (*(s8 *)(actor + 0x2C) < 2) return commands;
+    state = *(LinkedEffectConfig151D1448 **)(actor + 0x98);
+    points = *(TrailSample151D197C **)(actor + 0x94);
+    func_151D5D60(actor + 0x84, view, actor[0x25] * 32 + 160, &v, NULL);
+    if (!v) return commands;
+    sync = 1;
+    dl = func_15142E24(dl, &D_80091430, 0, 0, 0, 0, 0xBC, 0, NULL, &sync, 3);
+    dl = func_15142B7C(dl, 0x220005, 0x1D0600);
+    dl = func_1513F4E4(dl, 0x4C, &sync);
+    dl = func_15142FBC(dl, D_800D2C9C | 0x80000 | 0x2CA0,
+                      D_800A4AC8[2] | D_800A4AC8[3], &sync);
+
+    index = *(s8 *)(actor + 0x2E) - 1;
+    if (index < 0) index = actor[0x25] - 1;
+    older = index - 1;
+    if (older < 0) older = actor[0x25] - 1;
+    LOAD_POSITION_151D1C98(current, &points[index]);
+    level = (points[index].level * state->level) >> 8;
+    width = points[index].width;
+    dx = points[index].normal.x * width;
+    dz = points[index].normal.z * width;
+    phase = points[index].phase;
+    LOAD_POSITION_151D1C98(previous, &points[older]);
+    nextLevel = (points[older].level * state->level) >> 8;
+    width = points[older].width;
+    nextX = points[older].normal.x * width;
+    nextZ = points[older].normal.z * width;
+    nextPhase = points[older].phase;
+
+    v->v.ob[0] = current.x + dx;
+    v->v.ob[1] = current.y;
+    v->v.ob[2] = current.z + dz;
+    v->v.cn[3] = level;
+    v->v.tc[1] = phase;
+    v->v.tc[0] = 2047;
+    v->v.flag = 0;
+    v++;
+    v->v.ob[0] = current.x - dx;
+    v->v.ob[1] = current.y;
+    v->v.ob[2] = current.z - dz;
+    v->v.cn[3] = level;
+    v->v.tc[1] = phase;
+    v->v.tc[0] = 0;
+    v->v.flag = 0;
+    v++;
+
+    do {
+        v->v.ob[0] = previous.x + nextX;
+        v->v.ob[1] = previous.y;
+        v->v.ob[2] = previous.z + nextZ;
+        v->v.cn[3] = nextLevel;
+        v->v.tc[1] = nextPhase;
+        v->v.tc[0] = 2047;
+        v->v.flag = 0;
+        v++;
+        v->v.ob[0] = previous.x - nextX;
+        v->v.ob[1] = previous.y;
+        v->v.ob[2] = previous.z - nextZ;
+        v->v.cn[3] = nextLevel;
+        v->v.tc[1] = nextPhase;
+        v->v.tc[0] = 0;
+        v->v.flag = 0;
+        v++;
+
+        gSPVertex(dl++, v - 4, 4, 0);
+        gSP2Triangles(dl++, 0, 1, 2, 0, 1, 3, 2, 0);
+        if (phase < nextPhase) {
+            memcpy(v, v - 2, 2 * sizeof(Vtx));
+            v[-2].v.tc[1] -= 8192;
+            v++;
+            v[-2].v.tc[1] -= 8192;
+            v++;
+        }
+        index = older;
+        older--;
+        if (older < 0) older = actor[0x25] - 1;
+        if (index != *(s8 *)(actor + 0x2D)) {
+            sample = &points[older];
+            LOAD_POSITION_151D1C98(previous, sample);
+            nextLevel = (sample->level * state->level) >> 8;
+            width = sample->width;
+            nextX = sample->normal.x * width;
+            nextZ = sample->normal.z * width;
+            phase = points[index].phase;
+            nextPhase = sample->phase;
+        }
+    } while (index != *(s8 *)(actor + 0x2D));
+    return (u8 *)dl;
+}
+#undef LOAD_POSITION_151D1C98
