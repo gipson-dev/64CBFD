@@ -33,11 +33,8 @@ extern u8 D_800DDBD0[], D_800DDBE0[], D_800DDBF0[], D_800DDBC0[], D_800DDC80[], 
 extern s16 D_800BE438[][2];
 extern u16 D_800BE478[];
 
-typedef struct {
-    const s16 *first;
-    const s16 *second;
-    const s16 *third;
-} InterpolationPoints36680;
+/* The six handlers receive the same three signed xyz pointers. */
+typedef const s16 *InterpolationPoints36680[3];
 extern const f32 D_80095C64[12][2];
 
 /* Generated placeholder declarations. */
@@ -47,7 +44,6 @@ void func_1500A7E8(struct226 *actor, s32 command);
 void func_1500AC14(void);
 void func_1500AD84(s32, u32, u32);
 s32 func_1500AF08();
-s32 func_1500BEC0();
 /* End generated placeholder declarations. */
 
 void func_150091D0(void) {
@@ -657,7 +653,7 @@ s32 sequence;
  * x coordinate is canonical signed16, while y/z travel as full truncations.
  */
 s32 func_1500B1F4(s16 count, u8 flags, s32 channel, s32 texture,
-                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+                   s32 vertexIndex, const s16 *const points[3]) {
     u32 index = 0;
     const f32 (*weights)[2];
     const s16 *first;
@@ -671,9 +667,9 @@ s32 func_1500B1F4(s16 count, u8 flags, s32 channel, s32 texture,
     if (count != 0) {
         weights = D_80095C64;
         do {
-            first = points->first;
-            second = points->second;
-            third = points->third;
+            first = points[0];
+            second = points[1];
+            third = points[2];
             edge = (*weights)[0];
             blend = (*weights)[1];
             baseX = (f32)(second[0] - first[0]) * edge + (f32)first[0];
@@ -732,7 +728,7 @@ s32 func_1500B3B0(s16 pattern, volatile u8 flags, s32 channel, s32 texture,
 
 /* Emit a triangle-centroid vertex and start its positional sound. */
 s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
-                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+                   s32 vertexIndex, const s16 *const points[3]) {
     const s16 *third;
     const s16 *first;
     const s16 *second;
@@ -740,9 +736,9 @@ s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
     u16 volume = amount;
     s32 divisor = 3;
 
-    third = points->third;
-    first = points->first;
-    second = points->second;
+    third = points[2];
+    first = points[0];
+    second = points[1];
     x = (third[0] + first[0] + second[0]) / divisor;
     y = (third[1] + first[1] + second[1]) / divisor;
     z = (third[2] + first[2] + second[2]) / divisor;
@@ -760,7 +756,7 @@ s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
  * establish a retail return value. Matching qualification excludes zero.
  */
 s32 func_1500B8F4(s16 count, u8 flags, s32 channel, s32 texture,
-                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+                   s32 vertexIndex, const s16 *const points[3]) {
     u32 index = 0;
     const f32 (*weights)[2];
     const s16 *first;
@@ -774,9 +770,9 @@ s32 func_1500B8F4(s16 count, u8 flags, s32 channel, s32 texture,
     if (count != 0) {
         weights = D_80095C64;
         do {
-            first = points->first;
-            second = points->second;
-            third = points->third;
+            first = points[0];
+            second = points[1];
+            third = points[2];
             edge = (*weights)[0];
             blend = (*weights)[1];
             baseX = (f32)(second[0] - first[0]) * edge + (f32)first[0];
@@ -799,7 +795,7 @@ s32 func_1500B8F4(s16 count, u8 flags, s32 channel, s32 texture,
  * establish a retail return value. Matching qualification excludes zero.
  */
 s32 func_1500BAB8(s16 count, u8 flags, s32 channel, s32 texture,
-                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+                   s32 vertexIndex, const s16 *const points[3]) {
     u32 index = 0;
     const f32 (*weights)[2];
     const s16 *first;
@@ -813,9 +809,9 @@ s32 func_1500BAB8(s16 count, u8 flags, s32 channel, s32 texture,
     if (count != 0) {
         weights = D_80095C64;
         do {
-            first = points->first;
-            second = points->second;
-            third = points->third;
+            first = points[0];
+            second = points[1];
+            third = points[2];
             edge = (*weights)[0];
             blend = (*weights)[1];
             baseX = (f32)(second[0] - first[0]) * edge + (f32)first[0];
@@ -838,7 +834,7 @@ s32 func_1500BAB8(s16 count, u8 flags, s32 channel, s32 texture,
  * establish a retail return value. Matching qualification excludes zero.
  */
 s32 func_1500BC7C(s16 count, u8 flags, s32 channel, s32 texture,
-                   s32 vertexIndex, const InterpolationPoints36680 *points) {
+                   s32 vertexIndex, const s16 *const points[3]) {
     u32 index = 0;
     const f32 (*weights)[2];
     const s16 *first;
@@ -852,9 +848,9 @@ s32 func_1500BC7C(s16 count, u8 flags, s32 channel, s32 texture,
     if (count != 0) {
         weights = D_80095C64;
         do {
-            first = points->first;
-            second = points->second;
-            third = points->third;
+            first = points[0];
+            second = points[1];
+            third = points[2];
             edge = (*weights)[0];
             blend = (*weights)[1];
             baseX = (f32)(second[0] - first[0]) * edge + (f32)first[0];
@@ -888,7 +884,64 @@ void func_1500BE68(void) {
 }
 
 
-/* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500BEC0.s. */
-s32 func_1500BEC0() {
-    return 0;
+typedef struct { s16 callback, parameter; } ChannelRule36680;
+typedef struct {
+    s32 (*emit)(s16, u8, s32, s32, s32, const s16 *const *);
+    u32 retained04, retained08;
+} ChannelHandler36680;
+extern ChannelRule36680 D_8008CF00[][8];
+extern ChannelHandler36680 D_8008CEB8[];
+extern s32 D_8008CEB4;
+extern u16 D_800DDC90[];
+extern u8 D_800DDC10[];
+s32 allocate_memory(s32 size, s32 color, s32 side, s32 flags);
+void func_1510F800(s32 context);
+s32 func_1517B89C(s32 first, s32 last);
+
+/* Initialize channel presets and emit vertices for marked triangles. */
+void func_1500BEC0(void) {
+    s32 i, channel;
+    u32 descriptor, selector;
+
+    func_1500BE68();
+    if (*(u16 *)D_800B0DF0->pad18 == 0) return;
+    if (D_800BE9F0 == 6 && D_80038080 == 0) return;
+    if (D_800BE9F0 == 29) return;
+    for (i = 0; i < 15; i++) {
+        func_1500AD84(i, D_800BE4A0[i].id, D_800BE4A0[i].retained);
+    }
+    D_800DDD18 = (ChannelVertex36680 *)allocate_memory(
+        *(u16 *)D_800B0DF0->pad18 * sizeof(ChannelVertex36680), 1, 2, 0);
+    func_1510F800(0);
+    if (D_800DBE5C) {
+        for (i = 0; i < D_800DBE4C; i++) {
+            descriptor = ((u32 *)D_800DBE5C)[i];
+            if (descriptor & 0xF0000) {
+                channel = ((descriptor >> 16) & 15) - 1;
+                selector = (descriptor >> 20) & 7;
+                D_800DDD20 = D_8008CEB8[D_8008CF00[D_800DDC80[channel]][selector].callback].emit(
+                    D_8008CF00[D_800DDC80[channel]][selector].parameter,
+                    selector, channel, ((descriptor >> 5) & 3) ^ 3,
+                    D_800DDD20,
+                    (const s16 *const *)(i * sizeof(InterpolationPoints36680) + D_800DBE3C));
+                D_800BE478[channel]++;
+            }
+        }
+    }
+    /* Clear byte 11 even if a callback left the previous contents intact. */
+    for (i = 0; i < D_800DDD20; i++) {
+        D_800DDD18[i].retained0B = 0;
+    }
+    D_8008CEB4 = 0;
+    func_1517B89C(0, D_800DDD20 - 1);
+    /* Four timers share each of the fifteen channels. */
+    for (i = 0; i < 60; i++) {
+        channel = i >> 2;
+        if (D_800DDBD0[channel]) {
+            D_800DDC90[i] = (func_151EF610() % D_800DDBD0[channel]) * 256;
+        } else {
+            D_800DDC90[i] = 0;
+        }
+        D_800DDC10[channel] = func_151EF610();
+    }
 }

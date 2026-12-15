@@ -9,6 +9,7 @@ void func_150127B0(void);
 /* This initializer has no parameters or consumed result. */
 void func_1500AC14(void);
 s32 func_15004FE0(s32 level);
+void func_1500BEC0(void);
 /* Generated placeholder declarations. */
 void func_1500E470(s32);
 /* End generated placeholder declarations. */
