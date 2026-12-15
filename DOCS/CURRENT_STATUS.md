@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Channel vertex sort - 2026-12-15
+
+[Note 3096](WORKING_NOTES/3096-game-channel-vertex-sort-match-20261215.md) covers `func_1517B89C`. All 196 instructions match directly from C. The sort exchanges whole 14-byte vertices and orders them by signed X or Z.
+
+Total **5,058 / 5,527 (91.51%)**, Game **4,385 / 4,854 (90.34%)**, zero address drift. **193 more** matches reach 95%.
+
+- [x] Verify the recursive vertex sort and both external call windows.
+- [ ] Recover `func_151E24F0` in `generated_20AE20.c` and check its three callers.
+
 ## Channel dispatcher - 2026-12-15
 
 [Note 3095](WORKING_NOTES/3095-game-channel-dispatch-match-20261215.md) covers `func_1500BEC0`. All 198 instructions match directly from C. The tests cover all 40 rules and six callbacks.
@@ -7,7 +16,7 @@
 Total **5,057 / 5,527 (91.50%)**, Game **4,384 / 4,854 (90.32%)**, zero address drift. **194 more** matches reach 95%.
 
 - [x] Verify startup, triangle dispatch, vertex cleanup and timer initialization.
-- [ ] Recover the recursive vertex sort `func_1517B89C` in `generated_1A89B0.c`.
+- [x] Recover the recursive vertex sort `func_1517B89C` in `generated_1A89B0.c`.
 
 ## Plane projection callback - 2026-12-15
 

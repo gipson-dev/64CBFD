@@ -133,8 +133,43 @@ s32 func_1517B7F8(s16 *input, s16 *output, s32 *counter, s32 unused) {
     return 0;
 }
 
-s32 func_1517B89C() {
-    return 0;
+extern PositionRecord1A89B0 *D_800DDD18;
+extern s32 D_8008CEB4;
+
+/* Partition the channel vertices by x or z, using the last record as pivot. */
+void func_1517B89C(s32 first, s32 last) {
+    s32 left, right, pivot;
+
+    if (first < last) {
+        left = first;
+        right = last;
+        for (;;) {
+            if (D_8008CEB4 == 0) {
+                pivot = D_800DDD18[last].position[0];
+                while (D_800DDD18[left].position[0] < pivot && left < last) left++;
+                while (D_800DDD18[right].position[0] > pivot && right > first) right--;
+            } else {
+                pivot = D_800DDD18[last].position[2];
+                while (D_800DDD18[left].position[2] < pivot && left < last) left++;
+                while (D_800DDD18[right].position[2] > pivot && right > first) right--;
+            }
+            if (left >= right) break;
+            {
+                PositionRecord1A89B0 tmp = D_800DDD18[left];
+                D_800DDD18[left] = D_800DDD18[right];
+                D_800DDD18[right] = tmp;
+            }
+            left++;
+            right--;
+        }
+        {
+            PositionRecord1A89B0 swap = D_800DDD18[left];
+            D_800DDD18[left] = D_800DDD18[last];
+            D_800DDD18[last] = swap;
+        }
+        func_1517B89C(first, left - 1);
+        func_1517B89C(left + 1, last);
+    }
 }
 
 s32 func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 viewY, s32 viewZ) {

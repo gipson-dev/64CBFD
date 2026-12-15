@@ -896,7 +896,7 @@ extern u16 D_800DDC90[];
 extern u8 D_800DDC10[];
 s32 allocate_memory(s32 size, s32 color, s32 side, s32 flags);
 void func_1510F800(s32 context);
-s32 func_1517B89C(s32 first, s32 last);
+void func_1517B89C(s32 first, s32 last);
 
 /* Initialize channel presets and emit vertices for marked triangles. */
 void func_1500BEC0(void) {
