@@ -74,7 +74,7 @@ extern s8 D_8008FDC8;
 extern s32 D_8008FDD8;
 extern u8 D_800E0A8C;
 extern u8 D_800E0B94;
-extern u8 D_800E0BD3;
+extern s8 D_800E0BD3;
 extern s32 D_800E0BD4;
 
 extern u8 D_800D2E40;
@@ -770,7 +770,7 @@ extern u8 D_800E0BDC;
 extern u16 D_800BE930;
 extern void (*D_8008FDEC[])(void);
 void func_15042D78(u8);
-s32 func_151E6964();
+void func_151E6964(s32);
 
 /* Run the live mode callback and account for time outside mode 7. */
 void func_151E51EC(void) {
@@ -942,8 +942,71 @@ s32 func_151E5FF4() {
     return 0;
 }
 
-s32 func_151E6964() {
-    return 0;
+extern u8 D_800BEAAB;
+extern s8 D_800E0BEA;
+extern u8 **D_800E0B88;
+void func_10004074(void *);
+void *func_1502B5C8(s32 *, u32, ...);
+s32 allocate_memory(s32, s32, s32, s32);
+
+/* Rebuild the text indices when the selection or resource group changes. */
+void func_151E6964(s32 selection) {
+    u8 *cursor;
+    u8 *end;
+    s32 count;
+    s32 size;
+
+    if (D_800E0BEA != D_800BEAAB) {
+        D_800BEAAB = D_800E0BEA;
+        D_800E0BD3 = 0;
+    }
+    if (selection != D_800E0BD3) {
+        if (D_800E0BD4 != 0) {
+            func_10004074((void *)D_800E0BD4);
+            D_800E0BD4 = 0;
+            if (D_8008FDD8 != 0) {
+                func_10004074((void *)D_8008FDD8);
+                func_10004074(D_800E0B88);
+                func_10004074(D_800E0BD8);
+                D_8008FDD8 = 0;
+            }
+        }
+        D_800E0BD3 = selection;
+        if (D_800E0BD3 != 0) {
+            D_800E0BD4 = (s32)func_1502B5C8(&size, 3, 28, D_800BEAAB, selection - 1);
+            cursor = (u8 *)D_800E0BD4;
+            end = cursor + size;
+            /* Each run of NULs ends at the next nonzero byte, including
+             * the sentinel beyond the last string. */
+            count = 0;
+            do {
+                while (*cursor != 0) cursor++;
+                while (*cursor == 0) cursor++;
+                count++;
+            } while (cursor < end);
+            /* The primary table reserves one additional pointer. */
+            D_800E0BD8 = (u8 **)allocate_memory((count + 1) << 2, 1, 0, 0);
+            cursor = (u8 *)D_800E0BD4;
+            end = cursor + size;
+            count = 0;
+            do {
+                D_800E0BD8[count++] = cursor;
+                while (*cursor != 0) cursor++;
+                while (*cursor == 0) cursor++;
+            } while (cursor < end);
+
+            if (selection == 1) {
+                D_8008FDD8 = (s32)func_1502B5C8(&size, 3, 28, D_800BEAAB, 2);
+                D_800E0B88 = (u8 **)allocate_memory(80 * sizeof(u8 *), 1, 0, 0);
+                cursor = (u8 *)D_8008FDD8;
+                for (count = 0; count < 80; count++) {
+                    D_800E0B88[count] = cursor;
+                    while (*cursor != 0) cursor++;
+                    while (*cursor == 0) cursor++;
+                }
+            }
+        }
+    }
 }
 
 void func_151E6BFC(void) {

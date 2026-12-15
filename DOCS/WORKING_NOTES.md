@@ -1,5 +1,14 @@
 # Working Notes
 
+## Text resource indices - 2026-12-15
+
+[Note 3099](WORKING_NOTES/3099-game-text-index-match-20261215.md) covers `func_151E6964`. It rebuilds the primary string index when the selection changes and loads an extra 80 entries for selection 1. All 166 words match directly from C.
+
+Total **5,061 / 5,527 (91.57%)**, Game **4,388 / 4,854 (90.40%)**, zero address drift. **190 more** matches reach 95%.
+
+- [x] Verify cache invalidation, release order, packed strings and the secondary table.
+- [ ] Recover `func_151EEBE8` in `generated_215960.c` and check its call to `func_151ED430`.
+
 ## Seven-digit HUD display - 2026-12-15
 
 [Note 3098](WORKING_NOTES/3098-game-decimal-display-match-20261215.md) covers `func_151EADFC`. The HUD displays a clamped decimal value and leaves a gap when a digit texture is missing. Of 156 instructions, 154 match directly and two guards restore independent coordinate moves.
@@ -7,7 +16,7 @@
 Total **5,060 / 5,527 (91.55%)**, Game **4,387 / 4,854 (90.38%)**, zero address drift. **191 more** matches reach 95%.
 
 - [x] Verify both retail calls, digit spacing, texture failures and display-list output.
-- [ ] Recover `func_151E6964` in `generated_20AE20.c` and check all three calls from `func_151E51EC`.
+- [x] Recover `func_151E6964` in `generated_20AE20.c` and check all three calls from `func_151E51EC`.
 
 ## Menu slot selection - 2026-12-15
 
