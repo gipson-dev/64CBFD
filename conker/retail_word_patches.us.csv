@@ -57339,3 +57339,15 @@ generated_176A00,func_1514BF9C,0x1FC,0x460A4102,0xC446003C,-,-,Restore retail sc
 generated_176A00,func_1514BF9C,0x200,0xC44A0038,0x3C010000,-,R_MIPS_HI16:D_800BE9A8,Restore retail scheduling of midpoint constant and motion timing loads,,,false
 generated_176A00,func_1514BF9C,0x204,0x44819000,0x460A4102,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
 generated_176A00,func_1514BF9C,0x208,0x3C010000,0xC44A0038,R_MIPS_HI16:D_800BE9A8,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
+generated_C3E20,func_15096A68,0x44,0x10410058,0x10410059,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
+generated_C3E20,func_15096A68,0x4C,0x1000008F,0x10000090,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
+generated_C3E20,func_15096A68,0x5C,0x906B0002,0x906C0002,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
+generated_C3E20,func_15096A68,0x88,0x3C0D0000,0x3C020000,R_MIPS_HI16:D_800DC020,R_MIPS_HI16:D_800DC020,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
+generated_C3E20,func_15096A68,0x9C,0x8DAD0000,0x8C420000,R_MIPS_LO16:D_800DC020,R_MIPS_LO16:D_800DC020,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
+generated_C3E20,func_15096A68,0xA8,0x000B6080,0x000C6880,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
+generated_C3E20,func_15096A68,0xB0,0x018B6023,0x01AC6823,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
+generated_C3E20,func_15096A68,0xB4,0x000C60C0,0x000D68C0,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
+generated_C3E20,func_15096A68,0xC0,0x018D1021,0x01A21021,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
+generated_C3E20,func_15096A68,0x198,0x24020001,0x00000000,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
+generated_C3E20,func_15096A68,0x1A0,0x1000003A,0xA06B0000,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
+generated_C3E20,func_15096A68,0x1A4,0xA06B0000,0x1000003A,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,0x24020001,-,false

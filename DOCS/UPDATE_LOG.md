@@ -1,5 +1,14 @@
 # Update Log
 
+## Queued camera events - 2026-12-15
+
+[Note 3083](WORKING_NOTES/3083-game-queued-camera-event-match-20261215.md) covers `func_15096A68`. The recovered C starts and completes queued camera events. All 168 retail words match with 12 guarded adjustments.
+
+Total **5,045 / 5,527 (91.28%)**, Game **4,372 / 4,854 (90.07%)**, zero address drift. **206 more** matches reach 95%.
+
+- [x] Verify the event lifetime, command ordering and the caller that scans the queue.
+- [ ] Check the 153-word `func_15049EDC` in `generated_770F0.c` against its caller and four direct calls.
+
 ## Look-at matrix normalization - 2026-12-15
 
 [Note 3082](WORKING_NOTES/3082-game-look-at-matrix-match-20261215.md) closes `func_15047390`. Keeping the length and inverse length separate makes all 190 instructions match directly from C.
@@ -7,7 +16,7 @@
 Total **5,044 / 5,527 (91.26%)**, Game **4,371 / 4,854 (90.05%)**, zero address drift. **207 more** matches reach 95%.
 
 - [x] Verify the zero-length fallbacks, fixed-matrix wrapper and two exact callers.
-- [ ] Inspect the 168-word camera event routine `func_15096A68` and its direct callers.
+- [x] Inspect the 168-word camera event routine `func_15096A68` and its direct callers.
 
 ## Color effect allocation - 2026-12-15
 
