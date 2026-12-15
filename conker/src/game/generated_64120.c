@@ -51,11 +51,11 @@ extern u8 *D_800D154C;
 extern f32 D_800C3FE8[];
 extern f32 D_80098354, D_80098358, D_8009835C;
 
-/* Minimum typed call views; the provider placeholders remain unchanged. */
-typedef s32 (*OrientationPhaseQuery15036CE8)(f32 *, s32, s32, s32, f32, s32, s32);
+/* Retain both call views to preserve the phase caller's indirect call schedule. */
+typedef void (*OrientationPhaseQuery15036CE8)(f32 *, s32, s32, s32, f32, s32, s32);
 typedef s32 (*OrientationPhaseApply15036CE8)(s32, s32, f32 *, s32, s32, s32,
                                            s32, s32, s32, s32, s32, s32, s32);
-s32 func_150379DC();
+void func_150379DC(f32 *, s32, s32, s32, f32, s32, s32);
 s32 func_15038620();
 
 /* Advance the current actor's orientation-query phase. */
@@ -220,8 +220,183 @@ s32 func_15037880(s32 index, f32 *output) {
 }
 
 
-s32 func_150379DC() {
-    return 0;
+extern f32 D_80098630, D_80098634, D_80098638;
+extern u8 D_800BE9C0;
+extern u32 D_80084400, D_800C6654;
+typedef struct {
+    s16 x, y, z;
+    u16 disabled;
+    u32 radiusSquared;
+    s16 unused, upper, lower, actionIndex;
+} QueryPoint150379DC;
+typedef struct { s32 category[8]; } QueryTypes150379DC;
+extern QueryPoint150379DC *D_800C6650;
+extern QueryTypes150379DC D_800843E0;
+extern u8 D_800DCE50[], D_800DD190[];
+s32 func_150319CC(s32, u8 *);
+u8 *func_15083E90(u8);
+void func_15043FF0(vertex *, struct113 *);
+void func_1507E9E8(s32, s32);
+s32 func_150380C0(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
+
+/* Resolve an orientation point, preferring overrides before the distance search. */
+void func_150379DC(f32 *output, s32 source, s32 basis, s32 slot, f32 limit, s32 preferred, s32 mode) {
+    s32 typeId;
+    s32 actorResult;
+    u8 *actor;
+    s32 selectionKind;
+    s16 actorX;
+    f32 x, y, z, dx, dy, dz;
+    s32 bestRecord;
+    f32 distance;
+    f32 rangeSquared;
+    u8 *desc;
+    vertex forcedPoint;
+    u8 *attachment;
+    u8 *state;
+    struct113 *matrix;
+    vertex target;
+    u8 *linkedActor;
+    f32 point[3];
+    f32 listRadiusSquared;
+    QueryTypes150379DC categories;
+    s32 i;
+    QueryPoint150379DC *record;
+    u8 *node;
+    s32 *category;
+    s32 action; /* List validity during the scan, then the signed record action. */
+    f32 sentinel;
+    f32 squared;
+    u8 *table;
+
+    sentinel = D_80098630;
+    output[0] = sentinel;
+    output[1] = sentinel;
+    output[2] = sentinel;
+    D_800C3FD0[0] = sentinel;
+    D_800C3FD0[1] = sentinel;
+    D_800C3FD0[2] = sentinel;
+    if (D_800C35EA[0] == 1 || D_800C35EA[1] == 1) return;
+
+    actor = D_800CC2D0 + slot * 0x32C;
+    desc = *(u8 **)(actor + 0x318);
+    if (desc && *(s32 *)(desc + 0x2C) == 0x100 && *(s16 *)(desc + 0x73C)) {
+        forcedPoint = *(vertex *)(desc + 0x740);
+        output[0] = forcedPoint.x;
+        output[1] = forcedPoint.y;
+        output[2] = forcedPoint.z;
+        return;
+    }
+    if (func_15037880(slot, output)) return;
+    if (slot == 0 && *(u16 *)(actor + 0x84) == 0x81) {
+        attachment = (u8 *)(u32)func_150319CC(31, actor);
+        if (attachment && (state = *(u8 **)(attachment + 0x48)) && state[0x3F6] &&
+            (matrix = ((struct113 **)(state + 0x3E8))[D_800BE9C0]) &&
+            (linkedActor = func_15083E90(attachment[0]))) {
+            if (linkedActor[5] == 5) {
+                target.x = *(f32 *)(linkedActor + 0x14);
+                target.y = *(f32 *)(linkedActor + 0x18);
+                target.z = *(f32 *)(linkedActor + 0x1C);
+            } else {
+                func_15043FF0(&target, matrix);
+            }
+            if (func_15037698(slot, source, basis, target.x, target.y, target.z, output, limit, 0, mode)) return;
+        }
+    }
+    actorX = (s16)*(f32 *)(actor + 0x14);
+    rangeSquared = D_80098634;
+    distance = rangeSquared;
+    selectionKind = 0;
+    actorResult = func_150380C0(output, source, basis, slot, limit, preferred, &distance, 0, 0, 0, mode);
+    if (actorResult && distance != rangeSquared) selectionKind = 1;
+
+    /* Scan once from the cached record. Apply the height adjustment only
+     * when testing the angle, after comparing the unadjusted distance. */
+    if (D_80084400 >= D_800C6654) D_80084400 = 0;
+    bestRecord = -1;
+    if (D_800C6654) {
+        i = D_80084400;
+        do {
+            record = &D_800C6650[i];
+            if (actorX < record->upper && actorX > record->lower && record->disabled == 0) {
+                rangeSquared = (f32)record->radiusSquared;
+                x = record->x;
+                y = record->y;
+                z = record->z;
+                dx = actorX - x;
+                dz = *(f32 *)(actor + 0x1C) - z;
+                dy = *(f32 *)(actor + 0x18) - y;
+                dz *= dz;
+                dy *= dy;
+                squared = dx * dx + dz + dy;
+                if (squared < rangeSquared && squared < distance &&
+                    func_15037698(slot, source, basis, x, y + 50.0f, z, output, limit, 0, mode)) {
+                    bestRecord = i;
+                    distance = squared;
+                }
+            }
+            if ((u32)++i == D_800C6654) i = 0;
+        } while ((u32)i != D_80084400);
+        if (bestRecord != -1) {
+            D_80084400 = bestRecord;
+            selectionKind = 2;
+        }
+    }
+
+    /* Each of the two tables has eight relevant lists. Types 25 and 72
+     * use a separate position and can be suppressed by the halfword at 0x66. */
+    categories = D_800843E0;
+    rangeSquared = D_80098638;
+    table = D_800DCE50;
+    do {
+        for (category = categories.category; category != categories.category + 8; category++) {
+            typeId = *category;
+            for (node = ((u8 **)table)[typeId]; node; node = *(u8 **)(node + 8)) {
+                if (typeId == 25 || typeId == 72) {
+                    if (!*(u16 *)(node + 0x66)) {
+                        point[0] = *(f32 *)(node + 0x38);
+                        point[1] = *(f32 *)(node + 0x3C);
+                        point[2] = *(f32 *)(node + 0x40);
+                        listRadiusSquared = rangeSquared;
+                        action = 1;
+                    } else {
+                        action = 0;
+                    }
+                } else {
+                    point[0] = *(f32 *)(node + 0x98);
+                    point[1] = *(f32 *)(node + 0x9C);
+                    point[2] = *(f32 *)(node + 0xA0);
+                    listRadiusSquared = rangeSquared;
+                    action = 1;
+                }
+                if (action) {
+                    x = point[0];
+                    y = point[1];
+                    z = point[2];
+                    dx = actorX - x;
+                    dz = *(f32 *)(actor + 0x1C) - z;
+                    dy = *(f32 *)(actor + 0x18) - y;
+                    dz *= dz;
+                    dy *= dy;
+                    squared = dx * dx + dz + dy;
+                    if (squared < listRadiusSquared &&
+                        (actorX - point[0]) * (actorX - point[0]) + dz + dy < distance &&
+                        func_15037698(slot, source, basis, x, y, z, output, limit, 0, mode)) {
+                        selectionKind = 3;
+                        distance = squared;
+                    }
+                }
+            }
+        }
+        table += 0x1A0;
+    } while (table != D_800DD190);
+    /* Only actor and record selections can trigger a one-based action. */
+    if (selectionKind == 1) {
+        func_1507E9E8((s32)(u32)actor, actorResult - 1);
+    } else if (selectionKind == 2) {
+        action = D_800C6650[bestRecord].actionIndex;
+        if (action) func_1507E9E8((s32)(u32)actor, action - 1);
+    }
 }
 
 #define QUERY_ACTOR(i) (D_800CC2D0 + (u32)(i) * 0x32C)

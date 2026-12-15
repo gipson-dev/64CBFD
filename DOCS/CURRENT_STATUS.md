@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Orientation target query - 2026-12-15
+
+[Note 3069](WORKING_NOTES/3069-game-orientation-target-query-match-20261215.md) covers `func_150379DC`. IDO emits 436 words. The 441-word retail match uses 150 checked rows, including five scheduling insertions.
+
+Total **5,031 / 5,527 (91.03%)**, Game **4,358 / 4,854 (89.78%)**, zero address drift. **220 more** matches reach 95%.
+
+- [x] Check forced targets, rotating record search, linked lists and both caller sites.
+- [ ] Recover `func_1503A830` from its caller `func_1502BD84` and the verified orientation query.
+
 ## Actor selection query - 2026-12-15
 
 [Note 3068](WORKING_NOTES/3068-game-actor-selection-query-match-20261215.md) covers `func_150380C0`. IDO matches 230 words directly. Four checked stack offsets complete the 234-word function.
@@ -7,7 +16,7 @@
 Total **5,030 / 5,527 (91.01%)**, Game **4,357 / 4,854 (89.76%)**, zero address drift. **221 more** matches reach 95%.
 
 - [x] Verify selection, distance updates, both caller sites and the matrix query.
-- [ ] Recover `func_150379DC` using its matching caller `func_15036CE8`.
+- [x] Recover `func_150379DC` using its matching caller `func_15036CE8`.
 
 ## Camera-relative bone update - 2026-12-15
 

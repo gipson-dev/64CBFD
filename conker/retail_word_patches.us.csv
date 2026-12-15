@@ -56615,3 +56615,153 @@ generated_64120,func_150380C0,0x2C4,0xAFA80040,0xAFA80044,-,-,Preserve the paire
 generated_64120,func_150380C0,0x2C8,0xAFA9004C,0xAFA90050,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
 generated_64120,func_150380C0,0x2F0,0x8FA80040,0x8FA80044,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
 generated_64120,func_150380C0,0x2F4,0x8FA9004C,0x8FA90050,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
+generated_64120,func_150379DC,0x010,0x24630000,0x3C010000,R_MIPS_LO16:D_800C35EA,R_MIPS_HI16:D_80098630,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x014,0x24420000,0xC4200000,R_MIPS_LO16:D_800C3FD0,R_MIPS_LO16:D_80098630,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x018,0x00808025,0x24630000,-,R_MIPS_LO16:D_800C35EA,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x01C,0xAFBF0084,0x24420000,-,R_MIPS_LO16:D_800C3FD0,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x020,0xAFBE0080,0x00808025,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x024,0xAFB7007C,0xAFBF0084,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x028,0xAFB60078,0xAFBE0080,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x02C,0xAFB50074,0xAFB7007C,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x030,0xAFB40070,0xAFB60078,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x034,0xAFB3006C,0xAFB50074,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x038,0xAFB20068,0xAFB40070,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x03C,0xAFB10064,0xAFB3006C,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x040,0xF7BC0058,0xAFB20068,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x044,0xF7BA0050,0xAFB10064,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x048,0xF7B80048,0xF7BC0058,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x04C,0xF7B60040,0xF7BA0050,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x050,0xF7B40038,0xF7B80048,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x054,0xAFA50154,0xF7B60040,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x058,0xAFA60158,0xF7B40038,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x05C,0x24080001,0xAFA50154,-,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x060,0x3C010000,0xAFA60158,R_MIPS_HI16:D_80098630,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x064,0xC4200000,0x24080001,R_MIPS_LO16:D_80098630,-,Hoist the immutable sentinel before the saved-register stores,,,false
+generated_64120,func_150379DC,0x080,0x110E0182,0x110E0187,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x094,0x110F017D,0x110F0182,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0C4,0x00E02025,0x50400017,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0C8,0x02002825,0x00E02025,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0CC,0x50400017,0x8C49002C,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0D0,0xAFA7015C,0x24010100,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0D4,0x8C49002C,0x55210013,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0D8,0x24010100,0x00E02025,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0DC,0x55210013,0x844A073C,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0E0,0xAFA7015C,0x51400010,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0E4,0x844A073C,0x00E02025,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0E8,0x51400010,0x8C410740,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0EC,0xAFA7015C,0x27AB0108,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0F0,0x8C410740,0xAD610000,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0F4,0x27AB0108,0x8C4D0744,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0F8,0xAD610000,0xAD6D0004,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x0FC,0x8C4D0744,0x8C410748,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x100,0xAD6D0004,0xAD610008,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x104,0x8C410748,0xC7A40108,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x108,0xAD610008,0xE6040000,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x10C,0xC7A40108,0xC7A6010C,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x110,0xE6040000,0xE6060004,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x114,0xC7A6010C,0xC7A80110,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x118,0xE6060004,0x10000161,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x11C,0xC7A80110,0xE6080008,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x120,0x1000015A,0x00E02025,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x124,0xE6080008,0x02002825,-,-,Sink primary arguments and split the primary return delay,,,false
+generated_64120,func_150379DC,0x134,0x14400155,0x5440015B,-,-,Sink primary arguments and split the primary return delay,0x8FBF0084,-,false
+generated_64120,func_150379DC,0x160,0x50400033,0x10400032,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x164,0xC6840014,0x00000000,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x16C,0x50600030,0x1060002F,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x170,0xC6840014,0x00000000,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x17C,0x5300002C,0x1300002B,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x180,0xC6840014,0x00000000,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x194,0x52000026,0x12000025,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x198,0xC6840014,0x00000000,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x1A4,0x50400022,0x10400021,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x1A8,0xC6840014,0x00000000,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x224,0x5440011A,0x5440011E,-,-,Share the actor X load across null paths and retarget exits,,,false
+generated_64120,func_150379DC,0x234,0x8FB60168,0xC4340000,-,R_MIPS_LO16:D_80098634,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x23C,0xC7BC0160,0x8FB60168,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x240,0xC43A0000,0xC7BC0160,R_MIPS_LO16:D_80098634,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x260,0xAFA00024,0x8FA40150,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x264,0xAFA00020,0x8FA50154,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x268,0xAFA0001C,0x8FA60158,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x26C,0x8FA40150,0x8FA7015C,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x270,0x8FA50154,0xAFA0001C,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x274,0x8FA60158,0xAFA00020,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x278,0x8FA7015C,0xAFA00024,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x27C,0xAFB60028,0xE7B4011C,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x280,0xE7BC0010,0xAFB60028,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x284,0xE7BA011C,0xE7BC0010,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x29C,0x461A4032,0x46144032,-,-,Schedule query arguments and the initial distance lifetime,,,false
+generated_64120,func_150379DC,0x2B4,0x3C120000,0x26310000,R_MIPS_HI16:D_80084400,R_MIPS_LO16:D_800C6654,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2B8,0x26520000,0x3C090000,R_MIPS_LO16:D_80084400,R_MIPS_HI16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2BC,0x26310000,0x8D290000,R_MIPS_LO16:D_800C6654,R_MIPS_LO16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2C4,0x8E490000,0x3C100000,-,R_MIPS_HI16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2D4,0x00000000,0x3C010000,-,R_MIPS_HI16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2D8,0xAE400000,0xAC200000,-,R_MIPS_LO16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2DC,0x1040005A,0x1040005B,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2E0,0xAFAA0120,0x3C014248,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2E4,0x3C014248,0x4481C000,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2E8,0x4481C000,0x8E100000,-,R_MIPS_LO16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2EC,0x8E500000,0xAFAA0120,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2F0,0x3C0B0000,0x3C0C0000,R_MIPS_HI16:D_800C6650,R_MIPS_HI16:D_800C6650,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2F4,0x8D6B0000,0x8D8C0000,R_MIPS_LO16:D_800C6650,R_MIPS_LO16:D_800C6650,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2F8,0x00106080,0x00105880,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x2FC,0x01906021,0x01705821,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x300,0x000C6080,0x000B5880,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x344,0x468056A0,0x468053A0,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x350,0x4604D680,0x46047380,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x3B0,0x461AB03C,0x460EB03C,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x418,0x8E420000,0x3C0D0000,-,R_MIPS_HI16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x424,0x00008025,0x00008025,-,-,Rematerialize the ring cursor and normalize closed point temporaries,0x8DAD0000,R_MIPS_LO16:D_80084400,false
+generated_64120,func_150379DC,0x428,0x1602FFB1,0x160DFFB0,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x430,0x8FAD0120,0x8FAE0120,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x438,0x11A10003,0x11C10003,-,-,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x43C,0x00000000,0x3C010000,-,R_MIPS_HI16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x440,0xAE4D0000,0xAC2E0000,-,R_MIPS_LO16:D_80084400,Rematerialize the ring cursor and normalize closed point temporaries,,,false
+generated_64120,func_150379DC,0x454,0x8F090004,0x8F0A0004,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x464,0xADE90004,0xADEA0004,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x468,0x8F09000C,0x8F0A000C,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x474,0xADE9000C,0xADEA000C,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x478,0x8F090014,0x8F0A0014,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x484,0xADE90014,0xADEA0014,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x488,0x8F09001C,0x8F0A001C,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x490,0x3C0A0000,0x3C0C0000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DCE50,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x494,0xADE9001C,0xADEA001C,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x498,0x3C010000,0x258C0000,R_MIPS_HI16:D_80098638,R_MIPS_LO16:D_800DCE50,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x49C,0x254A0000,0x3C010000,R_MIPS_LO16:D_800DCE50,R_MIPS_HI16:D_80098638,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4A4,0xAFAA009C,0xAFAC0090,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4BC,0x8FAC009C,0x8FAB0090,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4C4,0x01915821,0x01716821,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4C8,0x8D700000,0x8DB00000,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4CC,0x5200004E,0x5200004F,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4D8,0x960D0066,0x960E0066,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4DC,0x56330010,0x56330011,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4E4,0x960D0066,0x960E0066,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4E8,0x15A0000A,0x00001025,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4EC,0x00000000,0x15C0000A,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4F0,0xC6040038,0x00000000,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4F4,0x4600D606,0xC6040038,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4F8,0x24020001,0x4600D606,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x4FC,0xE7A400E0,0x24020001,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x500,0xC606003C,0xE7A400E0,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x504,0xE7A600E4,0xC606003C,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x508,0xC6080040,0xE7A600E4,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x50C,0x1000000B,0xC6080040,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x510,0xE7A800E8,0x1000000B,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x514,0x10000009,0xE7A800E8,-,-,Schedule list setup and separate the disabled arm delay,,,false
+generated_64120,func_150379DC,0x518,0x00001025,0x10000009,-,-,Schedule list setup and separate the disabled arm delay,0x00000000,-,false
+generated_64120,func_150379DC,0x5C4,0x8FAE0150,0x8FA90150,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x5E4,0xAFAE0018,0xAFA90018,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x5FC,0x1600FFB5,0x1600FFB4,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x608,0x27AF00DC,0x27B900DC,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x60C,0x57CFFFAB,0x57D9FFAA,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x614,0x8FB8009C,0x8FAF0090,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x620,0x270901A0,0x25F801A0,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x624,0x152AFFA3,0x170AFFA2,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x628,0xAFA9009C,0xAFB80090,-,-,Normalize the table spill and closed list address temporaries,,,false
+generated_64120,func_150379DC,0x62C,0x24010001,0xE7B800DC,-,-,Restore the common epilogue jump and action return delays,,,false
+generated_64120,func_150379DC,0x630,0x16E10007,0x24010001,-,-,Restore the common epilogue jump and action return delays,,,false
+generated_64120,func_150379DC,0x634,0xE7B800DC,0x16E10006,-,-,Restore the common epilogue jump and action return delays,,,false
+generated_64120,func_150379DC,0x648,0x10000011,0x10000013,-,-,Restore the common epilogue jump and action return delays,,,false
+generated_64120,func_150379DC,0x654,0x16E1000D,0x16E1000F,-,-,Restore the common epilogue jump and action return delays,,,false
+generated_64120,func_150379DC,0x67C,0x50400004,0x50400006,-,-,Restore the common epilogue jump and action return delays,,,false
+generated_64120,func_150379DC,0x688,0x2445FFFF,0x2445FFFF,-,-,Restore the common epilogue jump and action return delays,0x10000002,-,false
+generated_64120,func_150379DC,0x68C,0x8FBF0084,0x8FBF0084,-,-,Restore the common epilogue jump and action return delays,0x8FBF0084,-,false
