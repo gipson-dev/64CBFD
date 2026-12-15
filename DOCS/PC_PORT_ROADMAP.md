@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Seven-digit HUD display - 2026-12-15
+
+[Note 3098](WORKING_NOTES/3098-game-decimal-display-match-20261215.md) covers `func_151EADFC`. The HUD displays a clamped decimal value and leaves a gap when a digit texture is missing. Of 156 instructions, 154 match directly and two guards restore independent coordinate moves.
+
+Total **5,060 / 5,527 (91.55%)**, Game **4,387 / 4,854 (90.38%)**, zero address drift. **191 more** matches reach 95%.
+
+- [x] Verify both retail calls, digit spacing, texture failures and display-list output.
+- [ ] Recover `func_151E6964` in `generated_20AE20.c` and check all three calls from `func_151E51EC`.
+
 ## Menu slot selection - 2026-12-15
 
 [Note 3097](WORKING_NOTES/3097-game-menu-slot-selection-match-20261215.md) covers `func_151E24F0`. The function lists available slots or inserts them into the menu tables. All 209 words match after 102 checked guards, including two for relocation pairing.
@@ -7,7 +16,7 @@
 Total **5,059 / 5,527 (91.53%)**, Game **4,386 / 4,854 (90.36%)**, zero address drift. **192 more** matches reach 95%.
 
 - [x] Verify both menu modes, all three callers and the signed low-address boundary.
-- [ ] Inspect `func_151EADFC` in `generated_215960.c` and both calls from `func_151EB06C`.
+- [x] Inspect `func_151EADFC` in `generated_215960.c` and both calls from `func_151EB06C`.
 
 ## Channel vertex sort - 2026-12-15
 

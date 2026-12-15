@@ -771,8 +771,56 @@ s32 func_151EA15C() {
     return 0;
 }
 
-s32 func_151EADFC() {
-    return 0;
+typedef struct {
+    s32 place[7];
+} DecimalPlaces215960;
+
+extern s32 D_80090074[10];
+extern DecimalPlaces215960 D_8009009C;
+
+/* Suppress leading zeroes, but reserve space for every significant digit
+ * even when its texture cannot be loaded. */
+Gfx *func_151EADFC(Gfx *display_list, s32 x, s32 y, s32 value) {
+    s32 i;
+    s32 digit;
+    s32 started;
+    u32 texture;
+    DecimalPlaces215960 divisors = D_8009009C;
+
+    x *= 4;
+    y *= 4;
+    if (value > 9999999) {
+        value = 9999999;
+    }
+    if (value < 0) {
+        value = 0;
+    }
+
+    started = 0;
+    for (i = 6; i >= 0; i--) {
+        digit = value / divisors.place[i];
+        value %= divisors.place[i];
+        if (digit > 0 || started || i == 0) {
+            texture = func_1510D0EC(D_80090074[digit], 0, 3, 0);
+            started = 1;
+            if (texture != 0x80000000) {
+                gDPSetTextureImage(display_list++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1,
+                                   texture);
+                gDPSetTile(display_list++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0,
+                           G_TX_LOADTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPLoadSync(display_list++);
+                gDPLoadBlock(display_list++, G_TX_LOADTILE, 0, 0, 1023, 0);
+                gDPPipeSync(display_list++);
+                gDPSetTile(display_list++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0,
+                           G_TX_RENDERTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPSetTileSize(display_list++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+                display_list = func_151E86E4(display_list, x, y, x + 0x80,
+                                             y + 0x80, 0, 0, 0, 0x400, 0x400);
+            }
+            x += 0x60;
+        }
+    }
+    return display_list;
 }
 
 s32 func_151EB06C() {
