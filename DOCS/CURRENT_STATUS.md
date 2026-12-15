@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Light packet replay - 2026-12-15
+
+[Note 3063](WORKING_NOTES/3063-game-light-replay-match-20261215.md) covers `func_1515E544`. All 209 words match directly from C. The light selector and replay helper now share one compiler pass.
+
+Total **5,025 / 5,527 (90.92%)**, Game **4,352 / 4,854 (89.66%)**, zero address drift. **226 more** matches reach 95%.
+
+- [x] Verify all six replay call sites, the 16-byte frame and the packed light counts.
+- [ ] Check both lighting paths in `func_150311C4` at `0x15031548` and `0x150315D0` while recovering the caller.
+
 ## Light selection and ambient history - 2026-12-15
 
 [Note 3062](WORKING_NOTES/3062-game-light-selector-match-20261215.md) covers `func_1515D914`. The full 601-word slot matches with 516 words emitted directly and 85 checked adjustments. The corrected caller still produces an identical object.

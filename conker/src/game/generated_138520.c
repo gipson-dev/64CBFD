@@ -59,7 +59,7 @@ extern Gfx *func_1515D914(Gfx *, s32, s32, s32, s32, s32, u8 *, s32,
 extern Gfx *func_150A50C0(Gfx *, Gfx *, u8 *, s32, s32, u32);
 extern Gfx *func_150A5378(Gfx *, Gfx *, u8 *, s32, s32, u32);
 extern Gfx *func_1512E5F0(Gfx *, u8 *);
-extern Gfx *func_1515E544(Gfx *, s32, s32, s32, u8 *);
+extern Gfx *func_1515E544(Gfx *, s32, u8, u8, u8 *);
 extern Gfx *func_151742EC(Gfx *, s16);
 
 /* Non-matching placeholders for the text-only asm slice asm/138520.s. */

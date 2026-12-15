@@ -447,8 +447,34 @@ void func_1515E43C(s32 x, s32 y, s32 z, s32 unused,
     }
 }
 
-s32 func_1515E544() {
-    return 0;
+/* Replay the view's light packets. Bit 7 adds the fixed light for odd lists. */
+Gfx *func_1515E544(Gfx *commands, s32 lightDataAddress, u8 recordsPerBuffer,
+                    u8 packedCount, u8 *trailingRecord) {
+    s32 count = packedCount & 0x7F;
+    s32 fixedLight;
+    s32 i;
+
+    if (count != packedCount) {
+        fixedLight = 1;
+    } else {
+        fixedLight = 0;
+    }
+    gSPNumLights(commands++, count * 2);
+    for (i = 0; i < count - fixedLight - 1; i++) {
+        gDma2p(commands++, G_MOVEMEM,
+            (D_800BE9C0 * recordsPerBuffer + i) * 48 + (u32)lightDataAddress,
+            48, G_MV_LIGHT, (i + 2) * 48U);
+    }
+
+    if (fixedLight) {
+        gDma2p(commands++, G_MOVEMEM, D_800DCD40, 48, G_MV_LIGHT, (i + 2) * 48U);
+    }
+    gDma2p(commands++, G_MOVEMEM,
+        (D_800BE9C0 * recordsPerBuffer + i) * 48 + (u32)lightDataAddress,
+        48, G_MV_LIGHT, 48U + (i + fixedLight + 1) * 48U);
+    gDma2p(commands++, G_MOVEMEM, trailingRecord, 48, G_MV_LIGHT,
+        48U + (i + fixedLight + 2) * 48U);
+    return commands;
 }
 
 typedef struct PointLight1515E888 {
