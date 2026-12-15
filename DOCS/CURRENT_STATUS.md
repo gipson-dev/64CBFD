@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Ribbon strip renderer - 2026-12-14
+
+[Note 3052](WORKING_NOTES/3052-game-ribbon-strip-match-20261214.md) covers `func_151CF380`. The renderer walks the sample ring backwards and draws two triangles per segment. All 305 words match with 127 guards.
+
+Total **5,012 / 5,527 (90.68%)**, Game **4,339 / 4,854 (89.39%)**, zero address drift. **239 more** matches reach 95%.
+
+- [x] Verify selector 15, ring wraparound, vertex positions and display list output.
+- [ ] Check `func_151D1C98` against the current build. Keep the 95% goal and the private holds open.
+
 ## Motion sample ring - 2026-12-14
 
 [Note 3051](WORKING_NOTES/3051-game-motion-sampler-match-20261214.md) covers `func_151CD7BC`. The callback interpolates motion samples and advances the ring. All 246 words match directly after binding seven float constants.
@@ -7,7 +16,7 @@
 Total **5,011 / 5,527 (90.66%)**, Game **4,338 / 4,854 (89.37%)**, zero address drift. **240 more** matches reach 95%.
 
 - [x] Verify selector 9, phase wrapping, random seed updates and ring overflow.
-- [ ] Check `func_151CF380` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151CF380` in Note 3052. The 95% goal continues.
 
 ## Ribbon update - 2026-12-14
 

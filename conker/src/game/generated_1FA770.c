@@ -491,10 +491,6 @@ s32 func_151CF120(u8 *base) {
     return 1;
 }
 
-s32 func_151CF380() {
-    return 0;
-}
-
 void func_151CF844(u8 *arg0, s32 arg1, u8 arg2) {
     u8 *target = *(u8 **) (arg0 + 0x98);
 
@@ -1940,4 +1936,101 @@ s32 func_151CD7BC(u8 *actor) {
         state->elapsed = elapsed;
     }
     return 1;
+}
+
+extern u32 D_800D2C9C, D_800A4AC8[];
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Draw adjacent cross-sections in reverse order. Each pair of vertices
+ * uses the offset and wave displacement from the corresponding sample. */
+u8 *func_151CF380(u8 *actor, u8 *commands, s16 view) {
+    u8 *dirty;
+    PositionVector151D0F60 previous, current;
+    LinkedEffectPayload151CEAAC *state;
+    Gfx *dl = (Gfx *)commands;
+    RibbonPoint151CEC54 *points;
+    u8 sync;
+    s32 index, older;
+    f32 dx, dz, nextX, nextZ;
+    TrailXZ151D15D0 nextOffset, offset;
+    Vtx *v;
+    RibbonPoint151CEC54 *right, *left;
+
+    if (*(s8 *)(actor + 0x2C) < 2) return commands;
+    state = *(LinkedEffectPayload151CEAAC **)(actor + 0x98);
+    points = *(RibbonPoint151CEC54 **)(actor + 0x94);
+    if (state->owner && !*(s32 *)(state->owner + 0x1D4)) return commands;
+
+    func_151D5D60(actor + 0x84, view, actor[0x25] * 32 + 160, &v, NULL);
+    dirty = &sync;
+    sync = 1;
+    dl = func_15142C10(dl, 237, 210, 133, 200, dirty);
+    dl = func_15142B7C(dl, 0x200005, 0x1F0600);
+    dl = func_1513F4E4(dl, 0x54, dirty);
+    dl = func_15142FBC(dl, D_800D2C9C | 0x80000 | 0x2CA0,
+        D_800A4AC8[2] | D_800A4AC8[3], dirty);
+
+    /* The write cursor points one sample past the newest point. */
+    index = *(s8 *)(actor + 0x2E) - 1;
+    if (index < 0) index = actor[0x25] - 1;
+    older = index - 1;
+    if (older < 0) older = actor[0x25] - 1;
+    right = &points[index];
+    left = &points[older];
+    current = right->position;
+    offset = right->offset;
+    dx = right->normal.x * right->value14;
+    dz = right->normal.z * right->value14;
+    previous = left->position;
+    nextOffset = left->offset;
+    nextX = left->normal.x * left->value14;
+    nextZ = left->normal.z * left->value14;
+
+    /* Seed the strip once. Each segment then reuses the preceding pair. */
+    v->v.ob[0] = current.x + offset.x + dx;
+    v->v.ob[1] = current.y;
+    v->v.ob[2] = current.z + offset.z + dz;
+    v->v.flag = 0;
+    v++;
+    v->v.ob[0] = current.x - offset.x + dx;
+    v->v.ob[1] = current.y;
+    v->v.ob[2] = current.z - offset.z + dz;
+    v->v.flag = 0;
+    v++;
+
+    do {
+        v->v.ob[0] = previous.x + nextOffset.x + nextX;
+        v->v.ob[1] = previous.y;
+        v->v.ob[2] = previous.z + nextOffset.z + nextZ;
+        v->v.flag = 0;
+        v++;
+        v->v.ob[0] = previous.x - nextOffset.x + nextX;
+        v->v.ob[1] = previous.y;
+        v->v.ob[2] = previous.z - nextOffset.z + nextZ;
+        v->v.flag = 0;
+        v++;
+
+        gSPVertex(dl++, v - 4, 4, 0);
+        gSP2Triangles(dl++, 0, 1, 2, 0, 1, 3, 2, 0);
+
+        index = older;
+        older--;
+        if (older < 0) older = actor[0x25] - 1;
+        if (index != *(s8 *)(actor + 0x2D)) {
+            /* Keep both sample copies made while advancing the strip. */
+            right = &points[index];
+            left = &points[older];
+            current = right->position;
+            previous = left->position;
+            nextOffset = left->offset;
+            nextX = left->normal.x * left->value14;
+            nextZ = left->normal.z * left->value14;
+            offset = right->offset;
+        }
+    } while (index != *(s8 *)(actor + 0x2D));
+    return (u8 *)dl;
 }

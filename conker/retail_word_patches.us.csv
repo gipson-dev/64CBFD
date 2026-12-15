@@ -55498,3 +55498,130 @@ generated_1FA770,func_151CD7BC,0x248,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_1FA770,func_151CD7BC,0x25C,0xC43C0094,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFDC,Bind motion sample float literal to its original data owner,,,false
 generated_1FA770,func_151CD7BC,0x260,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFE0,Bind motion sample float literal to its original data owner,,,false
 generated_1FA770,func_151CD7BC,0x264,0xC4220098,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFE0,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CF380,0x018,0x00808025,0x00A08025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x01C,0x00A08825,0x00808825,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x02C,0x820F002C,0x822F002C,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x038,0x8E020098,0x8E220098,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x03C,0x1000011A,0x1000011B,-,-,Relocate ribbon branch across the shared offset address,,,false
+generated_1FA770,func_151CF380,0x040,0x02201025,0x02001025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x044,0x8E020098,0x8E220098,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x054,0x8E090094,0x8E280094,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x060,0x26040084,0x26240084,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x06C,0x92060025,0x922E0025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x070,0x1000010D,0x1000010E,-,-,Relocate ribbon branch across the shared offset address,,,false
+generated_1FA770,func_151CF380,0x074,0x02201025,0x02001025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x078,0x92060025,0x922E0025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x07C,0xAFA90078,0xAFA80078,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x084,0x00067140,0x000E7940,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x088,0x25C600A0,0x25E600A0,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x098,0x240F0001,0x24180001,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x09C,0x241800C8,0x241900C8,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x0A0,0xA3AF0077,0xA3B80077,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x0A4,0xAFB80010,0xAFB90010,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x0AC,0x02202025,0x02002025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x11C,0x8207002E,0x8225002E,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x120,0x8FA90078,0x8FA80078,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x124,0x00403025,0x00408025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x128,0x24E7FFFF,0x24A5FFFF,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x12C,0x04E10003,0x04A10003,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x130,0x24080028,0x24070028,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x134,0x92070025,0x92250025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x138,0x24E7FFFF,0x24A5FFFF,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x13C,0x24E5FFFF,0x24A4FFFF,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x140,0x04A10003,0x04810003,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x148,0x92050025,0x92240025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x14C,0x24A5FFFF,0x2484FFFF,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x150,0x00E80019,0x00A70019,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x154,0x27AA0084,0x27AD0084,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x158,0x27AB004C,0x27BF004C,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x15C,0x27AC0090,0x27B20090,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x160,0x27AD0054,0x27A90054,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x164,0x3C120002,0x3C0C0002,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x168,0x3C110600,0x3C0B0600,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x16C,0x3C1F0100,0x3C0A0100,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x170,0x37FF4008,0x354A4008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x174,0x36310204,0x356B0204,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x17C,0x03292021,0x01191821,-,-,Commute the sample address sum and align register roles,,,false
+generated_1FA770,func_151CF380,0x180,0x8C810000,0x8C610000,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x184,0x00A80019,0x00870019,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x188,0x36520604,0x358C0604,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x18C,0xAD410000,0xADA10000,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x190,0x8C8F0004,0x8C6F0004,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x194,0xAD4F0004,0xADAF0004,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x198,0x8C810008,0x8C610008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x19C,0xAD410008,0xADA10008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x1A0,0x8C810018,0x8C610018,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x1A4,0x00007012,0xC46E0014,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1A8,0x01C91021,0xC4640020,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1AC,0xAD610000,0xC4660024,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1B0,0x8C99001C,0xAFE10000,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1B4,0xAD790004,0x8C79001C,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1B8,0x8C410000,0x00007012,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1BC,0xC4840020,0x010E1021,-,-,Commute the sample address sum and align register roles,,,false
+generated_1FA770,func_151CF380,0x1C0,0xC4900014,0xAFF90004,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1C4,0xC4860024,0x8C410000,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1C8,0xAD810000,0x460E2402,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1CC,0x8C580004,0xAE410000,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1D0,0x46102382,0x8C580004,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1D4,0xAD980004,0x460E3482,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1D8,0x8C410008,0xAE580004,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1DC,0x46103482,0x8C410008,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1E0,0xAD810008,0xAE410008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x1E8,0xADA10000,0xC4400014,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1EC,0x8C4E001C,0xC4480020,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1F0,0xADAE0004,0xC44A0024,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1F4,0xC4480020,0xAD210000,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1F8,0xC4400014,0x8C4E001C,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x1FC,0xC7A6004C,0x46004082,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x200,0xC7A40084,0xAD2E0004,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x204,0x46004082,0xC7A6004C,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x208,0xC44A0024,0xC7A40084,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x20C,0x46062200,0x46005302,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x214,0x46005302,0x46062200,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x218,0x460E4280,0x46104280,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x288,0x460E4280,0x46104280,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x2F8,0x00A03825,0x00802825,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x300,0x00C01025,0x02001025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x304,0x24A5FFFF,0x2484FFFF,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x3DC,0xAC5F0000,0xAC4A0000,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x3E4,0x24C60008,0x26100008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x3E8,0x00C01825,0x02001825,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x3F4,0x24C60008,0x26100008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x3F8,0xAC710000,0xAC6B0000,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x3FC,0xAC720004,0xAC6C0004,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x400,0x04A30004,0x04830004,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x404,0x8203002D,0x8222002D,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x408,0x92050025,0x92240025,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x40C,0x24A5FFFF,0x2484FFFF,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x410,0x8203002D,0x8222002D,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x414,0x10E30021,0x10A20022,-,-,Relocate ribbon branch across the shared offset address,,,false
+generated_1FA770,func_151CF380,0x41C,0x00E80019,0x00A70019,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x424,0x03292021,0x01191821,-,-,Commute the sample address sum and align register roles,,,false
+generated_1FA770,func_151CF380,0x428,0x8C810000,0x8C610000,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x42C,0x00A80019,0x00870019,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x430,0xAD410000,0xADA10000,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x434,0x8C8F0004,0x8C6F0004,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x438,0xAD4F0004,0xADAF0004,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x43C,0x8C810008,0x8C610008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x444,0x03091021,0x01181021,-,-,Commute the sample address sum and align register roles,,,false
+generated_1FA770,func_151CF380,0x448,0xAD410008,0xADA10008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x44C,0x8C410000,0x8C410000,-,-,Materialize the ribbon offset address shared by the two field loads,0x24460018,-,false
+generated_1FA770,func_151CF380,0x450,0xAD810000,0xAE410000,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x458,0xAD8E0004,0xAE4E0004,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x460,0xAD810008,0xAE410008,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x464,0x8C410018,0x8CC10000,-,-,Use the shared ribbon offset base,,,false
+generated_1FA770,func_151CF380,0x468,0xADA10000,0xC4400014,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x46C,0x8C58001C,0xC4440020,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x470,0xADB80004,0xC4460024,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x474,0x8C810018,0xAD210000,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x478,0xC4440020,0x8CD80004,-,-,Use the shared ribbon offset base,,,false
+generated_1FA770,func_151CF380,0x47C,0xC4400014,0x46002082,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x480,0xC4460024,0xAD380004,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x484,0xAD610000,0x8C610018,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x488,0x8C8E001C,0x46003302,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x48C,0x46002082,0xAFE10000,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x490,0xAD6E0004,0x8C6E001C,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x494,0x46003302,0xAFEE0004,-,-,Reschedule independent ribbon loads and products with their register roles,,,false
+generated_1FA770,func_151CF380,0x498,0x8203002D,0x8222002D,-,-,Align ribbon register allocation,,,false
+generated_1FA770,func_151CF380,0x49C,0x54E3FF94,0x54A2FF93,-,-,Relocate ribbon branch across the shared offset address,,,false
+generated_1FA770,func_151CF380,0x4A4,0x00C01025,0x02001025,-,-,Align ribbon register allocation,,,false
