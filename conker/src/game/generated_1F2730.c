@@ -82,8 +82,99 @@ void func_151C56A4(f32 *position, u8 kind, s32 mode) {
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F2730/func_151C5E74.s")
 
 
-s32 func_151C5F44() {
-    return 0;
+typedef struct { f32 x, y, z; } Point151C5F44;
+typedef struct {
+    u32 flags00, zero04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    Point151C5F44 position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, retained5C;
+    u8 value60, value61;
+    s8 value62, value63, value64, value65;
+    u8 retained66[2];
+    s16 retained68;
+    u8 retained6A[2];
+    f32 retained6C;
+} ParticleDefinition151C5F44;
+typedef struct { u8 active, state, reserved[2]; f32 factor; } Extra151C5F44;
+extern f32 D_800AAAF0;
+s32 func_150ADA20(void);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Submit a directional particle and initialize its extra fields on success. */
+void *func_151C5F44(void *position, f32 *direction, f32 parameter, f32 mode,
+                    u8 alpha, s16 duration, f32 extent, u8 opaque,
+                    void *request, u8 priority, s32 owner) {
+    ParticleDefinition151C5F44 packet;
+    f32 modeWord;
+    u8 *created;
+    Extra151C5F44 extra;
+    u32 secondFlag;
+    u32 lifetimeFlag;
+    u32 firstFlag;
+
+    modeWord = mode;
+    packet.paletteIndex = 0x6C;
+    packet.code08 = 0x5103;
+    packet.flags00 = 0x200005;
+    packet.zero04 = 0;
+    packet.zero0C = 0;
+    packet.zero10 = 0;
+    packet.value1E = 20;
+    packet.value20 = 12;
+    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+    lifetimeFlag = duration == -1 ? 0 : 1;
+    secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+    packet.flags58 = secondFlag | lifetimeFlag | 2 | 4 | firstFlag | 0x8000 | 0x4000 | 0x200 | 0x800000;
+    packet.value60 = 8;
+    packet.value61 = 6;
+    if (opaque != 0) {
+        packet.value62 = 29;
+    } else {
+        packet.value62 = 10;
+    }
+    packet.value63 = -1;
+    packet.value64 = -1;
+    packet.value65 = 0;
+    packet.value22 = 1;
+    extra.active = 1;
+    extra.state = 0;
+    packet.rgba14[0] = 0xE2;
+    packet.rgba14[1] = 0xB2;
+    packet.rgba14[2] = 0x60;
+    packet.rgba14[3] = 0xFF;
+    packet.rgba18[0] = 0x39;
+    packet.rgba18[1] = 0x0F;
+    packet.rgba18[2] = 0;
+    packet.value1C = 0xFF;
+    packet.scale = 1.0f;
+    extra.factor = D_800AAAF0;
+    packet.position = *(Point151C5F44 *)position;
+    packet.velocity.x = 0.0f;
+    packet.velocity.y = 0.0f;
+    packet.velocity.z = 0.0f;
+    packet.acceleration = *(Point151C5F44 *)direction;
+    packet.parameter = parameter;
+    packet.rgba18[3] = alpha;
+    if (duration == -1) {
+        packet.lifetime = 300;
+    } else {
+        packet.lifetime = duration;
+    }
+    packet.extentX = packet.extentY = extent;
+    created = func_15130280(&packet, 1, request, 16, priority, owner);
+    if (created) {
+        memcpy(created + 0xA8, &modeWord, 4);
+        /* The two reserved bytes retain their stack contents in retail. */
+        memcpy(created + 0xB0, &extra, 8);
+    }
+    return created;
 }
 
 /* Submit one fixed input descriptor to the directional-effect factory. */

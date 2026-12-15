@@ -1932,7 +1932,7 @@ typedef struct {
     f32 radiusRange;
     f32 scaleBase;
     f32 scaleRange;
-    f32 *mode;
+    f32 mode;
     u8 selectorBase;
     u8 selectorRange;
     s16 durationBase;
@@ -1943,8 +1943,7 @@ typedef struct {
     f32 opaqueChance;
     s32 requestValue;
 } DirectionEffectInput;
-void func_151C5F44(void *, f32 *, f32, f32 *, s32, s32, f32, s32,
-                  s32, s32, s32);
+void *func_151C5F44(void *, f32 *, f32, f32, u8, s16, f32, u8, void *, u8, s32);
 
 /* Emit randomized directional effects from a complete live configuration. */
 void func_15154684(DirectionEffectInput *arg0, s32 arg1, s32 arg2) {
@@ -1984,8 +1983,8 @@ void func_15154684(DirectionEffectInput *arg0, s32 arg1, s32 arg2) {
                     + arg0->durationBase,
                 timeRandom * arg0->timeRange + arg0->timeBase,
                 func_150ADA68() < arg0->opaqueChance,
-                arg0->requestValue,
-                arg1 & 0xFF,
+                (void *)arg0->requestValue,
+                (u8)arg1,
                 arg2);
             remaining--;
         } while (remaining > 0);

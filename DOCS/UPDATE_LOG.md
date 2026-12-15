@@ -1,5 +1,14 @@
 # Update Log
 
+## Directional particle constructor - 2026-12-15
+
+[Note 3075](WORKING_NOTES/3075-game-directional-particle-constructor-match-20261215.md) covers `func_151C5F44`. All 151 words match directly from C. The corrected caller still produces the same object.
+
+Total **5,037 / 5,527 (91.13%)**, Game **4,364 / 4,854 (89.91%)**, zero address drift. **214 more** matches reach 95%.
+
+- [x] Verify the particle descriptor, the failure path and both success-only copies.
+- [ ] Inspect the 175-word `func_1514BF9C` and both of its retail call sites.
+
 ## Mode 1 point initializer - 2026-12-15
 
 [Note 3074](WORKING_NOTES/3074-game-mode-point-initializer-match-20261215.md) covers `func_15111858`. All 167 words match after ten register and scheduling adjustments.
@@ -7,7 +16,7 @@
 Total **5,036 / 5,527 (91.12%)**, Game **4,363 / 4,854 (89.88%)**, zero address drift. **215 more** matches reach 95%.
 
 - [x] Verify the full 8,000-point buffer and both callers.
-- [ ] Inspect the 151-word `func_151C5F44` and both of its retail call sites.
+- [x] Inspect the 151-word `func_151C5F44` and both of its retail call sites.
 
 ## Terrain height query - 2026-12-15
 
