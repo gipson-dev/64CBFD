@@ -1,5 +1,14 @@
 # Update Log
 
+## Indexed vertex pairs - 2026-12-15
+
+[Note 3079](WORKING_NOTES/3079-game-vertex-pairs-match-20261215.md) covers `func_15165C80`. All 186 instructions match directly from C, and both alignment words are intact.
+
+Total **5,041 / 5,527 (91.21%)**, Game **4,368 / 4,854 (89.99%)**, zero address drift. **210 more** matches reach 95%.
+
+- [x] Verify indexed vertex stores, both angle limits and the 752-byte retail slot.
+- [ ] Inspect the 188-word slot for `func_1511BB04` and the caller `func_1511BDF4`.
+
 ## Affine matrix inverse - 2026-12-15
 
 [Note 3078](WORKING_NOTES/3078-game-affine-inverse-match-20261215.md) covers `func_150499A0`. All 166 instructions match directly from C, and both alignment words are intact.
@@ -7,7 +16,7 @@
 Total **5,040 / 5,527 (91.19%)**, Game **4,367 / 4,854 (89.97%)**, zero address drift. **211 more** matches reach 95%.
 
 - [x] Verify the inverse, translation, store order and 672-byte retail slot.
-- [ ] Inspect the 188-word slot for `func_15165C80` and both calls in `func_15183D28`.
+- [x] Inspect the 188-word slot for `func_15165C80` and both calls in `func_15183D28`.
 
 ## Sequence effect transitions - 2026-12-15
 
