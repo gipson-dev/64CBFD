@@ -54,8 +54,9 @@ extern Gfx *func_150DFBD0(Gfx *);
 extern Gfx *func_150CF5E8(Gfx *);
 extern Gfx *func_150D765C(Gfx *);
 extern void func_1510F800(s32);
-extern Gfx *func_1515D914(Gfx *, s32, s32, s32, s32, s32, s32, s32,
-                         u8 *, u8 *, s32, s32, s32, u8 *);
+extern Gfx *func_1515D914(Gfx *, s32, s32, s32, s32, s32, u8 *, s32,
+                         u8 *, u8 *, s32, u8 *, s32, u8 **);
+extern Gfx *func_150A50C0(Gfx *, Gfx *, u8 *, s32, s32, u32);
 extern Gfx *func_150A5378(Gfx *, Gfx *, u8 *, s32, s32, u32);
 extern Gfx *func_1512E5F0(Gfx *, u8 *);
 extern Gfx *func_1515E544(Gfx *, s32, s32, s32, u8 *);
@@ -221,19 +222,30 @@ void func_1510B958(s32 arg0) {
                    *(f32 *) (record + 0x70)) - 1.0f) * -1.0f;
 }
 
+/* IDO emits sllv, whose count is the low five bits of the slot. */
+#if defined(__sgi)
+#define VIEW_SLOT_BIT_1510B9D0(slot) (1U << (slot))
+#else
+#define VIEW_SLOT_BIT_1510B9D0(slot) (1U << ((u32)(slot) & 31))
+#endif
+
+/* The selector depends on the caller's 0x98-byte frame for its initial distance. */
 Gfx *func_1510B9D0(Gfx *arg0, s16 arg1) {
-    s32 offset = arg1 * 0x9A0;
-    u8 *actor = D_800DBFF0 + offset;
-    u8 mode = D_800C35EA;
-    s32 suppressed;
-    u32 slotMask;
-    u8 *light;
-    s32 *value;
+    typedef struct {
+        u8 pad00[0x2F8];
+        f32 x, y, z;
+        u8 pad304[0x69C];
+    } ViewActor;
+
+    /* Capture the actor now for the later effect, even if a callback changes the base. */
+    u8 *actor = D_800DBFF0 + arg1 * 0x9A0;
+    s32 suppressed = 0;
 
     D_800BEBA0 = 1;
-    suppressed = mode == 1 && D_800C3662 != 0;
-    slotMask = 1U << ((u32) arg1 & 31);
-    if (D_800D18A0 & slotMask) {
+    if (D_800C35EA == 1 && D_800C3662) {
+        suppressed = 1;
+    }
+    if (D_800D18A0 & VIEW_SLOT_BIT_1510B9D0(arg1)) {
         suppressed = 1;
     }
     arg0 = func_1510B7B4(arg0, arg1);
@@ -244,16 +256,22 @@ Gfx *func_1510B9D0(Gfx *arg0, s16 arg1) {
     arg0 = func_151733D8(arg0, 1);
     gSPMatrix(arg0++, D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     if (!suppressed) {
-        if (D_800BE9F0 == 0x14) {
-            arg0 = func_150C8600(arg0);
-        } else if (D_800BE9F0 == 0x1A) {
-            arg0 = func_15100464(arg0);
-        } else if (D_800BE9F0 == 0x13) {
-            arg0 = func_150DFBD0(arg0);
-        } else if (D_800BE9F0 == 0x35) {
-            arg0 = func_150CF5E8(arg0);
-        } else if (D_800BE9F0 == 0x33) {
-            arg0 = func_150D765C(arg0);
+        switch (D_800BE9F0) {
+            case 0x14:
+                arg0 = func_150C8600(arg0);
+                break;
+            case 0x1A:
+                arg0 = func_15100464(arg0);
+                break;
+            case 0x13:
+                arg0 = func_150DFBD0(arg0);
+                break;
+            case 0x35:
+                arg0 = func_150CF5E8(arg0);
+                break;
+            case 0x33:
+                arg0 = func_150D765C(arg0);
+                break;
         }
     }
     func_1510F800(0);
@@ -261,16 +279,13 @@ Gfx *func_1510B9D0(Gfx *arg0, s16 arg1) {
         gDma2p(arg0++, G_MOVEMEM, D_800D9BD0 + arg1 * 0x10 + D_800BE9C0 * 8,
                48, G_MV_LIGHT, 96);
     }
-    light = D_800D9BD0 + arg1 * 0x10;
-    value = D_800D9E10 + arg1;
-    {
-        u8 *current = D_800DBFF0 + offset;
-        arg0 = func_1515D914(arg0, arg1, (s32) *(f32 *) (current + 0x2F8),
-                            (s32) *(f32 *) (current + 0x2FC),
-                            (s32) *(f32 *) (current + 0x300), 0, *value,
-                            D_800D9E20, light + D_800BE9C0 * 8, &D_800D9E21,
-                            1, 0, 0x25, D_800D9E28);
-    }
+    /* Read the current coordinates from the possibly updated actor table. */
+    arg0 = func_1515D914(arg0, arg1, (s32)((ViewActor *)D_800DBFF0)[arg1].x,
+                         (s32)((ViewActor *)D_800DBFF0)[arg1].y,
+                         (s32)((ViewActor *)D_800DBFF0)[arg1].z, 0,
+                         (u8 *)D_800D9E10[arg1], D_800D9E20,
+                         D_800D9BD0 + arg1 * 0x10 + D_800BE9C0 * 8,
+                         &D_800D9E21, 1, 0, 0x25, (u8 **)D_800D9E28);
     if (!suppressed) {
         if (D_800BE9F0 != 5) {
             if (D_800BEAAA != 0) {
@@ -278,7 +293,7 @@ Gfx *func_1510B9D0(Gfx *arg0, s16 arg1) {
                 if (D_800DBE62 != 0) {
                     if (D_800BE9F0 != 0x14 && D_800BE9F0 != 0x33 && D_800BE9F0 != 0x32) {
                         arg0 = func_150A5378(D_800B0E00, arg0, D_800D9C10 + arg1 * 0x40,
-                                            0, 0, slotMask);
+                                            0, 0, VIEW_SLOT_BIT_1510B9D0(arg1));
                     } else {
                         gSPDisplayList(arg0++, D_800B0E00);
                     }
@@ -299,12 +314,16 @@ Gfx *func_1510B9D0(Gfx *arg0, s16 arg1) {
                 } else {
                     gSPDisplayList(arg0++, D_800B0E00);
                 }
+            } else if (D_800BEAAA) {
+                /* Retail tests the same captured byte again. This branch is unreachable. */
+                arg0 = func_150A50C0(D_800B0E00, arg0, D_800D9C10 + arg1 * 0x40,
+                                    0, 0, 0);
             } else {
                 gSPDisplayList(arg0++, D_800B0E00);
             }
         }
-        arg0 = func_1515E544(arg0, *value, D_800D9E20, D_800D9E21,
-                            light + D_800BE9C0 * 8);
+        arg0 = func_1515E544(arg0, D_800D9E10[arg1], D_800D9E20, D_800D9E21,
+                            D_800D9BD0 + arg1 * 0x10 + D_800BE9C0 * 8);
         if (D_800B0E08 != 0) {
             gDPPipeSync(arg0++);
             arg0 = func_1510CDB8(arg0, 255, 255, arg1);
@@ -315,6 +334,8 @@ Gfx *func_1510B9D0(Gfx *arg0, s16 arg1) {
     gDPPipeSync(arg0++);
     return arg0;
 }
+
+#undef VIEW_SLOT_BIT_1510B9D0
 
 s32 func_1510BF60() {
     return 0;

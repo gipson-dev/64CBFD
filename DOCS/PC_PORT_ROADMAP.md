@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Viewport renderer and light selection - 2026-12-15
+
+[Note 3061](WORKING_NOTES/3061-game-viewport-renderer-frame-match-20261215.md) covers `func_1510B9D0`. All 356 words match. Restoring the 152-byte stack frame fixes the light selector's initial distance in the connected test.
+
+Total **5,023 / 5,527 (90.88%)**, Game **4,350 / 4,854 (89.62%)**, zero address drift. **228 more** matches reach 95%.
+
+- [x] Verify all 35 jump-table entries and reproduce the old failure with a 32-byte stack shift.
+- [ ] Recover the 312-byte frame and 601-word layout of `func_1515D914`. Check the fourth caller, `func_150311C4`, before installing the selector.
+
 ## Per-view light packets - 2026-12-15
 
 [Note 3060](WORKING_NOTES/3060-game-light-packet-match-20261215.md) covers `func_1515EC78`. All 191 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,022 / 5,527 (90.86%)**, Game **4,349 / 4,854 (89.60%)**, zero address drift. **229 more** matches reach 95%.
 
 - [x] Verify the original caller window, direction calculation, per-view cache and matrix transform.
-- [ ] Resolve the extra 32 stack bytes in `func_1510B9D0` and repeat the connected light selector test from [Note 986](WORKING_NOTES/986-game-light-selector-candidate-fitting-and-connected-frame-witness-20261005.md) before adopting `func_1515D914`.
+- [x] Restored the 0x98-byte frame in `func_1510B9D0` and passed all 12 connected cases in Note 3061. The selector remains a candidate.
 
 ## Point light accumulation - 2026-12-15
 
