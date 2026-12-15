@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Palette updater - 2026-12-15
+
+[Note 3071](WORKING_NOTES/3071-game-palette-updater-direct-match-20261215.md) covers `func_1510CB10`. IDO emits all 170 words directly from C. The caller object is unchanged.
+
+Total **5,033 / 5,527 (91.06%)**, Game **4,360 / 4,854 (89.82%)**, zero address drift. **218 more** matches reach 95%.
+
+- [x] Verify the palette updater and its viewport caller.
+- [ ] Match the texture setup routine `func_1510CE60` in the same file.
+
 ## Paired actor orientation - 2026-12-15
 
 [Note 3070](WORKING_NOTES/3070-game-actor-orientation-match-20261215.md) covers `func_1503A830`. All 950 words match after 478 checked guard rows. The caller retains its original instructions.

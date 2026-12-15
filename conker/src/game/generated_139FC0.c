@@ -35,30 +35,33 @@ void func_150AD770(void);
 void func_1510D694(s32 arg0);
 void func_1510D720(s32 arg0);
 
-/* Non-matching placeholders for the text-only asm slice asm/139FC0.s. */
+/* Step the active player palette and modulate both colors with the phase table. */
 
-void func_1510CB10(s32 arg0) {
+void func_1510CB10(s32 slot) {
+    typedef struct {
+        u8 pad[0x5F0];
+        u32 flags;
+        u8 tail[0x3AC];
+    } PalettePlayer;
+    f32 sample;
     s32 channel;
     s32 step;
-    s32 custom;
     s32 value;
+    s32 custom;
     s32 target;
     s32 difference;
     s32 magnitude;
-    s32 adjustment;
 
-    if (*(u32 *)(D_800DBFF0 + arg0 * 0x9A0 + 0x5F0) & 1) {
+    if (((PalettePlayer *)D_800DBFF0)[slot].flags & 1) {
+        /* A nonzero first channel selects the custom target for all three. */
+        custom = D_800D9EB8[slot][0];
         step = (s32)((u32)D_800BE9E4 << 1);
-        custom = D_800D9EB8[arg0][0];
         for (channel = 0; channel < 3; channel++) {
-            value = D_800D9EA8[arg0][channel];
-            target = custom ? D_800D9EB8[arg0][channel] : D_800D9EB4[channel];
+            value = D_800D9EA8[slot][channel];
+            target = custom ? D_800D9EB8[slot][channel] : D_800D9EB4[channel];
             difference = target - value;
             if (difference != 0) {
-                magnitude = difference;
-                if (difference < 0) {
-                    magnitude = -difference;
-                }
+                magnitude = difference < 0 ? -difference : difference;
                 if (magnitude < step) {
                     value = target;
                 } else if (difference < 0) {
@@ -66,26 +69,29 @@ void func_1510CB10(s32 arg0) {
                 } else {
                     value = (s32)((u32)value + (u32)step);
                 }
-                D_800D9EA8[arg0][channel] = value;
+                D_800D9EA8[slot][channel] = value;
             }
-            adjustment = (s32)(func_150489B0((D_800D9E70[arg0][channel] >> 4) & 0xFF)
-                               * (u32)D_800D9E98[arg0][channel]);
-            adjustment = (s32)((u32)adjustment + (u32)value - 0x7F);
-            if (adjustment >= 0) {
-                D_800D9B68[arg0][channel] += (u32)adjustment;
+            /* Keep the full stepped value. Only the stored byte wraps. */
+            sample = func_150489B0((u8)(D_800D9E70[slot][channel] >> 4));
+            sample *= (u32)D_800D9E98[slot][channel];
+            difference = (s32)sample;
+            difference = (s32)((u32)difference + (u32)value - 0x7F);
+            if (difference >= 0) {
+                D_800D9B68[slot][channel] += (u32)difference;
             } else {
-                D_800D9B78[arg0][channel] -= (u32)adjustment;
+                D_800D9B78[slot][channel] -= (u32)difference;
             }
-            if (D_800D9B68[arg0][channel] >= 0x80) {
-                D_800D9B68[arg0][channel] = 0x7F;
+            /* Both colors wrap to bytes before either clamp. */
+            if (D_800D9B68[slot][channel] >= 0x80) {
+                D_800D9B68[slot][channel] = 0x7F;
             }
-            if (D_800D9B78[arg0][channel] >= 0x80) {
-                D_800D9B78[arg0][channel] = 0x7F;
+            if (D_800D9B78[slot][channel] >= 0x80) {
+                D_800D9B78[slot][channel] = 0x7F;
             }
-            D_800D9E70[arg0][channel] += D_800D9E88[arg0][channel];
-            D_800D9E70[arg0][channel] &= 0xFFF;
+            D_800D9E70[slot][channel] += D_800D9E88[slot][channel];
+            D_800D9E70[slot][channel] &= 0xFFF;
         }
-        D_800D9EB8[arg0][0] = 0;
+        D_800D9EB8[slot][0] = 0;
     }
 }
 

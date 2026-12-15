@@ -45,7 +45,7 @@ extern s32 D_800D9E10[];
 extern u8 D_800D9E20, D_800D9E21, D_800D9E28[];
 extern Gfx *D_800B0E00, *D_800B0E04, *D_800B0E08;
 
-extern void func_1510CB10(s16);
+extern void func_1510CB10(s32);
 extern Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
 extern Gfx *func_151733D8(Gfx *, s32);
 extern Gfx *func_150C8600(Gfx *);
