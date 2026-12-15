@@ -809,10 +809,6 @@ void func_151D0128(u8 *arg0) {
     }
 }
 
-s32 func_151D014C() {
-    return 0;
-}
-
 /* Release the owner or retarget its embedded source/identity pair. */
 void func_151D08F0(struct260 *record, s32 eventAddress, u8 command) {
     u8 *owner = (u8 *)record;
@@ -2295,3 +2291,163 @@ u8 *func_151CDE20(u8 *actor, u8 *commands, s16 view) {
 }
 #undef LOAD_POSITION_151CDE20
 #undef MOTION_SAMPLE_151CDE20
+
+extern f32 D_800AAF5C[][3], D_800AAF74[3];
+extern u8 D_800AAF80[];
+extern GameTextureSource D_80091154;
+typedef struct {
+    u8 *actor;
+    u8 identity;
+    u8 pad5[3];
+    f32 width;
+    u8 alpha;
+    u8 side;
+} RibbonState151D014C;
+
+/* Draw six camera-facing quads between two transformed points on the actor. */
+s32 func_151D014C(s32 commands, struct260 *record, s16 view) {
+    s32 segment;
+    Vtx *v;
+    f32 *camera;
+    u8 sync;
+    Gfx *dl;
+    RibbonState151D014C *state;
+    u8 *actor;
+    u8 *dirty;
+    PositionVector151D0F60 edge;
+    Vtx *second;
+    union { f32 coords[3]; PositionVector151D0F60 point; } start;
+    f32 end[3];
+    f32 delta[3];
+    f32 dx, dy, dz;
+    PositionVector151D0F60 position;
+    volatile f32 progress;
+    f32 length;
+    f32 amplitude;
+    s32 nearT;
+    f32 startScale;
+    f32 farScale;
+    f32 scale;
+    f32 phase, texture, nextTexture;
+
+    dl = (Gfx *)commands;
+    actor = *(u8 **)((u8 *)record + 0x28);
+    state = (RibbonState151D014C *)((u8 *)record + 0x28);
+
+    dirty = &sync;
+    if (*(s32 *)actor == 0 || state->identity != actor[0x3B]) {
+        record->unkE = -1;
+        return (s32)dl;
+    }
+    if (*(u8 **)(actor + 0x1D4) == NULL) return (s32)dl;
+    func_151D5D60(&record->unk14, view, 0x1C0, &v, NULL);
+    if (v == NULL) return (s32)dl;
+
+    sync = 1;
+    func_15143134(D_800AAF5C[state->side], start.coords, *(u8 **)(actor + 0x1D4) + 0x80);
+    func_15143134(D_800AAF74, end, (D_800AAF80[state->side] << 6) + *(u8 **)(actor + 0x1D4));
+    camera = func_15144B34(view);
+    dl = func_15142B7C(dl, 0x200005, 0x60600);
+    dl = func_15142E24(dl, &D_80091154, 0, 0, 0, 0, 0x7F, 0, NULL, dirty, 3);
+    dl = func_1513F4E4(dl, 0x3B, dirty);
+    dl = func_15142C10(dl, 255, 255, 255, state->alpha, dirty);
+    dl = func_15142FBC(dl, D_800D2C9C | 0x80000 | 0x2CA0,
+                       D_800A4AC8[7] | D_800A4AC8[6], dirty);
+    delta[0] = end[0] - start.point.x;
+    delta[1] = end[1] - start.point.y;
+    delta[2] = end[2] - start.point.z;
+    length = func_15143E64(delta);
+
+    dx = (delta[0] * 0.5f + start.point.x) - camera[0];
+    dy = (delta[1] * 0.5f + start.point.y) - camera[1];
+    dz = (delta[2] * 0.5f + start.point.z) - camera[2];
+    edge.x = delta[1] * dz - dy * delta[2];
+    edge.y = delta[2] * dx - dz * delta[0];
+    edge.z = delta[0] * dy - dx * delta[1];
+    scale = edge.x * edge.x + edge.y * edge.y + edge.z * edge.z;
+    if (scale == 0.0f) {
+        edge.x = 0.0f;
+        edge.y = 0.0f;
+        edge.z = 0.0f;
+    } else {
+        scale = (35.0f * state->width) / sqrtf(scale);
+        edge.x = edge.x * scale;
+        edge.y = edge.y * scale;
+        edge.z = edge.z * scale;
+    }
+    dx = delta[0] * (1.0f / 6.0f);
+    dy = delta[1] * (1.0f / 6.0f);
+    dz = delta[2] * (1.0f / 6.0f);
+    if (length < 20.0f) {
+        amplitude = 0.0f;
+    } else if (length < 70.0f) {
+        amplitude = (length - 20.0f) * 0.02f * 0.6f;
+    } else {
+        amplitude = 0.6f;
+    }
+    position = start.point;
+    progress = 0.0f;
+    phase = 0.0f;
+    texture = 0.0f;
+    segment = 0;
+    do {
+        startScale = 1.0f - sinf(phase) * amplitude;
+        v->v.ob[0] = edge.x * startScale + position.x;
+        v->v.ob[1] = edge.y * startScale + position.y;
+        v->v.ob[2] = edge.z * startScale + position.z;
+        v->v.cn[0] = 255;
+        v->v.cn[1] = 255;
+        v->v.cn[2] = 255;
+        v->v.cn[3] = 255;
+        v->v.tc[0] = 0;
+        nearT = (s32)texture;
+        v->v.tc[1] = nearT;
+        v++;
+        second = v;
+        second->v.ob[0] = position.x - edge.x * startScale;
+        second->v.ob[1] = position.y - edge.y * startScale;
+        second->v.ob[2] = position.z - edge.z * startScale;
+        second->v.cn[0] = 255;
+        second->v.cn[1] = 255;
+        second->v.cn[2] = 255;
+        second->v.cn[3] = 255;
+        second->v.tc[0] = 0x7C0;
+        second->v.tc[1] = nearT;
+        v++;
+
+        phase = phase + 0.5235987902f;
+        farScale = 1.0f - sinf(phase) * amplitude;
+        v->v.ob[0] = position.x + dx - edge.x * farScale;
+        v->v.ob[1] = position.y + dy - edge.y * farScale;
+        v->v.ob[2] = position.z + dz - edge.z * farScale;
+        v->v.cn[0] = 255;
+        v->v.cn[1] = 255;
+        v->v.cn[2] = 255;
+        v->v.cn[3] = 255;
+        v->v.tc[0] = 0x7C0;
+        nextTexture = texture + (2048.0f / 6.0f);
+        v->v.tc[1] = nextTexture;
+        v++;
+        v->v.ob[0] = position.x + dx + edge.x * farScale;
+        v->v.ob[1] = position.y + dy + edge.y * farScale;
+        v->v.ob[2] = position.z + dz + edge.z * farScale;
+        v->v.cn[0] = 255;
+        v->v.cn[1] = 255;
+        v->v.cn[2] = 255;
+        v->v.cn[3] = 255;
+        v->v.tc[0] = 0;
+        v->v.tc[1] = nextTexture;
+        v++;
+
+        gSPVertex(dl++, v - 4, 4, 0);
+        gSP1Triangle(dl++, 0, 1, 2, 0);
+        gSP1Triangle(dl++, 0, 2, 3, 0);
+        texture = nextTexture;
+        position.x += dx;
+        position.y += dy;
+        position.z += dz;
+        progress += (1.0f / 6.0f);
+        segment++;
+    } while (segment != 6);
+    return (s32)dl;
+}

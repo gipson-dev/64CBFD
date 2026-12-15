@@ -1,5 +1,15 @@
 # Update Log
 
+## Camera-facing ribbon - 2026-12-14
+
+[Note 3055](WORKING_NOTES/3055-game-actor-ribbon-match-20261214.md) covers `func_151D014C`. It draws six quads between two points on an actor. The linked function matches all 489 words with 361 checked replacements.
+
+Total **5,015 / 5,527 (90.74%)**, Game **4,342 / 4,854 (89.45%)**, zero address drift. **236 more** matches reach 95%.
+
+- [x] Verify selector 4, retirement, allocation failure, width, texture coordinates and triangle order.
+- [ ] Check `func_151432BC` against the current build. Keep the 95% goal and the private holds open.
+- [ ] Return to `func_151CE6D0` after its only unmatched helper is qualified.
+
 ## Motion trail renderer - 2026-12-14
 
 [Note 3054](WORKING_NOTES/3054-game-motion-trail-match-20261214.md) covers `func_151CDE20`. The trail can start at the actor or the newest sample. All 407 words match with 257 guards, including three display cursor copies.
@@ -7,7 +17,7 @@
 Total **5,014 / 5,527 (90.72%)**, Game **4,341 / 4,854 (89.43%)**, zero address drift. **237 more** matches reach 95%.
 
 - [x] Verify selector 9, both starting positions, view offsets, vertex colors and texture wraparound.
-- [ ] Check `func_151D014C` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151D014C` in Note 3055. The 95% goal continues.
 
 ## Textured trail renderer - 2026-12-14
 

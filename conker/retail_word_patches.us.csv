@@ -56090,3 +56090,364 @@ generated_1FA770,func_151CDE20,0x600,0x8E0A0004,0x8E0F0004,-,-,Align motion trai
 generated_1FA770,func_151CDE20,0x604,0xAD8A0004,0xAD8F0004,-,-,Align motion trail register allocation,,,false
 generated_1FA770,func_151CDE20,0x610,0x82AD002D,0x82B8002D,-,-,Align motion trail register allocation,,,false
 generated_1FA770,func_151CDE20,0x614,0x568DFF6A,0x5698FF67,-,-,Adjust motion branch for display cursor copies and seam scheduling,,,false
+generated_1FA770,func_151D014C,0x004,0xAFB2006C,0xAFB40074,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x008,0x00069400,0x0006A400,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x00C,0x00124C03,0x0014C403,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x010,0xAFB40074,0xAFB2006C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x018,0x00A08825,0x00808825,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x01C,0x0080A025,0x00A09025,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x020,0x01209025,0x0300A025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x058,0x8E300028,0x8E500028,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x05C,0x26330028,0x26530028,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x060,0x240AFFFF,0x2409FFFF,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x064,0x8E0F0000,0x8E0B0000,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x068,0x02801025,0x02201025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x06C,0x11E00005,0x11600005,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x074,0x92780004,0x92680004,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x078,0x9208003B,0x9219003B,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x07C,0x53080004,0x51190004,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x080,0x8E0B01D4,0x8E0C01D4,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x088,0xA62A000E,0xA649000E,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x08C,0x8E0B01D4,0x8E0C01D4,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x090,0x00122C00,0x00142C00,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x094,0x00056403,0x00055403,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x098,0x15600003,0x15800003,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x09C,0x26240014,0x26440014,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0A4,0x02801025,0x02201025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0A8,0x01802825,0x01402825,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0CC,0x3C0F0000,0x3C0B0000,R_MIPS_HI16:D_800AAF5C,R_MIPS_HI16:D_800AAF5C,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x0D4,0x02801025,0x02201025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0DC,0x9279000D,0x926F000D,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0E4,0x25EF0000,0x256B0000,R_MIPS_LO16:D_800AAF5C,R_MIPS_LO16:D_800AAF5C,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x0E8,0x00194880,0x000FC080,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0EC,0x01394823,0x030FC023,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0F0,0x00094880,0x0018C080,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x0F4,0x012F2021,0x030B2021,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x108,0x3C0A0000,0x3C190000,R_MIPS_HI16:D_800AAF80,R_MIPS_HI16:D_800AAF80,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x10C,0x8E1801D4,0x8E0C01D4,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x110,0x01485021,0x0328C821,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x114,0x914A0000,0x93390000,R_MIPS_LO16:D_800AAF80,R_MIPS_LO16:D_800AAF80,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x120,0x000A5980,0x00194980,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x12C,0x030B3021,0x012C3021,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x134,0x02402025,0x02802025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x150,0x02802025,0x02202025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x15C,0x240C007F,0x240A007F,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x168,0xAFAC0018,0xAFAA0018,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x1D4,0x8C6F0018,0x8C69001C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x1D8,0x8C68001C,0x8C6C0018,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x1E0,0x00A1C825,0x00A14025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x1E4,0x37252CA0,0x35052CA0,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x1F4,0x01E83025,0x012C3025,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x238,0x4481B000,0x44811000,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x23C,0xC7A800F4,0xC7A400F4,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x240,0xC7AA010C,0xC7A8010C,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x244,0xE7A000D4,0xE7A000D0,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x248,0x46164102,0x46022182,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x24C,0x4480A000,0x44806000,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x254,0x27AA00DC,0x36D60406,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x258,0x36D60406,0x27AA00DC,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x260,0x3C140100,0x46083280,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x264,0x460A2180,0xC6460000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x268,0xC6440000,0xC7A800F8,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x26C,0xC7AA00F8,0x46065501,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x270,0x46043681,0x46024282,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x274,0x46165182,0xC7A60110,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x278,0xC7A40110,0x46065280,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x27C,0x46043180,0xC6460004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x280,0xC6440004,0xE7A40088,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x284,0xE7A80088,0xC7A40114,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x288,0xC7A80114,0x46065581,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x28C,0x46043701,0xC7AA00FC,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x290,0xC7A600FC,0x46025182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x294,0x46163102,0x46043180,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x298,0x4600A586,0xC6440008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x29C,0x46082100,0x00009025,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2A0,0xC6480008,0x46043601,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2A4,0x00009025,0x46184182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2A8,0x46082781,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2AC,0x461E5102,0x460AB102,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2B0,0x00000000,0x46043381,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2B4,0x461C3202,0x46145182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2B8,0x46082601,0xC7A40088,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2BC,0x461A3102,0x4604C282,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2C0,0xC7A80088,0x46006606,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2C4,0x461E4182,0x460A3401,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2C8,0x46062301,0x46162182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2CC,0x461C4182,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2D0,0x00000000,0x4608A282,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2D4,0x461A5102,0x46006506,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2D8,0xE7AC009C,0x460E7102,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2DC,0x4618C282,0x00000000,-,-,Restore independent multiply latency spacing,,,false
+generated_1FA770,func_151D014C,0x2E0,0x46043201,0x46108202,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2E4,0x460C6182,0x460A3481,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2E8,0xE7A80098,0x46129282,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2EC,0x46084202,0x46082180,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2F0,0x46065100,0x460A3680,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2F4,0x46082400,0x461A6032,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2F8,0x4610A032,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x2FC,0x00000000,0x45000005,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x300,0x45000005,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x304,0x00000000,0xE7AC011C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x308,0xE7B4011C,0xE7AC0120,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x30C,0xE7B40120,0x1000000F,-,-,Retarget the ribbon normalization join or loop entry,,,false
+generated_1FA770,func_151D014C,0x310,0x10000010,0xE7AC0124,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x314,0xE7B40124,0x4600D004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x318,0x46008004,0x3C01420C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x31C,0x3C01420C,0x44812000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x320,0x44815000,0xC6680008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x324,0xC6660008,0x46082182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x328,0x46065102,0x46003083,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x32C,0xC7AA009C,0x46027282,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x330,0x46002403,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x334,0xC7A40098,0x46028102,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x338,0x4610C202,0x00000000,-,-,Restore independent multiply latency spacing,,,false
+generated_1FA770,func_151D014C,0x33C,0xE7A8011C,0x46029202,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x340,0x46105182,0xE7AA011C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x344,0x00000000,0xE7A40120,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x348,0x46102202,0xE7A80124,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x34C,0xE7A60120,0x3C010000,-,R_MIPS_HI16:D_800AB050,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x350,0xE7A80124,0xC4220000,-,R_MIPS_LO16:D_800AB050,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x354,0x3C010000,0xC7A600F4,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x358,0xC422009C,0x3C0141A0,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x35C,0xC7AA00F4,0x44817000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x360,0x3C0141A0,0xC7A000D0,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x364,0x44816000,0xC7AA00F8,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x368,0xC7A000D4,0x46023682,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x36C,0xC7A600F8,0x460E003C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x370,0x46025682,0xC7A400FC,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x374,0x460C003C,0x46025702,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x378,0xC7A400FC,0x3C01428C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x37C,0x46023702,0x46022782,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x380,0x3C01428C,0x45020004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x384,0x46022782,0x44814000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x388,0x45020004,0x10000013,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x38C,0x44814000,0xE7AC00CC,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x390,0x10000013,0x44814000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x394,0xE7B400D0,0x3C010000,-,R_MIPS_HI16:D_800AB05C,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x398,0x44814000,0x4608003C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x39C,0x3C010000,0x00000000,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3A0,0x4608003C,0x4500000B,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3A8,0x4500000B,0x460E0181,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3AC,0x00000000,0x3C010000,-,R_MIPS_HI16:D_800AB054,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3B0,0x460C0281,0xC42A0000,-,R_MIPS_LO16:D_800AB054,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3B4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3B8,0xC42600A0,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3BC,0x3C010000,0x460A3102,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3C0,0xC42800A4,0x00000000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3C4,0x46065102,0x46082182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3C8,0x00000000,0x10000003,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3CC,0x46082282,0xE7A600CC,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x3D0,0x10000003,0xC42A0000,-,R_MIPS_LO16:D_800AB05C,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3D4,0xE7AA00D0,0xE7AA00CC,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x3D8,0xC42600A8,0x8EA10000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3DC,0xE7A600D0,0x3C140100,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3E0,0x8EA10000,0x36944008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3E4,0x4600A606,0xAD410000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3E8,0x36944008,0x8EAF0004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3EC,0xAD410000,0x241307C0,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3F0,0x8EAC0004,0x241000FF,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3F4,0x241307C0,0xAD4F0004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3F8,0x241000FF,0x8EA10008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x3FC,0xAD4C0004,0x3C150500,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x400,0x8EA10008,0x36B50204,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x404,0x3C150500,0xAD410008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x408,0x36B50204,0xE7AC00D4,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x40C,0xAD410008,0x0C000000,-,R_MIPS_26:sinf,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x410,0xE7B400D8,0x4600A306,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x414,0x0C000000,0xC7A800CC,R_MIPS_26:sinf,-,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x418,0x4600B306,0x3C013F80,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x41C,0xC7A800D0,0x44812000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x420,0x3C013F80,0x46080182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x424,0x44812000,0xC7AA011C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x428,0x46080282,0xC7A800DC,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x42C,0xC7A6011C,0x8FA80140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x430,0xC7A800DC,0x3C010000,-,R_MIPS_HI16:D_800AB060,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x434,0x8FB90140,0x46062081,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x438,0x3C010000,0x46025302,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x43C,0x460A2081,0x46086100,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x440,0x46023302,0x4600218D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x444,0x46086100,0x440B3000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x448,0x4600228D,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x44C,0x440E5000,0xA50B0000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x450,0x00000000,0xC7AA0120,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x454,0xA72E0000,0xC7A400E0,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x458,0xC7A60120,0x8FAC0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x45C,0xC7A800E0,0x46025202,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x460,0x8FA80140,0x46044180,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x464,0x46023382,0x4600328D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x468,0x46087100,0x44095000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x46C,0x4600228D,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x470,0x440F5000,0xA5890002,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x474,0x00000000,0xC7A80124,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x478,0xA50F0002,0xC7A600E4,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x47C,0xC7A60124,0x8FAA0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x480,0xC7A800E4,0x46024102,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x484,0x8FAA0140,0x46062280,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x488,0x46023402,0x4600C10D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x48C,0x4600C18D,0x4600520D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x490,0x44033000,0x44022000,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x494,0x46088100,0x440D4000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x498,0x4600228D,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x49C,0x44185000,0xA54D0004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4A0,0x00000000,0x8FAF0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4A4,0xA5580004,0xA1F0000C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4A8,0x8FAC0140,0x8FB80140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4AC,0xA190000C,0xA310000D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4B0,0x8FAD0140,0x8FAB0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4B4,0xA1B0000D,0xA170000E,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4B8,0x8FAE0140,0x8FA80140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4BC,0xA1D0000E,0xA110000F,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4C4,0xA330000F,0xA7200008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4C8,0x8FA90140,0x8FAC0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4CC,0xA5200008,0xA582000A,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4D0,0x8FA80140,0xC7A600DC,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4D4,0xA503000A,0x8FAE0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4D8,0xC7A800DC,0x460C3281,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4DC,0x8FAB0140,0x25CD0010,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4E0,0x460C4101,0xAFAD0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4E4,0x25780010,0x25A90010,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4E8,0xAFB80140,0x4600520D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4EC,0x4600228D,0x440F4000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4F0,0x440C5000,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4F4,0x00000000,0xA5AF0000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x4F8,0xA70C0000,0xC7A60120,-,-,Recompute the second corner Y and Z offsets from the saved edge,,,false
+generated_1FA770,func_151D014C,0x4FC,0xC7A600E0,0xC7A400E0,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x500,0x460E3201,0x46023282,-,-,Recompute the second corner Y and Z offsets from the saved edge,,,false
+generated_1FA770,func_151D014C,0x504,0x4600410D,0x460A2201,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x508,0x440E2000,0x4600418D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x50C,0x00000000,0x440B3000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x510,0xA70E0002,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x514,0xC7AA00E4,0xA5AB0002,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x518,0xA310000C,0xC7AA0124,-,-,Recompute the second corner Y and Z offsets from the saved edge,,,false
+generated_1FA770,func_151D014C,0x51C,0xA310000D,0xC7A400E4,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x520,0x46105181,0xA1B0000C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x524,0xA310000E,0x46025202,-,-,Recompute the second corner Y and Z offsets from the saved edge,,,false
+generated_1FA770,func_151D014C,0x528,0xA310000F,0xA1B0000D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x52C,0xA7130008,0xA1B0000E,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x530,0x4600320D,0xA1B0000F,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x534,0xA703000A,0xA5B30008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x538,0x44094000,0xA5A2000A,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x53C,0x00000000,0x46082181,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x540,0xA7090004,0x4600328D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x544,0xC42400B0,0x44195000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x548,0x8FAF0140,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x54C,0x4604B580,0xA5B90004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x550,0x25E80010,0xC4240000,-,R_MIPS_LO16:D_800AB060,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x554,0xAFA80140,0xAFA90140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x558,0x0C000000,0x4604A580,R_MIPS_26:sinf,-,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x55C,0x4600B306,0x0C000000,-,R_MIPS_26:sinf,Preserve ribbon setup and sine call bindings during scheduling,,,false
+generated_1FA770,func_151D014C,0x560,0xC7A600D0,0x4600B306,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x564,0x3C013F80,0xC7A600CC,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x568,0x44815000,0x3C013F80,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x56C,0x46060202,0x44814000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x570,0xC7A4011C,0x46060282,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x574,0xC7A600DC,0xC7A4011C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x578,0x8FAA0140,0xC7A600DC,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x57C,0x3C010000,0x8FAA0140,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x580,0x02201025,0x3C010000,-,R_MIPS_HI16:D_800AB064,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x584,0x46085081,0x26520001,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x588,0x461A3280,0x02201025,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x58C,0x46022302,0x460A4081,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x590,0x460C5201,0x461A3200,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x594,0x4600410D,0x46022302,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x598,0x44182000,0x460C4281,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x59C,0x00000000,0x4600510D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5A0,0xA5580000,0x440E2000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5A4,0xC7A60120,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5A8,0xC7AA00E0,0xA54E0000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5AC,0x8FAE0140,0xC7A60120,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5B0,0x46023382,0xC7A800E0,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5B4,0x461C5200,0x8FAB0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5B8,0x460E4101,0x46023382,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5BC,0x4600218D,0x461C4280,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5C0,0x440D3000,0x460E5101,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5C4,0x00000000,0x4600218D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5C8,0xA5CD0002,0x44183000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5CC,0xC7AA0124,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5D0,0xC7A800E4,0xA5780002,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5D4,0x8FAF0140,0xC7A80124,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5D8,0x46025402,0xC7AA00E4,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5DC,0x461E4100,0x8FAD0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5E0,0x46102181,0x46024402,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5E4,0x4600328D,0x461E5100,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5E8,0x44095000,0x46102181,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5EC,0x00000000,0x4600320D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5F0,0xA5E90004,0x44194000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5F4,0x8FA80140,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5F8,0xA110000C,0xA5B90004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x5FC,0x8FAB0140,0x8FA90140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x600,0xA170000D,0xA130000C,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x604,0x8FB80140,0x8FAC0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x608,0xA310000E,0xA190000D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x60C,0x8FAA0140,0x8FAE0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x610,0xA150000F,0xA1D0000E,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x614,0x8FAC0140,0x8FAA0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x618,0xA5930008,0xA150000F,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x61C,0xC42800B4,0x8FAF0140,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x620,0x8FB90140,0xA5F30008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x624,0x4608C480,0xC42A0000,-,R_MIPS_LO16:D_800AB064,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x628,0x4600910D,0x8FAB0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x62C,0x440E2000,0x460AC480,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x630,0x00000000,0x4600910D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x634,0xA72E000A,0x44052000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x638,0xC7A600DC,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x63C,0x8FA90140,0xA565000A,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x640,0x461A3280,0xC7A600DC,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x644,0x252F0010,0x8FA80140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x648,0xAFAF0140,0x461A3200,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x64C,0x460C5200,0x25190010,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x650,0x4600410D,0xAFB90140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x654,0x440B2000,0x460C4280,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x658,0x00000000,0x4600510D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x65C,0xA5EB0000,0x44092000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x660,0xC7A600E0,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x664,0x8FAC0140,0xA7290000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x668,0x461C3280,0xC7A600E0,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x66C,0x460E5200,0x8FAA0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x670,0x4600410D,0x461C3200,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x674,0x440A2000,0x460E4280,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x678,0x00000000,0x4600510D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x67C,0xA58A0002,0x440E2000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x680,0xC7A600E4,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x684,0x8FB90140,0xA54E0002,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x688,0x461E3280,0xC7A600E4,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x68C,0x4600918D,0x8FAB0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x690,0x46105200,0x461E3200,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x694,0x440C3000,0x46104280,-,-,Schedule independent ribbon geometry and cursor operations,,,false
+generated_1FA770,func_151D014C,0x698,0x4600410D,0x4600510D,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x69C,0x440E2000,0x44182000,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6A4,0xA72E0004,0xA5780004,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6A8,0x8FA90140,0x8FA80140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6AC,0xA130000C,0xA110000C,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6B0,0x8FA80140,0x8FAD0140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6B4,0xA110000D,0xA1B0000D,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6B8,0x8FAB0140,0x8FA90140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6BC,0xA170000E,0xA130000E,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6C0,0x8FAF0140,0x8FB90140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6C4,0xA1F0000F,0xA330000F,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6C8,0x8FB80140,0x8FAC0140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6CC,0xA7000008,0xA5800008,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6D0,0x8FAD0140,0x8FAE0140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6D4,0xA5AC000A,0xA5C5000A,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6D8,0x8FAE0140,0x8FAA0140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6DC,0x25D90010,0x254F0010,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6E0,0xAFB90140,0xAFAF0140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6E8,0x8FA90140,0x8FB80140,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6F4,0x2528FFC0,0x270BFFC0,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x6F8,0xAC480004,0xAC4B0004,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x718,0xC7B400DC,0xC7B000DC,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x71C,0xC7B000E0,0xC7AE00E0,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x720,0xC7AE00E4,0xC7AC00E4,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x724,0x461AA500,0x461A8400,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x728,0xC7AC00D8,0xC7AA00D4,-,-,Align private length amplitude and progress stack slots,,,false
+generated_1FA770,func_151D014C,0x72C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x730,0x461C8400,0x461C7380,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x734,0xC42A00B8,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x738,0x26520001,0x4600B506,-,-,Carry the advanced ribbon phase to the next segment,,,false
+generated_1FA770,func_151D014C,0x73C,0x461E7380,0x461E6300,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x744,0xE7B400DC,0xE7B000DC,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x748,0x460A6280,0x46085200,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x74C,0xE7B000E0,0xE7AE00E0,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x750,0xE7AE00E4,0xE7AC00E4,-,-,Align ribbon integer and floating register assignments,,,false
+generated_1FA770,func_151D014C,0x754,0x1657FF2F,0x1657FF2D,-,-,Retarget the ribbon normalization join or loop entry,,,false
+generated_1FA770,func_151D014C,0x758,0xE7AA00D8,0xE7A800D4,-,-,Align private length amplitude and progress stack slots,,,false
