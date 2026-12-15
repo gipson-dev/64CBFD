@@ -1,5 +1,14 @@
 # Working Notes
 
+## Actor selection query - 2026-12-15
+
+[Note 3068](WORKING_NOTES/3068-game-actor-selection-query-match-20261215.md) covers `func_150380C0`. IDO matches 230 words directly. Four checked stack offsets complete the 234-word function.
+
+Total **5,030 / 5,527 (91.01%)**, Game **4,357 / 4,854 (89.76%)**, zero address drift. **221 more** matches reach 95%.
+
+- [x] Verify selection, distance updates, both caller sites and the matrix query.
+- [ ] Recover `func_150379DC` using its matching caller `func_15036CE8`.
+
 ## Camera-relative bone update - 2026-12-15
 
 [Note 3067](WORKING_NOTES/3067-game-camera-bone-update-match-20261215.md) covers `func_15036310`. All 149 instructions match directly from C. Correcting its return type left the caller object byte-identical.
@@ -7,7 +16,7 @@
 Total **5,029 / 5,527 (90.99%)**, Game **4,356 / 4,854 (89.74%)**, zero address drift. **222 more** matches reach 95%.
 
 - [x] Verify signed zeros and both calls from `func_150345E4` for bones 9 and 4.
-- [ ] Inspect `func_150380C0` in `generated_64120.c` using the exact caller `func_1503B708`.
+- [x] Inspect `func_150380C0` in `generated_64120.c` using the exact caller `func_1503B708`.
 
 ## Two-triangle renderer - 2026-12-15
 

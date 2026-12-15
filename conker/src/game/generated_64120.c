@@ -18,7 +18,7 @@ extern f32 D_8009862C;
 extern f32 D_800986EC;
 extern f32 D_800C3FD0[];
 
-/* Typed call views retain the recovered ABI while provider bodies remain placeholders. */
+/* Keep the sentinel wrapper's indirect call syntax for the original register schedule. */
 typedef s32 (*SentinelPrimaryQuery)(s32, f32 *);
 typedef s32 (*SentinelFallbackQuery)(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
 
@@ -31,11 +31,13 @@ extern u8 D_800CC2D0[];
 extern u8 D_80098068[];
 extern f32 D_80098250;
 
+s32 allocate_memory(s32, s32, s32, s32);
+
 void func_15036C70(u8 *arg0) {
     s32 offset;
     f32 value;
 
-    *(void **) (arg0 + 0x324) = allocate_memory(0x48, 1, 0, 0);
+    *(void **) (arg0 + 0x324) = (void *)(u32)allocate_memory(0x48, 1, 0, 0);
     bzero(*(void **) (arg0 + 0x324), 0x48);
     value = D_80098250;
     for (offset = 0; offset < 0xC; offset += 4) {
@@ -44,7 +46,7 @@ void func_15036C70(u8 *arg0) {
     }
 }
 
-extern u8 D_800C35EA;
+extern u8 D_800C35EA[2];
 extern u8 *D_800D154C;
 extern f32 D_800C3FE8[];
 extern f32 D_80098354, D_80098358, D_8009835C;
@@ -92,7 +94,7 @@ void func_15036CE8(void) {
         }
         break;
     }
-    if (D_800C35EA == 1 && D_800C3FFA == 0) {
+    if (D_800C35EA[0] == 1 && D_800C3FFA == 0) {
         D_800C3FFA = 1;
         return;
     }
@@ -222,9 +224,88 @@ s32 func_150379DC() {
     return 0;
 }
 
-s32 func_150380C0() {
+#define QUERY_ACTOR(i) (D_800CC2D0 + (u32)(i) * 0x32C)
+extern f32 D_8009863C, D_80098640, D_80098644;
+extern u8 D_800CC40B[];
+
+/* Scan actor slots for the nearest eligible point within the angle limit.
+ * A preferred type bypasses both distance tests and stops the search on success. */
+s32 func_150380C0(f32 *output, s32 source, s32 basis, s32 slot, f32 limit,
+                  s32 preferred, f32 *distance, s32 bypass, s32 filter,
+                  s32 wideRange, s32 mode) {
+    s32 index;
+    f32 squared;
+    f32 dx, dz, dy;
+    s32 selected = -1;
+    f32 range;
+    s32 type;
+    s32 slotNumber;
+    s32 allowSame = 1;
+    s32 excluded = -1;
+    f32 sentinel;
+
+    if (D_800C35EA[0] == 1 || D_800C35EA[1] == 1) {
+        sentinel = D_8009863C;
+        output[0] = sentinel;
+        output[1] = sentinel;
+        output[2] = sentinel;
+        return 0;
+    }
+    slotNumber = slot + 1;
+    type = QUERY_ACTOR(slot)[4];
+    if (type == 5 || type == 0xAD || type == 0xAE || type == 0xAF) {
+        allowSame = 0;
+    }
+    if (type == 0x2D) {
+        excluded = 0x2C;
+    }
+    if (!wideRange) {
+        range = (f32)(QUERY_ACTOR(slot)[0x23D] * 8);
+        range *= range;
+    } else {
+        range = D_80098640;
+    }
+    for (index = 0; index < 25; index++) {
+        if (!*(s32 *)QUERY_ACTOR(index)) continue;
+        if (QUERY_ACTOR(index)[4] == 0xFF) continue;
+        if (index == slot) continue;
+        if (QUERY_ACTOR(index)[0x65] == slotNumber) continue;
+        if (QUERY_ACTOR(slot)[0x65] == index + 1) continue;
+        if (!allowSame && type == QUERY_ACTOR(index)[4]) continue;
+        if (QUERY_ACTOR(index)[4] == excluded) continue;
+        if ((filter || (*(u16 *)(QUERY_ACTOR(slot) + 0x2F8) & 7) == 4) && QUERY_ACTOR(index)[0x127] == 0xFF) continue;
+        if ((*(u16 *)(QUERY_ACTOR(slot) + 0x2F8) & 7) == 5 && QUERY_ACTOR(index)[0x127] != 0xFF) continue;
+        dx = *(f32 *)(QUERY_ACTOR(slot) + 0x14) - *(f32 *)(QUERY_ACTOR(index) + 0x14);
+        dz = *(f32 *)(QUERY_ACTOR(slot) + 0x1C) - *(f32 *)(QUERY_ACTOR(index) + 0x1C);
+        dy = *(f32 *)(QUERY_ACTOR(slot) + 0x18) - *(f32 *)(QUERY_ACTOR(index) + 0x18);
+        dx *= dx;
+        dz *= dz;
+        dy *= dy;
+        squared = dx + dz + dy;
+        if (index == QUERY_ACTOR(slot)[0x222] && (QUERY_ACTOR(slot)[0x223] == 1 || QUERY_ACTOR(slot)[0x223] == 12)) {
+            squared = 0.0f;
+        }
+        if ((squared < range && squared < *distance) || preferred == QUERY_ACTOR(index)[4]) {
+            if (func_15037698(slot, source, basis, *(s16 *)(QUERY_ACTOR(index) + 0x1A4),
+                              *(s16 *)(QUERY_ACTOR(index) + 0x1AA), *(s16 *)(QUERY_ACTOR(index) + 0x1A8),
+                              output, limit, bypass, mode)) {
+                *distance = squared;
+                selected = index;
+                if (preferred == QUERY_ACTOR(index)[4]) break;
+            }
+        }
+    }
+    if (selected != -1) {
+        return D_800CC40B[(u32)selected * 0x32C] + 1;
+    }
+    sentinel = D_80098644;
+    output[0] = sentinel;
+    output[1] = sentinel;
+    output[2] = sentinel;
     return 0;
 }
+
+#undef QUERY_ACTOR
 
 /* Recover mode-selected angle pairs, then retain ordered output scaling.
  * Output aliases remain observable between each store, reload and wrap.

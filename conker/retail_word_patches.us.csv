@@ -56611,3 +56611,7 @@ generated_63A20,func_15036570,0x29C,0x460C4001,0x460E4001,-,-,Rotate prior verte
 generated_63A20,func_15036570,0x2A8,0x46066480,0x46067480,-,-,Rotate prior vertex coordinate register f12 to f14,,,false
 generated_63A20,func_15036570,0x2C0,0x460E4001,0x46024001,-,-,Rotate prior vertex coordinate register f14 to f2,,,false
 generated_63A20,func_15036570,0x2CC,0x46067480,0x46061480,-,-,Rotate prior vertex coordinate register f14 to f2,,,false
+generated_64120,func_150380C0,0x2C4,0xAFA80040,0xAFA80044,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
+generated_64120,func_150380C0,0x2C8,0xAFA9004C,0xAFA90050,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
+generated_64120,func_150380C0,0x2F0,0x8FA80040,0x8FA80044,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
+generated_64120,func_150380C0,0x2F4,0x8FA9004C,0x8FA90050,-,-,Preserve the paired next-index and actor pointer spills across the matrix query,,,false
