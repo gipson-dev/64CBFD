@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Terrain height query - 2026-12-15
+
+[Note 3073](WORKING_NOTES/3073-game-terrain-height-query-direct-match-20261215.md) covers `func_1510F8D8`. All 215 words match directly from C.
+
+Total **5,035 / 5,527 (91.10%)**, Game **4,362 / 4,854 (89.86%)**, zero address drift. **216 more** matches reach 95%.
+
+- [x] Recover the terrain height query and its optional surface output.
+- [ ] Inspect the 167-word `func_15111858` and both of its retail call sites.
+
 ## Texture resource setup - 2026-12-15
 
 [Note 3072](WORKING_NOTES/3072-game-texture-setup-guarded-match-20261215.md) covers `func_1510CE60`. All 163 words match after 75 checked guard rows.
@@ -7,7 +16,7 @@
 Total **5,034 / 5,527 (91.08%)**, Game **4,361 / 4,854 (89.84%)**, zero address drift. **217 more** matches reach 95%.
 
 - [x] Verify the texture command scan and sorted resource list.
-- [ ] Recover the four-argument interface of the terrain query `func_1510F8D8`.
+- [x] Recover the four-argument interface of the terrain query `func_1510F8D8`.
 
 ## Palette updater - 2026-12-15
 

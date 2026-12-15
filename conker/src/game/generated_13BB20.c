@@ -175,8 +175,41 @@ u32 func_1510F8CC(u32 value) {
     return value & 0x1F;
 }
 
-s32 func_1510F8D8() {
-    return 0;
+s32 func_150A3A70(s32, s32);
+
+s32 func_1510F8D8(s32 x, s32 y, s32 z, u8 **surface) {
+    typedef struct {
+        s32 height;
+        u8 *surface;
+        u32 extra[2];
+    } GroundHit;
+    s32 count;
+    s32 i;
+    s32 best;
+    f32 distance;
+    f32 delta;
+
+    func_1510F800(0);
+    count = func_150A3A70(x, z);
+    if (count == 0) {
+        return -10000;
+    }
+    /* Prefer the highest hit at or below y. If all are above, take the lowest. */
+    best = 0;
+    distance = (f32)y - ((GroundHit *)D_800D3300)[0].height * (1.0f / 256.0f);
+    for (i = 1; i < count; i++) {
+        delta = (f32)y - ((GroundHit *)D_800D3300)[i].height * (1.0f / 256.0f);
+        if ((distance >= 0.0f && delta < distance && delta >= 0.0f)
+            || (distance < 0.0f && distance < delta)) {
+            distance = delta;
+            best = i;
+        }
+    }
+    /* Strict comparisons retain the first hit on a tie. */
+    if (surface != NULL) {
+        *surface = ((GroundHit *)D_800D3300)[best].surface;
+    }
+    return (s32)(((GroundHit *)D_800D3300)[best].height * (1.0f / 256.0f));
 }
 
 void func_1510FC34(s32 view) {
