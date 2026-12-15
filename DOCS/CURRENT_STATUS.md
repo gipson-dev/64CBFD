@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Channel vertex emission - 2026-12-15
+
+[Note 3093](WORKING_NOTES/3093-game-channel-vertex-emission-match-20261215.md) covers `func_1500AF08`. All 187 instructions match directly from C, preserving the six callers’ promoted argument layout.
+
+Total **5,055 / 5,527 (91.46%)**, Game **4,382 / 4,854 (90.28%)**, zero address drift. **196 more** matches reach 95%.
+
+- [x] Verify the vertex capacity check, selector rules and random scaling.
+- [ ] Recover the plane projection callback `func_1500B3B0` in `game_36680.c`.
+
 ## Resource record conversion - 2026-12-15
 
 [Note 3092](WORKING_NOTES/3092-game-resource-record-conversion-match-20261215.md) covers `func_15004FE0`. All 161 instructions match directly from C. Three zero words complete the 164-word slot.
@@ -7,7 +16,7 @@
 Total **5,054 / 5,527 (91.44%)**, Game **4,381 / 4,854 (90.26%)**, zero address drift. **197 more** matches reach 95%.
 
 - [x] Verify the input and output strides, unsigned square conversion and buffer lifetime.
-- [ ] Check the six call sites and recover `func_1500AF08` in `game_36680.c`.
+- [x] Check the six call sites and recover `func_1500AF08` in `game_36680.c`.
 
 ## Script mode dispatch - 2026-12-15
 

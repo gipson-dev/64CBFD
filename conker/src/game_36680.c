@@ -595,14 +595,66 @@ void func_1500AD84(s32 slot, u32 preset, u32 options) {
     D_800DDC20[slot * 2] = base;
     D_800DDC20[slot * 2 + 1] = base;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500AF08.s. */
-s32 func_1500AF08() {
-    return 0;
+
+typedef struct {
+    s16 x, y, z;
+    u8 texture, selector, preset, retained09, flags, retained0B, first, second;
+} ChannelVertex36680;
+extern ChannelVertex36680 *D_800DDD18;
+s32 func_151EF610(void);
+
+/* Leave the final vertex slot free. Keep the original promoted calls so the
+ * callers can pass full words for y, z and flags before narrowing here. */
+s32 func_1500AF08(index, channel, texture, x, y, z, spread, flags, sequence)
+s32 index;
+s32 channel;
+s32 texture;
+s16 x;
+s16 y;
+s16 z;
+s32 spread;
+u8 flags;
+s32 sequence;
+{
+    s16 scale;
+
+    if ((u32)index >= ((u32)*(u16 *)D_800B0DF0->pad18 - 1)) {
+        return ((u32)*(u16 *)D_800B0DF0->pad18 - 1);
+    }
+    D_800DDD18[index].x = x;
+    D_800DDD18[index].y = y;
+    D_800DDD18[index].z = z;
+    if (D_800DDBD0[channel] >= 2) {
+        if ((1U << channel) & D_800DDC00) {
+            D_800DDD18[index].selector = (channel << 2) + (sequence & 1);
+        } else {
+            D_800DDD18[index].selector = (index & 3) + (channel << 2);
+        }
+    } else {
+        D_800DDD18[index].selector = 60;
+    }
+    D_800DDD18[index].texture = ((u32)texture << 5) | channel;
+    D_800DDD18[index].flags = flags;
+    D_800DDD18[index].preset = D_800DDBC0[channel];
+    if (spread) {
+        /* The retail add/subtract pair cancels modulo 2^32. */
+        scale = (func_151EF610() % spread + (u32)spread) - (u32)spread + 256;
+        D_800DDD18[index].first = (D_800BE438[channel][0] * scale) >> 10;
+        if (D_80095CE0[D_800DDBC0[channel]].flags & 4) {
+            scale = (u32)(func_151EF610() % spread) * 4 + scale;
+        }
+        D_800DDD18[index].second = (D_800BE438[channel][1] * scale) >> 10;
+    } else {
+        D_800DDD18[index].first = D_800BE438[channel][0] >> 2;
+        D_800DDD18[index].second = D_800BE438[channel][1] >> 2;
+    }
+    return index + 1;
 }
+
 /* Emit weighted vertices from three points, advancing the vertex index.
  * The callback descriptor supplies count (0..12) and three signed xyz points.
  * Preserve the retail nonzero/equality loop and reload points after each emit.
- * The existing unprototyped publisher takes nine promoted argument words; its
+ * The publisher accepts nine promoted argument words; its
  * x coordinate is canonical signed16, while y/z travel as full truncations.
  */
 s32 func_1500B1F4(s16 count, u8 flags, s32 channel, s32 texture,
