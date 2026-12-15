@@ -1,5 +1,14 @@
 # Working Notes
 
+## Camera-relative bone update - 2026-12-15
+
+[Note 3067](WORKING_NOTES/3067-game-camera-bone-update-match-20261215.md) covers `func_15036310`. All 149 instructions match directly from C. Correcting its return type left the caller object byte-identical.
+
+Total **5,029 / 5,527 (90.99%)**, Game **4,356 / 4,854 (89.74%)**, zero address drift. **222 more** matches reach 95%.
+
+- [x] Verify signed zeros and both calls from `func_150345E4` for bones 9 and 4.
+- [ ] Inspect `func_150380C0` in `generated_64120.c` using the exact caller `func_1503B708`.
+
 ## Two-triangle renderer - 2026-12-15
 
 [Note 3066](WORKING_NOTES/3066-game-two-triangle-renderer-match-20261215.md) covers `func_150368C4`. All 232 instructions match directly from C, completing both functions in `generated_63A20.c`.
@@ -7,7 +16,7 @@
 Total **5,028 / 5,527 (90.97%)**, Game **4,355 / 4,854 (89.72%)**, zero address drift. **223 more** matches reach 95%.
 
 - [x] Verify the renderer, its four helpers and the original caller at `0x1502BCAC`.
-- [ ] Recheck the earlier `func_15036310` work against both calls from `func_150345E4`.
+- [x] Recheck the earlier `func_15036310` work against both calls from `func_150345E4`.
 
 ## Animation vertex history - 2026-12-15
 
