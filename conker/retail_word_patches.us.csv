@@ -56597,3 +56597,8 @@ generated_18A8F0,func_1515D914,0x860,0x3C0CDC28,0x3C0BDC28,-,-,Restore selector 
 generated_18A8F0,func_1515D914,0x88C,0x032C7025,0x032B7025,-,-,Restore selector flag and DMA opcode register allocation,,,false
 generated_18A8F0,func_1515D914,0x8D4,0x030C7825,0x030B7825,-,-,Restore selector flag and DMA opcode register allocation,,,false
 generated_18A8F0,func_1515D914,0x930,0x032C7025,0x032B7025,-,-,Restore selector flag and DMA opcode register allocation,,,false
+generated_5D2C0,func_150311C4,0x2E4,0xAFAC0088,0xAFAC0050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false
+generated_5D2C0,func_150311C4,0x300,0xAFAE0088,0xAFAE0050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false
+generated_5D2C0,func_150311C4,0x304,0x8FAF0088,0x8FAF0050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false
+generated_5D2C0,func_150311C4,0x388,0x8FA50088,0x8FA50050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false
+generated_5D2C0,func_150311C4,0x3A4,0x8FAC0088,0x8FAC0050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false

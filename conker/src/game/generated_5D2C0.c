@@ -389,7 +389,7 @@ void func_15030D54(register u8 *node, f32 x, f32 y, f32 z, f32 angle_x, f32 angl
 }
 
 s32 func_1506196C(u8 *, s32);
-s32 func_150311C4();
+Gfx *func_150311C4(Gfx *, u8 *, u8 *, s32, s32);
 
 /* Filter the scene list, preserving each next link across provider calls. */
 Gfx *func_15030E08(Gfx *cursor, s32 view, s32 mode) {
@@ -429,15 +429,13 @@ Gfx *func_15030E08(Gfx *cursor, s32 view, s32 mode) {
                     continue;
                 }
             }
-            cursor = (Gfx *)func_150311C4(cursor, node, actor, view, 0);
+            cursor = func_150311C4(cursor, node, actor, view, 0);
             node = next;
         } while (node != NULL);
     }
     return cursor;
 }
 
-
-s32 func_150311C4();
 
 /* Render each enabled node in the actor's group, retaining its next link across calls. */
 Gfx *func_15030F94(Gfx *cursor, u8 *actor, s32 view, s32 mode) {
@@ -454,7 +452,7 @@ Gfx *func_15030F94(Gfx *cursor, u8 *actor, s32 view, s32 mode) {
             if (actor[0x3B] != node[0] || node[3] == 0) {
                 node = next;
             } else {
-                cursor = (Gfx *)func_150311C4(cursor, node, actor, view, mode);
+                cursor = func_150311C4(cursor, node, actor, view, mode);
                 node = next;
             }
         } while (node != NULL);
@@ -495,9 +493,159 @@ s32 func_15031070(u8 *node, u8 *actor, Mtx **primary, Mtx **secondary) {
     return 1;
 }
 
-s32 func_150311C4() {
-    return 0;
+extern Gfx D_80082FC0[], D_80083140[];
+extern u8 D_800CC2D0[], D_800D9E28[], D_800DD2E4[];
+extern u8 *D_800B0DF0;
+extern s32 D_800DCD7C, D_800BEBA4;
+extern Gfx *D_800BE9C8[];
+void func_1502D54C(s32, s32 *);
+void func_1502D630(u8 *, s32 *, s32);
+void func_1502CC34(u8 *, s32, s32, s32 *, s32 *, s32 *, s32 *,
+    s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
+void func_150832AC(u8 *);
+Gfx *func_1515E544(Gfx *, s32, u8, u8, u8 *);
+Gfx *func_1515D914(Gfx *, s32, s32, s32, s32, s32, u8 *, s32,
+    u8 *, u8 *, s32, u8 *, s32, u8 **);
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+struct ProjectionDisplayDescriptor61D10;
+Gfx *func_15035D6C(Gfx *, struct ProjectionDisplayDescriptor61D10 *, s32, s32, s32);
+
+#define NODE_ACTOR_SLOT(actor) ((s32)((u32)(actor) - (u32)D_800CC2D0) / 0x32C)
+
+/* SLLV uses the low five bits of the display-list index. */
+#if defined(__sgi)
+#define NODE_LIST_BIT(index) (1U << (index))
+#else
+#define NODE_LIST_BIT(index) (1U << ((u32)(index) & 31))
+#endif
+
+/* Render one scene node using the actor's matrices and per-view lights. */
+Gfx *func_150311C4(Gfx *cursor, u8 *node, u8 *actor, s32 view, s32 mode) {
+    Mtx *primary, *secondary;
+    s32 list, viewAlpha, extent;
+    s32 enabled, lighting;
+    s32 primitiveR, primitiveG, primitiveB;
+    s32 environmentR, environmentG, environmentB;
+    s32 fogR, fogG, fogB, fogA;
+    s32 alpha, overflow;
+    s32 parameters[4];
+    u32 address;
+    Gfx *original;
+
+    original = cursor;
+    if (node[5] == 0) {
+        return cursor;
+    }
+    gDPPipeSync(cursor++);
+    alpha = node[3];
+    viewAlpha = func_1506196C(actor, view);
+    if (viewAlpha != 255) {
+        alpha = (viewAlpha * alpha) >> 8;
+    }
+    if (alpha < 255) {
+        gSPSegment(cursor++, 8, D_80082FC0);
+    } else {
+        gSPSegment(cursor++, 8, D_80083140);
+    }
+    if (func_15031070(node, actor, &primary, &secondary) == 0) {
+        return cursor;
+    }
+
+    func_1502D54C(NODE_ACTOR_SLOT(actor), parameters);
+    if (*(s16 *)(D_800B0DF0 + 0x3E) != 0) {
+        func_1502D630(D_800CC2D0 + (u32)NODE_ACTOR_SLOT(actor) * 0x32C, parameters, view);
+    } else {
+        parameters[3] = 255;
+    }
+    func_1502CC34(actor, view, alpha, parameters, &primitiveR, &primitiveG,
+        &primitiveB, &environmentR, &environmentG, &environmentB,
+        &fogR, &fogG, &fogB, &fogA);
+    enabled = *(s16 *)(D_800B0DF0 + 0x3E);
+    lighting = 1;
+    if ((actor[0x66] & 0xC) == 0xC) {
+        gSPSetGeometryMode(cursor++, G_LIGHTING);
+        gSPClearGeometryMode(cursor++, 0x400000);
+    } else if ((actor[0x66] & 0xC) != 8 && !(node[4] & 1)) {
+        gSPClearGeometryMode(cursor++, G_LIGHTING | 0x400000);
+        lighting = 0;
+    } else if (D_800DCD7C != 0) {
+        gSPSetGeometryMode(cursor++, G_LIGHTING | 0x400000);
+    } else {
+        gSPClearGeometryMode(cursor++, G_LIGHTING | 0x400000);
+        lighting = 0;
+    }
+    if (lighting) {
+        s32 flags;
+        s32 refreshed;
+        u8 *lightData;
+
+        /* A new buffer has no cached light packets to replay. */
+        lightData = *(u8 **)(actor + 0x304 + view * 4);
+        if (lightData == NULL) {
+            func_150832AC(actor);
+            lightData = *(u8 **)(actor + 0x304 + view * 4);
+            refreshed = 1;
+        } else {
+            refreshed = 0;
+        }
+        if (lightData != NULL) {
+            flags = (actor[0x2FD] != 0 || refreshed) ? 10 : 2;
+            if (actor[5] != 5 && actor[0x302] && (actor[0x66] & 0xC) && !refreshed) {
+                cursor = func_1515E544(cursor, (s32)lightData, actor[0x301], actor[0x302],
+                    *(u8 **)(actor + 0x314) + D_800BE9C0 * 8);
+            } else {
+                cursor = func_1515D914(cursor, view, (s32)*(f32 *)(actor + 0x14),
+                    (s32)*(f32 *)(actor + 0x18), (s32)*(f32 *)(actor + 0x1C),
+                    *(s32 *)(actor + 0x184), lightData, actor[0x301],
+                    *(u8 **)(actor + 0x314) + D_800BE9C0 * 8,
+                    actor + 0x302, 2, actor + 0x1DD, flags, (u8 **)D_800D9E28);
+            }
+        }
+    }
+
+    if (enabled == 0) {
+        gDPSetFogColor(cursor++, fogR, fogG, fogB, fogA);
+    } else {
+        gDPSetFogColor(cursor++, D_800DD2E4[0], D_800DD2E4[1], D_800DD2E4[2], fogA);
+    }
+    /* Retail writes the node fog again even when the previous packet is identical. */
+    gDPSetFogColor(cursor++, fogR, fogG, fogB, fogA);
+    gDPSetPrimColor(cursor++, 0xF2, 0, primitiveR, primitiveG, primitiveB, 0);
+    gDPSetEnvColor(cursor++, environmentR, environmentG, environmentB, alpha);
+    gSPSegment(cursor++, 3, primary);
+    gSPSegment(cursor++, 1, ((u8 **)(node + 0x28))[D_800BE9C0]);
+    if (*(u16 *)(node + 0x18) != 0) {
+        address = func_1510D0EC((u32)(s32)*(u16 *)(node + 0x18), &extent, 0x3E, 0);
+        gSPSegment(cursor++, 6, address);
+    }
+    if (*(u16 *)(node + 0x1A) != 0) {
+        address = func_1510D0EC((u32)(s32)*(u16 *)(node + 0x1A), &extent, 0x3E, 0);
+        gSPSegment(cursor++, 7, address);
+    }
+
+    if (mode == 0) {
+        gSPSetGeometryMode(cursor++, G_CULL_BACK);
+        for (list = 0; list < node[0x14]; list++) {
+            if (!(node[0x13] & NODE_LIST_BIT(list))) {
+                gSPDisplayList(cursor++, (*(Gfx ***)(node + 0x24))[list]);
+            }
+        }
+    } else {
+        gSPSetGeometryMode(cursor++, G_CULL_FRONT);
+        cursor = func_15035D6C(cursor, (struct ProjectionDisplayDescriptor61D10 *)node,
+            environmentR, environmentG, environmentB);
+    }
+
+    /* Overflow rolls back only the returned cursor, after the writes. */
+    overflow = (D_800BEBA4 < ((s32)((u32)cursor - (u32)D_800BE9C8[D_800BE9C0]) >> 3)) ? 1 : 0;
+    if (overflow) {
+        return original;
+    }
+    return cursor;
 }
+
+#undef NODE_LIST_BIT
+#undef NODE_ACTOR_SLOT
 
 void func_1503192C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *temp_v0 = (u8 *) func_1503195C(arg0, arg1, arg3);

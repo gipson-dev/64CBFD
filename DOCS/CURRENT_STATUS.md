@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Scene node renderer - 2026-12-15
+
+[Note 3064](WORKING_NOTES/3064-game-scene-node-renderer-match-20261215.md) covers `func_150311C4`. All 474 words match, including five checked offsets for one stack slot.
+
+Total **5,026 / 5,527 (90.94%)**, Game **4,353 / 4,854 (89.68%)**, zero address drift. **225 more** matches reach 95%.
+
+- [x] Verify both lighting paths, both callers and display-list overflow handling.
+- [ ] Recover `func_15036570` before its caller `func_150368C4` in `generated_63A20.c`.
+
 ## Light packet replay - 2026-12-15
 
 [Note 3063](WORKING_NOTES/3063-game-light-replay-match-20261215.md) covers `func_1515E544`. All 209 words match directly from C. The light selector and replay helper now share one compiler pass.
