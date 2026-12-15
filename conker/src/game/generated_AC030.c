@@ -236,9 +236,76 @@ s32 func_1507F640() {
     return 0;
 }
 
-s32 func_1507FC2C() {
-    return 0;
+typedef struct struct127 struct127;
+extern u8 D_8009B8B0[];
+extern u8 D_800419A0;
+extern s32 D_800418B0[];
+extern s32 D_800D18C4;
+void func_1000E7A0(u32, s32);
+void func_1000E8C4(s32);
+void func_1000D96C(s32, s32, s32);
+void func_1000DE1C(s32, s32);
+void func_100109D0(struct127 *);
+
+/* Apply the current sequence entry and dispatch changes to its effect flags. */
+void func_1507FC2C(u8 *actor) {
+    u8 sequence;
+    u8 index;
+    u8 *entry;
+    s32 flags = 0;
+    s32 previous;
+    u8 *state = *(u8 **)(actor + 0x31C) + 0x58;
+    f32 amount;
+    f32 *scale;
+    s32 changed;
+    s32 enabled;
+
+    if (state[4] != 0) {
+        sequence = state[4];
+        index = state[5];
+        entry = &D_8009B8B0[D_80086BA0[sequence][index] * 8];
+        flags = entry[6];
+    } else {
+        flags = 0;
+    }
+    if (flags & 0x10) {
+        amount = ((s32 (*)[16])D_800418B0)[D_800419A0][0];
+        if (amount >= 0.0f) {
+            scale = *(f32 **)(actor + 0x2D0);
+            scale[2] = scale[6] * (32768.0f - amount) / 32768.0f;
+        }
+    }
+    previous = state[6];
+    if (flags != previous) {
+        changed = flags ^ previous;
+        enabled = changed & flags;
+        if ((enabled & 1) == 1) {
+            *(u16 *)(actor + 0x2F8) |= 1;
+        } else if ((changed & previous & 1) == 1) {
+            *(u16 *)(actor + 0x2F8) &= ~1;
+        }
+        if ((enabled & 2) == 2) {
+            func_1000E7A0(1, 0);
+        } else if ((changed & previous & 2) == 2) {
+            func_1000E8C4(1);
+        }
+        if ((enabled & 4) == 4) {
+            if (D_800D18C4 == 0) {
+                D_800D18C4 = 21;
+            } else if (D_800D18C4++ == 23) {
+                D_800D18C4 = 21;
+            }
+            func_1000D96C(D_800D18C4, 0, 0);
+        } else if ((changed & previous & 4) == 4) {
+            func_1000DE1C(D_800D18C4, 0);
+        }
+        if ((enabled & 8) != 8 && (changed & previous & 8) == 8) {
+            func_100109D0((struct127 *)actor);
+        }
+        state[6] = flags;
+    }
 }
+
 
 /* Advance or reset an actor's child state, then finish its update. */
 void func_1507FEA0(u8 *actor) {

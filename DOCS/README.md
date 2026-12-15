@@ -1,5 +1,14 @@
 # Documentation
 
+## Sequence effect transitions - 2026-12-15
+
+[Note 3077](WORKING_NOTES/3077-game-sequence-effects-match-20261215.md) covers `func_1507FC2C`. All 157 words match directly from C.
+
+Total **5,039 / 5,527 (91.17%)**, Game **4,366 / 4,854 (89.95%)**, zero address drift. **212 more** matches reach 95%.
+
+- [x] Check sequence lookup, scaling and callback order in retail MIPS and native C.
+- [ ] Inspect the 168-word slot for `func_150499A0` and its caller `func_1503E3C4`.
+
 ## Per-tick motion integration - 2026-12-15
 
 [Note 3076](WORKING_NOTES/3076-game-midpoint-motion-match-20261215.md) covers `func_1514BF9C`. All 175 words match. Eleven guards reorder existing instructions and their bindings.
@@ -7,7 +16,7 @@
 Total **5,038 / 5,527 (91.15%)**, Game **4,365 / 4,854 (89.93%)**, zero address drift. **213 more** matches reach 95%.
 
 - [x] Check damping, acceleration and position updates through both callers.
-- [ ] Inspect the 157-word `func_1507FC2C` and its caller `func_1507FEA0`.
+- [x] Inspect the 157-word `func_1507FC2C` and its caller `func_1507FEA0`.
 
 ## Directional particle constructor - 2026-12-15
 
