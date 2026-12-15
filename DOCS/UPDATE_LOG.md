@@ -1,5 +1,14 @@
 # Update Log
 
+## Trail append - 2026-12-14
+
+[Note 3049](WORKING_NOTES/3049-game-trail-append-match-20261214.md) covers `func_151D15D0`. The callback appends a trail point and smooths the preceding joint. All 235 words match after four literal bindings and 46 register or scheduling adjustments.
+
+Total **5,009 / 5,527 (90.63%)**, Game **4,336 / 4,854 (89.33%)**, zero address drift. **242 more** matches reach 95%.
+
+- [x] Verify selector 17, ring wraparound, phase wrapping and the zero-length fallback.
+- [ ] Check `func_151CEC54` against the current build. Keep the 95% goal and the private holds open.
+
 ## Height fade - 2026-12-14
 
 [Note 3048](WORKING_NOTES/3048-game-height-fade-match-20261214.md) covers `func_151CDB94`. All 163 words match. Six checks bind three floating-point constants and one preserves the operand order of a multiply.
@@ -7,7 +16,7 @@
 Total **5,008 / 5,527 (90.61%)**, Game **4,335 / 4,854 (89.31%)**, zero address drift. **243 more** matches reach 95%.
 
 - [x] Verify the height fade, both wraparound cases and the action 7 dispatcher.
-- [ ] Check `func_151D15D0` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151D15D0` in Note 3049. The 95% goal continues.
 
 ## Trail history - 2026-12-14
 

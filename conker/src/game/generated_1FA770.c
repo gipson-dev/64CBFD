@@ -1289,17 +1289,16 @@ void func_151D1448(u8 *owner) {
 
 
 
-s32 func_151D15D0() {
-    return 0;
-}
+typedef struct { f32 x, z; } TrailXZ151D15D0;
 
 typedef struct {
     f32 x, y, z, segmentLength;
-    u8 private10[4];
+    f32 inverseLength;
     u8 level;
-    u8 private15[7];
+    u8 private15[3];
+    f32 phase;
     f32 width;
-    u8 private20[8];
+    TrailXZ151D15D0 normal;
 } TrailSample151D197C;
 
 /* Clip the oldest segment to the trail limit, then grade each retained sample
@@ -1627,3 +1626,101 @@ s32 func_151CDB94(u8 *base) {
     return 1;
 }
 #undef FADE151CDB94
+
+extern s32 D_800BE9E4;
+extern f32 func_15144528(f32, f32, f32);
+extern f32 sqrtf(f32);
+
+/* Append the linked owner's position and update the normal at the preceding joint. */
+s32 func_151D15D0(u8 *base) {
+    LinkedEffectConfig151D1448 *state = *(LinkedEffectConfig151D1448 **)(base + 0x98);
+    TrailSample151D197C *records = *(TrailSample151D197C **)(base + 0x94);
+    u8 *owner = state->owner;
+    s16 index, olderIndex;
+    TrailSample151D197C *current;
+    f32 length;
+    TrailSample151D197C *previous, *older;
+    TrailXZ151D15D0 forward;
+    f32 inverse;
+    TrailXZ151D15D0 backward;
+    PositionVector151D0F60 *position;
+    f32 scale;
+    TrailXZ151D15D0 normal;
+    f32 lengthSquared;
+#if defined(__sgi) && !defined(__GNUC__)
+    u8 *link = owner + 0x28;
+#else
+    u8 *link = owner ? owner + 0x28 : NULL;
+#endif
+
+    if (D_800BE9E4 > 0) {
+        position = (PositionVector151D0F60 *)(base + 0x10);
+        *position = *(PositionVector151D0F60 *)(link + 0x18);
+        /* Publish the position flag before reading the signed write cursor. */
+        *(volatile u16 *)(base + 0x1E) |= 4;
+        current = &records[*(volatile s8 *)(base + 0x2E)];
+#if defined(__sgi) && !defined(__GNUC__)
+        *(PositionVector151D0F60 *)current = *position;
+#else
+        __builtin_memcpy(current, position, sizeof(*position));
+#endif
+        current->segmentLength = *(f32 *)(link + 0x30);
+        length = sqrtf(*(f32 *)(link + 0x2C) * *(f32 *)(link + 0x2C) +
+                       *(f32 *)(link + 0x24) * *(f32 *)(link + 0x24));
+        if (length == 0.0f) current->inverseLength = 1.0f;
+        else current->inverseLength = 1.0f / length;
+        current->width = 100.0f;
+        current->phase = state->value04;
+        current->level = 255;
+        state->value04 += current->segmentLength * 21.85f;
+        state->value04 = func_15144528(state->value04, 8192.0f, 0.0f);
+        if (length != 0) {
+            current->normal.x = -*(f32 *)(link + 0x2C) * current->inverseLength;
+            current->normal.z = *(f32 *)(link + 0x24) * current->inverseLength;
+        } else {
+            current->normal.x = 0.0f;
+            current->normal.z = 0.0f;
+        }
+        /* A collision with the oldest sample consumes that slot. */
+        (*(s8 *)(base + 0x2E))++;
+        if (base[0x25] == *(s8 *)(base + 0x2E)) *(s8 *)(base + 0x2E) = 0;
+        (*(s8 *)(base + 0x2C))++;
+        if (*(s8 *)(base + 0x2D) == *(s8 *)(base + 0x2E)) {
+            (*(s8 *)(base + 0x2D))++;
+            if (base[0x25] == *(s8 *)(base + 0x2D)) *(s8 *)(base + 0x2D) = 0;
+            (*(s8 *)(base + 0x2C))--;
+        }
+
+        if (*(s8 *)(base + 0x2C) >= 3) {
+            /* Walk back past the new point to smooth the joint behind it. */
+            index = *(s8 *)(base + 0x2E) - 1;
+            if (index < 0) index = base[0x25] - 1;
+            index--;
+            if (index < 0) index = base[0x25] - 1;
+            olderIndex = index - 1;
+            if (olderIndex < 0) olderIndex = base[0x25] - 1;
+            previous = &records[index];
+            if (0 != current->segmentLength && 0 != previous->segmentLength) {
+                older = &records[olderIndex];
+                forward.x = (current->x - previous->x) * current->inverseLength;
+                forward.z = (current->z - previous->z) * current->inverseLength;
+                scale = previous->inverseLength;
+                backward.x = (older->x - previous->x) * scale;
+                backward.z = (older->z - previous->z) * scale;
+                normal.x = -(forward.z - backward.z);
+                normal.z = forward.x - backward.x;
+                lengthSquared = normal.x * normal.x + normal.z * normal.z;
+                if (lengthSquared > 0.0001f) {
+                    inverse = 1.0f / sqrtf(lengthSquared);
+                    normal.x *= inverse;
+                    normal.z *= inverse;
+                    previous->normal = normal;
+                    return 1;
+                } else {
+                    previous->normal.z = previous->normal.x = 0.0f;
+                }
+            }
+        }
+    }
+    return 1;
+}
