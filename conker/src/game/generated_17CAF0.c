@@ -1155,19 +1155,22 @@ typedef struct {
     u8 padding36[2];
     f32 field38, field3C, field40, field44, field48;
 } ColorEffectInput;
+typedef struct { f32 first, second; } EffectPair;
+typedef struct { f32 v[3]; } EffectDirection;
 typedef struct {
     EffectPosition position;
-    f32 direction[3];
+    EffectDirection direction;
     f32 field18, scale;
     u8 colors[4];
     s32 lifetime;
-    f32 field28, field2C, field30;
+    EffectPair size;
+    f32 field30;
     u8 privateTail34[4];
 } ColorEffectPacket;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, f32 *);
-s32 func_150CCEB0(ColorEffectPacket *, u8, u8);
+void *func_150CCEB0(ColorEffectPacket *, u8, u8);
 extern void (*D_8008AC60[])(u8 *);
 /* Emit randomized color-effect packets from live input fields using the complete private packet extent. */
 void func_15152874(ColorEffectInput *input, u8 mode, s32 extra) {
@@ -1184,12 +1187,12 @@ void func_15152874(ColorEffectInput *input, u8 mode, s32 extra) {
         second = (u32)func_150ADA20();
         func_15143794((s16)(first % (u32)(input->firstRange + 1) + input->firstBase),
                       (s16)(second % (u32)(input->secondRange + 1) + input->secondBase),
-                      func_150ADA68() * input->radiusRange + input->radiusBase, packet.direction);
+                      func_150ADA68() * input->radiusRange + input->radiusBase, packet.direction.v);
         packet.scale = func_150ADA68() * input->scaleRange + input->scaleBase;
         first = (u32)func_150ADA20();
         packet.lifetime = first % (u32)(input->lifetimeRange + 1) + input->lifetimeBase;
-        packet.field28 = func_150ADA68() * input->field40 + input->field38;
-        packet.field2C = func_150ADA68() * input->field44 + input->field3C;
+        packet.size.first = func_150ADA68() * input->field40 + input->field38;
+        packet.size.second = func_150ADA68() * input->field44 + input->field3C;
         if (input->colorSelector != -1) {
             D_8008AC60[input->colorSelector](packet.colors);
         } else {

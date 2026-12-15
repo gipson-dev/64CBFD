@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Color effect allocation - 2026-12-15
+
+[Note 3081](WORKING_NOTES/3081-game-color-effect-match-20261215.md) covers `func_150CCEB0`. All 179 instructions match directly from C. The caller’s compiled object stayed identical after its packet layout and pointer return declaration were updated.
+
+Total **5,043 / 5,527 (91.24%)**, Game **4,370 / 4,854 (90.03%)**, zero address drift. **208 more** matches reach 95%.
+
+- [x] Check the color effect on allocation success and failure.
+- [ ] Resolve the two extra instructions and register differences in the best private `func_1511B51C` trial.
+- [ ] Check the matrix routine `func_15047390` against its exact callers.
+
 ## Vertex texture scaling - 2026-12-15
 
 [Note 3080](WORKING_NOTES/3080-game-texture-scale-match-20261215.md) covers `func_1511BB04`. All 188 instructions match directly from C. The caller and 82 other neighboring functions retain their compiled bytes.
@@ -7,7 +17,7 @@
 Total **5,042 / 5,527 (91.22%)**, Game **4,369 / 4,854 (90.01%)**, zero address drift. **209 more** matches reach 95%.
 
 - [x] Verify first-time setup, cached coordinates, both buffers and the caller’s floating-point arguments.
-- [ ] Inspect the 174-word slot for `func_1511B51C` and the caller `func_150BF760`.
+- [x] Inspect the 174-word slot for `func_1511B51C` and the caller `func_150BF760`.
 
 ## Indexed vertex pairs - 2026-12-15
 

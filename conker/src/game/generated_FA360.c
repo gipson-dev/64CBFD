@@ -2,10 +2,98 @@
 extern f32 D_800A07A4;
 extern u8 *D_80088870;
 
-/* Non-matching placeholders for the text-only asm slice asm/FA360.s. */
+/* Recovered effect routines and remaining placeholders for asm/FA360.s. */
 
-s32 func_150CCEB0() {
-    return 0;
+typedef struct { f32 x, y, z; } EffectPosition;
+typedef struct { f32 first, second; } EffectPair;
+typedef struct { f32 v[3]; } EffectDirection;
+typedef struct {
+    EffectPosition position;
+    EffectDirection direction;
+    f32 field18, scale;
+    u8 colors[4];
+    s32 lifetime;
+    EffectPair size;
+    f32 field30;
+    u8 privateTail34[4];
+} ColorEffectPacket;
+typedef struct {
+    u8 kind, reserved01;
+    u16 mode;
+    s16 duration;
+    u8 reserved06[2];
+    s32 value;
+    u32 flags;
+    u8 red, green, blue, alpha;
+    EffectPair size;
+    EffectPosition position, rotation, velocity;
+    u32 allocationFlags;
+    u8 first, second, variant, setup;
+    u8 reserved48[0x10];
+} ColorEffectRequest;
+typedef struct {
+    EffectDirection direction;
+    f32 scale, field10;
+    EffectPosition spin;
+    u8 reserved20[4];
+    EffectPosition rotation;
+    f32 field30, field34, field38, field3C;
+} ColorEffectMotion;
+extern f32 D_800A0710, D_800A0714, D_800A0718, D_800A071C;
+extern f32 D_800A0720, D_800A0724, D_800A0728, D_800A072C;
+extern f32 D_800A0730, D_800A0734, D_800A0738, D_800A073C;
+extern f32 D_800A0740, D_800A0744, D_800A0748;
+f32 func_150ADA68(void);
+void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Seed the color effect and copy the motion block only if allocation succeeds. */
+void *func_150CCEB0(ColorEffectPacket *packet, u8 channel, u8 context) {
+    u8 *effect;
+    ColorEffectRequest request;
+    ColorEffectMotion motion;
+
+    /* Preserve the untouched descriptor bytes and motion gap at +0x20. */
+    request.kind = 0x57;
+    request.mode = 0x2D03;
+    request.duration = packet->lifetime;
+    request.value = 0;
+    request.flags = 0;
+    request.red = packet->colors[0];
+    request.green = packet->colors[1];
+    request.blue = packet->colors[2];
+    request.alpha = 255;
+    request.size = packet->size;
+    request.position = packet->position;
+    request.rotation.x = func_150ADA68() * 360.0f;
+    request.rotation.y = func_150ADA68() * 360.0f;
+    request.rotation.z = func_150ADA68() * 360.0f;
+    request.velocity.x = 0.0f;
+    request.velocity.y = 0.0f;
+    request.velocity.z = 0.0f;
+    request.allocationFlags = 0xC03E1;
+    request.first = packet->colors[3];
+    request.second = 255;
+    request.variant = 0;
+    request.setup = 6;
+    motion.direction = packet->direction;
+    motion.field3C = packet->field30;
+    motion.field10 = packet->field18;
+    motion.scale = packet->scale;
+    motion.spin.x = (func_150ADA68() * D_800A0710 + D_800A0714) * D_800A0718;
+    motion.spin.y = (func_150ADA68() * D_800A071C + D_800A0720) * D_800A0724;
+    motion.spin.z = (func_150ADA68() * D_800A0728 + D_800A072C) * D_800A0730;
+    motion.rotation.x = 0.0f;
+    motion.rotation.y = (func_150ADA68() * 206.0f + 58.0f) * D_800A0734;
+    motion.rotation.z = func_150ADA68() * 360.0f;
+    motion.field30 = 0.0f;
+    motion.field34 = func_150ADA68() * D_800A0738 * D_800A073C;
+    motion.field38 = (func_150ADA68() * D_800A0740 + D_800A0744) * D_800A0748;
+    effect = func_1513D524(&request, 0x13, 0x1E, 0, 0x11, 0, sizeof(motion), channel, context);
+    if (effect != NULL) {
+        memcpy(effect + 0x110, &motion, sizeof(motion));
+    }
+    return effect;
 }
 
 s32 func_150CD17C() {
@@ -26,7 +114,6 @@ typedef struct {
     u8 retained118[0x38];
 } TransformedQuadOwner150CD59C;
 void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
-void *memcpy(void *, const void *, u32);
 void func_150A8050(f32 [4][4], f32, f32, f32);
 void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
 
