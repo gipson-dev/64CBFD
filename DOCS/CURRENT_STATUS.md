@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Color callbacks - 2026-12-15
+
+[Note 3058](WORKING_NOTES/3058-game-color-callbacks-match-20261215.md) covers the two fixed colors in `func_1515F338` and `func_1515F5C4` and the sine-driven color in `func_1515F850`. All 526 words match directly from C.
+
+Total **5,020 / 5,527 (90.83%)**, Game **4,347 / 4,854 (89.56%)**, zero address drift. **231 more** matches reach 95%.
+
+- [x] Verify the two dispatchers, channel updates, phase wrap and priority handling.
+- [ ] Check `func_1515E888` against the current build. Its original caller remains unmatched. Keep the 95% goal and private holds open.
+
 ## Ground effect emitter - 2026-12-15
 
 [Note 3057](WORKING_NOTES/3057-game-ground-emitter-match-20261215.md) covers `func_151CE6D0`, the last placeholder in `generated_1FA770.c`. All 212 words match after binding three float constants with six relocation guards.
@@ -7,8 +16,8 @@
 Total **5,017 / 5,527 (90.77%)**, Game **4,344 / 4,854 (89.49%)**, zero address drift. **234 more** matches reach 95%.
 
 - [x] Check visibility, attempted emissions, ground hits and misses, and the selector 33 dispatch path.
-- [ ] Check `func_1515F338` against the current build. Keep the 95% goal and the private holds open.
-- [ ] Verify the table callback arguments for `func_1515F338` and `func_1515F5C4` together.
+- [x] Qualified all three color callbacks in Note 3058. The 95% goal continues.
+- [x] Both pointers now pass through the table with no change to the dispatcher instructions.
 
 ## Area sampler - 2026-12-15
 

@@ -14,7 +14,7 @@ typedef struct ShapeMeasureNode {
 } ShapeMeasureNode;
 
 
-extern void (*D_8008B0C0[])();
+extern void (*D_8008B0C0[])(u8 *, u8 *);
 extern s32 D_800DCD7C;
 extern u8 D_800DCD20[];
 extern u8 D_800DCD27;
@@ -372,28 +372,99 @@ void func_1515F2B8(u8 *arg0, s32 arg1) {
     func_1505D024((struct127 *)arg0, 0x6001D, *(u16 *) (arg0 + 0x7A), -1);
 }
 
+/* Forward both incoming pointers through the three-entry color table. */
 void func_1515F2E8(u8 *arg0, u8 *arg1) {
     if (*(arg0 + 0x3B) == 1) {
         s32 idx = *(s32 *) (arg1 + 0x1C);
 
         if (idx >= 0) {
             if (idx < 3) {
-                D_8008B0C0[idx]();
+                D_8008B0C0[idx](arg0, arg1);
             }
         }
     }
 }
 
-s32 func_1515F338() {
-    return 0;
+extern f32 D_800DCD94, D_800DCD98, D_800DCD9C, D_800DCDA0;
+extern f32 D_800A6530, D_800BE9A4;
+f32 func_15144B68(f32);
+
+/* Each channel moves halfway toward its target. If the floating value is
+ * already there, keep the published byte. Submit all three at priority zero. */
+void func_1515F338(u8 *actor, u8 *settings) {
+    u8 red, green, blue;
+
+    red = D_800DCD20[0];
+    green = D_800DCD20[1];
+    blue = D_800DCD20[2];
+
+    if (D_800DCD94 != 97.0f) {
+        D_800DCD94 += (97.0f - D_800DCD94) * 0.5f;
+        red = (u8)(u32)D_800DCD94;
+    }
+    if (D_800DCD98 != 96.0f) {
+        D_800DCD98 += (96.0f - D_800DCD98) * 0.5f;
+        green = (u8)(u32)D_800DCD98;
+    }
+    if (D_800DCD9C != 98.0f) {
+        D_800DCD9C += (98.0f - D_800DCD9C) * 0.5f;
+        blue = (u8)(u32)D_800DCD9C;
+    }
+    func_1515D4D4(red, green, blue, 0);
 }
 
-s32 func_1515F5C4() {
-    return 0;
+void func_1515F5C4(u8 *actor, u8 *settings) {
+    u8 red, green, blue;
+
+    red = D_800DCD20[0];
+    green = D_800DCD20[1];
+    blue = D_800DCD20[2];
+
+    if (D_800DCD94 != 229.0f) {
+        D_800DCD94 += (229.0f - D_800DCD94) * 0.5f;
+        red = (u8)(u32)D_800DCD94;
+    }
+    if (D_800DCD98 != 253.0f) {
+        D_800DCD98 += (253.0f - D_800DCD98) * 0.5f;
+        green = (u8)(u32)D_800DCD98;
+    }
+    if (D_800DCD9C != 160.0f) {
+        D_800DCD9C += (160.0f - D_800DCD9C) * 0.5f;
+        blue = (u8)(u32)D_800DCD9C;
+    }
+    func_1515D4D4(red, green, blue, 0);
 }
 
-s32 func_1515F850() {
-    return 0;
+/* Sample the current phase before advancing it for the next update. */
+void func_1515F850(u8 *actor, u8 *settings) {
+    f32 wave;
+    f32 targetRed, targetGreen, targetBlue;
+    u8 color[3];
+
+    color[0] = D_800DCD20[0];
+    color[1] = D_800DCD20[1];
+    color[2] = D_800DCD20[2];
+
+    wave = sinf(D_800DCDA0);
+    targetRed = wave * 29.5f + 127.5f;
+    targetGreen = wave * 71.0f + 109.0f;
+    targetBlue = wave * 26.0f + 26.0f;
+    D_800DCDA0 += D_800A6530 * D_800BE9A4;
+    D_800DCDA0 = func_15144B68(D_800DCDA0);
+
+    if (D_800DCD94 != targetRed) {
+        D_800DCD94 += (targetRed - D_800DCD94) * 0.5f;
+        color[0] = (u8)(u32)D_800DCD94;
+    }
+    if (D_800DCD98 != targetGreen) {
+        D_800DCD98 += (targetGreen - D_800DCD98) * 0.5f;
+        color[1] = (u8)(u32)D_800DCD98;
+    }
+    if (D_800DCD9C != targetBlue) {
+        D_800DCD9C += (targetBlue - D_800DCD9C) * 0.5f;
+        color[2] = (u8)(u32)D_800DCD9C;
+    }
+    func_1515D4D4(color[0], color[1], color[2], 0);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515FB70.s")
