@@ -103,20 +103,24 @@ Gfx *func_1510CDB8(Gfx *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-s32 func_1510CE60(void *data, s32 unresolvedOnly, s32 retain, s32 priority, s32 *output) {
-    u8 tracked[0x3CB];
-    s8 *command = data;
-    s32 i;
-    s32 count;
-    s32 failed = 0;
-    s32 adjustment;
-    s32 extent;
-    u32 resource;
-    /* Retail retains these scratch values between texture commands. */
-    u32 address;
+s32 func_1510CE60(void *volatile data, s32 unresolvedOnly, s32 retain, s32 priority, s32 *volatile output) {
     s16 *list;
+    s32 i;
+    /* A failed lookup can leave the previous extent intact. */
+    s32 extent;
+    s32 adjustment;
+    u32 resource;
+    s32 failed = 0;
+    /* Tagged commands reuse the last resolver result. */
+    u32 address;
+    s8 *first;
+    s32 count;
+    s32 listLength;
     s32 id;
+    s32 byteIndex;
     u32 bit;
+    u8 tracked[0x3CB];
+    s8 *command;
 
     if (output != NULL) {
         for (i = 0; i < (s32)sizeof(tracked); i++) {
@@ -124,60 +128,73 @@ s32 func_1510CE60(void *data, s32 unresolvedOnly, s32 retain, s32 priority, s32 
         }
         count = 0;
     }
-    while (*command != -0x21) {
-        if (*command == -3) {
-            resource = *(u32 *)(command + 4);
-            if ((!unresolvedOnly || (resource & 0xFF000000) == 0)
-                && (resource & 0xFF000000) < 0x06000000) {
-                adjustment = (s32)resource >> 22;
-                if ((resource & 0x0F000000) == 0) {
+
+    /* Read the first opcode before entering the indexed command scan. */
+    i = 0;
+    first = data;
+    command = first;
+    if (*first != -0x21) {
+        do {
+            if (*command == -3) {
+                resource = *(u32 *)(command + 4);
+                if ((!unresolvedOnly || (resource & 0xFF000000) == 0)
+                    && (resource & 0xFF000000) < 0x06000000) {
+                    adjustment = (s32)resource >> 22;
+                    bit = resource & 0x0F000000;
                     resource &= 0xF03FFFFF;
-                    address = func_1510D0EC(resource, &extent, priority, retain);
-                    *(u32 *)(command + 4) = address;
-                    if (output != NULL) {
-                        bit = 1 << (resource & 7);
-                        if ((tracked[resource >> 3] & bit) == 0) {
-                            tracked[resource >> 3] |= bit;
-                            count++;
+                    if (bit == 0) {
+                        address = func_1510D0EC(resource, &extent, priority, retain);
+                        *(u32 *)(command + 4) = address;
+                        if (output != NULL) {
+                            bit = 1 << (resource & 7);
+                            if ((tracked[(s32)resource >> 3] & bit) == 0) {
+                                tracked[(s32)resource >> 3] |= bit;
+                                count++;
+                            }
                         }
+                    } else {
+                        adjustment = 0;
                     }
-                } else {
-                    adjustment = 0;
-                }
-                if (address == 0x80000000) {
-                    failed = 1;
-                }
-                if (adjustment != 0) {
-                    resource = *(u32 *)(command + 4);
-                    if (adjustment & 1) {
-                        resource += (u32)extent - 0x200;
-                        *(u32 *)(command + 4) = resource;
-                    } else if (adjustment & 2) {
-                        resource += (u32)extent - 0x20;
-                        *(u32 *)(command + 4) = resource;
+                    if (address == 0x80000000) {
+                        failed = 1;
                     }
-                    *(u32 *)(command + 4) = resource | ((adjustment & 0x3C) << 22);
+                    if (adjustment != 0) {
+                        resource = *(u32 *)(command + 4);
+                        if (adjustment & 1) {
+                            resource += (u32)extent - 0x200;
+                            *(u32 *)(command + 4) = resource;
+                        } else if (adjustment & 2) {
+                            resource += (u32)extent - 0x20;
+                            *(u32 *)(command + 4) = resource;
+                        }
+                        *(u32 *)(command + 4) = resource | ((adjustment & 0x3C) << 22);
+                    }
                 }
             }
-        }
-        command += 8;
+            i++;
+            command = &((s8 (*)[8])data)[i][0];
+        } while (*command != -0x21);
     }
     if (output != NULL) {
-        list = allocate_memory((count + 1) * 2, 1, 0, 2);
+        /* The first halfword holds the number of distinct resource IDs. */
+        listLength = count + 1;
+        list = allocate_memory(listLength << 1, 1, 0, 2);
         *output = (s32)list;
         if (list != NULL) {
-            *list++ = count;
+            *list++ = listLength - 1;
+            byteIndex = 0;
             id = 0;
             bit = 1;
             i = 0;
             while (i != count) {
-                if (tracked[id >> 3] & bit) {
+                if (tracked[byteIndex] & bit) {
                     list[i++] = id;
                 }
-                if (bit == 0x80) {
-                    bit = 1;
-                } else {
+                if (bit != 0x80) {
                     bit <<= 1;
+                } else {
+                    bit = 1;
+                    byteIndex++;
                 }
                 id++;
             }
@@ -185,6 +202,7 @@ s32 func_1510CE60(void *data, s32 unresolvedOnly, s32 retain, s32 priority, s32 
     }
     return failed == 0;
 }
+
 
 /* Resolve a cached resource or load/decode it, then publish extent and usage. */
 u32 func_1510D0EC(s32 id, s32 *extent, s32 priority, s32 retain) {

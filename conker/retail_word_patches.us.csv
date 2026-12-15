@@ -57243,3 +57243,78 @@ generated_64120,func_1503A830,0xEB0,0x014FC021,0x030A7821,-,-,Rename angle regis
 generated_64120,func_1503A830,0xEB4,0x016C6821,0x01AC7021,-,-,Rename angle registers and normalize finite products,,,false
 generated_64120,func_1503A830,0xEBC,0xA618027C,0xA60F027C,-,-,Rename angle registers and normalize finite products,,,false
 generated_64120,func_1503A830,0xEC0,0xA60D0280,0xA60E0280,-,-,Rename angle registers and normalize finite products,,,false
+generated_139FC0,func_1510CE60,0x058,0x8FA20430,0x8FAF0430,-,-,Normalize first command pointer and opcode registers,,,false
+generated_139FC0,func_1510CE60,0x064,0x804F0000,0x81F80000,-,-,Normalize first command pointer and opcode registers,,,false
+generated_139FC0,func_1510CE60,0x070,0x11E10058,0x13010058,-,-,Normalize first command pointer and opcode registers,,,false
+generated_139FC0,func_1510CE60,0x074,0x00404825,0x01E04025,-,-,Normalize first command pointer and opcode registers,,,false
+generated_139FC0,func_1510CE60,0x078,0x80420000,0x81E20000,-,-,Normalize first command pointer and opcode registers,,,false
+generated_139FC0,func_1510CE60,0x088,0x8FB80434,0x8FB90434,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x08C,0x13000003,0x13200003,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x090,0x8D300004,0x8D100004,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x094,0x020BC824,0x020B7024,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x098,0x17200045,0x15C00045,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x09C,0x020B7024,0x020BC024,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0A4,0x01C1082B,0x0301082B,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0AC,0x00104583,0x00104D83,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0B4,0x02011824,0x02011024,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0C4,0x14600022,0x14400022,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0DC,0xAFA80420,0xAFA8002C,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0E0,0xAFA9002C,0xAFA90420,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0F4,0x8FA9002C,0x8FA8002C,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x0F8,0x8FA80420,0x8FA90420,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x108,0xAD220004,0xAD020004,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x10C,0x8FB80440,0x8FB90440,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x118,0x1300000E,0x1320000E,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x11C,0x0010C8C3,0x001070C3,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x120,0x27AE0030,0x27B80030,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x124,0x032E1821,0x01D81821,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x130,0x24180001,0x24190001,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x134,0x01F81004,0x01F91004,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x138,0x0082C824,0x00827024,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x13C,0x17200005,0x15C00005,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x140,0x00827025,0x0082C025,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x144,0xA06E0000,0xA0780000,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x150,0x00004025,0x00004825,-,-,Normalize texture cursor and adjustment registers and independent spills,,,false
+generated_139FC0,func_1510CE60,0x15C,0x31180001,0x31390001,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x164,0x51000013,0x51200013,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x168,0x8FAE0430,0x8FB90430,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x16C,0x13000006,0x13200006,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x170,0x8D300004,0x8D020004,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x178,0x020F8021,0x004F7021,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x17C,0x2610FE00,0x25C2FE00,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x184,0xAD300004,0xAD020004,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x188,0x31190002,0x31390002,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x190,0x8FAE0424,0x8FAF0424,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x194,0x020E8021,0x004F7021,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x198,0x2610FFE0,0x25C2FFE0,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x19C,0xAD300004,0xAD020004,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1A0,0x3118003C,0x3139003C,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1A4,0x00187D80,0x00197D80,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1A8,0x01F0C825,0x004F7025,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1AC,0xAD390004,0xAD0E0004,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1B0,0x8FAE0430,0x8FB90430,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1BC,0x01D84821,0x03194021,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1C0,0x81220000,0x81020000,-,-,Normalize resource adjustment temporaries and cursor addition order,,,false
+generated_139FC0,func_1510CE60,0x1E0,0x11E00023,0x11E00024,-,-,Spill and reload distinct count across allocation instead of recomputing from length,,,false
+generated_139FC0,func_1510CE60,0x1EC,0x24070002,0x24070002,-,-,Spill and reload distinct count across allocation instead of recomputing from length,0xAFAC040C,-,false
+generated_139FC0,func_1510CE60,0x1F8,0x8FB90440,0x8FAE0440,-,-,Spill and reload distinct count across allocation instead of recomputing from length,,,false
+generated_139FC0,func_1510CE60,0x1FC,0x8FAD0418,0x8FAC040C,-,-,Spill and reload distinct count across allocation instead of recomputing from length,,,false
+generated_139FC0,func_1510CE60,0x200,0x1040001B,0x8FAD0418,-,-,Spill and reload distinct count across allocation instead of recomputing from length,,,false
+generated_139FC0,func_1510CE60,0x204,0xAF220000,0x1040001A,-,-,Spill and reload distinct count across allocation instead of recomputing from length,,,false
+generated_139FC0,func_1510CE60,0x208,0x2606FFFF,0xADC20000,-,-,Spill and reload distinct count across allocation instead of recomputing from length,,,false
+generated_139FC0,func_1510CE60,0x210,0xA4460000,0xA44C0000,-,-,Spill and reload distinct count across allocation instead of recomputing from length,,,false
+generated_139FC0,func_1510CE60,0x214,0x24470002,0x24460002,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x218,0x00002025,0x24030001,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x21C,0x24030001,0x00005025,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x224,0x00005025,0x00002025,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x22C,0x24080080,0x24070080,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x230,0x904E0000,0x90580000,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x238,0x00EFC821,0x00CF7021,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x23C,0x01C3C024,0x0303C824,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x240,0x13000003,0x13200003,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x244,0x00037040,0x0003C040,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x248,0xA7240000,0xA5C40000,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x250,0x10680003,0x10670003,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x254,0x01402825,0x25450001,-,-,Compare written plus one with list length instead of written with count,,,false
+generated_139FC0,func_1510CE60,0x25C,0x01C01825,0x03001825,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
+generated_139FC0,func_1510CE60,0x268,0x14A6FFF1,0x14B0FFF1,-,-,Compare written plus one with list length instead of written with count,,,false
