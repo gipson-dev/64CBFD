@@ -56765,3 +56765,481 @@ generated_64120,func_150379DC,0x654,0x16E1000D,0x16E1000F,-,-,Restore the common
 generated_64120,func_150379DC,0x67C,0x50400004,0x50400006,-,-,Restore the common epilogue jump and action return delays,,,false
 generated_64120,func_150379DC,0x688,0x2445FFFF,0x2445FFFF,-,-,Restore the common epilogue jump and action return delays,0x10000002,-,false
 generated_64120,func_150379DC,0x68C,0x8FBF0084,0x8FBF0084,-,-,Restore the common epilogue jump and action return delays,0x8FBF0084,-,false
+generated_64120,func_1503A830,0x010,0x8E0E01D4,0x8E0F01D4,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x014,0x3C030000,0x3C020000,R_MIPS_HI16:D_800C3FD0,R_MIPS_HI16:D_800C3FD0,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x018,0x24060001,0x24420000,-,R_MIPS_LO16:D_800C3FD0,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x01C,0x11C003A9,0x11E003A9,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x020,0x24630000,0x3C010000,R_MIPS_LO16:D_800C3FD0,R_MIPS_HI16:D_800C3FE8,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x024,0xC4660000,0xC4440000,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x028,0x3C020000,0x240B0008,R_MIPS_HI16:D_800C3FE8,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x02C,0x24420000,0x240C0001,R_MIPS_LO16:D_800C3FE8,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x030,0xE4460000,0xE4240000,-,R_MIPS_LO16:D_800C3FE8,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x034,0xC46A0004,0xC4480004,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x038,0x24180008,0x240D0001,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x03C,0x24190001,0x240E0001,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x040,0xE44A0004,0xE4280004,-,R_MIPS_LO16:D_800C3FE8,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x044,0xC4640008,0xC44A0008,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x048,0x240A0001,0x3C010000,-,R_MIPS_HI16:D_800C3FE8,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x04C,0x240F0001,0x24190001,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x050,0xE4440008,0xE42A0008,-,R_MIPS_LO16:D_800C3FE8,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x058,0x240C0001,0xAFAB00A0,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x064,0xAFB800A0,0x24030001,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x068,0xAFB90094,0xAFAC0094,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x06C,0xAFAA0090,0xAFAD0090,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x074,0xAFAF0084,0xAFAE0084,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x07C,0xAFAC0080,0xAFB90080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x0F4,0x00085880,0x0008C080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x0F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80098660,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x0FC,0x002B0821,0x00380821,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x100,0x8C2B0100,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80098660,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x104,0x01600008,0x03000008,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x154,0x00003025,0x00001825,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x158,0x10C00013,0x10600013,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x160,0x3C0D0000,0x3C0A0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x168,0x25AD0000,0x254A0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x16C,0x020D3823,0x020A3823,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x178,0x44814000,0x44813000,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x19C,0xE7A80010,0xE7A60010,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1AC,0x3C180000,0x3C0B0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1B4,0x27180000,0x256B0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1B8,0x0218C823,0x020B6023,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1C0,0x0321001A,0x0181001A,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1C4,0x00005012,0x00006812,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1C8,0x000A7880,0x000D7080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1CC,0x01EA7823,0x01CD7023,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1D0,0x000F7880,0x000E7080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1D4,0x01EA7821,0x01CD7021,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1D8,0x000F7880,0x000E7080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1DC,0x01EA7823,0x01CD7023,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1E0,0x000F7880,0x000E7080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1E4,0x01EA7823,0x01CD7023,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1E8,0x000F7880,0x000E7080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1EC,0x01F86021,0x01CBC821,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1F0,0xAFAA0044,0xAFAD0040,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1F4,0x8D8B01D4,0x8F3801D4,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1F8,0x00056980,0x00055180,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x1FC,0x44803000,0x44802000,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x200,0x016D3821,0x030A3821,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x204,0x44805000,0x44804000,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x208,0x44802000,0x44805000,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x20C,0x44804000,0x44803000,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x214,0xE4E6002C,0xE4E4002C,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x218,0xE4EA001C,0xE4E8001C,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x21C,0xE4E4000C,0xE4EA000C,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x220,0xE7A800D0,0xE7A600D0,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x224,0xE7A800C8,0xE7A600C8,-,-,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x250,0x8FAB0084,0x8FAD0084,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x258,0x92030276,0x92020276,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x25C,0x24010001,0x24090003,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x260,0x1460005B,0x3C030000,-,R_MIPS_HI16:D_800BE9E4,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x264,0x00000000,0x1440005A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x268,0x860E027A,0x24010001,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x26C,0x82190284,0x860F027A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x270,0x860F027E,0x820C0284,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x274,0x82180285,0x860E027E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x278,0x01D95023,0x820B0285,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x27C,0xA60A027A,0x01EC6823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x280,0x860B027C,0xA60D027A,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x284,0x820D0286,0x8618027C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x288,0x820A0287,0x820A0286,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x28C,0x86190280,0x820D0287,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x290,0x01F86023,0x860C0280,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x294,0x016D7023,0x01CBC823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x298,0x032A7823,0x030A7823,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x29C,0xA60C027E,0x018D7023,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2A0,0xA60E027C,0xA619027E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2A4,0xA60F0280,0xA60F027C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2A8,0x3C030000,0xA60E0280,R_MIPS_HI16:D_800BE9E4,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2B0,0x24090003,0x96020278,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2B4,0x96020278,0x2881001E,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2BC,0x00036080,0x0003C880,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2C0,0x0002C203,0x00023203,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2C4,0x030C3023,0x00D93023,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2C8,0x304B00FF,0x304500FF,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2CC,0x00067200,0x0006C200,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2D0,0x2881001E,0x00005812,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2D4,0x00006812,0x00AB2821,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2D8,0x016D2821,0x03055025,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2DC,0x01C5C825,0x1020000C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2E0,0x1020000C,0xA60A0278,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2E4,0xA6190278,0x44842000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2E8,0x44843000,0x3C014F80,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2EC,0x3C014F80,0x04810004,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2F0,0x04810004,0x46802220,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2F4,0x468032A0,0x44815000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2F8,0x44812000,0x00000000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x2FC,0x00000000,0x460A4200,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x300,0x46045280,0x3C0141F0,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x304,0x3C0141F0,0x44813000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x308,0x44814000,0x10000002,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x30C,0x10000002,0x46064303,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x310,0x46085303,0x46000306,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x314,0x46000306,0x30A400FF,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x318,0x30A400FF,0xAFA4003C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x31C,0xAFA40040,0xAFA60074,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x320,0xAFA60074,0xAFA700E4,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x324,0xAFA700E4,0xAFA800F4,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x328,0xAFA800F4,0x0C000000,-,R_MIPS_26:func_15048A40,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x32C,0x0C000000,0xE7AC0064,R_MIPS_26:func_15048A40,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x330,0xE7AC0064,0x8FA4003C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x334,0x8FA40040,0x0C000000,-,R_MIPS_26:func_150489B0,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x338,0x0C000000,0xE7A00070,R_MIPS_26:func_150489B0,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x33C,0xE7A00070,0x3C014130,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x340,0x3C014130,0xC7AC0064,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x344,0xC7AC0064,0x44812000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x348,0x44813000,0xC7AA0070,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x34C,0xC7A40070,0x8FA60074,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x350,0x8FAD0074,0x460C2082,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x354,0x460C3082,0x30C400FF,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x358,0x31A400FF,0x46025202,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x35C,0x46041282,0x00000000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x360,0x00000000,0x46020102,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x364,0x46001182,0x4600418D,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x368,0x4600520D,0x4600228D,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x36C,0x4600310D,0x440C3000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x370,0x44184000,0x440E5000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x374,0x440B2000,0xA20C0284,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x378,0xA2180284,0xA20E0285,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x37C,0xA20B0285,0xE7A20038,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x380,0xE7A2003C,0x0C000000,-,R_MIPS_26:func_15048A40,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x384,0x0C000000,0xAFA4003C,R_MIPS_26:func_15048A40,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x388,0xAFA40040,0x8FA4003C,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x38C,0x8FA40040,0x0C000000,-,R_MIPS_26:func_150489B0,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x390,0x0C000000,0xE7A00070,R_MIPS_26:func_150489B0,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x394,0xE7A00070,0xC7A20038,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x398,0xC7A2003C,0xC7A80070,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x39C,0xC7AA0070,0x8FA700E4,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3A0,0x8FA700E4,0x8FA800F4,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3A4,0x8FA800F4,0x46024182,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3A8,0x460A1202,0x00000000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3AC,0x96040282,0x46020282,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3B0,0x46001102,0x4600310D,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3B4,0x4600418D,0x4600520D,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3B8,0x4600228D,0x44192000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3BC,0x44193000,0x440A4000,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3C0,0x440F5000,0xA2190286,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3C4,0xA2190286,0xA20A0287,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3CC,0xA20F0287,0x96040282,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3D0,0x1461003A,0x5441003B,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3D4,0x00601025,0x24010002,-,-,Schedule paired oscillation and timer and mode comparisons,,,false
+generated_64120,func_1503A830,0x3D8,0x96180278,0x960F0278,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x3E0,0x5700000F,0x55E0000F,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x400,0x820B0287,0x820D0287,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x404,0x00006810,0x00007010,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x410,0x016D7021,0x01AE5821,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x414,0xA20E0287,0xA20B0287,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x44C,0x820F0287,0x820A0287,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x450,0x44824000,0x44823000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x454,0x03235021,0x0323C021,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x458,0x01E3C021,0x01437821,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x45C,0x468041A0,0x46803120,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x460,0xA20A0285,0xA2180285,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x464,0xA2180287,0xA20F0287,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x474,0xE7A600D0,0xE7A400D0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x478,0x820B0285,0x820D0285,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x47C,0x448B2000,0x448D5000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x484,0x468022A0,0x46805220,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x488,0xE7AA00C8,0xE7A800C8,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x48C,0x820D0286,0x820E0286,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x490,0x448D4000,0x448E3000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x498,0x468041A0,0x46803120,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x49C,0xE7A600D4,0xE7A400D4,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x4A0,0x820E0287,0x820B0287,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x4A4,0x448E2000,0x448B5000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x4AC,0x468022A0,0x46805220,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x4B0,0xE7AA00CC,0xE7A800CC,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x4F8,0x3C0A0000,0x3C180000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x504,0x914A0000,0x93180000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x510,0x000A7880,0x00185080,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x514,0x006FC021,0x006A7821,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x518,0x8F0203E8,0x8DE503E8,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x51C,0x10400007,0x10A00007,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x520,0x24450080,0x24A50080,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x55C,0x8E0501D4,0x8E0201D4,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x564,0x10A0007F,0x1040007F,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x568,0x00AC1021,0x004C1021,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x56C,0xC4480030,0xC4460030,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x574,0xE4280000,0xE4260000,R_MIPS_LO16:D_800C3FE8,R_MIPS_LO16:D_800C3FE8,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x578,0xC4460034,0xC4440034,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x57C,0x3C010000,0xE4240004,R_MIPS_HI16:D_800C3FE8,R_MIPS_LO16:D_800C3FE8,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x580,0xE4260004,0xC44A0038,R_MIPS_LO16:D_800C3FE8,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x584,0xC4440038,0x3C010000,-,R_MIPS_HI16:D_800C3FE8,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x588,0x3C010000,0xE42A0008,R_MIPS_HI16:D_800C3FE8,R_MIPS_LO16:D_800C3FE8,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x58C,0xE4240008,0x96040282,R_MIPS_LO16:D_800C3FE8,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x590,0x10000074,0x10000075,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x594,0x96040282,0x3401FFFF,-,-,Rename basis pointers and share vector address high half,,,false
+generated_64120,func_1503A830,0x5A0,0x960B0084,0x960D0084,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5A8,0x24180001,0x240F0001,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5AC,0x5561002A,0x55A1002A,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5B4,0x960D0278,0x960E0278,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5BC,0x3C0B0000,0x3C0D0000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5C0,0x15A0000F,0x15C0000F,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5C8,0x820E0284,0x820B0284,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5D0,0x240FFFEC,0x240AFFEC,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5D4,0x24180001,0x240F0001,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5D8,0x01D95023,0x0179C023,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5DC,0xA20A0284,0xA2180284,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5F0,0xA20F0284,0xA20A0284,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x5FC,0xA6180278,0xA60F0278,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x600,0x8D6B0000,0x8DAD0000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x60C,0x01690019,0x01A90019,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x610,0x00006812,0x00007012,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x614,0x018D7021,0x018E5821,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x618,0xA20E0284,0xA20B0284,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x63C,0x820A0287,0x82180287,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x644,0x240F0001,0x240A0001,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x648,0xA20A0285,0xA2180285,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x650,0xAFAF008C,0xAFAA008C,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x658,0xAFB80084,0xAFAF0084,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x668,0x54410021,0x14410020,-,-,Fetch angle scales before actor offsets,,,false
+generated_64120,func_1503A830,0x66C,0x24010006,0x3C010000,-,R_MIPS_HI16:D_800986DC,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x670,0x820B0284,0xC4200000,-,R_MIPS_LO16:D_800986DC,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x674,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800986E0,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x678,0xC420017C,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E0,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x67C,0x448B5000,0x820D0284,-,-,Fetch angle scales before actor offsets,,,false
+generated_64120,func_1503A830,0x680,0x3C010000,0x448D4000,R_MIPS_HI16:.rodata,-,Fetch angle scales before actor offsets,,,false
+generated_64120,func_1503A830,0x684,0xC4220180,0x00000000,R_MIPS_LO16:.rodata,-,Fetch angle scales before actor offsets,,,false
+generated_64120,func_1503A830,0x688,0x46805220,0x468041A0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x68C,0x46004182,0x46003102,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x690,0xE7A600D0,0xE7A400D0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x698,0x448C2000,0x448C5000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6A0,0x468022A0,0x46805220,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6A4,0x46005202,0x46004182,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6A8,0xE7A800D4,0xE7A600D4,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6AC,0x820D0285,0x820E0285,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6B0,0x448D3000,0x448E2000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6B8,0x46803120,0x468022A0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6BC,0x46022282,0x46025202,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6C0,0xE7AA00C8,0xE7A800C8,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6C4,0x820E0287,0x820B0287,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6D0,0x448E4000,0x448B3000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6D8,0x468041A0,0x46803120,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6DC,0x46023102,0x46022282,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x6E0,0xE7A400CC,0xE7AA00CC,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x700,0x932A0078,0x93380078,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x704,0x1541000A,0x1701000A,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x714,0x44815000,0x44814000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x71C,0x44814000,0x44813000,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x724,0xE7AA00D0,0xE7A800D0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x72C,0xE7A800D4,0xE7A600D4,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x744,0x860F027E,0x860A027E,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x748,0x55E00003,0x55400003,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x77C,0x0083C023,0x00837823,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x784,0xA6180282,0xA60F0282,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x78C,0x8FAB0084,0x8FAD0084,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x794,0x5160008A,0x51A0008A,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x798,0x960F0282,0x960A0282,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x7A0,0x8FAE0080,0x8FAB0080,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x7A4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800986E4,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x7A8,0x318D0004,0x318E0004,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x7AC,0x11A00004,0x11C00004,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x7B4,0x15C0007D,0x1560007D,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x7C0,0xC4220184,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E4,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x808,0x240A0004,0x24180004,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x818,0xAFAA00A0,0xAFB800A0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x940,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800986E8,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x944,0xC4220188,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E8,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x9A0,0xAFAA00A0,0xAFB800A0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x9BC,0x960F0282,0x960A0282,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x9C8,0x15E0000C,0x1540000C,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x9CC,0x8FA60044,0x8FA60040,-,-,Move slot spill by one word,,,false
+generated_64120,func_1503A830,0x9E4,0x24180001,0x240F0001,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x9E8,0x240B0008,0x240D0008,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x9EC,0xAFB80090,0xAFAF0090,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x9F8,0xAFAB00A0,0xAFAD00A0,-,-,Rename orientation temporaries,,,false
+generated_64120,func_1503A830,0x9FC,0x8FAC0094,0x8FAC0090,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA04,0x00087080,0x00085880,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA08,0x11800004,0x1180004C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA10,0xC7A800D0,0x3C01C234,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA14,0xE7B200CC,0x44816000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA18,0xE7A800D4,0xC7A800D0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA1C,0x8FAD0090,0x3C014234,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA20,0x3C01C234,0xC7A600D0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA24,0xC7A600D0,0x460C403C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA28,0x11A0004A,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA2C,0x004E1021,0x45020006,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA30,0x44811000,0x44818000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA38,0xC7A400D0,0x44818000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA3C,0x4602303C,0x1000000A,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA40,0x00000000,0xE7AC00D0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA44,0x45020006,0x44818000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA48,0x44818000,0xC7A000D0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA4C,0x3C014234,0x4606803C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA50,0x44818000,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA54,0x1000000A,0x45000003,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA58,0xE7A200D0,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA5C,0x44818000,0x10000001,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA60,0xC7A000D0,0x46008006,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA64,0x4604803C,0xE7A000D0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA68,0x00000000,0x3C01C170,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA6C,0x45000003,0x44817000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA70,0x00000000,0x3C0141F0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA74,0x10000001,0xC7AA00D4,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA78,0x46008006,0x460E903C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA7C,0xE7A000D0,0xC7A800D4,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA80,0x3C01C170,0x45020004,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA84,0x44816000,0x44812000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA88,0x3C0141F0,0x1000000C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA8C,0xC7A800D4,0x46007486,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA90,0x460C903C,0x44812000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA94,0xC7A600D4,0x3C0141F0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA98,0x45020004,0x4612203C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xA9C,0x44815000,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAA0,0x1000000C,0x45020005,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAA4,0x46006486,0x46009006,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAA8,0x44815000,0x44810000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAAC,0x3C0141F0,0x10000003,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAB0,0x4612503C,0x46000486,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAB4,0x00000000,0x46009006,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAB8,0x45020005,0x46000486,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xABC,0x46009006,0x460C503C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAC0,0x44810000,0x3C0141F0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAC4,0x10000003,0x45020004,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAC8,0x46000486,0x4608803C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xACC,0x46009006,0x10000008,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAD0,0x46000486,0xE7AC00D4,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAD4,0x4602403C,0x4608803C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAD8,0x3C0141F0,0xC7A000D4,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xADC,0x45020004,0x45000003,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAE0,0x4606803C,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAE4,0x10000008,0x10000001,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAE8,0xE7A200D4,0x46008006,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAEC,0x4606803C,0xE7A000D4,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAF0,0xC7A000D4,0xC7A600CC,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAF4,0x45000003,0xC7AA00CC,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAF8,0x00000000,0x460E303C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xAFC,0x10000001,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB00,0x46008006,0x45020004,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB04,0xE7A000D4,0x44812000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB08,0xC7A400CC,0x1000000C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB0C,0xC7A800CC,0xE7AE00CC,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB10,0x460C203C,0x44812000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB14,0x00000000,0x3C0141F0,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB18,0x45020004,0xC7A000CC,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB1C,0x44815000,0x460A203C,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB20,0x1000000C,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB24,0xE7AC00CC,0x45000004,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB28,0x44815000,0x00000000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB2C,0x3C0141F0,0x44810000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB30,0xC7A000CC,0x10000002,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB34,0x4608503C,0xE7A000CC,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB38,0x00000000,0xE7A000CC,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB3C,0x45000004,0x3C01C234,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB40,0x00000000,0x44816000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB44,0x44810000,0x3C01C170,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB48,0x10000002,0x8FAE0094,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB4C,0xE7A000CC,0x44817000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB50,0xE7A000CC,0x3C014234,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB54,0x3C01C234,0x44818000,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB58,0x44811000,0x11C00004,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB5C,0x3C01C170,0x004B1021,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB60,0x8C420000,0xC7A800D0,R_MIPS_LO16:D_800D1C90,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB64,0x44816000,0xE7B200CC,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB68,0x3C014234,0xE7A800D4,-,-,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB6C,0x44818000,0x8C420000,-,R_MIPS_LO16:D_800D1C90,Clamp each channel before applying the mirror copy,,,false
+generated_64120,func_1503A830,0xB90,0x804A002C,0x8058002C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBA4,0x46064102,0x46083102,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBAC,0x46102383,0x46102083,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBB0,0x804A002C,0x8058002C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBB4,0xC7A600D0,0xC7AA00D0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBB8,0x448A5000,0x44983000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBC0,0x46805220,0x46803220,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBC4,0x46064102,0x46085102,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBC8,0x46022383,0x460C2083,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBCC,0xC7AA00D4,0xC7A600D4,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBD0,0x44804000,0x44805000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBD4,0x8FAA00A0,0x8FB800A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBD8,0x460A403E,0x4606503E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBE4,0x8058002D,0x804F002D,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBE8,0x804F002C,0x804A002C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBEC,0x448F3000,0x448A4000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBF4,0x46803120,0x46804120,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xBF8,0x460A2202,0x46043282,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC00,0x46104003,0x46105003,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC04,0x8058002D,0x804F002D,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC08,0xC7AA00D4,0xC7A800D4,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC0C,0x44983000,0x448F3000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC18,0x460A2202,0x46044282,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC1C,0x46024003,0x460C5003,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC24,0x44802000,0x44804000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC2C,0x4606203E,0x4606403E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC3C,0x804B002E,0x804D002E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC44,0x448B5000,0x448D2000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC4C,0x46805220,0x468022A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC50,0x44815000,0x44812000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC54,0x46064102,0x460A3202,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC5C,0x460A2403,0x46044403,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC64,0xC7A400C8,0xC7A600C8,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC68,0x448C4000,0x448C5000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC70,0x468041A0,0x46805220,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC74,0x46043282,0x46083102,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC78,0x460C5403,0x460E2403,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC7C,0xC7A800CC,0xC7AA00CC,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC88,0x4608303E,0x460A303E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC94,0x804E002F,0x804B002F,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xC98,0x804D002E,0x804E002E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCA0,0x448D2000,0x448E4000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCA8,0x468022A0,0x46804120,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCAC,0x44812000,0x44814000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCB0,0x46085182,0x46045182,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCB8,0x46043083,0x46083303,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCBC,0x804E002F,0x804B002F,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCC0,0xC7A600CC,0xC7AA00CC,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCC4,0x448E5000,0x448B2000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCCC,0x46805220,0x468021A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCD0,0x46064102,0x46065202,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCD4,0x460C2083,0x460E4303,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCD8,0x4600028D,0x4600010D,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCE0,0x4600720D,0x4600128D,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCE4,0x44045000,0x44042000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCE8,0x4600118D,0x4600618D,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xCF4,0x4600810D,0x4600820D,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD04,0x004A082A,0x0058082A,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD0C,0x8FAF00A0,0x8FAA00A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD28,0x01E20019,0x01420019,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD2C,0x0000C012,0x00007812,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD30,0x00B85821,0x00AF6821,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD34,0xA60B027A,0xA60D027A,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD38,0x44044000,0x44045000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD40,0x8FAD00A0,0x8FAE00A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD44,0x8FAE00A0,0x8FAB00A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD5C,0x004D082A,0x004E082A,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD80,0x01C20019,0x01620019,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD88,0x00B95021,0x00B9C021,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD8C,0xA60A027C,0xA618027C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD98,0x8FB800A0,0x8FAF00A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xD9C,0x8FAB00A0,0x8FAD00A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xDB4,0x0058082A,0x004F082A,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xDD8,0x01620019,0x01A20019,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xDE0,0x00AC6821,0x00AC7021,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xDE4,0xA60D027E,0xA60E027E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xDE8,0x44042000,0x44044000,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xDF4,0x8FAA00A0,0x8FB800A0,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE30,0x01420019,0x03020019,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE34,0x00007812,0x00005012,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE38,0x00AFC021,0x00AA7821,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE3C,0xA6180280,0xA60F0280,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE40,0x8FAB008C,0x8FAD008C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE44,0x5160000A,0x51A0000A,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE48,0x960A0282,0x96180282,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE50,0x820D0285,0x820E0285,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE54,0x820E0286,0x820B0286,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE60,0xA60D027E,0xA60E027E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE64,0xA60E027C,0xA60B027C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE6C,0x960A0282,0x96180282,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE70,0x51400015,0x53000015,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE78,0x920F0276,0x920A0276,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE7C,0x55E00012,0x55400012,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE84,0x8618027A,0x860F027A,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE88,0x820B0284,0x820D0284,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE8C,0x860D027E,0x860E027E,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE90,0x820E0285,0x820B0285,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE94,0x030B6021,0x01ED6021,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xE9C,0x860A027C,0x8618027C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xEA0,0x820F0286,0x820A0286,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xEA8,0x860B0280,0x860D0280,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xEAC,0x01AEC821,0x01CBC821,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xEB0,0x014FC021,0x030A7821,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xEB4,0x016C6821,0x01AC7021,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xEBC,0xA618027C,0xA60F027C,-,-,Rename angle registers and normalize finite products,,,false
+generated_64120,func_1503A830,0xEC0,0xA60D0280,0xA60E0280,-,-,Rename angle registers and normalize finite products,,,false

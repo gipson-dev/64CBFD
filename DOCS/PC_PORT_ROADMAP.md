@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Paired actor orientation - 2026-12-15
+
+[Note 3070](WORKING_NOTES/3070-game-actor-orientation-match-20261215.md) covers `func_1503A830`. All 950 words match after 478 checked guard rows. The caller retains its original instructions.
+
+Total **5,032 / 5,527 (91.04%)**, Game **4,359 / 4,854 (89.80%)**, zero address drift. **219 more** matches reach 95%.
+
+- [x] Check timed modes, matrix projection, paired angles and the caller interface.
+- [ ] Recover `func_150A6360` from the byte-exact caller `func_15035714`.
+
 ## Orientation target query - 2026-12-15
 
 [Note 3069](WORKING_NOTES/3069-game-orientation-target-query-match-20261215.md) covers `func_150379DC`. IDO emits 436 words. The 441-word retail match uses 150 checked rows, including five scheduling insertions.
@@ -7,7 +16,7 @@
 Total **5,031 / 5,527 (91.03%)**, Game **4,358 / 4,854 (89.78%)**, zero address drift. **220 more** matches reach 95%.
 
 - [x] Check forced targets, rotating record search, linked lists and both caller sites.
-- [ ] Recover `func_1503A830` from its caller `func_1502BD84` and the verified orientation query.
+- [x] Recover `func_1503A830` from its caller `func_1502BD84` and the verified orientation query.
 
 ## Actor selection query - 2026-12-15
 

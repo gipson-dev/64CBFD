@@ -756,9 +756,346 @@ void func_1503A7F0(void) {
     func_1503A678();
 }
 
-s32 func_1503A830() {
-    return 0;
+extern s32 D_800BE9E4;
+extern u8 D_800C3FDC;
+extern f32 D_800C3FE0, D_800C3FE4;
+extern s8 *D_800D1C90[];
+s32 func_15022024(f32 *, f32 *, s32, s32);
+s32 func_1503195C(u8 *, s32, u32);
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+s32 func_150ADA20(void);
+
+#define LIMIT_ANGLE_1503A830(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+#define APPROACH_1503A830(field, angle) do { \
+    target = (s32)(angle); \
+    difference = target - (field); \
+    if ((difference < 0 ? -difference : difference) < step) { \
+        (field) = target; \
+    } else { \
+        (field) += step * (difference < 0 ? -1 : 1); \
+    } \
+} while (0)
+
+#define A830_TYPE (*(u8 *)(raw + 0x4))
+#define A830_ACTION (*(u16 *)(raw + 0x84))
+#define A830_MATRICES (*(f32 (**)[4][4])(raw + 0x1D4))
+#define A830_MODE (*(u8 *)(raw + 0x276))
+#define A830_PHASE (*(u16 *)(raw + 0x278))
+#define A830_TIMER (*(u16 *)(raw + 0x282))
+#define A830_FLAGS (*(u8 *)(raw + 0x2FB))
+#define A830_STATE (*(u8 **)(raw + 0x31C))
+#define A830_YAW0 (*(s16 *)(raw + 0x27A))
+#define A830_YAW1 (*(s16 *)(raw + 0x27C))
+#define A830_PITCH0 (*(s16 *)(raw + 0x27E))
+#define A830_PITCH1 (*(s16 *)(raw + 0x280))
+#define A830_OFFSETS0 (*(s8 *)(raw + 0x284))
+#define A830_OFFSETS1 (*(s8 *)(raw + 0x285))
+#define A830_OFFSETS2 (*(s8 *)(raw + 0x286))
+#define A830_OFFSETS3 (*(s8 *)(raw + 0x287))
+
+/* Update the paired yaw and pitch channels using the actor's selected matrix. */
+void func_1503A830(u8 *raw) {
+    s32 type;
+    s32 index;
+    s32 preferred;
+    s32 query = 1;
+    f32 (*matrix)[4];
+    f32 delta[3];
+    f32 yaw[2];
+    f32 pitch[2];
+    f32 leftYaw;
+    f32 rightYaw;
+    f32 leftPitch;
+    f32 rightPitch;
+    u8 padBC[8]; /* Preserve the original stack layout for the angle buffers. */
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 step;
+    s32 target;
+    s32 difference;
+    s32 mirror;
+    s32 clamp;
+    s32 direct;
+    s8 *limits;
+    s32 track;
+    s32 respectFlags;
+    s32 ticks;
+    s32 low;
+    s32 high;
+    f32 sine;
+    f32 cosine;
+    s32 i;
+    f32 scale;
+    u8 *link;
+    u8 *state;
+    struct113 *basis;
+    f32 (*root)[4][4];
+    s32 slot;
+
+    if (!A830_MATRICES) {
+        return;
+    }
+    /* The N64 address cast keeps each component load paired with its store. */
+    ((f32 *)(u32)D_800C3FE8)[0] = D_800C3FD0[0];
+    ((f32 *)(u32)D_800C3FE8)[1] = D_800C3FD0[1];
+    ((f32 *)(u32)D_800C3FE8)[2] = D_800C3FD0[2];
+    type = A830_TYPE;
+    preferred = 256;
+    step = 8;
+    mirror = 1;
+    clamp = 1;
+    direct = 0;
+    track = 1;
+    respectFlags = 1;
+    switch (type) {
+        case 154: index = 13; break;
+        case 146: index = 3; break;
+        case 82: index = 0; break;
+        case 21: index = 3; break;
+        case 84: index = 29; break;
+        case 69: index = 3; break;
+        case 24:
+        case 30:
+            index = 2;
+            if (type == 30) {
+                preferred = 34;
+            }
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 130:
+        case 150:
+            index = 12;
+            query = 0;
+            break;
+        default:
+            return;
+    }
+    if (query) {
+        func_150379DC(D_800C3FE8, index, index, (raw - D_800CC2D0) / 0x32C, 90.0f, preferred, 0);
+    }
+    slot = (raw - D_800CC2D0) / 0x32C;
+    matrix = (*(f32 (**)[4][4])(D_800CC2D0 + slot * 0x32C + 0x1D4))[index];
+    matrix[3][3] = 1.0f;
+    matrix[2][3] = 0.0f;
+    matrix[1][3] = 0.0f;
+    matrix[0][3] = 0.0f;
+    yaw[0] = pitch[0] = 0.0f;
+
+    if (A830_TIMER == 0) {
+        A830_PHASE = 0;
+        A830_OFFSETS0 = 0;
+        A830_OFFSETS1 = 0;
+        A830_OFFSETS2 = 0;
+        A830_OFFSETS3 = 0;
+    }
+    if (A830_TIMER) {
+        track = 0;
+        if (!A830_MODE) {
+            /* Remove the previous oscillation before applying the next pair. */
+            A830_YAW0 -= A830_OFFSETS0;
+            A830_PITCH0 -= A830_OFFSETS1;
+            A830_YAW1 -= A830_OFFSETS2;
+            A830_PITCH1 -= A830_OFFSETS3;
+            high = (A830_PHASE >> 8) - D_800BE9E4 * 4;
+            low = (A830_PHASE & 255) + D_800BE9E4 * 3;
+            A830_PHASE = (u32)high * 256 | low;
+            scale = A830_TIMER < 30 ? (f32)A830_TIMER / 30.0f : 1.0f;
+            low &= 255;
+            sine = func_15048A40(low);
+            cosine = func_150489B0(low);
+            A830_OFFSETS0 = (s32)((11.0f * scale) * sine);
+            A830_OFFSETS1 = (s32)((11.0f * scale) * cosine);
+            high &= 255;
+            sine = func_15048A40(high);
+            cosine = func_150489B0(high);
+            A830_OFFSETS2 = (s32)((11.0f * scale) * sine);
+            A830_OFFSETS3 = (s32)((11.0f * scale) * cosine);
+        } else if (A830_MODE == 1) {
+            if (!A830_PHASE) {
+                A830_PHASE = 1;
+                A830_OFFSETS3 += func_150ADA20() % 20U;
+            }
+            ticks = A830_TIMER < 174 ? A830_TIMER / 6 + 1 : 30;
+            A830_OFFSETS0 = 0;
+            A830_OFFSETS1 += ticks;
+            A830_OFFSETS3 += ticks;
+            A830_OFFSETS2 = A830_OFFSETS0;
+            direct = 1;
+            yaw[0] = A830_OFFSETS0;
+            pitch[0] = A830_OFFSETS1;
+            yaw[1] = A830_OFFSETS2;
+            pitch[1] = A830_OFFSETS3;
+        } else if (A830_MODE == 2) {
+            track = 1;
+            link = (u8 *)func_1503195C(raw, 43, 0);
+            if (link && (state = *(u8 **)(link + 0x48)) &&
+                (basis = ((struct113 **)(state + 0x3E8))[D_800BE9C0])) {
+                func_15043FF0((vertex *)D_800C3FE8, basis + 2);
+                respectFlags = 0;
+            }
+        } else if (A830_MODE == 3) {
+            /* Here the phase selects an attachment matrix. */
+            i = A830_PHASE;
+            if (i != -1 && (root = A830_MATRICES)) {
+                D_800C3FE8[0] = root[i][3][0];
+                D_800C3FE8[1] = root[i][3][1];
+                D_800C3FE8[2] = root[i][3][2];
+            }
+        } else if (A830_MODE == 4) {
+            if (A830_ACTION == 0x26) {
+                if (!A830_PHASE) {
+                    A830_OFFSETS0 -= D_800BE9E4;
+                    if (A830_OFFSETS0 < -20) {
+                        A830_OFFSETS0 = -20;
+                        A830_PHASE = 1;
+                    }
+                } else {
+                    A830_OFFSETS0 += D_800BE9E4 * 3;
+                    if (A830_OFFSETS0 > 20) {
+                        A830_OFFSETS0 = 20;
+                        A830_PHASE = 0;
+                    }
+                }
+                A830_OFFSETS3 = 0;
+                A830_OFFSETS2 = A830_OFFSETS0;
+                A830_OFFSETS1 = A830_OFFSETS3;
+                direct = 1;
+            } else {
+                A830_TIMER = 0;
+                track = 1;
+            }
+        } else if (A830_MODE == 5) {
+            yaw[0] = A830_OFFSETS0 * (45.0f / 127.0f);
+            yaw[1] = A830_OFFSETS2 * (45.0f / 127.0f);
+            pitch[0] = A830_OFFSETS1 * (30.0f / 127.0f);
+            pitch[1] = A830_OFFSETS3 * (30.0f / 127.0f);
+            clamp = 0;
+            mirror = 0;
+        } else if (A830_MODE == 6) {
+            if (A830_STATE[0x78] == 42) {
+                pitch[0] = 30.0f;
+                yaw[0] = -6.0f;
+                yaw[1] = 6.0f;
+            } else {
+                pitch[0] = yaw[1] = yaw[0] = 0.0f;
+                if (!A830_PITCH0) {
+                    A830_MODE = 0;
+                }
+            }
+            mirror = 0;
+            pitch[1] = pitch[0];
+        }
+        if (A830_TIMER != 0xFFFF) {
+            if (A830_TIMER >= D_800BE9E4) {
+                A830_TIMER -= D_800BE9E4;
+            } else {
+                A830_TIMER = 0;
+            }
+        }
+    }
+    if (track != 0) {
+        if (!(A830_FLAGS & 4) || !respectFlags) {
+            if (D_800C3FE8[0] != (-99999.0f) || D_800C3FE8[1] != (-99999.0f) ||
+                D_800C3FE8[2] != (-99999.0f)) {
+                if (D_800C3FDC) {
+                    D_800C3FDC = 0;
+                    yaw[0] = D_800C3FE0;
+                    pitch[0] = D_800C3FE4;
+                } else {
+                    /* Project the relative target onto the three local axes. */
+                    delta[0] = D_800C3FE8[0] - matrix[3][0];
+                    delta[1] = D_800C3FE8[1] - matrix[3][1];
+                    delta[2] = D_800C3FE8[2] - matrix[3][2];
+                    x = (delta[0] * matrix[0][0] + delta[1] * matrix[0][1]) + delta[2] * matrix[0][2];
+                    y = (delta[0] * matrix[1][0] + delta[1] * matrix[1][1]) + delta[2] * matrix[1][2];
+                    z = (delta[0] * matrix[2][0] + delta[1] * matrix[2][1]) + delta[2] * matrix[2][2];
+                    yaw[0] = func_150484A0(x, z);
+                    pitch[0] = func_150484A0(y, sqrtf(x * x + z * z));
+                    /* Preserve the game's single-precision radians-to-degrees factor. */
+                    yaw[0] *= 57.2957763671875f;
+                    pitch[0] *= 57.2957763671875f;
+                    if (yaw[0] > 180.0f) {
+                        yaw[0] -= 360.0f;
+                    }
+                    if (pitch[0] > 180.0f) {
+                        pitch[0] -= 360.0f;
+                    }
+                }
+            } else {
+                step = 4;
+            }
+        } else {
+            yaw[0] = pitch[0] = 0.0f;
+        }
+    }
+    /* An active paired record supplies independent angles for both sides. */
+    if (A830_TIMER == 0 && func_15022024(&yaw[0], &pitch[0], slot, 0) != 0) {
+        clamp = 1;
+        mirror = 0;
+        direct = 0;
+        step = 8;
+    }
+    /* Both sides use identical limits. Copy first so C never clamps an unset pair. */
+    if (mirror) {
+        pitch[1] = pitch[0];
+        yaw[1] = yaw[0];
+    }
+    if (clamp) {
+        yaw[0] = LIMIT_ANGLE_1503A830(yaw[0], -45.0f, 45.0f);
+        pitch[0] = LIMIT_ANGLE_1503A830(pitch[0], -15.0f, 30.0f);
+        yaw[1] = LIMIT_ANGLE_1503A830(yaw[1], -45.0f, 45.0f);
+        pitch[1] = LIMIT_ANGLE_1503A830(pitch[1], -15.0f, 30.0f);
+    }
+    limits = D_800D1C90[type];
+    if (limits == NULL) {
+        return;
+    }
+    rightYaw = yaw[0] >= 0.0f ? yaw[0] * limits[0x2D] / 45.0f : yaw[0] * limits[0x2C] / -45.0f;
+    leftYaw = yaw[1] >= 0.0f ? yaw[1] * limits[0x2C] / 45.0f : yaw[1] * limits[0x2D] / -45.0f;
+    leftYaw = -leftYaw;
+    rightPitch = pitch[0] >= 0.0f ? pitch[0] * limits[0x2E] / 30.0f : pitch[0] * limits[0x2F] / -15.0f;
+    leftPitch = pitch[1] >= 0.0f ? pitch[1] * limits[0x2E] / 30.0f : pitch[1] * limits[0x2F] / -15.0f;
+    APPROACH_1503A830(A830_YAW0, leftYaw);
+    APPROACH_1503A830(A830_YAW1, rightYaw);
+    APPROACH_1503A830(A830_PITCH0, leftPitch);
+    APPROACH_1503A830(A830_PITCH1, rightPitch);
+    if (direct) {
+        A830_YAW0 = A830_OFFSETS0;
+        A830_PITCH0 = A830_OFFSETS1;
+        A830_YAW1 = A830_OFFSETS2;
+        A830_PITCH1 = A830_OFFSETS3;
+    }
+    if (A830_TIMER && A830_MODE == 0) {
+        A830_YAW0 += A830_OFFSETS0;
+        A830_PITCH0 += A830_OFFSETS1;
+        A830_YAW1 += A830_OFFSETS2;
+        A830_PITCH1 += A830_OFFSETS3;
+    }
 }
+#undef APPROACH_1503A830
+#undef LIMIT_ANGLE_1503A830
+#undef A830_TYPE
+#undef A830_ACTION
+#undef A830_MATRICES
+#undef A830_MODE
+#undef A830_PHASE
+#undef A830_TIMER
+#undef A830_FLAGS
+#undef A830_STATE
+#undef A830_YAW0
+#undef A830_YAW1
+#undef A830_PITCH0
+#undef A830_PITCH1
+#undef A830_OFFSETS0
+#undef A830_OFFSETS1
+#undef A830_OFFSETS2
+#undef A830_OFFSETS3
 
 /* Initialize both sentinels and use the fallback only if the primary query declines. */
 void func_1503B708(f32 *output, s32 arg1, s32 arg2, s32 playerIndex, f32 arg4, s32 arg5, f32 *distance, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {

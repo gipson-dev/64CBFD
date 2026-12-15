@@ -160,7 +160,7 @@ void func_1502FBE8(u8 *);
 s32 func_1502E4C4();
 s32 func_1503A08C();
 void func_150345E4(s32 slot);
-s32 func_1503A830();
+void func_1503A830(u8 *);
 void func_1503DF48(s32);
 void func_1502EEF4(s32 slot);
 void func_1502F264(s32 slot);
@@ -194,7 +194,7 @@ void func_1502BD84(ActorUpdate58F80 *actor, s32 slot) {
         actor->status = 2;
     } else {
         func_150345E4(slot);
-        func_1503A830(actor);
+        func_1503A830((u8 *)actor);
     }
     if (D_800C666F[slot * 16] != 0) {
         func_1503DF48(slot);
