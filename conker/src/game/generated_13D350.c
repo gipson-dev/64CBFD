@@ -6,7 +6,7 @@ extern s32 *D_800891BC[];
 extern void *D_800DBE80;
 void func_10004074(void *);
 void func_1510D694(s32);
-s32 func_15111858(void);
+void func_15111858(void);
 void func_1502B7F0(void **, s32, s32, s32);
 
 
@@ -167,9 +167,60 @@ void func_1511172C(s32 mode) {
     }
 }
 
-s32 func_15111858() {
-    return 0;
+s32 allocate_memory(s32, s32, s32, s32);
+s32 func_150ADA20(void);
+f32 func_150AD78C(f32);
+f32 func_150AD780(f32);
+
+#if defined(__BYTE_ORDER__) && (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#define POINT_HIGH_16 1
+#else
+#define POINT_HIGH_16 0
+#endif
+
+/* Build the 8,000 points used by mode 1. Store the upper half of each float. */
+void func_15111858(void) {
+    typedef struct {
+        u16 x, y, z;
+        u8 kind, brightness;
+    } Point;
+    Point *p;
+    s32 i;
+    s32 height;
+    f32 angle;
+    f32 latitude;
+    f32 sample;
+    f32 radius;
+    union { f32 value; u16 half[2]; } packed;
+
+    D_800DBE80 = (void *)allocate_memory(0xFA00, 1, 0, 0);
+    for (i = 0, p = D_800DBE80; i < 8000; ) {
+        angle = ((u32)func_150ADA20() % 36000) * 0.00017453292f;
+        sample = (s32)((u32)func_150ADA20() % 0x182D10 - 0xC1624) * 0.01f;
+        if (sample >= 0.0f) {
+            latitude = 89.0f - sqrtf(sample);
+        } else {
+            latitude = sqrtf(-sample) + -89.0f;
+        }
+        /* Convert the signed latitude to radians before projecting the point. */
+        latitude *= 0.017453292f;
+        height = (s32)(func_150AD78C(latitude) * 256.0f);
+        /* Round each coordinate toward zero before packing it as a float. */
+        packed.value = (f32)height;
+        p->y = packed.half[POINT_HIGH_16];
+        radius = sqrtf((f32)(65536 - height * height));
+        packed.value = (f32)(s32)(func_150AD78C(angle) * radius);
+        p->x = packed.half[POINT_HIGH_16];
+        packed.value = (f32)(s32)(func_150AD780(angle) * radius);
+        p->z = packed.half[POINT_HIGH_16];
+        p->brightness = (u32)func_150ADA20() % 191 + 64;
+        p->kind = (u32)func_150ADA20() % 5;
+        i++;
+        p++;
+    }
 }
+
+#undef POINT_HIGH_16
 
 s32 func_15111AF4() {
     return 0;

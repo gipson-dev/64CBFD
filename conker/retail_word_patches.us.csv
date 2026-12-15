@@ -57318,3 +57318,13 @@ generated_139FC0,func_1510CE60,0x250,0x10680003,0x10670003,-,-,Normalize list an
 generated_139FC0,func_1510CE60,0x254,0x01402825,0x25450001,-,-,Compare written plus one with list length instead of written with count,,,false
 generated_139FC0,func_1510CE60,0x25C,0x01C01825,0x03001825,-,-,Normalize list and bitmap scan registers and independent initialization schedule,,,false
 generated_139FC0,func_1510CE60,0x268,0x14A6FFF1,0x14B0FFF1,-,-,Compare written plus one with list length instead of written with count,,,false
+generated_13D350,func_15111858,0x058,0x3C030000,0x3C040000,R_MIPS_HI16:D_800DBE80,R_MIPS_HI16:D_800DBE80,Use a0 for the published mode 1 point buffer address,,,false
+generated_13D350,func_15111858,0x060,0x24630000,0x24840000,R_MIPS_LO16:D_800DBE80,R_MIPS_LO16:D_800DBE80,Use a0 for the published mode 1 point buffer address,,,false
+generated_13D350,func_15111858,0x068,0xAC620000,0xAC820000,-,-,Use a0 for the published mode 1 point buffer address,,,false
+generated_13D350,func_15111858,0x230,0x24011F40,0x00004810,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
+generated_13D350,func_15111858,0x234,0x00004810,0xA2090006,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
+generated_13D350,func_15111858,0x238,0x26310001,0x17C00002,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
+generated_13D350,func_15111858,0x23C,0x17C00002,0x00000000,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
+generated_13D350,func_15111858,0x240,0x00000000,0x0007000D,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
+generated_13D350,func_15111858,0x244,0x0007000D,0x26310001,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
+generated_13D350,func_15111858,0x248,0xA2090006,0x24011F40,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false

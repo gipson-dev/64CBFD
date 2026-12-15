@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Mode 1 point initializer - 2026-12-15
+
+[Note 3074](WORKING_NOTES/3074-game-mode-point-initializer-match-20261215.md) covers `func_15111858`. All 167 words match after ten register and scheduling adjustments.
+
+Total **5,036 / 5,527 (91.12%)**, Game **4,363 / 4,854 (89.88%)**, zero address drift. **215 more** matches reach 95%.
+
+- [x] Verify the full 8,000-point buffer and both callers.
+- [ ] Inspect the 151-word `func_151C5F44` and both of its retail call sites.
+
 ## Terrain height query - 2026-12-15
 
 [Note 3073](WORKING_NOTES/3073-game-terrain-height-query-direct-match-20261215.md) covers `func_1510F8D8`. All 215 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,035 / 5,527 (91.10%)**, Game **4,362 / 4,854 (89.86%)**, zero address drift. **216 more** matches reach 95%.
 
 - [x] Recover the terrain height query and its optional surface output.
-- [ ] Inspect the 167-word `func_15111858` and both of its retail call sites.
+- [x] Inspect the 167-word `func_15111858` and both of its retail call sites.
 
 ## Texture resource setup - 2026-12-15
 
