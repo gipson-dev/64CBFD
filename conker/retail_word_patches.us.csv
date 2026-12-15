@@ -57351,3 +57351,6 @@ generated_C3E20,func_15096A68,0xC0,0x018D1021,0x01A21021,-,-,Keep camera event p
 generated_C3E20,func_15096A68,0x198,0x24020001,0x00000000,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x1A0,0x1000003A,0xA06B0000,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x1A4,0xA06B0000,0x1000003A,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,0x24020001,-,false
+generated_124920,func_150F85A0,0x038,0xA3AE00BC,0xE7B000CC,-,-,Schedule the Z coordinate store before both header bytes at the first random call,,,false
+generated_124920,func_150F85A0,0x03C,0xA3AF00BD,0xA3AE00BC,-,-,Schedule the Z coordinate store before both header bytes at the first random call,,,false
+generated_124920,func_150F85A0,0x044,0xE7B000CC,0xA3AF00BD,-,-,Schedule the Z coordinate store before both header bytes at the first random call,,,false
