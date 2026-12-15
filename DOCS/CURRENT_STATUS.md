@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Motion sample ring - 2026-12-14
+
+[Note 3051](WORKING_NOTES/3051-game-motion-sampler-match-20261214.md) covers `func_151CD7BC`. The callback interpolates motion samples and advances the ring. All 246 words match directly after binding seven float constants.
+
+Total **5,011 / 5,527 (90.66%)**, Game **4,338 / 4,854 (89.37%)**, zero address drift. **240 more** matches reach 95%.
+
+- [x] Verify selector 9, phase wrapping, random seed updates and ring overflow.
+- [ ] Check `func_151CF380` against the current build. Keep the 95% goal and the private holds open.
+
 ## Ribbon update - 2026-12-14
 
 [Note 3050](WORKING_NOTES/3050-game-ribbon-update-match-20261214.md) covers `func_151CEC54`. The callback checks the linked owner and records ribbon movement. All 307 words match after four literal bindings and 60 register or scheduling adjustments.
@@ -7,7 +16,7 @@
 Total **5,010 / 5,527 (90.65%)**, Game **4,337 / 4,854 (89.35%)**, zero address drift. **241 more** matches reach 95%.
 
 - [x] Verify selector 15, owner identity, movement thresholds and optional joint smoothing.
-- [ ] Check `func_151CD7BC` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151CD7BC` in Note 3051. The 95% goal continues.
 
 ## Trail append - 2026-12-14
 

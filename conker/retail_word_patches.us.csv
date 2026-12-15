@@ -55484,3 +55484,17 @@ generated_1FA770,func_151CEC54,0x4A8,0xE4640018,0xE4440018,-,-,Swap v0 and v1 fo
 generated_1FA770,func_151CEC54,0x4AC,0xE466001C,0xE446001C,-,-,Swap v0 and v1 for ribbon cursor and joint pointers,,,false
 generated_1FA770,func_151CEC54,0x4B0,0xE4680020,0xE4480020,-,-,Swap v0 and v1 for ribbon cursor and joint pointers,,,false
 generated_1FA770,func_151CEC54,0x4B4,0xE46A0024,0xE44A0024,-,-,Swap v0 and v1 for ribbon cursor and joint pointers,,,false
+generated_1FA770,func_151CD7BC,0x0B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFC8,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x0B4,0xC4240080,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFC8,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x0D8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFCC,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x0DC,0xC4260084,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFCC,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x0E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFD0,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x0E4,0xC42A0088,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFD0,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x0E8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFD4,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x0F0,0xC42A008C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFD4,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x23C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFD8,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x244,0xC43E0090,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFD8,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x248,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFDC,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x25C,0xC43C0094,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFDC,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x260,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFE0,Bind motion sample float literal to its original data owner,,,false
+generated_1FA770,func_151CD7BC,0x264,0xC4220098,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFE0,Bind motion sample float literal to its original data owner,,,false
