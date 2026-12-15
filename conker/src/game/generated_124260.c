@@ -35,11 +35,27 @@ typedef struct {
 } AttachedEffectDescriptor150F6DE4;
 
 typedef struct {
+    u8 retained00[0x40];
+    EffectRayVector position;
+    u8 retained4C[0x28];
+    s8 callback;
+} AttachmentChild;
+
+typedef struct {
+    u8 *target;
+    u8 retained04[4];
+    EffectRayVector point;
+    u8 retained14[0x45];
+    u8 hit;
+    u8 retained5A[10];
+} AttachmentTrace;
+
+typedef struct {
     u8 *owner;
     u8 identity;
     u8 retained05[3];
-    void *children[2];
-    u8 retained10[0x64];
+    AttachmentChild *children[2];
+    AttachmentTrace trace;
     u8 state;
     u8 retained75[3];
 } AttachedEffectPayload150F6DE4;
@@ -118,8 +134,65 @@ void *func_150F6DE4(u8 *owner) {
     return effect;
 }
 
-s32 func_150F706C() {
-    return 0;
+extern u8 D_800C35EA;
+extern EffectRayVector D_800D9A50;
+void func_15145740(u8 *, EffectRayVector *, EffectRayVector *, EffectRayVector *, f32);
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32,
+                   AttachmentTrace *, f32, s32, s32, s32, s32, s32, s32);
+s32 func_1506196C(u8 *, s32);
+void func_1502EA98(u8 *, u8, u8, u8, u8, s32, u8);
+
+/* Callback 0x43 traces from the owner and selects the blue or red child. */
+void func_150F706C(u8 *effect) {
+    AttachedEffectPayload150F6DE4 *payload = (AttachedEffectPayload150F6DE4 *)(effect + 0x28);
+    u8 *owner = payload->owner;
+    EffectRayVector origin;
+    EffectRayVector point;
+
+    if (*(s32 *)owner == 0 || payload->identity != owner[0x3B]) {
+        *(s16 *)(effect + 0xE) = -1;
+        return;
+    }
+    if (D_800C35EA == 1) {
+        if (payload->children[0] != NULL && payload->children[1] != NULL) {
+            payload->children[0]->callback = 3;
+            payload->children[1]->callback = 3;
+        }
+        return;
+    }
+
+    origin.x = *(f32 *)(owner + 0x14);
+    origin.y = *(f32 *)(owner + 0x18) + 46.0f;
+    origin.z = *(f32 *)(owner + 0x1C);
+    func_15145740(owner, &D_800D9A50, NULL, NULL, 0.0f);
+    D_800D9A50.x *= 0.001f;
+    D_800D9A50.y *= 0.001f;
+    D_800D9A50.z *= 0.001f;
+    func_15081690(owner, origin.x, origin.y, origin.z,
+                  D_800D9A50.x, D_800D9A50.y, D_800D9A50.z,
+                  &payload->trace, 5000.0f, 0, 0, 1, -1, 0, 0);
+    payload->state |= 1;
+
+    if (payload->children[0] != NULL && payload->children[1] != NULL) {
+        if (payload->trace.hit == 0) {
+            payload->children[0]->callback = payload->children[1]->callback = 3;
+            return;
+        }
+        point = payload->trace.point;
+        payload->children[1]->position = point;
+        payload->children[0]->position = point;
+        if (payload->trace.hit == 1) {
+            payload->children[0]->callback = -1;
+            payload->children[1]->callback = 3;
+        } else if (func_1506196C(payload->trace.target, 0) < 255) {
+            payload->children[0]->callback = -1;
+            payload->children[1]->callback = 3;
+        } else {
+            func_1502EA98(payload->trace.target, 255, 0, 0, 127, 0, 16);
+            payload->children[0]->callback = 3;
+            payload->children[1]->callback = -1;
+        }
+    }
 }
 
 void func_150F7310(u8 *arg0, u8 *volatile arg1, volatile u8 arg2) {

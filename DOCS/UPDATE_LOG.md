@@ -1,5 +1,14 @@
 # Update Log
 
+## Attachment trace callback - 2026-12-15
+
+[Note 3088](WORKING_NOTES/3088-game-attachment-trace-match-20261215.md) covers `func_150F706C`. All 169 words match directly from C.
+
+Total **5,050 / 5,527 (91.37%)**, Game **4,377 / 4,854 (90.17%)**, zero address drift. **201 more** matches reach 95%.
+
+- [x] Check the slot 0x43 dispatch, trace results and both child updates.
+- [ ] Verify the signed index and recover `func_1507D4F8` in `game_A9D90.c`.
+
 ## Paired attachment constructor - 2026-12-15
 
 [Note 3087](WORKING_NOTES/3087-game-paired-attachment-match-20261215.md) covers `func_150F6DE4`. The linked routine matches all 162 retail instructions. IDO places 73 directly at their retail offsets. The guards reorder the other 89 without adding or dropping instructions.
@@ -7,7 +16,7 @@
 Total **5,049 / 5,527 (91.35%)**, Game **4,376 / 4,854 (90.15%)**, zero address drift. **202 more** matches reach 95%.
 
 - [x] Check the retail caller, parent allocation, retained payload bytes and both child submissions.
-- [ ] Trace the table entry at 0x8008A5F4 and recover `func_150F706C`.
+- [x] Trace the table entry at 0x8008A5F4 and recover `func_150F706C`.
 
 ## Composite burst callback - 2026-12-15
 
