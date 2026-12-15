@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Affine matrix inverse - 2026-12-15
+
+[Note 3078](WORKING_NOTES/3078-game-affine-inverse-match-20261215.md) covers `func_150499A0`. All 166 instructions match directly from C, and both alignment words are intact.
+
+Total **5,040 / 5,527 (91.19%)**, Game **4,367 / 4,854 (89.97%)**, zero address drift. **211 more** matches reach 95%.
+
+- [x] Verify the inverse, translation, store order and 672-byte retail slot.
+- [ ] Inspect the 188-word slot for `func_15165C80` and both calls in `func_15183D28`.
+
 ## Sequence effect transitions - 2026-12-15
 
 [Note 3077](WORKING_NOTES/3077-game-sequence-effects-match-20261215.md) covers `func_1507FC2C`. All 157 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,039 / 5,527 (91.17%)**, Game **4,366 / 4,854 (89.95%)**, zero address drift. **212 more** matches reach 95%.
 
 - [x] Check sequence lookup, scaling and callback order in retail MIPS and native C.
-- [ ] Inspect the 168-word slot for `func_150499A0` and its caller `func_1503E3C4`.
+- [x] Inspect the 168-word slot for `func_150499A0` and its caller `func_1503E3C4`.
 
 ## Per-tick motion integration - 2026-12-15
 
