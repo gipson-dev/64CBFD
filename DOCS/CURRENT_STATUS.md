@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Animation vertex history - 2026-12-15
+
+[Note 3065](WORKING_NOTES/3065-game-animation-vertex-match-20261215.md) covers `func_15036570`. All 213 words match after nine checked register changes.
+
+Total **5,027 / 5,527 (90.95%)**, Game **4,354 / 4,854 (89.70%)**, zero address drift. **224 more** matches reach 95%.
+
+- [x] Recover the vertex history update and verify both matrix paths against retail.
+- [ ] Recover `func_150368C4` in `generated_63A20.c` and check its lighting and display-list output.
+
 ## Scene node renderer - 2026-12-15
 
 [Note 3064](WORKING_NOTES/3064-game-scene-node-renderer-match-20261215.md) covers `func_150311C4`. All 474 words match, including five checked offsets for one stack slot.

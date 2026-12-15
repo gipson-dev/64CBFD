@@ -56602,3 +56602,12 @@ generated_5D2C0,func_150311C4,0x300,0xAFAE0088,0xAFAE0050,-,-,Restore scene node
 generated_5D2C0,func_150311C4,0x304,0x8FAF0088,0x8FAF0050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false
 generated_5D2C0,func_150311C4,0x388,0x8FA50088,0x8FA50050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false
 generated_5D2C0,func_150311C4,0x3A4,0x8FAC0088,0x8FAC0050,-,-,Restore scene node light buffer spill from sp+0x88 to sp+0x50,,,false
+generated_63A20,func_15036570,0x260,0x468020A0,0x46802320,-,-,Rotate prior vertex coordinate register f2 to f12,,,false
+generated_63A20,func_15036570,0x26C,0x46802320,0x468023A0,-,-,Rotate prior vertex coordinate register f12 to f14,,,false
+generated_63A20,func_15036570,0x274,0x46024001,0x460C4001,-,-,Rotate prior vertex coordinate register f2 to f12,,,false
+generated_63A20,func_15036570,0x278,0x468023A0,0x468020A0,-,-,Rotate prior vertex coordinate register f14 to f2,,,false
+generated_63A20,func_15036570,0x280,0x46061480,0x46066480,-,-,Rotate prior vertex coordinate register f2 to f12,,,false
+generated_63A20,func_15036570,0x29C,0x460C4001,0x460E4001,-,-,Rotate prior vertex coordinate register f12 to f14,,,false
+generated_63A20,func_15036570,0x2A8,0x46066480,0x46067480,-,-,Rotate prior vertex coordinate register f12 to f14,,,false
+generated_63A20,func_15036570,0x2C0,0x460E4001,0x46024001,-,-,Rotate prior vertex coordinate register f14 to f2,,,false
+generated_63A20,func_15036570,0x2CC,0x46067480,0x46061480,-,-,Rotate prior vertex coordinate register f14 to f2,,,false
