@@ -1,5 +1,15 @@
 # Current Decomp Status
 
+## Ground effect emitter - 2026-12-15
+
+[Note 3057](WORKING_NOTES/3057-game-ground-emitter-match-20261215.md) covers `func_151CE6D0`, the last placeholder in `generated_1FA770.c`. All 212 words match after binding three float constants with six relocation guards.
+
+Total **5,017 / 5,527 (90.77%)**, Game **4,344 / 4,854 (89.49%)**, zero address drift. **234 more** matches reach 95%.
+
+- [x] Check visibility, attempted emissions, ground hits and misses, and the selector 33 dispatch path.
+- [ ] Check `func_1515F338` against the current build. Keep the 95% goal and the private holds open.
+- [ ] Verify the table callback arguments for `func_1515F338` and `func_1515F5C4` together.
+
 ## Area sampler - 2026-12-15
 
 [Note 3056](WORKING_NOTES/3056-game-area-sampler-match-20261215.md) covers `func_151432BC`. It samples horizontal position and vertical bounds for four shapes. All 254 words match with 13 guards and two restored delay slots.
@@ -7,7 +17,7 @@
 Total **5,016 / 5,527 (90.75%)**, Game **4,343 / 4,854 (89.47%)**, zero address drift. **235 more** matches reach 95%.
 
 - [x] Verify the signed descriptor, random sequence, angle conversion and four caller sites.
-- [ ] Check `func_151CE6D0` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151CE6D0` in Note 3057. The 95% goal continues.
 
 ## Camera-facing ribbon - 2026-12-14
 

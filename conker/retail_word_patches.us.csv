@@ -56464,3 +56464,9 @@ game_16EE20,func_151432BC,0x310,0xE5A40000,0x10000034,-,-,Restore the shared ret
 game_16EE20,func_151432BC,0x320,0x2484FFC0,0xA3A4002B,-,-,Save the radial angle before subtracting a quarter turn,,,false
 game_16EE20,func_151432BC,0x324,0x308E00FF,0x2484FFC0,-,-,Save the radial angle before subtracting a quarter turn,,,false
 game_16EE20,func_151432BC,0x328,0xA3A2002B,0x308E00FF,-,-,Save the radial angle before subtracting a quarter turn,,,false
+generated_1FA770,func_151CE6D0,0x148,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFFC,Bind the ground effect float to its original literal slot,,,false
+generated_1FA770,func_151CE6D0,0x150,0xC43C00BC,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFFC,Bind the ground effect float to its original literal slot,,,false
+generated_1FA770,func_151CE6D0,0x160,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB000,Bind the ground effect float to its original literal slot,,,false
+generated_1FA770,func_151CE6D0,0x1AC,0xC43A00C0,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB000,Bind the ground effect float to its original literal slot,,,false
+generated_1FA770,func_151CE6D0,0x1BC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB004,Bind the ground effect float to its original literal slot,,,false
+generated_1FA770,func_151CE6D0,0x1C0,0xC43600C4,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB004,Bind the ground effect float to its original literal slot,,,false
