@@ -1,5 +1,14 @@
 # Working Notes
 
+## Plane projection callback - 2026-12-15
+
+[Note 3094](WORKING_NOTES/3094-game-plane-projection-callback-match-20261215.md) covers `func_1500B3B0`. All 217 instructions match directly from C. The three retail patterns emit 3, 5 and 7 vertices.
+
+Total **5,056 / 5,527 (91.48%)**, Game **4,383 / 4,854 (90.30%)**, zero address drift. **195 more** matches reach 95%.
+
+- [x] Verify the indirect call, plane projection and channel toggle.
+- [ ] Recover the channel dispatcher `func_1500BEC0` in `game_36680.c`.
+
 ## Channel vertex emission - 2026-12-15
 
 [Note 3093](WORKING_NOTES/3093-game-channel-vertex-emission-match-20261215.md) covers `func_1500AF08`. All 187 instructions match directly from C, preserving the six callers’ promoted argument layout.
@@ -7,7 +16,7 @@
 Total **5,055 / 5,527 (91.46%)**, Game **4,382 / 4,854 (90.28%)**, zero address drift. **196 more** matches reach 95%.
 
 - [x] Verify the vertex capacity check, selector rules and random scaling.
-- [ ] Recover the plane projection callback `func_1500B3B0` in `game_36680.c`.
+- [x] Recover the plane projection callback `func_1500B3B0` in `game_36680.c`.
 
 ## Resource record conversion - 2026-12-15
 

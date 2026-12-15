@@ -47,7 +47,6 @@ void func_1500A7E8(struct226 *actor, s32 command);
 void func_1500AC14(void);
 void func_1500AD84(s32, u32, u32);
 s32 func_1500AF08();
-s32 func_1500B3B0();
 s32 func_1500BEC0();
 /* End generated placeholder declarations. */
 
@@ -691,10 +690,46 @@ s32 func_1500B1F4(s16 count, u8 flags, s32 channel, s32 texture,
     }
     return vertexIndex;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_36680/func_1500B3B0.s. */
-s32 func_1500B3B0() {
-    return 0;
+
+typedef struct { f32 a[3], b[3], c[3]; } PlanePoints;
+extern f32 *D_80082D80[];
+extern u16 D_800BE430;
+void func_15049350(PlanePoints points);
+
+/* Project offset pairs onto the triangle's plane. A vertical plane keeps
+ * the centroid height. Toggle this channel once after the entire pattern.
+ * The volatile byte keeps the retail stack reload on each vertex. */
+s32 func_1500B3B0(s16 pattern, volatile u8 flags, s32 channel, s32 texture,
+                   s32 vertexIndex, const s16 *const points[3]) {
+    f32 centerX = 0.0f, centerY = 0.0f, centerZ = 0.0f;
+    u32 i;
+    f32 x, y, z;
+    union { PlanePoints points; f32 p[3][3]; } tri;
+
+    for (i = 0; i < 3; i++) {
+        tri.p[i][0] = points[i][0];
+        tri.p[i][1] = points[i][1];
+        tri.p[i][2] = points[i][2];
+        centerX += tri.p[i][0] / 3.0f;
+        centerY += tri.p[i][1] / 3.0f;
+        centerZ += tri.p[i][2] / 3.0f;
+    }
+    func_15049350(tri.points);
+    for (i = 1; i <= D_80082D80[pattern][0] * 2; ) {
+        x = D_80082D80[pattern][i++] + centerX;
+        z = D_80082D80[pattern][i++] + centerZ;
+        if (D_800CC214 != 0.0f) {
+            y = (D_800CC21C - D_800CC210 * x - D_800CC218 * z) / D_800CC214;
+        } else {
+            y = centerY;
+        }
+        vertexIndex = func_1500AF08(vertexIndex, channel, texture,
+                                  (s16)(s32)x, (s32)y, (s32)z, 128, flags, D_800BE430 >> channel);
+    }
+    D_800BE430 ^= 1U << channel;
+    return vertexIndex;
 }
+
 /* Emit a triangle-centroid vertex and start its positional sound. */
 s32 func_1500B714(s16 amount, u8 flags, s32 channel, s32 texture,
                    s32 vertexIndex, const InterpolationPoints36680 *points) {
