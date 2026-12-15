@@ -147,13 +147,223 @@ Gfx *func_1515D6D0(Gfx *gfx, s32 view) {
     return gfx;
 }
 
-s32 func_1515D914() {
-    return 0;
+extern u8 *D_800DBFF0;
+extern s8 D_800DCD30[];
+extern u8 D_800DCD40[];
+struct PacketLight1515EC78;
+void func_1515E278(volatile s32, volatile s32, volatile s32, volatile s32,
+                   u8 *volatile, s32, u32);
+void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
+void func_1515EC78(struct PacketLight1515EC78 *, s32, u8 *, s32, s32, s32, u32);
+
+/* Match the guest's low-word arithmetic and variable shifts. */
+#if defined(__sgi)
+#define LIGHT_VIEW_BIT(view) (1U << (view))
+#define LIGHT_MARK_BIT(view) (1 << (view))
+#define LIGHT_SQUARED_DELTA(a, b) (((a) - (b)) * ((a) - (b)))
+#else
+#define LIGHT_VIEW_BIT(view) (1U << ((u32)(view) & 31))
+#define LIGHT_MARK_BIT(view) LIGHT_VIEW_BIT(view)
+#define LIGHT_SQUARED_DELTA(a, b) (((u32)(a) - (u32)(b)) * ((u32)(a) - (u32)(b)))
+#endif
+
+/* Select nearby lights, blend ambient history and append the view's light commands. */
+Gfx *func_1515D914(Gfx *commands, s32 slot, s32 x, s32 y, s32 z, s32 mode,
+                    u8 *lightData, s32 capacity, u8 *ambientData, u8 *countOut,
+                    s32 channels, u8 *history, s32 flags, u8 **nodesOut) {
+    s32 i;
+    s32 j;
+    s32 found;
+    s32 odd;
+    u8 *node;
+    s16 query[3];
+    u8 ambient[3];
+    u8 extra[3];
+    u32 slotMask;
+    u8 *selected[11];
+    s32 distances[11];
+    /* Retail carries the last positional distance. A directional light first
+     * reads the pre-existing word at the caller's SP - 0x84 on IDO. */
+    s32 distance;
+    u8 secondary[3];
+    u8 environment[3];
+    u8 secondaryAlpha;
+    u8 environmentAlpha;
+    f32 length;
+    f32 direction[3];
+    s32 position[3];
+
+    func_1515E278(x, y, z, channels, ambient, mode, flags);
+    if (flags & 2) {
+        func_1515E43C(x, y, z, channels, secondary, environment,
+                      &secondaryAlpha, &environmentAlpha);
+        for (i = 0; i < 3; i++) {
+            u8 factor = (((255 - ambient[i]) * secondaryAlpha) >> 8) + ambient[i];
+            extra[i] = (secondary[i] * factor) >> 8;
+            factor = (((255 - ambient[i]) * environmentAlpha) >> 8) + ambient[i];
+            ambient[i] = (environment[i] * factor) >> 8;
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (history != 0) {
+            if (!(flags & 8)) {
+                ambient[i] = (ambient[i] + history[i] * 3) >> 2;
+            }
+            history[i] = ambient[i];
+        }
+        ambientData[i] = ambientData[i + 4] = ambient[i];
+    }
+    for (i = 0; i < capacity; i++) {
+        distances[i] = 0x7FFFFFFF;
+    }
+    /* The view query can be projected 1000 units in front of the actor. */
+    if (!(flags & 1)) {
+        query[0] = x;
+        query[1] = y;
+        query[2] = z;
+    } else {
+        typedef struct {
+            u8 pad[0x2BC];
+            f32 focus[3];
+            u8 pad2C8[0x30];
+            f32 origin[3];
+            u8 pad304[0x69C];
+        } LightView;
+
+        direction[0] = ((LightView *) D_800DBFF0)[slot].focus[0] -
+                       ((LightView *) D_800DBFF0)[slot].origin[0];
+        direction[1] = ((LightView *) D_800DBFF0)[slot].focus[1] -
+                       ((LightView *) D_800DBFF0)[slot].origin[1];
+        direction[2] = ((LightView *) D_800DBFF0)[slot].focus[2] -
+                       ((LightView *) D_800DBFF0)[slot].origin[2];
+        length = sqrtf(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]);
+
+        if (length != 0.0f) {
+            length = 1000.0f / length;
+            query[0] = (s32) (direction[0] * length + (f32) x);
+            query[1] = (s32) (direction[1] * length + (f32) y);
+            query[2] = (s32) (direction[2] * length + (f32) z);
+        } else {
+            query[0] = x;
+            query[1] = y;
+            query[2] = z;
+        }
+    }
+    /* Keep one slot for the final light. Equal distances retain list order. */
+    slotMask = LIGHT_VIEW_BIT(slot);
+    found = 0;
+    node = D_800DCD78;
+    while (node != 0) {
+        if (((node[0xC] & slotMask) || (flags & 0x20) || !(node[8] & 1)) &&
+            (node[8] & channels) && node[9] == 0 && !(node[0xA] & slotMask)) {
+            if (node[4] == 0) {
+                position[0] = *(s16 *) (node + 0xE);
+                if (position[0] != -32768) {
+                    position[1] = *(s16 *) (node + 0x10);
+                    position[2] = *(s16 *) (node + 0x12);
+                } else {
+                    f32 *coordinates = (f32 *) (((u32) *(s16 *) (node + 0x10) << 16) |
+                                                (*(s16 *) (node + 0x12) & 0xFFFF));
+                    position[0] = (s32) coordinates[0];
+                    position[1] = (s32) coordinates[1];
+                    position[2] = (s32) coordinates[2];
+                }
+                distance = LIGHT_SQUARED_DELTA(query[0], position[0]) +
+                           LIGHT_SQUARED_DELTA(query[1], position[1]) +
+                           LIGHT_SQUARED_DELTA(query[2], position[2]);
+                if (!(flags & 4) && (node[0x2F] << 17) < distance) {
+                    distance = 0x7FFFFFFF;
+                }
+            }
+            for (i = 0; i < capacity - 1; i++) {
+                if (distance < distances[i]) {
+                    for (j = capacity - 2; j > i; j--) {
+                        distances[j] = distances[j - 1];
+                        selected[j] = selected[j - 1];
+                    }
+                    distances[i] = distance;
+                    selected[i] = node;
+                    if (found != capacity - 1) {
+                        found++;
+                    }
+                    break;
+                }
+            }
+        }
+        node = *(u8 **) node;
+    }
+    /* An odd count needs an extra packet. Bit 7 reports this to the caller. */
+    if (capacity != 0) {
+        if (found & 1) {
+            odd = 1;
+            if (nodesOut != 0) {
+                nodesOut[found] = 0;
+            }
+        } else {
+            odd = 0;
+        }
+        if (countOut != 0) {
+            if (odd) {
+                *countOut = (found + odd + 1) | 0x80;
+            } else {
+                *countOut = found + odd + 1;
+            }
+        }
+        gMoveWd(commands++, G_MW_NUMLIGHT, G_MWO_NUMLIGHT, (found + odd + 1) * 48);
+    } else {
+        if (countOut != 0) {
+            *countOut = found;
+        }
+        gMoveWd(commands++, G_MW_NUMLIGHT, G_MWO_NUMLIGHT, found * 48);
+    }
+    if (capacity != 0) {
+        u8 *data = lightData + (D_800BE9C0 * capacity + found) * 48;
+        data[8] = D_800DCD30[slot * 3];
+        data[9] = D_800DCD30[slot * 3 + 1];
+        data[10] = D_800DCD30[slot * 3 + 2];
+        if (flags & 2) {
+            data[0] = data[4] = extra[0];
+            data[1] = data[5] = extra[1];
+            data[2] = data[6] = extra[2];
+        } else {
+            data[4] = 0;
+            data[0] = 0;
+            data[5] = 0;
+            data[1] = 0;
+            data[6] = 0;
+            data[2] = 0;
+        }
+        data -= found * 48;
+        for (i = 0; i < found; i++) {
+            node = selected[i];
+            if (nodesOut != 0) {
+                nodesOut[i] = node;
+            }
+            if (flags & 0x20) {
+                node[0xC] = (u16)(node[0xC] | LIGHT_MARK_BIT(slot));
+            }
+            if (node[4] == 0) {
+                func_1515EC78((struct PacketLight1515EC78 *)node, slot, data, x, y, z, flags);
+            }
+            gDma2p(commands++, G_MOVEMEM, data, 48, G_MV_LIGHT, 96U + i * 48U);
+            data += 48;
+        }
+        if (odd) {
+            gDma2p(commands++, G_MOVEMEM, D_800DCD40, 48, G_MV_LIGHT, 96U + i * 48U);
+        }
+        gDma2p(commands++, G_MOVEMEM, lightData + (D_800BE9C0 * capacity + i) * 48,
+               48, G_MV_LIGHT, 48U + (i + odd + 1) * 48U);
+        gDma2p(commands++, G_MOVEMEM, ambientData, 48, G_MV_LIGHT, 48U + (i + odd + 2) * 48U);
+    }
+    return commands;
 }
+
+#undef LIGHT_VIEW_BIT
+#undef LIGHT_MARK_BIT
+#undef LIGHT_SQUARED_DELTA
 
 extern LinkedNode *D_800DCD80;
 extern u8 D_800DCD23;
-void func_1515E43C(s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 
 /* Resolve a point's base RGB, then apply optional primary/secondary shading. */
 void func_1515E278(volatile s32 x, volatile s32 y, volatile s32 z, volatile s32 mask,

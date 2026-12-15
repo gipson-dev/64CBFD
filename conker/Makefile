@@ -472,8 +472,9 @@ endif
 
 ifeq ($(VERSION),us)
 .SECONDEXPANSION:
-# Preserve the point-color shader's byte loops; all 34 owner neighbors are unchanged.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: CFLAGS += -Wo,-loopunroll,0
+# Keep the point-color shader loops intact. Only the light selector uses normal unrolling.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: RETAIL_PRIMARY_FLAGS := -Wo,-loopunroll,0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_18A8F0.c.o: RETAIL_UNROLLED_FUNCTION := func_1515D914
 
 # Verify the retained 48-byte literal pool and complete record-renderer owner before padding.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_185560.c.o: RETAIL_POOL_CHECK := check_record_display_list_renderer_151582c8_pool.py
@@ -494,13 +495,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --in
 $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) $$(wildcard asm/nonmatchings/generated_$$*/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
+	$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
+	$(if $(RETAIL_UNROLLED_FUNCTION),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.unrolled.compact $(BUILD_DIR)/$<)
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(RETAIL_INTERNAL_LABELS)
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(RETAIL_INTERNAL_LABELS) $(if $(RETAIL_UNROLLED_FUNCTION),--function-object $(RETAIL_UNROLLED_FUNCTION)=$@.unrolled.compact)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.padded.s
+	rm -f $@.compact $@.padded.s $(if $(RETAIL_UNROLLED_FUNCTION),$@.unrolled.compact)
 
 # This owner's three float literals share one pinned 12-byte retail pool.
 # Verify the compact pool before rebinding it; discard compiler alignment only.

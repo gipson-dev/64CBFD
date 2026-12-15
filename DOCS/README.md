@@ -1,5 +1,14 @@
 # Documentation
 
+## Light selection and ambient history - 2026-12-15
+
+[Note 3062](WORKING_NOTES/3062-game-light-selector-match-20261215.md) covers `func_1515D914`. The full 601-word slot matches with 516 words emitted directly and 85 checked adjustments. The corrected caller still produces an identical object.
+
+Total **5,024 / 5,527 (90.90%)**, Game **4,351 / 4,854 (89.64%)**, zero address drift. **227 more** matches reach 95%.
+
+- [x] Check all four original callers, the three providers and the connected renderer.
+- [ ] Recover `func_150311C4` and verify the selector call at `0x150315D0`. Its placeholder differs in 468 of 474 words.
+
 ## Viewport renderer and light selection - 2026-12-15
 
 [Note 3061](WORKING_NOTES/3061-game-viewport-renderer-frame-match-20261215.md) covers `func_1510B9D0`. All 356 words match. Restoring the 152-byte stack frame fixes the light selector's initial distance in the connected test.
@@ -7,7 +16,7 @@
 Total **5,023 / 5,527 (90.88%)**, Game **4,350 / 4,854 (89.62%)**, zero address drift. **228 more** matches reach 95%.
 
 - [x] Verify all 35 jump-table entries and reproduce the old failure with a 32-byte stack shift.
-- [ ] Recover the 312-byte frame and 601-word layout of `func_1515D914`. Check the fourth caller, `func_150311C4`, before installing the selector.
+- [x] Restored the 312-byte frame and 601-word layout of `func_1515D914` and checked all four original callers in Note 3062.
 
 ## Per-view light packets - 2026-12-15
 

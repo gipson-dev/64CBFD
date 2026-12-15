@@ -676,8 +676,8 @@ s32 func_1503DA9C(u8 *, s32, s32, s32);
 Gfx *func_1502F01C(Gfx *, s32);
 Gfx *func_1502F9FC(Gfx *, s32);
 
-Gfx *func_1515D914(Gfx *, s32, s32, s32, s32, s32, s32, s32,
-    u8 *, u8 *, s32, u8 *, s32, u8 *);
+Gfx *func_1515D914(Gfx *, s32, s32, s32, s32, s32, u8 *, s32,
+    u8 *, u8 *, s32, u8 *, s32, u8 **);
 void func_151EFE88(Mtx *);
 void func_1502FD70(u8 *);
 Gfx *func_15030F94(Gfx *, u8 *, s32, s32);
@@ -760,9 +760,9 @@ Gfx *func_1502CCFC(Gfx *commands, s32 slot, s32 view, u8 *matrix,
         }
         commands = func_1515D914(commands, view, (s32)*(f32 *)(actor + 0x14),
             (s32)*(f32 *)(actor + 0x18), (s32)*(f32 *)(actor + 0x1C),
-            *(s32 *)(actor + 0x184), *(s32 *)(actor + 0x304 + view * 4),
+            *(s32 *)(actor + 0x184), *(u8 **)(actor + 0x304 + view * 4),
             actor[0x301], *(u8 **)(actor + 0x314) + D_800BE9C0 * 8,
-            actor + 0x302, 2, actor + 0x1DD, flags, D_800D9E28);
+            actor + 0x302, 2, actor + 0x1DD, flags, (u8 **)D_800D9E28);
     }
     colorState = -1;
     for (part = 0; part < D_800C4778[identity]; part++) {
