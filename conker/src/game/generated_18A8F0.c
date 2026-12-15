@@ -345,8 +345,95 @@ u8 *func_1515EB84(s32 x, s32 y, s32 z, s32 mask, LinkedNode *node) {
     return 0;
 }
 
-s32 func_1515EC78() {
-    return 0;
+typedef struct PacketLight1515EC78 {
+    u8 pad00[5];
+    u8 color[3];
+    u8 pad08[6];
+    s16 x, y, z;
+    s16 cache[4][3];
+    u8 pad2C[3];
+    u8 strength;
+    u8 validViews;
+} PacketLight1515EC78;
+
+extern u8 D_800D9C10[];
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+
+/* Build a light packet, caching the transformed position for each view. */
+void func_1515EC78(PacketLight1515EC78 *light, s32 view, u8 *packet,
+                   s32 x, s32 y, s32 z, u32 flags) {
+    f32 length;
+    f32 transformed[3];
+    s32 i;
+    f32 dx, dy, dz;
+    s32 direction[3];
+    s32 position[3];
+
+    position[0] = light->x;
+    if (position[0] != -32768) {
+        position[1] = light->y;
+        position[2] = light->z;
+    } else {
+        /* The sentinel turns Y and Z into the high and low halves of a guest pointer. */
+        f32 *coords = (f32 *)(((u32)light->z & 0xFFFF) |
+                              ((u32)light->y << 16));
+        position[0] = coords[0];
+        position[1] = coords[1];
+        position[2] = coords[2];
+    }
+
+    /* Compute direction in world space before replacing the position. */
+    if (flags & 2) {
+        dx = (s32)((u32)position[0] - (u32)x);
+        dy = (s32)((u32)position[1] - (u32)y);
+        dz = (s32)((u32)position[2] - (u32)z);
+        length = sqrtf(dx * dx + dy * dy + dz * dz);
+        if (length != 0.0f) {
+            length = 127.0f / length;
+            dx *= length;
+            dy *= length;
+            dz *= length;
+        } else {
+            dy = 0;
+            dx = 127.0f;
+            dz = dy;
+        }
+        direction[0] = dx;
+        direction[1] = dy;
+        direction[2] = dz;
+    } else {
+        direction[0] = 0;
+        direction[1] = 0;
+        direction[2] = 127;
+    }
+
+    /* Only the position is cached. Direction depends on the sample point. */
+    i = 1 << view;
+    if (light->validViews & i) {
+        position[0] = light->cache[view][0];
+        position[1] = light->cache[view][1];
+        position[2] = light->cache[view][2];
+    } else {
+        func_150A7960((f32 *)(D_800D9C10 + view * 64),
+                      position[0], position[1], position[2],
+                      &transformed[0], &transformed[1], &transformed[2]);
+        position[0] = transformed[0];
+        position[1] = transformed[1];
+        position[2] = transformed[2];
+        light->cache[view][0] = position[0];
+        light->cache[view][1] = position[1];
+        light->cache[view][2] = position[2];
+        light->validViews |= i;
+    }
+
+    for (i = 0; i < 3; i++) {
+        packet[i] = light->color[i];
+        packet[4 + i] = light->color[i];
+        packet[8 + i] = direction[i];
+        ((s16 *)(packet + 0x20))[i] = position[i];
+        ((s16 *)(packet + 0x28))[i] = position[i];
+    }
+    packet[0xC] = light->strength;
 }
 
 void func_1515EF74(u8 *arg0) {

@@ -1,5 +1,14 @@
 # Documentation
 
+## Per-view light packets - 2026-12-15
+
+[Note 3060](WORKING_NOTES/3060-game-light-packet-match-20261215.md) covers `func_1515EC78`. All 191 words match directly from C.
+
+Total **5,022 / 5,527 (90.86%)**, Game **4,349 / 4,854 (89.60%)**, zero address drift. **229 more** matches reach 95%.
+
+- [x] Verify the original caller window, direction calculation, per-view cache and matrix transform.
+- [ ] Resolve the extra 32 stack bytes in `func_1510B9D0` and repeat the connected light selector test from [Note 986](WORKING_NOTES/986-game-light-selector-candidate-fitting-and-connected-frame-witness-20261005.md) before adopting `func_1515D914`.
+
 ## Point light accumulation - 2026-12-15
 
 [Note 3059](WORKING_NOTES/3059-game-point-light-accumulation-match-20261215.md) covers `func_1515E888`. All 191 words match after 39 checks on instruction scheduling and register allocation.
@@ -7,7 +16,7 @@
 Total **5,021 / 5,527 (90.84%)**, Game **4,348 / 4,854 (89.58%)**, zero address drift. **230 more** matches reach 95%.
 
 - [x] Verify the original call from `func_15130A9C`, the base shade and the local light loop. The full caller remains unmatched.
-- [ ] Check `func_1515EC78` against the current build and its original call from `func_1515D914`.
+- [x] Qualified `func_1515EC78` and its original call in Note 3060. The full selector remains unmatched.
 
 ## Color callbacks - 2026-12-15
 
