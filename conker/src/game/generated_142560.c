@@ -1177,9 +1177,53 @@ void func_1511BA24(u8 *actor) {
     }
 }
 
-s32 func_1511BB04(u8 *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
-    return 0;
+extern f32 D_800A31D0, D_800A31D4, D_800A31D8, D_800A31DC;
+extern u8 D_800BE9C0;
+s32 allocate_memory(s32, s32, s32, s32);
+
+/* Preserve the original texture coordinates and rescale the active vertex buffer. */
+void func_1511BB04(u8 *record, f32 x, f32 z, f32 scaleS, f32 scaleT) {
+    s16 *coordinates;
+    s32 i;
+    f32 offsetS;
+    f32 offsetT;
+    f32 factorS;
+    f32 factorT;
+
+    if (*(s16 **)(record + 0x7C) == NULL) {
+        coordinates = (s16 *)allocate_memory(*(u16 *)(record + 0x16) * 4, 1, 0, 0);
+        *(s16 **)(record + 0x7C) = coordinates;
+        for (i = 0; i < *(u16 *)(record + 0x16); i++) {
+            coordinates[i * 2] = (*(Vtx **)(record + 0x28))[i].v.tc[0];
+            coordinates[i * 2 + 1] = (*(Vtx **)(record + 0x28))[i].v.tc[1];
+            (*(Vtx **)(record + 0x20))[i] = (*(Vtx **)(record + 0x28))[i];
+            (*(Vtx **)(record + 0x24))[i] = (*(Vtx **)(record + 0x28))[i];
+            (*(Vtx **)(record + 0x20))[i].v.ob[0] += *(s16 *)(record + 0x10);
+            (*(Vtx **)(record + 0x20))[i].v.ob[1] += *(s16 *)(record + 0x12);
+            (*(Vtx **)(record + 0x20))[i].v.ob[2] += *(s16 *)(record + 0x14);
+            (*(Vtx **)(record + 0x24))[i].v.ob[0] += *(s16 *)(record + 0x10);
+            (*(Vtx **)(record + 0x24))[i].v.ob[1] += *(s16 *)(record + 0x12);
+            (*(Vtx **)(record + 0x24))[i].v.ob[2] += *(s16 *)(record + 0x14);
+        }
+    }
+    coordinates = *(s16 **)(record + 0x7C);
+    offsetS = x - (*(s16 *)(record + 0x10) + D_800A31D0);
+    offsetT = z - (*(s16 *)(record + 0x14) + D_800A31D4);
+    offsetS = -offsetS;
+    offsetS *= D_800A31D8;
+    offsetT *= D_800A31DC;
+    offsetS -= 1024.0f;
+    offsetT -= 1024.0f;
+    factorS = 1.0f;
+    factorT = 1.0f;
+    if (scaleS != 1.0f) factorS = 1.0f / scaleS;
+    if (scaleT != 1.0f) factorT = 1.0f / scaleT;
+    for (i = 0; i < *(u16 *)(record + 0x16); i++) {
+        (*(Vtx **)(record + 0x20 + D_800BE9C0 * 4))[i].v.tc[0] = (coordinates[i * 2] + offsetS) * factorS + 1024.0f;
+        (*(Vtx **)(record + 0x20 + D_800BE9C0 * 4))[i].v.tc[1] = (coordinates[i * 2 + 1] + offsetT) * factorT + 1024.0f;
+    }
 }
+
 
 void func_1511BDF4(u8 *arg0) {
     u8 *temp_v0 = *(u8 **)(arg0 + 0x80);
@@ -1192,8 +1236,8 @@ void func_1511BDF4(u8 *arg0) {
     }
 
     if (temp_v1 != NULL) {
-        func_1511BB04(arg0, *(s32 *)(temp_v1 + 0x14),
-                      *(s32 *)(temp_v1 + 0x1C), 1.0f, 1.0f);
+        func_1511BB04(arg0, *(f32 *)(temp_v1 + 0x14),
+                      *(f32 *)(temp_v1 + 0x1C), 1.0f, 1.0f);
     }
 }
 
