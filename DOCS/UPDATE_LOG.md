@@ -1,5 +1,14 @@
 # Update Log
 
+## Player overlay renderer - 2026-12-15
+
+[Note 3090](WORKING_NOTES/3090-game-player-overlay-draw-match-20261215.md) covers `func_1507DB6C`. All 184 words match directly from C. The typed caller still produces the same object.
+
+Total **5,052 / 5,527 (91.41%)**, Game **4,379 / 4,854 (90.21%)**, zero address drift. **199 more** matches reach 95%.
+
+- [x] Verify the display-list cursor, player mask and both size transitions.
+- [ ] Check all three call sites and recover `func_1509BBA0` in `game_C8950.c`.
+
 ## Player status resolution - 2026-12-15
 
 [Note 3089](WORKING_NOTES/3089-game-player-status-resolution-match-20261215.md) covers `func_1507D4F8`. All 151 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,051 / 5,527 (91.39%)**, Game **4,378 / 4,854 (90.19%)**, zero address drift. **200 more** matches reach 95%.
 
 - [x] Verify the full actor index, signed status arguments and transition calls.
-- [ ] Check the two arguments from `func_15019BB8` and recover `func_1507DB6C`.
+- [x] Check the two arguments from `func_15019BB8` and recover `func_1507DB6C`.
 
 ## Attachment trace callback - 2026-12-15
 

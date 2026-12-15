@@ -121,7 +121,7 @@ s32  func_1510FEA0(s32 arg0, s32 arg1);
 s32  func_1517F4D8(s32 arg0, s32 arg1);
 s32  func_1517F3A0(s32 arg0, s32 arg1);
 s32  func_15180580(s32 arg0, s32 arg1);
-s32  func_1507DB6C(s32 arg0, s32 arg1);
+Gfx *func_1507DB6C(Gfx *commands, s32 player);
 s32  func_1510B7B4(s32 arg0, s32 arg1);
 Gfx *func_151135C4(Gfx *commands, s32 mode, s16 view);
 Gfx *func_151D6778(Gfx *commands);
@@ -574,7 +574,7 @@ s32 func_15019BB8(Gfx *arg0, s32 arg1) {
     temp_v0 = func_1517F3A0(temp_v0, arg1);
     temp_v0 = func_15180580(temp_v0, arg1);
     if (((D_800D18A0 & (1 << arg1)) != 0) || ((D_800D18A2 & (1 << arg1)) != 0)) {
-        temp_v0 = func_1507DB6C(temp_v0, arg1);
+        temp_v0 = (s32)func_1507DB6C((Gfx *)temp_v0, arg1);
     }
     temp_v0 = func_151674F8((void *)temp_v0, 4, sp2A, 0);
     return (s32)func_151674F8((void *)temp_v0, 4, sp2A, 1);

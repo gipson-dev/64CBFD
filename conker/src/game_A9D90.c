@@ -10,7 +10,6 @@ s32 func_1507C8FC();
 s32 func_1507CD64();
 void func_1507D1D8(struct127 *actor);
 s32 func_1507D754();
-s32 func_1507DB6C();
 void func_1507DFE4();
 s32 func_1507E114(s32 *unusedSelection);
 /* End generated placeholder declarations. */
@@ -113,9 +112,62 @@ void func_1507DB44(s32 arg0, s32 arg1) {
 void func_1507DB64(void) {
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507DB6C.s. */
-s32 func_1507DB6C() {
-    return 0;
+typedef struct {
+    u8 retained00[0x24];
+    f32 top, bottom, left, right;
+    u8 retained34[0x14C];
+} PlayerOverlayView;
+
+extern Gfx D_80086B80[];
+extern u8 D_D0F[];
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+void func_15181DC8(s32);
+void func_1517EE40(s32, s32, s32, s32, s8, s32);
+
+/* Scale a square texture about the view center until this player's fade ends. */
+Gfx *func_1507DB6C(Gfx *commands, s32 player) {
+    u32 texture;
+    u8 *sizes = (u8 *)&D_800D18A4;
+    PlayerOverlayView *view;
+    s32 x, y;
+    s32 left, top;
+    s32 radius;
+    s32 step;
+
+    gSPDisplayList(commands++, D_80086B80);
+    texture = func_1510D0EC((s32)D_D0F, NULL, 3, 0);
+    gDPLoadTextureBlockS(commands++, texture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32,
+                         0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
+    gDPSetOtherMode(commands++, 0x2C3F, 0x0F0A4004);
+
+    if (D_800D18A2 & (1 << player)) {
+        if (sizes[player] >= 4) {
+            sizes[player] -= 4;
+        } else {
+            D_800D18A2 &= ~(1 << player);
+            func_15181DC8(player);
+            func_1517EE40(0, 0, 0, 120, 0, player);
+            return commands;
+        }
+    } else {
+        sizes[player] += 4;
+        if (sizes[player] > 60) {
+            sizes[player] = 60;
+        }
+    }
+
+    radius = sizes[player] + 4;
+    view = &((PlayerOverlayView *)D_800BE628)[player];
+    x = (s32)(view->right + view->left) * 2;
+    y = (s32)(view->bottom + view->top) * 2;
+    left = x - radius;
+    x += radius;
+    top = y - radius;
+    y += radius;
+    step = 0x20000 / (x - left);
+    gSPTextureRectangle(commands++, left, top, x, y,
+                        G_TX_RENDERTILE, 0, 0, step, step);
+    return commands;
 }
 
 void func_1507DE4C(struct127 *arg0) {
