@@ -1,5 +1,15 @@
 # Documentation
 
+## Two-endpoint motion callback - 2026-12-15
+
+[Note 3085](WORKING_NOTES/3085-game-two-endpoint-motion-match-20261215.md) covers `func_1519C26C`. All 158 instructions match directly from C. Record callback slot 31 selects the motion update.
+
+Total **5,047 / 5,527 (91.32%)**, Game **4,374 / 4,854 (90.11%)**, zero address drift. **204 more** matches reach 95%.
+
+- [x] Verify both endpoints, per-tick damping and the callback return in the record dispatcher.
+- [ ] Resolve the inherited stack value on the `func_1516D738` cache-hit path before C adoption.
+- [ ] Inspect `func_150F85A0` in `generated_124920.c` and its four direct calls.
+
 ## Quaternion interpolation - 2026-12-15
 
 [Note 3084](WORKING_NOTES/3084-game-quaternion-interpolation-match-20261215.md) covers `func_15049EDC`. The two linear limits and sine-weighted blend match all 153 words directly from C.
@@ -7,7 +17,7 @@
 Total **5,046 / 5,527 (91.30%)**, Game **4,373 / 4,854 (90.09%)**, zero address drift. **205 more** matches reach 95%.
 
 - [x] Test the threshold boundaries, helper sequence and in-place updates.
-- [ ] Inspect `func_1516D738` in `generated_19A8B0.c` and its three direct calls.
+- [x] Inspect `func_1516D738` in `generated_19A8B0.c` and its three direct calls.
 
 ## Queued camera events - 2026-12-15
 

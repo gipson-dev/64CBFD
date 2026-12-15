@@ -1515,8 +1515,58 @@ void func_1519C258(u8 *arg0) {
     *(s32 *)(temp_v0 + 0x148) = 0;
 }
 
-s32 func_1519C26C() {
-    return 0;
+extern f32 D_800BE9A8;
+
+typedef struct {
+    struct17 velocity;
+    struct17 endVelocity;
+    f32 acceleration;
+    f32 damping;
+    f32 endDamping;
+} SegmentMotion1519C26C;
+
+/* Update both endpoints from their initial velocities and damped changes. */
+s32 func_1519C26C(u8 *record) {
+    SegmentMotion1519C26C *motion = (SegmentMotion1519C26C *)(record + 0x110);
+    struct17 oldStart;
+    struct17 oldEnd;
+    struct17 startChange;
+    struct17 endChange;
+    f32 stepSquared;
+
+    stepSquared = D_800BE9A4 * D_800BE9A4;
+    oldStart = motion->velocity;
+    oldEnd = motion->endVelocity;
+    motion->velocity.unk4 += motion->acceleration * D_800BE9A4;
+    motion->endVelocity.unk4 += motion->acceleration * D_800BE9A4;
+
+    {
+        s32 ticks = D_800BE9E4;
+        while (ticks > 0) {
+            motion->velocity.unk0 *= motion->damping;
+            motion->velocity.unk4 *= motion->damping;
+            motion->velocity.unk8 *= motion->damping;
+            motion->endVelocity.unk0 *= motion->endDamping;
+            motion->endVelocity.unk4 *= motion->endDamping;
+            motion->endVelocity.unk8 *= motion->endDamping;
+            ticks--;
+        }
+    }
+
+    startChange.unk0 = (motion->velocity.unk0 - oldStart.unk0) * D_800BE9A8;
+    startChange.unk4 = (motion->velocity.unk4 - oldStart.unk4) * D_800BE9A8;
+    startChange.unk8 = (motion->velocity.unk8 - oldStart.unk8) * D_800BE9A8;
+    endChange.unk0 = (motion->endVelocity.unk0 - oldEnd.unk0) * D_800BE9A8;
+    endChange.unk4 = (motion->endVelocity.unk4 - oldEnd.unk4) * D_800BE9A8;
+    endChange.unk8 = (motion->endVelocity.unk8 - oldEnd.unk8) * D_800BE9A8;
+
+    *(f32 *)(record + 0x34) += oldStart.unk0 * D_800BE9A4 + 0.5f * startChange.unk0 * stepSquared;
+    *(f32 *)(record + 0x38) += oldStart.unk4 * D_800BE9A4 + 0.5f * startChange.unk4 * stepSquared;
+    *(f32 *)(record + 0x3C) += oldStart.unk8 * D_800BE9A4 + 0.5f * startChange.unk8 * stepSquared;
+    *(f32 *)(record + 0x40) += oldEnd.unk0 * D_800BE9A4 + 0.5f * endChange.unk0 * stepSquared;
+    *(f32 *)(record + 0x44) += oldEnd.unk4 * D_800BE9A4 + 0.5f * endChange.unk4 * stepSquared;
+    *(f32 *)(record + 0x48) += oldEnd.unk8 * D_800BE9A4 + 0.5f * endChange.unk8 * stepSquared;
+    return 1;
 }
 
 s32 func_1519C4E4(u8 *arg0) {
