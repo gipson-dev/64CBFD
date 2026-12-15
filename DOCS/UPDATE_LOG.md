@@ -1,5 +1,14 @@
 # Update Log
 
+## Ribbon update - 2026-12-14
+
+[Note 3050](WORKING_NOTES/3050-game-ribbon-update-match-20261214.md) covers `func_151CEC54`. The callback checks the linked owner and records ribbon movement. All 307 words match after four literal bindings and 60 register or scheduling adjustments.
+
+Total **5,010 / 5,527 (90.65%)**, Game **4,337 / 4,854 (89.35%)**, zero address drift. **241 more** matches reach 95%.
+
+- [x] Verify selector 15, owner identity, movement thresholds and optional joint smoothing.
+- [ ] Check `func_151CD7BC` against the current build. Keep the 95% goal and the private holds open.
+
 ## Trail append - 2026-12-14
 
 [Note 3049](WORKING_NOTES/3049-game-trail-append-match-20261214.md) covers `func_151D15D0`. The callback appends a trail point and smooths the preceding joint. All 235 words match after four literal bindings and 46 register or scheduling adjustments.
@@ -7,7 +16,7 @@
 Total **5,009 / 5,527 (90.63%)**, Game **4,336 / 4,854 (89.33%)**, zero address drift. **242 more** matches reach 95%.
 
 - [x] Verify selector 17, ring wraparound, phase wrapping and the zero-length fallback.
-- [ ] Check `func_151CEC54` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151CEC54` in Note 3050. The 95% goal continues.
 
 ## Height fade - 2026-12-14
 

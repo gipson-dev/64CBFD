@@ -396,10 +396,6 @@ s32 func_151CEC10(f32 *arg0, u8 *arg1, u8 *arg2) {
     return 1;
 }
 
-s32 func_151CEC54() {
-    return 0;
-}
-
 typedef struct {
     f32 x, y, z, segmentLength;
     u8 retained10[4];
@@ -1718,6 +1714,128 @@ s32 func_151D15D0(u8 *base) {
                     return 1;
                 } else {
                     previous->normal.z = previous->normal.x = 0.0f;
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+typedef struct {
+    PositionVector151D0F60 position;
+    f32 length, inverseXZ, value14;
+    TrailXZ151D15D0 offset, normal;
+} RibbonPoint151CEC54;
+
+/* Track the linked effect, seeding its orientation on the first horizontal
+ * movement. The optional smoothing pass adjusts the preceding joint. */
+s32 func_151CEC54(u8 *base) {
+    LinkedEffectPayload151CEAAC *state = *(LinkedEffectPayload151CEAAC **)(base + 0x98);
+    RibbonPoint151CEC54 *records = *(RibbonPoint151CEC54 **)(base + 0x94);
+    u8 *owner = state->owner;
+    u8 *attachment = state->attachment;
+    PositionVector151D0F60 old;
+    f32 delta[3];
+    f32 length, horizontal, initialLength;
+    s16 index, olderIndex;
+    RibbonPoint151CEC54 *current;
+    f32 dx, dz, inverse, nx, nz;
+    RibbonPoint151CEC54 *previous, *older;
+    TrailXZ151D15D0 forward, backward;
+    f32 scale, jointInverse;
+    TrailXZ151D15D0 normal;
+    f32 lengthSquared;
+    PositionVector151D0F60 *position = (PositionVector151D0F60 *)(base + 0x10);
+
+    /* A recycled owner slot invalidates the entire effect. */
+    if (owner != NULL && (*(u8 **)owner == NULL || state->identity != owner[0x3B])) {
+        return 0;
+    }
+    if (D_800BE9E4 > 0) {
+        old = *position;
+        if (func_151CEC10((f32 *)position, owner, attachment)) {
+            if (!(*(u16 *)(base + 0x1E) & 4)) {
+                old = *position;
+            } else if (!(state->flags & 1)) {
+                dx = *(f32 *)(base + 0x10) - old.x;
+                dz = *(f32 *)(base + 0x18) - old.z;
+                initialLength = sqrtf(dx * dx + dz * dz);
+                if (initialLength != 0.0f) {
+                    inverse = 1.0f / initialLength;
+                    nz = dx * inverse;
+                    nx = -(dz * inverse);
+                    state->third = nx;
+                    state->first = nx * 51.0f;
+                    state->fourth = nz;
+                    state->second = nz * 51.0f;
+                    state->flags |= 1;
+                }
+            }
+            *(u16 *)(base + 0x1E) |= 4;
+        } else {
+            *(u16 *)(base + 0x1E) &= ~4;
+            return 1;
+        }
+
+        delta[0] = *(f32 *)(base + 0x10) - old.x;
+        delta[1] = *(f32 *)(base + 0x14) - old.y;
+        delta[2] = *(f32 *)(base + 0x18) - old.z;
+        length = func_15143E64(delta);
+        if (length > 0.0001f) {
+            current = &records[*(s8 *)(base + 0x2E)];
+            current->position = *position;
+            current->length = length;
+            horizontal = sqrtf(delta[2] * delta[2] + delta[0] * delta[0]);
+            if (horizontal == 0.0f) current->inverseXZ = 1.0f;
+            else current->inverseXZ = 1.0f / horizontal;
+            current->value14 = 0.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+            current->offset = *(TrailXZ151D15D0 *)&state->first;
+            current->normal = *(TrailXZ151D15D0 *)&state->third;
+#else
+            __builtin_memcpy(&current->offset, (u8 *)state + 0x0C, sizeof(current->offset));
+            __builtin_memcpy(&current->normal, (u8 *)state + 0x14, sizeof(current->normal));
+#endif
+            (*(s8 *)(base + 0x2E))++;
+            if (base[0x25] == *(s8 *)(base + 0x2E)) *(s8 *)(base + 0x2E) = 0;
+            (*(s8 *)(base + 0x2C))++;
+            if (*(s8 *)(base + 0x2D) == *(s8 *)(base + 0x2E)) {
+                (*(s8 *)(base + 0x2D))++;
+                if (base[0x25] == *(s8 *)(base + 0x2D)) *(s8 *)(base + 0x2D) = 0;
+                (*(s8 *)(base + 0x2C))--;
+            }
+            /* A smoothed ribbon needs a point on either side of the joint. */
+            if ((state->flags & 2) && *(s8 *)(base + 0x2C) >= 3) {
+                index = *(s8 *)(base + 0x2E) - 1;
+                if (index < 0) index = base[0x25] - 1;
+                index--;
+                if (index < 0) index = base[0x25] - 1;
+                olderIndex = index - 1;
+                if (olderIndex < 0) olderIndex = base[0x25] - 1;
+                previous = &records[index];
+                older = &records[olderIndex];
+                scale = previous->inverseXZ;
+                horizontal = current->inverseXZ;
+                forward.x = (current->position.x - previous->position.x) * horizontal;
+                forward.z = (current->position.z - previous->position.z) * horizontal;
+                backward.x = (older->position.x - previous->position.x) * scale;
+                backward.z = (older->position.z - previous->position.z) * scale;
+                normal.x = -(forward.z - backward.z);
+                normal.z = forward.x - backward.x;
+                lengthSquared = normal.x * normal.x + normal.z * normal.z;
+                if (lengthSquared > 0.0001f) {
+                    jointInverse = 1.0f / sqrtf(lengthSquared);
+                    normal.x *= jointInverse;
+                    normal.z *= jointInverse;
+                    previous->normal = normal;
+                    previous->offset.x = normal.x * 51.0f;
+                    previous->offset.z = normal.z * 51.0f;
+                    return 1;
+                } else {
+                    previous->offset.x = 0.0f;
+                    previous->offset.z = 0.0f;
+                    previous->normal.x = 0.0f;
+                    previous->normal.z = 0.0f;
                 }
             }
         }
