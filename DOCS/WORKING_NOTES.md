@@ -1,5 +1,14 @@
 # Working Notes
 
+## Motion trail renderer - 2026-12-14
+
+[Note 3054](WORKING_NOTES/3054-game-motion-trail-match-20261214.md) covers `func_151CDE20`. The trail can start at the actor or the newest sample. All 407 words match with 257 guards, including three display cursor copies.
+
+Total **5,014 / 5,527 (90.72%)**, Game **4,341 / 4,854 (89.43%)**, zero address drift. **237 more** matches reach 95%.
+
+- [x] Verify selector 9, both starting positions, view offsets, vertex colors and texture wraparound.
+- [ ] Check `func_151D014C` against the current build. Keep the 95% goal and the private holds open.
+
 ## Textured trail renderer - 2026-12-14
 
 [Note 3053](WORKING_NOTES/3053-game-textured-trail-match-20261214.md) covers `func_151D1C98`. The renderer keeps the texture continuous when the sample phase wraps. All 361 words match with 208 guards.
@@ -7,7 +16,7 @@
 Total **5,013 / 5,527 (90.70%)**, Game **4,340 / 4,854 (89.41%)**, zero address drift. **238 more** matches reach 95%.
 
 - [x] Verify selector 18, allocation failure, ring wraparound and both vertex pairs at a texture seam.
-- [ ] Check `func_151CDE20` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151CDE20` in Note 3054. The 95% goal continues.
 
 ## Ribbon strip renderer - 2026-12-14
 

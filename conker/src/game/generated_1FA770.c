@@ -204,10 +204,6 @@ s32 func_151CD674(MotionRingOwner151CD674 *owner) {
     return 1;
 }
 
-s32 func_151CDE20() {
-    return 0;
-}
-
 void func_151CE47C(u8 *arg0) {
     *(u8 *)(arg0 + 0x30) = 0;
     *(u16 *)(arg0 + 0x1E) &= ~2;
@@ -2152,3 +2148,150 @@ u8 *func_151D1C98(u8 *actor, u8 *commands, s16 view) {
     return (u8 *)dl;
 }
 #undef LOAD_POSITION_151D1C98
+
+extern s32 D_800AAEE0[];
+extern GameTextureSource D_80090B60[];
+extern f32 D_800DD1D8[], D_800DD1E8[];
+
+/* Keep the seven-word sample stride in the address calculation. */
+#define MOTION_SAMPLE_151CDE20(base, i) ((MotionSample151CD7BC *)((u8 *)(base) + (((i) * 8 - (i)) * 4)))
+
+#if defined(__sgi) && !defined(__GNUC__)
+#define LOAD_POSITION_151CDE20(dst, src) ((dst) = *(PositionVector151D0F60 *)(src))
+#else
+#define LOAD_POSITION_151CDE20(dst, src) __builtin_memcpy(&(dst), (src), sizeof(dst))
+#endif
+
+/* Draw selector 9 faces the trail toward the selected view. A live endpoint
+ * uses the actor's position and the newest sample's texture and width. */
+u8 *func_151CDE20(u8 *actor, u8 *commands, s16 view) {
+    Vtx *v;
+    MotionSample151CD7BC *points;
+    MotionSample151CD7BC *right;
+    u8 sync;
+    MotionSample151CD7BC *left;
+    f32 dx;
+    PositionVector151D0F60 previous, current;
+    f32 dz;
+    s32 index, older;
+    s32 wrapped;
+
+    if (*(s8 *)(actor + 0x2C) >= 2) {
+        func_151D5D60(actor + 0x84, view, actor[0x25] * 32 + 160, &v, NULL);
+        if (v != NULL) {
+            points = *(MotionSample151CD7BC **)(actor + 0x94);
+            sync = 1;
+            index = D_800AAEE0[(*(MotionState151CD7BC **)(actor + 0x98))->variant];
+            commands = (u8 *)func_15142E24((Gfx *)commands, &D_80090B60[index], 0, 0, 0, 0, index, 0, NULL, &sync, 3);
+            commands = (u8 *)func_1513F4E4((Gfx *)commands, 0x4E, &sync);
+            commands = (u8 *)func_15142B7C((Gfx *)commands, 0x200005, 0x1F0600);
+            commands = (u8 *)func_15142FBC((Gfx *)commands, D_800D2C9C | 0x80000 | 0x2CA0,
+                                          D_800A4AC8[6] | D_800A4AC8[7], &sync);
+
+            if (*(u16 *)(actor + 0x1E) & 2) {
+                older = *(s8 *)(actor + 0x2E) - 1;
+                if (older < 0) older = actor[0x25] - 1;
+                LOAD_POSITION_151CDE20(current, actor + 0x10);
+                right = &points[older];
+            } else {
+                index = *(s8 *)(actor + 0x2E) - 1;
+                if (index < 0) index = actor[0x25] - 1;
+                older = index - 1;
+                if (older < 0) older = actor[0x25] - 1;
+                right = MOTION_SAMPLE_151CDE20(points, index);
+                LOAD_POSITION_151CDE20(current, right);
+            }
+            left = MOTION_SAMPLE_151CDE20(points, older);
+            LOAD_POSITION_151CDE20(previous, left);
+            dz = right->width * D_800DD1D8[view];
+            dx = right->width * D_800DD1E8[view];
+            v->v.ob[0] = current.x + dx;
+            v->v.ob[1] = current.y;
+            v->v.ob[2] = current.z - dz;
+            v->v.tc[0] = 0;
+            v->v.tc[1] = right->cycle;
+            v->v.cn[0] = 255;
+            v->v.cn[1] = 255;
+            v->v.cn[2] = 255;
+            v->v.cn[3] = right->alpha;
+            v->v.flag = 0;
+            v++;
+            v->v.ob[0] = current.x - dx;
+            v->v.ob[1] = current.y;
+            v->v.ob[2] = current.z + dz;
+            v->v.tc[0] = 2047;
+            v->v.tc[1] = right->cycle;
+            v->v.cn[0] = 255;
+            v->v.cn[1] = 255;
+            v->v.cn[2] = 255;
+            v->v.cn[3] = right->alpha;
+            v->v.flag = 0;
+            v++;
+
+            do {
+                dz = left->width * D_800DD1D8[view];
+                dx = left->width * D_800DD1E8[view];
+                v->v.ob[0] = previous.x + dx;
+                v->v.ob[1] = previous.y;
+                v->v.ob[2] = previous.z - dz;
+                v->v.tc[0] = 0;
+                v->v.tc[1] = left->cycle;
+                v->v.cn[0] = 255;
+                v->v.cn[1] = 255;
+                v->v.cn[2] = 255;
+                v->v.cn[3] = left->alpha;
+                v->v.flag = 0;
+                v++;
+                v->v.ob[0] = previous.x - dx;
+                v->v.ob[1] = previous.y;
+                v->v.ob[2] = previous.z + dz;
+                v->v.tc[0] = 2047;
+                v->v.tc[1] = left->cycle;
+                v->v.cn[0] = 255;
+                v->v.cn[1] = 255;
+                v->v.cn[2] = 255;
+                v->v.cn[3] = left->alpha;
+                v->v.flag = 0;
+                v++;
+
+                gSPVertex(commands, v - 4, 4, 0);
+                commands += sizeof(Gfx);
+                gSP1Triangle(commands, 0, 1, 2, 0);
+                commands += sizeof(Gfx);
+                gSP1Triangle(commands, 1, 3, 2, 0);
+                commands += sizeof(Gfx);
+                wrapped = right->cycle < left->cycle;
+                index = older;
+                /* The duplicates keep their phase for the next segment. */
+                if (wrapped) {
+                    memcpy(v, v - 2, 2 * sizeof(Vtx));
+                    v[-2].v.tc[1] -= 16384;
+                    v++;
+                    v[-2].v.tc[1] -= 16384;
+                    v++;
+                }
+                older--;
+                /* IDO decrements the address in the branch delay slot. The host
+                 * path decrements only when the result is still inside the ring. */
+#if defined(__sgi) && !defined(__GNUC__)
+                left = (MotionSample151CD7BC *)((u32)left - sizeof(*left));
+#endif
+                if (older < 0) {
+                    older = actor[0x25] - 1;
+                    left = MOTION_SAMPLE_151CDE20(points, older);
+                }
+#if !defined(__sgi) || defined(__GNUC__)
+                else {
+                    left--;
+                }
+#endif
+                right = MOTION_SAMPLE_151CDE20(points, index);
+                LOAD_POSITION_151CDE20(current, right);
+                LOAD_POSITION_151CDE20(previous, left);
+            } while (index != *(s8 *)(actor + 0x2D));
+        }
+    }
+    return commands;
+}
+#undef LOAD_POSITION_151CDE20
+#undef MOTION_SAMPLE_151CDE20
