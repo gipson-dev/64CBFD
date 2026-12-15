@@ -56451,3 +56451,16 @@ generated_1FA770,func_151D014C,0x74C,0xE7B000E0,0xE7AE00E0,-,-,Align ribbon inte
 generated_1FA770,func_151D014C,0x750,0xE7AE00E4,0xE7AC00E4,-,-,Align ribbon integer and floating register assignments,,,false
 generated_1FA770,func_151D014C,0x754,0x1657FF2F,0x1657FF2D,-,-,Retarget the ribbon normalization join or loop entry,,,false
 generated_1FA770,func_151D014C,0x758,0xE7AA00D8,0xE7A800D4,-,-,Align private length amplitude and progress stack slots,,,false
+game_16EE20,func_151432BC,0x028,0x11C00089,0x11C0008A,-,-,Account for the earlier return address restores,,,false
+game_16EE20,func_151432BC,0x030,0x11C100B8,0x11C100BA,-,-,Account for the earlier return address restores,,,false
+game_16EE20,func_151432BC,0x0AC,0x100000CB,0x100000CD,-,-,Account for the earlier return address restores,,,false
+game_16EE20,func_151432BC,0x248,0x10000064,0xE56A0000,-,-,Finish the lower bound store before the return branch,,,false
+game_16EE20,func_151432BC,0x24C,0xE56A0000,0x10000066,-,-,Restore the shared return address in the branch delay slot,0x8FBF001C,-,false
+game_16EE20,func_151432BC,0x25C,0x2484FFC0,0xA3A4003B,-,-,Save the radial angle before subtracting a quarter turn,,,false
+game_16EE20,func_151432BC,0x260,0x308C00FF,0x2484FFC0,-,-,Save the radial angle before subtracting a quarter turn,,,false
+game_16EE20,func_151432BC,0x264,0xA3A2003B,0x308C00FF,-,-,Save the radial angle before subtracting a quarter turn,,,false
+game_16EE20,func_151432BC,0x30C,0x10000033,0xE5A40000,-,-,Finish the lower bound store before the return branch,,,false
+game_16EE20,func_151432BC,0x310,0xE5A40000,0x10000034,-,-,Restore the shared return address in the branch delay slot,0x8FBF001C,-,false
+game_16EE20,func_151432BC,0x320,0x2484FFC0,0xA3A4002B,-,-,Save the radial angle before subtracting a quarter turn,,,false
+game_16EE20,func_151432BC,0x324,0x308E00FF,0x2484FFC0,-,-,Save the radial angle before subtracting a quarter turn,,,false
+game_16EE20,func_151432BC,0x328,0xA3A2002B,0x308E00FF,-,-,Save the radial angle before subtracting a quarter turn,,,false

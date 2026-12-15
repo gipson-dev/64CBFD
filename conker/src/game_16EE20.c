@@ -124,7 +124,17 @@ Gfx *func_15142E24(Gfx *output, GameTextureSource *source, s32 packed, s32 width
     s32 height, s32 value, s32 index, u8 kind, u8 *attachment, u8 *sync, s32 flags);
 s32 func_1514306C(GameTextureSource *source, s32 index, s32 subindex, u8 kind);
 void func_15143134(f32 *point, f32 *output, u8 *matrix);
-s32 func_151432BC();
+/* Map trail positions and extents use signed halfwords. The orientation
+ * at offset 0x10 is single precision and the low two flag bits select the shape. */
+typedef struct {
+    s16 x, y, z;
+    s16 radiusX, height, radiusZ;
+    u8 padding[4];
+    f32 angle;
+    u8 reserved;
+    u8 flags;
+} TrailBounds151432BC;
+void func_151432BC(TrailBounds151432BC *, f32 *, f32 *, f32 *, f32 *);
 GameQueryRecord *func_151438D8(s32 start, s32 end, u16 flags, GameQueryRecord *query);
 u8 func_15143E94(s32 command, s32 flags);
 s32 func_1514401C(u8 index, s32 *velocity, s32 *position, u8 flags);
@@ -776,60 +786,67 @@ void func_15143134(f32 *point, f32 *output, u8 *matrix) {
     }
     D_800DCA00 = 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_16EE20/func_151432BC.s. */
-s32 func_151432BC() {
-    return 0;
-}
-// void func_151432BC(struct208 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) {
-//     struct209 tmp;
-//     f32 temp_f2;
-//     f32 temp_f6;
-//     f32 temp_ret;
-//     s32 temp_t6;
-//     u8 temp_a0;
-//
-//     temp_t6 = (arg0->unk15) & 3;
-//     if (temp_t6 == 0) {
-//         tmp.unk1B = func_150ADA20();
-//         tmp.unk14 = func_151423D8((tmp.unk1B - 64) & 0xFF);
-//         tmp.unk10 = func_151423D8(tmp.unk1B);
-//         temp_ret = func_150ADA68();
-//         temp_f2 = temp_ret * arg0->unk6;
-//         *arg1 = (arg0->unk0 + (temp_f2 * tmp.unk10));
-//         *arg2 = (arg0->unk4 - (temp_f2 * tmp.unk14));
-//         *arg3 = (arg0->unk2 + arg0->unk8);
-//         *arg4 = arg0->unk2;
-//     } else if (temp_t6 != 1) {
-//         if (temp_t6 == 2) {
-//             tmp.unk2F = (u32) (arg0->unk10 * D_800A5644); // 0.7111111283302307
-//             tmp.unk28 = func_151423D8((tmp.unk2F - 64));
-//             tmp.unk24 = func_151423D8(tmp.unk2F);
-//             tmp.unk20 = (func_150ADA68() * (2.0f * (f32) arg0->unk6)) + (f32) -(s32) arg0->unk6;
-//             temp_f2 = (func_150ADA68() * (2.0f * (f32) arg0->unkA)) + (f32) -(s32) arg0->unkA;
-//             temp_f6 = temp_f2 * tmp.unk24;
-//             *arg1 = (arg0->unk0 + ((tmp.unk20 * tmp.unk24) + (temp_f2 * tmp.unk28)));
-//             *arg2 = (arg0->unk4 + (temp_f6 - (tmp.unk20 * tmp.unk28)));
-//             *arg3 = (arg0->unk2 + arg0->unk8);
-//             *arg4 = arg0->unk2;
-//         } else {
-//             *arg1 = arg0->unk0;
-//             *arg2 = arg0->unk4;
-//             *arg3 = (arg0->unk2 + arg0->unk8);
-//             *arg4 = (arg0->unk2 - arg0->unk8);
-//         }
-//     } else {
-//         tmp.unkB = func_150ADA20();
-//         tmp.unk4 = func_151423D8((tmp.unkB - 64));
-//         tmp.unk0 = func_151423D8(tmp.unkB);
-//         temp_ret = func_150ADA68();
-//         temp_f2 = temp_ret * (f32) arg0->unk6;
-//         *arg1 = (arg0->unk0 + (temp_f2 * tmp.unk0));
-//         *arg2 = (arg0->unk4 - (temp_f2 * tmp.unk4));
-//         *arg3 = (arg0->unk2 + arg0->unk8);
-//         *arg4 = (arg0->unk2 - arg0->unk8);
-//     }
-// }
+/* Sample the horizontal position and vertical range of the selected volume. */
+void func_151432BC(TrailBounds151432BC *bounds, f32 *x, f32 *z, f32 *top, f32 *bottom) {
+    struct {
+        f32 centeredCos, centeredSin;
+        u8 pad08[3], centeredAngle;
+        u8 pad0C[4];
+        f32 radialCos, radialSin;
+        u8 pad18[3], radialAngle;
+        u8 pad1C[4];
+        f32 localX, axisCos, axisSin;
+        u8 pad2C[3], axisAngle;
+    } tmp;
+    f32 extent;
+    f32 zOffset;
+    s32 shape;
 
+    shape = bounds->flags & 3;
+    switch (shape) {
+    default:
+        *x = bounds->x;
+        *z = bounds->z;
+        *top = (bounds->y + bounds->height);
+        *bottom = (bounds->y - bounds->height);
+        break;
+    case 2:
+        /* Rotate a sample from the local rectangle into world X and Z. */
+        tmp.axisAngle = (u32) (bounds->angle * D_800A5644);
+        tmp.axisSin = func_151423D8(tmp.axisAngle - 64);
+        tmp.axisCos = func_151423D8(tmp.axisAngle);
+        tmp.localX = (func_150ADA68() * (2.0f * (f32) bounds->radiusX)) + (f32) -(s32) bounds->radiusX;
+        extent = (func_150ADA68() * (2.0f * (f32) bounds->radiusZ)) + (f32) -(s32) bounds->radiusZ;
+        zOffset = extent * tmp.axisCos;
+        *x = (bounds->x + ((tmp.localX * tmp.axisCos) + (extent * tmp.axisSin)));
+        *z = (bounds->z + (zOffset - (tmp.localX * tmp.axisSin)));
+        *top = (bounds->y + bounds->height);
+        *bottom = bounds->y;
+        break;
+    case 0:
+        /* The radial volume extends up from the base. */
+        tmp.radialAngle = func_150ADA20();
+        tmp.radialSin = func_151423D8(tmp.radialAngle - 64);
+        tmp.radialCos = func_151423D8(tmp.radialAngle);
+        extent = func_150ADA68() * bounds->radiusX;
+        *x = (bounds->x + (extent * tmp.radialCos));
+        *z = (bounds->z - (extent * tmp.radialSin));
+        *top = (bounds->y + bounds->height);
+        *bottom = bounds->y;
+        break;
+    case 1:
+        /* Extend equally above and below the center. */
+        tmp.centeredAngle = func_150ADA20();
+        tmp.centeredSin = func_151423D8(tmp.centeredAngle - 64);
+        tmp.centeredCos = func_151423D8(tmp.centeredAngle);
+        extent = func_150ADA68() * (f32) bounds->radiusX;
+        *x = (bounds->x + (extent * tmp.centeredCos));
+        *z = (bounds->z - (extent * tmp.centeredSin));
+        *top = (bounds->y + bounds->height);
+        *bottom = (bounds->y - bounds->height);
+        break;
+    }
+}
 
 void func_151436B4(f32 arg0, f32 arg1, f32 arg2, vertex *arg3) {
     f32 cos0 = cosf(arg0);

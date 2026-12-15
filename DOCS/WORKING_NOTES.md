@@ -1,5 +1,14 @@
 # Working Notes
 
+## Area sampler - 2026-12-15
+
+[Note 3056](WORKING_NOTES/3056-game-area-sampler-match-20261215.md) covers `func_151432BC`. It samples horizontal position and vertical bounds for four shapes. All 254 words match with 13 guards and two restored delay slots.
+
+Total **5,016 / 5,527 (90.75%)**, Game **4,343 / 4,854 (89.47%)**, zero address drift. **235 more** matches reach 95%.
+
+- [x] Verify the signed descriptor, random sequence, angle conversion and four caller sites.
+- [ ] Check `func_151CE6D0` against the current build. Keep the 95% goal and the private holds open.
+
 ## Camera-facing ribbon - 2026-12-14
 
 [Note 3055](WORKING_NOTES/3055-game-actor-ribbon-match-20261214.md) covers `func_151D014C`. It draws six quads between two points on an actor. The linked function matches all 489 words with 361 checked replacements.
@@ -7,8 +16,8 @@
 Total **5,015 / 5,527 (90.74%)**, Game **4,342 / 4,854 (89.45%)**, zero address drift. **236 more** matches reach 95%.
 
 - [x] Verify selector 4, retirement, allocation failure, width, texture coordinates and triangle order.
-- [ ] Check `func_151432BC` against the current build. Keep the 95% goal and the private holds open.
-- [ ] Return to `func_151CE6D0` after its only unmatched helper is qualified.
+- [x] Qualified `func_151432BC` in Note 3056. The 95% goal continues.
+- [x] All five providers of `func_151CE6D0` are exact as of Note 3056.
 
 ## Motion trail renderer - 2026-12-14
 
