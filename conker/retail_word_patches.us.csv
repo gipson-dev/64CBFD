@@ -55363,3 +55363,10 @@ generated_1FA770,func_151D09A8,0x45C,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R
 generated_1FA770,func_151D09A8,0x460,0xc436005c,0xc4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A0,Bind actor trail float literal,,,false
 generated_1FA770,func_151D09A8,0x464,0x3c010000,0x3c010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB0A4,Bind actor trail float literal,,,false
 generated_1FA770,func_151D09A8,0x468,0xc4340060,0xc4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB0A4,Bind actor trail float literal,,,false
+generated_1FA770,func_151CDB94,0x09C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFE4,Bind height fade literal to its original data owner,,,false
+generated_1FA770,func_151CDB94,0x0A0,0xC4260064,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFE4,Bind height fade literal to its original data owner,,,false
+generated_1FA770,func_151CDB94,0x0A4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFE8,Bind height fade literal to its original data owner,,,false
+generated_1FA770,func_151CDB94,0x0A8,0xC4360068,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFE8,Bind height fade literal to its original data owner,,,false
+generated_1FA770,func_151CDB94,0x0B4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFEC,Bind height fade literal to its original data owner,,,false
+generated_1FA770,func_151CDB94,0x0BC,0xC432006C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFEC,Bind height fade literal to its original data owner,,,false
+generated_1FA770,func_151CDB94,0x10C,0x460C2182,0x46046182,-,-,Preserve retail source operand order for the height fade multiply,,,false

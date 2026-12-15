@@ -1,5 +1,14 @@
 # Documentation
 
+## Height fade - 2026-12-14
+
+[Note 3048](WORKING_NOTES/3048-game-height-fade-match-20261214.md) covers `func_151CDB94`. All 163 words match. Six checks bind three floating-point constants and one preserves the operand order of a multiply.
+
+Total **5,008 / 5,527 (90.61%)**, Game **4,335 / 4,854 (89.31%)**, zero address drift. **243 more** matches reach 95%.
+
+- [x] Verify the height fade, both wraparound cases and the action 7 dispatcher.
+- [ ] Check `func_151D15D0` against the current build. Keep the 95% goal and the private holds open.
+
 ## Trail history - 2026-12-14
 
 [Note 3047](WORKING_NOTES/3047-game-trail-history-match-20261214.md) covers `func_151D197C`. IDO emits all 199 words directly with the original 72-byte frame and no new guards.
@@ -7,7 +16,7 @@
 Total **5,007 / 5,527 (90.59%)**, Game **4,334 / 4,854 (89.29%)**, zero address drift. **244 more** matches reach 95%.
 
 - [x] Verify trail clipping, the width and level calculations, and the action 6 dispatcher.
-- [ ] Check `func_151CDB94` against the current build. Keep the 95% goal and the private holds open.
+- [x] Qualified `func_151CDB94` in Note 3048. The 95% goal continues.
 
 ## Seven actor trail - 2026-12-14
 
