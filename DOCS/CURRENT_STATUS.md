@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Two-triangle renderer - 2026-12-15
+
+[Note 3066](WORKING_NOTES/3066-game-two-triangle-renderer-match-20261215.md) covers `func_150368C4`. All 232 instructions match directly from C, completing both functions in `generated_63A20.c`.
+
+Total **5,028 / 5,527 (90.97%)**, Game **4,355 / 4,854 (89.72%)**, zero address drift. **223 more** matches reach 95%.
+
+- [x] Verify the renderer, its four helpers and the original caller at `0x1502BCAC`.
+- [ ] Recheck the earlier `func_15036310` work against both calls from `func_150345E4`.
+
 ## Animation vertex history - 2026-12-15
 
 [Note 3065](WORKING_NOTES/3065-game-animation-vertex-match-20261215.md) covers `func_15036570`. All 213 words match after nine checked register changes.

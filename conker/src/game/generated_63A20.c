@@ -62,6 +62,80 @@ void func_15036570(s32 slot, f32 anchor[4][4], f32 midpoint[4][4]) {
     vertices[0].v.ob[2] = (s32)z;
 }
 
-s32 func_150368C4() {
-    return 0;
+typedef struct {
+    u32 unk0;
+    u8 unk4;
+    u8 pad5;
+    u16 unk6;
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+} structC1D70Source;
+
+extern u8 D_800BE9C0;
+extern s32 D_800DCD7C;
+extern Mtx D_80089470;
+extern Gfx D_80084350[];
+extern structC1D70Source D_800903BC;
+s32 func_1503195C(u8 *, s32, u32);
+Gfx *func_1515E544(Gfx *, s32, u8, u8, u8 *);
+s32 func_15094F70(s32, structC1D70Source *, s32, u8 *, s32, s32, s32, s32, s32);
+
+#define VERTEX_ACTOR(index) (D_800CC2D0 + (u32)(index) * 0x32C)
+
+/* Draw two triangles with the leading vertex in a separate matrix space. */
+Gfx *func_150368C4(Gfx *cursor, s32 slot, s32 view) {
+    s32 i;
+    u8 *node;
+    u8 *colors;
+    u8 *matrices;
+
+    if ((*(u8 **)(VERTEX_ACTOR(slot) + 0x31C))[0x75] != 2 &&
+        (*(u8 **)(VERTEX_ACTOR(slot) + 0x31C))[0x75] != 0x13) {
+        return cursor;
+    }
+    node = (u8 *)func_1503195C(VERTEX_ACTOR(slot), 8, 0);
+    if (node == NULL) {
+        return cursor;
+    }
+    if (slot > 0) {
+        return cursor;
+    }
+
+    /* Tint all five vertices even if the matrix block is unavailable. */
+    colors = ((u8 **)(node + 0x28))[D_800BE9C0] + 0x300;
+    for (i = 0; i < 5; i++) {
+        D_800C3FC0[slot][i].v.cn[0] = colors[0xC];
+        D_800C3FC0[slot][i].v.cn[1] = colors[0xD];
+        D_800C3FC0[slot][i].v.cn[2] = colors[0xE];
+    }
+    matrices = *(u8 **)(VERTEX_ACTOR(slot) + 0x1D4);
+    if (matrices == NULL) {
+        return cursor;
+    }
+    func_15036570(slot, (f32 (*)[4])(matrices + 0x240), (f32 (*)[4])(matrices + 0x100));
+    gSPDisplayList(cursor++, D_80084350);
+    cursor = func_1515E544(cursor, ((s32 *)(VERTEX_ACTOR(slot) + 0x304))[view],
+        VERTEX_ACTOR(slot)[0x301], VERTEX_ACTOR(slot)[0x302],
+        *(u8 **)(VERTEX_ACTOR(slot) + 0x314) + D_800BE9C0 * 8);
+    if ((VERTEX_ACTOR(slot)[0x66] & 0xC) == 0xC) {
+        gSPClearGeometryMode(cursor++, G_LIGHTING);
+    } else if ((VERTEX_ACTOR(slot)[0x66] & 0xC) != 8 && !(node[4] & 1)) {
+        gSPClearGeometryMode(cursor++, G_LIGHTING);
+    } else if (D_800DCD7C != 0) {
+        gSPSetGeometryMode(cursor++, G_LIGHTING);
+    } else {
+        gSPClearGeometryMode(cursor++, G_LIGHTING);
+    }
+
+    cursor = (Gfx *)func_15094F70((s32)cursor, &D_800903BC, 0, NULL, 0, 0, 0, 2, 3);
+    gSPMatrix(cursor++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPVertex(cursor++, D_800C3FC0[slot], 1, 0);
+    gSPMatrix(cursor++, (f32 (*)[4])(matrices + 0x100), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPVertex(cursor++, D_800C3FC0[slot] + 1, 4, 1);
+    gSP1Triangle(cursor++, 0, 1, 2, 0);
+    gSP1Triangle(cursor++, 0, 3, 4, 0);
+    return cursor;
 }
+
+#undef VERTEX_ACTOR
