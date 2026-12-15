@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Resource record conversion - 2026-12-15
+
+[Note 3092](WORKING_NOTES/3092-game-resource-record-conversion-match-20261215.md) covers `func_15004FE0`. All 161 instructions match directly from C. Three zero words complete the 164-word slot.
+
+Total **5,054 / 5,527 (91.44%)**, Game **4,381 / 4,854 (90.26%)**, zero address drift. **197 more** matches reach 95%.
+
+- [x] Verify the input and output strides, unsigned square conversion and buffer lifetime.
+- [ ] Check the six call sites and recover `func_1500AF08` in `game_36680.c`.
+
 ## Script mode dispatch - 2026-12-15
 
 [Note 3091](WORKING_NOTES/3091-game-script-mode-dispatch-match-20261215.md) covers `func_1509BBA0`. All 168 words match directly from C, including the live list traversal after callbacks.
@@ -7,7 +16,7 @@
 Total **5,053 / 5,527 (91.42%)**, Game **4,380 / 4,854 (90.23%)**, zero address drift. **198 more** matches reach 95%.
 
 - [x] Verify the mode gates, script state writes and callback changes to the list.
-- [ ] Check the resource layout and recover `func_15004FE0` in `game_32490.c`.
+- [x] Check the resource layout and recover `func_15004FE0` in `game_32490.c`.
 
 ## Player overlay renderer - 2026-12-15
 
