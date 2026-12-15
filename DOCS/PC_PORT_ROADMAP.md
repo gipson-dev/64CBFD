@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Point light accumulation - 2026-12-15
+
+[Note 3059](WORKING_NOTES/3059-game-point-light-accumulation-match-20261215.md) covers `func_1515E888`. All 191 words match after 39 checks on instruction scheduling and register allocation.
+
+Total **5,021 / 5,527 (90.84%)**, Game **4,348 / 4,854 (89.58%)**, zero address drift. **230 more** matches reach 95%.
+
+- [x] Verify the original call from `func_15130A9C`, the base shade and the local light loop. The full caller remains unmatched.
+- [ ] Check `func_1515EC78` against the current build and its original call from `func_1515D914`.
+
 ## Color callbacks - 2026-12-15
 
 [Note 3058](WORKING_NOTES/3058-game-color-callbacks-match-20261215.md) covers the two fixed colors in `func_1515F338` and `func_1515F5C4` and the sine-driven color in `func_1515F850`. All 526 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,020 / 5,527 (90.83%)**, Game **4,347 / 4,854 (89.56%)**, zero address drift. **231 more** matches reach 95%.
 
 - [x] Verify the two dispatchers, channel updates, phase wrap and priority handling.
-- [ ] Check `func_1515E888` against the current build. Its original caller remains unmatched. Keep the 95% goal and private holds open.
+- [x] Qualified `func_1515E888` in Note 3059. Its original caller remains unmatched.
 
 ## Ground effect emitter - 2026-12-15
 

@@ -56470,3 +56470,42 @@ generated_1FA770,func_151CE6D0,0x160,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_1FA770,func_151CE6D0,0x1AC,0xC43A00C0,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB000,Bind the ground effect float to its original literal slot,,,false
 generated_1FA770,func_151CE6D0,0x1BC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB004,Bind the ground effect float to its original literal slot,,,false
 generated_1FA770,func_151CE6D0,0x1C0,0xC43600C4,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB004,Bind the ground effect float to its original literal slot,,,false
+generated_18A8F0,func_1515E888,0x150,0xC7A6005C,0xC7A60064,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x160,0x44904000,0x44924000,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x17C,0x44914000,0x44904000,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x184,0xC7AA0060,0xC7AA005C,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x188,0xC7B40064,0x3C014F80,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x18C,0x3C014F80,0x46043081,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x190,0x46043001,0xC7A40060,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x194,0x44922000,0x468041A0,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x198,0x468041A0,0x44914000,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x19C,0x46802220,0x46065301,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1A0,0x46065081,0x468042A0,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1A4,0x46000282,0x460C6182,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1A8,0x4608A301,0x460A2381,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1AC,0x46021182,0x460E7202,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1B0,0x46065100,0x46083100,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1B4,0x460C6202,0x46021282,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1B8,0x46044280,0x46045500,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1BC,0x460A9403,0x46149403,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
+generated_18A8F0,func_1515E888,0x1E4,0x46804120,0x468042A0,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x1E8,0x44815000,0x44812000,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x1F0,0x460A2100,0x46045280,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x1F4,0x46048202,0x460A8202,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x1F8,0xC7A40054,0xC7AA0054,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x200,0x46083280,0x46083100,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x204,0xE7AA0050,0xE7A40050,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x218,0x44815000,0x44812000,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x220,0x460A4200,0x46044200,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x230,0x46062280,0x46065100,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x234,0xE7AA0054,0xE7A40054,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x23C,0x44982000,0x44985000,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x244,0x468021A0,0x468051A0,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x248,0x44815000,0x44812000,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x250,0x460A3180,0x46043180,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x254,0x46068102,0x46068282,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x258,0x46044280,0x460A4100,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x25C,0xE7AA0058,0xE7A40058,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x28C,0xC7A40054,0xC7AA0054,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x290,0x4600228D,0x4600510D,-,-,Normalize point light F4 and F10 scratch registers,,,false
+generated_18A8F0,func_1515E888,0x294,0x44025000,0x44022000,-,-,Normalize point light F4 and F10 scratch registers,,,false

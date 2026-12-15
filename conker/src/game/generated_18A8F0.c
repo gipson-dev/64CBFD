@@ -241,8 +241,79 @@ s32 func_1515E544() {
     return 0;
 }
 
-s32 func_1515E888() {
-    return 0;
+typedef struct PointLight1515E888 {
+    u8 pad00[5];
+    u8 color[3];
+    u8 pad08[6];
+    s16 x, y, z;
+    u8 pad14[0x1B];
+    u8 strength;
+} PointLight1515E888;
+
+extern u8 D_800D9E21;
+extern u8 D_800D9E28[];
+
+/* Add local lights to the point's base color. */
+void func_1515E888(s32 unused, s32 x, s32 y, s32 z, s32 mask, u8 *rgb,
+                   s32 shade, u32 options) {
+    u8 stackPad[8]; /* Unused top of the original 0x70-byte frame. */
+    f32 position[3];
+    f32 color[3];
+    f32 strength;
+    f32 distanceSquared;
+    f32 dx, dy, dz;
+    f32 lightZ;
+    f32 weight;
+    s32 i;
+    s32 count;
+    s32 value;
+    PointLight1515E888 *light;
+
+    func_1515E278(x, y, z, mask, rgb, shade, options);
+    color[0] = rgb[0];
+    color[1] = rgb[1];
+    color[2] = rgb[2];
+
+    /* The table starts at index zero, with one fewer light than the count. */
+    count = D_800D9E21 & 0x7F;
+    for (i = 0; i < count - 1; i++) {
+        light = ((PointLight1515E888 **)D_800D9E28)[i];
+        if (light != 0) {
+            position[0] = light->x;
+            position[1] = light->y;
+            position[2] = light->z;
+            strength = light->strength * 2048.0f;
+            dx = position[0] - x;
+            dy = position[1] - y;
+            lightZ = position[2];
+            dz = lightZ - z;
+            /* Keep the original single-precision grouping and upper clamp. */
+            distanceSquared = dz * dz + (dx * dx + dy * dy);
+            weight = strength / distanceSquared;
+            if (weight > 1.0f) {
+                weight = 1.0f;
+            }
+            color[0] += weight * light->color[0];
+            color[1] += weight * light->color[1];
+            color[2] += weight * light->color[2];
+        }
+    }
+
+    value = color[0];
+    if (value >= 256) {
+        value = 255;
+    }
+    rgb[0] = value;
+    value = color[1];
+    if (value >= 256) {
+        value = 255;
+    }
+    rgb[1] = value;
+    value = color[2];
+    if (value >= 256) {
+        value = 255;
+    }
+    rgb[2] = value;
 }
 
 /* Find the first enabled record accepting the supplied point. */
