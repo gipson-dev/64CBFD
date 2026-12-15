@@ -1,5 +1,14 @@
 # Update Log
 
+## Menu slot selection - 2026-12-15
+
+[Note 3097](WORKING_NOTES/3097-game-menu-slot-selection-match-20261215.md) covers `func_151E24F0`. The function lists available slots or inserts them into the menu tables. All 209 words match after 102 checked guards, including two for relocation pairing.
+
+Total **5,059 / 5,527 (91.53%)**, Game **4,386 / 4,854 (90.36%)**, zero address drift. **192 more** matches reach 95%.
+
+- [x] Verify both menu modes, all three callers and the signed low-address boundary.
+- [ ] Inspect `func_151EADFC` in `generated_215960.c` and both calls from `func_151EB06C`.
+
 ## Channel vertex sort - 2026-12-15
 
 [Note 3096](WORKING_NOTES/3096-game-channel-vertex-sort-match-20261215.md) covers `func_1517B89C`. All 196 instructions match directly from C. The sort exchanges whole 14-byte vertices and orders them by signed X or Z.
@@ -7,7 +16,7 @@
 Total **5,058 / 5,527 (91.51%)**, Game **4,385 / 4,854 (90.34%)**, zero address drift. **193 more** matches reach 95%.
 
 - [x] Verify the recursive vertex sort and both external call windows.
-- [ ] Recover `func_151E24F0` in `generated_20AE20.c` and check its three callers.
+- [x] Recover `func_151E24F0` in `generated_20AE20.c` and check its three callers.
 
 ## Channel dispatcher - 2026-12-15
 

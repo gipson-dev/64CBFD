@@ -392,7 +392,68 @@ void func_151E2404(void) {
     func_150076A0();
 }
 
-s32 func_151E24F0() {
+extern s8 D_800E0BCE[], D_800AB694[], D_800E0BEE, D_8008FE44[];
+extern u8 D_800BE740;
+
+/* List available slots, or insert them into both menu tables. */
+s32 func_151E24F0(s32 *output) {
+    s32 count, i, index;
+    u8 mask;
+    s8 taken[4];
+    s8 allowed[4];
+    s32 slotValue;
+
+    if (output == NULL) {
+        D_800E0BCE[0] = 0;
+        D_800E0BCE[1] = 0;
+    }
+    /* The menu entry stride and the new slot marker both use 10. */
+    slotValue = 10;
+    if (D_800AB694[D_8008FDD4[0x42] * slotValue] == 8 && D_800E0BEE) {
+        mask = 0;
+        count = 0;
+        for (index = 0; index < 4; index++) taken[index] = 0;
+        for (index = 0; index < 4; index++) {
+            i = D_8008FE44[index];
+            if (i >= 0) {
+                taken[i] = 1;
+                mask |= 1 << i;
+                count++;
+            }
+        }
+        mask = D_800BE740 & ~mask;
+        if (count < 3 && mask != 0) {
+            for (index = 0; index < 4; index++) {
+                allowed[index] = 1;
+                if (count == 1 && !(D_800BE740 & (1 << index))) allowed[index] = 0;
+            }
+            /* Shift from the end so source and destination may overlap. */
+            if (output == NULL) {
+                for (index = 16; index >= count * 2; index--) {
+                    D_8008FE44[index] = D_8008FE44[index - count];
+                    D_800E0C00[index] = D_800E0C00[index - count];
+                }
+                index = 0;
+                for (i = count; index < 4 && i < count * 2; index++) {
+                    if (!taken[index] && allowed[index]) {
+                        D_8008FE44[i] = index;
+                        D_800E0C00[i] = D_800E0C00[i - count];
+                        D_800E0BCE[i - count] = i;
+                        D_80087270[i] = slotValue;
+                        i++;
+                    }
+                }
+            } else {
+                index = 0;
+                for (i = 0; index < 4 && i < count; index++) {
+                    if (!taken[index] && allowed[index]) {
+                        output[i++] = index;
+                    }
+                }
+            }
+            return count;
+        }
+    }
     return 0;
 }
 
