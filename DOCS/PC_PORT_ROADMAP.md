@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Resource volume bounds - 2026-12-16
+
+[Note 3119](WORKING_NOTES/3119-game-resource-volume-bounds-match-20261216.md) covers `func_15017FA4`. All 265 instructions match directly from C, including the matrix calls that transform eight corners into signed axis bounds. All six slots in `game_44C40.c` now match the ROM across 3,136 bytes.
+
+Total **5,083 / 5,527 (91.97%)**, Game **4,410 / 4,854 (90.85%)**, zero address drift. **168 more** matches reach 95%.
+
+- [x] Verify all four shapes, the two alignment words and the complete file against retail.
+- [ ] Recover `func_150938BC` and check how `func_1508FD38` uses its result at `0x1508FE28`.
+
 ## Resource overlap masks - 2026-12-16
 
 [Note 3118](WORKING_NOTES/3118-game-resource-overlap-masks-match-20261216.md) covers `func_15017B20`. All 289 words match directly from C. The function groups records into two masks and computes three-axis overlaps for the second group.
@@ -7,7 +16,7 @@
 Total **5,082 / 5,527 (91.95%)**, Game **4,409 / 4,854 (90.83%)**, zero address drift. **169 more** matches reach 95%.
 
 - [x] Check the 192-record mask capacity, signed interval comparisons and 64-bit shifts.
-- [ ] Recover `func_15017FA4` and verify the record and bounds pointers passed at `0x15017BA0`.
+- [x] Recover `func_15017FA4` and verify the record and bounds pointers passed at `0x15017BA0`.
 
 ## Resource record selection - 2026-12-16
 
