@@ -42,14 +42,6 @@ extern f32 D_800A13C0;
 extern f32 D_800A13C4;
 extern u8 D_800A12F0[];
 extern f32 D_800A12F4[];
-extern f32 D_800A13C8;
-extern f32 D_800A13CC;
-extern f32 D_800A13D0;
-extern f32 D_800A13D4;
-extern f32 D_800A13D8;
-extern f32 D_800A13DC;
-extern f32 D_800A13E0;
-extern f32 D_800A13E4;
 typedef struct { s32 words[2]; } EffectPair113D60;
 extern EffectPair113D60 D_80088A5C;
 extern u8 D_80088A64;
@@ -1126,26 +1118,18 @@ void func_150E9178(u8 *record) {
     }
 }
 
+/* Emit extended children for records dispatched through slot 0x37. */
 void func_150E93DC(u8 *record) {
-    EventPositionPayload113D60 *payload;
+    EventPositionPayload113D60 *payload = (EventPositionPayload113D60 *)(record + 0x28);
     ExtendedChildEmissionDescriptor113D60 descriptor;
-    u8 extra[0x1C];
-    void *result;
     f32 sample;
-    f32 spread;
-    f32 scale;
-    f32 angle0;
-    f32 angle1;
-    f32 radius;
-    f32 period;
+    u32 extra[7];
 
     sample = func_150ADA68();
-    payload = (EventPositionPayload113D60 *)(record + 0x28);
     payload->parameters.field08 +=
         (payload->parameters.field00 + sample * payload->parameters.field04) * D_800BE9A4;
     if (payload->parameters.field08 > 1.0f) {
-        spread = D_800A13C8;
-        scale = D_800A13CC;
+        const f32 spread = 27374.0f;
 
         /* Retail leaves descriptor holes and the extra payload unspecified. */
         descriptor.field00 = 0.0f;
@@ -1175,28 +1159,29 @@ void func_150E93DC(u8 *record) {
         descriptor.field74 = 255;
 
         do {
-            func_150ADA20();
-            descriptor.resource = D_800A12F0[0];
+            void *result;
+            f32 secondAngle;
+            /* The resource table has one choice, but selecting it still consumes a draw. */
+            s32 index = (u32)func_150ADA20() % 1;
+
+            descriptor.resource = D_800A12F0[index];
+            /* The draw precedes the scale table read. */
             sample = func_150ADA68();
-            descriptor.field08 = ((sample * D_800A13D0 + 400.0f) * D_800A12F4[0]) * scale;
-            descriptor.field0C = descriptor.field08;
+            descriptor.field0C = ((sample * 351.0f + 400.0f) * D_800A12F4[index]) * 0.001f;
+            descriptor.field08 = descriptor.field0C;
             descriptor.field10 = func_150ADA68() * 360.0f;
             descriptor.field14 = func_150ADA68() * 360.0f;
             descriptor.field18 = func_150ADA68() * 360.0f;
-            sample = func_150ADA68();
-            descriptor.field4C = (sample * D_800A13D4 + D_800A13D8) * scale;
+            descriptor.field4C = (func_150ADA68() * 423.0f + -1401.0f) * 0.001f;
+            /* Retail consumes another draw even though the lifetime is fixed. */
             func_150ADA20();
             descriptor.field54 = 100;
+            descriptor.field40 = (func_150ADA68() * spread + -13687.0f) * 0.001f;
+            descriptor.field48 = (func_150ADA68() * spread + -13687.0f) * 0.001f;
             sample = func_150ADA68();
-            descriptor.field40 = (sample * spread + D_800A13DC) * scale;
-            sample = func_150ADA68();
-            descriptor.field48 = (sample * spread + D_800A13E0) * scale;
-            angle0 = func_150ADA68();
-            angle1 = func_150ADA68();
-            radius = func_150ADA68();
-            period = D_800A13E4;
-            func_151436B4(angle0 * period, angle1 * period, radius * 50.0f,
-                          &descriptor.position);
+            secondAngle = func_150ADA68();
+            func_151436B4(sample * 6.2831855f, secondAngle * 6.2831855f,
+                          func_150ADA68() * 50.0f, &descriptor.position);
             descriptor.position.x += payload->position.x;
             descriptor.position.y += payload->position.y;
             descriptor.position.z += payload->position.z;

@@ -1,12 +1,20 @@
 # Working Notes
 
+## Extended child emission callback - 2026-12-16
+
+[Note 3137](WORKING_NOTES/3137-game-extended-child-emission-callback-match-20261216.md) covers `func_150E93DC` in slot 55. All 208 linked words match retail. The 29 function slots in `generated_113D60.c` now match. Tests check the resource and scale reads and the 28-byte copy on successful allocation.
+
+Total **5,101 / 5,527 (92.29%)**, Game **4,428 / 4,854 (91.22%)**, zero address drift. **150 more** matches reach 95%.
+
+- [ ] Recover `func_150EB1C0` and verify its flag queries and state updates.
+
 ## Child emission callback - 2026-12-16
 
 [Note 3136](WORKING_NOTES/3136-game-child-emission-callback-match-20261216.md) covers `func_150E8D5C` in slot 52. All 224 linked words match retail. Sixteen checked relocations bind eight float literals. The tests cover draw order, flag choices and successful and failed allocations.
 
 Total **5,100 / 5,527 (92.27%)**, Game **4,427 / 4,854 (91.20%)**, zero address drift. **151 more** matches reach 95%.
 
-- [ ] Match `func_150E93DC` and verify slot 55 and the extended child payload.
+- [x] Match `func_150E93DC` and verify slot 55 and the extended child payload.
 
 ## Random edge emitter - 2026-12-16
 
