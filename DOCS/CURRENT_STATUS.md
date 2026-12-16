@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Ring sprite emitter - 2026-12-15
+
+[Note 3108](WORKING_NOTES/3108-game-ring-sprite-emitter-match-20261215.md) records the direct C match for `func_151990AC` and the checks on all eleven outgoing calls.
+
+Total **5,070 / 5,527 (91.73%)**, Game **4,397 / 4,854 (90.59%)**, zero address drift. **181 more** matches reach 95%.
+
+- [x] Verify the second counter, sprite origin, signed velocity conversion and shared size draw.
+- [ ] Check `func_151994B8` against all four original caller windows and the four linked providers.
+
 ## Ring child emitter - 2026-12-15
 
 [Note 3107](WORKING_NOTES/3107-game-ring-child-emitter-match-20261215.md) records the direct C match for `func_15198D88` and the checks on all twelve outgoing calls.
@@ -7,7 +16,7 @@
 Total **5,069 / 5,527 (91.71%)**, Game **4,396 / 4,854 (90.56%)**, zero address drift. **182 more** matches reach 95%.
 
 - [x] Verify the phase loop, captured preset, velocity calculation and child emission order.
-- [ ] Check `func_151990AC` in `generated_1C2C60.c` against `func_15196B4C` and its eleven outgoing calls.
+- [x] Check `func_151990AC` in `generated_1C2C60.c` against `func_15196B4C` and its eleven outgoing calls.
 
 ## Actor contact effect - 2026-12-15
 

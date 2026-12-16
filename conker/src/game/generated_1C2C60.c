@@ -1239,8 +1239,86 @@ void func_15198D88(u8 *owner, f32 *point) {
     } while (payload->field7C > 1.0f);
 }
 
-/* Unrecovered emitter helper; observed two-pointer void interface only. */
+typedef struct {
+    f32 radius, speed, speedRange;
+    s16 acceleration, accelerationRange;
+    s16 fade, fadeRange;
+    s16 size, sizeRange;
+} SpritePreset151990AC;
+
+typedef struct {
+    u8 *texture;
+    u32 renderSettings;
+    s32 orientation;
+    s16 phase, speed;
+    s16 x, y, z, velocityX, velocityZ;
+    u8 reserved1A[2];
+    u8 fractionX, fractionZ, fractionY;
+    s8 callbackIndex;
+    s16 velocityY, accelerationY, width, height, remaining;
+    s8 fadeStep;
+    u8 reserved2B;
+    u8 red, green, blue, alpha;
+    u8 environmentRed, environmentGreen, environmentBlue, reserved33;
+    u16 flags;
+    u8 reserved36[2];
+} SpritePacket151990AC;
+
+extern SpritePreset151990AC D_800A8770[];
+extern u8 D_80090514[];
+u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+
+/* Keep the initial sprite origin while aiming each velocity from the live owner. */
 void func_151990AC(u8 *owner, f32 *point) {
+    SpritePreset151990AC *preset;
+    SpritePacket151990AC packet;
+    f32 x, y, z;
+    u8 yaw, pitch;
+    EffectPayload15196438 *payload;
+    f32 speed;
+    f32 yawQuarter, yawValue, pitchQuarter, pitchValue;
+
+    payload = *(EffectPayload15196438 **)(owner + 0x98);
+    preset = &D_800A8770[payload->field80];
+    packet.x = (s32)*(f32 *)(owner + 0x10);
+    packet.y = (s32)*(f32 *)(owner + 0x14);
+    packet.z = (s32)*(f32 *)(owner + 0x18);
+    packet.fractionX = 0;
+    packet.fractionY = 0;
+    packet.fractionZ = 0;
+    packet.red = 255;
+    packet.green = 255;
+    packet.blue = 255;
+    packet.environmentRed = 0;
+    packet.environmentGreen = 0;
+    packet.environmentBlue = 0;
+    packet.alpha = 255;
+    packet.callbackIndex = -1;
+    packet.flags = 18;
+    packet.phase = 0;
+    packet.speed = 0;
+    packet.texture = D_80090514;
+    packet.remaining = 300;
+    do {
+        speed = func_150ADA68() * preset->speedRange + preset->speed;
+        yaw = func_150ADA20() & 0xFF;
+        pitch = func_150ADA20() & 0xFF;
+        yawQuarter = func_151423D8(yaw - 64);
+        yawValue = func_151423D8(yaw);
+        pitchQuarter = func_151423D8(pitch - 64);
+        pitchValue = func_151423D8(pitch);
+        x = point[0] + preset->radius * pitchValue * yawQuarter;
+        y = point[1] - preset->radius * pitchQuarter;
+        z = point[2] + preset->radius * pitchValue * yawValue;
+        packet.velocityX = (s32)((x - *(f32 *)(owner + 0x10)) * speed);
+        packet.velocityY = (s32)((y - *(f32 *)(owner + 0x14)) * speed);
+        packet.velocityZ = (s32)((z - *(f32 *)(owner + 0x18)) * speed);
+        packet.accelerationY = (u32)func_150ADA20() % (preset->accelerationRange + 1) + preset->acceleration;
+        packet.fadeStep = (u32)func_150ADA20() % (preset->fadeRange + 1) + preset->fade;
+        packet.width = packet.height = (u32)func_150ADA20() % (preset->sizeRange + 1) + preset->size;
+        func_15167D84(&packet, 0, 0, -1, owner[0xC], owner[1]);
+        payload->field88 -= 1.0f;
+    } while (payload->field88 > 1.0f);
 }
 
 void func_151993B4(u8 *arg0) {
