@@ -1,12 +1,20 @@
 # Documentation
 
+## Camera-facing ribbon builder - 2026-12-16
+
+[Note 3132](WORKING_NOTES/3132-game-ribbon-builder-match-20261216.md) covers `func_150E63A0`. All 255 words match directly from C. The tests cover both template copies and the effect of rounding on ribbon width.
+
+Total **5,096 / 5,527 (92.20%)**, Game **4,423 / 4,854 (91.12%)**, zero address drift. **155 more** matches reach 95%.
+
+- [ ] Recover `func_150E6B84` and verify both sine calls and the random draw order.
+
 ## Timed quad emitter - 2026-12-16
 
 [Note 3131](WORKING_NOTES/3131-game-timed-quad-emitter-match-20261216.md) covers `func_150E5AE0`. The entire slot matches retail. Correcting the caller declaration left its object byte-identical.
 
 Total **5,095 / 5,527 (92.18%)**, Game **4,422 / 4,854 (91.10%)**, zero address drift. **156 more** matches reach 95%.
 
-- [ ] Recover `func_150E63A0` and verify both copies in `generated_113480`.
+- [x] Recover `func_150E63A0` and verify both copies in `generated_113480`.
 
 ## Ground contact - 2026-12-16
 

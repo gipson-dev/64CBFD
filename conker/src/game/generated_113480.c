@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "structs.h"
 
-/* Recovered routines and remaining placeholder for asm/113480.s. */
+/* Crossing effects and camera-facing vertices for asm/113480.s. */
 
 typedef struct {
     u8 kind, retained01;
@@ -120,9 +120,112 @@ s32 func_150E6230(u8 *actor) {
     return result;
 }
 
-s32 func_150E63A0() {
-    return 0;
+typedef struct { f32 x, y, z; } RibbonPoint113480;
+typedef struct {
+    u8 retained00[0x2C];
+    f32 halfWidth, length;
+    RibbonPoint113480 position, direction;
+    u8 retained4C[0x10];
+    u8 alpha;
+    u8 retained5D[0x63];
+    Vtx vertexTemplate[4];
+    u8 *buffers[4];
+} RibbonActor113480;
+typedef struct {
+    u8 retained00[0x2F8];
+    RibbonPoint113480 eye;
+    u8 retained304[0x69C];
+} RibbonView113480;
+
+extern RibbonView113480 *D_800DBFF0;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 sqrtf(f32);
+
+#define RIBBON_ACTOR(p) ((RibbonActor113480 *)(p))
+
+/* Build a camera-facing strip that fades out behind the moving effect. */
+Vtx *func_150E63A0(u8 *actor, s16 view) {
+    RibbonPoint113480 start;
+    RibbonPoint113480 end;
+    RibbonPoint113480 delta;
+    RibbonPoint113480 fromEye;
+    RibbonPoint113480 midpoint;
+    RibbonPoint113480 offset;
+    f32 squared;
+    f32 scale;
+    RibbonPoint113480 *eye;
+    Vtx *cursor, *first;
+    u8 fresh;
+    f32 length;
+
+    func_151D5D60(RIBBON_ACTOR(actor)->buffers, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(RIBBON_ACTOR(actor)->buffers[view], RIBBON_ACTOR(actor)->vertexTemplate, 0x40);
+            memcpy(RIBBON_ACTOR(actor)->buffers[view] + 0x40, RIBBON_ACTOR(actor)->vertexTemplate, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+    eye = &D_800DBFF0[view].eye;
+    length = RIBBON_ACTOR(actor)->length;
+    start = RIBBON_ACTOR(actor)->position;
+    end.x = RIBBON_ACTOR(actor)->position.x - RIBBON_ACTOR(actor)->direction.x * length;
+    end.y = RIBBON_ACTOR(actor)->position.y - RIBBON_ACTOR(actor)->direction.y * length;
+    end.z = RIBBON_ACTOR(actor)->position.z - RIBBON_ACTOR(actor)->direction.z * length;
+    delta.x = end.x - start.x;
+    delta.y = end.y - start.y;
+    delta.z = end.z - start.z;
+    midpoint.x = delta.x * 0.5f + start.x;
+    midpoint.y = delta.y * 0.5f + start.y;
+    midpoint.z = delta.z * 0.5f + start.z;
+    fromEye.x = midpoint.x - eye->x;
+    fromEye.y = midpoint.y - eye->y;
+    fromEye.z = midpoint.z - eye->z;
+    /* The cross product points across the strip. A head-on view collapses its width. */
+    offset.x = delta.y * fromEye.z - fromEye.y * delta.z;
+    offset.y = delta.z * fromEye.x - fromEye.z * delta.x;
+    offset.z = delta.x * fromEye.y - fromEye.x * delta.y;
+    squared = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
+    if (squared == 0.0f) {
+        offset.x = 0.0f;
+        offset.y = 0.0f;
+        offset.z = 0.0f;
+    } else {
+        scale = RIBBON_ACTOR(actor)->halfWidth / sqrtf(squared);
+        offset.x *= scale;
+        offset.y *= scale;
+        offset.z *= scale;
+    }
+    /* Keep the template UVs and RGB. Only the two leading vertices retain alpha. */
+    cursor->v.ob[0] = (s32)(start.x - offset.x);
+    cursor->v.ob[1] = (s32)(start.y - offset.y);
+    cursor->v.ob[2] = (s32)(start.z - offset.z);
+    cursor->v.cn[3] = RIBBON_ACTOR(actor)->alpha;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = (s32)(end.x - offset.x);
+    cursor->v.ob[1] = (s32)(end.y - offset.y);
+    cursor->v.ob[2] = (s32)(end.z - offset.z);
+    cursor->v.cn[3] = 0;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = (s32)(end.x + offset.x);
+    cursor->v.ob[1] = (s32)(end.y + offset.y);
+    cursor->v.ob[2] = (s32)(end.z + offset.z);
+    cursor->v.cn[3] = 0;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = (s32)(start.x + offset.x);
+    cursor->v.ob[1] = (s32)(start.y + offset.y);
+    cursor->v.ob[2] = (s32)(start.z + offset.z);
+    cursor->v.cn[3] = RIBBON_ACTOR(actor)->alpha;
+    cursor->v.flag = 0;
+    return first;
 }
+
+#undef RIBBON_ACTOR
 
 s32 func_150E679C(u8 *arg0) {
     s32 temp_v0 = *(s16 *)(arg0 + 0x1C);
