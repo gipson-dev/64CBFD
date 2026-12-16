@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Forty-vector initializer - 2026-12-15
+
+[Note 3105](WORKING_NOTES/3105-game-vector-initializer-match-20261215.md) records the direct C match for `func_15008E10` and the four verified caller sites.
+
+Total **5,067 / 5,527 (91.68%)**, Game **4,394 / 4,854 (90.52%)**, zero address drift. **184 more** matches reach 95%.
+
+- [x] Verify the 40-vector initialization, signed seed and allocation order.
+- [ ] Check `func_150D85AC` in `generated_105760.c` against `func_1507D754` and its nine outgoing calls.
+
 ## Multiplayer results panel - 2026-12-15
 
 [Note 3104](WORKING_NOTES/3104-game-multiplayer-results-panel-match-20261215.md) covers `func_151EA15C`. All 808 words match from C. Two relocation guards preserve the separate end address of the four-slot array.

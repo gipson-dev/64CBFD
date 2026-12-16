@@ -3,6 +3,8 @@
 #include "functions.h"
 #include "variables.h"
 
+void func_15008E10(s32 source);
+
 
 void func_15011360(void) {
     func_15008E00();

@@ -3,6 +3,8 @@
 #include "functions.h"
 #include "variables.h"
 
+void func_15008E10(s32 source);
+
 extern u8 D_800DCA20, D_800DCA28;
 extern f32 D_800DCA24, D_800DCA2C;
 
