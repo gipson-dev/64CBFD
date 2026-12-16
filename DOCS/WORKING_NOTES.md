@@ -1,12 +1,20 @@
 # Working Notes
 
+## Player effect spawn - 2026-12-16
+
+[Note 3154](WORKING_NOTES/3154-game-player-effect-spawn-match-20261216.md) covers `func_15174690`. All 164 instructions match directly from C. Both routines in the file now match.
+
+Total **5,118 / 5,527 (92.60%)**, Game **4,445 / 4,854 (91.57%)**, zero address drift. **133 more** matches reach 95%.
+
+- [ ] Verify vertex interpolation and the callback table for `func_15182C5C`.
+
 ## Transformed effect - 2026-12-16
 
 [Note 3153](WORKING_NOTES/3153-game-transformed-effect-match-20261216.md) covers `func_150DAE70`. All 169 instructions match directly from C. All six routines in the file now match.
 
 Total **5,117 / 5,527 (92.58%)**, Game **4,444 / 4,854 (91.55%)**, zero address drift. **134 more** matches reach 95%.
 
-- [ ] Verify the position, random offsets and effect packet in `func_15174690`.
+- [x] Verify the position, random offsets and effect packet in `func_15174690`.
 
 ## Effect motion update - 2026-12-16
 
