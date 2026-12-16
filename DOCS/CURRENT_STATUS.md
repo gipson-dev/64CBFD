@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Script record update - 2026-12-16
+
+[Note 3125](WORKING_NOTES/3125-game-script-record-update-match-20261216.md) covers `func_1509E900`. All 285 words match across 19 commands. The production image now matches all 17 functions in `generated_CBDB0.c`. GNU C preserves existing coordinates when the node helper returns no point.
+
+Total **5,089 / 5,527 (92.08%)**, Game **4,416 / 4,854 (90.98%)**, zero address drift. **162 more** matches reach 95%.
+
+- [x] Verify the VM type 3 update table and all 19 commands.
+- [ ] Recover `func_150E4928` and verify its triangle selection and call to `func_150E4550`.
+
 ## Script record query - 2026-12-16
 
 [Note 3124](WORKING_NOTES/3124-game-script-record-query-match-20261216.md) covers `func_1509ED74`. All 159 words match retail across 17 commands. Six frame adjustments and two switch relocations are guarded.
@@ -7,7 +16,7 @@
 Total **5,088 / 5,527 (92.06%)**, Game **4,415 / 4,854 (90.96%)**, zero address drift. **163 more** matches reach 95%.
 
 - [x] Verify the VM type 3 table entry and all 17 record commands.
-- [ ] Recover `func_1509E900` and check its five calls, including `func_150E4928`.
+- [x] Recover `func_1509E900` and check its five calls, including `func_150E4928`.
 
 ## HUD sprite renderer - 2026-12-16
 

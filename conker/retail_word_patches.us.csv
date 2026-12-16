@@ -57725,3 +57725,8 @@ generated_CBDB0,func_1509ED74,0x050,0x8C2E0014,0x8C2E0000,R_MIPS_LO16:.rodata,R_
 generated_CBDB0,func_1509ED74,0x0C8,0xAFA60038,0xAFA60040,-,-,Preserve script record query frame and incoming argument home,,,false
 generated_CBDB0,func_1509ED74,0x0D4,0x8FA60038,0x8FA60040,-,-,Preserve script record query frame and incoming argument home,,,false
 generated_CBDB0,func_1509ED74,0x278,0x27BD0030,0x27BD0038,-,-,Preserve script record query frame and incoming argument home,,,false
+generated_CBDB0,func_1509E900,0x040,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F3F0_game,Bind script record update switch after the sound and query tables,,,false
+generated_CBDB0,func_1509E900,0x048,0x8C2E0058,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F3F0_game,Bind script record update switch after the sound and query tables,,,false
+generated_CBDB0,func_1509E900,0x150,0x3C014780,0x00000000,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
+generated_CBDB0,func_1509E900,0x160,0x45030006,0x45010005,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
+generated_CBDB0,func_1509E900,0x164,0x8E0A000C,0x3C014780,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
