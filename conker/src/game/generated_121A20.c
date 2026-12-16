@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "functions.h"
 
-/* Non-matching placeholders for the text-only asm slice asm/121A20.s. */
+/* Linked effects and remaining placeholders from asm/121A20.s. */
 
 typedef struct {
     u8 pad0[0x24];
@@ -16,10 +16,120 @@ typedef struct {
     u8 padA[2];
 } Func150F4D5CPayload;
 
-s32 func_150F4570(f32 *firstPosition, f32 *secondPosition, u8 resource,
-                     f32 duration, f32 reciprocalDuration, f32 scale,
-                     u8 enabled, s32 lifetime, u8 slot, s32 context) {
-    return 0;
+typedef struct {
+    f32 timer;
+    struct17 start;
+    f32 angle, rate, cosine, sine, radius;
+    u8 flags; /* The three trailing bytes are copied unchanged. */
+} LinkedMotion4570;
+
+typedef struct {
+    f32 width, height, scaleX, scaleY;
+    struct17 rotation, axes, position, velocity, acceleration;
+    f32 rate;
+    u32 flags;
+    s16 lifetime;
+    u16 resource;
+    u8 mode, padding59[3];
+    s32 field5C;
+    u8 color[8];
+    u8 type68;
+    s8 type69;
+    u8 type6A, padding6B;
+    s32 field6C;
+    u8 field70, padding71;
+    s16 field72, field74;
+    u8 padding76[2];
+    s32 field78;
+} LinkedBurst4570;
+
+struct ExtendedState15F680;
+void *func_1513264C(u8 *, s32, s32, struct ExtendedState15F680 *, s32, u8, s32);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+f32 cosf(f32);
+f32 sinf(f32);
+extern f32 D_800A1A64, D_800A1A68, D_800A1A6C, D_800A1A70;
+extern f32 D_800A1A74, D_800A1A78, D_800A1A7C, D_800A1A80;
+
+/* Initialize motion between the two attachment points and copy its state on success. */
+void func_150F4570(f32 *firstPosition, f32 *secondPosition, u8 resource,
+                  f32 duration, f32 reciprocalDuration, f32 scale,
+                  u8 enabled, s32 lifetime, u8 slot, s32 context) {
+    LinkedBurst4570 burst;
+    struct17 unit, delta;
+    f32 length, inverse;
+    LinkedMotion4570 motion;
+    u8 *object;
+
+
+    delta.unk0 = secondPosition[0] - firstPosition[0];
+    delta.unk4 = secondPosition[1] - firstPosition[1];
+    delta.unk8 = secondPosition[2] - firstPosition[2];
+    if (func_15145128(&delta, &unit, &length, &inverse)) {
+        motion.flags = (enabled ? 1 : 0) | (lifetime ? 2 : 0);
+        motion.timer = length * reciprocalDuration;
+#if defined(__sgi) && !defined(__GNUC__)
+        motion.start = *(struct17 *)firstPosition;
+#else
+        memcpy(&motion.start, firstPosition, sizeof(struct17));
+#endif
+        motion.angle = func_150ADA68() * D_800A1A64;
+        motion.rate = func_150ADA68() * D_800A1A68 + D_800A1A6C;
+        if (func_150ADA20() & 1) {
+            motion.rate = -motion.rate;
+        }
+        motion.radius = func_150ADA68() * 21.0f + 13.0f;
+        {
+            f32 angle = func_150ADA68() * D_800A1A70;
+            motion.cosine = cosf(angle);
+            motion.sine = sinf(angle);
+        }
+
+        burst.height = burst.width = 1.0f;
+        burst.scaleX = burst.scaleY = scale;
+        burst.rotation.unk0 = func_150ADA68() * 360.0f;
+        burst.rotation.unk4 = func_150ADA68() * 360.0f;
+        burst.rotation.unk8 = func_150ADA68() * 360.0f;
+        burst.axes.unk8 = burst.axes.unk4 = burst.axes.unk0 = 1.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+        burst.position = *(struct17 *)firstPosition;
+#else
+        memcpy(&burst.position, firstPosition, sizeof(struct17));
+#endif
+        burst.velocity.unk0 = unit.unk0 * duration;
+        burst.velocity.unk4 = unit.unk4 * duration;
+        burst.velocity.unk8 = unit.unk8 * duration;
+        burst.acceleration.unk0 = func_150ADA68() * D_800A1A74 + D_800A1A78;
+        burst.acceleration.unk4 = 0.0f;
+        burst.acceleration.unk8 = func_150ADA68() * D_800A1A7C + D_800A1A80;
+        burst.rate = 0.0f;
+        burst.flags = 0x14900;
+        burst.lifetime = 300;
+        burst.resource = resource;
+        burst.mode = 8;
+        burst.field5C = 0;
+        burst.color[0] = 255;
+        burst.color[1] = 22;
+        burst.color[2] = 7;
+        burst.color[3] = 0;
+        burst.color[4] = 0;
+        burst.color[5] = 0;
+        burst.color[6] = 0;
+        burst.color[7] = 0;
+        burst.type68 = 2;
+        burst.type69 = -1;
+        burst.type6A = 2;
+        burst.field6C = 0;
+        burst.field70 = 0;
+        burst.field72 = 1;
+        burst.field74 = 255;
+        burst.field78 = lifetime;
+
+        object = func_1513264C((u8 *)&burst, 3, 255, NULL, sizeof(motion), slot, context);
+        if (object != NULL) {
+            memcpy(object + 0x170, &motion, sizeof(motion));
+        }
+    }
 }
 
 typedef struct { f32 timer, x, y, z, phase, rate, width, depth, scale; } TimedMotion150F48D0;

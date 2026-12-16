@@ -112,7 +112,7 @@ extern f32 D_800A1DB8, D_800A1DBC, D_800BE9A4;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_1514470C(void *, void *);
-s32 func_150F4570(f32 *, f32 *, u8, f32, f32, f32, u8, s32, u8, s32);
+void func_150F4570(f32 *, f32 *, u8, f32, f32, f32, u8, s32, u8, s32);
 
 void func_150FAAEC(struct260 *record) {
     f32 variationUnit;

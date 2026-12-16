@@ -48518,10 +48518,6 @@ generated_126F60,func_150FAAEC,0x1e8,0x8FB40070,0x8FB30068,-,-,"Normalize proven
 generated_126F60,func_150FAAEC,0x1ec,0x8FB50074,0x8FB4006C,-,-,"Normalize proven linked-emitter register roles, frame, resource-field address loads and instruction schedule",,,false
 generated_126F60,func_150FAAEC,0x1f0,0x8FB60078,0x8FB50070,-,-,"Normalize proven linked-emitter register roles, frame, resource-field address loads and instruction schedule",,,false
 generated_126F60,func_150FAAEC,0x1f8,0x27BD00B8,0x27BD00B0,-,-,"Normalize proven linked-emitter register roles, frame, resource-field address loads and instruction schedule",,,false
-generated_121A20,func_150F4570,0x0,0xAFA40000,0xAFA40000,-,-,Preserve existing zero-return placeholder while adopting audited ten-word ABI; omit unused private incoming homes,,,true
-generated_121A20,func_150F4570,0x4,0xAFA50004,0xAFA50004,-,-,Preserve existing zero-return placeholder while adopting audited ten-word ABI; omit unused private incoming homes,,,true
-generated_121A20,func_150F4570,0x8,0xAFA60008,0xAFA60008,-,-,Preserve existing zero-return placeholder while adopting audited ten-word ABI; omit unused private incoming homes,,,true
-generated_121A20,func_150F4570,0xc,0xAFA7000C,0xAFA7000C,-,-,Preserve existing zero-return placeholder while adopting audited ten-word ABI; omit unused private incoming homes,,,true
 generated_215960,func_151EC1F0,0x20,0x10000070,0x10000071,-,-,Normalize proven timed-HUD alpha temporary roles and relocated else-arm shift,,,false
 generated_215960,func_151EC1F0,0x4c,0x000518C0,0x00A01825,-,-,Normalize proven timed-HUD alpha temporary roles and relocated else-arm shift,,,false
 generated_215960,func_151EC1F0,0x54,0x03251023,0x03231823,-,-,Normalize proven timed-HUD alpha temporary roles and relocated else-arm shift,,,false
@@ -57886,3 +57882,5 @@ generated_113D60,func_150E93DC,0x2E0,0x461C2481,0x461C9101,-,-,Exchange f4 and f
 generated_113D60,func_150E93DC,0x2E4,0xE6120014,0xE6040014,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_11FF10,func_150F2A60,0x3C,0x00008025,0x26940000,-,R_MIPS_LO16:D_800DBF94,Schedule mask table address before independent frame layer counter reset,,,false
 generated_11FF10,func_150F2A60,0x44,0x26940000,0x00008025,R_MIPS_LO16:D_800DBF94,-,Schedule independent frame layer counter reset after mask table address,,,false
+generated_121A20,func_150F4570,0x15C,0xC7AC0034,0xE7A00054,-,-,Store cosine before calling sinf with the same angle,,,false
+generated_121A20,func_150F4570,0x164,0xE7A00054,0xC7AC0034,-,-,Reload the saved angle in the sinf delay slot,,,false

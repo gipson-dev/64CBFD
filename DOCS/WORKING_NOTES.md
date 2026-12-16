@@ -1,12 +1,20 @@
 # Working Notes
 
+## Linked emission service - 2026-12-16
+
+[Note 3142](WORKING_NOTES/3142-game-linked-emission-service-match-20261216.md) covers `func_150F4570`. It computes motion between two points and copies 40 bytes of state after allocation succeeds. All 216 words match with two checked scheduling changes.
+
+Total **5,106 / 5,527 (92.38%)**, Game **4,433 / 4,854 (91.33%)**, zero address drift. **145 more** matches reach 95%.
+
+- [ ] Recover `func_150F4A38` and check the motion state layout.
+
 ## Frame layer 22 record gate - 2026-12-16
 
 [Note 3141](WORKING_NOTES/3141-game-frame-layer-22-record-gate-match-20261216.md) covers `func_150F2A60`. Frame layer 22 checks two actor records and updates four display offsets. All 139 words match, including two guarded scheduling changes.
 
 Total **5,105 / 5,527 (92.36%)**, Game **4,432 / 4,854 (91.31%)**, zero address drift. **146 more** matches reach 95%.
 
-- [ ] Recover `func_150F4570` and verify its callers and argument layout.
+- [x] Recover `func_150F4570` and verify its callers and argument layout.
 
 ## Script action 41 resource burst - 2026-12-16
 
