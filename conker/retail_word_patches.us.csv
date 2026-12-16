@@ -57669,3 +57669,23 @@ game_169510,func_1513CBF0,0x378,0xAC580008,0xAC490008,-,-,Normalize inline quad 
 game_169510,func_1513CBF0,0x380,0x3C190500,0x3C0C0500,-,-,Normalize inline quad vertex and triangle temporaries,,,false
 game_169510,func_1513CBF0,0x384,0x37390406,0x358C0406,-,-,Normalize inline quad vertex and triangle temporaries,,,false
 game_169510,func_1513CBF0,0x388,0xAC590010,0xAC4C0010,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_305D0,func_15003668,0x0A8,0x00009025,0x00008825,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0B8,0x3C130000,0x3C120000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0BC,0x26730000,0x26520000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0C0,0x8E6E0000,0x8E4E0000,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0D4,0x26520001,0x26310001,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0E4,0x26520001,0x26310001,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0E8,0x0243082A,0x0223082A,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0F4,0x00009025,0x00008825,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0F8,0x3C130000,0x3C120000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x0FC,0x26730000,0x26520000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x130,0x8E690000,0x8E490000,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x148,0x8E910000,0x8E930000,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x14C,0xA4510058,0xA4530058,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x150,0x8E6C0000,0x8E4C0000,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x164,0x8E780000,0x8E580000,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x168,0x01D17823,0x01D37823,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x17C,0x8E680000,0x8E480000,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x18C,0x26520001,0x26310001,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x194,0x024A082A,0x022A082A,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_305D0,func_15003668,0x19C,0x8E690000,0x8E490000,-,-,Normalize saved registers for record index table address and initial count,,,false

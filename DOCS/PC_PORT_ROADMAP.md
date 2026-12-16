@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Record resource passes - 2026-12-16
+
+[Note 3115](WORKING_NOTES/3115-game-record-resource-passes-match-20261216.md) covers `func_15003668`. All 142 words match after 20 checked register adjustments. The private `func_1513D6FC` experiment remains open and has no matching credit.
+
+Total **5,079 / 5,527 (91.89%)**, Game **4,406 / 4,854 (90.77%)**, zero address drift. **172 more** matches reach 95%.
+
+- [x] Verify the fixed passes, record filters, callback effects and eight-byte size rounding.
+- [ ] Recover `func_150031EC` and check the call at `0x15007E14` in the retail version of `func_15007B3C`.
+
 ## Inline quad renderer - 2026-12-16
 
 [Note 3114](WORKING_NOTES/3114-game-inline-quad-match-20261216.md) covers the 235-word match for `func_1513CBF0`. The compiler emits 214 matching words directly. The remaining 21 use checked adjustments.

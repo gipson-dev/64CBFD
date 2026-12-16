@@ -1,13 +1,39 @@
 #include <ultra64.h>
 
 #include "functions.h"
-#include "variables.h"
+
+/* This file initializes the first two words of the height table directly. */
+extern s32 D_800D3300[];
+extern u32 D_8003809C;
+extern u16 D_80091D20[];
+extern s32 D_800B0E00[];
+extern u32 **D_800B0E30;
+extern u8 *D_800B0E34;
+extern s32 D_800B0E58[7762];
+extern u16 D_800B87A0[];
+extern u8 D_800BC448[];
+extern s32 D_800BE9F0;
+extern s32 D_800D2C2C;
+extern u8 D_800D2C68;
+extern s32 D_800D3668;
+extern s32 D_800D366C;
+extern s32 D_800D9F58;
+extern s32 D_800D9F5C;
+extern u8 D_800D9F60;
+extern s16 D_800DBE2A;
+extern s16 D_800DBE2C;
+extern s32 D_800DBE38;
+extern s32 D_800DBE3C;
+extern s32 D_800DBE5C;
+extern u8 D_800DBE62;
+extern s32 D_800DBEF0;
+extern struct131 *D_800DBEF4;
 
 /* Generated placeholder declarations. */
 void func_15003120(s32 index, u32 offset, u32 *records);
 s32 func_150031EC();
 void func_15003570(void);
-s32 func_15003668();
+void func_15003668(s32);
 /* End generated placeholder declarations. */
 
 void *allocate_memory(s32, s32, s32, s32);
@@ -87,67 +113,62 @@ void func_15003570(void) {
     func_10004074(buffer);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_305D0/func_15003668.s. */
-s32 func_15003668() {
-    return 0;
+
+void func_15001460(s32);
+void func_15002754(void);
+s32 func_15002878(void);
+void func_1510F800(s32);
+
+/* Collect record resources, then record each object's start and consumed count. */
+void func_15003668(s32 unused) {
+    s32 i;
+    u32 start;
+    u32 size;
+
+    D_800DBE62 = 0;
+    func_15001970();
+    D_800D2C68 = 0;
+    func_150026C4(0);
+    func_15002724(D_800B0E00[0]);
+    func_15002754();
+    func_15001460(D_800B0E00[0]);
+    func_150026E8(0);
+    func_150026C4(1);
+    func_15002724(D_800B0E00[3]);
+    func_15002754();
+    func_15001460(D_800B0E00[3]);
+    func_150026E8(1);
+
+    func_150026C4(2);
+    for (i = 0; i < D_800DBEF0; i++) {
+        if (((u8)D_800DBEF4[i].unk4F & 0x60) != 0x20) {
+            func_15002724(D_800DBEF4[i].unk1C);
+        }
+    }
+    func_15002754();
+    D_800D2C68 = 1;
+    D_800D2C2C = 0;
+    for (i = 0; i < D_800DBEF0; i++) {
+        if (((u8)D_800DBEF4[i].unk4F & 0x60) != 0x20) {
+            start = D_800DBE38;
+            D_800DBEF4[i].unk58 = start;
+            func_15001460(D_800DBEF4[i].unk1C);
+            D_800DBEF4[i].unk56 = (u32)D_800DBE38 - start;
+        } else {
+            D_800DBEF4[i].unk58 = 0;
+            D_800DBEF4[i].unk56 = 0;
+        }
+    }
+    func_150026E8(2);
+    D_800D2C68 = 0;
+    D_800D3300[0] = 0;
+    D_800D3300[1] = (u32)D_800DBE3C << 8;
+    func_1510F800(0);
+    size = ((u32)func_15002878() + 7) & ~7;
+    D_800D3668 = D_8003809C;
+    D_800D366C = D_800D3668 + size;
+    func_1510F800(2);
 }
-// NON-MATCHING: 40% there
-// void func_15003668(s32 arg0) {
-//     struct131 *temp_v0_2;
-//     s32 temp_t7;
-//     s32 i;
-//     s32 tmp0;
-//
-//     D_800DBE62 = (u8)0;
-//     func_15001970();
-//     D_800D2C68 = (u8)0;
-//     func_150026C4(0);
-//     func_15002724(D_800B0E00[0]); // ->unk0
-//     func_15002754();
-//     func_15001460(D_800B0E00[0]); // ->unk0
-//     func_150026E8(0);
-//     func_150026C4(1);
-//     func_15002724(D_800B0E00[3]);
-//     func_15002754();
-//     func_15001460(D_800B0E00[3]);
-//     func_150026E8(1);
-//     func_150026C4(2);
-//
-//     if (D_800DBEF0 > 0) {
-//         for (i = 0; i < D_800DBEF0; i++) {
-//             temp_v0_2 = &D_800DBEF4[i];
-//             if (((u8)temp_v0_2->unk4F & 0x60) != 32) {
-//                 func_15002724(temp_v0_2->unk1C);
-//             }
-//         }
-//     }
-//
-//     func_15002754();
-//     D_800D2C68 = (u8)1;
-//     D_800D2C2C = 0;
-//
-//     for (i = 0; i < D_800DBEF0; i++) {
-//         temp_v0_2 = &D_800DBEF4[i];
-//         if (((u8)temp_v0_2->unk4F & 0x60) != 32) {
-//             temp_v0_2->unk58 = D_800DBE38;
-//             temp_v0_2->unk56 = 0; //D_800DBE38 - D_800DBE38;
-//             func_15001460(temp_v0_2->unk1C);
-//         } else {
-//             temp_v0_2->unk58 = 0;
-//             temp_v0_2->unk56 = 0;
-//         }
-//     }
-//
-//     func_150026E8(2);
-//     D_800D2C68 = 0;
-//     D_800D3300->unk0 = 0;
-//     D_800D3300->unk4 = (s32) (D_800DBE3C << 8);
-//     func_1510F800(0);
-//     temp_t7 = (func_15002878() + 7) & ~7; // ALIGN8
-//     D_800D3668 = D_8003809C;
-//     D_800D366C = (s32) (D_8003809C + temp_t7);
-//     func_1510F800(2);
-// }
 
 void func_150038A0(void) {
     func_15001A08();
