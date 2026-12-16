@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## HUD dispatcher - 2026-12-16
+
+[Note 3121](WORKING_NOTES/3121-game-hud-dispatch-match-20261216.md) covers `func_1508FD38`. All 238 instructions match directly from C. The HUD dispatcher now calls the timer and passes its returned display-list cursor to the remaining drawing routines.
+
+Total **5,085 / 5,527 (92.00%)**, Game **4,412 / 4,854 (90.89%)**, zero address drift. **166 more** matches reach 95%.
+
+- [x] Verify the caller, timer, both coordinate loops and the buffer capacity checks.
+- [ ] Recover `func_150911F4` and verify its display-list input at `0x15090068` and four resource loads.
+
 ## Timer display - 2026-12-16
 
 [Note 3120](WORKING_NOTES/3120-game-timer-display-match-20261216.md) covers `func_150938BC`. All 167 instructions match directly from C. The renderer binds four digit resources and returns the current display-list cursor if a load fails.
@@ -7,7 +16,7 @@
 Total **5,084 / 5,527 (91.98%)**, Game **4,411 / 4,854 (90.87%)**, zero address drift. **167 more** matches reach 95%.
 
 - [x] Check the four partial returns, minute rollover, matrix selection and complete production image.
-- [ ] Recover `func_1508FD38` and verify the timer call at `0x1508FE20` against the exact caller `func_150198FC`.
+- [x] Recover `func_1508FD38` and verify the timer call at `0x1508FE20` against the exact caller `func_150198FC`.
 
 ## Resource volume bounds - 2026-12-16
 

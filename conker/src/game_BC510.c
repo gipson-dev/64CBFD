@@ -1,12 +1,23 @@
 #include <ultra64.h>
 
 #include "functions.h"
-#include "variables.h"
+
+/* Use the same perspective matrix and normalization types as game_44A90.c. */
+extern Mtx D_800D23D0;
+extern u16 D_800D2454;
+extern u8 D_800BE9C0, D_800BE616, D_800C35EA, D_8008CD00;
+extern s32 D_800BE9F0;
+extern s16 D_8009DCB4[3];
+extern f32 D_800D2410[6], D_800D2428[3];
+extern s32 D_800D2448, D_800D244C, D_800D24C0, D_800D2588;
+extern u8 D_800D2456, D_800D2458, D_800D246D, D_800D247D, D_800D2590;
+extern struct256 *D_800D245C;
+extern u8 D_800D2460[6][16];
+extern struct17 D_800D2890;
 
 /* Generated placeholder declarations. */
 s32 func_1508F0D4();
 s32 func_1508F9F4();
-s32 func_1508FD38();
 s32 func_150900F0();
 s32 func_15090630();
 s32 func_1509093C();
@@ -74,10 +85,73 @@ void func_1508F9C4(void) {
 s32 func_1508F9F4() {
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_1508FD38.s. */
-s32 func_1508FD38() {
-    return 0;
+
+extern Gfx *D_800BE9C8[];
+extern s32 D_800BEBA4;
+extern f32 D_8008FE1C;
+Gfx *func_150938BC(Gfx *);
+u32 *func_15094F40(u32 *);
+u8 *func_15096934(u8 *);
+void func_1518CA04(s32);
+
+/* Return the original display-list cursor if the active buffer overflows. */
+Gfx *func_1508FD38(Gfx *cursor) {
+    Gfx *start;
+    s32 i;
+    s32 step;
+    s16 coords[36];
+
+    start = cursor;
+    if (D_800BE9F0 == 0x1D) {
+        return cursor;
+    }
+    gSPPerspNormalize(cursor++, D_800D2454);
+    gSPMatrix(cursor++, &D_800D23D0, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    if (D_800BE616 != 0) {
+        cursor = (Gfx *)func_150918EC(cursor);
+        if ((cursor - D_800BE9C8[D_800BE9C0] > D_800BEBA4) ? 1 : 0) {
+            return start;
+        }
+        return cursor;
+    }
+    if (D_800D2458) {
+        cursor = func_150938BC(cursor);
+    }
+    if (D_800C35EA == 1) {
+        return cursor;
+    }
+    if (D_8008CD00) {
+        /* Build the 33 horizontal boundaries and reciprocal texture step. */
+        step = 1024;
+        if (D_8008FE1C != 1.0f) {
+            step = (s32)(step / D_8008FE1C);
+            for (i = 0; i < 33; i++) {
+                coords[i] = (s32)(i * D_8008FE1C);
+            }
+        } else {
+            i = 0;
+            do {
+                coords[i] = i;
+            } while (++i < 33);
+        }
+        cursor = (Gfx *)func_15093B58(cursor, step, coords, 0x2C30, 1);
+    }
+    if (D_800D2428[0] != D_8009DCB4[0]) {
+        cursor = (Gfx *)func_150900F0(cursor, 0);
+    } else if (D_800D2588) {
+        func_1518CA04(0xB8);
+        D_800D2588 = 0;
+    }
+    cursor = (Gfx *)func_150911F4(cursor);
+    cursor = (Gfx *)func_15094F40((u32 *)cursor);
+    cursor = (Gfx *)func_15090630(cursor);
+    cursor = (Gfx *)func_15096934((u8 *)cursor);
+    if ((cursor - D_800BE9C8[D_800BE9C0] > D_800BEBA4) ? 1 : 0) {
+        return start;
+    }
+    return cursor;
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_150900F0.s. */
 s32 func_150900F0() {
     return 0;
