@@ -1,5 +1,14 @@
 # Documentation
 
+## Ring child emitter - 2026-12-15
+
+[Note 3107](WORKING_NOTES/3107-game-ring-child-emitter-match-20261215.md) records the direct C match for `func_15198D88` and the checks on all twelve outgoing calls.
+
+Total **5,069 / 5,527 (91.71%)**, Game **4,396 / 4,854 (90.56%)**, zero address drift. **182 more** matches reach 95%.
+
+- [x] Verify the phase loop, captured preset, velocity calculation and child emission order.
+- [ ] Check `func_151990AC` in `generated_1C2C60.c` against `func_15196B4C` and its eleven outgoing calls.
+
 ## Actor contact effect - 2026-12-15
 
 [Note 3106](WORKING_NOTES/3106-game-actor-contact-effect-match-20261215.md) records the guarded C match for `func_150D85AC` and the checks on all nine outgoing calls.
@@ -7,7 +16,7 @@
 Total **5,068 / 5,527 (91.70%)**, Game **4,395 / 4,854 (90.54%)**, zero address drift. **183 more** matches reach 95%.
 
 - [x] Verify surface selection, random draw order and the 108-byte emission packet.
-- [ ] Check `func_15198D88` in `generated_1C2C60.c` against `func_15196B4C` and its twelve outgoing calls.
+- [x] Check `func_15198D88` in `generated_1C2C60.c` against `func_15196B4C` and its twelve outgoing calls.
 
 ## Forty-vector initializer - 2026-12-15
 

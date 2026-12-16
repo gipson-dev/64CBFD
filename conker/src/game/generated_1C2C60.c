@@ -808,7 +808,8 @@ s32 func_15196748(u8 *owner) {
 
 
 
-/* Unrecovered helper bodies: only their two observed pointer arguments are restored. */
+/* Child emitters share the transformed endpoint from the ring update. */
+s32 func_150ADA20(void);
 void func_15198D88(u8 *, f32 *);
 void func_151990AC(u8 *, f32 *);
 
@@ -1163,8 +1164,79 @@ void func_15198D40(u8 *arg0) {
 void func_15198D7C(s32 arg0) {
 }
 
-/* Unrecovered emitter helper; observed two-pointer void interface only. */
+typedef struct {
+    f32 radius, speed, speedRange;
+    f32 gravity, gravityRange, threshold, thresholdRange;
+    s16 lifetime, lifetimeRange, count, countRange;
+} ChildPreset15198D88;
+
+typedef struct {
+    f32 gravity, velocityX, velocityY, velocityZ, threshold;
+    u8 reserved14[4], flags, kind, channel, alpha, reserved1C[4];
+} ChildMotion15198D88;
+
+typedef struct {
+    s32 field00, field04, flags, field0C, field10, field14, field18;
+    u8 field1C, field1D, reserved1E[2];
+} ChildRender15198D88;
+
+extern ChildPreset15198D88 D_800A8728[];
+f32 func_150ADA68(void);
+f32 func_151423D8(u8);
+u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32,
+                  s32, s32, void *, s32, u8, s32);
+
+/* Emit children around the transformed endpoint until the phase drops to one. */
 void func_15198D88(u8 *owner, f32 *point) {
+    ChildRender15198D88 render;
+    ChildPreset15198D88 *preset;
+    EffectRequest15196438 request;
+    ChildMotion15198D88 motion;
+    f32 x, y, z;
+    u8 yaw, pitch;
+    EffectPayload15196438 *payload;
+    f32 speed;
+    f32 yawQuarter, yawValue, pitchQuarter, pitchValue;
+
+    payload = *(EffectPayload15196438 **)(owner + 0x98);
+    preset = &D_800A8728[payload->field74];
+    request.flags = 1;
+    motion.kind = 10;
+    motion.channel = 255;
+    motion.flags = 40;
+    motion.alpha = 130;
+    request.point = *(EffectPoint15196438 *)(owner + 0x10);
+    render.field00 = 0;
+    render.field04 = 1;
+    render.flags = 0x160600;
+    render.field0C = 3;
+    render.field10 = 16;
+    render.field14 = 128;
+    render.field18 = 32;
+    render.field1C = 0;
+    render.field1D = 9;
+    do {
+        speed = func_150ADA68() * preset->speedRange + preset->speed;
+        yaw = func_150ADA20() & 0xFF;
+        pitch = func_150ADA20() & 0xFF;
+        yawQuarter = func_151423D8(yaw - 64);
+        yawValue = func_151423D8(yaw);
+        pitchQuarter = func_151423D8(pitch - 64);
+        pitchValue = func_151423D8(pitch);
+        x = point[0] + preset->radius * pitchValue * yawQuarter;
+        y = point[1] - preset->radius * pitchQuarter;
+        z = point[2] + preset->radius * pitchValue * yawValue;
+        request.count = (u32)func_150ADA20() % (preset->countRange + 1) + preset->count;
+        request.lifetime = (u32)func_150ADA20() % (preset->lifetimeRange + 1) + preset->lifetime;
+        motion.gravity = func_150ADA68() * preset->gravityRange + preset->gravity;
+        motion.threshold = func_150ADA68() * preset->thresholdRange + preset->threshold;
+        motion.velocityX = (x - *(f32 *)(owner + 0x10)) * speed;
+        motion.velocityY = (y - *(f32 *)(owner + 0x14)) * speed;
+        motion.velocityZ = (z - *(f32 *)(owner + 0x18)) * speed;
+        func_15147DA0(&request, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+                      &render, 0, owner[0xC], owner[1]);
+        payload->field7C -= 1.0f;
+    } while (payload->field7C > 1.0f);
 }
 
 /* Unrecovered emitter helper; observed two-pointer void interface only. */
