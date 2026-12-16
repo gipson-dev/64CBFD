@@ -14,7 +14,6 @@ s32 func_150911F4();
 s32 func_15091534();
 s32 func_150916B4();
 s32 func_150918EC();
-s32 func_150938BC();
 s32 func_15093B58();
 /* End generated placeholder declarations. */
 
@@ -161,10 +160,42 @@ void func_15093878(void) {
     D_800D244C = allocate_memory(0x80, 1, 1, 0);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_150938BC.s. */
-s32 func_150938BC() {
-    return 0;
+extern s32 D_800D2450;
+extern u8 D_11AD[];
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+void func_150A7D00(volatile s16 *, f32, f32, f32);
+
+/* Bind the four timer digits, from seconds units through minutes tens. */
+Gfx *func_150938BC(Gfx *cursor) {
+    s16 x, y, z;
+    s32 value;
+    s32 segment;
+    u32 address;
+
+    segment = 4;
+    value = D_800D2450 / 30 % 60;
+    for (; segment != 0; segment--) {
+        address = func_1510D0EC((s32)D_11AD + value % 10, 0, 3, 0);
+        if (address == 0x80000000) {
+            return cursor;
+        }
+        gSPSegment(cursor++, segment, address);
+        if (segment == 3) {
+            /* Read minutes again after loading both seconds digits. */
+            value = D_800D2450 / 30 / 60;
+        } else {
+            value /= 10;
+        }
+    }
+    x = 120;
+    y = 129;
+    z = -303;
+    func_150A7D00((volatile s16 *)(D_800D244C + (D_800BE9C0 << 6)), x, y, z);
+    gSPMatrix(cursor++, D_800D244C + (D_800BE9C0 << 6), G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPDisplayList(cursor++, D_800D2448);
+    return cursor;
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_15093B58.s. */
 s32 func_15093B58() {
     return 0;

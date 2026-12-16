@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Timer display - 2026-12-16
+
+[Note 3120](WORKING_NOTES/3120-game-timer-display-match-20261216.md) covers `func_150938BC`. All 167 instructions match directly from C. The renderer binds four digit resources and returns the current display-list cursor if a load fails.
+
+Total **5,084 / 5,527 (91.98%)**, Game **4,411 / 4,854 (90.87%)**, zero address drift. **167 more** matches reach 95%.
+
+- [x] Check the four partial returns, minute rollover, matrix selection and complete production image.
+- [ ] Recover `func_1508FD38` and verify the timer call at `0x1508FE20` against the exact caller `func_150198FC`.
+
 ## Resource volume bounds - 2026-12-16
 
 [Note 3119](WORKING_NOTES/3119-game-resource-volume-bounds-match-20261216.md) covers `func_15017FA4`. All 265 instructions match directly from C, including the matrix calls that transform eight corners into signed axis bounds. All six slots in `game_44C40.c` now match the ROM across 3,136 bytes.
@@ -7,7 +16,7 @@
 Total **5,083 / 5,527 (91.97%)**, Game **4,410 / 4,854 (90.85%)**, zero address drift. **168 more** matches reach 95%.
 
 - [x] Verify all four shapes, the two alignment words and the complete file against retail.
-- [ ] Recover `func_150938BC` and check how `func_1508FD38` uses its result at `0x1508FE28`.
+- [x] Recover `func_150938BC` and check how `func_1508FD38` uses its result at `0x1508FE28`.
 
 ## Resource overlap masks - 2026-12-16
 
