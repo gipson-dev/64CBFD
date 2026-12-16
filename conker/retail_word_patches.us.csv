@@ -57541,3 +57541,5 @@ generated_20AE20,func_151E24F0,0x84,0x3C0B0000,0x3C0B0000,R_MIPS_HI16:D_8008FE44
 generated_20AE20,func_151E24F0,0x88,0x256B0004,0x256B0000,R_MIPS_LO16:D_8008FE44,R_MIPS_LO16:D_8008FE48,Bind the slot end separately to preserve HI16 carry when the table crosses a signed low boundary,,,false
 generated_215960,func_151EADFC,0x90,0x01609025,0x0180A825,-,-,Restore independent X and Y coordinate moves in retail order,,,false
 generated_215960,func_151EADFC,0x94,0x0180A825,0x01609025,-,-,Restore independent X and Y coordinate moves in retail order,,,false
+generated_215960,func_151EA15C,0x1B8,0x3C100000,0x3C100000,R_MIPS_HI16:D_8008FE44,R_MIPS_HI16:D_8008FE48,Separate the one-past slot address for HI16 carry pairing,,,false
+generated_215960,func_151EA15C,0x1C0,0x26100004,0x26100000,R_MIPS_LO16:D_8008FE44,R_MIPS_LO16:D_8008FE48,Use the retail end symbol without the four-byte addend,,,false

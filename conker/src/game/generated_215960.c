@@ -2,7 +2,7 @@
 #include "variables.h"
 u32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_1504332C(u8, u8, u8, u8);
-void func_15042D94(s32, s32, u8, s32, ...);
+void func_15042D94(s32, s32, u8, u8 *, ...);
 s32 func_150859AC(s16 slot, s16 field);
 extern s16 D_8008FDCC;
 extern s32 D_800E0A90;
@@ -92,7 +92,7 @@ Gfx *func_151E84B0(Gfx *commands) {
 
     if (index != 0) {
         func_1504332C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_15042D94(0x94, 0xC8, 0x81, (s32)D_800E0BD8[index]);
+        func_15042D94(0x94, 0xC8, 0x81, D_800E0BD8[index]);
     }
 
     D_8003C8E0 = 0;
@@ -763,13 +763,251 @@ Gfx *func_151E9D18(Gfx *display_list, s32 arg1, s32 arg2) {
                                  texture_t + texture_s_right, 0x400, 0x400);
     func_1504332C(0xC0, 0xC0, 0xC0, 0xFF);
     text_y = (panel_y >> 2) + 1;
-    func_15042D94(0x4F, text_y, 0x80, (s32)&D_800ABAA0, right_total);
-    func_15042D94(0xD3, text_y, 0x80, (s32)&D_800ABAA4, left_total);
+    func_15042D94(0x4F, text_y, 0x80, &D_800ABAA0, right_total);
+    func_15042D94(0xD3, text_y, 0x80, &D_800ABAA4, left_total);
     return display_list;
 }
 
-s32 func_151EA15C() {
-    return 0;
+typedef struct {
+    u8 *player;
+    u8 pad[0x328];
+} PanelSlot151EA15C;
+
+extern PanelSlot151EA15C D_800CC5EC[];
+extern s8 D_8008FE44[4];
+extern s8 D_8008FDC8, D_8008FD7C;
+extern s8 D_800E0AC0[];
+extern s16 D_800E0AD0[];
+extern u8 D_800ABAA8, D_800ABAAC, D_800ABAB0, D_800ABAB8;
+extern u8 D_800ABABC, D_800ABAC0, D_800ABAC4;
+
+/* Draw the multiplayer results. Modes 11 and 12 use only the slot icons. */
+Gfx *func_151EA15C(Gfx *commands, s32 startY, s32 alpha, s32 paused) {
+    typedef struct {
+        s16 numerator;
+        s16 unk02;
+        s16 columnValue;
+        s16 denominator;
+        s16 unk08[2];
+    } ResultRow;
+    extern u8 D_843, D_887, D_888;
+    s32 y;
+    s32 i;
+    s32 x;
+    s32 cell;
+    u32 texture;
+    s32 origin;
+    s32 team;
+    s32 percentage;
+    s32 nameBase;
+    s32 headingX;
+    s32 denominator;
+    s32 nameOffset;
+    s16 *lastColumn;
+    s8 showZero;
+    s8 headerDone;
+    s8 compact;
+    s8 index;
+
+    if (D_8008FDD4[0x42] == 11 || D_8008FDD4[0x42] == 12) {
+        if (paused) {
+            return commands;
+        }
+        gDPPipeSync(commands++);
+        gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+        gDPSetCombine(commands++, 0x12D225, 0xFFA7FFFF);
+        texture = func_1510D0EC((s32)(u32)&D_843, 0, 3, 0);
+        if (texture == 0x80000000) {
+            return commands;
+        }
+        gDPSetTextureImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
+        gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0,
+                   G_TX_LOADTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+        gDPLoadSync(commands++);
+        gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, 1023, 0);
+        gDPPipeSync(commands++);
+        gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0,
+                   G_TX_RENDERTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+        gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+        gDPSetOtherMode(commands++, 0x002C3F, 0x00504244);
+        y = 72;
+        for (i = 0; i < 4; i++) {
+            if (D_8008FE44[i] >= 0) {
+                cell = D_8008FE44[i] & 3;
+                commands = func_151E86E4(commands, 288, ((y - 2) << 2), 352, ((y + 14) << 2),
+                                          0, (cell & 1) << 9, (cell >> 1) << 9, 1024, 1024);
+                y += 18;
+            }
+        }
+        return commands;
+    }
+
+    y = startY;
+    if (D_8008FDC0 & 1) {
+        origin = 26;
+    } else {
+        origin = 52;
+    }
+    if (D_800E0B94 && D_8008FDC8) {
+        y -= 40;
+    }
+    func_1504332C(255, 255, 255, alpha);
+    if (D_800E0BD3 == 2) {
+        nameBase = 9;
+        compact = 1;
+    } else {
+        nameBase = 94;
+        compact = 0;
+    }
+    if (D_8008FDD4[0x42] == 8) {
+        showZero = 0;
+    } else {
+        showZero = 1;
+    }
+    gDPPipeSync(commands++);
+    gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+    gDPSetCombine(commands++, 0x12D225, 0xFFA7FFFF);
+    headerDone = 0;
+    for (i = 0; i < 4; i++) {
+        if (D_8008FE44[i] < 0 || D_80087270[i] == 10) {
+            continue;
+        }
+        team = D_800E0C00[i];
+        if (team != 0 || (team == 0 && showZero)) {
+            /* Load the column headings only for the first visible row. */
+            if (!headerDone) {
+                texture = func_1510D0EC((s32)(u32)&D_887, 0, 3, 0);
+                if (texture == 0x80000000) {
+                    return commands;
+                }
+                gDPSetTextureImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
+                gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0,
+                           G_TX_LOADTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPLoadSync(commands++);
+                gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, 1023, 0);
+                gDPPipeSync(commands++);
+                gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0,
+                           G_TX_RENDERTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+                gDPSetOtherMode(commands++, 0x000C3F, 0x00504244);
+                headingX = ((u32)(origin - 40) << 2);
+                if (D_8008FDC0 & 1) {
+                    commands = func_151E86E4(commands, headingX + 468, ((y - 17) << 2), headingX + 532,
+                                              ((y - 17) << 2) + 64, 0, 512, 0, 1024, 1024);
+                    headingX += 120;
+                }
+                headingX += 468;
+                if (D_8008FDD4[0x42] == 1) {
+                    headingX -= 120;
+                }
+                commands = func_151E86E4(commands, headingX + 356, ((y - 17) << 2), headingX + 420,
+                                          ((y - 17) << 2) + 60, 0, 0, 512, 1024, 1024);
+                if (D_8008FDD4[0x42] == 1) {
+                    headingX += 120;
+                }
+                gDPPipeSync(commands++);
+                texture = func_1510D0EC((s32)(u32)&D_888, 0, 3, 0);
+                if (texture == 0x80000000) {
+                    return commands;
+                }
+                gDPSetTextureImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
+                gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0,
+                           G_TX_LOADTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPLoadSync(commands++);
+                gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, 1023, 0);
+                gDPPipeSync(commands++);
+                gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0,
+                           G_TX_RENDERTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+                commands = func_151E86E4(commands, headingX, ((y - 17) << 2), headingX + 64,
+                                          ((y - 17) << 2) + 64, 0, 512, 0, 1024, 1024);
+                headingX += 116;
+                commands = func_151E86E4(commands, headingX, ((y - 17) << 2), headingX + 64,
+                                          ((y - 17) << 2) + 64, 0, 0, 0, 1024, 1024);
+                if (D_8008FDD4[0x42] != 1) {
+                    headingX += 76;
+                    commands = func_151E86E4(commands, headingX, ((y - 17) << 2), headingX + 128,
+                                              ((y - 17) << 2) + 64, 0, 0, 512, 1024, 1024);
+                }
+                gDPPipeSync(commands++);
+                texture = func_1510D0EC((s32)(u32)&D_843, 0, 3, 0);
+                if (texture == 0x80000000) {
+                    return commands;
+                }
+                gDPSetTextureImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
+                gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0,
+                           G_TX_LOADTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPLoadSync(commands++);
+                gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, 1023, 0);
+                gDPPipeSync(commands++);
+                gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0,
+                           G_TX_RENDERTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+                gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+                gDPSetOtherMode(commands++, 0x002C3F, 0x00504244);
+                headerDone = 1;
+            }
+
+            func_1504332C(D_800ABA90[team][0], D_800ABA90[team][1], D_800ABA90[team][2], alpha);
+            cell = D_8008FE44[i] & 3;
+            commands = func_151E86E4(commands, ((origin + 8) << 2), ((y - 2) << 2),
+                                      ((origin + 24) << 2), ((y + 14) << 2), 0,
+                                      (cell & 1) << 9, (cell >> 1) << 9, 1024, 1024);
+
+            /* Pausing uses the live player count instead of the stored result. */
+            percentage = 0;
+            if (paused) {
+                denominator = *(s16 *)(D_800CC5EC[i].player + 0x1AA);
+            } else {
+                denominator = ((ResultRow *)(D_8008FDD4 + 0x66))[i].denominator;
+            }
+            if (denominator > 0) {
+                percentage = ((ResultRow *)(D_8008FDD4 + 0x66))[i].numerator * 100 / denominator;
+            }
+            if (percentage > 9999) {
+                percentage = 9999;
+            }
+            if (D_8008FDC8) {
+                team = i;
+            }
+            nameOffset = nameBase * sizeof(u8 *);
+            lastColumn = &D_800E0AD0[i];
+            x = origin;
+            index = D_800E0AC0[team] - 1;
+            if (index < 0) {
+                index = 0;
+            }
+            func_15042D94(origin + 60, y, 0x81, &D_800ABAA8,
+                          *(u8 **)((u8 *)D_800E0BD8 + index * sizeof(u8 *) + nameOffset));
+            if (D_8008FDC0 & 1) {
+                func_15042D94(origin + 84, y, 0x81, &D_800ABAAC, D_800E0AA0[team]);
+                x += 30;
+            }
+            x += 88;
+            func_15042D94(x, y, 0x81, &D_800ABAB0, percentage);
+            x += 26;
+            func_15042D94(x, y, 0x81, &D_800ABAB8, ((s16 *)(D_8008FDD4 + 0x46))[i]);
+            x += 30;
+            if (D_8008FDD4[0x42] != 1) {
+                if (D_80087270[i] == 9 || (i == 0 && D_8008FD7C == 9)) {
+                    func_15042D94(x, y, 0x81, &D_800ABABC);
+                } else {
+                    func_15042D94(x, y, 0x81, &D_800ABAC0, ((ResultRow *)(D_8008FDD4 + 0x66))[i].columnValue);
+                }
+                x += 30;
+            }
+            func_15042D94(x, y, 0x81, &D_800ABAC4, *lastColumn);
+            y += 15;
+        }
+    }
+    if (D_8008FDC0 & 0x6340) {
+        gSPDisplayList(commands++, &D_80090028);
+        gDPSetCombine(commands++, 0x12FE25, 0xFFFFF3F9);
+        commands = func_151E9D18(commands, 800, compact);
+    }
+    if (paused && (D_8008FDC0 & 1)) {
+        commands = func_151E966C(commands, 800, -1, 1, compact);
+    }
+    return commands;
 }
 
 typedef struct {
@@ -1031,7 +1269,7 @@ u8 *func_151EB930(u8 *arg0) {
     s16 temp = D_8008FDCC;
 
     if (temp != 0) {
-        arg0 = (u8 *) func_151EA15C(arg0, 0x6A, temp, 0);
+        arg0 = (u8 *) func_151EA15C((Gfx *)arg0, 0x6A, temp, 0);
     }
     return arg0;
 }
@@ -1083,7 +1321,7 @@ Gfx *func_151EB96C(Gfx *commands) {
     y = (208 - rows * spacing) >> 1;
     initial_y = y;
     while ((text = D_800E0BD8[index])[0] != '*') {
-        func_15042D94(148, y, 1, (s32)text);
+        func_15042D94(148, y, 1, text);
         func_1504332C(255, 255, 255, (u8)alpha);
         /* The first row receives an additional gap after it is drawn. */
         if (y == initial_y) {
@@ -1143,7 +1381,7 @@ Gfx *func_151EBB50(Gfx *commands) {
         }
         func_150432BC(scale);
         func_1504332C(255, 0, 0, (u8)alpha);
-        func_15042D94(148, 105, 1, (s32)D_800E0BD8[142]);
+        func_15042D94(148, 105, 1, D_800E0BD8[142]);
         func_150432BC(1.0f);
         return commands;
     }
@@ -1170,20 +1408,20 @@ Gfx *func_151EBB50(Gfx *commands) {
         gDPSetEnvColor(commands++, 255, 255, 255, alpha);
         commands = func_151ED430(commands, D_800917EC, 146, 28, 2, 1, 1.0f, 0);
         func_1504332C(255, 255, 255, (u8)alpha);
-        func_15042D94(148, 157, 1, (s32)D_800E0BD8[129]);
-        func_15042D94(148, 170, 1, (s32)D_800E0BD8[130]);
-        func_15042D94(148, 188, 1, (s32)D_800E0BD8[131]);
+        func_15042D94(148, 157, 1, D_800E0BD8[129]);
+        func_15042D94(148, 170, 1, D_800E0BD8[130]);
+        func_15042D94(148, 188, 1, D_800E0BD8[131]);
         func_150432BC(D_800ABAE8);
-        func_15042D94(148, 45, 1, (s32)D_800E0BD8[132]);
-        func_15042D94(148, 55, 1, (s32)D_800E0BD8[133]);
-        func_15042D94(148, 65, 1, (s32)D_800E0BD8[134]);
-        func_15042D94(148, 75, 1, (s32)D_800E0BD8[135]);
-        func_15042D94(148, 85, 1, (s32)D_800E0BD8[136]);
-        func_15042D94(148, 95, 1, (s32)D_800E0BD8[137]);
-        func_15042D94(148, 105, 1, (s32)D_800E0BD8[138]);
-        func_15042D94(148, 115, 1, (s32)D_800E0BD8[139]);
-        func_15042D94(148, 125, 1, (s32)D_800E0BD8[140]);
-        func_15042D94(148, 135, 1, (s32)D_800E0BD8[141]);
+        func_15042D94(148, 45, 1, D_800E0BD8[132]);
+        func_15042D94(148, 55, 1, D_800E0BD8[133]);
+        func_15042D94(148, 65, 1, D_800E0BD8[134]);
+        func_15042D94(148, 75, 1, D_800E0BD8[135]);
+        func_15042D94(148, 85, 1, D_800E0BD8[136]);
+        func_15042D94(148, 95, 1, D_800E0BD8[137]);
+        func_15042D94(148, 105, 1, D_800E0BD8[138]);
+        func_15042D94(148, 115, 1, D_800E0BD8[139]);
+        func_15042D94(148, 125, 1, D_800E0BD8[140]);
+        func_15042D94(148, 135, 1, D_800E0BD8[141]);
         func_150432BC(1.0f);
         gDPPipeSync(commands++);
         gDPSetEnvColor(commands++, 255, 255, 255, alpha);
@@ -1236,7 +1474,7 @@ Gfx *func_151EC178(Gfx *display_list) {
             alpha = 0xFF;
         }
         func_1504332C(0xFF, 0xFF, 0xFF, (u8) alpha);
-        func_15042D94(0xDC, 0x130, 1, (s32)D_800E0BD8[0x74]);
+        func_15042D94(0xDC, 0x130, 1, D_800E0BD8[0x74]);
     }
     return display_list;
 }

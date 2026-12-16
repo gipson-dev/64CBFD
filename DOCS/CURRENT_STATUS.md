@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Multiplayer results panel - 2026-12-15
+
+[Note 3104](WORKING_NOTES/3104-game-multiplayer-results-panel-match-20261215.md) covers `func_151EA15C`. All 808 words match from C. Two relocation guards preserve the separate end address of the four-slot array.
+
+Total **5,066 / 5,527 (91.66%)**, Game **4,393 / 4,854 (90.50%)**, zero address drift. **185 more** matches reach 95%.
+
+- [x] Check the icon and results layouts, percentage calculation and slot filtering.
+- [ ] Recover `func_15043384` in `game_70200.c` and verify its three callers.
+
 ## Pause overlay callback - 2026-12-15
 
 [Note 3103](WORKING_NOTES/3103-game-pause-overlay-match-20261215.md) covers `func_151EB06C`. All 561 words match from C. The note records the original stack behavior on model allocation failure and the native fallback.
@@ -7,7 +16,7 @@
 Total **5,065 / 5,527 (91.64%)**, Game **4,392 / 4,854 (90.48%)**, zero address drift. **186 more** matches reach 95%.
 
 - [x] Check the delay, resource ranges, model lifetimes and counter positions.
-- [ ] Recover `func_151EA15C` in `generated_215960.c` and verify its three callers.
+- [x] Recover `func_151EA15C` in `generated_215960.c` and verify its three callers.
 
 ## Menu notice callback - 2026-12-15
 
