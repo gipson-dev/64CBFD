@@ -47,9 +47,8 @@ void func_150E4514(s32 arg0) {
     func_150E42F8(arg0 / 0x1E);
 }
 
-s32 func_150E4550() {
-    return 0;
-}
+/* Defined with the terrain scatter code in 111670_ground_scatter.c. */
+void func_150E4550(f32, f32, f32, s32, u32, u8 *, s32);
 
 /* Defined with the terrain scatter code in 111670_ground_scatter.c. */
 void func_150E4928(u8 *record);

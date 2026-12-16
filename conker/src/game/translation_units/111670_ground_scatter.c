@@ -175,3 +175,103 @@ void func_150E4928(u8 *record) {
         }
     }
 }
+
+typedef struct {
+    u16 sprite;
+    u16 image;
+    u8 chance;
+    u8 secondary;
+    u8 minimum;
+    u8 range;
+} GroundStyle111670;
+
+typedef struct {
+    Vtx vertices[8];
+    u32 value80;
+    u16 width, height;
+    u32 value88;
+    s16 x, y, z;
+    s16 lifetime, remaining;
+    s16 initialHeight;
+    u16 flags;
+    u8 pad9A[6];
+    u8 textureIndex, mode, tag, padA3;
+    u8 alpha;
+    u8 padA5[3];
+} GroundSprite111670;
+
+extern GroundStyle111670 D_800A1070[];
+extern f32 D_800A111C[];
+extern u16 D_800A1110[][2];
+extern u8 D_800D9963[][28];
+void func_15171D4C(f32, f32, f32, s16, u16, u8, f32, s32, s32, s32, s32, s32, u8, s32);
+void func_15171F04(f32, f32, f32, void *, s16, u16, u8, s32, s32, s32, s32, u8, s32);
+void func_150E4E04(f32, f32, f32, s32, s32, u8 *, s32);
+void func_151C329C(f32 *, s32, s32);
+void func_1516865C(void *, u8, u8, u8, u8);
+void *func_15168800(void *, u8, s32);
+
+/* Emit the surface's quad, optional secondary effect and one-frame sprite. */
+void func_150E4550(f32 x, f32 y, f32 z, s32 mode, u32 kind, u8 *triangle, s32 slot) {
+    s32 scale;
+    s32 lifetime;
+    s32 flag;
+    GroundSprite111670 sprite;
+    f32 position[3];
+    GroundStyle111670 *style;
+
+    lifetime = 120;
+    flag = 0;
+    /* Forward the high bit only to the secondary effect. */
+    if (kind & 0x8000) {
+        kind ^= 0x8000;
+        flag = 0x8000;
+    }
+    style = &D_800A1070[kind];
+    if (style->image) {
+        scale = func_151EF610() % style->range + style->minimum + 1;
+        if (mode != 1) {
+            lifetime = 30;
+        }
+        scale = (s32)(D_800A111C[mode] * scale);
+        /* Image 19 always uses the fixed quad, even with a triangle. */
+        if (style->image == 19) {
+            func_15171D4C(x, y, z, 30, 0, 19, 0.0f, 0, scale, 15, 85, 0, 255, 0);
+        } else if (triangle) {
+            func_15171F04(x, y, z, triangle, lifetime, 0xB5AD, style->image, scale, 0, 0, 0, 255, 0);
+        } else {
+            func_15171D4C(x, y, z, lifetime, 0xB5AD, style->image, 0.0f, 0, scale, 0, 0, 0, 255, 0);
+        }
+    }
+    if (style->secondary) {
+        func_150E4E04(x, y, z, style->secondary | flag, mode, triangle, slot);
+    }
+    /* Slot 255 suppresses the per-slot byte update on either outcome. */
+    if (mode && func_151EF610() % 100 < style->chance) {
+        position[0] = x;
+        position[1] = y + 20.0f;
+        position[2] = z;
+        func_151C329C(position, 255, 1);
+        if (slot != 255) {
+            D_800D9963[slot][0] = 100;
+        }
+    } else if (slot != 255) {
+        D_800D9963[slot][0] = 0;
+    }
+    if (style->sprite) {
+        bzero(&sprite, sizeof(sprite));
+        sprite.x = x;
+        sprite.y = y;
+        sprite.z = z;
+        sprite.tag = 13;
+        sprite.textureIndex = style->sprite;
+        sprite.width = D_800A1110[mode][0];
+        sprite.height = D_800A1110[mode][1];
+        sprite.flags = 0x2A00;
+        sprite.lifetime = 1;
+        sprite.remaining = 1;
+        sprite.alpha = 255;
+        func_1516865C(&sprite, 180, 180, 180, 255);
+        func_15168800(&sprite, 255, 0);
+    }
+}

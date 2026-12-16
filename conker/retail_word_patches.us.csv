@@ -57783,3 +57783,5 @@ generated_111670,func_150E4928,0x32C,0x8FA400F4,0x8FA400EC,-,-,Keep ground effec
 generated_111670,func_150E4928,0x330,0x44952000,0x44972000,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
 generated_111670,func_150E4928,0x334,0x44949000,0x44969000,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
 generated_111670,func_150E4928,0x390,0x27BD0128,0x27BD0120,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4550,0x2A4,0x240100FF,0x8FA8004C,-,-,Reload the ground style before the independent slot sentinel setup,,,false
+generated_111670,func_150E4550,0x2A8,0x8FA8004C,0x240100FF,-,-,Reload the ground style before the independent slot sentinel setup,,,false

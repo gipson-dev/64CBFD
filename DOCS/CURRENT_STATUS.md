@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Ground effect emitter - 2026-12-16
+
+[Note 3127](WORKING_NOTES/3127-game-ground-emitter-match-20261216.md) covers `func_150E4550`. All 246 words match after a two-word scheduling adjustment. Tests cover the 20 surface styles and all three modes.
+
+Total **5,091 / 5,527 (92.11%)**, Game **4,418 / 4,854 (91.02%)**, zero address drift. **160 more** matches reach 95%.
+
+- [ ] Recover `func_150E4E04` and verify the secondary effect parameters and high flag.
+
 ## Script ground effect - 2026-12-16
 
-[Note 3126](WORKING_NOTES/3126-game-record-ground-effect-match-20261216.md) covers `func_150E4928`. Command 9 selects the highest triangle at the first occupied position. The 229-word routine matches after 53 checked adjustments. The emitter is still a placeholder.
+[Note 3126](WORKING_NOTES/3126-game-record-ground-effect-match-20261216.md) covers `func_150E4928`. Command 9 selects the highest triangle at the first occupied position. The 229-word routine matches after 53 checked adjustments. Note 3127 covers the subsequent emitter match.
 
 Total **5,090 / 5,527 (92.09%)**, Game **4,417 / 4,854 (91.00%)**, zero address drift. **161 more** matches reach 95%.
 
-- [ ] Recover `func_150E4550` and check all three callers and both triangle formats.
+- [x] Recover `func_150E4550` and check all three callers and both triangle formats.
 
 ## Script record update - 2026-12-16
 

@@ -917,8 +917,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BF090.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 
 
 ifeq ($(VERSION),us)
-# Keep the unrecovered effect emitter's placeholder unchanged while giving
-# terrain scatter its recovered mixed float/integer call prototype.
+# Compile the ground effects together so both callers use the emitter's
+# mixed float and integer argument types.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
         $(SRC_DIR)/game/generated_111670.c $(SRC_DIR)/game/translation_units/111670_ground_scatter.c \
         $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
@@ -926,6 +926,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.scatter.compact $(SRC_DIR)/game/translation_units/111670_ground_scatter.c
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) generated_111670 $@.padded.s \
 		--function-object func_150E42F8=$@.scatter.compact \
+		--function-object func_150E4550=$@.scatter.compact \
 		--function-object func_150E4928=$@.scatter.compact --word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.scatter.compact $@.padded.s
