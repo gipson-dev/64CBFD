@@ -1,5 +1,14 @@
 # Working Notes
 
+## HUD sprite renderer - 2026-12-16
+
+[Note 3123](WORKING_NOTES/3123-game-hud-sprites-match-20261216.md) covers `func_15090630`. All 195 words match retail. The compiler emits 178 directly and 17 use guarded changes, including two high-address relocations. The first pass changes sprite dimensions with phase. The second chooses flip flags and updates timers.
+
+Total **5,087 / 5,527 (92.04%)**, Game **4,414 / 4,854 (90.94%)**, zero address drift. **164 more** matches reach 95%.
+
+- [x] Verify the dispatcher call, all eight outgoing calls and both six-record passes.
+- [ ] Trace the incoming stack word at `sp + 0x44` in `func_1508F9F4` before recovering its sprite updates.
+
 ## HUD model renderer - 2026-12-16
 
 [Note 3122](WORKING_NOTES/3122-game-hud-model-match-20261216.md) covers `func_150911F4`. Its 208 words match retail, with 194 direct from C and 14 guarded changes. The renderer skips invisible models and binds up to four optional resource segments.
@@ -7,7 +16,7 @@
 Total **5,086 / 5,527 (92.02%)**, Game **4,413 / 4,854 (90.91%)**, zero address drift. **165 more** matches reach 95%.
 
 - [x] Check the HUD dispatcher call, matrix arguments and all 16 resource combinations.
-- [ ] Recover `func_15090630` and verify the call at `0x15090078` and its eight outgoing calls.
+- [x] Recover `func_15090630` and verify the call at `0x15090078` and its eight outgoing calls.
 
 ## HUD dispatcher - 2026-12-16
 

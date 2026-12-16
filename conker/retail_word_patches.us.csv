@@ -57703,3 +57703,20 @@ game_BC510,func_150911F4,0x13C,0x44061000,0x44060000,-,-,Rotate HUD model angle 
 game_BC510,func_150911F4,0x148,0xE7A00018,0xE7AC0010,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
 game_BC510,func_150911F4,0x14C,0xE7A00014,0xE7AC0014,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
 game_BC510,func_150911F4,0x150,0xE7A00010,0xE7AC0018,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_15090630,0x9C,0x3C010000,0x3C010000,R_MIPS_HI16:D_8009DD24,R_MIPS_HI16:D_8009DD20,Schedule independent HUD sprite constant and address loads,,,false
+game_BC510,func_15090630,0xA0,0xC4360000,0xC4380000,R_MIPS_LO16:D_8009DD24,R_MIPS_LO16:D_8009DD20,Schedule independent HUD sprite constant and address loads,,,false
+game_BC510,func_15090630,0xA4,0x3C010000,0x3C010000,R_MIPS_HI16:D_8009DD20,R_MIPS_HI16:D_8009DD24,Schedule independent HUD sprite constant and address loads,,,false
+game_BC510,func_15090630,0xA8,0xC4380000,0xC4360000,R_MIPS_LO16:D_8009DD20,R_MIPS_LO16:D_8009DD24,Schedule independent HUD sprite constant and address loads,,,false
+game_BC510,func_15090630,0xC0,0x26100000,0x27DE0000,R_MIPS_LO16:D_800D2460,R_MIPS_LO16:D_80091840,Schedule independent HUD sprite constant and address loads,,,false
+game_BC510,func_15090630,0xC4,0x27DE0000,0x26100000,R_MIPS_LO16:D_80091840,R_MIPS_LO16:D_800D2460,Schedule independent HUD sprite constant and address loads,,,false
+game_BC510,func_15090630,0x164,0x46024282,0x46081282,-,-,Restore HUD sprite extent multiply operand order,,,false
+game_BC510,func_15090630,0x188,0x46022182,0x46041182,-,-,Restore HUD sprite extent multiply operand order,,,false
+game_BC510,func_15090630,0x22C,0x315100FF,0x01408825,-,-,Move HUD flip flags after OR with 2 keeps values in 2..3,,,false
+game_BC510,func_15090630,0x238,0x240C0002,0x240B0002,-,-,Align HUD sprite temporary registers after flag assignment,,,false
+game_BC510,func_15090630,0x240,0xAFAC001C,0xAFAB001C,-,-,Align HUD sprite temporary registers after flag assignment,,,false
+game_BC510,func_15090630,0x294,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Align HUD sprite temporary registers after flag assignment,,,false
+game_BC510,func_15090630,0x29C,0x8DAD0000,0x8D8C0000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Align HUD sprite temporary registers after flag assignment,,,false
+game_BC510,func_15090630,0x2A4,0x006D1823,0x006C1823,-,-,Align HUD sprite temporary registers after flag assignment,,,false
+game_BC510,func_15090630,0x2B8,0x3C0E0000,0x3C0D0000,R_MIPS_HI16:D_800D24C0,R_MIPS_HI16:D_800D24C0,Align HUD sprite temporary registers after flag assignment,,,false
+game_BC510,func_15090630,0x2BC,0x25CE0000,0x25AD0000,R_MIPS_LO16:D_800D24C0,R_MIPS_LO16:D_800D24C0,Align HUD sprite temporary registers after flag assignment,,,false
+game_BC510,func_15090630,0x2C4,0x560EFFC5,0x560DFFC5,-,-,Align HUD sprite temporary registers after flag assignment,,,false

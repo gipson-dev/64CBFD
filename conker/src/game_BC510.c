@@ -19,7 +19,7 @@ extern struct17 D_800D2890;
 s32 func_1508F0D4();
 s32 func_1508F9F4();
 s32 func_150900F0();
-s32 func_15090630();
+Gfx *func_15090630(Gfx *);
 s32 func_1509093C();
 Gfx *func_150911F4(Gfx *);
 s32 func_15091534();
@@ -144,7 +144,7 @@ Gfx *func_1508FD38(Gfx *cursor) {
     }
     cursor = func_150911F4(cursor);
     cursor = (Gfx *)func_15094F40((u32 *)cursor);
-    cursor = (Gfx *)func_15090630(cursor);
+    cursor = func_15090630(cursor);
     cursor = (Gfx *)func_15096934((u8 *)cursor);
     if ((cursor - D_800BE9C8[D_800BE9C0] > D_800BEBA4) ? 1 : 0) {
         return start;
@@ -156,10 +156,136 @@ Gfx *func_1508FD38(Gfx *cursor) {
 s32 func_150900F0() {
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_15090630.s. */
-s32 func_15090630() {
-    return 0;
+
+/* Shared texture and packet layouts from generated_C1D70.c. */
+typedef struct {
+    u32 unk0;
+    u8 unk4;
+    u8 pad5;
+    u16 unk6;
+    u16 unk8;
+    u8 unkA;
+    u8 unkB;
+} structC1D70Source;
+
+typedef struct {
+    u32 unk0;
+    u16 unk4;
+    u16 unk6;
+    u8 unk8;
+    u8 unk9;
+    u8 unkA;
+    u8 padB;
+} structC1D70Descriptor;
+
+typedef struct {
+    s16 coordinates[3];
+    s16 extentX, extentY;
+    u8 alpha;
+    u8 animationStep;
+    u8 animationFrame;
+    u8 flipFlags;
+    u8 paddingE[2];
+    structC1D70Descriptor *descriptor;
+} ProjectedPacket95B08;
+
+typedef struct {
+    s16 x, y;
+    s16 unk4;
+    s16 size;
+    s16 unk8;
+    s16 timer;
+    u8 unkC;
+    u8 kind;
+    u8 unkE;
+    u8 phase;
+} HudSprite;
+
+extern structC1D70Source D_800903D4, D_80091840;
+extern s32 D_800BE9E4;
+extern f32 D_8009DD20, D_8009DD24;
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+s32 func_15094F70(s32, structC1D70Source *, s32, u8 *, s32, s32, s32, s32, s32);
+Gfx *func_15095A48(Gfx *, ProjectedPacket95B08 *, f32, f32);
+
+/* Draw pulsing sprites first, then the randomly flipped, timed sprites. */
+Gfx *func_15090630(Gfx *cursor) {
+    ProjectedPacket95B08 packet;
+    HudSprite *sprite;
+    s16 x, y, side;
+    u8 first, flags;
+    f32 wave, dx, dy, size;
+    s32 extent;
+
+    packet.alpha = 255;
+    packet.flipFlags = 0;
+    gDPPipeSync(cursor++);
+    gDPSetCombineLERP(cursor++, 0, 0, 0, TEXEL0, PRIMITIVE, 0, TEXEL1, 0,
+                      0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
+    gDPSetOtherMode(cursor++, G_CYC_2CYCLE | G_TF_BILERP | G_TC_FILT | 15,
+                    G_ZS_PRIM | G_RM_PASS | G_RM_XLU_SURF2);
+
+    /* D_800D24C0 marks the end of the six 16-byte records. */
+    dx = D_8009DD24;
+    dy = D_8009DD20;
+    first = 1;
+    sprite = (HudSprite *)D_800D2460;
+    do {
+        if (sprite->kind == 1 || sprite->kind == 2) {
+            if (first) {
+                /* Preload the second texture before binding the first one. */
+                func_1510D0EC(D_80091840.unk0, &extent, 3, 0);
+                first = 0;
+                cursor = (Gfx *)func_15094F70((s32)cursor, &D_800903D4, 0, (u8 *)&packet,
+                                             0, 0, 0, 2, 3);
+            }
+            wave = func_15048A40(sprite->phase);
+            x = sprite->x;
+            y = sprite->y;
+            size = sprite->size;
+            packet.extentX = size * (dx * wave + 1.0f);
+            packet.extentY = size * (dy * wave + 1.0f);
+            cursor = func_15095A48(cursor, &packet, x, y);
+        }
+        sprite++;
+    } while (sprite < (HudSprite *)&D_800D24C0);
+
+    first = 1;
+    sprite = (HudSprite *)D_800D2460;
+    do {
+        flags = 0;
+        if (sprite->kind == 3) {
+            s32 timer;
+            x = sprite->x;
+            y = sprite->y;
+            side = sprite->size;
+            packet.extentX = side;
+            packet.extentY = side;
+            if ((func_150ADA20() & 255) < 128U) {
+                flags = 1;
+            }
+            if ((func_150ADA20() & 255) < 128U) {
+                flags |= 2;
+            }
+            packet.flipFlags = flags;
+            if (first) {
+                first = 0;
+                cursor = (Gfx *)func_15094F70((s32)cursor, &D_80091840, 0, (u8 *)&packet,
+                                             0, 0, 0, 2, 3);
+            }
+            cursor = func_15095A48(cursor, &packet, x, y);
+            timer = sprite->timer;
+            timer -= D_800BE9E4;
+            if (timer < 0) {
+                timer = 0;
+            }
+            sprite->timer = timer;
+        }
+        sprite++;
+    } while (sprite != (HudSprite *)&D_800D24C0);
+    return cursor;
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_1509093C.s. */
 s32 func_1509093C() {
     return 0;
@@ -183,7 +309,6 @@ typedef struct {
 extern HudModelState D_800D24C8[];
 extern Gfx D_80084160[], D_80084190[], D_80083440[], D_800835C0[];
 extern f32 D_8009DD40, D_8009DD44, D_8009DD48;
-u32 func_1510D0EC(s32, s32 *, s32, s32);
 
 /* Draw the HUD model with the active matrix and up to four resource segments. */
 Gfx *func_150911F4(Gfx *cursor) {
