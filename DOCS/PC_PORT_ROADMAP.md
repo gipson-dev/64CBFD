@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Linked actor sound - 2026-12-16
+
+[Note 3143](WORKING_NOTES/3143-game-linked-actor-sound-match-20261216.md) covers `func_150F4A38`. It adjusts intensity by distance and starts or repositions a sound. All 177 words compile directly from C.
+
+Total **5,107 / 5,527 (92.40%)**, Game **4,434 / 4,854 (91.35%)**, zero address drift. **144 more** matches reach 95%.
+
+- [ ] Recover `func_150F4DEC` and verify the call to the linked emission service.
+
 ## Linked emission service - 2026-12-16
 
 [Note 3142](WORKING_NOTES/3142-game-linked-emission-service-match-20261216.md) covers `func_150F4570`. It computes motion between two points and copies 40 bytes of state after allocation succeeds. All 216 words match with two checked scheduling changes.
 
 Total **5,106 / 5,527 (92.38%)**, Game **4,433 / 4,854 (91.33%)**, zero address drift. **145 more** matches reach 95%.
 
-- [ ] Recover `func_150F4A38` and check the motion state layout.
+- [x] Recover `func_150F4A38` and check the motion state layout.
 
 ## Frame layer 22 record gate - 2026-12-16
 

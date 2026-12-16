@@ -157,8 +157,66 @@ s32 func_150F48D0(f32 *actor) {
     return (s32)state;
 }
 
-s32 func_150F4A38() {
-    return 0;
+extern f64 D_800A1A88, D_800A1A90;
+f32 *func_15144B34(s32);
+f32 func_15143E64(f32 *);
+
+typedef struct {
+    u8 pad[0x38];
+    f32 x, y, z;
+    u8 pad44[0x2C];
+    u8 intensity;
+    u8 pad71[0x17];
+    u32 sound;
+} LinkedActor4A38;
+
+/* Adjust intensity by distance and update or start the positional sound. */
+s32 func_150F4A38(u8 *actor) {
+    LinkedMotion4570 *motion = (LinkedMotion4570 *)(actor + 0x170);
+    f32 distance;
+
+#if !defined(__sgi) || defined(__GNUC__)
+    /* An inactive actor skips both distance consumers. */
+    distance = 0.0f;
+#endif
+
+    if ((motion->flags & 1) || (motion->flags & 2)) {
+        f32 *origin = func_15144B34(0);
+        f32 delta[3];
+
+        delta[0] = ((LinkedActor4A38 *)actor)->x - origin[0];
+        delta[1] = ((LinkedActor4A38 *)actor)->y - origin[1];
+        delta[2] = ((LinkedActor4A38 *)actor)->z - origin[2];
+        distance = func_15143E64(delta);
+    }
+
+    if (motion->flags & 1) {
+        if (distance < 500.0f) {
+            actor[0x70] = 0;
+        } else if (distance < 1200.0f) {
+            actor[0x70] = (u32)((distance - 500.0f) * D_800A1A88 * D_800A1A90);
+        } else {
+            actor[0x70] = 255;
+        }
+    }
+
+    if ((motion->flags & 2) && !(motion->flags & 4)) {
+        if (((LinkedActor4A38 *)actor)->sound >> 16) {
+            func_1000F9D4(((LinkedActor4A38 *)actor)->sound >> 16,
+                          ((LinkedActor4A38 *)actor)->x, ((LinkedActor4A38 *)actor)->y,
+                          ((LinkedActor4A38 *)actor)->z);
+        } else if (distance < 200.0f) {
+            u16 pitch = (func_150ADA20() & 0x3FFF) + 0x4000;
+            u32 handle = func_10010F88(((LinkedActor4A38 *)actor)->sound & 0xFFFF,
+                                       pitch, 0, 0, -1, ((LinkedActor4A38 *)actor)->x,
+                                       ((LinkedActor4A38 *)actor)->y, ((LinkedActor4A38 *)actor)->z,
+                                       10000, 20000);
+
+            /* The sound service may have changed the low half of the packed word. */
+            ((LinkedActor4A38 *)actor)->sound |= handle << 16;
+        }
+    }
+    return 1;
 }
 
 void func_150F4CFC(u8 *arg0, s32 arg1, u8 arg2) {
