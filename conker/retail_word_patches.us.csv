@@ -58014,3 +58014,116 @@ generated_126F60,func_150F9BB0,0x418,0xE7A20100,0xA3AA00B3,-,-,Schedule independ
 generated_126F60,func_150F9BB0,0x41C,0xE7A20104,0xE7AE00B4,-,-,Schedule independent secondary descriptor initialization,,,false
 generated_126F60,func_150F9BB0,0x420,0xE7AC0108,0xE7AE00B8,-,-,Schedule independent secondary descriptor initialization,,,false
 generated_126F60,func_150F9BB0,0x424,0xE7AC010C,0x25080000,-,R_MIPS_LO16:D_800A5480,Schedule independent secondary descriptor initialization,,,false
+generated_126F60,func_150FA520,0x058,0x24080032,0x27A50104,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x05C,0xA7A80102,0x27A8016C,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x060,0x27A9016C,0x8D010000,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x064,0x8D210000,0x24180032,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x068,0x27A50104,0x240C0009,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x06C,0x2418FFD8,0xACA10000,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x070,0xACA10000,0x8D0B0004,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x074,0x8D2C0004,0x240D0006,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x078,0x240D0009,0x240E00FF,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x07C,0x240E0006,0xACAB0004,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x080,0xACAC0004,0x8D010008,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x084,0x8D210008,0x240FFFD8,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x088,0x240F00FF,0x24190003,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x08C,0x24190003,0xACA10008,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x090,0xACA10008,0x3C014080,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x094,0x3C014080,0x44812000,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x098,0x44812000,0x3C010000,-,R_MIPS_HI16:D_800A1D98,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x09C,0x3C010000,0xC4260000,R_MIPS_HI16:D_800A1D98,R_MIPS_LO16:D_800A1D98,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0A0,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A1D98,R_MIPS_HI16:D_800A1D9C,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0A4,0x3C010000,0xC4280000,R_MIPS_HI16:D_800A1D9C,R_MIPS_LO16:D_800A1D9C,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0A8,0xC4280000,0x3C010000,R_MIPS_LO16:D_800A1D9C,R_MIPS_HI16:D_800A1DA0,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0AC,0x3C010000,0xC42A0000,R_MIPS_HI16:D_800A1DA0,R_MIPS_LO16:D_800A1DA0,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0B0,0xC42A0000,0x3C014140,R_MIPS_LO16:D_800A1DA0,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0B4,0x3C014140,0x44818000,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0B8,0x44818000,0x3C010000,-,R_MIPS_HI16:D_800A1DA4,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0BC,0x3C010000,0xC4320000,R_MIPS_HI16:D_800A1DA4,R_MIPS_LO16:D_800A1DA4,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0C0,0xC4320000,0xA7B80102,R_MIPS_LO16:D_800A1DA4,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0C4,0xA7B80100,0x3C013F80,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0C8,0x3C013F80,0xE7A40110,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0CC,0xE7A40110,0x44812000,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0D0,0x44812000,0x8FB80184,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0D4,0x8FB80184,0xA7AC0128,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0D8,0xA7AD0128,0xA7AD012A,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0DC,0xA7AE012A,0xA7AE00FE,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0E0,0xA7AF00FE,0xA7AF0100,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0E4,0x24080001,0x240A0001,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0E8,0x240B001E,0x2409001E,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0EC,0x240A0032,0x24080032,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x0F0,0x24090064,0x240B0064,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x10C,0xA7A8012E,0xA7AA012E,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x110,0xA7AB0130,0xA7A90130,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x114,0xA7AA0132,0xA7A80132,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x118,0xA7A90134,0xA7AB0134,-,-,Schedule trail point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x15C,0x241900FF,0x27A500BC,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x160,0xA7B900B6,0x27B9016C,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x164,0x27A8016C,0x8F210000,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x168,0x8D010000,0x240D00FF,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x16C,0x27A500BC,0x240B0007,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x170,0x240D0006,0xACA10000,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x174,0xACA10000,0x8F280004,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x178,0x8D090004,0x240C0006,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x17C,0x240C0007,0x240EFFC1,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x180,0x240EFFC1,0xACA80004,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x184,0xACA90004,0x8F210008,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x188,0x8D010008,0x240F0018,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x18C,0x240F0018,0x24180023,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x190,0x24180023,0xACA10008,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x194,0xACA10008,0x3C014100,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x198,0x3C014100,0x44813000,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x19C,0x44813000,0x3C014120,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1A0,0x3C014120,0x44814000,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1A4,0x44814000,0x3C010000,-,R_MIPS_HI16:D_800A1DA8,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1A8,0x3C010000,0xC42A0000,R_MIPS_HI16:D_800A1DA8,R_MIPS_LO16:D_800A1DA8,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1AC,0xC42A0000,0x3C010000,R_MIPS_LO16:D_800A1DA8,R_MIPS_HI16:D_800A1DAC,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1B0,0x3C010000,0xC4300000,R_MIPS_HI16:D_800A1DAC,R_MIPS_LO16:D_800A1DAC,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1B4,0xC4300000,0x3C0142F6,R_MIPS_LO16:D_800A1DAC,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1B8,0x3C0142F6,0x44819000,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1BC,0x44819000,0x3C0142D0,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1C0,0x3C0142D0,0x44812000,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1C4,0x44812000,0x3C013F80,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1C8,0x3C013F80,0xE7A600CC,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1CC,0xE7A600CC,0x44813000,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1D0,0x44813000,0xA7AD00B6,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1D4,0xA7AD00CA,0x3C010000,-,R_MIPS_HI16:D_800A1DB0,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1D8,0x3C010000,0xE7A800D0,R_MIPS_HI16:D_800A1DB0,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1DC,0xE7A800D0,0xC4280000,-,R_MIPS_LO16:D_800A1DB0,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1E0,0xC4280000,0x8FAD0184,R_MIPS_LO16:D_800A1DB0,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1E4,0x8FAD0184,0xA7AB00C8,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1E8,0xA7AC00C8,0xA7AC00CA,-,-,Schedule burst point copy and settings registers,,,false
+generated_126F60,func_150FA520,0x1EC,0x2419000B,0x2409000B,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x1F4,0x240B0064,0x24190064,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x1FC,0x24090001,0x240B0001,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x214,0xA7B900D6,0xA7A900D6,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x21C,0xA3AB00E1,0xA3B900E1,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x224,0xA3A900ED,0xA3AB00ED,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x2B4,0x24194403,0x24094403,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x2BC,0x240B00DC,0x241900DC,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x2C8,0x240900FF,0x240B00FF,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x36C,0xA7B9004C,0xA7A9004C,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x37C,0xA3AB005C,0xA3B9005C,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x384,0xA3A9005E,0xA3AB005E,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3A4,0x27B90074,0x27A90074,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3AC,0xAF210000,0xAD210000,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3B0,0x8D490004,0x8D4B0004,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3BC,0xAF290004,0xAD2B0004,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3C8,0x240B00FF,0x241900FF,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3CC,0xAF210008,0xAD210008,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3D8,0x24190001,0x24090001,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3F8,0xA7AB0064,0xA7B90064,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x3FC,0xA7B90066,0xA7A90066,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x424,0xAFA30028,0xAFA30024,-,-,Restore first flip spill slot,,,false
+generated_126F60,func_150FA520,0x428,0x30490001,0x304B0001,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x42C,0x11200003,0x11600003,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x430,0x8FA30028,0x8FA30024,-,-,Restore first flip spill slot,,,false
+generated_126F60,func_150FA520,0x460,0x240BFFFF,0x2419FFFF,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x464,0x241900FF,0x240900FF,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x468,0x3C090000,0x3C0B0000,R_MIPS_HI16:D_800A5480,R_MIPS_HI16:D_800A5480,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x480,0xA3AB00A8,0xA3B900A8,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x48C,0xA3B900AA,0xA3A900AA,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x490,0x25290000,0x256B0000,R_MIPS_LO16:D_800A5480,R_MIPS_LO16:D_800A5480,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x494,0x8D210000,0x8D610000,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x49C,0x8D2C0004,0x8D6C0004,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FA520,0x4A4,0x8D210008,0x8D610008,-,-,Rotate three particle and burst temporaries,,,false

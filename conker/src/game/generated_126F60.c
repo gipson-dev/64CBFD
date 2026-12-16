@@ -392,8 +392,196 @@ void func_150FA468(struct260 *record, s32 eventAddress, u8 command) {
     }
 }
 
-s32 func_150FA520() {
-    return 0;
+typedef struct {
+    u32 flags;
+    s32 field04;
+    s16 mode08, lifetime;
+    s32 field0C, field10;
+    u8 color14, color15, color16, color17, color18;
+    u8 color19, color1A, color1B, color1C, mode1D;
+    s16 enabled1E, opacity20, enabled22;
+    f32 scale, width, height;
+    struct17 position, velocity, acceleration;
+    f32 field54;
+    u32 renderFlags;
+    s32 field5C;
+    s8 startCallback, transformCallback, updateCallback, callback63;
+    s8 callback64, callback65;
+    u8 callback66;
+    u8 retained67;
+    s16 field68;
+    u8 retained6A[2];
+    f32 field6C;
+} ParticleA520;
+
+/* Each emitter takes the angle bounds and the settings starting at point separately. */
+typedef struct {
+    s16 angles[4];
+    struct17 point;
+    f32 timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
+    s16 countBase, countRange, requestSelectorBase, requestSelectorRange, durationBase, durationRange, modeBase, modeRange;
+    u8 selector, pad[3];
+    f32 chance;
+    s16 first, second;
+    s32 request;
+} TrailA520;
+
+typedef struct {
+    s16 angles[4];
+    struct17 point;
+    s16 countBase, countRange;
+    f32 radiusBase, radiusRange;
+    s16 durationBase, durationRange;
+    f32 valueBase1C, valueRange20;
+    u8 alphaBase, alphaRange, pad[2];
+    f32 valueBase28, valueRange2C;
+    u8 reserved30, selector, pad2[2];
+    f32 chance34;
+    u8 mode38, pad3[3];
+    f32 chance3C;
+} BurstA520;
+
+typedef struct {
+    f32 age, duration, rate, intensity, decay;
+} ParticleStateA520;
+
+extern struct17 D_800A1CFC[];
+extern const f32 D_800A1D98, D_800A1D9C, D_800A1DA0, D_800A1DA4;
+extern const f32 D_800A1DA8, D_800A1DAC, D_800A1DB0, D_800A1DB4;
+void func_15143134(f32 *, f32 *, u8 *);
+typedef struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags;
+    u8 state;
+    u16 pad1E;
+    s32 value;
+} HeightResult71820;
+typedef struct HeightActor71820 HeightActor71820;
+void func_1504715C(HeightResult71820 *, HeightActor71820 *);
+void func_15153F18(void *, void *, s32, s32, s32);
+void func_15150178(void *, void *, s32, u8, s32);
+f32 func_150ADA68(void);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+void func_151C329C(struct17 *, s32, s32);
+
+/* Three animation events select a local point to emit a trail, a burst and a particle. */
+void func_150FA520(struct127 *owner, u8 index, u8 channel, s32 context) {
+    struct17 point;
+    HeightResult71820 height;
+    TrailA520 trail;
+    BurstA520 burst;
+    ParticleA520 effect;
+    ParticleStateA520 state;
+    void *created;
+    u32 flip;
+
+    if (owner->unk1D4 != NULL) {
+        func_15143134((f32 *)&D_800A1CFC[index], (f32 *)&point, (u8 *)owner->unk1D4 + 0x140);
+        func_1504715C(&height, (HeightActor71820 *)owner);
+
+        trail.angles[3] = 50;
+        trail.point = point;
+        trail.timeBase = 4.0f;
+        trail.timeRange = D_800A1D98;
+        trail.scaleBase = D_800A1D9C;
+        trail.scaleRange = D_800A1DA0;
+        trail.radiusBase = 12.0f;
+        trail.radiusRange = D_800A1DA4;
+        trail.countBase = 9;
+        trail.countRange = 6;
+        trail.angles[1] = 255;
+        trail.angles[2] = -40;
+        trail.angles[0] = 0;
+        trail.requestSelectorBase = 3;
+        trail.requestSelectorRange = 1;
+        trail.durationBase = 30;
+        trail.durationRange = 50;
+        trail.modeBase = 100;
+        trail.modeRange = 100;
+        trail.first = 16;
+        trail.second = 15;
+        trail.request = 0;
+        trail.selector = 1;
+        trail.chance = 1.0f;
+        func_15153F18(&trail, &trail.point, (s32)&height, channel, context);
+
+        burst.angles[1] = 255;
+        burst.point = point;
+        burst.countBase = 7;
+        burst.countRange = 6;
+        burst.radiusBase = 8;
+        burst.radiusRange = 10;
+        burst.angles[0] = 0;
+        burst.angles[2] = -63;
+        burst.angles[3] = 24;
+        burst.durationBase = 35;
+        burst.durationRange = 11;
+        burst.valueBase1C = D_800A1DA8;
+        burst.valueRange20 = D_800A1DAC;
+        burst.alphaBase = 100;
+        burst.alphaRange = 100;
+        burst.valueBase28 = 123;
+        burst.valueRange2C = 104;
+        burst.reserved30 = 1;
+        burst.selector = 1;
+        burst.chance34 = 1;
+        burst.mode38 = 1;
+        burst.chance3C = D_800A1DB0;
+        func_15150178(&burst, &burst.point, (s32)(u32)&height, channel, context);
+
+        state.age = 0;
+        state.rate = D_800A1DB4;
+        state.duration = func_150ADA68() * 3.0f + 10.0f;
+        state.intensity = func_150ADA68() * 100.0f + 100.0f;
+        state.decay = state.intensity / (state.duration * state.duration);
+
+        effect.color1B = state.intensity;
+        effect.mode1D = 121;
+        effect.mode08 = 0x4403;
+        effect.flags = 0x200005;
+        effect.field04 = 0;
+        effect.field0C = 0;
+        effect.field10 = 0;
+        effect.color18 = 220;
+        effect.color19 = 220;
+        effect.color1A = 255;
+        effect.color17 = 255;
+        effect.color14 = 255;
+        effect.color15 = 255;
+        effect.color16 = 255;
+        effect.color1C = 255;
+        effect.position = point;
+        effect.velocity = D_800A5480;
+        effect.enabled1E = 1;
+        effect.opacity20 = 255;
+        effect.enabled22 = 1;
+        effect.scale = 1.0f;
+        flip = (func_150ADA20() & 1) ? 0x40 : 0;
+        effect.renderFlags = flip | (((func_150ADA20() & 1) ? 0x80 : 0) | 0x4C000);
+        effect.startCallback = 6;
+        effect.transformCallback = 6;
+        effect.updateCallback = 39;
+        effect.callback63 = -1;
+        effect.callback64 = -1;
+        effect.callback65 = 0;
+        effect.field5C = 0;
+        effect.callback66 = 255;
+        effect.acceleration = D_800A5480;
+        effect.lifetime = 300;
+        effect.width = 0;
+        effect.height = 0;
+        effect.field54 = 0;
+
+        created = func_15130280(&effect, 1, NULL, sizeof(state), channel, context);
+        if (created != NULL) {
+            memcpy((u8 *)created + 0xA8, &state, sizeof(state));
+        }
+        /* Reload the channel byte even when particle allocation failed. */
+        func_151C329C(&point, *(u8 *)&channel, context);
+    }
 }
 
 typedef struct {

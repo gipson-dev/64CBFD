@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Three-point effect emitter - 2026-12-16
+
+[Note 3147](WORKING_NOTES/3147-game-point-emitter-match-20261216.md) covers `func_150FA520`. Three callers select the point used for a trail, a burst and a particle. All 328 words match with 113 guarded changes.
+
+Total **5,111 / 5,527 (92.47%)**, Game **4,438 / 4,854 (91.43%)**, zero address drift. **140 more** matches reach 95%.
+
+- [ ] Recover `func_150FAE18` and verify the model and eight glyph allocations.
+
 ## Paired attachment constructor - 2026-12-16
 
 [Note 3146](WORKING_NOTES/3146-game-attachment-constructor-match-20261216.md) covers `func_150F9BB0`. It creates the record used by the slot 77 callback and attempts to create four children. All 386 words match after 110 instruction changes and one relocation-only correction.
 
 Total **5,110 / 5,527 (92.46%)**, Game **4,437 / 4,854 (91.41%)**, zero address drift. **141 more** matches reach 95%.
 
-- [ ] Recover `func_150FA520` and verify its helper calls and payload copy.
+- [x] Recover `func_150FA520` and verify its helper calls and payload copy.
 
 ## Paired attachment update - 2026-12-16
 
