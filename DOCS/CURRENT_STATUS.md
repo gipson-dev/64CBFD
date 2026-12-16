@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Resource record selection - 2026-12-16
+
+[Note 3117](WORKING_NOTES/3117-game-resource-record-selection-match-20261216.md) covers `func_15017930`. All 124 words match directly from C. The routine loads 52-byte records, clears a field on types 2 and 7, and collects pointers to selected type 1 records.
+
+Total **5,081 / 5,527 (91.93%)**, Game **4,408 / 4,854 (90.81%)**, zero address drift. **170 more** matches reach 95%.
+
+- [x] Verify the 84 retail and native cases, including allocation failure and count changes.
+- [ ] Recover `func_15017B20` and verify the base and count passed by `func_15017930` at `0x1501797C`.
+
 ## Resource pair loader - 2026-12-16
 
 [Note 3116](WORKING_NOTES/3116-game-resource-pair-loader-match-20261216.md) covers `func_150031EC`. All 178 words match directly from C. The padder preserves compiler relocation order for this function so the base and end of the three-word array resolve correctly.
@@ -7,7 +16,7 @@
 Total **5,080 / 5,527 (91.91%)**, Game **4,407 / 4,854 (90.79%)**, zero address drift. **171 more** matches reach 95%.
 
 - [x] Check both array addresses across the signed low-half boundary and compare all 48 guest and native cases.
-- [ ] Recover `func_15017930` and check the call at `0x15007D80` in the retail version of `func_15007B3C`.
+- [x] Recover `func_15017930` and check the call at `0x15007D80` in the retail version of `func_15007B3C`.
 
 ## Record resource passes - 2026-12-16
 

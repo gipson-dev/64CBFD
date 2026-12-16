@@ -1,13 +1,15 @@
 #include <ultra64.h>
 
 #include "functions.h"
+/* The loader writes a pointer to this slot. The shared header still declares an array. */
+#define D_800D3098 D_800D3098_legacy_array
 #include "variables.h"
+#undef D_800D3098
 
 void func_150A00F0(void);
 void func_1509BA04(s32);
 
 /* Generated placeholder declarations. */
-s32 func_15017930();
 s32 func_15017B20();
 s32 func_15017FA4();
 /* End generated placeholder declarations. */
@@ -47,10 +49,69 @@ void func_15017868(void) {
     func_1509B4A0(*(((s16*)&D_800BE9F0)+1), 1); // er?
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_44C40/func_15017930.s. */
-s32 func_15017930() {
-    return 0;
+typedef struct {
+    u8 pad0[0x15];
+    u8 flags;
+    u8 pad16;
+    u8 subtype;
+    u8 pad18[8];
+    u32 field20;
+    u8 pad24[0x10];
+} ResourceRecord44C40;
+
+extern ResourceRecord44C40 *D_800D3098;
+extern ResourceRecord44C40 **D_800D3270;
+extern s32 D_800D3274;
+extern u8 D_800D30F0[0x180];
+extern u8 D_800D30D0[0x20];
+void *allocate_memory(s32, s32, s32, s32);
+
+/* Read resource records and collect pointers to the selected type-one entries. */
+void func_15017930(s32 index) {
+    u32 count;
+    u32 i;
+    s32 type;
+    ResourceRecord44C40 *record;
+    ResourceRecord44C40 **out;
+
+    D_800D3094 = func_1502B7F0((void **)&D_800D3098, 3, 12, index, 5);
+    count = (u32)D_800D3094 / sizeof(ResourceRecord44C40);
+    D_800D3094 = count;
+    func_15017B20(D_800D3098, count);
+
+    D_800D3274 = 0;
+    D_800D3270 = 0;
+    for (i = 0; i < D_800D3094; i++) {
+        record = (ResourceRecord44C40 *)((unsigned long)D_800D3098 + i * sizeof(ResourceRecord44C40));
+        if ((record->flags >> 2) == 1 &&
+            (record->subtype == 2 || record->subtype == 0 || record->subtype == 6)) {
+            D_800D3274++;
+        }
+        type = record->flags >> 2;
+        if (type == 2 || type == 7) {
+            record->field20 = 0;
+        }
+    }
+
+    if (D_800D3274) {
+        D_800D3270 = allocate_memory(D_800D3274 * sizeof(*out), 1, 0, 0);
+        if ((out = D_800D3270) != 0) {
+            ResourceRecord44C40 **cursor = out;
+
+            for (i = 0; i < D_800D3094; i++) {
+                record = (ResourceRecord44C40 *)((unsigned long)D_800D3098 + i * sizeof(ResourceRecord44C40));
+                if ((record->flags >> 2) == 1 &&
+                    (record->subtype == 2 || record->subtype == 0 || record->subtype == 6)) {
+                    *cursor++ = &D_800D3098[i];
+                }
+            }
+        }
+    }
+
+    bzero(D_800D30F0, 0x180);
+    bzero(D_800D30D0, 0x20);
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_44C40/func_15017B20.s. */
 s32 func_15017B20() {
     return 0;
