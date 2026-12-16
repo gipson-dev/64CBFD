@@ -57591,3 +57591,15 @@ generated_1C2C60,func_151994B8,0x0EC,0xAC8A0004,0x24060028,-,-,Preserve independ
 generated_1C2C60,func_151994B8,0x0F0,0x8D610008,0x2407000C,-,-,Preserve independent point copy and effect setup scheduling,,,false
 generated_1C2C60,func_151994B8,0x0F4,0x24060028,0xAC8A0004,-,-,Preserve independent point copy and effect setup scheduling,,,false
 generated_1C2C60,func_151994B8,0x0F8,0x2407000C,0x8D610008,-,-,Preserve independent point copy and effect setup scheduling,,,false
+game_981E0,func_1506F54C,0x008,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_1506F54C,0x00C,0xC4220038,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_1506F54C,0x014,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_1506F54C,0x018,0xC42C003C,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x000,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x004,0xC4200040,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x008,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x00C,0xC4220044,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x010,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x014,0xC42C0048,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x01C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x020,0xC42E004C,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false

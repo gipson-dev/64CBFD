@@ -1,5 +1,14 @@
 # Update Log
 
+## Script effect presets - 2026-12-15
+
+[Note 3110](WORKING_NOTES/3110-game-script-effect-presets-match-20261215.md) records 668 matching words across `func_1506F1A8`, `func_1506F54C` and `func_15070898`.
+
+Total **5,074 / 5,527 (91.80%)**, Game **4,401 / 4,854 (90.67%)**, zero address drift. **177 more** matches reach 95%.
+
+- [x] Verify commands 9, 12 and 73 through both dispatchers and compare their 89 initialized fields.
+- [ ] Recover `func_1519C9C4` and check its eight-byte copy on successful creation.
+
 ## Paired effect constructor - 2026-12-15
 
 [Note 3109](WORKING_NOTES/3109-game-paired-effect-constructor-match-20261215.md) records the 223-word match for `func_151994B8`. IDO emits 211 words in place and twelve guards restore the point-copy schedule.
@@ -7,7 +16,7 @@
 Total **5,071 / 5,527 (91.75%)**, Game **4,398 / 4,854 (90.61%)**, zero address drift. **180 more** matches reach 95%.
 
 - [x] Check matrix selection, callback order and optional child creation across 408 cases.
-- [ ] Recover the effect descriptor in `func_1506F1A8`, script callback `D_80086150[9]`.
+- [x] Recover the effect descriptor in `func_1506F1A8`, script callback `D_80086150[9]`.
 
 ## Ring sprite emitter - 2026-12-15
 
