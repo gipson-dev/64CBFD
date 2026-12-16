@@ -1,9 +1,90 @@
 #include <ultra64.h>
 
-/* Recovered effect routines and remaining placeholders for asm/108320.s. */
+/* Effect creation, motion and vertex updates for asm/108320.s. */
 
-s32 func_150DAE70() {
-    return 0;
+typedef struct { f32 x, y, z; } EffectPoint150DAE70;
+typedef struct { f32 xyz[3]; } EffectPosition150DAE70;
+typedef struct {
+    u8 kind, reserved01;
+    u16 mode;
+    s16 duration;
+    u8 reserved06[2];
+    s32 value;
+    u32 flags;
+    u8 red, green, blue, alpha;
+    u8 reserved14[8];
+    EffectPosition150DAE70 position;
+    EffectPoint150DAE70 direction, scale;
+    u32 allocationFlags;
+    u8 first, second, reserved46[0x12];
+} EffectRequest150DAE70;
+typedef struct {
+    u8 retained00[0x110];
+    EffectPoint150DAE70 velocity;
+    f32 scale, scaleRate, stretchY, stretchZ, rateY, rateZ, damping;
+    u8 fadeStep;
+} EffectResult150DAE70;
+extern f32 D_80088910[][3], D_8008891C[][3];
+extern s32 D_80088928[];
+extern f32 D_8008892C[], D_80088934[], D_80088938[], D_80088944[], D_80088948[], D_8008893C[];
+extern s16 D_80088930[];
+extern u8 D_80088940[];
+extern f32 D_800A0BE0;
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+f32 sqrtf(f32);
+void func_15143134(f32 *, f32 *, u8 *);
+void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+
+/* Transform the endpoints and orient the effect along their horizontal separation. */
+void func_150DAE70(u8 *actor, s32 index, u8 channel, s32 context) {
+    u8 *matrix;
+    EffectPosition150DAE70 start, end;
+    EffectPoint150DAE70 velocity;
+    EffectRequest150DAE70 request;
+    EffectResult150DAE70 *effect;
+    f32 length, inverse;
+
+    if (actor && *(u8 **)(actor + 0x1D4)) {
+        matrix = *(u8 **)(actor + 0x1D4) + D_80088928[index] * 64;
+        func_15143134(D_80088910[index], start.xyz, matrix);
+        func_15143134(D_8008891C[index], end.xyz, matrix);
+        velocity.x = (end.xyz[0] - start.xyz[0]) * D_8008892C[index];
+        velocity.y = (end.xyz[1] - start.xyz[1]) * D_8008892C[index];
+        velocity.z = (end.xyz[2] - start.xyz[2]) * D_8008892C[index];
+        length = velocity.x * velocity.x + velocity.z * velocity.z;
+        if (fabsf(length) < D_800A0BE0) return;
+        inverse = 1.0f / sqrtf(length);
+        /* The descriptor leaves its reserved bytes untouched. */
+        request.kind = 0x17;
+        request.flags = 0x243A;
+        request.value = 0;
+        request.allocationFlags = 0x401;
+        request.duration = D_80088930[index];
+        request.first = 255;
+        request.second = 255;
+        request.red = request.green = request.blue = 200;
+        request.alpha = 200;
+        request.mode = 0x401;
+        request.position = start;
+        /* The effect stores the normalized Z component before X. */
+        request.direction.x = velocity.z * inverse;
+        request.direction.y = 0.0f;
+        request.direction.z = velocity.x * inverse;
+        request.scale.x = request.scale.y = request.scale.z = 1.0f;
+        effect = func_1513D524(&request, 9, 0, 0, 7, 0, 44, channel, context);
+        if (effect) {
+            effect->velocity = velocity;
+            effect->scale = D_80088934[index];
+            effect->scaleRate = D_80088938[index];
+            effect->rateY = D_80088944[index];
+            effect->rateZ = D_80088948[index];
+            effect->stretchY = 1.0f;
+            effect->stretchZ = 1.0f;
+            effect->damping = D_8008893C[index];
+            effect->fadeStep = D_80088940[index];
+        }
+    }
 }
 
 typedef struct {
@@ -139,7 +220,7 @@ typedef struct EffectSources150DB518 {
     u8 reserved[0x110];
     void *first, *second, *third, *fifth, *fourth;
 } EffectSources150DB518;
-void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+
 /* Create a parameter-driven effect and retain its five live source pointers. */
 void func_150DB518(void *first, void *second, void *third, void *fourth,
                    void *fifth, s16 duration, u8 channel, s32 context) {

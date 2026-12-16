@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Transformed effect - 2026-12-16
+
+[Note 3153](WORKING_NOTES/3153-game-transformed-effect-match-20261216.md) covers `func_150DAE70`. All 169 instructions match directly from C. All six routines in the file now match.
+
+Total **5,117 / 5,527 (92.58%)**, Game **4,444 / 4,854 (91.55%)**, zero address drift. **134 more** matches reach 95%.
+
+- [ ] Verify the position, random offsets and effect packet in `func_15174690`.
+
 ## Effect motion update - 2026-12-16
 
 [Note 3152](WORKING_NOTES/3152-game-effect-motion-update-match-20261216.md) covers `func_1518A5F4`, callback 1 in `D_8008AE00`. The 200-word routine matches with 47 guarded scheduling changes. All three routines in the source file now match.
 
 Total **5,116 / 5,527 (92.56%)**, Game **4,443 / 4,854 (91.53%)**, zero address drift. **135 more** matches reach 95%.
 
-- [ ] Check the transformed endpoints and effect creation in `func_150DAE70`.
+- [x] Check the transformed endpoints and effect creation in `func_150DAE70`.
 
 ## Color cycle - 2026-12-16
 
