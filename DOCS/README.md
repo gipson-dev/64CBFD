@@ -1,5 +1,14 @@
 # Documentation
 
+## Script record query - 2026-12-16
+
+[Note 3124](WORKING_NOTES/3124-game-script-record-query-match-20261216.md) covers `func_1509ED74`. All 159 words match retail across 17 commands. Six frame adjustments and two switch relocations are guarded.
+
+Total **5,088 / 5,527 (92.06%)**, Game **4,415 / 4,854 (90.96%)**, zero address drift. **163 more** matches reach 95%.
+
+- [x] Verify the VM type 3 table entry and all 17 record commands.
+- [ ] Recover `func_1509E900` and check its five calls, including `func_150E4928`.
+
 ## HUD sprite renderer - 2026-12-16
 
 [Note 3123](WORKING_NOTES/3123-game-hud-sprites-match-20261216.md) covers `func_15090630`. All 195 words match retail. The compiler emits 178 directly and 17 use guarded changes, including two high-address relocations. The first pass changes sprite dimensions with phase. The second chooses flip flags and updates timers.

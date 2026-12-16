@@ -30823,9 +30823,6 @@ generated_EBD00,func_150BE850,0x144,0xE6080674,0xE60A0674,,,Normalize closed flo
 generated_C4DC0,func_15099C14,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_C4DC0,func_15099C14,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_C4DC0,func_15099C14,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CBDB0,func_1509ED74,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CBDB0,func_1509ED74,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CBDB0,func_1509ED74,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_CD860,func_150A04D8,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_CD860,func_150A04D8,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_CD860,func_150A04D8,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
@@ -57720,3 +57717,11 @@ game_BC510,func_15090630,0x2A4,0x006D1823,0x006C1823,-,-,Align HUD sprite tempor
 game_BC510,func_15090630,0x2B8,0x3C0E0000,0x3C0D0000,R_MIPS_HI16:D_800D24C0,R_MIPS_HI16:D_800D24C0,Align HUD sprite temporary registers after flag assignment,,,false
 game_BC510,func_15090630,0x2BC,0x25CE0000,0x25AD0000,R_MIPS_LO16:D_800D24C0,R_MIPS_LO16:D_800D24C0,Align HUD sprite temporary registers after flag assignment,,,false
 game_BC510,func_15090630,0x2C4,0x560EFFC5,0x560DFFC5,-,-,Align HUD sprite temporary registers after flag assignment,,,false
+generated_CBDB0,func_1509ED74,0x000,0x27BDFFD0,0x27BDFFC8,-,-,Preserve script record query frame and incoming argument home,,,false
+generated_CBDB0,func_1509ED74,0x020,0xAFA60038,0xAFA60040,-,-,Preserve script record query frame and incoming argument home,,,false
+generated_CBDB0,func_1509ED74,0x024,0x8FA60038,0x8FA60040,-,-,Preserve script record query frame and incoming argument home,,,false
+generated_CBDB0,func_1509ED74,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F43C_game,Bind script record query switch to its retail table after the sound table,,,false
+generated_CBDB0,func_1509ED74,0x050,0x8C2E0014,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F43C_game,Bind script record query switch to its retail table after the sound table,,,false
+generated_CBDB0,func_1509ED74,0x0C8,0xAFA60038,0xAFA60040,-,-,Preserve script record query frame and incoming argument home,,,false
+generated_CBDB0,func_1509ED74,0x0D4,0x8FA60038,0x8FA60040,-,-,Preserve script record query frame and incoming argument home,,,false
+generated_CBDB0,func_1509ED74,0x278,0x27BD0030,0x27BD0038,-,-,Preserve script record query frame and incoming argument home,,,false
