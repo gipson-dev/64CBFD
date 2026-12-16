@@ -1,12 +1,20 @@
 # Documentation
 
+## Color cycle - 2026-12-16
+
+[Note 3151](WORKING_NOTES/3151-game-color-cycle-match-20261216.md) covers `func_150D2450`, callback 45 in `D_8008A4E8`. All 165 instructions and three alignment words match without word patches.
+
+Total **5,115 / 5,527 (92.55%)**, Game **4,442 / 4,854 (91.51%)**, zero address drift. **136 more** matches reach 95%.
+
+- [ ] Verify the velocity, position and rotation updates in `func_1518A5F4`.
+
 ## Material countdown - 2026-12-16
 
 [Note 3150](WORKING_NOTES/3150-game-material-countdown-match-20261216.md) covers `func_150C73E0`, callback 8 in `D_800841C0`. All 161 instructions and three alignment words match without word patches.
 
 Total **5,114 / 5,527 (92.53%)**, Game **4,441 / 4,854 (91.49%)**, zero address drift. **137 more** matches reach 95%.
 
-- [ ] Verify the three color channels and phase updates in `func_150D2450`.
+- [x] Verify the three color channels and phase updates in `func_150D2450`.
 
 ## Depth-buffer row copy - 2026-12-16
 
