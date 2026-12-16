@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Paired attachment update - 2026-12-16
+
+[Note 3145](WORKING_NOTES/3145-game-attachment-pairs-match-20261216.md) covers `func_150FA1B8`. The callback updates two pairs of attachments. All 172 words match after 19 guarded scheduling and register changes.
+
+Total **5,109 / 5,527 (92.44%)**, Game **4,436 / 4,854 (91.39%)**, zero address drift. **142 more** matches reach 95%.
+
+- [ ] Recover `func_150F9BB0` and check creation of the four attachments.
+
 ## Linked pair emission - 2026-12-16
 
 [Note 3144](WORKING_NOTES/3144-game-linked-pair-emission-match-20261216.md) covers `func_150F4DEC`. All 236 instructions compile directly from C. The six functions in `generated_121A20.c` now match across all 3,120 bytes.
 
 Total **5,108 / 5,527 (92.42%)**, Game **4,435 / 4,854 (91.37%)**, zero address drift. **143 more** matches reach 95%.
 
-- [ ] Recover `func_150FA1B8` and check its vector transforms and caller contract.
+- [x] Recover `func_150FA1B8` and check its vector transforms and caller contract.
 
 ## Linked actor sound - 2026-12-16
 

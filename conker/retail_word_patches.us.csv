@@ -57884,3 +57884,22 @@ generated_11FF10,func_150F2A60,0x3C,0x00008025,0x26940000,-,R_MIPS_LO16:D_800DBF
 generated_11FF10,func_150F2A60,0x44,0x26940000,0x00008025,R_MIPS_LO16:D_800DBF94,-,Schedule independent frame layer counter reset after mask table address,,,false
 generated_121A20,func_150F4570,0x15C,0xC7AC0034,0xE7A00054,-,-,Store cosine before calling sinf with the same angle,,,false
 generated_121A20,func_150F4570,0x164,0xE7A00054,0xC7AC0034,-,-,Reload the saved angle in the sinf delay slot,,,false
+generated_126F60,func_150FA1B8,0x054,0x3C0D0000,0x27A80088,R_MIPS_HI16:D_800A1CCC,-,Schedule independent output addresses before input table highs,,,false
+generated_126F60,func_150FA1B8,0x058,0x3C0E0000,0x27A90070,R_MIPS_HI16:D_800A1CD8,-,Schedule independent output addresses before input table highs,,,false
+generated_126F60,func_150FA1B8,0x05C,0x3C0F0000,0x3C0D0000,R_MIPS_HI16:D_800A1CE4,R_MIPS_HI16:D_800A1CCC,Schedule independent output addresses before input table highs,,,false
+generated_126F60,func_150FA1B8,0x060,0x3C180000,0x3C0E0000,R_MIPS_HI16:D_800A1CF0,R_MIPS_HI16:D_800A1CD8,Schedule independent output addresses before input table highs,,,false
+generated_126F60,func_150FA1B8,0x064,0x27A80088,0x3C0F0000,-,R_MIPS_HI16:D_800A1CE4,Schedule independent output addresses before input table highs,,,false
+generated_126F60,func_150FA1B8,0x068,0x27A90070,0x3C180000,-,R_MIPS_HI16:D_800A1CF0,Schedule independent output addresses before input table highs,,,false
+generated_126F60,func_150FA1B8,0x21C,0x00002825,0x00002025,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x220,0x00056880,0x00046880,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x224,0x016D1821,0x016D2821,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x228,0x8C640008,0x8CA30008,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x22C,0x24A50001,0x24840001,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x230,0x30B800FF,0x309800FF,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x234,0x5080000C,0x5060000C,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x238,0x8C640010,0x8CA30010,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x240,0x24820110,0x24620110,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x264,0x8C640010,0x8CA30010,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x268,0x5080000A,0x5060000A,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x274,0x24820170,0x24620170,-,-,Rotate final loop counter and child and pair base registers,,,false
+generated_126F60,func_150FA1B8,0x298,0x03002825,0x03002025,-,-,Rotate final loop counter and child and pair base registers,,,false

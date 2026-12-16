@@ -41,8 +41,124 @@ s32 func_150F9BB0() {
     return 0;
 }
 
-s32 func_150FA1B8() {
-    return 0;
+extern struct17 D_800A1CCC, D_800A1CD8, D_800A1CE4, D_800A1CF0;
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+
+typedef struct {
+    u8 pad0[0x48];
+    f32 width, height;
+    u8 pad50[8];
+    u8 flags;
+    u8 pad59[7];
+} PrimaryA1B8;
+
+typedef struct {
+    u8 pad0[4];
+    f32 scale;
+} SecondaryA1B8;
+
+typedef struct {
+    u8 pad0[0x34];
+    struct17 start, end;
+    u8 pad4C[12];
+    u32 flags;
+    u8 pad5C[0xB4];
+    PrimaryA1B8 state;
+    SecondaryA1B8 tail;
+} LinkedChildA1B8;
+
+typedef struct {
+    struct127 *owner;
+    u8 identity;
+    u8 pad5[3];
+    LinkedChildA1B8 *first[2], *second[2];
+} LinkedPayloadA1B8;
+
+/* Track two attachment pairs while the owner still has the recorded identity. */
+void func_150FA1B8(struct260 *record) {
+    LinkedPayloadA1B8 *payload;
+    struct127 *owner;
+    struct17 startPoints[2], endPoints[2];
+    u8 i, j, k;
+    struct17 *inputs[4], *outputs[4];
+    LinkedChildA1B8 *child;
+    LinkedChildA1B8 *other;
+    struct17 *starts, *ends;
+    PrimaryA1B8 *inactive;
+    u8 *matrix;
+    PrimaryA1B8 *state;
+    SecondaryA1B8 *tail;
+
+    payload = (LinkedPayloadA1B8 *)((u8 *)record + 0x28);
+    owner = payload->owner;
+    if (!owner->interaction_state || owner->unique_id != payload->identity) {
+        record->unkE = -1;
+        return;
+    }
+
+    if (owner->unk1D4 != NULL) {
+        inputs[0] = &D_800A1CCC;
+        inputs[1] = &D_800A1CD8;
+        inputs[2] = &D_800A1CE4;
+        inputs[3] = &D_800A1CF0;
+        starts = startPoints;
+        ends = endPoints;
+        outputs[0] = starts;
+        outputs[1] = &startPoints[1];
+        outputs[2] = ends;
+        outputs[3] = &endPoints[1];
+        matrix = (u8 *)owner->unk1D4 + 0x40;
+        func_15145EA4(inputs, outputs, matrix, 4);
+
+        for (i = 0; i < 2; i++) {
+            if (payload->first[i] != NULL) {
+                child = payload->first[i];
+                child->state.flags |= 1;
+                child->start = starts[i];
+                child->end = ends[i];
+            }
+            if (payload->second[i] != NULL) {
+                other = payload->second[i];
+                other->flags |= 2;
+                other->flags &= ~4;
+                other->start = starts[i];
+                other->end = ends[i];
+            }
+        }
+    } else {
+        for (j = 0; j < 2; j++) {
+            if (payload->first[j] != NULL) {
+                inactive = &payload->first[j]->state;
+                inactive->flags &= ~1;
+            }
+            other = payload->second[j];
+            if (other != NULL) {
+                other->flags &= ~2;
+            }
+        }
+    }
+
+    /* A lifetime below ten suppresses both effects even without a matrix. */
+    for (k = 0; k < 2; k++) {
+        if (payload->first[k] != NULL) {
+            state = &payload->first[k]->state;
+            if (record->unkE < 10) {
+                state->width = 0.0f;
+                state->height = 0.0f;
+            } else {
+                state->width = 6.0f;
+                state->height = 15.0f;
+            }
+        }
+        if (payload->second[k] != NULL) {
+            tail = &payload->second[k]->tail;
+            if (record->unkE < 10) {
+                tail->scale = 0.0f;
+            } else {
+                tail->scale = 1.3060001f;
+            }
+        }
+    }
 }
 
 void func_1515D4D4(s32, s32, s32, u8);
