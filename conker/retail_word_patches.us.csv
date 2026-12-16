@@ -57837,3 +57837,19 @@ generated_113D60,func_150E76D0,0x194,0x1000003D,0x1000003E,-,-,Adjust branch dis
 generated_113D60,func_150E76D0,0x1B0,0x10000035,0x10000036,-,-,Adjust branch displacement past the duplicated slot load,,,false
 generated_113D60,func_150E76D0,0x1C8,0x1000002F,0xE7A60054,-,-,Store the X coordinate before the variant 1 exit branch,,,false
 generated_113D60,func_150E76D0,0x1CC,0xE7A60054,0x10000030,-,-,Load the caller slot in the delay slot and jump past the shared load,0x93B800D7,,false
+generated_113D60,func_150E8D5C,0x0E4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1390,Bind the child emitter float at compact offset 0x04 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x0F0,0xC43C0004,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1390,Bind the child emitter float at compact offset 0x04 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x0FC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1394,Bind the child emitter float at compact offset 0x08 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x14C,0xC43A0008,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1394,Bind the child emitter float at compact offset 0x08 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x1B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1398,Bind the child emitter float at compact offset 0x0C to its retail address,,,false
+generated_113D60,func_150E8D5C,0x1B4,0xC426000C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1398,Bind the child emitter float at compact offset 0x0C to its retail address,,,false
+generated_113D60,func_150E8D5C,0x1B8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A139C,Bind the child emitter float at compact offset 0x10 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x1BC,0xC4240010,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A139C,Bind the child emitter float at compact offset 0x10 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x1C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13A0,Bind the child emitter float at compact offset 0x14 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x1C8,0xC42A0014,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13A0,Bind the child emitter float at compact offset 0x14 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x2C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13A4,Bind the child emitter float at compact offset 0x18 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x2C8,0xC4300018,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13A4,Bind the child emitter float at compact offset 0x18 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x2CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13A8,Bind the child emitter float at compact offset 0x1C to its retail address,,,false
+generated_113D60,func_150E8D5C,0x2D0,0xC432001C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13A8,Bind the child emitter float at compact offset 0x1C to its retail address,,,false
+generated_113D60,func_150E8D5C,0x2D8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13AC,Bind the child emitter float at compact offset 0x20 to its retail address,,,false
+generated_113D60,func_150E8D5C,0x2DC,0xC4280020,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13AC,Bind the child emitter float at compact offset 0x20 to its retail address,,,false
