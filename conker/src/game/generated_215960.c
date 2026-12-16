@@ -1368,8 +1368,69 @@ Gfx *func_151EE184(Gfx *commands) {
     return 0;
 }
 
+extern u8 D_800E0A94;
+extern u8 D_800E0C85;
+extern u32 D_8009013C;
+u32 func_1502B7F0(void **, u32, ...);
+
+/* Draw the mirrored panel and cache the selected icon by its one-based key. */
 Gfx *func_151EEBE8(Gfx *commands, s32 icon) {
-    return 0;
+    extern u8 D_7FB;
+    extern u8 D_887;
+    u32 texture;
+
+    gDPPipeSync(commands++);
+    gDPSetEnvColor(commands++, 255, 255, 255, D_800E0A94);
+    texture = func_1510D0EC((s32)(u32)&D_7FB, 0, 3, 0);
+    if (texture != 0x80000000) {
+        gDPSetTextureImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, texture);
+        gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0,
+                   G_TX_LOADTILE, 0, G_TX_MIRROR, 5, 0, G_TX_CLAMP, 6, 0);
+        gDPLoadSync(commands++);
+        gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, 1535, 0);
+        gDPPipeSync(commands++);
+        gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 12, 0,
+                   G_TX_RENDERTILE, 0, G_TX_MIRROR, 5, 0, G_TX_CLAMP, 6, 0);
+        gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, 0xBC, 0x7C);
+        gDPSetOtherMode(commands++, 0x00002C3F, 0x00504244);
+        commands = func_151E86E4(commands, 400, 256, 592, 512, 0, 0, 0, 1024, 1024);
+        commands = func_151E86E4(commands, 592, 256, 784, 512, 0, 1504, 0, -1024, 1024);
+    }
+
+    gDPPipeSync(commands++);
+    texture = func_1510D0EC((s32)(u32)&D_887, 0, 3, 0);
+    if (texture != 0x80000000) {
+        gDPSetTextureImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 1, texture);
+        gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 0, 0,
+                   G_TX_LOADTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+        gDPLoadSync(commands++);
+        gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, 1023, 0);
+        gDPPipeSync(commands++);
+        gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0,
+                   G_TX_RENDERTILE, 0, G_TX_CLAMP, 5, 0, G_TX_CLAMP, 5, 0);
+        gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, 0x7C, 0x7C);
+        commands = func_151E86E4(commands, 592, 188, 656, 252, 0, 0, 0, 1024, 1024);
+        commands = func_151E86E4(commands, 384, 188, 464, 252, 0, 512, 512, 1024, 1024);
+    }
+
+    if (D_800E0C85 != (u32)icon + 1) {
+        void *table = NULL;
+        u32 size;
+
+        size = func_1502B7F0(&table, 1, 29);
+        if ((u32)icon < size / sizeof(u16)) {
+            D_8009013C = ((u16 *)table)[icon];
+        } else {
+            D_8009013C = 0;
+        }
+        func_10004074(table);
+        D_800E0C85 = (u32)icon + 1;
+    }
+    if (D_8009013C != 0) {
+        gDPPipeSync(commands++);
+        commands = func_151ED430(commands, (u8 *)&D_8009013C, 148, 96, 1, 2, 1.0f, 0);
+    }
+    return commands;
 }
 
 void func_151EEFF0(void) {

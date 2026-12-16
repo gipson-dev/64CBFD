@@ -1,5 +1,14 @@
 # Working Notes
 
+## Panel icon renderer - 2026-12-15
+
+[Note 3100](WORKING_NOTES/3100-game-panel-icon-match-20261215.md) covers `func_151EEBE8`. It draws the mirrored panel, loads the selected icon and returns the updated display list. All 258 words match directly from C. The two patches for the former stub have been removed.
+
+Total **5,062 / 5,527 (91.59%)**, Game **4,389 / 4,854 (90.42%)**, zero address drift. **189 more** matches reach 95%.
+
+- [x] Verify both texture paths, icon cache behavior and the image helper call.
+- [ ] Recover `func_151ED430` in `generated_215960.c` and audit its 23 retail call sites.
+
 ## Text resource indices - 2026-12-15
 
 [Note 3099](WORKING_NOTES/3099-game-text-index-match-20261215.md) covers `func_151E6964`. It rebuilds the primary string index when the selection changes and loads an extra 80 entries for selection 1. All 166 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,061 / 5,527 (91.57%)**, Game **4,388 / 4,854 (90.40%)**, zero address drift. **190 more** matches reach 95%.
 
 - [x] Verify cache invalidation, release order, packed strings and the secondary table.
-- [ ] Recover `func_151EEBE8` in `generated_215960.c` and check its call to `func_151ED430`.
+- [x] Recover `func_151EEBE8` in `generated_215960.c` and check its call to `func_151ED430`.
 
 ## Seven-digit HUD display - 2026-12-15
 
