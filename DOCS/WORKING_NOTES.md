@@ -1,5 +1,14 @@
 # Working Notes
 
+## Tiled image renderer - 2026-12-15
+
+[Note 3101](WORKING_NOTES/3101-game-image-grid-match-20261215.md) covers `func_151ED430`. It centers a grid of tiles, clips the texture rectangles and advances through packed resources. All 311 words match directly from C. The four patches for the former stub have been removed.
+
+Total **5,063 / 5,527 (91.60%)**, Game **4,390 / 4,854 (90.44%)**, zero address drift. **188 more** matches reach 95%.
+
+- [x] Verify the 23 retail call sites, scaling, clipping and texture reuse.
+- [ ] Recover `func_151EBB50` in `generated_215960.c` and verify menu callback slot 11.
+
 ## Panel icon renderer - 2026-12-15
 
 [Note 3100](WORKING_NOTES/3100-game-panel-icon-match-20261215.md) covers `func_151EEBE8`. It draws the mirrored panel, loads the selected icon and returns the updated display list. All 258 words match directly from C. The two patches for the former stub have been removed.
@@ -7,7 +16,7 @@
 Total **5,062 / 5,527 (91.59%)**, Game **4,389 / 4,854 (90.42%)**, zero address drift. **189 more** matches reach 95%.
 
 - [x] Verify both texture paths, icon cache behavior and the image helper call.
-- [ ] Recover `func_151ED430` in `generated_215960.c` and audit its 23 retail call sites.
+- [x] Recover `func_151ED430` in `generated_215960.c` and audit its 23 retail call sites.
 
 ## Text resource indices - 2026-12-15
 

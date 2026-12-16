@@ -1135,8 +1135,72 @@ Gfx *func_151ED29C(Gfx *commands, TextureTile151ED29C *image, s32 *bytes) {
 }
 
 
+/* Draw a column-major grid. Large resources contain consecutive tiles. */
 Gfx *func_151ED430(Gfx *commands, u8 *image, s32 x, s32 y, s32 width, s32 height, f32 scale, s32 flags) {
-    return 0;
+    s32 column;
+    s32 row;
+    s32 tileWidth;
+    s32 tileHeight;
+    s32 top;
+    s32 length;
+    u32 resource;
+    s32 dsdx;
+    s32 dtdy;
+    u32 texture;
+    s32 reuse = 0;
+    s32 remaining;
+    f32 scaleX;
+
+    commands = func_151ED29C(commands, (TextureTile151ED29C *)image, &length);
+    /* A negative offset scales only the vertical axis. */
+    if (flags < 0) {
+        scaleX = 1.0f;
+        flags = 0;
+    } else {
+        scaleX = scale;
+    }
+    resource = *(u32 *)image + (u32)flags;
+    tileWidth = (u32)((TextureTile151ED29C *)image)->width * scaleX * D_8008FE1C;
+    tileHeight = (u32)((TextureTile151ED29C *)image)->height * scale * D_8008FE20;
+    dtdy = 1024.0f / (scale * D_8008FE20);
+    dsdx = 1024.0f / (scaleX * D_8008FE1C);
+    x = (s32)(x * D_8008FE1C);
+    y = (s32)(y * D_8008FE20);
+    x -= (tileWidth * width) >> 1;
+    top = y - ((tileHeight * height) >> 1);
+
+    for (column = 0; column < width; column++) {
+        y = top;
+        for (row = 0; row < height; row++) {
+            if (reuse == 0) {
+                texture = func_1510D0EC(resource, &remaining, 3, 0);
+            }
+            if (texture != 0x80000000) {
+                gDPPipeSync(commands++);
+                gDPSetTextureImage(commands++, ((TextureTile151ED29C *)image)->format,
+                                   D_8009DEBC[((TextureTile151ED29C *)image)->size], 1, texture);
+                gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, length - 1, 0);
+                gSPScisTextureRectangle(commands++, x * 4, y * 4,
+                                        (x + tileWidth) * 4, (y + tileHeight) * 4,
+                                        G_TX_RENDERTILE, 0, 0, dsdx, dtdy);
+            }
+            y += tileHeight;
+            /* Continue within this resource until the last 4 KiB. */
+            if (remaining > 4096) {
+                reuse = 1;
+                if (texture != 0) {
+                    texture += (s32)((u32)length << ((TextureTile151ED29C *)image)->size) >> 1;
+                }
+                remaining -= (s32)((u32)length << ((TextureTile151ED29C *)image)->size) >> 1;
+            } else {
+                reuse = 0;
+                resource++;
+            }
+        }
+        x += tileWidth;
+    }
+    gDPPipeSync(commands++);
+    return commands;
 }
 
 void *allocate_memory(s32, s32, s32, s32);
