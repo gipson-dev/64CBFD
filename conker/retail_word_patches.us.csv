@@ -57579,3 +57579,15 @@ generated_105760,func_150D85AC,0x2CC,0x240600FF,0x27A40048,-,-,Preserve retail s
 generated_105760,func_150D85AC,0x2D0,0x24070001,0x240500FF,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x2D4,0xE7A00094,0x240600FF,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x2D8,0xE7A00098,0x24070001,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
+generated_1C2C60,func_151994B8,0x0CC,0x27AB017C,0x44800000,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0D0,0x8D610000,0x27A401C0,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0D4,0x27A401C0,0x27AB017C,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0D8,0x44800000,0x8D610000,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0DC,0xAC810000,0x27AE00B8,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0E0,0x8D6A0004,0x0200C025,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0E4,0x27AE00B8,0xAC810000,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0E8,0x0200C025,0x8D6A0004,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0EC,0xAC8A0004,0x24060028,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0F0,0x8D610008,0x2407000C,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0F4,0x24060028,0xAC8A0004,-,-,Preserve independent point copy and effect setup scheduling,,,false
+generated_1C2C60,func_151994B8,0x0F8,0x2407000C,0x8D610008,-,-,Preserve independent point copy and effect setup scheduling,,,false

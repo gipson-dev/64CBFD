@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Paired effect constructor - 2026-12-15
+
+[Note 3109](WORKING_NOTES/3109-game-paired-effect-constructor-match-20261215.md) records the 223-word match for `func_151994B8`. IDO emits 211 words in place and twelve guards restore the point-copy schedule.
+
+Total **5,071 / 5,527 (91.75%)**, Game **4,398 / 4,854 (90.61%)**, zero address drift. **180 more** matches reach 95%.
+
+- [x] Check matrix selection, callback order and optional child creation across 408 cases.
+- [ ] Recover the effect descriptor in `func_1506F1A8`, script callback `D_80086150[9]`.
+
 ## Ring sprite emitter - 2026-12-15
 
 [Note 3108](WORKING_NOTES/3108-game-ring-sprite-emitter-match-20261215.md) records the direct C match for `func_151990AC` and the checks on all eleven outgoing calls.
@@ -7,7 +16,7 @@
 Total **5,070 / 5,527 (91.73%)**, Game **4,397 / 4,854 (90.59%)**, zero address drift. **181 more** matches reach 95%.
 
 - [x] Verify the second counter, sprite origin, signed velocity conversion and shared size draw.
-- [ ] Check `func_151994B8` against all four original caller windows and the four linked providers.
+- [x] Check `func_151994B8` against all four original caller windows and the four linked providers.
 
 ## Ring child emitter - 2026-12-15
 

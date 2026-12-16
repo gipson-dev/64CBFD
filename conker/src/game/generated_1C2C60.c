@@ -1375,8 +1375,115 @@ void func_1519944C(u8 *arg0) {
     }
 }
 
-s32 func_151994B8() {
-    return 0;
+typedef struct {
+    struct127 *owner;
+    u8 ownerId, matrixIndex, pad06[2];
+    EffectPoint15196438 localPoint, localEnd;
+    u8 pad20[0x14];
+    s8 setupIndex;
+    u8 pad35[2];
+    s8 soundIndex;
+    u8 pad38[2], initialValue, pad3B[0x11];
+} EffectHeader151994B8;
+
+typedef struct { u32 words[17]; } EffectBlock151994B8;
+typedef struct { u32 words[15]; } EffectTail151994B8;
+
+typedef struct {
+    s32 count;
+    EffectHeader151994B8 header;
+    u8 childA, childB, childC, childD, flags, pad55[3];
+    EffectBlock151994B8 first, second;
+    EffectTail151994B8 third;
+} EffectInput151994B8;
+
+typedef struct {
+    EffectHeader151994B8 header;
+    EffectBlock151994B8 first, second;
+    EffectTail151994B8 third;
+    EffectPoint15196438 point, end;
+    f32 field128, field12C;
+    s16 soundHandle;
+    u8 gap132[2];
+    f32 field134, field138, field13C, field140, field144;
+    struct225 *child;
+    f32 field14C;
+    u8 flags, field151;
+    s16 field152;
+} EffectPayload151994B8;
+
+extern void (*D_8008F8A4[])(u8 *);
+extern s32 (*D_8008F8B8[])(void);
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+struct225 *func_1519C09C(void *, f32 *, u8, u8, u8, u8, u8, s32);
+
+/* Transform both attachment points, then initialize the effect and optional child. */
+u8 *func_151994B8(s32 extraBytes, EffectInput151994B8 *input, u8 priority, s32 context) {
+    u8 *created;
+    EffectRequest15196438 request;
+    EffectPayload151994B8 effect;
+    struct127 *actor;
+    struct17 *sources[2];
+    struct17 *destinations[2];
+    EffectPayload151994B8 *payload;
+
+    actor = input->header.owner;
+    if (actor->unk1D4 == NULL) {
+        return NULL;
+    }
+    request.count = input->count;
+    request.lifetime = 300;
+    request.flags = 18;
+    request.kind = 14;
+    request.gap14 = 0;
+    effect.header = input->header;
+    sources[0] = (struct17 *)&effect.header.localPoint;
+    sources[1] = (struct17 *)&effect.header.localEnd;
+    destinations[0] = (struct17 *)&effect.point;
+    destinations[1] = (struct17 *)&effect.end;
+    func_15145EA4(sources, destinations,
+                  (u8 *)actor->unk1D4 + effect.header.matrixIndex * 64, 2);
+    request.point = effect.point;
+    effect.field128 = 0.0f;
+    effect.field12C = 0.0f;
+    effect.field140 = effect.header.initialValue;
+    effect.field144 = -16384.0f;
+    effect.first = input->first;
+    effect.field134 = 0.0f;
+    effect.second = input->second;
+    effect.field138 = 0.0f;
+    effect.third = input->third;
+    effect.field13C = 0.0f;
+    effect.field14C = 0.0f;
+    /* Preserve bits 1 through 3 and move bit 4 to bit 5. Bit 0 requests a child. */
+    effect.flags = ((input->flags & 2) ? 2 : 0) |
+                   ((input->flags & 4) ? 4 : 0) |
+                   ((input->flags & 8) ? 8 : 0) |
+                   ((input->flags & 0x10) ? 0x20 : 0);
+    effect.field152 = 0;
+    effect.field151 = 0;
+    created = func_15147A80(&request, extraBytes + 0x158, 0x28, 12, 12, 12, 0, 0,
+                            NULL, priority, context);
+    if (created != NULL) {
+        payload = *(EffectPayload151994B8 **)(created + 0x98);
+        memcpy(payload, &effect, sizeof(effect));
+        if (effect.header.soundIndex != -1) {
+            payload->soundHandle = D_8008F8B8[effect.header.soundIndex]();
+        } else {
+            payload->soundHandle = 0;
+        }
+        if (effect.header.setupIndex != -1) {
+            D_8008F8A4[effect.header.setupIndex](created);
+        }
+        if (input->flags & 1) {
+            payload->child = func_1519C09C(created, request.point.axis, input->childA,
+                                          input->childB, input->childC, input->childD,
+                                          priority, context);
+        } else {
+            payload->child = NULL;
+        }
+    }
+    return created;
 }
 
 void func_15199834(u8 *arg0) {
