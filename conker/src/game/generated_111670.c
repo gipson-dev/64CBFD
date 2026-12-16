@@ -93,9 +93,8 @@ void func_150E4CBC(TimedEffect111670 *effect) {
     effect->age = (s32)((u32)age + (u32)D_800BE9E4);
 }
 
-s32 func_150E4E04() {
-    return 0;
-}
+/* Defined with the terrain scatter code in 111670_ground_scatter.c. */
+void func_150E4E04(f32, f32, f32, s32, s32, u8 *, s32);
 
 s32 func_150E5558() {
     return 0;

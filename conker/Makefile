@@ -927,7 +927,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) generated_111670 $@.padded.s \
 		--function-object func_150E42F8=$@.scatter.compact \
 		--function-object func_150E4550=$@.scatter.compact \
-		--function-object func_150E4928=$@.scatter.compact --word-patches retail_word_patches.us.csv
+		--function-object func_150E4928=$@.scatter.compact \
+		--function-object func_150E4E04=$@.scatter.compact --word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.scatter.compact $@.padded.s
 endif

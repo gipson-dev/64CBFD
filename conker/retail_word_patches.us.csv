@@ -57785,3 +57785,34 @@ generated_111670,func_150E4928,0x334,0x44949000,0x44969000,-,-,Keep ground effec
 generated_111670,func_150E4928,0x390,0x27BD0128,0x27BD0120,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
 generated_111670,func_150E4550,0x2A4,0x240100FF,0x8FA8004C,-,-,Reload the ground style before the independent slot sentinel setup,,,false
 generated_111670,func_150E4550,0x2A8,0x8FA8004C,0x240100FF,-,-,Reload the ground style before the independent slot sentinel setup,,,false
+generated_111670,func_150E4E04,0x004,0xAFBF006C,0xF7B60038,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x008,0xAFB20068,0x3C010000,-,R_MIPS_HI16:D_800A112C,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x00C,0xAFB10064,0xC4360000,-,R_MIPS_LO16:D_800A112C,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x010,0xAFB00060,0xAFBF006C,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x014,0xF7BE0058,0xAFB20068,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x018,0xF7BC0050,0xAFB10064,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x01C,0xF7BA0048,0xAFB00060,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x020,0xF7B80040,0xF7BE0058,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x024,0xF7B60038,0xF7BC0050,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x028,0xF7B40030,0xF7BA0048,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x02C,0xE7AC0168,0xF7B80040,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x030,0xE7AE016C,0xF7B40030,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x034,0xAFA60170,0xE7AC0168,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x038,0xAFA70174,0xE7AE016C,-,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x03C,0x3C010000,0xAFA60170,R_MIPS_HI16:D_800A112C,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x040,0xC4360000,0xAFA70174,R_MIPS_LO16:D_800A112C,-,Schedule saved speed and its constant load before independent saves,,,false
+generated_111670,func_150E4E04,0x058,0x27A40098,0xE7B60110,-,-,Spill initial speed before bzero and pass the size in its delay slot,,,false
+generated_111670,func_150E4E04,0x05C,0x24050038,0x27A40098,-,-,Spill initial speed before bzero and pass the size in its delay slot,,,false
+generated_111670,func_150E4E04,0x064,0xE7B60110,0x24050038,-,-,Spill initial speed before bzero and pass the size in its delay slot,,,false
+generated_111670,func_150E4E04,0x498,0x461E4282,0x4608F282,-,-,Preserve operand order for finite mode two speed factors,,,false
+generated_111670,func_150E4E04,0x4A0,0x46165102,0x460AB102,-,-,Preserve operand order for finite mode two speed factors,,,false
+generated_111670,func_150E4E04,0x4E4,0x3C010000,0x12200073,R_MIPS_HI16:D_800A1138,-,Load spread after the nonzero particle count test,,,false
+generated_111670,func_150E4E04,0x4E8,0xC43C0000,0x2631FFFF,R_MIPS_LO16:D_800A1138,-,Load spread after the nonzero particle count test,,,false
+generated_111670,func_150E4E04,0x4EC,0x12200071,0x3C010000,-,R_MIPS_HI16:D_800A1138,Load spread after the nonzero particle count test,,,false
+generated_111670,func_150E4E04,0x4F0,0x2631FFFF,0xC43C0000,-,R_MIPS_LO16:D_800A1138,Load spread after the nonzero particle count test,,,false
+generated_111670,func_150E4E04,0x5C0,0xC7BA011C,0xC7B8011C,-,-,Rotate saved particle velocity registers across the random draw,,,false
+generated_111670,func_150E4E04,0x5C4,0x4610E602,0x4610E582,-,-,Rotate saved particle velocity registers across the random draw,,,false
+generated_111670,func_150E4E04,0x5CC,0x4612E582,0x4612E682,-,-,Rotate saved particle velocity registers across the random draw,,,false
+generated_111670,func_150E4E04,0x5D8,0x4618A282,0x4616A282,-,-,Rotate saved particle velocity registers across the random draw,,,false
+generated_111670,func_150E4E04,0x5F0,0x461AA182,0x4618A182,-,-,Rotate saved particle velocity registers across the random draw,,,false
+generated_111670,func_150E4E04,0x5FC,0x4616A282,0x461AA282,-,-,Rotate saved particle velocity registers across the random draw,,,false

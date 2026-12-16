@@ -275,3 +275,192 @@ void func_150E4550(f32 x, f32 y, f32 z, s32 mode, u32 kind, u8 *triangle, s32 sl
         func_15168800(&sprite, 255, 0);
     }
 }
+
+/* Secondary ground particles use the compact sprite payload without its header. */
+#include <math.h>
+extern f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+
+typedef struct {
+    f32 points[3][3];
+} GroundPlane111670;
+
+typedef struct {
+    u8 retained[16];
+    f32 x, y, z;
+} GroundSlot111670;
+
+typedef struct {
+    u8 *texture;
+    u32 settings;
+    s32 orientation;
+    s16 phase, speed;
+    s16 x, y, z;
+    s16 velocityX, velocityZ;
+    u8 pad1A[5];
+    s8 callbackIndex;
+    s16 velocityY, accelerationY;
+    s16 width, height, remaining;
+    s8 fadeStep;
+    u8 pad2B;
+    u8 red, green, blue, alpha;
+    u8 environment[4];
+    u16 flags;
+    u8 pad36[2];
+} GroundParticle111670;
+
+extern f32 D_800CC210, D_800CC214, D_800CC218;
+extern const f32 D_800A112C, D_800A1130, D_800A1134, D_800A1138, D_800A113C;
+extern GroundSlot111670 D_800D9960[];
+extern u16 D_800A1112[][2];
+extern u8 D_8009187C[], D_800918A0[], D_800918AC[], D_80090520[];
+void func_15049350(GroundPlane111670);
+void func_150440A0(f32 [4][4], f32, f32, f32, f32, f32, f32, f32, f32, f32);
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+f32 func_150ADA68(void);
+u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+void func_150E5558(f32, f32, f32, f32, f32, f32, s32, s32);
+
+/* Orient the surface burst and submit particles until the first failed allocation. */
+void func_150E4E04(f32 x, f32 y, f32 z, s32 kind, s32 mode, u8 *triangle, s32 slot) {
+    f32 minimum;
+    f32 range;
+    s32 ok;
+    s32 count;
+    s32 suppress;
+    s32 upright;
+    s32 doubleSpeed;
+    s32 i;
+    GroundPlane111670 plane;
+    f32 dx, dy, dz;
+    f32 magnitude;
+    f32 baseSpeed;
+    f32 matrix[4][4];
+    GroundParticle111670 particle;
+    f32 speed;
+    u8 angle;
+    f32 vx, vy, vz;
+    f32 initial;
+    f32 spread;
+
+    initial = D_800A112C;
+    ok = 1;
+    count = 1;
+    upright = 0;
+    doubleSpeed = 0;
+    suppress = 0;
+    baseSpeed = initial;
+    bzero(&particle, sizeof(particle));
+    if (kind & 0x8000) {
+        suppress = 1;
+        kind ^= 0x8000;
+    }
+    /* The high bit suppresses sprites, but the slot still needs its surface update. */
+    if (triangle) {
+        for (i = 0; i < 3; i++) {
+            plane.points[i][0] = ((GroundVertex111670 **)triangle)[i]->x;
+            plane.points[i][1] = ((GroundVertex111670 **)triangle)[i]->y;
+            plane.points[i][2] = ((GroundVertex111670 **)triangle)[i]->z;
+        }
+        func_15049350(plane);
+        dx = -D_800CC210;
+        dy = -D_800CC214;
+        dz = -D_800CC218;
+        magnitude = sqrtf(dx * dx + dy * dy + dz * dz);
+        if (magnitude < D_800A1130) {
+            return;
+        }
+        dx /= magnitude;
+        dy /= magnitude;
+        dz /= magnitude;
+        if (slot != 255 && fabsf(dy) < D_800A1134) {
+            func_150440A0(matrix, 0, 0, 0, dx, dy, dz, 0, 1, 0);
+            func_150A7960(matrix, 0, 0, 1, &D_800D9960[slot].x, &D_800D9960[slot].y, &D_800D9960[slot].z);
+        } else {
+            upright = 1;
+        }
+    } else {
+        upright = 1;
+    }
+    if (slot != 255 && upright) {
+        D_800D9963[slot][0] = 0;
+    }
+    if (!suppress) {
+        particle.x = x;
+        particle.y = y;
+        particle.z = z;
+        particle.red = 180;
+        particle.green = 180;
+        particle.blue = 180;
+        particle.alpha = 255;
+        particle.callbackIndex = -1;
+        particle.flags = 0;
+        particle.phase = 0;
+        particle.speed = 0;
+        minimum = (u32)D_800A1112[mode][0] * 95.0f * (1.0f / 256);
+        range = (u32)D_800A1112[mode][0] * 130.0f * (1.0f / 256);
+        if (kind == 17) {
+            particle.texture = D_8009187C;
+        } else if (kind == 10) {
+            particle.texture = D_800918A0;
+        } else if (kind == 4 || kind == 9) {
+            particle.texture = D_800918A0;
+        } else if (kind == 8) {
+            particle.texture = D_80090520;
+            minimum = 180;
+            range = 200;
+        } else {
+            particle.texture = D_800918AC;
+        }
+        if (mode == 2) {
+            doubleSpeed = 1;
+            particle.accelerationY = -373;
+            count = 12;
+            baseSpeed = initial * (0.5f * (func_151EF610() % 3 + 1));
+        } else if (mode == 0) {
+            particle.accelerationY = -218;
+            baseSpeed = initial * 0.5f;
+            count = 12;
+        } else {
+            particle.accelerationY = -218;
+        }
+        spread = D_800A1138;
+        while (count-- && ok) {
+            speed = func_150ADA68() * D_800A113C + baseSpeed;
+            angle = func_151EF610() % 256;
+            if (doubleSpeed) {
+                speed += speed;
+            }
+            if (upright) {
+                dx = func_15048A40(angle);
+                dy = 1;
+                dz = func_150489B0(angle);
+            } else {
+                magnitude = func_15048A40(angle);
+                vz = func_150489B0(angle);
+                func_150A7960(matrix, magnitude * 0.5f, vz * 0.5f, 1, &dx, &dy, &dz);
+            }
+            vx = spread * dx;
+            vy = dy;
+            vz = spread * dz;
+            particle.remaining = func_151EF610() % 2 + 386;
+            particle.velocityX = speed * vx;
+            particle.velocityY = speed * vy;
+            particle.velocityZ = speed * vz;
+            /* Preserve the unused draw in the shared random sequence. */
+            func_151EF610();
+            particle.fadeStep = 10;
+            particle.width = func_150ADA68() * range + minimum;
+            particle.height = func_150ADA68() * range + minimum;
+            if (!func_15167D84(&particle, 0, 0, -1, 255, 0)) {
+                ok = 0;
+            }
+        }
+        if (kind == 4 || kind == 9 || kind == 5) {
+            if (func_151EF610() % 5 == 0) {
+                func_150E5558(x, y, z, dx, dy, dz, kind, mode);
+            }
+        }
+    }
+}

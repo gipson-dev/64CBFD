@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Ground particles - 2026-12-16
+
+[Note 3128](WORKING_NOTES/3128-game-ground-particles-match-20261216.md) covers `func_150E4E04`. The 469-word routine matches with 31 checked compiler adjustments. Its high flag suppresses particles while preserving surface updates.
+
+Total **5,092 / 5,527 (92.13%)**, Game **4,419 / 4,854 (91.04%)**, zero address drift. **159 more** matches reach 95%.
+
+- [ ] Recover `func_150E5558` and check how the last particle direction feeds the follow-up effect.
+
 ## Ground effect emitter - 2026-12-16
 
 [Note 3127](WORKING_NOTES/3127-game-ground-emitter-match-20261216.md) covers `func_150E4550`. All 246 words match after a two-word scheduling adjustment. Tests cover the 20 surface styles and all three modes.
 
 Total **5,091 / 5,527 (92.11%)**, Game **4,418 / 4,854 (91.02%)**, zero address drift. **160 more** matches reach 95%.
 
-- [ ] Recover `func_150E4E04` and verify the secondary effect parameters and high flag.
+- [x] Recover `func_150E4E04` and verify the secondary effect parameters and high flag.
 
 ## Script ground effect - 2026-12-16
 
