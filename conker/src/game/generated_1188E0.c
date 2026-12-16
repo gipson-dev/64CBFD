@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "structs.h"
 
-/* Recovered record queries and remaining placeholders from asm/1188E0.s. */
+/* Recovered record queries and effects from asm/1188E0.s. */
 
 typedef struct {
     s16 origin0;
@@ -164,8 +164,117 @@ void func_150EB614(u8 *record) {
     }
 }
 
-s32 func_150EB8C4() {
-    return 0;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_150E83AC(struct17 *, s16, u8, s32);
+u8 *func_151D8868(u8 *, s32, u8, s32);
+void func_15164F0C(u8, u8, s32, u8, s32);
+void func_151D3FF4(struct17 *, u8, s32);
+void func_151D5514(struct17 *, u8, s32);
+u8 *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
+
+typedef struct {
+    f32 scale, coefficient, width, height;
+    vertex base, axes, position, velocity, acceleration;
+    f32 rate;
+    u32 flags;
+    s16 lifetime;
+    u16 resource;
+    u8 mode, retained59[3];
+    s32 field5C;
+    u8 color0, color1, color2, color3, color4, color5, color6, color7;
+    u8 type68, retained69, type6A, retained6B;
+    s32 field6C;
+    u8 field70, retained71;
+    s16 field72, field74;
+    u8 retained76[2];
+    s32 field78;
+} BurstDescriptor150EB8C4;
+
+extern u8 D_800BE9EB;
+extern struct17 D_800A1490, D_800A149C;
+extern vertex D_800A14A8[4], D_800A5480;
+extern u8 D_800A14D8[4];
+extern f32 D_800A14E8;
+struct ExtendedState15F680;
+void func_15143794(s16, s16, f32, vertex *);
+void *func_1513264C(u8 *, s32, s32, struct ExtendedState15F680 *, s32, u8, s32);
+
+/* Script command 41 submits four resources with independent random velocities. */
+s32 func_150EB8C4(void) {
+    BurstDescriptor150EB8C4 burst;
+    u8 i;
+
+    func_15164F0C(2, D_800BE9EB, 0, 255, 1);
+    func_150E83AC(&D_800A149C, (s16)((u32)func_150ADA20() % 62U + 120U), 255, 1);
+    func_151D5514(&D_800A1490, 255, 1);
+    func_151D3FF4(&D_800A1490, 255, 1);
+    /* IDO evaluates these arguments left to right. Keep the same draw order
+     * on hosts that evaluate function arguments in a different order. */
+#if defined(__sgi)
+    func_151541B8(&D_800A1490, func_150ADA68() * 4.0f + 12.0f, 1.640999913f,
+                 (f32)((u32)func_150ADA20() % 56U + 200U), 0.0f, 255, 1);
+#else
+    {
+        f32 sample = func_150ADA68();
+        u32 radius = (u32)func_150ADA20() % 56U + 200U;
+        func_151541B8(&D_800A1490, sample * 4.0f + 12.0f, 1.640999913f,
+                     (f32)radius, 0.0f, 255, 1);
+    }
+#endif
+
+    {
+        void *last;
+
+        /* The factory copies the entire descriptor, including retained bytes. */
+        burst.width = burst.height = 1.0f;
+        burst.scale = 9.0f;
+        burst.coefficient = D_800A14E8;
+        burst.base = D_800A5480;
+        burst.axes.x = burst.axes.y = burst.axes.z = 1.0f;
+        burst.flags = 0x29E9;
+        burst.mode = 0;
+        burst.field5C = 0;
+        burst.color0 = 255;
+        burst.color1 = 13;
+        burst.color2 = 0;
+        burst.color3 = 12;
+        burst.color4 = 0;
+        burst.color5 = 0;
+        burst.color6 = 0;
+        burst.color7 = 0;
+        burst.type68 = 2;
+        burst.type6A = 2;
+        burst.field6C = 0;
+        burst.field70 = 0;
+        burst.field72 = 25;
+        burst.field74 = 10;
+        burst.field78 = 0;
+        burst.acceleration.y = 0.0f;
+        for (i = 0; i < 4; i++) {
+            burst.position = D_800A14A8[i];
+#if defined(__sgi)
+            func_15143794((s16)((u32)func_150ADA20() % 26U + 45U), (s16)((func_150ADA20() & 15) - 25),
+                          func_150ADA68() * 30.0f + 15.0f, &burst.velocity);
+#else
+            {
+                u32 azimuth = (u32)func_150ADA20();
+                s32 elevation = func_150ADA20();
+                f32 speed = func_150ADA68();
+                func_15143794((s16)(azimuth % 26U + 45U), (s16)((elevation & 15) - 25),
+                              speed * 30.0f + 15.0f, &burst.velocity);
+            }
+#endif
+            burst.acceleration.x = func_150ADA68() * 15.10800076f + -7.554000378f;
+            burst.acceleration.z = func_150ADA68() * 15.10800076f + -7.554000378f;
+            burst.rate = func_150ADA68() * 0.6170000434f + -1.621000051f;
+            burst.lifetime = (s16)((u32)func_150ADA20() % 51U + 50U);
+            burst.resource = D_800A14D8[i];
+            last = func_1513264C((u8 *)&burst, 3, 255, NULL, 0, 255, 1);
+        }
+        /* The dispatcher passes the final submission result through V0. */
+        return (s32)last;
+    }
 }
 
 typedef struct {
@@ -176,14 +285,6 @@ typedef struct {
     u8 reserved7;
 } TimedLevelRequest1188E0;
 
-s32 func_150ADA20(void);
-f32 func_150ADA68(void);
-void func_150E83AC(struct17 *, s16, u8, s32);
-u8 *func_151D8868(u8 *, s32, u8, s32);
-void func_15164F0C(u8, u8, s32, u8, s32);
-void func_151D3FF4(struct17 *, u8, s32);
-void func_151D5514(struct17 *, u8, s32);
-u8 *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
 extern f32 D_800A14FC;
 
 /* Snapshot the resource and submit its paired effects at two vertical offsets. */
