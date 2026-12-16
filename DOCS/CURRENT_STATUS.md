@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Expiration callback - 2026-12-15
+
+[Note 3111](WORKING_NOTES/3111-game-expiration-callback-match-20261215.md) records the 232-word match for `func_1519C9C4`. The callback uses no instruction guards.
+
+Total **5,075 / 5,527 (91.82%)**, Game **4,402 / 4,854 (90.69%)**, zero address drift. **176 more** matches reach 95%.
+
+- [x] Check all 89 descriptor fields and the conditional eight-byte payload copy.
+- [ ] Recover `func_1519C56C` from slot 26 of `D_80089E1C` and verify the signed second argument.
+
 ## Script effect presets - 2026-12-15
 
 [Note 3110](WORKING_NOTES/3110-game-script-effect-presets-match-20261215.md) records 668 matching words across `func_1506F1A8`, `func_1506F54C` and `func_15070898`.
@@ -7,7 +16,7 @@
 Total **5,074 / 5,527 (91.80%)**, Game **4,401 / 4,854 (90.67%)**, zero address drift. **177 more** matches reach 95%.
 
 - [x] Verify commands 9, 12 and 73 through both dispatchers and compare their 89 initialized fields.
-- [ ] Recover `func_1519C9C4` and check its eight-byte copy on successful creation.
+- [x] Recover `func_1519C9C4` and check its eight-byte copy on successful creation.
 
 ## Paired effect constructor - 2026-12-15
 

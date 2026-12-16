@@ -1379,27 +1379,54 @@ typedef struct {
     struct127 *owner;
     u8 ownerId, matrixIndex, pad06[2];
     EffectPoint15196438 localPoint, localEnd;
-    u8 pad20[0x14];
-    s8 setupIndex;
-    u8 pad35[2];
-    s8 soundIndex;
-    u8 pad38[2], initialValue, pad3B[0x11];
+    f32 field20[5];
+    s8 setupIndex, field35, field36, soundIndex, field38, field39;
+    u8 initialValue, pad3B;
+    f32 field3C[3];
+    s8 field48;
+    u8 pad49[3];
 } EffectHeader151994B8;
 
-typedef struct { u32 words[17]; } EffectBlock151994B8;
-typedef struct { u32 words[15]; } EffectTail151994B8;
+/* These blocks are copied intact from the request into the effect payload.
+ * Field numbers below refer to their offsets in the request. */
+typedef struct {
+    f32 field58[2];
+    s16 field60[2];
+    f32 field64[10];
+    s16 field8C[2];
+    f32 field90;
+    u8 field94[2], pad96[2];
+    f32 field98;
+} EffectFirst151994B8;
+
+typedef struct {
+    f32 field9C[5];
+    s32 fieldB0[2];
+    s16 fieldB8[2];
+    f32 fieldBC[7];
+    s16 fieldD8[4];
+} EffectSecond151994B8;
+
+typedef struct {
+    f32 fieldE0[5];
+    s16 fieldF4[4];
+    f32 fieldFC[7];
+    s16 field118[2];
+} EffectTail151994B8;
 
 typedef struct {
     s32 count;
     EffectHeader151994B8 header;
     u8 childA, childB, childC, childD, flags, pad55[3];
-    EffectBlock151994B8 first, second;
+    EffectFirst151994B8 first;
+    EffectSecond151994B8 second;
     EffectTail151994B8 third;
 } EffectInput151994B8;
 
 typedef struct {
     EffectHeader151994B8 header;
-    EffectBlock151994B8 first, second;
+    EffectFirst151994B8 first;
+    EffectSecond151994B8 second;
     EffectTail151994B8 third;
     EffectPoint15196438 point, end;
     f32 field128, field12C;
@@ -1884,8 +1911,116 @@ s32 func_1519C998(u8 *arg0) {
     return 0;
 }
 
-s32 func_1519C9C4() {
-    return 0;
+extern f32 D_800A8B04, D_800A8B08, D_800A8B0C;
+extern f32 D_800A8B10, D_800A8B14, D_800A8B18, D_800A8B1C, D_800A8B20;
+extern f32 D_800A8B24, D_800A8B28, D_800A8B2C, D_800A8B30, D_800A8B34;
+extern f32 D_800A8B38, D_800A8B3C, D_800A8B40, D_800A8B44, D_800A8B48;
+extern f32 D_800A8B4C, D_800A8B50, D_800A8B54, D_800A8B58, D_800A8B5C;
+extern f32 D_800A8B60, D_800A8B64, D_800A8B68, D_800A8B6C, D_800A8B70;
+
+/* Expiration callback 7 carries the last eight bytes into the new effect. */
+void func_1519C9C4(struct260 *object) {
+    struct127 *actor;
+    EffectInput151994B8 preset;
+    u8 *created;
+    u8 *payload;
+    u8 pad[8];
+
+    actor = *(struct127 **)((u8 *)object + 0x28);
+    preset.header.owner = actor;
+    preset.header.ownerId = actor->unique_id;
+    preset.header.matrixIndex = 9;
+    preset.header.localPoint.axis[0] = 7.0f;
+    preset.header.localPoint.axis[1] = -147.0f;
+    preset.header.localPoint.axis[2] = 54.0f;
+    preset.header.localEnd.axis[0] = 7.0f;
+    preset.header.localEnd.axis[1] = -228.0f;
+    preset.header.localEnd.axis[2] = 80.0f;
+    preset.header.field20[0] = D_800A8B04;
+    preset.header.field20[1] = D_800A8B08;
+    preset.header.field20[2] = D_800A8B0C;
+    preset.header.field3C[0] = D_800A8B10;
+    preset.header.field20[3] = D_800A8B14;
+    preset.header.field20[4] = D_800A8B18;
+    preset.header.initialValue = 200;
+    preset.header.field3C[1] = -234.0f;
+    preset.header.field3C[2] = D_800A8B1C;
+    preset.header.setupIndex = -1;
+    preset.header.field35 = 0;
+    preset.header.field36 = -1;
+    preset.header.soundIndex = 0;
+    preset.header.field38 = 0;
+    preset.header.field39 = 0;
+    preset.header.field48 = 0;
+    preset.count = 15;
+    preset.flags = 15;
+    preset.childA = 60;
+    preset.childB = 255;
+    preset.childC = 235;
+    preset.childD = 82;
+    preset.first.field58[0] = D_800A8B20;
+    preset.first.field58[1] = D_800A8B24;
+    preset.first.field60[0] = 20;
+    preset.first.field60[1] = 13;
+    preset.first.field64[0] = D_800A8B28;
+    preset.first.field64[2] = D_800A8B2C;
+    preset.first.field64[1] = D_800A8B30;
+    preset.first.field64[3] = D_800A8B34;
+    preset.first.field64[4] = D_800A8B38;
+    preset.first.field64[5] = D_800A8B3C;
+    preset.first.field64[6] = D_800A8B40;
+    preset.first.field64[7] = D_800A8B44;
+    preset.first.field64[8] = D_800A8B48;
+    preset.first.field64[9] = D_800A8B4C;
+    preset.first.field8C[0] = 12;
+    preset.first.field8C[1] = 21;
+    preset.first.field90 = D_800A8B50;
+    preset.first.field94[0] = 100;
+    preset.first.field94[1] = 80;
+    preset.first.field98 = D_800A8B54;
+    preset.second.field9C[0] = 7.0f;
+    preset.second.field9C[1] = -218.0f;
+    preset.second.field9C[2] = 150.0f;
+    preset.second.field9C[3] = D_800A8B58;
+    preset.second.field9C[4] = D_800A8B5C;
+    preset.second.fieldB0[0] = 4;
+    preset.second.fieldB0[1] = 3;
+    preset.second.fieldB8[0] = 50;
+    preset.second.fieldB8[1] = 21;
+    preset.second.fieldBC[0] = 4.0f;
+    preset.second.fieldBC[1] = 6.0f;
+    preset.second.fieldBC[2] = 0.1f;
+    preset.second.fieldBC[3] = 0.1f;
+    preset.second.fieldBC[4] = 50.0f;
+    preset.second.fieldBC[5] = D_800A8B60;
+    preset.second.fieldBC[6] = D_800A8B64;
+    preset.second.fieldD8[0] = 80;
+    preset.second.fieldD8[1] = 175;
+    preset.second.fieldD8[2] = 22;
+    preset.second.fieldD8[3] = 11;
+    preset.third.fieldE0[0] = 7.0f;
+    preset.third.fieldE0[1] = -218.0f;
+    preset.third.fieldE0[2] = 150.0f;
+    preset.third.fieldE0[3] = 0.05f;
+    preset.third.fieldE0[4] = D_800A8B68;
+    preset.third.fieldF4[0] = 60;
+    preset.third.fieldF4[1] = 20;
+    preset.third.fieldF4[2] = 155;
+    preset.third.fieldF4[3] = 100;
+    preset.third.fieldFC[0] = 134.0f;
+    preset.third.fieldFC[1] = 120.0f;
+    preset.third.fieldFC[2] = 0.05f;
+    preset.third.fieldFC[3] = D_800A8B6C;
+    preset.third.fieldFC[4] = 43.0f;
+    preset.third.fieldFC[5] = -0.25f;
+    preset.third.fieldFC[6] = D_800A8B70;
+    preset.third.field118[0] = 23;
+    preset.third.field118[1] = 11;
+    created = func_151994B8(8, &preset, ((u8 *)object)[0xC], ((u8 *)object)[1]);
+    if (created != NULL) {
+        payload = *(u8 **)(created + 0x98);
+        memcpy(payload + 0x158, (u8 *)object + 0x30, 8);
+    }
 }
 
 void func_1519CD64(u8 *arg0) {
