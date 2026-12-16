@@ -57823,3 +57823,10 @@ generated_111670,func_150E5810,0x080,0x00A01825,0x27A40098,-,-,Schedule the tria
 generated_112F90,func_150E5AE0,0x254,0x4481F000,0x4481B000,-,-,Keep the five degree tolerance in f22 across both angle comparisons,,,false
 generated_112F90,func_150E5AE0,0x2A0,0x461EC281,0x4616C281,-,-,Keep the five degree tolerance in f22 across both angle comparisons,,,false
 generated_112F90,func_150E5AE0,0x2B4,0x461EC100,0x4616C100,-,-,Keep the five degree tolerance in f22 across both angle comparisons,,,false
+generated_113D60,func_150E6B84,0x098,0x46004300,0x46004400,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
+generated_113D60,func_150E6B84,0x0AC,0x46026102,0x46028102,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
+generated_113D60,func_150E6B84,0x0C0,0x46003382,0x46003302,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
+generated_113D60,func_150E6B84,0x0C8,0xE7AC00DC,0xE7B000DC,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
+generated_113D60,func_150E6B84,0x0CC,0x46005402,0x46005382,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
+generated_113D60,func_150E6B84,0x0D4,0x46027202,0x46026202,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
+generated_113D60,func_150E6B84,0x0DC,0x46028102,0x46027102,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false

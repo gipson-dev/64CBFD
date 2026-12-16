@@ -307,7 +307,7 @@ f32 func_15142AC0(f32 parameter);
 f32 func_15142B04(f32 parameter);
 f32 func_15142B44(f32 parameter);
 
-/* Non-matching placeholders for the text-only asm slice asm/113D60.s. */
+/* Directional effects and related callbacks from asm/113D60.s. */
 
 typedef union EffectPoint113D60 {
     WorldPosition113D60 position;
@@ -406,8 +406,78 @@ void func_150E68B0(struct127 *actor, s32 unusedSelector, void *unusedRecord, u8 
 }
 
 
-s32 func_150E6B84() {
-    return 0;
+extern f32 D_800A1304, D_800A1308;
+f32 sinf(f32);
+s32 func_150ADA20(void);
+f32 func_15144528(f32, f32, f32);
+void *func_150E5FD0(struct17 *, struct17 *, f32, f32, f32, u8, s32, u8, u8, s16, s8);
+
+/* Named view of the payload written by func_150E68B0 at record + 0x28. */
+typedef struct {
+    f32 baseX, baseY, amplitudeX, amplitudeY;
+    f32 angleX, angleY, rateX, rateY;
+    f32 elapsed, rate, pending;
+    struct17 position;
+    f32 speed;
+    s16 lifetime, variation;
+    u8 trace;
+} DirectionalEmitter113D60;
+
+/* Keep a fractional emission count across updates. Retail waits for more
+ * than one full unit before advancing either angle. */
+void func_150E6B84(struct260 *record) {
+    DirectionalEmitter113D60 *state;
+    f32 inverse;
+    /* Keep the countdown and its decrement rounded to single precision. */
+    volatile f32 elapsed, timeStep;
+    f32 angleX, angleY;
+    f32 tenth, dx, dy;
+    f32 duration;
+    vertex direction;
+    f32 angleValue, waveY, width, height;
+    u32 subtypeDraw, lifetimeDraw;
+    f32 stepX, stepY;
+
+    state = (DirectionalEmitter113D60 *)((u8 *)record + 0x28);
+    state->pending += state->rate * D_800BE9A4;
+    if (state->pending > 1.0f) {
+        inverse = 1.0f / state->pending;
+        duration = state->elapsed + D_800BE9A4;
+        timeStep = duration * inverse;
+        dx = state->rateX * D_800BE9A4;
+        dy = state->rateY * D_800BE9A4;
+        stepX = dx * inverse;
+        stepY = dy * inverse;
+        angleX = state->angleX;
+        angleY = state->angleY;
+        tenth = D_800A1304;
+        elapsed = duration;
+        do {
+            angleValue = sinf(angleX);
+            waveY = sinf(angleY);
+            func_151436B4(state->baseX + angleValue * state->amplitudeX,
+                          state->baseY + waveY * state->amplitudeY, 5.0f, &direction);
+            /* Both float draws precede the subtype and lifetime draws. */
+            width = func_150ADA68();
+            height = func_150ADA68();
+            subtypeDraw = func_150ADA20();
+            lifetimeDraw = func_150ADA20();
+            func_150E5FD0(&state->position, (struct17 *)&direction, state->speed,
+                          (width * 300.0f + 100.0f) * tenth,
+                          (height * 700.0f + 300.0f) * tenth,
+                          ((u8 *)record)[12], ((u8 *)record)[1], state->trace,
+                          subtypeDraw % 86 + 170, lifetimeDraw % (state->variation + 1) + state->lifetime, -1);
+            angleX += stepX;
+            angleY += stepY;
+            elapsed -= timeStep;
+            state->pending -= 1.0f;
+        } while (state->pending > 1.0f);
+        /* Wrap both phases only after the last emission. */
+        angleValue = D_800A1308;
+        state->angleX = func_15144528(angleX, angleValue, 0.0f);
+        state->angleY = func_15144528(angleY, angleValue, 0.0f);
+        state->elapsed = elapsed;
+    }
 }
 
 /* Select one range, then sample all three axes with a shared fraction. */

@@ -1,12 +1,20 @@
 # Update Log
 
+## Directional effect emitter - 2026-12-16
+
+[Note 3133](WORKING_NOTES/3133-game-directional-emitter-match-20261216.md) covers `func_150E6B84`. All 172 words match retail after seven register substitutions. Tests verify the fractional count, both sine calls and the order of random draws.
+
+Total **5,097 / 5,527 (92.22%)**, Game **4,424 / 4,854 (91.14%)**, zero address drift. **154 more** matches reach 95%.
+
+- [ ] Match `func_150E7290` and check both effect paths, including the call to `func_150E76D0`.
+
 ## Camera-facing ribbon builder - 2026-12-16
 
 [Note 3132](WORKING_NOTES/3132-game-ribbon-builder-match-20261216.md) covers `func_150E63A0`. All 255 words match directly from C. The tests cover both template copies and the effect of rounding on ribbon width.
 
 Total **5,096 / 5,527 (92.20%)**, Game **4,423 / 4,854 (91.12%)**, zero address drift. **155 more** matches reach 95%.
 
-- [ ] Recover `func_150E6B84` and verify both sine calls and the random draw order.
+- [x] Recover `func_150E6B84` and verify both sine calls and the random draw order.
 
 ## Timed quad emitter - 2026-12-16
 
