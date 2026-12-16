@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Actor contact effect - 2026-12-15
+
+[Note 3106](WORKING_NOTES/3106-game-actor-contact-effect-match-20261215.md) records the guarded C match for `func_150D85AC` and the checks on all nine outgoing calls.
+
+Total **5,068 / 5,527 (91.70%)**, Game **4,395 / 4,854 (90.54%)**, zero address drift. **183 more** matches reach 95%.
+
+- [x] Verify surface selection, random draw order and the 108-byte emission packet.
+- [ ] Check `func_15198D88` in `generated_1C2C60.c` against `func_15196B4C` and its twelve outgoing calls.
+
 ## Forty-vector initializer - 2026-12-15
 
 [Note 3105](WORKING_NOTES/3105-game-vector-initializer-match-20261215.md) records the direct C match for `func_15008E10` and the four verified caller sites.
@@ -7,7 +16,7 @@
 Total **5,067 / 5,527 (91.68%)**, Game **4,394 / 4,854 (90.52%)**, zero address drift. **184 more** matches reach 95%.
 
 - [x] Verify the 40-vector initialization, signed seed and allocation order.
-- [ ] Check `func_150D85AC` in `generated_105760.c` against `func_1507D754` and its nine outgoing calls.
+- [x] Check `func_150D85AC` in `generated_105760.c` against `func_1507D754` and its nine outgoing calls.
 
 ## Multiplayer results panel - 2026-12-15
 
