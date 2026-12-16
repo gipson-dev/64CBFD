@@ -37,10 +37,6 @@ Gfx *func_150F9AB0(Gfx *commands, f32 unusedX, f32 unusedY, f32 unusedZ,
     return func_150FB4C0(commands, matrix);
 }
 
-s32 func_150F9BB0() {
-    return 0;
-}
-
 extern struct17 D_800A1CCC, D_800A1CD8, D_800A1CE4, D_800A1CF0;
 void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
 
@@ -73,6 +69,224 @@ typedef struct {
     u8 pad5[3];
     LinkedChildA1B8 *first[2], *second[2];
 } LinkedPayloadA1B8;
+
+typedef struct {
+    u8 mode, kind;
+    u16 flags;
+    s16 life, pad;
+    s32 event, extra;
+    u8 color[4];
+    f32 width, height;
+    struct17 start, end;
+    f32 axes[3];
+    u32 optionsMask;
+    u8 parameters[4];
+    s32 options;
+    u8 tail[12];
+} AttachmentDescriptor9BB0;
+
+typedef struct {
+    struct127 *owner;
+    u8 identity, index, pad6[2];
+    f32 parameters[16];
+    f32 width, height;
+    struct260 *record;
+    f32 scale;
+    u8 flags, pad59[3];
+} PrimaryState9BB0;
+
+typedef struct {
+    s16 timer, pad;
+    f32 scale;
+    struct260 *record;
+    u8 index, padD[3];
+    struct127 *owner;
+    u8 identity, pad15[3];
+} SecondaryState9BB0;
+
+typedef struct {
+    f32 values[9];
+    s32 colors[8];
+    s32 flags;
+    f32 rate;
+    s16 limits[4];
+    s8 bytes[8];
+    /* The 120-byte copy includes the first 28 bytes of this descriptor. */
+    AttachmentDescriptor9BB0 first;
+} AttachmentSettings9BB0;
+
+typedef struct {
+    u8 type, pad;
+    s16 timer;
+    u8 value, enabled;
+    s8 code;
+    u8 pad7;
+} AttachmentEvent9BB0;
+
+extern const f32 D_800A1D60, D_800A1D64, D_800A1D68, D_800A1D6C, D_800A1D70;
+extern const f32 D_800A1D74, D_800A1D78, D_800A1D7C, D_800A1D80, D_800A1D84;
+extern const f32 D_800A1D88, D_800A1D8C, D_800A1D90;
+extern struct17 D_800A5480, D_800A1CC0;
+extern u8 D_800A4AA0[];
+void *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+s32 func_150ADA20(void);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
+u8 *func_151D8868(u8 *, s32, u8, s32);
+struct225 *func_15160A58(u8 *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
+
+/* Create two pairs of attachments tracked by the slot 77 callback. */
+void func_150F9BB0(struct127 *owner, u8 channel, s32 context) {
+    struct {
+        LinkedPayloadA1B8 init;
+        struct260 *record;
+    } creation;
+    LinkedPayloadA1B8 *payload;
+    PrimaryState9BB0 primary;
+    AttachmentSettings9BB0 settings;
+    AttachmentDescriptor9BB0 second;
+    SecondaryState9BB0 secondary;
+    AttachmentEvent9BB0 event;
+
+    creation.init.owner = owner;
+    creation.init.identity = owner->unique_id;
+    creation.init.first[0] = creation.init.first[1] = creation.init.second[0] = creation.init.second[1] = NULL;
+    creation.record = func_15149130(70, -1, 77, -1, 1, 51, 24, channel, context);
+    if (creation.record != NULL) {
+        payload = (LinkedPayloadA1B8 *)((u8 *)creation.record + 0x28);
+        memcpy(payload, &creation.init, 24);
+        settings.first.width = 0.0f;
+        settings.first.height = 0.0f;
+        primary.flags = 0;
+        primary.scale = (owner->xz_scale + owner->y_scale) * 0.5f;
+        primary.owner = owner;
+        primary.identity = owner->unique_id;
+        primary.parameters[0] = D_800A1D60;
+        primary.parameters[2] = D_800A1D64;
+        primary.parameters[4] = D_800A1D68;
+        primary.parameters[1] = D_800A1D6C;
+        primary.parameters[3] = D_800A1D70;
+        primary.parameters[6] = D_800A1D74;
+        primary.parameters[5] = D_800A1D78;
+        primary.parameters[7] = 0.0f;
+        primary.parameters[8] = 0.0f;
+        primary.parameters[9] = 160.0f;
+        primary.parameters[10] = 95.0f;
+        primary.parameters[11] = D_800A1D7C;
+        primary.parameters[12] = 0.0f;
+        primary.parameters[13] = 0.0f;
+        primary.width = 1.0f;
+        primary.parameters[14] = 1.0f;
+        primary.height = 1.0f;
+        primary.parameters[15] = 1.0f;
+        primary.record = creation.record;
+        settings.first.mode = 95;
+        settings.first.kind = 8;
+        settings.first.flags = 0x2203;
+        settings.first.life = 300;
+        settings.first.event = 0;
+        settings.first.extra = 0;
+        settings.first.color[0] = 255;
+        settings.first.color[1] = 255;
+        settings.first.color[2] = 255;
+        settings.first.color[3] = 255;
+        settings.first.start = D_800A5480;
+        settings.first.end = D_800A5480;
+        settings.first.axes[0] = 1.0f;
+        settings.first.axes[1] = 1.0f;
+        settings.first.axes[2] = 1.0f;
+        settings.first.optionsMask = 0x40EC0000;
+        settings.first.parameters[0] = 0;
+        settings.first.parameters[1] = 255;
+        settings.first.parameters[2] = 0;
+        settings.first.parameters[3] = 7;
+        settings.first.options = 0;
+        for (primary.index = 0; primary.index < 2; primary.index++) {
+            payload->first[primary.index] = func_1513D2F0(&settings.first, (s32)D_800A4AA0, 0, 37, 0, 29,
+                ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0, 92, channel, context);
+            if (payload->first[primary.index] != NULL) {
+                memcpy(&payload->first[primary.index]->state, &primary, 92);
+            }
+        }
+
+        secondary.timer = 0;
+        secondary.scale = 1.0f;
+        secondary.record = creation.record;
+        secondary.owner = owner;
+        secondary.identity = owner->unique_id;
+        settings.values[0] = D_800A1D80;
+        settings.values[1] = D_800A1D80;
+        settings.values[2] = D_800A1D84;
+        settings.values[3] = D_800A1D84;
+        settings.values[4] = D_800A1D88;
+        settings.values[5] = D_800A1D88;
+        settings.values[6] = 1.0f;
+        settings.values[7] = D_800A1D8C;
+        settings.values[8] = D_800A1D90;
+        settings.colors[0] = -1;
+        settings.colors[4] = -1;
+        settings.colors[1] = -1;
+        settings.colors[5] = -1;
+        settings.colors[2] = -1;
+        settings.colors[6] = -1;
+        settings.colors[3] = -1;
+        settings.colors[7] = -1;
+        settings.flags = 0;
+        settings.rate = 1.0f;
+        settings.limits[0] = 0;
+        settings.limits[1] = 0;
+        settings.limits[2] = 0;
+        settings.limits[3] = 0;
+        settings.bytes[0] = 0;
+        settings.bytes[1] = 0;
+        settings.bytes[2] = 0;
+        settings.bytes[3] = 0;
+        settings.bytes[4] = 15;
+        settings.bytes[5] = -1;
+        second.mode = 96;
+        second.kind = 3;
+        second.flags = 0x2203;
+        second.life = 300;
+        second.event = 0;
+        second.extra = 0;
+        second.color[0] = 255;
+        second.color[1] = 255;
+        second.color[2] = 255;
+        second.color[3] = 255;
+        second.width = 100.0f;
+        second.height = 100.0f;
+        second.start = D_800A5480;
+        second.end = D_800A5480;
+        second.axes[0] = 1.0f;
+        second.axes[1] = 1.0f;
+        second.axes[2] = 1.0f;
+        second.optionsMask = 0xCD2002;
+        second.parameters[0] = 255;
+        second.parameters[1] = 255;
+        second.parameters[2] = 0;
+        second.parameters[3] = 7;
+        second.options = 0;
+        second.tail[0] = 255;
+        for (secondary.index = 0; secondary.index < 2; secondary.index++) {
+            payload->second[secondary.index] = (LinkedChildA1B8 *)func_151407D0(&settings, 120,
+                (u8 *)&second, 0, 42, 0, 0, -1, channel, context);
+            if (payload->second[secondary.index] != NULL) {
+                memcpy((u8 *)payload->second[secondary.index] + 0x170, &secondary, 24);
+            }
+        }
+    }
+
+    /* Both notifications run even when the record allocation failed. */
+    event.type = 1;
+    event.timer = 70;
+    event.enabled = 1;
+    event.value = 8;
+    event.code = -1;
+    func_151D8868((u8 *)&event, 0, channel, context);
+    func_15160A58((u8 *)owner, 1, &D_800A1CC0, 3, 70, 40, 255, 255, 255, 255,
+                  0, -1, 0, 0, channel, context);
+}
 
 /* Track two attachment pairs while the owner still has the recorded identity. */
 void func_150FA1B8(struct260 *record) {
@@ -189,8 +403,6 @@ typedef struct {
 } OneShotLinkPayload;
 
 extern u8 D_80088B60;
-void *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
-void *memcpy(void *, const void *, u32);
 
 /* Capture both owner links and attach the payload only once allocation succeeds. */
 void func_150FAA40(u8 code, s32 value) {

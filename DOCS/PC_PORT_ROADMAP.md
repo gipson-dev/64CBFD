@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Paired attachment constructor - 2026-12-16
+
+[Note 3146](WORKING_NOTES/3146-game-attachment-constructor-match-20261216.md) covers `func_150F9BB0`. It creates the record used by the slot 77 callback and attempts to create four children. All 386 words match after 110 instruction changes and one relocation-only correction.
+
+Total **5,110 / 5,527 (92.46%)**, Game **4,437 / 4,854 (91.41%)**, zero address drift. **141 more** matches reach 95%.
+
+- [ ] Recover `func_150FA520` and verify its helper calls and payload copy.
+
 ## Paired attachment update - 2026-12-16
 
 [Note 3145](WORKING_NOTES/3145-game-attachment-pairs-match-20261216.md) covers `func_150FA1B8`. The callback updates two pairs of attachments. All 172 words match after 19 guarded scheduling and register changes.
 
 Total **5,109 / 5,527 (92.44%)**, Game **4,436 / 4,854 (91.39%)**, zero address drift. **142 more** matches reach 95%.
 
-- [ ] Recover `func_150F9BB0` and check creation of the four attachments.
+- [x] Recover `func_150F9BB0` and check creation of the four attachments.
 
 ## Linked pair emission - 2026-12-16
 
