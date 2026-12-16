@@ -1,5 +1,14 @@
 # Update Log
 
+## HUD model renderer - 2026-12-16
+
+[Note 3122](WORKING_NOTES/3122-game-hud-model-match-20261216.md) covers `func_150911F4`. Its 208 words match retail, with 194 direct from C and 14 guarded changes. The renderer skips invisible models and binds up to four optional resource segments.
+
+Total **5,086 / 5,527 (92.02%)**, Game **4,413 / 4,854 (90.91%)**, zero address drift. **165 more** matches reach 95%.
+
+- [x] Check the HUD dispatcher call, matrix arguments and all 16 resource combinations.
+- [ ] Recover `func_15090630` and verify the call at `0x15090078` and its eight outgoing calls.
+
 ## HUD dispatcher - 2026-12-16
 
 [Note 3121](WORKING_NOTES/3121-game-hud-dispatch-match-20261216.md) covers `func_1508FD38`. All 238 instructions match directly from C. The HUD dispatcher now calls the timer and passes its returned display-list cursor to the remaining drawing routines.
@@ -7,7 +16,7 @@
 Total **5,085 / 5,527 (92.00%)**, Game **4,412 / 4,854 (90.89%)**, zero address drift. **166 more** matches reach 95%.
 
 - [x] Verify the caller, timer, both coordinate loops and the buffer capacity checks.
-- [ ] Recover `func_150911F4` and verify its display-list input at `0x15090068` and four resource loads.
+- [x] Recover `func_150911F4` and verify its display-list input at `0x15090068` and four resource loads.
 
 ## Timer display - 2026-12-16
 

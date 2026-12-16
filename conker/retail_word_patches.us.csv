@@ -57689,3 +57689,17 @@ game_305D0,func_15003668,0x17C,0x8E680000,0x8E480000,-,-,Normalize saved registe
 game_305D0,func_15003668,0x18C,0x26520001,0x26310001,-,-,Normalize saved registers for record index table address and initial count,,,false
 game_305D0,func_15003668,0x194,0x024A082A,0x022A082A,-,-,Normalize saved registers for record index table address and initial count,,,false
 game_305D0,func_15003668,0x19C,0x8E690000,0x8E490000,-,-,Normalize saved registers for record index table address and initial count,,,false
+game_BC510,func_150911F4,0x4,0xAFB0002C,0xAFB10030,-,-,Schedule HUD model frame saves and state pointer,,,false
+game_BC510,func_150911F4,0x8,0x00808025,0x3C110000,-,R_MIPS_HI16:D_800D24C8,Schedule HUD model frame saves and state pointer,,,false
+game_BC510,func_150911F4,0xC,0xAFBF0034,0xAFB0002C,-,-,Schedule HUD model frame saves and state pointer,,,false
+game_BC510,func_150911F4,0x10,0xAFB10030,0x00808025,-,-,Schedule HUD model frame saves and state pointer,,,false
+game_BC510,func_150911F4,0x14,0x3C110000,0x26310000,R_MIPS_HI16:D_800D24C8,R_MIPS_LO16:D_800D24C8,Schedule HUD model frame saves and state pointer,,,false
+game_BC510,func_150911F4,0x18,0x26310000,0xAFBF0034,R_MIPS_LO16:D_800D24C8,-,Schedule HUD model frame saves and state pointer,,,false
+game_BC510,func_150911F4,0xF8,0xC4200000,0xC42C0000,R_MIPS_LO16:D_8009DD40,R_MIPS_LO16:D_8009DD40,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_150911F4,0x11C,0x46062080,0x46062000,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_150911F4,0x128,0x460A4301,0x460A4081,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_150911F4,0x138,0x44056000,0x44051000,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_150911F4,0x13C,0x44061000,0x44060000,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_150911F4,0x148,0xE7A00018,0xE7AC0010,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_150911F4,0x14C,0xE7A00014,0xE7AC0014,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false
+game_BC510,func_150911F4,0x150,0xE7A00010,0xE7AC0018,-,-,Rotate HUD model angle and scale registers and order independent scale stores,,,false

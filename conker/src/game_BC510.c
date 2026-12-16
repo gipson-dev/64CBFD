@@ -21,7 +21,7 @@ s32 func_1508F9F4();
 s32 func_150900F0();
 s32 func_15090630();
 s32 func_1509093C();
-s32 func_150911F4();
+Gfx *func_150911F4(Gfx *);
 s32 func_15091534();
 s32 func_150916B4();
 s32 func_150918EC();
@@ -142,7 +142,7 @@ Gfx *func_1508FD38(Gfx *cursor) {
         func_1518CA04(0xB8);
         D_800D2588 = 0;
     }
-    cursor = (Gfx *)func_150911F4(cursor);
+    cursor = func_150911F4(cursor);
     cursor = (Gfx *)func_15094F40((u32 *)cursor);
     cursor = (Gfx *)func_15090630(cursor);
     cursor = (Gfx *)func_15096934((u8 *)cursor);
@@ -165,9 +165,80 @@ s32 func_1509093C() {
     return 0;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_150911F4.s. */
-s32 func_150911F4() {
-    return 0;
+typedef struct {
+    Mtx matrix[2];
+    Gfx *displayList;
+    void *buffers[2];
+    u8 pad8C[0x14];
+    f32 angleX;
+    f32 unkA4;
+    f32 angleY;
+    f32 unkAC;
+    u16 resources[4];
+    u8 padB8[2];
+    u8 alpha;
+    u8 padBB[5];
+} HudModelState;
+
+extern HudModelState D_800D24C8[];
+extern Gfx D_80084160[], D_80084190[], D_80083440[], D_800835C0[];
+extern f32 D_8009DD40, D_8009DD44, D_8009DD48;
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+/* Draw the HUD model with the active matrix and up to four resource segments. */
+Gfx *func_150911F4(Gfx *cursor) {
+    HudModelState *state;
+    f32 x, y, scale;
+    u32 address;
+    s32 extent;
+    u8 pad[4]; /* Keep the loader output at sp + 0x90. */
+
+    state = (HudModelState *)(u32)D_800D24C8;
+    if (state->alpha == 0) {
+        return cursor;
+    }
+    gSPDisplayList(cursor++, D_80084160);
+    gSPSetGeometryMode(cursor++, G_CULL_BACK);
+    gSPClearGeometryMode(cursor++, G_ZBUFFER | G_CULL_FRONT | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR);
+    gSPClearGeometryMode(cursor++, G_LIGHTING | 0x400000);
+    if (state->alpha < 255) {
+        gSPSegment(cursor++, 8, D_80083440);
+    } else {
+        gSPSegment(cursor++, 8, D_800835C0);
+    }
+    y = -11.0f;
+    x = -1.0f;
+    scale = D_8009DD40;
+    y += state->angleY;
+    x -= state->angleX;
+    func_15043D90(&state->matrix[D_800BE9C0], x, y, 0.0f,
+                  scale, scale, scale, D_8009DD44, 152.0f, D_8009DD48);
+    gSPMatrix(cursor++, &state->matrix[D_800BE9C0], G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gDPSetFogColor(cursor++, 0, 0, 0, 255);
+    gDPSetPrimColor(cursor++, 0xF2, 0, 0, 0, 0, 0);
+    gDPSetEnvColor(cursor++, 0, 0, 0, state->alpha);
+    gSPSegment(cursor++, 3, &state->matrix[D_800BE9C0]);
+    gSPSegment(cursor++, 1, state->buffers[D_800BE9C0]);
+    /* An absent resource leaves its segment unchanged. */
+    if (state->resources[0]) {
+        address = func_1510D0EC(state->resources[0], &extent, 3, 0);
+        gSPSegment(cursor++, 6, address);
+    }
+    if (state->resources[1]) {
+        address = func_1510D0EC(state->resources[1], &extent, 3, 0);
+        gSPSegment(cursor++, 7, address);
+    }
+    if (state->resources[2]) {
+        address = func_1510D0EC(state->resources[2], &extent, 3, 0);
+        gSPSegment(cursor++, 10, address);
+    }
+    if (state->resources[3]) {
+        address = func_1510D0EC(state->resources[3], &extent, 3, 0);
+        gSPSegment(cursor++, 11, address);
+    }
+    gSPDisplayList(cursor++, state->displayList);
+    gSPDisplayList(cursor++, D_80084190);
+    return cursor;
 }
 
 /* Original ROM HUD texture and palette setup. */
@@ -236,7 +307,6 @@ void func_15093878(void) {
 
 extern s32 D_800D2450;
 extern u8 D_11AD[];
-u32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_150A7D00(volatile s16 *, f32, f32, f32);
 
 /* Bind the four timer digits, from seconds units through minutes tens. */
