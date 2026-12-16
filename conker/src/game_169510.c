@@ -15,7 +15,7 @@ extern s32 (*D_80089E10[])(u8 *);
 void func_1513C060(u8 *record);
 s32 func_1513CBF0();
 void func_1513CFE4(u8 *record);
-s32 func_1513DB00();
+Gfx *func_1513DB00(Gfx *, u8 *, s16);
 void func_1513DF9C(void *, s32, u8);
 s32 func_1513E6E8(u8 *record);
 Vtx *func_1513E83C(u8 *actor, s16 view);
@@ -620,9 +620,98 @@ s32 func_1513D6FC(struct211 *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 a
 //     }
 //     return 1;
 // }
-/* Non-matching C placeholders for asm/nonmatchings/game_169510/func_1513DB00.s. */
-s32 func_1513DB00() {
-    return 0;
+typedef struct {
+    u8 prefix[6];
+    u16 width;
+    u16 height;
+    u8 tail[2];
+} ViewDimensions169510;
+
+extern ViewDimensions169510 D_80090B60[];
+extern Vtx *(*D_80089E1C[])(u8 *, s16);
+extern u32 D_800D2C9C;
+extern u32 D_800A4AC8[][2];
+Gfx *func_151462C8(Gfx *, void *, u8, u8 *, u8, s16, struct17 *, u8, s32);
+void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Select a per-view vertex builder and submit its quad with the actor's render state. */
+Gfx *func_1513DB00(Gfx *output, u8 *actor, s16 view) {
+    s32 pad; /* Keep the sync byte and color outputs in their retail stack slots. */
+    u8 sync;
+    s16 r, g, b, a;
+    s16 r2, g2, b2, a2;
+    u8 blend, mode;
+    s16 cull;
+    u32 geometry;
+    Vtx *vertices;
+    s32 textureWidth;
+
+    if (*(u32 *)(actor + 0x10) & 1) {
+        sync = 1;
+        if ((*(u32 *)(actor + 0x58) & 8) && !(actor[0x64] & (1 << view))) {
+            if (*(s32 **)(actor + 0x100 + view * 4) != NULL) {
+                func_100043B4(*(s32 **)(actor + 0x100 + view * 4), 2);
+                *(s32 **)(actor + 0x100 + view * 4) = NULL;
+            }
+            return output;
+        }
+        blend = *(u16 *)(actor + 0x1A) & 0xFF;
+        mode = (*(u16 *)(actor + 0x1A) & 0xFF00) >> 8;
+        cull = *(u32 *)(actor + 0x58) & 0xC000;
+        if ((*(u32 *)(actor + 0x58) & 0x1000000) && *(u8 **)(actor + 0x60) != NULL &&
+            !(*(s16 *)(*(u8 **)(actor + 0x60) + 2) & (1 << view))) {
+            if (*(s32 **)(actor + 0x100 + view * 4) != NULL) {
+                func_100043B4(*(s32 **)(actor + 0x100 + view * 4), 2);
+                *(s32 **)(actor + 0x100 + view * 4) = NULL;
+            }
+            return output;
+        }
+        vertices = D_80089E1C[actor[0x73]](actor, view);
+        if (vertices == NULL) {
+            if (*(s32 **)(actor + 0x100 + view * 4) != NULL) {
+                func_100043B4(*(s32 **)(actor + 0x100 + view * 4), 2);
+                *(s32 **)(actor + 0x100 + view * 4) = NULL;
+            }
+            return output;
+        }
+
+        output = func_151462C8(output, actor + 0x9C, 0, NULL, 0, view, (struct17 *)(actor + 0x34), 2,
+                              (*(u32 *)(actor + 0x58) & 0x4000000) ? *(s32 *)(actor + 0x68) : 0);
+        func_151441A4(&r, &g, &b, &a, actor[0x28], actor[0x29], actor[0x2A], actor[0x2B],
+                      255, 255, 255, actor[0x5C], actor[0x5D],
+                      (*(u32 *)(actor + 0x58) & 0x40000) ? actor[0x5E] : 4);
+        func_151442FC(&r2, &g2, &b2, &a2, actor[0x28], actor[0x29], actor[0x2A], actor[0x2B],
+                      255, 255, 255, actor[0x5C], actor[0x5D],
+                      (*(u32 *)(actor + 0x58) & 0x80000) ? actor[0x5F] : 5);
+        geometry = 0;
+        if (cull & 0x4000) geometry |= G_CULL_FRONT;
+        if (cull & 0x8000) geometry |= G_CULL_BACK;
+        if (*(u32 *)(actor + 0x58) & 0x100000) geometry |= G_LIGHTING;
+        output = func_15142B7C(output, geometry | G_ZBUFFER, G_CULL_BOTH);
+        if (actor[0x18] != 0xFF) {
+            textureWidth = (*(u32 *)(actor + 0x58) & 0x200000) ? 0 : 2;
+            output = func_15142E24(output, &D_80090B60[actor[0x18]], *(s32 *)(actor + 0x20),
+                                  textureWidth, 0, 0,
+                                  actor[0x18], 0, NULL, &sync,
+                                  (*(u32 *)(actor + 0x58) & 0x40000000) ? 0x3E : 3);
+        }
+        output = func_15142C10(output, r2, g2, b2, a2, &sync);
+        output = func_15142CF0(output, 0xF2, 0, r, g, b, a, &sync);
+        output = func_1513F4E4(output, mode, &sync);
+        output = func_15142FBC(output, 0x82CA0 |
+                              ((*(u32 *)(actor + 0x58) & 0x20000000) ? 0x100000 : 0) |
+                              (actor[0x18] == 0xFF ? 0 : D_800D2C9C),
+                              D_800A4AC8[blend][0] | D_800A4AC8[blend][1], &sync);
+        gSPVertex(output++, vertices, 4, 0);
+        gSP2Triangles(output++, 0, 1, 2, 0, 0, 2, 3, 0);
+    }
+    return output;
 }
 // jump table
 /* Dispatch an actor event by category, using entry zero when flag 22 is clear. */
@@ -1098,13 +1187,6 @@ s32 func_1513FAB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_1513FFF4(u8 *out, u8 index, u8 variant) {
-    typedef struct {
-        u8 prefix[6];
-        u16 width;
-        u16 height;
-        u8 tail[2];
-    } ViewDimensions169510;
-    extern ViewDimensions169510 D_80090B60[];
     ViewDimensions169510 *record;
     u16 width, height;
     s32 coordinate;

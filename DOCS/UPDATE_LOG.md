@@ -1,5 +1,14 @@
 # Update Log
 
+## Per-view quad dispatcher - 2026-12-16
+
+[Note 3113](WORKING_NOTES/3113-game-quad-dispatcher-match-20261216.md) covers the 295-word match for `func_1513DB00`. The C output matches 254 words directly. The remaining 41 use checked adjustments.
+
+Total **5,077 / 5,527 (91.86%)**, Game **4,404 / 4,854 (90.73%)**, zero address drift. **174 more** matches reach 95%.
+
+- [x] Verify all three dispatch registrations, cache cleanup, slot 26 and both triangle commands.
+- [ ] Recover `func_1513CBF0` and check the registrations at `0x8008BA2C` and `0x8008C3B8`.
+
 ## Interpolated quad - 2026-12-16
 
 [Note 3112](WORKING_NOTES/3112-game-interpolated-quad-match-20261216.md) covers the 233-word match for `func_1519C56C`. Four checked scheduling adjustments preserve the retail branch and load order.
@@ -7,7 +16,7 @@
 Total **5,076 / 5,527 (91.84%)**, Game **4,403 / 4,854 (90.71%)**, zero address drift. **175 more** matches reach 95%.
 
 - [x] Verify slot 26, signed view selection, both buffer copies and the four vertices.
-- [ ] Recover the quad dispatcher `func_1513DB00` in `game_169510.c` and check its three table entries.
+- [x] Recover the quad dispatcher `func_1513DB00` in `game_169510.c` and check its three table entries.
 
 ## Expiration callback - 2026-12-15
 

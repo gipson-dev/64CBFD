@@ -57607,3 +57607,44 @@ generated_1C2C60,func_1519C56C,0x088,0x100000C0,0x100000C1,-,-,Adjust the null r
 generated_1C2C60,func_1519C56C,0x1D8,0x4501000C,0x4501000D,-,-,Adjust the zero cross product branch for the quad load schedule,,,false
 generated_1C2C60,func_1519C56C,0x204,0x10000005,0x00000000,-,-,Retain the final multiply interlock before the quad branch,,,false
 generated_1C2C60,func_1519C56C,0x208,0x00000000,0x10000006,-,-,Load the starting X coordinate in the delay slot and skip the shared load,0xC6040034,-,false
+game_169510,func_1513DB00,0x064,0x8C440100,0x8C430100,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x06C,0x10800005,0x10600005,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x070,0x00000000,0x00602025,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x0D8,0x8C440100,0x8C430100,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x0E0,0x10800005,0x10600005,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x0E4,0x00000000,0x00602025,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x12C,0x87A3009A,0x87A8009A,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x138,0x00037880,0x00087880,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x140,0x8C440100,0x8C430100,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x148,0x10800005,0x10600005,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x14C,0x00000000,0x00602025,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x1A4,0xAFA30014,0xAFA80014,-,-,Normalize quad view and cached vertex argument registers,,,false
+game_169510,func_1513DB00,0x37C,0x00402025,0x8FA40090,-,-,Reload quad output from its just-written argument slot,,,false
+game_169510,func_1513DB00,0x3E8,0x93AF0079,0x00402025,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x3EC,0x00402025,0x27A7008B,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x3F8,0x000F70C0,0x93AB0079,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x410,0x3C180000,0x000B68C0,R_MIPS_HI16:D_800A4AC8,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x418,0x27180000,0x3C020000,R_MIPS_LO16:D_800A4AC8,R_MIPS_HI16:D_800D2C9C,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x41C,0x10000003,0x10000002,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x424,0x3C020000,0x8C420000,R_MIPS_HI16:D_800D2C9C,R_MIPS_LO16:D_800D2C9C,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x428,0x8C420000,0x3C0C0000,R_MIPS_LO16:D_800D2C9C,R_MIPS_HI16:D_800A4AC8,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x42C,0x01D81821,0x258C0000,-,R_MIPS_LO16:D_800A4AC8,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x434,0x8C6A0004,0x0101C825,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x438,0x8C6B0000,0x01AC1821,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x43C,0x34212CA0,0x0059C025,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x440,0x0101C825,0x8C790004,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x444,0x00592825,0x8C6F0000,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x448,0x27A7008B,0x37052CA0,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x450,0x014B3025,0x032F3025,-,-,Normalize quad blend table and texture mode load schedule and OR ordering,,,false
+game_169510,func_1513DB00,0x454,0x3C0D0100,0x3C0E0100,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x458,0x35AD4008,0x35CE4008,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x45C,0xAC4D0000,0xAC4E0000,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x460,0x8FAC006C,0x8FB8006C,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x464,0x24590010,0x244A0010,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x468,0x3C0F0600,0x3C0B0600,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x46C,0xAC4C0004,0xAC580004,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x470,0xAFB90090,0xAFAA0090,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x474,0x35EF0204,0x356B0204,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x478,0x240E0406,0x240D0406,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x47C,0xAC4E000C,0xAC4D000C,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513DB00,0x480,0xAC4F0008,0xAC4B0008,-,-,Normalize quad vertex and triangle command temporaries,,,false
