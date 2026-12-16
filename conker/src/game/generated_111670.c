@@ -51,9 +51,8 @@ s32 func_150E4550() {
     return 0;
 }
 
-s32 func_150E4928() {
-    return 0;
-}
+/* Defined with the terrain scatter code in 111670_ground_scatter.c. */
+void func_150E4928(u8 *record);
 
 typedef struct {
     u8 retained00[0x90];

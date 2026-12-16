@@ -57730,3 +57730,56 @@ generated_CBDB0,func_1509E900,0x048,0x8C2E0058,0x8C2E0000,R_MIPS_LO16:.rodata,R_
 generated_CBDB0,func_1509E900,0x150,0x3C014780,0x00000000,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
 generated_CBDB0,func_1509E900,0x160,0x45030006,0x45010005,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
 generated_CBDB0,func_1509E900,0x164,0x8E0A000C,0x3C014780,-,-,Schedule scale load in branch delay slot and share next argument fetch,,,false
+generated_111670,func_150E4928,0x000,0x27BDFED8,0x27BDFEE0,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x074,0xA7AF0126,0xA7AF011E,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x07C,0xAFA0011C,0xAFA00114,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x080,0x27B60126,0x27B5011E,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x084,0x02C02825,0x02A02825,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x09C,0x8FB20108,0x3C14FF80,-,-,Schedule independent height floor before incoming triangle load,,,false
+generated_111670,func_150E4928,0x0A0,0x3C17FF80,0x8FB20100,-,-,Schedule independent height floor before incoming triangle load,,,false
+generated_111670,func_150E4928,0x0A8,0x86740010,0x86760010,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x0AC,0x86750014,0x86770014,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x0B4,0x02802025,0x02C02025,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x0D0,0x02895021,0x02C95021,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x0F8,0x0150A023,0x0150B023,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x114,0x02AC6821,0x02EC6821,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x118,0x01B0A823,0x01B0B823,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x140,0x02802025,0x02C02025,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x144,0x02A02825,0x02E02825,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x150,0x02C03825,0x02A03825,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x158,0x00402825,0x00403825,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x15C,0x02E01825,0x02801825,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x160,0x2445FFFF,0x2447FFFF,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x174,0x00057100,0x00077100,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x188,0x00A02025,0x00E02025,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x1A4,0x00A02025,0x00E02025,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x1AC,0x14A0FFF3,0x14E0FFF3,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x1B0,0x24A5FFFF,0x24E7FFFF,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x1B8,0x24050001,0x24070001,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x1C8,0xAFB20108,0xAFB20100,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x1CC,0xAFB40104,0xAFB600FC,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x1D0,0x10A00063,0x10E00063,-,-,Keep ground hit count in a3 across reverse scan,,,false
+generated_111670,func_150E4928,0x1D4,0xAFB500FC,0xAFB700F4,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x1E0,0x27A40074,0x27A4006C,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x220,0xAFAE00F4,0xAFAE00EC,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x228,0xAFAF00F4,0xAFAF00EC,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x244,0x27B1010C,0x27B10104,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x254,0x27B300B8,0x27B300B0,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x258,0x27B000C0,0x27B000B8,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x260,0xAFA2010C,0xAFA20104,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x26C,0x27B700F0,0x27B500E8,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x270,0x27B600B4,0x27B400AC,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x278,0xAFA20110,0xAFA20108,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x284,0x27B200BC,0x27B200B4,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x28C,0xAFA20114,0xAFA2010C,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x294,0x27A40074,0x27A4006C,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x2B4,0xAFB60018,0xAFB40018,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x2DC,0xC7B200BC,0xC7B200B4,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x2F4,0xC7A600B8,0xC7A600B0,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x308,0xC7AA00B4,0xC7AA00AC,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x31C,0x1617FFDC,0x1615FFDC,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x324,0x27B2010C,0x27B20104,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x32C,0x8FA400F4,0x8FA400EC,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x330,0x44952000,0x44972000,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x334,0x44949000,0x44969000,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false
+generated_111670,func_150E4928,0x390,0x27BD0128,0x27BD0120,-,-,Keep ground effect local slots relative to incoming stack and map saved registers,,,false

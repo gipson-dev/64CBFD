@@ -192,7 +192,7 @@ extern ScriptRecordPreset D_80088C90[];
 s32 func_15086D48(s32);
 s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
 /* The retail callee takes the record. Its result is ignored here. */
-s32 func_150E4928(u8 *);
+void func_150E4928(u8 *);
 void func_15173C90(s32, s32, s32);
 
 /* Script table D_800884D4, type 3. The return value is command-specific.

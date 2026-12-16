@@ -925,7 +925,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.scatter.compact $(SRC_DIR)/game/translation_units/111670_ground_scatter.c
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) generated_111670 $@.padded.s \
-		--function-object func_150E42F8=$@.scatter.compact --word-patches retail_word_patches.us.csv
+		--function-object func_150E42F8=$@.scatter.compact \
+		--function-object func_150E4928=$@.scatter.compact --word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.scatter.compact $@.padded.s
 endif

@@ -1,5 +1,13 @@
 # Documentation
 
+## Script ground effect - 2026-12-16
+
+[Note 3126](WORKING_NOTES/3126-game-record-ground-effect-match-20261216.md) covers `func_150E4928`. Command 9 selects the highest triangle at the first occupied position. The 229-word routine matches after 53 checked adjustments. The emitter is still a placeholder.
+
+Total **5,090 / 5,527 (92.09%)**, Game **4,417 / 4,854 (91.00%)**, zero address drift. **161 more** matches reach 95%.
+
+- [ ] Recover `func_150E4550` and check all three callers and both triangle formats.
+
 ## Script record update - 2026-12-16
 
 [Note 3125](WORKING_NOTES/3125-game-script-record-update-match-20261216.md) covers `func_1509E900`. All 285 words match across 19 commands. The production image now matches all 17 functions in `generated_CBDB0.c`. GNU C preserves existing coordinates when the node helper returns no point.
@@ -7,7 +15,7 @@
 Total **5,089 / 5,527 (92.08%)**, Game **4,416 / 4,854 (90.98%)**, zero address drift. **162 more** matches reach 95%.
 
 - [x] Verify the VM type 3 update table and all 19 commands.
-- [ ] Recover `func_150E4928` and verify its triangle selection and call to `func_150E4550`.
+- [x] Recover `func_150E4928` and verify its triangle selection and call to `func_150E4550`.
 
 ## Script record query - 2026-12-16
 
