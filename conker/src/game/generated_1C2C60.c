@@ -1877,8 +1877,79 @@ s32 func_1519C4E4(u8 *arg0) {
     return 1;
 }
 
-s32 func_1519C56C() {
-    return 0;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+void func_15145548(struct17 *, struct17 *, struct17 *, struct17 *, f32 *);
+f32 sqrtf(f32);
+
+/* Build a camera-facing quad along the interpolated segment for this view. */
+Vtx *func_1519C56C(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 *camera;
+    struct17 delta, end, ray, offset;
+    struct17 closest;
+    f32 parameter, magnitude;
+    u8 fresh;
+    f32 scale;
+
+    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
+            memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    camera = func_15144B34(view);
+    delta.unk0 = *(f32 *)(actor + 0x40) - *(f32 *)(actor + 0x34);
+    delta.unk4 = *(f32 *)(actor + 0x44) - *(f32 *)(actor + 0x38);
+    delta.unk8 = *(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C);
+    end.unk0 = delta.unk0 * *(f32 *)(actor + 0x30) + *(f32 *)(actor + 0x34);
+    end.unk4 = delta.unk4 * *(f32 *)(actor + 0x30) + *(f32 *)(actor + 0x38);
+    end.unk8 = delta.unk8 * *(f32 *)(actor + 0x30) + *(f32 *)(actor + 0x3C);
+    delta.unk0 = end.unk0 - *(f32 *)(actor + 0x34);
+    delta.unk4 = end.unk4 - *(f32 *)(actor + 0x38);
+    delta.unk8 = end.unk8 - *(f32 *)(actor + 0x3C);
+
+    func_15145548((struct17 *)(actor + 0x34), &delta, (struct17 *)camera, &closest, &parameter);
+    ray.unk0 = closest.unk0 - camera[0];
+    ray.unk4 = closest.unk4 - camera[1];
+    ray.unk8 = closest.unk8 - camera[2];
+    offset.unk0 = delta.unk4 * ray.unk8 - ray.unk4 * delta.unk8;
+    offset.unk4 = delta.unk8 * ray.unk0 - ray.unk8 * delta.unk0;
+    offset.unk8 = delta.unk0 * ray.unk4 - ray.unk0 * delta.unk4;
+    magnitude = offset.unk0 * offset.unk0 + offset.unk4 * offset.unk4 + offset.unk8 * offset.unk8;
+    if (magnitude != 0.0f) {
+        scale = *(f32 *)(actor + 0x2C) / sqrtf(magnitude);
+        offset.unk0 *= scale;
+        offset.unk4 *= scale;
+        offset.unk8 *= scale;
+    } else {
+        offset.unk0 = 0.0f;
+        offset.unk4 = 0.0f;
+        offset.unk8 = 0.0f;
+    }
+
+    cursor->v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + offset.unk0);
+    cursor->v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + offset.unk4);
+    cursor->v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) + offset.unk8);
+    (cursor++)->v.flag = 0;
+    cursor->v.ob[0] = (s32)(*(f32 *)(actor + 0x34) - offset.unk0);
+    cursor->v.ob[1] = (s32)(*(f32 *)(actor + 0x38) - offset.unk4);
+    cursor->v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - offset.unk8);
+    (cursor++)->v.flag = 0;
+    cursor->v.ob[0] = (s32)(end.unk0 - offset.unk0);
+    cursor->v.ob[1] = (s32)(end.unk4 - offset.unk4);
+    cursor->v.ob[2] = (s32)(end.unk8 - offset.unk8);
+    (cursor++)->v.flag = 0;
+    cursor->v.ob[0] = (s32)(end.unk0 + offset.unk0);
+    cursor->v.ob[1] = (s32)(end.unk4 + offset.unk4);
+    cursor->v.ob[2] = (s32)(end.unk8 + offset.unk8);
+    cursor->v.flag = 0;
+    return first;
 }
 
 /* Compare the current owner ID with either retained descriptor ID. */

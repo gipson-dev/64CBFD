@@ -57603,3 +57603,7 @@ game_981E0,func_15070898,0x010,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_
 game_981E0,func_15070898,0x014,0xC42C0048,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x01C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x020,0xC42E004C,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
+generated_1C2C60,func_1519C56C,0x088,0x100000C0,0x100000C1,-,-,Adjust the null return branch for the quad load schedule,,,false
+generated_1C2C60,func_1519C56C,0x1D8,0x4501000C,0x4501000D,-,-,Adjust the zero cross product branch for the quad load schedule,,,false
+generated_1C2C60,func_1519C56C,0x204,0x10000005,0x00000000,-,-,Retain the final multiply interlock before the quad branch,,,false
+generated_1C2C60,func_1519C56C,0x208,0x00000000,0x10000006,-,-,Load the starting X coordinate in the delay slot and skip the shared load,0xC6040034,-,false
