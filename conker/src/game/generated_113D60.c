@@ -61,8 +61,10 @@ extern f32 D_800A13E4;
 typedef struct { s32 words[2]; } EffectPair113D60;
 extern EffectPair113D60 D_80088A5C;
 extern u8 D_80088A64;
-extern s32 D_80088A68[3];
-extern s32 D_80088A74[3];
+/* The tag triplet is copied before the selection callback can change it. */
+typedef struct { s32 words[3]; } EffectTags113D60;
+extern EffectTags113D60 D_80088A68;
+extern EffectTags113D60 D_80088A74;
 extern s32 D_800BE9E8;
 extern u8 *D_800DBFF0;
 extern s32 D_80088A80[4];
@@ -278,8 +280,8 @@ void func_1514FCE8(WorldEmitterDescriptor113D60 *descriptor, u8 slot, s32 contex
 s32 func_150E75A0(f32 *position, f32 scale, s16 id, u8 flags, u8 duration,
                  u8 opacity, s16 size0, s16 size1, s32 *pair, s32 mode,
                  u8 slot, s32 context);
-s32 func_150E76D0(f32 scale, s16 id, u8 flags, u8 duration, s32 opacity,
-                 s32 size0, s32 size1, s32 *pair, s32 mode, u8 slot, s32 context);
+s32 func_150E76D0(f32 scale, s16 id, u8 flags, u8 duration, u8 opacity,
+                 s16 size0, s16 size1, s32 *pair, s32 mode, u8 slot, s32 context);
 u16 func_10010F30(s32 arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4);
 void func_15164F0C(u8 kind, u8 index, s32 arg2, u8 slot, s32 context);
 s32 func_151D8868(void *packet, s32 arg1, s32 arg2, s32 arg3);
@@ -647,12 +649,16 @@ s32 func_150E75A0(f32 *position, f32 scale, s16 id, u8 flags, u8 duration,
     return func_1515548C(&descriptor, 0, pair, mode, 0, slot, context);
 }
 
-s32 func_150E76D0(f32 scale, s16 id, u8 flags, u8 duration, s32 opacity,
-                 s32 size0, s32 size1, s32 *pair, s32 mode, u8 slot, s32 context) {
+/* Choose a random edge and submit its tag and position in a kind-5 descriptor. */
+s32 func_150E76D0(f32 scale, s16 id, u8 flags, u8 duration, u8 opacity,
+                 s16 size0, s16 size1, s32 *pair, s32 mode, u8 slot, s32 context) {
+    u32 tagIndex;
     EmitterDescriptor113D60 descriptor;
-    s32 sideTags[3];
-    s32 topTags[3];
-    u8 variant = func_150ADA20() & 3;
+    u8 variant;
+    EffectTags113D60 sideTags;
+    EffectTags113D60 topTags;
+
+    variant = func_150ADA20() & 3;
 
     descriptor.id = id;
     descriptor.flags = flags & 0xFFF9;
@@ -677,33 +683,43 @@ s32 func_150E76D0(f32 scale, s16 id, u8 flags, u8 duration, s32 opacity,
     descriptor.field34 = 60;
     descriptor.field38 = 128;
     descriptor.field3C = 32;
-    descriptor.scale[0] = scale;
     descriptor.scale[1] = scale;
+    descriptor.scale[0] = scale;
 
-    if (variant < 2) {
-        sideTags[0] = D_80088A68[0];
-        sideTags[1] = D_80088A68[1];
-        sideTags[2] = D_80088A68[2];
-        descriptor.tag = sideTags[(u32)func_150ADA20() % 3];
+    /* Variants 0 and 1 fix X. Variants 2 and 3 fix Y. */
+    switch (variant) {
+    case 0:
+    case 1:
+        sideTags = D_80088A68;
+        tagIndex = (u32)func_150ADA20() % 3;
+        descriptor.tag = sideTags.words[tagIndex];
         descriptor.position.y = func_150ADA68() * 160.0f + -80.0f;
-        if (variant == 0) {
+        switch (variant) {
+        case 0:
             descriptor.position.x = 145.0f - scale;
             descriptor.flags |= 2;
-        } else {
+            break;
+        case 1:
             descriptor.position.x = scale - 145.0f;
+            break;
         }
-    } else {
-        topTags[0] = D_80088A74[0];
-        topTags[1] = D_80088A74[1];
-        topTags[2] = D_80088A74[2];
-        descriptor.tag = topTags[(u32)func_150ADA20() % 3];
+        break;
+    case 2:
+    case 3:
+        topTags = D_80088A74;
+        tagIndex = (u32)func_150ADA20() % 3;
+        descriptor.tag = topTags.words[tagIndex];
         descriptor.position.x = func_150ADA68() * 260.0f + -130.0f;
-        if (variant == 2) {
+        switch (variant) {
+        case 2:
             descriptor.position.y = 110.0f - scale;
             descriptor.flags |= 4;
-        } else {
+            break;
+        case 3:
             descriptor.position.y = scale - 110.0f;
+            break;
         }
+        break;
     }
     return func_1515548C(&descriptor, 0, pair, mode, 0, slot, context);
 }

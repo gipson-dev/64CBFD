@@ -57830,3 +57830,10 @@ generated_113D60,func_150E6B84,0x0C8,0xE7AC00DC,0xE7B000DC,-,-,Keep duration in 
 generated_113D60,func_150E6B84,0x0CC,0x46005402,0x46005382,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
 generated_113D60,func_150E6B84,0x0D4,0x46027202,0x46026202,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
 generated_113D60,func_150E6B84,0x0DC,0x46028102,0x46027102,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
+generated_113D60,func_150E76D0,0x0F8,0x10810035,0x10810036,-,-,Adjust branch displacement past the duplicated slot load,,,false
+generated_113D60,func_150E76D0,0x104,0x10810032,0x10810033,-,-,Adjust branch displacement past the duplicated slot load,,,false
+generated_113D60,func_150E76D0,0x10C,0x1000005F,0x10000060,-,-,Adjust branch displacement past the duplicated slot load,,,false
+generated_113D60,func_150E76D0,0x194,0x1000003D,0x1000003E,-,-,Adjust branch displacement past the duplicated slot load,,,false
+generated_113D60,func_150E76D0,0x1B0,0x10000035,0x10000036,-,-,Adjust branch displacement past the duplicated slot load,,,false
+generated_113D60,func_150E76D0,0x1C8,0x1000002F,0xE7A60054,-,-,Store the X coordinate before the variant 1 exit branch,,,false
+generated_113D60,func_150E76D0,0x1CC,0xE7A60054,0x10000030,-,-,Load the caller slot in the delay slot and jump past the shared load,0x93B800D7,,false

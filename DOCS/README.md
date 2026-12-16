@@ -1,12 +1,20 @@
 # Documentation
 
+## Random edge emitter - 2026-12-16
+
+[Note 3135](WORKING_NOTES/3135-game-random-edge-emitter-match-20261216.md) covers `func_150E76D0`. All 177 linked words match retail. Seven checked rows reproduce the variant 1 branch delay slot and adjust the branches crossing it. Tests cover all four variants and both tag tables.
+
+Total **5,099 / 5,527 (92.26%)**, Game **4,426 / 4,854 (91.18%)**, zero address drift. **152 more** matches reach 95%.
+
+- [ ] Match `func_150E8D5C` and verify its callback binding and child descriptor writes.
+
 ## Random effect dispatch - 2026-12-16
 
 [Note 3134](WORKING_NOTES/3134-game-random-dispatch-match-20261216.md) covers `func_150E7290`. All 196 words match directly from C. Tests cover both effect paths, the timing of the two-word snapshot and the final event packet.
 
 Total **5,098 / 5,527 (92.24%)**, Game **4,425 / 4,854 (91.16%)**, zero address drift. **153 more** matches reach 95%.
 
-- [ ] Match `func_150E76D0` and verify the four edge variants and both tag tables.
+- [x] Match `func_150E76D0` and verify the four edge variants and both tag tables.
 
 ## Directional effect emitter - 2026-12-16
 
