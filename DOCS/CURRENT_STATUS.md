@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Menu notice callback - 2026-12-15
+
+[Note 3102](WORKING_NOTES/3102-game-menu-notice-match-20261215.md) covers `func_151EBB50`. Menu slot 11 clears the screen, scales the opening text and fades between a panel and a red image. All 394 words match directly from C.
+
+Total **5,064 / 5,527 (91.62%)**, Game **4,391 / 4,854 (90.46%)**, zero address drift. **187 more** matches reach 95%.
+
+- [x] Check all 25 calls, fade boundaries and shared image settings.
+- [ ] Recover `func_151EB06C` in `generated_215960.c` and audit the 33 calls from menu slot 0.
+
 ## Tiled image renderer - 2026-12-15
 
 [Note 3101](WORKING_NOTES/3101-game-image-grid-match-20261215.md) covers `func_151ED430`. It centers a grid of tiles, clips the texture rectangles and advances through packed resources. All 311 words match directly from C. The four patches for the former stub have been removed.
@@ -7,7 +16,7 @@
 Total **5,063 / 5,527 (91.60%)**, Game **4,390 / 4,854 (90.44%)**, zero address drift. **188 more** matches reach 95%.
 
 - [x] Verify the 23 retail call sites, scaling, clipping and texture reuse.
-- [ ] Recover `func_151EBB50` in `generated_215960.c` and verify menu callback slot 11.
+- [x] Recover `func_151EBB50` in `generated_215960.c` and verify menu callback slot 11.
 
 ## Panel icon renderer - 2026-12-15
 

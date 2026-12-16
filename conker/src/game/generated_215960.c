@@ -895,8 +895,143 @@ Gfx *func_151EB96C(Gfx *commands) {
     return commands;
 }
 
-s32 func_151EBB50() {
-    return 0;
+typedef struct {
+    u32 resource;
+    u8 pad04[2];
+    u16 width;
+    u16 height;
+    u8 format;
+    u8 size;
+} HudPanelImage151EC3E8;
+
+extern HudPanelImage151EC3E8 D_80090060;
+extern u8 D_89C, D_85D;
+extern u8 D_800917EC[], D_800917F8[];
+extern f32 D_800ABAE8;
+extern s32 D_800BE620;
+extern s32 D_800BE624;
+Gfx *func_1501A6CC(Gfx *, s32, s32, s32, s32);
+void func_150432BC(f32);
+Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
+
+/* Menu slot 11 draws the opening text, notice panel and final red image. */
+Gfx *func_151EBB50(Gfx *commands) {
+    s32 alpha;
+    f32 scale;
+
+    /* Retail computes this fade before clearing, then reads the timer again. */
+    alpha = 255 - (s32)(((u32)D_800E0A90 - 240U) << 3);
+    if (alpha < 0) {
+        alpha = 0;
+    }
+    if (alpha > 255) {
+        alpha = 255;
+    }
+    gDPPipeSync(commands++);
+    gDPSetOtherMode(commands++, G_CYC_1CYCLE | G_TP_PERSP | G_TF_BILERP |
+        G_TC_FILT | G_CD_MAGICSQ | G_AD_DISABLE | (0xF << G_MDSFT_BLENDMASK),
+        G_AC_NONE | G_ZS_PIXEL | G_RM_CLD_SURF | G_RM_CLD_SURF2);
+    gDPSetCombineLERP(commands++, 0, 0, 0, ENVIRONMENT, 0, 0, 0, ENVIRONMENT,
+        0, 0, 0, ENVIRONMENT, 0, 0, 0, ENVIRONMENT);
+    gDPSetEnvColor(commands++, 0, 0, 0, 255);
+    commands = func_1501A6CC(commands, 0, 0, D_800BE620, D_800BE624);
+    if (D_80000300 == 0) {
+        return commands;
+    }
+
+    gSPDisplayList(commands++, &D_80090028);
+    if (D_800E0A90 < 240) {
+        alpha = 255 - (s32)(((u32)D_800E0A90 - 180U) << 3);
+        if (alpha < 0) {
+            alpha = 0;
+        }
+        if (alpha > 255) {
+            alpha = 255;
+        }
+        scale = (f32)D_800E0A90 / 180.0f + 0.75f;
+        if (scale > 1.5f) {
+            scale = 1.5f;
+        }
+        func_150432BC(scale);
+        func_1504332C(255, 0, 0, (u8)alpha);
+        func_15042D94(148, 105, 1, (s32)D_800E0BD8[142]);
+        func_150432BC(1.0f);
+        return commands;
+    }
+
+    if (D_800E0A90 < 540) {
+        if (D_800E0A90 < 300) {
+            alpha = (D_800E0A90 - 240) << 3;
+            if (alpha > 255) {
+                alpha = 255;
+            }
+        } else {
+            alpha = 255 - (s32)(((u32)D_800E0A90 - 480U) << 3);
+            if (alpha < 0) {
+                alpha = 0;
+            }
+            if (alpha > 255) {
+                alpha = 255;
+            }
+        }
+        gDPPipeSync(commands++);
+        gDPSetEnvColor(commands++, 255, 255, 255, alpha >> 2);
+        commands = func_151ED430(commands, D_800917F8, 146, 103, 5, 6, 1.0f, 0);
+        gDPPipeSync(commands++);
+        gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+        commands = func_151ED430(commands, D_800917EC, 146, 28, 2, 1, 1.0f, 0);
+        func_1504332C(255, 255, 255, (u8)alpha);
+        func_15042D94(148, 157, 1, (s32)D_800E0BD8[129]);
+        func_15042D94(148, 170, 1, (s32)D_800E0BD8[130]);
+        func_15042D94(148, 188, 1, (s32)D_800E0BD8[131]);
+        func_150432BC(D_800ABAE8);
+        func_15042D94(148, 45, 1, (s32)D_800E0BD8[132]);
+        func_15042D94(148, 55, 1, (s32)D_800E0BD8[133]);
+        func_15042D94(148, 65, 1, (s32)D_800E0BD8[134]);
+        func_15042D94(148, 75, 1, (s32)D_800E0BD8[135]);
+        func_15042D94(148, 85, 1, (s32)D_800E0BD8[136]);
+        func_15042D94(148, 95, 1, (s32)D_800E0BD8[137]);
+        func_15042D94(148, 105, 1, (s32)D_800E0BD8[138]);
+        func_15042D94(148, 115, 1, (s32)D_800E0BD8[139]);
+        func_15042D94(148, 125, 1, (s32)D_800E0BD8[140]);
+        func_15042D94(148, 135, 1, (s32)D_800E0BD8[141]);
+        func_150432BC(1.0f);
+        gDPPipeSync(commands++);
+        gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+        D_80090060.resource = (u32)&D_89C;
+        D_80090060.width = 16;
+        D_80090060.height = 16;
+        commands = func_151ED430(commands, (u8 *)&D_80090060, 199, 176, 1, 1, 1.0f, 0);
+        D_80090060.width = 32;
+        D_80090060.height = 32;
+    } else {
+        if (D_800E0A90 < 600) {
+            alpha = (D_800E0A90 - 540) << 3;
+            if (alpha > 255) {
+                alpha = 255;
+            }
+        } else {
+            alpha = 255 - (s32)(((u32)D_800E0A90 - 780U) << 3);
+            if (alpha < 0) {
+                alpha = 0;
+            }
+            if (alpha > 255) {
+                alpha = 255;
+            }
+        }
+        gDPSetEnvColor(commands++, 255, 0, 0, alpha);
+        D_80090060.format = G_IM_FMT_I;
+        D_80090060.size = G_IM_SIZ_8b;
+        D_80090060.resource = (u32)&D_85D;
+        D_80090060.width = 64;
+        D_80090060.height = 64;
+        commands = func_151ED430(commands, (u8 *)&D_80090060, 148, 105, 3, 1, 1.0f, 0);
+        D_80090060.width = 32;
+        D_80090060.height = 32;
+        D_80090060.format = G_IM_FMT_RGBA;
+        D_80090060.size = G_IM_SIZ_32b;
+    }
+    return commands;
 }
 
 Gfx *func_151EC178(Gfx *display_list) {
@@ -920,7 +1055,6 @@ Gfx *func_151EC178(Gfx *display_list) {
 extern u8 D_800917F8[], D_80091804[], D_80091810[];
 extern s32 D_800E0A74;
 extern u8 D_800E0B96, D_800E0B97;
-Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
 u8 *func_15096934(u8 *);
 
 /* Draw the timed HUD panels and update the following fade after submission. */
@@ -971,15 +1105,9 @@ typedef struct {
     s8 state;
 } HudPanelState151EC3E8;
 
-typedef struct {
-    u32 resource;
-    u8 remaining[8];
-} HudPanelImage151EC3E8;
-
 extern u8 D_800900D4, D_800E0A95;
 extern s8 D_8008FEF8;
 extern u32 D_800900BC[];
-extern HudPanelImage151EC3E8 D_80090060;
 Gfx *func_151EC648(Gfx *);
 Gfx *func_151EE184(Gfx *);
 Gfx *func_151EEBE8(Gfx *, s32);
@@ -1041,7 +1169,6 @@ Gfx *func_151EC3E8(Gfx *commands) {
 
 extern u8 D_800E0B97;
 extern u8 D_8009181C[], D_80091828[];
-Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
 u8 *func_15096934(u8 *);
 
 /* Draw the two timed fade graphics and finish the display list. */
@@ -1062,9 +1189,6 @@ Gfx *func_151ED09C(Gfx *commands) {
 }
 
 extern u8 D_800E0B96;
-extern s32 D_800BE620;
-extern s32 D_800BE624;
-Gfx *func_1501A6CC(Gfx *, s32, s32, s32, s32);
 
 /* Append a black screen overlay using the current fade alpha and screen bounds. */
 Gfx *func_151ED1E0(Gfx *commands) {
