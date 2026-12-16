@@ -79,8 +79,89 @@ s32 func_150EB484(f32 *start, f32 *end, f32 *output) {
 }
 
 
-s32 func_150EB614() {
-    return 0;
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+extern struct127 D_800CC2D0[26];
+extern s32 D_800BE9E4;
+extern f32 D_800A14DC, D_800A14E0, D_800A14E4;
+f32 func_15048A70(f32 current, f32 target);
+void func_15117770(u8 *record);
+
+/* Preset 44 tracks a distance-dependent angle. Finish the current update
+ * when switching to state 2, then let the reflected spring settle. */
+void func_150EB614(u8 *record) {
+    f32 velocity;
+    f32 dx;
+    f32 target;
+    f32 dy;
+    f32 damping;
+    f32 acceleration;
+    f32 distance;
+    f32 angle;
+    f32 previous;
+    f32 dz;
+    f32 difference;
+    f32 magnitude;
+
+    if ((record[0x73] & 3) == 3) {
+        return;
+    }
+    if ((record[0x73] & 3) != 2) {
+        if (record[0x4F] & 4) {
+            if (D_800CC2D0[0].unk31C->unk57) {
+                record[0x73] &= ~3;
+                record[0x73] |= 2;
+                *(s32 *)(record + 0x3C) = 0;
+                *(f32 *)(record + 0x7C) = 0.5f;
+                *(f32 *)(record + 0x80) = D_800A14DC;
+                *(f32 *)(record + 0x84) = 0.0f;
+            }
+            dz = (f32)*(s16 *)(record + 0x14) - D_800CC2D0[0].z_position;
+            dx = (f32)*(s16 *)(record + 0x10) - D_800CC2D0[0].x_position;
+            dy = (f32)*(s16 *)(record + 0x12) - D_800CC2D0[0].y_position;
+            distance = sqrtf(dz * dz + (dx * dx + dy * dy));
+            if (distance > 740.0f) {
+                distance = 740.0f;
+            }
+            target = distance * D_800A14E0 + -40.0f;
+        } else {
+            target = -40.0f;
+        }
+        angle = *(f32 *)record;
+        damping = *(f32 *)(record + 0x7C);
+        acceleration = *(f32 *)(record + 0x80);
+        velocity = *(f32 *)(record + 0x84);
+        if (angle != target || velocity != 0.0f) {
+            angle += velocity * (f32)D_800BE9E4;
+            difference = func_15048A70(angle, target);
+            magnitude = fabsf(difference);
+            if (difference > 0.0f) {
+                velocity += magnitude * acceleration;
+            } else {
+                velocity -= magnitude * acceleration;
+            }
+            velocity *= damping;
+            acceleration = D_800A14E4;
+            if (fabsf(difference) < acceleration && fabsf(velocity) < acceleration) {
+                angle = target;
+                velocity = 0.0f;
+            } else if (angle < 0.0f) {
+                angle += 360.0f;
+            } else if (angle >= 360.0f) {
+                angle -= 360.0f;
+            }
+            *(f32 *)(record + 0x84) = velocity;
+        }
+        *(f32 *)record = angle;
+    } else {
+        previous = *(f32 *)record;
+        func_15117770(record);
+        if (previous == *(f32 *)record) {
+            record[0x73] &= ~3;
+            record[0x73] |= 3;
+            *(f32 *)record = 0.0f;
+        }
+    }
 }
 
 s32 func_150EB8C4() {

@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Distance spring callback - 2026-12-16
+
+[Note 3139](WORKING_NOTES/3139-game-distance-spring-match-20261216.md) covers `func_150EB614`. Preset 44 adjusts its target angle by distance before switching to the reflected spring. All 172 words match retail without guards.
+
+Total **5,103 / 5,527 (92.33%)**, Game **4,430 / 4,854 (91.26%)**, zero address drift. **148 more** matches reach 95%.
+
+- [ ] Recover `func_150EB8C4` and verify its bindings and calculations.
+
 ## Actor state selectors - 2026-12-16
 
 [Note 3138](WORKING_NOTES/3138-game-actor-state-selectors-match-20261216.md) covers `func_150EB1C0`, the slot 4 callback that saves or restores actor state in slot 3. All 154 instructions and two alignment words match retail without guards.
 
 Total **5,102 / 5,527 (92.31%)**, Game **4,429 / 4,854 (91.24%)**, zero address drift. **149 more** matches reach 95%.
 
-- [ ] Recover `func_150EB614` and verify its callers and state changes.
+- [x] Recover `func_150EB614` and verify its callers and state changes.
 
 ## Extended child emission callback - 2026-12-16
 
