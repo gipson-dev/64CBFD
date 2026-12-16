@@ -10,7 +10,6 @@ void func_150A00F0(void);
 void func_1509BA04(s32);
 
 /* Generated placeholder declarations. */
-s32 func_15017B20();
 s32 func_15017FA4();
 /* End generated placeholder declarations. */
 
@@ -52,12 +51,14 @@ void func_15017868(void) {
 typedef struct {
     u8 pad0[0x15];
     u8 flags;
-    u8 pad16;
+    u8 options;
     u8 subtype;
     u8 pad18[8];
     u32 field20;
     u8 pad24[0x10];
 } ResourceRecord44C40;
+
+void func_15017B20(ResourceRecord44C40 *, s32);
 
 extern ResourceRecord44C40 *D_800D3098;
 extern ResourceRecord44C40 **D_800D3270;
@@ -112,10 +113,86 @@ void func_15017930(s32 index) {
     bzero(D_800D30D0, 0x20);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_44C40/func_15017B20.s. */
-s32 func_15017B20() {
-    return 0;
+
+typedef struct {
+    u64 overlaps[3];
+    u8 count;
+    u8 pad19;
+    s16 minX, maxX;
+    s16 minY, maxY;
+    s16 minZ, maxZ;
+    u8 pad26[2];
+} ResourceBounds44C40;
+
+extern ResourceBounds44C40 *D_800D309C;
+extern u64 D_800D30A0[3];
+extern u64 D_800D30B8[3];
+
+void func_150A0D14(ResourceRecord44C40 *);
+
+/* Keep the retail endpoint comparisons, including their treatment of equal bounds. */
+#define OVERLAP_44C40(lo, hi) \
+    ((D_800D309C[j].lo >= D_800D309C[i].lo && D_800D309C[j].lo < D_800D309C[i].hi) || \
+     (D_800D309C[j].lo < D_800D309C[i].lo && D_800D309C[i].lo < D_800D309C[j].hi) || \
+     (D_800D309C[i].lo < D_800D309C[j].hi && D_800D309C[j].hi < D_800D309C[i].hi))
+
+/* Build the two record masks and the overlap lists for the second group. */
+void func_15017B20(ResourceRecord44C40 *records, s32 count) {
+    s32 i, j;
+    u64 *outer, *inner, *out;
+    u64 bitI, bitJ;
+
+    D_800D309C = allocate_memory(count * sizeof(ResourceBounds44C40), 1, 1, 0);
+    for (i = 0; i < count; i++) {
+        func_150A0D14(&records[i]);
+        func_15017FA4(&records[i], &D_800D309C[i]);
+    }
+
+    bzero(D_800D30A0, sizeof(D_800D30A0));
+    for (i = 0; i < count; i++) {
+        if (((records[i].flags & 3) == 3 || (records[i].options & 8)) && !(records[i].options & 4)) {
+            D_800D30A0[i >> 6] |= (u64)1 << (i & 63);
+        }
+    }
+    bzero(D_800D30B8, sizeof(D_800D30B8));
+    for (i = 0; i < count; i++) {
+        if ((records[i].flags & 3) != 3 && !(records[i].options & 8) && !(records[i].options & 4)) {
+            D_800D30B8[i >> 6] |= (u64)1 << (i & 63);
+        }
+    }
+
+    outer = D_800D30B8;
+    bitI = 1;
+    for (i = 0; i < count; i++) {
+        D_800D309C[i].count = 0;
+        if (*outer & bitI) {
+            inner = D_800D30B8;
+            bitJ = 1;
+            out = (u64 *)&D_800D309C[i];
+            bzero(D_800D309C[i].overlaps, sizeof(D_800D30B8));
+            for (j = 0; j < count; j++) {
+                if ((*inner & bitJ) && OVERLAP_44C40(minX, maxX) &&
+                    OVERLAP_44C40(minY, maxY) && OVERLAP_44C40(minZ, maxZ)) {
+                    *out |= bitJ;
+                    D_800D309C[i].count++;
+                }
+                bitJ <<= 1;
+                if (!bitJ) {
+                    inner++;
+                    out++;
+                    bitJ = 1;
+                }
+            }
+        }
+        bitI <<= 1;
+        if (!bitI) {
+            outer++;
+            bitI = 1;
+        }
+    }
 }
+#undef OVERLAP_44C40
+
 /* Non-matching C placeholders for asm/nonmatchings/game_44C40/func_15017FA4.s. */
 s32 func_15017FA4() {
     return 0;

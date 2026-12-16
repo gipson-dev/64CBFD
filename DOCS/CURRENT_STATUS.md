@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Resource overlap masks - 2026-12-16
+
+[Note 3118](WORKING_NOTES/3118-game-resource-overlap-masks-match-20261216.md) covers `func_15017B20`. All 289 words match directly from C. The function groups records into two masks and computes three-axis overlaps for the second group.
+
+Total **5,082 / 5,527 (91.95%)**, Game **4,409 / 4,854 (90.83%)**, zero address drift. **169 more** matches reach 95%.
+
+- [x] Check the 192-record mask capacity, signed interval comparisons and 64-bit shifts.
+- [ ] Recover `func_15017FA4` and verify the record and bounds pointers passed at `0x15017BA0`.
+
 ## Resource record selection - 2026-12-16
 
 [Note 3117](WORKING_NOTES/3117-game-resource-record-selection-match-20261216.md) covers `func_15017930`. All 124 words match directly from C. The routine loads 52-byte records, clears a field on types 2 and 7, and collects pointers to selected type 1 records.
@@ -7,7 +16,7 @@
 Total **5,081 / 5,527 (91.93%)**, Game **4,408 / 4,854 (90.81%)**, zero address drift. **170 more** matches reach 95%.
 
 - [x] Verify the 84 retail and native cases, including allocation failure and count changes.
-- [ ] Recover `func_15017B20` and verify the base and count passed by `func_15017930` at `0x1501797C`.
+- [x] Recover `func_15017B20` and verify the base and count passed by `func_15017930` at `0x1501797C`.
 
 ## Resource pair loader - 2026-12-16
 
