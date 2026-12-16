@@ -1,12 +1,20 @@
 # Documentation
 
+## Material countdown - 2026-12-16
+
+[Note 3150](WORKING_NOTES/3150-game-material-countdown-match-20261216.md) covers `func_150C73E0`, callback 8 in `D_800841C0`. All 161 instructions and three alignment words match without word patches.
+
+Total **5,114 / 5,527 (92.53%)**, Game **4,441 / 4,854 (91.49%)**, zero address drift. **137 more** matches reach 95%.
+
+- [ ] Verify the three color channels and phase updates in `func_150D2450`.
+
 ## Depth-buffer row copy - 2026-12-16
 
 [Note 3149](WORKING_NOTES/3149-game-depth-buffer-row-match-20261216.md) covers `func_1512E5F0`. All 186 instructions and two alignment words in `generated_15BAA0.c` match without word patches.
 
 Total **5,113 / 5,527 (92.51%)**, Game **4,440 / 4,854 (91.47%)**, zero address drift. **138 more** matches reach 95%.
 
-- [ ] Trace the callback binding and verify the countdown and state transitions in `func_150C73E0`.
+- [x] Trace the callback binding and verify the countdown and state transitions in `func_150C73E0`.
 
 ## Model and glyph row - 2026-12-16
 
