@@ -558,3 +558,77 @@ void func_150E5558(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, s32 kind, s32 mo
     sprite.field74 = 7;
     func_15132A4C(&sprite, 3, 255, 0, 255, 0);
 }
+
+/* Ground contact callback, entry 3 of D_80089934. */
+typedef struct GroundContact111670 {
+    u8 retained00[0x10];
+    f32 radius;
+    f32 restitution;
+    u8 retained18[0x20];
+    GroundVector111670 position;
+    GroundVector111670 velocity;
+    GroundVector111670 spin;
+    f32 field5C;
+    u32 flags;
+} GroundContact111670;
+
+extern const f32 D_800A1160, D_800A1164, D_800A1168;
+f32 func_150AD930(GroundVector111670 *);
+void func_15049148(GroundVector111670 *, f32, GroundVector111670 *);
+f32 func_150AD900(GroundVector111670 *, GroundVector111670 *);
+void func_15048F58(GroundVector111670 *, GroundVector111670 *, GroundVector111670 *);
+
+s32 func_150E5810(GroundContact111670 *effect, f32 oldX, f32 oldY, f32 oldZ, f32 height, s16 *triangle) {
+    GroundPlane111670 plane;
+    s32 i;
+    f32 projection;
+    f32 damping;
+    f32 length;
+    GroundVector111670 incoming;
+    GroundVector111670 normal;
+    GroundVector111670 unit;
+
+    effect->position.y = effect->radius * D_800A1160 + height;
+    if (effect->velocity.y > -2.0f) {
+        effect->velocity.x = 0;
+        effect->velocity.y = 0;
+        effect->velocity.z = 0;
+        effect->flags &= ~0x6F;
+    } else {
+        if (triangle != NULL) {
+            for (i = 0; i < 3; i++) {
+                plane.points[i][0] = triangle[i * 3];
+                plane.points[i][1] = triangle[i * 3 + 1];
+                plane.points[i][2] = triangle[i * 3 + 2];
+            }
+            func_15049350(plane);
+            normal.x = -D_800CC210;
+            normal.y = -D_800CC214;
+            normal.z = -D_800CC218;
+            /* A degenerate plane leaves velocity intact. Spin still decays below. */
+            length = func_150AD930(&normal);
+            if (length > D_800A1164) {
+                func_15049148(&normal, 1.0f / length, &unit);
+                incoming.x = effect->velocity.x;
+                incoming.y = effect->velocity.y;
+                incoming.z = effect->velocity.z;
+                /* Reflect the incoming velocity, then damp the horizontal components. */
+                projection = func_150AD900(&unit, &incoming);
+                func_15049148(&unit, projection + projection, &normal);
+                func_15048F58(&incoming, &normal, &normal);
+                damping = D_800A1168;
+                effect->velocity.x = effect->restitution * normal.x * damping;
+                effect->velocity.y = effect->restitution * normal.y;
+                effect->velocity.z = effect->restitution * normal.z * damping;
+            }
+        } else {
+            effect->velocity.x *= effect->restitution;
+            effect->velocity.y = -effect->velocity.y * effect->restitution;
+            effect->velocity.z *= effect->restitution;
+        }
+        effect->spin.x *= effect->restitution;
+        effect->spin.y *= effect->restitution;
+        effect->spin.z *= effect->restitution;
+    }
+    return 1;
+}

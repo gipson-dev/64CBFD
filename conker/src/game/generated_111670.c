@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/111670.s. */
+/* Camera and ground effects for the 111670 text slice. */
 
 #include "structs.h"
 #include <math.h>
@@ -99,6 +99,6 @@ void func_150E4E04(f32, f32, f32, s32, s32, u8 *, s32);
 /* Defined with the terrain scatter code in 111670_ground_scatter.c. */
 void func_150E5558(f32, f32, f32, f32, f32, f32, s32, s32);
 
-s32 func_150E5810() {
-    return 0;
-}
+/* Defined with the terrain scatter code in 111670_ground_scatter.c. */
+struct GroundContact111670;
+s32 func_150E5810(struct GroundContact111670 *, f32, f32, f32, f32, s16 *);

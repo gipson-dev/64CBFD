@@ -57816,3 +57816,7 @@ generated_111670,func_150E4E04,0x5CC,0x4612E582,0x4612E682,-,-,Rotate saved part
 generated_111670,func_150E4E04,0x5D8,0x4618A282,0x4616A282,-,-,Rotate saved particle velocity registers across the random draw,,,false
 generated_111670,func_150E4E04,0x5F0,0x461AA182,0x4618A182,-,-,Rotate saved particle velocity registers across the random draw,,,false
 generated_111670,func_150E4E04,0x5FC,0x4616A282,0x461AA282,-,-,Rotate saved particle velocity registers across the random draw,,,false
+generated_111670,func_150E5810,0x074,0x27A20074,0x10A00077,-,-,Schedule the triangle null test before independent plane address setup,,,false
+generated_111670,func_150E5810,0x078,0x27A40098,0x27A20074,-,-,Schedule the triangle null test before independent plane address setup,,,false
+generated_111670,func_150E5810,0x07C,0x10A00075,0x00A01825,-,-,Schedule the triangle null test before independent plane address setup,,,false
+generated_111670,func_150E5810,0x080,0x00A01825,0x27A40098,-,-,Schedule the triangle null test before independent plane address setup,,,false

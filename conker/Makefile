@@ -929,7 +929,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_111670.c.o: \
 		--function-object func_150E4550=$@.scatter.compact \
 		--function-object func_150E4928=$@.scatter.compact \
 		--function-object func_150E4E04=$@.scatter.compact \
-		--function-object func_150E5558=$@.scatter.compact --word-patches retail_word_patches.us.csv
+		--function-object func_150E5558=$@.scatter.compact \
+		--function-object func_150E5810=$@.scatter.compact --word-patches retail_word_patches.us.csv
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.scatter.compact $@.padded.s
 endif

@@ -1,12 +1,20 @@
 # Documentation
 
+## Ground contact - 2026-12-16
+
+[Note 3130](WORKING_NOTES/3130-game-ground-contact-match-20261216.md) covers `func_150E5810`, the last unmatched routine in `generated_111670`. All nine slots now match retail, including alignment.
+
+Total **5,094 / 5,527 (92.17%)**, Game **4,421 / 4,854 (91.08%)**, zero address drift. **157 more** matches reach 95%.
+
+- [ ] Recover `func_150E5AE0` and check the timers, random draws and camera-relative calculations.
+
 ## Ground follow-up - 2026-12-16
 
 [Note 3129](WORKING_NOTES/3129-game-ground-followup-match-20261216.md) covers `func_150E5558`. All 174 words match directly from C. The tests verify both angle defaults and every byte of the follow-up sprite descriptor.
 
 Total **5,093 / 5,527 (92.15%)**, Game **4,420 / 4,854 (91.06%)**, zero address drift. **158 more** matches reach 95%.
 
-- [ ] Recover `func_150E5810` and verify the surface normal and vector calculations in the last slot of `generated_111670`.
+- [x] Recover `func_150E5810` and verify the surface normal and vector calculations in the last slot of `generated_111670`.
 
 ## Ground particles - 2026-12-16
 
