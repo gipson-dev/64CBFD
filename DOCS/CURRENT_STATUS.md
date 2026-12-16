@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Depth-buffer row copy - 2026-12-16
+
+[Note 3149](WORKING_NOTES/3149-game-depth-buffer-row-match-20261216.md) covers `func_1512E5F0`. All 186 instructions and two alignment words in `generated_15BAA0.c` match without word patches.
+
+Total **5,113 / 5,527 (92.51%)**, Game **4,440 / 4,854 (91.47%)**, zero address drift. **138 more** matches reach 95%.
+
+- [ ] Trace the callback binding and verify the countdown and state transitions in `func_150C73E0`.
+
 ## Model and glyph row - 2026-12-16
 
 [Note 3148](WORKING_NOTES/3148-game-model-glyph-row-match-20261216.md) covers `func_150FAE18`. The model and eight glyph allocations complete `generated_126F60.c`. All 18 function slots and all 6,672 bytes match the original.
 
 Total **5,112 / 5,527 (92.49%)**, Game **4,439 / 4,854 (91.45%)**, zero address drift. **139 more** matches reach 95%.
 
-- [ ] Verify the depth-buffer row copy in `func_1512E5F0`, including the caller and display-list output.
+- [x] Verify the depth-buffer row copy in `func_1512E5F0`, including the caller and display-list output.
 
 ## Three-point effect emitter - 2026-12-16
 
