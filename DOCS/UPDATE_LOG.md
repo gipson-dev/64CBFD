@@ -1,12 +1,20 @@
 # Update Log
 
+## Actor state selectors - 2026-12-16
+
+[Note 3138](WORKING_NOTES/3138-game-actor-state-selectors-match-20261216.md) covers `func_150EB1C0`, the slot 4 callback that saves or restores actor state in slot 3. All 154 instructions and two alignment words match retail without guards.
+
+Total **5,102 / 5,527 (92.31%)**, Game **4,429 / 4,854 (91.24%)**, zero address drift. **149 more** matches reach 95%.
+
+- [ ] Recover `func_150EB614` and verify its callers and state changes.
+
 ## Extended child emission callback - 2026-12-16
 
 [Note 3137](WORKING_NOTES/3137-game-extended-child-emission-callback-match-20261216.md) covers `func_150E93DC` in slot 55. All 208 linked words match retail. The 29 function slots in `generated_113D60.c` now match. Tests check the resource and scale reads and the 28-byte copy on successful allocation.
 
 Total **5,101 / 5,527 (92.29%)**, Game **4,428 / 4,854 (91.22%)**, zero address drift. **150 more** matches reach 95%.
 
-- [ ] Recover `func_150EB1C0` and verify its flag queries and state updates.
+- [x] Recover `func_150EB1C0` and verify its flag queries and state updates.
 
 ## Child emission callback - 2026-12-16
 
