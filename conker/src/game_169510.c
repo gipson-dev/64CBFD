@@ -13,7 +13,7 @@ extern s32 (*D_80089E10[])(u8 *);
 
 /* Generated placeholder declarations. */
 void func_1513C060(u8 *record);
-s32 func_1513CBF0();
+Gfx *func_1513CBF0(Gfx *, u8 *, s16);
 void func_1513CFE4(u8 *record);
 Gfx *func_1513DB00(Gfx *, u8 *, s16);
 void func_1513DF9C(void *, s32, u8);
@@ -325,10 +325,75 @@ void func_1513CBA4(struct210 *arg0) {
     }
     ((void (*)(struct210 *))D_80089F2C[idx])(arg0);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_169510/func_1513CBF0.s. */
-s32 func_1513CBF0() {
-    return 0;
+
+typedef struct {
+    u8 prefix[6];
+    u16 width;
+    u16 height;
+    u8 tail[2];
+} ViewDimensions169510;
+
+extern ViewDimensions169510 D_80090B60[];
+extern Vtx *(*D_80089E1C[])(u8 *, s16);
+extern u32 D_800D2C9C;
+extern u32 D_800A4AC8[][2];
+Gfx *func_151462C8(Gfx *, void *, u8, u8 *, u8, s16, struct17 *, u8, s32);
+void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Submit the four vertices stored in the actor for the selected view. */
+Gfx *func_1513CBF0(Gfx *output, u8 *actor, s16 view) {
+    s32 pad; /* The sync byte occupies sp+0x7B in the retail frame. */
+    u8 sync;
+    u8 blend, mode;
+    s16 cull;
+    u32 geometry;
+    s16 r, g, b, a;
+    s16 r2, g2, b2, a2;
+
+    if (*(u32 *)(actor + 0x10) & 1) {
+        if ((*(u32 *)(actor + 0x18) & 0x2000) && !(actor[0x38] & (1 << view))) {
+            return output;
+        }
+        sync = 1;
+        blend = *(u32 *)(actor + 0x30) & 0xFFFF;
+        mode = (*(u32 *)(actor + 0x30) & 0xFFFF0000) >> 16;
+        cull = *(u32 *)(actor + 0x18) & 0x30;
+        output = func_151462C8(output, actor + 0x84, 0, NULL, 0, view, (struct17 *)(actor + 0xA4), 2,
+                              (*(u32 *)(actor + 0x18) & 0x4000) ? *(s32 *)(actor + 0x34) : 0);
+        func_151441A4(&r, &g, &b, &a, actor[0x2A], actor[0x2B], actor[0x2C], actor[0x2D],
+                      255, 255, 255, actor[0x28], actor[0x29],
+                      (*(u32 *)(actor + 0x18) & 0x100) ? actor[0x2E] : 3);
+        func_151442FC(&r2, &g2, &b2, &a2, actor[0x2A], actor[0x2B], actor[0x2C], actor[0x2D],
+                      255, 255, 255, actor[0x28], actor[0x29],
+                      (*(u32 *)(actor + 0x18) & 0x200) ? actor[0x2F] : 4);
+        geometry = 0;
+        if (cull & 0x10) geometry |= G_CULL_FRONT;
+        if (cull & 0x20) geometry |= G_CULL_BACK;
+        output = func_15142B7C(output, ((*(u32 *)(actor + 0x18) & 0x400) ? G_LIGHTING : 0) |
+                              geometry | G_ZBUFFER, G_CULL_BOTH);
+        if (actor[0x1E] != 0xFF) {
+            output = func_15142E24(output, &D_80090B60[actor[0x1E]], *(s32 *)(actor + 0x20),
+                                  2, 0, 0, actor[0x1E], 0, NULL, &sync,
+                                  (*(u32 *)(actor + 0x18) & 0x20000) ? 0x3E : 3);
+        }
+        output = func_15142C10(output, r2, g2, b2, a2, &sync);
+        output = func_15142CF0(output, 0, 0, r, g, b, a, &sync);
+        output = func_1513F4E4(output, mode, &sync);
+        output = func_15142FBC(output, (actor[0x1E] == 0xFF ? 0 : D_800D2C9C) | 0x82CA0,
+                              D_800A4AC8[blend][0] | D_800A4AC8[blend][1], &sync);
+        gSPVertex(output++, (Vtx *)(actor + 0x40), 4, 0);
+        gSP1Triangle(output++, 0, 1, 2, 0);
+        gSP1Triangle(output++, 0, 2, 3, 0);
+    }
+    return output;
 }
+
 void func_1513CF9C(s32 arg0, s32 arg1, u8 arg2) {
     D_80089F60[0](arg0, arg1, arg2);
 }
@@ -620,26 +685,6 @@ s32 func_1513D6FC(struct211 *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 a
 //     }
 //     return 1;
 // }
-typedef struct {
-    u8 prefix[6];
-    u16 width;
-    u16 height;
-    u8 tail[2];
-} ViewDimensions169510;
-
-extern ViewDimensions169510 D_80090B60[];
-extern Vtx *(*D_80089E1C[])(u8 *, s16);
-extern u32 D_800D2C9C;
-extern u32 D_800A4AC8[][2];
-Gfx *func_151462C8(Gfx *, void *, u8, u8 *, u8, s16, struct17 *, u8, s32);
-void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
-void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
-Gfx *func_15142B7C(Gfx *, u32, u32);
-Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
-Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
-Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
-Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
-
 /* Select a per-view vertex builder and submit its quad with the actor's render state. */
 Gfx *func_1513DB00(Gfx *output, u8 *actor, s16 view) {
     s32 pad; /* Keep the sync byte and color outputs in their retail stack slots. */

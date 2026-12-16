@@ -1,5 +1,14 @@
 # Documentation
 
+## Inline quad renderer - 2026-12-16
+
+[Note 3114](WORKING_NOTES/3114-game-inline-quad-match-20261216.md) covers the 235-word match for `func_1513CBF0`. The compiler emits 214 matching words directly. The remaining 21 use checked adjustments.
+
+Total **5,078 / 5,527 (91.88%)**, Game **4,405 / 4,854 (90.75%)**, zero address drift. **173 more** matches reach 95%.
+
+- [x] Verify both registrations, the view mask and both single-triangle commands.
+- [ ] Recover `func_1513D6FC` and verify its interface with `func_1513D594`.
+
 ## Per-view quad dispatcher - 2026-12-16
 
 [Note 3113](WORKING_NOTES/3113-game-quad-dispatcher-match-20261216.md) covers the 295-word match for `func_1513DB00`. The C output matches 254 words directly. The remaining 41 use checked adjustments.
@@ -7,7 +16,7 @@
 Total **5,077 / 5,527 (91.86%)**, Game **4,404 / 4,854 (90.73%)**, zero address drift. **174 more** matches reach 95%.
 
 - [x] Verify all three dispatch registrations, cache cleanup, slot 26 and both triangle commands.
-- [ ] Recover `func_1513CBF0` and check the registrations at `0x8008BA2C` and `0x8008C3B8`.
+- [x] Recover `func_1513CBF0` and check the registrations at `0x8008BA2C` and `0x8008C3B8`.
 
 ## Interpolated quad - 2026-12-16
 

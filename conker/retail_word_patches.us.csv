@@ -57648,3 +57648,24 @@ game_169510,func_1513DB00,0x474,0x35EF0204,0x356B0204,-,-,Normalize quad vertex 
 game_169510,func_1513DB00,0x478,0x240E0406,0x240D0406,-,-,Normalize quad vertex and triangle command temporaries,,,false
 game_169510,func_1513DB00,0x47C,0xAC4E000C,0xAC4D000C,-,-,Normalize quad vertex and triangle command temporaries,,,false
 game_169510,func_1513DB00,0x480,0xAC4F0008,0xAC4B0008,-,-,Normalize quad vertex and triangle command temporaries,,,false
+game_169510,func_1513CBF0,0x328,0x93AB007A,0x93AD007A,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x32C,0x3C090000,0x3C0F0000,R_MIPS_HI16:D_800A4AC8,R_MIPS_HI16:D_800A4AC8,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x330,0x25290000,0x25EF0000,R_MIPS_LO16:D_800A4AC8,R_MIPS_LO16:D_800A4AC8,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x334,0x000B50C0,0x000D70C0,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x338,0x01491821,0x01CF1821,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x33C,0x8C6C0004,0x8C780004,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x340,0x8C6D0000,0x8C790000,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x348,0x34212CA0,0x00414825,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x34C,0x00412825,0x35252CA0,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x358,0x018D3025,0x03193025,-,-,Normalize inline quad blend registers and render flag OR order,,,false
+game_169510,func_1513CBF0,0x35C,0x3C0E0100,0x3C0B0100,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x360,0x35CE4008,0x356B4008,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x364,0x260F0040,0x260A0040,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x368,0xAC4F0004,0xAC4A0004,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x36C,0xAC4E0000,0xAC4B0000,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x370,0x3C180500,0x3C090500,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x374,0x37180204,0x35290204,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x378,0xAC580008,0xAC490008,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x380,0x3C190500,0x3C0C0500,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x384,0x37390406,0x358C0406,-,-,Normalize inline quad vertex and triangle temporaries,,,false
+game_169510,func_1513CBF0,0x388,0xAC590010,0xAC4C0010,-,-,Normalize inline quad vertex and triangle temporaries,,,false
