@@ -58,7 +58,8 @@ extern f32 D_800A13D8;
 extern f32 D_800A13DC;
 extern f32 D_800A13E0;
 extern f32 D_800A13E4;
-extern s32 D_80088A5C[2];
+typedef struct { s32 words[2]; } EffectPair113D60;
+extern EffectPair113D60 D_80088A5C;
 extern u8 D_80088A64;
 extern s32 D_80088A68[3];
 extern s32 D_80088A74[3];
@@ -561,37 +562,40 @@ void func_150E71E4(s32 arg0, s32 arg1, f32 *vector, f32 *output) {
     output[7] = func_150ADA68() * D_800A133C;
 }
 
+/* Choose a positioned or edge effect, then send the common event packet. */
 void func_150E7290(u8 index, u8 slot, s32 context) {
-    s32 pair[2];
+    EffectPair113D60 pair;
     f32 position[2];
     RandomPacket113D60 packet;
-    f32 sample;
-    u32 idWord;
     u32 durationWord;
-    s32 flag0;
-    s32 flag1;
+    u32 flag4OrId;
+    u32 flag2;
+    u32 idWord;
+    f32 sample;
 
     if (func_150ADA68() < D_800A1340) {
-        pair[0] = D_80088A5C[0];
-        pair[1] = D_80088A5C[1];
+        /* Snapshot both words before the next random draw. */
+        pair = D_80088A5C;
         if (func_150ADA68() < D_800A1344) {
             position[0] = func_150ADA68() * 300.0f + -150.0f;
             position[1] = func_150ADA68() * 200.0f + -100.0f;
             sample = func_150ADA68();
+            /* Draw the ID, both optional flag bits and the duration in order. */
             idWord = (u32)func_150ADA20();
-            flag0 = (func_150ADA20() & 1) ? 2 : 0;
-            flag1 = (func_150ADA20() & 1) ? 4 : 0;
+            flag2 = (func_150ADA20() & 1) ? 2 : 0;
+            flag4OrId = (func_150ADA20() & 1) ? 4 : 0;
             durationWord = (u32)func_150ADA20();
             func_150E75A0(position, (sample * 150.0f + 200.0f) * D_800A1348,
-                         (s16)(idWord % 201 + 500), (u8)(flag0 | flag1 | 9),
-                         durationWord % 26 + 100, 255, 64, 3, pair, 2, slot, context);
+                         (s16)(idWord % 201 + 500), (u8)(flag4OrId | flag2) | 9,
+                         durationWord % 26 + 100, 255, 64, 3, pair.words, 2, slot, context);
         } else {
             sample = func_150ADA68();
-            idWord = (u32)func_150ADA20();
+            /* This path uses the flag temporary for the alternate effect ID. */
+            flag4OrId = (u32)func_150ADA20();
             durationWord = (u32)func_150ADA20();
             func_150E76D0((sample * 100.0f + 150.0f) * D_800A134C,
-                         (s16)(idWord % 201 + 500), 9, (u8)(durationWord % 26 + 100),
-                         255, 64, 3, pair, 2, slot, context);
+                         (s16)(flag4OrId % 201 + 500), 9, (u8)(durationWord % 26 + 100),
+                         255, 64, 3, pair.words, 2, slot, context);
         }
         func_10010F30(0x360, 0x7FFF, 0, 0, 0);
         func_15164F0C(1, index, 0, slot, context);

@@ -1,12 +1,20 @@
 # Working Notes
 
+## Random effect dispatch - 2026-12-16
+
+[Note 3134](WORKING_NOTES/3134-game-random-dispatch-match-20261216.md) covers `func_150E7290`. All 196 words match directly from C. Tests cover both effect paths, the timing of the two-word snapshot and the final event packet.
+
+Total **5,098 / 5,527 (92.24%)**, Game **4,425 / 4,854 (91.16%)**, zero address drift. **153 more** matches reach 95%.
+
+- [ ] Match `func_150E76D0` and verify the four edge variants and both tag tables.
+
 ## Directional effect emitter - 2026-12-16
 
 [Note 3133](WORKING_NOTES/3133-game-directional-emitter-match-20261216.md) covers `func_150E6B84`. All 172 words match retail after seven register substitutions. Tests verify the fractional count, both sine calls and the order of random draws.
 
 Total **5,097 / 5,527 (92.22%)**, Game **4,424 / 4,854 (91.14%)**, zero address drift. **154 more** matches reach 95%.
 
-- [ ] Match `func_150E7290` and check both effect paths, including the call to `func_150E76D0`.
+- [x] Match `func_150E7290` and check both effect paths, including the call to `func_150E76D0`.
 
 ## Camera-facing ribbon builder - 2026-12-16
 
