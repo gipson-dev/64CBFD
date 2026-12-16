@@ -30,7 +30,7 @@ void *memcpy(void *, const void *, u32);
 
 void func_15131C84(u8 *, s8 *, f32, f32 *, f32 *, f32 *);
 
-/* Non-matching placeholders for the text-only asm slice asm/1BF090.s. */
+/* Ground effects and remaining placeholders for asm/1BF090.s. */
 
 /* Build the owner's surface snapshot and create a 104-byte ground effect. */
 void *func_15191BE0(u8 *owner, GroundEffectPosition1BF090 *position, u8 channel,
@@ -75,8 +75,99 @@ s32 func_15191D54() {
     return 0;
 }
 
-s32 func_1519203C() {
-    return 0;
+typedef struct {
+    u32 type, field04;
+    s16 mode, lifetime;
+    u32 field0C, field10;
+    u8 red, green, blue, alpha, field18, field19, field1A, field1B, field1C, effectId;
+    s16 field1E, field20, field22;
+    f32 scale, width, height;
+    GroundEffectPosition1BF090 position, offset, velocity;
+    f32 value54;
+    u32 flags;
+    u8 reserved5C[4];
+    u8 field60, field61, field62;
+    s8 field63, field64;
+    u8 field65, reserved66[10];
+} SurfaceDescriptor1519203C;
+typedef struct { s16 vertices[9]; } SurfaceTriangle1519203C;
+typedef struct {
+    f32 scale;
+    u8 seedX, seedY, rateX, rateY;
+    f32 sizeX, sizeY, value10;
+    SurfaceTriangle1519203C triangle;
+    /* The factory receives 40 bytes, including the untouched byte after variant. */
+    u8 variant;
+} SurfacePayload1519203C;
+
+extern f32 D_800A80F4, D_800A80F8;
+extern u8 (*D_8008FCD0[])(void);
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void *func_15130374(void *, u8, s32, u8, s32);
+
+/* Build a surface effect and attach its triangle and randomized dimensions. */
+void *func_1519203C(GroundEffectPosition1BF090 *position, GroundEffectPosition1BF090 *velocity,
+                    f32 value, s16 lifetime, u8 first, u8 second, f32 scale, s32 unusedMode,
+                    f32 value10, SurfaceTriangle1519203C *triangle, u8 variant, u8 slot, s32 context) {
+    u8 *created;
+    SurfaceDescriptor1519203C packet;
+    SurfacePayload1519203C payload;
+    u32 draw;
+    s32 flag;
+
+    packet.mode = 0x4401;
+    packet.type = 0x200005;
+    packet.field04 = 0;
+    packet.field0C = 0;
+    packet.field10 = 0;
+    packet.red = 0;
+    packet.green = 0;
+    packet.blue = 0;
+    packet.alpha = 255;
+    packet.field18 = 0;
+    packet.field19 = 0;
+    packet.field1A = 0;
+    packet.field1B = first;
+    packet.field1C = second;
+    packet.position = *position;
+    packet.offset.x = 0.0f;
+    packet.offset.y = 0.0f;
+    packet.offset.z = 0.0f;
+    packet.velocity = *velocity;
+    packet.value54 = value;
+    packet.field22 = 1;
+    packet.scale = 1.0f;
+    /* Keep the two random flag draws in order. */
+    draw = func_150ADA20();
+    flag = (draw & 1) ? 0x40 : 0;
+    packet.flags = 0xC207 | ((func_150ADA20() & 1) ? 0x80 : 0) | flag | 0x10000;
+    packet.lifetime = lifetime + 18;
+    packet.field1E = 18;
+    packet.field20 = 14;
+    packet.field60 = 6;
+    packet.field61 = 8;
+    packet.field62 = 15;
+    packet.field63 = -1;
+    packet.field64 = -1;
+    packet.field65 = 3;
+    payload.seedX = func_150ADA20();
+    payload.seedY = func_150ADA20();
+    /* Select the effect before drawing its rates and dimensions. */
+    packet.effectId = D_8008FCD0[variant]();
+    payload.scale = packet.width = packet.height = scale;
+    payload.rateX = func_150ADA20() % 6U + 5;
+    payload.rateY = func_150ADA20() % 6U + 5;
+    payload.sizeX = (func_150ADA68() * 0.25f + D_800A80F4) * payload.scale;
+    payload.sizeY = (func_150ADA68() * 0.25f + D_800A80F8) * payload.scale;
+    payload.value10 = value10;
+    payload.triangle = *triangle;
+    payload.variant = variant;
+    created = func_15130374(&packet, 1, sizeof(payload), slot, context);
+    if (created != NULL) {
+        memcpy(created + 0xA8, &payload, sizeof(payload));
+    }
+    return created;
 }
 
 s32 func_15192308(u8 *arg0, s32 arg1) {

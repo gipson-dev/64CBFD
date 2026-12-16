@@ -58291,3 +58291,34 @@ generated_1B7870,func_1518A5F4,0x2C4,0x46064100,0xE4A40050,-,-,Normalize indepen
 generated_1B7870,func_1518A5F4,0x2C8,0xE4A40050,0xC46A001C,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
 generated_1B7870,func_1518A5F4,0x2D0,0xC46A001C,0xC4640000,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
 generated_1B7870,func_1518A5F4,0x2D4,0xC4640000,0x24020001,-,-,Normalize independent effect motion scheduling including the duplicated branch delay load,,,false
+generated_1BF090,func_1519203C,0x168,0x93AF00F3,0x93AD00F3,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x174,0x000F7080,0x000DC080,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x178,0x032EC821,0x0338C821,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x1A8,0x00006810,0x00004010,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x1AC,0x25B80005,0x250B0005,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x1B4,0xA3B80032,0xA3AB0032,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x1C0,0x00004010,0x00005010,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x1C4,0x250B0005,0x25490005,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x1CC,0xA3AB0033,0xA3A90033,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x214,0x8FA900EC,0x8FAF00EC,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x218,0x27AA0040,0x27AC0040,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x238,0x89210000,0x89E10000,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x23C,0x99210003,0x99E10003,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x240,0xA9410000,0xA9810000,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x244,0xB9410003,0xB9810003,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x248,0x892E0004,0x89F80004,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x24C,0x992E0007,0x99F80007,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x250,0xA94E0004,0xA9980004,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x254,0xB94E0007,0xB9980007,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x258,0x89210008,0x89E10008,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x25C,0x9921000B,0x99E1000B,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x260,0xA9410008,0xA9810008,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x264,0xB941000B,0xB981000B,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x268,0x892E000C,0x89F8000C,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x26C,0x992E000F,0x99F8000F,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x270,0xA94E000C,0xA998000C,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x274,0xB94E000F,0xB998000F,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x278,0x95210010,0x95E10010,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x27C,0xA5410010,0xA5810010,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x284,0x8FAD00F8,0x8FA800F8,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1BF090,func_1519203C,0x294,0xAFAD0010,0xAFA80010,-,-,Normalize surface effect temporary register allocation,,,false

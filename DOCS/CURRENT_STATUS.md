@@ -1,12 +1,21 @@
 # Current Decomp Status
 
+## Surface particle - 2026-12-16
+
+[Note 3156](WORKING_NOTES/3156-game-surface-particle-match-20261216.md) covers `func_1519203C`. All 179 words match after 31 guarded register renames. Seven of the eight functions in the file now match.
+
+Total **5,120 / 5,527 (92.64%)**, Game **4,447 / 4,854 (91.62%)**, zero address drift. **131 more** matches reach 95%.
+
+- [ ] Trace the dispatcher and recover the remaining caller `func_15191D54`.
+- [ ] Reconcile the arc's memory reads and slot size in `func_151B3FDC`. Both trials remain private.
+
 ## Height mesh - 2026-12-16
 
 [Note 3155](WORKING_NOTES/3155-game-height-mesh-match-20261216.md) covers `func_15182C5C`. All 191 words match directly from C. Two of the four functions in this file now match.
 
 Total **5,119 / 5,527 (92.62%)**, Game **4,446 / 4,854 (91.59%)**, zero address drift. **132 more** matches reach 95%.
 
-- [ ] Check the ten-point arc and straight-line fallback in `func_151B3FDC`.
+- [x] Check the ten-point arc and straight-line fallback in `func_151B3FDC`.
 
 ## Player effect spawn - 2026-12-16
 
