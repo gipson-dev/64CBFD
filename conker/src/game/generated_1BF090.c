@@ -30,7 +30,7 @@ void *memcpy(void *, const void *, u32);
 
 void func_15131C84(u8 *, s8 *, f32, f32 *, f32 *, f32 *);
 
-/* Ground effects and remaining placeholders for asm/1BF090.s. */
+/* Ground effects for asm/1BF090.s. */
 
 /* Build the owner's surface snapshot and create a 104-byte ground effect. */
 void *func_15191BE0(u8 *owner, GroundEffectPosition1BF090 *position, u8 channel,
@@ -71,8 +71,84 @@ void *func_15191BE0(u8 *owner, GroundEffectPosition1BF090 *position, u8 channel,
     return created;
 }
 
-s32 func_15191D54() {
-    return 0;
+typedef struct { s16 vertices[9]; } SurfaceTriangle1519203C;
+extern f32 D_800A80E8, D_800A80EC, D_800A80F0, D_800BE9A4;
+void func_15143134(f32 *, f32 *, u8 *);
+s32 func_1514672C(struct17 *);
+s32 func_15046F84(f32 *, u16, f32, HeightResult71820 *);
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void *func_1519203C(GroundEffectPosition1BF090 *position, GroundEffectPosition1BF090 *velocity,
+                    f32 value, s16 lifetime, u8 first, u8 second, f32 scale, s32 unusedMode,
+                    f32 value10, SurfaceTriangle1519203C *triangle, u8 variant, u8 slot, s32 context);
+
+/* Update ground effect 29 and emit particles while the parent transform exists. */
+void func_15191D54(struct260 *effect) {
+    OwnerGroundEffect1BF090 *state;
+    u8 *owner;
+    GroundEffectPosition1BF090 position;
+    s32 mode;
+    GroundEffectPosition1BF090 velocity;
+    f32 height;
+    f32 sample;
+
+    state = (OwnerGroundEffect1BF090 *)((u8 *)effect + 0x28);
+    owner = state->owner;
+    if (*(s32 *)owner == 0 || state->identity != owner[0x3B]) {
+        effect->unkE = -1;
+        return;
+    }
+    sample = func_150ADA68();
+    state->zero += (state->value1C + sample * state->value20) * D_800BE9A4;
+    if (state->zero > 1.0f) {
+        if (*(u8 **)(owner + 0x1D4) != NULL) {
+            func_15143134(&state->position.x, &position.x, *(u8 **)(owner + 0x1D4) + state->channel);
+            if (state->value60 > 0.0f) {
+                if (!func_1514672C((struct17 *)&position)) {
+                    height = D_800A80E8;
+                } else {
+                    sample = D_800A80EC;
+                    if (func_15046F84(&position.x, 0, sample, &state->surface)) {
+                        height = state->surface.height;
+                    } else {
+                        height = sample;
+                    }
+                }
+            } else {
+                height = D_800A80F0;
+            }
+            do {
+                mode = func_150ADA68() < state->value60 ? 1 : 0;
+                velocity.x = 0.0f;
+                velocity.y = 0.0f;
+                velocity.z = 0.0f;
+                /* IDO evaluates these arguments left to right. Preserve that draw order on hosts. */
+#if defined(__sgi) && !defined(__GNUC__)
+                func_1519203C(&position, &velocity, func_150ADA68() * state->value4C + state->value48,
+                              (u32)func_150ADA20() % (state->value52 + 1) + state->value50,
+                              (u32)func_150ADA20() % (state->value55 + 1) + state->value54, 255,
+                              func_150ADA68() * state->value5C + state->value58, mode, height,
+#else
+                f32 valueDraw = func_150ADA68();
+                u32 lifeDraw = func_150ADA20();
+                u32 colorDraw = func_150ADA20();
+                f32 scaleDraw = func_150ADA68();
+                func_1519203C(&position, &velocity, valueDraw * state->value4C + state->value48,
+                              lifeDraw % (state->value52 + 1) + state->value50,
+                              colorDraw % (state->value55 + 1) + state->value54, 255,
+                              scaleDraw * state->value5C + state->value58, mode, height,
+#endif
+                              (SurfaceTriangle1519203C *)state->surface.vertices,
+                              state->value64, ((u8 *)effect)[0xC], ((u8 *)effect)[1]);
+                state->zero -= 1.0f;
+            } while (state->zero > 1.0f);
+        } else {
+            /* Consume elapsed intervals even when the transform is missing. */
+            while (state->zero > 1.0f) {
+                state->zero -= 1.0f;
+            }
+        }
+    }
 }
 
 typedef struct {
@@ -90,7 +166,6 @@ typedef struct {
     s8 field63, field64;
     u8 field65, reserved66[10];
 } SurfaceDescriptor1519203C;
-typedef struct { s16 vertices[9]; } SurfaceTriangle1519203C;
 typedef struct {
     f32 scale;
     u8 seedX, seedY, rateX, rateY;
@@ -102,8 +177,6 @@ typedef struct {
 
 extern f32 D_800A80F4, D_800A80F8;
 extern u8 (*D_8008FCD0[])(void);
-s32 func_150ADA20(void);
-f32 func_150ADA68(void);
 void *func_15130374(void *, u8, s32, u8, s32);
 
 /* Build a surface effect and attach its triangle and randomized dimensions. */
@@ -199,8 +272,6 @@ typedef struct {
 
 extern f32 D_800A80FC, D_800A8100, D_800A8104, D_800A8108;
 extern f32 D_800A810C, D_800A8110, D_800A8114, D_800A8118;
-s32 func_150ADA20(void);
-f32 func_150ADA68(void);
 void func_151436B4(f32, f32, f32, vertex *);
 void func_151D9B8C(u8, f32, u8, s32, struct17 *, s16, u8, u8, u8, u8, s32);
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,

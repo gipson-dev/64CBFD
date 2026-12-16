@@ -1,12 +1,21 @@
 # Current Decomp Status
 
+## Ground effect update - 2026-12-16
+
+[Note 3157](WORKING_NOTES/3157-game-ground-emitter-match-20261216.md) covers `func_15191D54`. All 186 words match directly from C. The eight functions in `generated_1BF090.c` now match across the entire 3,040-byte range.
+
+Total **5,121 / 5,527 (92.65%)**, Game **4,448 / 4,854 (91.64%)**, zero address drift. **130 more** matches reach 95%.
+
+- [x] Verify the entry in `D_8008F880[1]` and the return check in `func_15196748`.
+- [ ] Recover `func_1519897C` in `generated_1C2C60.c` and verify both return paths.
+
 ## Surface particle - 2026-12-16
 
 [Note 3156](WORKING_NOTES/3156-game-surface-particle-match-20261216.md) covers `func_1519203C`. All 179 words match after 31 guarded register renames. Seven of the eight functions in the file now match.
 
 Total **5,120 / 5,527 (92.64%)**, Game **4,447 / 4,854 (91.62%)**, zero address drift. **131 more** matches reach 95%.
 
-- [ ] Trace the dispatcher and recover the remaining caller `func_15191D54`.
+- [x] Trace the dispatcher and recover the remaining caller `func_15191D54`.
 - [ ] Reconcile the arc's memory reads and slot size in `func_151B3FDC`. Both trials remain private.
 
 ## Height mesh - 2026-12-16
