@@ -57884,3 +57884,5 @@ generated_113D60,func_150E93DC,0x29C,0x46122200,0x46049200,-,-,Exchange f4 and f
 generated_113D60,func_150E93DC,0x2DC,0xC6040014,0xC6120014,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x2E0,0x461C2481,0x461C9101,-,-,Exchange f4 and f18 in the extended emitter,,,false
 generated_113D60,func_150E93DC,0x2E4,0xE6120014,0xE6040014,-,-,Exchange f4 and f18 in the extended emitter,,,false
+generated_11FF10,func_150F2A60,0x3C,0x00008025,0x26940000,-,R_MIPS_LO16:D_800DBF94,Schedule mask table address before independent frame layer counter reset,,,false
+generated_11FF10,func_150F2A60,0x44,0x26940000,0x00008025,R_MIPS_LO16:D_800DBF94,-,Schedule independent frame layer counter reset after mask table address,,,false

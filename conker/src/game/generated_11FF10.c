@@ -131,10 +131,64 @@ typedef struct {
     u8 padD[3];
 } Generated11FF10Payload;
 
-/* Non-matching placeholders for the text-only asm slice asm/11FF10.s. */
+typedef struct {
+    u8 bytes[0xA0];
+} FrameLayerRecord2A60;
 
-s32 func_150F2A60() {
-    return 0;
+extern u8 *D_800CC5EC;
+extern FrameLayerRecord2A60 *D_800DBEF4;
+extern u32 *D_800DBF94;
+extern u8 D_800CC40C, D_800CC49A;
+extern u8 **D_800BE4F0;
+
+u8 *func_151149AC(u8);
+void func_15060F28(u8 *, s32);
+s32 func_15136C3C(u8 *, u8, u8, u8, u8, u8, u8, s32);
+void func_10010630(u16, u8 *, s32, s16, u16);
+void func_15145A50(u8 *);
+s32 func_1507CD64(u8 *, s32);
+u8 *func_15083E90(u8);
+void func_15196318(u8 *, s32, s32);
+
+/* Frame layer 22 checks records 250 and 249 in order, then updates four offsets. */
+void func_150F2A60(s32 view) {
+    u8 *actor = D_800CC2D0;
+    s32 i;
+    u8 *source;
+    s32 offset, index;
+
+    /* D_800CC5EC is the first actor's state pointer at +0x31C. */
+    if (*(u8 **)(D_800CC2D0 + 0x31C) != NULL && D_800CC5EC[0x120] == 0) {
+        i = 0;
+        do {
+#if defined(__sgi)
+            index = (FrameLayerRecord2A60 *)func_151149AC(250 - i) - D_800DBEF4;
+#else
+            /* Reproduce the signed 32-bit address delta even for a missing record. */
+            index = (s32)((u32)func_151149AC(250 - i) - (u32)D_800DBEF4) / 0xA0;
+#endif
+            if (D_800DBF94[index] & 1) {
+                if (D_800CC40C != 0) {
+                    func_15060F28(actor + (D_800CC40C * 0x32C - 100 * 0x32C), 0);
+                }
+                D_800CC49A = 0;
+                func_15136C3C(actor, 0, 0, 1, 1, 0, 255, 1);
+                func_10010630(0x627, actor, 28000, 500, 1000);
+                func_15145A50(actor);
+                func_1507CD64(actor, 6);
+                break;
+            }
+            i++;
+            /* Keep IDO's signed immediate comparison instead of a saved loop bound. */
+        } while ((s32)(i & 0xFFFFFFFFU) < 2);
+
+        source = func_15083E90(14);
+        offset = source != NULL ? *(s32 *)(source + 0x2E4) : 0;
+        func_15196318(D_800BE4F0[0], offset, 0);
+        func_15196318(D_800BE4F0[1], 0, (s32)(0U - (u32)offset));
+        func_15196318(D_800BE4F0[2], offset, 0);
+        func_15196318(D_800BE4F0[3], (s32)(0U - (u32)offset), 0);
+    }
 }
 
 void func_150F2C8C(u8 *arg0) {

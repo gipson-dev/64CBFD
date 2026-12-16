@@ -1,12 +1,20 @@
 # Update Log
 
+## Frame layer 22 record gate - 2026-12-16
+
+[Note 3141](WORKING_NOTES/3141-game-frame-layer-22-record-gate-match-20261216.md) covers `func_150F2A60`. Frame layer 22 checks two actor records and updates four display offsets. All 139 words match, including two guarded scheduling changes.
+
+Total **5,105 / 5,527 (92.36%)**, Game **4,432 / 4,854 (91.31%)**, zero address drift. **146 more** matches reach 95%.
+
+- [ ] Recover `func_150F4570` and verify its callers and argument layout.
+
 ## Script action 41 resource burst - 2026-12-16
 
 [Note 3140](WORKING_NOTES/3140-game-script-resource-burst-match-20261216.md) covers `func_150EB8C4`. Script action 41 submits four resource descriptors and returns the last result. All 239 words match retail without guards.
 
 Total **5,104 / 5,527 (92.35%)**, Game **4,431 / 4,854 (91.29%)**, zero address drift. **147 more** matches reach 95%.
 
-- [ ] Recover `func_150F2A60` and verify its bindings and state changes.
+- [x] Recover `func_150F2A60` and verify its bindings and state changes.
 
 ## Distance spring callback - 2026-12-16
 
