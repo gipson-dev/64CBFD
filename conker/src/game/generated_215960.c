@@ -14,7 +14,6 @@ extern s8 D_800E0BD3;
 extern u8 **D_800E0BD8;
 extern Gfx *(*D_8008FFF4[])(Gfx *);
 extern Gfx *(*D_8008FFC0[])(Gfx *);
-extern s32 D_80090058;
 extern s16 D_800E0C78;
 extern s32 D_800BEBA4;
 extern Gfx *D_800BE9C8[];
@@ -54,6 +53,8 @@ typedef struct {
     u8 *resource;
     f32 matrices[2][4][4];
 } ResourceOwner215960;
+
+extern ResourceOwner215960 *D_80090058;
 
 /* Non-matching placeholders for the text-only asm slice asm/215960.s. */
 
@@ -823,8 +824,207 @@ Gfx *func_151EADFC(Gfx *display_list, s32 x, s32 y, s32 value) {
     return display_list;
 }
 
-s32 func_151EB06C() {
-    return 0;
+typedef struct {
+    u32 resource;
+    u8 pad04[2];
+    u16 width;
+    u16 height;
+    u8 format;
+    u8 size;
+} HudPanelImage151EC3E8;
+
+extern HudPanelImage151EC3E8 D_80090060;
+extern ResourceOwner215960 *D_8009005C;
+extern s8 D_8008FEF0, D_800900B8;
+extern s16 D_800C3C9E, D_800E0C30;
+extern Mtx D_800E0C38;
+extern f32 D_800ABADC, D_800ABAE0, D_800ABAE4;
+extern s32 *D_800891BC[];
+extern u8 D_1647, D_1648, D_1653, D_1654;
+extern u8 D_7D3, D_7D4, D_7FC, D_7F1, D_7F2, D_82F, D_830, D_80E, D_891, D_7F6;
+s32 func_151E564C(void);
+void func_1510D694(s32);
+s32 func_1509BE40(s32, ...);
+u16 *func_1509B570(s32);
+s32 func_150900F0(Gfx *, s32);
+void func_151EF954(Mtx *, f32, f32, f32, f32, f32, f32, f32);
+ResourceOwner215960 *func_151ED90C(s32, s32, s32, f32);
+void func_151EDB58(ResourceOwner215960 *);
+Gfx *func_151EDBDC(Gfx *, ResourceOwner215960 *, f32, f32, f32);
+Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
+
+/* Draw the slot-zero HUD and the delayed pause overlay. */
+Gfx *func_151EB06C(Gfx *commands) {
+    s32 lives;
+    s32 amount;
+    /* The US code leaves this stack word untouched if the first model fails.
+     * Give native builds a one-digit fallback for that path. */
+#ifdef __GNUC__
+    s32 offset = -16;
+#else
+    s32 offset;
+#endif
+    s32 showAmount;
+    s32 i;
+    s32 first;
+    s32 resource;
+    /* Two unused words keep IDO's extent and flag homes in their original slots. */
+    f32 stackPad[2];
+    s32 extent;
+    s32 showLives;
+    u16 *object;
+    s32 count;
+
+    showLives = (D_800D2E4C->unk19 & 4) || D_8008FDA8 < 0;
+    if (D_800BE616 && !D_800BEAC0 && !D_800BEAC1) {
+        if (!func_151E564C() || D_8008FDD4[0x42] == 1) {
+            commands = func_151E89A0(commands, 0, 255);
+        }
+    } else {
+        D_800E0C78 = 0;
+    }
+    if (!D_800BEAC0 || D_8008FEF0) {
+        if (D_80090058) {
+            func_151EDB58(D_80090058);
+            func_151EDB58(D_8009005C);
+            D_80090058 = 0;
+        }
+        D_8008FDCC = 0;
+        D_800900B8 = 0;
+        return commands;
+    }
+    if (D_800B0DF0->unk8 == 4 && !D_800900B8) {
+        /* Scene 19 retains six individual resources and the range 72 through 77. */
+        if (D_800BE9F0 == 19) {
+            resource = D_800891BC[D_800B0DF0->unk9][2];
+            for (i = 0; i < 72; i++, resource++) {
+                if (resource != (s32)&D_1647 && resource != (s32)&D_1648 &&
+                    resource != (s32)(&D_1648 + 1) && resource != (s32)&D_1653 &&
+                    resource != (s32)&D_1654 && resource != (s32)(&D_1654 + 1)) {
+                    func_1510D694(resource);
+                }
+            }
+            first = 78;
+            /* These labels preserve IDO block boundaries and delay slots. */
+        endSpecialRange: ;
+        } else {
+            first = 0;
+        }
+        for (i = first; i < 360; i++) {
+            func_1510D694(D_800891BC[D_800B0DF0->unk9][2] + i);
+        }
+    }
+
+    /* The delay is tested as a signed byte, including on wraparound. */
+    if ((s8)*(u8 *)&D_800900B8 < 5) {
+        D_800900B8 = D_800900B8 + 1;
+        return commands;
+    }
+    D_8008FDCC += 32;
+    if (D_8008FDCC > 255) {
+        D_8008FDCC = 255;
+    }
+    gSPDisplayList(commands++, &D_80090028);
+    gDPSetEnvColor(commands++, 255, 255, 255, D_8008FDCC);
+    D_80090060.resource = (u32)&D_891;
+loadIcons:
+    func_1510D0EC((s32)&D_7D3, &extent, 3, 0);
+    func_1510D0EC((s32)&D_7D4, &extent, 3, 0);
+    func_1510D0EC((s32)&D_7FC, &extent, 3, 0);
+    func_1510D0EC((s32)(&D_7FC + 1), &extent, 3, 0);
+    func_1510D0EC((s32)&D_7F1, &extent, 3, 0);
+    func_1510D0EC((s32)&D_7F2, &extent, 3, 0);
+    func_1510D0EC((s32)&D_82F, &extent, 3, 0);
+    func_1510D0EC((s32)&D_830, &extent, 3, 0);
+    if (D_800BE616) {
+        func_1510D0EC((s32)&D_80E, &extent, 3, 0);
+        func_1510D0EC((s32)(&D_80E + 1), &extent, 3, 0);
+    }
+    if (!D_800BE616) {
+        amount = func_150859AC(0, 6);
+        if (amount == 32000) {
+            amount = 1000000;
+        }
+        if (func_1509BE40(0, 0x5082, 26) && !func_1509BE40(0, 0x5083, 26)) {
+            object = func_1509B570(0x83);
+            if (object) {
+                count = *(s32 *)(object + 0x32);
+                if (count == 0) {
+                    amount = 0;
+                } else if (count < 3) {
+                    amount = (s32)((u32)amount * (u32)count) / 3;
+                }
+            } else {
+                amount = 0;
+            }
+        }
+        if (D_800C35EA == 1 && D_800C3C9E != -1) {
+            if (D_800C3C9E == 0) {
+                amount = 0;
+            } else if (D_800C3C9E == 32000) {
+                amount = 1000000;
+            } else {
+                amount -= D_800C3C9E;
+            }
+        }
+        if (amount > 0) {
+            showAmount = 1;
+        } else {
+            showAmount = 0;
+        }
+        commands = func_151ED430(commands, (u8 *)&D_80090060, 148, 60, 3, 1, 1.0f, 0);
+        if (!D_80090058) {
+            D_80090058 = func_151ED90C(164, 23, 0, 1.0f);
+            D_8009005C = func_151ED90C(162, 8, 0, 1.0f);
+        }
+        gSPSetGeometryMode(commands++, G_SHADE | G_SHADING_SMOOTH | G_CULL_BACK | G_LIGHTING);
+        gDPSetEnvColor(commands++, 255, 255, 255, 255);
+        commands = (Gfx *)func_150900F0(commands, 1);
+
+        func_151EF954(&D_800E0C38,
+                      -(((f32 *)D_800BE628)[1] * 0.5f), ((f32 *)D_800BE628)[1] * 0.5f,
+                      -(((f32 *)D_800BE628)[2] * 0.5f), ((f32 *)D_800BE628)[2] * 0.5f,
+                      1.0f, D_800ABADC, 1.0f);
+        D_800E0C30 = D_8008FDCC;
+        if (D_80090058 && showAmount) {
+            i = 10;
+            offset = -16;
+            for (; i < amount; i *= 10) {
+                offset -= 16;
+            }
+            commands = func_151EDBDC(commands, D_80090058,
+                                     offset + -10.0f, -83.0f, D_800ABAE0);
+        }
+        if (D_8009005C && showLives) {
+            commands = func_151EDBDC(commands, D_8009005C,
+                                     70.0f, 80.0f, D_800ABAE4);
+        }
+        gSPDisplayList(commands++, &D_80090028);
+        gDPSetOtherMode(commands++, 0x002C3F, 0x00504244);
+        if (showLives) {
+            lives = func_150859AC(0, 3);
+            if (lives) {
+                lives--;
+            }
+            if (lives > 99) {
+                lives = 99;
+            }
+            gDPSetEnvColor(commands++, 255, 255, 255, D_8008FDCC);
+            commands = func_151EADFC(commands, 236, 30, lives);
+        }
+        if (showAmount) {
+            gDPPipeSync(commands++);
+            gDPSetEnvColor(commands++, 255, 255, 255, D_8008FDCC);
+            D_80090060.resource = (u32)&D_7F6;
+            commands = func_151ED430(commands, (u8 *)&D_80090060, offset + 165, 170, 1, 1, 1.0f, 0);
+            commands = func_151EADFC(commands, offset + 173, 155, amount);
+        endAmount: ;
+        }
+    } else {
+        commands = func_151ED430(commands, (u8 *)&D_80090060, 148, 18, 3, 1, 1.0f, 0);
+        commands = (Gfx *)func_151EA15C(commands, 133, D_8008FDCC, 1);
+    }
+    return commands;
 }
 
 u8 *func_151EB930(u8 *arg0) {
@@ -895,16 +1095,6 @@ Gfx *func_151EB96C(Gfx *commands) {
     return commands;
 }
 
-typedef struct {
-    u32 resource;
-    u8 pad04[2];
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-} HudPanelImage151EC3E8;
-
-extern HudPanelImage151EC3E8 D_80090060;
 extern u8 D_89C, D_85D;
 extern u8 D_800917EC[], D_800917F8[];
 extern f32 D_800ABAE8;
@@ -912,7 +1102,6 @@ extern s32 D_800BE620;
 extern s32 D_800BE624;
 Gfx *func_1501A6CC(Gfx *, s32, s32, s32, s32);
 void func_150432BC(f32);
-Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
 
 /* Menu slot 11 draws the opening text, notice panel and final red image. */
 Gfx *func_151EBB50(Gfx *commands) {

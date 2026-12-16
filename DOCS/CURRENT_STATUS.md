@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Pause overlay callback - 2026-12-15
+
+[Note 3103](WORKING_NOTES/3103-game-pause-overlay-match-20261215.md) covers `func_151EB06C`. All 561 words match from C. The note records the original stack behavior on model allocation failure and the native fallback.
+
+Total **5,065 / 5,527 (91.64%)**, Game **4,392 / 4,854 (90.48%)**, zero address drift. **186 more** matches reach 95%.
+
+- [x] Check the delay, resource ranges, model lifetimes and counter positions.
+- [ ] Recover `func_151EA15C` in `generated_215960.c` and verify its three callers.
+
 ## Menu notice callback - 2026-12-15
 
 [Note 3102](WORKING_NOTES/3102-game-menu-notice-match-20261215.md) covers `func_151EBB50`. Menu slot 11 clears the screen, scales the opening text and fades between a panel and a red image. All 394 words match directly from C.
@@ -7,7 +16,7 @@
 Total **5,064 / 5,527 (91.62%)**, Game **4,391 / 4,854 (90.46%)**, zero address drift. **187 more** matches reach 95%.
 
 - [x] Check all 25 calls, fade boundaries and shared image settings.
-- [ ] Recover `func_151EB06C` in `generated_215960.c` and audit the 33 calls from menu slot 0.
+- [x] Recover `func_151EB06C` in `generated_215960.c` and audit the 33 calls from menu slot 0.
 
 ## Tiled image renderer - 2026-12-15
 
