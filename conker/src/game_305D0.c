@@ -31,7 +31,7 @@ extern struct131 *D_800DBEF4;
 
 /* Generated placeholder declarations. */
 void func_15003120(s32 index, u32 offset, u32 *records);
-s32 func_150031EC();
+void func_150031EC(s32);
 void func_15003570(void);
 void func_15003668(s32);
 /* End generated placeholder declarations. */
@@ -55,9 +55,90 @@ void func_15003120(s32 index, u32 offset, u32 *records) {
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_305D0/func_150031EC.s. */
-s32 func_150031EC() {
-    return 0;
+
+typedef struct {
+    u32 *header;
+    u32 size;
+} ResourcePair;
+
+extern s32 D_800B0E04[];
+extern u32 D_800B0E10[];
+extern u32 D_800B0E14[];
+extern u32 D_800B0E20[];
+extern u8 D_800B0E38;
+extern u32 D_800B0E40[];
+extern u32 D_800B0E44[];
+extern ResourcePair *D_800B0E50;
+extern u8 *D_800B0DF0;
+extern s32 *D_80082B20[];
+void *func_1502B6BC(s32 *, s32, s32 *, s32, ...);
+s32 func_150034B4(void);
+void func_150039BC(s32);
+void func_150049A4(s8 *, u32, u32);
+s32 func_1510CE60(void *, s32, s32, s32, s32 *);
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+/* Load the resource pairs, relocate their display lists and load additional assets. */
+void func_150031EC(s32 index) {
+    s32 id;
+    u32 j;
+    s32 count;
+    s32 size;
+    ResourcePair *pairs;
+    u32 *header;
+    u32 i;
+    s32 extent;
+
+    if (index >= 0x45) {
+        index = 0;
+    }
+    pairs = func_1502B6BC(&size, 0, &count, 2, 4, index);
+    D_800B0E50 = pairs;
+    for (i = 0; i != 3; i++) {
+        D_800B0E04[i] = 0;
+        D_800B0E14[i] = 0;
+        D_800B0E44[i] = 0;
+    }
+    func_150034B4();
+    if (size) {
+        D_800B0E30 = allocate_memory(count * 4, 1, 0, 0);
+        D_800B0E34 = allocate_memory(count, 1, 0, 0);
+        bzero(D_800B0E34, count);
+        /* Retail clears only count bytes of the pointer array. */
+        bzero(D_800B0E30, count);
+        D_800B0E38 = count;
+        for (i = 0; i < count; i++) {
+            header = pairs[i].header;
+            if (header && pairs[i].size) {
+                if (header[0]) header[0] += (u32)header;
+                if (header[2]) header[2] += (u32)header;
+                if (header[4]) header[4] += (u32)header;
+                func_15003120(i, (u32)header, (u32 *)header[8]);
+                if (i < 4) {
+                    u32 base;
+                    D_800B0E00[i] = header[0];
+                    base = D_800B0E00[i];
+                    D_800B0E10[i] = (u32)(header + 10);
+                    D_800B0E40[i] = (base - D_800B0E10[i]) >> 4;
+                    D_800B0E20[i] = header[2];
+                    if (i == 0) {
+                        func_150039BC(header[4]);
+                        base = D_800B0E00[i];
+                    }
+                    func_150049A4((s8 *)base, D_800B0E10[i] - 0x1000000, (u32)header);
+                    func_1510CE60((void *)D_800B0E00[i], 0, 1, 0x3F, 0);
+                } else {
+                    func_150049A4((s8 *)header[0], 0, (u32)header);
+                }
+            }
+        }
+    }
+    if (D_800B0DF0[0x4B]) {
+        j = 0;
+        while ((id = D_80082B20[D_800B0DF0[0x4B]][j++]) != 0) {
+            func_1510D0EC(id, &extent, 0x3E, 0);
+        }
+    }
 }
 
 s32 func_150034B4(void) {
