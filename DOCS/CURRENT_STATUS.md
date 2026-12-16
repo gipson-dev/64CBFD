@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Linked pair emission - 2026-12-16
+
+[Note 3144](WORKING_NOTES/3144-game-linked-pair-emission-match-20261216.md) covers `func_150F4DEC`. All 236 instructions compile directly from C. The six functions in `generated_121A20.c` now match across all 3,120 bytes.
+
+Total **5,108 / 5,527 (92.42%)**, Game **4,435 / 4,854 (91.37%)**, zero address drift. **143 more** matches reach 95%.
+
+- [ ] Recover `func_150FA1B8` and check its vector transforms and caller contract.
+
 ## Linked actor sound - 2026-12-16
 
 [Note 3143](WORKING_NOTES/3143-game-linked-actor-sound-match-20261216.md) covers `func_150F4A38`. It adjusts intensity by distance and starts or repositions a sound. All 177 words compile directly from C.
 
 Total **5,107 / 5,527 (92.40%)**, Game **4,434 / 4,854 (91.35%)**, zero address drift. **144 more** matches reach 95%.
 
-- [ ] Recover `func_150F4DEC` and verify the call to the linked emission service.
+- [x] Recover `func_150F4DEC` and verify the call to the linked emission service.
 
 ## Linked emission service - 2026-12-16
 
