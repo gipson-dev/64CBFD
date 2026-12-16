@@ -14,7 +14,7 @@ typedef struct {
 
 void func_150A8050(f32 matrix[4][4], f32, f32, f32);
 
-/* Recovered function and remaining placeholders for asm/1B7870.s. */
+/* Effect creation, motion and display for asm/1B7870.s. */
 
 typedef struct { f32 x, y, z; } EffectPoint1518A3C0;
 typedef struct {
@@ -99,9 +99,40 @@ void *func_1518A3C0(EffectPoint1518A3C0 *position,
     return record;
 }
 
+extern f32 D_800BE9A4, D_800BE9A8;
+extern s32 D_800BE9E4;
+s32 func_15158AFC(u8 *);
 
-s32 func_1518A5F4() {
-    return 0;
+/* Apply vertical acceleration and per-tick drag, then integrate position and rotation. */
+s32 func_1518A5F4(u8 *record) {
+    EffectDynamics1518A3C0 *motion;
+    EffectPoint1518A3C0 previous;
+    EffectPoint1518A3C0 change;
+    s32 ticks;
+
+    motion = (EffectDynamics1518A3C0 *)(record + 0x100);
+    func_15158AFC(record);
+    previous = motion->velocity;
+    motion->velocity.y += motion->value28 * D_800BE9A4;
+    /* Drag compounds once per elapsed tick. */
+    for (ticks = D_800BE9E4; ticks != 0; ticks--) {
+        motion->velocity.x *= motion->value2C;
+        motion->velocity.y *= motion->value2C;
+        motion->velocity.z *= motion->value2C;
+    }
+
+    /* Integrate position from the midpoint velocity. */
+    change.x = (motion->velocity.x - previous.x) * D_800BE9A8;
+    change.y = (motion->velocity.y - previous.y) * D_800BE9A8;
+    change.z = (motion->velocity.z - previous.z) * D_800BE9A8;
+    *(f32 *)(record + 0x48) += (previous.x + 0.5f * change.x * D_800BE9A4) * D_800BE9A4;
+    *(f32 *)(record + 0x4C) += (previous.y + 0.5f * change.y * D_800BE9A4) * D_800BE9A4;
+    *(f32 *)(record + 0x50) += (previous.z + 0.5f * change.z * D_800BE9A4) * D_800BE9A4;
+
+    motion->rotation.x += motion->acceleration.x * D_800BE9A4;
+    motion->rotation.y += motion->acceleration.y * D_800BE9A4;
+    motion->rotation.z += motion->acceleration.z * D_800BE9A4;
+    return 1;
 }
 
 /* Build and submit the state's translated, uniformly scaled matrix. */

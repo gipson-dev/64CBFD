@@ -1,12 +1,20 @@
 # Update Log
 
+## Effect motion update - 2026-12-16
+
+[Note 3152](WORKING_NOTES/3152-game-effect-motion-update-match-20261216.md) covers `func_1518A5F4`, callback 1 in `D_8008AE00`. The 200-word routine matches with 47 guarded scheduling changes. All three routines in the source file now match.
+
+Total **5,116 / 5,527 (92.56%)**, Game **4,443 / 4,854 (91.53%)**, zero address drift. **135 more** matches reach 95%.
+
+- [ ] Check the transformed endpoints and effect creation in `func_150DAE70`.
+
 ## Color cycle - 2026-12-16
 
 [Note 3151](WORKING_NOTES/3151-game-color-cycle-match-20261216.md) covers `func_150D2450`, callback 45 in `D_8008A4E8`. All 165 instructions and three alignment words match without word patches.
 
 Total **5,115 / 5,527 (92.55%)**, Game **4,442 / 4,854 (91.51%)**, zero address drift. **136 more** matches reach 95%.
 
-- [ ] Verify the velocity, position and rotation updates in `func_1518A5F4`.
+- [x] Verify the velocity, position and rotation updates in `func_1518A5F4`.
 
 ## Material countdown - 2026-12-16
 
