@@ -464,3 +464,97 @@ void func_150E4E04(f32 x, f32 y, f32 z, s32 kind, s32 mode, u8 *triangle, s32 sl
         }
     }
 }
+
+/* Ground follow-up uses the 0x7C-byte descriptor accepted by func_15132A4C. */
+typedef struct {
+    f32 x, y, z;
+} GroundVector111670;
+
+typedef struct {
+    f32 field00, field04, sizeStart, sizeEnd;
+    GroundVector111670 rotation, scale, position, direction;
+    f32 field40, field44, field48, field4C;
+    u32 flags50;
+    s16 lifetime, style;
+    u8 field58, padding59[3];
+    u32 field5C;
+    u8 rgba60[4], rgba64[4], field68, padding69, kind, padding6B;
+    u8 *owner;
+    u8 ownerId, padding71;
+    s16 field72, field74;
+    u8 padding76[6];
+} GroundFollowup111670;
+
+extern const f32 D_800A1140, D_800A1144, D_800A1148, D_800A114C;
+extern const f32 D_800A1150, D_800A1154, D_800A1158, D_800A115C;
+f32 func_150484A0(f32, f32);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+
+/* Aim the optional follow-up along the final direction from the burst. */
+void func_150E5558(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, s32 kind, s32 mode) {
+    GroundFollowup111670 sprite;
+    f32 angleXY, angleXZ;
+    f32 speed;
+    f32 sample;
+
+    bzero(&sprite, sizeof(sprite));
+    if (dy != 0.0f) {
+        angleXY = func_150484A0(dx, dy) * D_800A1140;
+    } else {
+        angleXY = 90.0f;
+    }
+    if (dz != 0.0f) {
+        angleXZ = func_150484A0(dx, dz) * D_800A1144;
+    } else {
+        angleXZ = 90.0f;
+    }
+    sprite.rotation.y = angleXZ;
+    sprite.rotation.z = angleXY;
+    sprite.scale.x = 1.0f;
+    sprite.scale.y = 1.0f;
+    sprite.scale.z = 1.0f;
+    sprite.field00 = 1.0f;
+    sprite.sizeStart = sprite.sizeEnd = D_800A1148;
+    sprite.position.x = x;
+    sprite.position.y = y;
+    sprite.position.z = z;
+    sprite.rotation.x = 0;
+    if (kind == 4) {
+        sprite.style = 6;
+        sprite.field04 = D_800A114C;
+    } else if (kind == 9) {
+        sprite.style = 8;
+        sprite.field04 = D_800A1150;
+    } else {
+        sprite.style = 7;
+        sprite.field04 = D_800A1154;
+    }
+    sprite.lifetime = func_151EF610() % 60 + 60;
+    sprite.flags50 = 0x29E9;
+    sample = func_150ADA68();
+    sprite.field4C = D_800A1158;
+    speed = sample * D_800A115C + 1.5f;
+    sprite.direction.x = speed * dx;
+    sprite.direction.y = -speed * dy;
+    sprite.direction.z = speed * dz;
+    sprite.field40 = func_150ADA68() * 6.0f + -3.0f;
+    sprite.field48 = func_150ADA68() * 6.0f + -3.0f;
+    sprite.field44 = func_150ADA68() * 6.0f + -3.0f;
+    sprite.field58 = 0;
+    sprite.field5C = 0;
+    sprite.rgba60[0] = 255;
+    sprite.rgba60[1] = 1;
+    sprite.rgba60[2] = 0;
+    sprite.rgba60[3] = 3;
+    sprite.rgba64[0] = 0;
+    sprite.rgba64[1] = 0;
+    sprite.rgba64[2] = 0;
+    sprite.rgba64[3] = 0;
+    sprite.field68 = 0;
+    sprite.kind = 2;
+    sprite.owner = NULL;
+    sprite.ownerId = 0;
+    sprite.field72 = 32;
+    sprite.field74 = 7;
+    func_15132A4C(&sprite, 3, 255, 0, 255, 0);
+}

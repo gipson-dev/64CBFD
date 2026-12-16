@@ -1,12 +1,20 @@
 # Documentation
 
+## Ground follow-up - 2026-12-16
+
+[Note 3129](WORKING_NOTES/3129-game-ground-followup-match-20261216.md) covers `func_150E5558`. All 174 words match directly from C. The tests verify both angle defaults and every byte of the follow-up sprite descriptor.
+
+Total **5,093 / 5,527 (92.15%)**, Game **4,420 / 4,854 (91.06%)**, zero address drift. **158 more** matches reach 95%.
+
+- [ ] Recover `func_150E5810` and verify the surface normal and vector calculations in the last slot of `generated_111670`.
+
 ## Ground particles - 2026-12-16
 
 [Note 3128](WORKING_NOTES/3128-game-ground-particles-match-20261216.md) covers `func_150E4E04`. The 469-word routine matches with 31 checked compiler adjustments. Its high flag suppresses particles while preserving surface updates.
 
 Total **5,092 / 5,527 (92.13%)**, Game **4,419 / 4,854 (91.04%)**, zero address drift. **159 more** matches reach 95%.
 
-- [ ] Recover `func_150E5558` and check how the last particle direction feeds the follow-up effect.
+- [x] Recover `func_150E5558` and check how the last particle direction feeds the follow-up effect.
 
 ## Ground effect emitter - 2026-12-16
 
