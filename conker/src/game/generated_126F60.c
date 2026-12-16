@@ -692,8 +692,135 @@ void func_150FADC8(u8 *arg0, u8 arg1, u8 arg2) {
     }
 }
 
-s32 func_150FAE18() {
-    return 0;
+typedef struct {
+    u8 flags;
+    s8 callback;
+    u8 kind, material, field04;
+    u8 retained05;
+    s16 lifetime;
+    s32 resource, field0C, flags10, flags14, flags18;
+    s32 mode, width, alpha, count;
+    u8 field2C, field2D;
+    u8 retained2E[2];
+    u8 firstColor[4], secondColor[4];
+    u8 field38, retained39[3];
+    s32 field3C;
+    u8 field40, field41, retained42[2];
+    struct17 position;
+    f32 retained50;
+    s16 field54, field56;
+} ModelAE18;
+
+typedef struct {
+    f32 x, y, width, height;
+    u8 resource, retained11;
+    s16 lifetime;
+    u16 flags;
+    s16 field16, field18;
+    u8 enabled, field1B, field1C, field1D;
+    u8 color1E, color1F, color20, color21, color22, color23;
+    s32 field24, flags28, flags2C, field30, field34, field38, field3C;
+    u8 field40, field41, retained42[2];
+    u8 field44, retained45[3];
+    f32 scaleX, scaleY, velocityX, velocityY;
+} GlyphAE18;
+
+typedef struct { s16 ids[8]; } GlyphTableAE18;
+extern const GlyphTableAE18 D_800A1D20;
+s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+
+/* Give the model and each successfully created glyph the same lifetime. */
+void func_150FAE18(s16 lifetime, u8 channel, s32 context) {
+    struct { s16 lifetime, pad; } initial;
+    ModelAE18 model;
+    u8 *created;
+    GlyphAE18 glyph;
+    u8 index;
+    GlyphTableAE18 table;
+
+    /* Each successful allocation gets its own two-byte lifetime copy. */
+    initial.lifetime = lifetime;
+    model.field38 = 0;
+    model.flags = 0x61;
+    model.callback = 3;
+    model.kind = 4;
+    model.material = 2;
+    model.resource = 0xA5;
+    model.field0C = 23;
+    model.flags14 = 0x200405;
+    model.flags18 = 0x60200;
+    model.field2D = 8;
+    model.mode = 1;
+    model.width = 56;
+    model.alpha = 128;
+    model.count = 32;
+    model.firstColor[0] = 255;
+    model.field04 = 0;
+    model.lifetime = lifetime;
+    model.flags10 = 0;
+    model.field2C = 0;
+    model.firstColor[1] = 255;
+    model.firstColor[2] = 255;
+    model.firstColor[3] = 255;
+    model.secondColor[0] = 255;
+    model.secondColor[1] = 255;
+    model.secondColor[2] = 255;
+    model.secondColor[3] = 255;
+    model.field3C = 0;
+    model.field40 = 0;
+    model.field41 = 1;
+    model.position = D_800A5480;
+    model.field54 = 10;
+    model.field56 = 25;
+
+    created = (u8 *)func_15157010((s32)&model, 0, 1.0f, 0, 0, 2, channel, context);
+    if (created != NULL) {
+        memcpy(created + 0x120, &initial, 2);
+    }
+
+    /* Snapshot all eight IDs after the model attempt, even on failure. */
+    table = D_800A1D20;
+    glyph.flags = 41;
+    glyph.field16 = 10;
+    glyph.width = 16.0f;
+    glyph.height = 16.0f;
+    glyph.field18 = 25;
+    glyph.field1B = 255;
+    glyph.field1C = 255;
+    glyph.field1D = 255;
+    glyph.color1E = 255;
+    glyph.color1F = 255;
+    glyph.color20 = 255;
+    glyph.lifetime = lifetime;
+    glyph.enabled = 0;
+    glyph.color21 = 255;
+    glyph.color22 = 255;
+    glyph.color23 = 255;
+    glyph.field24 = 0;
+    glyph.flags28 = 0x200405;
+    glyph.flags2C = 0x60200;
+    glyph.field40 = 0;
+    glyph.field41 = 7;
+    glyph.field30 = 25;
+    glyph.field34 = 34;
+    glyph.field38 = 128;
+    glyph.field3C = 32;
+    glyph.field44 = 0;
+    glyph.scaleX = 1.0;
+    glyph.scaleY = 1.0;
+    glyph.velocityX = 0.0f;
+    glyph.velocityY = 0.0f;
+    glyph.y = 62.0f;
+
+    for (index = 0; index < 8; index++) {
+        glyph.x = index * 24.75f + (-65.0f);
+        glyph.resource = table.ids[index];
+        created = func_1515548C((u8 *)&glyph, 14, NULL, 0, 2, channel, context);
+        if (created != NULL) {
+            memcpy(created + 0x70, &initial, 2);
+        }
+    }
 }
 
 typedef struct {

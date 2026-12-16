@@ -1,12 +1,20 @@
 # Documentation
 
+## Model and glyph row - 2026-12-16
+
+[Note 3148](WORKING_NOTES/3148-game-model-glyph-row-match-20261216.md) covers `func_150FAE18`. The model and eight glyph allocations complete `generated_126F60.c`. All 18 function slots and all 6,672 bytes match the original.
+
+Total **5,112 / 5,527 (92.49%)**, Game **4,439 / 4,854 (91.45%)**, zero address drift. **139 more** matches reach 95%.
+
+- [ ] Verify the depth-buffer row copy in `func_1512E5F0`, including the caller and display-list output.
+
 ## Three-point effect emitter - 2026-12-16
 
 [Note 3147](WORKING_NOTES/3147-game-point-emitter-match-20261216.md) covers `func_150FA520`. Three callers select the point used for a trail, a burst and a particle. All 328 words match with 113 guarded changes.
 
 Total **5,111 / 5,527 (92.47%)**, Game **4,438 / 4,854 (91.43%)**, zero address drift. **140 more** matches reach 95%.
 
-- [ ] Recover `func_150FAE18` and verify the model and eight glyph allocations.
+- [x] Recover `func_150FAE18` and verify the model and eight glyph allocations.
 
 ## Paired attachment constructor - 2026-12-16
 

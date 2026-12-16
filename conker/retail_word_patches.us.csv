@@ -58127,3 +58127,120 @@ generated_126F60,func_150FA520,0x490,0x25290000,0x256B0000,R_MIPS_LO16:D_800A548
 generated_126F60,func_150FA520,0x494,0x8D210000,0x8D610000,-,-,Rotate three particle and burst temporaries,,,false
 generated_126F60,func_150FA520,0x49C,0x8D2C0004,0x8D6C0004,-,-,Rotate three particle and burst temporaries,,,false
 generated_126F60,func_150FA520,0x4A4,0x8D210008,0x8D610008,-,-,Rotate three particle and burst temporaries,,,false
+generated_126F60,func_150FAE18,0x044,0x240F0061,0xA7B1011C,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x048,0x24180003,0x240F0061,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x04C,0x24080002,0x24180003,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x050,0xA3AF00C4,0x24080002,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x054,0xA3B800C5,0xA3AF00C4,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x058,0xA3A800C7,0xA3B800C5,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x05C,0x3C0B0020,0xA3A800C7,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x060,0x3C0C0006,0x3C0B0020,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x064,0x24190004,0x3C0C0006,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x068,0x240900A5,0x24190004,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x06C,0x240A0017,0x240900A5,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x070,0x356B0405,0x240A0017,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x074,0x358C0200,0x356B0405,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x078,0x240D0008,0x358C0200,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x07C,0x240E0001,0x240D0008,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x080,0x240F0038,0x240E0001,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x084,0x24180080,0x240F0038,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x088,0x240800FF,0x24180080,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x08C,0xA3B900C6,0x240800FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x090,0xAFA900CC,0xA3B900C6,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x094,0xAFAA00D0,0xAFA900CC,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x098,0xAFAB00D8,0xAFAA00D0,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x09C,0xAFAC00DC,0xAFAB00D8,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0A0,0xA3AD00F1,0xAFAC00DC,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0A4,0xAFAE00E0,0xA3AD00F1,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0A8,0xAFAF00E4,0xAFAE00E0,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0AC,0xAFB800E8,0xAFAF00E4,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0B0,0xA3A800F4,0xAFB800E8,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0B4,0x24190020,0xA3A800F4,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0B8,0x240900FF,0x24190020,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0BC,0x240A00FF,0x240900FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0C0,0x240B00FF,0x240A00FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0C4,0x240C00FF,0x240B00FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0C8,0x240D00FF,0x240C00FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0CC,0x240E00FF,0x240D00FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0D0,0x240F00FF,0x240E00FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0D4,0x24180001,0x240F00FF,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0D8,0x3C080000,0x24180001,R_MIPS_HI16:D_800A5480,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0DC,0xA7B1011C,0x3C080000,-,R_MIPS_HI16:D_800A5480,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0E4,0xAFB900EC,0xA3A000C8,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0E8,0xA3A000C8,0xA7B100CA,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0EC,0xA7B100CA,0xAFA000D4,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0F0,0xAFA000D4,0xA3A000F0,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x0F4,0xA3A000F0,0xAFB900EC,-,-,Schedule independent model and lifetime stores,,,false
+generated_126F60,func_150FAE18,0x198,0x3C0F0000,0x44811000,R_MIPS_HI16:D_800A1D20,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x19C,0x44811000,0x44806000,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1A0,0x25EF0000,0x27B20054,R_MIPS_LO16:D_800A1D20,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1A4,0x8DE10000,0x27B3011C,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1A8,0x27B20054,0x3C0F0000,-,R_MIPS_HI16:D_800A1D20,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1AC,0x44806000,0x25EF0000,-,R_MIPS_LO16:D_800A1D20,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1B0,0xAE410000,0x8DE10000,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1B4,0x8DEA0004,0x24080019,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1B8,0x24080019,0x240B00FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1BC,0x240B00FF,0xAE410000,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1C0,0xAE4A0004,0x8DEA0004,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1C4,0x8DE10008,0x24090029,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1C8,0x24090029,0x2419000A,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1CC,0x2419000A,0xAE4A0004,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1D0,0xAE410008,0x8DE10008,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1D4,0x8DEA000C,0x240C00FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1D8,0x3C014278,0x240D00FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1DC,0x44812000,0xAE410008,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1E0,0xAE4A000C,0x8DEA000C,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1E4,0x3C01C282,0x3C014278,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1E8,0xA7A80080,0x44812000,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1EC,0xA3AB0083,0xAE4A000C,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1F0,0x240C00FF,0x3C01C282,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1F4,0x240D00FF,0xA7A80080,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1F8,0x240E00FF,0xA3AB0083,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x1FC,0x241800FF,0x240E00FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x200,0x240F00FF,0x241800FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x204,0x4481B000,0x240F00FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x208,0xA7A9007C,0x4481B000,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x20C,0xA7B9007E,0xA7A9007C,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x210,0xA3AC0084,0xA7B9007E,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x214,0xA3AD0085,0xA3AC0084,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x218,0xA3AE0086,0xA3AD0085,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x21C,0xA3B80087,0xA3AE0086,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x220,0xA3AF0088,0xA3B80087,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x224,0x3C080020,0xA3AF0088,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x228,0x3C0B0006,0x3C080020,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x22C,0x3C0141C6,0x3C0B0006,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x230,0xA7B1007A,0x3C0141C6,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x234,0x240A00FF,0xA7B1007A,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x238,0x240900FF,0x240A00FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x23C,0x241900FF,0x240900FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x240,0x35080405,0x241900FF,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x244,0x356B0200,0x35080405,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x248,0x240C0007,0x356B0200,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x24C,0x240D0019,0x240C0007,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x250,0x240E0022,0x240D0019,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x254,0x24180080,0x240E0022,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x258,0x240F0020,0x24180080,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x25C,0x4481A000,0x240F0020,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x260,0x27B3011C,0x4481A000,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x264,0xA3A00082,0xE7A00070,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x268,0xA3AA0089,0xE7A00074,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x26C,0xA3A9008A,0xA3A00082,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x270,0xA3B9008B,0xA3AA0089,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x274,0xAFA0008C,0xA3A9008A,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x278,0xAFA80090,0xA3B9008B,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x27C,0xAFAB0094,0xAFA0008C,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x280,0xA3A000A8,0xAFA80090,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x284,0xA3AC00A9,0xAFAB0094,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x288,0xAFAD0098,0xA3A000A8,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x28C,0xAFAE009C,0xA3AC00A9,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x290,0xAFB800A0,0xAFAD0098,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x294,0xAFAF00A4,0xAFAE009C,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x298,0xA3A000AC,0xAFB800A0,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x29C,0x27B10068,0xAFAF00A4,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x2A0,0x00008025,0xA3A000AC,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x2A4,0xE7A00070,0xE7A200B0,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x2A8,0xE7A00074,0xE7A200B4,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x2AC,0xE7A200B0,0xE7AC00B8,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x2B0,0xE7A200B4,0xE7AC00BC,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x2B4,0xE7AC00B8,0x27B10068,-,-,Schedule independent glyph settings and table snapshot,,,false
+generated_126F60,func_150FAE18,0x2B8,0xE7AC00BC,0x00008025,-,-,Schedule independent glyph settings and table snapshot,,,false
