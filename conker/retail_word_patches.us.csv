@@ -57820,3 +57820,6 @@ generated_111670,func_150E5810,0x074,0x27A20074,0x10A00077,-,-,Schedule the tria
 generated_111670,func_150E5810,0x078,0x27A40098,0x27A20074,-,-,Schedule the triangle null test before independent plane address setup,,,false
 generated_111670,func_150E5810,0x07C,0x10A00075,0x00A01825,-,-,Schedule the triangle null test before independent plane address setup,,,false
 generated_111670,func_150E5810,0x080,0x00A01825,0x27A40098,-,-,Schedule the triangle null test before independent plane address setup,,,false
+generated_112F90,func_150E5AE0,0x254,0x4481F000,0x4481B000,-,-,Keep the five degree tolerance in f22 across both angle comparisons,,,false
+generated_112F90,func_150E5AE0,0x2A0,0x461EC281,0x4616C281,-,-,Keep the five degree tolerance in f22 across both angle comparisons,,,false
+generated_112F90,func_150E5AE0,0x2B4,0x461EC100,0x4616C100,-,-,Keep the five degree tolerance in f22 across both angle comparisons,,,false

@@ -1,12 +1,20 @@
 # Update Log
 
+## Timed quad emitter - 2026-12-16
+
+[Note 3131](WORKING_NOTES/3131-game-timed-quad-emitter-match-20261216.md) covers `func_150E5AE0`. The entire slot matches retail. Correcting the caller declaration left its object byte-identical.
+
+Total **5,095 / 5,527 (92.18%)**, Game **4,422 / 4,854 (91.10%)**, zero address drift. **156 more** matches reach 95%.
+
+- [ ] Recover `func_150E63A0` and verify both copies in `generated_113480`.
+
 ## Ground contact - 2026-12-16
 
 [Note 3130](WORKING_NOTES/3130-game-ground-contact-match-20261216.md) covers `func_150E5810`, the last unmatched routine in `generated_111670`. All nine slots now match retail, including alignment.
 
 Total **5,094 / 5,527 (92.17%)**, Game **4,421 / 4,854 (91.08%)**, zero address drift. **157 more** matches reach 95%.
 
-- [ ] Recover `func_150E5AE0` and check the timers, random draws and camera-relative calculations.
+- [x] Recover `func_150E5AE0` and check the timers, random draws and camera-relative calculations.
 
 ## Ground follow-up - 2026-12-16
 

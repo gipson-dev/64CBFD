@@ -10,7 +10,7 @@ extern u8 *D_800DBEF4;
 
 /* Non-matching placeholders for the text-only asm slice asm/117490.s. */
 
-s32 func_150E5AE0();
+void func_150E5AE0(void);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150E9FE0.s")
 
