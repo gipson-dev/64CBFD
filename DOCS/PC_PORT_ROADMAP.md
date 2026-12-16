@@ -1,12 +1,20 @@
 # PC Port Roadmap located in another project folder
 
+## Height mesh - 2026-12-16
+
+[Note 3155](WORKING_NOTES/3155-game-height-mesh-match-20261216.md) covers `func_15182C5C`. All 191 words match directly from C. Two of the four functions in this file now match.
+
+Total **5,119 / 5,527 (92.62%)**, Game **4,446 / 4,854 (91.59%)**, zero address drift. **132 more** matches reach 95%.
+
+- [ ] Check the ten-point arc and straight-line fallback in `func_151B3FDC`.
+
 ## Player effect spawn - 2026-12-16
 
 [Note 3154](WORKING_NOTES/3154-game-player-effect-spawn-match-20261216.md) covers `func_15174690`. All 164 instructions match directly from C. Both routines in the file now match.
 
 Total **5,118 / 5,527 (92.60%)**, Game **4,445 / 4,854 (91.57%)**, zero address drift. **133 more** matches reach 95%.
 
-- [ ] Verify vertex interpolation and the callback table for `func_15182C5C`.
+- [x] Verify vertex interpolation and the callback table for `func_15182C5C`.
 
 ## Transformed effect - 2026-12-16
 
