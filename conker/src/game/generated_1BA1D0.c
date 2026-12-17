@@ -1461,8 +1461,74 @@ s32 func_15190F9C(u8 *state) {
     return 1;
 }
 
-s32 func_1519108C() {
-    return 0;
+extern f32 D_800DD1E8[];
+extern f32 D_800DD1D8[];
+extern f32 D_800BE9A8;
+extern f32 D_800A8018;
+f32 sinf(f32);
+f32 cosf(f32);
+
+/* Tilt the quad by the projected endpoint displacement for the selected view. */
+Vtx *func_1519108C(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 cosine, sine;
+    f32 across, down, along, rise;
+    f32 projection, sign;
+    f32 angleLimit, angle;
+    u8 fresh;
+
+    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
+            memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    /* Clamp the angle before applying the direction of the tilt. */
+    sign = -1.0f;
+    projection = (D_800DD1E8[view] * (*(f32 *)(actor + 0x40) - *(f32 *)(actor + 0x34)) -
+                  (*(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C)) * D_800DD1D8[view]) * D_800BE9A8;
+    if (projection < 0.0f) {
+        sign = 1.0f;
+        projection = -projection;
+    }
+    angle = *(f32 *)(actor + 0x12C) * sqrtf(projection);
+    angleLimit = D_800A8018;
+    if (angle > angleLimit) {
+        angle = angleLimit;
+    }
+    angle *= sign;
+    sine = sinf(angle);
+    cosine = cosf(angle);
+    across = *(f32 *)(actor + 0x2C) * cosine;
+    rise = *(f32 *)(actor + 0x2C) * sine;
+    down = *(f32 *)(actor + 0x30) * cosine;
+    along = *(f32 *)(actor + 0x30) * sine;
+
+    cursor[0].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * -across);
+    cursor[0].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + rise);
+    cursor[0].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * -across);
+    cursor[0].v.flag = 0;
+
+    cursor[1].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * across);
+    cursor[1].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) - rise);
+    cursor[1].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * across);
+    cursor[1].v.flag = 0;
+
+    cursor[2].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * (across - along));
+    cursor[2].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) - rise - down);
+    cursor[2].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * (across - along));
+    cursor[2].v.flag = 0;
+
+    cursor[3].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * -(across + along));
+    cursor[3].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + rise - down);
+    cursor[3].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * -(across + along));
+    cursor[3].v.flag = 0;
+    return first;
 }
 
 /* Reset active entries, reseed their live actor timers, then clear the owner list. */

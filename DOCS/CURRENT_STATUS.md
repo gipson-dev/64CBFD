@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Tilted quad - 2026-12-16
+
+[Note 3163](WORKING_NOTES/3163-game-tilted-quad-match-20261216.md) covers `func_1519108C`. Its 221 words match directly from C. The file now has 55 of 61 functions byte-exact.
+
+Total **5,127 / 5,527 (92.76%)**, Game **4,454 / 4,854 (91.76%)**, zero address drift. **124 more** matches reach 95%.
+
+- [x] Verify the signed tilt, angle limit and all four vertices through slot 13 of `D_80089E1C`.
+- [ ] Check the 245-word callback `func_1518E73C` at slot 5 against the same dispatcher.
+
 ## Dual-point endpoint quad - 2026-12-16
 
 [Note 3162](WORKING_NOTES/3162-game-dual-point-endpoint-quad-match-20261216.md) covers `func_1518EB10`. Its 273 words match directly from C. The file now has 54 of 61 functions byte-exact.
