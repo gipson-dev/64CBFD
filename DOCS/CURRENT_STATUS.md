@@ -1,12 +1,20 @@
 # Current Decomp Status
 
+## Endpoint quad - 2026-12-16
+
+[Note 3160](WORKING_NOTES/3160-game-endpoint-quad-match-20261216.md) covers `func_15197C10`. All 273 words match directly from C. The file now has 64 of 69 functions byte-exact.
+
+Total **5,124 / 5,527 (92.71%)**, Game **4,451 / 4,854 (91.70%)**, zero address drift. **127 more** matches reach 95%.
+
+- [ ] Recover `func_15197148` and verify the callback at `D_8008A2A4[2]`.
+
 ## Ring segment spawn - 2026-12-16
 
 [Note 3159](WORKING_NOTES/3159-game-ring-segment-spawn-match-20261216.md) covers `func_15198110`. The 280 words match with 25 scheduling guards. The file now has 63 of 69 functions byte-exact.
 
 Total **5,123 / 5,527 (92.69%)**, Game **4,450 / 4,854 (91.68%)**, zero address drift. **128 more** matches reach 95%.
 
-- [ ] Recover `func_15197C10` and check the view callback at `D_80089E1C[9]`.
+- [x] Recover `func_15197C10` and check the view callback at `D_80089E1C[9]`.
 
 ## Ring list callback - 2026-12-16
 
