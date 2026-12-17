@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Dual-point endpoint quad - 2026-12-16
+
+[Note 3162](WORKING_NOTES/3162-game-dual-point-endpoint-quad-match-20261216.md) covers `func_1518EB10`. Its 273 words match directly from C. The file now has 54 of 61 functions byte-exact.
+
+Total **5,126 / 5,527 (92.74%)**, Game **4,453 / 4,854 (91.74%)**, zero address drift. **125 more** matches reach 95%.
+
+- [x] Verify both endpoint callbacks through slots 6 and 9 of `D_80089E1C`.
+- [ ] Resolve camera scheduling and register allocation in the private ribbon draft for `func_15197148`. All seven call positions agree, with 418 words still different in the version using the dispatcher signature.
+
 ## Effect descriptor dispatch - 2026-12-16
 
 [Note 3161](WORKING_NOTES/3161-game-effect-descriptor-dispatch-match-20261216.md) covers `func_1518D1C0`. All 328 words match after 156 guarded changes. Four more guards preserve neighboring switch offsets. The file now has 53 of 61 functions byte-exact.
@@ -7,7 +16,7 @@
 Total **5,125 / 5,527 (92.73%)**, Game **4,452 / 4,854 (91.72%)**, zero address drift. **126 more** matches reach 95%.
 
 - [x] Validate all 18 descriptors and recompile the three callers with corrected declarations.
-- [ ] Continue the private `func_15197148` renderer draft. Its 556-word body still differs at 442 words.
+- [x] Continue the private `func_15197148` renderer draft from 442 differences. See Note 3162 for the remaining work.
 
 ## Endpoint quad - 2026-12-16
 
