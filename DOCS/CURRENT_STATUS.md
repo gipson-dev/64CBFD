@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Trail sampler - 2026-12-17
+
+[Note 3189](WORKING_NOTES/3189-game-trail-sampler-match-20261217.md) covers `func_151BC794`. The sampler checks the owner and interpolates positions into a circular buffer. The 191-word match uses 33 guards and no insertions. The file now has 52 of 57 matching functions.
+
+Total **5,153 / 5,527 (93.23%)**, Game **4,480 / 4,854 (92.30%)**, zero address drift. **98 more** matches reach 95%.
+
+- [x] Check slot 10 owner identity, phase wrapping, ring replacement and the caller.
+- [ ] Recover `func_151BD43C` and verify its registration at ROM `0x22E608`.
+
 ## Motion and impact callback - 2026-12-17
 
 [Note 3188](WORKING_NOTES/3188-game-motion-impact-callback-match-20261217.md) covers `func_151B118C`. Motion slot 16 advances detached effects and removes them after an impact. The 187-word match uses 116 guards and two inserted reloads. All 16 functions in the file now match.
@@ -7,7 +16,7 @@
 Total **5,152 / 5,527 (93.22%)**, Game **4,479 / 4,854 (92.27%)**, zero address drift. **99 more** matches reach 95%.
 
 - [x] Check slot 16 motion, impact selection, interpolation precision and removal.
-- [ ] Recover `func_151BC794` in slot 10 of `D_8008A23C` and test the caller.
+- [x] Recover `func_151BC794` in slot 10 of `D_8008A23C` and test the caller.
 
 ## Joint child emitter - 2026-12-17
 

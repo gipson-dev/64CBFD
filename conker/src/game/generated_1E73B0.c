@@ -401,8 +401,90 @@ s32 func_151BC64C(RingOwner151BC64C *owner) {
     return 1;
 }
 
-s32 func_151BC794() {
-    return 0;
+typedef struct {
+    u8 *owner;
+    u8 identity, pad05[3];
+    EffectPosition151BC104 previous;
+    f32 pending, age, distance, phase;
+} TrailState151BC794;
+
+typedef struct {
+    EffectPosition151BC104 position;
+    s16 timer;
+    u8 fade, pad0F;
+    f32 phase;
+} TrailEntry151BC794;
+
+extern f32 D_800AA848, D_800AA84C, D_800BE9A4;
+f32 func_15143E64(f32 *);
+
+/* Sample the owner's motion into the trail ring. The aging pass drains an orphaned trail. */
+s32 func_151BC794(u8 *actor) {
+    TrailState151BC794 *state;
+    TrailEntry151BC794 *entries;
+    /* The owner is no longer needed when we begin writing ring entries. */
+    union { u8 *owner; TrailEntry151BC794 *entry; } cursor;
+    EffectPosition151BC104 delta, step;
+    f32 distance;
+    EffectPosition151BC104 position;
+    f32 age, phase, ageStep, phaseStep, reciprocal;
+    volatile f32 pending;
+
+    state = *(TrailState151BC794 **)(actor + 0x98);
+    entries = *(TrailEntry151BC794 **)(actor + 0x94);
+    cursor.owner = state->owner;
+    if (*(s32 *)cursor.owner == 0 || state->identity != cursor.owner[0x3B]) {
+        *(u16 *)(actor + 0x1E) |= 8;
+        return 1;
+    }
+    *(f32 *)(actor + 0x10) = *(f32 *)(cursor.owner + 0x14);
+    *(f32 *)(actor + 0x14) = *(f32 *)(cursor.owner + 0x18);
+    *(f32 *)(actor + 0x18) = *(f32 *)(cursor.owner + 0x1C);
+    delta.x = *(f32 *)(actor + 0x10) - state->previous.x;
+    delta.y = *(f32 *)(actor + 0x14) - state->previous.y;
+    delta.z = *(f32 *)(actor + 0x18) - state->previous.z;
+    distance = func_15143E64(&delta.x);
+    state->pending += distance * D_800AA848 * D_800BE9A4;
+    state->distance += distance * D_800AA84C;
+    if ((pending = state->pending) > 1.0f) {
+        reciprocal = 1.0f / pending;
+        age = state->age + D_800BE9A4;
+        position = state->previous;
+        distance = state->phase;
+        phase = distance;
+        distance = state->distance - distance;
+        ageStep = -(age * reciprocal);
+        step.x = delta.x * reciprocal;
+        step.y = delta.y * reciprocal;
+        step.z = delta.z * reciprocal;
+        phaseStep = distance * reciprocal;
+        do {
+            cursor.entry = &entries[*(s8 *)(actor + 0x2E)];
+            cursor.entry->position = position;
+            cursor.entry->timer = 12;
+            cursor.entry->fade = 100;
+            cursor.entry->phase = phase;
+            while (cursor.entry->phase > 16384.0f) cursor.entry->phase -= 32768.0f;
+            ++*(s8 *)(actor + 0x2E);
+            if (actor[0x25] == *(s8 *)(actor + 0x2E)) actor[0x2E] = 0;
+            ++*(s8 *)(actor + 0x2C);
+            if (*(s8 *)(actor + 0x2D) == *(s8 *)(actor + 0x2E)) {
+                ++*(s8 *)(actor + 0x2D);
+                if (actor[0x25] == *(s8 *)(actor + 0x2D)) actor[0x2D] = 0;
+                --*(s8 *)(actor + 0x2C);
+            }
+            phase += phaseStep;
+            position.x += step.x;
+            position.y += step.y;
+            position.z += step.z;
+            age += ageStep;
+            state->pending -= 1.0f;
+        } while (state->pending > 1.0f);
+        state->previous = position;
+        state->phase = phase;
+        state->age = age;
+    }
+    return 1;
 }
 
 s32 func_151BCA90() {
@@ -763,7 +845,6 @@ __attribute__((__may_alias__))
 extern MaskEffectOwner1E73B0 D_800D1548[];
 s32 func_151BEE94(u8 *);
 void func_1515C1A0(struct127 *, struct17 *, f32 *, f32 *);
-f32 func_15143E64(f32 *);
 void func_15085710(s16, s16, s32);
 u16 func_10010F30(s32, u16, u8, s16, u8);
 void func_151BF340(u8, s32);
