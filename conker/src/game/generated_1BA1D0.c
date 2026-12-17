@@ -1637,8 +1637,92 @@ void func_15191400(ActiveResetOwner15191400 *owner) {
     bzero(owner->entries, 0x2D0);
 }
 
-s32 func_15191520() {
-    return 0;
+typedef struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags;
+    u8 state;
+    u16 pad1E;
+    s32 value;
+} HeightResult71820;
+
+extern f32 D_800A801C, D_800A8020;
+s32 func_1514672C(struct17 *);
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+void func_151DBCBC(u8, f32, s16, s16 *, struct17 *, u8, s32);
+void func_151D9B8C(u8, f32, u8, s16 *, struct17 *, s16, u8, u8, u8, u8, s32);
+void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
+
+/* Advance both endpoints and retire the record after a ground impact. */
+s32 func_15191520(u8 *record) {
+    struct ImpactMotion15191520 {
+        f32 vx, vy, vz, acceleration, damping;
+        u8 retained14[4];
+        f32 blend;
+        u8 retained1C[0x1C];
+        HeightResult71820 hit;
+        u8 type;
+    } *motion = (void *)(record + 0x110);
+    f32 dz, dy, dx;
+    s8 keep = 1;
+    f32 oldY, oldZ, oldX;
+
+    oldY = *(f32 *)(record + 0x38);
+    oldX = motion->vx;
+    oldZ = motion->vz;
+    motion->vx *= motion->damping * D_800BE9A4;
+    motion->vz *= motion->damping * D_800BE9A4;
+
+    /* Average horizontal speeds and integrate the vertical acceleration. */
+    dx = (motion->vx + oldX) * 0.5f * D_800BE9A4;
+    dy = motion->vy * D_800BE9A4 + (motion->acceleration * D_800BE9A4) * D_800BE9A4 * 0.5f;
+    dz = (motion->vz + oldZ) * 0.5f * D_800BE9A4;
+    motion->vy += motion->acceleration * D_800BE9A4;
+
+    *(f32 *)(record + 0x34) += dx;
+    *(f32 *)(record + 0x38) += dy;
+    *(f32 *)(record + 0x3C) += dz;
+    *(f32 *)(record + 0x40) += dx;
+    *(f32 *)(record + 0x44) += dy;
+    *(f32 *)(record + 0x48) += dz;
+
+    /* Scale the separation after translating the pair. */
+    *(f32 *)(record + 0x40) =
+        (*(f32 *)(record + 0x40) - *(f32 *)(record + 0x34)) * motion->blend + *(f32 *)(record + 0x34);
+    *(f32 *)(record + 0x44) =
+        (*(f32 *)(record + 0x44) - *(f32 *)(record + 0x38)) * motion->blend + *(f32 *)(record + 0x38);
+    *(f32 *)(record + 0x48) =
+        (*(f32 *)(record + 0x48) - *(f32 *)(record + 0x3C)) * motion->blend + *(f32 *)(record + 0x3C);
+
+    {
+        struct17 point;
+
+        /* Test the lower edge from the previous height to the updated height. */
+        point.unk0 = *(f32 *)(record + 0x34);
+        point.unk4 = oldY - *(f32 *)(record + 0x30);
+        point.unk8 = *(f32 *)(record + 0x3C);
+        if (!func_1514672C(&point)) {
+            return 0;
+        }
+        if (func_15046C80(&point.unk0, 0, *(f32 *)(record + 0x38) - *(f32 *)(record + 0x30), &motion->hit)) {
+            point.unk4 = motion->hit.height;
+            if (motion->hit.state == 3) {
+                func_151DBCBC(motion->type, *(f32 *)(record + 0x30) * *(f32 *)(record + 0x2C) * 0.25f,
+                              record[0x5C], motion->hit.vertices, &point, record[0xC], record[1]);
+            } else if (func_150ADA20() & 1) {
+                func_151D9B8C(motion->type, *(f32 *)(record + 0x30) * *(f32 *)(record + 0x2C) * D_800A801C,
+                              record[0x5C], motion->hit.vertices, &point, (u32)func_150ADA20() % 41 + 80,
+                              1, 1, 0, record[0xC], record[1]);
+            } else {
+                func_151DAB58(motion->type, *(f32 *)(record + 0x30) * *(f32 *)(record + 0x2C) * D_800A8020,
+                              record[0x5C], &point, 1, record[0xC], record[1]);
+            }
+            keep = 0;
+        }
+    }
+    return keep;
 }
 
 s32 func_1519187C(u8 *arg0) {

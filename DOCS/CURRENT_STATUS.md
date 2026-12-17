@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Record impact callback - 2026-12-16
+
+[Note 3165](WORKING_NOTES/3165-game-record-impact-match-20261216.md) covers `func_15191520`. All 215 words match directly from C. The file now has 57 of 61 functions byte-exact.
+
+Total **5,129 / 5,527 (92.80%)**, Game **4,456 / 4,854 (91.80%)**, zero address drift. **122 more** matches reach 95%.
+
+- [x] Verify both endpoints, height queries and three impact paths through `D_80089CB8[13]`.
+- [ ] Compare `func_151B14AC` at `D_80089E1C[16]` with the slot 13 vertex callback.
+
 ## Byte-angle quad - 2026-12-16
 
 [Note 3164](WORKING_NOTES/3164-game-byte-angle-quad-match-20261216.md) covers `func_1518E73C`. Of 245 words, 236 match directly from C and nine use expected-word checks. The file now has 56 of 61 functions byte-exact.
@@ -7,7 +16,7 @@
 Total **5,128 / 5,527 (92.78%)**, Game **4,455 / 4,854 (91.78%)**, zero address drift. **123 more** matches reach 95%.
 
 - [x] Verify the unsigned angle conversion, retained vertex flags and slot 5 dispatch.
-- [ ] Recover `func_15191520` and check its registration at `0x80089CEC`.
+- [x] Recover `func_15191520` and check its registration at `0x80089CEC`. See Note 3165.
 
 ## Tilted quad - 2026-12-16
 
