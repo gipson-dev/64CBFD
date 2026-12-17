@@ -595,8 +595,90 @@ s32 func_151BD42C(u8 *arg0) {
     return 1;
 }
 
-s32 func_151BD43C() {
-    return 0;
+typedef struct { u8 id, kind, pad02[10], slot, pad0D[15]; u8 *owner; u8 pad20[84]; f32 speed; } Segment151BD43C;
+typedef struct {
+    u32 mode, extra;
+    s16 type, lifetime;
+    u32 field0C, field10;
+    u8 start[4], end[4], opacity, preset;
+    s16 width, height, speed;
+    f32 fall, sizeX, sizeY;
+    EffectPosition151BC104 offset, origin, velocity;
+    f32 angle;
+    u32 flags, pad5C;
+    u8 first, second, action;
+    s8 x, y;
+    u8 count, pad66[10];
+} TrailParticle151BD43C;
+
+extern f32 D_800AA854, D_800AA858, D_800AA85C;
+void *func_15130374(void *, u8, s32, u8, s32);
+
+/* Emit a particle along the segment, retaining the owner and its identity. */
+void func_151BD43C(f32 *start, f32 *end, f32 *startStep, f32 *endStep,
+                   f32 fraction, Segment151BD43C *effect) {
+    TrailParticle151BD43C p;
+    f32 payload;
+    u32 pad40;
+    OwnerIdentity151BC104 link;
+    u8 *created;
+    u8 *parent;
+    s32 flag;
+
+    parent = effect->owner;
+    if ((parent[0x74] & 15) == 15) return;
+    p.preset = 41;
+    p.type = 0xE03;
+    p.mode = 0x200005;
+    p.extra = 0;
+    p.field0C = 0;
+    p.field10 = 0;
+    p.angle = (func_150ADA68() * 251.0f + 44.0f) * D_800AA854;
+    p.width = 20;
+    p.height = 12;
+    flag = ((u32)func_150ADA20() & 1) ? 0x40 : 0;
+    /* Keep the six independent mode bits visible to IDO. */
+    p.flags = (((u32)func_150ADA20() & 1) ? 0x80 : 0) | 7 | flag |
+        0x200 | 0x400 | 0x800 | 0x1000 | 0x4000 | 0x8000;
+    payload = D_800AA858;
+    p.first = 3;
+    p.second = 3;
+    p.x = -1;
+    p.y = -1;
+    p.count = 7;
+    p.speed = 34;
+    p.start[0] = 221;
+    p.start[1] = 211;
+    p.start[2] = 205;
+    p.start[3] = 255;
+    p.end[0] = 87;
+    p.end[1] = 85;
+    p.end[2] = 90;
+    p.fall = D_800AA85C;
+    p.end[3] = (u32)func_150ADA20() % 156 + 100;
+    p.opacity = 255;
+    p.lifetime = (u32)func_150ADA20() % 18 + 25;
+    p.sizeX = p.sizeY = func_150ADA68() * 53.0f + 49.0f;
+    p.velocity.x = (end[0] - start[0]) * effect->speed;
+    p.velocity.y = (end[1] - start[1]) * effect->speed;
+    p.velocity.z = (end[2] - start[2]) * effect->speed;
+    p.offset.x = start[0] - *(f32 *)(effect->owner + 0x14);
+    p.offset.y = start[1] - *(f32 *)(effect->owner + 0x18);
+    p.offset.z = start[2] - *(f32 *)(effect->owner + 0x1C);
+    p.offset.x += p.velocity.x * fraction;
+    p.offset.y += p.velocity.y * fraction;
+    p.offset.z += p.velocity.z * fraction;
+    link.owner = effect->owner;
+    link.identity = (effect->owner)[0x3B];
+    p.action = 19;
+    p.origin.x = *(f32 *)(effect->owner + 0x14);
+    p.origin.y = *(f32 *)(effect->owner + 0x18);
+    p.origin.z = *(f32 *)(effect->owner + 0x1C);
+    created = func_15130374(&p, 1, 16, effect->slot, effect->kind);
+    if (created != NULL) {
+        memcpy(created + 0xA8, &payload, 4);
+        memcpy(created + 0xB0, &link, 8);
+    }
 }
 
 f32 func_151BD750(u8 *arg0) {

@@ -1,5 +1,14 @@
 # Documentation
 
+## Segment emitter - 2026-12-17
+
+[Note 3190](WORKING_NOTES/3190-game-segment-emitter-match-20261217.md) covers `func_151BD43C`. All 197 words and 15 relocations match directly from C. The retail caller remains a placeholder in production.
+
+Total **5,154 / 5,527 (93.25%)**, Game **4,481 / 4,854 (92.32%)**, zero address drift. **97 more** matches reach 95%.
+
+- [x] Recover the segment emitter and verify its retail caller, descriptor and owner link.
+- [ ] Recover `func_151BA084` at ROM table entry `0x22E6F4`.
+
 ## Trail sampler - 2026-12-17
 
 [Note 3189](WORKING_NOTES/3189-game-trail-sampler-match-20261217.md) covers `func_151BC794`. The sampler checks the owner and interpolates positions into a circular buffer. The 191-word match uses 33 guards and no insertions. The file now has 52 of 57 matching functions.
@@ -7,7 +16,7 @@
 Total **5,153 / 5,527 (93.23%)**, Game **4,480 / 4,854 (92.30%)**, zero address drift. **98 more** matches reach 95%.
 
 - [x] Check slot 10 owner identity, phase wrapping, ring replacement and the caller.
-- [ ] Recover `func_151BD43C` and verify its registration at ROM `0x22E608`.
+- [x] Recover `func_151BD43C` and verify its registration at ROM `0x22E608`.
 
 ## Motion and impact callback - 2026-12-17
 
