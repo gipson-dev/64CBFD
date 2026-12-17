@@ -391,8 +391,98 @@ void func_151B1AB0(u8 * volatile arg0) {
     }
 }
 
-s32 func_151B1B34() {
-    return 0;
+typedef struct {
+    u32 flags, field04;
+    s16 mode, lifetime;
+    s32 field0C, field10;
+    u8 color[9], style;
+    s16 field1E, field20, field22;
+    f32 scale, width, height;
+    f32 position[3], velocity[3], acceleration[3];
+    f32 field54;
+    u32 renderFlags, field5C;
+    s8 callbacks[4];
+    u8 reserved64[8];
+} PairedParticle;
+extern f32 D_800BE9A4;
+extern TrailPoint151B0050 D_8008FAD0, D_8008FADC;
+void func_15143874(s16, f32, f32 *, f32 *);
+void *func_15130374(void *, u8, s32, u8, s32);
+
+/* Emit around one of two attachment points, consuming pending units even without a transform. */
+void func_151B1B34(u8 *record) {
+    Generated1DD500Payload *state;
+    TrailPoint151B0050 *origin;
+    PairedParticle p;
+    s16 angle;
+    f32 payload;
+    TrailPoint151B0050 first, second;
+
+    state = (Generated1DD500Payload *)(record + 0x28);
+    state->value += (697.0f + func_150ADA68() * 342.0f) * 0.001f * D_800BE9A4;
+    if (state->value > 1.0f) {
+        if (*(u8 **)((u8 *)state->owner + 0x1D4) != NULL) {
+            TrailPoint151B0050 localFirst = D_8008FAD0;
+            func_15143134(&localFirst.x, &first.x, *(u8 **)((u8 *)state->owner + 0x1D4) + 0x800);
+            {
+                TrailPoint151B0050 localSecond = D_8008FADC;
+                func_15143134(&localSecond.x, &second.x, *(u8 **)((u8 *)state->owner + 0x1D4) + 0x640);
+            }
+
+            p.style = 41;
+            p.mode = 0xE03;
+            p.flags = 0x200005;
+            p.color[4] = 176;
+            p.color[5] = 160;
+            p.color[6] = 42;
+            p.color[0] = 64;
+            p.color[1] = 11;
+            p.color[2] = 106;
+            p.field04 = 0;
+            p.field0C = 0;
+            p.field10 = 0;
+            p.color[3] = 255;
+            p.color[8] = 255;
+            p.callbacks[0] = 3;
+            p.callbacks[1] = 3;
+            p.field54 = 0.0f;
+            p.renderFlags = 0xE05;
+            p.callbacks[2] = 10;
+            p.callbacks[3] = -1;
+            p.field1E = 30;
+            p.field20 = 8;
+            p.field22 = 50;
+            p.scale = 1.02700007f;
+            payload = 0.9240000248f;
+            do {
+                u8 *created;
+                s32 heading;
+                p.lifetime = func_150ADA20() % 41U + 30;
+                p.color[7] = func_150ADA20() % 156U + 100;
+                p.width = p.height = func_150ADA68() * 104.0f + 199.0f;
+                origin = (func_150ADA20() & 1) ? &first : &second;
+                heading = *(u16 *)((u8 *)state->owner + 0x7A);
+                heading = ((heading >> 8) + 64) & 255;
+                angle = func_150ADA20() % 100U + heading - 49;
+                func_15143874(angle, 36.0f, &p.position[0], &p.position[2]);
+                p.position[1] = 0.0f;
+                p.position[0] += origin->x;
+                p.position[1] = origin->y;
+                p.position[2] += origin->z;
+                func_15143874(angle, (func_150ADA68() * 1497.0f + 995.0f) * 0.01f,
+                              &p.acceleration[0], &p.acceleration[2]);
+                p.acceleration[1] = 0.0f;
+                p.renderFlags &= ~0xC0;
+                if (func_150ADA20() & 1) p.renderFlags |= 0x40;
+                if (func_150ADA20() & 1) p.renderFlags |= 0x80;
+                created = func_15130374(&p, 1, 4, record[12], record[1]);
+                if (created != NULL) memcpy(created + 0xA8, &payload, 4);
+                state->value -= 1.0f;
+            } while (state->value > 1.0f);
+        } else {
+            while (state->value > 1.0f) state->value -= 1.0f;
+        }
+    }
 }
 
 /* Only the record payload's identity word and saved key are exposed. */

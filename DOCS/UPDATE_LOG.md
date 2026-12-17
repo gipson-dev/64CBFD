@@ -1,5 +1,14 @@
 # Update Log
 
+## Paired attachment particle emitter - 2026-12-17
+
+[Note 3186](WORKING_NOTES/3186-game-paired-attachment-particle-emitter-match-20261217.md) covers `func_151B1B34`. Slot 21 transforms two local points and emits particles from either one. All 286 words match after three scheduling guards. The other 15 functions in the file are unchanged.
+
+Total **5,150 / 5,527 (93.18%)**, Game **4,477 / 4,854 (92.23%)**, zero address drift. **101 more** matches reach 95%.
+
+- [x] Verify slot 21, including missing transforms, failed creation and payload copies.
+- [ ] Recover `func_151B0B88` in slot 19 and verify its effect submissions.
+
 ## Owner trail particle emitter - 2026-12-17
 
 [Note 3185](WORKING_NOTES/3185-game-owner-trail-particle-emitter-match-20261217.md) covers `func_150D54C8`. Slot 56 validates the owner, checks the low five flag bits and emits particles along either side. All 297 words match after 19 guards exchange two saved registers. All 17 slots in this file now match.
@@ -7,7 +16,7 @@
 Total **5,149 / 5,527 (93.16%)**, Game **4,476 / 4,854 (92.21%)**, zero address drift. **102 more** matches reach 95%.
 
 - [x] Verify slot 56, including stale owners, motion fallback and both emission sides.
-- [ ] Recover `func_151B1B34` in slot 21 and verify its effect submissions.
+- [x] Recover `func_151B1B34` in slot 21 and verify its effect submissions.
 
 ## Preset particle emitter - 2026-12-17
 

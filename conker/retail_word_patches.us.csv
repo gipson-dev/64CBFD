@@ -58719,3 +58719,6 @@ generated_1028F0,func_150D54C8,0x2B8,0xC62A001C,0xC64A001C,-,-,Swap owner and pa
 generated_1028F0,func_150D54C8,0x450,0xC64A0008,0xC62A0008,-,-,Swap owner and payload saved registers,,,false
 generated_1028F0,func_150D54C8,0x458,0xE6480008,0xE6280008,-,-,Swap owner and payload saved registers,,,false
 generated_1028F0,func_150D54C8,0x45C,0xC6500008,0xC6300008,-,-,Swap owner and payload saved registers,,,false
+generated_1DD500,func_151B1B34,0x364,0x8FAF011C,0xE7B60110,-,-,Schedule vertical acceleration clear before render flags,,,false
+generated_1DD500,func_151B1B34,0x368,0x2401FF3F,0x8FAF011C,-,-,Schedule vertical acceleration clear before render flags,,,false
+generated_1DD500,func_151B1B34,0x36C,0xE7B60110,0x2401FF3F,-,-,Schedule vertical acceleration clear before render flags,,,false
