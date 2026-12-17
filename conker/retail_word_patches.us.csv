@@ -59004,3 +59004,35 @@ generated_1E73B0,func_151BA084,0x378,0x44188000,0x44198000,-,-,Schedule projecte
 generated_1E73B0,func_151BA084,0x380,0xA6180008,0xA6190008,-,-,Schedule projected mesh temporary registers,,,false
 generated_1E73B0,func_151BA084,0x390,0x44194000,0x44094000,-,-,Schedule projected mesh temporary registers,,,false
 generated_1E73B0,func_151BA084,0x398,0xA619000A,0xA609000A,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BB0E0,0x110,0x24080001,0x24030001,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x13C,0x24080002,0x24030002,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x154,0x01041026,0x00641026,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x168,0x01041026,0x00641026,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x16C,0x24080002,0x24030002,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x170,0x01041026,0x00641026,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x184,0x31180002,0x30780002,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x194,0x240304A5,0x240804A5,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x1A0,0xAFA80058,0xAFA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x1B0,0x8FA80058,0x8FA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x1BC,0x00401825,0x00404025,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x1C4,0xAFA30050,0xAFA30058,-,-,Order independent motion mode and sound spills by register,,,false
+generated_1E73B0,func_151BB0E0,0x1C8,0xAFA80058,0xAFA80050,-,-,Order independent motion mode and sound spills by register,,,false
+generated_1E73B0,func_151BB0E0,0x1D8,0x8FA30050,0x8FA30058,-,-,Order independent motion mode and sound spills by register,,,false
+generated_1E73B0,func_151BB0E0,0x1DC,0x8FA80058,0x8FA80050,-,-,Order independent motion mode and sound spills by register,,,false
+generated_1E73B0,func_151BB0E0,0x1F4,0x3064FFFF,0x3104FFFF,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x204,0xAFA80058,0xAFA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x214,0x8FA80058,0x8FA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x220,0x00001825,0x00004025,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x224,0x11000009,0x10600009,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x240,0x240304A8,0x240804A8,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x24C,0x1500000E,0x1460000E,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x274,0x240304A7,0x240804A7,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x288,0x10600025,0x11000025,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x2E0,0x01017825,0x00617825,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x30C,0x3064FFFF,0x3104FFFF,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x378,0xAFA80058,0xAFA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x384,0x8FA80058,0x8FA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x410,0x35180880,0x34780880,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x438,0xAFA80058,0xAFA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x45C,0x8FA80058,0x8FA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB0E0,0x4A8,0x01E8C025,0x01E3C025,-,-,Allocate motion mode and next sound in paired temporaries,,,false

@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Motion sound - 2026-12-17
+
+[Note 3192](WORKING_NOTES/3192-game-motion-sound-match-20261217.md) covers `func_151BB0E0`. The 335-word callback matches with 32 guarded register and spill-order adjustments. All eight calls, the registration routine and the audio dispatcher were verified in the linked image.
+
+Total **5,156 / 5,527 (93.29%)**, Game **4,483 / 4,854 (92.36%)**, zero address drift. **95 more** matches reach 95%.
+
+- [x] Recover the motion sound callback and check when it keeps or retires a sound.
+- [ ] Investigate `func_151BB61C` and its call to `func_150AC9C0`.
+
 ## Mesh projection - 2026-12-17
 
 [Note 3191](WORKING_NOTES/3191-game-mesh-projection-match-20261217.md) covers `func_151BA084`. The 249-word routine matches with 78 guarded adjustments. Its dispatcher and all nine direct call sites were verified against the linked image.
@@ -7,7 +16,7 @@
 Total **5,155 / 5,527 (93.27%)**, Game **4,482 / 4,854 (92.34%)**, zero address drift. **96 more** matches reach 95%.
 
 - [x] Recover the mesh projection callback and verify both matrix formats and all twenty vertices.
-- [ ] Recover `func_151BB0E0` and check its registration in `func_151BB044`.
+- [x] Recover `func_151BB0E0` and check its registration in `func_151BB044`.
 
 ## Segment emitter - 2026-12-17
 

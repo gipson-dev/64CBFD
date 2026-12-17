@@ -238,8 +238,112 @@ u16 func_151BB044(struct127 *actor) {
         0x2000, 800, 200, (s32)func_151BB0E0, actor, 0, 8, 0);
 }
 
-s32 func_151BB0E0() {
-    return 0;
+s32 func_1000F568(s32, u32);
+s32 func_10010894(struct127 *);
+s32 func_10010154(u16, void *, u16, s16, u16);
+void func_100111C8(u16);
+s32 func_150ADA20(void);
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+
+/* Track actor motion for the positional sound dispatcher. Returning 1 retires
+ * this record, including when a new loop has taken its place. The state word
+ * holds mode (0..6), fade direction (7), gain (8..15) and delay (16..27). */
+s32 func_151BB0E0(struct15 *record, s32 *value, s32 *volume, s32 *pan,
+                 s32 *cents, s32 *fx, u16 *soundId) {
+    struct127 *actor;
+    s32 mode;
+    s32 previous;
+    s32 next;
+    s32 level;
+    s32 gain;
+    s32 timer;
+    s32 rising;
+
+    actor = (struct127 *)record->unk18;
+    if (actor && actor->health) {
+        next = 0;
+        mode = 0;
+        previous = (u32)record->unk1C & 0x7F;
+        gain = ((u32)record->unk1C >> 8) & 0xFF;
+        timer = ((u32)record->unk1C >> 16) & 0xFFF;
+        rising = ((u32)record->unk1C >> 7) & 1;
+        /* The three signed position halves follow the sound ID. */
+        ((s16 *)record)[1] = (s16)(s32)actor->x_position;
+        ((s16 *)record)[2] = (s16)(s32)actor->y_position;
+        ((s16 *)record)[3] = (s16)(s32)actor->z_position;
+        if ((actor->xz_velocity > 1.0f && actor->unk44 > 0.0f) ||
+            (actor->xz_velocity < -1.0f && actor->unk44 < 0.0f)) {
+            mode = 1;
+        } else if ((actor->xz_velocity > 5.0f && actor->unk44 <= 0.0f) ||
+                   (actor->xz_velocity < -5.0f && actor->unk44 >= 0.0f)) {
+            mode = 2;
+        }
+        {
+            s32 changed = (mode ^ previous) & 0x7F;
+            if (changed) {
+                if ((changed & 2) && (mode & 2)) next = 0x4A5;
+                else next = func_1000F568(0x4A3, 4);
+                if (!func_10010894(actor)) func_10010154(next, actor, 28000, 300, 1800);
+                next = 0;
+            }
+        }
+        if (mode && *soundId == 0x4A7) {
+            next = 0x4A8;
+            level = 12000;
+        } else if (!mode && (*soundId == 0x4A9 || *soundId == 0x4A8)) {
+            next = 0x4A7;
+            if (*soundId == 0x4A9) return 1;
+            level = 0x2000;
+        }
+        if (next) {
+            func_1000FA64(next, (s16)(s32)actor->x_position, (s16)(s32)actor->y_position,
+                (s16)(s32)actor->z_position, level, 800, 200, (s32)func_151BB0E0,
+                actor, mode | 0x12CFF00, 8, 0);
+            goto retire;
+        }
+        if (*soundId != 0x4A7) {
+            if (timer == 0) {
+                *volume = ((u32)*volume * gain) >> 8;
+                if (rising) {
+                    gain += 8;
+                    if (gain >= 256) {
+                        gain = 255;
+                        timer = (func_150ADA20() & 0x200) + 300;
+                        rising = 0;
+                    }
+                } else {
+                    gain -= 8;
+                    if (gain <= 0) return 1;
+                }
+            } else {
+                timer -= D_800BE9E4;
+                if (timer <= 0) {
+                    timer = 0;
+                    if (*soundId == 0x4A8) {
+                        func_1000FA64(0x4A9, (s16)(s32)actor->x_position, (s16)(s32)actor->y_position,
+                            (s16)(s32)actor->z_position, 12000, 800, 200, (s32)func_151BB0E0,
+                            actor, mode | 0x880, 8, 0);
+                        timer = (func_150ADA20() & 0x200) + 900;
+                    }
+                }
+            }
+            *cents = (s32)(fabsf(actor->xz_velocity) * actor->unkB8 * 0.5f);
+        }
+        record->unk1C = (rising << 7) | mode | (gain << 8) | ((u32)timer << 16);
+        if (*volume == 0 || (record->unk10 & 0x80)) {
+            if (record->unk24) {
+                func_100111C8(record->unk24);
+                record->unk24 = 0;
+            }
+            *soundId = 0;
+            record->unk10 &= ~0x80;
+            *volume = 0;
+        }
+        return 0;
+    }
+retire:
+    return 1;
 }
 
 s32 func_151BB61C() {
