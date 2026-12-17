@@ -59216,3 +59216,14 @@ generated_157840,func_1512AD54,0x360,0x46004032,0x460A4032,-,-,Schedule camera s
 generated_157840,func_1512AD54,0x370,0xC60A02FC,0xC61202FC,-,-,Schedule camera smoothing arguments and floating registers,,,false
 generated_157840,func_1512AD54,0x374,0x46005481,0x46089101,-,-,Schedule camera smoothing arguments and floating registers,,,false
 generated_157840,func_1512AD54,0x378,0xE61202FC,0xE60402FC,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512BB10,0x01C,0x05C20145,0x05C20146,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x02C,0x55E00141,0x55E00142,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x040,0x5301013C,0x5301013D,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x048,0x17200139,0x1720013A,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x050,0x15800137,0x15800138,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x48C,0x11A1002A,0x11A1002B,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x494,0x10400028,0x10400029,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x4A4,0x10CE0024,0x10CE0025,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x520,0x45000005,0x45000006,-,-,Account for the camera floor branch delay slot,,,false
+generated_157840,func_1512BB10,0x528,0x10000003,0xE60002FC,-,-,Preserve the camera floor store before the branch and its empty delay slot,,,false
+generated_157840,func_1512BB10,0x52C,0xE60002FC,0x10000003,-,-,Preserve the camera floor store before the branch and its empty delay slot,0x00000000,-,false

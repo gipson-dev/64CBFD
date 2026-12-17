@@ -1,5 +1,14 @@
 # Update Log
 
+## Camera collision probe - 2026-12-17
+
+[Note 3199](WORKING_NOTES/3199-game-camera-collision-match-20261217.md) covers `func_1512BB10`. Fourteen of the 15 functions in `generated_157840.c` now match retail.
+
+Total **5,163 / 5,527 (93.41%)**, Game **4,490 / 4,854 (92.50%)**, zero address drift. **88 more** matches reach 95%.
+
+- [x] Verify both retail call sites and the helper argument types.
+- [ ] Recover `func_1512A390`.
+
 ## Camera pivot projection - 2026-12-17
 
 [Note 3198](WORKING_NOTES/3198-game-camera-projection-match-20261217.md) covers `func_1512AD54`. Thirteen of the 15 functions in `generated_157840.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,162 / 5,527 (93.40%)**, Game **4,489 / 4,854 (92.48%)**, zero address drift. **89 more** matches reach 95%.
 
 - [x] Verify the camera caller, projection bounds and smoothing calls.
-- [ ] Recover `func_1512BB10`.
+- [x] Recover `func_1512BB10`.
 
 ## Horizontal camera response - 2026-12-17
 

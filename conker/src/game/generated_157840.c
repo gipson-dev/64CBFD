@@ -353,9 +353,135 @@ s32 func_1512B730(struct108 *actor, f32 *offset, void *unused) {
 #undef CAM_S16
 
 
-s32 func_1512BB10() {
-    return 0;
+typedef struct {
+    s32 type;
+    u8 pad04[0x10];
+    f32 x, y, z, verticalSpeed;
+    s32 pad24;
+    f32 baseY;
+    u8 pad2C[0x14];
+    f32 heading;
+    u8 pad44[0x13C];
+    f32 height;
+    s32 pad184;
+    s32 region;
+    u8 pad18C[0x18C];
+    struct108 *camera;
+    u8 tail[0x10];
+} CameraProbe157840;
+
+struct ContextActor71820;
+s32 func_15044380(f32, f32, f32, struct ContextActor71820 *, s32, s32);
+void func_1510E8BC(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32, s32);
+void func_151236D0(struct108 *);
+extern u8 D_80089120[], D_800CBDD2, D_800CBDD3, D_800CBDD4;
+extern f32 D_800A3688, D_800A368C, D_800A3690;
+#define CAMERA_FIELD(off) (*(f32 *)((u8 *)actor + (off)))
+#define CAMERA_RADIUS CAMERA_FIELD(0x94C)
+#define CAMERA_HEIGHT CAMERA_FIELD(0x950)
+#define CAMERA_TRACKED (((u8 *)actor->unk3D0)[0x102])
+
+/* Probe the camera position with the current collision settings, then restore the shared flags. */
+void func_1512BB10(struct108 *actor) {
+    s32 savedMode;
+    s32 fixed = 0;
+    CameraProbe157840 probe;
+    s32 hit;
+    s32 saved2, saved1, saved4;
+    f32 floor;
+
+    if (!(actor->unk84 & 0x40000) && !((u8 *)actor->unk3D4)[0x95] &&
+        actor->unk2C != 0x40 && !(actor->unk84 & 0x80) && !(actor->unk84 & 0x200)) {
+        saved2 = D_80089120[2];
+        saved1 = D_80089120[1];
+        if (actor->unk5F0 & 0x800) {
+            CAMERA_RADIUS = 20.0f;
+            CAMERA_HEIGHT = 40.0f;
+        } else if (actor->unk5F0 & 0x10) {
+            CAMERA_RADIUS = 20.0f;
+            CAMERA_HEIGHT = 72.0f;
+        } else if (actor->unk374 > 580.0f) {
+            CAMERA_RADIUS = 70.0f;
+            CAMERA_HEIGHT = 140.0f;
+        } else if (D_800BE9F0 == 0x31 && actor->unk23E == 3) {
+            CAMERA_RADIUS = 20.0f;
+            CAMERA_HEIGHT = 50.0f;
+            fixed = 1;
+        } else if ((actor->unk73C != 0 && actor->unk73C != 1 && actor->unk73C != 3) ||
+                   (CAMERA_TRACKED && (actor->unk2B0 != ((f32 *)actor->unk3D0)[5] ||
+                                       actor->unk2B8 != ((f32 *)actor->unk3D0)[7])) ||
+                   ((u8 *)actor->unk3D4)[0x1B3]) {
+            CAMERA_RADIUS = 20.0f;
+            CAMERA_HEIGHT = 20.0f;
+        } else if (CAMERA_TRACKED) {
+            CAMERA_RADIUS = 25.0f;
+            CAMERA_HEIGHT = 30.0f;
+            fixed = 1;
+        } else {
+            CAMERA_RADIUS = 30.0f;
+            CAMERA_HEIGHT = 60.0f;
+        }
+        if (actor->unk23C) {
+            CAMERA_FIELD(0x954) = 0.0f;
+            CAMERA_FIELD(0x95C) = CAMERA_RADIUS;
+            CAMERA_FIELD(0x958) = 0.0f;
+            CAMERA_FIELD(0x960) = CAMERA_HEIGHT;
+        } else {
+            func_150495B0(&CAMERA_FIELD(0x95C), CAMERA_RADIUS, &CAMERA_FIELD(0x954), 4.0f, 6.0f, actor->unk7B4);
+            func_150495B0(&CAMERA_FIELD(0x960), CAMERA_HEIGHT, &CAMERA_FIELD(0x958), 4.0f, 6.0f, actor->unk7B4);
+        }
+        probe.type = 0x2D;
+        probe.camera = actor;
+        probe.x = actor->unk2F8;
+        probe.y = (actor->unk5F0 & 0x800) ? actor->unk2FC + actor->unk18C : actor->unk2FC;
+        probe.z = actor->unk300;
+        probe.region = *(s32 *)((u8 *)actor + 0x644);
+        probe.baseY = probe.y - actor->unk354;
+        probe.height = actor->unk354;
+        probe.verticalSpeed = 0.0f;
+        probe.heading = actor->unk37C;
+        if ((actor->unk84 & 0x80000000) || D_800BE9F0 == 0x37) D_80089120[2] = 0;
+        if (actor->unk84 & 0x10000) D_80089120[1] = 0;
+        D_800CBDD2 = 1;
+        savedMode = D_800CBDD3;
+        D_800CBDD3 = CAMERA_TRACKED ? 1 : 0;
+        saved4 = D_800CBDD4;
+        D_800CBDD4 = (actor->unk23C || (actor->unk2C == 0x100 && !fixed)) ? 1 : 0;
+        hit = func_15044380(actor->unk304, actor->unk308, actor->unk30C,
+                            (struct ContextActor71820 *)&probe, 0, 0);
+        D_800CBDD4 = saved4;
+        D_800CBDD2 = 0;
+        D_800CBDD3 = savedMode;
+        D_80089120[2] = saved2;
+        D_80089120[1] = saved1;
+        if (hit) {
+            actor->unk3E8 = 0;
+            actor->unk26C = D_800A3688;
+        } else {
+            actor->unk3E8 = 1;
+            actor->unk26C += (1.0f - actor->unk26C) * D_800A368C;
+        }
+        actor->unk2F8 = probe.x;
+        if (actor->unk2C != 0x100) {
+            if (actor->unk5F0 & 0x800) actor->unk2FC = probe.y - actor->unk18C;
+            else actor->unk2FC = probe.y;
+        }
+        actor->unk300 = probe.z;
+        if (D_800BE9F0 != 0x1B && hit && actor->unk2C != 0x100) {
+            func_1510E8BC(0, 0, (s32)&floor, 0, 0, 0, actor->unk2F8, actor->unk2FC, actor->unk300,
+                          actor->unk308, 0, 0, D_800A3690, actor->unk2FC, 1);
+            if (actor->unk2FC < floor + 40.0f) actor->unk2FC = floor + 40.0f;
+        }
+    } else {
+        actor->unk3E8 = 1;
+    }
+    func_151236D0(actor);
 }
+#undef CAMERA_TRACKED
+#undef CAMERA_HEIGHT
+#undef CAMERA_RADIUS
+#undef CAMERA_FIELD
+
 
 /* Start a near-target angle blend, then advance the current blend. */
 void func_1512C068(struct108 *actor) {
