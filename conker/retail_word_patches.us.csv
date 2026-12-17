@@ -58615,3 +58615,7 @@ generated_1228D0,func_150F64DC,0x268,0x00409025,0x00408025,-,-,Preserve temporar
 generated_1228D0,func_150F64DC,0x26C,0x0236001B,0x0256001B,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
 generated_1228D0,func_150F64DC,0x27C,0x0257001B,0x0217001B,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
 generated_1228D0,func_150F64DC,0x2B8,0x320700FF,0x322700FF,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
+generated_11C2B0,func_150EFB80,0x25C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1828,Bind the ring acceleration literal to its original address outside the shared pool,,,false
+generated_11C2B0,func_150EFB80,0x260,0xC4240020,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1828,Bind the ring acceleration literal to its original address outside the shared pool,,,false
+generated_11C2B0,func_150EFB80,0x264,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A182C,Bind the ring acceleration literal to its original address outside the shared pool,,,false
+generated_11C2B0,func_150EFB80,0x268,0xC42A0024,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A182C,Bind the ring acceleration literal to its original address outside the shared pool,,,false

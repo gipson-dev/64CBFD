@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Ring motion emitter - 2026-12-17
+
+[Note 3177](WORKING_NOTES/3177-game-ring-motion-emitter-match-20261217.md) covers `func_150EFB80`. Slot 34 drains its accumulator even when the source disables ring creation. All 210 words match with four relocation guards for two float constants. This brings `generated_11C2B0.c` to 40 of 44 matching functions.
+
+Total **5,141 / 5,527 (93.02%)**, Game **4,468 / 4,854 (92.05%)**, zero address drift. **110 more** matches reach 95%.
+
+- [x] Verify both accumulator loops, random draws, velocity arguments and the 60-byte parameter block.
+- [ ] Recover `func_150B54A8` in slot 36 and check the owner lifetime and two emission rates.
+
 ## Timed attachment trails - 2026-12-17
 
 [Note 3176](WORKING_NOTES/3176-game-timed-attachment-trails-match-20261217.md) covers `func_150F64DC`. Slot 85 counts down to a sound, a flash and two or three trails. All 221 words match after 13 guarded changes. Only `func_150F56B0` still differs in `generated_1228D0.c`.
@@ -7,7 +16,7 @@
 Total **5,140 / 5,527 (93.00%)**, Game **4,467 / 4,854 (92.03%)**, zero address drift. **111 more** matches reach 95%.
 
 - [x] Verify owner identity, timer rollover, ordered random draws and trail arguments.
-- [ ] Recover `func_150EFB80` in slot 34 and check the ring effect parameters and suppressed emission path.
+- [x] Recover `func_150EFB80` in slot 34 and check the ring effect parameters and suppressed emission path.
 
 ## View-angle emitter - 2026-12-17
 
