@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Side particle emitter - 2026-12-17
+
+[Note 3180](WORKING_NOTES/3180-game-side-particle-emitter-match-20261217.md) covers `func_151929A4`. Slot 20 chooses a side, positions the particle relative to its owner and scales the owner's motion. All 233 words match directly from C. Five of the six functions in `generated_1BFDD0.c` now match.
+
+Total **5,144 / 5,527 (93.07%)**, Game **4,471 / 4,854 (92.11%)**, zero address drift. **107 more** matches reach 95%.
+
+- [x] Verify slot 20, including delayed emission, motion lookup, random draws and failed allocation.
+- [ ] Recover `func_15192DF0` in slot 24 and check the missing-transform path and mirrored offsets.
+
 ## Surface emitter - 2026-12-17
 
 [Note 3179](WORKING_NOTES/3179-game-surface-emitter-match-20261217.md) covers `func_150CF140`. Slot 58 checks the owner, calculates a position and velocity with the same heading, and passes the surface data to the particle constructor. All 209 words match, with eight relocation guards for four floats. All 25 functions in `generated_FC5F0.c` now match.
@@ -7,7 +16,7 @@
 Total **5,143 / 5,527 (93.05%)**, Game **4,470 / 4,854 (92.09%)**, zero address drift. **108 more** matches reach 95%.
 
 - [x] Verify the slot 58 callback, including owner reuse, surface availability, draw order and repeated emissions.
-- [ ] Recover `func_151929A4` in slot 20 and verify the particle descriptor and owner motion.
+- [x] Recover `func_151929A4` in slot 20 and verify the particle descriptor and owner motion.
 
 ## Dual-rate emitter - 2026-12-17
 

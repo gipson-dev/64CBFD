@@ -31,8 +31,86 @@ void func_15192920(u8 * volatile arg0) {
     }
 }
 
-s32 func_151929A4() {
-    return 0;
+typedef struct {
+    u32 flags, field04;
+    s16 mode, lifetime;
+    s32 field0C, field10;
+    u8 color[9], style;
+    s16 field1E, field20, field22;
+    f32 scale, width, height;
+    f32 position[3], velocity[3], acceleration[3], field54;
+    u32 renderFlags, field5C;
+    s8 callbacks[4];
+    u8 reserved64[12];
+} SideParticle1BFDD0;
+extern f32 D_800BE9A4;
+f32 func_150ADA68(void);
+s32 func_150ADA20(void);
+s32 func_1515C0F8(void *, f32 **);
+void func_15143874(s16, f32, f32 *, f32 *);
+void *func_15130374(void *, u8, s32, u8, s32);
+
+/* Choose a side for each particle and inherit the owner's motion. */
+void func_151929A4(u8 *record) {
+    Generated1BFDD0Payload *state;
+    SideParticle1BFDD0 p;
+    u8 *created;
+    f32 payload;
+    f32 *motion;
+    s32 side;
+    f32 draw;
+
+    state = (Generated1BFDD0Payload *)(record + 0x28);
+    draw = func_150ADA68();
+    state->value += (312.0f + draw * 599.0f) * 0.001f * D_800BE9A4;
+    if (state->value > 1.0f && func_1515C0F8(state->owner, &motion)) {
+        p.style = 41;
+        p.mode = 0xE03;
+        p.flags = 0x200005;
+        p.field04 = 0;
+        p.field0C = 0;
+        p.field10 = 0;
+        p.color[4] = 176;
+        p.color[5] = 160;
+        p.color[6] = 42;
+        p.color[0] = 64;
+        p.color[1] = 11;
+        p.color[2] = 106;
+        p.color[3] = 255;
+        p.color[8] = 255;
+        p.callbacks[0] = 3;
+        p.callbacks[1] = 3;
+        p.renderFlags = 0xE05;
+        p.callbacks[2] = 10;
+        p.callbacks[3] = -1;
+        p.field1E = 20;
+        p.field20 = 12;
+        p.field22 = 35;
+        p.field54 = 0.0f;
+        p.scale = 1.04f;
+        payload = 0.9500000477f;
+        do {
+            side = func_150ADA20();
+            side = (u8)(side & 1);
+            p.lifetime = func_150ADA20() % 31U + 20;
+            p.color[7] = func_150ADA20() % 156U + 100;
+            p.width = p.height = func_150ADA68() * 150.0f + 100.0f;
+            func_15143874(*(u16 *)((u8 *)state->owner + 0x7A) >> 8,
+                          side ? 20.0f : -20.0f, &p.position[0], &p.position[2]);
+            p.position[0] += *(f32 *)((u8 *)state->owner + 0x14);
+            p.position[2] += *(f32 *)((u8 *)state->owner + 0x1C);
+            p.position[1] = *(f32 *)((u8 *)state->owner + 0x180) + 20.0f;
+            p.renderFlags &= ~0xC0;
+            if (func_150ADA20() & 1) p.renderFlags |= 0x40;
+            if (func_150ADA20() & 1) p.renderFlags |= 0x80;
+            p.acceleration[0] = motion[0] * -1.516f;
+            p.acceleration[1] = motion[1] * -1.516f;
+            p.acceleration[2] = motion[2] * -1.516f;
+            created = func_15130374(&p, 1, 4, record[12], record[1]);
+            if (created != NULL) memcpy(created + 0xA8, &payload, sizeof(payload));
+            state->value -= 1.0f;
+        } while (state->value > 1.0f);
+    }
 }
 
 /* Allocate an owner/selector payload record with the requested lifetime. */
