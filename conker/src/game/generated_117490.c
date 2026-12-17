@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include <string.h>
 #include "structs.h"
 
 extern f32 D_800BE9A4;
@@ -8,7 +9,7 @@ typedef struct { f32 x, z, dx, dz, height, queryHeight, remaining; HeightResult7
 
 extern u8 *D_800DBEF4;
 
-/* Non-matching placeholders for the text-only asm slice asm/117490.s. */
+/* Effects and callbacks from asm/117490.s. */
 
 void func_150E5AE0(void);
 
@@ -86,8 +87,91 @@ void func_150EA944(u8 *effect) {
 }
 
 
-s32 func_150EAB10() {
-    return 0;
+typedef struct { f32 x, z; } EffectPoint117490;
+typedef struct {
+    EffectPoint117490 start, end, startRange, endRange;
+    f32 height, queryHeight, rate, rateRange, accumulator, speed, speedRange;
+    u8 red, green, blue, alpha;
+} SegmentEmitter117490;
+typedef struct {
+    EffectPoint117490 origin, velocity;
+    f32 height, queryHeight, remaining;
+    HeightResult71820 result;
+} SegmentMotion117490;
+
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+f32 sqrtf(f32);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+
+/* Emit moving effects along a randomized segment, starting at either endpoint. */
+void func_150EAB10(struct260 *record) {
+    SegmentEmitter117490 *state;
+    SegmentMotion117490 motion;
+    Header header;
+    f32 inverseDistance;
+    EffectPoint117490 end;
+    EffectPoint117490 start;
+    f32 speed;
+    f32 distance;
+    f32 draw;
+    Header2 position;
+    struct225 *created;
+
+    state = (SegmentEmitter117490 *)((u8 *)record + 0x28);
+    state->accumulator += (state->rate + func_150ADA68() * state->rateRange) * D_800BE9A4;
+    if (state->accumulator > 1.0f) {
+        motion.result.metadata = 0;
+        motion.result.flags = 0;
+        motion.result.state = 0;
+        motion.result.value = 0;
+        motion.result.height = -10000.0f;
+        motion.height = state->height;
+        motion.queryHeight = state->queryHeight;
+        header.unk0 = 2;
+        header.unk1 = 19;
+        header.unk2 = 300;
+        header.unk4 = 0;
+        do {
+            speed = func_150ADA68() * state->speedRange + state->speed;
+            if (speed != 0.0f) {
+                draw = func_150ADA68();
+                start.x = state->startRange.x * draw + state->start.x;
+                start.z = state->startRange.z * draw + state->start.z;
+                draw = func_150ADA68();
+                end.x = state->endRange.x * draw + state->end.x;
+                end.z = state->endRange.z * draw + state->end.z;
+                motion.velocity.x = end.x - start.x;
+                motion.velocity.z = end.z - start.z;
+                distance = sqrtf(motion.velocity.x * motion.velocity.x + motion.velocity.z * motion.velocity.z);
+                if (distance != 0.0f) {
+                    inverseDistance = 1.0f / distance;
+                    motion.velocity.x *= inverseDistance;
+                    motion.velocity.z *= inverseDistance;
+                    if (func_150ADA20() & 1) {
+                        motion.origin = start;
+                    } else {
+                        motion.origin = end;
+                        motion.velocity.x = -motion.velocity.x;
+                        motion.velocity.z = -motion.velocity.z;
+                    }
+                    motion.velocity.x *= speed;
+                    motion.velocity.z *= speed;
+                    motion.remaining = distance / speed;
+                    position.unk0 = (s32)motion.origin.x;
+                    position.unk4 = (s32)state->height;
+                    position.unk8 = (s32)motion.origin.z;
+                    created = func_151602C0(&header, &position, state->alpha, state->red,
+                                             state->green, state->blue, 255, 0, sizeof(motion),
+                                             record->pad0[12], record->pad0[1]);
+                    if (created != NULL) {
+                        memcpy((u8 *)created + 0x18, &motion, sizeof(motion));
+                    }
+                }
+            }
+            state->accumulator -= 1.0f;
+        } while (state->accumulator > 1.0f);
+    }
 }
 
 /* Advance a moving effect, update its position and query ground height. */

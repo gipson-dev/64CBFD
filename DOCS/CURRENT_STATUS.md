@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Segment emitter - 2026-12-17
+
+[Note 3170](WORKING_NOTES/3170-game-segment-emitter-match-20261217.md) covers `func_150EAB10`. All 197 words match directly from C without new guards. All 11 slots in `generated_117490.c` now match retail.
+
+Total **5,134 / 5,527 (92.89%)**, Game **4,461 / 4,854 (91.90%)**, zero address drift. **117 more** matches reach 95%.
+
+- [x] Verify the slot 44 emitter, both endpoint choices and the motion layout used by `func_150EAE24`.
+- [ ] Recover the slot 91 callback `func_151DC97C` and verify the order of its random draws.
+
 ## Timed effect descriptors - 2026-12-16
 
 [Note 3169](WORKING_NOTES/3169-game-timed-effects-match-20261216.md) covers `func_150AF7C4`. All 268 words match directly from C without new guards. All 18 slots in `generated_DC6B0.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,133 / 5,527 (92.87%)**, Game **4,460 / 4,854 (91.88%)**, zero address drift. **118 more** matches reach 95%.
 
 - [x] Verify both countdowns and effect descriptors through `D_8008A4E8[75]`.
-- [ ] Recover the slot 44 callback `func_150EAB10` and check the call to `func_151602C0`.
+- [x] Recover the slot 44 callback `func_150EAB10` and check the call to `func_151602C0`.
 
 ## Kind-one particle emitter - 2026-12-16
 
