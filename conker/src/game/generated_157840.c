@@ -201,9 +201,89 @@ void func_1512C150(struct108 *actor) {
 void func_1512C200(s32 arg0) {
 }
 
-s32 func_1512C20C() {
-    return 0;
+typedef struct {
+    u8 pad0[0x2A4];
+    struct17 focus;
+    u8 pad2B0[0x48];
+    struct17 position;
+    u8 pad304[0x78];
+    f32 heading;
+    u8 pad380[0x5B0];
+    f32 adjustedHeading;
+    u8 pad934[4];
+    f32 radius;
+    struct17 pivot;
+    u8 active;
+} CameraRadius157840;
+
+extern f32 D_800895B0;
+void func_150491EC(struct17 *, struct17 *, struct17 *);
+f32 func_15048FC8(struct17 *);
+void func_15048758(f32 *);
+void func_15049148(struct17 *, f32, struct17 *);
+void func_15048F90(struct17 *, struct17 *, struct17 *);
+void func_1508EF80(f32 *, f32 *, f32, f32 *);
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+
+#define CAMERA_SQUARE(v) ((v) * (v))
+
+/* Push the camera out to the requested radius in the horizontal plane. */
+void func_1512C20C(CameraRadius157840 *camera) {
+    f32 distance;
+    struct17 pos, direction, focusDirection;
+    f32 delta;
+    struct17 focus;
+    f32 yaw, target;
+
+    if (camera->active) {
+        distance = sqrtf(CAMERA_SQUARE(camera->position.unk0 - camera->pivot.unk0) +
+                         CAMERA_SQUARE(camera->position.unk8 - camera->pivot.unk8));
+        pos = camera->position;
+        if (distance < camera->radius) {
+            focus = camera->focus;
+            focus.unk4 = 0.0f;
+            pos.unk4 = 0.0f;
+            camera->pivot.unk4 = 0.0f;
+            func_150491EC(&camera->pivot, &pos, &direction);
+            yaw = func_15048FC8(&direction) - 180.0f;
+            func_15048758(&yaw);
+            /* Retail also normalizes the original focus-to-camera vector. */
+            func_150491EC(&focus, &pos, &focusDirection);
+            func_15049148(&direction, camera->radius, &direction);
+            pos.unk0 = camera->pivot.unk0 + direction.unk0;
+            pos.unk4 = 0.0f;
+            pos.unk8 = camera->pivot.unk8 + direction.unk8;
+            distance = sqrtf(CAMERA_SQUARE(focus.unk0 - pos.unk0) +
+                         CAMERA_SQUARE(focus.unk8 - pos.unk8));
+            func_15048F90(&pos, &focus, &direction);
+            target = func_15048FC8(&direction);
+            func_15048758(&target);
+            camera->adjustedHeading = target;
+            delta = func_15048A70(yaw, target);
+            /* Nudge the horizontal position away from a near-aligned view. */
+            if (fabsf(delta) < 35.0f) {
+                if (delta <= 0.0f) delta = 5.0f;
+                else delta = -5.0f;
+                func_1508EF80(&pos.unk0, &camera->pivot.unk0, delta, &pos.unk0);
+            }
+            D_800895B0 = distance;
+            pos.unk4 = camera->position.unk4;
+            camera->position = pos;
+            camera->active = 0;
+        } else {
+            D_800895B0 = 0.0f;
+            camera->adjustedHeading = camera->heading;
+            camera->active = 0;
+        }
+    } else {
+        D_800895B0 = 0.0f;
+        camera->adjustedHeading = 0.0f;
+        camera->active = 0;
+    }
 }
+
+#undef CAMERA_SQUARE
 
 s32 func_1512C47C(s32 arg0) {
     return 1;

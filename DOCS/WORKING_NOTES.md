@@ -1,5 +1,14 @@
 # Working Notes
 
+## Camera radius adjustment - 2026-12-17
+
+[Note 3195](WORKING_NOTES/3195-game-camera-radius-match-20261217.md) covers `func_1512C20C`. Ten of the 15 functions in `generated_157840.c` now match retail.
+
+Total **5,159 / 5,527 (93.34%)**, Game **4,486 / 4,854 (92.42%)**, zero address drift. **92 more** matches reach 95%.
+
+- [x] Verify the two retail call sites, radius threshold and heading adjustment.
+- [ ] Recover `func_1512B1B8` and check both calls to `func_1512B630`.
+
 ## Trail renderer - 2026-12-17
 
 [Note 3194](WORKING_NOTES/3194-game-trail-renderer-match-20261217.md) covers `func_151BCA90`. All 57 functions in `generated_1E73B0.c` now match their retail slots.
