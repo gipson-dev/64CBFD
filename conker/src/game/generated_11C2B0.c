@@ -877,7 +877,7 @@ typedef struct {
     u8 sourceByte;
     u8 reserved[3];
     f32 value;
-    f32 position[3];
+    EffectRayVector position;
 } EffectPositionPayload;
 void *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
 
@@ -888,17 +888,107 @@ void func_150F10D4(void *source) {
     payload.source = source;
     payload.sourceByte = ((u8 *)source)[0x3B];
     payload.value = 0.0f;
-    payload.position[0] = *(f32 *)((u8 *)source + 0x14);
-    payload.position[1] = *(f32 *)((u8 *)source + 0x18);
-    payload.position[2] = *(f32 *)((u8 *)source + 0x1C);
+    payload.position.x = *(f32 *)((u8 *)source + 0x14);
+    payload.position.y = *(f32 *)((u8 *)source + 0x18);
+    payload.position.z = *(f32 *)((u8 *)source + 0x1C);
     effect = func_15149130(0x12C, -1, 0x4C, -1, 0, 0x3A, 24, 0xFF, 1);
     if (effect != 0) {
         memcpy(effect + 0x28, &payload, 24);
     }
 }
 
-s32 func_150F1170() {
-    return 0;
+typedef struct {
+    u8 first, second, width, height;
+    f32 offsetX, offsetY, depth;
+} TrailExtra150F1170;
+
+extern f32 D_800BE9A8;
+
+/* Sample the segment traced by the source since the last callback. */
+void func_150F1170(struct260 *record) {
+    EffectPositionPayload *state;
+    u8 *source;
+    EffectRayVector previous;
+    f32 dx, dy, dz;
+    AttachedEffectDescriptor150F0BEC particle;
+    TrailExtra150F1170 extra;
+    u8 *created;
+    u32 firstFlag;
+    f32 t;
+
+    state = (EffectPositionPayload *)((u8 *)record + 0x28);
+    source = state->source;
+    previous = state->position;
+    if (*(u32 *)source == 0 || state->sourceByte != source[0x3B]) {
+        record->unkE = -1;
+        return;
+    }
+    state->position.x = *(f32 *)(source + 0x14);
+    state->position.y = *(f32 *)(source + 0x18);
+    state->position.z = *(f32 *)(source + 0x1C);
+    dx = state->position.x - previous.x;
+    dy = state->position.y - previous.y;
+    dz = state->position.z - previous.z;
+    state->value += (0.1090000048f + func_150ADA68() * 0.2840000093f) * D_800BE9A4;
+    if (state->value > 1.0f) {
+        f32 zero = 0.0f;
+        extra.depth = 0.986371994f;
+        particle.mode1D = 0x6C;
+        particle.mode08 = 0x5103;
+        particle.flags = 0x200005;
+        particle.enabled1E = 35;
+        particle.opacity20 = 7;
+        particle.renderFlags = 0x90DE07;
+        particle.startCallback = 8;
+        particle.transformCallback = 6;
+        particle.updateCallback = 32;
+        particle.callback63 = -1;
+        particle.field04 = 0;
+        particle.field0C = 0;
+        particle.field10 = 0;
+        particle.callback64 = -1;
+        particle.callback65 = 0;
+        particle.enabled22 = 35;
+        particle.color14 = 221;
+        particle.color15 = 211;
+        particle.color16 = 205;
+        particle.color17 = 255;
+        particle.color18 = 87;
+        particle.color19 = 85;
+        particle.color1A = 90;
+        particle.color1C = 255;
+        particle.velocity.x = zero;
+        particle.velocity.y = zero;
+        particle.velocity.z = zero;
+        particle.scale = 1.029834032f;
+        do {
+            t = func_150ADA68();
+            particle.position.x = dx * t + previous.x;
+            particle.position.y = dy * t + previous.y;
+            particle.position.z = dz * t + previous.z;
+            particle.acceleration.x = dx * D_800BE9A8 * 0.3330000043f;
+            particle.acceleration.y = dy * D_800BE9A8 * 0.3330000043f;
+            particle.acceleration.z = dz * D_800BE9A8 * 0.3330000043f;
+            extra.first = func_150ADA20() & 255;
+            extra.second = func_150ADA20() & 255;
+            extra.width = func_150ADA20() % 5U + 4;
+            extra.height = func_150ADA20() % 5U + 4;
+            extra.offsetX = func_150ADA68() * 39.0f;
+            extra.offsetY = func_150ADA68() * 39.0f;
+            particle.field54 = func_150ADA68() * 0.5139999986f + 0.6560000181f;
+            particle.renderFlags &= ~0xC0U;
+            firstFlag = (func_150ADA20() & 1U) ? 0x80 : 0;
+            particle.renderFlags |= ((func_150ADA20() & 1U) ? 0x40 : 0) | firstFlag;
+            particle.color1B = func_150ADA20() % 71U + 80;
+            particle.lifetime = func_150ADA20() % 31U + 60;
+            particle.width = particle.height = func_150ADA68() * 514.0f + 404.0f;
+            created = func_15130280(&particle, 1, NULL, sizeof(extra), record->pad0[12], record->pad0[1]);
+            if (created != NULL) {
+                memcpy(created + 0xA8, &extra, sizeof(extra));
+            }
+            state->value -= 1.0f;
+        } while (state->value > 1.0f);
+    }
 }
 
 void func_150F15F8(u8 *arg0, u8 *volatile arg1, volatile u8 arg2) {

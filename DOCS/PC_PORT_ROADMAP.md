@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Source trail emitter - 2026-12-17
+
+[Note 3172](WORKING_NOTES/3172-game-source-trail-emitter-match-20261217.md) covers `func_150F1170`. Slot 76 samples the path from the previous source position to the current one. All 290 words match after 16 guarded changes and two inserted multiply delay NOPs. The owner now has 39 of 44 exact slots.
+
+Total **5,136 / 5,527 (92.93%)**, Game **4,463 / 4,854 (91.94%)**, zero address drift. **115 more** matches reach 95%.
+
+- [x] Verify the source identity check, both time scales, random draw order and particle copies for slot 76.
+- [ ] Recover `func_151082D0` in slot 38 and trace the calls to `func_15130280` and `func_1514373C`.
+
 ## Type 91 point particles - 2026-12-17
 
 [Note 3171](WORKING_NOTES/3171-game-type91-point-particles-match-20261217.md) covers `func_151DC97C`. All three functions in `generated_209B50.c` now match retail. The new emitter uses 30 guards for temporary register choices and has one alignment word.
@@ -7,7 +16,7 @@
 Total **5,135 / 5,527 (92.91%)**, Game **4,462 / 4,854 (91.92%)**, zero address drift. **116 more** matches reach 95%.
 
 - [x] Verify slot 91 with both color modes, all three palette entries and the original particle factory.
-- [ ] Recover `func_150F1170` in slot 76 and trace the reads of `D_800BE9A4` and `D_800BE9A8` and its factory call.
+- [x] Recover `func_150F1170` in slot 76 and trace the reads of `D_800BE9A4` and `D_800BE9A8` and its factory call.
 
 ## Segment emitter - 2026-12-17
 
