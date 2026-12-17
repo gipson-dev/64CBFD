@@ -40,9 +40,75 @@ void func_1512ABF8(void) {
     bzero(D_800DC0C0, 0x130);
 }
 
-s32 func_1512AD54() {
-    return 0;
+typedef struct {
+    u8 pad[0x24];
+    f32 top, bottom, left, right;
+    u8 tail[0x14C];
+} ProjectionBounds157840;
+extern s32 D_800BE628;
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+extern f32 D_800DC1F0, D_800DC1F4, D_800DC1F8, D_800DC1FC;
+extern f32 D_800A3674;
+s32 func_1512B53C(u8 *);
+void func_1501A764(s16, f32, f32, f32, f32 *, f32 *, f32 *);
+void func_1512B1B8(u8 *, s32, s32, s32);
+s32 func_1512B730(struct108 *, f32 *, void *);
+void func_1508EF80(f32 *, f32 *, f32, f32 *);
+void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+
+/* Project the pivot and move the camera away from obstructed screen edges. */
+void func_1512AD54(struct108 *actor) {
+    s32 column, row, depth;
+    f32 height = actor->unk2C0;
+    struct17 position;
+    f32 limit, speed;
+
+    if (func_1512B53C(((u8 *)actor))) return;
+    if (!(actor->unk84 & 0x10)) {
+        if (((f32 *)actor->unk3D0)[96] < ((f32 *)actor->unk3D0)[95] && ((f32 *)actor->unk3D0)[95] - 40.0f <= height)
+            height = ((f32 *)actor->unk3D0)[95] - 40.0f;
+    }
+    func_1501A764(actor->unk23D, actor->unk2BC, height, actor->unk2C4,
+                  &D_800DC1F0, &D_800DC1F4, &D_800DC1F8);
+    depth = D_800DC1F8;
+#define VIEW_BOUNDS (&((ProjectionBounds157840 *)D_800BE628)[actor->unk23D])
+    column = (s32)D_800DC1F0 < (s32)VIEW_BOUNDS->left ? (s32)VIEW_BOUNDS->left :
+             ((s32)VIEW_BOUNDS->right < (s32)D_800DC1F0 ? (s32)VIEW_BOUNDS->right : (s32)D_800DC1F0);
+    row = (s32)D_800DC1F4 < (s32)VIEW_BOUNDS->top ? (s32)VIEW_BOUNDS->top :
+          ((s32)VIEW_BOUNDS->bottom < (s32)D_800DC1F4 ? (s32)VIEW_BOUNDS->bottom : (s32)D_800DC1F4);
+    if (column < VIEW_BOUNDS->left || VIEW_BOUNDS->right <= column ||
+        row < VIEW_BOUNDS->top || VIEW_BOUNDS->bottom <= row) {
+        *(s16 *)(((u8 *)actor) + 0x5F8) = 1;
+        ((u8 *)actor)[0x8B8] = 0;
+        return;
+    }
+#undef VIEW_BOUNDS
+    ((u8 *)actor)[0x8B8] = 1;
+    *(s16 *)(((u8 *)actor) + 0x8BA) = row;
+    func_1512B1B8(((u8 *)actor), column, row, depth);
+    position = *(struct17 *)&actor->unk2F8;
+    func_1512B730(actor, (f32 *)(((u8 *)actor) + 0x3EC), &D_800DC1FC);
+    if (3.0f < fabsf(*(f32 *)(((u8 *)actor) + 0x3EC))) {
+        func_1508EF80(&position.unk0, &actor->unk2BC, *(f32 *)(((u8 *)actor) + 0x3EC), &position.unk0);
+        speed = 6.0f;
+        limit = 8.0f;
+        if (*actor->unk36C & 3) {
+            speed *= D_800A3674;
+            limit *= D_800A3674;
+        }
+        func_150495B0(&actor->unk2F8, position.unk0, (f32 *)(((u8 *)actor)+0x3FC), speed, limit, actor->unk7B4);
+        func_150495B0(&actor->unk2FC, position.unk4, (f32 *)(((u8 *)actor)+0x400), speed, limit, actor->unk7B4);
+        func_150495B0(&actor->unk300, position.unk8, (f32 *)(((u8 *)actor)+0x404), speed, limit, actor->unk7B4);
+        *(s16 *)(((u8 *)actor) + 0x5F8) = 0;
+    } else {
+        *(s16 *)(((u8 *)actor) + 0x5F8) = 1;
+    }
+    if (D_800DC1FC != 0.0f) actor->unk2FC -= D_800DC1FC;
+    if (actor->unk240 == 1) actor->unk240 = 0;
+    actor->unk698 = 0;
 }
+
 
 extern u8 D_800BEAC0;
 extern u8 D_800C3671;
@@ -55,7 +121,7 @@ void func_1512B100(u8 *actor) {
         if ((type != 0x40) && (*(s32 *)(actor + 0x84) & 8) &&
             !(*(s32 *)(actor + 0x84) & 0x200) && !actor[0x23C] &&
             !(*(s32 *)(actor + 0x5F0) & 0x80) && !(*(s32 *)(actor + 0x5F0) & 0x40)) {
-            func_1512AD54(actor);
+            func_1512AD54((struct108 *)actor);
         } else {
             *(s16 *)(actor + 0x5F8) = 1;
             *(u16 *)(actor + 0x5FC) = 2;
@@ -360,9 +426,6 @@ f32 func_15048FC8(struct17 *);
 void func_15048758(f32 *);
 void func_15049148(struct17 *, f32, struct17 *);
 void func_15048F90(struct17 *, struct17 *, struct17 *);
-void func_1508EF80(f32 *, f32 *, f32, f32 *);
-f32 fabsf(f32);
-#pragma intrinsic (fabsf)
 
 #define CAMERA_SQUARE(v) ((v) * (v))
 

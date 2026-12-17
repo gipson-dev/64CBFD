@@ -59173,3 +59173,46 @@ generated_157840,func_1512B730,0x2E4,0x00E30019,0x01030019,-,-,Allocate edge rec
 generated_157840,func_1512B730,0x2E8,0x24080004,0x24070004,-,-,Allocate edge record and direction temporaries,,,false
 generated_157840,func_1512B730,0x2F8,0xA3080000,0xA3070000,-,-,Allocate edge record and direction temporaries,,,false
 generated_157840,func_1512B730,0x310,0xA1E8000C,0xA1E7000C,-,-,Allocate edge record and direction temporaries,,,false
+generated_157840,func_1512AD54,0x020,0x144000DC,0x144000DD,-,-,Adjust camera branch displacement,,,false
+generated_157840,func_1512AD54,0x208,0x10000062,0x10000063,-,-,Adjust camera branch displacement,,,false
+generated_157840,func_1512AD54,0x278,0x45020035,0x45020036,-,-,Adjust camera branch displacement,,,false
+generated_157840,func_1512AD54,0x28C,0x8E0F036C,0x3C0140C0,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x290,0x3C0140C0,0x44817000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x294,0x44817000,0x3C014100,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x298,0x95F80000,0x44818000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x29C,0x3C014100,0x8FA40044,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2A0,0x44818000,0x8E0F036C,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2A4,0x33190003,0x46007006,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2A8,0x46007086,0x46008086,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2AC,0x13200007,0x95F80000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2B0,0x46008306,0x3C010000,-,R_MIPS_HI16:D_800A3674,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2B4,0x3C010000,0x8FA50054,R_MIPS_HI16:D_800A3674,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2B8,0xC4200000,0x33190003,R_MIPS_LO16:D_800A3674,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2BC,0x46007082,0x13200006,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2C0,0x00000000,0x260603FC,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2C4,0x46008302,0xC42C0000,-,R_MIPS_LO16:D_800A3674,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2C8,0x00000000,0x460C7002,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2CC,0xE7AC0010,0x00000000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2D0,0xC61207B4,0x460C8082,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2D4,0x44071000,0x00000000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2D8,0xE7AC0050,0xE7A20010,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2DC,0xE7A2004C,0xC61207B4,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2E0,0x8FA40044,0x44070000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2E4,0x8FA50054,0xE7A2004C,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2E8,0x260603FC,0xE7A00050,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2F4,0xC7AC0050,0xC7A2004C,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x2F8,0xC7A2004C,0xC7A00050,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x300,0xE7AC0010,0xE7A20010,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x308,0x44071000,0x44070000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x31C,0xC7AC0050,0xC7A2004C,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x320,0xC7A2004C,0xC7A00050,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x328,0xE7AC0010,0xE7A20010,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x330,0x44071000,0x44070000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x344,0x10000002,0xA60005F8,-,-,Keep the cleared camera flag before the branch and leave its delay slot empty,,,false
+generated_157840,func_1512AD54,0x348,0xA60005F8,0x10000002,-,-,Keep the cleared camera flag before the branch and leave its delay slot empty,0x00000000,-,false
+generated_157840,func_1512AD54,0x354,0xC4200000,0xC4280000,R_MIPS_LO16:D_800DC1FC,R_MIPS_LO16:D_800DC1FC,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x358,0x44804000,0x44805000,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x360,0x46004032,0x460A4032,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x370,0xC60A02FC,0xC61202FC,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x374,0x46005481,0x46089101,-,-,Schedule camera smoothing arguments and floating registers,,,false
+generated_157840,func_1512AD54,0x378,0xE61202FC,0xE60402FC,-,-,Schedule camera smoothing arguments and floating registers,,,false

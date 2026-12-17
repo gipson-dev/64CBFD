@@ -1,5 +1,14 @@
 # Working Notes
 
+## Camera pivot projection - 2026-12-17
+
+[Note 3198](WORKING_NOTES/3198-game-camera-projection-match-20261217.md) covers `func_1512AD54`. Thirteen of the 15 functions in `generated_157840.c` now match retail.
+
+Total **5,162 / 5,527 (93.40%)**, Game **4,489 / 4,854 (92.48%)**, zero address drift. **89 more** matches reach 95%.
+
+- [x] Verify the camera caller, projection bounds and smoothing calls.
+- [ ] Recover `func_1512BB10`.
+
 ## Horizontal camera response - 2026-12-17
 
 [Note 3197](WORKING_NOTES/3197-game-camera-edge-match-20261217.md) covers `func_1512B730`. Twelve of the 15 functions in `generated_157840.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,161 / 5,527 (93.38%)**, Game **4,488 / 4,854 (92.46%)**, zero address drift. **90 more** matches reach 95%.
 
 - [x] Verify edge selection, offset decay and both timer paths.
-- [ ] Recover the camera caller `func_1512AD54`.
+- [x] Recover the camera caller `func_1512AD54`.
 
 ## Bidirectional depth scan - 2026-12-17
 
