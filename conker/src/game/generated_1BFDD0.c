@@ -132,8 +132,80 @@ void *func_15192D48(u8 * volatile owner, s16 volatile lifetime,
     return record;
 }
 
-s32 func_15192DF0() {
-    return 0;
+void func_15143134(f32 *, f32 *, u8 *);
+void func_15143794(s16, s16, f32, vertex *);
+
+/* Mirror the local offset and heading about the owner's transverse axis. */
+void func_15192DF0(u8 *record) {
+    Generated1BFDD0Payload *state;
+    SideParticle1BFDD0 p;
+    u8 *created;
+    f32 payload;
+    s16 heading, angle;
+    f32 offset[3];
+    s32 pitch;
+    f32 draw;
+
+    state = (Generated1BFDD0Payload *)(record + 0x28);
+    draw = func_150ADA68();
+    state->value += (792.0f + draw * 1202.0f) * 0.001f * D_800BE9A4;
+    if (state->value > 1.0f) {
+        if (*(u8 **)((u8 *)state->owner + 0x1D4) == NULL) {
+            while (state->value > 1.0f) {}
+            return;
+        }
+        heading = (*(u16 *)((u8 *)state->owner + 0x7A) >> 8) + 64;
+        p.style = 41;
+        p.mode = 0xE03;
+        p.flags = 0x200005;
+        p.field04 = 0;
+        p.field0C = 0;
+        p.field10 = 0;
+        p.color[4] = 176;
+        p.color[5] = 160;
+        p.color[6] = 42;
+        p.color[0] = 64;
+        p.color[1] = 11;
+        p.color[2] = 106;
+        p.color[3] = 255;
+        p.color[8] = 255;
+        p.callbacks[0] = 3;
+        p.callbacks[1] = 3;
+        p.renderFlags = 0xE05;
+        p.callbacks[2] = 10;
+        p.callbacks[3] = -1;
+        p.field1E = 25;
+        p.field20 = 10;
+        p.field22 = 35;
+        p.field54 = 0.0f;
+        p.scale = 1.02f;
+        payload = 0.9708999991f;
+        do {
+            angle = func_150ADA20() % 51U - 130;
+            offset[0] = func_150ADA68() * 20.0f + 30.0f;
+            offset[1] = func_150ADA68() * 60.0f + -20.0f;
+            offset[2] = 0.0f;
+            if (func_150ADA20() & 1) {
+                offset[0] = -offset[0];
+                angle += heading;
+            } else {
+                angle = heading - angle;
+            }
+            p.lifetime = func_150ADA20() % 11U + 30;
+            p.color[7] = func_150ADA20() % 101U + 100;
+            p.width = p.height = func_150ADA68() * 150.0f + 100.0f;
+            func_15143134(offset, p.position, *(u8 **)((u8 *)state->owner + 0x1D4) + 0x40);
+            pitch = func_150ADA20();
+            draw = func_150ADA68();
+            func_15143794(angle, pitch % 28U - 25, draw * 3998.0f * 0.001f, (vertex *)p.acceleration);
+            p.renderFlags &= ~0xC0;
+            if (func_150ADA20() & 1) p.renderFlags |= 0x40;
+            if (func_150ADA20() & 1) p.renderFlags |= 0x80;
+            created = func_15130374(&p, 1, 4, record[12], record[1]);
+            if (created != NULL) memcpy(created + 0xA8, &payload, sizeof(payload));
+            state->value -= 1.0f;
+        } while (state->value > 1.0f);
+    }
 }
 
 /* Retarget the payload owner link or release its matching actor. */

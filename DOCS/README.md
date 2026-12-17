@@ -1,5 +1,14 @@
 # Documentation
 
+## Mirrored particle emitter - 2026-12-17
+
+[Note 3181](WORKING_NOTES/3181-game-mirrored-particle-emitter-match-20261217.md) covers `func_15192DF0`. Slot 24 mirrors each particle's lateral offset and heading, then transforms the position into world coordinates. All 273 words match directly from C. All six functions in `generated_1BFDD0.c` now match.
+
+Total **5,145 / 5,527 (93.09%)**, Game **4,472 / 4,854 (92.13%)**, zero address drift. **106 more** matches reach 95%.
+
+- [x] Verify slot 24, including mirrored offsets, the missing-transform loop and failed allocation.
+- [ ] Recover `func_150B0D20` in slot 88 and check the owner, speed threshold and edge sampling.
+
 ## Side particle emitter - 2026-12-17
 
 [Note 3180](WORKING_NOTES/3180-game-side-particle-emitter-match-20261217.md) covers `func_151929A4`. Slot 20 chooses a side, positions the particle relative to its owner and scales the owner's motion. All 233 words match directly from C. Five of the six functions in `generated_1BFDD0.c` now match.
@@ -7,7 +16,7 @@
 Total **5,144 / 5,527 (93.07%)**, Game **4,471 / 4,854 (92.11%)**, zero address drift. **107 more** matches reach 95%.
 
 - [x] Verify slot 20, including delayed emission, motion lookup, random draws and failed allocation.
-- [ ] Recover `func_15192DF0` in slot 24 and check the missing-transform path and mirrored offsets.
+- [x] Recover `func_15192DF0` in slot 24 and check the missing-transform path and mirrored offsets.
 
 ## Surface emitter - 2026-12-17
 
