@@ -64,11 +64,82 @@ void func_1512B100(u8 *actor) {
     }
 }
 
-s32 func_1512B1B8() {
-    return 0;
-}
+typedef struct {
+    u32 shift;
+    u32 bias;
+} SampleScale157840;
+
+extern const SampleScale157840 D_80089630[8];
+typedef struct {
+    u8 pad[0x2C];
+    f32 left, right;
+    u8 tail[0x14C];
+} ScreenBounds157840;
 
 extern s32 D_800BE628;
+typedef struct {
+    u8 state;
+    u8 active;
+    u8 previous;
+    u8 pad3;
+    s32 value;
+    s32 threshold;
+} ActorThresholdTransition;
+
+s32 func_1512B630(u8 *, ActorThresholdTransition *, s32, s32, s32, s32);
+
+/* Smooth the search extents and scan both sides of the current column. */
+void func_1512B1B8(u8 *actor, s32 column, s32 row, s32 reference) {
+    s32 result;
+    s32 differences[640];
+    s16 extent;
+    s32 height;
+    s32 i;
+    u16 sample;
+    const SampleScale157840 *scale;
+    CoordinatePreset1512ABF8 *preset;
+    s32 start;
+    s32 depth;
+
+    preset = &D_800DC200[actor[0x23D]][*(s16 *)(actor + 0x1B4)];
+    extent = preset->x;
+    height = preset->y;
+    *(f32 *)(actor + 0x60C) += (extent - *(f32 *)(actor + 0x60C)) * 0.05f;
+    /* The original narrows before adding the half unit. */
+    extent = (s16)*(f32 *)(actor + 0x60C) + 0.5f;
+    *(f32 *)(actor + 0x610) += (height - *(f32 *)(actor + 0x610)) * 0.05f;
+
+    /* Stop each direction as soon as the transition accepts a depth sample. */
+    start = extent / 4;
+    for (i = start; i < extent; i++) {
+        if (((ScreenBounds157840 *)D_800BE628)[actor[0x23D]].left < column - i) {
+            sample = (*(u16 **)(actor + 0x8BC) + column)[0 - i];
+            depth = sample;
+            scale = &D_80089630[depth >> 13];
+            differences[extent - i] = reference - ((scale->bias + (((depth >> 2) & 0x7FF) << scale->shift)) >> 3);
+            result = func_1512B630(actor, (ActorThresholdTransition *)(((u8 (*)[76])D_800DC0C0)[actor[0x23D]]),
+                               differences[extent - i], i, extent * 3 / 4, 0);
+            if (result) {
+                i = extent;
+            }
+        }
+    }
+    for (i = start; i < extent; i++) {
+        if (column + i < ((ScreenBounds157840 *)D_800BE628)[actor[0x23D]].right) {
+            sample = (*(u16 **)(actor + 0x8BC) + column)[i];
+            depth = sample;
+            scale = &D_80089630[depth >> 13];
+            differences[i + extent] = reference - ((scale->bias + (((depth >> 2) & 0x7FF) << scale->shift)) >> 3);
+            result = func_1512B630(actor, (ActorThresholdTransition *)(((u8 (*)[76])D_800DC0C0)[actor[0x23D]] + 12),
+                               differences[i + extent], i, extent * 3 / 4, 0);
+            if (result) {
+                i = extent;
+            }
+        }
+    }
+}
+
+
 /* Reset each active slot marker while the actor's refresh counter is nonzero. */
 s32 func_1512B53C(u8 *actor) {
     s32 index;
@@ -102,15 +173,6 @@ void func_1512B5FC(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *) (arg0 + 8) = arg2;
     *(s32 *) (arg0 + 4) = arg1;
 }
-
-typedef struct {
-    u8 state;
-    u8 active;
-    u8 previous;
-    u8 pad3;
-    s32 value;
-    s32 threshold;
-} ActorThresholdTransition;
 
 /* Update a directional transition from the actor's signed threshold. */
 s32 func_1512B630(u8 *actor, ActorThresholdTransition *transition,

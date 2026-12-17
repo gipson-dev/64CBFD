@@ -59084,3 +59084,51 @@ generated_157840,func_1512C20C,0x234,0xA2000948,0xE6100930,-,-,Clear camera requ
 generated_157840,func_1512C20C,0x23C,0xE6100930,0xA2000948,-,-,Clear camera request after heading store,,,false
 generated_157840,func_1512C20C,0x250,0xA2000948,0xE6040930,-,-,Clear camera request after heading store,,,false
 generated_157840,func_1512C20C,0x254,0xE6040930,0xA2000948,-,-,Clear camera request after heading store,,,false
+generated_157840,func_1512B1B8,0x00C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3678,Use shared camera smoothing coefficient,,,false
+generated_157840,func_1512B1B8,0x010,0xC42C0000,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3678,Use shared camera smoothing coefficient,,,false
+generated_157840,func_1512B1B8,0x144,0x00006812,0x02202025,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x148,0x016D7021,0x02003825,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x14C,0xC5D2002C,0x00006812,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x150,0x4606903C,0x016D7021,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x154,0x00000000,0xC5D2002C,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x158,0x45020030,0x4606903C,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x15C,0x26100001,0x00000000,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x160,0x8E2F08BC,0x4502002E,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x164,0x00105040,0x26100001,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x168,0x000A6023,0x8E2F08BC,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x16C,0x01F94821,0x00105040,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x170,0x012C5821,0x000A6023,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x174,0x95680000,0x01F94821,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x178,0x02202025,0x012C5821,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x17C,0x02003825,0x95680000,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x1E8,0x03CC2821,0x01001025,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x1EC,0xAFA00014,0x03CC2821,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x1F0,0x01001025,0x05A10003,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x1F4,0x05A10003,0x000D5883,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x1F8,0x000D5883,0x25A10003,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x1FC,0x25A10003,0x00015883,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x200,0x00015883,0xAFAB0010,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x208,0xAFAB0010,0xAFA00014,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x270,0x00004812,0x02202025,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x274,0x03095021,0x02003825,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x278,0xC5500030,0x00004812,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x27C,0x4610503C,0x03095021,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x280,0x00000000,0xC5500030,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x284,0x45020030,0x4610503C,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x288,0x26100001,0x00000000,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x28C,0x8E2C08BC,0x4502002E,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x290,0x00136840,0x26100001,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x294,0x00107040,0x8E2C08BC,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x298,0x018D5821,0x00136840,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x29C,0x016E7821,0x00107040,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x2A0,0x95E80000,0x018D5821,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x2A4,0x02202025,0x016E7821,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x2A8,0x02003825,0x95E80000,-,-,Schedule depth scan call arguments before bounds test,,,false
+generated_157840,func_1512B1B8,0x314,0x24A5000C,0x01001025,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x318,0xAFA00014,0x24A5000C,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x31C,0x01001025,0x05C10003,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x320,0x05C10003,0x000EC883,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x324,0x000EC883,0x25C10003,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x328,0x25C10003,0x0001C883,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x32C,0x0001C883,0xAFB90010,-,-,Schedule transition setup and stack arguments,,,false
+generated_157840,func_1512B1B8,0x334,0xAFB90010,0xAFA00014,-,-,Schedule transition setup and stack arguments,,,false
