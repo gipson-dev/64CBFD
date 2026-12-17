@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Joint child emitter - 2026-12-17
+
+[Note 3187](WORKING_NOTES/3187-game-joint-child-emitter-match-20261217.md) covers `func_151B0B88`. Slot 19 tracks eleven joints, releases expired children and reuses free slots. All 385 words match after 55 guarded changes and one inserted delay-slot NOP. The other 15 functions in the file are unchanged.
+
+Total **5,151 / 5,527 (93.20%)**, Game **4,478 / 4,854 (92.25%)**, zero address drift. **100 more** matches reach 95%.
+
+- [x] Verify slot 19, including child release, failed creation and payload copies.
+- [ ] Recover `func_151B118C` in motion table slot 16 and verify its removal result.
+
 ## Paired attachment particle emitter - 2026-12-17
 
 [Note 3186](WORKING_NOTES/3186-game-paired-attachment-particle-emitter-match-20261217.md) covers `func_151B1B34`. Slot 21 transforms two local points and emits particles from either one. All 286 words match after three scheduling guards. The other 15 functions in the file are unchanged.
@@ -7,7 +16,7 @@
 Total **5,150 / 5,527 (93.18%)**, Game **4,477 / 4,854 (92.23%)**, zero address drift. **101 more** matches reach 95%.
 
 - [x] Verify slot 21, including missing transforms, failed creation and payload copies.
-- [ ] Recover `func_151B0B88` in slot 19 and verify its effect submissions.
+- [x] Recover `func_151B0B88` in slot 19 and verify its effect submissions.
 
 ## Owner trail particle emitter - 2026-12-17
 

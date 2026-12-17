@@ -171,8 +171,175 @@ u8 *func_151B09BC(u8 *owner, u8 *source, s16 duration, u8 channel, s32 context) 
     return created;
 }
 
-s32 func_151B0B88() {
-    return 0;
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} AttachmentMotion151B0B88;
+
+typedef struct AttachmentSlot151B0B88 {
+    u8 *child;
+    s32 ticks;
+    struct AttachmentSlot151B0B88 *next;
+} AttachmentSlot151B0B88;
+
+typedef struct {
+    u8 *owner;
+    u8 identity, pad[3];
+    s32 active;
+    AttachmentSlot151B0B88 slots[11];
+    f32 pending;
+    u8 selector;
+} AttachmentState151B0B88;
+
+typedef struct {
+    u8 joint, pad[3];
+    TrailPoint151B0050 offset;
+} AttachmentPoint151B0B88;
+
+typedef struct {
+    TrailPoint151B0050 motion;
+    f32 scale;
+    u8 flags[4];
+    f32 extent[4];
+    u8 flip, selector, pad[2];
+} AttachmentPayload151B0B88;
+
+typedef struct {
+    u8 kind, pad;
+    s16 mode, lifetime, reserved;
+    s32 field08, field0C;
+    u8 color[4];
+    f32 field14, field18;
+    TrailPoint151B0050 position, previous, scale;
+    u32 flags;
+    u8 intensity, alpha, private46[18];
+} AttachmentDescriptor151B0B88;
+
+extern AttachmentPoint151B0B88 D_800AA12C[], D_800AA1DC[];
+extern u8 D_800AB310[];
+extern f32 D_800BE9A4, D_800BE9A8;
+void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+extern f32 D_800AA2E0, D_800AA2E4, D_800AA2E8, D_800AA2EC;
+void func_151B1918(u8 *);
+void func_1513F680(struct171 *, u8, u8, u8, u8);
+
+/* Track eleven joints and recycle released child slots as emissions become due. */
+void func_151B0B88(u8 *record) {
+    AttachmentState151B0B88 *state;
+    u8 invalid;
+    AttachmentSlot151B0B88 *slot, *head, *tail;
+    s32 i, count, available, skip;
+    AttachmentDescriptor151B0B88 descriptor;
+    AttachmentPayload151B0B88 payload;
+    AttachmentPoint151B0B88 *point;
+    u8 *child;
+    f32 *local;
+    AttachmentMotion151B0B88 *velocity;
+
+    invalid = 0;
+    state = (AttachmentState151B0B88 *)(record + 0x28);
+    if (*(s32 *)((volatile AttachmentState151B0B88 *)state)->owner == 0 || state->identity != state->owner[0x3B]) invalid = 1;
+    state = (AttachmentState151B0B88 *)(record + 0x28);
+    if (!invalid) {
+        if (*(u8 **)(state->owner + 0x1D4) != NULL && (state->owner[0x74] & 15) != 15) {
+            tail = head = NULL;
+            count = 0;
+            for (i = 0; i < 11; ++i) {
+                slot = &state->slots[i];
+                if (slot->child != NULL) {
+                    child = slot->child;
+                    *(TrailPoint151B0050 *)(child + 0x40) = *(TrailPoint151B0050 *)(child + 0x34);
+                    local = state->owner[4] == 0x36 ? &D_800AA1DC[i].offset.x : &D_800AA12C[i].offset.x;
+                    child = state->owner[4] == 0x36 ? *(u8 **)(state->owner + 0x1D4) + D_800AA1DC[i].joint * 64 : *(u8 **)(state->owner + 0x1D4) + D_800AA12C[i].joint * 64;
+                    func_15143134(local, (f32 *)(slot->child + 0x34), child);
+                    slot->ticks -= D_800BE9E4;
+                    if (slot->ticks < 0) {
+                        child = slot->child;
+                        velocity = (AttachmentMotion151B0B88 *)(child + 0x110);
+                        velocity->x = (*(f32 *)(child + 0x34) - *(f32 *)(child + 0x40)) * D_800BE9A8;
+                        velocity->y = 0.0f;
+                        child = slot->child;
+                        velocity->z = (*(f32 *)(child + 0x3C) - *(f32 *)(child + 0x48)) * D_800BE9A8;
+                        func_1513F680((struct171 *)slot->child, 16, 27, 0, 16);
+                        child = slot->child;
+                        *(u32 *)(child + 0x58) |= 1;
+                        slot->child = NULL;
+                        --state->active;
+                        available = 1;
+                    } else available = 0;
+                } else available = 1;
+                if (available) {
+                    if (tail == NULL) tail = slot;
+                    slot->next = head;
+                    head = slot;
+                    ++count;
+                }
+            }
+            if (count) {
+                state->pending += func_150ADA68() * D_800AA2E0 * D_800AA2E4 * D_800BE9A4;
+                if (state->pending > 1.0f) {
+                    tail->next = head;
+                    descriptor.kind = D_800AB310[state->selector];
+                    descriptor.mode = 0x1001;
+                    descriptor.lifetime = func_150ADA20() % 51U + 52;
+                    descriptor.field08 = 0;
+                    descriptor.field0C = 0;
+                    descriptor.color[0] = 0;
+                    descriptor.color[1] = 0;
+                    descriptor.color[2] = 0;
+                    descriptor.color[3] = 255;
+                    descriptor.flags = 0;
+                    descriptor.scale.x = 1.0f;
+                    descriptor.scale.y = 1.0f;
+                    descriptor.scale.z = 1.0f;
+                    payload.flags[0] = 0;
+                    payload.flags[1] = 0;
+                    descriptor.previous.x = 0.0f;
+                    descriptor.previous.y = 0.0f;
+                    descriptor.previous.z = 0.0f;
+                    payload.selector = state->selector;
+                    payload.flip = func_150ADA20() & 1;
+                    payload.extent[0] = 5.0f;
+                    payload.extent[1] = 25.0f;
+                    payload.extent[2] = 2.0f;
+                    descriptor.field14 = 0.0f;
+                    descriptor.field18 = 0.0f;
+                    payload.extent[3] = 8.0f;
+                    do {
+                        skip = func_150ADA20() % (u32)count;
+                        while (skip--) {
+                            tail = head;
+                            head = head->next;
+                        }
+                        point = &D_800AA12C[((u8 *)head - (u8 *)state - 12) / 12];
+                        local = &point->offset.x;
+                        descriptor.alpha = func_150ADA20() % 101U + 100;
+                        descriptor.intensity = func_150ADA20() % 101U + 155;
+                        payload.flags[2] = func_150ADA20() % 5U + 4;
+                        payload.flags[3] = func_150ADA20() % 5U + 4;
+                        payload.scale = (func_150ADA68() * 506.0f + D_800AA2E8) * D_800AA2EC;
+                        func_15143134(local, &descriptor.position.x,
+                                      point->joint * 64 + *(u8 **)(state->owner + 0x1D4));
+                        descriptor.previous = descriptor.position;
+                        func_150ADA20();
+                        child = func_1513D524(&descriptor, 17, 0, 0, 16, 2, 40, record[12], record[1]);
+                        head->child = child;
+                        if (child != NULL) {
+                            memcpy(child + 0x110, &payload, 40);
+                            head->ticks = func_150ADA20() % 31U + 20;
+                            head = head->next;
+                            tail->next = head;
+                            --count;
+                            ++state->active;
+                        }
+                        state->pending -= 1.0f;
+                    } while (state->pending > 1.0f && count);
+                }
+            }
+        } else if (state->active) func_151B1918(record);
+    }
+    if (invalid) *(s16 *)(record + 14) = -1;
 }
 
 s32 func_151B118C() {

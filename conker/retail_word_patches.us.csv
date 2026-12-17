@@ -58722,3 +58722,58 @@ generated_1028F0,func_150D54C8,0x45C,0xC6500008,0xC6300008,-,-,Swap owner and pa
 generated_1DD500,func_151B1B34,0x364,0x8FAF011C,0xE7B60110,-,-,Schedule vertical acceleration clear before render flags,,,false
 generated_1DD500,func_151B1B34,0x368,0x2401FF3F,0x8FAF011C,-,-,Schedule vertical acceleration clear before render flags,,,false
 generated_1DD500,func_151B1B34,0x36C,0xE7B60110,0x2401FF3F,-,-,Schedule vertical acceleration clear before render flags,,,false
+generated_1DD500,func_151B0B88,0x074,0x55600151,0x55600152,-,-,Account for the added release delay slot,,,false
+generated_1DD500,func_151B0B88,0x088,0x51800147,0x51800148,-,-,Account for the added release delay slot,,,false
+generated_1DD500,func_151B0B88,0x0A0,0x11E10140,0x11E10141,-,-,Account for the added release delay slot,,,false
+generated_1DD500,func_151B0B88,0x0BC,0x13000056,0x13000057,-,-,Account for the added release delay slot,,,false
+generated_1DD500,func_151B0B88,0x174,0x03295023,0x3C030000,-,R_MIPS_HI16:D_800BE9A8,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x178,0x05410025,0x24630000,-,R_MIPS_LO16:D_800BE9A8,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x17C,0xAE2A0004,0x03295023,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x180,0x8E300000,0x05410024,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x184,0x3C030000,0xAE2A0004,R_MIPS_HI16:D_800BE9A8,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x188,0x24630000,0x8E300000,R_MIPS_LO16:D_800BE9A8,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x18C,0xC6040034,0xC46A0000,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x190,0xC6060040,0x44809000,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x194,0xC46A0000,0xC6040034,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x198,0x44809000,0xC6060040,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x19C,0x46062201,0x26020110,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x1A0,0x26020110,0xE4520004,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x1A4,0xE6120114,0x46062201,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x1AC,0x460A4402,0x24050010,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x1B0,0x24050010,0x2406001B,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x1B4,0x2406001B,0x460A4402,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x1C0,0xE6100110,0xE4500000,-,-,Schedule the child motion scale and use payload-relative float stores,,,false
+generated_1DD500,func_151B0B88,0x208,0x10000003,0xAECE0008,-,-,Move the active count store before the branch and retain the retail delay nop,,,false
+generated_1DD500,func_151B0B88,0x20C,0xAECE0008,0x10000003,-,-,Move the active count store before the branch and retain the retail delay nop,0x00000000,-,false
+generated_1DD500,func_151B0B88,0x23C,0x16E1FF9D,0x16E1FF9C,-,-,Keep the loop back edge on the slot scan,,,false
+generated_1DD500,func_151B0B88,0x338,0x44818000,0x44813000,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x340,0x44812000,0x44814000,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x348,0x44813000,0x44815000,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x350,0x44804000,0x44808000,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x354,0x44805000,0x44802000,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x370,0xE7B000A8,0xE7A600A8,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x374,0xE7A400AC,0xE7A800AC,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x378,0xE7A600B0,0xE7AA00B0,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x37C,0xE7A800D0,0xE7B000D0,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x380,0xE7AA00D4,0xE7A400D4,-,-,Preserve the temporary float register cycle for extent and offset initialization,,,false
+generated_1DD500,func_151B0B88,0x3B4,0x00601025,0x00608025,-,-,Retain the unused skip counter copy in s0,,,false
+generated_1DD500,func_151B0B88,0x498,0x02202025,0x92190000,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x49C,0x02E02825,0x02202025,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4A0,0x46062200,0x02E02825,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4A4,0x460A4482,0x00194980,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4A8,0xE7B200A0,0x46062200,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4AC,0x8ED90000,0x460A4482,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4B0,0x920A0000,0xE7B200A0,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4B4,0x8F2901D4,0x8ECA0000,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4B8,0x000A5980,0x8D4B01D4,-,-,Schedule the joint index before the owner matrix load,,,false
+generated_1DD500,func_151B0B88,0x4E4,0x8FA30138,0x8FA20138,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x4EC,0x24080002,0x34080002,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x500,0x906A000C,0x904A000C,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x504,0x27A400BC,0x00008025,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x508,0x24050011,0x27A400BC,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x510,0x90690001,0x90490001,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x514,0x00003025,0x24050011,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x518,0x00003825,0x00003025,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x51C,0x0C000000,0x00003825,R_MIPS_26:func_1513D524,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x520,0xAFA90020,0x0C000000,-,R_MIPS_26:func_1513D524,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B0B88,0x524,0x00408025,0xAFA90020,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
