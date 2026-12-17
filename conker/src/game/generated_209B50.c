@@ -98,6 +98,118 @@ void func_151DC8BC(vertex *position, s16 lifetime, u8 companions, u8 flag, u8 gr
     }
 }
 
-s32 func_151DC97C() {
-    return 0;
+typedef struct {
+    u32 flags00, zero04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 primary[4], secondary[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    vertex position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, reserved5C;
+    u8 value60, value61, value62;
+    s8 value63, value64, value65;
+    u8 reserved66[10];
+} PointParticle209B50;
+
+typedef struct {
+    u8 first, second, width, height;
+    f32 offsetX, offsetY, depth;
+} PointParticleExtra209B50;
+
+typedef struct { u8 red, green, blue; } PointColor209B50;
+typedef struct { PointColor209B50 colors[3]; } PointPalette209B50;
+
+extern PointPalette209B50 D_800AB500, D_800AB50C;
+extern f32 D_800BE9A4;
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Emit particles at the saved point, optionally sampling a paired color palette. */
+void func_151DC97C(struct260 *record) {
+    register Type91PointPayload *emitter;
+    PointParticle209B50 definition;
+    PointParticleExtra209B50 extra;
+    f32 zero;
+
+    emitter = (Type91PointPayload *)((u8 *)record + 0x28);
+    emitter->accumulator += (0.1360000074f + func_150ADA68() * 0.1210000068f) * D_800BE9A4;
+    if (emitter->accumulator > 1.0f) {
+        u8 selection;
+
+        zero = 0.0f;
+        extra.first = 0;
+        extra.second = 0;
+        extra.depth = 0.9704700112f;
+        definition.paletteIndex = 0x6C;
+        definition.code08 = 0x5103;
+        definition.flags00 = 0x200005;
+        definition.zero04 = 0;
+        definition.zero0C = 0;
+        definition.zero10 = 0;
+        definition.value1E = 40;
+        definition.value20 = 6;
+        definition.flags58 = 0x80DE07;
+        definition.value60 = 8;
+        definition.value61 = 6;
+        definition.value62 = 22;
+        definition.value63 = -1;
+        definition.value64 = -1;
+        definition.value65 = 0;
+        definition.value22 = 120;
+        definition.value1C = 255;
+        definition.scale = 1.006579041f;
+        definition.position = emitter->position;
+        definition.velocity.x = zero;
+        definition.velocity.y = zero;
+        definition.velocity.z = zero;
+        definition.acceleration.x = zero;
+        definition.acceleration.y = zero;
+        definition.acceleration.z = zero;
+        if (!emitter->flag) {
+            definition.primary[0] = 239;
+            definition.primary[1] = 224;
+            definition.primary[2] = 205;
+            definition.primary[3] = 255;
+            definition.secondary[0] = 48;
+            definition.secondary[1] = 48;
+            definition.secondary[2] = 48;
+        }
+        do {
+            extra.width = func_150ADA20() % 5U + 4;
+            extra.height = func_150ADA20() % 5U + 4;
+            extra.offsetX = func_150ADA68() * 50.0f;
+            extra.offsetY = func_150ADA68() * 50.0f;
+            definition.parameter = func_150ADA68() * 0.151000008f + 0.1910000145f;
+            definition.flags58 &= ~0xC0U;
+            selection = (func_150ADA20() & 1U) ? 0x80 : 0;
+            definition.flags58 |= ((func_150ADA20() & 1U) ? 0x40 : 0) | selection;
+            definition.secondary[3] = func_150ADA20() % 56U + 200;
+            definition.lifetime = func_150ADA20() % 36U + 110;
+            definition.extentX = definition.extentY = func_150ADA68() * 370.0f + 403.0f;
+            if (emitter->flag) {
+                PointPalette209B50 primary = D_800AB500;
+                PointPalette209B50 secondary = D_800AB50C;
+
+                selection = func_150ADA20() % 3U;
+                definition.primary[0] = primary.colors[selection].red;
+                definition.primary[1] = primary.colors[selection].green;
+                definition.primary[2] = primary.colors[selection].blue;
+                definition.primary[3] = 255;
+                definition.secondary[0] = secondary.colors[selection].red;
+                definition.secondary[1] = secondary.colors[selection].green;
+                definition.secondary[2] = secondary.colors[selection].blue;
+            }
+            {
+                u8 *effect;
+
+                effect = func_15130280(&definition, 0, NULL, sizeof(extra), record->pad0[12], record->pad0[1]);
+                if (effect != NULL) {
+                    memcpy(effect + 0xA8, &extra, sizeof(extra));
+                }
+            }
+            emitter->accumulator -= 1.0f;
+        } while (emitter->accumulator > 1.0f);
+    }
 }

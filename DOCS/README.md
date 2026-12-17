@@ -1,5 +1,14 @@
 # Documentation
 
+## Type 91 point particles - 2026-12-17
+
+[Note 3171](WORKING_NOTES/3171-game-type91-point-particles-match-20261217.md) covers `func_151DC97C`. All three functions in `generated_209B50.c` now match retail. The new emitter uses 30 guards for temporary register choices and has one alignment word.
+
+Total **5,135 / 5,527 (92.91%)**, Game **4,462 / 4,854 (91.92%)**, zero address drift. **116 more** matches reach 95%.
+
+- [x] Verify slot 91 with both color modes, all three palette entries and the original particle factory.
+- [ ] Recover `func_150F1170` in slot 76 and trace the reads of `D_800BE9A4` and `D_800BE9A8` and its factory call.
+
 ## Segment emitter - 2026-12-17
 
 [Note 3170](WORKING_NOTES/3170-game-segment-emitter-match-20261217.md) covers `func_150EAB10`. All 197 words match directly from C without new guards. All 11 slots in `generated_117490.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,134 / 5,527 (92.89%)**, Game **4,461 / 4,854 (91.90%)**, zero address drift. **117 more** matches reach 95%.
 
 - [x] Verify the slot 44 emitter, both endpoint choices and the motion layout used by `func_150EAE24`.
-- [ ] Recover the slot 91 callback `func_151DC97C` and verify the order of its random draws.
+- [x] Recover the slot 91 callback `func_151DC97C` and verify the order of its random draws.
 
 ## Timed effect descriptors - 2026-12-16
 
