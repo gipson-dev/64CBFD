@@ -342,8 +342,83 @@ void func_151B0B88(u8 *record) {
     if (invalid) *(s16 *)(record + 14) = -1;
 }
 
-s32 func_151B118C() {
-    return 0;
+extern f32 D_800BE9A4, D_800AA2F0, D_800AA2F4, D_800AA2F8;
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
+void func_151DAB58(u8, f32, u8, f32 *, u8, u8, u8);
+
+/* Integrate the detached effect and emit one impact when its enabled probe hits. */
+s8 func_151B118C(u8 *effect) {
+    union { struct { f32 height, x, z; } initial; struct { f32 height, oldVertical, acceleration; } vertical; struct { f32 x, y, z; } position; } stage;
+    f32 moveZ;
+    s8 active;
+    f32 oldY;
+    f32 oldZ;
+    volatile f32 oldX;
+    TrailPoint151B0050 probe;
+    TrailPoint151B0050 impact;
+    f32 extent;
+    u8 *parameters;
+    f32 moveX;
+    f32 moveY;
+
+    stage.initial.height = *(f32 *)(effect + 0x38);
+    oldY = stage.initial.height;
+    parameters = effect + 0x110;
+    stage.initial.x = *(f32 *)(effect + 0x110);
+    oldX = stage.initial.x;
+    stage.initial.z = *(f32 *)(effect + 0x118);
+    oldZ = stage.initial.z;
+    active = 1;
+    *(f32 *)(effect + 0x110) = stage.initial.x * (0.25f * D_800BE9A4);
+    *(volatile f32 *)(effect + 0x118) = stage.initial.z * (0.25f * D_800BE9A4);
+    extent = *(volatile f32 *)&D_800BE9A4;
+    stage.vertical.height = stage.initial.height;
+    stage.vertical.oldVertical = *(volatile f32 *)(effect + 0x114);
+    stage.vertical.acceleration = *(volatile f32 *)(effect + 0x11C) * extent;
+    moveX = (*(f32 *)(effect + 0x110) + oldX) * 0.5f * extent;
+    moveY = stage.vertical.oldVertical * extent + stage.vertical.acceleration * extent * 0.5f;
+    moveZ = (*(f32 *)(effect + 0x118) + oldZ) * 0.5f * extent;
+    extent = *(f32 *)(effect + 0x34);
+    *(f32 *)(effect + 0x114) = stage.vertical.oldVertical + stage.vertical.acceleration;
+    *(f32 *)(effect + 0x38) = stage.vertical.height + moveY;
+    stage.initial.height = *(f32 *)(effect + 0x40);
+    *(f32 *)(effect + 0x34) = extent + moveX;
+    *(volatile f32 *)(effect + 0x3C) = *(f32 *)(effect + 0x3C) + moveZ;
+    extent = *(volatile f32 *)(effect + 0x48);
+    *(volatile f32 *)(effect + 0x40) = stage.initial.height + moveX;
+    stage.position.z = *(volatile f32 *)(effect + 0x3C);
+    *(volatile f32 *)(effect + 0x44) = *(f32 *)(effect + 0x44) + moveY;
+    *(f32 *)(effect + 0x48) = extent + moveZ;
+    stage.position.x = *(f32 *)(effect + 0x34);
+    stage.position.y = *(f32 *)(effect + 0x38);
+    extent = stage.position.x + (*(f32 *)(effect + 0x40) - stage.position.x) * D_800AA2F0;
+    moveY = stage.position.y + (*(f32 *)(effect + 0x44) - stage.position.y) * D_800AA2F0;
+    stage.position.z = stage.position.z + (*(f32 *)(effect + 0x48) - stage.position.z) * D_800AA2F0;
+    *(f32 *)(effect + 0x40) = extent;
+    *(f32 *)(effect + 0x44) = moveY;
+    *(f32 *)(effect + 0x48) = stage.position.z;
+    if (parameters[0x24] != 0) {
+        probe.x = stage.position.x;
+        probe.y = oldY - *(f32 *)(effect + 0x30);
+        probe.z = *(f32 *)(effect + 0x3C);
+        if (func_15046C80((f32 *)&probe, 0,
+            *(f32 *)(effect + 0x38) - *(f32 *)(effect + 0x30), (HeightResult71820 *)(effect + 0x78)) != 0) {
+            impact.x = probe.x;
+            impact.z = probe.z;
+            impact.y = *(f32 *)(effect + 0x78) + 5.0f;
+            extent = ((*(f32 *)(parameters + 0x18) + *(f32 *)(parameters + 0x20) * 0.5f) + (*(f32 *)(parameters + 0x1C) * 0.5f + *(f32 *)(parameters + 0x14))) * 0.5f;
+            if ((u32)func_150ADA20() & 1) {
+                func_151D9B8C(parameters[0x25], extent * D_800AA2F4, effect[0x5C], (s16 *)(effect + 0x7C),
+                    (f32 *)&impact, 100, 0, 1, 0, effect[0xC], effect[1]);
+            } else {
+                func_151DAB58(parameters[0x25], extent * D_800AA2F8, effect[0x5C],
+                    (f32 *)&impact, 1, effect[0xC], effect[1]);
+            }
+            active = 0;
+        }
+    }
+    return active;
 }
 
 s32 func_151B1478(u8 *arg0) {

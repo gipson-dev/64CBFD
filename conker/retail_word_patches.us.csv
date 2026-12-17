@@ -58777,3 +58777,119 @@ generated_1DD500,func_151B0B88,0x518,0x00003825,0x00003025,-,-,Schedule the fact
 generated_1DD500,func_151B0B88,0x51C,0x0C000000,0x00003825,R_MIPS_26:func_1513D524,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
 generated_1DD500,func_151B0B88,0x520,0xAFA90020,0x0C000000,-,R_MIPS_26:func_1513D524,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
 generated_1DD500,func_151B0B88,0x524,0x00408025,0xAFA90020,-,-,Schedule the factory arguments and clear the unused s0 temporary before the call,,,false
+generated_1DD500,func_151B118C,0x030,0xC60C0038,0xC6020038,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x03C,0xE7AC0080,0xE7A20080,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x040,0xC60E0110,0xC60C0110,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x04C,0xE7AE0078,0xE7AC0078,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x050,0xC6000118,0xC60E0118,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x054,0x460E4282,0x46086282,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x05C,0xE7A0007C,0xE7AE007C,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x06C,0xC6060110,0xC6040110,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x070,0x46004282,0x46087282,-,-,Schedule planar velocity and assign FP registers,,,false
+generated_1DD500,func_151B118C,0x078,0xC4420000,0xC7A60078,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x07C,0xC60E0114,0xC4400000,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x080,0xC604011C,0x46062200,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x084,0xC7A80078,0xC6040114,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x088,0x46022002,0x46144282,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x08C,0x46083280,0xE7A40050,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x090,0x46145102,0xC606011C,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x094,0x00000000,0x46005402,-,-,Restore the two private vertical spills and schedule integration,0xC7AA0050,-,false
+generated_1DD500,func_151B118C,0x098,0x46022402,0x46003202,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x09C,0xC6040118,0xE7A8004C,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0A0,0x46027182,0x46005102,-,-,Restore the two private vertical spills and schedule integration,0xC7A6004C,-,false
+generated_1DD500,func_151B118C,0x0A4,0x00000000,0x46003202,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0A8,0x46020202,0x00000000,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0AC,0x00000000,0x46144202,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0B0,0x46144282,0x46082480,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0B8,0x460A3480,0xC6040118,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0BC,0x46082180,0x46082100,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0C0,0x46007200,0x46142202,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0C4,0x46143282,0x00000000,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0C8,0x46126180,0x46004102,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0CC,0x46025102,0x46065200,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0D0,0xE7A40088,0x46121180,-,-,Restore the two private vertical spills and schedule integration,,,false
+generated_1DD500,func_151B118C,0x0D4,0xC6020034,0xE7A40090,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0D8,0xE6080114,0xC6040034,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0DC,0xE6060038,0xE6080114,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0E0,0x46101280,0xE6060038,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0E4,0xC604003C,0x46102280,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0E8,0xC60C0040,0xC608003C,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0EC,0xC60E0038,0xC6060040,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0F0,0xE60A0034,0xC6020038,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0F4,0xC7A80088,0xE60A0034,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x0F8,0x46106280,0xC7A40090,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x100,0x46082180,0x46044280,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x108,0x46122200,0x46103200,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x10C,0xE606003C,0xE60A003C,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x110,0xC6020048,0xC6060048,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x114,0xE60A0040,0x46122280,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x118,0xC600003C,0xE6080040,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x11C,0xE6080044,0xC600003C,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x120,0xC7A60088,0xE60A0044,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x124,0xC6040040,0xC7A80090,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x128,0x46061280,0xC60A0040,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x12C,0x460C2201,0x46083100,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x130,0xE60A0048,0x460C5181,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x134,0xC4300000,0xE6040048,R_MIPS_LO16:D_800AA2F0,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x138,0xC60A0044,0xC42E0000,-,R_MIPS_LO16:D_800AA2F0,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x13C,0x46104182,0xC60A0044,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x140,0x460E5101,0x460E3202,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x144,0x46102202,0x46025181,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x148,0x460C3080,0xC60A0048,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x14C,0xC6060048,0x46086100,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x150,0x46003281,0x460E3202,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x154,0xE6020040,0x46005181,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x158,0x460E4480,0xE6040040,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x15C,0x46105102,0x46081100,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x160,0xE6120044,0x460E3202,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x164,0x46002000,0xE6040044,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x168,0xE6000048,0x46080100,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x16C,0x906E0024,0xE6040048,-,-,Rehome the Z displacement and schedule ordered motion stores,,,false
+generated_1DD500,func_151B118C,0x170,0x11C00056,0x906E0024,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x174,0x00000000,0x11C00055,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x178,0xE7AC006C,0x00000000,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x17C,0xC6060030,0xE7AC006C,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x180,0xC7A80080,0xC6060030,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x184,0x27A4006C,0xC7AA0080,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x188,0x00002825,0x27A4006C,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x18C,0x46064281,0x00002825,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x190,0x26070078,0x46065201,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x194,0xE7AA0070,0x26070078,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x198,0xC604003C,0xE7A80070,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x19C,0xE7A40074,0xC604003C,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1A0,0xC6060030,0xE7A40074,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1A4,0xC6080038,0xC6060030,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1A8,0xA3A80087,0xC60A0038,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1AC,0xAFA3004C,0xA3A80087,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1B0,0x46064281,0xAFA30058,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1B4,0x44065000,0x46065201,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1B8,0x0C000000,0x44064000,R_MIPS_26:func_15046C80,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1BC,0x00000000,0x0C000000,-,R_MIPS_26:func_15046C80,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1C0,0x8FA3004C,0x00000000,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1C4,0x10400041,0x8FA30058,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1C8,0x83A80087,0x10400040,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1CC,0xC7A4006C,0x83A80087,-,-,Schedule probe arguments and preserve the parameter pointer home,,,false
+generated_1DD500,func_151B118C,0x1D0,0xC7A80074,0xC7A4006C,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1D8,0xE7A40060,0x44813000,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1DC,0xE7A80068,0xE7A40060,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1E0,0xC6060078,0xC60A0078,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1E4,0x44815000,0xC7A40074,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1E8,0x00000000,0x46065200,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1EC,0x460A3100,0xE7A40068,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1F0,0xE7A40064,0xE7A80064,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1F8,0xC4680014,0xC46A0014,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x1FC,0x46143282,0x46143202,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x204,0x460A4100,0x46085100,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x208,0xC4680020,0xC46A0020,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x20C,0xAFA3004C,0xAFA30058,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x210,0x46144282,0x46145202,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x214,0x460A3200,0x46083280,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x218,0x46082180,0x460A2180,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x21C,0x46143082,0x46143002,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x224,0xE7A2005C,0xE7A0005C,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x22C,0x8FA3004C,0x8FA30058,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x234,0xC7A2005C,0xC7A0005C,-,-,Schedule impact position and extent and allocate the RNG spill,,,false
+generated_1DD500,func_151B118C,0x244,0xC42A0000,0xC4280000,R_MIPS_LO16:D_800AA2F4,R_MIPS_LO16:D_800AA2F4,Assign floating point temporaries for the two impact paths,,,false
+generated_1DD500,func_151B118C,0x250,0x460A1102,0x46080102,-,-,Assign floating point temporaries for the two impact paths,,,false
+generated_1DD500,func_151B118C,0x294,0xC4280000,0xC42A0000,R_MIPS_LO16:D_800AA2F8,R_MIPS_LO16:D_800AA2F8,Assign floating point temporaries for the two impact paths,,,false
+generated_1DD500,func_151B118C,0x2A0,0x46081182,0x460A0182,-,-,Assign floating point temporaries for the two impact paths,,,false
