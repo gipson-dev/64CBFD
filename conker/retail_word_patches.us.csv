@@ -59036,3 +59036,5 @@ generated_1E73B0,func_151BB0E0,0x410,0x35180880,0x34780880,-,-,Allocate motion m
 generated_1E73B0,func_151BB0E0,0x438,0xAFA80058,0xAFA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
 generated_1E73B0,func_151BB0E0,0x45C,0x8FA80058,0x8FA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
 generated_1E73B0,func_151BB0E0,0x4A8,0x01E8C025,0x01E3C025,-,-,Allocate motion mode and next sound in paired temporaries,,,false
+generated_1E73B0,func_151BB61C,0x2F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA7F4,Bind the shared impact spread scale to its retail float,,,false
+generated_1E73B0,func_151BB61C,0x2FC,0xC42E0000,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA7F4,Bind the shared impact spread scale to its retail float,,,false
