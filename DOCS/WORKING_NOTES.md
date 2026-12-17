@@ -1,5 +1,14 @@
 # Working Notes
 
+## Camera arcsine - 2026-12-17
+
+[Note 3204](WORKING_NOTES/3204-game-camera-arcsine-match-20261217.md) covers the 188-word arcsine helper in `game_75FC0.c`.
+
+Total **5,168 / 5,527 (93.50%)**, Game **4,495 / 4,854 (92.60%)**, zero address drift. **83 more** matches reach 95%.
+
+- [x] Match `func_15048C30` and check both camera callers.
+- [ ] Check the input kinds and default path in `func_1512DEA4`.
+
 ## Target camera heading - 2026-12-17
 
 [Note 3203](WORKING_NOTES/3203-game-target-heading-match-20261217.md) covers `func_15122170`. Both functions in `generated_14F580.c` now match retail.

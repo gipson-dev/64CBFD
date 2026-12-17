@@ -39,69 +39,68 @@ void func_15048B10(s32 arg0, s32 arg1) {
     func_150A7A48(&tmp.unk0,  &tmp.unk134, arg1);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_75FC0/func_15048C30.s. */
-f32 func_15048C30(f32 arg0) {
+/* Return the angle in radians. Retail returns zero for inputs outside [-1, 1]. */
+f32 func_15048C30(f32 x) {
+    f32 t, p, q, y, z, root;
+    s32 bits, exponent;
+    f32 part;
+
+#ifdef __GNUC__
+    /* Read the IEEE-754 bits without violating strict aliasing on hosts. */
+    __builtin_memcpy(&bits, &x, sizeof(bits));
+#else
+    bits = *(s32 *)&x;
+#endif
+    exponent = (bits >> 23) & 0xFF;
+    /* For |x| < 0.5, bypass the polynomial below 2^-28. */
+    if (exponent < 0x7E) {
+        if (exponent >= 0x63) {
+            t = x * x;
+            p = (((D_80099020[5] * t + D_80099020[4]) * t + D_80099020[3])
+                * t + D_80099020[2]) * t + D_80099020[1];
+            q = (((t + D_80099038[3]) * t + D_80099038[2])
+                * t + D_80099038[1]) * t + D_80099038[0];
+            return (t * p * x) / q + x;
+        }
+        return x;
+    }
+
+    if (exponent < 0x7F) {
+        t = fabsf(x);
+        /* Reduce through 2*x*x - 1 in the middle interval. */
+        if (t < D_80085FE8) {
+            t = x * x;
+            y = (t + t) - D_80085FD0;
+            z = y * y;
+            p = (((D_80099020[5] * z + D_80099020[4]) * z + D_80099020[3])
+                * z + D_80099020[2]) * z + D_80099020[1];
+            q = (((z + D_80099038[3]) * z + D_80099038[2])
+                * z + D_80099038[1]) * z + D_80099038[0];
+            if (bits > 0) {
+                part = (z * p * y) / q + y;
+                return 0.5f * part + D_80085FD8;
+            }
+            part = (z * p * y) / q + y;
+            return D_80085FE0 - 0.5f * part;
+        }
+
+        /* Use a half-angle reduction near either endpoint. */
+        y = (D_80085FD0 - t) * 0.5f;
+        root = sqrtf(y);
+        p = (D_8009904C[3] * y + D_8009904C[2]) * y + D_8009904C[1];
+        q = ((y + D_8009905C[2]) * y + D_8009905C[1]) * y + D_8009905C[0];
+        z = (y * p * root) / q + root;
+        if (bits > 0) {
+            return D_80085FDC - (z + z);
+        }
+        return z + z + D_80085FE4;
+    }
+
+    if (x != x) return 0.0f;
+    if (x == D_80085FD0) return D_80085FDC;
+    if (x == D_80085FD4) return D_80085FE4;
     return 0.0f;
 }
-// NON-MATCHING: regs and ordering needs fixing
-// f32 func_15048C30(f32 arg0) {
-//     f32 temp_f0;
-//     f32 temp_f12;
-//     f32 temp_f14;
-//     f32 temp_f16;
-//     f32 temp_f18;
-//     f32 temp_f2;
-//     f32 temp_f2_3;
-//
-//     s32 temp_t6;
-//     s32 temp_v0;
-//
-//     temp_v0 = *(s32*)&arg0;
-//     temp_t6 = (temp_v0 >> 0x17) & 0xFF;
-//     if (temp_t6 < 0x7E) {
-//         if (temp_t6 >= 0x63) {
-//             temp_f2 = arg0 * arg0;
-//             return (
-//               (temp_f2 * (D_80099020[1] + (((((((D_80099020[5] * temp_f2) + D_80099020[4]) * temp_f2) + D_80099020[3]) * temp_f2) + D_80099020[2]) * temp_f2)) * arg0)
-//              / (D_80099038[0] + ((((((temp_f2 + D_80099038[3]) * temp_f2) + D_80099038[2]) * temp_f2) + D_80099038[1]) * temp_f2))) + arg0;
-//         } else {
-//             return arg0;
-//         }
-//     }
-//     if (temp_t6 < 0x7F) {
-//         temp_f2 = fabsf(arg0);
-//         if (temp_f2 < D_80085FE8) {
-//             temp_f2_3 = arg0 * arg0;
-//             temp_f16 = (temp_f2_3 + temp_f2_3) - D_80085FD0;
-//             temp_f18 = temp_f16 * temp_f16;
-//             temp_f12 = D_80099020[1] + (temp_f18 * (D_80099020[2] + (temp_f18 * (D_80099020[3] + (temp_f18 * (D_80099020[4] + (temp_f18 * D_80099020[5])))))));
-//             temp_f14 = D_80099038[0] + (temp_f18 * (D_80099038[1] + (temp_f18 * (D_80099038[2] + (temp_f18 * (D_80099038[3] + temp_f18))))));
-//             if (temp_v0 > 0) {
-//                 return (0.5f * (((temp_f18 * temp_f12 * temp_f16) / temp_f14) + temp_f16)) + D_80085FD8;
-//             } else {
-//                 return D_80085FE0 - (0.5f * (((temp_f18 * temp_f12 * temp_f16) / temp_f14) + temp_f16));
-//             }
-//         }
-//         temp_f16 = (D_80085FD0 - temp_f2) * 0.5f;
-//         temp_f0 = sqrtf(temp_f16);
-//         temp_f18 = ((temp_f16 * (D_8009904C[1] + (((D_8009904C[3] * temp_f16) + D_8009904C[2]) * temp_f16)) * temp_f0) / (D_8009905C[0] + ((((temp_f16 + D_8009905C[2]) * temp_f16) + D_8009905C[1]) * temp_f16))) + temp_f0;
-//         if (temp_v0 > 0) {
-//             return D_80085FDC - (temp_f18 + temp_f18);
-//         } else {
-//             return temp_f18 + temp_f18 + D_80085FE4;
-//         }
-//     }
-//     if (arg0 != arg0) { // NaN check
-//         return 0.0f;
-//     }
-//     if (arg0 == D_80085FD0) {
-//         return D_80085FDC;
-//     }
-//     if (arg0 == D_80085FD4) {
-//         return D_80085FE4;
-//     }
-//     return 0.0f;
-// }
 
 void func_15048F20(struct17 *arg0, struct17 *arg1, struct17 *arg2) {
     arg2->unk0 = arg0->unk0 + arg1->unk0;
