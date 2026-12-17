@@ -8,16 +8,178 @@ s32 func_15123A54(struct108 *);
 void func_1512C150(struct108 *);
 
 
-/* Restored functions and remaining placeholders for asm/157840.s. */
+/* Restored functions for asm/157840.s. */
 
-s32 func_1512A390() {
-    return 0;
+extern u8 D_800C3671, D_800BE616;
+extern s32 D_800BE9F0;
+extern f32 D_800A3650, D_800A3658, D_800A365C, D_800A3660, D_800A3664;
+extern f32 D_800A3668, D_800A366C, D_800A3670;
+void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
+struct QueryTriangle71820;
+s32 func_150A3FC4(f32, f32, struct QueryTriangle71820 *, s16 *, f32 *);
+void func_1510E8BC(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32, s32);
+void func_151236D0(struct108 *);
+void func_15128774(struct108 *, struct127 *);
+void func_1512523C(struct108 *);
+struct127 *func_15125490(struct108 *);
+void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+#define VIEW(t,p,o) (*(t *)((u8 *)(p) + (o)))
+#define CF(o) VIEW(f32,camera,o)
+#define CW(o) VIEW(s32,camera,o)
+#define CB(o) VIEW(u8,camera,o)
+#define TRACK_STATE VIEW(u8 *,camera,0x3D4)
+#define TRACKED ((struct108 *)camera)->unk3D0
+#define GROUND VIEW(f32,TRACKED,0x180)
+#define FLOOR CF(0x35C)
+#define TARGET CF(0x354)
+#define FLAGS ((struct108 *)camera)->unk84
+#define MODE ((struct108 *)camera)->unk2C
+#define LIFT CF(0x8C4)
+
+/* Resolve the camera floor and adjust the vertical target for changes in terrain. */
+void func_1512A390(void *camera) {
+    /* Retail snapshots this coordinate even though no later instruction reads it. */
+    volatile f32 baseY;
+    s32 active;
+    u16 height, radius, width;
+    f32 clearance;
+    f32 missing;
+    struct127 *actor = TRACKED;
+
+    baseY = VIEW(f32,actor,0x28);
+    if (TRACK_STATE != NULL) {
+        active = TRACK_STATE[0x4E];
+        clearance = VIEW(s16,TRACK_STATE,0x114);
+    } else {
+        active = 0;
+        func_1507C3E0(actor, &height, &radius, &width);
+        clearance = (s16)height;
+    }
+    /* Retail masks the Boolean result, so this early exit is unreachable. */
+    if ((!FLAGS) & 0x40) {
+        FLOOR = TARGET = GROUND;
+        return;
+    }
+    if (CB(0x23C) || (FLAGS & 0x400000) || (CW(0x5F0) & 0x40) ||
+        !func_150A3FC4(CF(0x2F8), CF(0x300), VIEW(struct QueryTriangle71820 *,camera,0x644),
+                       &VIEW(s16,camera,0x648), &FLOOR)) {
+        func_1510E8BC((s32)&CW(0x644), (s32)&CW(0x648), (s32)&FLOOR, (s32)&CF(0x360),
+            (s32)&CW(0x640), 0, CF(0x2F8), FLOOR, CF(0x300), CF(0x308), 0, 0, D_800A3650, CF(0x2FC), 1);
+    }
+    missing = D_800A3658;
+    if (D_800BE9F0 == 0x28) {
+        CF(0x364) = missing;
+        CF(0x360) = missing;
+    }
+    if (CF(0x364) != missing) CF(0x360) = CF(0x364);
+    func_151236D0(camera);
+    missing = D_800A365C;
+    if (!(FLAGS & 0x10) && !VIEW(u8,TRACKED,0x102) && !D_800C3671 && !CB(0x92C) && VIEW(f32,TRACKED,0x17C) < FLOOR) {
+        func_15128774(camera, TRACKED);
+        missing = D_800A3660;
+    }
+    if (FLOOR == missing) {
+        if (D_800BE616) {
+            FLOOR = GROUND;
+        } else {
+            FLOOR = D_800A3664;
+            FLAGS |= 0x800000;
+            func_1510E8BC((s32)&CW(0x644), (s32)&CW(0x648), (s32)&FLOOR, (s32)&CF(0x360),
+                (s32)&CW(0x640), 0, CF(0x2F8), CF(0x2FC), CF(0x300), CF(0x308), 0, 0, missing, CF(0x2FC), 1);
+            missing = D_800A3668;
+        }
+    } else {
+        FLAGS &= ~0x800000;
+    }
+    if (CF(0x364) != missing) CF(0x360) = CF(0x364);
+    if (VIEW(u8,TRACKED,0x137)) FLOOR = TARGET = VIEW(f32,TRACKED,0x18);
+    if (D_800C3671 || VIEW(u16,camera,0x7F4)) {
+        FLOOR = TARGET = GROUND;
+        return;
+    }
+    if (((MODE & 0x100) || MODE != 0x80) && FLOOR < CF(0x360) && CF(0x360) < CF(0x2FC)) {
+        TARGET = FLOOR = CF(0x360);
+    } else {
+        TARGET = FLOOR;
+    }
+    if (CB(0x92C)) {
+        if ((TARGET == missing && TARGET < GROUND) || CF(0x928) < fabsf(TARGET - GROUND)) TARGET = GROUND;
+    } else if (!D_800C3671 && !(FLAGS & 0x20000000)) {
+        if ((FLAGS & 0x10000000) && TARGET < GROUND) FLOOR = TARGET = GROUND;
+        if (MODE != 0x80 || ((CW(0x5F0) & 0x80) && VIEW(u8,TRACKED,0x81)) || (FLAGS & 0x800)) {
+            if (TARGET < CF(0x2A8)) TARGET = CF(0x2A8);
+        }
+    }
+    if (!(FLAGS & 0x10000000) && MODE != 0x80) {
+        if ((CW(0x5F0) & 1) && active) FLOOR = VIEW(f32,TRACKED,0x118);
+        if (MODE == 0x80) {
+            if (CF(0x2FC) < TARGET + 30.0f) CF(0x2FC) = TARGET + 30.0f;
+            func_1512523C(camera);
+            return;
+        }
+        if (CW(0x6C8) && VIEW(s16,camera,0x730)) CF(0x348) = VIEW(s16,camera,0x730);
+        else CF(0x348) = CF(0x34C);
+    } else {
+        TARGET = FLOOR;
+    }
+    /* Preserve rounding when the target is expressed relative to the floor. */
+    TARGET = (TARGET - FLOOR) + FLOOR;
+    if ((!(FLAGS & 0x4000) ||
+         (actor = func_15125490(camera), missing = D_800A366C, actor == NULL)) &&
+        VIEW(u8,TRACKED,0xAD) == 1 && MODE != 0x80 && missing != CF(0x360)) {
+        TARGET = CF(0x360) + 50.0f;
+    }
+    if ((CW(0x5F0) & 0x40) && !VIEW(u8,TRACKED,0x137)) {
+
+        if (CF(0x2A8) - CF(0x2B4) < -5.0f) {
+            CW(0x8D0) = 2;
+            LIFT += 10.0f;
+        } else if (CF(0x2A8) - CF(0x2B4) > 5.0f) {
+            CW(0x8D0) = 1;
+            LIFT -= 10.0f;
+        } else {
+            CW(0x8D0) = 0;
+            LIFT = 0.0f;
+        }
+        LIFT = LIFT < -300.0f ? -300.0f : LIFT > 300.0f ? 300.0f : LIFT;
+        func_150495B0(&CF(0x8CC), LIFT, &CF(0x8C8), 1.0f, 1.5f, CF(0x7B4));
+        if ((TARGET = CF(0x8CC) + CF(0x2A8) + clearance * D_800A3670) < CF(0x348) + GROUND) TARGET = CF(0x348) + GROUND;
+        else TARGET = TARGET; /* Retail reloads the stored single-precision result. */
+        TARGET = TARGET < FLOOR + 50.0f ? FLOOR + 50.0f : TARGET;
+        TARGET = TARGET < CF(0x360) + 50.0f ? CF(0x360) + 50.0f : TARGET;
+        FLAGS |= 0x10000000;
+        CF(0x674) = 0.0f;
+        CB(0x848) = 1;
+        goto finish;
+    }
+    if (CB(0x848)) {
+        CF(0x674) = 1.0f;
+        FLAGS &= ~0x10000000;
+        CW(0x8D0) = 0;
+        CB(0x848) = 0;
+    }
+finish:
+    if (MODE != 0x100 && !VIEW(u8,TRACKED,0x137) && CF(0x2FC) < FLOOR + 40.0f) CF(0x2FC) = FLOOR + 40.0f;
 }
+#undef TRACK_STATE
+#undef VIEW
+#undef CF
+#undef CW
+#undef CB
+#undef TRACKED
+#undef GROUND
+#undef FLOOR
+#undef TARGET
+#undef FLAGS
+#undef MODE
+#undef LIFT
 
 typedef struct { s16 x, y, width, height; } CoordinatePreset1512ABF8;
 extern CoordinatePreset1512ABF8 D_80089590[4], D_800DC200[4][4];
 extern u8 D_800DC0C0[];
-extern s32 D_80082FA0, D_800BE9F0;
+extern s32 D_80082FA0;
 
 /* Copy and scale the four coordinate presets for each output group. */
 void func_1512ABF8(void) {
@@ -46,8 +208,6 @@ typedef struct {
     u8 tail[0x14C];
 } ProjectionBounds157840;
 extern s32 D_800BE628;
-f32 fabsf(f32);
-#pragma intrinsic (fabsf)
 extern f32 D_800DC1F0, D_800DC1F4, D_800DC1F8, D_800DC1FC;
 extern f32 D_800A3674;
 s32 func_1512B53C(u8 *);
@@ -111,7 +271,6 @@ void func_1512AD54(struct108 *actor) {
 
 
 extern u8 D_800BEAC0;
-extern u8 D_800C3671;
 
 /* Request the fixed state unless the actor can use its normal handler. */
 void func_1512B100(u8 *actor) {
@@ -372,8 +531,6 @@ typedef struct {
 
 struct ContextActor71820;
 s32 func_15044380(f32, f32, f32, struct ContextActor71820 *, s32, s32);
-void func_1510E8BC(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32, s32);
-void func_151236D0(struct108 *);
 extern u8 D_80089120[], D_800CBDD2, D_800CBDD3, D_800CBDD4;
 extern f32 D_800A3688, D_800A368C, D_800A3690;
 #define CAMERA_FIELD(off) (*(f32 *)((u8 *)actor + (off)))

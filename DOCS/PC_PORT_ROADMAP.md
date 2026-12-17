@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Camera floor and vertical target - 2026-12-17
+
+[Note 3200](WORKING_NOTES/3200-game-camera-floor-match-20261217.md) covers `func_1512A390`. All 15 functions in `generated_157840.c` now match retail.
+
+Total **5,164 / 5,527 (93.43%)**, Game **4,491 / 4,854 (92.52%)**, zero address drift. **87 more** matches reach 95%.
+
+- [x] Verify all seven retail call sites and the complete camera file.
+- [ ] Recover `func_15122440`.
+
 ## Camera collision probe - 2026-12-17
 
 [Note 3199](WORKING_NOTES/3199-game-camera-collision-match-20261217.md) covers `func_1512BB10`. Fourteen of the 15 functions in `generated_157840.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,163 / 5,527 (93.41%)**, Game **4,490 / 4,854 (92.50%)**, zero address drift. **88 more** matches reach 95%.
 
 - [x] Verify both retail call sites and the helper argument types.
-- [ ] Recover `func_1512A390`.
+- [x] Recover `func_1512A390`.
 
 ## Camera pivot projection - 2026-12-17
 
