@@ -698,7 +698,6 @@ struct PointSoundOwner;
 extern void (*D_8008F894[])(struct PointSoundOwner *);
 extern void (*D_8008F89C[])(s32);
 extern s32 (*D_8008F880[])(u8 *);
-/* Unrecovered callee: observed arguments are (u8 *owner, s32 index). */
 void func_15198110(u8 *, s32);
 
 
@@ -1051,11 +1050,6 @@ void func_15198054(u8 *owner, s32 eventAddress, u8 command) {
             reference->identifier = event[8];
         }
     }
-}
-
-
-/* Unrecovered spawn helper; only its observed two-word void ABI is known. */
-void func_15198110(u8 *owner, s32 index) {
 }
 
 s32 func_15198570(u8 *owner) {
@@ -2237,5 +2231,137 @@ void func_1519CDB0(u8 *actor, f32 spacingScale, s32 effect) {
             }
             previous = (f32 *)record;
         } while (index != *(s8 *)(actor + 0x2D));
+    }
+}
+
+/* Keep the segment literals after the proximity and expiration pools.
+ * Retail passes through the untouched bytes of both packets. */
+typedef struct {
+    f32 widthScale, heightScale;
+    s16 lifetime, lifetimeRange;
+} RingSpawnPreset15198110;
+
+typedef struct {
+    u8 kind, retained01;
+    s16 mode, lifetime;
+    u8 retained06[2];
+    s32 field08, field0C;
+    u8 red, green, blue, alpha;
+    f32 width, height;
+    EffectPoint15196438 start, end;
+    f32 field34, speed, field3C;
+    s32 flags;
+    u8 subtype, opacity, retained46[18];
+} RingSpawnRequest15198110;
+
+typedef struct {
+    f32 startWidth, endWidth, width;
+    f32 startHeight, endHeight, field14, height;
+    s16 field1C, field1E;
+    f32 startValue, endValue;
+    u8 retained28[4];
+    s16 field2C;
+    u8 retained2E[2];
+    EffectPoint15196438 startVelocity, endVelocity;
+    f32 scale, field4C, field50, field54;
+    s16 field58, field5A;
+} RingSpawnMotion15198110;
+
+extern RingSpawnPreset15198110 D_800A8710[];
+extern f32 D_800A8AB8, D_800A8ABC, D_800A8AC0;
+extern f32 D_800A8AC4, D_800A8AC8, D_800A8ACC, D_800A8AD0, D_800A8AD4;
+void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+
+/* Emit offset copies of the segment from the next ring point to this one. */
+void func_15198110(u8 *owner, s32 index) {
+    EffectPayload15196438 *payload;
+    EffectRecord15196748 *records;
+    RingSpawnPreset15198110 *preset;
+    s32 cursor;
+    RingSpawnRequest15198110 request;
+    RingSpawnMotion15198110 motion;
+    u8 yaw, pitch;
+    f32 yawQuarter, yawValue, pitchQuarter, pitchValue;
+    f32 radius, x, y, z;
+    void *created;
+
+    payload = *(EffectPayload15196438 **)(owner + 0x98);
+    records = *(EffectRecord15196748 **)(owner + 0x94);
+    preset = &D_800A8710[payload->field69];
+    /* Mark this entry even if the next slot is the ring boundary. */
+    payload->field70 += payload->field6C;
+    records[index].field21 = 1;
+    cursor = index + 1;
+    if (index == owner[0x25] - 1) {
+        cursor = 0;
+    }
+    if (payload->field70 > 1.0f && cursor != *(s8 *)(owner + 0x2E)) {
+        request.field08 = 0;
+        motion.startValue = 25137.0f;
+        motion.endValue = 6733.0f;
+        motion.field2C = 0;
+        request.field0C = (motion.startValue + motion.endValue) * 0.5f;
+        motion.scale = payload->firstScale;
+        motion.field4C = D_800A8AB8;
+        motion.field50 = D_800A8ABC;
+        motion.field54 = D_800A8AC0;
+        motion.field58 = 8;
+        motion.field5A = 32;
+        motion.startWidth = preset->widthScale * D_800A8AC4;
+        motion.endWidth = preset->widthScale * D_800A8AC8;
+        motion.field1C = 0;
+        request.width = (motion.startWidth + motion.endWidth) * 0.5f;
+        motion.width = request.width;
+        motion.startHeight = preset->heightScale * D_800A8ACC;
+        motion.endHeight = preset->heightScale * D_800A8AD0;
+        motion.field14 = preset->heightScale * D_800A8AD4;
+        motion.field1E = 0;
+        request.height = (motion.startHeight + motion.endHeight) * 0.5f;
+        motion.height = request.height;
+        request.field34 = 1.0f;
+        request.speed = 0.0f;
+        request.field3C = 1.0f;
+        request.flags = 0x40000001;
+        request.subtype = 255;
+        request.opacity = 255;
+        if (func_150ADA20() & 1) {
+            request.kind = 19;
+        } else {
+            request.kind = 20;
+        }
+        request.red = 0;
+        request.green = 0;
+        request.blue = 0;
+        request.alpha = 104;
+        request.mode = 0x301;
+        motion.startVelocity = *(EffectPoint15196438 *)records[cursor].velocity;
+        motion.endVelocity = *(EffectPoint15196438 *)records[index].velocity;
+        do {
+            yaw = func_150ADA20() & 0xFF;
+            pitch = func_150ADA20() & 0xFF;
+            yawQuarter = func_151423D8(yaw - 64);
+            yawValue = func_151423D8(yaw);
+            pitchQuarter = func_151423D8(pitch - 64);
+            pitchValue = func_151423D8(pitch);
+            radius = records[cursor].size * 0.8f;
+            request.lifetime = (u32)func_150ADA20() % (preset->lifetimeRange + 1) + preset->lifetime;
+            x = radius * pitchValue * yawQuarter;
+            y = -radius * pitchQuarter;
+            z = radius * pitchValue * yawValue;
+            request.start.axis[0] = records[cursor].point.axis[0] + x;
+            request.start.axis[1] = records[cursor].point.axis[1] + y;
+            request.start.axis[2] = records[cursor].point.axis[2] + z;
+            request.end.axis[0] = records[index].point.axis[0] + x;
+            request.end.axis[1] = records[index].point.axis[1] + y;
+            request.end.axis[2] = records[index].point.axis[2] + z;
+            created = func_1513D524(&request, 10, 11, 0, 9,
+                                   ((func_150ADA20() & 1) ? 1 : 0) | 2,
+                                   sizeof(motion), 255, 0);
+            if (created != NULL) {
+                memcpy((u8 *)created + 0x110, &motion, sizeof(motion));
+            }
+            /* A failed allocation still consumes one emission. */
+            payload->field70 -= 1.0f;
+        } while (payload->field70 > 1.0f);
     }
 }

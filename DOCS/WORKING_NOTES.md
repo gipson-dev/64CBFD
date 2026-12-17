@@ -1,12 +1,20 @@
 # Working Notes
 
+## Ring segment spawn - 2026-12-16
+
+[Note 3159](WORKING_NOTES/3159-game-ring-segment-spawn-match-20261216.md) covers `func_15198110`. The 280 words match with 25 scheduling guards. The file now has 63 of 69 functions byte-exact.
+
+Total **5,123 / 5,527 (92.69%)**, Game **4,450 / 4,854 (91.68%)**, zero address drift. **128 more** matches reach 95%.
+
+- [ ] Recover `func_15197C10` and check the view callback at `D_80089E1C[9]`.
+
 ## Ring list callback - 2026-12-16
 
 [Note 3158](WORKING_NOTES/3158-game-ring-list-callback-match-20261216.md) covers `func_1519897C`. All 185 words match with ten guarded scheduling and register changes. The file now has 62 of 69 functions byte-exact.
 
 Total **5,122 / 5,527 (92.67%)**, Game **4,449 / 4,854 (91.66%)**, zero address drift. **129 more** matches reach 95%.
 
-- [ ] Recover the spawn helper `func_15198110` and verify the caller at `0x15196898`.
+- [x] Recover the spawn helper `func_15198110` and verify the caller at `0x15196898`.
 
 ## Ground effect update - 2026-12-16
 

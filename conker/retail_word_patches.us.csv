@@ -58332,3 +58332,28 @@ generated_1C2C60,func_1519897C,0x178,0xAE980004,0xAE780004,-,-,Keep ring point a
 generated_1C2C60,func_1519897C,0x180,0xAE810008,0xAE610008,-,-,Keep ring point and record stride in retail registers,,,false
 generated_1C2C60,func_1519897C,0x288,0x27AC008B,0x27AB008B,-,-,Keep list end comparison in t3,,,false
 generated_1C2C60,func_1519897C,0x290,0x154CFF91,0x154BFF91,-,-,Keep list end comparison in t3,,,false
+generated_1C2C60,func_15198110,0x0E0,0x3C010000,0x460C1400,R_MIPS_HI16:D_800A8AB8,-,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x0E4,0xC4280000,0x3C010000,R_MIPS_LO16:D_800A8AB8,R_MIPS_HI16:D_800A8AB8,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x0E8,0x460C1400,0xC4280000,-,R_MIPS_LO16:D_800A8AB8,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x0F0,0xA7A000E8,0x46008482,-,-,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x0F8,0x46008482,0xE7AC00E0,-,-,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x0FC,0xE7AC00E0,0xA7A000E8,-,-,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x10C,0xC4300000,0x4600910D,R_MIPS_LO16:D_800A8AC0,-,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x110,0x240E0008,0xC4300000,-,R_MIPS_LO16:D_800A8AC0,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x114,0x4600910D,0x240E0008,-,-,Schedule segment descriptor midpoint and float loads,,,false
+generated_1C2C60,func_15198110,0x11C,0x3C010000,0x440D2000,R_MIPS_HI16:D_800A8AC4,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x120,0x3C184000,0x3C010000,-,R_MIPS_HI16:D_800A8AC4,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x124,0x440D2000,0xC4240000,-,R_MIPS_LO16:D_800A8AC4,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x128,0xC4240000,0xAFAD0124,R_MIPS_LO16:D_800A8AC4,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x12C,0x3C010000,0xC6660040,R_MIPS_HI16:D_800A8AC8,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x130,0xAFAD0124,0xA7AE0114,-,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x134,0xC6660040,0xA7AF0116,-,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x138,0xA7AE0114,0xE7A80108,-,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x13C,0xA7AF0116,0xE7AA010C,-,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x140,0xE7A80108,0xE7B00110,-,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x144,0xE7AA010C,0xE7A60104,-,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x148,0xE7B00110,0xC6B20000,-,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x14C,0xE7A60104,0x3C010000,-,R_MIPS_HI16:D_800A8AC8,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x150,0xC6B20000,0xC42A0000,-,R_MIPS_LO16:D_800A8AC8,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x154,0xC42A0000,0x46049182,R_MIPS_LO16:D_800A8AC8,-,Schedule segment scale and motion packet stores,,,false
+generated_1C2C60,func_15198110,0x15C,0x46049182,0x3C184000,-,-,Schedule segment scale and motion packet stores,,,false
