@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Horizontal camera response - 2026-12-17
+
+[Note 3197](WORKING_NOTES/3197-game-camera-edge-match-20261217.md) covers `func_1512B730`. Twelve of the 15 functions in `generated_157840.c` now match retail.
+
+Total **5,161 / 5,527 (93.38%)**, Game **4,488 / 4,854 (92.46%)**, zero address drift. **90 more** matches reach 95%.
+
+- [x] Verify edge selection, offset decay and both timer paths.
+- [ ] Recover the camera caller `func_1512AD54`.
+
 ## Bidirectional depth scan - 2026-12-17
 
 [Note 3196](WORKING_NOTES/3196-game-depth-scan-match-20261217.md) covers `func_1512B1B8`. Eleven of the 15 functions in `generated_157840.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,160 / 5,527 (93.36%)**, Game **4,487 / 4,854 (92.44%)**, zero address drift. **91 more** matches reach 95%.
 
 - [x] Verify both depth scans and the transition calls.
-- [ ] Recover `func_1512B730`, then check the caller `func_1512AD54`.
+- [x] Recover `func_1512B730`, then check the caller `func_1512AD54`.
 
 ## Camera radius adjustment - 2026-12-17
 
