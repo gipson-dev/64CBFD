@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Camera orbit and spring follow - 2026-12-17
+
+[Note 3201](WORKING_NOTES/3201-game-camera-orbit-match-20261217.md) covers `func_15122440`. Both functions in `generated_14F8F0.c` now match retail.
+
+Total **5,165 / 5,527 (93.45%)**, Game **4,492 / 4,854 (92.54%)**, zero address drift. **86 more** matches reach 95%.
+
+- [x] Verify the orbit calculation, spring calls and minimum camera distance.
+- [ ] Recover `func_151219D0` in `generated_14EE80.c`.
+
 ## Camera floor and vertical target - 2026-12-17
 
 [Note 3200](WORKING_NOTES/3200-game-camera-floor-match-20261217.md) covers `func_1512A390`. All 15 functions in `generated_157840.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,164 / 5,527 (93.43%)**, Game **4,491 / 4,854 (92.52%)**, zero address drift. **87 more** matches reach 95%.
 
 - [x] Verify all seven retail call sites and the complete camera file.
-- [ ] Recover `func_15122440`.
+- [x] Recover `func_15122440`.
 
 ## Camera collision probe - 2026-12-17
 
