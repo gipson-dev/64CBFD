@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## View-angle emitter - 2026-12-17
+
+[Note 3175](WORKING_NOTES/3175-game-view-angle-emitter-match-20261217.md) covers `func_150CD7F8`. Slot 23 samples five angle ranges and submits a color effect when the angle is close to the current view heading. All 221 words match directly from C. Four of the five functions in `generated_FA360.c` now match.
+
+Total **5,139 / 5,527 (92.98%)**, Game **4,466 / 4,854 (92.01%)**, zero address drift. **112 more** matches reach 95%.
+
+- [x] Verify the heading boundaries, double-precision radius calculation and submitted effect fields.
+- [ ] Recover `func_150F64DC` in slot 85 and check the owner, countdown, sound and particle calls.
+
 ## Attachment particle emitter - 2026-12-17
 
 [Note 3174](WORKING_NOTES/3174-game-attachment-emitter-match-20261217.md) covers `func_150F5C98`. Slot 81 checks its owner and transforms two points once per burst. All 296 words match directly from C. In `generated_1228D0.c`, 22 of 24 functions now match.
@@ -7,7 +16,7 @@
 Total **5,138 / 5,527 (92.96%)**, Game **4,465 / 4,854 (91.99%)**, zero address drift. **113 more** matches reach 95%.
 
 - [x] Verify slot 81 owner identity, missing attachment handling, both transformed points and the kind-1 factory packet.
-- [ ] Recover `func_150CD7F8` in slot 23 and check the accumulator, angle calculation and effect submission.
+- [x] Recover `func_150CD7F8` in slot 23 and check the accumulator, angle calculation and effect submission.
 
 ## Region particle emitter - 2026-12-17
 

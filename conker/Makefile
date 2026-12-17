@@ -234,6 +234,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_131F30.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_1
 # Actor-choice switch retains its original nine-entry pool.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_173D40.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A56E4_game
 # Transition burst uses its six existing retail motion constants.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_FA360.c.o: RETAIL_RODATA_SYMBOL := D_800A0760
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: RETAIL_RODATA_SYMBOL := D_800A0860
 # Table debris emits its original three motion literals at one fixed anchor.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: RETAIL_RODATA_SYMBOL := D_800A6FA4

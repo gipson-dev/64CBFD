@@ -171,8 +171,78 @@ Vtx *func_150CD59C(void *inputOwner, s16 view) {
     return first;
 }
 
-s32 func_150CD7F8() {
-    return 0;
+extern f32 D_800A0754, D_800A0758, D_800A075C;
+typedef struct {
+    s32 baseCount, countRange;
+    EffectPosition position;
+    s16 firstBase, firstRange, secondBase, secondRange;
+    f32 radiusBase, radiusRange, field24;
+    f32 scaleBase, scaleRange;
+    s8 colorSelector;
+    u8 padding31;
+    s16 lifetimeBase, lifetimeRange;
+    u8 padding36[2];
+    f32 field38, field3C, field40, field44, field48;
+} ColorEffectInput;
+typedef struct { f32 angle[5]; } EffectAngles;
+typedef struct { u8 pad[0x380]; f32 heading; u8 tail[0x61C]; } EffectView;
+extern EffectView *D_800DBFF0;
+extern s32 D_80082FA4;
+extern EffectAngles D_80088874;
+extern f32 D_800BE9A4;
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+s32 func_150ADA20(void);
+void func_1514373C(f32, f32, f32 *, f32 *);
+void func_15152874(ColorEffectInput *, u8, s32);
+
+/* Sample one of five angle ranges and submit effects near the view heading. */
+void func_150CD7F8(u8 *record) {
+    f32 *state;
+    ColorEffectInput effect;
+    EffectAngles angles;
+    f32 offset;
+    u8 index;
+    f32 angle, heading, draw;
+
+    state = (f32 *)(record + 0x28);
+    state[0] += D_800A0754 * D_800BE9A4 * state[1];
+    if (state[0] > 1.0f) {
+        effect.secondBase = -23;
+        effect.secondRange = 6;
+        effect.colorSelector = 0;
+        effect.field24 = D_800A0758;
+        effect.field48 = D_800A075C;
+        do {
+            angles = D_80088874;
+            index = func_150ADA20() % 5U;
+            angle = angles.angle[index] + func_150ADA68() * 0.5999999642372131f;
+            heading = D_800DBFF0[D_80082FA4].heading - 180.0f;
+            while (heading > 360.0f) heading -= 360.0f;
+            while (heading < 0.0f) heading += 360.0f;
+            heading *= 0.01745329238474369f;
+            offset = angle - heading;
+            if (fabsf(offset) < 0.39269912242889404f) {
+                draw = func_150ADA68();
+                effect.position.y = 1613.58349609375f * draw + 2411.008544921875f + 500.0f;
+                func_1514373C(angle, draw * 2026.6800000000003 + 8400.0, &effect.position.x, &effect.position.z);
+                effect.baseCount = 15;
+                effect.countRange = 20;
+                effect.firstBase = (s32)((angle + 3.1415927410125732f - 0.1510000079870224f) * 40.7436637878418f);
+                effect.firstRange = 12;
+                effect.lifetimeBase = 550;
+                effect.lifetimeRange = 0;
+                effect.field38 = effect.field3C = 15.0f;
+                effect.field40 = effect.field44 = 25.30000114440918f;
+                effect.radiusBase = 78.5999984741211f;
+                effect.radiusRange = 25.200000762939453f;
+                effect.scaleBase = -1.1080000400543213f;
+                effect.scaleRange = 0.20100000500679016f;
+                func_15152874(&effect, record[12], record[1]);
+            }
+            state[0] -= 1.0f;
+        } while (state[0] > 1.0f);
+    }
 }
 
 void func_150CDB6C(s32 arg0) {
