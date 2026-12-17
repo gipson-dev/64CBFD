@@ -58526,3 +58526,14 @@ generated_1BA1D0,func_1518E73C,0x1F0,0xC60E0030,0xC7A40060,-,-,Restore view basi
 generated_1BA1D0,func_1518E73C,0x1F4,0x46006082,0xC60E0030,-,-,Restore view basis before quad width and height loads,,,false
 generated_1BA1D0,func_1518E73C,0x1F8,0x8FAD0074,0x46006082,-,-,Restore view basis before quad width and height loads,,,false
 generated_1BA1D0,func_1518E73C,0x1FC,0xC7B20068,0x8FAD0074,-,-,Restore view basis before quad width and height loads,,,false
+generated_DC6B0,func_150AF328,0x0C8,0x27B7009C,0x46044280,-,-,Move independent emitter packet address and floating zero setup,,,false
+generated_DC6B0,func_150AF328,0x0CC,0x46044280,0xE62A000C,-,-,Move independent emitter packet address and floating zero setup,,,false
+generated_DC6B0,func_150AF328,0x0D0,0xE62A000C,0xC630000C,-,-,Move independent emitter packet address and floating zero setup,,,false
+generated_DC6B0,func_150AF328,0x0D4,0xC630000C,0x4610B03C,-,-,Move independent emitter packet address and floating zero setup,,,false
+generated_DC6B0,func_150AF328,0x0D8,0x4610B03C,0x00000000,-,-,Move independent emitter packet address and floating zero setup,,,false
+generated_DC6B0,func_150AF328,0x0DC,0x00000000,0x450200A6,-,-,Retarget forward branch around floating zero and its hazard nop,,,false
+generated_DC6B0,func_150AF328,0x0E0,0x450200A4,0x8FBF0074,-,-,Retarget forward branch around floating zero and its hazard nop,,,false
+generated_DC6B0,func_150AF328,0x0E4,0x8FBF0074,0x44800000,-,-,Move independent emitter packet address and floating zero setup,0x00000000,-,false
+generated_DC6B0,func_150AF328,0x190,0x44800000,0x27B7009C,-,-,Move independent emitter packet address and floating zero setup,,,false
+generated_DC6B0,func_150AF328,0x2A0,0x8FB800F4,0x8FAD00F4,-,-,Exchange T5 and T8 until the commutative flag merge,,,false
+generated_DC6B0,func_150AF328,0x2B0,0x00506825,0x0050C025,-,-,Exchange T5 and T8 until the commutative flag merge,,,false

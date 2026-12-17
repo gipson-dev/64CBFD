@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Map particle emitter - 2026-12-16
+
+[Note 3167](WORKING_NOTES/3167-game-map-particle-emitter-match-20261216.md) covers `func_150AF328`. Its 238 C instructions match the 239-word retail slot with 11 checked adjustments and one inserted hazard `nop`. The file now has 17 of 18 functions byte-exact.
+
+Total **5,131 / 5,527 (92.84%)**, Game **4,458 / 4,854 (91.84%)**, zero address drift. **120 more** matches reach 95%.
+
+- [x] Verify the emission threshold, colors, extents and packet lifetime through `D_8008A4E8[32]`.
+- [ ] Compare `func_150B1F90` with `func_150E8470` and check its dispatcher and literal pool.
+
 ## Quarter-scale tilted quad - 2026-12-16
 
 [Note 3166](WORKING_NOTES/3166-game-quarter-tilt-quad-match-20261216.md) covers `func_151B14AC`. Its 223 words match directly from C. The file now has 13 of 16 functions byte-exact.
@@ -7,7 +16,7 @@
 Total **5,130 / 5,527 (92.82%)**, Game **4,457 / 4,854 (91.82%)**, zero address drift. **121 more** matches reach 95%.
 
 - [x] Verify the signed tilt, angle limit and all four vertices through slot 16 of `D_80089E1C`.
-- [ ] Compare the 239-word particle emitter `func_150AF328` with `func_150EC6B0`.
+- [x] Compare the 239-word particle emitter `func_150AF328` with `func_150EC6B0`.
 
 ## Record impact callback - 2026-12-16
 
