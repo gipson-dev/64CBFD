@@ -58700,3 +58700,22 @@ generated_10E240,func_150E114C,0x28C,0x3C014325,0x3C010000,-,R_MIPS_HI16:.rodata
 generated_10E240,func_150E114C,0x290,0x4481C000,0xC43A000C,-,R_MIPS_LO16:.rodata,Preserve preset particle register and stack scheduling,,,false
 generated_10E240,func_150E114C,0x294,0xE7A600A8,0x3C014325,-,-,Preserve preset particle register and stack scheduling,,,false
 generated_10E240,func_150E114C,0x298,0xE7AA00AC,0x4481C000,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_1028F0,func_150D54C8,0x034,0x8E710028,0x8E720028,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x038,0x26720028,0x26710028,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x040,0x8E2E0000,0x8E4E0000,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x04C,0x924F0004,0x922F0004,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x050,0x9238003B,0x9258003B,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x05C,0xC6240028,0xC6440028,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x068,0xC6240028,0xC6440028,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x084,0x8E280184,0x8E480184,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x0BC,0xC64A0008,0xC62A0008,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x0C4,0x02202025,0x02402025,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x0D8,0xE6480008,0xE6280008,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x0DC,0xC6520008,0xC6320008,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x10C,0xC6240040,0xC6440040,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x274,0xC6300014,0xC6500014,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x2AC,0xC6320180,0xC6520180,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x2B8,0xC62A001C,0xC64A001C,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x450,0xC64A0008,0xC62A0008,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x458,0xE6480008,0xE6280008,-,-,Swap owner and payload saved registers,,,false
+generated_1028F0,func_150D54C8,0x45C,0xC6500008,0xC6300008,-,-,Swap owner and payload saved registers,,,false

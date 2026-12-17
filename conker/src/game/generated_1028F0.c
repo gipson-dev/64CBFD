@@ -66,8 +66,108 @@ void func_150D5440(u8 *arg0, u8 arg1, s32 arg2) {
     }
 }
 
-s32 func_150D54C8() {
-    return 0;
+typedef struct {
+    u32 flags, field04;
+    s16 mode, lifetime;
+    s32 field0C, field10;
+    u8 color[9], style;
+    s16 field1E, field20, field22;
+    f32 scale, width, height;
+    f32 position[3], velocity[3], acceleration[3];
+    f32 field54;
+    u32 renderFlags, field5C;
+    s8 callbacks[6];
+    u8 field66;
+    u8 reserved67[9];
+} TrailParticle;
+extern f32 D_800BE9A4, D_800A5480[];
+f32 func_150ADA68(void);
+s32 func_150ADA20(void);
+s32 func_1515C0F8(void *, f32 **);
+void func_1514373C(f32, f32, f32 *, f32 *);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Emit on either side of the owner when the low five bits select 14. */
+void func_150D54C8(u8 *record) {
+    OwnerPayload *state;
+    u8 *owner;
+    TrailParticle p;
+    f32 forward[2], sx, sz;
+    f32 *motion;
+    s32 flag;
+    f32 along, draw, lateral;
+
+    state = (OwnerPayload *)(record + 0x28);
+    owner = state->owner;
+    if (*(s32 *)owner == 0 || state->owner_id != owner[0x3B]) {
+        *(s16 *)(record + 0xE) = -1;
+        return;
+    }
+    if (*(f32 *)(owner + 0x28) < 8.0f && (*(u32 *)(owner + 0x184) & 31) == 14) {
+        state->value += (3.000000238f + func_150ADA68() / 1.0f) * D_800BE9A4;
+        if (state->value > 1.00f) {
+            if (!func_1515C0F8(owner, &motion)) motion = D_800A5480;
+            func_1514373C(*(f32 *)(owner + 0x40) * 0.01745329238f, 1.0f, &forward[0], &forward[1]);
+
+            sx = forward[1];
+            sz = -forward[0];
+            p.scale = 1.0f;
+            p.velocity[0] = 0.0f;
+            p.velocity[1] = 0.0f;
+            p.velocity[2] = 0.0f;
+            p.style = 40;
+            p.mode = 0x2203;
+            p.flags = 0x200005;
+            p.color[0] = 255;
+            p.color[1] = 255;
+            p.color[2] = 255;
+            p.color[3] = 255;
+            p.color[4] = 255;
+            p.color[5] = 255;
+            p.color[6] = 255;
+            p.field04 = 0;
+            p.field0C = 0;
+            p.field10 = 0;
+            p.color[8] = 255;
+            p.field1E = 5;
+            p.field20 = 51;
+            p.field22 = 1;
+            p.renderFlags = 0x84C207;
+            p.callbacks[0] = 6;
+            p.callbacks[1] = 8;
+            p.callbacks[2] = -1;
+            p.callbacks[3] = -1;
+            p.callbacks[4] = -1;
+            p.callbacks[5] = 0;
+            p.field5C = 0;
+            p.field66 = 255;
+
+            do {
+                flag = func_150ADA20();
+                flag = (u8)flag & 1;
+                along = func_150ADA68();
+                draw = func_150ADA68();
+                lateral = flag ? 35.0f : -35.0f;
+                p.position[0] = forward[0] * 180.0f * along + (*(f32 *)(owner + 0x14) + sx * lateral - forward[0] * 180.0f * 0.5f);
+                p.position[1] = *(f32 *)(owner + 0x180);
+                p.position[2] = forward[1] * 180.0f * along + (*(f32 *)(owner + 0x1C) + sz * lateral - forward[1] * 180.0f * 0.5f);
+                /* Reuse the longitudinal sample slot for the outward speed. */
+                along = draw * 2.907000065f + 6.000000477f;
+                p.acceleration[0] = (flag ? along : -along) * sx - motion[0] * 0.5640000105f;
+                p.acceleration[1] = 3.156000137f * along;
+                p.acceleration[2] = (flag ? along : -along) * sz - motion[2] * 0.564f;
+                p.lifetime = func_150ADA20() % 10U + 31;
+                p.color[7] = func_150ADA20() % 76U + 180;
+                p.width = p.height = func_150ADA68() * 364.0f + 111.0f;
+                p.field54 = func_150ADA68() * 0.1570000052f + -2.111000061f;
+                p.renderFlags &= ~0xC0;
+                flag = (func_150ADA20() & 1) ? 0x80 : 0;
+                p.renderFlags |= ((func_150ADA20() & 1) ? 0x40 : 0) | flag;
+                func_15130280(&p, 1, NULL, 0, record[12], record[1]);
+                state->value -= 1.0f;
+            } while (state->value > 1.0f);
+        }
+    }
 }
 
 /* Release matching owner links for 0/3/0x2F, or retarget them for 0x2D. */

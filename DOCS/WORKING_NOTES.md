@@ -1,5 +1,14 @@
 # Working Notes
 
+## Owner trail particle emitter - 2026-12-17
+
+[Note 3185](WORKING_NOTES/3185-game-owner-trail-particle-emitter-match-20261217.md) covers `func_150D54C8`. Slot 56 validates the owner, checks the low five flag bits and emits particles along either side. All 297 words match after 19 guards exchange two saved registers. All 17 slots in this file now match.
+
+Total **5,149 / 5,527 (93.16%)**, Game **4,476 / 4,854 (92.21%)**, zero address drift. **102 more** matches reach 95%.
+
+- [x] Verify slot 56, including stale owners, motion fallback and both emission sides.
+- [ ] Recover `func_151B1B34` in slot 21 and verify its effect submissions.
+
 ## Preset particle emitter - 2026-12-17
 
 [Note 3184](WORKING_NOTES/3184-game-preset-particle-emitter-match-20261217.md) covers `func_150E114C`. Slot 31 checks visibility and transforms two endpoints once for each batch of particles. All 263 instructions come from C. Thirty-five scheduling guards put them in retail order.
@@ -7,7 +16,7 @@
 Total **5,148 / 5,527 (93.14%)**, Game **4,475 / 4,854 (92.19%)**, zero address drift. **103 more** matches reach 95%.
 
 - [x] Verify slot 31, including hidden emissions, both presets and failed allocations.
-- [ ] Recover `func_150D54C8` in slot 56 and verify its record layout and callback behavior.
+- [x] Recover `func_150D54C8` in slot 56 and verify its record layout and callback behavior.
 
 ## Oscillating particle emitter - 2026-12-17
 
