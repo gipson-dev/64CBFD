@@ -58628,3 +58628,40 @@ generated_FC5F0,func_150CF140,0x134,0xC43A0020,0xC43A0000,R_MIPS_LO16:.rodata,R_
 generated_FC5F0,func_150CF140,0x138,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0854,Bind the surface emitter literal to its original address outside the shared pool,,,false
 generated_FC5F0,func_150CF140,0x13C,0xC4380024,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0854,Bind the surface emitter literal to its original address outside the shared pool,,,false
 generated_DDB60,func_150B0D20,0x15C,0xC6B20030,0xC6920008,-,-,Use the payload base for the same accumulated value at record offset 0x30,,,false
+generated_FFBA0,func_150D2924,0x00C,0xAFB20070,0xAFB30074,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x01C,0x00809025,0x00809825,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x038,0xAFB30074,0xAFB20070,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x058,0xC6440030,0xC6640030,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x060,0xC64A003C,0xC66A003C,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x064,0xC6520040,0xC6720040,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x06C,0x26500028,0x26700028,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x07C,0x46085400,0x24180016,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x080,0xE650003C,0x46085400,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x084,0xC64A003C,0xE670003C,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x088,0xC4440000,0xC66A003C,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x08C,0x460AC03C,0xC4440000,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x090,0x46049180,0x460AC03C,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x094,0x450000D8,0x46049180,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x098,0xE6460040,0x450000D9,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x09C,0x44800000,0xE6660040,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x0A0,0x44814000,0x44800000,-,-,Preserve oscillating particle register assignment and zero-load scheduling,0x00000000,-,false
+generated_FFBA0,func_150D2924,0x0A4,0x24180016,0x8E120000,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x0A8,0xE7A000C0,0x44814000,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x0AC,0xE7A000C4,0xE7A000C0,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x0B0,0x8E130000,0xE7A000C4,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x100,0x866B0000,0x864B0000,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x134,0x866C0002,0x864C0002,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x160,0x866D0004,0x864D0004,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x1B0,0x45020081,0x45020083,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x1B8,0x86680006,0x86480006,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x1D4,0x86690008,0x86490008,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x380,0x924E000C,0x926E000C,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x390,0x924F0001,0x926F0001,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x3B4,0xC6120004,0x44800000,-,-,Preserve oscillating particle register assignment and zero-load scheduling,0x00000000,-,false
+generated_FFBA0,func_150D2924,0x3B8,0xC6040010,0xC6120004,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x3BC,0xC60A0018,0xC6040010,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x3C0,0xC608000C,0xC60A0018,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x3C4,0x46049180,0xC608000C,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x3C8,0xC6120014,0x46049180,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x3CC,0x44800000,0xC6120014,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_FFBA0,func_150D2924,0x3F0,0x4503FF69,0x4503FF68,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false

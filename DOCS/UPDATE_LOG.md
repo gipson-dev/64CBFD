@@ -1,5 +1,14 @@
 # Update Log
 
+## Oscillating particle emitter - 2026-12-17
+
+[Note 3183](WORKING_NOTES/3183-game-oscillating-particle-emitter-match-20261217.md) covers `func_150D2924`. Slot 50 transforms an offset and creates oscillating particles. The compiler emits 272 instructions. Thirty-seven guards adjust register allocation, scheduling and branch distances, including two inserted no-ops. All 274 retail words match.
+
+Total **5,147 / 5,527 (93.12%)**, Game **4,474 / 4,854 (92.17%)**, zero address drift. **104 more** matches reach 95%.
+
+- [x] Verify slot 50, including expired timers, allocation failures and the motion payload.
+- [ ] Recover `func_150E114C` in slot 31 and verify visibility and transformed offsets.
+
 ## Edge particle emitter - 2026-12-17
 
 [Note 3182](WORKING_NOTES/3182-game-edge-particle-emitter-match-20261217.md) covers `func_150B0D20`. Slot 88 emits particles along the owner's edges when the speed threshold is exceeded. The 242 instructions match with one guarded load. Five of six slots in `generated_DDB60.c` now match.
@@ -7,7 +16,7 @@
 Total **5,146 / 5,527 (93.11%)**, Game **4,473 / 4,854 (92.15%)**, zero address drift. **105 more** matches reach 95%.
 
 - [x] Verify slot 88, including owner expiry, the speed threshold, motion fallback and failed allocation.
-- [ ] Recover `func_150D2924` in slot 50 and check its dispatch and provider calls.
+- [x] Recover `func_150D2924` in slot 50 and check its dispatch and provider calls.
 
 ## Mirrored particle emitter - 2026-12-17
 

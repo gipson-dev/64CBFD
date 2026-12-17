@@ -102,8 +102,100 @@ void func_150D278C(u32 command, const void *parameters, u8 priority, s32 context
     }
 }
 
-s32 func_150D2924() {
-    return 0;
+typedef struct {
+    u8 style, mode;
+    u16 flags;
+    s16 lifetime;
+    u8 pad06[2];
+    u32 field08, field0C;
+    u8 color[4];
+    f32 size, scale;
+    f32 origin[3];
+    f32 position[3];
+    f32 factors[3];
+    u32 render;
+    u8 opacity, alpha, field46, field47;
+    u32 field48;
+    u8 field4C;
+    u8 pad4D[11];
+} EffectDescriptorFFBA0;
+extern s32 D_800A4AA0;
+extern f32 D_800A09B0, D_800A09B4;
+void func_1514373C(f32, f32, f32 *, f32 *);
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+#if defined(__sgi) && !defined(__GNUC__)
+typedef s32 *EffectTableFFBA0;
+#else
+typedef s32 EffectTableFFBA0;
+#endif
+void *func_1513D2F0(void *, EffectTableFFBA0, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+
+/* Each emission consumes a unit, including expired and unallocated effects. */
+void func_150D2924(u8 *record) {
+    s16 *command;
+    EffectDescriptorFFBA0 p;
+    u8 *created;
+    OscillationFFBA0 motion;
+    f32 offset[3];
+    RandomEffectPayload150D278C *state;
+
+    state = (RandomEffectPayload150D278C *)(record + 0x28);
+    state->zero14 += state->rate * D_800BE9A4;
+    state->zero18 += D_800BE9A4;
+    if (state->zero14 > 1.0f) {
+        motion.phaseX = 0.0f;
+        motion.phaseY = 0.0f;
+        command = (s16 *)state->command;
+        motion.opacityRate = 9.0f;
+        p.style = 89;
+        p.mode = 0;
+        p.flags = 0x5A03;
+        p.lifetime = 22;
+        p.field08 = 0;
+        p.field0C = 0;
+        p.color[0] = state->colour[0];
+        p.color[1] = state->colour[1];
+        p.color[2] = state->colour[2];
+        p.color[3] = 255;
+        p.scale = 1.0f;
+        p.origin[0] = command[0];
+        p.origin[1] = command[1];
+        p.origin[2] = command[2];
+        p.factors[0] = 1.0f;
+        p.factors[1] = 1.0f;
+        p.factors[2] = 1.0f;
+        p.render = 0x26C0000;
+        p.alpha = 255;
+        p.field46 = 0;
+        p.field47 = 6;
+        p.field48 = 0;
+        p.field4C = 255;
+        /* The factory initializes zero14 (accumulator) and zero18 (age) to zero.
+         * Step back one emission interval for each pending particle. */
+        do {
+            motion.timer = 22.0f - state->zero18;
+            if (motion.timer > 0.0f) {
+                func_1514373C(state->randomPhase, command[3], &offset[0], &offset[2]);
+                offset[1] = command[4];
+                func_150A7960((f32 *)state->parameters, offset[0], offset[1], offset[2],
+                              &p.position[0], &p.position[1], &p.position[2]);
+                p.size = func_150ADA68() * 25.0f + 50.0f;
+                motion.x = motion.baseX = func_150ADA68() * 1024.0f + -2560.0f + 2048.0f;
+                motion.y = motion.baseY = func_150ADA68() * 1024.0f + 1536.0f + 2048.0f;
+                motion.amplitudeX = func_150ADA68() * 768.0f + 768.0f;
+                motion.amplitudeY = func_150ADA68() * 768.0f + 768.0f;
+                motion.speedX = (func_150ADA68() * 80.0f + 50.0f) * D_800A09B0;
+                motion.speedY = (func_150ADA68() * 80.0f + 50.0f) * D_800A09B4;
+                p.opacity = (u32)(motion.opacityRate * motion.timer);
+                created = func_1513D2F0(&p, (EffectTableFFBA0)&D_800A4AA0, 0, 38, 0, 31,
+                                        0, 0, 0, 0x30, record[12], record[1]);
+                if (created != NULL) memcpy(created + 0x110, &motion, sizeof(motion));
+            }
+            state->randomPhase += state->signedSpeed;
+            state->zero18 -= state->inverseRate;
+            state->zero14 -= 1.0f;
+        } while (state->zero14 > 1.0f);
+    }
 }
 
 s32 func_150D2D6C() {
