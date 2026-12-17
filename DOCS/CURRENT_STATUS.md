@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Target camera heading - 2026-12-17
+
+[Note 3203](WORKING_NOTES/3203-game-target-heading-match-20261217.md) covers `func_15122170`. Both functions in `generated_14F580.c` now match retail.
+
+Total **5,167 / 5,527 (93.49%)**, Game **4,494 / 4,854 (92.58%)**, zero address drift. **84 more** matches reach 95%.
+
+- [x] Verify the target heading, fallback paths and camera helper calls.
+- [ ] Recover `func_1512E140` in `generated_15B5F0.c`.
+
 ## Group camera framing - 2026-12-17
 
 [Note 3202](WORKING_NOTES/3202-game-group-camera-match-20261217.md) covers `func_151219D0`. All three functions in `generated_14EE80.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,166 / 5,527 (93.47%)**, Game **4,493 / 4,854 (92.56%)**, zero address drift. **85 more** matches reach 95%.
 
 - [x] Verify the two scans of active objects and both floating-point bounds.
-- [ ] Recover `func_15122170` in `generated_14F580.c`.
+- [x] Recover `func_15122170` in `generated_14F580.c`.
 
 ## Camera orbit and spring follow - 2026-12-17
 
