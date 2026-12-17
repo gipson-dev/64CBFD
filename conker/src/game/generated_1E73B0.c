@@ -792,9 +792,173 @@ s32 func_151BC794(u8 *actor) {
     return 1;
 }
 
-s32 func_151BCA90() {
-    return 0;
+typedef struct {
+    ImpactVector position;
+    u8 unused[2];
+    u8 alpha;
+    u8 pad;
+    f32 tex;
+} TrailSample1E73B0;
+extern u8 D_80090CD4[];
+extern u32 D_800A4AC8[], D_800D2C9C;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+f32 sqrtf(f32);
+
+/* Advance the byte cursor by one SDK packet. Each GBI macro below
+ * evaluates its packet expression once. */
+#define NEXT_TRAIL_PACKET() (packet = (Gfx *)commands, commands += sizeof(Gfx), packet)
+
+/* Render the sample ring as camera-facing pairs of trail vertices. */
+u8 *func_151BCA90(u8 *actor, u8 *commands, s16 index) {
+    Vtx *v;
+    TrailSample1E73B0 *samples;
+    f32 *eye;
+    u8 dirty;
+    ImpactVector current, previous, tangent, view, side;
+    s32 i, last;
+    f32 length;
+    Gfx *packet;
+    f32 tex, prevTex;
+    s32 alpha, prevAlpha;
+
+    if ((s8)actor[0x2C] >= 2) {
+        func_151D5D60(actor + 0x84, index, (actor[0x25] << 5) + 160, &v, NULL);
+        if (v) {
+            samples = *(TrailSample1E73B0 **)(actor + 0x94);
+            eye = func_15144B34(index);
+            dirty = 1;
+            commands = (u8 *)func_15142E24((Gfx *)commands, D_80090CD4, 0, 0, 0, 0, 31, 0, NULL, &dirty, 3);
+            commands = (u8 *)func_15142C10((Gfx *)commands, 255, 255, 255, 255, &dirty);
+            commands = (u8 *)func_1513F4E4((Gfx *)commands, 78, &dirty);
+            commands = (u8 *)func_15142B7C((Gfx *)commands, 0x200005, 0x1F0600);
+            commands = (u8 *)func_15142FBC((Gfx *)commands, (D_800D2C9C | 0x80000) | 0x2CA0, D_800A4AC8[6] | D_800A4AC8[7], &dirty);
+
+            /* A live head starts at the actor. Otherwise use the newest saved sample. */
+            if (*(u16 *)(actor + 0x1E) & 2) {
+                i = (s8)actor[0x2E] - 1;
+                if (i < 0) i = actor[0x25] - 1;
+                previous = *(ImpactVector *)(actor + 0x10);
+                prevTex = 0.0f;
+                prevAlpha = 128;
+            } else {
+                last = (s8)actor[0x2E] - 1;
+                if (last < 0) last = actor[0x25] - 1;
+                i = last - 1;
+                if (i < 0) i = actor[0x25] - 1;
+                previous = samples[last].position;
+                prevAlpha = samples[last].alpha;
+                prevTex = samples[last].tex;
+            }
+            current = samples[i].position;
+            alpha = samples[i].alpha;
+            tex = samples[i].tex;
+            tangent.x = previous.x - current.x;
+            tangent.y = previous.y - current.y;
+            tangent.z = previous.z - current.z;
+            view.x = previous.x - eye[0];
+            view.y = previous.y - eye[1];
+            view.z = previous.z - eye[2];
+            side.x = tangent.y * view.z - view.y * tangent.z;
+            side.y = tangent.z * view.x - view.z * tangent.x;
+            side.z = tangent.x * view.y - view.x * tangent.y;
+            length = side.x * side.x + side.y * side.y + side.z * side.z;
+            if (length == 0.0f) {
+                side.z = side.y = side.x = 0.0f;
+            } else {
+                length = 35.0f / sqrtf(length);
+                side.x *= length;
+                side.y *= length;
+                side.z *= length;
+            }
+
+            v->v.ob[0] = (s16)(s32)(previous.x + side.x);
+            v->v.ob[1] = (s16)(s32)(previous.y + side.y);
+            v->v.ob[2] = (s16)(s32)(previous.z + side.z);
+            v->v.tc[0] = (s16)(s32)prevTex;
+            v->v.tc[1] = 0;
+            v->v.cn[0] = 255;
+            v->v.cn[1] = 255;
+            v->v.cn[2] = 255;
+            v->v.cn[3] = prevAlpha;
+            v->v.flag = 0;
+            v++;
+            v->v.ob[0] = (s16)(s32)(previous.x - side.x);
+            v->v.ob[1] = (s16)(s32)(previous.y - side.y);
+            v->v.ob[2] = (s16)(s32)(previous.z - side.z);
+            v->v.tc[0] = (s16)(s32)prevTex;
+            v->v.tc[1] = 2047;
+            v->v.cn[0] = 255;
+            v->v.cn[1] = 255;
+            v->v.cn[2] = 255;
+            v->v.cn[3] = prevAlpha;
+            v->v.flag = 0;
+            v++;
+
+            /* Reuse the preceding pair for the next two triangles. */
+            do {
+                tangent.x = previous.x - current.x;
+                tangent.y = previous.y - current.y;
+                tangent.z = previous.z - current.z;
+                view.x = current.x - eye[0];
+                view.y = current.y - eye[1];
+                view.z = current.z - eye[2];
+                side.x = tangent.y * view.z - view.y * tangent.z;
+                side.y = tangent.z * view.x - view.z * tangent.x;
+                side.z = tangent.x * view.y - view.x * tangent.y;
+                length = side.x * side.x + side.y * side.y + side.z * side.z;
+                if (length == 0.0f) {
+                    side.z = side.y = side.x = 0.0f;
+                } else {
+                    length = 35.0f / sqrtf(length);
+                    side.x *= length;
+                    side.y *= length;
+                    side.z *= length;
+                }
+                v->v.ob[0] = (s16)(s32)(current.x + side.x);
+                v->v.ob[1] = (s16)(s32)(current.y + side.y);
+                v->v.ob[2] = (s16)(s32)(current.z + side.z);
+                v->v.tc[0] = (s16)(s32)tex;
+                v->v.tc[1] = 0;
+                v->v.cn[0] = 255;
+                v->v.cn[1] = 255;
+                v->v.cn[2] = 255;
+                v->v.cn[3] = alpha;
+                v->v.flag = 0;
+                v++;
+                v->v.ob[0] = (s16)(s32)(current.x - side.x);
+                v->v.ob[1] = (s16)(s32)(current.y - side.y);
+                v->v.ob[2] = (s16)(s32)(current.z - side.z);
+                v->v.tc[0] = (s16)(s32)tex;
+                v->v.tc[1] = 2047;
+                v->v.cn[0] = 255;
+                v->v.cn[1] = 255;
+                v->v.cn[2] = 255;
+                v->v.cn[3] = alpha;
+                v->v.flag = 0;
+                v++;
+                gSPVertex(NEXT_TRAIL_PACKET(), v - 4, 4, 0);
+                gSP1Triangle(NEXT_TRAIL_PACKET(), 0, 1, 2, 0);
+                gSP1Triangle(NEXT_TRAIL_PACKET(), 1, 3, 2, 0);
+                last = i;
+                if (--i < 0) i = actor[0x25] - 1;
+                if (last != (s8)actor[0x2D]) {
+                    previous = current;
+                    current = samples[i].position;
+                    alpha = samples[i].alpha;
+                    tex = samples[i].tex;
+                }
+            } while (last != (s8)actor[0x2D]);
+        }
+    }
+    return commands;
 }
+#undef NEXT_TRAIL_PACKET
 
 void func_151BD21C(u8 *arg0, u8 *arg1, u8 arg2) {
     u8 *target = *(u8 **)(arg0 + 0x98);

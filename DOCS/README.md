@@ -1,5 +1,14 @@
 # Documentation
 
+## Trail renderer - 2026-12-17
+
+[Note 3194](WORKING_NOTES/3194-game-trail-renderer-match-20261217.md) covers `func_151BCA90`. All 57 functions in `generated_1E73B0.c` now match their retail slots.
+
+Total **5,158 / 5,527 (93.32%)**, Game **4,485 / 4,854 (92.40%)**, zero address drift. **93 more** matches reach 95%.
+
+- [x] Verify selector 10, trail vertices, triangle commands and the linked renderer.
+- [ ] Recover the collision query `func_150AC9C0` and verify its 28 direct call sites.
+
 ## Impact emitters - 2026-12-17
 
 [Note 3193](WORKING_NOTES/3193-game-impact-emitters-match-20261217.md) covers `func_151BB61C`. IDO emitted all 288 instruction words directly. Two relocation records bind a shared float to its original address.
@@ -7,7 +16,7 @@
 Total **5,157 / 5,527 (93.31%)**, Game **4,484 / 4,854 (92.38%)**, zero address drift. **94 more** matches reach 95%.
 
 - [x] Recover the impact setup and verify its caller and emitter data.
-- [ ] Investigate `func_151BCA90`, the last unmatched slot in this file.
+- [x] Investigate `func_151BCA90`, the last unmatched slot in this file.
 - [ ] Recover the separate collision query `func_150AC9C0` before relying on gameplay behavior.
 
 ## Motion sound - 2026-12-17
