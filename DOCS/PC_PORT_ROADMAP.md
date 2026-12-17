@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Mesh projection - 2026-12-17
+
+[Note 3191](WORKING_NOTES/3191-game-mesh-projection-match-20261217.md) covers `func_151BA084`. The 249-word routine matches with 78 guarded adjustments. Its dispatcher and all nine direct call sites were verified against the linked image.
+
+Total **5,155 / 5,527 (93.27%)**, Game **4,482 / 4,854 (92.34%)**, zero address drift. **96 more** matches reach 95%.
+
+- [x] Recover the mesh projection callback and verify both matrix formats and all twenty vertices.
+- [ ] Recover `func_151BB0E0` and check its registration in `func_151BB044`.
+
 ## Segment emitter - 2026-12-17
 
 [Note 3190](WORKING_NOTES/3190-game-segment-emitter-match-20261217.md) covers `func_151BD43C`. All 197 words and 15 relocations match directly from C. The retail caller remains a placeholder in production.
@@ -7,7 +16,7 @@
 Total **5,154 / 5,527 (93.25%)**, Game **4,481 / 4,854 (92.32%)**, zero address drift. **97 more** matches reach 95%.
 
 - [x] Recover the segment emitter and verify its retail caller, descriptor and owner link.
-- [ ] Recover `func_151BA084` at ROM table entry `0x22E6F4`.
+- [x] Recover `func_151BA084` at ROM table entry `0x22E6F4`.
 
 ## Trail sampler - 2026-12-17
 

@@ -103,8 +103,92 @@ void *func_151B9F00(MaskEffectOwner1E73B0 *owner, u8 priority, s32 context) {
     return created;
 }
 
-s32 func_151BA084() {
-    return 0;
+extern u8 D_800BE616, D_800C3E90;
+extern u8 *D_800CC5E8, *D_800CC5EC;
+extern f32 D_800D9D10[][4][4], D_800AA7B8;
+void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+
+/* Project the attached mesh into view space and wrap the texture origin. */
+s32 func_151BA084(u8 *effect, s16 view) {
+    u8 *owner, *matrix, *player;
+    f32 model[4][4];
+    f32 x;
+    f32 transform[4][4];
+    Vtx *vertex;
+    u8 *link;
+    f32 anchor[3], world[3];
+    f32 tileX, tileY;
+    s32 i;
+    f32 scale;
+    f32 point[3], projected[3];
+
+    /* Removing a stale effect does not skip the owner checks below. */
+    link = effect;
+    link += *(s32 *)(effect + 0x50) + 0xF8;
+    owner = *(u8 **)link;
+    if (*(s32 *)owner == 0 || link[4] != owner[0x3B]) {
+        func_1516972C((struct102 *)effect);
+    }
+
+    matrix = *(u8 **)(owner + 0x1D4);
+    if (!matrix) return 0;
+    if ((owner[0x74] & 15) == 15) return 0;
+
+    /* Suppress this mesh in the matching player view. */
+    if (D_800BE616) {
+        player = *(u8 **)(owner + 0x318);
+        if (player && (*(u8 **)(owner + 0x31C)) &&
+            (*(u8 **)(owner + 0x31C))[0x197] && view == player[0x23D]) {
+            return 0;
+        }
+    } else {
+        u8 *globalPlayer = D_800CC5E8;
+        if (globalPlayer && D_800CC5EC && D_800CC5EC[0x197] &&
+            view == globalPlayer[0x23D]) {
+            return 0;
+        }
+    }
+
+    if (D_800C3E90) {
+        guMtxL2F(model, (Mtx *)(matrix + 64));
+    } else {
+        memcpy(model, matrix + 64, 64);
+    }
+    model[0][3] = 0.0f;
+    model[1][3] = 0.0f;
+    model[2][3] = 0.0f;
+    model[3][3] = 1.0f;
+    guMtxF2L(model, (Mtx *)(effect + 0x78 + D_800BE9C0 * 64));
+    memcpy(transform, D_800D9D10[view], 64);
+    transform[0][3] = 0.0f;
+    transform[1][3] = 0.0f;
+    transform[2][3] = 0.0f;
+    transform[3][3] = 1.0f;
+
+    /* Truncate the projected anchor toward zero to select a 1024-unit tile. */
+    func_150A7960(model, 0.0f, 67.0f, 159.0f, &world[0], &world[1], &world[2]);
+    func_150A7960(transform, world[0], world[1], world[2], &anchor[0], &anchor[1], &anchor[2]);
+    scale = D_800AA7B8;
+    anchor[0] *= scale;
+    anchor[1] *= scale;
+    tileX = (s32)(anchor[0] / 1024.0f) * 1024.0f;
+    tileY = (s32)(anchor[1] / 1024.0f) * 1024.0f;
+
+    for (i = 0; i < 20; ++i) {
+        f32 y, z;
+
+        vertex = *(Vtx **)(effect + D_800BE9C0 * 16 + view * 4 + 0x58) + i;
+        x = vertex->v.ob[0];
+        y = vertex->v.ob[1];
+        z = vertex->v.ob[2];
+        func_150A7960(model, x, y, z, &point[0], &point[1], &point[2]);
+        func_150A7960(transform, point[0], point[1], point[2], &projected[0], &projected[1], &projected[2]);
+        projected[0] *= scale;
+        projected[1] *= scale;
+        vertex->v.tc[0] = (s16)(s32)(projected[0] - tileX);
+        vertex->v.tc[1] = (s16)(s32)(projected[1] - tileY);
+    }
+    return 1;
 }
 
 typedef struct {

@@ -58926,3 +58926,81 @@ generated_1E73B0,func_151BC794,0x198,0x4600A507,0x00000000,-,-,Assign trail inte
 generated_1E73B0,func_151BC794,0x19C,0x46005682,0x46006702,-,-,Assign trail interpolation registers and schedule phase constants,,,false
 generated_1E73B0,func_151BC794,0x1A0,0x00000000,0x44816000,-,-,Assign trail interpolation registers and schedule phase constants,,,false
 generated_1E73B0,func_151BC794,0x1A4,0x46001702,0x3C014680,-,-,Assign trail interpolation registers and schedule phase constants,,,false
+generated_1E73B0,func_151BA084,0x0BC,0x3C020000,0x3C0F0000,R_MIPS_HI16:D_800CC5E8,R_MIPS_HI16:D_800CC5E8,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x100,0x8C420000,0x8DEF0000,R_MIPS_LO16:D_800CC5E8,R_MIPS_LO16:D_800CC5E8,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x104,0x3C030000,0x3C190000,R_MIPS_HI16:D_800CC5EC,R_MIPS_HI16:D_800CC5EC,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x108,0x1040000C,0x11E0000C,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x110,0x8C630000,0x8F390000,R_MIPS_LO16:D_800CC5EC,R_MIPS_LO16:D_800CC5EC,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x114,0x10600009,0x13200009,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x11C,0x906F0197,0x93280197,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x120,0x11E00006,0x11000006,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x128,0x9059023D,0x91E9023D,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x12C,0x16790003,0x16690003,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x13C,0x3C080000,0x3C0A0000,R_MIPS_HI16:D_800C3E90,R_MIPS_HI16:D_800C3E90,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x140,0x91080000,0x914A0000,R_MIPS_LO16:D_800C3E90,R_MIPS_LO16:D_800C3E90,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x144,0x11000005,0x11400005,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x16C,0x3C0A0000,0x3C0C0000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x170,0x914A0000,0x918C0000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x178,0x8FA90150,0x8FAB0150,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x184,0x000A5980,0x000C6980,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x188,0x012B2821,0x016D2821,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x1A8,0x3C0D0000,0x3C180000,R_MIPS_HI16:D_800D9D10,R_MIPS_HI16:D_800D9D10,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x1AC,0x25AD0000,0x27180000,R_MIPS_LO16:D_800D9D10,R_MIPS_LO16:D_800D9D10,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x1B0,0x00136180,0x00137180,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x1B4,0x018D2821,0x01D82821,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x1C4,0x4405A000,0xE7B400CC,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1C8,0x27AE00A0,0xE7B400DC,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1CC,0x27B800A4,0xE7B400EC,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1D0,0x27AF00A8,0xE7B600FC,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1D4,0xE7B400CC,0x4405A000,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1D8,0xE7B400DC,0x27B900A0,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1DC,0xE7B400EC,0x27A800A4,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1E0,0xE7B600FC,0x27AF00A8,-,-,Schedule view matrix stores before independent projection arguments,,,false
+generated_1E73B0,func_151BA084,0x1E8,0xAFB80014,0xAFA80014,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x1EC,0xAFAE0010,0xAFB90010,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x200,0x27B900AC,0x27A900AC,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x204,0x27A800B0,0x27AA00B0,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x208,0x27AA00B4,0x27AC00B4,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x20C,0xAFAA0018,0xAFAC0018,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x210,0xAFA80014,0xAFAA0014,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x214,0xAFB90010,0xAFA90010,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x240,0xC7A000AC,0xC4340000,-,R_MIPS_LO16:D_800AA7B8,Schedule projection scale and anchor loads,,,false
+generated_1E73B0,func_151BA084,0x244,0xC4340000,0xC7A000AC,R_MIPS_LO16:D_800AA7B8,-,Schedule projection scale and anchor loads,,,false
+generated_1E73B0,func_151BA084,0x270,0xE7A000AC,0x27B5008C,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x274,0x27B5008C,0x27B40088,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x278,0xE7A200B0,0x4600218D,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x27C,0x27B40088,0x440D3000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x280,0x4600218D,0x00000000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x284,0x440B3000,0x448D4000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x28C,0x448B4000,0x468042A0,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x290,0x00000000,0x460E5582,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x294,0x468042A0,0x00000000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x298,0x460E5582,0x460C1402,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x29C,0x00000000,0x4600848D,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2A0,0x460C1402,0x44189000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2A4,0x4600848D,0x00000000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2A8,0x440D9000,0x44982000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2B0,0x448D2000,0x468021A0,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2B4,0x00000000,0x460E3602,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2B8,0x468021A0,0x00000000,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2BC,0x460E3602,0xE7A000AC,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2C0,0x00000000,0xE7A200B0,-,-,Schedule scaled anchor spills after tile conversion,,,false
+generated_1E73B0,func_151BA084,0x2C4,0x3C0E0000,0x3C080000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2C8,0x91CE0000,0x91080000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2CC,0x8FAF0150,0x8FB90150,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2D0,0x00114900,0x00115900,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2D4,0x000EC100,0x00087900,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2D8,0x030FC821,0x032F4821,-,-,Commute projected mesh buffer address addition,,,false
+generated_1E73B0,func_151BA084,0x2DC,0x03324021,0x01325021,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2E0,0x8D0A0058,0x8D4C0058,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2E8,0x01498021,0x018B8021,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2EC,0x860B0000,0x860D0000,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2F0,0x860C0002,0x860E0002,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2F4,0x860D0004,0x86180004,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2F8,0x448B4000,0x448D4000,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x2FC,0x448C5000,0x448E5000,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x300,0x448D8000,0x44988000,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x378,0x44188000,0x44198000,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x380,0xA6180008,0xA6190008,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x390,0x44194000,0x44094000,-,-,Schedule projected mesh temporary registers,,,false
+generated_1E73B0,func_151BA084,0x398,0xA619000A,0xA609000A,-,-,Schedule projected mesh temporary registers,,,false
