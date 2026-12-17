@@ -1,5 +1,14 @@
 # Working Notes
 
+## Quarter-scale tilted quad - 2026-12-16
+
+[Note 3166](WORKING_NOTES/3166-game-quarter-tilt-quad-match-20261216.md) covers `func_151B14AC`. Its 223 words match directly from C. The file now has 13 of 16 functions byte-exact.
+
+Total **5,130 / 5,527 (92.82%)**, Game **4,457 / 4,854 (91.82%)**, zero address drift. **121 more** matches reach 95%.
+
+- [x] Verify the signed tilt, angle limit and all four vertices through slot 16 of `D_80089E1C`.
+- [ ] Compare the 239-word particle emitter `func_150AF328` with `func_150EC6B0`.
+
 ## Record impact callback - 2026-12-16
 
 [Note 3165](WORKING_NOTES/3165-game-record-impact-match-20261216.md) covers `func_15191520`. All 215 words match directly from C. The file now has 57 of 61 functions byte-exact.
@@ -7,7 +16,7 @@
 Total **5,129 / 5,527 (92.80%)**, Game **4,456 / 4,854 (91.80%)**, zero address drift. **122 more** matches reach 95%.
 
 - [x] Verify both endpoints, height queries and three impact paths through `D_80089CB8[13]`.
-- [ ] Compare `func_151B14AC` at `D_80089E1C[16]` with the slot 13 vertex callback.
+- [x] Compare `func_151B14AC` at `D_80089E1C[16]` with the slot 13 vertex callback.
 
 ## Byte-angle quad - 2026-12-16
 

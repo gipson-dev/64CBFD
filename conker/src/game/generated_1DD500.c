@@ -191,8 +191,76 @@ s32 func_151B1478(u8 *arg0) {
     return 1;
 }
 
-s32 func_151B14AC() {
-    return 0;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 sqrtf(f32);
+extern f32 D_800DD1E8[];
+extern f32 D_800DD1D8[];
+extern f32 D_800BE9A8;
+extern f32 D_800AA2FC;
+f32 sinf(f32);
+f32 cosf(f32);
+
+/* Slot 16 uses a fixed quarter scale for the projected tilt. */
+Vtx *func_151B14AC(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 sine, limitOrCosine;
+    f32 down, along, across, rise;
+    f32 projection, sign;
+    f32 angle;
+    u8 fresh;
+
+    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
+            memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    /* Clamp the angle before applying the direction of the tilt. */
+    sign = -1.0f;
+    projection = (D_800DD1E8[view] * (*(f32 *)(actor + 0x40) - *(f32 *)(actor + 0x34)) -
+                  (*(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C)) * D_800DD1D8[view]) * D_800BE9A8;
+    if (projection < 0.0f) {
+        sign = 1.0f;
+        projection = -projection;
+    }
+    limitOrCosine = D_800AA2FC;
+    angle = 0.25f * sqrtf(projection);
+    if (angle > limitOrCosine) {
+        angle = limitOrCosine;
+    }
+    angle *= sign;
+    sine = sinf(angle);
+    limitOrCosine = cosf(angle);
+    across = *(f32 *)(actor + 0x2C) * limitOrCosine;
+    rise = *(f32 *)(actor + 0x2C) * sine;
+    down = *(f32 *)(actor + 0x30) * limitOrCosine;
+    along = *(f32 *)(actor + 0x30) * sine;
+
+    cursor[0].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * -across);
+    cursor[0].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + rise);
+    cursor[0].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * -across);
+    cursor[0].v.flag = 0;
+
+    cursor[1].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * across);
+    cursor[1].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) - rise);
+    cursor[1].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * across);
+    cursor[1].v.flag = 0;
+
+    cursor[2].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * (across - along));
+    cursor[2].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) - rise - down);
+    cursor[2].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * (across - along));
+    cursor[2].v.flag = 0;
+
+    cursor[3].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + D_800DD1E8[view] * -(across + along));
+    cursor[3].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + rise - down);
+    cursor[3].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - D_800DD1D8[view] * -(across + along));
+    cursor[3].v.flag = 0;
+    return first;
 }
 
 /* Advance two phase bytes and ease the planar position toward their sampled offsets. */
