@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Edge particle emitter - 2026-12-17
+
+[Note 3182](WORKING_NOTES/3182-game-edge-particle-emitter-match-20261217.md) covers `func_150B0D20`. Slot 88 emits particles along the owner's edges when the speed threshold is exceeded. The 242 instructions match with one guarded load. Five of six slots in `generated_DDB60.c` now match.
+
+Total **5,146 / 5,527 (93.11%)**, Game **4,473 / 4,854 (92.15%)**, zero address drift. **105 more** matches reach 95%.
+
+- [x] Verify slot 88, including owner expiry, the speed threshold, motion fallback and failed allocation.
+- [ ] Recover `func_150D2924` in slot 50 and check its dispatch and provider calls.
+
 ## Mirrored particle emitter - 2026-12-17
 
 [Note 3181](WORKING_NOTES/3181-game-mirrored-particle-emitter-match-20261217.md) covers `func_15192DF0`. Slot 24 mirrors each particle's lateral offset and heading, then transforms the position into world coordinates. All 273 words match directly from C. All six functions in `generated_1BFDD0.c` now match.
@@ -7,7 +16,7 @@
 Total **5,145 / 5,527 (93.09%)**, Game **4,472 / 4,854 (92.13%)**, zero address drift. **106 more** matches reach 95%.
 
 - [x] Verify slot 24, including mirrored offsets, the missing-transform loop and failed allocation.
-- [ ] Recover `func_150B0D20` in slot 88 and check the owner, speed threshold and edge sampling.
+- [x] Recover `func_150B0D20` in slot 88 and check the owner, speed threshold and edge sampling.
 
 ## Side particle emitter - 2026-12-17
 

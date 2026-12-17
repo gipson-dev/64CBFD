@@ -58627,3 +58627,4 @@ generated_FC5F0,func_150CF140,0x130,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_
 generated_FC5F0,func_150CF140,0x134,0xC43A0020,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0850,Bind the surface emitter literal to its original address outside the shared pool,,,false
 generated_FC5F0,func_150CF140,0x138,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0854,Bind the surface emitter literal to its original address outside the shared pool,,,false
 generated_FC5F0,func_150CF140,0x13C,0xC4380024,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0854,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_DDB60,func_150B0D20,0x15C,0xC6B20030,0xC6920008,-,-,Use the payload base for the same accumulated value at record offset 0x30,,,false
