@@ -1,5 +1,14 @@
 # Update Log
 
+## Byte-angle quad - 2026-12-16
+
+[Note 3164](WORKING_NOTES/3164-game-byte-angle-quad-match-20261216.md) covers `func_1518E73C`. Of 245 words, 236 match directly from C and nine use expected-word checks. The file now has 56 of 61 functions byte-exact.
+
+Total **5,128 / 5,527 (92.78%)**, Game **4,455 / 4,854 (91.78%)**, zero address drift. **123 more** matches reach 95%.
+
+- [x] Verify the unsigned angle conversion, retained vertex flags and slot 5 dispatch.
+- [ ] Recover `func_15191520` and check its registration at `0x80089CEC`.
+
 ## Tilted quad - 2026-12-16
 
 [Note 3163](WORKING_NOTES/3163-game-tilted-quad-match-20261216.md) covers `func_1519108C`. Its 221 words match directly from C. The file now has 55 of 61 functions byte-exact.
@@ -7,7 +16,7 @@
 Total **5,127 / 5,527 (92.76%)**, Game **4,454 / 4,854 (91.76%)**, zero address drift. **124 more** matches reach 95%.
 
 - [x] Verify the signed tilt, angle limit and all four vertices through slot 13 of `D_80089E1C`.
-- [ ] Check the 245-word callback `func_1518E73C` at slot 5 against the same dispatcher.
+- [x] Check the 245-word callback `func_1518E73C` at slot 5 against the same dispatcher. See Note 3164.
 
 ## Dual-point endpoint quad - 2026-12-16
 

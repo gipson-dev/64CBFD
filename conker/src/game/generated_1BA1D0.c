@@ -467,8 +467,87 @@ s32 func_1518E6D4(Generated1BA1D0Setup *arg0) {
     return 0;
 }
 
-s32 func_1518E73C() {
-    return 0;
+extern f32 D_800DD1E8[];
+extern f32 D_800DD1D8[];
+extern f32 D_800BE9A8;
+extern f32 D_800A7B60, D_800A7B64;
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 sqrtf(f32);
+
+/* Slot 5 takes a byte angle and preserves the template flags. */
+Vtx *func_1518E73C(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 u, v, cosine, sine;
+    f32 across, rise;
+    f32 projection, along, down, angle, limit;
+    s32 reverse;
+    u8 fresh;
+    u8 phase;
+
+    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
+            memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    v = D_800DD1D8[view];
+    u = D_800DD1E8[view];
+    reverse = -1;
+    projection = ((*(f32 *)(actor + 0x40) - *(f32 *)(actor + 0x34)) * u -
+                  (*(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C)) * v) * D_800BE9A8;
+    if (projection < 0.0f) {
+        projection = -projection;
+        reverse = 0;
+    }
+    angle = *(f32 *)(actor + 0x160) * sqrtf(projection);
+    limit = D_800A7B60;
+    if (limit < angle) {
+        angle = limit;
+    }
+    if (reverse) {
+        angle = -angle;
+    }
+    /* IDO returns 0xFF when the truncated angle is outside unsigned range. */
+#if defined(__sgi) && !defined(__GNUC__)
+    phase = (u8)(angle * D_800A7B64);
+#else
+    {
+        f32 scaled = angle * D_800A7B64;
+
+        phase = (scaled > -1.0f && scaled < 4294967296.0f) ? (u8)(u32)scaled : 0xFF;
+    }
+#endif
+    sine = func_15048A40(phase);
+    cosine = func_150489B0(phase);
+    across = *(f32 *)(actor + 0x2C) * cosine;
+    rise = *(f32 *)(actor + 0x2C) * sine;
+    along = *(f32 *)(actor + 0x30) * sine;
+    down = *(f32 *)(actor + 0x30) * cosine;
+
+    cursor[0].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + across * u);
+    cursor[0].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + rise);
+    cursor[0].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - across * v);
+
+    cursor[1].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + (-across) * u);
+    cursor[1].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) - rise);
+    cursor[1].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - (-across) * v);
+
+    cursor[2].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + (-(across + along)) * u);
+    cursor[2].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + down - rise);
+    cursor[2].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - (-(across + along)) * v);
+
+    cursor[3].v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + (across - along) * u);
+    cursor[3].v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + down + rise);
+    cursor[3].v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - (across - along) * v);
+
+    return first;
 }
 
 extern struct108 *D_800DBFF0;
