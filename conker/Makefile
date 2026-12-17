@@ -225,6 +225,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124260.c.o: RETAIL_RODATA_SYMBOL := D_800A1BB0
 # Fractional points use their two original adjacent coefficient literals.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_133190.c.o: RETAIL_RODATA_SYMBOL := D_800A2420
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_135780.c.o: RETAIL_RODATA_SYMBOL := D_800A2450
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: RETAIL_RODATA_SYMBOL := D_800A2CC0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: RETAIL_RODATA_SYMBOL := D_800A2F24
 # The map emitter and constructor share the same packet ABI.

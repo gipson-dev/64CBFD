@@ -1,5 +1,14 @@
 # Update Log
 
+## Region particle emitter - 2026-12-17
+
+[Note 3173](WORKING_NOTES/3173-game-region-emitter-match-20261217.md) covers `func_151082D0`. Slot 38 consumes accumulated units even when emission is disabled. Nine guarded register changes bring the 226-word routine into alignment with retail. All three functions in `generated_135780.c` now match.
+
+Total **5,137 / 5,527 (92.94%)**, Game **4,464 / 4,854 (91.97%)**, zero address drift. **114 more** matches reach 95%.
+
+- [x] Verify the enable flag, signed bounds, angle helper and kind-2 factory path in slot 38.
+- [ ] Recover `func_150F5C98` in slot 81 and verify the owner identity check and both transformed attachment points.
+
 ## Source trail emitter - 2026-12-17
 
 [Note 3172](WORKING_NOTES/3172-game-source-trail-emitter-match-20261217.md) covers `func_150F1170`. Slot 76 samples the path from the previous source position to the current one. All 290 words match after 16 guarded changes and two inserted multiply delay NOPs. The owner now has 39 of 44 exact slots.
@@ -7,7 +16,7 @@
 Total **5,136 / 5,527 (92.93%)**, Game **4,463 / 4,854 (91.94%)**, zero address drift. **115 more** matches reach 95%.
 
 - [x] Verify the source identity check, both time scales, random draw order and particle copies for slot 76.
-- [ ] Recover `func_151082D0` in slot 38 and trace the calls to `func_15130280` and `func_1514373C`.
+- [x] Recover `func_151082D0` in slot 38 and trace the calls to `func_15130280` and `func_1514373C`.
 
 ## Type 91 point particles - 2026-12-17
 

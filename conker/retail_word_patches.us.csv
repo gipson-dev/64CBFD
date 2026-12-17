@@ -58593,3 +58593,12 @@ generated_11C2B0,func_150F1170,0x26C,0xE7AA00E0,0x46149102,-,-,Separate consecut
 generated_11C2B0,func_150F1170,0x368,0x01826825,0x00506825,-,-,Reassociate the same three flag operands across the two OR instructions,,,false
 generated_11C2B0,func_150F1170,0x36C,0x01B0C025,0x018DC025,-,-,Reassociate the same three flag operands across the two OR instructions,,,false
 generated_11C2B0,func_150F1170,0x430,0x4501FF7E,0x4501FF7C,-,-,Retarget branch across two multiply hazard nops,,,false
+generated_135780,func_151082D0,0x2B8,0x3458C000,0x3459C000,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2C0,0xAFB800EC,0xAFB900EC,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2C4,0x3059007F,0x3048007F,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2C8,0x27280080,0x25090080,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2CC,0xA3A800AF,0xA3A900AF,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2D0,0x9229000C,0x922A000C,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2DC,0xAFA90010,0xAFAA0010,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2E0,0x922A0001,0x922B0001,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_135780,func_151082D0,0x2F0,0xAFAA0014,0xAFAB0014,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
