@@ -250,6 +250,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BA1D0.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 # Selector point transform uses its preserved six-way retail jump table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A192C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11FF10.c.o: RETAIL_RODATA_SYMBOL := D_800A196C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_14EE80.c.o: RETAIL_RODATA_SYMBOL := D_800A3420
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_209B50.c.o: RETAIL_RODATA_SYMBOL := D_800AB528

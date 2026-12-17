@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Group camera framing - 2026-12-17
+
+[Note 3202](WORKING_NOTES/3202-game-group-camera-match-20261217.md) covers `func_151219D0`. All three functions in `generated_14EE80.c` now match retail.
+
+Total **5,166 / 5,527 (93.47%)**, Game **4,493 / 4,854 (92.56%)**, zero address drift. **85 more** matches reach 95%.
+
+- [x] Verify the two scans of active objects and both floating-point bounds.
+- [ ] Recover `func_15122170` in `generated_14F580.c`.
+
 ## Camera orbit and spring follow - 2026-12-17
 
 [Note 3201](WORKING_NOTES/3201-game-camera-orbit-match-20261217.md) covers `func_15122440`. Both functions in `generated_14F8F0.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,165 / 5,527 (93.45%)**, Game **4,492 / 4,854 (92.54%)**, zero address drift. **86 more** matches reach 95%.
 
 - [x] Verify the orbit calculation, spring calls and minimum camera distance.
-- [ ] Recover `func_151219D0` in `generated_14EE80.c`.
+- [x] Recover `func_151219D0` in `generated_14EE80.c`.
 
 ## Camera floor and vertical target - 2026-12-17
 
