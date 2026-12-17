@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Surface emitter - 2026-12-17
+
+[Note 3179](WORKING_NOTES/3179-game-surface-emitter-match-20261217.md) covers `func_150CF140`. Slot 58 checks the owner, calculates a position and velocity with the same heading, and passes the surface data to the particle constructor. All 209 words match, with eight relocation guards for four floats. All 25 functions in `generated_FC5F0.c` now match.
+
+Total **5,143 / 5,527 (93.05%)**, Game **4,470 / 4,854 (92.09%)**, zero address drift. **108 more** matches reach 95%.
+
+- [x] Verify the slot 58 callback, including owner reuse, surface availability, draw order and repeated emissions.
+- [ ] Recover `func_151929A4` in slot 20 and verify the particle descriptor and owner motion.
+
 ## Dual-rate emitter - 2026-12-17
 
 [Note 3178](WORKING_NOTES/3178-game-dual-rate-emitter-match-20261217.md) covers `func_150B54A8`. Slot 36 checks the owner, refreshes its color and drives two independent emission rates. All 199 words match directly from C. All six functions in `generated_E2880.c` now match.
@@ -7,7 +16,7 @@
 Total **5,142 / 5,527 (93.03%)**, Game **4,469 / 4,854 (92.07%)**, zero address drift. **109 more** matches reach 95%.
 
 - [x] Verify the default lifetime, color update, random draw order and both emission loops in slot 36.
-- [ ] Recover `func_150CF140` in slot 58 and verify its callback arguments.
+- [x] Recover `func_150CF140` in slot 58 and verify its callback arguments.
 
 ## Ring motion emitter - 2026-12-17
 

@@ -58619,3 +58619,11 @@ generated_11C2B0,func_150EFB80,0x25C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_11C2B0,func_150EFB80,0x260,0xC4240020,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1828,Bind the ring acceleration literal to its original address outside the shared pool,,,false
 generated_11C2B0,func_150EFB80,0x264,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A182C,Bind the ring acceleration literal to its original address outside the shared pool,,,false
 generated_11C2B0,func_150EFB80,0x268,0xC42A0024,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A182C,Bind the ring acceleration literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x104,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0848,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x124,0xC43E0018,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0848,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x128,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A084C,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x12C,0xC43C001C,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A084C,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x130,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0850,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x134,0xC43A0020,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0850,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x138,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0854,Bind the surface emitter literal to its original address outside the shared pool,,,false
+generated_FC5F0,func_150CF140,0x13C,0xC4380024,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0854,Bind the surface emitter literal to its original address outside the shared pool,,,false
