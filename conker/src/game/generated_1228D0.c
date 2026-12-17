@@ -482,8 +482,66 @@ s32 func_150F64B0(s32 arg0) {
     func_151411C4(arg0);
 }
 
-s32 func_150F64DC() {
-    return 0;
+#include "game/map_trail.h"
+extern MapTrailPoint D_800A1B30;
+extern s32 D_800BE9E4;
+void func_15143134(f32 *, f32 *, u8 *);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+void *func_15107C1C(struct127 *, u8, MapTrailPoint *, s16, s16, s16, s32,
+                    f32, f32, s16, s16, u8 *, u8, s32);
+
+/* Trigger a timed sound and a short burst of trails at the owner's attachment. */
+void func_150F64DC(struct260 *record) {
+    s8 count;
+    struct127 *owner;
+    u32 heading;
+    f32 point[3];
+    Header header;
+    Header2 position;
+    u8 color[4];
+    u32 pitch;
+    struct182 *state;
+    u32 duration;
+
+    state = (struct182 *)((u8 *)record + 0x28);
+    owner = state->unk0;
+    if (owner->interaction_state == 0 || owner->unique_id != state->unk4) {
+        record->unkE = -1;
+        return;
+    }
+    if (owner->unk1D4 == NULL || (owner->unk94 & 2)) {
+        return;
+    }
+    state->unk6 -= D_800BE9E4;
+    if (state->unk6 < 0) {
+        func_10010F88(0x679, 0x18CE, 0, 0, 0, (s32)owner->x_position, (s32)owner->y_position,
+                      (s32)owner->z_position, 31000, 32000);
+        count = (func_150ADA20() & 1) + 2;
+        func_15143134(&D_800A1B30.x, point, (u8 *)owner->unk1D4);
+        header.unk0 = 3;
+        header.unk1 = -1;
+        header.unk2 = func_150ADA20() % 9U + 10;
+        header.unk4 = 0;
+        position.unk0 = point[0];
+        position.unk4 = point[1];
+        position.unk8 = point[2];
+        func_151602C0(&header, &position, func_150ADA20() % 61U + 60, 255, 255, 255, 255,
+                      0, 0, record->pad0[12], record->pad0[1]);
+        do {
+            color[0] = 160;
+            color[1] = 160;
+            color[2] = 255;
+            color[3] = func_150ADA20() % 101U + 155;
+            heading = func_150ADA20();
+            pitch = func_150ADA20();
+            duration = func_150ADA20();
+            func_15107C1C(owner, 0, &D_800A1B30, heading & 255, pitch % 43U - 50,
+                          duration % 18U + 5, 4, 27.0f, func_150ADA68() * 16.0f + 20.0f, 0, 2,
+                          color, record->pad0[12], record->pad0[1]);
+            count--;
+        } while (count > 0);
+        state->unk6 = func_150ADA20() % 91U + 90;
+    }
 }
 
 void func_150F6850(u8 *arg0, s32 arg1, u8 arg2) {

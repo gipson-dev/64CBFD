@@ -1,5 +1,14 @@
 # Update Log
 
+## Timed attachment trails - 2026-12-17
+
+[Note 3176](WORKING_NOTES/3176-game-timed-attachment-trails-match-20261217.md) covers `func_150F64DC`. Slot 85 counts down to a sound, a flash and two or three trails. All 221 words match after 13 guarded changes. Only `func_150F56B0` still differs in `generated_1228D0.c`.
+
+Total **5,140 / 5,527 (93.00%)**, Game **4,467 / 4,854 (92.03%)**, zero address drift. **111 more** matches reach 95%.
+
+- [x] Verify owner identity, timer rollover, ordered random draws and trail arguments.
+- [ ] Recover `func_150EFB80` in slot 34 and check the ring effect parameters and suppressed emission path.
+
 ## View-angle emitter - 2026-12-17
 
 [Note 3175](WORKING_NOTES/3175-game-view-angle-emitter-match-20261217.md) covers `func_150CD7F8`. Slot 23 samples five angle ranges and submits a color effect when the angle is close to the current view heading. All 221 words match directly from C. Four of the five functions in `generated_FA360.c` now match.
@@ -7,7 +16,7 @@
 Total **5,139 / 5,527 (92.98%)**, Game **4,466 / 4,854 (92.01%)**, zero address drift. **112 more** matches reach 95%.
 
 - [x] Verify the heading boundaries, double-precision radius calculation and submitted effect fields.
-- [ ] Recover `func_150F64DC` in slot 85 and check the owner, countdown, sound and particle calls.
+- [x] Recover `func_150F64DC` in slot 85 and check the owner, countdown, sound and particle calls.
 
 ## Attachment particle emitter - 2026-12-17
 

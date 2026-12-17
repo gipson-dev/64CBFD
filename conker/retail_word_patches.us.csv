@@ -58602,3 +58602,16 @@ generated_135780,func_151082D0,0x2D0,0x9229000C,0x922A000C,-,-,Preserve temporar
 generated_135780,func_151082D0,0x2DC,0xAFA90010,0xAFAA0010,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
 generated_135780,func_151082D0,0x2E0,0x922A0001,0x922B0001,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
 generated_135780,func_151082D0,0x2F0,0xAFAA0014,0xAFAB0014,-,-,Preserve temporary register choices for the flag and factory arguments,,,false
+generated_1228D0,func_150F64DC,0x118,0x8FAF00C0,0x26730002,-,-,Schedule the owner reload after the signed trail count adjustment,,,false
+generated_1228D0,func_150F64DC,0x11C,0x26730002,0x00136E00,-,-,Schedule the owner reload after the signed trail count adjustment,,,false
+generated_1228D0,func_150F64DC,0x120,0x00136E00,0x000D9E03,-,-,Schedule the owner reload after the signed trail count adjustment,,,false
+generated_1228D0,func_150F64DC,0x124,0x3C040000,0x8FAF00C0,R_MIPS_HI16:D_800A1B30,-,Schedule the owner reload after the signed trail count adjustment,,,false
+generated_1228D0,func_150F64DC,0x128,0x000D9E03,0x3C040000,-,R_MIPS_HI16:D_800A1B30,Schedule the owner reload after the signed trail count adjustment,,,false
+generated_1228D0,func_150F64DC,0x0EC,0xAFA30080,0xAFA30084,-,-,Preserve state pointer spill slot,,,false
+generated_1228D0,func_150F64DC,0x328,0x8FAA0080,0x8FAA0084,-,-,Preserve state pointer spill slot,,,false
+generated_1228D0,func_150F64DC,0x258,0x00408025,0x00408825,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
+generated_1228D0,func_150F64DC,0x260,0x00408825,0x00409025,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
+generated_1228D0,func_150F64DC,0x268,0x00409025,0x00408025,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
+generated_1228D0,func_150F64DC,0x26C,0x0236001B,0x0256001B,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
+generated_1228D0,func_150F64DC,0x27C,0x0257001B,0x0217001B,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
+generated_1228D0,func_150F64DC,0x2B8,0x320700FF,0x322700FF,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
