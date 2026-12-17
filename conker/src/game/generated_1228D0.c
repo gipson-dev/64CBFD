@@ -219,8 +219,119 @@ void func_150F5C08(u8 *arg0, s16 arg1, u8 arg2, s32 arg3) {
     }
 }
 
-s32 func_150F5C98() {
-    return 0;
+typedef struct {
+    u32 flags;
+    s32 field04;
+    s16 mode08, lifetime;
+    s32 field0C, field10;
+    u8 color14, color15, color16, color17, color18;
+    u8 color19, color1A, color1B, color1C, mode1D;
+    s16 enabled1E, opacity20, enabled22;
+    f32 scale, width, height;
+    struct17 position, velocity, acceleration;
+    f32 field54;
+    u32 renderFlags;
+    s32 field5C;
+    s8 startCallback, transformCallback, updateCallback, callback63;
+    s8 callback64, callback65;
+    u8 callback66, retained67;
+    s16 field68;
+    u8 retained6A[2];
+    f32 field6C;
+} AttachmentParticle;
+
+extern struct17 D_800A1B00, D_800A1B0C, D_800A5480;
+extern f32 D_800BE9A4;
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Transform the two attachment points once for each burst. */
+void func_150F5C98(struct260 *record) {
+    Func150F5C08Payload *state;
+    u8 *owner;
+    AttachmentParticle particle;
+    f32 extra;
+    struct17 start, end;
+    f32 dx, dy, dz;
+    struct17 *inputs[2], *outputs[2];
+    f32 scale, time;
+    u32 flip, combined;
+    u8 *created;
+
+    state = (Func150F5C08Payload *)((u8 *)record + 0x28);
+    owner = state->owner;
+    if (*(u32 *)owner == 0 || state->owner_id != owner[0x3B]) {
+        record->unkE = -1;
+        return;
+    }
+    if (*(u8 **)(owner + 0x1D4) == NULL) {
+        return;
+    }
+    state->value += (0.2600000203f + func_150ADA68() * 0.1950000077f) * D_800BE9A4;
+    if (state->value > 1.0f) {
+        particle.color14 = 255;
+        particle.color15 = 255;
+        particle.color16 = 255;
+        particle.color18 = 180;
+        particle.color19 = 180;
+        particle.color1A = 180;
+        inputs[0] = &D_800A1B00;
+        inputs[1] = &D_800A1B0C;
+        outputs[0] = &start;
+        outputs[1] = &end;
+        func_15145EA4(inputs, outputs, *(u8 **)(owner + 0x1D4) + 0x140, 2);
+        particle.mode1D = 0x6C;
+        particle.mode08 = 0x5103;
+        particle.flags = 0x200005;
+        particle.field04 = 0x9F0600;
+        particle.field0C = 0;
+        particle.field10 = 0;
+        particle.color17 = 255;
+        particle.color1C = 255;
+        dx = end.unk0 - start.unk0;
+        dy = end.unk4 - start.unk4;
+        dz = end.unk8 - start.unk8;
+        particle.velocity = D_800A5480;
+        particle.renderFlags = 0x84CE07;
+        particle.startCallback = 8;
+        particle.transformCallback = 6;
+        particle.updateCallback = 16;
+        particle.callback63 = -1;
+        particle.callback64 = -1;
+        particle.callback65 = 0;
+        particle.field5C = 0;
+        particle.callback66 = 255;
+        particle.field68 = 1000;
+        particle.field6C = 1000.0f;
+        extra = 0.9730340242f;
+        particle.scale = 1.022472024f;
+        do {
+            particle.lifetime = func_150ADA20() % 21U + 20;
+            particle.enabled22 = particle.lifetime;
+            particle.enabled1E = particle.enabled22;
+            particle.opacity20 = 255 / particle.lifetime;
+            particle.color1B = func_150ADA20() % 26U + 8;
+            particle.width = particle.height = func_150ADA68() * 70.0f + 148.0f;
+            particle.field54 = func_150ADA68() * 0.2190000117f + 0.0860000029f;
+            scale = func_150ADA68() * 0.0410000011f + 0.0780000016f;
+            particle.acceleration.unk0 = dx * scale;
+            particle.acceleration.unk4 = dy * scale;
+            particle.acceleration.unk8 = dz * scale;
+            time = func_150ADA68() * D_800BE9A4;
+            particle.position.unk0 = particle.acceleration.unk0 * time + start.unk0;
+            particle.position.unk4 = particle.acceleration.unk4 * time + start.unk4;
+            particle.position.unk8 = particle.acceleration.unk8 * time + start.unk8;
+            particle.renderFlags &= ~0xC0U;
+            flip = (func_150ADA20() & 1U) ? 0x80 : 0;
+            combined = ((func_150ADA20() & 1U) ? 0x40 : 0) | flip;
+            particle.renderFlags |= combined;
+            created = func_15130280(&particle, 1, NULL, sizeof(extra), record->pad0[12], record->pad0[1]);
+            if (created != NULL) {
+                memcpy(created + 0xA8, &extra, sizeof(extra));
+            }
+            state->value -= 1.0f;
+        } while (state->value > 1.0f);
+    }
 }
 
 void func_150F6138(u8 *arg0, s32 arg1, u8 arg2) {

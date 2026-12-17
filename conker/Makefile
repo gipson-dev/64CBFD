@@ -222,6 +222,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: RETAIL_RODATA_SYMBOL := D_800A0FD0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: Makefile
 # Paired child effects share the 1511.0f extent literal.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1228D0.c.o: RETAIL_RODATA_SYMBOL := D_800A1B50
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124260.c.o: RETAIL_RODATA_SYMBOL := D_800A1BB0
 # Fractional points use their two original adjacent coefficient literals.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_133190.c.o: RETAIL_RODATA_SYMBOL := D_800A2420
