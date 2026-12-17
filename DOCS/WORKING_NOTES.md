@@ -1,5 +1,14 @@
 # Working Notes
 
+## Kind-one particle emitter - 2026-12-16
+
+[Note 3168](WORKING_NOTES/3168-game-kind-one-particle-emitter-match-20261216.md) covers `func_150B1F90`. Its 235 C instructions match the 236-word retail slot with 10 checked adjustments and one inserted hazard `nop`. All five functions in `generated_DF260.c` now match retail.
+
+Total **5,132 / 5,527 (92.85%)**, Game **4,459 / 4,854 (91.86%)**, zero address drift. **119 more** matches reach 95%.
+
+- [x] Verify the emission threshold, kind-one factory call and lifetime range through `D_8008A4E8[73]`.
+- [ ] Recover the two countdowns and effect descriptors in `func_150AF7C4` (slot 75).
+
 ## Map particle emitter - 2026-12-16
 
 [Note 3167](WORKING_NOTES/3167-game-map-particle-emitter-match-20261216.md) covers `func_150AF328`. Its 238 C instructions match the 239-word retail slot with 11 checked adjustments and one inserted hazard `nop`. The file now has 17 of 18 functions byte-exact.
@@ -7,7 +16,7 @@
 Total **5,131 / 5,527 (92.84%)**, Game **4,458 / 4,854 (91.84%)**, zero address drift. **120 more** matches reach 95%.
 
 - [x] Verify the emission threshold, colors, extents and packet lifetime through `D_8008A4E8[32]`.
-- [ ] Compare `func_150B1F90` with `func_150E8470` and check its dispatcher and literal pool.
+- [x] Compare `func_150B1F90` with `func_150E8470` and check its dispatcher and literal pool.
 
 ## Quarter-scale tilted quad - 2026-12-16
 
