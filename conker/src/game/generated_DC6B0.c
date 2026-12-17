@@ -14,7 +14,7 @@ extern f32 D_800BE9A4;
 f32 func_15144B68(f32);
 u8 *func_151149AC(u8);
 
-/* C recoveries and remaining placeholders for the text-only slice asm/DC6B0.s. */
+/* Recovered routines for the text-only slice asm/DC6B0.s. */
 
 s32 func_15131828();
 s32 func_15131958();
@@ -195,8 +195,123 @@ void func_150AF790(u8 arg0, u8 *arg1) {
     func_150B1DB0(arg1, arg1 + 0x1ECC0);
 }
 
-s32 func_150AF7C4() {
-    return 0;
+extern s32 D_800BE9E4;
+u8 func_151D8E6C(void);
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+
+typedef struct {
+    f32 x, y, scaleX, scaleY;
+    u8 resource, reserved11;
+    s16 lifetime;
+    u16 flags;
+    s16 field16, field18;
+    u8 enabled, color1B, color1C, color1D, opacity, color1F;
+    u8 color20, color21, color22, color23;
+    s32 field24, field28, field2C, field30, field34, field38, field3C;
+    u8 mode40, mode41;
+    u8 reserved42[2], slot, reserved45[19];
+} TimedEffectDescriptorDC6B0;
+
+typedef struct {
+    f32 x, y, angle, speed;
+} TimedEffectMotionDC6B0;
+
+/* Slot 75 runs two independent countdowns. Only the first effect takes motion data. */
+void func_150AF7C4(struct260 *record) {
+    s16 *timers;
+    TimedEffectDescriptorDC6B0 first;
+    TimedEffectMotionDC6B0 motion;
+    u8 *created;
+    TimedEffectDescriptorDC6B0 second;
+    u32 flag4;
+    u32 flag2;
+
+    timers = (s16 *)((u8 *)record + 0x28);
+    timers[0] -= D_800BE9E4;
+    if (timers[0] < 0) {
+        motion.x = func_150ADA68() * 280.0f + (-140.0f);
+        motion.y = func_150ADA68() * 50.0f;
+        motion.angle = func_150ADA68() * 3.1415927f * 2.0f;
+        motion.speed = func_150ADA68() * 0.268f;
+        first.x = 0.0f;
+        first.y = 0.0f;
+        /* Retail advances the random stream once more before choosing the lifetime. */
+        func_150ADA68();
+        first.scaleX = 1.0f;
+        first.scaleY = 115.0f;
+        first.resource = 255;
+        first.lifetime = func_150ADA20() % 71U + 20;
+        if (record->unkE < first.lifetime) {
+            first.lifetime = record->unkE;
+        }
+        first.flags = 0x21;
+        first.field16 = 1;
+        first.field18 = 255;
+        first.enabled = 0;
+        first.color1B = 255;
+        first.color1C = 255;
+        first.color1D = 255;
+        first.opacity = func_150ADA20() % 71U + 40;
+        first.color1F = 255;
+        first.color20 = 255;
+        first.color21 = 255;
+        first.color22 = 255;
+        first.color23 = 255;
+        first.field24 = 0;
+        first.field28 = 0x200004;
+        first.field2C = 0x1F0601;
+        first.field30 = 25;
+        first.field34 = 84;
+        first.field38 = 128;
+        first.field3C = 32;
+        first.mode40 = 0;
+        first.mode41 = 10;
+        first.slot = 0;
+        created = func_1515548C((u8 *)&first, 6, NULL, 0, sizeof(motion), ((u8 *)record)[0xC], ((u8 *)record)[1]);
+        if (created != NULL) {
+            memcpy(created + 0x70, &motion, sizeof(motion));
+        }
+        timers[0] = func_150ADA20() % 41U + 45;
+    }
+
+    timers[1] -= D_800BE9E4;
+    if (timers[1] < 0) {
+        second.x = func_150ADA68() * 280.0f + (-140.0f);
+        second.y = func_150ADA68() * 200.0f + (-100.0f);
+        second.scaleX = second.scaleY = func_150ADA68() * 2.0f + 1.0f;
+        second.resource = func_151D8E6C();
+        second.lifetime = func_150ADA20() % 7U + 5;
+        if (record->unkE < second.lifetime) {
+            second.lifetime = record->unkE;
+        }
+        flag2 = func_150ADA20() ? 2 : 0;
+        flag4 = func_150ADA20() ? 4 : 0;
+        second.flags = flag2 | (flag4 | 1) | 0x20;
+        second.field16 = 1;
+        second.field18 = 255;
+        second.enabled = 0;
+        second.color1B = 255;
+        second.color1C = 255;
+        second.color1D = 255;
+        second.opacity = func_150ADA20() % 121U + 80;
+        second.color1F = 255;
+        second.color20 = 255;
+        second.color21 = 255;
+        second.color22 = 255;
+        second.color23 = 255;
+        second.field24 = 0;
+        second.field28 = 0x200004;
+        second.field2C = 0x1F0601;
+        second.field30 = 25;
+        second.field34 = 85;
+        second.field38 = 128;
+        second.field3C = 32;
+        second.mode40 = 0;
+        second.mode41 = 7;
+        second.slot = 0;
+        func_1515548C((u8 *)&second, 0, NULL, 0, 0, ((u8 *)record)[0xC], ((u8 *)record)[1]);
+        timers[1] = func_150ADA20() % 11U + 3;
+    }
 }
 
 s32 func_150AFBF4(UnkAFBF4 *arg0, register UnkAFBF4Values *values) {

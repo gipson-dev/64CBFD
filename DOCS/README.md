@@ -1,5 +1,14 @@
 # Documentation
 
+## Timed effect descriptors - 2026-12-16
+
+[Note 3169](WORKING_NOTES/3169-game-timed-effects-match-20261216.md) covers `func_150AF7C4`. All 268 words match directly from C without new guards. All 18 slots in `generated_DC6B0.c` now match retail.
+
+Total **5,133 / 5,527 (92.87%)**, Game **4,460 / 4,854 (91.88%)**, zero address drift. **118 more** matches reach 95%.
+
+- [x] Verify both countdowns and effect descriptors through `D_8008A4E8[75]`.
+- [ ] Recover the slot 44 callback `func_150EAB10` and check the call to `func_151602C0`.
+
 ## Kind-one particle emitter - 2026-12-16
 
 [Note 3168](WORKING_NOTES/3168-game-kind-one-particle-emitter-match-20261216.md) covers `func_150B1F90`. Its 235 C instructions match the 236-word retail slot with 10 checked adjustments and one inserted hazard `nop`. All five functions in `generated_DF260.c` now match retail.
@@ -7,7 +16,7 @@
 Total **5,132 / 5,527 (92.85%)**, Game **4,459 / 4,854 (91.86%)**, zero address drift. **119 more** matches reach 95%.
 
 - [x] Verify the emission threshold, kind-one factory call and lifetime range through `D_8008A4E8[73]`.
-- [ ] Recover the two countdowns and effect descriptors in `func_150AF7C4` (slot 75).
+- [x] Recover the two countdowns and effect descriptors in `func_150AF7C4` (slot 75).
 
 ## Map particle emitter - 2026-12-16
 
