@@ -967,7 +967,7 @@ extern u8 D_800A58D0[];
 extern u8 D_800A58E4[];
 extern u8 D_800A58F8[];
 extern u8 D_800A590C[];
-s32 func_1518D1C0(void *, s32, s32, s32, u8, u8, void *);
+s32 func_1518D1C0(void *, s16, s16, u8, u8, u8, void *);
 s32 func_1515D5F8(s32, s32, s32, s32, u8, u8, u8, u8, s32, s32);
 
 /* Create the character effect and attach its owner-address companion. */

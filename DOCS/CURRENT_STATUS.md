@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Effect descriptor dispatch - 2026-12-16
+
+[Note 3161](WORKING_NOTES/3161-game-effect-descriptor-dispatch-match-20261216.md) covers `func_1518D1C0`. All 328 words match after 156 guarded changes. Four more guards preserve neighboring switch offsets. The file now has 53 of 61 functions byte-exact.
+
+Total **5,125 / 5,527 (92.73%)**, Game **4,452 / 4,854 (91.72%)**, zero address drift. **126 more** matches reach 95%.
+
+- [x] Validate all 18 descriptors and recompile the three callers with corrected declarations.
+- [ ] Continue the private `func_15197148` renderer draft. Its 556-word body still differs at 442 words.
+
 ## Endpoint quad - 2026-12-16
 
 [Note 3160](WORKING_NOTES/3160-game-endpoint-quad-match-20261216.md) covers `func_15197C10`. All 273 words match directly from C. The file now has 64 of 69 functions byte-exact.

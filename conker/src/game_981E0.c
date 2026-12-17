@@ -2957,9 +2957,11 @@ void func_15074DEC(struct127 *arg0, s32 arg1, s32 arg2) {
     arg0->unk2E8 = 1;
 }
 
+s32 func_1518D1C0(void *, s16, s16, u8, u8, u8, void *);
+
 void func_15074E04(s32 arg0, s32 arg1, s32 arg2) {
     func_1516FE1C((s32) (arg1 - (s32)&D_800CC2D0) / (s32) sizeof(struct127), 0xB4, 0xFF, 0);
-    func_1518D1C0(arg1, 0xB, 0, 1, 0xFF, 0, &D_80099C1C);
+    func_1518D1C0((void *)arg1, 0xB, 0, 1, 0xFF, 0, &D_80099C1C);
 }
 
 void func_15074E80(struct127 *arg0, struct127 *arg1, s32 arg2) {

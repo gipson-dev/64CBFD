@@ -149,8 +149,181 @@ s32 func_1518CD20() {
     return 0;
 }
 
-s32 func_1518D1C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4,
-                  u8 arg5, void *arg6) {
+typedef struct {
+    u8 *owner;
+    u8 ownerId;
+    s16 value;
+    u8 enabled;
+    s8 mode;
+    u8 kind;
+} EffectDescriptor1518D1C0;
+
+extern u8 D_800DCE50[0x340];
+extern s8 D_800DD190;
+extern void *D_800DD198[];
+void *func_1518E3C4(void *, u8);
+
+/* Optionally retire matching effects, then prepare the selected descriptor. */
+s32 func_1518D1C0(void *object, s16 selector, s16 value, u8 replace, u8 priority,
+                  u8 unused, void *data) {
+    EffectDescriptor1518D1C0 effect;
+    u8 *actor = object;
+    u8 *group;
+    u8 *node;
+
+    if (actor == NULL) {
+        return 0;
+    }
+    if (replace) {
+        for (group = D_800DCE50; group != D_800DCE50 + 0x340; group += 0x1A0) {
+            node = *(u8 **)(group + 0x84);
+            D_800DD190++;
+            while (node != NULL) {
+                D_800DD198[D_800DD190] = *(u8 **)(node + 8);
+                if (actor == *(u8 **)(node + 0x18) || actor[0x3B] == node[0x1C]) {
+                    func_1516972C((struct102 *)node);
+                }
+                node = D_800DD198[D_800DD190];
+            }
+            D_800DD190--;
+        }
+    }
+    effect.owner = actor;
+    effect.ownerId = actor[0x3B];
+    switch (selector) {
+        case 10:
+            effect.value = 75;
+            if (actor[0x1CA]) {
+                effect.enabled = 1;
+            } else {
+                effect.enabled = 0;
+            }
+            effect.mode = 1;
+            effect.kind = 7;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 11:
+            effect.value = 75;
+            if (actor[0x1CA]) {
+                effect.enabled = 1;
+            } else {
+                effect.enabled = 0;
+            }
+            effect.mode = 0;
+            effect.kind = 1;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 12:
+            effect.value = 75;
+            if (actor[0x1CA]) {
+                effect.enabled = 1;
+            } else {
+                effect.enabled = 0;
+            }
+            effect.mode = 1;
+            effect.kind = 7;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 1:
+            effect.value = 500;
+            effect.enabled = 1;
+            effect.mode = 0;
+            effect.kind = 1;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 2:
+            effect.value = 3000;
+            effect.enabled = 1;
+            effect.mode = 1;
+            effect.kind = 7;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 3:
+            effect.value = 200;
+            effect.enabled = 1;
+            effect.mode = -1;
+            effect.kind = 8;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 4:
+            effect.value = 200;
+            effect.enabled = 1;
+            effect.mode = -1;
+            effect.kind = 9;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 5:
+            effect.value = 3000;
+            effect.enabled = 0;
+            effect.mode = -1;
+            effect.kind = 2;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 6:
+            effect.value = 3000;
+            effect.enabled = 0;
+            effect.mode = -1;
+            effect.kind = 3;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 7:
+            effect.value = 3000;
+            effect.enabled = 0;
+            effect.mode = -1;
+            effect.kind = 4;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 8:
+            effect.value = 3000;
+            effect.enabled = 0;
+            effect.mode = -1;
+            effect.kind = 5;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 9:
+            effect.value = 3000;
+            effect.enabled = 0;
+            effect.mode = -1;
+            effect.kind = 6;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 13:
+            effect.value = value;
+            if (effect.value == 999) {
+                effect.enabled = 0;
+            } else {
+                effect.enabled = 1;
+            }
+            effect.mode = -1;
+            effect.kind = 10;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 14:
+            effect.value = value;
+            effect.enabled = 1;
+            effect.mode = -1;
+            effect.kind = 11;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 15:
+            effect.value = value;
+            if (effect.value == 999) {
+                effect.enabled = 0;
+            } else {
+                effect.enabled = 1;
+            }
+            effect.mode = -1;
+            effect.kind = 12;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 16:
+            effect.value = value;
+            if (effect.value == 999) {
+                effect.enabled = 0;
+            } else {
+                effect.enabled = 1;
+            }
+            effect.mode = -1;
+            effect.kind = 13;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 17:
+            effect.value = 300;
+            effect.enabled = 1;
+            effect.mode = -1;
+            effect.kind = 14;
+            return (s32)func_1518E3C4(&effect, priority);
+        case 18:
+            effect.value = value;
+            effect.enabled = 1;
+            effect.mode = -1;
+            effect.kind = 15;
+            return (s32)func_1518E3C4(&effect, priority);
+    }
     return 0;
 }
 

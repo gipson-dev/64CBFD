@@ -23,7 +23,7 @@ extern u8 D_800A8244[];
 /* Non-matching placeholders for the text-only asm slice asm/1C1150.s. */
 
 s32 func_15194FF4();
-s32 func_1518D1C0(void *, s32, s32, s32, u8, u8, void *);
+s32 func_1518D1C0(void *, s16, s16, u8, u8, u8, void *);
 
 /* Note 362: original ROM hit effect dispatch. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1C1150/func_15193CA0.s")
