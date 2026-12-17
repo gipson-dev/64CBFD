@@ -1,5 +1,14 @@
 # Documentation
 
+## Preset particle emitter - 2026-12-17
+
+[Note 3184](WORKING_NOTES/3184-game-preset-particle-emitter-match-20261217.md) covers `func_150E114C`. Slot 31 checks visibility and transforms two endpoints once for each batch of particles. All 263 instructions come from C. Thirty-five scheduling guards put them in retail order.
+
+Total **5,148 / 5,527 (93.14%)**, Game **4,475 / 4,854 (92.19%)**, zero address drift. **103 more** matches reach 95%.
+
+- [x] Verify slot 31, including hidden emissions, both presets and failed allocations.
+- [ ] Recover `func_150D54C8` in slot 56 and verify its record layout and callback behavior.
+
 ## Oscillating particle emitter - 2026-12-17
 
 [Note 3183](WORKING_NOTES/3183-game-oscillating-particle-emitter-match-20261217.md) covers `func_150D2924`. Slot 50 transforms an offset and creates oscillating particles. The compiler emits 272 instructions. Thirty-seven guards adjust register allocation, scheduling and branch distances, including two inserted no-ops. All 274 retail words match.
@@ -7,7 +16,7 @@
 Total **5,147 / 5,527 (93.12%)**, Game **4,474 / 4,854 (92.17%)**, zero address drift. **104 more** matches reach 95%.
 
 - [x] Verify slot 50, including expired timers, allocation failures and the motion payload.
-- [ ] Recover `func_150E114C` in slot 31 and verify visibility and transformed offsets.
+- [x] Recover `func_150E114C` in slot 31 and verify visibility and transformed offsets.
 
 ## Edge particle emitter - 2026-12-17
 

@@ -221,6 +221,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1199D0.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: RETAIL_RODATA_SYMBOL := D_800A14EC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o: RETAIL_RODATA_SYMBOL := D_800A1460
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: RETAIL_RODATA_SYMBOL := D_800A1350
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_10E240.c.o: RETAIL_RODATA_SYMBOL := D_800A1014
 # Distance fade uses its preserved near/far literal pair.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: RETAIL_RODATA_SYMBOL := D_800A0FD0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10CD70.c.o: Makefile

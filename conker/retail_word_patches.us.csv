@@ -58665,3 +58665,38 @@ generated_FFBA0,func_150D2924,0x3C4,0x46049180,0xC608000C,-,-,Preserve oscillati
 generated_FFBA0,func_150D2924,0x3C8,0xC6120014,0x46049180,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
 generated_FFBA0,func_150D2924,0x3CC,0x44800000,0xC6120014,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
 generated_FFBA0,func_150D2924,0x3F0,0x4503FF69,0x4503FF68,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
+generated_10E240,func_150E114C,0x128,0x3C010000,0x4480B000,R_MIPS_HI16:.rodata,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x12C,0xC4320004,0x3C180001,R_MIPS_LO16:.rodata,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x130,0x3C180001,0x3C010000,-,R_MIPS_HI16:.rodata,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x134,0x3C010000,0xC4320004,R_MIPS_HI16:.rodata,R_MIPS_LO16:.rodata,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x138,0x4480B000,0x3C010000,-,R_MIPS_HI16:.rodata,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1B0,0xA3AB0118,0xE7B60108,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1B4,0xA3A00119,0xA3AB0118,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1B8,0xA7AC00D6,0xA3A00119,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1BC,0xA3AD00C8,0xA7AC00D6,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1C0,0xA3AE00C9,0xA3AD00C8,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1C4,0xA3AF00CA,0xA3AE00C9,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1C8,0xA3B800CB,0xA3AF00CA,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1CC,0xA3B900CC,0xA3B800CB,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1D0,0xA3A800CD,0xA3B900CC,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1D4,0xA3A900CE,0xA3A800CD,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1D8,0xA3AA00D0,0xA3A900CE,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1DC,0xE7B200B0,0xA3AA00D0,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x1E0,0xE7B60108,0xE7B200B0,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x254,0x3C0143B2,0xC7B000A8,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x258,0xC7B000A8,0xC7B200E8,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x260,0xC7B200E8,0xC7A400EC,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x264,0xC7A400EC,0xC7A800AC,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x268,0xC7A800AC,0x46128181,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x26C,0x4481F000,0xE7AA00A4,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x270,0x3C014343,0x3C0143B2,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x274,0xE7AA00A4,0x46044281,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x278,0x4481E000,0x4481F000,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x27C,0x46128181,0xE7A600A8,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x280,0x3C010000,0x3C014343,R_MIPS_HI16:.rodata,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x284,0xC43A000C,0xE7AA00AC,R_MIPS_LO16:.rodata,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x288,0x46044281,0x4481E000,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x28C,0x3C014325,0x3C010000,-,R_MIPS_HI16:.rodata,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x290,0x4481C000,0xC43A000C,-,R_MIPS_LO16:.rodata,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x294,0xE7A600A8,0x3C014325,-,-,Preserve preset particle register and stack scheduling,,,false
+generated_10E240,func_150E114C,0x298,0xE7AA00AC,0x4481C000,-,-,Preserve preset particle register and stack scheduling,,,false
