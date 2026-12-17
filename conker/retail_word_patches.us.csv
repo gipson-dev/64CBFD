@@ -58322,3 +58322,13 @@ generated_1BF090,func_1519203C,0x278,0x95210010,0x95E10010,-,-,Normalize surface
 generated_1BF090,func_1519203C,0x27C,0xA5410010,0xA5810010,-,-,Normalize surface effect temporary register allocation,,,false
 generated_1BF090,func_1519203C,0x284,0x8FAD00F8,0x8FA800F8,-,-,Normalize surface effect temporary register allocation,,,false
 generated_1BF090,func_1519203C,0x294,0xAFAD0010,0xAFA80010,-,-,Normalize surface effect temporary register allocation,,,false
+generated_1C2C60,func_1519897C,0x0C0,0xAFAD0078,0x26D60000,-,R_MIPS_LO16:D_800DDE80,Schedule list cursor spill after global address setup,,,false
+generated_1C2C60,func_1519897C,0x0C4,0x26D60000,0xAFAD0078,R_MIPS_LO16:D_800DDE80,-,Schedule list cursor spill after global address setup,,,false
+generated_1C2C60,func_1519897C,0x0D0,0x27B4007C,0x24140024,-,-,Keep ring point and record stride in retail registers,,,false
+generated_1C2C60,func_1519897C,0x0D4,0x24130024,0x27B3007C,-,-,Keep ring point and record stride in retail registers,,,false
+generated_1C2C60,func_1519897C,0x15C,0x02330019,0x02340019,-,-,Keep ring point and record stride in retail registers,,,false
+generated_1C2C60,func_1519897C,0x170,0xAE810000,0xAE610000,-,-,Keep ring point and record stride in retail registers,,,false
+generated_1C2C60,func_1519897C,0x178,0xAE980004,0xAE780004,-,-,Keep ring point and record stride in retail registers,,,false
+generated_1C2C60,func_1519897C,0x180,0xAE810008,0xAE610008,-,-,Keep ring point and record stride in retail registers,,,false
+generated_1C2C60,func_1519897C,0x288,0x27AC008B,0x27AB008B,-,-,Keep list end comparison in t3,,,false
+generated_1C2C60,func_1519897C,0x290,0x154CFF91,0x154BFF91,-,-,Keep list end comparison in t3,,,false

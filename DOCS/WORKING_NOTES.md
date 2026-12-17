@@ -1,5 +1,13 @@
 # Working Notes
 
+## Ring list callback - 2026-12-16
+
+[Note 3158](WORKING_NOTES/3158-game-ring-list-callback-match-20261216.md) covers `func_1519897C`. All 185 words match with ten guarded scheduling and register changes. The file now has 62 of 69 functions byte-exact.
+
+Total **5,122 / 5,527 (92.67%)**, Game **4,449 / 4,854 (91.66%)**, zero address drift. **129 more** matches reach 95%.
+
+- [ ] Recover the spawn helper `func_15198110` and verify the caller at `0x15196898`.
+
 ## Ground effect update - 2026-12-16
 
 [Note 3157](WORKING_NOTES/3157-game-ground-emitter-match-20261216.md) covers `func_15191D54`. All 186 words match directly from C. The eight functions in `generated_1BF090.c` now match across the entire 3,040-byte range.
@@ -7,7 +15,7 @@
 Total **5,121 / 5,527 (92.65%)**, Game **4,448 / 4,854 (91.64%)**, zero address drift. **130 more** matches reach 95%.
 
 - [x] Verify the entry in `D_8008F880[1]` and the return check in `func_15196748`.
-- [ ] Recover `func_1519897C` in `generated_1C2C60.c` and verify both return paths.
+- [x] Recover `func_1519897C` in `generated_1C2C60.c` and verify both return paths.
 
 ## Surface particle - 2026-12-16
 

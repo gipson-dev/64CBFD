@@ -1114,8 +1114,93 @@ s32 func_151987CC(u8 *owner) {
 }
 
 
+typedef struct { u8 index[3]; } RingLists1519897C;
+
+extern RingLists1519897C D_8008F8A0;
+extern u8 D_800DCE50[0x340];
+extern s8 D_800DD190;
+extern void *D_800DD198[];
+extern s32 D_800DDE80[55];
+void func_15183ACC(s32 index);
+void func_15168B10(s32 object, s32 state);
+s32 func_1510F8D8(s32 x, s32 y, s32 z, u8 **surface);
+
+/* Test the live ring against each object in the three selected lists. */
 s32 func_1519897C(u8 *owner) {
-    return 0;
+    u8 *head;
+    /* IDO keeps this pointer in the original stack slot. */
+    EffectRecord15196748 *volatile records;
+    EffectRecord15196748 *record;
+    EffectPayload15196438 *payload;
+    u8 *actor;
+    u8 *state;
+    u8 *object;
+    s32 cursor;
+    f32 x, y, z;
+    f32 dx, dy, dz;
+    f32 radius;
+    RingLists1519897C lists;
+    EffectPoint15196438 point;
+    u8 *list;
+
+    payload = *(EffectPayload15196438 **)(owner + 0x98);
+    records = *(EffectRecord15196748 **)(owner + 0x94);
+    lists = D_8008F8A0;
+    actor = (u8 *)payload->owner;
+    state = *(u8 **)(actor + 0x31C);
+    if (state == NULL) {
+        return 0;
+    }
+    if (state[0x58] != 1) {
+        *(u16 *)(actor + 0x2F8) &= ~0x100;
+        return 0;
+    }
+    list = lists.index;
+    do {
+        head = ((u8 **)D_800DCE50)[*list];
+        object = head;
+        if (head != NULL) {
+            /* The cursor resets once per list and carries across objects. */
+            cursor = *(s8 *)(owner + 0x2E);
+            D_800DD190++;
+            while (object != NULL) {
+                /* Callbacks may unlink the current object. */
+                D_800DD198[D_800DD190] = *(u8 **)(object + 8);
+                x = *(f32 *)(object + 0x98);
+                y = *(f32 *)(object + 0x9C);
+                z = *(f32 *)(object + 0xA0);
+                while (cursor != *(s8 *)(owner + 0x2D)) {
+                    cursor--;
+                    if (cursor < 0) {
+                        cursor = owner[0x25] - 1;
+                    }
+                    record = (EffectRecord15196748 *)((u8 *)records + cursor * 0x24);
+                    point = record->point;
+                    radius = record->size;
+                    dx = point.axis[0] - x;
+                    dy = point.axis[1] - y;
+                    dz = point.axis[2] - z;
+                    if (dx * dx + dy * dy + dz * dz < radius * radius + 900.0f) {
+                        func_15183ACC(5);
+                        func_15168B10((s32)object, 0x18);
+                        object[0xED] = 5;
+                        *(s32 *)(object + 0x94) = D_800DDE80[27];
+                        *(s16 *)(object + 0x92) = 9;
+                        *(f32 *)(object + 0xB8) = 40.0f;
+                        *(f32 *)(object + 0xA8) = 40.0f;
+                        *(f32 *)(object + 0xB4) = 0.0f;
+                        *(f32 *)(object + 0xC8) = func_1510F8D8(*(f32 *)(object + 0x98),
+                            *(f32 *)(object + 0x9C), *(f32 *)(object + 0xA0), NULL);
+                        object[0x91] = 4;
+                    }
+                }
+                object = D_800DD198[D_800DD190];
+            }
+            D_800DD190--;
+        }
+        list++;
+    } while (list != lists.index + 3);
+    return 1;
 }
 
 s32 func_15198C60(void) {
