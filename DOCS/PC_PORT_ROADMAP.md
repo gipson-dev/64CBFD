@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Burst and trace - 2026-12-18
+
+[Note 3250](WORKING_NOTES/3250-game-burst-trace-match-20261218.md) covers `func_150FF840`, the actor effect routine that calls the directional burst and optionally samples three points or performs a trace.
+
+Total **5,214 / 5,527 (94.34%)**, Game **4,541 / 4,854 (93.55%)**, zero address drift. **37 more** matches reach 95%.
+
+- [x] Verify the three callers, random draw order, seven constant bindings and all 203 words.
+
 ## Attachment scatter - 2026-12-18
 
 [Note 3249](WORKING_NOTES/3249-game-attachment-scatter-match-20261218.md) covers `func_150C1A40`, the effect callback that scatters particles around a selected attachment.

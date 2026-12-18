@@ -48,16 +48,76 @@ s32 func_150FF6B4(u8 *arg0, u8 arg1, u8 arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF6E0.s")
 
-s32 func_150FF840() {
-    return 0;
+extern s32 D_800A213C;
+s32 func_150FFCC8(s32, s32, s32, s32, s32);
+void func_151D5148(u8 *);
+void func_151D3F14(vertex *, u8, s32);
+f32 func_150ADA68(void);
+void *func_15102B38(u8 *, u8, void *, void *, f32 *, s32, s32, f32, vertex *, s32, s32, s32, u8, s32);
+void func_150FFD84(vertex *, struct17 *, u8, s32);
+void func_150FFB6C(f32 *, vertex *, u8 *, s32);
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
+void func_15081E78(u8 *, void *, s32);
+void func_150FFC3C(u8 *);
+
+/* Sample the actor frame, submit the optional burst and trace, then submit the follow-up effect. */
+void func_150FF840(u8 *actor, u8 emit, u8 trace, u8 slot, s32 context) {
+    vertex pos;
+    struct17 dir, up, right;
+    f32 scale[2];
+    vertex point[3];
+    u32 scratch[25];
+    u8 *hit;
+
+    func_150FFCC8((s32)actor, (s32) & pos, (s32) & dir, (s32) & up, (s32) & right);
+    func_151D5148(actor);
+    if (*(s32 *)(actor + 0x1D4) && (actor[0x74] & 15) != 15) {
+        f32 speed;
+        u32 intensityRoll;
+        u32 variantRoll;
+        func_151D3F14(&pos, slot, context);
+        scale[1] = (func_150ADA68() * 3400.0f + 4800.0f) * 0.001f;
+        scale[0] = (func_150ADA68() * 220.0f + 320.0f) * 0.1f;
+        /* Draw both integers before the speed so evaluation order is explicit. */
+        variantRoll = func_150ADA20();
+        intensityRoll = func_150ADA20();
+        speed = func_150ADA68() * 450.0f + 780.0f;
+        func_15102B38(actor, D_80088BB0, &D_800A2130, &D_800A213C, scale,
+                      variantRoll % 3 + 4, (intensityRoll & 127) + 128,
+                      speed, &pos, 255, 0, -1, slot, context);
+        func_150FFD84(&pos, &dir, slot, context);
+    }
+    /* The three samples and the trace are independent of the burst gate. */
+    if (emit) {
+        f32 nearFactor = 0.08800001f;
+        point[0].x = dir.unk0 * nearFactor + pos.x;
+        point[0].y = dir.unk4 * nearFactor + pos.y;
+        point[0].z = dir.unk8 * nearFactor + pos.z;
+        point[1].x = dir.unk0 * 0.38300002f + pos.x;
+        point[1].y = dir.unk4 * 0.38300002f + pos.y;
+        point[1].z = dir.unk8 * 0.38300002f + pos.z;
+        point[2].x = dir.unk0 * 0.81000006f + pos.x;
+        point[2].y = dir.unk4 * 0.81000006f + pos.y;
+        point[2].z = dir.unk8 * 0.81000006f + pos.z;
+        func_150FFB6C(&point[0].x, &pos, actor, 50);
+        func_150FFB6C(&point[1].x, &pos, actor, 48);
+        func_150FFB6C(&point[2].x, &pos, actor, 49);
+    }
+    if (trace) {
+        hit = *(u8 **)(actor + 0x31C) ? *(u8 **)(actor + 0x31C) + 0xB0 : (u8 *)scratch;
+        func_15081690(actor, pos.x, pos.y, pos.z, dir.unk0 * 0.001f, dir.unk4 * 0.001f, dir.unk8 * 0.001f,
+                      hit, 2000.0f, 0, 0, 0, -1, 0, 0);
+        func_15081E78(actor, hit, 16);
+    }
+    func_150FFC3C(actor);
 }
 
-void func_150FFB6C(f32 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+void func_150FFB6C(f32 *arg0, vertex *arg1, u8 *arg2, s32 arg3) {
     s32 actorIndex = (arg2 - D_800CC2D0) / 0x32C;
     u16 value = *(u16 *) (arg2 + 0x7A);
 
     func_1505D1C4(arg0[0], arg0[1], arg0[2], arg3 | 0x60000,
-                  actorIndex, value, 0, arg1);
+                  actorIndex, value, 0, (s32)arg1);
 }
 
 
