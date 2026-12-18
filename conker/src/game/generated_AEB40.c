@@ -48,7 +48,7 @@ extern s32 D_80082FA0;
 extern u8 *D_800BE628;
 extern f32 D_800D9C10[][4][4];
 s32 func_150A6360(u8 *, f32 [4][4], f32, f32, f32, f32, f32, f32);
-s32 func_15082A44();
+s32 func_15082A44(u8 *, s32, s32, s32, s32);
 
 /* Defer a spawn while its timer runs or a view still covers the record.
  * The first five slots bypass the actor proximity test. */
@@ -102,7 +102,7 @@ s32 func_150825C0(s32 index, u8 *unused) {
         }
         if (!blocked) return 0;
     }
-    return func_15082A44(&D_800D20FC[index], index, 0, 0, 0);
+    return func_15082A44((u8 *)&D_800D20FC[index], index, 0, 0, 0);
 }
 
 s32 func_1508295C(s32 arg0, u8 *arg1, s32 arg2) {
@@ -156,8 +156,239 @@ void func_150829D8(u8 *arg0) {
     }
 }
 
-s32 func_15082A44() {
-    return 0;
+extern s16 D_800D2132;
+extern s8 D_8008FE44[], D_800D2130;
+extern u8 D_800C67F0, D_80038080, D_800D2040[], D_800A7230[], D_800A7240[];
+void func_1505F188(struct127 *);
+u8 *func_1505ED34(void);
+void func_15084488(u8 *, s32, s32);
+void *allocate_memory(s32, s32, s32, s32);
+void func_1506160C(struct127 *, u8, u8, u8, u8);
+s32 func_151E5F64(s32);
+void func_150839B8(u8 *, s32, u8 *);
+void func_150837D4(s32, s32, s32);
+s32 func_150838EC(u8 *, s32, s32, f32);
+s32 func_1503DA9C(u8 *, s32, s32, s32);
+u8 *func_15083568(u8 *, s32, f32, s32);
+s32 func_150859AC(s16, s16);
+void func_15083384(struct127 *, s32);
+void func_150832AC(u8 *);
+s32 func_15084CB0(s32);
+s32 func_1514D15C(u8 *);
+s32 func_150849A0(u8 *);
+void func_15084C30(struct127 *);
+/* Claim an actor slot and initialize it from a 0x30-byte spawn record.
+ * The return value is one-based. Zero indicates a busy record or a full pool. */
+s32 func_15082A44(u8 *record, s32 index, s32 variant, s32 context, s32 requestedSlot) {
+    s32 identity;
+    s32 slot;
+    s32 result;
+    s32 selector;
+    s32 needsExtension;
+    s32 player;
+    u8 value;
+    u8 resourceCount;
+    u8 *buffer;
+    u8 *actor;
+
+    if (D_800D210C[index] & ~0x80) {
+        return 0;
+    }
+    identity = (s32) record[0x4];
+
+    /* Explicit slots are one-based. Player records otherwise own fixed slots. */
+    if (requestedSlot != 0) {
+        buffer = (requestedSlot * 0x32C) - 0x32C + D_800CC2D0;
+        actor = buffer;
+        func_1505F188((struct127 *)buffer);
+    } else if ((index != -1) && (index < D_8008FD8C)) {
+        buffer = (index * 0x32C) + D_800CC2D0;
+        actor = buffer;
+        func_1505F188((struct127 *)buffer);
+    } else {
+        actor = func_1505ED34();
+    }
+    slot = (s32) (actor - D_800CC2D0) / 812;
+    if (slot == 0x19) {
+        return 0;
+    }
+
+    /* Record the slot and preserve the high bit for deferred cleanup. */
+    if (index != -1) {
+        if ((*(u16 *)(record + 0x0)) & 0x21) {
+            D_800D210C[index] = slot + 1;
+        } else {
+            D_800D210C[index] = slot + 0x81;
+        }
+        actor[0x13F] = index;
+        if (index < D_8008FD8C) {
+            actor[0x127] = index;
+        } else {
+            actor[0x127] = -1;
+        }
+    }
+
+    (*(u8 **)(actor + 0x144)) = record;
+    result = slot + 1;
+    func_15084488(record, actor[0x13F], context);
+
+    if ((slot < D_8008FD8C) || (identity == 0x98) || (identity == 0x28)) {
+        buffer = allocate_memory(0x1C0, 1, 0, 0);
+        (*(u8 **)(actor + 0x31C)) = buffer;
+        bzero(buffer, 0x1C0);
+        (*(f32 *)((*(u8 **)(actor + 0x31C)) + 0x1B8)) = 5.0f;
+    }
+
+    /* Seed scale, position and movement history before dispatching commands. */
+    actor[0x3B] = record[0x28];
+    actor[0x1D0] = 2;
+    (*(f32 *)(actor + 0x14C)) = (f32) (*(f32 *)(record + 0x20));
+    (*(f32 *)(actor + 0x150)) = (f32) (*(f32 *)(record + 0x24));
+    (*(f32 *)(actor + 0x154)) = (f32) (*(f32 *)(record + 0x20));
+    (*(f32 *)(actor + 0x158)) = (f32) (*(f32 *)(record + 0x24));
+    (*(s32 *)(actor + 0x0)) = (s32) record[0x3];
+    (*(f32 *)(actor + 0x14)) = (f32) (*(s16 *)(record + 0x6));
+    (*(f32 *)(actor + 0x18)) = (f32) (*(s16 *)(record + 0x8));
+    (*(f32 *)(actor + 0x1C)) = (f32) (*(s16 *)(record + 0xA));
+    (*(f32 *)(actor + 0x2C)) = (f32) (*(f32 *)(actor + 0x14));
+    (*(f32 *)(actor + 0x30)) = (*(f32 *)(actor + 0x18));
+    (*(f32 *)(actor + 0x1CC)) = (*(f32 *)(actor + 0x18));
+    (*(f32 *)(actor + 0x34)) = (f32) (*(f32 *)(actor + 0x1C));
+    actor[0x212] = 0xFF;
+    actor[0x20F] = 0xFF;
+    actor[0x210] = 0xFF;
+    actor[0x211] = 0xFF;
+    actor[0x128] = -1;
+    if (((*(u16 *)record) & 6) || ((*(u16 *)record) & 4) || ((*(u16 *)record) & 2)) {
+        func_1506160C((struct127 *)actor, 4, 0, 0, 0);
+    }
+    actor[0x232] = record[0xD];
+    if ((index < D_8008FD8C) && (D_8008FE44[index] == -2)) {
+        (*(u8 *)((*(u8 **)(actor + 0x31C)) + 0x84)) = 1;
+        actor[0x232] = 1U;
+    }
+    if (actor[0x127] != 0xFF) {
+        actor[0x128] = func_151E5F64(actor[0x127]);
+        (*(u8 *)((*(u8 **)(actor + 0x31C)) + 0x19A)) = (s8) D_800D2130;
+        (*(u8 *)((*(u8 **)(actor + 0x31C)) + 0x1AF)) = 0x40;
+        (*(s8 *)((*(u8 **)(actor + 0x31C)) + 0x1B0)) = -1;
+    }
+    actor[0x1CA] = (s8) (record[0xE] & 0xF);
+    value = record[0xF];
+    (*(s8 *)(actor + 0x221)) = 1;
+    actor[0x1E5] = value;
+    actor[0x1E6] = value;
+    actor[0x23C] = record[0x1C];
+    actor[0x23D] = record[0x1D];
+
+    /* The heading byte is the high byte of an unsigned turn. */
+    (*(u16 *)(actor + 0x78)) = (*(u16 *)(actor + 0x7A)) = (*(u16 *)(actor + 0x76)) = record[0xC] << 8;
+    (*(f32 *)(actor + 0x40)) = (f32) ((f32) ((*(u16 *)(actor + 0x7A)) + 0x4000) * 0.0054931640625f);
+    actor[0x140] = (s8) variant;
+    (*(f32 *)(actor + 0x24)) = 6.0f;
+    (*(s32 *)(actor + 0xF8)) = (*(s32 *)(record + 0x18));
+    if ((*(s32 *)(actor + 0xF8)) & 0x200000) {
+        (*(s16 *)(actor + 0x224)) = (s16) (s32) (*(f32 *)(actor + 0x18));
+    }
+    if ((*(s32 *)(actor + 0xF8)) & 0x10000000) {
+        (*(s16 *)(actor + 0x38)) = (s16) (s32) ((*(f32 *)(actor + 0x18)) - 500.0f);
+    }
+    if ((*(s32 *)(actor + 0xF8)) & 0x800000) {
+        D_800C67F0 = 1;
+    }
+    actor[0x1E4] = record[0x11];
+    actor[0x66] = record[0x10];
+    actor[0x1DD] = 0x78;
+    actor[0x1DE] = 0x78;
+    actor[0x1DF] = 0x78;
+    actor[0x1E0] = 0xFF;
+    actor[0x1E1] = 0xFF;
+    actor[0x1E2] = 0xFF;
+    actor[0x23E] = 4;
+    actor[0x246] = 1;
+    actor[0x247] = 0x64;
+    actor[0x248] = 0x64;
+    actor[0x1FC] = (u8) (actor[0x1FC] | 2);
+    func_150839B8(actor, identity, record);
+    (*(s16 *)(actor + 0x92)) = (s16) (((record[0x13] & 0x80) << 8) | (record[0x13] & 0x7F));
+    (*(s16 *)(actor + 0x90)) = (s16) (*(s16 *)(record + 0x14));
+    func_150837D4(slot, identity, 1);
+    if (identity != 0xFF) {
+        func_150838EC(actor, 0, 0, 1.0f);
+    } else {
+        actor[0x5] = 3;
+    }
+    if ((*(s32 *)(actor + 0xF8)) & 0x4000) {
+        func_1503DA9C(actor, actor[0x4], 0, 0);
+    }
+    value = record[0x29];
+    if (value != 0) {
+        func_15083568(actor, record[0x29], 1.0f, 0);
+    }
+    if (actor[0x127] != 0xFF) {
+        actor[0x1CA] = func_150859AC((s16) actor[0x127], 4);
+        (*(s16 *)(actor + 0xB2)) = (s16) D_800D2132;
+        func_150829D8(actor);
+        func_15083384((struct127 *)actor, func_150859AC((s16)slot, 1));
+    }
+    selector = actor[0x66] & 0xC;
+    if ((selector == 8) || (selector == 0xC)) {
+        func_150832AC(actor);
+    } else {
+        (*(u8 **)(actor + 0x314)) = 0;
+    }
+    actor[0x288] = func_15084CB0(identity);
+    if (D_800BE616 != 0) {
+        player = func_151E5F64(actor[0x127]);
+        if (player >= 4) {
+            player = 3;
+        }
+        if (identity == 0x3B) {
+            actor[0x68] = (s8) (player + 1);
+        } else if (identity == 0x77) {
+            actor[0x68] = (s8) (player + 0x10);
+        }
+    }
+
+    /* A zero list count still reserves the first resource ID. */
+    if ((D_80038080 == 0) && (D_800BE9F0 != 0x1D) && (record[0x2E] == 0xFF)) {
+        resourceCount = actor[0x2C9];
+        if (resourceCount == 0) {
+            resourceCount = 1;
+        }
+        for (selector = 0; selector < resourceCount; selector++) {
+            D_800D2040[(*(u8 **)(actor + 0x2C4))[selector]] = 255;
+        }
+    }
+    if (D_800BE9F0 == 0x1D) {
+        actor[0x66] = (u8) (actor[0x66] & 0xFFDF);
+    }
+    func_1514D15C(actor);
+    selector = func_150849A0(actor);
+
+    /* Each eight-byte extension record begins with its selector. */
+    needsExtension = 0;
+    buffer = D_800A7230;
+checkExtension:
+    buffer += 8;
+    if (selector == buffer[-8]) {
+        needsExtension = 1;
+    } else if (buffer != D_800A7240) {
+        goto checkExtension;
+    }
+
+    if (needsExtension != 0) {
+        buffer = allocate_memory(0xC, 1, 0, 2);
+        (*(u8 **)(actor + 0x260)) = buffer;
+        if (buffer != NULL) {
+            buffer[0x8] = 0;
+            buffer[0x9] = 0xFF;
+            (*(f32 *)(buffer + 0x0)) = 0.0f;
+            (*(f32 *)(buffer + 0x4)) = 1.0f;
+        }
+    }
+    func_15084C30((struct127 *)actor);
+    return result;
 }
 
 extern s32 D_80082FA0;

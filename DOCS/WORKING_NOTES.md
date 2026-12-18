@@ -1,5 +1,14 @@
 # Working Notes
 
+## Actor allocation and initialization - 2026-12-18
+
+[Note 3311](WORKING_NOTES/3311-game-spawn-record-init-match-20261218.md) covers `func_15082A44`, which now initializes actors from spawn records.
+
+Total **5,274 / 5,526 (95.44%)**, Game **4,601 / 4,853 (94.81%)**, zero address drift. **252** Game functions remain.
+
+- [x] Compare all eight callers and 24 outgoing calls with retail.
+- [ ] Verify actor spawning during gameplay.
+
 ## Shared actor resources - 2026-12-18
 
 [Note 3310](WORKING_NOTES/3310-game-shared-resources-match-20261218.md) covers `func_15084558`. The cleanup routine now checks other actors before releasing shared resources.

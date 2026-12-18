@@ -61574,3 +61574,81 @@ generated_AEB40,func_15084558,0x364,0x11000007,0x8F240000,-,-,Schedule secondary
 generated_AEB40,func_15084558,0x368,0x2504FFF0,0x10800007,-,-,Schedule secondary release arguments and preserve null branch delay slot,0x00000000,,false
 generated_AEB40,func_15084558,0x370,0x24050003,0x2484FFF0,-,-,Schedule secondary release arguments and preserve null branch delay slot,,,false
 generated_AEB40,func_15084558,0x40C,0x56AEFF27,0x56AEFF26,-,-,Adjust shared resource loop branch,,,false
+generated_AEB40,func_15082A44,0x36C,0x92060127,0x24070001,-,-,Schedule player read and constant on both likely branch paths,,,false
+generated_AEB40,func_15082A44,0x380,0x92060127,0x24070001,-,-,Schedule player read and constant on both likely branch paths,,,false
+generated_AEB40,func_15082A44,0x384,0x240100FF,0x92060127,-,-,Schedule player read and constant on both likely branch paths,,,false
+generated_AEB40,func_15082A44,0x388,0x24070001,0x240100FF,-,-,Schedule player read and constant on both likely branch paths,,,false
+generated_AEB40,func_15082A44,0x3D4,0x240C0001,0x24180001,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x3F8,0x91A3000F,0x91AE000F,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x3FC,0xA20C0221,0xA2180221,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x400,0xA20301E5,0xA20E01E5,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x404,0xA20301E6,0xA20E01E6,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x408,0x8FAE0068,0x8FAF0068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x40C,0x91D8001C,0x91F9001C,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x410,0xA218023C,0xA219023C,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x414,0x8FAF0068,0x8FA90068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x418,0x91F9001D,0x912A001D,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x41C,0xA219023D,0xA20A023D,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x420,0x8FA90068,0x8FAB0068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x424,0x9122000C,0x916D000C,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x428,0x00025A00,0x000D6200,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x42C,0x316DFFFF,0x3182FFFF,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x430,0x25AC4000,0x244E4000,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x434,0x448C3000,0x448E3000,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x438,0xA60B0076,0xA60C0076,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x43C,0xA60B007A,0xA602007A,-,-,Store masked heading halfword,,,false
+generated_AEB40,func_15082A44,0x444,0xA60B0078,0xA6020078,-,-,Store masked heading halfword,,,false
+generated_AEB40,func_15082A44,0x450,0x8FAE0070,0x8FB80070,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x458,0xA20E0140,0xA2180140,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x45C,0x8FB80068,0x8FAF0068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x460,0x8F0F0018,0x8DF90018,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x464,0x000FCA80,0x00194A80,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x468,0xAE0F00F8,0xAE1900F8,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x46C,0x07210007,0x05210007,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x470,0x01E01025,0x03201025,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x478,0x01E01025,0x03201025,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x480,0x440A3000,0x440B3000,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x488,0xA60A0224,0xA60B0224,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x48C,0x000258C0,0x000268C0,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x490,0x05610009,0x05A10009,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4AC,0x440C9000,0x440E9000,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4B4,0xA60C0038,0xA60E0038,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4B8,0x00027200,0x0002C200,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4BC,0x05C10002,0x07010002,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4C8,0x8FB80068,0x8FAF0068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4CC,0x920B01FC,0x920D01FC,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4D4,0x930F0011,0x91F90011,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4DC,0x240A0004,0x240B0004,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4E0,0xA20F01E4,0xA21901E4,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4E4,0x8FB90068,0x8FA90068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4E8,0x356D0002,0x35AC0002,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x4F0,0x93290010,0x912A0010,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x50C,0xA20A023E,0xA20B023E,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x51C,0xA20D01FC,0xA20C01FC,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x520,0xA2090066,0xA20A0066,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x530,0x8FAC0068,0x8FAE0068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x538,0x91820013,0x91C20013,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x544,0x304E007F,0x3043007F,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x548,0x01CFC825,0x01E3C825,-,-,Allocate and commute animation flag operands,,,false
+generated_AEB40,func_15082A44,0x59C,0x31984000,0x318E4000,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x5A0,0x13000005,0x11C00005,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x5B8,0x8FAE0068,0x8FB80068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x5BC,0x91C20029,0x93020029,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x6B8,0x24780010,0x246E0010,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x6BC,0xA2180068,0xA20E0068,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x6C0,0x3C0E0000,0x3C180000,R_MIPS_HI16:D_80038080,R_MIPS_HI16:D_80038080,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x6C4,0x91CE0000,0x93180000,R_MIPS_LO16:D_80038080,R_MIPS_LO16:D_80038080,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x6CC,0x15C00035,0x17000035,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x74C,0x8E1802C4,0x8E0E02C4,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x750,0x03027021,0x01C2C021,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x754,0x91CF0000,0x930F0000,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x778,0x0182C021,0x01827021,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x77C,0x930E0002,0x91D80002,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x780,0x006E7821,0x00787821,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x7BC,0x3198FFDF,0x318EFFDF,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x7C0,0xA2180066,0xA20E0066,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x7E0,0x24630000,0x24840000,R_MIPS_LO16:D_800A7230,R_MIPS_LO16:D_800A7240,Schedule independent extension table bounds,,,false
+generated_AEB40,func_15082A44,0x7E4,0x24840000,0x24630000,R_MIPS_LO16:D_800A7240,R_MIPS_LO16:D_800A7230,Schedule independent extension table bounds,,,false
+generated_AEB40,func_15082A44,0x7E8,0x906E0000,0x90780000,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x7F0,0x144E0003,0x14580003,-,-,Allocate actor initialization temporaries,,,false
+generated_AEB40,func_15082A44,0x804,0x906E0000,0x90780000,-,-,Allocate actor initialization temporaries,,,false
