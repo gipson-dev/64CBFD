@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Packed overlay renderer - 2026-12-18
+
+[Note 3302](WORKING_NOTES/3302-game-packed-overlay-renderer-match-20261218.md) covers `func_1516D738`. The renderer now preserves the guest render bits on a mode-cache hit and emits the original combine and environment color commands.
+
+Total **5,265 / 5,526 (95.28%)**, Game **4,592 / 4,853 (94.62%)**, zero address drift. **261** Game functions remain.
+
+- [x] Check both callback entries, texture and mode caches, packet fields and color changes.
+- [ ] Supply `overlayRenderStackWord(-60)` from guest memory before native port integration.
+
 ## Paired actor overlays - 2026-12-18
 
 [Note 3301](WORKING_NOTES/3301-game-paired-overlay-match-20261218.md) covers `func_1516FE1C`. Both 49-argument submissions now match retail, including the first preset inherited from the guest stack when the actor state differs from one.

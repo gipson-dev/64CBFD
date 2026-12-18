@@ -61105,3 +61105,62 @@ generated_19A8B0,func_1516FE1C,0x0BC,0x8D720004,0x8FB200FC,-,-,Fold the stack an
 generated_19A8B0,func_1516FE1C,0x100,0x93AF0133,0x93AF010B,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
 generated_19A8B0,func_1516FE1C,0x104,0x8FB80134,0x8FB8010C,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
 generated_19A8B0,func_1516FE1C,0x21C,0x27BD0128,0x27BD0100,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
+generated_19A8B0,func_1516D738,0x020,0x9206001B,0x920E001A,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x024,0x920E001A,0x3C020000,-,R_MIPS_HI16:D_8008CA4C,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x028,0x3C050000,0x24180100,R_MIPS_HI16:D_8008CA4C,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x02C,0x24190100,0x000E7880,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x030,0x000E7880,0x004F1021,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x034,0x00AF2821,0x8C450000,-,R_MIPS_LO16:D_8008CA4C,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x038,0x8CA50000,0x24190100,R_MIPS_LO16:D_8008CA4C,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x03C,0x24090100,0x24090006,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x040,0x240A0006,0xAFA5007C,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x044,0x27AB0084,0x9208001B,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x048,0x27AC0078,0x27AA0084,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x04C,0x240D0003,0x27AB0078,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x050,0x0006C200,0x240C0003,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x054,0x03003025,0x03003025,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,true
+generated_19A8B0,func_1516D738,0x058,0xAFAD0028,0xAFAC0028,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x05C,0xAFAC0024,0xAFAB0024,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x060,0xAFAB0020,0xAFAA0020,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x064,0xAFAA001C,0xAFA9001C,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x068,0xAFA90014,0xAFA00018,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x06C,0xAFB90010,0xAFB90014,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x070,0xAFA00018,0xAFB80010,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x07C,0xAFA5007C,0x00083200,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x080,0x8FA5007C,0x8FAD007C,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x08C,0x90AE000A,0x91AE000A,-,-,Schedule texture lookup and pack frame index in the call delay slot,,,false
+generated_19A8B0,func_1516D738,0x0B8,0x50AF0020,0x10AF001F,-,-,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x0BC,0x27AF00A0,0x00000000,-,-,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x108,0x1000000C,0x1000000B,-,-,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x10C,0x27AF00A0,0x00000000,-,-,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x138,0x27AF00A0,0x27AF00A0,-,-,Fold guest stack address and schedule render flags,,,true
+generated_19A8B0,func_1516D738,0x13C,0x3C190000,0x3C180000,R_MIPS_HI16:D_800D2C9C,R_MIPS_HI16:D_800D2C9C,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x140,0x8F390000,0x8F180000,R_MIPS_LO16:D_800D2C9C,R_MIPS_LO16:D_800D2C9C,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x144,0x8DF8FFBC,0x8FAF005C,-,-,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x150,0x03192825,0x01F8C825,-,-,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x154,0x34A92C00,0x0C000000,-,R_MIPS_26:func_15142FBC,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x158,0x0C000000,0x37252C00,R_MIPS_26:func_15142FBC,-,Fold guest stack address and schedule render flags,,,false
+generated_19A8B0,func_1516D738,0x15C,0x01202825,0x01202825,-,-,Fold guest stack address and schedule render flags,,,true
+generated_19A8B0,func_1516D738,0x168,0x3C080000,0x3C030000,R_MIPS_HI16:D_800DD1C8,R_MIPS_HI16:D_800DD1C8,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x174,0x25080000,0x24630000,R_MIPS_LO16:D_800DD1C8,R_MIPS_LO16:D_800DD1C8,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1CC,0x92070020,0x92050020,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1D0,0x850A0000,0x846A0000,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1D4,0x92050021,0x92060021,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1D8,0x92060022,0x92070022,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1DC,0x15470008,0x14AA0008,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1E0,0x00E01825,0x00E01825,-,-,Reuse color registers and schedule cache address in branch delay slot,,,true
+generated_19A8B0,func_1516D738,0x1E4,0x856B0000,0x3C010000,R_MIPS_LO16:D_800DD1CA,R_MIPS_HI16:D_800DD1CA,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1E8,0x3C0C0000,0x856B0000,R_MIPS_HI16:D_800DD1CC,R_MIPS_LO16:D_800DD1CA,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1EC,0x55650005,0x3C0C0000,-,R_MIPS_HI16:D_800DD1CC,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1F0,0x8FAD0078,0x54CB0005,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1F4,0x858C0000,0x8FAD0078,R_MIPS_LO16:D_800DD1CC,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1F8,0x11860017,0x858C0000,-,R_MIPS_LO16:D_800DD1CC,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x1FC,0x00000000,0x10EC0016,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x200,0x8FAD0078,0x00000000,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x204,0xA5030000,0x8FAD0078,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x208,0x3C010000,0xA4650000,R_MIPS_HI16:D_800DD1CA,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x20C,0xA4250000,0xA4260000,R_MIPS_LO16:D_800DD1CA,R_MIPS_LO16:D_800DD1CA,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x218,0xA4260000,0xA4270000,R_MIPS_LO16:D_800DD1CC,R_MIPS_LO16:D_800DD1CC,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x22C,0x30A900FF,0x30C900FF,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x238,0x0007CE00,0x0005CE00,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_19A8B0,func_1516D738,0x23C,0x30CC00FF,0x30EC00FF,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false

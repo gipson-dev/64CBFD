@@ -148,8 +148,84 @@ void func_1516D678(u8 *record) {
     record[0x25] = fixed;
 }
 
-s32 func_1516D738() {
-    return 0;
+extern u8 *D_8008CA4C[];
+extern u8 D_800D2DA8, D_800D2DA9, D_800D2DAA, D_800D2DAB;
+extern s16 D_800DD1BC, D_800DD1C8, D_800DD1CA, D_800DD1CC;
+extern u32 D_800D2C9C;
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+Gfx *func_15095760(Gfx *, s16 *);
+
+/* Render one packed overlay. The texture and render helpers inspect the
+ * high byte of the guest sync word, while this routine tests all 32 bits. */
+Gfx *func_1516D738(Gfx *out, u8 *record, s32 context) {
+    s16 packet[10];
+    s32 mode;
+    u8 *texture;
+    s32 sync = 0;
+    u8 red, green, blue;
+#if defined(__sgi) && !defined(__GNUC__)
+    u32 framePadding[5];
+#endif
+    volatile u32 renderBits;
+
+    D_800D2DAB = 0;
+    texture = D_8008CA4C[record[0x1A]];
+    out = func_15142E24(out, texture, record[0x1B] << 8, 2, 256, 256, 0, 6,
+        (u8 *)packet, (u8 *)&sync, 3);
+    mode = texture[10] == 5 ? 2 : 1;
+    if (mode != D_800DD1BC) {
+        if (!sync) {
+            gDPPipeSync(out++);
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+            sync = 0x01000000;
+#else
+            sync = 1;
+#endif
+        }
+        D_800DD1BC = mode;
+        if (mode == 1) {
+            renderBits = 0;
+            gDPSetCombine(out++, 0x30B261, 0x5566FF7F);
+        } else {
+            renderBits = 0x100000;
+            gDPSetCombine(out++, 0x30B5FF, 0x5FFEFE38);
+        }
+    }
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Cache misses wrote entry SP - 60. Hits inherit that guest word.
+     * The o32 home for context is entry SP + 8. */
+    out = func_15142FBC(out, *(volatile u32 *)((u32)&context - 68) | D_800D2C9C | 0x2C00, 0x5049DC, (u8 *)&sync);
+#else
+    else {
+        extern u32 overlayRenderStackWord(s32);
+        renderBits = overlayRenderStackWord(-60);
+    }
+    out = func_15142FBC(out, renderBits | D_800D2C9C | 0x2C00, 0x5049DC, (u8 *)&sync);
+#endif
+    packet[0] = *(s16 *)(record + 14);
+    packet[1] = *(s16 *)(record + 16);
+    packet[2] = *(s16 *)(record + 18);
+    packet[3] = *(s16 *)(record + 20);
+    packet[4] = *(s16 *)(record + 22);
+    ((u8 *)packet)[10] = record[31];
+    ((u8 *)packet)[13] = 0;
+    D_800D2DA8 = record[28];
+    D_800D2DA9 = record[29];
+    D_800D2DAA = record[30];
+    red = record[32];
+    green = record[33];
+    blue = record[34];
+    if (red != D_800DD1C8 || green != D_800DD1CA || blue != D_800DD1CC) {
+        D_800DD1C8 = red;
+        D_800DD1CA = green;
+        D_800DD1CC = blue;
+        if (!sync) {
+            gDPPipeSync(out++);
+        }
+        gDPSetEnvColor(out++, red, green, blue, 0);
+    }
+    return func_15095760(out, packet);
 }
 
 /* Initialize a packed 0x4C-byte record; cap arg41 for the alternate kind.
