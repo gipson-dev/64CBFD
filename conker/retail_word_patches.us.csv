@@ -61266,3 +61266,133 @@ generated_142560,func_1511B7D4,0x204,0x8D4C0020,0x8D4B0020,-,-,Reassociate wrapp
 generated_142560,func_1511B7D4,0x208,0x000B6900,0x000C6900,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
 generated_142560,func_1511B7D4,0x20C,0x018D7821,0x016D7821,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
 generated_142560,func_1511B7D4,0x210,0xA5E40004,0xA5E50004,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B51C,0x004,0xAFBF001C,0xAFBF0014,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x008,0xF7B40010,0x8483003E,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x00C,0x8482003E,0x90820073,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x010,0x90860073,0x44800000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x014,0x44800000,0x44832000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x018,0x44822000,0x304E0003,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x01C,0x30CE0003,0x01C01025,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x020,0x01C03025,0x468021A0,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x024,0x468021A0,0x24010001,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x028,0x24010001,0xE7A60020,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x02C,0xE7A60020,0xC7AE0020,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x030,0xC7AE0020,0xC48C0008,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x034,0xC4940008,0x11C00003,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x038,0x11C00003,0xC4900084,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x03C,0xC4900084,0x15C10003,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x040,0x15C10003,0x00000000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x044,0x00000000,0x44807000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x048,0x44807000,0x00000000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x04C,0x00000000,0x10400003,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x050,0x10C00003,0x24010003,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x054,0x24010003,0x54410004,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x058,0x54C10004,0x460E6032,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x05C,0x460EA032,0x46007306,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x060,0x46007506,0x46000406,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x064,0x46000406,0x460E6032,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x068,0x460EA032,0x00000000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x06C,0x00000000,0x45020006,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x070,0x45020006,0xC482007C,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x074,0xC492007C,0x46008032,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x078,0x46008032,0x00000000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x07C,0x00000000,0x45030064,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x080,0x45030063,0xE4900084,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x084,0xE4900084,0xC482007C,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x088,0xC492007C,0x3C010000,-,R_MIPS_HI16:D_800A31BC,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x08C,0x3C010000,0x46001032,R_MIPS_HI16:D_800A31BC,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x090,0x46009032,0x00000000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x094,0x00000000,0x45020003,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x098,0x45020003,0xC4920080,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x09C,0xC4820080,0xC4220000,-,R_MIPS_LO16:D_800A31BC,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0A0,0xC4320000,0xC4920080,R_MIPS_LO16:D_800A31BC,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0A4,0xC4820080,0x3C013F00,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0A8,0x3C013F00,0x46009032,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0AC,0x46001032,0x00000000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0B0,0x00000000,0x45020004,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0B4,0x45020004,0x46106300,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0B8,0x4610A500,0x44819000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0BC,0x44811000,0x00000000,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0C0,0x00000000,0x46106300,-,-,Allocate phase and angular state registers,,,false
+generated_142560,func_1511B51C,0x0C4,0x4610A500,0xAFA20034,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0C8,0xAFA20030,0xAFA3002C,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0D0,0xAFA60034,0xE7AC0044,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0D4,0x4600A306,0xE7A2003C,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0D8,0xE7A20038,0xE7AE0048,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0DC,0xE7AE0048,0xE7B0004C,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0E0,0xE7B0004C,0x0C000000,-,R_MIPS_26:func_15048A70,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0E4,0x0C000000,0xE7B20038,R_MIPS_26:func_15048A70,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0E8,0xE7B2003C,0xC7B0004C,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0EC,0xC7B0004C,0x46000085,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0F0,0x46000305,0xE7A00040,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0F4,0xE7A00040,0x46008005,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0F8,0x46008005,0x8FA20034,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x0FC,0x8FA20030,0x4600103C,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x100,0x4600603C,0x8FA3002C,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x108,0x8FA60034,0xC7AC0044,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x10C,0xC7A20038,0xC7AE0048,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x110,0xC7AE0048,0x45000017,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x114,0x45000016,0xC7B20038,-,-,Spill the live angle around the difference call instead of saving f20,,,false
+generated_142560,func_1511B51C,0x118,0xC7B2003C,0xC7AA003C,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x124,0x46124402,0x460A4402,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x128,0xC42A0000,0xC4240000,R_MIPS_LO16:D_800A31C0,R_MIPS_LO16:D_800A31C0,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x12C,0x460A1102,0x46049182,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x134,0x4604003C,0x4606003C,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x140,0x44804000,0x44805000,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x144,0x44803000,0x44804000,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x14C,0x46007506,0x46007306,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x150,0x46067032,0x46087032,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x164,0x00003025,0x00001025,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x16C,0x24060003,0x24020003,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x170,0x44804000,0x44805000,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x174,0xC7AA0040,0xC7A40040,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x17C,0x460A403C,0x4604503C,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x188,0x46101280,0x46109100,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x18C,0x46101101,0x46109181,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x194,0xC4260000,0xC4280000,R_MIPS_LO16:D_800A31C4,R_MIPS_LO16:D_800A31C4,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x198,0x46062202,0x46083282,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1A0,0x46088400,0x460A8400,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1A4,0x46101280,0x46109100,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1A8,0xC4240000,0xC4260000,R_MIPS_LO16:D_800A31C8,R_MIPS_LO16:D_800A31C8,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1AC,0x46045182,0x46062202,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1B0,0x46068401,0x46088401,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1B4,0x44804000,0x44805000,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1BC,0x4608A03C,0x460A603C,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1D8,0x4600A500,0x46006300,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1E4,0x4614003E,0x460C003E,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x1F4,0x4600A501,0x46006301,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x204,0x03264025,0x03224025,-,-,Allocate damping and speed temporaries,,,false
+generated_142560,func_1511B51C,0x21C,0x8C86003C,0x8C82003C,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x220,0xC48A0008,0xC4840008,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x224,0x460AA032,0x46046032,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x22C,0x4503001E,0x4503001F,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x230,0x8FBF001C,0x8FBF0014,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x234,0x8C86003C,0x8C82003C,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x238,0xE4940008,0xE48C0008,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x23C,0x00065603,0x00025603,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x244,0x51600018,0x51600019,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x248,0x8FBF001C,0x8FBF0014,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x24C,0x10400015,0x10600016,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x250,0xC7A40020,0xC7A60020,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x254,0x4604A181,0x46066201,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x258,0x2564FFFF,0x2566FFFF,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x25C,0xAFA40034,0x00C02025,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x260,0x46043003,0xAFA6001C,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x264,0x46000005,0x46064003,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x268,0x44050000,0x46000005,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x26C,0x0C000000,0x44050000,R_MIPS_26:func_1518804C,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x270,0xE7A0002C,0x0C000000,-,R_MIPS_26:func_1518804C,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x274,0x3C013F80,0xE7A00028,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x278,0x44814000,0x3C013F80,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x27C,0xC7AA002C,0x44815000,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x280,0x3C01437F,0xC7A40028,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x284,0x44812000,0x3C01437F,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x288,0x460A4181,0x44813000,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x28C,0x8FA50034,0x46045201,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x290,0x46043202,0x8FA5001C,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x294,0x4600428D,0x46064282,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x298,0x44045000,0x4600510D,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x29C,0x0C000000,0x44042000,R_MIPS_26:func_15173C60,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x2A0,0x00000000,0x0C000000,-,R_MIPS_26:func_15173C60,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x2A4,0x8FBF001C,0x00000000,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+generated_142560,func_1511B51C,0x2A8,0xD7B40010,0x8FBF0014,-,-,Assign channel argument and weight stack slots and schedule calls,,,false

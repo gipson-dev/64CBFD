@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Angular movement and channel update - 2026-12-18
+
+[Note 3304](WORKING_NOTES/3304-game-angular-channel-match-20261218.md) covers `func_1511B51C`. The actor now responds to its angular target and updates the selected channel. Native builds read the selector byte independently of the signed extent.
+
+Total **5,267 / 5,526 (95.31%)**, Game **4,594 / 4,853 (94.66%)**, zero address drift. **259** Game functions remain.
+
+- [x] Verify the two endpoint phases, damping, wraparound and channel selection in the guest and native fixtures.
+- [ ] Confirm the resulting movement and channel response during gameplay.
+
 ## Mesh vertex update - 2026-12-18
 
 [Note 3303](WORKING_NOTES/3303-game-mesh-vertex-update-match-20261218.md) covers `func_1511B7D4`. The updater rotates eight selected vertices and preserves the inherited guest stack pointers when the callback skips initialization.

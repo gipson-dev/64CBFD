@@ -1388,8 +1388,90 @@ s32 func_1511B07C() {
     return 0;
 }
 
-s32 func_1511B51C() {
-    return 0;
+extern f32 D_800A31BC, D_800A31C0, D_800A31C4, D_800A31C8;
+extern u8 D_800BE9B4;
+void func_1518804C(s32 index, f32 value);
+void func_15173C60(s32 value, s32 index);
+
+/* Reflect the angular velocity at either endpoint and update the selected channel. */
+void func_1511B51C(u8 *actor) {
+    f32 velocity;
+    f32 target;
+    f32 angle;
+    f32 difference;
+    f32 damping;
+    f32 speed;
+    s32 phaseOrChannel;
+    s32 extent;
+    f32 weight;
+    f32 limit;
+
+    /* Phases 0 and 3 lock the actor to the start and end respectively. */
+    extent = *(s16 *)(actor + 0x3E);
+    phaseOrChannel = actor[0x73] & 3;
+    limit = (f32)extent;
+    target = limit;
+    angle = *(f32 *)(actor + 8);
+    velocity = *(f32 *)(actor + 0x84);
+    if (phaseOrChannel == 0 || phaseOrChannel == 1) {
+        target = 0.0f;
+    }
+    if (phaseOrChannel == 0 || phaseOrChannel == 3) {
+        angle = target;
+        velocity = 0.0f;
+    }
+    if (angle != target || velocity != 0.0f) {
+        damping = *(f32 *)(actor + 0x7C);
+        if (damping == 0.0f) {
+            damping = D_800A31BC;
+        }
+        speed = *(f32 *)(actor + 0x80);
+        if (speed == 0.0f) {
+            speed = 0.5f;
+        }
+        angle += velocity;
+        difference = func_15048A70(angle, target);
+        if (fabsf(difference) < fabsf(velocity)) {
+            velocity = -velocity * damping;
+            if (fabsf(velocity) < speed * D_800A31C0) {
+                velocity = 0.0f;
+                angle = target;
+                if (target == 0.0f) {
+                    phaseOrChannel = 0;
+                } else {
+                    phaseOrChannel = 3;
+                }
+            }
+        } else if (difference > 0.0f) {
+            velocity += (speed - velocity) * D_800A31C4;
+        } else {
+            velocity -= (speed + velocity) * D_800A31C8;
+        }
+        if (angle < 0.0f) {
+            angle += 360.0f;
+        } else if (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+        actor[0x73] &= ~3;
+        actor[0x73] |= phaseOrChannel;
+    }
+    *(f32 *)(actor + 0x84) = velocity;
+    if (D_800BE9B4 != 0 || angle != *(f32 *)(actor + 8)) {
+        /* The phase is stored. Reuse its local for the one-based channel. */
+#if defined(__sgi) && !defined(__GNUC__)
+        phaseOrChannel = (*(s32 *)(actor + 0x3C) >> 24) & 0xFF;
+#else
+        /* Native actors store the signed extent separately at 0x3E. */
+        phaseOrChannel = actor[0x3C];
+#endif
+        *(f32 *)(actor + 8) = angle;
+        if (phaseOrChannel != 0 && extent != 0) {
+            phaseOrChannel--;
+            weight = fabsf((angle - limit) / limit);
+            func_1518804C(phaseOrChannel, weight);
+            func_15173C60((s32)((1.0f - weight) * 255.0f), phaseOrChannel);
+        }
+    }
 }
 
 extern u8 D_800A2F70;
