@@ -1,5 +1,13 @@
 # Working Notes
 
+## Pulse effect update - 2026-12-18
+
+[Note 3258](WORKING_NOTES/3258-game-pulse-effect-update-match-20261218.md) covers `func_151C82D0`, the update callback at `D_80089CB8[26]`.
+
+Total **5,222 / 5,527 (94.48%)**, Game **4,549 / 4,854 (93.72%)**, zero address drift. **29 more** matches reach 95%.
+
+- [x] Verify the timer, paired part flags, optional phase update and all 233 words.
+
 ## Color effect motion - 2026-12-18
 
 [Note 3257](WORKING_NOTES/3257-game-color-effect-motion-match-20261218.md) covers `func_150CD17C`, the motion callback selected by both color effect update tables.

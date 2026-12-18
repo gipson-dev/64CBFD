@@ -65,8 +65,83 @@ s32 func_151C7E98() {
     return 0;
 }
 
-s32 func_151C82D0() {
-    return 0;
+typedef struct {
+    u8 pad00[0x60];
+    u32 flags;
+} PulsePart151C82D0;
+typedef struct {
+    u8 pad00[0x14];
+    u8 *state;
+} PulseLink151C82D0;
+typedef struct {
+    f32 offset[2], base[2], range[2], angle[2], rate[2];
+    u32 pad28;
+    PulseLink151C82D0 *link;
+    u8 pad30[0x10];
+    PulsePart151C82D0 *parts[5];
+    f32 elapsed;
+    u8 alternate, pad59[0x25];
+    s16 duration, pad80, timer, period;
+    u8 flags, pad87;
+    u8 *attached;
+    u8 pad8C[12];
+    f32 phase, phaseRate;
+} PulseState151C82D0;
+extern s32 D_800BE9E4;
+extern f32 D_800BE9A4, D_800AAC50, D_800AAC54;
+f32 func_15144B68(f32);
+f32 func_150AD78C(f32);
+
+/* The timer gates movement. Only active intervals toggle the paired part flags.
+ * The optional phase animation runs independently of that gate. */
+s32 func_151C82D0(u8 *record) {
+    PulseState151C82D0 *state = (PulseState151C82D0 *)(record + 0x110);
+
+    if (state->flags & 1) {
+        state->timer += D_800BE9E4;
+        while (state->timer >= state->period) {
+            state->timer -= state->period;
+        }
+        if (state->timer < state->duration) {
+            state->flags |= 2;
+        } else {
+            state->flags &= ~2;
+        }
+    }
+    if (state->flags & 2) {
+        state->angle[0] += state->rate[0] * D_800BE9A4;
+        state->angle[1] += state->rate[1] * D_800BE9A4;
+        state->angle[0] = func_15144B68(state->angle[0]);
+        state->angle[1] = func_15144B68(state->angle[1]);
+        state->offset[0] = state->base[0] + state->range[0] * func_150AD78C(state->angle[0]);
+        state->offset[1] = state->base[1] + state->range[1] * func_150AD78C(state->angle[1]);
+        if (state->link != NULL) state->link->state[9] = 0;
+        if (state->attached != NULL && (state->flags & 0x10)) state->attached[0x14] = 0;
+    } else {
+        if (state->link != NULL) state->link->state[9] = 1;
+        if (state->attached != NULL) state->attached[0x14] = 1;
+    }
+    state->elapsed += D_800AAC50 * D_800BE9A4;
+    while (state->elapsed > 1.0f) {
+        if (state->flags & 2) state->alternate ^= 1;
+        state->elapsed -= 1.0f;
+    }
+    if (state->alternate) {
+        state->parts[0]->flags &= ~0x20000;
+        state->parts[1]->flags |= 0x20000;
+        state->parts[3]->flags &= ~0x20000;
+        state->parts[4]->flags |= 0x20000;
+    } else {
+        state->parts[0]->flags |= 0x20000;
+        state->parts[1]->flags &= ~0x20000;
+        state->parts[3]->flags |= 0x20000;
+        state->parts[4]->flags &= ~0x20000;
+    }
+    if (state->flags & 8) {
+        record[0x5C] = func_150AD78C(state->phase) * 112.5f + D_800AAC54;
+        state->phase = func_15144B68(state->phase + state->phaseRate * D_800BE9A4);
+    }
+    return 1;
 }
 
 void func_151C8674(s32 arg0, s32 arg1) {
