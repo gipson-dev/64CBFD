@@ -31,8 +31,78 @@ s32 func_15081E0C(u8 *arg0, u16 arg1, u8 arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_AEB40/func_15081E78.s")
 
-s32 func_150825C0() {
-    return 0;
+typedef struct {
+    u8 pad, flags, state, reserved[3];
+    s16 x, y, z;
+    u8 padding[28];
+    u8 identity;
+    u8 tail[7];
+} IndexRecord15083E0C;
+extern IndexRecord15083E0C *D_800D20FC;
+extern u8 *D_800D210C;
+extern u16 *D_800D2110;
+extern u8 D_800BE9A0;
+extern s8 D_8008FD8C;
+extern u8 D_800D2138[];
+extern s32 D_80082FA0;
+extern u8 *D_800BE628;
+extern f32 D_800D9C10[][4][4];
+s32 func_150A6360(u8 *, f32 [4][4], f32, f32, f32, f32, f32, f32);
+s32 func_15082A44();
+
+/* Defer a spawn while its timer runs or a view still covers the record.
+ * The first five slots bypass the actor proximity test. */
+s32 func_150825C0(s32 index, u8 *unused) {
+    s32 j;
+    s32 i;
+    u16 flags;
+    u8 blocked;
+
+    typedef struct {u8 bytes[0x32C];} ActorSlot;
+    ActorSlot *actor;
+    f32 distance, dx, dz;
+    if (D_800D210C[index]) return 0;
+    if (D_800D20FC[index].state == 1) return 0;
+    if (D_800D20FC[index].x == 0x7FFF) return 0;
+    if (D_800D2110[index]) {
+        if (D_800D2110[index] <= D_800BE9A0) D_800D2110[index] = 0;
+        else D_800D2110[index] -= D_800BE9A0;
+        return 0;
+    }
+    flags = D_800D20FC[index].flags;
+    if (index >= 5 && (D_800D20FC[index].flags & 6)) {
+        if ((flags & 6) == 2) distance = 422500.0f;
+        else if ((flags & 6) == 4) distance = 1690000.0f;
+        else distance = 7562500.0f;
+        blocked = 1;
+
+        for (j = 0; j < D_8008FD8C; j++) {
+            actor = &((ActorSlot *)D_800CC2D0)[j];
+            if (!*(s32 *)actor) continue;
+            if (actor->bytes[0x127] == 255) continue;
+            if (*(u16 *)(D_800D2138 + 0x208) & (1U << (actor->bytes[0x127]))) {
+                dx = *(f32 *)(actor->bytes + 0x14) - D_800D20FC[index].x;
+                dz = *(f32 *)(actor->bytes + 0x1C) - D_800D20FC[index].z;
+                dx *= dx;
+                dz *= dz;
+                if (dx + dz <= distance) {
+                    blocked = 0;
+                    break;
+                }
+            }
+        }
+        if (blocked) return 0;
+    }
+    if (flags & 8) {
+        blocked = 1;
+        for (i = 0; i <= D_80082FA0; i++) {
+            if (func_150A6360(D_800BE628 + i * 0x180, D_800D9C10[i],
+                              D_800D20FC[index].x, D_800D20FC[index].y + 150,
+                              D_800D20FC[index].z, 150.0f, 150.0f, 20000.0f)) blocked = 0;
+        }
+        if (!blocked) return 0;
+    }
+    return func_15082A44(&D_800D20FC[index], index, 0, 0, 0);
 }
 
 s32 func_1508295C(s32 arg0, u8 *arg1, s32 arg2) {
@@ -460,12 +530,7 @@ u8 *func_15083AC8(u8 *actor, s32 attachment, s32 identity, s32 kind,
     return created;
 }
 
-typedef struct {
-    u8 padding[0x28];
-    u8 identity;
-    u8 tail[7];
-} IndexRecord15083E0C;
-extern IndexRecord15083E0C *D_800D20FC;
+
 
 s32 func_15083DA0(void) {
     s32 identity = 1;

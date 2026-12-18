@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Spawn gate - 2026-12-18
+
+[Note 3294](WORKING_NOTES/3294-game-spawn-gate-match-20261218.md) covers `func_150825C0`. IDO emits 210 of 231 words directly. The remaining 21 guards preserve retail timer and flag scheduling.
+
+Total **5,258 / 5,527 (95.13%)**, Game **4,585 / 4,854 (94.46%)**, zero address drift. **269** Game functions remain.
+
+- [x] Verify timer saturation, actor proximity, view vetoes and spawn forwarding.
+
 ## View limit - 2026-12-18
 
 [Note 3293](WORKING_NOTES/3293-game-view-limit-match-20261218.md) covers `func_151108C4`. IDO emits 268 of 270 words directly. Two guarded changes reproduce the retail instructions.
