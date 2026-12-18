@@ -1,5 +1,14 @@
 # Documentation
 
+## Vertex palette interpolation - 2026-12-17
+
+[Note 3211](WORKING_NOTES/3211-game-vertex-palette-match-20261217.md) covers `func_1501B660`. All three functions in `generated_487D0.c` now match retail.
+
+Total **5,175 / 5,527 (93.63%)**, Game **4,502 / 4,854 (92.75%)**, zero address drift. **76 more** matches reach 95%.
+
+- [x] Verify both weight modes and the 304-word slot without new word patches.
+- [ ] Check the two unmatched helpers used by `func_15128CB0`.
+
 ## View direction - 2026-12-17
 
 [Note 3210](WORKING_NOTES/3210-game-view-direction-match-20261217.md) covers `func_1501B320` and the camera's signed direction vector.
@@ -7,7 +16,7 @@
 Total **5,174 / 5,527 (93.61%)**, Game **4,501 / 4,854 (92.73%)**, zero address drift. **77 more** matches reach 95%.
 
 - [x] Trace both view direction calls and check all six helper calls.
-- [ ] Recover the remaining routine `func_1501B660` in `generated_487D0.c`.
+- [x] Recover the remaining routine `func_1501B660` in `generated_487D0.c`.
 - [ ] Continue `func_15128CB0` with `func_150A11C4` and `func_1512E8E0` still unmatched.
 
 ## Camera preset angles - 2026-12-17
