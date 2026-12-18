@@ -61443,3 +61443,61 @@ game_18D770,func_151630F4,0x2CC,0x0000C810,0x0000C010,-,-,Schedule pulse paramet
 game_18D770,func_151630F4,0x2D0,0x03284821,0x03194021,-,-,Schedule pulse parameters and allocate temporaries,,,false
 game_18D770,func_151630F4,0x2D4,0x17000002,0x15E00002,-,-,Schedule pulse parameters and allocate temporaries,,,false
 game_18D770,func_151630F4,0x2E0,0xAE090014,0xAE080014,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_77AD0,func_15054F74,0x064,0x51E9009C,0x51E9009D,-,-,Adjust branch to shifted epilogue,,,false
+game_77AD0,func_15054F74,0x0B0,0x10000089,0x1000008A,-,-,Adjust branch to shifted epilogue,,,false
+game_77AD0,func_15054F74,0x0C0,0x51C00085,0x51C00086,-,-,Adjust branch to shifted epilogue,,,false
+game_77AD0,func_15054F74,0x0D8,0x1320007E,0x1320007F,-,-,Adjust branch to shifted epilogue,,,false
+game_77AD0,func_15054F74,0x0F0,0x10000079,0x1000007A,-,-,Adjust branch to shifted epilogue,,,false
+game_77AD0,func_15054F74,0x0FC,0x1441004A,0x1441004B,-,-,Adjust branch to shifted epilogue,,,false
+game_77AD0,func_15054F74,0x13C,0x2401000F,0x960F0084,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x140,0x3C020000,0x2401000F,R_MIPS_HI16:D_800CC2D0,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x144,0x24420000,0x3C020000,R_MIPS_LO16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x150,0x000C6C00,0x24420000,-,R_MIPS_LO16:D_800CC2D0,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x154,0x000D7403,0x000C6C00,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x158,0x448E3000,0x000D7403,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x15C,0x44092000,0x448E3000,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x160,0x46803220,0x44092000,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x164,0x00095400,0x46803220,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x168,0x000A5C03,0x00095400,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x16C,0x448B3000,0x000A5C03,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x170,0x460A4400,0x448B3000,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x174,0xC7AA0048,0x460A4400,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x178,0x46803220,0xC7AA0048,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x17C,0x4600848D,0x46803220,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x180,0x460A4400,0x4600848D,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x184,0x44199000,0x460A4400,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x188,0x4600848D,0x44089000,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x18C,0x00194400,0x4600848D,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x190,0x96190084,0x0008C400,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x194,0x440D9000,0x440E9000,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x19C,0x31AEFFFF,0x31D9FFFF,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1A0,0x010EC025,0x03194025,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1A4,0x1321000C,0x11E1000C,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1A8,0xAE1802EC,0xAE0802EC,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1C4,0x00022400,0x00021C00,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1C8,0x00047C03,0x00034C03,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1CC,0x01E02025,0x01201825,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1D4,0x9603007A,0x9604007A,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1D8,0x9603007A,0x9604007A,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1DC,0x2464F800,0x2483F800,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1E0,0x00044C00,0x00035400,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1E4,0x00092403,0x000A1C03,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1F0,0x00835823,0x00641823,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1F4,0x000B6400,0x24010003,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x1F8,0x24010003,0x00036400,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x20C,0x00004012,0x0000C812,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x210,0x00687021,0x00994021,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x214,0xA60E007A,0xA608007A,-,-,Allocate heading registers and schedule projection calculations,,,false
+game_77AD0,func_15054F74,0x220,0x1000002C,0xE6080040,-,-,Move final store before branch and restore return address in delay slot,,,false
+game_77AD0,func_15054F74,0x224,0xE6080040,0x1000002D,-,-,Move final store before branch and restore return address in delay slot,0x8FBF0034,,false
+game_77AD0,func_15054F74,0x240,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800BE616,R_MIPS_HI16:D_800BE616,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x24C,0x93180000,0x91EF0000,R_MIPS_LO16:D_800BE616,R_MIPS_LO16:D_800BE616,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x254,0x13000006,0x11E00006,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x278,0x240A0006,0x240C0006,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x28C,0x24990078,0x24890078,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x290,0x0079082A,0x0069082A,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x29C,0x240F03E8,0x240A03E8,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x2A0,0xAFAF0010,0xAFAA0010,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x2C0,0x00644823,0x00645823,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x2C8,0xAE0902E4,0xAE0B02E4,-,-,Allocate countdown temporaries,,,false
+game_77AD0,func_15054F74,0x2CC,0xA20A0232,0xA20C0232,-,-,Allocate countdown temporaries,,,false

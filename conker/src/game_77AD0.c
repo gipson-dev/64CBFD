@@ -17,7 +17,7 @@ s32 func_150528C8();
 void func_15053750(struct127 *);
 s32 func_150538CC();
 s32 func_15054A94();
-s32 func_15054F74(struct127 *);
+void func_15054F74(struct127 *);
 /* End generated placeholder declarations. */
 
 /* The effect constructor receives the three adjacent actor coordinates. */
@@ -1514,60 +1514,64 @@ s32 func_15054A94() {
     return 0;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15054F74.s. */
-s32 func_15054F74(struct127 *actor) {
-    return 0;
+void func_1508B20C(f32, f32, f32, f32);
+
+/* Update the actor-specific response, projected point or countdown. */
+void func_15054F74(struct127 *actor) {
+    s16 heading;
+
+    f32 offsetX;
+    f32 offsetY;
+    f32 offsetZ;
+
+    f32 z;
+    f32 x;
+
+    if (actor->id == 12) {
+        if ((D_800C3E78 + 1) != D_800CC2D0[actor->unk124].unk65) {
+            if (actor->unk232 == 18) {
+                func_15052F9C(actor, 50.0f, 0, 4, 0, 12, 0, 8, 0, 0);
+            } else if ((D_800CC268 & 1) != 0) {
+                if ((actor->unk25C & 0x400) != 0) {
+                    actor->unk124 = 0;
+                    func_1505327C(actor, 39.0f, 3.0f, 18, 0);
+                }
+            }
+        }
+    } else {
+        if (actor->id == 0x4B) {
+            func_1505A184(actor->unk7A ^ 0x8000, 500.0f, 0, &offsetX, &offsetZ, &offsetY);
+            x = actor->x_position;
+            z = actor->z_position;
+            /* Pack the projected X and Z coordinates into the high and low halves. */
+            actor->unk2EC = (((u32)(s32) ((f32) (s16) (s32) x + offsetX) << 0x10) |
+                              ((s32) ((f32) (s16) (s32) z + offsetZ) & 0xFFFF));
+            if (actor->unk84.uh != 0xF) {
+                heading = func_1505A630(D_800CC2D0->x_position - x, z - D_800CC2D0->z_position, 0);
+            } else {
+                heading = (s16) (actor->unk7A - 0x800);
+            }
+            actor->unk7A += (s16) (heading - actor->unk7A) / 3;
+            actor->xz_scale = 2.0f;
+            actor->y_scale = 2.0f;
+            actor->unk40 = 90.0f;
+        } else if (((actor->id == 0x1B) || ((actor->id == 0x7E))) && (actor->unk2E4 != 0)) {
+            if (D_800BE616 != 0) {
+                func_1508B20C(actor->x_position, actor->y_position, actor->z_position, 900.0f);
+            }
+            if (actor->unk2E4 > D_800BE9E4) {
+                /* Play the sound only on the tick that crosses 120. */
+                if (actor->unk2E4 >= 120 && actor->unk2E4 < D_800BE9E4 + 120) {
+                    func_10010154(0x3A1, actor, 0x7D00, 0x1F4, 0x3E8);
+                }
+                actor->unk2E4 -= D_800BE9E4;
+            } else {
+                actor->unk232 = 6U;
+                actor->unk218 = 0;
+            }
+        }
+    }
 }
-// void func_15054F74(struct127 *arg0) {
-//     s16 phi_v1;
-//
-//     f32 sp50;
-//     f32 sp4C;
-//     f32 sp48;
-//
-//     f32 temp_f2;
-//     f32 temp_f0;
-//
-//     if (arg0->id == 12) {
-//         if ((D_800C3E78 + 1) != D_800CC2D0[arg0->unk124].unk65) {
-//             if (arg0->unk232 == 18) {
-//                 func_15052F9C(arg0, 50.f, 0, 4, 0, 12, 0, 8, 0, 0);
-//             } else if ((D_800CC268 & 1) != 0) {
-//                 if ((arg0->unk25C & 0x400) != 0) {
-//                     arg0->unk124 = 0;
-//                     func_1505327C(arg0, 39.0f, 3.0f, 18, 0);
-//                 }
-//             }
-//         }
-//     } else {
-//         if (arg0->id == 0x4B) {
-//             func_1505A184(arg0->unk7A ^ 0x8000, 500.0f, 0, &sp50, &sp48, &sp4C);
-//             temp_f0 = arg0->unk14;
-//             temp_f2 = arg0->unk1C;
-//             arg0->unk2EC = (((s32) ((f32) (s16) (s32) temp_f0 + sp50) << 0x10) | ((s32) ((f32) (s16) (s32) temp_f2 + sp48) & 0xFFFF));
-//             if (arg0->unk84.uh  != 0xF) {
-//                 phi_v1 = func_1505A630(D_800CC2D0->unk14 - temp_f0, temp_f2 - D_800CC2D0->unk1C, 0);
-//             } else {
-//                 phi_v1 = (s16) (arg0->unk7A - 0x800);
-//             }
-//             arg0->unk7A += (s16) (phi_v1 - arg0->unk7A) / 3;
-//             arg0->unk14C = 2.0f;
-//             arg0->unk150 = 2.0f;
-//             arg0->unk40 = 90.0f;
-//         } else if (((arg0->id == 0x1B) || ((arg0->id == 0x7E))) && (arg0->unk2E4 != 0)) {
-//             if (D_800BE616 != 0) {
-//                 func_1508B20C(arg0->unk14, arg0->unk18, 500.0f, 900.0f);
-//             }
-//             if ((arg0->unk2E4 > D_800BE9E4) && (arg0->unk2E4 >= 0x78) && (arg0->unk2E4 < (D_800BE9E4 + 0x78))) {
-//                 func_10010154(0x3A1, arg0, 0x7D00, 0x1F4, 0x3E8);
-//                 arg0->unk2E4 -= D_800BE9E4;
-//             } else {
-//                 arg0->unk232 = 6U;
-//                 arg0->unk218 = 0;
-//             }
-//         }
-//     }
-// }
 
 void func_15055260(struct127 *arg0, s32 arg1, s32 arg2) {
     func_150335C8(arg0, arg1, 0x4D, arg2, 0, 0);

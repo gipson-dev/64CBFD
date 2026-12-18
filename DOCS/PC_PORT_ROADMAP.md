@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Actor response and countdown - 2026-12-18
+
+[Note 3307](WORKING_NOTES/3307-game-actor-response-match-20261218.md) covers `func_15054F74`. The routine projects a point for actor 0x4B, dispatches responses for actor 12 and updates the countdown for actors 0x1B and 0x7E.
+
+Total **5,270 / 5,526 (95.37%)**, Game **4,597 / 4,853 (94.72%)**, zero address drift. **256** Game functions remain.
+
+- [x] Check projection, response arguments, countdown expiry and the sound threshold.
+- [ ] Recover `func_15052F9C` and verify the resulting actor response during gameplay.
+
 ## Burst timer and decay - 2026-12-18
 
 [Note 3306](WORKING_NOTES/3306-game-burst-timer-match-20261218.md) covers `func_151630F4`. This callback publishes the current value before decay and schedules the next group of pulses. The 200-word slot matches with 47 guards and two inserted no-ops.
