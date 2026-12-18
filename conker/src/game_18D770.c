@@ -78,7 +78,7 @@ void func_151621B8(struct260 *record);
 struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
 s32 func_15162510(struct225 *state);
 struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category);
-s32 func_15162B28();
+s32 func_15162B28(struct225 *);
 s32 func_151630F4();
 s32 func_15163504(struct225 *arg0);
 s32 func_151638E0(struct225 *state);
@@ -1004,11 +1004,60 @@ struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 d
 //     return temp_v0;
 // }
 
-// a biggun'
-/* Non-matching C placeholders for asm/nonmatchings/game_18D770/func_15162B28.s. */
-s32 func_15162B28() {
-    return 0;
+extern void (*D_8008B364[])(struct239 *);
+
+s32 func_15162B28(struct225 *record) {
+    StageThresholdPayload1516295C *state;
+    struct226 **owner;
+    u8 previous;
+    u8 stage;
+    s32 tag;
+    f32 scale;
+
+    state = (StageThresholdPayload1516295C *)&record->unk18;
+    owner = &record->unk14;
+    previous = (u8)state->unk24;
+    /* Hold the low value, rise, hold the high value, then fall. */
+    if (state->unkC < state->unk10) {
+        ((u8 *)*owner)[0x2F] = state->unk4;
+        state->unk24 = 0;
+    } else if (state->unkC < state->unk14) {
+        scale = (state->unkC - state->unk10) * state->unk20;
+        ((u8 *)*owner)[0x2F] = state->unk4 + state->unk8 * scale;
+        state->unk24 = 1;
+        /* Preserve the stage reload in the rising ramp branch delay slot. */
+        stage = *(volatile u8 *)&state->unk24;
+        goto dispatch;
+    } else if (state->unkC < state->unk18) {
+        ((u8 *)*owner)[0x2F] = state->unk0;
+        state->unk24 = 2;
+    } else {
+        scale = 1.0f - (state->unkC - state->unk18) * state->unk20;
+        ((u8 *)*owner)[0x2F] = state->unk4 + state->unk8 * scale;
+        state->unk24 = 3;
+    }
+    stage = (u8)state->unk24;
+dispatch:
+    if (previous != stage) {
+        switch (stage) {
+            case 0: tag = state->unk25; break;
+            case 1: tag = state->unk26; break;
+            case 2: tag = state->unk27; break;
+            case 3: tag = state->unk28; break;
+            default: tag = -1; break;
+        }
+        if (tag != -1) {
+            D_8008B364[tag]((struct239 *)record);
+        }
+    }
+    state->unkC += D_800BE9A4;
+    /* Equality keeps the final sample until the next tick. */
+    while (state->unkC > state->unk1C) {
+        state->unkC -= state->unk1C;
+    }
+    return 1;
 }
+
 void func_15162EF8(struct239 *arg0) {
     s8 sp1C[9]; // FIXME: what size should this be?
     struct240 *temp_v0;

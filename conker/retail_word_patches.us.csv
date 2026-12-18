@@ -59413,3 +59413,7 @@ generated_487D0,func_1501B320,0x2F8,0xA0590001,0xA04F0000,-,-,Normalize view dir
 generated_487D0,func_1501B320,0x2FC,0x46024482,0xA0590001,-,-,Normalize view direction FP registers and independent scheduling,,,false
 generated_487D0,func_1501B320,0x300,0x4600918D,0x4600220D,-,-,Normalize view direction FP registers and independent scheduling,,,false
 generated_487D0,func_1501B320,0x304,0x44093000,0x44094000,-,-,Normalize view direction FP registers and independent scheduling,,,false
+game_18D770,func_15162B28,0x10,0x9086003C,0x9083003C,-,-,Normalize prior stage register,,,false
+game_18D770,func_15162B28,0x17C,0x240A0001,0x44D9F800,-,-,Order independent FCSR restore and stage constant,,,false
+game_18D770,func_15162B28,0x180,0x44D9F800,0x240A0001,-,-,Order independent FCSR restore and stage constant,,,false
+game_18D770,func_15162B28,0x300,0x10A6001C,0x10A3001C,-,-,Normalize prior stage register,,,false

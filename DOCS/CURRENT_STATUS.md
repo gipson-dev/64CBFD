@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Stage transition handler - 2026-12-17
+
+[Note 3214](WORKING_NOTES/3214-game-stage-transition-match-20261217.md) covers `func_15162B28`, the timer and callback handler for the four-stage transition record.
+
+Total **5,178 / 5,527 (93.69%)**, Game **4,505 / 4,854 (92.81%)**, zero address drift. **73 more** matches reach 95%.
+
+- [x] Check the factory, dispatch slot 12, both callbacks and the wrap boundary.
+
 ## Asset run decoder - 2026-12-17
 
 [Note 3213](WORKING_NOTES/3213-game-asset-runs-match-20261217.md) covers `func_15015A38` and the 95 records read by the startup walker. All three functions in `generated_42DC0.c` now match retail.
