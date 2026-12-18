@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## View matrices - 2026-12-18
+
+[Note 3265](WORKING_NOTES/3265-game-view-matrices-match-20261218.md) covers `func_15113218`, the per-view actor matrix update.
+
+Total **5,229 / 5,527 (94.61%)**, Game **4,556 / 4,854 (93.86%)**, zero address drift. **22 more** matches reach 95%.
+
+- [x] Verify both matrix pages, parent-relative coordinate writes and all 235 directly compiled words.
+
 ## Preset scroll - 2026-12-18
 
 [Note 3264](WORKING_NOTES/3264-game-preset-scroll-match-20261218.md) covers `func_150C4E9C`, the script preset 37 texture scroll callback.

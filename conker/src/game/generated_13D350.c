@@ -257,10 +257,6 @@ void func_15113180(void) {
     }
 }
 
-s32 func_15113218() {
-    return 0;
-}
-
 typedef struct {
     u16 actor_index;
     u16 parameter;
@@ -280,6 +276,75 @@ Gfx *func_151137D4();
 /* Read the current pair through the mutable view root; helpers may replace it. */
 #define VIEW_DRAW_ITEM_151135C4(view, byte_offset) \
     ((ViewDrawItem151135C4 *)((u8 *)*D_80089240[(view)] + (byte_offset)))
+
+extern u8 D_800CC2D0[];
+extern f32 D_800DBF08[][4][4];
+s32 func_150859AC(s16, s16);
+void func_150A7B80(u64 *);
+void func_150442C0(f32 [4][4], f32, f32, f32);
+void func_1511490C(f32 [4][4], u8 *);
+
+#define VIEW_MATRIX(view, index) (*D_80089250[D_800BE9C0] + VIEW_DRAW_ITEM_151135C4(view, (index) * 4)->actor_index)
+
+/* Prepare the current matrix page for each active view's draw list. */
+void func_15113218(void) {
+    /* Preserve the retail stack slots for the matrix and translation vector. */
+    u8 padTop[12];
+    f32 matrix[4][4];
+    s32 index;
+    s32 view;
+    s32 kind;
+    u8 padMid[4];
+    f32 translation[3];
+    u8 *record, *actor, *parent;
+    u8 padBottom[8];
+
+    for (view = 0; view <= D_80082FA0; view++) {
+        if (!func_150859AC(view, 0)) {
+            continue;
+        }
+        for (index = 0; index < D_800DBEE8[view]; index++) {
+            record = VIEW_DRAW_ITEM_151135C4(view, (index) * 4)->actor_index * 0xA0 + D_800DBEF4;
+            if ((record[0x70] & 1) == 1) {
+                func_150A7B80((u64 *)VIEW_MATRIX(view, index));
+                continue;
+            }
+            kind = record[0x4E];
+            if (kind == 3) {
+                continue;
+            }
+            if (kind < 3) {
+                func_1511490C(matrix, record);
+                guMtxF2L(matrix, VIEW_MATRIX(view, index));
+            } else if (kind >= 101 && kind < 125) {
+                actor = (u8 *)((kind - 100) * 0x32C + (u32)D_800CC2D0);
+                if (*(u8 **)(actor + 0x1D4) == NULL) {
+                    func_150A7CB0(matrix, *(f32 *)(record + 0x2C), *(f32 *)(record + 0x30), *(f32 *)(record + 0x34));
+                    matrix[3][0] = *(f32 *)(actor + 0x14);
+                    matrix[3][1] = *(f32 *)(actor + 0x18);
+                    matrix[3][2] = *(f32 *)(actor + 0x1C);
+                    guMtxF2L(matrix, VIEW_MATRIX(view, index));
+                } else {
+                    translation[0] = translation[2] = 0.0f;
+                    translation[1] = *(s16 *)(actor + 0x90);
+                    parent = *(u8 **)(actor + 0x1D4);
+                    func_150A7CB0(matrix, *(f32 *)(record + 0x2C), *(f32 *)(record + 0x30), *(f32 *)(record + 0x34));
+                    matrix[3][0] = *(f32 *)(parent + 0x30);
+                    matrix[3][1] = *(f32 *)(parent + 0x34);
+                    matrix[3][2] = *(f32 *)(parent + 0x38);
+                    func_150442C0(matrix, translation[0], translation[1], translation[2]);
+                    *(s16 *)(record + 0x10) = matrix[3][0];
+                    *(s16 *)(record + 0x12) = matrix[3][1];
+                    *(s16 *)(record + 0x14) = matrix[3][2];
+                    guMtxF2L(matrix, VIEW_MATRIX(view, index));
+                }
+            } else {
+                guMtxF2L(D_800DBF08[D_800BE9C0], VIEW_MATRIX(view, index));
+            }
+        }
+    }
+}
+#undef VIEW_MATRIX
 
 /* Draw this view's actor list and restore the identity matrix/geometry state.
  * Keep the count, page and record roots reloaded around drawing helpers. */
