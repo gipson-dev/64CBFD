@@ -59971,3 +59971,12 @@ generated_1E0560,func_151B3FDC,0x278,0xC7A40108,0x46045200,-,-,Advance point poi
 generated_1E0560,func_151B3FDC,0x27C,0x46045200,0xE6080008,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
 generated_1E0560,func_151B3FDC,0x280,0xE6080008,0xC4260004,-,R_MIPS_LO16:.rodata,Advance point pointer after writing coordinates and schedule angle constant,,,false
 generated_1E0560,func_151B3FDC,0x284,0xC4260004,0x26520018,R_MIPS_LO16:.rodata,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_197C20,func_1516A7B0,0x054,0x2E010100,0x1460000F,-,-,Schedule bank comparison after direct-request branch,,,false
+generated_197C20,func_1516A7B0,0x058,0x1460000E,0x00609025,-,-,Schedule bank comparison after direct-request branch,,,false
+generated_197C20,func_1516A7B0,0x05C,0x00609025,0x2E010100,-,-,Schedule bank comparison after direct-request branch,,,false
+generated_197C20,func_1516A7B0,0x168,0x27A50044,0x27A50040,-,-,Move three private text measurement slots down one word,,,false
+generated_197C20,func_1516A7B0,0x16C,0x27A60040,0x27A6003C,-,-,Move three private text measurement slots down one word,,,false
+generated_197C20,func_1516A7B0,0x174,0x27A7003C,0x27A70038,-,-,Move three private text measurement slots down one word,,,false
+generated_197C20,func_1516A7B0,0x178,0x8FB80044,0x8FB80040,-,-,Move three private text measurement slots down one word,,,false
+generated_197C20,func_1516A7B0,0x198,0x8FB90040,0x8FB9003C,-,-,Move three private text measurement slots down one word,,,false
+generated_197C20,func_1516A7B0,0x1A0,0x8FB90040,0x8FB9003C,-,-,Move three private text measurement slots down one word,,,false

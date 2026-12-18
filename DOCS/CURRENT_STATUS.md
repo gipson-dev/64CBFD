@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Text window constructor - 2026-12-18
+
+[Note 3271](WORKING_NOTES/3271-game-text-window-match-20261218.md) covers `func_1516A7B0`. The constructor matches 176 words. The measurement helper `func_150428D4` remains a placeholder.
+
+Total **5,235 / 5,527 (94.72%)**, Game **4,562 / 4,854 (93.98%)**, zero address drift. **16 more** matches reach 95%.
+
+- [x] Verify bank selection, direct requests, allocation failure and window sizing with controlled helper outputs.
+
 ## Environment blend - 2026-12-18
 
 [Note 3270](WORKING_NOTES/3270-game-environment-blend-match-20261218.md) covers `func_151733E4`. All 312 words compile directly from C.

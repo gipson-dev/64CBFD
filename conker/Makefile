@@ -113,6 +113,7 @@ MIXED_PROFILE_GENERATED_SLICE_O_FILES := \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_50D80.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_12DAB0.c.o \
+	$(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_EB340.c.o
 ISOLATED_WRAPPER_GENERATED_SLICE_O_FILES := $(BUILD_DIR)/$(SRC_DIR)/game/generated_10EF60.c.o
 GLOBAL_ASM_GENERATED_SLICE_O_FILES := $(filter-out $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o,$(filter $(GLOBAL_ASM_O_FILES),$(GENERATED_SLICE_O_FILES)))
@@ -887,6 +888,16 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_12DAB0.c.o: $(SRC_DIR)/game/generated_12D
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,12DAB0) $@.padded.s --function-object func_151026BC=$@.float.compact --word-patches retail_word_patches.us.csv --filename generated_12DAB0 --rodata-symbol jtbl_800A2298_game
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.float.compact $@.padded.s
+endif
+
+ifeq ($(VERSION),us)
+# Limit saved registers for the text-window constructor only.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o: $(SRC_DIR)/game/generated_197C20.c $$(call generated_slice_asm,197C20) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-rege,3 $(MIPSBIT) -o $@.window.compact $<
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,197C20) $@.padded.s --function-object func_1516A7B0=$@.window.compact --word-patches retail_word_patches.us.csv --filename generated_197C20 $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(AS) $(ASFLAGS) -o $@ $@.padded.s
+	rm -f $@.compact $@.window.compact $@.padded.s
 endif
 
 ifeq ($(VERSION),us)

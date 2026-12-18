@@ -17,18 +17,6 @@ s32 func_1516A770(u8 *arg0) {
     return count;
 }
 
-s32 func_1516A7B0() {
-    return 0;
-}
-
-s32 func_1516AA70() {
-    return 0;
-}
-
-s32 func_1516B6BC() {
-    return 0;
-}
-
 typedef struct {
     u8 *text;
     u32 reserved;
@@ -39,6 +27,95 @@ typedef struct {
 } TextSegmentSource;
 extern TextBankEntry *D_800DD254;
 extern TextBankEntry *D_800DD258;
+
+typedef struct {
+    TextSegmentSource source;
+    u8 count, player, mode, pad0B[0x1B];
+    u16 duration;
+    u32 reserved28, value;
+} TextRequest;
+typedef struct {
+    u8 pad00[0xD], bank, state, flags;
+    TextRequest *request;
+    u8 direct, active;
+    u16 duration, elapsed;
+    u8 phase, pad1[4], step, done, pad2[3];
+    u8 *text;
+    f32 scale;
+    u8 pad2C[0xC];
+    f32 width, height;
+} TextWindow;
+extern void *func_15167A68(s32, s32, s32, s32, u8, u8);
+extern void func_150428D4(u8 *, s32 *, s32 *, s32 *);
+extern u8 D_800CC4B3[];
+extern u8 *func_1516C878(TextSegmentSource *, s32, s16);
+extern f32 D_800A6CD0, D_800A6CD4;
+
+/* Select a bank or direct request, then size the window for the largest segment. */
+TextWindow *func_1516A7B0(u32 id, s32 player, s32 mode, u32 value, TextRequest *direct, s32 owner) {
+    TextWindow *w;
+    TextRequest *r;
+    s32 i;
+    f32 margin;
+    s32 width, height, extra;
+
+    w = func_15167A68(0x51, 0, 0x74, 0, owner, 2);
+    if (w != NULL) {
+        if (!direct) {
+            if (id >= 256) r = (TextRequest *)D_800DD258[id - 256].text;
+            else {
+                r = (TextRequest *)D_800DD254[id].text;
+                goto selected;
+            }
+        } else r = direct;
+selected:
+        if (direct) w->bank = 2;
+        else if (id >= 256) w->bank = 1;
+        else w->bank = 0;
+        r->player = player;
+        r->mode = mode;
+        r->value = value;
+        w->flags = r->source.flags & 15;
+        w->request = r;
+        w->active = 1;
+        w->step = 0;
+        if (direct) {
+            w->direct = 1;
+            w->duration = direct->duration;
+        } else {
+            w->direct = 0;
+            w->duration = r->duration >> 1;
+        }
+        w->elapsed = 0;
+        w->phase = 0;
+        w->scale = 0;
+        w->width = 0;
+        w->height = 0;
+        if (w->bank == 2) r->count = func_1516A770(r->source.value.text);
+        for (i = 0; i < r->count; i++) {
+            func_150428D4(func_1516C878(&r->source, i, w->bank), &width, &height, &extra);
+            if (w->width < width) w->width = width;
+            if (w->height < height) w->height = height;
+        }
+        margin = (r->source.flags & 2) ? 25.0f : 18.0f;
+        w->width = (w->width + margin * 0.5f) * D_800A6CD0;
+        w->height = (w->height + margin) * D_800A6CD4;
+        w->text = func_1516C878(&r->source, 0, w->bank);
+        w->done = 0;
+        r->source.flags &= ~0x7000;
+        D_800CC4B3[r->player * 0x32C] = 1;
+        w->state = 0;
+    }
+    return w;
+}
+
+s32 func_1516AA70() {
+    return 0;
+}
+
+s32 func_1516B6BC() {
+    return 0;
+}
 
 /* Select bank 0/1 or direct text (2), then advance across zero-separated text runs. */
 u8 *func_1516C878(TextSegmentSource *source, s32 segment, s16 bank) {
