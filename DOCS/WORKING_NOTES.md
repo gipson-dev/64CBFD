@@ -1,5 +1,15 @@
 # Working Notes
 
+## View direction - 2026-12-17
+
+[Note 3210](WORKING_NOTES/3210-game-view-direction-match-20261217.md) covers `func_1501B320` and the camera's signed direction vector.
+
+Total **5,174 / 5,527 (93.61%)**, Game **4,501 / 4,854 (92.73%)**, zero address drift. **77 more** matches reach 95%.
+
+- [x] Trace both view direction calls and check all six helper calls.
+- [ ] Recover the remaining routine `func_1501B660` in `generated_487D0.c`.
+- [ ] Continue `func_15128CB0` with `func_150A11C4` and `func_1512E8E0` still unmatched.
+
 ## Camera preset angles - 2026-12-17
 
 [Note 3209](WORKING_NOTES/3209-game-camera-preset-angles-match-20261217.md) covers `func_151287E0` and the checked 32-byte pool of angle scales.
