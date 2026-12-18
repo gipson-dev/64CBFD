@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Height mesh simulation - 2026-12-17
+
+[Note 3225](WORKING_NOTES/3225-game-height-mesh-step-match-20261217.md) covers `func_151827D0`, the last placeholder in `generated_1AFC80.c`. All four functions in that file now match retail.
+
+Total **5,189 / 5,527 (93.88%)**, Game **4,516 / 4,854 (93.04%)**, zero address drift. **62 more** matches reach 95%.
+
+- [x] Verify all 291 instructions directly from C, both callers, three simulation passes and positional sound calls.
+
 ## Height sample strength - 2026-12-17
 
 [Note 3224](WORKING_NOTES/3224-game-height-sample-strength-match-20261217.md) covers `func_15182FDC`, which projects a point into mesh coordinates and returns the strength for a height sample.

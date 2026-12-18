@@ -8,11 +8,7 @@ typedef struct {
 extern struct1AFC80Coefficient D_8008D058[];
 extern u8 D_800DDE54[];
 
-/* Vertex callbacks and remaining placeholders for asm/1AFC80.s. */
-
-s32 func_151827D0() {
-    return 0;
-}
+/* Height mesh simulation and vertex callbacks for asm/1AFC80.s. */
 
 typedef struct {
     u8 pad00[0x10];
@@ -27,7 +23,7 @@ typedef struct {
 } HeightMesh15182C5C;
 
 typedef struct {
-    f32 unused[2], height;
+    f32 acceleration, velocity, height;
 } HeightSample15182C5C;
 
 extern u8 D_800BE9C0;
@@ -89,16 +85,20 @@ f32 func_15182F58(s32 arg0, s32 arg1) {
 }
 
 typedef struct {
-    u8 pad00[0x14];
+    s32 active;
+    u8 pad04[0x10];
     f32 x, y, z;
     u8 pad20[8];
     f32 speed;
+    u8 pad2C[0x58];
+    u16 type;
+    u8 pad86[0x2A6];
 } HeightProbe15182FDC;
 
 typedef struct {
-    u8 pad00[12];
+    f32 bias, damping, coefficient;
     s16 minZ, maxX, yaw, mesh;
-    u8 pad14[4];
+    u8 pad14[3], cooldown;
 } HeightBounds15182FDC;
 
 extern HeightBounds15182FDC D_8008D050[];
@@ -142,4 +142,93 @@ s32 func_15182FDC(HeightProbe15182FDC *probe, s32 index, s32 channel) {
         return strength * 4 / 7;
     }
     return 0;
+}
+
+extern u8 D_800DDE50, D_8008D067[][24];
+extern s32 D_800BE9E4;
+extern HeightProbe15182FDC D_800CC2D0[];
+s32 func_150ADA20(void);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+
+/* Collect player forces once per channel, then advance the 38 interior samples three times. */
+void func_151827D0(void) {
+    s32 channel;
+    s32 j;
+    s32 i;
+    s32 pass;
+    s32 player;
+    s32 trigger;
+    s32 amount;
+    s32 left;
+    s32 right;
+    s32 force[39]; /* Indices 1 through 38 leave both end heights fixed. */
+    f32 bias;
+    f32 damping;
+
+    for (channel = 0; channel < D_800DDE50; channel++) {
+        bias = D_8008D050[D_800DDE54[channel]].bias;
+        damping = D_8008D050[D_800DDE54[channel]].damping;
+        player = 0;
+        trigger = 0;
+        for (i = 1; i < 39; i++) {
+            force[i] = 0;
+            for (j = 0; j < 4; j++) {
+                if (D_800CC2D0[j].active) {
+                    amount = func_15182FDC(&D_800CC2D0[j], i, channel);
+                    if (D_800CC2D0[j].type == 75) {
+                        amount *= 2;
+                    }
+                    force[i] += amount;
+                    if (amount) {
+                        player = j + 1;
+                    }
+                }
+            }
+        }
+
+        for (pass = 0; pass < 3; pass++) {
+            for (i = 1; i < 39; i++) {
+                left = D_800DDE60[channel][i - 1].height - D_800DDE60[channel][i].height;
+                right = D_800DDE60[channel][i + 1].height - D_800DDE60[channel][i].height;
+                D_800DDE60[channel][i].acceleration = left + right + bias;
+                D_800DDE60[channel][i].acceleration += force[i];
+                D_800DDE60[channel][i].velocity += D_800DDE60[channel][i].acceleration;
+                D_800DDE60[channel][i].velocity *= damping;
+                if (fabsf(D_800DDE60[channel][i].velocity) < 1.0f) {
+                    D_800DDE60[channel][i].velocity = 0.0f;
+                }
+            }
+            for (i = 1; i < 39; i++) {
+                D_800DDE60[channel][i].height += D_800DDE60[channel][i].velocity;
+                if (player && D_800DDE60[channel][i].velocity < -30.0f) {
+                    trigger = 1;
+                }
+            }
+
+            /* D_8008D067 addresses the cooldown byte in the 24-byte preset. */
+            if (!player) {
+                D_8008D067[D_800DDE54[channel]][0] = 0;
+            }
+            if (trigger && !D_8008D067[D_800DDE54[channel]][0]) {
+                D_8008D067[D_800DDE54[channel]][0] = (func_150ADA20() & 63) + 180;
+                if (D_800DDE54[channel] == 2 || D_800DDE54[channel] == 3) {
+                    func_10010F88((func_150ADA20() & 8) + 0x507, 24000, 0, 0, 0,
+                                  D_800CC2D0[player - 1].x, D_800CC2D0[player - 1].y,
+                                  D_800CC2D0[player - 1].z, 300, 800);
+                } else {
+                    func_10010F88(15, 24000, 0, 0, 0,
+                                  D_800CC2D0[player - 1].x, D_800CC2D0[player - 1].y,
+                                  D_800CC2D0[player - 1].z, 300, 800);
+                }
+            } else if (!trigger && D_8008D050[D_800DDE54[channel]].cooldown) {
+                /* Retail checks the countdown twice before the byte subtraction. */
+                if (D_8008D050[D_800DDE54[channel]].cooldown) {
+                    D_8008D050[D_800DDE54[channel]].cooldown -= D_800BE9E4;
+                }
+            }
+        }
+    }
 }
