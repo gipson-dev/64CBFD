@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Command text - 2026-12-18
+
+[Note 3286](WORKING_NOTES/3286-game-command-text-match-20261218.md) covers `func_15080828`. The 240-word text request builder matches with 213 direct words and 27 guarded scheduling changes.
+
+Total **5,250 / 5,527 (94.99%)**, Game **4,577 / 4,854 (94.29%)**, zero address drift. **277** Game functions remain. One more match reaches 95%.
+
+- [x] Verify the prefix, separator, event ordering, display flags and window request.
+
 ## Arc motion - 2026-12-18
 
 [Note 3285](WORKING_NOTES/3285-game-arc-motion-match-20261218.md) covers `func_1511EF40`. All 247 words match directly from C without guards.

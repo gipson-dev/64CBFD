@@ -94,8 +94,88 @@ void func_150807F4(u8 arg0, u8 arg1, s32 arg2) {
     }
 }
 
-s32 func_15080828() {
-    return 0;
+extern u8 D_800D2E40;
+void *func_1502B6BC(s32 *, s32, s32 *, s32, ...);
+s32 allocate_memory(s32, s32, s32, s32);
+u32 strlen(const char *);
+u8 *func_1516A7B0(u32, s32, s32, u32, void *, s32);
+
+typedef struct {
+    char *text;
+    u32 reserved;
+    u16 *sequence;
+    u32 bytes;
+} CommandText15080828;
+typedef struct {
+    u32 flags;
+    char *text;
+    u8 count, pad[15];
+    f32 *x, *y, *z;
+    s16 start, duration;
+    u8 red, green, blue, alpha;
+} TextRequest15080828;
+
+/* Build the command text and its parallel 16-bit event sequence.
+ * Normal requests can prepend entry 67 until its seen bit is set. */
+void func_15080828(s32 special) {
+    s32 pad;
+    s32 prefix;
+    s32 introLength;
+    s32 textLength;
+    char *text;
+    s32 total;
+    s32 introCount;
+    TextRequest15080828 *request;
+
+    if (!special) {
+        if (!(D_800D2E68 & 0x10)) prefix = 1;
+        else prefix = 0;
+    } else prefix = 0;
+    D_800D1944 = (s32)func_1502B6BC(NULL, 0, NULL, 3, 26, D_800BEAAB, D_800D1940);
+    if (!D_800D1944) return;
+    D_800D1994 = 0;
+    D_800D1998 = (s32)((CommandText15080828 *)D_800D1944)->sequence;
+    D_800D1995 = ((CommandText15080828 *)D_800D1944)->bytes >> 1;
+    if (prefix) {
+        D_800D1948 = (s32)func_1502B6BC(NULL, 0, NULL, 3, 26, D_800BEAAB, 67);
+        /* Retail rechecks the primary resource and assumes the prefix exists. */
+        if (!D_800D1944) return;
+        introLength = strlen(((CommandText15080828 *)D_800D1948)->text) + 1;
+        textLength = strlen(((CommandText15080828 *)D_800D1944)->text) + 1;
+        D_800D194C = allocate_memory(introLength + textLength + 1, 1, 0, 0);
+        bcopy(((CommandText15080828 *)D_800D1948)->text, (void *)D_800D194C, introLength);
+        /* Replace the first terminator with the inline separator. */
+        ((u8 *)D_800D194C)[introLength - 1] = 0xBD;
+        bcopy(((CommandText15080828 *)D_800D1944)->text, (u8 *)D_800D194C + introLength, textLength);
+        introCount = ((CommandText15080828 *)D_800D1948)->bytes >> 1;
+        total = D_800D1995 + introCount;
+        D_800D1998 = allocate_memory(total * 2, 1, 0, 0);
+        bcopy(((CommandText15080828 *)D_800D1948)->sequence, (void *)D_800D1998, introCount * 2);
+        bcopy(((CommandText15080828 *)D_800D1944)->sequence, introCount + (u16 *)D_800D1998, D_800D1995 * 2);
+        D_800D1995 = total;
+    } else D_800D1948 = 0;
+    D_800D1941 = 1;
+    text = prefix ? (char *)D_800D194C : ((CommandText15080828 *)D_800D1944)->text;
+    request = (TextRequest15080828 *)(u32)D_800D1958;
+    request->flags = 0x38013;
+    if (prefix || special || !(D_800D2E60[D_800D1940 >> 3] & (1 << (D_800D1940 & 7)))) {
+        if (!D_800D2E40) request->flags |= 0x60;
+    }
+    if (special || D_800D1940 == 66) request->flags |= 0x80;
+    D_800D1988 = 78.0f;
+    D_800D198C = 48.0f;
+    D_800D1990 = 9.0f;
+    request->text = text;
+    request->duration = 100;
+    request->count = 1;
+    request->start = 0;
+    request->alpha = 0;
+    request->x = &D_800D1988;
+    request->y = &D_800D198C;
+    request->z = &D_800D1990;
+    request->red = 255; request->green = 255; request->blue = 255;
+    D_800D1950 = (s32)func_1516A7B0(0, 0, 0, (u32)func_150807F4, request, 0);
+    ((u8 *)D_800D1950)[0x14] = 0;
 }
 
 void func_15080BE8(void) {
