@@ -384,6 +384,80 @@ s32 func_15131DEC(u8 *record, s32 event) {
     return 1;
 }
 
-s32 func_15131EE4() {
-    return 0;
+typedef struct {
+    u32 flags00, zero04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    struct17 first, second, third;
+    f32 acceleration;
+    u32 flags58, zero5C;
+    u8 value60, value61, value62;
+    s8 value63, value64, value65;
+    u8 value66, pad67;
+    u8 pad68[8];
+} EffectDefinition15131EE4;
+typedef struct { f32 time, duration, scale, opacity, falloff; } Fade15131EE4;
+extern f32 D_800A3850;
+extern struct17 D_800A5480;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void *memcpy(void *, const void *, u32);
+
+/* Create an effect whose scale and quadratic fade are advanced by func_15131DEC. */
+u8 *func_15131EE4(struct17 *position, f32 scale, u8 priority, s32 context) {
+    EffectDefinition15131EE4 p;
+    Fade15131EE4 fade;
+    u8 *effect;
+    s32 mirror;
+    s32 flip;
+
+    fade.time = 0.0f;
+    fade.scale = D_800A3850 * scale;
+    fade.duration = func_150ADA68() * 2.0f + 5.0f;
+    fade.opacity = func_150ADA68() * 15.0f + 240.0f;
+    fade.falloff = fade.opacity / (fade.duration * fade.duration);
+    p.rgba18[3] = (u32)fade.opacity;
+    p.paletteIndex = 105;
+    p.code08 = 0x4417;
+    p.flags00 = 0x200004;
+    p.zero04 = 1;
+    p.zero0C = 0;
+    p.zero10 = 0;
+    p.rgba18[0] = 255;
+    p.rgba18[1] = 255;
+    p.rgba18[2] = 255;
+    p.rgba14[3] = 255;
+    p.rgba14[0] = 255;
+    p.rgba14[1] = 255;
+    p.rgba14[2] = 255;
+    p.value1C = 255;
+    p.first = *position;
+    p.second = D_800A5480;
+    p.value1E = 1;
+    p.value20 = 255;
+    p.value22 = 1;
+    p.scale = 1.0f;
+    flip = (func_150ADA20() & 1) ? 0x40 : 0;
+    mirror = (func_150ADA20() & 1) ? 0x80 : 0;
+    p.flags58 = mirror | 0x4C000 | flip;
+    p.value60 = 6;
+    p.value61 = 6;
+    p.value62 = 39;
+    p.value63 = -1;
+    p.value64 = -1;
+    p.value65 = 0;
+    p.zero5C = 0;
+    p.value66 = 255;
+    p.third = D_800A5480;
+    p.lifetime = 300;
+    p.extentX = p.extentY = p.acceleration = 0.0f;
+    effect = func_15130280(&p, 1, NULL, sizeof(fade), priority, context);
+    if (effect != NULL) {
+        memcpy(effect + 0xA8, &fade, sizeof(fade));
+    }
+    return effect;
 }

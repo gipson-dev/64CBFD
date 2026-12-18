@@ -1,5 +1,13 @@
 # Update Log
 
+## Quadratic fade creation - 2026-12-17
+
+[Note 3227](WORKING_NOTES/3227-game-quadratic-fade-match-20261217.md) covers `func_15131EE4`, which creates the effect and five-float payload consumed by `func_15131DEC`.
+
+Total **5,191 / 5,527 (93.92%)**, Game **4,518 / 4,854 (93.08%)**, zero address drift. **60 more** matches reach 95%.
+
+- [x] Verify all 186 words directly from C, both retail call sites and the 20-byte payload copy.
+
 ## Directional particle burst - 2026-12-17
 
 [Note 3226](WORKING_NOTES/3226-game-particle-direction-burst-match-20261217.md) covers `func_150B5088`, which scatters particles around a stored direction and decrements the burst counter.
