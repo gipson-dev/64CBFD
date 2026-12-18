@@ -132,8 +132,71 @@ s32 func_15184DF0(s32 actorIndex, s32 recordIndex, f32 *x, f32 *y, f32 *z) {
 }
 
 
-s32 func_15184FA4() {
-    return 0;
+extern u8 *D_800DF088;
+extern Gfx D_8008D448[];
+extern u16 D_800DF0D0[];
+extern Vp D_8008D3E8;
+extern u8 D_800BE9C0;
+extern Mtx D_800DF2F8[][2];
+extern Mtx D_89470;
+extern s16 D_80082FA6;
+s32 func_1506196C(u8 *, s32);
+Gfx *func_1502CCFC(Gfx *, s32, s32, u8 *, s32, s32 *, s32, s32);
+Gfx *func_1501A680(Gfx *);
+s32 func_1501A490(Gfx *, s16, s32, s32, s32, s32);
+Gfx *func_1510B7B4(Gfx *, s32);
+
+/* Render the actor into a 64 by 64 image, then restore the view. */
+Gfx *func_15184FA4(Gfx *dl, s32 index, s32 camera, s32 view) {
+    s32 filterLevel;
+    s32 parameters[3];
+    Gfx *sync;
+    struct127 *actor;
+
+    actor = &D_800CC2D0[index];
+    filterLevel = actor->unk127 == 255 ? actor->pad1C8 + 1 : actor->pad1C8;
+    sync = dl++;
+    sync->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
+    sync->words.w1 = 0;
+    gDPSetColorImage(dl++, G_IM_FMT_CI, G_IM_SIZ_8b, 64, D_800DF088);
+    gSPDisplayList(dl++, D_8008D448);
+    gSPPerspNormalize(dl++, D_800DF0D0[camera]);
+    gSPViewport(dl++, &D_8008D3E8);
+    gSPMatrix(dl++, &D_800DF2F8[camera][D_800BE9C0], G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix(dl++, &D_89470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    parameters[0] = parameters[1] = parameters[2] = 0;
+    dl = func_1502CCFC(dl, index, view, (u8 *)actor->unk1D4,
+                      func_1506196C((u8 *)actor, view), parameters, 3, 1);
+    gSPTexture(dl++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+    gDPPipeSync(dl++);
+    /* Level zero samples the image twice. Level one samples it once. */
+    if (filterLevel < 2) {
+        gDPSetCombineMode(dl++, G_CC_DECALRGB, G_CC_DECALRGB);
+        gDPSetPrimColor(dl++, 0, 0, 255, 255, 255, 255);
+        gDPSetOtherMode(dl++, 0x003C3F, 0x0F0A4000);
+        gDPLoadTextureBlock(dl++, D_800DF088, G_IM_FMT_I, G_IM_SIZ_8b,
+                            64, 64, 0, G_TX_WRAP, G_TX_WRAP, 6, 6, 0, 0);
+        gSPTextureRectangle(dl++, 0, 0, 63 << 2, 63 << 2, G_TX_RENDERTILE,
+                            16, 16, 1 << 10, 1 << 10);
+        if (filterLevel == 0) {
+            sync = dl++;
+            sync->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
+            sync->words.w1 = 0;
+            gDPLoadTextureBlock(dl++, D_800DF088, G_IM_FMT_I, G_IM_SIZ_8b,
+                                64, 64, 0, G_TX_WRAP, G_TX_WRAP, 6, 6, 0, 0);
+            gSPTextureRectangle(dl++, 0, 0, 63 << 2, 63 << 2, G_TX_RENDERTILE,
+                                16, 16, 1 << 10, 1 << 10);
+        }
+        sync = dl++;
+        sync->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
+        sync->words.w1 = 0;
+    }
+    gSPSetGeometryMode(dl++, G_ZBUFFER | G_SHADING_SMOOTH);
+    dl = func_1501A680(dl);
+    dl = (Gfx *)func_1501A490(dl, D_80082FA6, 0, 0, 0, 0);
+    dl = func_1510B7B4(dl, view);
+    actor->unk123 = 1;
+    return dl;
 }
 
 /* Interpolate the Y=Z crossing and advance the output vertex cursor. */

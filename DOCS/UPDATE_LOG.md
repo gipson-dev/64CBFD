@@ -1,5 +1,13 @@
 # Update Log
 
+## Actor image renderer - 2026-12-18
+
+[Note 3255](WORKING_NOTES/3255-game-actor-image-renderer-match-20261218.md) covers `func_15184FA4`, which renders an actor into a 64 by 64 image and restores the view.
+
+Total **5,219 / 5,527 (94.43%)**, Game **4,546 / 4,854 (93.65%)**, zero address drift. **32 more** matches reach 95%.
+
+- [x] Verify zero, one and two texture passes, the returned display-list pointer and all 300 words.
+
 ## Lens corner constructor - 2026-12-18
 
 [Note 3254](WORKING_NOTES/3254-game-lens-corner-constructor-match-20261218.md) covers `func_151CAD28`, which creates four corner sprites and an optional framebuffer lens record.

@@ -59794,3 +59794,6 @@ generated_1E6260,func_151B8DB0,0x370,0xE7AE0060,0xE7AE0064,-,-,Restore independe
 generated_1E6260,func_151B8DB0,0x374,0xE7AE0064,0x27A90168,-,-,Restore independent oscillator descriptor scheduling,,,false
 generated_1E6260,func_151B8DB0,0x448,0x8FAE0104,0x8FAE0040,-,-,Save payload address instead of record base for child store,,,false
 generated_1E6260,func_151B8DB0,0x44C,0xADC2001C,0xADC20004,-,-,Save payload address instead of record base for child store,,,false
+generated_1B1600,func_15184FA4,0x434,0x26100008,0xAC490000,-,-,Advance the cursor after both independent final pipe sync stores,,,false
+generated_1B1600,func_15184FA4,0x438,0xAC490000,0xAC400004,-,-,Advance the cursor after both independent final pipe sync stores,,,false
+generated_1B1600,func_15184FA4,0x43C,0xAC400004,0x26100008,-,-,Advance the cursor after both independent final pipe sync stores,,,false
