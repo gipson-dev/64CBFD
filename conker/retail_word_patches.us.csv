@@ -59925,3 +59925,49 @@ generated_1E0560,func_151B42A4,0x234,0xE7BE00F0,0x27B400B8,-,-,Schedule arc setu
 generated_1E0560,func_151B42A4,0x38C,0x460A1402,0x46025402,-,-,Restore retail multiply operand order for point offset,,,false
 generated_1E0560,func_151B42A4,0x3A0,0x46081482,0x46024482,-,-,Restore retail multiply operand order for point offset,,,false
 generated_1E0560,func_151B42A4,0x3B8,0x46061502,0x46023502,-,-,Restore retail multiply operand order for point offset,,,false
+generated_1E0560,func_151B3FDC,0x068,0xE7B0005C,0xC7A80110,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x06C,0x45010006,0xE7B0005C,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x070,0x460E8681,0x45010006,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x074,0x4600D005,0x460E8681,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x078,0x4600903C,0x4600D005,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x07C,0x00000000,0x4600903C,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x080,0x45020084,0x00000000,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x084,0x24020001,0x45020083,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x088,0x4481C000,0x24020001,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x08C,0xC7A80110,0x4481C000,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x090,0x3C013F80,0x00000000,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x0A0,0x00000000,0x46061400,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x0A4,0x4618D102,0x3C013F80,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x0A8,0x46061400,0x4618D102,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x0AC,0x460A6480,0x46101181,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x0B4,0x46101181,0x460A6480,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x0B8,0xE7B20104,0xE7A600F4,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x0C0,0xE7A600F4,0xE7B20104,-,-,Schedule delta Y reload and midpoint operations around horizontal tests,,,false
+generated_1E0560,func_151B3FDC,0x17C,0xE7A40068,0xE7A40064,-,-,Retain retail stack slots for squared separation and radius,,,false
+generated_1E0560,func_151B3FDC,0x19C,0xE7AA0074,0xE7AA0068,-,-,Retain retail stack slots for squared separation and radius,,,false
+generated_1E0560,func_151B3FDC,0x1A0,0xC7AA0074,0xC7AA0068,-,-,Retain retail stack slots for squared separation and radius,,,false
+generated_1E0560,func_151B3FDC,0x1B8,0xC7A80074,0xC7A80068,-,-,Retain retail stack slots for squared separation and radius,,,false
+generated_1E0560,func_151B3FDC,0x224,0x3C010000,0x26310018,R_MIPS_HI16:.rodata,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x22C,0x26310018,0x3C010000,-,R_MIPS_HI16:.rodata,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x230,0x26520018,0x461A2302,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x234,0x461A2302,0xC7A40100,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x238,0xC7A40100,0x46161202,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x23C,0x46161202,0x00000000,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x240,0x00000000,0x46186182,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x244,0x46186182,0x46064381,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x248,0x46064381,0x461E7282,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x24C,0x461E7282,0x46045200,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x250,0x46045200,0x46181182,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x254,0x46181182,0x00000000,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x258,0x00000000,0x46166282,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x25C,0x46166282,0xE6080000,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x260,0xE6080000,0xC7A80104,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x264,0xC7A80104,0x460A3101,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x268,0x460A3101,0x461C7282,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x26C,0x461C7282,0x46082180,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x270,0x46082180,0xE6060004,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x274,0xE6060004,0xC7A40108,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x278,0xC7A40108,0x46045200,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x27C,0x46045200,0xE6080008,-,-,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x280,0xE6080008,0xC4260004,-,R_MIPS_LO16:.rodata,Advance point pointer after writing coordinates and schedule angle constant,,,false
+generated_1E0560,func_151B3FDC,0x284,0xC4260004,0x26520018,R_MIPS_LO16:.rodata,-,Advance point pointer after writing coordinates and schedule angle constant,,,false

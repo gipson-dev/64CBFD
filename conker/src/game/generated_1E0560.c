@@ -419,8 +419,64 @@ s32 func_151B3F28(u8 *actor, f32 *output, u8 enabled) {
     return result;
 }
 
-s32 func_151B3FDC() {
-    return 0;
+/* Place ten points on an arc, falling back to a line for short radii. */
+s32 func_151B3FDC(u8 *actor) {
+    /* Keep IDO stack homes for the centered endpoints and squared lengths. */
+    OwnerRibbonPosition32C8 delta, midpoint, first, last;
+    f32 length, cosine, inverse, sine, pad0, horizontal, vertical;
+    f32 nz, nx, pad1, unitX, unitY, along, rise, halfLength;
+    f32 angle, norm, pad2[2], radius;
+    f32 projected, pad3[4];
+    OwnerPointRecord3A7C *point, *cursor;
+    s32 index;
+    f32 squared, limit;
+
+    delta.x = ((OwnerPoints3A7C *)actor)->end.x - ((OwnerPoints3A7C *)actor)->start.x;
+    delta.y = ((OwnerPoints3A7C *)actor)->end.y - ((OwnerPoints3A7C *)actor)->start.y;
+    delta.z = ((OwnerPoints3A7C *)actor)->end.z - ((OwnerPoints3A7C *)actor)->start.z;
+    if (0.0001f < fabsf(delta.x) || 0.0001f < fabsf(delta.z)) {
+        midpoint.x = ((OwnerPoints3A7C *)actor)->start.x + delta.x * 0.5f;
+        midpoint.y = ((OwnerPoints3A7C *)actor)->start.y + delta.y * 0.5f;
+        midpoint.z = ((OwnerPoints3A7C *)actor)->start.z + delta.z * 0.5f;
+        first.x = ((OwnerPoints3A7C *)actor)->start.x - midpoint.x;
+        first.y = ((OwnerPoints3A7C *)actor)->start.y - midpoint.y;
+        first.z = ((OwnerPoints3A7C *)actor)->start.z - midpoint.z;
+        last.x = ((OwnerPoints3A7C *)actor)->end.x - midpoint.x;
+        last.y = ((OwnerPoints3A7C *)actor)->end.y - midpoint.y;
+        last.z = ((OwnerPoints3A7C *)actor)->end.z - midpoint.z;
+        inverse = 1.0f / sqrtf(delta.x * delta.x + delta.z * delta.z);
+        nz = delta.z * inverse;
+        nx = delta.x * inverse;
+        horizontal = (last.z * nz + last.x * nx) - (first.z * nz + first.x * nx);
+        vertical = last.y - first.y;
+        norm = horizontal * horizontal + vertical * vertical;
+        length = sqrtf(norm);
+        inverse = 1.0f / length;
+        halfLength = length * 0.5f;
+        unitX = horizontal * inverse;
+        unitY = vertical * inverse;
+        squared = *(f32 *)(actor + 0x138);
+        limit = norm * 0.25f;
+        if (squared < limit) {
+            return func_151B3A7C(actor);
+        }
+        radius = sqrtf(squared - limit);
+        angle = 0.0f;
+        index = 0;
+        for (point = ((OwnerPoints3A7C *)actor)->points; index < 0xF0; index += 0x18, point++) {
+            cursor = point;
+            sine = sinf(angle);
+            cosine = cosf(angle);
+            along = halfLength * cosine;
+            rise = radius * sine;
+            projected = along * unitX - rise * unitY;
+            cursor->position.x = projected * nx + midpoint.x;
+            cursor->position.y = (along * unitY - rise * unitX) + midpoint.y;
+            cursor->position.z = projected * nz + midpoint.z;
+            angle += 0.34906587f;
+        }
+    }
+    return 1;
 }
 
 extern f32 D_800BE9A4;

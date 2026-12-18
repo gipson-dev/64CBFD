@@ -1,5 +1,13 @@
 # Working Notes
 
+## Position-only arc update - 2026-12-18
+
+[Note 3269](WORKING_NOTES/3269-game-position-arc-match-20261218.md) covers `func_151B3FDC`, slot 2 of D_8008FAF8.
+
+Total **5,233 / 5,527 (94.68%)**, Game **4,560 / 4,854 (93.94%)**, zero address drift. **18 more** matches reach 95%.
+
+- [x] Verify all ten point positions, unchanged velocities and the full-width fallback result.
+
 ## Ten-point arc update - 2026-12-18
 
 [Note 3268](WORKING_NOTES/3268-game-arc-points-match-20261218.md) covers `func_151B42A4`, the arc callback selected by slot 3 of D_8008FAF8.
