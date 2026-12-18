@@ -133,7 +133,67 @@ void func_150F568C(s32 arg0) {
     func_15179008(0);
 }
 
-s32 func_150F56B0() {
+extern s32 D_80090274[];
+extern f32 D_800A1B3C, D_800A1B40, D_800A1B44, D_800A1B48, D_800A1B4C;
+
+typedef struct {
+    u8 pad[8];
+    f32 frame;
+} NodeFrameSource;
+
+/* Select the node value from the actor's animation frame. */
+s32 func_150F56B0(u8 *node, u8 *actor) {
+    NodeFrameSource *source;
+    s32 index;
+    f32 t;
+
+    source = *(NodeFrameSource **)(actor + 0x2D0);
+    if (source == NULL) {
+        return 0;
+    }
+    index = 6;
+    if (*(u16 *)(actor + 0x84) == 0xAE) {
+        if ((source->frame >= 36.0f) && (source->frame <= 51.0f)) {
+            t = source->frame - 36.0f;
+            t *= 0.0625f;
+            t = 1.0f - t;
+            index = (s32) (6.0f * t);
+        } else if ((source->frame > 51.0f) && (source->frame <= 54.0f)) {
+            index = 0;
+        } else if ((source->frame > 54.0f) && (source->frame <= 60.0f)) {
+            t = source->frame - 54.0f;
+            t *= D_800A1B3C;
+            index = (s32) (6.0f * t);
+        } else if ((source->frame > 60.0f) && (source->frame <= 65.0f)) {
+            t = source->frame - 60.0f;
+            t *= D_800A1B40;
+            index = (s32) (2 * t) + 7;
+        } else if ((source->frame > 65.0f) && (source->frame <= 67.0f)) {
+            t = source->frame - 65.0f;
+            t *= D_800A1B44;
+            t = 1.0f - t;
+            index = (s32) (2 * t) + 7;
+        } else if ((source->frame > 67.0f) && (source->frame <= 70.0f)) {
+            t = source->frame - 67.0f;
+            t *= 0.25f;
+            t = 1.0f - t;
+            index = (s32) (2 * t) + 4;
+        } else if ((source->frame > 70.0f) && (source->frame <= 74.0f)) {
+            t = source->frame - 70.0f;
+            t *= D_800A1B48;
+            index = (s32) (2 * t) + 4;
+        } else if ((source->frame > 74.0f) && (source->frame <= 119.0f)) {
+            t = source->frame - 74.0f;
+            t *= D_800A1B4C;
+            index = (s32) (2 * t) + 7;
+        } else if ((source->frame > 119.0f) && (source->frame <= 150.0f)) {
+            t = source->frame - 119.0f;
+            t *= 0.03125f;
+            t = 1.0f - t;
+            index = (s32) (2 * t) + 7;
+        }
+    }
+    *(s16 *)(node + 0x18) = D_80090274[index];
     return 0;
 }
 

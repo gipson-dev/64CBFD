@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Node frame lookup - 2026-12-17
+
+[Note 3212](WORKING_NOTES/3212-game-node-frame-match-20261217.md) covers `func_150F56B0`. All 24 functions in `generated_1228D0.c` now match retail.
+
+Total **5,176 / 5,527 (93.65%)**, Game **4,503 / 4,854 (92.77%)**, zero address drift. **75 more** matches reach 95%.
+
+- [x] Verify callback slot 4 and the frame boundaries for actor type 0xAE.
+- [ ] Keep the dispatcher `func_15030468` open until its own implementation matches.
+
 ## Vertex palette interpolation - 2026-12-17
 
 [Note 3211](WORKING_NOTES/3211-game-vertex-palette-match-20261217.md) covers `func_1501B660`. All three functions in `generated_487D0.c` now match retail.
