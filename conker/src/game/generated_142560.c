@@ -465,8 +465,85 @@ void func_151163C0(u8 *state) {
     *(f32 *)(state + 0x60) = angle - previousAngle;
 }
 
-s32 func_1511650C() {
-    return 0;
+s32 func_15116888(s32, s32, void *, void *);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_1000F91C(u16, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_100111C8(u16);
+extern f64 D_800A2FB8;
+extern f32 D_800A2FC0, D_800A2FC4, D_800A2FC8, D_800A2FCC, D_800A2FD0;
+
+typedef struct {
+    u8 pad[16];
+    s16 x, y, z;
+    u8 pad16[38];
+    union {s32 word; s16 high;} velocity;
+    u8 pad40[15], flags, pad50[20];
+    f32 speed;
+    u8 pad68[12];
+    u16 sound;
+    u8 pad76[6];
+    s32 scratch, timer;
+} Motion1511650C;
+
+/* Dampen the signed high half while preserving the fractional bits.
+ * Sample speed after integration and use its sign to gate the sound. */
+void func_1511650C(Motion1511650C *m, s32 flags, s32 id, f32 range) {
+    s32 impulse, v, delta;
+    f32 level;
+    u32 volume;
+    if (!(m->flags & 4)) impulse = 0;
+    else impulse = func_15116888(m->x, m->z, &m->scratch, D_800CC2D0) >> 3;
+    if ((flags & 1) && impulse < 0) impulse = 0;
+    v = m->velocity.high;
+    v += impulse;
+    if (impulse) m->timer = 0;
+    delta = v * D_800A2FB8;
+
+    if (m->timer <= 0) {
+        v += delta;
+        if (v > 0) {
+            if (--v <= 0) {
+                if (!impulse) {
+                    if (!m->timer) m->timer = 20;
+                    else { m->timer = 0; v = 0; }
+                } else v = 0;
+            }
+        } else if (v < 0) {
+            if (++v >= 0) {
+                if (!impulse) {
+                    if (!m->timer) m->timer = 20;
+                    else { m->timer = 0; v = 0; }
+                } else v = 0;
+            }
+        }
+    } else if (m->timer > 0) {
+        if (v > 0) {
+            v++;
+            if ((m->timer -= D_800BE9E4) <= 0) m->timer = -1;
+        } else {
+            v--;
+            if ((m->timer -= D_800BE9E4) <= 0) m->timer = -1;
+        }
+    }
+    v = (u32)v << 16;
+    m->velocity.word = (m->velocity.word & 0xFFFF) | v;
+    func_1511515C((u8 *)m);
+    if (id) {
+        f32 pitchRange = range;
+        level = fabsf(m->speed) * D_800A2FC0;
+        if (level > 1.0f) level = 1.0f;
+        volume = D_800A2FC4 * level + D_800A2FC8;
+        level = level * pitchRange - 500.0f;
+        if (!m->sound) {
+            if (m->speed > D_800A2FCC)
+                m->sound = func_10010F88(id, volume, level, 0, -1, m->x, m->y, m->z, 1000, 6000);
+        } else if (m->speed > D_800A2FD0) {
+            func_1000F91C(m->sound, volume, level, 0, -1, m->x, m->y, m->z, 200, 2000);
+        } else {
+            func_100111C8(m->sound);
+            m->sound = 0;
+        }
+    }
 }
 
 #include "structs.h"

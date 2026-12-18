@@ -60789,3 +60789,35 @@ generated_1A5440,func_151787AC,0x3A0,0x2509FFD8,0x258DFFD8,-,-,Normalize tracker
 generated_1A5440,func_151787AC,0x3A4,0xA6690032,0xA66D0032,-,-,Normalize tracker temporary register lifetimes,,,false
 generated_1A5440,func_151787AC,0x3A8,0x866A0032,0x866E0032,-,-,Normalize tracker temporary register lifetimes,,,false
 generated_1A5440,func_151787AC,0x3AC,0x29410320,0x29C10320,-,-,Normalize tracker temporary register lifetimes,,,false
+generated_142560,func_1511650C,0x090,0x4620540D,0x4620548D,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x094,0x44058000,0x44059000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1A0,0x44817000,0x44818000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1A8,0xC60C0064,0xC60E0064,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1B0,0xC4320000,0xC4240000,R_MIPS_LO16:D_800A2FC0,R_MIPS_LO16:D_800A2FC0,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1B4,0x46006005,0x46007005,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1BC,0x46120082,0x46040302,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1C0,0x4602703C,0x460C803C,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1D0,0x46007086,0x46008306,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1D4,0xC4240000,0xC4260000,R_MIPS_LO16:D_800A2FC4,R_MIPS_LO16:D_800A2FC4,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1DC,0xC4280000,0xC42A0000,R_MIPS_LO16:D_800A2FC8,R_MIPS_LO16:D_800A2FC8,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1E0,0x46022182,0x460C3202,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1EC,0x46083280,0x460A4480,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x1FC,0x46005424,0x46009124,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x210,0x44028000,0x44022000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x214,0x44818000,0x44812000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x21C,0x46105401,0x46049101,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x228,0x46008424,0x46002124,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x240,0x44028000,0x44022000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x258,0x44028000,0x44022000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x26C,0xC7B20044,0xC7A60044,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x278,0x46121102,0x46066202,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x27C,0x44813000,0x44815000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x288,0x46062081,0x460A4301,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x290,0xC4280000,0xC4320000,R_MIPS_LO16:D_800A2FCC,R_MIPS_LO16:D_800A2FCC,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x29C,0x460C403C,0x460E903C,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x2B8,0x4600128D,0x4600610D,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x2C8,0x44065000,0x44062000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x2F8,0xC4300000,0xC4260000,R_MIPS_LO16:D_800A2FD0,R_MIPS_LO16:D_800A2FD0,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x304,0x460C803C,0x460E303C,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x31C,0x4600148D,0x4600620D,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
+generated_142560,func_1511650C,0x32C,0x44069000,0x44064000,-,-,Normalize velocity and sound floating-point register lifetimes,,,false
