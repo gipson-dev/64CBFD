@@ -61089,3 +61089,19 @@ game_15B200,func_1512DEA4,0x164,0xE44A0008,0xE7AA005C,-,-,Fold V0 plus displacem
 game_15B200,func_1512DEA4,0x16C,0xC4440000,0xC7A40054,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
 game_15B200,func_1512DEA4,0x180,0xC4480004,0xC7A80058,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
 game_15B200,func_1512DEA4,0x190,0xC44A0008,0xC7AA005C,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+generated_19A8B0,func_1516FE1C,0x000,0x27BDFED8,0x27BDFF00,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
+generated_19A8B0,func_1516FE1C,0x030,0xAFA60130,0xAFA60108,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
+generated_19A8B0,func_1516FE1C,0x034,0xAFA70134,0xAFA7010C,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
+generated_19A8B0,func_1516FE1C,0x08C,0x1000000C,0x1000000A,-,-,Shorten branch over the folded address and move,,,false
+generated_19A8B0,func_1516FE1C,0x094,0x25030014,0x251E0014,-,-,Split actor address in S8 directly and schedule both signed halfwords,,,false
+generated_19A8B0,func_1516FE1C,0x098,0x0003BC03,0x001EBC03,-,-,Split actor address in S8 directly and schedule both signed halfwords,,,false
+generated_19A8B0,func_1516FE1C,0x09C,0x0003F400,0x0017CC00,-,-,Split actor address in S8 directly and schedule both signed halfwords,,,false
+generated_19A8B0,func_1516FE1C,0x0A0,0x0017CC00,0x001E5400,-,-,Split actor address in S8 directly and schedule both signed halfwords,,,false
+generated_19A8B0,func_1516FE1C,0x0A4,0x001E5403,0x0019BC03,-,-,Split actor address in S8 directly and schedule both signed halfwords,,,false
+generated_19A8B0,func_1516FE1C,0x0A8,0x27AB0120,0x27AB0120,-,-,Fold the stack anchor into the inherited word load at incoming SP minus four,,,true
+generated_19A8B0,func_1516FE1C,0x0AC,0x0019BC03,0x000AF403,-,-,Split actor address in S8 directly and schedule both signed halfwords,,,false
+generated_19A8B0,func_1516FE1C,0x0B0,0x0140F025,0x0140F025,-,-,Split actor address in S8 directly and schedule both signed halfwords,,,true
+generated_19A8B0,func_1516FE1C,0x0BC,0x8D720004,0x8FB200FC,-,-,Fold the stack anchor into the inherited word load at incoming SP minus four,,,false
+generated_19A8B0,func_1516FE1C,0x100,0x93AF0133,0x93AF010B,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
+generated_19A8B0,func_1516FE1C,0x104,0x8FB80134,0x8FB8010C,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false
+generated_19A8B0,func_1516FE1C,0x21C,0x27BD0128,0x27BD0100,-,-,Remove unused overlay frame padding while retaining argument home addresses,,,false

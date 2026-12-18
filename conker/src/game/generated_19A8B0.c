@@ -671,8 +671,67 @@ s32 func_1516FD50(u8 *record) {
     return 0;
 }
 
-s32 func_1516FE1C() {
-    return 0;
+extern struct127 D_800CC2D0[26];
+#if !defined(__sgi) || defined(__GNUC__)
+extern s32 pairedOverlayStackWord(s32 byteOffset);
+#endif
+
+/* Submit both actor overlays. Only the first non-interacting overlay
+ * inherits its preset from the word just below the incoming guest SP. */
+void func_1516FE1C(s32 index, s32 width, s32 alpha, s32 extra) {
+#if defined(__sgi) && !defined(__GNUC__)
+    u32 frameTop[2];
+#endif
+    struct127 *actor = &D_800CC2D0[index];
+    s32 adjust;
+    s32 flags;
+    s32 preset;
+    s32 i;
+    s16 first;
+    s16 second;
+
+    if (actor->interaction_state == 1) {
+        first = 4;
+        second = 0;
+        preset = 25;
+        flags = 1;
+    } else {
+#if defined(__sgi) && !defined(__GNUC__)
+        first = (s32)((u32)actor + 0x14) >> 16;
+        second = (u32)actor + 0x14;
+#else
+        /* The packet contains halves of an N64 address, even on a 64-bit host. */
+        u32 address = 0x800CC2D0U + (u32)index * 0x32C + 0x14;
+        first = (s16)(address >> 16);
+        second = (s16)address;
+#endif
+        index = 255;
+        flags = 33;
+#if defined(__sgi) && !defined(__GNUC__)
+        /* IDO o32 places this anchor at entry SP - 8. */
+        preset = *(volatile s32 *)((u32)frameTop + 4);
+#else
+        preset = pairedOverlayStackWord(-4);
+#endif
+    }
+    adjust = 0;
+    for (i = 0; i < 2; i++) {
+        if (i == 1) {
+            preset = 27;
+            adjust = 8;
+        }
+        func_1516D99C(
+            first, second, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, adjust, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 170, 170, 170,
+            170, width, 30, 0, index, 30, 360, 24, flags, 4,
+            0, 1, 0, 0, 0, preset, 0,
+#if defined(__sgi) && !defined(__GNUC__)
+            ((u8 *)&alpha)[3], extra);
+#else
+            (u8)alpha, extra);
+#endif
+    }
 }
 
 /* Write a random direction; flag 0x40 restricts the polar-angle range. */

@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Paired actor overlays - 2026-12-18
+
+[Note 3301](WORKING_NOTES/3301-game-paired-overlay-match-20261218.md) covers `func_1516FE1C`. Both 49-argument submissions now match retail, including the first preset inherited from the guest stack when the actor state differs from one.
+
+Total **5,264 / 5,526 (95.26%)**, Game **4,591 / 4,853 (94.60%)**, zero address drift. **262** Game functions remain.
+
+- [x] Verify both packets, callback changes to argument homes, and the original caller.
+- [ ] Supply `pairedOverlayStackWord(-4)` from the guest context before native port integration.
+
 ## Line camera - 2026-12-18
 
 [Note 3300](WORKING_NOTES/3300-game-line-camera-match-20261218.md) covers `func_1512DEA4`. The camera update now preserves the incoming guest stack offsets used for kinds 4 through 255. All 166 instructions and the alignment word match retail.
