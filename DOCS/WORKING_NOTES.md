@@ -1,5 +1,13 @@
 # Working Notes
 
+## Effect payload - 2026-12-18
+
+[Note 3243](WORKING_NOTES/3243-game-effect-payload-match-20261218.md) covers `func_1514B8E4`, which creates an effect and copies 80 bytes of parameters after successful allocation.
+
+Total **5,207 / 5,527 (94.21%)**, Game **4,534 / 4,854 (93.41%)**, zero address drift. **44 more** matches reach 95%.
+
+- [x] Verify both call sites, the tag width, 201 emitted words and both groups of floating constants.
+
 ## Framebuffer lens - 2026-12-18
 
 [Note 3242](WORKING_NOTES/3242-game-framebuffer-lens-match-20261218.md) covers `func_151CB110`, the callback that snapshots a 24×24 tile and draws four mirrored samples per step.

@@ -809,7 +809,7 @@ typedef struct {
     u8 flags;
 } RangedEffect151A9634;
 typedef struct { f32 scale; s16 lifetime; u16 retained; } EffectExtra151A9634;
-u8 *func_1514B8E4(f32 *, f32 *, s16, u8, void *, f32, f32, f32, u8, u8, u8, u8, u8, s16, s16, s32, u8, s32);
+u8 *func_1514B8E4(f32 *, f32 *, s16, u8, void *, f32, f32, f32, u8, u8, u8, s32, u8, s16, s16, s32, u8, s32);
 /* Create an effect from the owner's randomized ranges and copy its extra values. */
 void func_151A9634(u8 *owner, f32 *position, s32 unused2, s32 unused3) {
     f32 ranges[2];
