@@ -60330,3 +60330,28 @@ generated_1F4650,func_151C9740,0x350,0x93B90086,0x93B9007E,-,-,Restore elevated 
 generated_1F4650,func_151C9740,0x354,0x8FA400A0,0x8FA40098,-,-,Restore elevated burst frame and stack offsets,,,false
 generated_1F4650,func_151C9740,0x368,0x8FA600A8,0x8FA600A0,-,-,Restore elevated burst frame and stack offsets,,,false
 generated_1F4650,func_151C9740,0x374,0x27BD00A0,0x27BD0098,-,-,Restore elevated burst frame and stack offsets,,,false
+generated_11C2B0,func_150EEF80,0x22C,0x3C010000,0x8FA30170,R_MIPS_HI16:D_800A1818,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x230,0xC42A0000,0x3C010000,R_MIPS_LO16:D_800A1818,R_MIPS_HI16:D_800A1818,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x234,0x3C014220,0xC42A0000,-,R_MIPS_LO16:D_800A1818,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x238,0x8FA30170,0x3C014220,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x264,0xA3A00088,0xE7A00080,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x268,0xA3AA0090,0xE7A00084,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x26C,0xA3AD0091,0xA3A00088,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x270,0xA3AC0092,0xA3AA0090,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x274,0xA3A90093,0xA3AD0091,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x278,0xA3A00098,0xA3AC0092,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x27C,0xA3AE0099,0xA3A90093,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x280,0xE7B4009C,0xA3A00098,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x284,0xE7B400A0,0xA3AE0099,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x288,0xE7B400A4,0xE7B4009C,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x28C,0xE7B400A8,0xE7B400A0,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x290,0xE7B400AC,0xE7B400A4,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x294,0xE7B400B0,0xE7B400A8,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x298,0xE7B400B4,0xE7B400AC,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x29C,0xE7B400B8,0xE7B400B0,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x2A0,0xE7B400BC,0xE7B400B4,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x2A4,0xE7B400C0,0xE7B400B8,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x2A8,0xE7A00080,0xE7B400BC,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x2AC,0xE7A00084,0xE7B400C0,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x2B4,0xE7AA008C,0xAFA3006C,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_11C2B0,func_150EEF80,0x2B8,0xAFA3006C,0xE7AA008C,-,-,Schedule twin trail owner load and descriptor stores,,,false

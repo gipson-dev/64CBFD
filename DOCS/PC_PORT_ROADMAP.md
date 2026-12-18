@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Twin trails - 2026-12-18
+
+[Note 3280](WORKING_NOTES/3280-game-twin-trails-match-20261218.md) covers `func_150EEF80`. The routine matches all 259 words with 234 emitted directly and 25 scheduling corrections.
+
+Total **5,244 / 5,527 (94.88%)**, Game **4,571 / 4,854 (94.17%)**, zero address drift. **7 more** matches reach 95%.
+
+- [x] Verify owner identity snapshots, independent allocation failures, payload copies and all five attached handles.
+
 ## Billboard submission - 2026-12-18
 
 [Note 3275](WORKING_NOTES/3275-game-billboard-submission-match-20261218.md) covers `func_15149550`. The effect factory and conditional target copy match all 186 words directly.

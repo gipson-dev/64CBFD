@@ -159,9 +159,175 @@ void func_150EEF40(u8 *arg0, u8 arg1) {
     func_151403A8(&rec, 0x43);
 }
 
-/* Original four-argument ABI; this body is still an unfinished placeholder. */
+typedef struct {
+    u8 kind, mode;
+    s16 type, lifetime;
+    s32 user, phase;
+    u8 color[4];
+    f32 width, height;
+    EffectRayVector position, velocity, scale;
+    u32 renderFlags;
+    u8 shade[4];
+    s32 extra;
+    u8 alpha;
+    s32 offset;
+    s16 state, blend;
+} TwinTrailRequest;
+
+typedef struct {
+    u8 *owner;
+    u8 identity;
+    u8 *source;
+    u8 kind, selector;
+    f32 angleA, angleB;
+    u8 active;
+    u8 *trails[2], *callback, *ray;
+    struct225 *light;
+    EffectRayVector origin;
+    f32 phase, scale;
+} TwinTrailPayload;
+
+typedef struct {
+    s16 duration, count;
+    f32 width, height;
+    u8 mode;
+    f32 rate;
+    u8 color[4];
+    f32 length;
+    u8 state;
+    s8 direction;
+    f32 values[11];
+    u8 enabled;
+} TwinTrailDescriptor;
+
+typedef struct {
+    u8 *owner;
+    u8 identity;
+    u8 *parent;
+    u8 index;
+} TwinTrailLink;
+
+typedef struct {
+    u8 *parent;
+    f32 time;
+} TwinTrailTimer;
+
+extern EffectRayVector D_800A5480;
+extern u8 D_800A4AA0[];
+extern f32 D_800A1814, D_800A1818;
+f32 func_150ADA68(void);
+u8 *func_15083E90(u8);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+s32 func_151A7950(u8 *, s32, u8, s32);
+void *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
+u8 *func_150EFEC8(u8 *, u8, u8, u8, u8, s32, u8, s32);
+struct225 *func_150F0198(u8, u8, u8, u8, void *, u8, s32);
+
+/* The allocator copies the full descriptor. The payload reserves five handles
+ * populated after the parent is created. Trail and callback failures are independent. */
 s32 func_150EEF80(u8 *owner, u8 selector, u8 value, s32 flags) {
-    return 0;
+    u8 *parent;
+    TwinTrailRequest request;
+    TwinTrailPayload payload;
+    TwinTrailPayload *attached;
+    TwinTrailDescriptor descriptor;
+    TwinTrailLink link;
+    TwinTrailTimer timer;
+    f32 scale;
+
+    if (owner == NULL) return 0;
+    if (selector >= 2) return 0;
+
+    payload.angleA = func_150ADA68();
+    scale = D_800A1814;
+    payload.angleA *= scale;
+    payload.angleB = func_150ADA68() * scale;
+    payload.owner = owner;
+    payload.identity = owner[0x3B];
+    payload.source = func_15083E90(0x12);
+    payload.kind = 0x12;
+    payload.selector = selector;
+    payload.origin = D_800A5480;
+    payload.active = 0;
+    payload.phase = 0.0f;
+    payload.scale = 1.0f;
+
+    request.kind = 0x94;
+    request.mode = 7;
+    request.type = 0x2203;
+    request.lifetime = 300;
+    request.user = 0;
+    request.phase = 0;
+    request.color[0] = 255;
+    request.color[1] = 255;
+    request.color[2] = 255;
+    request.color[3] = 255;
+    request.width = 100.0f;
+    request.height = 1.0f;
+    request.scale.x = 0.0f;
+    request.scale.y = 0.0f;
+    request.scale.z = 0.0f;
+    request.position = D_800A5480;
+    request.velocity = D_800A5480;
+    request.renderFlags = 0x046C0008;
+    request.shade[0] = 255;
+    request.shade[1] = 255;
+    request.shade[2] = 0;
+    request.shade[3] = 7;
+    request.extra = 0;
+    request.alpha = 255;
+    request.offset = 0;
+    request.state = 1;
+    request.blend = 255;
+    parent = func_1513D2F0(&request, (s32)D_800A4AA0, 29, 0, 0, 28, 0, 0, 0, sizeof(payload), value, flags);
+    if (parent != NULL) {
+        attached = (TwinTrailPayload *)(parent + 0x110);
+        memcpy(attached, &payload, sizeof(payload));
+        descriptor.duration = 300;
+        descriptor.count = 9;
+        descriptor.width = 1.0f;
+        descriptor.height = 1.0f;
+        descriptor.mode = 0;
+        descriptor.rate = D_800A1818;
+        descriptor.color[0] = 255;
+        descriptor.color[1] = 220;
+        descriptor.color[2] = 160;
+        descriptor.color[3] = 200;
+        descriptor.length = 40.0f;
+        descriptor.state = 0;
+        descriptor.direction = -1;
+        descriptor.values[0] = 0.0f;
+        descriptor.values[1] = 0.0f;
+        descriptor.values[2] = 0.0f;
+        descriptor.values[3] = 0.0f;
+        descriptor.values[4] = 0.0f;
+        descriptor.values[5] = 0.0f;
+        descriptor.values[6] = 0.0f;
+        descriptor.values[7] = 0.0f;
+        descriptor.values[8] = 0.0f;
+        descriptor.values[9] = 0.0f;
+        descriptor.values[10] = 1.0f;
+        link.owner = owner;
+        link.identity = owner[0x3B];
+        link.parent = parent;
+        descriptor.enabled = 1;
+        for (link.index = 0; link.index < 2; link.index++) {
+            attached->trails[link.index] = (u8 *)func_151A7950((u8 *)&descriptor, sizeof(link), value, flags);
+            if (attached->trails[link.index] != NULL) {
+                memcpy(*(void **)(attached->trails[link.index] + 0x60), &link, sizeof(link));
+            }
+        }
+        timer.parent = parent;
+        timer.time = 0.0f;
+        attached->callback = func_15149130(300, -1, 34, -1, 0, 32, sizeof(timer), value, flags);
+        if (attached->callback != NULL) {
+            memcpy(attached->callback + 0x28, &timer, sizeof(timer));
+        }
+        attached->ray = func_150EFEC8(owner, selector, 255, 217, 160, (s32)parent, value, flags);
+        attached->light = func_150F0198(70, 255, 130, 0, parent, value, flags);
+    }
+    return (s32)parent;
 }
 
 s32 func_150EF38C() {
