@@ -1,5 +1,13 @@
 # Working Notes
 
+## Directional particle burst - 2026-12-18
+
+[Note 3247](WORKING_NOTES/3247-game-directional-burst-match-20261218.md) covers `func_150FFD84`, which emits 10 to 18 particles around a supplied direction.
+
+Total **5,211 / 5,527 (94.28%)**, Game **4,538 / 4,854 (93.49%)**, zero address drift. **40 more** matches reach 95%.
+
+- [x] Verify the 253-word body, two alignment words, random draws and four constant bindings.
+
 ## Surface effect trio - 2026-12-18
 
 [Note 3246](WORKING_NOTES/3246-game-surface-trio-match-20261218.md) covers `func_151C9198`, which aligns three effects to a triangle and selects resource pairs for the two overlays.

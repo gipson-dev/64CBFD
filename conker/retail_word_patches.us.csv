@@ -59711,3 +59711,11 @@ generated_124920,func_150F81BC,0x1FC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_124920,func_150F81BC,0x230,0xC4380014,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BF4,Bind verified trail literal,,,false
 generated_124920,func_150F81BC,0x384,0xC7A8014C,0xC7A80094,-,-,Contract trail frame and relocate age step spill,,,false
 generated_124920,func_150F81BC,0x3E0,0x27BD0158,0x27BD0150,-,-,Contract trail frame and relocate age step spill,,,false
+generated_12C1E0,func_150FFD84,0x180,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A218C,Bind verified particle burst constant,,,false
+generated_12C1E0,func_150FFD84,0x184,0xC42A0000,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A218C,Bind verified particle burst constant,,,false
+generated_12C1E0,func_150FFD84,0x18C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A2190,Bind verified particle burst constant,,,false
+generated_12C1E0,func_150FFD84,0x198,0xC4260004,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2190,Bind verified particle burst constant,,,false
+generated_12C1E0,func_150FFD84,0x1A0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A2194,Bind verified particle burst constant,,,false
+generated_12C1E0,func_150FFD84,0x1A4,0xC43C0008,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2194,Bind verified particle burst constant,,,false
+generated_12C1E0,func_150FFD84,0x1AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A2198,Bind verified particle burst constant,,,false
+generated_12C1E0,func_150FFD84,0x1B0,0xC43A000C,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2198,Bind verified particle burst constant,,,false
