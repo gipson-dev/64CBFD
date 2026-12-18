@@ -61164,3 +61164,105 @@ generated_19A8B0,func_1516D738,0x218,0xA4260000,0xA4270000,R_MIPS_LO16:D_800DD1C
 generated_19A8B0,func_1516D738,0x22C,0x30A900FF,0x30C900FF,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
 generated_19A8B0,func_1516D738,0x238,0x0007CE00,0x0005CE00,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
 generated_19A8B0,func_1516D738,0x23C,0x30CC00FF,0x30EC00FF,-,-,Reuse color registers and schedule cache address in branch delay slot,,,false
+generated_142560,func_1511B7D4,0x038,0x0000A825,0x3C140000,-,R_MIPS_HI16:D_800A2F71,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x03C,0x260FFF60,0x0000A825,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x040,0x15C00009,0x15C00008,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x044,0x27B6005C,0x26940000,-,R_MIPS_LO16:D_800A2F71,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x048,0x3C190000,0x3C150000,R_MIPS_HI16:D_800A2F71,R_MIPS_HI16:D_800A2F70,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x04C,0x3C150000,0x260FFF60,R_MIPS_HI16:D_800A2F70,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x054,0x27390000,0x92B50000,R_MIPS_LO16:D_800A2F71,R_MIPS_LO16:D_800A2F70,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x058,0x92B50000,0xAFAF005C,R_MIPS_LO16:D_800A2F70,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x05C,0xAFAF005C,0xAFB80060,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x060,0xAFB80060,0xAFB4008C,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x064,0xAFB9008C,0x8FB9005C,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x068,0x8EC80000,0xC6040080,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x06C,0xC6040080,0x8FB4008C,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x070,0x8FB3008C,0xC7200008,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x074,0xC5000008,0x8FA80060,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x078,0x02A01025,0x02A02025,-,-,Schedule table addresses and fold parent loads into o32 stack offsets,,,false
+generated_142560,func_1511B7D4,0x084,0x45020009,0x45020008,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x08C,0x8EC90004,0xC6060084,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x090,0xC6060084,0xC5080008,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x094,0xC5280008,0x46083032,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x098,0x46083032,0x00000000,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x09C,0x00000000,0x45030008,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0A0,0x45030008,0x8E02007C,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0A4,0x8E03007C,0xE6000080,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0A8,0xE6000080,0x8FA90060,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0AC,0x8ECA0004,0x240A0002,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0B0,0x240B0002,0xC52A0008,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0B4,0xC54A0008,0xAE0A007C,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0B8,0xAE0B007C,0xE60A0084,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0BC,0xE60A0084,0x8E02007C,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0C0,0x8E03007C,0x10400056,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0C4,0x10600055,0x244BFFFF,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0C8,0x246CFFFF,0xAE0B007C,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0CC,0xAE0C007C,0x12A00053,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0D0,0x12A00052,0x26B5FFFF,-,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0D4,0x26B5FFFF,0x3C010000,-,R_MIPS_HI16:D_800A31CC,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0D8,0x3C010000,0x3C130000,R_MIPS_HI16:D_800A31CC,R_MIPS_HI16:D_800BE9C0,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0DC,0x3C140000,0x26730000,R_MIPS_HI16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0E4,0x26940000,0x27B6005C,R_MIPS_LO16:D_800BE9C0,-,Schedule angle cache reads and adjust local branches,,,false
+generated_142560,func_1511B7D4,0x0E8,0x926D0001,0x928C0001,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x0EC,0x86190010,0x86180010,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x0F0,0x86090012,0x86080012,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x0F4,0x000D7080,0x000C6880,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x0F8,0x02CE7821,0x02CD7021,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x0FC,0x8DE20000,0x8DC20000,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x104,0x84580010,0x844F0010,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x108,0x84480012,0x84590012,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x110,0x03198823,0x01F88823,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x118,0x01099023,0x03289023,-,-,Allocate vertex parent and coordinate registers,,,false
+generated_142560,func_1511B7D4,0x130,0x92630000,0x92860000,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x134,0x8E0B0028,0x8E0A0028,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x138,0x86080012,0x92780000,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x13C,0x00035100,0x00064900,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x140,0x016A1021,0x01492021,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x144,0x844E0002,0x84830002,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x148,0x844C0000,0x84820000,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x14C,0x92980000,0x0018C880,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x150,0x01D27823,0x00721823,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x154,0x448F3000,0x44832000,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x158,0x01916823,0x00511023,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x15C,0x448D2000,0x44823000,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x160,0x468030A0,0x468020A0,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x164,0x860C0010,0x01203025,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x168,0x01401825,0x02194021,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x16C,0x844F0004,0x860D0010,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x170,0x860E0014,0x8D090020,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x174,0x46802520,0x46803320,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x17C,0x01CF2021,0x84850004,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x180,0x02A01025,0x860E0012,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x184,0x26730002,0x860F0014,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x188,0x4616A282,0x01265021,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x18C,0x460A4401,0x46166282,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x190,0x46161102,0x00AF2821,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x194,0x00000000,0x02A02025,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x198,0x4600A182,0x46161102,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x19C,0x4600848D,0x26940002,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x1A0,0x46062200,0x46006182,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x1A4,0x44199000,0x460A4401,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x1A8,0x4600428D,0x4600848D,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x1AC,0x01194821,0x46062200,-,-,Schedule independent coordinate loads and floating operations,,,false
+generated_142560,func_1511B7D4,0x1B0,0x00184080,0x44079000,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1B4,0x01329021,0x4600428D,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1B8,0x440B5000,0x00F21821,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1BC,0x0208C821,0x006E1821,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1C0,0x8F290020,0x44025000,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1C4,0x018B6821,0x00000000,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1C8,0x01B18821,0x00511021,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1CC,0x012A5021,0x004D1021,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1D0,0xA5510000,0xA5420000,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1D4,0x928C0000,0x926B0000,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1D8,0x926FFFFE,0x928FFFFE,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1DC,0x000C5880,0x000B6080,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1E0,0x020B6821,0x020C6821,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1EC,0x01D84021,0x01D8C821,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1F0,0xA5120002,0xA7230002,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1F4,0x92990000,0x92680000,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1F8,0x926BFFFE,0x928CFFFE,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x1FC,0x00194880,0x00084880,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x204,0x8D4C0020,0x8D4B0020,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x208,0x000B6900,0x000C6900,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x20C,0x018D7821,0x016D7821,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false
+generated_142560,func_1511B7D4,0x210,0xA5E40004,0xA5E50004,-,-,Reassociate wrapping integer sums and schedule vertex buffer stores,,,false

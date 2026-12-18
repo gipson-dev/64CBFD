@@ -1392,9 +1392,81 @@ s32 func_1511B51C() {
     return 0;
 }
 
-s32 func_1511B7D4() {
-    return 0;
+extern u8 D_800A2F70;
+extern u8 D_800A2F71[];
+extern u8 D_800BE9C0;
+extern f32 D_800A31CC;
+
+/* Rotate the selected vertex coordinates using the two preceding records. */
+void func_1511B7D4(u8 *record) {
+#if defined(__sgi) && !defined(__GNUC__)
+    /* The o32 cursor home is entry SP - 4. The two parent pointers are
+     * 48 and 44 bytes below that home when initialization is skipped. */
+    u32 frameTop[1];
+#define MESH_PARENT(i) (((u8 **)((u32)frameTop - 48))[i])
+#define MESH_VERTICES(offset) (*(Vtx **)(record + (offset)))
+#else
+    extern u8 *meshStackPointer(s32 offset);
+    extern Vtx *meshVertexBuffer(u8 *record, s32 offset);
+#define MESH_PARENT(i) parents[i]
+#define MESH_VERTICES(offset) meshVertexBuffer(record, (offset))
+#endif
+    u8 *cursor;
+    s32 count = 0;
+    s32 delta0, delta1;
+    f32 sine, cosine, component0, component1;
+    f32 factor;
+    s32 output2;
+    u8 *parents[2];
+
+    if (*(s32 *)(record + 0x3C) == 0) {
+        count = D_800A2F70;
+        parents[0] = record - 0xA0;
+        parents[1] = record - 0x140;
+#if defined(__sgi) && !defined(__GNUC__)
+        frameTop[0] = (u32)D_800A2F71;
+#else
+        cursor = D_800A2F71;
+    } else {
+        parents[0] = meshStackPointer(-52);
+        cursor = meshStackPointer(-4);
+        parents[1] = meshStackPointer(-48);
+#endif
+    }
+#if defined(__sgi) && !defined(__GNUC__)
+    cursor = *(u8 *volatile *)((u32)frameTop);
+#endif
+    if (*(f32 *)(record + 0x80) != *(f32 *)(MESH_PARENT(0) + 8) ||
+        *(f32 *)(record + 0x84) != *(f32 *)(MESH_PARENT(1) + 8)) {
+        *(f32 *)(record + 0x80) = *(f32 *)(MESH_PARENT(0) + 8);
+        *(f32 *)(record + 0x84) = *(f32 *)(MESH_PARENT(1) + 8);
+        *(s32 *)(record + 0x7C) = 2;
+    }
+    if (*(s32 *)(record + 0x7C) != 0) {
+        (*(s32 *)(record + 0x7C))--;
+        if (count--) {
+            factor = D_800A31CC;
+            do {
+                delta0 = *(s16 *)(MESH_PARENT(cursor[1]) + 0x10) - *(s16 *)(record + 0x10);
+                delta1 = *(s16 *)(MESH_PARENT(cursor[1]) + 0x12) - *(s16 *)(record + 0x12);
+                component0 = -*(f32 *)(MESH_PARENT(cursor[1]) + 8) * factor;
+                sine = sinf(component0);
+                cosine = cosf(component0);
+                component0 = MESH_VERTICES(0x28)[cursor[0]].v.ob[0] - delta0;
+                component1 = MESH_VERTICES(0x28)[cursor[0]].v.ob[1] - delta1;
+                delta1 = (s32)(component1 * cosine - component0 * sine) + delta1 + *(s16 *)(record + 0x12);
+                delta0 = (s32)(component1 * sine + component0 * cosine) + delta0 + *(s16 *)(record + 0x10);
+                output2 = MESH_VERTICES(0x28)[cursor[0]].v.ob[2] + *(s16 *)(record + 0x14);
+                MESH_VERTICES(0x20 + D_800BE9C0 * 4)[cursor[0]].v.ob[0] = delta0;
+                MESH_VERTICES(0x20 + D_800BE9C0 * 4)[cursor[0]].v.ob[1] = delta1;
+                MESH_VERTICES(0x20 + D_800BE9C0 * 4)[cursor[0]].v.ob[2] = output2;
+                cursor += 2;
+            } while (count--);
+        }
+    }
 }
+#undef MESH_PARENT
+#undef MESH_VERTICES
 
 void func_15188010(s32, f32 *);
 

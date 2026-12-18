@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Mesh vertex update - 2026-12-18
+
+[Note 3303](WORKING_NOTES/3303-game-mesh-vertex-update-match-20261218.md) covers `func_1511B7D4`. The updater rotates eight selected vertices and preserves the inherited guest stack pointers when the callback skips initialization.
+
+Total **5,266 / 5,526 (95.29%)**, Game **4,593 / 4,853 (94.64%)**, zero address drift. **260** Game functions remain.
+
+- [x] Check both dispatch paths, both output buffers and all 148 instructions.
+- [ ] Map the guest stack pointers and vertex buffer addresses before native integration.
+
 ## Packed overlay renderer - 2026-12-18
 
 [Note 3302](WORKING_NOTES/3302-game-packed-overlay-renderer-match-20261218.md) covers `func_1516D738`. The renderer now preserves the guest render bits on a mode-cache hit and emits the original combine and environment color commands.
