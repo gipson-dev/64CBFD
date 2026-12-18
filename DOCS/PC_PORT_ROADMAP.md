@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Color effect motion - 2026-12-18
+
+[Note 3257](WORKING_NOTES/3257-game-color-effect-motion-match-20261218.md) covers `func_150CD17C`, the motion callback selected by both color effect update tables.
+
+Total **5,221 / 5,527 (94.46%)**, Game **4,548 / 4,854 (93.70%)**, zero address drift. **30 more** matches reach 95%.
+
+- [x] Verify both callback routes, per-frame damping, the falling velocity calculation and all 264 words.
+
 ## Particle ring emitter - 2026-12-18
 
 [Note 3256](WORKING_NOTES/3256-game-particle-ring-emitter-match-20261218.md) covers `func_150B4294`, callback 7 in the second particle update table.

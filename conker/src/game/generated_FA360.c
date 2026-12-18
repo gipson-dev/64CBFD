@@ -1,10 +1,11 @@
 #include <ultra64.h>
+#include "structs.h"
 extern f32 D_800A07A4;
 extern u8 *D_80088870;
 
-/* Recovered effect routines and remaining placeholders for asm/FA360.s. */
+/* Recovered effect routines for asm/FA360.s. */
 
-typedef struct { f32 x, y, z; } EffectPosition;
+typedef vertex EffectPosition;
 typedef struct { f32 first, second; } EffectPair;
 typedef struct { f32 v[3]; } EffectDirection;
 typedef struct {
@@ -33,11 +34,11 @@ typedef struct {
 } ColorEffectRequest;
 typedef struct {
     EffectDirection direction;
-    f32 scale, field10;
+    f32 verticalAcceleration, damping;
     EffectPosition spin;
     u8 reserved20[4];
     EffectPosition rotation;
-    f32 field30, field34, field38, field3C;
+    f32 phase, phaseRate, angleRange, minimumYVelocity;
 } ColorEffectMotion;
 extern f32 D_800A0710, D_800A0714, D_800A0718, D_800A071C;
 extern f32 D_800A0720, D_800A0724, D_800A0728, D_800A072C;
@@ -77,18 +78,18 @@ void *func_150CCEB0(ColorEffectPacket *packet, u8 channel, u8 context) {
     request.variant = 0;
     request.setup = 6;
     motion.direction = packet->direction;
-    motion.field3C = packet->field30;
-    motion.field10 = packet->field18;
-    motion.scale = packet->scale;
+    motion.minimumYVelocity = packet->field30;
+    motion.damping = packet->field18;
+    motion.verticalAcceleration = packet->scale;
     motion.spin.x = (func_150ADA68() * D_800A0710 + D_800A0714) * D_800A0718;
     motion.spin.y = (func_150ADA68() * D_800A071C + D_800A0720) * D_800A0724;
     motion.spin.z = (func_150ADA68() * D_800A0728 + D_800A072C) * D_800A0730;
     motion.rotation.x = 0.0f;
     motion.rotation.y = (func_150ADA68() * 206.0f + 58.0f) * D_800A0734;
     motion.rotation.z = func_150ADA68() * 360.0f;
-    motion.field30 = 0.0f;
-    motion.field34 = func_150ADA68() * D_800A0738 * D_800A073C;
-    motion.field38 = (func_150ADA68() * D_800A0740 + D_800A0744) * D_800A0748;
+    motion.phase = 0.0f;
+    motion.phaseRate = func_150ADA68() * D_800A0738 * D_800A073C;
+    motion.angleRange = (func_150ADA68() * D_800A0740 + D_800A0744) * D_800A0748;
     effect = func_1513D524(&request, 0x13, 0x1E, 0, 0x11, 0, sizeof(motion), channel, context);
     if (effect != NULL) {
         memcpy(effect + 0x110, &motion, sizeof(motion));
@@ -96,8 +97,61 @@ void *func_150CCEB0(ColorEffectPacket *packet, u8 channel, u8 context) {
     return effect;
 }
 
-s32 func_150CD17C() {
-    return 0;
+typedef struct {
+    u8 retained00[0x34];
+    EffectPosition position, rotation, velocity;
+    u8 retained58[0xB8];
+    ColorEffectMotion motion;
+} ColorEffectOwner150CD17C;
+extern f32 D_800BE9A4, D_800A074C, D_800A0750;
+extern s32 D_800BE9E4;
+f32 sinf(f32);
+void func_151436B4(f32, f32, f32, EffectPosition *);
+
+/* Apply horizontal damping each frame and vertical damping only while rising. */
+s32 func_150CD17C(u8 *record) {
+    ColorEffectOwner150CD17C *effect = (ColorEffectOwner150CD17C *)record;
+    ColorEffectMotion *motion = &effect->motion;
+    s32 frames;
+    f32 period;
+    f32 wave;
+
+    effect->position.x += motion->direction.v[0] * D_800BE9A4;
+    effect->position.y += motion->direction.v[1] * D_800BE9A4 +
+                          0.5f * motion->verticalAcceleration * D_800BE9A4 * D_800BE9A4;
+    effect->position.z += motion->direction.v[2] * D_800BE9A4;
+    motion->direction.v[1] += motion->verticalAcceleration * D_800BE9A4;
+    for (frames = D_800BE9E4; frames != 0; frames--) {
+        motion->direction.v[0] *= motion->damping;
+        motion->direction.v[2] *= motion->damping;
+    }
+    if (motion->direction.v[1] > 0.0f) {
+        for (frames = D_800BE9E4; frames != 0; frames--) {
+            motion->direction.v[1] *= motion->damping;
+        }
+    }
+    if (motion->direction.v[1] < motion->minimumYVelocity) {
+        motion->direction.v[1] = motion->minimumYVelocity;
+    }
+    if (motion->direction.v[1] < 0.0f) {
+        /* Once falling, vary the velocity angle and wrap the phase in both directions. */
+        wave = sinf(motion->phase);
+        func_151436B4(motion->rotation.z, motion->angleRange * wave + D_800A074C,
+                      motion->rotation.x, &effect->velocity);
+        period = D_800A0750;
+        motion->rotation.x += motion->rotation.y * D_800BE9A4;
+        motion->phase += motion->phaseRate * D_800BE9A4;
+        while (motion->phase > period) {
+            motion->phase -= period;
+        }
+        while (motion->phase < 0.0f) {
+            motion->phase += period;
+        }
+    }
+    effect->rotation.x += motion->spin.x;
+    effect->rotation.y += motion->spin.y;
+    effect->rotation.z += motion->spin.z;
+    return 1;
 }
 
 typedef struct {
@@ -189,7 +243,6 @@ typedef struct { u8 pad[0x380]; f32 heading; u8 tail[0x61C]; } EffectView;
 extern EffectView *D_800DBFF0;
 extern s32 D_80082FA4;
 extern EffectAngles D_80088874;
-extern f32 D_800BE9A4;
 f32 fabsf(f32);
 #pragma intrinsic (fabsf)
 s32 func_150ADA20(void);
