@@ -59858,3 +59858,14 @@ generated_E1280,func_150B4294,0x414,0xC6480044,0xC6460044,-,-,Match particle emi
 generated_E1280,func_150B4294,0x41C,0x46184281,0x46183101,-,-,Match particle emitter floating register allocation with identical reaching values,,,false
 generated_E1280,func_150B4294,0x424,0xE64A0044,0xE6440044,-,-,Match particle emitter floating register allocation with identical reaching values,,,false
 generated_E1280,func_150B4294,0x438,0xC6500054,0xC6440054,-,-,Match particle emitter floating register allocation with identical reaching values,,,false
+generated_176A00,func_1514A6A0,0x174,0xE7B40068,0x46120183,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x178,0xE7B60064,0x46062401,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x17C,0x46120183,0x46101202,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x180,0x46062401,0x00000000,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x184,0x46101202,0x46106282,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x18C,0x46106282,0x46107102,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x190,0x00000000,0x46081080,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x194,0x46107102,0x460A6300,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x198,0x46081080,0x46047380,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x19C,0x460A6300,0xE7B40068,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_176A00,func_1514A6A0,0x1A0,0x46047380,0xE7B60064,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false

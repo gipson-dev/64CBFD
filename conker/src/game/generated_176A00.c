@@ -366,8 +366,108 @@ s32 func_1514A594(u8 *owner) {
     return 1;
 }
 
-s32 func_1514A6A0() {
-    return 0;
+extern struct108 *D_800DBFF0;
+
+/* Build a camera-facing strip. Below the length threshold, adjust the
+ * direction used by both cross products without moving the endpoint. */
+Vtx *func_1514A6A0(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 *camera;
+    struct17 end, delta, ray, offset;
+    f32 magnitude, distance, factor;
+    u8 fresh;
+    f32 thresholdSquared, startScale, endScale;
+
+    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
+            memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    camera = &D_800DBFF0[view].unk2F8;
+    delta.unk0 = *(f32 *)(actor + 0x40) - *(f32 *)(actor + 0x34);
+    delta.unk4 = *(f32 *)(actor + 0x44) - *(f32 *)(actor + 0x38);
+    delta.unk8 = *(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C);
+    end.unk0 = delta.unk0 * *(f32 *)(actor + 0x30) + *(f32 *)(actor + 0x34);
+    end.unk4 = delta.unk4 * *(f32 *)(actor + 0x30) + *(f32 *)(actor + 0x38);
+    end.unk8 = delta.unk8 * *(f32 *)(actor + 0x30) + *(f32 *)(actor + 0x3C);
+    delta.unk0 = end.unk0 - *(f32 *)(actor + 0x34);
+    delta.unk4 = end.unk4 - *(f32 *)(actor + 0x38);
+    delta.unk8 = end.unk8 - *(f32 *)(actor + 0x3C);
+
+    distance = delta.unk0 * delta.unk0 + delta.unk4 * delta.unk4 + delta.unk8 * delta.unk8;
+    thresholdSquared = *(f32 *)(actor + 0x4C) * *(f32 *)(actor + 0x4C);
+    if (distance < thresholdSquared) {
+        distance = sqrtf(distance);
+        factor = 1.0f - distance / *(f32 *)(actor + 0x4C);
+        delta.unk0 += delta.unk0 * factor;
+        delta.unk4 += delta.unk4 * factor;
+        delta.unk8 += delta.unk8 * factor;
+    }
+
+    ray.unk0 = *(f32 *)(actor + 0x34) - camera[0];
+    ray.unk4 = *(f32 *)(actor + 0x38) - camera[1];
+    ray.unk8 = *(f32 *)(actor + 0x3C) - camera[2];
+    offset.unk0 = delta.unk4 * ray.unk8 - ray.unk4 * delta.unk8;
+    offset.unk4 = delta.unk8 * ray.unk0 - ray.unk8 * delta.unk0;
+    offset.unk8 = delta.unk0 * ray.unk4 - ray.unk0 * delta.unk4;
+    magnitude = offset.unk0 * offset.unk0 + offset.unk4 * offset.unk4 + offset.unk8 * offset.unk8;
+    if (magnitude == 0.0f) {
+        offset.unk0 = 0.0f;
+        offset.unk4 = 0.0f;
+        offset.unk8 = 0.0f;
+    } else {
+        startScale = *(f32 *)(actor + 0x2C) / sqrtf(magnitude);
+        offset.unk0 *= startScale;
+        offset.unk4 *= startScale;
+        offset.unk8 *= startScale;
+    }
+
+    cursor->v.ob[0] = (s32)(*(f32 *)(actor + 0x34) + offset.unk0);
+    cursor->v.ob[1] = (s32)(*(f32 *)(actor + 0x38) + offset.unk4);
+    cursor->v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) + offset.unk8);
+    (cursor++)->v.flag = 0;
+    cursor->v.ob[0] = (s32)(*(f32 *)(actor + 0x34) - offset.unk0);
+    cursor->v.ob[1] = (s32)(*(f32 *)(actor + 0x38) - offset.unk4);
+    cursor->v.ob[2] = (s32)(*(f32 *)(actor + 0x3C) - offset.unk8);
+    (cursor++)->v.flag = 0;
+
+    /* Reverse the segment and recompute the offset at the far end. */
+    delta.unk0 = -delta.unk0;
+    delta.unk4 = -delta.unk4;
+    delta.unk8 = -delta.unk8;
+    ray.unk0 = end.unk0 - camera[0];
+    ray.unk4 = end.unk4 - camera[1];
+    ray.unk8 = end.unk8 - camera[2];
+    offset.unk0 = delta.unk4 * ray.unk8 - ray.unk4 * delta.unk8;
+    offset.unk4 = delta.unk8 * ray.unk0 - ray.unk8 * delta.unk0;
+    offset.unk8 = delta.unk0 * ray.unk4 - ray.unk0 * delta.unk4;
+    magnitude = offset.unk0 * offset.unk0 + offset.unk4 * offset.unk4 + offset.unk8 * offset.unk8;
+    if (magnitude == 0.0f) {
+        offset.unk0 = 0.0f;
+        offset.unk4 = 0.0f;
+        offset.unk8 = 0.0f;
+    } else {
+        endScale = *(f32 *)(actor + 0x2C) / sqrtf(magnitude);
+        offset.unk0 *= endScale;
+        offset.unk4 *= endScale;
+        offset.unk8 *= endScale;
+    }
+
+    cursor->v.ob[0] = (s32)(end.unk0 + offset.unk0);
+    cursor->v.ob[1] = (s32)(end.unk4 + offset.unk4);
+    cursor->v.ob[2] = (s32)(end.unk8 + offset.unk8);
+    (cursor++)->v.flag = 0;
+    cursor->v.ob[0] = (s32)(end.unk0 - offset.unk0);
+    cursor->v.ob[1] = (s32)(end.unk4 - offset.unk4);
+    cursor->v.ob[2] = (s32)(end.unk8 - offset.unk8);
+    cursor->v.flag = 0;
+    return first;
 }
 
 typedef struct {

@@ -1,5 +1,13 @@
 # Update Log
 
+## Short segment quad - 2026-12-18
+
+[Note 3261](WORKING_NOTES/3261-game-short-segment-quad-match-20261218.md) covers `func_1514A6A0`, the camera-facing quad builder in dispatch slot 4.
+
+Total **5,225 / 5,527 (94.54%)**, Game **4,552 / 4,854 (93.78%)**, zero address drift. **26 more** matches reach 95%.
+
+- [x] Verify short-segment rounding, both vertex banks and all 303 words including 11 scheduling guards.
+
 ## Frame interpolation - 2026-12-18
 
 [Note 3260](WORKING_NOTES/3260-game-frame-interpolation-match-20261218.md) covers `func_15116EA4`, the vertex animation callback for script preset 76.
