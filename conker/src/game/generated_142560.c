@@ -557,8 +557,80 @@ void func_15116D7C(u8 *state) {
     } while (offset != 12);
 }
 
-s32 func_15116EA4() {
-    return 0;
+typedef struct { u8 resource, count; } FrameSequence15116EA4;
+typedef struct { s32 start, end; } FrameRange15116EA4;
+typedef struct { s16 x, y, z; } FramePoint15116EA4;
+typedef struct {
+    u8 pad00[16];
+    s16 x, y, z;
+    u8 pad16[10];
+    Vtx *buffers[2];
+    u8 pad28[20];
+    s32 parameters;
+    u8 pad40[60];
+    s32 goal;
+    u8 *data;
+    s32 phase;
+} FrameActor15116EA4;
+extern FrameSequence15116EA4 D_80089320[];
+extern FrameRange15116EA4 D_8002AAD0[];
+extern f32 D_800A2FD4;
+s32 allocate_memory(s32, s32, s32, s32);
+s32 func_10004514(s32, void *, u32, s32);
+
+/* Load the packed frames on first use. The last frame interpolates with itself.
+ * The record stores its Y and Z offsets in the opposite order to the vertices. */
+void func_15116EA4(FrameActor15116EA4 *actor) {
+    s32 size;
+    u32 current;
+    u32 stride;
+    s32 vertices;
+    FramePoint15116EA4 *a, *b;
+    f32 frame, fraction;
+    s32 phase;
+    s32 resource;
+    s32 count;
+    s32 step;
+    s32 index;
+
+    index = actor->parameters & 0xFFFF;
+    resource = D_80089320[index].resource;
+    phase = actor->phase;
+    count = D_80089320[index].count;
+    step = actor->parameters >> 16;
+    size = D_8002AAD0[resource].end - D_8002AAD0[resource].start;
+    if (!actor->data) {
+        actor->data = (u8 *)allocate_memory(size, 1, 2, 0);
+        func_10004514(D_8002AAD0[resource].start, actor->data, size, 1);
+    }
+    frame = count * (phase * D_800A2FD4);
+    current = (s32)frame;
+    fraction = frame - (s32)current;
+    if (current == count) {
+        fraction = 1.0f;
+        current--;
+    }
+    stride = (size / count) & ~1;
+    vertices = stride / sizeof(FramePoint15116EA4);
+    a = (FramePoint15116EA4 *)(actor->data + current * stride);
+    if (count != current + 1) {
+        b = (FramePoint15116EA4 *)(actor->data + (current + 1) * stride);
+    } else {
+        b = a;
+    }
+    for (index = 0; index < vertices; index++) {
+        actor->buffers[D_800BE9C0][index].v.ob[0] = actor->x + (a[index].x + fraction * ((f32)b[index].x - a[index].x));
+        actor->buffers[D_800BE9C0][index].v.ob[2] = actor->y + (a[index].z + fraction * ((f32)b[index].z - a[index].z));
+        actor->buffers[D_800BE9C0][index].v.ob[1] = actor->z + (a[index].y + fraction * ((f32)b[index].y - a[index].y));
+    }
+    if (phase > actor->goal) {
+        phase -= step;
+        if (phase < actor->goal) phase = actor->goal;
+    } else if (phase < actor->goal) {
+        phase += step;
+        if (phase > actor->goal) phase = actor->goal;
+    }
+    actor->phase = phase;
 }
 
 typedef struct {

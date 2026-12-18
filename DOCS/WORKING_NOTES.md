@@ -1,5 +1,13 @@
 # Working Notes
 
+## Frame interpolation - 2026-12-18
+
+[Note 3260](WORKING_NOTES/3260-game-frame-interpolation-match-20261218.md) covers `func_15116EA4`, the vertex animation callback for script preset 76.
+
+Total **5,224 / 5,527 (94.52%)**, Game **4,551 / 4,854 (93.76%)**, zero address drift. **27 more** matches reach 95%.
+
+- [x] Verify first-load and cached frames, both vertex buffers, phase clamping and all 269 words.
+
 ## Actor travel - 2026-12-18
 
 [Note 3259](WORKING_NOTES/3259-game-actor-travel-match-20261218.md) covers `func_151179BC`, the primary callback for script preset 70.
