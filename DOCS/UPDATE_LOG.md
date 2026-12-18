@@ -1,5 +1,14 @@
 # Update Log
 
+## Composite effect emitter - 2026-12-18
+
+[Note 3305](WORKING_NOTES/3305-game-composite-emitter-match-20261218.md) covers `func_1515D130`. The two emission profiles now drive composite packets around the source. All 193 instructions compile directly from C and the final 12 bytes are alignment padding.
+
+Total **5,268 / 5,526 (95.33%)**, Game **4,595 / 4,853 (94.68%)**, zero address drift. **258** Game functions remain.
+
+- [x] Check both profiles, the strict emission threshold and packet fields.
+- [ ] Verify effect placement and timing in the running port.
+
 ## Angular movement and channel update - 2026-12-18
 
 [Note 3304](WORKING_NOTES/3304-game-angular-channel-match-20261218.md) covers `func_1511B51C`. The actor now responds to its angular target and updates the selected channel. Native builds read the selector byte independently of the signed extent.

@@ -8,7 +8,7 @@ typedef struct RingMotionOwner RingMotionOwner;
 s32 func_1515C388(u8 *);
 s32 func_1515C534(u8 *);
 s32 func_1515C6F4();
-s32 func_1515D130();
+void func_1515D130(struct260 *);
 /* End owner forward declarations. */
 
 u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
@@ -216,8 +216,147 @@ void *func_1515D088(void *source) {
     return created;
 }
 
-// fat struct
-/* Non-matching C placeholders for asm/nonmatchings/game_1897A0/func_1515D130.s. */
-s32 func_1515D130() {
-    return 0;
+
+typedef struct {
+    s32 baseCount;
+    s32 countRange;
+    vertex position;
+    f32 field14Base;
+    f32 field18Range;
+    f32 field1CBase;
+    f32 field20Range;
+    f32 radiusBase;
+    f32 radiusRange;
+    s16 firstBase;
+    s16 firstRange;
+    s16 secondBase;
+    s16 secondRange;
+    s32 headerByteBase;
+    s32 headerByteRange;
+    s16 headerShortBase;
+    s16 headerShortRange;
+    u16 field40;
+    u8 fixed42;
+    u8 fixed43;
+    u8 fixed44;
+    u8 byteBase45;
+    u8 byteBase46;
+    u8 byteBase47;
+    u8 byteBase48;
+    u8 byteRange49;
+    u8 byteRange4A;
+    u8 byteRange4B;
+    u8 byteRange4C;
+    u8 byteBase4D;
+    u8 byteBase4E;
+    u8 byteBase4F;
+    u8 byteBase50;
+    u8 byteRange51;
+    u8 byteRange52;
+    u8 byteRange53;
+    u8 byteRange54;
+    u8 byteBase55;
+    u8 byteRange56;
+    u8 fixed57;
+    u8 fixed58;
+    u8 padding59[3];
+    s32 field5C;
+    s32 field60;
+    s16 field64;
+    s16 field66;
+    s16 field68;
+    u8 field6A;
+    u8 padding6B;
+    f32 field6C;
+    s8 field70;
+    s8 field71;
+    u8 privateTail72[2];
+} CompositeEffectInput;
+typedef struct {
+    f32 rate, spread;
+    s32 baseCount, countRange;
+    f32 field14Base, field18Range, field1CBase, field20Range, radiusBase, radiusRange;
+    s32 headerByteBase, headerByteRange;
+    s16 headerShortBase, headerShortRange, field64, field66, field68;
+    f32 field6C;
+} EmissionProfile;
+extern EmissionProfile D_800A64A0[];
+void func_15143794(s16, s16, f32, vertex *);
+void func_15152B38(CompositeEffectInput *, u8, s32);
+
+/* Emit composite effects around the source until at most one unit remains.
+ * The creator stores a selector, source pointer and accumulator at owner + 0x28. */
+void func_1515D130(struct260 *owner) {
+    EmissionProfile *profile;
+    SelectorCallbackPayload *state;
+    CompositeEffectInput packet;
+    s32 azimuthSample;
+    s32 elevationSample;
+
+    state = (SelectorCallbackPayload *)((u8 *)owner + 0x28);
+    profile = &D_800A64A0[state->selector];
+    state->value += profile->rate + func_150ADA68() * profile->spread;
+    /* Equality retains one full unit for the next tick. */
+    if (state->value > 1.0f) {
+        do {
+            packet.baseCount = profile->baseCount;
+            packet.countRange = profile->countRange;
+            packet.field14Base = profile->field14Base;
+            packet.field18Range = profile->field18Range;
+            packet.field1CBase = profile->field1CBase;
+            packet.field20Range = profile->field20Range;
+            packet.radiusBase = profile->radiusBase;
+            packet.radiusRange = profile->radiusRange;
+            packet.firstBase = 0;
+            packet.firstRange = 255;
+            packet.secondBase = -63;
+            packet.secondRange = 80;
+            packet.headerByteBase = profile->headerByteBase;
+            packet.headerByteRange = profile->headerByteRange;
+            packet.headerShortBase = profile->headerShortBase;
+            packet.headerShortRange = profile->headerShortRange;
+            packet.field40 = 1;
+            packet.fixed42 = 12;
+            packet.fixed43 = 2;
+            packet.fixed44 = 3;
+            packet.byteBase45 = 180;
+            packet.byteBase46 = 0;
+            packet.byteBase47 = 0;
+            packet.byteBase48 = 155;
+            packet.byteRange49 = 50;
+            packet.byteRange4A = 100;
+            packet.byteRange4B = 0;
+            packet.byteRange4C = 100;
+            packet.byteBase4D = 255;
+            packet.byteBase4E = 255;
+            packet.byteBase4F = 255;
+            packet.byteBase50 = 255;
+            packet.byteRange51 = 0;
+            packet.byteRange52 = 0;
+            packet.byteRange53 = 0;
+            packet.byteRange54 = 0;
+            packet.byteBase55 = 255;
+            packet.byteRange56 = 0;
+            packet.fixed57 = 1;
+            packet.fixed58 = 36;
+            packet.field5C = 0x200005;
+            packet.field60 = 0x60600;
+            packet.field64 = profile->field64;
+            packet.field66 = profile->field66;
+            packet.field68 = profile->field68;
+            packet.field6A = 0;
+            packet.field6C = profile->field6C;
+            packet.field70 = -1;
+            packet.field71 = 0;
+            azimuthSample = func_150ADA20();
+            elevationSample = func_150ADA20();
+            func_15143794(azimuthSample & 255, 64 - (elevationSample & 127),
+                          ((s16 *)state->source)[3], &packet.position);
+            packet.position.x += ((s16 *)state->source)[0];
+            packet.position.y += ((s16 *)state->source)[1];
+            packet.position.z += ((s16 *)state->source)[2];
+            func_15152B38(&packet, owner->pad0[12], owner->pad0[1]);
+            state->value -= 1.0f;
+        } while (state->value > 1.0f);
+    }
 }
