@@ -46,9 +46,89 @@ extern void func_15059140(TimedMotionActor *);
 extern s32 func_150535F4(TimedMotionActor *);
 void func_1502178C(void *, s32, s32);
 
-/* Non-matching placeholder retained for the other routine in asm/10DD20.s. */
-s32 func_150E0870() {
-    return 0;
+typedef struct {
+    f32 height;
+    s16 vertices[9], pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} BurstHeight;
+
+extern u8 D_800C35EA;
+void func_10010630(u16, TimedMotionActor *, s32, s16, u16);
+void func_1504715C(BurstHeight *, TimedMotionActor *);
+s32 func_15046C80(f32 *, u16, f32, BurstHeight *);
+f32 func_150ADA68(void);
+u32 func_150ADA20(void);
+void func_150E7FEC(f32, u8, s16 *, f32 *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_151D5404(f32 *, f32, f32, f32, s32, s32, u8, s32);
+void func_151D5334(f32 *, f32, f32, f32, s32, u8, s32);
+void func_151D5514(f32 *, u8, s32);
+void func_151D3FF4(f32 *, u8, s32);
+void func_150E83AC(f32 *, s16, u8, s32);
+u8 *func_151541B8(f32 *, f32, f32, f32, f32, u8, s32);
+s32 func_15136C3C(TimedMotionActor *, u8, u8, u8, u8, u8, u8, s32);
+void func_151D40D4(f32 *, f32 *, void *, void *, s32, s32, s32, s32);
+
+/* Place the burst above the actor and anchor its surface effects to a flagged hit. */
+void func_150E0870(TimedMotionActor *actor, u8 slot, s32 context) {
+    f32 position[3];
+    f32 contact[3];
+    u8 hit;
+    f32 probe[3];
+    BurstHeight result;
+
+    if (actor != NULL) {
+        if (D_800C35EA != 1) {
+            func_10010630(699, actor, 32767, 1000, 2000);
+            func_10010630(698, actor, 32767, 1000, 2000);
+        }
+        position[0] = actor->x;
+        position[1] = actor->y + 20.0f;
+        position[2] = actor->z;
+        hit = 0;
+        probe[0] = position[0];
+        probe[1] = position[1] + 100.0f;
+        probe[2] = position[2];
+        func_1504715C(&result, actor);
+        if (func_15046C80(probe, 0, position[1] - 200.0f, &result) && (result.flags & 1)) {
+            contact[0] = probe[0];
+            contact[1] = result.height;
+            contact[2] = probe[2];
+            hit = 1;
+            /* Preserve IDO draw order on hosts with different argument evaluation order. */
+#if defined(__sgi) && !defined(__GNUC__)
+            func_150E7FEC(func_150ADA68() * 125.0f + 204.0f, func_150ADA20() % 101 + 155,
+                          result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
+#else
+            {
+                f32 sample = func_150ADA68();
+                u32 shade = func_150ADA20();
+                func_150E7FEC(sample * 125.0f + 204.0f, shade % 101 + 155,
+                              result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
+            }
+#endif
+        }
+        func_151D5404(position, 506.0f, 1013.0f, 0.0009871669f, 15, 20, slot, context);
+        func_151D5334(position, 506.0f, 1013.0f, 0.0009871669f, 5, slot, context);
+        func_151D5514(position, slot, context);
+        func_151D3FF4(position, slot, context);
+        func_150E83AC(hit ? contact : position, func_150ADA20() % 62 + 120, slot, context);
+        /* Preserve IDO draw order on hosts with different argument evaluation order. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_151541B8(position, func_150ADA68() * 4.0f + 12.0f, 1.640999913f, func_150ADA20() % 56 + 200,
+                      0.0f, slot, context);
+#else
+        {
+            f32 sample = func_150ADA68();
+            func_151541B8(position, sample * 4.0f + 12.0f, 1.640999913f, func_150ADA20() % 56 + 200,
+                          0.0f, slot, context);
+        }
+#endif
+        func_15136C3C(actor, 1, 1, 1, 1, 0, slot, context);
+        func_151D40D4(position, NULL, actor, actor, 0, 22, 21, 0);
+    }
 }
 
 /* MATCHING: Update the actor's timer, facing angle and horizontal movement. */

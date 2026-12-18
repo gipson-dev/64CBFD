@@ -60247,3 +60247,14 @@ generated_AE1D0,func_15080D20,0x2C0,0x460E7282,0x460E7202,-,-,Allocate contact q
 generated_AE1D0,func_15080D20,0x2C4,0x460A2200,0x46082180,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x2C8,0x4608303C,0x4606503C,-,-,Allocate contact query registers,,,false
 generated_AE1D0,func_15080D20,0x328,0x1632FFB5,0x1635FFB5,-,-,Allocate contact query registers,,,false
+generated_10DD20,func_150E0870,0x094,0x02002825,0xE7AA0090,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x098,0xE7AA0090,0xC610001C,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x09C,0xC610001C,0xA3A0007F,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0A0,0xC7A40090,0xE7B00094,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0A4,0xA3A0007F,0xC7A40090,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0A8,0xE7B00094,0xC7AA0094,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0AC,0x46062200,0xE7B20070,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0B0,0xC7AA0094,0x46062200,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0B4,0xE7B20070,0x02002825,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0B8,0xE7A80074,0xE7AA0078,-,-,Schedule actor burst ground probe and call delay store,,,false
+generated_10DD20,func_150E0870,0x0C0,0xE7AA0078,0xE7A80074,-,-,Schedule actor burst ground probe and call delay store,,,false

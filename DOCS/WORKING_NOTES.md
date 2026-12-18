@@ -16,6 +16,14 @@ Total **5,241 / 5,527 (94.83%)**, Game **4,568 / 4,854 (94.11%)**, zero address 
 
 - [x] Verify the spatial query caller, target rejection, joint transforms, first hit and effect suppression.
 
+## Actor burst - 2026-12-18
+
+[Note 3278](WORKING_NOTES/3278-game-actor-burst-match-20261218.md) covers `func_150E0870`. The burst matches all 220 words with 209 emitted directly and 11 scheduling corrections.
+
+Total **5,242 / 5,527 (94.84%)**, Game **4,569 / 4,854 (94.13%)**, zero address drift. **9 more** matches reach 95%.
+
+- [x] Check both retail call sites, sound suppression, flagged ground hits and random draw order.
+
 ## Billboard submission - 2026-12-18
 
 [Note 3275](WORKING_NOTES/3275-game-billboard-submission-match-20261218.md) covers `func_15149550`. The effect factory and conditional target copy match all 186 words directly.
