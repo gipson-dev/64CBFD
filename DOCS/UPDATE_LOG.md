@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Phase dispatch - 2026-12-18
+
+[Note 3292](WORKING_NOTES/3292-game-phase-dispatch-match-20261218.md) covers `func_1509D8FC`. All 176 words compile directly from C. All 42 switch targets agree with retail.
+
+Total **5,256 / 5,527 (95.10%)**, Game **4,583 / 4,854 (94.42%)**, zero address drift. **271** Game functions remain.
+
+- [x] Verify phase selection, event ordering, payload widths and preset bounds.
+
 ## Scrolling quad - 2026-12-18
 
 [Note 3291](WORKING_NOTES/3291-game-scroll-quad-match-20261218.md) covers `func_150D1810`. The callback matches 201 executable words with 158 direct words and 43 guards. The three alignment words remain zero.

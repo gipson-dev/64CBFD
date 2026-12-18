@@ -367,8 +367,88 @@ s32 func_1509D780(s32 command, u8 *record) {
     }
 }
 
-s32 func_1509D8FC() {
-    return 0;
+void func_15197A7C(u8 *);
+void func_151403A8(s32, u8);
+void func_151645C4(u8);
+void func_1515F170(s32, u8);
+void func_151494E0(s32, u8);
+void func_1516944C(s32, s32, u8);
+s32 func_150DEC28(u8, u8);
+extern u8 D_800A0960[][16];
+
+/* Dispatch phase-dependent script actions. Only an invalid preset index
+ * explicitly returns 1. The other paths leave the result unspecified. */
+s32 func_1509D8FC(s32 command, s32 phase, s32 *args) {
+    s32 reserved; /* Keep the two byte payloads in separate word slots. */
+    u8 first[4];
+    u8 second[4];
+    struct { f32 value; u8 bytes[4]; } packet;
+    s32 index;
+    u8 channel, event;
+    switch (command) {
+        case 52:
+            if (phase == 3) func_15197A7C((u8 *)func_1505EEF4(args[1] & 0xFFF));
+            break;
+        case 50:
+            if (phase == 2) func_151403A8(0, 0x53);
+            else if (phase == 3) func_151403A8(0, 0x54);
+            break;
+        case 45:
+            func_151645C4(phase == 6);
+            break;
+        case 40:
+            if (phase == 2) {
+                func_1515F170(4, 1);
+                func_1515F170(5, 0);
+            } else if (phase == 3) {
+                func_1515F170(4, 0);
+                func_1515F170(5, 1);
+            }
+            break;
+        case 31:
+            if (phase == 5) {
+                first[0] = args[2];
+                func_151403A8((s32)first, 0x36);
+            }
+            /* Fall through to the phase-2 handler. */
+        case 30:
+            if (phase == 2) {
+                second[0] = args[2];
+                func_151494E0((s32)second, 0x34);
+            }
+            break;
+        case 29:
+            if (phase == 5) {
+                packet.value = args[3];
+                packet.bytes[0] = args[2];
+                packet.bytes[1] = args[4];
+                packet.bytes[2] = args[5];
+                packet.bytes[3] = args[6];
+                func_1516944C(0x35, (s32)&packet, 0x33);
+            }
+            break;
+        case 28:
+            if (phase == 5) {
+                index = args[2];
+                if (index < 0 || index >= 3) return 1;
+                func_151494E0((s32)&D_800A0960[index], 0x32);
+            }
+            break;
+        case 11: case 12: case 13: case 14:
+            if ((command & 63) == 11) channel = 1;
+            else if ((command & 63) == 12) channel = 2;
+            else if ((command & 63) == 13) channel = 3;
+            else if ((command & 63) == 14) channel = 4;
+            else channel = 0;
+            if (phase == 2) event = 0x17;
+            else if (phase == 3) event = 0x18;
+            else event = 0x17;
+            func_151616D0(channel, event, 0);
+            break;
+        case 17:
+            func_150DEC28((u8)args[2], phase == 3);
+            break;
+    }
 }
 
 typedef struct QueryNodeC9EC0 {
