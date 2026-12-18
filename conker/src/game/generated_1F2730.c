@@ -6,10 +6,62 @@ f32 func_150ADA68(void);
 s32 func_150ADA20(void);
 u8 *func_15102B38(u8 *, u8, f32 *, f32 *, f32 *, s16, u8, f32, f32 *, u8, s32, s16, u8, s32);
 
-/* Non-matching placeholders for the text-only asm slice asm/1F2730.s. */
+extern f32 D_800AAAA8[3], D_800AAAB4, D_800AAAB8;
+extern u8 D_800BE616;
+void func_15145740(struct127 *, struct17 *, struct17 *, struct17 *, f32);
+s32 func_1503195C(u8 *, s32, u32);
+s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
+void func_151C56A4(f32 *, u8, s32);
+u8 *func_151C5588(u8 *, f32 *, s16, u8, s32);
+void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
+    f32, f32, f32, f32, f32, u8, s32, u8, u8, u8, u8, u8, u8,
+    s8, s32, f32, u8, s8, s32, u8, s32);
 
-s32 func_151C5280() {
-    return 0;
+/* Use the actor's transformed attachment points when available. Otherwise
+ * place both endpoints along the actor's forward vector. */
+void func_151C5280(struct127 *actor, u8 priority, s32 mode) {
+    struct17 start, end, forward, up;
+    struct126 *descriptor;
+
+    f32 sizeSample, rangeSample;
+
+    if (actor == NULL) return;
+    func_15145740(actor, &forward, &up, NULL, 0.0f);
+    forward.unk0 *= D_800AAAB4;
+    forward.unk4 *= D_800AAAB4;
+    forward.unk8 *= D_800AAAB4;
+    if (actor->unk1D4 != NULL) {
+        struct17 *input[2], *output[2];
+        input[0] = (struct17 *)D_800AAA90;
+        input[1] = (struct17 *)D_800AAAA8;
+        output[0] = &start;
+        output[1] = &end;
+        descriptor = (struct126 *)func_1503195C((u8 *)actor, 0x46, 0);
+        if (descriptor == NULL) return;
+        if (!func_1514654C(actor, (u8 *)descriptor, 0, input, output, 2)) return;
+        func_151C56A4((f32 *)&start, priority, mode);
+        if (func_150ADA20() & 1) {
+            func_151C5588((u8 *)actor, (f32 *)&start, 0x46, priority, mode);
+        }
+    } else {
+        start.unk0 = actor->x_position;
+        start.unk4 = actor->y_position + 106.0f;
+        start.unk8 = actor->z_position;
+        end.unk0 = forward.unk0 * -82.0f + start.unk0;
+        end.unk4 = forward.unk4 * -82.0f + start.unk4;
+        end.unk8 = forward.unk8 * -82.0f + start.unk8;
+        start.unk0 -= forward.unk0 * -120.0f;
+        start.unk4 -= forward.unk4 * -120.0f;
+        start.unk8 -= forward.unk8 * -120.0f;
+    }
+    sizeSample = func_150ADA68();
+    rangeSample = func_150ADA68();
+    func_151C229C(&start, NULL, &end, (vertex *)&forward, 1, NULL, 300.0f,
+                  D_800AAAB8, sizeSample * 10.0f + 25.0f,
+                  rangeSample * 150.0f + 400.0f, 80.0f,
+                  (u32)func_150ADA20() % 56U + 200, (s32)actor, 1, 1, 0,
+                  actor->unk1D4 != NULL ? 255 : 128, 0, 1, 0, 26, 0.0f, 255,
+                  D_800BE616 ? -1 : 2, 0, priority, mode);
 }
 
 /* Submit an effect with randomized scale, type and angular parameters. */

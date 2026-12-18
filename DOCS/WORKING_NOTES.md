@@ -1,5 +1,13 @@
 # Working Notes
 
+## Attachment effect - 2026-12-18
+
+[Note 3240](WORKING_NOTES/3240-game-attachment-effect-match-20261218.md) covers `func_151C5280`, which places an effect at transformed attachment points or along the actor's forward vector.
+
+Total **5,204 / 5,527 (94.16%)**, Game **4,531 / 4,854 (93.35%)**, zero address drift. **47 more** matches reach 95%.
+
+- [x] Verify the 194-word slot, including 44 stack-offset adjustments, the caller and the final 27 arguments.
+
 ## Ribbon quad - 2026-12-18
 
 [Note 3239](WORKING_NOTES/3239-game-ribbon-quad-match-20261218.md) covers `func_15102EB8`, which builds a camera-facing quad along part of a segment.
