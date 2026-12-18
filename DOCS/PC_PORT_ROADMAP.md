@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Actor travel - 2026-12-18
+
+[Note 3259](WORKING_NOTES/3259-game-actor-travel-match-20261218.md) covers `func_151179BC`, the primary callback for script preset 70.
+
+Total **5,223 / 5,527 (94.50%)**, Game **4,550 / 4,854 (93.74%)**, zero address drift. **28 more** matches reach 95%.
+
+- [x] Verify the saved origin, travel modes, both callback sites and all 224 words.
+
 ## Pulse effect update - 2026-12-18
 
 [Note 3258](WORKING_NOTES/3258-game-pulse-effect-update-match-20261218.md) covers `func_151C82D0`, the update callback at `D_80089CB8[26]`.

@@ -684,8 +684,91 @@ void func_15117798(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_151177C0.s")
 
-s32 func_151179BC() {
-    return 0;
+typedef struct {
+    f32 angle[3];
+    u8 pad0C[4];
+    s16 x, y, z;
+    u8 pad16[0x26];
+    s32 parameters;
+    u8 pad40[15], flags, pad50[0x23], mode;
+    u8 pad74[8];
+    s32 originXY, originZ, hold;
+} Travel151179BC;
+extern f32 D_800A2FDC, D_800A2FE0, D_800A2FE4, D_800A2FE8, D_800A2FEC, D_800A2FF0;
+s32 func_150AD9A0(s32, s32, s32);
+
+/* Cache the origin once. The sign bit marks a valid origin even when Z is zero.
+ * Mode 2 extends, mode 3 holds, mode 1 retracts and mode 0 restores the origin. */
+void func_151179BC(Travel151179BC *actor) {
+    s16 x, y, z;
+    s16 limit;
+    s32 distance, target;
+    s32 deltaX, deltaY;
+    s32 mode;
+    s32 duration;
+    f32 cx, sx, cy, sy, cz, sz;
+
+    mode = actor->mode & 3;
+    limit = (actor->parameters >> 16) & 0xFFFF;
+    duration = actor->parameters & 0xFFFF;
+    if (!actor->originZ) {
+        actor->originXY = (actor->x & 0xFFFF) | ((u32)actor->y << 16);
+        actor->originZ = actor->z | 0x80000000;
+    }
+    x = actor->originXY & 0xFFFF;
+    y = actor->originXY >> 16;
+    z = actor->originZ & 0xFFFF;
+    if (!mode) {
+        actor->x = x;
+        actor->y = y;
+        actor->z = z;
+        return;
+    }
+    deltaX = x - actor->x;
+    deltaY = y - actor->y;
+    distance = func_150AD9A0(deltaX, deltaY, z - actor->z);
+    if (mode == 3) {
+        target = limit < 0 ? -limit : limit;
+        if (duration && !(actor->flags & 4) && !(actor->mode & 4)) {
+            if (actor->hold > D_800BE9E4) {
+                actor->hold -= D_800BE9E4;
+            } else {
+                mode = 1;
+            }
+        } else {
+            actor->hold = duration;
+        }
+    } else if (mode == 2) {
+        target = distance + 6;
+        if (target >= (limit < 0 ? -limit : limit)) {
+            mode = 3;
+            target = limit < 0 ? -limit : limit;
+            actor->hold = duration;
+        }
+    } else if (mode == 1) {
+        if (distance < 3) {
+            target = 0;
+            mode = 0;
+        } else {
+            target = distance - 3;
+        }
+    }
+    if (distance != target) {
+        cx = cosf(actor->angle[0] * D_800A2FDC);
+        sx = sinf(actor->angle[0] * D_800A2FE0);
+        cy = cosf(actor->angle[1] * D_800A2FE4);
+        sy = sinf(actor->angle[1] * D_800A2FE8);
+        cz = cosf(actor->angle[2] * D_800A2FEC);
+        sz = sinf(actor->angle[2] * D_800A2FF0);
+        if (limit < 0) {
+            target = -target;
+        }
+        actor->x = x + target * (cx * sy * cz + sx * sz);
+        actor->y = y + target * (cx * sy * sz - sx * cz);
+        actor->z = z + target * cx * cy;
+    }
+    actor->mode &= ~3;
+    actor->mode |= mode;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_15117D3C.s")
