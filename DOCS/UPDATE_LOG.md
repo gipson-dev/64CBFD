@@ -1,5 +1,13 @@
 # Update Log
 
+## Framebuffer lens - 2026-12-18
+
+[Note 3242](WORKING_NOTES/3242-game-framebuffer-lens-match-20261218.md) covers `func_151CB110`, the callback that snapshots a 24×24 tile and draws four mirrored samples per step.
+
+Total **5,206 / 5,527 (94.19%)**, Game **4,533 / 4,854 (93.39%)**, zero address drift. **45 more** matches reach 95%.
+
+- [x] Verify the callback table, tile copy, radius lookup, mirrored samples and 227-word slot.
+
 ## Moving frame - 2026-12-18
 
 [Note 3241](WORKING_NOTES/3241-game-moving-frame-match-20261218.md) covers `func_15114348`, which rotates a point around a pivot and adds the frame's translation.

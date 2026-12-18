@@ -511,8 +511,69 @@ s32 func_151CAD28() {
     return 0;
 }
 
-s32 func_151CB110() {
-    return 0;
+extern f32 fabsf(f32);
+#if defined(__sgi) && !defined(__GNUC__)
+#pragma intrinsic (fabsf)
+#endif
+extern u8 D_800BEAC0, D_800BEAC1, D_800BEAC2;
+extern s32 D_800BE620;
+f32 func_15145A0C(f32, f32, f32);
+
+typedef struct {
+    s32 unused;
+    u8 *center;
+    u16 *tile;
+    s32 column, rowOffset;
+} Lens151CB110;
+
+typedef struct FrameEffectNode1515FDA0 FrameEffectNode1515FDA0;
+
+/* Framebuffer callback 1. Snapshot the tile before writing any mirrored samples. */
+void func_151CB110(FrameEffectNode1515FDA0 *node, void *framebuffer) {
+    Lens151CB110 *lens;
+    u8 *center;
+    s32 i, offset, source;
+    f32 y, x, radius, scale;
+
+    struct { s32 x, y; } dst[2];
+    struct { s32 x, y; } uv[2];
+    f32 dx, dy;
+
+    if (D_800BEAC0 || D_800BEAC1 || D_800BEAC2) {
+        return;
+    }
+    lens = (Lens151CB110 *)((u8 *)node + 0x18);
+    center = lens->center;
+    i = 0;
+    source = lens->column + lens->rowOffset;
+    for (offset = 0; i < 24; i++, offset += 24) {
+        memcpy(lens->tile + offset, (u16 *)framebuffer + source, 48);
+        source += D_800BE620;
+    }
+    for (y = -1.0f; y < 0; y += (1.0f / 12.0f)) {
+        radius = func_15145A0C(fabsf(y), 1.0f, 1.0f);
+        if (radius != 0.0f) {
+            dst[0].y = (s32)(*(f32 *)(center + 0x38) + y * 12.0f) * D_800BE620;
+            dst[1].y = (s32)(*(f32 *)(center + 0x38) - y * 12.0f) * D_800BE620;
+            for (x = -radius; x < 0; x += (1.0f / 12.0f)) {
+                /* Keep both subtractions to preserve single-precision rounding. */
+                scale = 1.0f - func_15145A0C(fabsf(x), radius, 1.0f / radius) *
+                    (1.0f - (1.0f - radius * 0.6693121791f));
+                dst[0].x = (s32)(*(f32 *)(center + 0x34) + x * 12.0f);
+                dst[1].x = (s32)(*(f32 *)(center + 0x34) - x * 12.0f);
+                dx = x * scale * 12.0f;
+                dy = y * scale * 12.0f;
+                uv[0].x = dx + 12.0f;
+                uv[0].y = (s32)(dy + 12.0f) * 24;
+                uv[1].x = 12.0f - dx;
+                uv[1].y = (s32)(12.0f - dy) * 24;
+                *((u16 *)framebuffer + dst[0].y + dst[0].x) = *(lens->tile + uv[0].x + uv[0].y);
+                *((u16 *)framebuffer + dst[0].y + dst[1].x) = *(lens->tile + uv[1].x + uv[0].y);
+                *((u16 *)framebuffer + dst[1].y + dst[1].x) = *(lens->tile + uv[1].x + uv[1].y);
+                *((u16 *)framebuffer + dst[1].y + dst[0].x) = *(lens->tile + uv[0].x + uv[1].y);
+            }
+        }
+    }
 }
 
 void func_151CB49C(u8 *arg0, u8 **arg1, u8 arg2) {

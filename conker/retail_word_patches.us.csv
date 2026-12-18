@@ -59622,3 +59622,36 @@ generated_1F2730,func_151C5280,0x24C,0xC7B000AC,0xC7B0008C,-,-,Place attachment 
 generated_1F2730,func_151C5280,0x27C,0x8FAA00F0,0x8FAA00E8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
 generated_1F2730,func_151C5280,0x284,0x93A900EF,0x93A900E7,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
 generated_1F2730,func_151C5280,0x2FC,0x27BD00E8,0x27BD00E0,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
+generated_1F4650,func_151CB110,0x07C,0x8C990024,0x8C92001C,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x080,0x8C880028,0x8C990024,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x084,0x3C170000,0x8C880028,R_MIPS_HI16:D_800BE620,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x088,0x8C93001C,0x3C170000,-,R_MIPS_HI16:D_800BE620,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x090,0x24120018,0x24130018,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x0C0,0x1692FFF5,0x1693FFF5,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x0CC,0x44819000,0x44810000,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x0D8,0x4604903C,0x4604003C,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x0DC,0x00000000,0x46000486,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x12C,0xC6680038,0xC6480038,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x138,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAE9C,Bind verified lens sample constant,,,false
+generated_1F4650,func_151CB110,0x15C,0xC6660038,0xC6460038,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x184,0xC42600CC,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAE9C,Bind verified lens sample constant,,,false
+generated_1F4650,func_151CB110,0x1AC,0x4616A302,0x4616A082,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x1B0,0xC6640034,0xC6440034,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x1B8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAEA0,Bind verified lens sample constant,,,false
+generated_1F4650,func_151CB110,0x1BC,0x460C2180,0x46022180,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x1D0,0xC66A0034,0xC64A0034,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x1D4,0x460C5101,0x46025101,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x1D8,0x4608F081,0x4608F301,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x1E0,0x4602A282,0x460CA282,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x1F8,0x46029202,0x460C9202,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x214,0xAFAE006C,0xAFAE0068,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x22C,0x03120019,0x03130019,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x240,0xAFA90074,0xAFA90070,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x248,0xAFB90070,0xAFB9006C,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x250,0x01B20019,0x01B30019,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x25C,0xAFAF0078,0xAFAF0074,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
+generated_1F4650,func_151CB110,0x310,0xC42600D0,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAEA0,Bind verified lens sample constant,,,false
+generated_1F4650,func_151CB110,0x320,0x4501FF9D,0x4503FF9E,-,-,Schedule repeated reciprocal argument in taken delay slot,,,false
+generated_1F4650,func_151CB110,0x324,0x00000000,0x4406D000,-,-,Schedule repeated reciprocal argument in taken delay slot,,,false
+generated_1F4650,func_151CB110,0x328,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAEA4,Bind verified lens sample constant,,,false
+generated_1F4650,func_151CB110,0x32C,0xC42A00D4,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAEA4,Bind verified lens sample constant,,,false
