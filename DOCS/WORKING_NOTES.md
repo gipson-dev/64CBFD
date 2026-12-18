@@ -1,5 +1,13 @@
 # Working Notes
 
+## Script queries - 2026-12-18
+
+[Note 3297](WORKING_NOTES/3297-game-script-query-match-20261218.md) covers `func_1509FE0C`. IDO emits all 182 instructions directly. The 20 switch entries and three trailing alignment words match retail. Three obsolete placeholder omissions were removed.
+
+Total **5,260 / 5,526 (95.19%)**, Game **4,587 / 4,853 (94.52%)**, zero address drift. **266** Game functions remain.
+
+- [x] Check query selection, weighted draws, record flags and view selection.
+
 ## Actor visibility - 2026-12-18
 
 [Note 3296](WORKING_NOTES/3296-game-actor-view-gate-match-20261218.md) covers `func_150623F4`. C emits 189 of 190 words directly. One checked relocation selects the retail far-distance constant.
