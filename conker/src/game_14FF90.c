@@ -125,8 +125,24 @@ __attribute__((__may_alias__))
 struct127 *func_15125490(struct108 *);
 void func_1511FC60(struct108 *);
 
-/* Generated placeholder declarations. */
-s32 func_15122C5C(s32 arg0);
+/* Camera update helpers. */
+void func_15097798(s32 view);
+void func_1510B128(s32 index, f32 offsetX, f32 offsetY, f32 scale, f32 nearFallback);
+s32 func_151287E0();
+s32 func_15128CB0();
+void func_1512B100(u8 *camera);
+void func_1512BB10(struct108 *camera);
+void func_1512C068(struct108 *camera);
+void func_1512C150(struct108 *camera);
+void func_1512C200(s32 address);
+/* The radius helper uses a private camera layout in generated_157840.c. */
+void func_1512C20C();
+void func_1512D390(u8 *camera);
+void func_1512D980(struct108 *camera);
+s32 func_1512E8E0();
+void func_15130230(s32 address, s32 mode);
+void func_151284C4(struct108 *camera);
+void func_15122C5C(struct108 *);
 void func_15123070(struct108 *camera);
 void func_1512317C(struct108 *camera);
 void func_15123568(struct108 *camera);
@@ -147,7 +163,6 @@ s32 func_151279A0();
 s32 func_15128030();
 void func_151283B8(struct108 *camera);
 s32 func_15128540(s32 arg0);
-/* End generated placeholder declarations. */
 
 void func_15120158(struct108 *);
 s32 func_15121C80();
@@ -305,125 +320,117 @@ void func_15122AE0(void) {
     }
     D_800894B0 += 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_14FF90/func_15122C5C.s. */
-s32 func_15122C5C(s32 arg0) {
-    return 0;
+
+/* Update one camera view and its projection for the current frame. */
+void func_15122C5C(struct108 *camera) {
+    u8 view;
+    struct17 *target;
+    struct17 *position;
+
+    if (camera->unk23C) {
+        *(struct17 *)&camera->unk2E0 = *(struct17 *)&camera->unk2BC;
+        *(struct17 *)&camera->unk2EC = *(struct17 *)&camera->unk2F8;
+    }
+    position = (struct17 *)&camera->unk2BC;
+    target = (struct17 *)&camera->unk2F8;
+
+    if ((camera->unk3D4 != NULL) && (camera->unk73C != 3) &&
+        ((camera->unk2C != 0x100) || (camera->unk73C != 0))) {
+        camera->unk23E = ((u8 *)camera->unk3D4)[0x78];
+    }
+
+    if (D_800DBFF4.bytes[camera->unk23D] != 4) {
+        camera->unk5F0 &= ~4;
+    }
+    if (!(camera->unk2C & 0x400000)) {
+        *position = *(struct17 *)&camera->unk2E0;
+        *target = *(struct17 *)&camera->unk2EC;
+    }
+
+    /* Snapshot the view before applying this frame's camera updates. */
+    view = camera->unk23D;
+    camera->unk36C = ((u16 **)D_800BE728[0])[view];
+    camera->unk36A = D_800BE710[view];
+    *(struct17 *)&camera->unk304 = *target;
+    camera->unk358 = camera->unk35C;
+    *(struct17 *)&camera->unk2C8 = *position;
+
+    /* Snap the projection offsets on reset and ease toward them afterward. */
+    if (camera->unk23C != 0) {
+        camera->unk19C = camera->unk1A4;
+        camera->unk1A0 = camera->unk1A8;
+    } else {
+        f32 x = camera->unk19C;
+        f32 y = camera->unk1A0;
+        f32 blend = D_800A34D4;
+        camera->unk19C = camera->unk19C + (camera->unk1A4 - x) * blend;
+        camera->unk1A0 = camera->unk1A0 + (camera->unk1A8 - y) * blend;
+    }
+
+    {
+        f32 nearFallback = (camera->unk2C & 0x100) ? 16.0f : 0.0f;
+        u32 slot = camera->unk23D;
+
+        func_1510B128(camera->unk23D, camera->unk19C, camera->unk1A0,
+                      *(f32 *)((u8 *)D_800BE628 + slot * 0x180 + 0x84), nearFallback);
+    }
+    func_15097798(camera->unk23D);
+    func_15125A6C(camera);
+    func_15128CB0(camera);
+    func_15125DB4(camera);
+    if ((camera->unk3D4->unk120 != 0) && (camera->unk3D4->unk197 != 0)) {
+        func_15127EB8(camera);
+    }
+    if (func_15128540((s32)camera) == 0) {
+        if ((camera->unk84 & 0x8000000) && ((camera->unk84 & 0x400) == 0)) {
+            func_1512E8E0(camera);
+        }
+        func_15130230((s32)camera, D_800BE9F0);
+        func_15126138(camera);
+        func_15125C40(camera);
+        func_15128680(camera);
+        func_1512317C(camera);
+        func_15125394(camera);
+        if (!(camera->unk84 & 0x8000000) && ((camera->unk84 & 0x400) == 0)) {
+            func_1512E8E0(camera);
+        }
+        func_15123568(camera);
+        func_1512C200((s32)camera);
+        func_15125924(camera);
+        func_151283B8(camera);
+        /* Reset runs two additional passes through the position solver. */
+        if (camera->unk23C != 0) {
+            func_15125594(camera);
+            func_15123070(camera);
+            func_151283B8(camera);
+            func_151283B8(camera);
+        }
+        func_15123508(camera);
+        if (((camera->unk84 & 2) != 0) && (camera->unk3D4->unk120 == 0)) {
+            func_1512D390((u8 *)camera);
+        }
+        func_15125594(camera);
+        func_151256BC((CameraWobble14FF90 *)camera);
+        func_1512D980(camera);
+        func_1512C068(camera);
+        func_1512B100((u8 *)camera);
+        func_1512C20C(camera);
+        func_1512BB10(camera);
+        if (camera->unk23C != 0) {
+            func_1512C068(camera);
+            func_1512B100((u8 *)camera);
+            func_1512C20C(camera);
+            func_1512BB10(camera);
+        }
+        func_15125594(camera);
+        func_15123070(camera);
+        if (camera->unk7F4 == 0) {
+            func_151287E0(camera, 0, 0);
+        }
+        func_1512C150(camera);
+        func_151284C4(camera);
+    }
 }
-// NON-MATCHING: 80% there
-// void func_15122C5C(struct108 *arg0) {
-//     f32 phi_f12;
-//     u8 temp_v0_2;
-//     struct167 *temp_a1;
-//     struct167 *temp_a0;
-//
-//     if (arg0->unk23C) {
-//         arg0->unk2E0 = arg0->unk2BC;
-//         arg0->unk2E4 = arg0->unk2C0;
-//         arg0->unk2F0 = arg0->unk2FC;
-//
-//         arg0->unk2EC = arg0->unk2F8;
-//         arg0->unk2E8 = arg0->unk2C4;
-//         arg0->unk2F4 = arg0->unk300;
-//     }
-//
-//     temp_a0 = &arg0->unk2BC;
-//     temp_a1 = &arg0->unk2F8;
-//
-//     if ((arg0->unk3D4 != NULL) && (arg0->unk73C != 3) && ((arg0->unk2C != 0x100) || (arg0->unk73C != 0))) {
-//         arg0->unk23E = arg0->unk3D4->unk78;
-//     }
-//
-//     temp_v0_2 = arg0->unk23D;
-//
-//     if (D_800DBFF4.bytes[temp_v0_2] != 4) {
-//         arg0->unk5F0 &= -5;
-//     }
-//
-//     if ((arg0->unk2C << 9) >= 0) {
-//         temp_a0->unk0 = arg0->unk2E0;
-//         temp_a0->unk4 = arg0->unk2E4;
-//         temp_a0->unk8 = arg0->unk2E8;
-//         temp_a1->unk0 = arg0->unk2EC;
-//         temp_a1->unk4 = arg0->unk2F0;
-//         temp_a1->unk8 = arg0->unk2F4;
-//     }
-//     // temp_v0_2 = arg0->unk23D;
-//     arg0->unk36C = D_800BE728[temp_v0_2];
-//     arg0->unk36A = D_800BE710[temp_v0_2];
-//     arg0->unk304 = temp_a1->unk0;
-//     arg0->unk308 = temp_a1->unk4;
-//     arg0->unk358 = arg0->unk35C;
-//     arg0->unk30C = temp_a1->unk8;
-//     arg0->unk2C8 = temp_a0->unk0;
-//     arg0->unk2CC = temp_a0->unk4;
-//     arg0->unk2D0 = temp_a0->unk8;
-//     if (arg0->unk23C != 0) {
-//         arg0->unk19C = arg0->unk1A4;
-//         arg0->unk1A0 = arg0->unk1A8;
-//         // phi_f12 = *(s32*)&arg0; // unk0?
-//     } else {
-//         arg0->unk19C += (arg0->unk1A4 - arg0->unk19C) * D_800A34D4;
-//         arg0->unk1A0 += (arg0->unk1A8 - arg0->unk1A0) * D_800A34D4;
-//         phi_f12 = D_800A34D4;
-//     }
-//
-//     func_1510B128(phi_f12, temp_v0_2, arg0->unk19C, arg0->unk1A0, D_800BE628[temp_v0_2].unk84, (arg0->unk2C & 0x100) ? 16.0f : 0.0f);
-//     func_15097798(arg0->unk23D);
-//     func_15125A6C(arg0);
-//     func_15128CB0(arg0);
-//     func_15125DB4(arg0);
-//     if ((arg0->unk3D4->unk120 != 0) && (arg0->unk3D4->unk197 != 0)) {
-//         func_15127EB8(arg0);
-//     }
-//     if (func_15128540(arg0) == 0) {
-//         if (((arg0->unk84 * 0x10) < 0) && ((arg0->unk84 & 0x400) == 0)) {
-//             func_1512E8E0(arg0);
-//         }
-//         func_15130230(arg0, D_800BE9F0);
-//         func_15126138(arg0);
-//         func_15125C40(arg0);
-//         func_15128680(arg0);
-//         func_1512317C(arg0);
-//         func_15125394(arg0);
-//         if (((arg0->unk84 * 16) >= 0) && ((arg0->unk84 & 0x400) == 0)) {
-//             func_1512E8E0(arg0);
-//         }
-//         func_15123568(arg0);
-//         func_1512C200(arg0);
-//         func_15125924(arg0);
-//         func_151283B8(arg0);
-//         if (arg0->unk23C != 0) {
-//             func_15125594(arg0);
-//             func_15123070(arg0);
-//             func_151283B8(arg0);
-//             func_151283B8(arg0);
-//         }
-//         func_15123508(arg0);
-//         if (((arg0->unk84 & 2) != 0) && (arg0->unk3D4->unk120 == 0)) {
-//             func_1512D390(arg0);
-//         }
-//         func_15125594(arg0);
-//         func_151256BC(arg0);
-//         func_1512D980(arg0);
-//         func_1512C068(arg0);
-//         func_1512B100(arg0);
-//         func_1512C20C(arg0);
-//         func_1512BB10(arg0);
-//         if (arg0->unk23C != 0) {
-//             func_1512C068(arg0);
-//             func_1512B100(arg0);
-//             func_1512C20C(arg0);
-//             func_1512BB10(arg0);
-//         }
-//         func_15125594(arg0);
-//         func_15123070(arg0);
-//         if (arg0->unk7F4 == 0) {
-//             func_151287E0(arg0, 0, 0);
-//         }
-//         func_1512C150(arg0);
-//         func_151284C4(arg0);
-//     }
-// }
 /* Update and normalize the camera heading relative to its tracked actor. */
 void func_15123070(struct108 *camera) {
     f32 heading;

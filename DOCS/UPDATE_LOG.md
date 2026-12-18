@@ -1,5 +1,14 @@
 # Update Log
 
+## Camera view update - 2026-12-17
+
+[Note 3208](WORKING_NOTES/3208-game-camera-view-update-match-20261217.md) covers the 261-word direct C match for `func_15122C5C` in `game_14FF90.c`.
+
+Total **5,172 / 5,527 (93.58%)**, Game **4,499 / 4,854 (92.69%)**, zero address drift. **79 more** matches reach 95%.
+
+- [x] Verify the view projection arguments and reset passes.
+- [ ] Check the arguments to `func_151287E0` and recover its 308-word slot.
+
 ## Camera oscillation envelope - 2026-12-17
 
 [Note 3207](WORKING_NOTES/3207-game-camera-oscillation-envelope-match-20261217.md) covers `func_1512D980`. All three functions in `generated_15ABA0.c` now match.
@@ -7,7 +16,7 @@
 Total **5,171 / 5,527 (93.56%)**, Game **4,498 / 4,854 (92.67%)**, zero address drift. **80 more** matches reach 95%.
 
 - [x] Trace the caller and input flags for `func_1512D980`.
-- [ ] Recover the calling routine `func_15122C5C` in `game_14FF90.c`.
+- [x] Recover the calling routine `func_15122C5C` in `game_14FF90.c`.
 
 ## Camera follow radius - 2026-12-17
 
