@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Oscillator constructor - 2026-12-18
+
+[Note 3253](WORKING_NOTES/3253-game-oscillator-constructor-match-20261218.md) covers `func_151B8DB0`, which creates an oscillating effect and attaches a child segment.
+
+Total **5,217 / 5,527 (94.39%)**, Game **4,544 / 4,854 (93.61%)**, zero address drift. **34 more** matches reach 95%.
+
+- [x] Verify six position choices, both allocation failures, the child handle and all 281 words.
+
 ## Damped effect constructor - 2026-12-18
 
 [Note 3252](WORKING_NOTES/3252-game-damped-effect-constructor-match-20261218.md) covers `func_151875E0`, which allocates twelve records for the existing damped effect update and draw routines.

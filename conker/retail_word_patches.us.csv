@@ -59765,3 +59765,32 @@ generated_11C2B0,func_150F03F8,0x218,0xAFA200DC,0x240BFFFF,-,-,Preserve first ef
 generated_11C2B0,func_150F03F8,0x328,0xAFA20094,0xAFA20088,-,-,Restore attachment RNG spill offset,,,false
 generated_11C2B0,func_150F03F8,0x330,0x00000000,0xAFA20094,-,-,Restore discarded intensity draw spill,,,false
 generated_11C2B0,func_150F03F8,0x334,0x8FA80094,0x8FA80088,-,-,Restore attachment RNG spill offset,,,false
+generated_1E6260,func_151B8DB0,0x004,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA540,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x00C,0xC4200000,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA540,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x038,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA544,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x03C,0xC42C0004,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA544,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x04C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA548,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x050,0xC4240008,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA548,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x1F4,0xAFA0010C,0xAFA30108,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x1F8,0xAFA30108,0xAFA0010C,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x254,0xAFA20104,0xAFA40040,-,-,Save payload address instead of record base for child store,,,false
+generated_1E6260,func_151B8DB0,0x258,0x8FAC0044,0x3C0142C8,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x25C,0x3C0142C8,0x44817000,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x260,0x44817000,0x8FAC0044,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x268,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA54C,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x26C,0xC430000C,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA54C,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x270,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA550,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x274,0xC4320010,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA550,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x278,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA554,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x27C,0xC4240014,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA554,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x28C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA558,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x294,0xC4280018,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA558,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x298,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA55C,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x29C,0xC42A001C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA55C,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x2A0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA560,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x2A4,0xC4300020,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA560,Bind verified oscillator constant,,,false
+generated_1E6260,func_151B8DB0,0x36C,0x27A90168,0xE7AE0060,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x370,0xE7AE0060,0xE7AE0064,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x374,0xE7AE0064,0x27A90168,-,-,Restore independent oscillator descriptor scheduling,,,false
+generated_1E6260,func_151B8DB0,0x448,0x8FAE0104,0x8FAE0040,-,-,Save payload address instead of record base for child store,,,false
+generated_1E6260,func_151B8DB0,0x44C,0xADC2001C,0xADC20004,-,-,Save payload address instead of record base for child store,,,false
