@@ -341,10 +341,6 @@ s32 func_1510BF60() {
     return 0;
 }
 
-s32 func_1510C4AC() {
-    return 0;
-}
-
 typedef struct {
     s16 s, t;
 } BaseTexCoord1510C8A8;
@@ -363,6 +359,53 @@ extern VertexScroll1510C8A8 *D_800D9E60[];
 extern u8 D_800D9E64;
 extern Vtx *D_800B0E10[4];
 extern s32 D_800BE9E4;
+
+extern s32 D_800917B8;
+extern Vtx *D_800B0E14;
+extern s32 allocate_memory(s32, s32, s32, s32);
+
+/* Preserve the base texture coordinates for the paired scroll update. */
+VertexScroll1510C8A8 *func_1510C4AC(s32 id, s32 mode, s32 step, s32 radius) {
+    Vtx *vertices;
+    s32 count;
+    s32 i;
+    VertexScroll1510C8A8 *scroll;
+
+    if (D_800D9E64 > 0) return NULL;
+    scroll = (VertexScroll1510C8A8 *)allocate_memory(sizeof(*scroll), 1, 0, 0);
+    if (!scroll) return NULL;
+    /* Retail publishes the record before looking up either run. Absent runs
+     * leave the corresponding count and start bytes untouched. */
+    D_800D9E60[D_800D9E64++] = scroll;
+    scroll->first = NULL;
+    scroll->second = NULL;
+    scroll->phase = 0;
+    scroll->mode = mode;
+    scroll->step = step;
+    scroll->radius = radius;
+    count = func_1510BF60(D_800B0E00, id, &vertices, 0);
+    if (count) {
+        scroll->firstCount = count;
+        scroll->firstStart = vertices - D_800B0E10[0];
+        scroll->first = (BaseTexCoord1510C8A8 *)allocate_memory(count * 4, 1, 0, 0);
+        for (i = 0; i < count; i++) {
+            scroll->first[i].s = vertices[i].v.tc[0];
+            scroll->first[i].t = vertices[i].v.tc[1];
+        }
+    }
+    /* The second list uses the global selection independently of the input ID. */
+    count = func_1510BF60(D_800B0E04, D_800917B8, &vertices, 0);
+    if (count) {
+        scroll->secondCount = count;
+        scroll->secondStart = vertices - D_800B0E14;
+        scroll->second = (BaseTexCoord1510C8A8 *)allocate_memory(count * 4, 1, 0, 0);
+        for (i = 0; i < count; i++) {
+            scroll->second[i].s = vertices[i].v.tc[0];
+            scroll->second[i].t = vertices[i].v.tc[1];
+        }
+    }
+    return scroll;
+}
 
 /* Apply a circular texture offset to the saved coordinates of both vertex runs.
  * Only the primary run advances the phase and supplies the shared offsets. */

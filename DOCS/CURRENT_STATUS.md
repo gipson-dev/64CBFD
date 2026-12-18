@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Vertex scroll registration - 2026-12-18
+
+[Note 3284](WORKING_NOTES/3284-game-vertex-scroll-registration-match-20261218.md) covers `func_1510C4AC`. IDO emits 247 of 255 words directly. Eight guarded scheduling changes match the remaining words.
+
+Total **5,248 / 5,527 (94.95%)**, Game **4,575 / 4,854 (94.25%)**, zero address drift. **279** Game functions remain, with three matches to the 95% milestone.
+
+- [x] Verify both coordinate-copy loops, independent list IDs, empty runs, registry occupancy and initial allocation failure.
+
 ## Joint effect - 2026-12-18
 
 [Note 3283](WORKING_NOTES/3283-game-joint-effect-match-20261218.md) covers `func_150EBEC0`. IDO emits 196 of 325 words directly. Guarded adjustments match the remaining 129.

@@ -60678,3 +60678,11 @@ generated_119370,func_150EBEC0,0x4E0,0xAFAB002C,0xAFAA002C,-,-,Allocate effect a
 generated_119370,func_150EBEC0,0x4E4,0xAFAD0018,0xAFB80018,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x4F4,0xAFAA0030,0xAFA90030,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x4FC,0xAFAC0034,0xAFAB0034,-,-,Allocate effect arguments and random draw slots,,,false
+generated_138520,func_1510C4AC,0x064,0x3C040000,0x8FB90044,R_MIPS_HI16:D_800B0E00,-,Schedule scroll parameters and first display list address,,,false
+generated_138520,func_1510C4AC,0x088,0x8FB90044,0xA119000C,-,-,Schedule scroll parameters and first display list address,,,false
+generated_138520,func_1510C4AC,0x08C,0x27A6003C,0x8FAB0048,-,-,Schedule scroll parameters and first display list address,,,false
+generated_138520,func_1510C4AC,0x090,0x00003825,0x3C040000,-,R_MIPS_HI16:D_800B0E00,Schedule scroll parameters and first display list address,,,false
+generated_138520,func_1510C4AC,0x094,0xA119000C,0x27A6003C,-,-,Schedule scroll parameters and first display list address,,,false
+generated_138520,func_1510C4AC,0x098,0x8FAB0048,0xA50B0010,-,-,Schedule scroll parameters and first display list address,,,false
+generated_138520,func_1510C4AC,0x09C,0xA50B0010,0x8FAC004C,-,-,Schedule scroll parameters and first display list address,,,false
+generated_138520,func_1510C4AC,0x0A0,0x8FAC004C,0x00003825,-,-,Schedule scroll parameters and first display list address,,,false
