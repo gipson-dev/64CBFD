@@ -1199,109 +1199,88 @@ struct127 *func_15052F58(s32 arg0, s32 arg1) {
     return temp_v0;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15052F9C.s. */
-void func_15052F9C(struct127 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-}
-// NON-MATCHING: plenty still to do here
-// void func_15052F9C(struct127 *arg0, f32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-//     s32 sp40;
-//     s32 sp3C;
-//     f32 temp_ret;
-//     u16 temp_v0_3;
-//     u8 idx;
-//     struct127 *temp_a0;
-//     struct05 *temp_v0;
-//     s32 phi_a1;
-//     s8 phi_v1;
-//     struct127 *phi_a0;
-//     // f32 phi_return;
-//
-//     sp3C = 0;
-//     phi_a1 = -1;
-//     if (arg0->id == 72) {
-//         sp40 = -1;
-//         temp_v0 = func_15033E84(arg0, -1);
-//         phi_a1 = -1;
-//         if (temp_v0 != 0) {
-//             phi_a1 = temp_v0->unk6;
-//         }
-//     }
-//     idx = arg0->unk124;
-//     temp_a0 = &D_800CC2D0[idx];
-//     if (arg8 == 0) {
-//         // phi_return = idx; // bitwise (f32)
-//         if (temp_a0->y_position < (arg0->y_position + (arg1 * arg0->unk150))) {
-//             // phi_return = 0.0f;
-//             if (temp_a0->y_velocity < 0.0f) { // stick an || here
-//                 arg0->unk13C = (idx + 0x64);
-//                 if (arg9 != 0) {
-//                     D_800D1580 = arg9;
-//                     sp40 = phi_a1;
-//                     func_1506E5FC(temp_a0, phi_a1);
-//                 }
-//                 D_800CC2D0[idx].unk1CC = D_800CC2D0[idx].y_position;
-//                 D_800CC2D0[idx].unk76 = arg0->unk7A;
-//                 D_800CC2D0[idx].unk31C->unk30 = 0;
-//                 if (arg0->interaction_state == 0x20) {
-//                     D_800CC2D0[idx].y_velocity = 0.0f;
-//                     arg0->y_velocity = 0.0f;
-//                     if (arg0->id == 0x48) {
-//                         phi_v1 = (s8) 2;
-//                         if (phi_a1 == 0x7A) {
-//                             arg0->unk65 = (arg0->unk124 + 1);
-//                             arg0->unk5C = arg2;
-//                             arg0->unk101 = (arg0->unk101 | arg3);
-//                             func_1505E650(&D_800CC2D0[idx], 5, 1.0f, 0.0f, 0.0f, 0.0f, 0);
-//                             func_15083568(&D_800CC2D0[idx], 0x79, 1.0f, 0);
-//                             sp3C = 1;
-//                             phi_v1 = (s8) 2;
-//                         }
-//                     } else {
-//                         arg0->unk150 = 0.75f;
-//                         D_800CC2D0[idx].y_position = arg0->y_position;
-//                         phi_v1 = 1;
-//                         if (D_800BE9F0 == 6) {
-//                             phi_v1 = 0x81;
-//                         }
-//                     }
-//                     D_800CC2D0[idx].unk76 = arg0->unk7A;
-//                     D_800CC2D0[idx].unk78 = arg0->unk7A;
-//                     D_800CC2D0[idx].unk7A = arg0->unk7A;
-//                     D_800CC2D0[idx].unk40 = (s16) (arg0->unk7A + 0x4000) * 0.005493164f;
-//                     D_800CC2D0[idx].unk31C->unk4E = phi_v1;
-//                     D_800CC2D0[idx].unk83 = 0;
-//                     D_800CC2D0[idx].disable_run = 0;
-//                     phi_a0 = &D_800CC2D0[idx];
-//                     // phi_return = arg0->unk7A; // bitwise ( f32)
-//                 } else {
-//                     D_800CC2D0[idx].unk65 = D_800C3E78 + 1;
-//                     D_800CC2D0[idx].unk5C = arg2;
-//                     D_800CC2D0[idx].disable_run = 0;
-//                     D_800CC2D0[idx].unk101 =  (D_800CC2D0[idx].unk101 | arg3);
-//                     phi_a0 = &D_800CC2D0[idx];
-//                 }
-//                 phi_a0->immune =  arg6;
-//                 phi_a0->unk239 = arg7;
-//                 phi_a0->unk31C->unk27 = 0;
-//                 arg0->unk218 = 0;
-//                 arg0->unk232 =  arg5;
-//                 if (arg4 != 0) {
-//                     temp_ret = func_1506160C(phi_a0, 1, 0, 0, 0);
-//                     phi_a0->unk101 = (u8) (phi_a0->unk101 | 0x40);
-//                     // phi_return = temp_ret;
-//                 }
-//             }
-//         }
-//     } else {
-//     //    goto block_6;
-//     }
-//     if (sp3C != 0) {
-//         // phi_return =
-//         func_15060F28(arg0, 0);
-//     }
-//     // return phi_return;
-// }
+s32 func_15033E84(u8 *);
 
+/* Apply contact to the linked actor, optionally bypassing the falling-height test. */
+void func_15052F9C(struct127 *actor, f32 height, s32 response,
+                   s32 flags, s32 applyEffect, s32 action, s32 immunity,
+                   s32 linkedAction, s32 force, s32 event) {
+    struct127 *other;
+    s32 type;
+    s32 followUp;
+    u8 *node;
+    u16 yaw;
+    s32 mode;
+
+    followUp = 0;
+    type = -1;
+    if (actor->id == 0x48) {
+        node = (u8 *)func_15033E84((u8 *)actor);
+        if (node != 0) {
+            type = node[6];
+        }
+    }
+    other = &D_800CC2D0[actor->unk124];
+    if (force != 0 || (other->y_position < actor->y_position + height * actor->y_scale &&
+                  other->y_velocity < 0.0f)) {
+        actor->unk13C = actor->unk124 + 100;
+        if (event != 0) {
+            D_800D1580 = event;
+            func_1506E5FC();
+        }
+        other->unk1CC = other->y_position;
+        other->unk76 = actor->unk7A;
+        other->unk31C->unk30 = 0;
+        if (actor->interaction_state == 0x20) {
+            other->y_velocity = 0.0f;
+            actor->y_velocity = 0.0f;
+            mode = 2;
+            if (actor->id == 0x48) {
+                if (type == 0x7A) {
+                    actor->unk65 = (actor->unk124 + 1);
+                    actor->unk5C = response;
+                    actor->unk101 = (actor->unk101 | flags);
+                    func_1505E650(other, 5, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+                    func_15083568(other, 0x79, 1.0f, 0);
+                    followUp = 1;
+                }
+            } else {
+                actor->y_scale = 0.75f;
+                other->y_position = actor->y_position;
+                mode = 1;
+                if (D_800BE9F0 == 6) {
+                    mode = 0x81;
+                }
+            }
+            /* The linked actor inherits the heading with a signed quarter-turn offset for unk40. */
+            yaw = actor->unk7A;
+            other->unk76 = yaw;
+            other->unk78 = yaw;
+            other->unk7A = yaw;
+            other->unk40 = (s16) (yaw + 0x4000) * 0.0054931640625f;
+            other->unk31C->unk4E = mode;
+            other->unk83 = 0;
+            other->disable_run = 0;
+        } else {
+            other->unk65 = D_800C3E78 + 1;
+            other->unk5C = response;
+            other->disable_run = 0;
+            other->unk101 |= flags;
+        }
+        other->immune = immunity;
+        other->unk239 = linkedAction;
+        other->unk31C->unk27 = 0;
+        actor->unk218 = 0;
+        actor->unk232 = action;
+        if (applyEffect != 0) {
+            func_1506160C(other, 1, 0, 0, 0);
+            other->unk101 = (u8) (other->unk101 | 0x40);
+        }
+    }
+    if (followUp != 0) {
+        func_15060F28(actor, 0);
+    }
+}
 
 /* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_1505327C.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_77AD0/func_1505327C.s")

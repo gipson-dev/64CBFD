@@ -1,5 +1,14 @@
 # Documentation
 
+## Linked actor contact - 2026-12-18
+
+[Note 3308](WORKING_NOTES/3308-game-linked-contact-match-20261218.md) covers `func_15052F9C`, the contact helper called by `func_15054F74`.
+
+Total **5,271 / 5,526 (95.39%)**, Game **4,598 / 4,853 (94.75%)**, zero address drift. **255** Game functions remain.
+
+- [x] Verify the height and velocity checks, linked state updates and callback order.
+- [ ] Check contact and follow-up effects during gameplay.
+
 ## Actor response and countdown - 2026-12-18
 
 [Note 3307](WORKING_NOTES/3307-game-actor-response-match-20261218.md) covers `func_15054F74`. The routine projects a point for actor 0x4B, dispatches responses for actor 12 and updates the countdown for actors 0x1B and 0x7E.
