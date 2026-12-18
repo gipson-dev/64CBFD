@@ -280,25 +280,30 @@ s32 func_1510D374(s32 arg0) {
     return offset;
 }
 
+/* Retire expired resources and keep the range of pending entries for the next pass. */
 void func_1510D404(void) {
-    s32 last = D_800D9F5C;
+    s32 last;
     s32 first;
     s32 i;
-    s8 state;
+    s32 state;
     u32 *entry;
     u32 temporary;
+    u32 offset;
+    volatile s32 end;
 
-    if (last == -1) {
+    if ((u32)D_800D9F5C == 0xFFFFFFFF) {
         return;
     }
     if (D_800DBDBA == 0) {
         if (D_800D9F60 != 0) {
             return;
         }
-    } else {
+    }
+    if (D_800DBDBA) {
         D_800DBDBA--;
     }
     first = D_800D9F58;
+    last = D_800D9F5C;
     D_800D9F58 = 0xFFFF;
     D_800D9F5C = -1;
     if (first < 0 || last >= 0x1E53) {
@@ -306,16 +311,33 @@ void func_1510D404(void) {
         func_150AD770();
     }
     D_800DBDBC = -1;
-    for (i = first; i <= last; i++) {
-        state = D_800BC448[i];
-        if (state != 0) {
-            if (state < 4) {
-                D_800BC448[i] = state - 1;
-                if (D_800BC448[i] == 0) {
-                    D_800DBDBC = i;
-                    func_10004074((void *)D_800B0E58[i]);
-                    D_800B0E58[i] = 0xFFFFFFFF;
-                } else {
+    if (first <= last) {
+        i = first;
+        end = last + 1;
+        do {
+            state = D_800BC448[i];
+            if (state != 0) {
+                if (state < 4) {
+                    D_800BC448[i] = state - 1;
+                    if (D_800BC448[i] == 0) {
+                        D_800DBDBC = i;
+                        func_10004074((void *)D_800B0E58[i]);
+                        ((s32 *)D_800B0E58)[i] = -1;
+                    } else {
+                        if (i < D_800D9F58) {
+                            D_800D9F58 = i;
+                        }
+                        if (i > D_800D9F5C) {
+                            D_800D9F5C = i;
+                        }
+                    }
+                } else if (state & 0x40) {
+                    entry = (u32 *)D_800B0E58[i];
+                    temporary = entry[0];
+                    offset = entry[1];
+                    func_10006240((void *)(temporary + offset), entry, D_8003809C);
+                    func_10004074((void *)temporary);
+                    D_800BC448[i] &= ~0x40;
                     if (i < D_800D9F58) {
                         D_800D9F58 = i;
                     }
@@ -323,20 +345,8 @@ void func_1510D404(void) {
                         D_800D9F5C = i;
                     }
                 }
-            } else if (state & 0x40) {
-                entry = (u32 *)D_800B0E58[i];
-                temporary = entry[0];
-                func_10006240((void *)(temporary + entry[1]), entry, D_8003809C);
-                func_10004074((void *)temporary);
-                D_800BC448[i] &= ~0x40;
-                if (i < D_800D9F58) {
-                    D_800D9F58 = i;
-                }
-                if (i > D_800D9F5C) {
-                    D_800D9F5C = i;
-                }
             }
-        }
+        } while (end != ++i);
     }
     D_800DBDBC = -2;
 }

@@ -1,5 +1,13 @@
 # Working Notes
 
+## Resource cleanup - 2026-12-18
+
+[Note 3299](WORKING_NOTES/3299-game-resource-cleanup-match-20261218.md) covers `func_1510D404`. The cleanup loop now matches the retail 96-byte frame and 129-word length. IDO emits 85 matching words directly and 44 guarded adjustments complete the match.
+
+Total **5,262 / 5,526 (95.22%)**, Game **4,589 / 4,853 (94.56%)**, zero address drift. **264** Game functions remain.
+
+- [x] Check expiration, transfers and pending range updates across callback side effects.
+
 ## Script actions - 2026-12-18
 
 [Note 3298](WORKING_NOTES/3298-game-script-actions-match-20261218.md) covers `func_1509F850`. IDO emits 356 of 367 words directly. Eleven guarded adjustments complete the match.

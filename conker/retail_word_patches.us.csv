@@ -61004,3 +61004,47 @@ generated_CCD00,func_1509F850,0x538,0x80590000,0x80480000,-,-,Preserve script by
 generated_CCD00,func_1509F850,0x544,0xAC390000,0xAC280000,R_MIPS_LO16:D_800BE9F4,R_MIPS_LO16:D_800BE9F4,Preserve script byte and flag register allocation,,,false
 generated_CCD00,func_1509F850,0x580,0x8E080008,0x8E0C0008,-,-,Preserve script byte and flag register allocation,,,false
 generated_CCD00,func_1509F850,0x58C,0x11000004,0x11800004,-,-,Preserve script byte and flag register allocation,,,false
+generated_139FC0,func_1510D404,0x00C,0x26940000,0xAFB60030,R_MIPS_LO16:D_800D9F5C,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x010,0xAFBF003C,0x2416FFFF,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x014,0xAFBE0038,0x26940000,-,R_MIPS_LO16:D_800D9F5C,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x018,0xAFB70034,0xAFBF003C,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x01C,0xAFB60030,0xAFBE0038,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x020,0xAFB5002C,0xAFB70034,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x024,0xAFB30024,0xAFB5002C,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x028,0xAFB20020,0xAFB30024,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x02C,0xAFB1001C,0xAFB20020,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x030,0xAFB00018,0xAFB1001C,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x034,0x8E820000,0xAFB00018,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x038,0x2401FFFF,0x8E820000,-,-,Schedule saved registers and share the invalid resource sentinel,,,false
+generated_139FC0,func_1510D404,0x040,0x10410064,0x24840000,-,R_MIPS_LO16:D_800DBDBA,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x044,0x24840000,0x52C20064,R_MIPS_LO16:D_800DBDBA,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x048,0x90830000,0x8FBF003C,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x04C,0x3C130000,0x90830000,R_MIPS_HI16:D_800D9F58,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x050,0x3C0E0000,0x3C130000,R_MIPS_HI16:D_800D9F60,R_MIPS_HI16:D_800D9F58,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x054,0x14600004,0x3C0E0000,-,R_MIPS_HI16:D_800D9F60,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x058,0x26730000,0x14600004,R_MIPS_LO16:D_800D9F58,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x05C,0x91CE0000,0x26730000,R_MIPS_LO16:D_800D9F60,R_MIPS_LO16:D_800D9F58,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x060,0x55C0005D,0x91CE0000,-,R_MIPS_LO16:D_800D9F60,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x064,0x8FBF003C,0x55C0005C,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x068,0x10600003,0x8FBF003C,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x06C,0x241EFFFF,0x10600003,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x070,0x246FFFFF,0x0040A825,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x074,0xA08F0000,0x246FFFFF,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x078,0x8E710000,0xA08F0000,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x07C,0x3418FFFF,0x8E710000,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x080,0x0040A825,0x3418FFFF,-,-,Schedule early resource gates and delay slots,,,false
+generated_139FC0,func_1510D404,0x08C,0xAE9E0000,0xAE960000,-,-,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0B0,0xAC3E0000,0xAC360000,R_MIPS_LO16:D_800DBDBC,R_MIPS_LO16:D_800DBDBC,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0C0,0x26A80001,0x3C080000,-,R_MIPS_HI16:D_800BC448,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0C4,0x3C090000,0x26A90001,R_MIPS_HI16:D_800BC448,-,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0C8,0x25290000,0x3C150000,R_MIPS_LO16:D_800BC448,R_MIPS_HI16:D_800B0E58,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0CC,0x3C150000,0x25080000,R_MIPS_HI16:D_800B0E58,R_MIPS_LO16:D_800BC448,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0D0,0x3C160000,0x3C170000,R_MIPS_HI16:D_8003809C,R_MIPS_HI16:D_8003809C,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0D4,0xAFA80040,0x26F70000,-,R_MIPS_LO16:D_8003809C,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0D8,0x26D60000,0x02289021,R_MIPS_LO16:D_8003809C,-,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0E0,0x02099021,0xAFA90040,-,-,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x0E4,0x2417FFBF,0x241EFFBF,-,-,Allocate resource sentinel and loop bases,,,false
+generated_139FC0,func_1510D404,0x128,0xAE3E0000,0xAE360000,-,-,Preserve resource loop register allocation,,,false
+generated_139FC0,func_1510D404,0x168,0x8EC60000,0x8EE60000,-,-,Preserve resource loop register allocation,,,false
+generated_139FC0,func_1510D404,0x18C,0x03374024,0x033E4024,-,-,Preserve resource loop register allocation,,,false
+generated_139FC0,func_1510D404,0x1C0,0x560BFFCA,0x5570FFCA,-,-,Preserve resource loop register allocation,,,false
