@@ -138,7 +138,7 @@ typedef struct {
 extern ActiveResetPreset15191400 D_800A9D40[];
 void func_1513F680(struct171 *, u8, u8, u8, u8);
 
-s32 func_1518F8E0();
+void func_1518F8E0(u8 *);
 
 void func_15191400(ActiveResetOwner15191400 *);
 void func_151D33FC(u8 *arg0, void *arg1);
@@ -967,8 +967,95 @@ void func_1518F89C(u8 *arg0) {
     func_1518F8E0(arg0);
 }
 
-s32 func_1518F8E0() {
-    return 0;
+typedef struct {
+    u8 matrixIndex;
+    u8 pad01[3];
+    struct17 point;
+} AttachmentPoint1518F8E0;
+
+typedef struct {
+    f32 count;
+    u8 pad04[0x10];
+    f32 base[2], range[2];
+    u8 opacityBase, opacityRange;
+    s16 timerBase, timerRange;
+    u8 pad2A[2];
+    s32 limit;
+    u8 pad30[0x18];
+    s32 group;
+    u8 flags, pad4D[3];
+    f32 scale;
+} Emitter1518F8E0;
+
+typedef struct {
+    u8 *actor;
+    u8 actorId, pad05[3];
+    struct17 point;
+    u8 matrixIndex, pad15;
+    s16 timer;
+    u8 flags, updateKind, releaseKind, pad1B;
+    u8 *child, *owner;
+} LinkedEffect1518F8E0;
+
+extern s16 D_800E0968[];
+extern s32 D_800E0990[];
+extern f32 D_800A5480;
+void func_15143134(f32 *, f32 *, u8 *);
+u8 *func_1514B8E4(f32 *, f32 *, s16, u8, void *, f32, f32, f32, u8, u8, u8, s32, u8, s16, s16, s32, u8, s32);
+struct224 *func_151D2BA4(void *, struct17 *, s32, u8, s32);
+
+/* Consume pending steps even when the actor cannot emit an attached effect. */
+void func_1518F8E0(u8 *owner) {
+    u8 *actor = *(u8 **)(owner + 0x10);
+    Emitter1518F8E0 *emitter = (Emitter1518F8E0 *)(owner + 0x30);
+    f32 size[2];
+    struct17 position;
+    AttachmentPoint1518F8E0 *point;
+    u8 *child;
+    s32 group;
+    LinkedEffect1518F8E0 link;
+    u32 random;
+    s32 tag;
+
+    if (emitter->count > 1.0f) {
+        if (*(u8 **)(actor + 0x1D4) && (actor[0x74] & 0xF) != 0xF) {
+            do {
+                if (*(s16 *)(owner + 0x20) < emitter->limit) {
+                    group = emitter->group;
+                    point = &((AttachmentPoint1518F8E0 *)D_800E0990[group])[
+                        (u32)func_150ADA20() % (u16)D_800E0968[group]];
+                    size[0] = emitter->base[0] + emitter->range[0] * func_150ADA68();
+                    size[1] = emitter->base[1] + emitter->range[1] * func_150ADA68();
+                    func_15143134(&point->point.unk0, &position.unk0,
+                                  *(u8 **)(actor + 0x1D4) + point->matrixIndex * 64);
+                    random = (u32)func_150ADA20();
+                    tag = (func_150ADA20() & 1) ? 0x13 : 0x14;
+                    child = func_1514B8E4(&position.unk0, size, -1,
+                        (u8)(random % (emitter->opacityRange + 1) + emitter->opacityBase),
+                        &D_800A5480, 0.0f, 1.0f, emitter->scale, 0, 0x23, 0, tag,
+                        1, 1, 255, 0, owner[0xC], owner[1]);
+                    if (child) {
+                        link.actor = actor;
+                        link.actorId = actor[0x3B];
+                        link.point = point->point;
+                        link.matrixIndex = point->matrixIndex;
+                        link.timer = (u32)func_150ADA20() % (emitter->timerRange + 1) + emitter->timerBase;
+                        link.flags = 1;
+                        link.updateKind = (emitter->flags & 1) ? 1 : 0;
+                        link.releaseKind = 0;
+                        link.owner = owner;
+                        link.child = child;
+                        func_151D2BA4(&link, &position, 0, owner[0xC], owner[1]);
+                    }
+                }
+                emitter->count -= 1.0f;
+            } while (emitter->count > 1.0f);
+        } else {
+            do {
+                emitter->count -= 1.0f;
+            } while (emitter->count > 1.0f);
+        }
+    }
 }
 
 s32 func_1518FC04(u8 *arg0, ThreeWord1BA1D0 *arg1) {

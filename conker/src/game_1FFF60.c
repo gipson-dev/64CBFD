@@ -86,16 +86,16 @@ void func_151D2B4C(s32 arg0) {
     }
 }
 
-// NON-MATCHING: JUSTREG
-struct224 *func_151D2BA4(s32 arg0, struct00 *arg1, s32 arg2, u8 arg3, s32 arg4) {
+/* Attach a 36-byte link descriptor and a world-space point to the new effect. */
+struct224 *func_151D2BA4(void *descriptor, struct17 *position, s32 arg2, u8 arg3, s32 arg4) {
     struct224 *tmp = func_15167A68(0x3D, arg4, arg2 + 0x48, 1, arg3, 1);
 
     if (tmp == NULL) {
         return NULL;
     }
 
-    memcpy(&tmp->unk10, arg0, 36);
-    *(ThreeWordCopy *)&tmp->unk34 = *(ThreeWordCopy *)arg1;
+    memcpy(&tmp->unk10, descriptor, 36);
+    *(ThreeWordCopy *)&tmp->unk34 = *(ThreeWordCopy *)position;
 
     func_151D3308(tmp);
     return tmp;

@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Attachment emitter - 2026-12-18
+
+[Note 3245](WORKING_NOTES/3245-game-attachment-emitter-match-20261218.md) covers `func_1518F8E0`, which creates effects at randomly selected actor attachment points.
+
+Total **5,209 / 5,527 (94.25%)**, Game **4,536 / 4,854 (93.45%)**, zero address drift. **42 more** matches reach 95%.
+
+- [x] Verify both callers, random draw order, skipped emissions and all 201 words directly from C.
+
 ## Trail samples - 2026-12-18
 
 [Note 3244](WORKING_NOTES/3244-game-trail-samples-match-20261218.md) covers `func_150F81BC`, the callback that emits a sample for each 20-unit step while more than 20 units remain.
