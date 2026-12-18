@@ -59510,3 +59510,71 @@ generated_11C2B0,func_150F16DC,0x10C,0x0019C180,0xAFA30048,-,-,Preserve origin a
 generated_11C2B0,func_150F16DC,0x110,0xAFA30044,0xAFA2004C,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
 generated_11C2B0,func_150F16DC,0x250,0x8FAF0054,0x8FAF0048,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
 generated_11C2B0,func_150F16DC,0x2A0,0x8FA90044,0x8FA9004C,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_68C70,func_1503CB98,0x060,0x00106080,0x00105880,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x064,0x01906023,0x01705823,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x068,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x06C,0x01906021,0x01705821,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x070,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x074,0x01906023,0x01705823,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x078,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x07C,0x01906023,0x01705823,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x080,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x084,0x25AD0000,0x258C0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x088,0x000C6080,0x000B5880,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x08C,0x018D9821,0x016C9821,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x0CC,0x8E6601D4,0x8E6301D4,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x0D0,0x27B800C4,0x27AE00C4,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x0D8,0x00D1A821,0x0071A821,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x0E4,0x00D11021,0x00711021,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x138,0x8FAF017C,0x8FAD017C,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x160,0x8FAF017C,0x8FAD017C,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x178,0x15F70046,0x15B70046,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x180,0x1640002B,0x1640002C,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x184,0x24C20600,0x028E2021,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x188,0xC4440030,0x24620600,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x18C,0x24C30640,0xC4440030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1A0,0xE7A600CC,0x24620640,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1A4,0xC4680030,0xE7A600CC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1A8,0x24C40680,0xC4480030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1AC,0x24C506C0,0xE7A800D0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1B0,0xE7A800D0,0xC4440034,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1B4,0xC4640034,0xE7A400D4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1B8,0xE7A400D4,0xC44A0038,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1BC,0xC46A0038,0x24620680,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1C4,0xC4860030,0xC4460030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1CC,0xC4880034,0xC4480034,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1D4,0xC4840038,0xC4440038,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1D8,0xE7A400E4,0x246206C0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1DC,0xC4AA0030,0xE7A400E4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1E0,0xC7A400DC,0xC44A0030,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1E4,0xE7AA00E8,0xC7A400DC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1E8,0xC7AE00E8,0xE7AA00E8,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1EC,0xC4A60034,0xC7AE00E8,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1F0,0x46047281,0xC4460034,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1F4,0xE7A600EC,0x46047281,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1F8,0xC4A80038,0xE7A600EC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x1FC,0xC7B000EC,0xC4480038,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x200,0x460A7180,0xC7B000EC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x204,0xE7A800F0,0x460A7180,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x208,0xC7A800E0,0xE7A800F0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x20C,0xC7B200F0,0xC7A800E0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x210,0xE7A600F4,0xC7B200F0,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x214,0xC7A600E4,0xE7A600F4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x218,0x46088101,0xC7A600E4,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x21C,0x46069201,0x46088101,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x220,0x46048280,0x46069201,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x224,0x46089100,0x46048280,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x228,0xE7AA00F8,0x46089100,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x22C,0xE7A400FC,0xE7AA00F8,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x230,0x02981021,0xE7A400FC,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x234,0xC44A0000,0xC48A0000,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x238,0xC4440004,0xC4840004,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x250,0xC4480008,0xC4880008,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x25C,0xC446000C,0xC486000C,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x270,0xC44A0010,0xC48A0010,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x27C,0xC4440014,0xC4840014,-,-,Schedule chain sample address before matrix snapshot and reuse translation pointer,,,false
+generated_68C70,func_1503CB98,0x328,0x8FB9017C,0x8FAF017C,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x32C,0x8FA90184,0x8FB90184,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x330,0x13370002,0x11F70002,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x334,0x2408001E,0x2418001E,-,-,Normalize chain matrix compiler register allocation,,,false
+generated_68C70,func_1503CB98,0x338,0xA128004E,0xA338004E,-,-,Normalize chain matrix compiler register allocation,,,false

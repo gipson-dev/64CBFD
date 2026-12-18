@@ -1,5 +1,13 @@
 # Working Notes
 
+## Four-segment matrix chain - 2026-12-18
+
+[Note 3235](WORKING_NOTES/3235-game-chain-matrices-match-20261218.md) covers `func_1503CB98`, which orients and scales four matrices along five points.
+
+Total **5,199 / 5,527 (94.07%)**, Game **4,526 / 4,854 (93.24%)**, zero address drift. **52 more** matches reach 95%.
+
+- [x] Verify the 226-word slot, matrix blending, vertical segments and the mode-dependent timer write.
+
 ## Side effect emitter - 2026-12-18
 
 [Note 3234](WORKING_NOTES/3234-game-side-emitter-match-20261218.md) covers `func_150F16DC`, which transforms a side-specific offset and submits two effects.
