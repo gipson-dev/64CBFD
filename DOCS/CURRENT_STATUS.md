@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Billboard submission - 2026-12-18
+
+[Note 3275](WORKING_NOTES/3275-game-billboard-submission-match-20261218.md) covers `func_15149550`. The effect factory and conditional target copy match all 186 words directly.
+
+Total **5,239 / 5,527 (94.79%)**, Game **4,566 / 4,854 (94.07%)**, zero address drift. **12 more** matches reach 95%.
+
+- [x] Verify seven callers, lookup and mode branches, allocation failure and the 80-byte target copy.
+
 ## Radial spray - 2026-12-18
 
 [Note 3274](WORKING_NOTES/3274-game-radial-spray-match-20261218.md) covers `func_1514B034`. The radial spray helper called by the ground impact effect matches all 204 words.

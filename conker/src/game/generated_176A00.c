@@ -16,10 +16,6 @@ extern f32 D_800BE9A4;
 s32 func_1514BC08(u8 *, u8 *);
 
 /* ABI-only return recovery: this allocator body remains a placeholder. */
-void *func_15149550() {
-    return NULL;
-}
-
 typedef struct {
     f32 widthUpper, widthLower, widthTarget;
     s16 widthTimer, widthPeriod;
@@ -32,8 +28,125 @@ typedef struct {
     f32 valueBlend;
     f32 retained40, retained44;
     u8 nextKind;
-    u8 retained49[7];
+    u8 retained49[3];
+    f32 phase;
 } TimedBillboardTargets15149838;
+
+typedef struct {
+    struct17 position;
+    f32 velocityX, accelerationX, velocityZ, accelerationY, accelerationZ;
+    s16 resource0, resource1, lifetime;
+    u8 red, green, blue, alpha;
+    s16 flags;
+    u8 shade, secondaryAlpha, option, variant;
+    u32 extra;
+    u8 category, retainedPadding[3];
+    f32 rate, phase, coefficient0, coefficient1;
+} RandomEffectParams1514AD9C;
+typedef struct {
+    u8 kind;
+    s16 mode, lifetime;
+    s32 extra, value;
+    u8 red, green, blue, alpha;
+    f32 width, height;
+    struct17 position, velocity;
+    f32 rate, phase, scale;
+    u32 flags;
+    u8 shade, secondaryAlpha;
+    u8 *handle;
+    u8 tail[16];
+} SprayRequest;
+
+extern f32 D_800A5780, D_800A5784, D_800A5788;
+s32 func_150ADA20(void);
+void func_1510F800(s32);
+u8 *func_1510FD20(s32, s32);
+void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+
+/* Build the request and copy interpolation targets only after successful allocation. */
+void *func_15149550(input, priority, lookup, mode, channel, group)
+RandomEffectParams1514AD9C *input;
+u8 priority;
+u8 lookup;
+u8 mode;
+u8 channel;
+s32 group;
+{
+    SprayRequest request;
+    TimedBillboardTargets15149838 target;
+    u8 *result;
+
+    request.flags = (u16)input->flags | 0x40000000;
+    request.position = input->position;
+    if (lookup) {
+        request.flags |= 0x01000000;
+        func_1510F800(0);
+        request.handle = func_1510FD20(request.position.unk0, request.position.unk8);
+    } else {
+        request.flags &= ~0x01000000;
+        request.handle = NULL;
+    }
+    switch (mode) {
+    case 1: request.kind = 19; break;
+    case 2: request.kind = 113; break;
+    case 0:
+    default: request.kind = (func_150ADA20() & 1) ? 19 : 20; break;
+    }
+    request.mode = 0x301;
+    request.lifetime = input->lifetime;
+    request.red = input->red;
+    request.green = input->green;
+    request.blue = input->blue;
+    request.alpha = input->alpha;
+    request.shade = input->shade;
+    request.secondaryAlpha = input->secondaryAlpha;
+    request.velocity.unk0 = 0.0f;
+    request.velocity.unk4 = 0.0f;
+    request.velocity.unk8 = 0.0f;
+    request.rate = input->rate;
+    request.phase = 0.0f;
+    request.scale = 1.0f;
+    target.widthUpper = input->velocityX;
+    target.widthLower = input->velocityZ;
+    target.widthTarget = (target.widthUpper + target.widthLower) * 0.5f;
+    target.widthTimer = 0;
+    target.widthPeriod = 6;
+    target.widthBlend = D_800A5780;
+    target.heightMiddle = input->accelerationX;
+    target.heightLower = input->accelerationY;
+    target.heightUpper = input->accelerationZ;
+    target.heightTarget = (target.heightMiddle + target.heightLower) * 0.5f;
+    target.heightTimer = 0;
+    target.heightPeriod = 17;
+    target.heightBlend = D_800A5784;
+    target.valueUpper = input->resource0;
+    target.valueLower = input->resource1;
+    target.valueTarget = 0;
+    target.valueTimer = 0;
+    target.valuePeriod = 15;
+    target.valueBlend = D_800A5788;
+    target.retained40 = input->coefficient0;
+    target.retained44 = input->coefficient1;
+    request.extra = 0;
+    request.value = (target.valueUpper + target.valueLower) >> 1;
+    request.width = 0.0f;
+    request.height = 0.0f;
+    target.nextKind = input->category;
+    /* Some producers leave offset 0x3C untouched. Forward its representation
+       to actor offset 0x15C without assigning a default phase. */
+#if defined(__sgi) && !defined(__GNUC__)
+    target.phase = input->phase;
+#else
+    memcpy(&target.phase, &input->phase, sizeof(target.phase));
+#endif
+    result = func_1513D524(&request, input->option, 14, input->variant, priority,
+                           ((func_150ADA20() & 1) ? 1 : 0) | 2, input->extra + 80, channel, group);
+    if (result) {
+        memcpy(result + 0x110, &target, 80);
+    }
+    return result;
+}
+
 
 extern s32 D_800BE9E4;
 s32 func_150ADA20(void);
@@ -470,23 +583,13 @@ Vtx *func_1514A6A0(u8 *actor, s16 view) {
     return first;
 }
 
-typedef struct {
-    f32 x, y, z;
-    f32 velocityX, accelerationX, velocityZ, accelerationY, accelerationZ;
-    s16 resource0, resource1, lifetime;
-    u8 red, green, blue, alpha;
-    s16 flags;
-    u8 shade, secondaryAlpha, option, variant;
-    u32 extra;
-    u8 category, retainedPadding[3];
-    f32 rate, retainedPhase, coefficient0, coefficient1;
-} RadialBurstParams1514AB5C;
+
 
 /* Emit count radial particles, retaining the original per-burst descriptor state. */
 void func_1514AB5C(f32 x, f32 y, f32 coordinateZ, f32 radiusRange, s16 count,
                    f32 baseScale, f32 scaleRange, f32 baseDrift, f32 driftRange,
                    s16 minimumLifetime, s16 lifetimeRange, u8 variant) {
-    RadialBurstParams1514AB5C params;
+    RandomEffectParams1514AD9C params;
     u8 angle;
     f32 quarter;
     f32 sample;
@@ -509,7 +612,7 @@ void func_1514AB5C(f32 x, f32 y, f32 coordinateZ, f32 radiusRange, s16 count,
         params.option = 0;
         params.variant = variant;
         params.category = 15;
-        params.y = y;
+        params.position.unk4 = y;
         params.rate = 0.0f;
         params.coefficient0 = 0.045f;
         params.coefficient1 = 0.7f;
@@ -521,8 +624,8 @@ void func_1514AB5C(f32 x, f32 y, f32 coordinateZ, f32 radiusRange, s16 count,
             radius = func_150ADA68() * radiusRange;
             scale = func_150ADA68() * scaleRange + baseScale;
             drift = func_150ADA68() * driftRange + baseDrift;
-            params.x = radius * quarter + x;
-            params.z = radius * sample + coordinateZ;
+            params.position.unk0 = radius * quarter + x;
+            params.position.unk8 = radius * sample + coordinateZ;
             params.velocityX = 22.6f * scale;
             params.velocityZ = 13.786f * scale;
             params.accelerationX = 57.969f * drift;
@@ -539,17 +642,6 @@ extern f32 D_800A57CC, D_800A57D0, D_800A57D4, D_800A57D8, D_800A57DC;
 extern f32 D_800A57E0, D_800A57E4, D_800A57E8, D_800A57EC, D_800A57F0;
 extern f32 D_800A57F4, D_800A57F8, D_800A57FC, D_800A5800, D_800A5804;
 
-typedef struct {
-    struct17 position;
-    f32 velocityX, accelerationX, velocityZ, accelerationY, accelerationZ;
-    s16 resource0, resource1, lifetime;
-    u8 red, green, blue, alpha;
-    s16 flags;
-    u8 shade, secondaryAlpha, option, variant;
-    u32 extra;
-    u8 category, retainedPadding[3];
-    f32 rate, phase, coefficient0, coefficient1;
-} RandomEffectParams1514AD9C;
 
 void *func_1514AD9C(struct17 *position, u8 opacity, s32 group) {
     RandomEffectParams1514AD9C params;
