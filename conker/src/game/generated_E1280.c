@@ -110,20 +110,33 @@ typedef struct {
     f32 extent;
     u16 opacity;
     s16 lifetime;
-    u8 retained20[4];
+    u8 angle, retained21[3];
 } ParticleRingRecord150B40E8;
 
 typedef struct {
-    u8 retained00[0xC];
+    ParticlePosition150B3F5C direction;
     f32 verticalAcceleration;
-    u8 retained10[0xC];
-    u8 flags;
-    u8 retained1D[0xB];
-    f32 extentRate;
+    u8 phaseRange, pad11[3];
+    f32 baseSpeed, speedRange;
+    u8 flags, pad1D[3];
+    f32 emissionRate;
+    u8 color, pad25;
+    s16 alpha;
+    f32 extentRate, initialExtent;
+    u8 angleStep, angleRange, pad32[4];
+    s16 lifetime;
+    u8 preset, pad39[3];
+    f32 burstRate, speed, pending;
+    u8 angle, pad49[3];
+    f32 targetSpeed;
+    u8 phase, pad51[3];
+    f32 remaining;
 } ParticleRingAux150B40E8;
 
 typedef struct {
-    u8 retained00[0x25];
+    u8 pad00, context, pad02[10], channel, pad0D[3];
+    ParticlePosition150B3F5C position;
+    u8 pad1C[9];
     u8 capacity;
     u8 retained26[6];
     s8 count, tail, head;
@@ -180,8 +193,68 @@ s32 func_150B40E8(ParticleRingOwner150B40E8 *owner) {
 }
 
 
-s32 func_150B4294() {
-    return 0;
+f32 func_150ADA68(void);
+f32 func_151423D8(u8);
+void func_150B5088(ParticleRingOwner150B40E8 *);
+
+/* Emit particles at fractional frame offsets, dropping the oldest on wrap. */
+s32 func_150B4294(u8 *actor) {
+    ParticleRingOwner150B40E8 *owner = (ParticleRingOwner150B40E8 *)actor;
+    ParticleRingAux150B40E8 *aux = owner->aux;
+    ParticleRingRecord150B40E8 *records = owner->records;
+    f32 step, speed;
+    ParticlePosition150B3F5C direction;
+    f32 inverse, timeStep, speedStep, difference, pending;
+
+    aux->phase += (func_150ADA20() % (aux->phaseRange + 1)) * D_800BE9E4;
+    aux->targetSpeed = func_151423D8(aux->phase - 64) * aux->speedRange + aux->baseSpeed;
+    aux->pending += aux->emissionRate * D_800BE9A4;
+    pending = aux->pending;
+    if (pending > 1.0f) {
+        step = D_800BE9A4;
+        direction = aux->direction;
+        inverse = 1.0f / pending;
+        speed = aux->speed;
+        difference = aux->targetSpeed - speed;
+        timeStep = step * inverse;
+        speedStep = difference * inverse;
+        do {
+            aux->remaining += aux->burstRate;
+            pending = aux->remaining;
+            if (pending > 1.0f) {
+                func_150B5088(owner);
+            }
+            records[owner->head].position = owner->position;
+            records[owner->head].velocity.x = direction.x * speed;
+            records[owner->head].velocity.y = direction.y * speed;
+            records[owner->head].velocity.z = direction.z * speed;
+            records[owner->head].extent = aux->initialExtent;
+            records[owner->head].opacity = 255;
+            records[owner->head].lifetime = aux->lifetime;
+            records[owner->head].angle = aux->angle;
+            /* Convert the full sum to unsigned before wrapping the angle byte. */
+            pending = func_150ADA68();
+            aux->angle = (u32)(aux->angle + (aux->angleStep + pending * aux->angleRange));
+            records[owner->head].velocity.y += aux->verticalAcceleration * step;
+            records[owner->head].position.x += records[owner->head].velocity.x * step;
+            records[owner->head].position.y += records[owner->head].velocity.y * step;
+            records[owner->head].position.z += records[owner->head].velocity.z * step;
+            /* The tail follows the head only when this write fills the ring. */
+            owner->head++;
+            if (owner->head == owner->capacity) owner->head = 0;
+            owner->count++;
+            if (owner->head == owner->tail) {
+                owner->tail++;
+                if (owner->tail == owner->capacity) owner->tail = 0;
+                owner->count--;
+            }
+            speed += speedStep;
+            step -= timeStep;
+            aux->pending -= 1.0f;
+        } while (aux->pending > 1.0f);
+        aux->speed = speed;
+    }
+    return 1;
 }
 
 s32 func_150B4710() {
@@ -200,28 +273,13 @@ typedef struct {
     f32 radius, speed, speedRange, size, sizeRange, rate, rateRange;
     s16 life, lifeRange, count, countRange;
 } BurstPreset150B5088;
-typedef struct {
-    ParticlePosition150B3F5C direction;
-    u8 pad0C[24], color, pad25;
-    s16 alpha;
-    u8 pad28[16], preset, pad39[27];
-    f32 remaining;
-} BurstState150B5088;
-typedef struct {
-    u8 pad00, context, pad02[10], channel, pad0D[3];
-    ParticlePosition150B3F5C position;
-    u8 pad1C[124];
-    BurstState150B5088 *state;
-} BurstOwner150B5088;
 typedef struct { s32 fields[7]; u8 flags, type, pad[2]; } BurstRender150B5088;
 typedef struct { f32 size, vx, vy, vz, rate; u8 pad14[4], mode, style, color, alpha, pad1C[4]; } BurstPayload150B5088;
 extern BurstPreset150B5088 D_8009FBF0[];
-f32 func_150ADA68(void);
-f32 func_151423D8(u8);
 u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, u8, s32);
 
 /* Scatter particles around the stored direction, consuming the burst counter. */
-void func_150B5088(BurstOwner150B5088 *owner) {
+void func_150B5088(ParticleRingOwner150B40E8 *owner) {
     BurstRender150B5088 render;
     s32 pad;
     ParticleRequest150B3F5C request;
@@ -229,7 +287,7 @@ void func_150B5088(BurstOwner150B5088 *owner) {
     f32 speed, x, z, y;
     f32 sx, cx, sy;
     u8 yaw, pitch;
-    BurstState150B5088 *state = owner->state;
+    ParticleRingAux150B40E8 *state = owner->aux;
     BurstPreset150B5088 *preset = &D_8009FBF0[state->preset];
 
     render.fields[0] = 0;

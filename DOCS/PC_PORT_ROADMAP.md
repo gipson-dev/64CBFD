@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Particle ring emitter - 2026-12-18
+
+[Note 3256](WORKING_NOTES/3256-game-particle-ring-emitter-match-20261218.md) covers `func_150B4294`, callback 7 in the second particle update table.
+
+Total **5,220 / 5,527 (94.45%)**, Game **4,547 / 4,854 (93.68%)**, zero address drift. **31 more** matches reach 95%.
+
+- [x] Verify the dispatch table, speed interpolation, burst threshold, ring wraparound and all 287 words.
+
 ## Actor image renderer - 2026-12-18
 
 [Note 3255](WORKING_NOTES/3255-game-actor-image-renderer-match-20261218.md) covers `func_15184FA4`, which renders an actor into a 64 by 64 image and restores the view.
