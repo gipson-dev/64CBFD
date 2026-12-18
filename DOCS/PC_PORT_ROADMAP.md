@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## View limit - 2026-12-18
+
+[Note 3293](WORKING_NOTES/3293-game-view-limit-match-20261218.md) covers `func_151108C4`. IDO emits 268 of 270 words directly. Two guarded changes reproduce the retail instructions.
+
+Total **5,257 / 5,527 (95.11%)**, Game **4,584 / 4,854 (94.44%)**, zero address drift. **270** Game functions remain.
+
+- [x] Verify scene thresholds, actor queries and all 66 switch destinations.
+
 ## Phase dispatch - 2026-12-18
 
 [Note 3292](WORKING_NOTES/3292-game-phase-dispatch-match-20261218.md) covers `func_1509D8FC`. All 176 words compile directly from C. All 42 switch targets agree with retail.

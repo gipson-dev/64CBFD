@@ -140,8 +140,79 @@ Gfx *func_151106A8(Gfx *commands) {
     return commands;
 }
 
-s32 func_151108C4() {
-    return 0;
+extern u8 D_800C35E8, D_800C35EA;
+s32 func_150A29C8(u32, u32);
+
+/* Select the scene-dependent limit passed to the view callback.
+ * Zero skips the callback. Preserve the order of the two actor queries. */
+s32 func_151108C4(f32 x, f32 y, f32 z, f32 angle) {
+    s32 result;
+    s32 active;
+    switch (D_800BE9F0) {
+        case 6: case 59:
+            result = y * 40.0f / 1800.0f + 200.0f;
+            break;
+        case 20:
+            result = y * 22.0f / 1800.0f + 113.0f;
+            break;
+        case 12:
+            result = y * 90.0f / 1800.0f + 150.0f;
+            break;
+        case 0:
+            if (y < 1600.0f && angle > 26.0f) result = 0;
+            else result = y * 51.0f / 1800.0f + 134.0f;
+            break;
+        case 7:
+            if (z < -1100.0f) result = 320;
+            else if (angle > 20.0f) result = 0;
+            else result = y * 54.0f / 1800.0f + 167.0f;
+            break;
+        case 65:
+            result = 137;
+            break;
+        case 60:
+            if (z < -1650.0f || (x > 3495.0f && x < 4578.0f && z < 2960.0f)) result = 320;
+            else result = 0;
+            break;
+        case 11:
+            active = 0;
+            if (func_150A29C8(0, 24) == 1) {
+                if (!func_150A29C8(0, 46)) {
+                    if (angle > 0.0f) result = 0;
+                    else active = 1;
+                } else result = 0;
+            } else active = 1;
+            if (active) {
+                if (y < 1218.0f) result = 30;
+                else if (y < 2000.0f) result = 160;
+                else { result = 320; return result; }
+            }
+            break;
+        case 19:
+            if (D_800C35EA == 1 && (D_800C35E8 == 2 || D_800C35E8 == 1)) result = 320;
+            else if (y < 1900.0f) result = 270;
+            else result = 320;
+            break;
+        case 28:
+            result = y * 34.0f / 1800.0f + 130.0f;
+            break;
+        case 14:
+            result = 165;
+            break;
+        case 57:
+            result = 84;
+            break;
+        case 45:
+            result = y * 53.0f / 1800.0f + 139.0f;
+            break;
+        case 48:
+            result = y * 53.0f / 1800.0f + 139.0f;
+            break;
+        default:
+            result = 320;
+            break;
+    }
+    return result;
 }
 
 s32 func_15110CFC() {
