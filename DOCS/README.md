@@ -1,5 +1,14 @@
 # Documentation
 
+## Matrix to quaternion - 2026-12-17
+
+[Note 3205](WORKING_NOTES/3205-game-matrix-quaternion-match-20261217.md) covers `func_15049CB8`. All four routines in `generated_770F0.c` now match.
+
+Total **5,169 / 5,527 (93.52%)**, Game **4,496 / 4,854 (92.62%)**, zero address drift. **82 more** matches reach 95%.
+
+- [x] Recover the scalar-first quaternion and verify both retail argument layouts.
+- [ ] Investigate `func_15129934` in `generated_156160.c`.
+
 ## Camera arcsine - 2026-12-17
 
 [Note 3204](WORKING_NOTES/3204-game-camera-arcsine-match-20261217.md) covers the 188-word arcsine helper in `game_75FC0.c`.

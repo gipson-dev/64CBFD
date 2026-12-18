@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/770F0.s. */
+/* Quaternion operations from asm/770F0.s. */
 
 void func_15049C40(f32 *arg0, f32 *arg1) {
     f32 dot = arg0[0] * arg1[0] + arg0[1] * arg1[1] +
@@ -14,9 +14,57 @@ void func_15049C40(f32 *arg0, f32 *arg1) {
     }
 }
 
-s32 func_15049CB8() {
-    return 0;
+typedef struct { s32 v[3]; } QuaternionNext770F0;
+extern const QuaternionNext770F0 D_80085FF0;
+extern const f32 D_80099090;
+f32 sqrtf(f32);
+
+#pragma function sqrtf
+
+/* Recover a scalar-first quaternion from the matrix's rotation block. */
+void func_15049CB8(f32 matrix[4][4], f32 *quaternion) {
+    f32 trace;
+    f32 root;
+    f32 scale;
+    s32 i;
+    s32 j;
+    QuaternionNext770F0 next;
+    s32 k;
+
+    trace = (matrix[0][0] + matrix[1][1]) + matrix[2][2] + 1.0f;
+    if (trace > D_80099090) {
+        root = sqrtf(trace);
+        scale = 0.5f / root;
+        quaternion[0] = root * 0.5f;
+        quaternion[1] = (matrix[1][2] - matrix[2][1]) * scale;
+        quaternion[2] = (matrix[2][0] - matrix[0][2]) * scale;
+        quaternion[3] = (matrix[0][1] - matrix[1][0]) * scale;
+    } else {
+        f32 diagonal;
+
+        next = D_80085FF0;
+        /* On a tie, retain the earlier axis. The table cycles X, Y, Z. */
+        i = 0;
+        if (matrix[0][0] < matrix[1][1]) {
+            i = 1;
+        }
+        diagonal = matrix[i][i];
+        if (diagonal < matrix[2][2]) {
+            i = 2;
+        }
+        diagonal = matrix[i][i];
+        j = next.v[i];
+        k = next.v[j];
+        root = sqrtf((diagonal - matrix[j][j]) - matrix[k][k] + 1.0f);
+        scale = 0.5f / root;
+        quaternion[i + 1] = root * 0.5f;
+        quaternion[0] = (matrix[j][k] - matrix[k][j]) * scale;
+        quaternion[j + 1] = (matrix[i][j] + matrix[j][i]) * scale;
+        quaternion[k + 1] = (matrix[i][k] + matrix[k][i]) * scale;
+    }
 }
+
+#pragma intrinsic (sqrtf)
 
 extern f32 D_80099094, D_80099098;
 f32 func_15048360(f32);

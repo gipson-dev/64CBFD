@@ -59308,3 +59308,10 @@ generated_14F8F0,func_15122440,0x518,0x46043381,0x46069081,-,-,Orbit height and 
 generated_14F8F0,func_15122440,0x51C,0xE6020348,0xE6020344,-,-,Orbit height and range scheduling,,,false
 generated_14F8F0,func_15122440,0x520,0x460E7182,0xE6020348,-,-,Orbit height and range scheduling,,,false
 generated_14F8F0,func_15122440,0x524,0x46064000,0x46085000,-,-,Orbit height and range scheduling,,,false
+generated_770F0,func_15049CB8,0x4C,0x45000019,0x4500001A,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,,,false
+generated_770F0,func_15049CB8,0xAC,0x10000057,0xE604000C,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,,,false
+generated_770F0,func_15049CB8,0xB0,0xE604000C,0x10000058,-,-,Move the final quaternion store before the exit branch and restore RA in its delay slot,0x8FBF001C,,false
+generated_770F0,func_15049CB8,0x170,0xAFA30034,0xAFA30038,-,-,Move paired row and column spills up one word in the same frame,,,false
+generated_770F0,func_15049CB8,0x17C,0xAFA20030,0xAFA20034,-,-,Move paired row and column spills up one word in the same frame,,,false
+generated_770F0,func_15049CB8,0x188,0x8FA20030,0x8FA20034,-,-,Move paired row and column spills up one word in the same frame,,,false
+generated_770F0,func_15049CB8,0x1A4,0x8FA30034,0x8FA30038,-,-,Move paired row and column spills up one word in the same frame,,,false
