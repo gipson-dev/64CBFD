@@ -48,7 +48,7 @@ s32 func_1505F298();
 void func_1506045C(struct127 *, u32, u32, f32, s32);
 void func_15060BE0(struct127 *);
 void func_15060D54(struct127 *);
-s32 func_150611E8(s32 arg0, s32 arg1);
+void func_150611E8(struct127 *, s32);
 void func_150617BC(struct127 *);
 void func_150619A8(void);
 s32 func_15061B4C();
@@ -1702,9 +1702,67 @@ void func_15060F28(struct127 *actor, s32 reason) {
     func_1505F188(actor);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_150611E8.s. */
-s32 func_150611E8(s32 arg0, s32 arg1) {
-    return 0;
+extern f32 D_8009968C;
+typedef struct {
+    s16 x, y, z;
+    u16 speed;
+} PathPoint611E8;
+
+/* Find the closest path point in the XZ plane. At a distant interior
+ * point, use the closer neighbor to choose the segment to follow. */
+void func_150611E8(struct127 *actor, s32 path) {
+    s32 i;
+    s32 nearest;
+    s32 best;
+    s16 x, z;
+    s32 count;
+    PathPoint611E8 *points;
+    f32 speed;
+    f32 factor;
+    u16 angle;
+
+    count = D_800D2108[path];
+    if (count >= 3) {
+        x = actor->x_position;
+        z = actor->z_position;
+        best = 0x7FFFFFFF;
+        for (i = 0; i < count; i++) {
+            s32 dx, dz;
+            dx = x - ((PathPoint611E8 **)D_800D2104)[path][i].x;
+            dz = z - ((PathPoint611E8 **)D_800D2104)[path][i].z;
+            /* Strict comparison preserves the first point on ties. */
+            if (dx * dx + dz * dz < best) {
+                nearest = i;
+                best = dx * dx + dz * dz;
+            }
+        }
+        if (nearest != 0 && count != nearest + 1) {
+            points = (PathPoint611E8 *)D_800D2104[path];
+            if (best > 28000) {
+                s32 dx, dz;
+                dx = x - points[nearest + 1].x;
+                dz = z - points[nearest + 1].z;
+                best = dx * dx + dz * dz;
+                dx = x - points[nearest - 1].x;
+                dz = z - points[nearest - 1].z;
+                /* Strict comparison preserves the first point on ties. */
+            if (dx * dx + dz * dz < best) {
+                    nearest--;
+                }
+            }
+            speed = points[nearest + 1].speed == 0 ? 8.0f : (f32)points[nearest + 1].speed;
+            factor = speed * D_8009968C;
+            if (factor > 1.0f) {
+                factor = 1.0f;
+            }
+            angle = func_1505A630(points[nearest + 1].x - points[nearest].x,
+                                  points[nearest].z - points[nearest + 1].z, 0);
+            if (actor->unk31C != NULL && speed > 20.0f) {
+                *(s16 *)((u8 *)actor->unk31C + 0x68) = angle | 1;
+            }
+            func_150593C4(actor, angle, speed, factor);
+        }
+    }
 }
 // TODO: is this really struct127?
 void func_150615DC(struct127 *arg0) {

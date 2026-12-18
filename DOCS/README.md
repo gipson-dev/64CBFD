@@ -1,5 +1,14 @@
 # Documentation
 
+## Path steering - 2026-12-18
+
+[Note 3312](WORKING_NOTES/3312-game-path-steering-match-20261218.md) covers `func_150611E8`. Actors now select a path segment from their XZ position and pass its heading and speed to the movement routine.
+
+Total **5,275 / 5,526 (95.46%)**, Game **4,602 / 4,853 (94.83%)**, zero address drift. **251** Game functions remain.
+
+- [x] Verify path selection, speed limits, heading updates and all three call sites.
+- [ ] Observe steering on a live path during gameplay.
+
 ## Actor allocation and initialization - 2026-12-18
 
 [Note 3311](WORKING_NOTES/3311-game-spawn-record-init-match-20261218.md) covers `func_15082A44`, which now initializes actors from spawn records.
