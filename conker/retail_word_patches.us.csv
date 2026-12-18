@@ -59315,3 +59315,5 @@ generated_770F0,func_15049CB8,0x170,0xAFA30034,0xAFA30038,-,-,Move paired row an
 generated_770F0,func_15049CB8,0x17C,0xAFA20030,0xAFA20034,-,-,Move paired row and column spills up one word in the same frame,,,false
 generated_770F0,func_15049CB8,0x188,0x8FA20030,0x8FA20034,-,-,Move paired row and column spills up one word in the same frame,,,false
 generated_770F0,func_15049CB8,0x1A4,0x8FA30034,0x8FA30038,-,-,Move paired row and column spills up one word in the same frame,,,false
+generated_156160,func_15129934,0x0,0x27BDFF80,0x27BDFF88,-,-,Remove eight unused frame bytes above the direction vector at SP+0x68,,,false
+generated_156160,func_15129934,0x2EC,0x27BD0080,0x27BD0078,-,-,Remove eight unused frame bytes above the direction vector at SP+0x68,,,false

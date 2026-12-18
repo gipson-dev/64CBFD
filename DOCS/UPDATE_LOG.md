@@ -1,5 +1,14 @@
 # Update Log
 
+## Camera follow radius - 2026-12-17
+
+[Note 3206](WORKING_NOTES/3206-game-camera-radius-follow-match-20261217.md) covers `func_15129934`, the mode 0x40 camera update.
+
+Total **5,170 / 5,527 (93.54%)**, Game **4,497 / 4,854 (92.65%)**, zero address drift. **81 more** matches reach 95%.
+
+- [x] Investigate `func_15129934` in `generated_156160.c` and verify the camera helpers.
+- [ ] Trace the caller and input flags for `func_1512D980`.
+
 ## Matrix to quaternion - 2026-12-17
 
 [Note 3205](WORKING_NOTES/3205-game-matrix-quaternion-match-20261217.md) covers `func_15049CB8`. All four routines in `generated_770F0.c` now match.
@@ -7,7 +16,7 @@
 Total **5,169 / 5,527 (93.52%)**, Game **4,496 / 4,854 (92.62%)**, zero address drift. **82 more** matches reach 95%.
 
 - [x] Recover the scalar-first quaternion and verify both retail argument layouts.
-- [ ] Investigate `func_15129934` in `generated_156160.c`.
+- [x] Investigate `func_15129934` in `generated_156160.c`.
 
 ## Camera arcsine - 2026-12-17
 
