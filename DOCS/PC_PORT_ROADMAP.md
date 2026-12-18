@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Ribbon quad - 2026-12-18
+
+[Note 3239](WORKING_NOTES/3239-game-ribbon-quad-match-20261218.md) covers `func_15102EB8`, which builds a camera-facing quad along part of a segment.
+
+Total **5,203 / 5,527 (94.14%)**, Game **4,530 / 4,854 (93.33%)**, zero address drift. **48 more** matches reach 95%.
+
+- [x] Verify all 231 words, camera lookup, both buffer halves and zero-width handling.
+
 ## Surface quad - 2026-12-18
 
 [Note 3238](WORKING_NOTES/3238-game-surface-quad-match-20261218.md) covers `func_15101F50`, which builds four vertices from a center and two directions derived from a triangle.

@@ -36,8 +36,94 @@ s32 func_15102D90(LinkOwner15102D90 *owner) {
     return 1;
 }
 
-s32 func_15102EB8() {
-    return 0;
+typedef struct {
+    u8 pad00[0x14];
+    u8 flags;
+    u8 pad15[3];
+    struct17 start, end;
+} RibbonState15102EB8;
+
+typedef struct {
+    u8 pad00[0x2C];
+    f32 halfWidth, fraction;
+    u8 pad34[0x8C];
+    Vtx vertexTemplate[4];
+    u8 *buffers[4];
+    RibbonState15102EB8 state;
+} RibbonOwner15102EB8;
+
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+void *memcpy(void *, const void *, u32);
+f32 *func_15144B34(s32);
+void func_15145548(struct17 *, struct17 *, struct17 *, struct17 *, f32 *);
+f32 sqrtf(f32);
+
+/* Face the visible fraction of the segment toward the selected camera. */
+Vtx *func_15102EB8(RibbonOwner15102EB8 *owner, s16 view) {
+    f32 scale;
+    struct17 tip, delta;
+    RibbonState15102EB8 *state;
+    struct17 closest, eyeDelta, side;
+    Vtx *cursor, *first;
+    f32 t, squared;
+    u8 fresh;
+    struct17 *eye = (struct17 *)func_15144B34(view);
+
+    state = &owner->state;
+    if (!(state->flags & 1)) return NULL;
+    func_151D5D60(owner->buffers, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(owner->buffers[view], owner->vertexTemplate, 0x40);
+            memcpy(owner->buffers[view] + 0x40, owner->vertexTemplate, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    tip.unk0 = state->start.unk0 + (state->end.unk0 - state->start.unk0) * owner->fraction;
+    tip.unk4 = state->start.unk4 + (state->end.unk4 - state->start.unk4) * owner->fraction;
+    tip.unk8 = state->start.unk8 + (state->end.unk8 - state->start.unk8) * owner->fraction;
+    delta.unk0 = tip.unk0 - state->start.unk0;
+    delta.unk4 = tip.unk4 - state->start.unk4;
+    delta.unk8 = tip.unk8 - state->start.unk8;
+    func_15145548(&state->start, &delta, eye, &closest, &t);
+    eyeDelta.unk0 = closest.unk0 - eye->unk0;
+    eyeDelta.unk4 = closest.unk4 - eye->unk4;
+    eyeDelta.unk8 = closest.unk8 - eye->unk8;
+    side.unk0 = delta.unk4 * eyeDelta.unk8 - eyeDelta.unk4 * delta.unk8;
+    side.unk4 = delta.unk8 * eyeDelta.unk0 - eyeDelta.unk8 * delta.unk0;
+    side.unk8 = delta.unk0 * eyeDelta.unk4 - eyeDelta.unk0 * delta.unk4;
+    squared = side.unk0 * side.unk0 + side.unk4 * side.unk4 + side.unk8 * side.unk8;
+    if (squared == 0.0f) {
+        side.unk8 = side.unk4 = side.unk0 = 0.0f;
+    } else {
+        scale = owner->halfWidth / sqrtf(squared);
+        side.unk0 *= scale;
+        side.unk4 *= scale;
+        side.unk8 *= scale;
+    }
+    cursor->v.ob[0] = state->start.unk0 + side.unk0;
+    cursor->v.ob[1] = state->start.unk4 + side.unk4;
+    cursor->v.ob[2] = state->start.unk8 + side.unk8;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = tip.unk0 + side.unk0;
+    cursor->v.ob[1] = tip.unk4 + side.unk4;
+    cursor->v.ob[2] = tip.unk8 + side.unk8;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = tip.unk0 - side.unk0;
+    cursor->v.ob[1] = tip.unk4 - side.unk4;
+    cursor->v.ob[2] = tip.unk8 - side.unk8;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = state->start.unk0 - side.unk0;
+    cursor->v.ob[1] = state->start.unk4 - side.unk4;
+    cursor->v.ob[2] = state->start.unk8 - side.unk8;
+    cursor->v.flag = 0;
+    return first;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_12FDD0/func_15103254.s")
