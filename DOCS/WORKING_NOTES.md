@@ -1,5 +1,13 @@
 # Working Notes
 
+## Environment blend - 2026-12-18
+
+[Note 3270](WORKING_NOTES/3270-game-environment-blend-match-20261218.md) covers `func_151733E4`. All 312 words compile directly from C.
+
+Total **5,234 / 5,527 (94.70%)**, Game **4,561 / 4,854 (93.96%)**, zero address drift. **17 more** matches reach 95%.
+
+- [x] Verify selector resolution, scene defaults and overlapping destination rows.
+
 ## Position-only arc update - 2026-12-18
 
 [Note 3269](WORKING_NOTES/3269-game-position-arc-match-20261218.md) covers `func_151B3FDC`, slot 2 of D_8008FAF8.
