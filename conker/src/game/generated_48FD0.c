@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 extern u8 D_80084064;
 extern u64 D_8002BD10;
 extern OSTimer D_800BE6E0;
@@ -34,8 +35,83 @@ u8 arg0;
     }
 }
 
-s32 func_1501C1B0() {
-    return 0;
+extern OSMesgQueue D_800BE900;
+extern struct156 D_800BE760[];
+extern u8 D_800BE938, D_800BE940[], D_800BE944[], D_800BE948[];
+extern f32 D_800BE950[], D_800BE960[], D_800BE970[], D_800BE980[], D_800BE9A4;
+extern u8 D_800BEAC0, D_800BEAC1, D_800BEAC2, D_800BEAC3, D_800E0A00;
+s32 _MakeMotorData(OSMesgQueue *, OSPfs *, s32);
+#undef osMotorStart
+#undef osMotorStop
+s32 osMotorStart(OSPfs *);
+s32 osMotorStop(OSPfs *);
+
+/* Probe each Rumble Pak on request and drive the motor on pulse transitions. */
+void func_1501C1B0(void) {
+    s32 i;
+    s32 on;
+
+    for (i = 0; i < 4; i++) {
+        if (D_800BE938) {
+            if (!_MakeMotorData(&D_800BE900, (OSPfs *)&D_800BE760[i], i)) {
+                if (!D_800BE944[i]) {
+                    D_800BE944[i] = 1;
+                    D_800BE93C[i] = 0;
+                    D_800BE940[i] = 0;
+                    D_800BE948[i] = 0;
+                    D_800BE950[i] = 0.0f;
+                    D_800BE960[i] = 1.0f;
+                    D_800BE970[i] = 1.0f;
+                    D_800BE980[i] = 2.0f;
+                    osMotorStop((OSPfs *)&D_800BE760[i]);
+                }
+            } else {
+                D_800BE944[i] = 0;
+            }
+        }
+        if (D_800BE944[i]) {
+            if (D_800BEAC3 || D_800E0A00) {
+                _MakeMotorData(&D_800BE900, (OSPfs *)&D_800BE760[i], i);
+                osMotorStop((OSPfs *)&D_800BE760[i]);
+                D_800BE948[i] = 0;
+                D_800BE93C[i] = 0;
+            }
+            if (!D_800BEAC1 && !D_800BEAC0 && !D_800BEAC2 && !D_800BEAC3 && !D_800E0A00) {
+                switch (D_800BE93C[i]) {
+                case 0:
+                    if (D_800BE940[i] == 1) {
+                        _MakeMotorData(&D_800BE900, (OSPfs *)&D_800BE760[i], i);
+                        osMotorStop((OSPfs *)&D_800BE760[i]);
+                        D_800BE948[i] = 0;
+                    }
+                    break;
+                case 1:
+                    D_800BE950[i] += D_800BE9A4;
+                    while (D_800BE950[i] > D_800BE980[i]) {
+                        D_800BE950[i] -= D_800BE980[i];
+                    }
+                    if (D_800BE950[i] >= D_800BE960[i]) {
+                        on = 0;
+                    } else {
+                        on = 1;
+                    }
+                    if (on) {
+                        if (!D_800BE948[i]) {
+                            osMotorStart((OSPfs *)&D_800BE760[i]);
+                        }
+                    } else if (D_800BE948[i] == 1) {
+                        osMotorStop((OSPfs *)&D_800BE760[i]);
+                    }
+                    D_800BE948[i] = on;
+                    break;
+                }
+            }
+            D_800BE940[i] = D_800BE93C[i];
+        }
+    }
+    D_800BE938 = 0;
+    D_800BEAC3 = 0;
+    D_800E0A00 = 0;
 }
 
 void func_1501C53C(void) {

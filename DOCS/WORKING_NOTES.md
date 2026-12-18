@@ -1,5 +1,13 @@
 # Working Notes
 
+## Motor pulses - 2026-12-18
+
+[Note 3263](WORKING_NOTES/3263-game-motor-pulses-match-20261218.md) covers `func_1501C1B0`, the four-port Rumble Pak update.
+
+Total **5,227 / 5,527 (94.57%)**, Game **4,554 / 4,854 (93.82%)**, zero address drift. **24 more** matches reach 95%.
+
+- [x] Verify controller probing, stop requests, pulse timing and all 227 directly compiled words.
+
 ## Texture strip - 2026-12-18
 
 [Note 3262](WORKING_NOTES/3262-game-texture-strip-match-20261218.md) covers `func_151C7E98`, the projected texture strip in actor dispatch slot 24.
