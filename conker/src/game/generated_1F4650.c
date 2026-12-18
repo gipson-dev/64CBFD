@@ -61,8 +61,86 @@ s32 func_151C756C() {
     return 0;
 }
 
-s32 func_151C7E98() {
-    return 0;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+void func_15145548(struct17 *, struct17 *, struct17 *, struct17 *, f32 *);
+f32 sqrtf(f32);
+
+/* Build a camera-facing strip with independent texture coordinates at each end. */
+Vtx *func_151C7E98(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 *camera;
+    struct17 delta, closest;
+    struct17 ray, offset;
+    f32 magnitude, scale;
+    u8 fresh;
+    u8 *state = actor + 0x110;
+
+    if (!(state[0x86] & 2)) return NULL;
+    if ((state[0x86] & 4) && !((*(s16 **)(state + 0x8C))[1] & (1 << view)) &&
+        !((*(s16 **)(state + 0x90))[1] & (1 << view))) return NULL;
+
+    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(((Vtx **)(actor + 0x100))[view], actor + 0xC0, 0x40);
+            memcpy(((Vtx **)(actor + 0x100))[view] + 4, actor + 0xC0, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    camera = func_15144B34(view);
+    delta.unk0 = *(f32 *)(actor + 0x40) - *(f32 *)(actor + 0x34);
+    delta.unk4 = *(f32 *)(actor + 0x44) - *(f32 *)(actor + 0x38);
+    delta.unk8 = *(f32 *)(actor + 0x48) - *(f32 *)(actor + 0x3C);
+    func_15145548((struct17 *)(actor + 0x34), &delta, (struct17 *)camera, &closest, NULL);
+    ray.unk0 = closest.unk0 - camera[0];
+    ray.unk4 = closest.unk4 - camera[1];
+    ray.unk8 = closest.unk8 - camera[2];
+    offset.unk0 = delta.unk4 * ray.unk8 - ray.unk4 * delta.unk8;
+    offset.unk4 = delta.unk8 * ray.unk0 - ray.unk8 * delta.unk0;
+    offset.unk8 = delta.unk0 * ray.unk4 - ray.unk0 * delta.unk4;
+    magnitude = offset.unk0 * offset.unk0 + offset.unk4 * offset.unk4 + offset.unk8 * offset.unk8;
+    if (magnitude == 0.0f) {
+        offset.unk0 = 0.0f;
+        offset.unk4 = 0.0f;
+        offset.unk8 = 0.0f;
+    } else {
+        scale = *(f32 *)(actor + 0x30) / sqrtf(magnitude);
+        offset.unk0 = offset.unk0 * scale;
+        offset.unk4 = offset.unk4 * scale;
+        offset.unk8 = offset.unk8 * scale;
+    }
+
+    cursor->v.ob[0] = *(f32 *)(actor + 0x40) - offset.unk0;
+    cursor->v.ob[1] = *(f32 *)(actor + 0x44) - offset.unk4;
+    cursor->v.ob[2] = *(f32 *)(actor + 0x48) - offset.unk8;
+    cursor->v.tc[0] = *(f32 *)(state + 0);
+    cursor->v.flag = 0;
+    cursor++;
+
+    cursor->v.ob[0] = *(f32 *)(actor + 0x34) - offset.unk0;
+    cursor->v.ob[1] = *(f32 *)(actor + 0x38) - offset.unk4;
+    cursor->v.ob[2] = *(f32 *)(actor + 0x3C) - offset.unk8;
+    cursor->v.tc[0] = *(f32 *)(state + 4);
+    cursor->v.flag = 0;
+    cursor++;
+
+    cursor->v.ob[0] = *(f32 *)(actor + 0x34) + offset.unk0;
+    cursor->v.ob[1] = *(f32 *)(actor + 0x38) + offset.unk4;
+    cursor->v.ob[2] = *(f32 *)(actor + 0x3C) + offset.unk8;
+    cursor->v.tc[0] = *(f32 *)(state + 4);
+    cursor->v.flag = 0;
+    cursor++;
+
+    cursor->v.ob[0] = *(f32 *)(actor + 0x40) + offset.unk0;
+    cursor->v.ob[1] = *(f32 *)(actor + 0x44) + offset.unk4;
+    cursor->v.ob[2] = *(f32 *)(actor + 0x48) + offset.unk8;
+    cursor->v.tc[0] = *(f32 *)(state + 0);
+    cursor->v.flag = 0;
+    return first;
 }
 
 typedef struct {

@@ -1,5 +1,13 @@
 # Working Notes
 
+## Texture strip - 2026-12-18
+
+[Note 3262](WORKING_NOTES/3262-game-texture-strip-match-20261218.md) covers `func_151C7E98`, the projected texture strip in actor dispatch slot 24.
+
+Total **5,226 / 5,527 (94.55%)**, Game **4,553 / 4,854 (93.80%)**, zero address drift. **25 more** matches reach 95%.
+
+- [x] Verify both visibility masks, endpoint texture coordinates and all 270 words directly from C.
+
 ## Short segment quad - 2026-12-18
 
 [Note 3261](WORKING_NOTES/3261-game-short-segment-quad-match-20261218.md) covers `func_1514A6A0`, the camera-facing quad builder in dispatch slot 4.
