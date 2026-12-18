@@ -1,5 +1,13 @@
 # Update Log
 
+## Ground impact and flash - 2026-12-18
+
+[Note 3273](WORKING_NOTES/3273-game-ground-flash-match-20261218.md) covers `func_1514B364`. The ground probe and effect sequence match all 312 words.
+
+Total **5,237 / 5,527 (94.75%)**, Game **4,564 / 4,854 (94.03%)**, zero address drift. **14 more** matches reach 95%.
+
+- [x] Verify the failed probe, saved position, effect parameters and all eight random draws.
+
 ## Impact effects - 2026-12-18
 
 [Note 3272](WORKING_NOTES/3272-game-impact-effect-match-20261218.md) covers `func_150B06B0`. Both impact paths match all 236 words.
