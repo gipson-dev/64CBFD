@@ -7,10 +7,74 @@ extern CommandVector D_800A5480;
 void func_1516972C(struct102 *actor);
 
 
-/* Non-matching placeholders for the text-only asm slice asm/FF0E0.s. */
+/* Actor commands and six directional samples for asm/FF0E0.s. */
 
-s32 func_150D1C30() {
-    return 0;
+typedef struct {
+    u8 pad00[9], hidden, pad0A[4];
+    s16 x, y, z;
+    u8 pad14[0x1B], intensity;
+} ProjectedPoint;
+typedef struct {
+    u8 pad00[0x14];
+    ProjectedPoint *point;
+} ProjectedHandle;
+typedef struct {
+    CommandVector origin, angles, velocity;
+    ProjectedHandle *handles[6];
+    f32 scale;
+    void *owner;
+    u8 flags;
+} ProjectionState;
+extern f32 D_800BE9A4;
+extern CommandVector D_800A08F0[];
+extern void func_150A8050(f32 [4][4], f32, f32, f32);
+extern void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+extern s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, void *,
+                         f32 *, f32 *, f32 *, f32 *, s32 *, s32, f32);
+
+typedef struct { u8 pad[40]; ProjectionState state; } ProjectionActor;
+
+/* Rotate the six sample directions and update each attached point on a hit.
+ * Inactive actors and misses hide the point but retain its last coordinates. */
+void func_150D1C30(ProjectionActor *actor) {
+    ProjectionState *state = &actor->state;
+    ProjectedHandle *inactive;
+    f32 matrix[4][4];
+    s32 i;
+    CommandVector direction;
+    CommandVector position;
+    f32 factor;
+    ProjectedHandle *handle;
+
+    if (state->flags & 1) {
+        actor->state.angles.x += actor->state.velocity.x * D_800BE9A4;
+        actor->state.angles.y += actor->state.velocity.y * D_800BE9A4;
+        actor->state.angles.z += actor->state.velocity.z * D_800BE9A4;
+        func_150A8050(matrix, actor->state.angles.x, actor->state.angles.y, actor->state.angles.z);
+        for (i = 0; i < 6; i++) {
+            handle = state->handles[i];
+            if (handle) {
+                func_150A7960(matrix, D_800A08F0[i].x, D_800A08F0[i].y, D_800A08F0[i].z,
+                              &direction.x, &direction.y, &direction.z);
+                if (func_150AC9C0(actor->state.origin.x, actor->state.origin.y, actor->state.origin.z,
+                                  direction.x, direction.y, direction.z, 0, 0,
+                                  &position.x, &position.y, &position.z, &factor, 0, 0, 0.0f)) {
+                    handle->point->hidden = 0;
+                    handle->point->x = position.x;
+                    handle->point->y = position.y;
+                    handle->point->z = position.z;
+                    handle->point->intensity = actor->state.scale * factor;
+                } else {
+                    handle->point->hidden = 1;
+                }
+            }
+        }
+    } else {
+        for (i = 0; i < 6; i++) {
+            inactive = state->handles[i];
+            if (inactive) inactive->point->hidden = 1;
+        }
+    }
 }
 
 /* Apply a position payload, owner flag command, reset or actor release. */

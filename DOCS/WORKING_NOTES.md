@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Directional points - 2026-12-18
+
+[Note 3282](WORKING_NOTES/3282-game-directional-points-match-20261218.md) covers `func_150D1C30`. IDO emits 101 of 207 words directly. Guarded adjustments match the remaining 106.
+
+Total **5,246 / 5,527 (94.92%)**, Game **4,573 / 4,854 (94.21%)**, zero address drift. **5 more** matches reach 95%.
+
+- [x] Verify the callback registration, rotation inputs, sparse handle masks and visibility on hits, misses and inactive updates.
+
 ## Multiline window text - 2026-12-18
 
 [Note 3281](WORKING_NOTES/3281-game-multiline-window-match-20261218.md) covers `func_1516C934`. The renderer matches all 201 words. IDO emits 113 directly and 88 have guarded adjustments.

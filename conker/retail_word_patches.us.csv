@@ -60443,3 +60443,109 @@ generated_197C20,func_1516C934,0x2C0,0x8E840024,0x8E430024,-,-,Allocate multilin
 generated_197C20,func_1516C934,0x2C4,0x02646821,0x02636821,-,-,Allocate multiline text cursor and line metrics registers,,,false
 generated_197C20,func_1516C934,0x2D0,0x0002482B,0x0002702B,-,-,Allocate multiline text cursor and line metrics registers,,,false
 generated_197C20,func_1516C934,0x2D4,0x1520FF83,0x15C0FF83,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_FF0E0,func_150D1C30,0x004,0xAFB20058,0xAFB00050,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x008,0x00809025,0x00808025,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x028,0xAFB10054,0xAFB20058,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x02C,0xAFB00050,0xAFB10054,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x034,0x924E006C,0x920E006C,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x03C,0x26430028,0x26120028,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x048,0x00134880,0x00134080,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x054,0xC4460000,0x26120028,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x058,0xC6440040,0xC6440018,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x05C,0xC64A0034,0xC4460000,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x060,0xC6520044,0xC64A000C,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x064,0x46062202,0xC652001C,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x068,0x27B500A8,0x46062202,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x06C,0x02A02025,0x27A400A8,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x074,0xC64A0038,0xC64A0010,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x078,0xE6500034,0xE650000C,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x080,0xC6500048,0xC6500020,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x084,0x8E450034,0x8E45000C,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x090,0xC64A003C,0xC64A0014,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x094,0xE6480038,0xE6480010,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x09C,0x8E460038,0x8E460010,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0A8,0xE646003C,0xE6460014,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0B0,0x8E47003C,0x8E470014,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0B4,0x3C160000,0x3C150000,R_MIPS_HI16:D_800A08F0,R_MIPS_HI16:D_800A08F0,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0BC,0x26D60000,0x26B50000,R_MIPS_LO16:D_800A08F0,R_MIPS_LO16:D_800A08F0,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0C4,0x26510028,0x02408825,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0C8,0x27BE0098,0x27BE009C,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0CC,0x2417000C,0x27B70098,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0D0,0x24140001,0x2416000C,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0D4,0x8E300024,0x24140001,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0D8,0x52000064,0x8E300024,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0DC,0x26730001,0x52000063,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0E0,0x02770019,0x26730001,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0E4,0x27B9009C,0x02760019,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0E8,0x27A800A0,0x27B900A0,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0EC,0xAFA80018,0xAFB90018,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0F0,0xAFB90014,0x27A400A8,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0F4,0x02A02025,0xAFB70010,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x0F8,0xAFBE0010,0xAFBE0014,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x100,0x02D81021,0x02B81021,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x114,0xC64C0028,0xC64C0000,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x118,0xC64E002C,0xC64E0004,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x11C,0x8E460030,0x8E460008,-,-,Allocate embedded actor state and rematerialize matrix address,,,false
+generated_FF0E0,func_150D1C30,0x128,0x27A9008C,0x27A8008C,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x12C,0x27AA0090,0x27A90090,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x130,0x27AB0094,0x27AA0094,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x134,0x27AC0088,0x27AB0088,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x138,0xAFAC002C,0xAFAB002C,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x13C,0xAFAB0028,0xAFAA0028,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x140,0xAFAA0024,0xAFA90024,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x144,0xAFA90020,0xAFA80020,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x170,0x8E180014,0x8E0F0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x174,0x8E0D0014,0x8E0C0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x178,0x240E0001,0x240D0001,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x180,0xA1A00009,0xA1800009,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x188,0x8E180014,0x8E0F0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x190,0x440F5000,0x440E5000,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x198,0xA70F000E,0xA5EE000E,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1A0,0x8E090014,0x8E080014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1A8,0x44083000,0x44193000,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1B0,0xA5280010,0xA5190010,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1B8,0x8E0C0014,0x8E0B0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1C0,0x440B8000,0x440A8000,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1C8,0xA58B0012,0xA56A0012,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1D0,0xC6520064,0xC652003C,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1D8,0x444DF800,0x444CF800,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1DC,0x44CEF800,0x44CDF800,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1E8,0x444EF800,0x444DF800,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1F0,0x31CE0078,0x31AD0078,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1F4,0x51C00013,0x51A00013,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x1F8,0x440E3000,0x440D3000,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x200,0x240E0001,0x240D0001,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x208,0x44CEF800,0x44CDF800,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x214,0x444EF800,0x444DF800,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x21C,0x31CE0078,0x31AD0078,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x220,0x15C00005,0x15A00005,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x228,0x440E3000,0x440D3000,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x234,0x01C17025,0x01A16825,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x23C,0x240EFFFF,0x240DFFFF,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x240,0x440E3000,0x440D3000,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x248,0x05C0FFFB,0x05A0FFFB,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x250,0x8E0F0014,0x8E0E0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x254,0x44CDF800,0x44CCF800,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x25C,0xA1EE002F,0xA1CD002F,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x260,0x8E180014,0x8E0F0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x264,0xA3140009,0xA1F40009,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x270,0x1661FF98,0x1661FF99,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x280,0x8C620024,0x8E420024,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x284,0x00602025,0x02401825,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x288,0x00698821,0x02488821,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x290,0x8C820028,0x8C620028,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x294,0x8C590014,0x8C580014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x29C,0xA3340009,0xA3140009,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2A0,0x8C820028,0x8C620028,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2A8,0x50400004,0x10400003,-,-,Share third handle load across both inactive paths,,,false
+generated_FF0E0,func_150D1C30,0x2AC,0x8E220024,0x00000000,-,-,Share third handle load across both inactive paths,,,false
+generated_FF0E0,func_150D1C30,0x2B0,0x8C480014,0x8C590014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2B4,0xA1140009,0xA3340009,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2C4,0x8C4A0014,0x8C490014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2C8,0xA1540009,0xA1340009,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2D8,0x8C4B0014,0x8C4A0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2DC,0xA1740009,0xA1540009,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2EC,0x8C4C0014,0x8C4B0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x2F0,0xA1940009,0xA1740009,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x300,0x8C4D0014,0x8C4C0014,-,-,Allocate point update and visibility registers,,,false
+generated_FF0E0,func_150D1C30,0x304,0xA1B40009,0xA1940009,-,-,Allocate point update and visibility registers,,,false
