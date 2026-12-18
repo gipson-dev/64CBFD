@@ -1,5 +1,13 @@
 # Documentation
 
+## Text anchor positioning - 2026-12-18
+
+[Note 3267](WORKING_NOTES/3267-game-text-anchor-match-20261218.md) covers `func_1516CC58`, the screen and projected text positioning routine.
+
+Total **5,231 / 5,527 (94.64%)**, Game **4,558 / 4,854 (93.90%)**, zero address drift. **20 more** matches reach 95%.
+
+- [x] Verify the first-update latch, viewport clamping and all 285 directly compiled words.
+
 ## Scene motion effects - 2026-12-18
 
 [Note 3266](WORKING_NOTES/3266-game-scene-motion-match-20261218.md) covers `func_1500F40C`, the setup routine for scene slot 8.
