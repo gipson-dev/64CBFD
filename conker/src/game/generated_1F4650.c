@@ -633,8 +633,95 @@ void func_151C970C(s32 arg0, s32 arg1) {
     func_151403A8(&rec, 0x3A);
 }
 
-s32 func_151C9740() {
-    return 0;
+typedef struct {
+    f32 height;
+    s16 vertices[9], pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} BurstHeight;
+
+s32 func_15046C80(f32 *, u16, f32, BurstHeight *);
+f32 func_150ADA68(void);
+u32 func_150ADA20(void);
+void func_150E7FEC(f32, u8, s16 *, f32 *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_151D5404(f32 *, f32, f32, f32, s32, s32, u8, s32);
+void func_151D5334(f32 *, f32, f32, f32, s32, u8, s32);
+void func_151D5514(f32 *, u8, s32);
+void func_151D3FF4(f32 *, u8, s32);
+void func_150E83AC(f32 *, s16, u8, s32);
+u8 *func_151541B8(f32 *, f32, f32, f32, f32, u8, s32);
+s32 func_15136C3C(u8 *, u8, u8, u8, u8, u8, u8, s32);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_151C9AC0(u8 *, u8, s32);
+
+/* Elevated burst with an alternate follow-up when the actor's offset is nonzero. */
+void func_151C9740(u32 actor, u8 slot, s32 context) {
+    f32 position[3];
+    f32 contact[3];
+    u8 hit;
+    u8 alternate;
+    f32 probe[3];
+    BurstHeight result;
+
+    if (actor != 0) {
+        position[0] = *(f32 *)(actor + 0x14);
+        position[1] = *(f32 *)(actor + 0x18) + 135.0f;
+        position[2] = *(f32 *)(actor + 0x1C);
+        hit = 0;
+        {
+            u8 *probeActor = (u8 *)actor;
+            alternate = *(f32 *)(probeActor + 0x2D8) != 0.0f;
+            if (!alternate) {
+                probe[0] = position[0];
+                probe[1] = position[1];
+                probe[2] = position[2];
+                func_1504715C(&result, probeActor);
+                if (func_15046C80(probe, 0, position[1] - 200.0f, &result) && (result.flags & 1)) {
+                    contact[0] = probe[0];
+                    contact[1] = result.height;
+                    contact[2] = probe[2];
+                    hit = 1;
+                    /* Preserve IDO draw order on hosts with different argument evaluation order. */
+#if defined(__sgi) && !defined(__GNUC__)
+                    func_150E7FEC(func_150ADA68() * 125.0f + 204.0f, func_150ADA20() % 101 + 155,
+                                  result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
+#else
+                    {
+                        f32 sample = func_150ADA68();
+                        u32 shade = func_150ADA20();
+                        func_150E7FEC(sample * 125.0f + 204.0f, shade % 101 + 155,
+                                      result.vertices, contact, func_150ADA20() % 302 + 500, 0, 1, 0, 0, 0, slot, 0);
+                    }
+#endif
+                }
+            }
+        }
+        func_151D5404(position, 506.0f, 1013.0f, 0.0009871669f, 15, 20, slot, context);
+        func_151D5334(position, 506.0f, 1013.0f, 0.0009871669f, 5, slot, context);
+        func_151D5514(position, slot, context);
+        func_151D3FF4(position, slot, context);
+        func_150E83AC(hit ? contact : position, func_150ADA20() % 62 + 120, slot, context);
+        /* Preserve IDO draw order on hosts with different argument evaluation order. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_151541B8(position, func_150ADA68() * 2.0f + 8.0f, 2.4641099f, func_150ADA20() % 56 + 200,
+                      0.0f, slot, context);
+#else
+        {
+            f32 sample = func_150ADA68();
+            func_151541B8(position, sample * 2.0f + 8.0f, 2.4641099f, func_150ADA20() % 56 + 200,
+                          0.0f, slot, context);
+        }
+#endif
+        if (!alternate) {
+            func_15136C3C((u8 *)actor, 0, 0, 1, 0, 0, slot, context);
+        }
+        func_10010F88(0x60D, 32000, 0, 0, 0, position[0], position[1], position[2], 500, 1000);
+        if (alternate) {
+            func_151C9AC0((u8 *)actor, slot, context);
+        }
+    }
 }
 
 void func_151C9AC0(u8 *arg0, u8 arg1, s32 arg2) {

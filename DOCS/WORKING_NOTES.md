@@ -24,6 +24,14 @@ Total **5,242 / 5,527 (94.84%)**, Game **4,569 / 4,854 (94.13%)**, zero address 
 
 - [x] Check both retail call sites, sound suppression, flagged ground hits and random draw order.
 
+## Elevated burst - 2026-12-18
+
+[Note 3279](WORKING_NOTES/3279-game-elevated-burst-match-20261218.md) covers `func_151C9740`. The elevated burst matches all 224 words with 152 emitted directly and 72 guarded corrections.
+
+Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address drift. **8 more** matches reach 95%.
+
+- [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
+
 ## Billboard submission - 2026-12-18
 
 [Note 3275](WORKING_NOTES/3275-game-billboard-submission-match-20261218.md) covers `func_15149550`. The effect factory and conditional target copy match all 186 words directly.
