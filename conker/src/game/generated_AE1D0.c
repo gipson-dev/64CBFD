@@ -4,9 +4,88 @@ extern u8 D_800CC2D0[], D_800D121C[], D_8009BD30[];
 s32 func_1508108C(u8 *);
 
 
-/* Non-matching placeholders for the text-only asm slice asm/AE1D0.s. */
+/* Joint-local contact spheres use a ten-byte stride. */
+typedef struct {
+    u8 joint, unused;
+    u16 radius;
+    s16 x, y, z;
+} ContactSphere;
+extern u8 *D_800D1C90[];
+extern ContactSphere *D_80086C60[];
+extern u8 D_8009CBCC[];
+extern f32 D_8009CBD8, D_8009CBDC;
+f32 sinf(f32);
+f32 cosf(f32);
+void func_15143134(f32 *, f32 *, u8 *);
+s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 
+/* Reject distant targets before transforming each sphere. A hit returns
+ * the one-based joint number even when the target suppresses the effect. */
 s32 func_15080D20(u8 *origin, u8 *target, s32 part, f32 forwardOffset, f32 radius, s32 queryMode) {
+    f32 angle, sine, cosine;
+    f32 oldX;
+    s32 id;
+    s32 i, count;
+    ContactSphere *sphere, *base;
+    f32 center[3];
+    f32 limit;
+    f32 dx, dy, dz;
+    f32 local[3], world[3];
+    f32 bound, height;
+    u8 *matrices;
+
+    forwardOffset *= *(f32 *)(origin + 0x14C);
+    radius *= *(f32 *)(origin + 0x14C);
+    angle = *(f32 *)(origin + 0xB8) * D_8009CBD8;
+    sine = sinf(angle);
+    cosine = cosf(angle);
+    center[0] = 0.0f;
+    center[1] = -forwardOffset * sine;
+    center[2] = forwardOffset * cosine;
+    angle = *(f32 *)(origin + 0x40) * D_8009CBDC;
+    sine = sinf(angle);
+    cosine = cosf(angle);
+    oldX = center[0];
+    center[0] = center[2] * sine + oldX * cosine;
+    center[2] = center[2] * cosine + -oldX * sine;
+    center[0] += *(f32 *)(origin + 0x14);
+    center[1] += *(f32 *)(origin + 0x18);
+    center[2] += *(f32 *)(origin + 0x1C);
+    id = target[4];
+    bound = (f32)(u32)*(u16 *)(D_800D1C90[id] + 0xE) * *(f32 *)(target + 0x14C);
+    height = *(s16 *)(D_800D1C90[id] + 0x10);
+    height *= *(f32 *)(target + 0x150);
+    dx = center[0] - *(f32 *)(target + 0x14);
+    dy = center[1] - (*(f32 *)(target + 0x18) + height);
+    dz = center[2] - *(f32 *)(target + 0x1C);
+    if (dx*dx + dy*dy + dz*dz > bound*bound) return 0;
+
+    count = D_8009CBCC[part];
+    base = D_80086C60[part];
+    matrices = *(u8 **)(target + 0x1D4);
+    i = 0;
+    if (count > 0) {
+        sphere = base;
+        do {
+            local[0] = sphere->x;
+            local[1] = sphere->y;
+            local[2] = sphere->z;
+            func_15143134(local, world, matrices + sphere->joint * 64);
+            dx = center[0] - world[0];
+            dy = center[1] - world[1];
+            dz = center[2] - world[2];
+            limit = (f32)(u32)sphere->radius;
+            limit = limit * *(f32 *)(target + 0x14C) + radius;
+            if (!(dx*dx + dy*dy + dz*dz > limit*limit)) {
+                if (!target[0x125]) {
+                    func_1505D1C4(*(f32 *)(target + 0x14), *(f32 *)(target + 0x18),
+                                  *(f32 *)(target + 0x1C), queryMode, (origin - D_800CC2D0) / 0x32C, 0, 0, 0);
+                }
+                return sphere->joint + 1;
+            }
+            sphere++;
+        } while (++i != count);
+    }
     return 0;
 }
 

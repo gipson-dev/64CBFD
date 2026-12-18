@@ -8,6 +8,14 @@ Total **5,240 / 5,527 (94.81%)**, Game **4,567 / 4,854 (94.09%)**, zero address 
 
 - [x] Verify callback table slot 104, timer expiry, both flight kinds, conditional payload copy and inherited stack data.
 
+## Joint sphere query - 2026-12-18
+
+[Note 3277](WORKING_NOTES/3277-game-joint-sphere-query-match-20261218.md) covers `func_15080D20`. The query matches all 219 words with 114 emitted directly and 105 guarded corrections.
+
+Total **5,241 / 5,527 (94.83%)**, Game **4,568 / 4,854 (94.11%)**, zero address drift. **10 more** matches reach 95%.
+
+- [x] Verify the spatial query caller, target rejection, joint transforms, first hit and effect suppression.
+
 ## Billboard submission - 2026-12-18
 
 [Note 3275](WORKING_NOTES/3275-game-billboard-submission-match-20261218.md) covers `func_15149550`. The effect factory and conditional target copy match all 186 words directly.

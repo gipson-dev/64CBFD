@@ -60142,3 +60142,108 @@ generated_10B7D0,func_150DE7C0,0x2B0,0x27A40060,0x27A40058,-,-,Preserve local ad
 generated_10B7D0,func_150DE7C0,0x2CC,0x27A500B8,0x27A500B0,-,-,Preserve local address relative to incoming sp,,,false
 generated_10B7D0,func_150DE7C0,0x2E8,0x8FAB0048,0x8FAB0044,-,-,Restore 256-byte frame and emitter pointer spill at sp+0x44,,,false
 generated_10B7D0,func_150DE7C0,0x300,0x27BD0108,0x27BD0100,-,-,Restore 256-byte frame and emitter pointer spill at sp+0x44,,,false
+generated_AE1D0,func_15080D20,0x050,0xC4280000,0xC42A0000,R_MIPS_LO16:D_8009CBD8,R_MIPS_LO16:D_8009CBD8,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x064,0x46082502,0x460A2502,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x084,0x44805000,0x44803000,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x08C,0x46007187,0x46007207,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x090,0xE7AA00A0,0xE7A600A0,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x094,0x46183102,0x46184102,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x098,0xC4260000,0xC4280000,R_MIPS_LO16:D_8009CBDC,R_MIPS_LO16:D_8009CBDC,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x09C,0x46007202,0x46007282,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0A4,0xE7A800A8,0xE7AA00A8,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0A8,0xC6EA0040,0xC6E60040,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0AC,0x46065502,0x46083502,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0C8,0xC7B200A0,0xC7A600A0,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0D0,0x46182202,0x46182282,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0D4,0x3C120000,0x3C150000,R_MIPS_HI16:D_8009CBCC,R_MIPS_HI16:D_8009CBCC,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0DC,0x46009282,0x46003202,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0E0,0x02509021,0x00105880,-,-,Schedule sphere index and count address,,,false
+generated_AE1D0,func_15080D20,0x0E4,0x00105880,0x02B0A821,-,-,Schedule sphere index and count address,,,false
+generated_AE1D0,func_15080D20,0x0EC,0x460A4180,0x46085400,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0F0,0x46002202,0x46002282,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0F4,0x46009287,0x46003207,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0F8,0xE7A600A0,0xE7B000A0,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x0FC,0x46185182,0x46184102,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x100,0xC7AA00A0,0xC7A800A0,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x104,0x46064100,0x46045180,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x108,0xE7A400A8,0xE7A600A8,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x10C,0xC6E80014,0xC6EA0014,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x110,0x46085180,0xC7A600A4,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x114,0xC7AA00A4,0x460A4100,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x118,0xE7A600A0,0xE7A400A0,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x120,0x46085280,0x46083280,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x124,0xE7AA00A4,0xC7A600A8,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x128,0xC6E8001C,0xE7AA00A4,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x12C,0x46082100,0xC6E8001C,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x130,0xE7A400A8,0x46083180,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x134,0x92830004,0xE7A600A8,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x138,0xC688014C,0x92830004,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x14C,0xE7A60060,0xE7A40060,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x150,0xE7AA0064,0x44894000,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x154,0x44893000,0x05210004,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x158,0x05210004,0x46804220,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x15C,0x468031A0,0x44812000,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x160,0x44815000,0x00000000,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x164,0x00000000,0x46044200,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x168,0x460A3180,0xC684014C,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x170,0x46064502,0x3C020000,-,R_MIPS_HI16:D_80086C60,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x174,0xC6880150,0x46044502,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x178,0x448A5000,0x448A4000,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x17C,0xC7A60060,0x00000000,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x180,0x3C020000,0x46804120,R_MIPS_HI16:D_80086C60,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x184,0x46805420,0xC6880150,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x188,0xC68A0014,0x46082482,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x18C,0x460A3081,0xC6880014,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x190,0x46088402,0xC7A40060,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x194,0xC6860018,0x46082081,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x198,0xC7A80064,0xC6840018,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x19C,0x46103280,0x46122200,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x1A0,0xC686001C,0xC684001C,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x1A4,0x460A4301,0x46085301,-,-,Schedule center reload and retain Y instead of spilling to sp+0x64,,,false
+generated_AE1D0,func_15080D20,0x1A8,0x4614A202,0x4614A282,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1AC,0x46062381,0x46043381,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1B0,0x46021282,0x46021202,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1B8,0x460C6102,0x460C6182,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1BC,0x46045180,0x46064100,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1C0,0x460E7282,0x460E7202,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1C4,0x460A3100,0x46082180,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1C8,0x4604403C,0x4606503C,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1E0,0x92520000,0x92B50000,R_MIPS_LO16:D_8009CBCC,R_MIPS_LO16:D_8009CBCC,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1EC,0x1A400050,0x1AA00050,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1F0,0x8E9301D4,0x8E9601D4,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1F8,0x27B60078,0x27B30078,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x1FC,0x27B50084,0x27B20084,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x204,0x02A02025,0x02402025,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x208,0x02C02825,0x02602825,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x20C,0x448C3000,0x448C2000,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x214,0x468032A0,0x46802220,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x218,0xE7AA0084,0xE7A80084,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x220,0x448D4000,0x448D5000,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x228,0x46804120,0x468051A0,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x22C,0xE7A40088,0xE7A60088,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x234,0x448E3000,0x448E2000,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x23C,0x468032A0,0x46802220,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x240,0xE7AA008C,0xE7A8008C,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x250,0x03133021,0x02D83021,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x254,0xC7A800A0,0xC7AA00A0,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x258,0xC7A40078,0xC7A60078,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x25C,0xC7A600A4,0xC7A400A4,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x260,0xC7AA007C,0xC7A8007C,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x268,0x46044081,0x46065081,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x26C,0xC7A40080,0xC7A60080,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x270,0xC7A800A8,0xC7AA00A8,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x274,0x460A3301,0x46082301,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x278,0x44993000,0x44992000,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x280,0x46044381,0x46065381,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x288,0x46803020,0x46802220,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x298,0x460A0000,0x460A4200,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x29C,0xC688014C,0xC686014C,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2A0,0x46004102,0x46064102,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2A8,0x46000182,0x46000282,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2B0,0x46021282,0x46021202,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2B8,0x460C6202,0x460C6182,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2BC,0x46085100,0x46064100,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2C0,0x460E7282,0x460E7202,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2C4,0x460A2200,0x46082180,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x2C8,0x4608303C,0x4606503C,-,-,Allocate contact query registers,,,false
+generated_AE1D0,func_15080D20,0x328,0x1632FFB5,0x1635FFB5,-,-,Allocate contact query registers,,,false
