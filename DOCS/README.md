@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Tracker motion - 2026-12-18
+
+[Note 3287](WORKING_NOTES/3287-game-tracker-motion-match-20261218.md) covers `func_151787AC`. The tracker callback matches all 251 words with 175 direct words and 76 guards.
+
+Total **5,251 / 5,527 (95.01%)**, Game **4,578 / 4,854 (94.31%)**, zero address drift. **276** Game functions remain.
+
+- [x] Verify movement, visibility, sound and distance thresholds for fixed and live targets.
+
 ## Command text - 2026-12-18
 
 [Note 3286](WORKING_NOTES/3286-game-command-text-match-20261218.md) covers `func_15080828`. The 240-word text request builder matches with 213 direct words and 27 guarded scheduling changes.

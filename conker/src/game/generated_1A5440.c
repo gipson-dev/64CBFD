@@ -155,8 +155,106 @@ s32 func_15178750(u8 *cursor, u8 *state, s16 view) {
 void func_151787A4(void) {
 }
 
-s32 func_151787AC() {
-    return 0;
+extern s32 D_80082FA0, D_800BE9E4;
+extern u8 *D_800BE628;
+extern f32 D_800D9C10[][4][4];
+s32 func_150A6360(u8 *, f32 [4][4], f32, f32, f32, f32, f32, f32);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_1000F91C(u16, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+typedef struct {
+    u8 pad[16];
+    union { f32 *point; struct { s16 x, y; } fixed; } target;
+    s16 targetZ, pad16;
+    s32 x, y, z, pad24;
+    s16 oldX, oldY, oldZ;
+    u16 sound;
+    s16 lift, size, pad34;
+    u8 mask, audio;
+} Tracker151787AC;
+
+/* Follow the fixed or live target, then update visibility, sound and size.
+ * A live target may move during the callbacks, so sample it again for sizing. */
+void func_151787AC(Tracker151787AC *t) {
+    f32 tx, ty, tz;
+    f32 dx, dy, dz;
+    f32 length;
+    s32 x, y, z;
+    s32 sx, sy, sz;
+    s32 dist;
+    s32 i, mask;
+    s32 pad[7];
+    f32 origin[3]; /* Z, Y, X in ascending stack order. */
+
+    /* IDO reuses the X and Y integer temporaries in reverse order when
+     * sampling the target below. Keep full precision until the old-position stores. */
+    y = t->x;
+    x = t->y;
+    z = t->z;
+    t->oldX = y;
+    t->oldY = x;
+    t->oldZ = z;
+    if (t->targetZ == -32768) {
+        f32 *point = t->target.point;
+        tx = point[0];
+        ty = point[1];
+        tz = point[2];
+    } else {
+        tx = t->target.fixed.x;
+        ty = t->target.fixed.y;
+        tz = t->targetZ;
+    }
+    origin[2] = y;
+    dx = tx - origin[2];
+    origin[1] = x;
+    dy = ty - origin[1];
+    origin[0] = z;
+    dz = tz - origin[0];
+    length = sqrtf(dx * dx + dy * dy + dz * dz);
+    if (length > 1.0f) {
+        length = 16.0f / length;
+        t->x = origin[2] + dx * length;
+        t->y = origin[1] + dy * length;
+        t->z = origin[0] + dz * length;
+    }
+    mask = 0;
+    for (i = 0; i <= D_80082FA0; i++) {
+        if (func_150A6360(D_800BE628 + i * 0x180, D_800D9C10[i],
+                         t->x, t->y, t->z, 100.0f, 100.0f, 2500.0f)) {
+            mask |= 1 << i;
+        }
+    }
+    t->mask = mask;
+    if (t->audio) {
+        if (!t->sound) {
+            t->sound = func_10010F88(0x4A2, 10000, 0, 0, 0, t->x, t->y, t->z, 100, 800);
+        } else {
+            func_1000F91C(t->sound, 10000, 0, 0, 0, t->x, t->y, t->z, 100, 800);
+        }
+    }
+    if (t->targetZ == -32768) {
+        f32 *point = t->target.point;
+        x = point[0];
+        y = point[1];
+        z = point[2];
+    } else {
+        x = t->target.fixed.x;
+        y = t->target.fixed.y;
+        z = t->targetZ;
+    }
+    y += t->lift;
+    sx = x - t->x;
+    sy = y - t->y;
+    sz = z - t->z;
+    dist = (s32)((u32)sx * sx + (u32)sy * sy + (u32)sz * sz);
+    if (dist > 10000) {
+        if (t->size != 1600) {
+            t->size += D_800BE9E4 + 40;
+            if (t->size > 1600) t->size = 1600;
+        }
+    } else if (t->size != 800) {
+        t->size -= D_800BE9E4 + 40;
+        if (t->size < 800) t->size = 800;
+    }
 }
 
 s32 func_15178B98(u8 arg0) {
