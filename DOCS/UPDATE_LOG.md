@@ -1,5 +1,11 @@
 # Update Log
 
+## Frustum depth - 2026-12-18
+
+[Note 3295](WORKING_NOTES/3295-game-frustum-depth-assembly-20261218.md) restores the 86 handwritten words of `func_150A6360` and verifies the adjacent shared return. The previous C placeholder counted as converted. Removing it leaves **5,258 / 5,526 (95.15%)** exact C functions overall and **4,585 / 4,853 (94.48%)** in Game, with zero drift and **268** still different. The exact C count is unchanged.
+
+- [x] Restore the view test and verify rejection, depth rounding and the zero sentinel.
+
 ## Timed flight callback - 2026-12-18
 
 [Note 3276](WORKING_NOTES/3276-game-flight-callback-match-20261218.md) covers `func_150DE7C0`. The callback matches all 195 words after frame and register corrections.
@@ -1913,7 +1919,7 @@ Total **5,033 / 5,527 (91.06%)**, Game **4,360 / 4,854 (89.82%)**, zero address 
 Total **5,032 / 5,527 (91.04%)**, Game **4,359 / 4,854 (89.80%)**, zero address drift. **219 more** matches reach 95%.
 
 - [x] Check timed modes, matrix projection, paired angles and the caller interface.
-- [ ] Recover `func_150A6360` from the byte-exact caller `func_15035714`.
+- [x] Restore `func_150A6360` and verify its callers (Note 3295).
 
 ## Orientation target query - 2026-12-15
 

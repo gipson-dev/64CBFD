@@ -43,9 +43,11 @@ s32 func_150A6210() {
 // Shared assembly epilogue entered by func_150A6210 with a non-linking jump.
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A6354.s")
 
-s32 func_150A6360() {
-    return 0;
-}
+/* Handwritten view test. A2/A3 carry X/Y, followed by Z, horizontal
+ * and vertical margins and the far distance on the stack. Rejection
+ * falls through to func_150A64B8. Accepted depths round under FCSR,
+ * with zero promoted to one to keep the rejection sentinel distinct. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A6360.s")
 
 /* Shared return for the entity scans, including the empty-list path. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A64B8.s")
