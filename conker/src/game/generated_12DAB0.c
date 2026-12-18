@@ -173,8 +173,82 @@ s32 func_15101F50() {
     return 0;
 }
 
-s32 func_151022AC() {
-    return 0;
+typedef struct {
+    ActorOwnedResources101148 resources;
+    f32 scale, targetScale, scaleStep;
+    u8 pad44[12];
+    f32 phase, phaseStep;
+    f32 angle, rate, targetRate, rateLimit, rateTimer, ratePeriod, rateStep;
+    f32 level, targetLevel, baseLevel, levelRange, levelTimer, levelPeriod, levelStep;
+} DriftState151022AC;
+
+typedef struct {
+    u8 pad[0x5C];
+    u8 level;
+    u8 pad5D[0xB3];
+    DriftState151022AC state;
+} DriftOwner151022AC;
+extern f32 D_800A228C;
+extern f32 D_800BE9A4, D_800A2290, D_800A2294;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+f32 func_15144B68(f32);
+
+/* Advance the wrapped phase and angle, then ease the rate and level
+ * toward independently timed random targets. Only attached resources
+ * consume their extra random samples. */
+s32 func_151022AC(DriftOwner151022AC *owner) {
+    DriftState151022AC *s = &owner->state;
+    u8 *resource;
+    u8 *res2C;
+    u8 *res34;
+    f32 factor;
+    f32 limit;
+    f32 phase;
+
+    s->phase += s->phaseStep * D_800BE9A4;
+    phase = func_15144B68(s->phase);
+    limit = D_800A228C;
+    s->phase = phase;
+    s->angle += s->rate * D_800BE9A4;
+    while (s->angle > limit) s->angle -= 65536.0f;
+    while (s->angle < -32768.0f) s->angle += 65536.0f;
+    s->rateTimer -= D_800BE9A4;
+    if (s->rateTimer < 0.0f) {
+        s->rateTimer = func_150ADA68() * s->ratePeriod;
+        s->targetRate = func_150ADA68() * (s->rateLimit + s->rateLimit) - s->rateLimit;
+    }
+    s->rate += (s->targetRate - s->rate) * s->rateStep;
+    s->scale += (s->targetScale - s->scale) * s->scaleStep;
+    if (s->resources.resource28 != NULL) {
+        resource = (u8 *)s->resources.resource28;
+        factor = (func_150ADA68() * D_800A2290 + D_800A2294) * s->scale;
+        *(f32 *)(resource + 0x2C) = *(f32 *)(resource + 0x30) = factor;
+    }
+    s->levelTimer -= D_800BE9A4;
+    if (s->levelTimer < 0.0f) {
+        s->levelTimer = func_150ADA68() * s->levelPeriod;
+        s->targetLevel = func_150ADA68() * s->levelRange + s->baseLevel;
+    }
+    s->level += (s->targetLevel - s->level) * s->levelStep;
+    owner->level = (u32)s->level;
+    if (s->resources.resource28 != NULL) {
+        ((u8 *)s->resources.resource28)[0x5C] = owner->level;
+    }
+    if (s->resources.resource24 != NULL) {
+        ((u8 *)s->resources.resource24)[0x2B] = owner->level;
+    }
+    if (s->resources.resource2C != NULL) {
+        res2C = (u8 *)s->resources.resource2C;
+        (*(u8 **)(res2C + 0x14))[0x2F] = (func_150ADA20() & 3) + 2;
+    }
+
+    if (s->resources.resource34 != NULL) {
+        res34 = (u8 *)s->resources.resource34;
+        factor = func_150ADA68() * 10.0f + 120.0f;
+        *(f32 *)(res34 + 0x38) = *(f32 *)(res34 + 0x3C) = factor;
+    }
+    return 1;
 }
 
 typedef struct {

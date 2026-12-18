@@ -1,5 +1,13 @@
 # Update Log
 
+## Drift update - 2026-12-18
+
+[Note 3237](WORKING_NOTES/3237-game-drift-update-match-20261218.md) covers `func_151022AC`, which wraps two angles and updates the scale and level of attached resources.
+
+Total **5,201 / 5,527 (94.10%)**, Game **4,528 / 4,854 (93.28%)**, zero address drift. **50 more** matches reach 95%.
+
+- [x] Verify all 210 words, both compiler profiles, the callback table entry and the random draw order.
+
 ## Burst parent and children - 2026-12-18
 
 [Note 3236](WORKING_NOTES/3236-game-burst-children-match-20261218.md) covers `func_15177F90`, which creates a parent effect and distributes children around its origin.
