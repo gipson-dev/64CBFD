@@ -1,5 +1,13 @@
 # Documentation
 
+## Attachment scatter - 2026-12-18
+
+[Note 3249](WORKING_NOTES/3249-game-attachment-scatter-match-20261218.md) covers `func_150C1A40`, the effect callback that scatters particles around a selected attachment.
+
+Total **5,213 / 5,527 (94.32%)**, Game **4,540 / 4,854 (93.53%)**, zero address drift. **38 more** matches reach 95%.
+
+- [x] Verify effect slot 7, both attachment selectors, child height writes and the full 253-word slot.
+
 ## Actor side particle - 2026-12-18
 
 [Note 3248](WORKING_NOTES/3248-game-actor-side-particle-match-20261218.md) covers `func_150BCBBC`, which selects a direction and attempts one particle for a type-32 actor.

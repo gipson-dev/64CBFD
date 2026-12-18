@@ -59729,3 +59729,17 @@ generated_E8C10,func_150BCBBC,0x1B4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_
 generated_E8C10,func_150BCBBC,0x1B8,0xC428000C,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009FEF0,Bind verified actor particle constant,,,false
 generated_E8C10,func_150BCBBC,0x1BC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009FEF4,Bind verified actor particle constant,,,false
 generated_E8C10,func_150BCBBC,0x1C0,0xC4300010,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009FEF4,Bind verified actor particle constant,,,false
+generated_EEE70,func_150C1A40,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0210,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x0B0,0xC4260000,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0210,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x16C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0214,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x170,0xC4280004,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0214,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x174,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0218,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x17C,0xC4300008,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0218,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x214,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A021C,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x218,0xC43E000C,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A021C,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x21C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0220,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x220,0xC43C0010,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0220,Bind verified attachment particle constant,,,false
+generated_EEE70,func_150C1A40,0x294,0xC7B00124,0xC7B20124,-,-,Exchange independent position and product registers f16 and f18,,,false
+generated_EEE70,func_150C1A40,0x29C,0x46160482,0x46160402,-,-,Exchange independent position and product registers f16 and f18,,,false
+generated_EEE70,func_150C1A40,0x2B4,0x46180482,0x46180402,-,-,Exchange independent position and product registers f16 and f18,,,false
+generated_EEE70,func_150C1A40,0x2B8,0xC7B0012C,0xC7B2012C,-,-,Exchange independent position and product registers f16 and f18,,,false
