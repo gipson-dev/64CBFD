@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Script target selection - 2026-12-17
+
+[Note 3219](WORKING_NOTES/3219-game-script-target-selection-match-20261217.md) covers `func_150B67E0`, which selects a script target and updates the actor's slot 3 state.
+
+Total **5,183 / 5,527 (93.78%)**, Game **4,510 / 4,854 (92.91%)**, zero address drift. **68 more** matches reach 95%.
+
+- [x] Verify target priority, the 999 sentinel, script arguments and both slot 3 transitions.
+
 ## Level-specific actor flags - 2026-12-17
 
 [Note 3218](WORKING_NOTES/3218-game-level-state-flags-match-20261217.md) covers `func_150E0D90`, the slot 12 callback for actor state 8 and level-specific script flags. All three routines in `generated_10E240.c` now match.
