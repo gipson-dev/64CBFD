@@ -1,5 +1,13 @@
 # Documentation
 
+## Actor segment projection - 2026-12-17
+
+[Note 3217](WORKING_NOTES/3217-game-segment-projection-match-20261217.md) covers `func_150F6B00`, the slot 23 actor callback that projects the actor position onto a segment and submits three integer coordinates.
+
+Total **5,181 / 5,527 (93.74%)**, Game **4,508 / 4,854 (92.87%)**, zero address drift. **70 more** matches reach 95%.
+
+- [x] Verify both activation gates, projection limits, all three lateral choices and script argument types.
+
 ## Controller startup - 2026-12-17
 
 [Note 3216](WORKING_NOTES/3216-game-controller-startup-match-20261217.md) covers `func_15006234`, which initializes four controller ports and checks attached accessories for motor support.
