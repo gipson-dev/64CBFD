@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Scene strip setup - 2026-12-17
+
+[Note 3230](WORKING_NOTES/3230-game-scene-strip-setup-match-20261217.md) covers `func_1500FA64`, which submits four strips, issues five spawn requests and copies eight scene bytes to floating-point globals.
+
+Total **5,194 / 5,527 (93.98%)**, Game **4,521 / 4,854 (93.14%)**, zero address drift. **57 more** matches reach 95%.
+
+- [x] Verify all 242 instructions directly from C and check the selector 11 dispatch.
+
 ## Elevated contact effects - 2026-12-17
 
 [Note 3229](WORKING_NOTES/3229-game-elevated-contact-match-20261217.md) covers `func_150C0648`, which emits two effects above the contact height or delegates to the standard contact handler.
