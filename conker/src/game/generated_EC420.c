@@ -423,6 +423,113 @@ void func_150C04C0(EffectPositionEC420 *position, struct ExtendedState15F680 *st
 }
 
 
-s32 func_150C0648() {
-    return 0;
+extern EffectSizeEC420 D_800A010C;
+extern f32 D_800A0194, D_800A0198, D_800A019C, D_800A01A0, D_800A01A4;
+extern f32 D_800A01A8, D_800A01AC, D_800A01B0;
+f32 func_150ADA68(void);
+s32 func_15133B98(u8 *, f32, f32, f32, f32, void *);
+
+/* Choose a pair of elevated effects or forward the original contact. */
+s32 func_150C0648(u8 *owner, f32 x, f32 y, f32 z, f32 height, void *contact) {
+    s32 flag;
+    EffectPresetEC420 preset;
+    EffectAnglesEC420 angles;
+    s32 localResource;
+
+    if (func_150ADA68() < *(f32 *)(owner + 0x170)) {
+        {
+            EffectSizeEC420 localSize = D_800A010C;
+
+            localResource = *(u16 *)(owner + 0x66);
+            preset.countBase = 2;
+            preset.countRange = 0;
+            preset.position.x = *(f32 *)(owner + 0x38);
+            preset.position.y = height + 20.0f;
+            preset.position.z = *(f32 *)(owner + 0x40);
+            preset.lifetimeBase = 40;
+            preset.lifetimeRange = 30;
+            preset.speedBase = 5.0f;
+            preset.speedRange = 4.0f;
+            preset.verticalBase = D_800A0194;
+            preset.verticalRange = D_800A0198;
+            preset.sizeBase = *(f32 *)(owner + 0x18) * D_800A019C;
+            preset.sizeRange = *(f32 *)(owner + 0x18) * D_800A01A0;
+            preset.jitter = D_800A01A4;
+            preset.state = (struct ExtendedState15F680 *)(owner + 0x110);
+            preset.chance = 1.0f;
+            preset.offsetBase = 0.0f;
+            preset.offsetRange = 0.0f;
+            preset.aspect = 10.0f;
+            preset.resources = &localResource;
+            preset.sizes = &localSize.value;
+            preset.resourceCount = 1;
+            preset.radius = 0.0f;
+            if (*(u32 *)(owner + 0x60) & 0x800) {
+                flag = 1;
+            } else {
+                flag = 0;
+            }
+            preset.flags = flag;
+            preset.kind = 10;
+            preset.extraSize = 0;
+            preset.extraData = NULL;
+            angles.first = 0;
+            angles.firstRange = 255;
+            angles.second = -42;
+            angles.secondRange = 25;
+            func_15150400(&preset, &angles, owner[0xC], owner[1]);
+
+            {
+                EmissionPresetEC420 emission;
+
+                emission.count = 1;
+                emission.countRange = 2;
+                emission.kind = 108;
+                emission.field06 = 0x5103;
+                emission.header = 0x200005;
+                emission.field10 = 30;
+                emission.field12 = 16;
+                emission.field1F = 255;
+                emission.field1C = 78;
+                emission.field1D = 84;
+                emission.field0C = 0;
+                emission.field14 = 0;
+                emission.field18 = 0;
+                emission.field1E = 123;
+                emission.field20 = 164;
+                emission.field21 = 161;
+                emission.field22 = 200;
+                emission.field23 = 200;
+                emission.field24 = 55;
+                emission.field25 = 255;
+                emission.field26 = 20;
+                emission.field28 = 12;
+                emission.field2A = 20;
+                emission.field2C = D_800A01A8;
+                emission.field30 = 178.0f;
+                emission.field34 = 91.0f;
+                emission.position.x = *(f32 *)(owner + 0x38);
+                emission.position.y = height + 20.0f;
+                emission.position.z = *(f32 *)(owner + 0x40);
+                emission.field44 = 0;
+                emission.field46 = -18;
+                emission.field48 = 255;
+                emission.field4A = 11;
+                emission.flags = 0x40040E07;
+                emission.field60 = 16;
+                emission.field61 = -1;
+                emission.field62 = 8;
+                emission.field63 = 6;
+                emission.field64 = 1;
+                emission.field4C = 4.0f;
+                emission.field50 = 6.0f;
+                emission.field54 = D_800A01AC;
+                emission.field58 = 0;
+                emission.payloadValue = D_800A01B0;
+                func_15153634(&emission, 255, owner[0xC], owner[1]);
+            }
+        }
+        return 0;
+    }
+    return func_15133B98(owner, x, y, z, height, contact);
 }

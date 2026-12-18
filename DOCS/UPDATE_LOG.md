@@ -1,5 +1,13 @@
 # Update Log
 
+## Elevated contact effects - 2026-12-17
+
+[Note 3229](WORKING_NOTES/3229-game-elevated-contact-match-20261217.md) covers `func_150C0648`, which emits two effects above the contact height or delegates to the standard contact handler.
+
+Total **5,193 / 5,527 (93.96%)**, Game **4,520 / 4,854 (93.12%)**, zero address drift. **58 more** matches reach 95%.
+
+- [x] Verify all 215 instructions directly from C, selector 14 and both effect packets.
+
 ## Segment speed callback - 2026-12-17
 
 [Note 3228](WORKING_NOTES/3228-game-segment-speed-callback-match-20261217.md) covers `func_151938FC`, which emits a particle along a segment when the parent passes a speed check.
