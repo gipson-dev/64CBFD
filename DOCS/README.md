@@ -1,5 +1,14 @@
 # Documentation
 
+## Camera oscillation envelope - 2026-12-17
+
+[Note 3207](WORKING_NOTES/3207-game-camera-oscillation-envelope-match-20261217.md) covers `func_1512D980`. All three functions in `generated_15ABA0.c` now match.
+
+Total **5,171 / 5,527 (93.56%)**, Game **4,498 / 4,854 (92.67%)**, zero address drift. **80 more** matches reach 95%.
+
+- [x] Trace the caller and input flags for `func_1512D980`.
+- [ ] Recover the calling routine `func_15122C5C` in `game_14FF90.c`.
+
 ## Camera follow radius - 2026-12-17
 
 [Note 3206](WORKING_NOTES/3206-game-camera-radius-follow-match-20261217.md) covers `func_15129934`, the mode 0x40 camera update.
@@ -7,7 +16,7 @@
 Total **5,170 / 5,527 (93.54%)**, Game **4,497 / 4,854 (92.65%)**, zero address drift. **81 more** matches reach 95%.
 
 - [x] Investigate `func_15129934` in `generated_156160.c` and verify the camera helpers.
-- [ ] Trace the caller and input flags for `func_1512D980`.
+- [x] Trace the caller and input flags for `func_1512D980`.
 
 ## Matrix to quaternion - 2026-12-17
 

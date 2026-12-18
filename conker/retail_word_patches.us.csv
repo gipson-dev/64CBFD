@@ -59317,3 +59317,19 @@ generated_770F0,func_15049CB8,0x188,0x8FA20030,0x8FA20034,-,-,Move paired row an
 generated_770F0,func_15049CB8,0x1A4,0x8FA30034,0x8FA30038,-,-,Move paired row and column spills up one word in the same frame,,,false
 generated_156160,func_15129934,0x0,0x27BDFF80,0x27BDFF88,-,-,Remove eight unused frame bytes above the direction vector at SP+0x68,,,false
 generated_156160,func_15129934,0x2EC,0x27BD0080,0x27BD0078,-,-,Remove eight unused frame bytes above the direction vector at SP+0x68,,,false
+generated_15ABA0,func_1512D980,0xA4,0xC4280000,0xC4260000,R_MIPS_LO16:D_800A36F0,R_MIPS_LO16:D_800A36F0,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xA8,0xC6060000,0xC60A0000,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xB0,0x46081282,0x46061202,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xBC,0xC4280000,0xC4260000,R_MIPS_LO16:D_800A36F4,R_MIPS_LO16:D_800A36F4,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xC4,0x460A3402,0x460A4402,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xD4,0x46082302,0x46062302,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xE4,0xC606002C,0xC608002C,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xF0,0x46067282,0x46087282,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0xF4,0xC6060004,0xC6080004,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0x10C,0x46049202,0x46049182,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0x170,0x46064282,0x46083282,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0x190,0x44814000,0x44813000,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0x194,0xC606002C,0xC608002C,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0x1A0,0x46064282,0x46083282,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0x1A4,0xC606000C,0xC608000C,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
+generated_15ABA0,func_1512D980,0x1BC,0x46049202,0x46049182,-,-,Normalize oscillator float register allocation and multiply operand order,,,false
