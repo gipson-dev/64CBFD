@@ -169,8 +169,74 @@ s32 func_151019C4() {
     return 0;
 }
 
-s32 func_15101F50() {
-    return 0;
+typedef struct {
+    u8 pad00[0x2C];
+    f32 halfWidth, halfHeight;
+    f32 x, y, z;
+    u8 pad40[0x80];
+    Vtx vertexTemplate[4];
+    u8 *buffers[4];
+    u8 flags, pad111;
+    s16 triangle[9];
+} SurfaceQuad15101F50;
+
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+void *memcpy(void *, const void *, u32);
+s32 func_15144E80(s16 *, f32 *, f32 *, f32 *);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+
+/* Build a quad in the surface plane, keeping the template colors and UVs. */
+Vtx *func_15101F50(SurfaceQuad15101F50 *owner, s16 view) {
+    s32 pad;
+    Vtx *cursor, *first;
+    struct17 width, height;
+    u8 fresh;
+
+    func_151D5D60(owner->buffers, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(owner->buffers[view], owner->vertexTemplate, 0x40);
+            memcpy(owner->buffers[view] + 0x40, owner->vertexTemplate, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+    if (!(owner->flags & 1)) {
+        return NULL;
+    }
+    if (!func_15144E80(owner->triangle, (f32 *)&width, (f32 *)&height, NULL)) {
+        return NULL;
+    }
+    func_15145128(&width, &width, NULL, NULL);
+    func_15145128(&height, &height, NULL, NULL);
+    width.unk0 *= owner->halfWidth;
+    width.unk4 *= owner->halfWidth;
+    width.unk8 *= owner->halfWidth;
+    height.unk0 *= owner->halfHeight;
+    height.unk4 *= owner->halfHeight;
+    height.unk8 *= owner->halfHeight;
+
+    cursor[0].v.ob[0] = owner->x - width.unk0 + height.unk0;
+    cursor[0].v.ob[1] = owner->y - width.unk4 + height.unk4;
+    cursor[0].v.ob[2] = owner->z - width.unk8 + height.unk8;
+    cursor[0].v.flag = 0;
+
+    cursor[1].v.ob[0] = owner->x + width.unk0 + height.unk0;
+    cursor[1].v.ob[1] = owner->y + width.unk4 + height.unk4;
+    cursor[1].v.ob[2] = owner->z + width.unk8 + height.unk8;
+    cursor[1].v.flag = 0;
+
+    cursor[2].v.ob[0] = owner->x + width.unk0 - height.unk0;
+    cursor[2].v.ob[1] = owner->y + width.unk4 - height.unk4;
+    cursor[2].v.ob[2] = owner->z + width.unk8 - height.unk8;
+    cursor[2].v.flag = 0;
+
+    cursor[3].v.ob[0] = owner->x - width.unk0 - height.unk0;
+    cursor[3].v.ob[1] = owner->y - width.unk4 - height.unk4;
+    cursor[3].v.ob[2] = owner->z - width.unk8 - height.unk8;
+    cursor[3].v.flag = 0;
+    return first;
 }
 
 typedef struct {

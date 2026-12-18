@@ -1,5 +1,13 @@
 # Working Notes
 
+## Surface quad - 2026-12-18
+
+[Note 3238](WORKING_NOTES/3238-game-surface-quad-match-20261218.md) covers `func_15101F50`, which builds four vertices from a center and two directions derived from a triangle.
+
+Total **5,202 / 5,527 (94.12%)**, Game **4,529 / 4,854 (93.30%)**, zero address drift. **49 more** matches reach 95%.
+
+- [x] Verify all 215 words, fresh and reused buffers, early exits and retained texture coordinates and colors.
+
 ## Drift update - 2026-12-18
 
 [Note 3237](WORKING_NOTES/3237-game-drift-update-match-20261218.md) covers `func_151022AC`, which wraps two angles and updates the scale and level of attached resources.
