@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Joint effect - 2026-12-18
+
+[Note 3283](WORKING_NOTES/3283-game-joint-effect-match-20261218.md) covers `func_150EBEC0`. IDO emits 196 of 325 words directly. Guarded adjustments match the remaining 129.
+
+Total **5,247 / 5,527 (94.93%)**, Game **4,574 / 4,854 (94.23%)**, zero address drift. **280** Game functions remain, with four matches to the 95% milestone.
+
+- [x] Verify both side selectors, ray hits and misses, random draw order and secondary submissions after primary allocation failure.
+
 ## Directional points - 2026-12-18
 
 [Note 3282](WORKING_NOTES/3282-game-directional-points-match-20261218.md) covers `func_150D1C30`. IDO emits 101 of 207 words directly. Guarded adjustments match the remaining 106.

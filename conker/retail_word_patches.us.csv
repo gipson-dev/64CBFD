@@ -60549,3 +60549,132 @@ generated_FF0E0,func_150D1C30,0x2EC,0x8C4C0014,0x8C4B0014,-,-,Allocate point upd
 generated_FF0E0,func_150D1C30,0x2F0,0xA1940009,0xA1740009,-,-,Allocate point update and visibility registers,,,false
 generated_FF0E0,func_150D1C30,0x300,0x8C4D0014,0x8C4C0014,-,-,Allocate point update and visibility registers,,,false
 generated_FF0E0,func_150D1C30,0x304,0xA1B40009,0xA1940009,-,-,Allocate point update and visibility registers,,,false
+generated_119370,func_150EBEC0,0x0B0,0x93AD0117,0x46105481,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0B8,0x46105481,0x93A30117,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0BC,0x3C080000,0x46062201,R_MIPS_HI16:D_800A1548,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0C0,0x000D7080,0xE7B200F8,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0C4,0x46062201,0x00036880,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0C8,0x3C0F0000,0x01A36823,R_MIPS_HI16:D_800A1518,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0CC,0x25080000,0xE7A800FC,R_MIPS_LO16:D_800A1548,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0D0,0x01CD7023,0x3C190000,-,R_MIPS_HI16:D_800A1548,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0D4,0x8FAB0110,0x3C0E0000,-,R_MIPS_HI16:D_800A1518,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0D8,0x000E7080,0x27390000,-,R_MIPS_LO16:D_800A1548,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0DC,0x25EF0000,0x8FAA0110,R_MIPS_LO16:D_800A1518,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0E0,0x01A81021,0x25CE0000,-,R_MIPS_LO16:D_800A1518,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0E4,0x90490000,0x000D6880,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0E8,0x01CFC021,0x00791021,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0EC,0x27B900E8,0x90480000,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0F0,0xE7B200F8,0x01AE7821,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0F4,0xE7A800FC,0x27B800E8,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0F8,0xAFB800C4,0xAFAF00C4,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x0FC,0xAFB900C0,0xAFB800C0,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x100,0xAFA20084,0x8D4B01D4,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x104,0x8D6C01D4,0x00084980,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x108,0x00095180,0xAFA2007C,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x11C,0x014C3021,0x012B3021,-,-,Schedule joint and ray setup,,,false
+generated_119370,func_150EBEC0,0x12C,0x27AE00B4,0x27AC00B4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x130,0x27AF00B8,0x27AD00B8,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x134,0x27B800BC,0x27AE00BC,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x138,0xAFB80028,0xAFAE0028,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x13C,0xAFAF0024,0xAFAD0024,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x140,0xAFAE0020,0xAFAC0020,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x17C,0x27AB00F4,0x27AA00F4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x18C,0xAFA2008C,0xAFA20088,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x198,0x8FA4008C,0x8FA40088,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1A4,0x309900FF,0x308F00FF,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1A8,0x00196C00,0x000FC400,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1AC,0x000D2403,0x00182403,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1E8,0x27A900D8,0x27A800D8,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1F0,0xAFA900E4,0xAFA800E4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1F4,0xE7A200BC,0x46062201,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1F8,0x46062201,0xE7B200D8,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x1FC,0xE7B200D8,0x460A1401,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x200,0xE7A000B4,0xE7A800DC,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x204,0x460A1401,0xE7B000E0,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x208,0xE7A800DC,0xE7A000B4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x210,0xE7B000E0,0xE7A200BC,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x214,0x27AB00F4,0x27AA00F4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x218,0xAFAB00E4,0xAFAA00E4,-,-,Schedule hit offsets and direction stores,,,false
+generated_119370,func_150EBEC0,0x228,0xE7A00088,0xE7A00084,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x24C,0xC7A60088,0xC7A60084,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x280,0x240A00FF,0x240900FF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x284,0xAFAA002C,0xAFA9002C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x298,0x8FAA011C,0x8FA9011C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2A0,0x8FAC0110,0x8FAB0110,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2A4,0x93AB011B,0x93AA011B,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2A8,0x240E0001,0x240C0001,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2AC,0x240F0001,0x240D0001,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2B0,0x24180001,0x240E0001,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2B4,0x24190003,0x240F0003,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2B8,0x240D001A,0x2418001A,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2BC,0x240800FF,0x241900FF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2C0,0x2409FFFF,0x2408FFFF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2C4,0xAFA9005C,0xAFA8005C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2C8,0xAFA80058,0xAFB90058,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2CC,0xAFAD0050,0xAFB80050,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2D0,0xAFB9004C,0xAFAF004C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2D4,0xAFB80048,0xAFAE0048,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2D8,0xAFAF0038,0xAFAD0038,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x2DC,0xAFAE0034,0xAFAC0034,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x30C,0xAFAA0068,0xAFA90068,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x314,0xAFAC0030,0xAFAB0030,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x320,0xAFAB0064,0xAFAA0064,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x324,0x240C0003,0xAFA2010C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x328,0x240EFFFF,0x240B0003,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x32C,0xAFA2010C,0x240CFFFF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x330,0xA3AC00A4,0xA3AB00A4,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x338,0xA3AE00A5,0xA3AC00A5,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x354,0x00007810,0x00006810,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x358,0x25F80003,0x25AE0003,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x360,0x440D4000,0x44184000,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x364,0xA7B800A6,0xA7AE00A6,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x36C,0x44098000,0x44088000,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x374,0xAFAD0098,0xAFB80098,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x378,0x440A2000,0x44092000,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x37C,0xAFA9009C,0xAFA8009C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x384,0xAFAA00A0,0xAFA900A0,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x390,0x93B8011B,0x93AE011B,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x394,0x8FB9011C,0x8FAF011C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x39C,0x240C00FF,0x240B00FF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x3A0,0x240E00FF,0x240C00FF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x3A4,0x240F00FF,0x240D00FF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x3A8,0xAFAF0018,0xAFAD0018,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x3AC,0xAFAE0014,0xAFAC0014,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x3B0,0xAFAC0010,0xAFAB0010,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x3CC,0xAFB80024,0xAFAE0024,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x3D4,0xAFB90028,0xAFAF0028,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x43C,0xAFA20088,0xAFA20080,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x444,0xAFA2008C,0xAFA20088,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x448,0x8FAC0088,0x8FAB0080,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x450,0x8FB8008C,0x8FAE0088,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x454,0x0181001B,0x0161001B,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x45C,0x00007010,0x00006010,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x460,0x8FAD0084,0x8FB8007C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x468,0x0301001B,0x01C1001B,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x474,0x91A50000,0x93050000,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x484,0x00024080,0x0002C880,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x488,0x01024023,0x0322C823,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x48C,0x00081080,0x00191080,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x490,0x3C090000,0x3C080000,R_MIPS_HI16:D_800A1518,R_MIPS_HI16:D_800A1518,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x494,0x3C0B0000,0x3C0A0000,R_MIPS_HI16:D_800A1530,R_MIPS_HI16:D_800A1530,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x498,0x27AA0090,0x27A90090,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4A0,0xAFAA0010,0xAFA90010,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4A4,0x256B0000,0x254A0000,R_MIPS_LO16:D_800A1530,R_MIPS_LO16:D_800A1530,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4A8,0x25290000,0x25080000,R_MIPS_LO16:D_800A1518,R_MIPS_LO16:D_800A1518,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4AC,0x93AA011B,0x93A9011B,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4B0,0x8FAC011C,0x8FAB011C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4B4,0x00493021,0x00483021,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4B8,0x004B3821,0x004A3821,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4BC,0x0000C810,0x00007810,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4C0,0x272D00C1,0x25F800C1,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4C4,0x240BFFFF,0x240AFFFF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4C8,0x240900FF,0x240800FF,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4CC,0x27A800E8,0x27B900E8,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4D0,0x25CF0006,0x258D0006,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4D4,0xAFAF0014,0xAFAD0014,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4D8,0xAFA80020,0xAFB90020,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4DC,0xAFA90024,0xAFA80024,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4E0,0xAFAB002C,0xAFAA002C,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4E4,0xAFAD0018,0xAFB80018,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4F4,0xAFAA0030,0xAFA90030,-,-,Allocate effect arguments and random draw slots,,,false
+generated_119370,func_150EBEC0,0x4FC,0xAFAC0034,0xAFAB0034,-,-,Allocate effect arguments and random draw slots,,,false
