@@ -1,5 +1,13 @@
 # Update Log
 
+## Radial spray - 2026-12-18
+
+[Note 3274](WORKING_NOTES/3274-game-radial-spray-match-20261218.md) covers `func_1514B034`. The radial spray helper called by the ground impact effect matches all 204 words.
+
+Total **5,238 / 5,527 (94.77%)**, Game **4,565 / 4,854 (94.05%)**, zero address drift. **13 more** matches reach 95%.
+
+- [x] Verify spray count, position, random draws and the shared literal pool.
+
 ## Ground impact and flash - 2026-12-18
 
 [Note 3273](WORKING_NOTES/3273-game-ground-flash-match-20261218.md) covers `func_1514B364`. The ground probe and effect sequence match all 312 words.

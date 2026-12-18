@@ -59656,25 +59656,25 @@ generated_1F4650,func_151CB110,0x324,0x00000000,0x4406D000,-,-,Schedule repeated
 generated_1F4650,func_151CB110,0x328,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAEA4,Bind verified lens sample constant,,,false
 generated_1F4650,func_151CB110,0x32C,0xC42A00D4,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAEA4,Bind verified lens sample constant,,,false
 generated_176A00,func_1514B8E4,0x064,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5860,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x068,0xC422001C,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5860,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x068,0xC4220040,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5860,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x06C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5864,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x070,0xC42A0020,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5864,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x070,0xC42A0044,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5864,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x078,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5868,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x084,0xC4300024,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5868,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x084,0xC4300048,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5868,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x09C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A586C,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x0BC,0xC4240028,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A586C,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x0BC,0xC424004C,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A586C,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x0C0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5870,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x0C4,0xC42A002C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5870,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x0C4,0xC42A0050,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5870,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x0CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5874,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x0D0,0xC4240030,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5874,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x0D0,0xC4240054,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5874,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x0D4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5878,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x0F8,0xC42A0034,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5878,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x0F8,0xC42A0058,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5878,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x0FC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A587C,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x114,0xC4240038,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A587C,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x114,0xC424005C,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A587C,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x118,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5880,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x128,0xC42A003C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5880,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x128,0xC42A0060,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5880,Bind verified effect payload literal to its retail address,,,false
 generated_176A00,func_1514B8E4,0x12C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5884,Bind verified effect payload literal to its retail address,,,false
-generated_176A00,func_1514B8E4,0x13C,0xC4240040,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5884,Bind verified effect payload literal to its retail address,,,false
+generated_176A00,func_1514B8E4,0x13C,0xC4240064,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5884,Bind verified effect payload literal to its retail address,,,false
 generated_124920,func_150F81BC,0x000,0x27BDFEA8,0x27BDFEB0,-,-,Contract trail frame and relocate age step spill,,,false
 generated_124920,func_150F81BC,0x048,0x3C010000,0xC4440000,R_MIPS_HI16:D_800BE9A4,-,Reschedule independent trail source loads and delta setup,,,false
 generated_124920,func_150F81BC,0x04C,0x02402025,0xE6240038,-,-,Reschedule independent trail source loads and delta setup,,,false
@@ -60045,3 +60045,21 @@ generated_176A00,func_1514B364,0x3CC,0xE7A200A0,0xE7A20094,-,-,Schedule probe ar
 generated_176A00,func_1514B364,0x3D0,0xE7A0008C,0xE7A0009C,-,-,Schedule probe arguments and flash initialization with f0 and f2 exchanged,,,false
 generated_176A00,func_1514B364,0x3D4,0xE7A00090,0xE7A000A0,-,-,Schedule probe arguments and flash initialization with f0 and f2 exchanged,,,false
 generated_176A00,func_1514B364,0x3D8,0xE7A00094,0xAFA900A4,-,-,Schedule probe arguments and flash initialization with f0 and f2 exchanged,,,false
+generated_176A00,func_1514B034,0x0EC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5810,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x118,0xC436001C,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5810,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1C0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5814,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1C4,0xC4260020,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5814,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1E4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5818,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1E8,0xC4320024,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5818,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1EC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A581C,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1F0,0xC4260028,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A581C,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5820,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x1FC,0xC42A002C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5820,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x214,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5824,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x218,0xC4260030,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5824,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x220,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5828,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x224,0xC42A0034,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5828,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x22C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A582C,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x230,0xC4320038,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A582C,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x284,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5830,Bind verified spray literal to its retail address,,,false
+generated_176A00,func_1514B034,0x288,0xC426003C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5830,Bind verified spray literal to its retail address,,,false
