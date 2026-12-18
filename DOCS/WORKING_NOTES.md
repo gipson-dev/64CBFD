@@ -1,5 +1,13 @@
 # Working Notes
 
+## Surface effect trio - 2026-12-18
+
+[Note 3246](WORKING_NOTES/3246-game-surface-trio-match-20261218.md) covers `func_151C9198`, which aligns three effects to a triangle and selects resource pairs for the two overlays.
+
+Total **5,210 / 5,527 (94.26%)**, Game **4,537 / 4,854 (93.47%)**, zero address drift. **41 more** matches reach 95%.
+
+- [x] Verify both retail call sites, all eight allocation outcomes and all 207 words directly from C.
+
 ## Attachment emitter - 2026-12-18
 
 [Note 3245](WORKING_NOTES/3245-game-attachment-emitter-match-20261218.md) covers `func_1518F8E0`, which creates effects at randomly selected actor attachment points.

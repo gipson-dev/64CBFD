@@ -240,8 +240,132 @@ u8 *func_151C8FCC(u8 *owner, struct17 *point0, struct17 *point1,
 }
 
 
-s32 func_151C9198() {
-    return 0;
+extern f32 D_800AAC7C;
+s32 func_15144E80(s16 *, struct17 *, struct17 *, struct17 *);
+void func_15145974(struct17 *, f32 *, f32 *);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+s32 func_15133760(u8 *, u8 *);
+
+typedef struct {
+    f32 field00, field04, width, height;
+    f32 rotation[3], scale[3];
+    struct17 position;
+    f32 velocity[3], field40[3], field4C;
+    u32 flags;
+    s16 duration, resource;
+    u8 field58, pad59[3];
+    void *leaf;
+    u8 alpha, field61, field62, field63, field64, field65, field66, field67, mode;
+    signed char kind;
+    u8 field6A, pad6B;
+    u32 field6C;
+    u8 field70, pad71;
+    s16 field72, field74;
+    u8 pad76[2];
+    u32 field78;
+} SurfaceRequest151C9198;
+
+typedef struct {
+    u8 count, pad01[3];
+    struct {
+        s16 resource;
+        u8 frame, pad03;
+        s32 value;
+    } items[2];
+} SurfacePair151C9198;
+
+/* Orient three effects to the triangle and attach a resource pair to each overlay. */
+void func_151C9198(u8 **out, struct17 *position, s16 *triangle, struct17 *unused,
+                   void *leaf, u8 variant, u8 extraFlag, u8 slot, s32 context) {
+    struct17 first, second, normal;
+    SurfaceRequest151C9198 d;
+    s32 i;
+    SurfacePair151C9198 pair;
+
+    if (func_15144E80(triangle, &first, &second, &normal)) {
+        func_15145974(&normal, &d.rotation[1], &d.rotation[0]);
+        d.field00 = 1.0f;
+        d.field04 = 1.0f;
+        d.scale[0] = 1.0f;
+        d.scale[1] = 1.0f;
+        d.scale[2] = 1.0f;
+        d.height = D_800AAC7C;
+        d.rotation[0] += 90.0f;
+        d.width = D_800AAC7C;
+        d.rotation[2] = 0.0f;
+        d.position = *position;
+        d.velocity[0] = 0.0f;
+        d.velocity[1] = 0.0f;
+        d.velocity[2] = 0.0f;
+        d.field40[0] = 0.0f;
+        d.field40[1] = 0.0f;
+        d.field40[2] = 0.0f;
+        d.field4C = 0.0f;
+        d.flags = (extraFlag ? 0x400 : 0) | 0x100 | 0x800 | 0x10000 | 0x4000 | 0x40000 | 0x80000;
+        d.duration = 300;
+        d.resource = 0x36;
+        d.field58 = 0;
+        d.leaf = leaf;
+        d.alpha = 255;
+        d.field61 = 0;
+        d.field62 = 0;
+        d.field63 = 0;
+        d.field64 = 0;
+        d.field65 = 0;
+        d.field66 = 0;
+        d.field67 = 0;
+        d.mode = 2;
+        d.field6A = 0;
+        d.field6C = 0;
+        d.field70 = 0;
+        d.field72 = 1;
+        d.field74 = 255;
+        d.kind = -1;
+        out[0] = func_15132A4C(&d, 3, 255, 0, slot, context);
+        if (out[0]) {
+            for (i = 0; i < 2; i++) {
+                func_15133760(out[0] + i * 0x40 + 0x90, out[0]);
+            }
+        }
+
+        d.kind = 2;
+        pair.count = 2;
+        pair.items[0].frame = 4;
+        pair.items[1].frame = 6;
+        pair.items[0].value = 62;
+        pair.items[1].value = 62;
+        if (variant) {
+            pair.items[0].resource = 135;
+            pair.items[1].resource = 136;
+        } else {
+            pair.items[0].resource = 139;
+            pair.items[1].resource = 140;
+        }
+        d.resource = 0x37;
+        d.mode = 0;
+        out[1] = func_15132A4C(&d, 3, 255, sizeof(pair), slot, context);
+        if (out[1]) {
+            for (i = 0; i < 2; i++) {
+                func_15133760(out[1] + i * 0x40 + 0x90, out[1]);
+            }
+            memcpy(out[1] + 0x170, &pair, sizeof(pair));
+        }
+        d.resource = 0x38;
+        if (variant) {
+            pair.items[0].resource = 137;
+            pair.items[1].resource = 138;
+        } else {
+            pair.items[0].resource = 141;
+            pair.items[1].resource = 142;
+        }
+        out[2] = func_15132A4C(&d, 3, 255, sizeof(pair), slot, context);
+        if (out[2]) {
+            for (i = 0; i < 2; i++) {
+                func_15133760(out[2] + i * 0x40 + 0x90, out[2]);
+            }
+            memcpy(out[2] + 0x170, &pair, sizeof(pair));
+        }
+    }
 }
 
 /* Release callback-owned resources from their live slots, then destroy the owner. */
