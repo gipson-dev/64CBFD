@@ -1,5 +1,13 @@
 # Documentation
 
+## Controller startup - 2026-12-17
+
+[Note 3216](WORKING_NOTES/3216-game-controller-startup-match-20261217.md) covers `func_15006234`, which initializes four controller ports and checks attached accessories for motor support.
+
+Total **5,180 / 5,527 (93.72%)**, Game **4,507 / 4,854 (92.85%)**, zero address drift. **71 more** matches reach 95%.
+
+- [x] Verify initialization retries, port defaults, the connection mask and motor checks.
+
 ## Owner trail update - 2026-12-17
 
 [Note 3215](WORKING_NOTES/3215-game-owner-trail-match-20261217.md) covers `func_1518C0B8`, which updates a trail at either of two attachment points and releases it when the ring fills.
