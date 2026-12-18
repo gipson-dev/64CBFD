@@ -179,6 +179,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: RETAIL_RODATA_SYMBOL := jtbl_80099D54_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_3C740.c.o: RETAIL_RODATA_SYMBOL := D_80096250
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o: RETAIL_RODATA_SYMBOL := D_800A6DBC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E0560.c.o: RETAIL_RODATA_SYMBOL := D_800AA3B8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009FD00_game
 # Preserve the twelve-record effect loop without unrolling; all other owner bodies remain fixed.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0

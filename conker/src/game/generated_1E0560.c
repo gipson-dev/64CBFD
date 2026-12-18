@@ -423,8 +423,102 @@ s32 func_151B3FDC() {
     return 0;
 }
 
-s32 func_151B42A4() {
-    return 0;
+extern f32 D_800BE9A4;
+extern s32 D_800DBFF4;
+extern OwnerRibbonPosition32C8 D_800A5480;
+
+/* Build the ten-point arc and apply the point velocities after initialization. */
+s32 func_151B42A4(u8 *actor) {
+    /* Preserve the original stack layout for vector copies and the radius test. */
+    u8 result;
+    OwnerRibbonPosition32C8 delta, midpoint, first, last;
+    f32 length, cosine, inverse, horizontal, vertical;
+    f32 sine, weight, nz, nx, norm, unitX, unitY, along, rise, halfLength;
+    f32 angle, pad2[3], radius, weightAngle;
+    u8 reserved[0x20];
+    OwnerRibbonPosition32C8 old, target, offset, acceleration;
+    f32 projected;
+    OwnerPointRecord3A7C *point;
+    s32 index;
+    volatile f32 squared;
+    f32 limit;
+
+    result = 1;
+    delta.x = ((OwnerPoints3A7C *)actor)->end.x - ((OwnerPoints3A7C *)actor)->start.x;
+    delta.y = ((OwnerPoints3A7C *)actor)->end.y - ((OwnerPoints3A7C *)actor)->start.y;
+    delta.z = ((OwnerPoints3A7C *)actor)->end.z - ((OwnerPoints3A7C *)actor)->start.z;
+    if (0.0001f < fabsf(delta.x) || 0.0001f < fabsf(delta.z)) {
+        midpoint.x = ((OwnerPoints3A7C *)actor)->start.x + delta.x * 0.5f;
+        midpoint.y = ((OwnerPoints3A7C *)actor)->start.y + delta.y * 0.5f;
+        midpoint.z = ((OwnerPoints3A7C *)actor)->start.z + delta.z * 0.5f;
+        first.x = ((OwnerPoints3A7C *)actor)->start.x - midpoint.x;
+        first.y = ((OwnerPoints3A7C *)actor)->start.y - midpoint.y;
+        first.z = ((OwnerPoints3A7C *)actor)->start.z - midpoint.z;
+        last.x = ((OwnerPoints3A7C *)actor)->end.x - midpoint.x;
+        last.y = ((OwnerPoints3A7C *)actor)->end.y - midpoint.y;
+        last.z = ((OwnerPoints3A7C *)actor)->end.z - midpoint.z;
+        inverse = 1.0f / sqrtf(delta.x * delta.x + delta.z * delta.z);
+        nz = delta.z * inverse;
+        nx = delta.x * inverse;
+        horizontal = (last.z * nz + last.x * nx) - (first.z * nz + first.x * nx);
+        vertical = last.y - first.y;
+        norm = horizontal * horizontal + vertical * vertical;
+        length = sqrtf(norm);
+        inverse = 1.0f / length;
+        halfLength = length * 0.5f;
+        unitX = horizontal * inverse;
+        unitY = vertical * inverse;
+        squared = *(f32 *)(actor + 0x138);
+        limit = norm * 0.25f;
+        if (squared < limit) {
+            result = func_151B3A7C(actor);
+        } else {
+            radius = sqrtf(squared - limit);
+            /* Advance both angles by twenty degrees for each of ten points. */
+            angle = weightAngle = 0.0f;
+            point = ((OwnerPoints3A7C *)actor)->points;
+            for (index = 0; index < 0xF0; index += 0x18, point++) {
+                old = point->position;
+                sine = sinf(angle);
+                cosine = cosf(angle);
+                weight = sinf(weightAngle);
+                along = halfLength * cosine;
+                rise = radius * sine;
+                projected = along * unitX - rise * unitY;
+                target.x = projected * nx + midpoint.x;
+                target.y = (along * unitY - rise * unitX) + midpoint.y;
+                target.z = projected * nz + midpoint.z;
+                if (((OwnerPoints3A7C *)actor)->flags & 2) {
+                    point->position = target;
+                    point->velocity.x = point->velocity.y = point->velocity.z = 0.0f;
+                } else if (D_800DBFF4) {
+                    point->position = target;
+                    point->velocity = D_800A5480;
+                } else {
+                    /* Integrate the spring acceleration over the current time step. */
+                    offset.x = (old.x - target.x) * weight * *(f32 *)(actor + 0x40);
+                    offset.y = (old.y - target.y) * weight * *(f32 *)(actor + 0x40);
+                    offset.z = (old.z - target.z) * weight * *(f32 *)(actor + 0x40);
+                    point->position.x = target.x + offset.x;
+                    point->position.y = target.y + offset.y;
+                    point->position.z = target.z + offset.z;
+                    acceleration.x = *(f32 *)(actor + 0x3C) * offset.x;
+                    acceleration.y = *(f32 *)(actor + 0x3C) * offset.y;
+                    acceleration.z = *(f32 *)(actor + 0x3C) * offset.z;
+                    point->position.x += point->velocity.x * D_800BE9A4 + 0.5f * acceleration.x * D_800BE9A4 * D_800BE9A4;
+                    point->position.y += point->velocity.y * D_800BE9A4 + 0.5f * acceleration.y * D_800BE9A4 * D_800BE9A4;
+                    point->position.z += point->velocity.z * D_800BE9A4 + 0.5f * acceleration.z * D_800BE9A4 * D_800BE9A4;
+                    point->velocity.x += acceleration.x * D_800BE9A4;
+                    point->velocity.y += acceleration.y * D_800BE9A4;
+                    point->velocity.z += acceleration.z * D_800BE9A4;
+                }
+                weightAngle += 0.34906587f;
+                angle += 0.34906587f;
+            }
+        }
+    }
+    ((OwnerPoints3A7C *)actor)->flags &= ~2;
+    return result;
 }
 
 s32 func_151B47D8(u8 *actor, OwnerMatrixLink47D8 *link,

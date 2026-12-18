@@ -1,5 +1,13 @@
 # Update Log
 
+## Ten-point arc update - 2026-12-18
+
+[Note 3268](WORKING_NOTES/3268-game-arc-points-match-20261218.md) covers `func_151B42A4`, the arc callback selected by slot 3 of D_8008FAF8.
+
+Total **5,232 / 5,527 (94.66%)**, Game **4,559 / 4,854 (93.92%)**, zero address drift. **19 more** matches reach 95%.
+
+- [x] Verify the threshold, reset modes, point positions and velocities across all ten records.
+
 ## Text anchor positioning - 2026-12-18
 
 [Note 3267](WORKING_NOTES/3267-game-text-anchor-match-20261218.md) covers `func_1516CC58`, the screen and projected text positioning routine.

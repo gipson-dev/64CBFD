@@ -59881,3 +59881,47 @@ generated_3C740,func_1500F40C,0x17C,0xE7AE0044,0xE7A00030,-,-,Schedule independe
 generated_3C740,func_1500F40C,0x180,0xE7AC003C,0xE7A20038,-,-,Schedule independent position stores before velocity stores,,,false
 generated_3C740,func_1500F40C,0x184,0xE7A00030,0xE7AE0044,-,-,Schedule independent position stores before velocity stores,,,false
 generated_3C740,func_1500F40C,0x188,0xE7A20038,0xE7AC003C,-,-,Schedule independent position stores before velocity stores,,,false
+generated_1E0560,func_151B42A4,0x058,0xC6620014,0xC67C0020,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x05C,0xC67C0020,0xC6620014,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x060,0xC66C0018,0xC67E0024,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x064,0xC67E0024,0xC66C0018,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x088,0xE7B00074,0xC7A8016C,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x08C,0x45010006,0xE7B00074,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x090,0x460E8581,0x45010006,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x094,0x4600B005,0x460E8581,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x098,0x4600903C,0x4600B005,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x09C,0x00000000,0x4600903C,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0A0,0x4502010F,0x00000000,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0A4,0x92680010,0x4502010E,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0A8,0x4481D000,0x92680010,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0AC,0xC7A8016C,0x4481D000,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0B0,0x3C013F80,0x00000000,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0C0,0x00000000,0x46061400,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0C4,0x461AB102,0x3C013F80,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0C8,0x46061400,0x461AB102,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0CC,0x460A6480,0x46101181,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0D4,0x46101181,0x460A6480,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0D8,0xE7B20160,0xE7A60150,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x0E0,0xE7A60150,0xE7B20160,-,-,Schedule endpoint and midpoint loads with delta Y reload before the horizontal tests,,,false
+generated_1E0560,func_151B42A4,0x18C,0x46085700,0x46085600,-,-,Retain squared length in f24,,,false
+generated_1E0560,func_151B42A4,0x198,0x4600E004,0x4600C004,-,-,Retain squared length in f24,,,false
+generated_1E0560,func_151B42A4,0x1BC,0x460AE782,0x460AC782,-,-,Retain squared length in f24,,,false
+generated_1E0560,func_151B42A4,0x1C8,0xE7A60090,0xE7A60080,-,-,Use stack slot 0x80 for the squared radius and schedule reload before fallback,,,false
+generated_1E0560,func_151B42A4,0x1CC,0xC7A80090,0xC7A80080,-,-,Use stack slot 0x80 for the squared radius and schedule reload before fallback,,,false
+generated_1E0560,func_151B42A4,0x1DC,0x00000000,0xC7A40080,-,-,Use stack slot 0x80 for the squared radius and schedule reload before fallback,,,false
+generated_1E0560,func_151B42A4,0x1F8,0xC7A40090,0x4480D000,-,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x1FC,0x4480F000,0x46062001,-,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x200,0x3C1E0000,0x46000004,R_MIPS_HI16:D_800A5480,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x204,0x46062001,0x3C1E0000,-,R_MIPS_HI16:D_800A5480,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x210,0x26700048,0x26310000,-,R_MIPS_LO16:D_800BE9A4,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x214,0x46000004,0x26F70000,-,R_MIPS_LO16:D_800DBFF4,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x218,0x26310000,0x27DE0000,R_MIPS_LO16:D_800BE9A4,R_MIPS_LO16:D_800A5480,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x21C,0x26F70000,0x4600D786,R_MIPS_LO16:D_800DBFF4,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x220,0x27DE0000,0xE7BA00F0,R_MIPS_LO16:D_800A5480,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x228,0x241600F0,0x26700048,-,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x22C,0x27B500C4,0x241600F0,-,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x230,0x27B400B8,0x27B500C4,-,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x234,0xE7BE00F0,0x27B400B8,-,-,Schedule arc setup and share zero through f26 before initializing both angles,,,false
+generated_1E0560,func_151B42A4,0x38C,0x460A1402,0x46025402,-,-,Restore retail multiply operand order for point offset,,,false
+generated_1E0560,func_151B42A4,0x3A0,0x46081482,0x46024482,-,-,Restore retail multiply operand order for point offset,,,false
+generated_1E0560,func_151B42A4,0x3B8,0x46061502,0x46023502,-,-,Restore retail multiply operand order for point offset,,,false
