@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Multiline window text - 2026-12-18
+
+[Note 3281](WORKING_NOTES/3281-game-multiline-window-match-20261218.md) covers `func_1516C934`. The renderer matches all 201 words. IDO emits 113 directly and 88 have guarded adjustments.
+
+Total **5,245 / 5,527 (94.90%)**, Game **4,572 / 4,854 (94.19%)**, zero address drift. **6 more** matches reach 95%.
+
+- [x] Verify leading and interior newlines, line spacing, centering, three color paths and display-list overflow.
+
 ## Twin trails - 2026-12-18
 
 [Note 3280](WORKING_NOTES/3280-game-twin-trails-match-20261218.md) covers `func_150EEF80`. The routine matches all 259 words with 234 emitted directly and 25 scheduling corrections.

@@ -144,8 +144,73 @@ u8 *func_1516C878(TextSegmentSource *source, s32 segment, s16 bank) {
     return text;
 }
 
-s32 func_1516C934() {
-    return 0;
+typedef struct {
+    u8 pad00[0x10];
+    TextRequest *request;
+    u8 pad14[0x10];
+    u8 *text;
+    u8 pad28[8];
+    f32 halfWidth, halfHeight;
+    u8 pad38[0x18];
+    f32 x, y;
+} TextDrawWindow;
+
+extern Gfx D_800859A0[];
+extern Gfx *D_800BE9C8[];
+extern u8 D_800BE9C0;
+extern s32 D_800BEBA4;
+extern Gfx *func_150417AC(Gfx *, f32, f32, u8 *, u8, u8, u8, u8, f32, f32, s32);
+
+/* Skip leading newlines, then measure and draw each line, including empty ones.
+ * The fixed buffer requires at most 79 bytes per line plus the terminator. */
+Gfx *func_1516C934(Gfx *list, TextDrawWindow *window, u8 red, u8 green, u8 blue, u8 alpha) {
+    Gfx *start = list;
+    u8 *text;
+    u8 line[80];
+    TextDrawWindow *scanWindow = window;
+    s32 i;
+    s32 length;
+    f32 x, y;
+    s32 first;
+    f32 offset;
+    s32 overflow;
+    s32 width, spacing, height;
+
+    i = 0;
+    length = 0;
+    x = window->x - window->halfWidth;
+    y = window->y - window->halfHeight;
+    gSPDisplayList(list++, D_800859A0);
+    while (scanWindow->text[i] == '\n') i++;
+    text = window->text;
+    first = 1;
+    do {
+        overflow = list - D_800BE9C8[D_800BE9C0] > D_800BEBA4 ? 1 : 0;
+        /* Discard the new command range on overflow without undoing its stores. */
+        if (overflow) return start;
+        line[length] = text[i];
+        if (line[length] == '\n') line[length] = 0;
+        if (line[length] == 0) {
+            func_150428D4(line, &width, &spacing, &height);
+            if (!first) y += spacing;
+            else first = 0;
+            /* Center within the window before applying the style-specific inset. */
+            offset = (window->request->source.flags & 0x20000) ? window->halfWidth - (width >> 1) - 1.0f : 0.0f;
+            if (window->request->source.flags & 0x40000)
+                list = func_150417AC(list, x + offset + 1.0f, y, line, 255, 255, 255, alpha, 4096.0f, 4096.0f, length);
+            else if (!(window->request->source.flags & 4))
+                list = func_150417AC(list, x + offset + 1.0f, y, line, 0, 0, 0, alpha, 4096.0f, 4096.0f, length);
+            else
+                list = func_150417AC(list, x + offset, y, line, red, green, blue, alpha, 4096.0f, 4096.0f, length);
+            length = 0;
+            y += height;
+            text = window->text;
+        } else {
+            length++;
+            text = window->text;
+        }
+    } while (text[i++] != 0);
+    return list;
 }
 
 typedef struct {

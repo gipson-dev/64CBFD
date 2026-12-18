@@ -60355,3 +60355,91 @@ generated_11C2B0,func_150EEF80,0x2A8,0xE7A00080,0xE7B400BC,-,-,Schedule twin tra
 generated_11C2B0,func_150EEF80,0x2AC,0xE7A00084,0xE7B400C0,-,-,Schedule twin trail owner load and descriptor stores,,,false
 generated_11C2B0,func_150EEF80,0x2B4,0xE7AA008C,0xAFA3006C,-,-,Schedule twin trail owner load and descriptor stores,,,false
 generated_11C2B0,func_150EEF80,0x2B8,0xAFA3006C,0xE7AA008C,-,-,Schedule twin trail owner load and descriptor stores,,,false
+generated_197C20,func_1516C934,0x004,0xAFB7007C,0xAFB20068,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x008,0xAFB40070,0xAFB10064,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x00C,0xAFB10064,0x00808825,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x010,0x00808825,0x00A09025,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x014,0x00A0A025,0xAFBF0084,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x018,0x2417000A,0xAFBE0080,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x01C,0xAFBF0084,0xAFB7007C,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x020,0xAFBE0080,0xAFB60078,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x024,0xAFB60078,0xAFB50074,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x028,0xAFB50074,0xAFB40070,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x030,0xAFB20068,0xAFB00060,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x034,0xAFB00060,0xF7BC0058,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x038,0xF7BC0058,0xF7BA0050,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x03C,0xF7BA0050,0xF7B80048,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x040,0xF7B80048,0xF7B60040,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x044,0xF7B60040,0xF7B40038,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x048,0xF7B40038,0xAFA60128,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x04C,0xAFA60128,0xAFA7012C,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x050,0xAFA7012C,0x00009825,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x054,0xAFB1011C,0x00008025,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x058,0xC69C0050,0x02404025,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x05C,0xC6980030,0xAFB1011C,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x060,0xC6940054,0x2417000A,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x064,0xC6920034,0xC6440050,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x068,0x4618E681,0xC6460030,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x06C,0x02804025,0xC6480054,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x070,0x00009825,0xC64A0034,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x074,0x4612A581,0x46062681,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x078,0x00008025,0x460A4501,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x098,0x8E830024,0x8E430024,-,-,Schedule multiline window setup and allocate draw registers,,,false
+generated_197C20,func_1516C934,0x0B0,0x16F80007,0x16F80008,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0B4,0x00602025,0x3C014580,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0B8,0x8D020024,0x8D190024,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0BC,0x90590001,0x03331021,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0C0,0x26730001,0x90490001,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0C4,0x24420001,0x26730001,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0C8,0x52F9FFFD,0x24420001,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0CC,0x90590001,0x52E9FFFD,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0D0,0x3C014580,0x90490001,-,-,Initialize leading newline cursor with zero index and retain text in v1,,,false
+generated_197C20,func_1516C934,0x0D4,0x4481A000,0x4481B000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0E0,0x27B200C8,0x27B400C8,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0E4,0x3C0A0000,0x3C0B0000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0E8,0x914A0000,0x916B0000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0EC,0x3C0C0000,0x3C0D0000,R_MIPS_HI16:D_800BE9C8,R_MIPS_HI16:D_800BE9C8,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0F0,0x3C090000,0x3C0A0000,R_MIPS_HI16:D_800BEBA4,R_MIPS_HI16:D_800BEBA4,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0F4,0x000A5880,0x000B6080,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0F8,0x018B6021,0x01AC6821,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x0FC,0x8D8C0000,0x8DAD0000,R_MIPS_LO16:D_800BE9C8,R_MIPS_LO16:D_800BE9C8,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x100,0x8D290000,0x8D4A0000,R_MIPS_LO16:D_800BEBA4,R_MIPS_LO16:D_800BEBA4,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x108,0x022C6823,0x022D7023,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x10C,0x000D70C3,0x000E78C3,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x110,0x012E082A,0x014F082A,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x118,0x00937821,0x02632021,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x128,0x02402025,0x27A500A4,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x134,0x91F80000,0x90980000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x138,0x02501021,0x02901021,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x13C,0x27A500A4,0x02802025,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x17C,0x4612B580,0x4612A500,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x184,0x8E8A0010,0x8E490010,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x190,0x8D420000,0x8D220000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x194,0x02403825,0x02803825,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x1A4,0x00024B40,0x00027340,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x1AC,0xC6840030,0xC6440030,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x1C4,0x05210013,0x05C10013,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x1D0,0x4406B000,0x4406A000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x1D4,0x240E00FF,0x240A00FF,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x1F8,0xAFAE0010,0xAFAA0010,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x200,0xE7B40020,0xE7B60020,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x208,0xE7B40024,0xE7B60024,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x220,0x4406B000,0x4406A000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x234,0x02403825,0x02803825,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x24C,0xE7B40020,0xE7B60020,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x254,0xE7B40024,0xE7B60024,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x264,0x93AA012B,0x93A9012B,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x26C,0x4406B000,0x4406A000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x27C,0x02403825,0x02803825,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x288,0xE7B40020,0xE7B60020,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x28C,0xE7B40024,0xE7B60024,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x290,0xAFAA0010,0xAFA90010,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2A4,0x8E840024,0x448C5000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2A8,0x448C5000,0x00000000,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2AC,0x00000000,0x46805420,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2B0,0x46805420,0x4610A500,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2B8,0x4610B580,0x8E430024,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2C0,0x8E840024,0x8E430024,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2C4,0x02646821,0x02636821,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2D0,0x0002482B,0x0002702B,-,-,Allocate multiline text cursor and line metrics registers,,,false
+generated_197C20,func_1516C934,0x2D4,0x1520FF83,0x15C0FF83,-,-,Allocate multiline text cursor and line metrics registers,,,false
