@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Side effect emitter - 2026-12-18
+
+[Note 3234](WORKING_NOTES/3234-game-side-emitter-match-20261218.md) covers `func_150F16DC`, which transforms a side-specific offset and submits two effects.
+
+Total **5,198 / 5,527 (94.05%)**, Game **4,525 / 4,854 (93.22%)**, zero address drift. **53 more** matches reach 95%.
+
+- [x] Verify all 201 linked words, both side masks, the joint lookup and the seven random draws.
+
 ## Texture coordinate rotation - 2026-12-18
 
 [Note 3233](WORKING_NOTES/3233-game-uv-rotation-match-20261218.md) covers `func_15094AB8`, which rotates packed texture coordinates around the tile center.

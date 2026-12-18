@@ -59496,3 +59496,17 @@ generated_1BA1D0,func_1518CD20,0x448,0x0011CC00,0x000FA403,-,-,Pair independent 
 generated_1BA1D0,func_1518CD20,0x44C,0x1E80FF9B,0x00198C03,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
 generated_1BA1D0,func_1518CD20,0x450,0x00198C03,0x5E80FF9B,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,0x8FA30104,,false
 generated_C1D70,func_15094AB8,0x3DC,0x00000000,0x00000000,-,-,Preserve the second retail return after the rotation epilogue,0x03E00008,,false
+generated_11C2B0,func_150F16DC,0x044,0x3C0A0000,0x27A20080,R_MIPS_HI16:D_800A1810,-,Schedule mask destination before the owner type branch,,,false
+generated_11C2B0,func_150F16DC,0x04C,0x254A0000,0x3C0A0000,R_MIPS_LO16:D_800A1810,R_MIPS_HI16:D_800A1810,Schedule mask destination before the owner type branch,,,false
+generated_11C2B0,func_150F16DC,0x05C,0x95410000,0x254A0000,-,R_MIPS_LO16:D_800A1810,Schedule mask destination before the owner type branch,,,false
+generated_11C2B0,func_150F16DC,0x060,0x27A20080,0x95410000,-,-,Schedule mask destination before the owner type branch,,,false
+generated_11C2B0,func_150F16DC,0x0D4,0x03381821,0x03381021,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x0E0,0x00696021,0x00496021,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x0F0,0x01AF1021,0x01AF1821,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x0F4,0x90590000,0x90790000,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x104,0xAFA20054,0x8D2C01D4,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x108,0x8D2C01D4,0x0019C180,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x10C,0x0019C180,0xAFA30048,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x110,0xAFA30044,0xAFA2004C,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x250,0x8FAF0054,0x8FAF0048,-,-,Preserve origin and joint register allocation and paired spill slots,,,false
+generated_11C2B0,func_150F16DC,0x2A0,0x8FA90044,0x8FA9004C,-,-,Preserve origin and joint register allocation and paired spill slots,,,false

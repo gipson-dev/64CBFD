@@ -1017,8 +1017,64 @@ void func_150F1684(u8 *arg0, u8 *arg1, u8 arg2) {
     }
 }
 
-s32 func_150F16DC() {
-    return 0;
+typedef union { u16 pair; u8 masks[2]; } SideMasks150F16DC;
+extern struct17 D_800A168C[2][4][2], D_800A174C[2][4][2];
+extern u8 D_800A180C[2][2];
+extern SideMasks150F16DC D_800A1810;
+extern f32 D_800A1898, D_800A189C, D_800A18A0, D_800A18A4, D_800A18A8, D_800A18AC, D_800A18B0, D_800A18B4;
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+void *func_15102B38(struct127 *, u8, struct17 *, struct17 *, f32 *, s16, u8,
+                   f32, struct17 *, u8, s32, s16, u8, s32);
+
+/* Transform the selected side offset, then submit both effects. The joint
+ * selector is read again after the first submission. Keep the RNG sequence
+ * intact even though the second integer draw at the end is discarded. */
+void func_150F16DC(struct127 *owner, u8 side, u8 variant, u8 channel, s32 context) {
+    struct17 point;
+    u8 special;
+    SideMasks150F16DC masks;
+
+    struct17 *input;
+    struct17 *output;
+    Header header;
+    Header2 position;
+    f32 parameters[2];
+    volatile u32 discarded;
+    u8 *joint;
+    u32 first;
+
+    /* Address both arguments through their home slots for IDO. */
+    joint = (u8 *)&owner;
+    if (*(struct127 **)joint == NULL || variant >= 4) return;
+    joint = &side;
+    if (*joint >= 2) return;
+    if (owner->id == 0x23) {
+        special = 1;
+    } else {
+        masks = D_800A1810;
+        if (owner->unk94 & masks.masks[side]) return;
+        special = 0;
+    }
+    if (owner->unk1D4 == NULL) return;
+    input = &D_800A168C[special][variant][side];
+    output = &point;
+    joint = &D_800A180C[special][side];
+    func_15145EA4(&input, &output, (u8 *)owner->unk1D4 + *joint * 64, 1);
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (u32)func_150ADA20() % 5 + 4;
+    header.unk4 = 0;
+    position.unk0 = point.unk0;
+    position.unk4 = point.unk4;
+    position.unk8 = point.unk8;
+    func_151602C0(&header, &position, (u32)func_150ADA20() % 51 + 80, 255, 255, 255, 255, 0, 0, channel, context);
+    parameters[1] = (func_150ADA68() * D_800A1898 + D_800A189C) * D_800A18A0;
+    parameters[0] = (func_150ADA68() * D_800A18A4 + D_800A18A8) * D_800A18AC;
+    first = func_150ADA20();
+    discarded = func_150ADA20();
+    func_15102B38(owner, *joint, &D_800A168C[special][variant][side],
+                  &D_800A174C[special][variant][side], parameters, first % 6 + 8, 255,
+                  func_150ADA68() * D_800A18B0 + D_800A18B4, &point, 255, 0, -1, channel, context);
 }
 
 typedef struct { u16 values[3]; } PhaseRates;
