@@ -1,7 +1,5 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/42DC0.s. */
-
 extern u8 D_800CBD4C;
 
 void func_15015910(void) {
@@ -13,8 +11,8 @@ extern AssetRange15015920 D_80082F80[];
 s32 func_10003C6C(s32, s32, s32, s32, s32);
 s32 func_10004514(s32, void *, u32, s32);
 void func_10004074(void *);
-/* Retail consumes (u8 *, s32, s32); keep the unfinished consumer's existing declaration. */
-s32 func_15015A38();
+void func_15015A38(u8 *, s32, s32);
+
 /* Load the selected asset range, consume its blocks, and free the temporary copy. */
 void func_15015920(s16 selector) {
     u8 *base;
@@ -38,6 +36,56 @@ void func_15015920(s16 selector) {
     func_10004074(base);
 }
 
-s32 func_15015A38() {
-    return 0;
+typedef struct {
+    u8 width, height, x, y;
+} BlockInfo42DC0;
+extern BlockInfo42DC0 *D_80085994[];
+extern u8 (*D_80085990[])[224];
+
+/* Expand each run into one 224-byte record. The first row clears only
+ * the declared width. The final row clears the full aligned stride. */
+void func_15015A38(u8 *src, s32 index, s32 selector) {
+    s32 x, y, k;
+    s32 stride;
+    s32 pos;
+    s32 swap;
+    s32 run;
+    s32 color;
+
+    D_80085994[selector][index].width = src[0] + 1;
+    D_80085994[selector][index].height = src[1] + 1;
+    D_80085994[selector][index].x = src[2];
+    D_80085994[selector][index].y = src[3];
+    stride = (D_80085994[selector][index].width + 7) & 0xFFF8;
+    pos = 8;
+    for (x = 0; x < D_80085994[selector][index].width; x++) {
+        D_80085990[selector][index][x] = 0;
+    }
+    for (y = 1; y < D_80085994[selector][index].height + 1; y++) {
+        /* Odd rows swap the two four-byte halves of each eight-byte group. */
+        if ((y & 1) == 0) {
+            swap = 0;
+        } else {
+            swap = 4;
+        }
+        for (x = 0; x < D_80085994[selector][index].width; x++) {
+            if (x == 0) {
+                D_80085990[selector][index][(x ^ swap) + y * stride] = 0;
+            } else {
+                /* Low nibble counts extra pixels. High nibble holds the value. */
+                run = (src[pos] & 15) + 1;
+                color = src[pos++] & 0xF0;
+                for (k = 0; k < run; k++) {
+                    D_80085990[selector][index][((x + k) ^ swap) + y * stride] = color;
+                }
+                x += run - 1;
+            }
+        }
+        for (; x < stride; x++) {
+            D_80085990[selector][index][(x ^ swap) + y * stride] = 0;
+        }
+    }
+    for (x = 0; x < stride; x++) {
+        D_80085990[selector][index][x + y * stride] = 0;
+    }
 }

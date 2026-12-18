@@ -1,5 +1,14 @@
 # Documentation
 
+## Asset run decoder - 2026-12-17
+
+[Note 3213](WORKING_NOTES/3213-game-asset-runs-match-20261217.md) covers `func_15015A38` and the 95 records read by the startup walker. All three functions in `generated_42DC0.c` now match retail.
+
+Total **5,177 / 5,527 (93.67%)**, Game **4,504 / 4,854 (92.79%)**, zero address drift. **74 more** matches reach 95%.
+
+- [x] Verify the decoder against the original contiguous range and its caller.
+- [ ] For the PC port, check that the copied range stays contiguous through the last run of each record.
+
 ## Node frame lookup - 2026-12-17
 
 [Note 3212](WORKING_NOTES/3212-game-node-frame-match-20261217.md) covers `func_150F56B0`. All 24 functions in `generated_1228D0.c` now match retail.
