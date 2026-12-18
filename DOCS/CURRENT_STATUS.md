@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Height sample strength - 2026-12-17
+
+[Note 3224](WORKING_NOTES/3224-game-height-sample-strength-match-20261217.md) covers `func_15182FDC`, which projects a point into mesh coordinates and returns the strength for a height sample.
+
+Total **5,188 / 5,527 (93.87%)**, Game **4,515 / 4,854 (93.02%)**, zero address drift. **63 more** matches reach 95%.
+
+- [x] Verify all 170 instructions directly from C, three alignment words and the signed neighbor calculation.
+
 ## Semicircle particle spray - 2026-12-17
 
 [Note 3223](WORKING_NOTES/3223-game-semicircle-spray-match-20261217.md) covers `func_1518CD20`, which transforms a semicircle and its center before emitting 25 to 35 particles.

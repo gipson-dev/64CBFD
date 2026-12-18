@@ -88,6 +88,58 @@ f32 func_15182F58(s32 arg0, s32 arg1) {
     return value;
 }
 
-s32 func_15182FDC() {
+typedef struct {
+    u8 pad00[0x14];
+    f32 x, y, z;
+    u8 pad20[8];
+    f32 speed;
+} HeightProbe15182FDC;
+
+typedef struct {
+    u8 pad00[12];
+    s16 minZ, maxX, yaw, mesh;
+    u8 pad14[4];
+} HeightBounds15182FDC;
+
+extern HeightBounds15182FDC D_8008D050[];
+extern s8 D_8008D066[][24];
+
+/* Return full strength at the projected sample and four sevenths at either neighbor. */
+s32 func_15182FDC(HeightProbe15182FDC *probe, s32 index, s32 channel) {
+    f32 dx, unusedY, dz;
+    f32 x, y, z;
+    f32 baseX, baseY, baseZ;
+    f32 matrix[4][4];
+    s32 mesh;
+    s32 sample;
+    s32 strength;
+
+    if (probe->speed > 3.0f) {
+        return 0;
+    }
+    mesh = D_8008D050[D_800DDE54[channel]].mesh;
+    baseX = D_800DBEF4[mesh].x;
+    baseY = D_800DBEF4[mesh].y;
+    baseZ = D_800DBEF4[mesh].z;
+    if (probe->y < D_800DDE60[channel][index].height * 0.0625f + baseY - 300.0f ||
+        probe->y > D_800DDE60[channel][index].height * 0.0625f + baseY + 300.0f) {
+        return 0;
+    }
+    dx = probe->x - baseX;
+    dz = probe->z - baseZ;
+    func_150A8050(matrix, 0.0f, D_8008D050[D_800DDE54[channel]].yaw, 0.0f);
+    func_150A7960(matrix, dx, 0.0f, dz, &x, &y, &z);
+    if (z > 0.0f || z < D_8008D050[D_800DDE54[channel]].minZ ||
+        x < 0.0f || x > D_8008D050[D_800DDE54[channel]].maxX) {
+        return 0;
+    }
+    sample = func_15182F58((s32)z, channel);
+    strength = D_8008D066[D_800DDE54[channel]][0];
+    if (index == sample) {
+        return strength;
+    }
+    if (sample == index - 1 || index + 1 == sample) {
+        return strength * 4 / 7;
+    }
     return 0;
 }
