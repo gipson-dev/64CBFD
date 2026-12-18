@@ -1595,9 +1595,113 @@ void func_15060D54(struct127 *removed) {
         }
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15060F28.s. */
-void func_15060F28(struct127 *arg0, s32 arg1) {
+
+extern u8 *D_800D210C;
+s32 func_1514D310(u8 *);
+void func_151695F0(void *, u8);
+s32 func_15084558(struct127 *);
+void func_1504AF10(struct127 *, s32, s32);
+void func_1503E260(s32);
+s32 func_150303E4(u8 *);
+void func_15188AD0(s32);
+
+/* Release an actor's slot and owned resources before returning it to the pool.
+ * These untyped areas of struct127 hold 32-bit pointers in the guest layout. */
+void func_15060F28(struct127 *actor, s32 reason) {
+    struct129 *record;
+    void *resource;
+    struct126 *data;
+    u8 i;
+
+    func_1514D310((u8 *)actor);
+    func_151695F0(actor, 0);
+    if (actor->unk5 != 2 && actor->unk5 != 3) {
+        func_15084558(actor);
+        func_150626EC(actor, reason);
+    }
+    if (reason == 1) {
+        func_1504AF10(actor, 1, 0);
+        func_1503E260(actor - D_800CC2D0);
+    }
+
+    /* Some records preserve the high bit of the slot state. */
+    if (actor->unk13F != 0xFF) {
+        if (reason != 2) {
+            if (actor->unk144 != 0) {
+                record = actor->unk144;
+                if (record->unk0 & 0x20) {
+                    record->unk2 = 1;
+                    D_800D210C[actor->unk13F] = 0;
+                } else if (record->unk0 & 1) {
+                    D_800D210C[actor->unk13F] = 0;
+                } else {
+                    record->unk2 = 1;
+                    D_800D210C[actor->unk13F] &= 0x80;
+                }
+            } else {
+                D_800D210C[actor->unk13F] &= 0x80;
+            }
+        } else {
+            D_800D210C[actor->unk13F] = 0;
+        }
+    }
+
+    if (*(void **)&actor->pad260[0] != 0) {
+        func_10004074(*(void **)&actor->pad260[0]);
+    }
+    if (*(void **)&actor->pad260[4] != 0) {
+        resource = *(void **)&actor->pad260[4];
+        func_10004074(resource);
+    }
+    if (*(void **)&actor->pad260[8] != 0) {
+        resource = *(void **)&actor->pad260[8];
+        func_10004074(resource);
+    }
+    if (*(void **)&actor->pad260[12] != 0) {
+        resource = *(void **)&actor->pad260[12];
+        func_10004074(resource);
+    }
+    if (*(void **)&actor->pad1D8 != 0) {
+        func_10004074(*(void **)&actor->pad1D8);
+    }
+    if (*(struct102 **)actor->pad2D4 != 0) {
+        func_1516972C(*(struct102 **)actor->pad2D4);
+    }
+
+    /* The last per-player index is inclusive. */
+    if (*(s32 **)&actor->unk301[3] != 0) {
+        for (i = 0; i <= D_80082FA0; i++) {
+            func_100043B4(((s32 **)&actor->unk301[3])[i], 4);
+        }
+    }
+    if (*(s32 **)&actor->unk301[19] != 0) {
+        resource = *(s32 **)&actor->unk301[19];
+        func_100043B4(resource, 4);
+    }
+    if (actor->unk2D0 != 0) {
+        func_10004074(actor->unk2D0);
+    }
+    if (actor->channel_descriptor != 0) {
+        func_10004074(actor->channel_descriptor);
+    }
+    if (actor->unk31C != 0) {
+        if (actor->unk31C->unk11C != 0) {
+            func_10004074(actor->unk31C->unk11C);
+        }
+    }
+
+    /* The callbacks may change the attachment. Read it again before freeing it. */
+    func_10010AA8(actor);
+    func_150303E4((u8 *)actor);
+    func_15060D54(actor);
+    func_15188AD0((s32)actor);
+    if (actor->unk31C != 0) {
+        data = actor->unk31C;
+        func_10004074(data);
+    }
+    func_1505F188(actor);
 }
+
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_150611E8.s. */
 s32 func_150611E8(s32 arg0, s32 arg1) {
     return 0;

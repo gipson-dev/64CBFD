@@ -61544,3 +61544,10 @@ game_77AD0,func_15052F9C,0x2A8,0x37190040,0x37280040,-,-,Allocate linked actor t
 game_77AD0,func_15052F9C,0x2AC,0xA0990101,0xA0880101,-,-,Allocate linked actor temporaries and schedule independent stores,,,false
 game_77AD0,func_15052F9C,0x2B0,0x8FA8003C,0x8FA9003C,-,-,Allocate linked actor temporaries and schedule independent stores,,,false
 game_77AD0,func_15052F9C,0x2B8,0x51000004,0x51200004,-,-,Allocate linked actor temporaries and schedule independent stores,,,false
+game_83300,func_15060F28,0x098,0x1081002D,0x1081002E,-,-,Adjust cleanup branch displacement,,,false
+game_83300,func_15060F28,0x0A0,0x12010028,0x12010029,-,-,Adjust cleanup branch displacement,,,false
+game_83300,func_15060F28,0x0B0,0x1040001E,0x1040001F,-,-,Adjust cleanup branch displacement,,,false
+game_83300,func_15060F28,0x0E4,0x1000001A,0x1000001B,-,-,Adjust cleanup branch displacement,,,false
+game_83300,func_15060F28,0x100,0x10000013,0x10000014,-,-,Adjust cleanup branch displacement,,,false
+game_83300,func_15060F28,0x124,0x1000000A,0xA0480000,-,-,Move slot store before branch and duplicate first resource load in delay slot,,,false
+game_83300,func_15060F28,0x128,0xA0480000,0x1000000B,-,-,Move slot store before branch and duplicate first resource load in delay slot,0x8E240260,,false

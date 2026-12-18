@@ -1,5 +1,14 @@
 # Update Log
 
+## Actor cleanup - 2026-12-18
+
+[Note 3309](WORKING_NOTES/3309-game-actor-release-match-20261218.md) covers `func_15060F28`, the cleanup routine called after linked actor contact and from other removal paths.
+
+Total **5,272 / 5,526 (95.40%)**, Game **4,599 / 4,853 (94.77%)**, zero address drift. **254** Game functions remain.
+
+- [x] Check slot flags, resource release order and the final attachment lookup.
+- [ ] Recover the remaining placeholder `func_15084558` and check actor removal during gameplay.
+
 ## Linked actor contact - 2026-12-18
 
 [Note 3308](WORKING_NOTES/3308-game-linked-contact-match-20261218.md) covers `func_15052F9C`, the contact helper called by `func_15054F74`.
