@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Arc motion - 2026-12-18
+
+[Note 3285](WORKING_NOTES/3285-game-arc-motion-match-20261218.md) covers `func_1511EF40`. All 247 words match directly from C without guards.
+
+Total **5,249 / 5,527 (94.97%)**, Game **4,576 / 4,854 (94.27%)**, zero address drift. **278** Game functions remain. Two more matches reach 95%.
+
+- [x] Verify the arc endpoints, previous-frame actor position, timer expiry and out-of-range completion.
+
 ## Vertex scroll registration - 2026-12-18
 
 [Note 3284](WORKING_NOTES/3284-game-vertex-scroll-registration-match-20261218.md) covers `func_1510C4AC`. IDO emits 247 of 255 words directly. Eight guarded scheduling changes match the remaining words.

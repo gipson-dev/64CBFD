@@ -1635,8 +1635,97 @@ s32 func_1511E780() {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_1511ED84.s")
 
-s32 func_1511EF40() {
-    return 0;
+extern f32 D_800A3378;
+extern s32 D_80082FA0;
+s32 func_151239CC(u8 *, s32);
+s32 func_15123934(u8 *, s32, s32, s32, s32);
+s32 func_15086D48(s32);
+s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+f32 sqrtf(f32);
+
+typedef struct {
+    f32 x, y, z, radius, angle, dx, dz;
+    s16 timer;
+    u8 reserved[6];
+} ArcState1511EF40;
+typedef struct {
+    u8 pad[16];
+    s16 x, y, z;
+    u8 pad16[0x58];
+    u8 done;
+    u8 pad6F[13];
+    ArcState1511EF40 *arc;
+    s32 phase, index;
+} ArcObject1511EF40;
+typedef struct { f32 x, y, z; } ArcPoint1511EF40;
+
+/* Follow a half ellipse from the indexed position to marker 40. The actor
+ * receives the previous frame's coordinates before the arc advances. */
+void func_1511EF40(ArcObject1511EF40 *obj) {
+    struct127 *pos;
+    f32 x, y, z;
+    f32 angle;
+    f32 sine;
+    u8 *actor;
+    ArcState1511EF40 *arc;
+
+    if (obj->arc == NULL) {
+        arc = obj->arc = (ArcState1511EF40 *)allocate_memory(0x24, 1, 0, 0);
+        bzero(arc, 0x24);
+    } else {
+        arc = obj->arc;
+    }
+    if (arc->timer > 0) {
+        arc->timer -= D_800BE9E4;
+        if (arc->timer <= 0) {
+            actor = D_800DBFF0 + obj->index * 0x9A0;
+            func_151239CC(actor, 10);
+        }
+    }
+    if (obj->phase == 1) {
+        pos = &D_800CC2D0[obj->index];
+        obj->x = pos->x_position;
+        /* Retail truncates the source height before applying the lift. */
+        obj->y = (s16)pos->y_position + 100;
+        obj->z = pos->z_position;
+        func_15086CBC(func_15086D48(40), &x, &y, &z);
+        arc->dx = (x - pos->x_position) * 0.5f;
+        arc->dz = (z - pos->z_position) * 0.5f;
+        arc->x = pos->x_position + arc->dx;
+        arc->y = pos->y_position + 100.0f;
+        arc->z = pos->z_position + arc->dz;
+        arc->radius = sqrtf(arc->dx * arc->dx + arc->dz * arc->dz);
+        arc->angle = -90.0f;
+        obj->phase = 2;
+    } else if (obj->phase == 2) {
+        if (obj->index <= D_80082FA0) {
+            actor = D_800DBFF0 + obj->index * 0x9A0;
+            if (*(s32 *)(actor + 0x2C) != 0x400000) {
+                func_15123934(actor, 0x400000, 0, *(s32 *)(actor + 0x134), 10);
+            }
+            *(f32 *)(actor + 0x2BC) = obj->x;
+            *(f32 *)(actor + 0x2C0) = obj->y;
+            *(f32 *)(actor + 0x2C4) = obj->z;
+            *(ArcPoint1511EF40 *)(actor + 0x2A4) = *(ArcPoint1511EF40 *)(actor + 0x2BC);
+            *(f32 *)(actor + 0x2F8) = 0.0f;
+            *(f32 *)(actor + 0x300) = 0.0f;
+            *(f32 *)(actor + 0x2FC) = 300.0f;
+            arc->timer = 60;
+        }
+        angle = arc->angle * D_800A3378 / 180.0f;
+        obj->y = cosf(angle) * arc->radius + arc->y;
+        sine = sinf(angle);
+        obj->x = arc->x + arc->dx * sine;
+        obj->z = arc->z + arc->dz * sine;
+        arc->angle += D_800BE9E4;
+        /* Exactly 90 degrees still gets a final update on the next tick. */
+        if (arc->angle > 90.0f) {
+            arc->angle = 90.0f;
+            obj->phase = 0;
+            obj->done = 1;
+            if (obj->index <= D_80082FA0) func_151239CC(actor, 10);
+        }
+    }
 }
 
 /* Position category-0x35 attachments from their linked actor's matrix.
