@@ -1,5 +1,13 @@
 # Update Log
 
+## Damped record rendering - 2026-12-17
+
+[Note 3232](WORKING_NOTES/3232-game-damped-record-draw-match-20261217.md) covers `func_15187A98`, the draw callback for the twelve damped effect records updated by `func_15187978`.
+
+Total **5,196 / 5,527 (94.01%)**, Game **4,523 / 4,854 (93.18%)**, zero address drift. **55 more** matches reach 95%.
+
+- [x] Verify all 181 instructions directly from C, both rotation paths and the display-list output.
+
 ## Arc burst - 2026-12-17
 
 [Note 3231](WORKING_NOTES/3231-game-arc-burst-match-20261217.md) covers `func_150FCBC0`, which draws a midpoint effect and emits three or four bursts along the selected arc.

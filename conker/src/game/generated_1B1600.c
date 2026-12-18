@@ -3,15 +3,19 @@
 extern f32 D_8008D578;
 void func_151EFE00(f32 [4][4]);
 typedef struct {
-    u8 retained[0x8C];
+    Mtx matrices[2];
+    f32 rx, ry, rz;
     f32 baseIncrement;
     f32 accumulated;
     s16 elapsed;
     s16 duration;
-    u8 tail[8];
+    u8 alternate;
+    u8 tail[7];
 } DampedEffectRecord1B1600;
 typedef struct {
-    u8 retained[0xA4];
+    u8 retained[0x10];
+    Mtx matrices[2];
+    f32 x, y, z, radialScale, axialScale;
     DampedEffectRecord1B1600 *records;
     s16 age;
     s16 lifetime;
@@ -519,8 +523,48 @@ void func_15187978(struct102 *input) {
     }
 }
 
-s32 func_15187A98() {
-    return 0;
+extern u8 D_800BE9C0;
+extern Vtx D_8008D538[];
+void func_150A7DA0(f32 [4][4], f32, f32, f32);
+void guMtxF2L2(f32 [4][4], Mtx *);
+void func_150A8050(f32 [4][4], f32, f32, f32);
+void func_15187D6C(f32 [4][4], f32, f32, f32);
+void func_150A7A48(f32 [4][4], f32 [4][4], f32 [4][4]);
+
+/* Draw the twelve damped records in the active matrix buffer. */
+Gfx *func_15187A98(Gfx *dl, void *input, s16 view) {
+    s32 i;
+    TimedDampedEffect1B1600 *effect = input;
+    f32 transform[4][4];
+    f32 rotation[4][4];
+    s32 alpha;
+
+    if (effect->age >= 0) {
+        func_150A7DA0(transform, effect->x, effect->y, effect->z);
+        guMtxF2L2(transform, &effect->matrices[D_800BE9C0]);
+        for (i = 0; i < 12; i++) {
+            gSPMatrix(dl++, &effect->matrices[D_800BE9C0], G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            func_150A7DA0(transform, effect->records[i].accumulated, 0.0f, 0.0f);
+            transform[0][0] *= effect->axialScale;
+            transform[1][1] *= effect->radialScale;
+            transform[2][2] *= effect->radialScale;
+            if (!effect->records[i].alternate) {
+                func_150A8050(rotation, effect->records[i].rx, effect->records[i].ry, effect->records[i].rz);
+            } else {
+                func_15187D6C(rotation, effect->records[i].rx, effect->records[i].ry, effect->records[i].rz);
+            }
+            func_150A7A48(transform, rotation, transform);
+            guMtxF2L(transform, &effect->records[i].matrices[D_800BE9C0]);
+            alpha = (effect->records[i].duration - effect->records[i].elapsed) * 255 / effect->records[i].duration;
+            gDPSetPrimColor(dl++, 1, 0, 255, 255, 255, alpha);
+            gSPMatrix(dl++, &effect->records[i].matrices[D_800BE9C0], G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_NOPUSH);
+            gSPVertex(dl++, D_8008D538, 4, 0);
+            gSP1Triangle(dl++, 0, 1, 2, 0);
+            gSP1Triangle(dl++, 0, 1, 3, 0);
+            gSP1Triangle(dl++, 0, 2, 3, 0);
+        }
+    }
+    return dl;
 }
 
 /* Construct the alternate Euler rotation matrix. */
