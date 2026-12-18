@@ -234,8 +234,101 @@ void func_1518BD60(OwnerPairRecord *record) {
     } while (index < 2);
 }
 
-s32 func_1518C0B8() {
-    return 0;
+typedef struct { f32 x, y, z; } PairVec;
+typedef struct { PairVec pos; f32 vy; u16 phase; u16 pad; } PairPoint;
+typedef struct { OwnerPairRecord *parent; s8 slot; } PairLink;
+typedef struct {
+    f32 pad, vx, vy, vz, gravity;
+    u8 pad14[4], flags, pad19[7], mode, pad21[39];
+    PairLink link;
+    PairVec offset[];
+} PairState;
+typedef struct {
+    u8 pad[0x25], capacity, pad26[6];
+    s8 count, head, tail;
+    u8 pad2F[0x65];
+    PairPoint *points;
+    PairState *state;
+} PairTrail;
+extern f32 D_800BE9A4;
+f32 sqrtf(f32);
+
+/* Update the trail emitted by func_1518BD60 for one of the two owner slots. */
+s32 func_1518C0B8(PairTrail *trail) {
+    PairPoint *points = trail->points;
+    PairState *state = trail->state;
+    PairLink *link = &state->link;
+    PairVec *offset = state->offset;
+    s32 i = trail->head;
+    PairVec origin;
+    f32 dx, dz, lengthSquared, invLength, dirX, dirZ;
+    u16 angle, step;
+    f32 ownerVX, ownerVZ, worldVX, invDelta, worldVZ;
+
+    /* A reused owner address is only valid while its tag still matches. */
+    if (!link->parent->owner || !*(s32 *)link->parent->owner ||
+        !*(s32 *)(link->parent->owner + 0x1D4) || link->parent->tag != link->parent->owner[0x3B]) {
+        return 0;
+    }
+
+    origin.x = *(s16 *)(link->parent->owner + 0x1AC + link->slot * 6);
+    origin.y = *(s16 *)(link->parent->owner + 0x1AE + link->slot * 6);
+    origin.z = *(s16 *)(link->parent->owner + 0x1B0 + link->slot * 6);
+    dx = *(s8 *)(link->parent->owner + 0x1B8) * (1.0f / 256);
+    dz = *(s8 *)(link->parent->owner + 0x1BA) * (1.0f / 256);
+    lengthSquared = dx * dx + dz * dz;
+    if (lengthSquared != 0) {
+        invLength = 1.0f / sqrtf(lengthSquared);
+        dirX = dx * invLength;
+        dirZ = dz * invLength;
+    } else {
+        dirX = 0.0f;
+        dirZ = 0.0f;
+    }
+
+    /* Integrate in local space and rotate the offsets about the current attachment. */
+    while (i != trail->tail) {
+        points[i].vy -= state->gravity * D_800BE9A4;
+        offset[i].x += state->vx * D_800BE9A4;
+        offset[i].y += points[i].vy;
+        offset[i].z += state->vz * D_800BE9A4;
+        points[i].pos.x = (origin.x + offset[i].x * dirZ) + offset[i].z * dirX;
+        points[i].pos.y = offset[i].y + origin.y;
+        points[i].pos.z = (origin.z + offset[i].z * dirZ) - offset[i].x * dirX;
+        if (++i == trail->capacity) i = 0;
+    }
+
+    /* Reserve one empty slot so head == tail always denotes an empty ring. */
+    if (trail->count < trail->capacity - 1) {
+        angle = 0;
+        step = 0;
+        if (trail->count) step = 4096 / trail->count;
+        points[trail->tail].pos = origin;
+        points[trail->tail].vy = 0.0f;
+        offset[trail->tail].x = 0.0f;
+        offset[trail->tail].y = 0.0f;
+        offset[trail->tail].z = 0.0f;
+        trail->count++;
+        trail->tail++;
+        if (trail->tail == trail->capacity) trail->tail = 0;
+        i = trail->head;
+        while (i != trail->tail) {
+            points[i].phase = angle;
+            angle += step;
+            if (++i == trail->capacity) i = 0;
+        }
+    } else {
+        /* At capacity, inherit the attachment velocity and release the trail. */
+        invDelta = 1.0f / D_800BE9A4;
+        worldVX = state->vx * dirZ + state->vz * dirX;
+        worldVZ = state->vz * dirZ - state->vx * dirX;
+        ownerVX = (origin.x - link->parent->previousX[link->slot]) * invDelta;
+        ownerVZ = (origin.z - link->parent->previousZ[link->slot]) * invDelta;
+        state->vx = worldVX + ownerVX;
+        state->vz = worldVZ + ownerVZ;
+        state->mode = (state->flags & 0x17) ? 3 : 2;
+    }
+    return 1;
 }
 
 s32 func_1518C540(u8 *arg0) {

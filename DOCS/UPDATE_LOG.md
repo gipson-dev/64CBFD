@@ -1,5 +1,13 @@
 # Update Log
 
+## Owner trail update - 2026-12-17
+
+[Note 3215](WORKING_NOTES/3215-game-owner-trail-match-20261217.md) covers `func_1518C0B8`, which updates a trail at either of two attachment points and releases it when the ring fills.
+
+Total **5,179 / 5,527 (93.70%)**, Game **4,506 / 4,854 (92.83%)**, zero address drift. **72 more** matches reach 95%.
+
+- [x] Verify slot 5 dispatch, owner validation, ring wrap and both release modes.
+
 ## Stage transition handler - 2026-12-17
 
 [Note 3214](WORKING_NOTES/3214-game-stage-transition-match-20261217.md) covers `func_15162B28`, the timer and callback handler for the four-stage transition record.
