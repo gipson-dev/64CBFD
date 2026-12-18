@@ -1,5 +1,13 @@
 # Working Notes
 
+## Fragment scatter - 2026-12-17
+
+[Note 3222](WORKING_NOTES/3222-game-fragment-scatter-match-20261217.md) covers `func_1518B6B0`, which scatters model fragments and submits a second effect at the original position.
+
+Total **5,186 / 5,527 (93.83%)**, Game **4,513 / 4,854 (92.97%)**, zero address drift. **65 more** matches reach 95%.
+
+- [x] Verify both retail call sites, the fragment loop, color requests and final descriptor.
+
 ## Attachment particle ring - 2026-12-17
 
 [Note 3221](WORKING_NOTES/3221-game-attachment-ring-match-20261217.md) covers `func_150C1260`, which emits particles around attachment 13 or 17.
