@@ -60993,3 +60993,14 @@ generated_AEB40,func_150825C0,0x0F0,0x00405825,0x01601025,-,-,Schedule respawn t
 generated_AEB40,func_150825C0,0x0FC,0x31620006,0x01C01025,-,-,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x104,0x14410004,0x15C10004,-,-,Schedule respawn timer and proximity flag checks,,,false
 game_83300,func_150623F4,0x250,0xC4360008,0xC43601B4,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind the view distance literal to its retail slot at D_80099694,,,false
+generated_CCD00,func_1509F850,0x0C4,0x00001025,0x13200004,-,-,Schedule flag clear and zero return,,,false
+generated_CCD00,func_1509F850,0x0C8,0x13200003,0x00000000,-,-,Schedule flag clear and zero return,,,false
+generated_CCD00,func_1509F850,0x0CC,0x00000000,0xA0600001,-,-,Schedule flag clear and zero return,,,false
+generated_CCD00,func_1509F850,0x0D4,0xA0600001,0x00001025,-,-,Schedule flag clear and zero return,,,false
+generated_CCD00,func_1509F850,0x19C,0x01232021,0x00692021,-,-,Order buffer base and reset offset,,,false
+generated_CCD00,func_1509F850,0x52C,0x8E0D000C,0x8E19000C,-,-,Preserve script byte and flag register allocation,,,false
+generated_CCD00,func_1509F850,0x534,0xA02D0000,0xA0390000,R_MIPS_LO16:D_800BE3E0,R_MIPS_LO16:D_800BE3E0,Preserve script byte and flag register allocation,,,false
+generated_CCD00,func_1509F850,0x538,0x80590000,0x80480000,-,-,Preserve script byte and flag register allocation,,,false
+generated_CCD00,func_1509F850,0x544,0xAC390000,0xAC280000,R_MIPS_LO16:D_800BE9F4,R_MIPS_LO16:D_800BE9F4,Preserve script byte and flag register allocation,,,false
+generated_CCD00,func_1509F850,0x580,0x8E080008,0x8E0C0008,-,-,Preserve script byte and flag register allocation,,,false
+generated_CCD00,func_1509F850,0x58C,0x11000004,0x11800004,-,-,Preserve script byte and flag register allocation,,,false

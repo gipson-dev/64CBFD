@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Script actions - 2026-12-18
+
+[Note 3298](WORKING_NOTES/3298-game-script-actions-match-20261218.md) covers `func_1509F850`. IDO emits 356 of 367 words directly. Eleven guarded adjustments complete the match.
+
+Total **5,261 / 5,526 (95.20%)**, Game **4,588 / 4,853 (94.54%)**, zero address drift. **265** Game functions remain.
+
+- [x] Verify all 23 action targets and preserve all 20 neighboring query targets.
+
 ## Script queries - 2026-12-18
 
 [Note 3297](WORKING_NOTES/3297-game-script-query-match-20261218.md) covers `func_1509FE0C`. IDO emits all 182 instructions directly. The 20 switch entries and three trailing alignment words match retail. Three obsolete placeholder omissions were removed.
