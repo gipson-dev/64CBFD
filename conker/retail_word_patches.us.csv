@@ -59465,3 +59465,9 @@ generated_E3C90,func_150B67E0,0x35C,0x8E39036C,0x8E28036C,-,-,Use retail tempora
 generated_E3C90,func_150B67E0,0x36C,0x97280000,0x95090000,-,-,Use retail temporaries for the script target and subsequent actor fields,,,false
 generated_E3C90,func_150B67E0,0x374,0x31090004,0x312A0004,-,-,Use retail temporaries for the script target and subsequent actor fields,,,false
 generated_E3C90,func_150B67E0,0x378,0x51200005,0x51400005,-,-,Use retail temporaries for the script target and subsequent actor fields,,,false
+generated_F52B0,func_150C7E00,0x84,0x8FA30030,0x8FA20030,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
+generated_F52B0,func_150C7E00,0x88,0x2402FFFF,0x2403FFFF,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
+generated_F52B0,func_150C7E00,0x90,0x10620017,0x10430017,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
+generated_F52B0,func_150C7E00,0xF0,0x10620025,0x10430025,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
+generated_F52B0,func_150C7E00,0x3BC,0x2402FFFF,0x2403FFFF,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
+generated_F52B0,func_150C7E00,0x3C4,0x13020004,0x13030004,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false

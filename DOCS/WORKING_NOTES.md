@@ -1,5 +1,13 @@
 # Working Notes
 
+## Script camera gates - 2026-12-17
+
+[Note 3220](WORKING_NOTES/3220-game-script-camera-gates-match-20261217.md) covers `func_150C7E00`, the slot 6 callback that blends camera settings based on distance.
+
+Total **5,184 / 5,527 (93.79%)**, Game **4,511 / 4,854 (92.93%)**, zero address drift. **67 more** matches reach 95%.
+
+- [x] Verify script gates 0x5071 and 0x5072, the distance limits and the conditional position copy.
+
 ## Script target selection - 2026-12-17
 
 [Note 3219](WORKING_NOTES/3219-game-script-target-selection-match-20261217.md) covers `func_150B67E0`, which selects a script target and updates the actor's slot 3 state.
