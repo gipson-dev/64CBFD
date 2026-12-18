@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Radial burst - 2026-12-18
+
+[Note 3290](WORKING_NOTES/3290-game-radial-burst-match-20261218.md) covers `func_150DF4B8`. The packet callback matches 215 executable words with 213 direct words and two guards. The three alignment words remain zero.
+
+Total **5,254 / 5,527 (95.06%)**, Game **4,581 / 4,854 (94.38%)**, zero address drift. **273** Game functions remain.
+
+- [x] Verify random draw order, packet reuse and the radial offset calls.
+
 ## Flight height - 2026-12-18
 
 [Note 3289](WORKING_NOTES/3289-game-flight-height-match-20261218.md) covers `func_150B1484`. The flight callback matches all 214 words with 111 direct words and 103 guards.

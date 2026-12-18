@@ -58,6 +58,71 @@ void func_150DF334(struct260 *owner) {
 }
 
 
-s32 func_150DF4B8() {
-    return 0;
+typedef struct { f32 x, y, z; } Position150DF4B8;
+typedef struct {
+    Position150DF4B8 pos;
+    f32 size0, delta0, size1, delta1, delta2;
+    s16 code0, code1, duration;
+    u8 firstColor[3], alpha;
+    u16 flags2A;
+    u8 secondColor[3], enabled;
+    s32 zero30;
+    u8 kind34;
+    u8 reserved35[3];
+    f32 zero38, value3C, value40, value44;
+} Packet150DF4B8;
+void *func_15149550(Packet150DF4B8 *, u8, u8, s32, u8, s32);
+void func_15143874(s16, f32, f32 *, f32 *);
+f32 func_150ADA68(void);
+/* Submit one central packet, then one to three smaller packets at a
+ * radius of 30. Preserve the random draw order and reuse the packet. */
+void func_150DF4B8(Position150DF4B8 *origin, s32 unused1, s32 unused2, u8 channel, s32 group) {
+    Packet150DF4B8 p;
+    f32 size, delta;
+    s32 count;
+    p.pos = *origin;
+    size = func_150ADA68() * 0.5f + 1.0f;
+    delta = func_150ADA68() * 0.5f + 1.0f;
+    p.size0 = 22.6f * size;
+    p.size1 = 13.786f * size;
+    p.delta0 = 57.969f * delta;
+    p.delta1 = 42.714f * delta;
+    p.delta2 = 118.763f * delta;
+    p.code0 = 0x6231;
+    p.code1 = 0x1A4D;
+    p.duration = (u32)func_150ADA20() % 151 + 150;
+    p.firstColor[0] = 0;
+    p.firstColor[1] = 0;
+    p.firstColor[2] = 0;
+    p.alpha = 255;
+    p.flags2A = 1;
+    p.secondColor[0] = (u32)func_150ADA20() % 156 + 100;
+    p.secondColor[1] = 255;
+    p.secondColor[2] = 0;
+    p.enabled = 1;
+    p.zero30 = 0;
+    p.kind34 = 15;
+    p.zero38 = 0.0f;
+    p.value3C = 10000.0f;
+    p.value40 = 0.045f;
+    p.value44 = 0.7f;
+    func_15149550(&p, 10, 0, 0, channel, group);
+    count = (u32)func_150ADA20() % 3 + 1;
+    while (count > 0) {
+        func_15143874((u32)func_150ADA20() & 255, 30.0f, &p.pos.x, &p.pos.z);
+        p.pos.x += origin->x;
+        p.pos.z += origin->z;
+        size = func_150ADA68() * 0.5f + 0.75f;
+        delta = func_150ADA68() * 0.5f + 0.75f;
+        p.size0 = 22.6f * size;
+        p.size1 = 13.786f * size;
+        p.delta0 = 57.969f * delta;
+        p.delta1 = 42.714f * delta;
+        p.delta2 = 118.763f * delta;
+        p.duration = (u32)func_150ADA20() % 151 + 150;
+        p.secondColor[0] = (u32)func_150ADA20() % 156 + 100;
+        p.enabled = 0;
+        func_15149550(&p, 10, 0, 0, channel, group);
+        count--;
+    }
 }

@@ -60924,3 +60924,5 @@ generated_DE5A0,func_150B1484,0x2C8,0x25E84000,0x25CF4000,-,-,Normalize height t
 generated_DE5A0,func_150B1484,0x2CC,0x0008CC00,0x000FC400,-,-,Normalize height tracker temporary register lifetimes,,,false
 generated_DE5A0,func_150B1484,0x2D0,0x00194C03,0x00184403,-,-,Normalize height tracker temporary register lifetimes,,,false
 generated_DE5A0,func_150B1484,0x2D4,0x44892000,0x44882000,-,-,Normalize height tracker temporary register lifetimes,,,false
+generated_10C170,func_150DF4B8,0x0DC,0xA7B900A8,0xA7A800AA,-,-,Order the independent radial packet code stores,,,false
+generated_10C170,func_150DF4B8,0x0E0,0xA7A800AA,0xA7B900A8,-,-,Order the independent radial packet code stores,,,false
