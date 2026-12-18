@@ -60926,3 +60926,46 @@ generated_DE5A0,func_150B1484,0x2D0,0x00194C03,0x00184403,-,-,Normalize height t
 generated_DE5A0,func_150B1484,0x2D4,0x44892000,0x44882000,-,-,Normalize height tracker temporary register lifetimes,,,false
 generated_10C170,func_150DF4B8,0x0DC,0xA7B900A8,0xA7A800AA,-,-,Order the independent radial packet code stores,,,false
 generated_10C170,func_150DF4B8,0x0E0,0xA7A800AA,0xA7B900A8,-,-,Order the independent radial packet code stores,,,false
+generated_FECC0,func_150D1810,0x1E4,0xC7A00110,0x3C19DA38,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x1E8,0x3C19DA38,0x37390007,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x1EC,0x37390007,0x02001825,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x1F0,0x02001025,0xAC790000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x1F4,0xAC590000,0x8E2B0000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x1F8,0x8E2B0000,0x912D0000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x1FC,0x912D0000,0x3C180000,-,R_MIPS_HI16:D_800DBEB0,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x200,0x3C180000,0x8F180000,R_MIPS_HI16:D_800DBEB0,R_MIPS_LO16:D_800DBEB0,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x204,0x8F180000,0x000B6040,R_MIPS_LO16:D_800DBEB0,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x208,0x000B6040,0x018D7021,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x20C,0x018D7021,0x000E7980,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x210,0x000E7980,0x01F85021,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x214,0x01F85021,0xAC6A0004,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x218,0xAC4A0004,0x26100008,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x21C,0x26100008,0x02002025,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x220,0x02001825,0x3C19DA38,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x224,0x3C19DA38,0x3C0B0000,-,R_MIPS_HI16:D_80089470,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x228,0x3C0B0000,0x256B0000,R_MIPS_HI16:D_80089470,R_MIPS_LO16:D_80089470,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x22C,0x256B0000,0x37390003,R_MIPS_LO16:D_80089470,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x230,0x37390003,0xAC990000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x234,0xAC790000,0xAC8B0004,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x238,0xAC6B0004,0x26100008,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x23C,0x26100008,0x02002825,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x240,0x02002025,0x3C0CDB0E,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x244,0x3C0CDB0E,0xACAC0000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x248,0xAC8C0000,0x8E2E0000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x24C,0x8E2E0000,0x3C0D0000,-,R_MIPS_HI16:D_800BE628,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x250,0x3C0D0000,0x8DAD0000,R_MIPS_HI16:D_800BE628,R_MIPS_LO16:D_800BE628,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x254,0x8DAD0000,0x000E7880,R_MIPS_LO16:D_800BE628,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x258,0x000E7880,0x01EE7823,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x25C,0x01EE7823,0x000F79C0,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x260,0x000F79C0,0x01AFC021,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x264,0x01AFC021,0x970A00B8,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x268,0x970A00B8,0x26100008,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x26C,0x26100008,0x3C0142A2,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x270,0x3C0142A2,0xACAA0004,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x274,0xAC8A0004,0xC7A40110,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x278,0x44812000,0x44813000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x284,0x46040002,0x46062202,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x2A0,0x4600018D,0x4600428D,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x2B0,0x44053000,0x44025000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x2BC,0x03253821,0x03223821,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
+generated_FECC0,func_150D1810,0x2DC,0x01C54021,0x01C24021,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false

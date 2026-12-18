@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Scrolling quad - 2026-12-18
+
+[Note 3291](WORKING_NOTES/3291-game-scroll-quad-match-20261218.md) covers `func_150D1810`. The callback matches 201 executable words with 158 direct words and 43 guards. The three alignment words remain zero.
+
+Total **5,255 / 5,527 (95.08%)**, Game **4,582 / 4,854 (94.40%)**, zero address drift. **272** Game functions remain.
+
+- [x] Verify scene selection, texture coordinates, matrix destinations and command order.
+
 ## Radial burst - 2026-12-18
 
 [Note 3290](WORKING_NOTES/3290-game-radial-burst-match-20261218.md) covers `func_150DF4B8`. The packet callback matches 215 executable words with 213 direct words and two guards. The three alignment words remain zero.
