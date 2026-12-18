@@ -1,5 +1,13 @@
 # Update Log
 
+## Actor side particle - 2026-12-18
+
+[Note 3248](WORKING_NOTES/3248-game-actor-side-particle-match-20261218.md) covers `func_150BCBBC`, which selects a direction and attempts one particle for a type-32 actor.
+
+Total **5,212 / 5,527 (94.30%)**, Game **4,539 / 4,854 (93.51%)**, zero address drift. **39 more** matches reach 95%.
+
+- [x] Verify the actor wrapper, random gate, both heading branches and all 255 words.
+
 ## Directional particle burst - 2026-12-18
 
 [Note 3247](WORKING_NOTES/3247-game-directional-burst-match-20261218.md) covers `func_150FFD84`, which emits 10 to 18 particles around a supplied direction.
