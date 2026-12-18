@@ -512,9 +512,77 @@ void func_15114188(void) {
     }
 }
 
-s32 func_15114348() {
-    return 0;
+typedef struct {
+    f32 angle[3];
+    u8 pad0C[4];
+    s16 pivot[3];
+    u8 pad16[0x44];
+    s16 movement[3];
+    f32 rotation[3];
+    u8 pad6C[0x34];
+} MovingFrame15114348;
+
+void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+#define MOVING_FRAME(index) (((MovingFrame15114348 *)D_800DBEF4)[index])
+
+/* Build the local axes in X, Z, Y order, then apply the frame's rotation
+ * and translation to the point relative to its pivot. */
+void func_15114348(s32 index, void *x, void *y, void *z) {
+    f32 dx, dy, dz;
+    f32 rx, ry, rz;
+    f32 matrix[4][4], temp[4][4];
+    f32 axisZ[3], axisY[3], axisX[3];
+
+    axisX[0] = 1.0f;
+    axisX[1] = 0.0f;
+    axisX[2] = 0.0f;
+    axisY[0] = 0.0f;
+    axisY[1] = 1.0f;
+    axisY[2] = 0.0f;
+    axisZ[0] = 0.0f;
+    axisZ[1] = 0.0f;
+    axisZ[2] = 1.0f;
+    dx = *(f32 *)x - MOVING_FRAME(index).pivot[0];
+    dy = *(f32 *)y - MOVING_FRAME(index).pivot[1];
+    dz = *(f32 *)z - MOVING_FRAME(index).pivot[2];
+
+    if (MOVING_FRAME(index).angle[0] != 0.0f) {
+        guRotateF(matrix, MOVING_FRAME(index).angle[0], 1, 0, 0);
+        func_150A7960(matrix, axisY[0], axisY[1], axisY[2],
+                      &axisY[0], &axisY[1], &axisY[2]);
+        func_150A7960(matrix, axisZ[0], axisZ[1], axisZ[2],
+                      &axisZ[0], &axisZ[1], &axisZ[2]);
+    }
+
+    if (MOVING_FRAME(index).angle[2] != 0.0f) {
+        guRotateF(matrix, MOVING_FRAME(index).angle[2], axisZ[0], axisZ[1], axisZ[2]);
+        func_150A7960(matrix, axisY[0], axisY[1], axisY[2],
+                      &axisY[0], &axisY[1], &axisY[2]);
+        func_150A7960(matrix, axisX[0], axisX[1], axisX[2],
+                      &axisX[0], &axisX[1], &axisX[2]);
+    }
+
+    if (MOVING_FRAME(index).angle[1] != 0.0f) {
+        guRotateF(matrix, MOVING_FRAME(index).angle[1], axisY[0], axisY[1], axisY[2]);
+        func_150A7960(matrix, axisX[0], axisX[1], axisX[2],
+                      &axisX[0], &axisX[1], &axisX[2]);
+        func_150A7960(matrix, axisZ[0], axisZ[1], axisZ[2],
+                      &axisZ[0], &axisZ[1], &axisZ[2]);
+    }
+    guRotateF(matrix, MOVING_FRAME(index).rotation[0], axisX[0], axisX[1], axisX[2]);
+    guRotateF(temp, MOVING_FRAME(index).rotation[2], axisZ[0], axisZ[1], axisZ[2]);
+    func_150A7A48(matrix, temp, matrix);
+    guRotateF(temp, MOVING_FRAME(index).rotation[1], axisY[0], axisY[1], axisY[2]);
+    func_150A7A48(matrix, temp, matrix);
+    func_150A7960(matrix, dx, dy, dz, &rx, &ry, &rz);
+    rx = MOVING_FRAME(index).movement[0] + (rx - dx);
+    ry = MOVING_FRAME(index).movement[1] + (ry - dy);
+    rz = MOVING_FRAME(index).movement[2] + (rz - dz);
+    *(f32 *)x += rx;
+    *(f32 *)y += ry;
+    *(f32 *)z += rz;
 }
+#undef MOVING_FRAME
 
 extern f32 D_800A2F60;
 extern u8 D_800CC2D0[];

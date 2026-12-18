@@ -1,5 +1,13 @@
 # Documentation
 
+## Moving frame - 2026-12-18
+
+[Note 3241](WORKING_NOTES/3241-game-moving-frame-match-20261218.md) covers `func_15114348`, which rotates a point around a pivot and adds the frame's translation.
+
+Total **5,205 / 5,527 (94.17%)**, Game **4,532 / 4,854 (93.37%)**, zero address drift. **46 more** matches reach 95%.
+
+- [x] Verify the direct 253-word match, all three optional rotations and the caller's position pointers.
+
 ## Attachment effect - 2026-12-18
 
 [Note 3240](WORKING_NOTES/3240-game-attachment-effect-match-20261218.md) covers `func_151C5280`, which places an effect at transformed attachment points or along the actor's forward vector.
