@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Attachment particle ring - 2026-12-17
+
+[Note 3221](WORKING_NOTES/3221-game-attachment-ring-match-20261217.md) covers `func_150C1260`, which emits particles around attachment 13 or 17.
+
+Total **5,185 / 5,527 (93.81%)**, Game **4,512 / 4,854 (92.95%)**, zero address drift. **66 more** matches reach 95%.
+
+- [x] Verify both script callers, model availability, descriptor fields and the returned effect height.
+
 ## Script camera gates - 2026-12-17
 
 [Note 3220](WORKING_NOTES/3220-game-script-camera-gates-match-20261217.md) covers `func_150C7E00`, the slot 6 callback that blends camera settings based on distance.

@@ -59471,3 +59471,10 @@ generated_F52B0,func_150C7E00,0x90,0x10620017,0x10430017,-,-,Use retail temporar
 generated_F52B0,func_150C7E00,0xF0,0x10620025,0x10430025,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
 generated_F52B0,func_150C7E00,0x3BC,0x2402FFFF,0x2403FFFF,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
 generated_F52B0,func_150C7E00,0x3C4,0x13020004,0x13030004,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
+generated_EE710,func_150C1260,0x60,0x8E4401D4,0x8E4301D4,-,-,Keep model in v1 and share the null exit return-address reload,,,false
+generated_EE710,func_150C1260,0x68,0x508000D7,0x106000D6,-,-,Keep model in v1 and share the null exit return-address reload,,,false
+generated_EE710,func_150C1260,0x6C,0x8FBF0074,0x00602025,-,-,Keep model in v1 and share the null exit return-address reload,,,false
+generated_EE710,func_150C1260,0x29C,0xC7B0012C,0xC7B2012C,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
+generated_EE710,func_150C1260,0x2A4,0x46160482,0x46160402,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
+generated_EE710,func_150C1260,0x2BC,0x46180482,0x46180402,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
+generated_EE710,func_150C1260,0x2C0,0xC7B00134,0xC7B20134,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
