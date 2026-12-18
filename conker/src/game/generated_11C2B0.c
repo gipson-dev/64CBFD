@@ -583,8 +583,70 @@ void func_150F03E8(u8 *arg0) {
     *(s32 *)(temp_v0 + 0x13C) = 0;
 }
 
-s32 func_150F03F8() {
-    return 0;
+extern struct17 D_800A1640[], D_800A1658[];
+extern u8 D_800A1670[];
+extern f32 D_800A1838, D_800A183C, D_800A1840, D_800A1844, D_800A1848, D_800A184C, D_800A1850;
+f32 func_150ADA68(void);
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+void *func_15102B38(struct127 *, u8, struct17 *, struct17 *, f32 *, s16, u8,
+                   f32, struct17 *, u8, s32, s16, u8, s32);
+void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
+    f32, f32, f32, f32, f32, u8, s32, u8, u8, u8, u8, u8, u8,
+    s8, s32, f32, u8, s8, s32, u8, s32);
+
+/* Transform the selected attachment and return the first effect handle. */
+void *func_150F03F8(struct127 *owner, u8 side, u8 slot, s32 context) {
+    void *effect;
+    struct17 start, direction;
+    struct17 *input[2], *output[2];
+    Header header;
+    Header2 position;
+    f32 scale[2];
+
+    if (!owner) return NULL;
+    if (side >= 2) return NULL;
+    if (!owner->unk1D4) return NULL;
+    if (*(s32 *)((u8 *)owner + 0x2EC) < 90) return NULL;
+    input[0] = &D_800A1640[side];
+    input[1] = &D_800A1658[side];
+    output[0] = &start;
+    output[1] = &direction;
+    func_15145EA4(input, output, D_800A1670[side] * 64 + (u8 *)owner->unk1D4, 2);
+    direction.unk0 -= start.unk0;
+    direction.unk4 -= start.unk4;
+    direction.unk8 -= start.unk8;
+    {
+        /* The two phases reuse scratch storage for their random draws. */
+        union { f32 size; u32 count; } draw;
+        f32 lengthRoll;
+
+        draw.size = func_150ADA68();
+        lengthRoll = func_150ADA68();
+        /* Advance the RNG even though the submitted intensity is fixed. */
+        func_150ADA20();
+        effect = func_151C229C(&start, (vertex *)&direction, NULL, NULL, 0, NULL,
+            150.0f, D_800A1838, draw.size * 19.0f + 38.0f,
+            lengthRoll * D_800A183C + 149.0f, 50.0f, 255,
+            (s32)owner, 1, 1, 0, 8, 0, 1, 0, 0xA0038, 0.0f, 255, -1, 0, slot, context);
+        header.unk0 = 3;
+        header.unk1 = -1;
+        header.unk2 = (u32)func_150ADA20() % 5 + 4;
+        header.unk4 = 0;
+        position.unk0 = start.unk0;
+        position.unk4 = start.unk4;
+        position.unk8 = start.unk8;
+        func_151602C0(&header, &position, (u32)func_150ADA20() % 51 + 80,
+            255, 255, 255, 255, 0, 0, slot, context);
+        scale[1] = (func_150ADA68() * D_800A1840 + D_800A1844) * D_800A1848;
+        scale[0] = (func_150ADA68() * D_800A184C + 628.0f) * D_800A1850;
+        draw.count = func_150ADA20();
+        /* Advance the RNG even though the submitted intensity is fixed. */
+        func_150ADA20();
+        func_15102B38(owner, D_800A1670[side], &D_800A1640[side], &D_800A1658[side], scale,
+            draw.count % 3 + 8, 255, func_150ADA68() * 2000.0f + 2000.0f,
+            &start, 255, 0, -1, slot, context);
+    }
+    return effect;
 }
 
 /* Handle release notifications and swap the selected descriptor pair. */

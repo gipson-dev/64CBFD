@@ -59757,3 +59757,11 @@ generated_12C1E0,func_150FF840,0x1A8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_12C1E0,func_150FF840,0x1AC,0xC42C0014,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2184,Bind verified burst trace constant,,,false
 generated_12C1E0,func_150FF840,0x26C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A2188,Bind verified burst trace constant,,,false
 generated_12C1E0,func_150FF840,0x298,0xC4200018,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2188,Bind verified burst trace constant,,,false
+generated_11C2B0,func_150F03F8,0x114,0xE7A00094,0xE7A0008C,-,-,Restore attachment RNG spill offset,,,false
+generated_11C2B0,func_150F03F8,0x138,0xC7B20094,0xC7B2008C,-,-,Restore attachment RNG spill offset,,,false
+generated_11C2B0,func_150F03F8,0x210,0x24080003,0xAFA200DC,-,-,Preserve first effect handle before header initialization,,,false
+generated_11C2B0,func_150F03F8,0x214,0x240BFFFF,0x24080003,-,-,Preserve first effect handle before header initialization,,,false
+generated_11C2B0,func_150F03F8,0x218,0xAFA200DC,0x240BFFFF,-,-,Preserve first effect handle before header initialization,,,false
+generated_11C2B0,func_150F03F8,0x328,0xAFA20094,0xAFA20088,-,-,Restore attachment RNG spill offset,,,false
+generated_11C2B0,func_150F03F8,0x330,0x00000000,0xAFA20094,-,-,Restore discarded intensity draw spill,,,false
+generated_11C2B0,func_150F03F8,0x334,0x8FA80094,0x8FA80088,-,-,Restore attachment RNG spill offset,,,false

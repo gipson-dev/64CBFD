@@ -1,5 +1,13 @@
 # Documentation
 
+## Paired attachment effect - 2026-12-18
+
+[Note 3251](WORKING_NOTES/3251-game-paired-attachment-effect-match-20261218.md) covers `func_150F03F8`, which transforms a pair of attachment points and returns the first effect handle.
+
+Total **5,215 / 5,527 (94.35%)**, Game **4,542 / 4,854 (93.57%)**, zero address drift. **36 more** matches reach 95%.
+
+- [x] Check both side selections, all ten random draws, the return value and the complete 251-word slot.
+
 ## Burst and trace - 2026-12-18
 
 [Note 3250](WORKING_NOTES/3250-game-burst-trace-match-20261218.md) covers `func_150FF840`, the actor effect routine that calls the directional burst and optionally samples three points or performs a trace.
