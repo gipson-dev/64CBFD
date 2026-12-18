@@ -1,5 +1,13 @@
 # Documentation
 
+## Lens corner constructor - 2026-12-18
+
+[Note 3254](WORKING_NOTES/3254-game-lens-corner-constructor-match-20261218.md) covers `func_151CAD28`, which creates four corner sprites and an optional framebuffer lens record.
+
+Total **5,218 / 5,527 (94.41%)**, Game **4,545 / 4,854 (93.63%)**, zero address drift. **33 more** matches reach 95%.
+
+- [x] Verify four orientations, allocation failures, lens offsets and all 250 words.
+
 ## Oscillator constructor - 2026-12-18
 
 [Note 3253](WORKING_NOTES/3253-game-oscillator-constructor-match-20261218.md) covers `func_151B8DB0`, which creates an oscillating effect and attaches a child segment.

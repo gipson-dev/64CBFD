@@ -524,7 +524,7 @@ extern s32 D_80082FA0;
 void func_151C9ED4(void *);
 void func_151C9F38(void *, s32, u8, s8, u8);
 void func_151CA6A0(void *, u8);
-s32 func_151CAD28();
+void func_151CAD28(struct108 *, u8);
 void func_151CCE94(void *);
 void func_151C9DE8(void *, u8, s8, u8, s32);
 void func_151CC524(void *, s32, s32, s32, u8, u8);
@@ -631,8 +631,143 @@ void func_151C9ED4(void *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CAB78.s")
 
-s32 func_151CAD28() {
-    return 0;
+typedef struct {
+    f32 x, y, width, height;
+    u8 resource, pad11;
+    u16 lifetime, flags, value16, alpha;
+    u8 style, zero1B, value1C, zero1D, value1E, color[5];
+    u32 zero24, mask, mode, value30, value34, value38, value3C;
+    u8 zero40, value41, pad42[2], slot, tail[19];
+} CornerSprite151CAD28;
+typedef struct {
+    struct108 *owner;
+    f32 initial, range;
+    u8 first, second, tail[74];
+} CornerState151CAD28;
+typedef struct {
+    u8 pad[52];
+    f32 x, y;
+    u8 tail[324];
+} CornerView151CAD28;
+typedef struct {
+    struct108 *owner;
+    u8 *center;
+    u16 *tile;
+    s32 column, rowOffset;
+} Lens151CB110;
+typedef struct {
+    s8 kind, slot, mode, pad;
+    u16 lifetime;
+    u8 active, reserved;
+} CornerHeader151CAD28;
+
+extern u8 D_800BE616;
+extern s32 D_800BE620;
+extern CornerView151CAD28 *D_800BE628;
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+void *func_1515FF74(void *, s32, u8, s32);
+
+/* Place four corner sprites and optionally reserve the 24 by 24 lens tile. */
+void func_151CAD28(struct108 *owner, u8 alternate) {
+    CornerSprite151CAD28 desc;
+    u8 *sprite;
+    CornerState151CAD28 state;
+    CornerHeader151CAD28 header;
+
+    state.owner = owner;
+    state.initial = 0.0f;
+    state.range = 130.0f;
+    state.second = 0;
+    state.first = 0;
+    desc.height = 25.0f;
+    desc.width = 25.0f;
+    if (D_80082FA0 > 0) {
+        desc.resource = 114;
+    } else {
+        desc.resource = 101;
+    }
+    desc.lifetime = 300;
+    desc.flags = (1U << (owner->unk23D + 11)) | 0x50;
+    desc.value16 = 1;
+    desc.alpha = 255;
+    desc.style = 7;
+    desc.zero1B = 0;
+    desc.value1C = 255;
+    desc.zero1D = 0;
+    desc.value1E = 130;
+    desc.color[0] = 255;
+    desc.color[1] = 255;
+    desc.color[2] = 255;
+    desc.color[3] = 255;
+    desc.color[4] = 255;
+    desc.zero24 = 0;
+    desc.mask = 0x200004;
+    desc.mode = 0x1F0601;
+    desc.value30 = 8;
+    desc.value34 = 68;
+    desc.value38 = 128;
+    desc.value3C = 32;
+    desc.zero40 = 0;
+    desc.value41 = 10;
+    desc.slot = owner->unk23D;
+
+    /* Bits 1 and 2 select the orientation for each corner. */
+    desc.flags &= 0xFFF9;
+    desc.flags |= 6;
+    desc.x = 25.0f;
+    desc.y = 25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 4;
+    desc.x = -25.0f;
+    desc.y = 25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 0;
+    desc.x = -25.0f;
+    desc.y = -25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 2;
+    desc.x = 25.0f;
+    desc.y = -25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    /* Framebuffer callback func_151CB110 uses the tile after the link. */
+    if (!D_800BE616) {
+        Lens151CB110 link;
+        u8 *record;
+
+        link.owner = owner;
+        link.center = (u8 *)&D_800BE628[owner->unk23D];
+        link.column = (s32)(((CornerView151CAD28 *)link.center)->x - 12.0f);
+        link.rowOffset = (s32)(((CornerView151CAD28 *)link.center)->y - 12.0f) * D_800BE620;
+        header.kind = 14;
+        header.slot = -1;
+        header.mode = 1;
+        header.lifetime = 300;
+        header.active = 1;
+        record = func_1515FF74(&header, 0x498, 255, 1);
+        if (record != NULL) {
+            link.tile = (u16 *)(record + 0x30);
+            memcpy(record + 0x18, &link, sizeof(link));
+        }
+    }
 }
 
 extern f32 fabsf(f32);
@@ -640,15 +775,7 @@ extern f32 fabsf(f32);
 #pragma intrinsic (fabsf)
 #endif
 extern u8 D_800BEAC0, D_800BEAC1, D_800BEAC2;
-extern s32 D_800BE620;
 f32 func_15145A0C(f32, f32, f32);
-
-typedef struct {
-    s32 unused;
-    u8 *center;
-    u16 *tile;
-    s32 column, rowOffset;
-} Lens151CB110;
 
 typedef struct FrameEffectNode1515FDA0 FrameEffectNode1515FDA0;
 
