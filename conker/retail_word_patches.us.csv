@@ -61048,3 +61048,44 @@ generated_139FC0,func_1510D404,0x128,0xAE3E0000,0xAE360000,-,-,Preserve resource
 generated_139FC0,func_1510D404,0x168,0x8EC60000,0x8EE60000,-,-,Preserve resource loop register allocation,,,false
 generated_139FC0,func_1510D404,0x18C,0x03374024,0x033E4024,-,-,Preserve resource loop register allocation,,,false
 generated_139FC0,func_1510D404,0x1C0,0x560BFFCA,0x5570FFCA,-,-,Preserve resource loop register allocation,,,false
+game_15B200,func_1512DEA4,0x038,0x03A01025,0x03A01025,-,-,Fold the guest offset base into stack-relative accesses,,,true
+game_15B200,func_1512DEA4,0x044,0x24420054,0x24420054,-,-,Fold the guest offset base into stack-relative accesses,,,true
+game_15B200,func_1512DEA4,0x03C,0x46089281,0x24010001,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x040,0x46108182,0x46089281,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x048,0x24010001,0x46108182,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x04C,0xE7AA0038,0x26300870,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x050,0xC7AA0038,0x3C054120,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x054,0x26300870,0xE7AA0028,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x058,0x3C054120,0xC7AA0028,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x05C,0x46062200,0x3C073F19,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x060,0x460A5102,0x46062200,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x064,0xC6260880,0x460A5102,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x068,0x3C073F19,0xC6260880,-,-,Schedule distance calculation and place the temporary at SP plus 40,,,false
+game_15B200,func_1512DEA4,0x07C,0x46025200,0x460A1200,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x090,0x460E3280,0x46067280,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x09C,0x46122180,0x46049180,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x0A4,0xE44A0004,0xE7AA0058,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x0A8,0x92230870,0x92220870,-,-,Reuse V0 for the camera kind after folding the offset base,,,false
+game_15B200,func_1512DEA4,0x0AC,0x5060000C,0x5040000C,-,-,Reuse V0 for the camera kind after folding the offset base,,,false
+game_15B200,func_1512DEA4,0x0B4,0x10610012,0x10410012,-,-,Reuse V0 for the camera kind after folding the offset base,,,false
+game_15B200,func_1512DEA4,0x0C0,0x10610018,0x10410018,-,-,Reuse V0 for the camera kind after folding the offset base,,,false
+game_15B200,func_1512DEA4,0x0CC,0x1061001D,0x1041001D,-,-,Reuse V0 for the camera kind after folding the offset base,,,false
+game_15B200,func_1512DEA4,0x0E4,0x46004102,0x46080102,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x0E8,0xE4440000,0xE7A40054,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x0F4,0x46005202,0x460A0202,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x0FC,0xE4480008,0xE7A8005C,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x10C,0x46003282,0x46060282,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x110,0xE44A0000,0xE7AA0054,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x118,0x46004102,0x46080102,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x120,0xE4440008,0xE7A4005C,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x12C,0x46003282,0x46060282,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x130,0xE44A0000,0xE7AA0054,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x138,0x46004102,0x46080102,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x140,0xE4440008,0xE7A4005C,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x150,0x46005202,0x460A0202,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x154,0xE4480000,0xE7A80054,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x160,0x46003282,0x46060282,-,-,Preserve floating operand order on the camera line,,,false
+game_15B200,func_1512DEA4,0x164,0xE44A0008,0xE7AA005C,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x16C,0xC4440000,0xC7A40054,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x180,0xC4480004,0xC7A80058,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false
+game_15B200,func_1512DEA4,0x190,0xC44A0008,0xC7AA005C,-,-,Fold V0 plus displacement into SP plus 84 and displacement,,,false

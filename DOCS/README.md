@@ -1,5 +1,13 @@
 # Documentation
 
+## Line camera - 2026-12-18
+
+[Note 3300](WORKING_NOTES/3300-game-line-camera-match-20261218.md) covers `func_1512DEA4`. The camera update now preserves the incoming guest stack offsets used for kinds 4 through 255. All 166 instructions and the alignment word match retail.
+
+Total **5,263 / 5,526 (95.24%)**, Game **4,590 / 4,853 (94.58%)**, zero address drift. **263** Game functions remain.
+
+- [x] Verify the dispatcher, snap and smoothing paths, and inherited offsets for every kind byte.
+
 ## Resource cleanup - 2026-12-18
 
 [Note 3299](WORKING_NOTES/3299-game-resource-cleanup-match-20261218.md) covers `func_1510D404`. The cleanup loop now matches the retail 96-byte frame and 129-word length. IDO emits 85 matching words directly and 44 guarded adjustments complete the match.
