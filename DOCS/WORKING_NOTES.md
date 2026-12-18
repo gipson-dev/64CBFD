@@ -1,5 +1,13 @@
 # Working Notes
 
+## Arc burst - 2026-12-17
+
+[Note 3231](WORKING_NOTES/3231-game-arc-burst-match-20261217.md) covers `func_150FCBC0`, which draws a midpoint effect and emits three or four bursts along the selected arc.
+
+Total **5,195 / 5,527 (93.99%)**, Game **4,522 / 4,854 (93.16%)**, zero address drift. **56 more** matches reach 95%.
+
+- [x] Match all 215 instructions directly from C and verify random draw order for all three indices.
+
 ## Scene strip setup - 2026-12-17
 
 [Note 3230](WORKING_NOTES/3230-game-scene-strip-setup-match-20261217.md) covers `func_1500FA64`, which submits four strips, issues five spawn requests and copies eight scene bytes to floating-point globals.
