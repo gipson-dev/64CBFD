@@ -59478,3 +59478,20 @@ generated_EE710,func_150C1260,0x29C,0xC7B0012C,0xC7B2012C,-,-,Exchange f16 and f
 generated_EE710,func_150C1260,0x2A4,0x46160482,0x46160402,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
 generated_EE710,func_150C1260,0x2BC,0x46180482,0x46180402,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
 generated_EE710,func_150C1260,0x2C0,0xC7B00134,0xC7B20134,-,-,Exchange f16 and f18 for the ring offsets and attachment coordinates,,,false
+generated_1BA1D0,func_1518CD20,0x84,0x1B2000F3,0x1B2000F4,-,-,Keep the original exit across the loop delay slot,,,false
+generated_1BA1D0,func_1518CD20,0xD8,0x124000DE,0x124000DF,-,-,Keep the original exit across the loop delay slot,,,false
+generated_1BA1D0,func_1518CD20,0xE0,0x504000DD,0x504000DE,-,-,Keep the original exit across the loop delay slot,,,false
+generated_1BA1D0,func_1518CD20,0x100,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x104,0xC43404D0,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x1A8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x1AC,0xC42A04D4,0xC42A0004,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x1B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x1B4,0xC43004D8,0xC4300008,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x254,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x298,0xC43604DC,0xC436000C,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A7450,Bind spray constants after the existing jump tables to their retail pool,,,false
+generated_1BA1D0,func_1518CD20,0x43C,0x00147C00,0x26310001,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
+generated_1BA1D0,func_1518CD20,0x440,0x26310001,0x00147C00,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
+generated_1BA1D0,func_1518CD20,0x444,0x000FA403,0x0011CC00,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
+generated_1BA1D0,func_1518CD20,0x448,0x0011CC00,0x000FA403,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
+generated_1BA1D0,func_1518CD20,0x44C,0x1E80FF9B,0x00198C03,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
+generated_1BA1D0,func_1518CD20,0x450,0x00198C03,0x5E80FF9B,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,0x8FA30104,,false

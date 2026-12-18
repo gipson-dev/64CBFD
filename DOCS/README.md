@@ -1,5 +1,13 @@
 # Documentation
 
+## Semicircle particle spray - 2026-12-17
+
+[Note 3223](WORKING_NOTES/3223-game-semicircle-spray-match-20261217.md) covers `func_1518CD20`, which transforms a semicircle and its center before emitting 25 to 35 particles.
+
+Total **5,187 / 5,527 (93.85%)**, Game **4,514 / 4,854 (93.00%)**, zero address drift. **64 more** matches reach 95%.
+
+- [x] Verify allocation failures, transformed positions, descriptor fields, payload copies and all 308 existing jump-table entries.
+
 ## Fragment scatter - 2026-12-17
 
 [Note 3222](WORKING_NOTES/3222-game-fragment-scatter-match-20261217.md) covers `func_1518B6B0`, which scatters model fragments and submits a second effect at the original position.
