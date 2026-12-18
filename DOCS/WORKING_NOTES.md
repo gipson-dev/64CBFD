@@ -1,5 +1,13 @@
 # Working Notes
 
+## Impact effects - 2026-12-18
+
+[Note 3272](WORKING_NOTES/3272-game-impact-effect-match-20261218.md) covers `func_150B06B0`. Both impact paths match all 236 words.
+
+Total **5,236 / 5,527 (94.73%)**, Game **4,563 / 4,854 (94.00%)**, zero address drift. **15 more** matches reach 95%.
+
+- [x] Verify the raised hit point, model burst parameters and both trail selectors.
+
 ## Text window constructor - 2026-12-18
 
 [Note 3271](WORKING_NOTES/3271-game-text-window-match-20261218.md) covers `func_1516A7B0`. The constructor matches 176 words. The measurement helper `func_150428D4` remains a placeholder.

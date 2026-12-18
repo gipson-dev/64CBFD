@@ -1,6 +1,7 @@
 #include <ultra64.h>
+#include "structs.h"
 
-/* Non-matching placeholders for the text-only asm slice asm/DDB60.s. */
+/* Impact effects and edge sampling from asm/DDB60.s. */
 
 void func_150B0C58(u8 *arg0, u8 arg1, s32 arg2);
 void *func_15149130(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4,
@@ -13,8 +14,149 @@ typedef struct {
     f32 value;
 } OwnerPayload;
 
-s32 func_150B06B0() {
-    return 0;
+typedef struct {
+    struct17 point;
+    f32 timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
+    s16 countBase, countRange, requestSelectorBase, requestSelectorRange, durationBase, durationRange, modeBase, modeRange;
+    u8 selector, pad[3];
+    f32 chance;
+    s16 first, second;
+    s32 request;
+} ImpactTrail;
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread, alternateChance;
+    u8 identity;
+} ExtendedPointConfiguration161520;
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} BurstConfiguration15152190;
+typedef struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags;
+    u8 state;
+    u16 pad1E;
+    s32 value;
+} HeightResult71820;
+typedef struct HeightActor71820 HeightActor71820;
+void func_1504715C(HeightResult71820 *, HeightActor71820 *);
+/* The retail call passes the surface in a2 and a byte in a3. Other
+ * callers declare the same two arguments as full 32-bit words. */
+#if defined(__sgi) && !defined(__GNUC__)
+void func_15153F18(void *, void *, HeightResult71820 *, u8, s32);
+#define TRAIL_SURFACE_150B06B0(p) (p)
+#else
+void func_15153F18(void *, void *, s32, s32, s32);
+#define TRAIL_SURFACE_150B06B0(p) ((s32)(p))
+#endif
+s16 func_15143E24(struct127 *);
+void func_151C329C(struct17 *, u8, s32);
+void func_15152190(BurstConfiguration15152190 *, s32 *, f32 *, s32, f32, u8, u8, s32);
+extern s32 D_8009F810[], D_8009F818[];
+extern f32 D_8009F814[], D_8009F81C[];
+extern const f32 D_8009F820, D_8009F824, D_8009F828, D_8009F82C;
+extern const f32 D_8009F830, D_8009F834, D_8009F838, D_8009F83C;
+extern const f32 D_8009F840, D_8009F844, D_8009F848, D_8009F84C;
+extern const f32 D_8009F850, D_8009F854, D_8009F858, D_8009F85C;
+
+/* Emit an impact burst. The alternate actor type uses a raised point instead of trails. */
+void func_150B06B0(u8 *actor, struct127 *direction, u8 channel, s32 context) {
+    struct17 origin;
+    s8 angle;
+    HeightResult71820 surface;
+    struct17 point;
+    BurstConfiguration15152190 raised;
+    BurstConfiguration15152190 normal;
+    ImpactTrail trail;
+    s16 angles[4];
+
+    origin.unk0 = *(f32 *)(actor + 0x14);
+    origin.unk4 = *(f32 *)(actor + 0x18);
+    origin.unk8 = *(f32 *)(actor + 0x1C);
+    angle = func_15143E24(direction) + 64;
+    func_1504715C(&surface, (HeightActor71820 *)actor);
+    if (actor[4] == 0xA6) {
+        point.unk0 = origin.unk0;
+        point.unk4 = origin.unk4 + 50.0f;
+        point.unk8 = origin.unk8;
+        func_151C329C(&point, channel, context);
+        raised.count = 10;
+        raised.countRange = 10;
+        raised.position = origin;
+        raised.angle = angle - 40;
+        raised.angleRange = 80;
+        raised.pitch = -45;
+        raised.pitchRange = 26;
+        raised.speed = 7.0f;
+        raised.speedRange = 17.0f;
+        raised.vertical = D_8009F820;
+        raised.verticalRange = D_8009F824;
+        raised.lifetime = 25;
+        raised.lifetimeRange = 25;
+        raised.scale = D_8009F828;
+        raised.scaleRange = D_8009F82C;
+        raised.spread = D_8009F830;
+        func_15152190(&raised, D_8009F810, D_8009F814, 1, 0.0f, 0, channel, context);
+    } else {
+        normal.count = 10;
+        normal.countRange = 10;
+        normal.position = origin;
+        normal.angle = angle - 40;
+        normal.angleRange = 80;
+        normal.pitch = -21;
+        normal.pitchRange = 13;
+        normal.speed = 7.0f;
+        normal.speedRange = 17.0f;
+        normal.vertical = D_8009F834;
+        normal.verticalRange = D_8009F838;
+        normal.lifetime = 25;
+        normal.lifetimeRange = 25;
+        normal.scale = D_8009F83C;
+        normal.scaleRange = D_8009F840;
+        normal.spread = D_8009F844;
+        func_15152190(&normal, D_8009F818, D_8009F81C, 1, 0.0f, 0, channel, context);
+
+        /* Reuse the surface and position for both trail selectors. */
+        trail.point = origin;
+        trail.timeBase = D_8009F848;
+        trail.timeRange = D_8009F84C;
+        trail.scaleBase = D_8009F850;
+        trail.scaleRange = D_8009F854;
+        trail.radiusBase = D_8009F858;
+        trail.radiusRange = D_8009F85C;
+        trail.countBase = 7;
+        trail.countRange = 3;
+        angles[0] = angle - 60;
+        angles[1] = 120;
+        angles[2] = -30;
+        angles[3] = 16;
+        trail.requestSelectorBase = 3;
+        trail.requestSelectorRange = 2;
+        trail.durationBase = 20;
+        trail.durationRange = 20;
+        trail.modeBase = 155;
+        trail.modeRange = 100;
+        trail.first = 16;
+        trail.second = 15;
+        trail.request = 0;
+        trail.selector = 0;
+        trail.chance = 0.5f;
+        func_15153F18(angles, &trail, TRAIL_SURFACE_150B06B0(&surface), channel, context);
+        trail.selector = 1;
+        func_15153F18(angles, &trail, TRAIL_SURFACE_150B06B0(&surface), channel, context);
+    }
 }
 
 f32 func_150ADA68(void);

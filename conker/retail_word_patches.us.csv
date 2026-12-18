@@ -59980,3 +59980,37 @@ generated_197C20,func_1516A7B0,0x174,0x27A7003C,0x27A70038,-,-,Move three privat
 generated_197C20,func_1516A7B0,0x178,0x8FB80044,0x8FB80040,-,-,Move three private text measurement slots down one word,,,false
 generated_197C20,func_1516A7B0,0x198,0x8FB90040,0x8FB9003C,-,-,Move three private text measurement slots down one word,,,false
 generated_197C20,func_1516A7B0,0x1A0,0x8FB90040,0x8FB9003C,-,-,Move three private text measurement slots down one word,,,false
+generated_DDB60,func_150B06B0,0x270,0x27AC0134,0x27B00044,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x274,0x8D810000,0x27AC0134,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x278,0x27B00044,0x8D810000,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x280,0xAE010000,0x240A0003,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x284,0x8D990004,0xAE010000,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x288,0x240A0003,0x8D990004,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x290,0xAE190004,0x240EFFE2,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x294,0x8D810008,0xAE190004,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x298,0x240EFFE2,0x8D810008,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2A0,0xAE010008,0x240D0003,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2A4,0x3C010000,0xAE010008,R_MIPS_HI16:D_8009F848,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2A8,0xC4240000,0x3C010000,R_MIPS_LO16:D_8009F848,R_MIPS_HI16:D_8009F848,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2AC,0x3C010000,0xC4240000,R_MIPS_HI16:D_8009F84C,R_MIPS_LO16:D_8009F848,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2B0,0xC4260000,0x3C010000,R_MIPS_LO16:D_8009F84C,R_MIPS_HI16:D_8009F84C,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2B4,0x3C010000,0xC4260000,R_MIPS_HI16:D_8009F850,R_MIPS_LO16:D_8009F84C,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2B8,0xC4280000,0x3C010000,R_MIPS_LO16:D_8009F850,R_MIPS_HI16:D_8009F850,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2BC,0x3C010000,0xC4280000,R_MIPS_HI16:D_8009F854,R_MIPS_LO16:D_8009F850,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2C0,0xC42A0000,0x3C010000,R_MIPS_LO16:D_8009F854,R_MIPS_HI16:D_8009F854,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2C4,0x83A80133,0xC42A0000,-,R_MIPS_LO16:D_8009F854,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2C8,0x3C010000,0x83A80133,R_MIPS_HI16:D_8009F858,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2CC,0xC4300000,0x3C010000,R_MIPS_LO16:D_8009F858,R_MIPS_HI16:D_8009F858,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2D0,0x3C010000,0xC4300000,R_MIPS_HI16:D_8009F85C,R_MIPS_LO16:D_8009F858,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2D4,0xC4320000,0x3C010000,R_MIPS_LO16:D_8009F85C,R_MIPS_HI16:D_8009F85C,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2D8,0x2509FFC4,0xC4320000,-,R_MIPS_LO16:D_8009F85C,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2DC,0x3C013F00,0x2509FFC4,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2E0,0xE7A40050,0x3C013F00,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2E4,0x44812000,0xE7A40050,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2E8,0xA7AB0068,0x44812000,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2EC,0xA7AA006A,0xA7AB0068,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2F0,0xA7A9003C,0xA7AA006A,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2F4,0xA7AF003E,0xA7A9003C,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x2F8,0x240D0003,0xA7AF003E,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x34C,0x02002825,0x27A4003C,-,-,Schedule independent trail address and immediate loads,,,false
+generated_DDB60,func_150B06B0,0x350,0x27A4003C,0x02002825,-,-,Schedule independent trail address and immediate loads,,,false
