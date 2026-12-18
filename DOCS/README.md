@@ -1,5 +1,13 @@
 # Documentation
 
+## Damped effect constructor - 2026-12-18
+
+[Note 3252](WORKING_NOTES/3252-game-damped-effect-constructor-match-20261218.md) covers `func_151875E0`, which allocates twelve records for the existing damped effect update and draw routines.
+
+Total **5,216 / 5,527 (94.37%)**, Game **4,543 / 4,854 (93.59%)**, zero address drift. **35 more** matches reach 95%.
+
+- [x] Verify both allocation failures, the three record groups, four caller sites and all 230 words.
+
 ## Paired attachment effect - 2026-12-18
 
 [Note 3251](WORKING_NOTES/3251-game-paired-attachment-effect-match-20261218.md) covers `func_150F03F8`, which transforms a pair of attachment points and returns the first effect handle.

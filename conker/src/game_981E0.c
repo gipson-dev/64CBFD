@@ -843,7 +843,7 @@ void func_1506DE04(void) {
 }
 
 extern f32 D_80099D8C, D_80099D90, D_80099D94;
-s32 func_151875E0(f32, f32, f32, s32, s32, s32, f32, f32);
+void func_151875E0(f32, f32, f32, s32, s32, s32, f32, f32);
 void func_1516F1C0(s32, s32, s32, s32);
 void func_1516F2F8(s32, s32, s32, s32, s32, s32);
 void func_150AFE64(s32);

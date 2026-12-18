@@ -488,8 +488,58 @@ s32 func_151873E4(s32 x, s32 z, s32 halfSize, ClipVertex *out,
     return outCount;
 }
 
-s32 func_151875E0() {
-    return 0;
+void *func_15167A68(s32, s32, s32, s32, u8, u8);
+s32 allocate_memory(s32, s32, s32, s32);
+s32 func_150ADA20(void);
+
+/* Create three groups of four records for the damped effect. */
+void func_151875E0(f32 x, f32 y, f32 z, s32 step, s32 lifetime, s32 mask, f32 radial, f32 axial) {
+    TimedDampedEffect1B1600 *effect;
+    s32 i;
+
+    effect = func_15167A68(6, 0, sizeof(*effect), 1, 255, 1);
+    if (effect != NULL) {
+        effect->records = (DampedEffectRecord1B1600 *)allocate_memory(sizeof(*effect->records) * 12, 1, 2, 1);
+        if (effect->records == NULL) {
+            func_1516972C((struct102 *)effect);
+            return;
+        }
+        effect->x = x;
+        effect->y = y;
+        effect->z = z;
+        effect->age = 0;
+        effect->lifetime = lifetime;
+        effect->radialScale = radial;
+        effect->axialScale = axial;
+
+        /* Retail converts wrapped unsigned angles to float, including negative offsets. */
+        for (i = 0; i < 12; i++) {
+            if (i < 4) {
+                effect->records[i].rx = 7 - ((u32)func_150ADA20() & 15);
+                effect->records[i].ry = 0.0f;
+                effect->records[i].rz = ((u32)func_150ADA20() & 63) + (i * 90 - 30);
+                effect->records[i].alternate = 0;
+            } else if (i < 8) {
+                effect->records[i].rx = 0.0f;
+                effect->records[i].ry = ((u32)func_150ADA20() & 63) + (i * 90 - 570);
+                effect->records[i].rz = 7 - ((u32)func_150ADA20() & 15);
+                effect->records[i].alternate = 0;
+            } else {
+                effect->records[i].rx = ((u32)func_150ADA20() & 63) + (i * 90 - 30);
+                effect->records[i].ry = 97 - ((u32)func_150ADA20() & 15);
+                effect->records[i].rz = 0.0f;
+                effect->records[i].alternate = 1;
+            }
+            if (step >= 4) {
+                effect->records[i].baseIncrement = (u32)func_150ADA20() % (step >> 2) + step;
+            } else {
+                effect->records[i].baseIncrement = step;
+            }
+            effect->records[i].accumulated = (u32)func_150ADA20() & 15;
+            effect->records[i].elapsed = 0;
+            effect->records[i].duration = lifetime - (func_150ADA20() & mask);
+        }
+    }
 }
 
 /* Advance twelve damped records; release the buffer and actor after expiry. */
