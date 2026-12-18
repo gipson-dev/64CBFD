@@ -59422,3 +59422,19 @@ generated_1B8F40,func_1518C0B8,0x140,0x4501000C,0x4501000D,-,-,Keep branch targe
 generated_1B8F40,func_1518C0B8,0x168,0x46088302,0x46088302,-,-,Restore multiply scheduling nop,0x00000000,,false
 generated_1B8F40,func_1518C0B8,0x420,0x240F0002,0x240D0003,-,-,Order independent mode constants,,,false
 generated_1B8F40,func_1518C0B8,0x424,0x240D0003,0x240F0002,-,-,Order independent mode constants,,,false
+generated_10E240,func_150E0D90,0xE0,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0xE8,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x134,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x138,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x144,0x14410005,0x14610005,-,-,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x154,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x158,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x160,0x5441000A,0x5461000A,-,-,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x17C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x184,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x18C,0x1441002A,0x1461002A,-,-,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x20C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x214,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x220,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x234,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
+generated_10E240,func_150E0D90,0x23C,0x1441001F,0x1461001F,-,-,Use retail v1 for the level ID across state and script checks,,,false

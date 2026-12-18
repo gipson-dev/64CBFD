@@ -1,5 +1,13 @@
 # Documentation
 
+## Level-specific actor flags - 2026-12-17
+
+[Note 3218](WORKING_NOTES/3218-game-level-state-flags-match-20261217.md) covers `func_150E0D90`, the slot 12 callback for actor state 8 and level-specific script flags. All three routines in `generated_10E240.c` now match.
+
+Total **5,182 / 5,527 (93.76%)**, Game **4,509 / 4,854 (92.89%)**, zero address drift. **69 more** matches reach 95%.
+
+- [x] Verify state transitions, the level ID register and script flags for levels 27, 30 and 47.
+
 ## Actor segment projection - 2026-12-17
 
 [Note 3217](WORKING_NOTES/3217-game-segment-projection-match-20261217.md) covers `func_150F6B00`, the slot 23 actor callback that projects the actor position onto a segment and submits three integer coordinates.

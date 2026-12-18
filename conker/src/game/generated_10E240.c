@@ -1,10 +1,74 @@
 #include <ultra64.h>
 #include "structs.h"
 
-/* Pending recovery of the callback preceding the preset factory. */
+extern s32 D_800BE9F0;
+s32 func_1509BE40(s32 count, ...);
+void func_1509BFB0(s32 count, s32, s32, ...);
+s32 func_15123934(struct108 *, s32, s32, s32, s32);
+s32 func_151239CC(struct108 *, s32);
+void func_15124B18(struct108 *);
 
-s32 func_150E0D90() {
-    return 0;
+/* Update state 8 and apply the level-specific script flags for callback slot 12. */
+void func_150E0D90(struct108 *actor) {
+    if (actor->unk23E == 9) {
+        if (D_800BE9F0 == 30) {
+            func_1509BFB0(0, 0x4044, 1);
+        }
+        if (actor->unk2C != 0x100 && !actor->unk6C8) {
+            if (func_15123934(actor, 8, 0, 0, 0)) {
+                actor->unk84 |= 0x300000;
+                actor->unk84 &= ~4;
+                actor->unk1B4 = 1;
+                actor->unk1E0 = 3;
+                func_15124B18(actor);
+            }
+            actor->unk348 = 125.0f;
+            actor->unk34C = 125.0f;
+            actor->unk374 = 220.0f;
+            actor->unk190 = 30.0f;
+        } else {
+            actor->unk190 = 0.0f;
+        }
+    } else {
+        if (actor->unk2C == 8 && !actor->unk6C8 && func_151239CC(actor, 0)) {
+            actor->unk34C = 110.0f;
+            actor->unk348 = 110.0f;
+            actor->unk374 = 300.0f;
+        }
+        if (D_800BE9F0 == 30) {
+            func_1509BFB0(0, 0x4044, 0);
+        }
+    }
+
+    if (D_800BE9F0 == 47) {
+        actor->unk84 &= 0x7FFFFFFF;
+    } else if (D_800BE9F0 == 30) {
+        if (func_1509BE40(1, 0x4042, 6, 0x9000)) {
+            actor->unk84 &= 0x7FFFFFFF;
+        } else {
+            actor->unk84 |= 0x80000000;
+        }
+        if (func_1509BE40(1, 0x4044, 6, 0x2000)) {
+            actor->unk84 |= 0x20001010;
+            actor->unk84 &= ~8;
+        } else {
+            actor->unk84 &= ~0x20001010;
+            actor->unk84 |= 8;
+        }
+    }
+
+    if (D_800BE9F0 == 27) {
+        if (func_1509BE40(1, 0x406E, 6, 0x9000)) {
+            actor->unk84 |= 0x200;
+        } else {
+            actor->unk84 &= ~0x200;
+        }
+        if (func_1509BE40(1, 0x406F, 6, 0x9000)) {
+            actor->unk84 |= 0x80000000;
+        } else {
+            actor->unk84 &= 0x7FFFFFFF;
+        }
+    }
 }
 
 typedef struct {u8 pad0[0x10];s16 x;u8 pad12[2];s16 y;} PresetHeader;
