@@ -5,8 +5,9 @@
 #include "structs.h"
 extern struct127 D_800CC2D0[];
 extern f32 D_800D1550[];
-/* The retail store alias is player zero's Y coordinate. */
-extern f32 D_800CC2E8;
+/* D_800CC2E8 starts at player zero's Y coordinate, with a 0x32C actor stride. */
+typedef struct { f32 y; u8 pad[808]; } PlayerY150B1484;
+extern PlayerY150B1484 D_800CC2E8[];
 extern f32 D_8009F8A0, D_8009F8A4, D_8009F8A8;
 extern f32 D_8009F8AC, D_8009F8B0, D_8009F8B4, D_8009F8B8;
 f32 func_1505A6F8(struct127 *, struct127 *);
@@ -40,7 +41,7 @@ void func_150B10F0(struct127 *actor) {
                                  D_800CC2D0[0].z_position - savedZ.value, 0);
             remaining = D_8009F8AC - distance;
             if (remaining > D_8009F8B0) {
-                D_800CC2E8 = D_800CC2D0[0].y_position -
+                D_800CC2E8[0].y = D_800CC2D0[0].y_position -
                     ((remaining - 820.0f) * D_8009F8B4) * D_800D1550[0];
             }
             func_1505A184((u16)(angle - 0x3000),
@@ -88,8 +89,60 @@ void func_150B12FC(struct127 *actor) {
 }
 
 
-s32 func_150B1484() {
-    return 0;
+typedef struct { u8 pad[8]; s16 y; u8 tail[38]; } Height150B1484;
+extern Height150B1484 *D_800D20FC;
+void func_150585F0(struct127 *, f32);
+s32 func_15052760(struct127 *, s16);
+
+/* Track the selected height unless stunned. Mode 14 uses the flight
+ * duration to reach the selected player's height plus a signed offset. */
+void func_150B1484(struct127 *actor) {
+    s16 oldAngle;
+    f32 height, duration, rate, limit;
+    s32 offset;
+    oldAngle = (s16)actor->unk76;
+    actor->unk80 = 10;
+    if (!actor->stunned) {
+        height = D_800D20FC[actor->unk13F].y + 210.0f;
+        if (!(actor->unk22C & 8)) {
+            if (actor->unk223 != 3) actor->unkB8 = actor->y_velocity * -0.5f;
+            else actor->unkB8 = 0.0f;
+        }
+        if (actor->unk223 == 14) {
+            duration = func_1505A6F8(&D_800CC2D0[actor->unk222], actor) / actor->xz_velocity;
+            actor->y_velocity = (D_800CC2E8[actor->unk222].y + (s16)actor->unk224 - actor->y_position) / duration;
+            actor->gravity = 0.0f;
+        } else {
+            if (actor->unk223 == 1) height = D_800CC2E8[0].y + 210.0f;
+            offset = (s16)actor->unk224;
+            if (offset) {
+                if (offset == 10000) {
+                    height = ((s16 *)D_800D2104[actor->unk13F])[actor->unk21E * 4 + 5];
+                } else if (actor->id == 0x50 || actor->id == 5 || actor->id == 0xAD || actor->id == 0xAE || actor->id == 0xAF) {
+                    height = offset * 8;
+                } else {
+                    height = offset * 8 + actor->unk180;
+                }
+            }
+            if (!(actor->unk100 & 0x40)) {
+                if (actor->id == 0x44) {
+                    height = ((s16 *)D_800D2104[actor->unk13F])[actor->unk21E * 4 + 5];
+                    rate = 3.0f;
+                    limit = 12.0f;
+                } else {
+                    rate = 5.0f;
+                    limit = 35.0f;
+                }
+                func_15058EA4(actor, height, rate, height, -rate, limit, -limit);
+            }
+        }
+        func_15056B08((s32)actor);
+    } else func_150585F0(actor, 0.05f);
+    actor->unk40 = (s16)(actor->unk7A + 0x4000) * 0.0054931640625f;
+    func_15059140(actor);
+    if (actor->id == 5 || actor->id == 0xAD || actor->id == 0xAE || actor->id == 0xAF || actor->id == 0x44)
+        func_15052760(actor, oldAngle);
+    if (!func_150535F4(actor)) func_1502178C(actor, 0, -1);
 }
 
 extern f32 D_8009F8C4, D_8009F8C8;

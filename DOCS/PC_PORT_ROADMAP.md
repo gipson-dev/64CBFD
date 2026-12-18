@@ -32,6 +32,14 @@ Total **5,243 / 5,527 (94.86%)**, Game **4,570 / 4,854 (94.15%)**, zero address 
 
 - [x] Verify both callers, signed zero handling, alternate follow-up, sound coordinates and random draw order.
 
+## Flight height - 2026-12-18
+
+[Note 3289](WORKING_NOTES/3289-game-flight-height-match-20261218.md) covers `func_150B1484`. The flight callback matches all 214 words with 111 direct words and 103 guards.
+
+Total **5,253 / 5,527 (95.04%)**, Game **4,580 / 4,854 (94.36%)**, zero address drift. **274** Game functions remain.
+
+- [x] Verify height selection, mode 14 flight, stun handling and saved movement angle.
+
 ## Velocity and sound - 2026-12-18
 
 [Note 3288](WORKING_NOTES/3288-game-velocity-sound-match-20261218.md) covers `func_1511650C`. The velocity and sound routine matches all 223 words with 191 direct words and 32 guarded floating-point register changes.
