@@ -79,7 +79,7 @@ struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
 s32 func_15162510(struct225 *state);
 struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category);
 s32 func_15162B28(struct225 *);
-s32 func_151630F4();
+s32 func_151630F4(struct225 *);
 s32 func_15163504(struct225 *arg0);
 s32 func_151638E0(struct225 *state);
 void func_15163FEC(void *, void *, u8);
@@ -1117,10 +1117,48 @@ struct225 *func_15162FAC(s32 arg0, u8 arg1, u8 arg2, u8 arg3, s16 arg4, s8 arg5,
     return temp_v0;
 }
 
-// big one
-/* Non-matching C placeholders for asm/nonmatchings/game_18D770/func_151630F4.s. */
-s32 func_151630F4() {
-    return 0;
+s32 func_151EF610(void);
+
+/* Update the burst timer and decay the output between pulses. */
+s32 func_151630F4(struct225 *record) {
+    struct241 *state;
+    s32 ticks;
+    volatile s32 savedOffset;
+    volatile s32 savedScale;
+
+    state = (struct241 *)&record->unk18;
+    if (((u8 *)record->unk14)[9] == 1) {
+        return 1;
+    }
+    /* Publish the current byte before applying one decay step per tick. */
+    ((u8 *)record->unk14)[0x2F] = (u32)state->unk0;
+    ticks = D_800BE9E4;
+    while (ticks != 0) {
+        state->unk0 -= state->unk0 * state->unk4;
+        ticks--;
+    }
+    if (state->unk14 > 0) {
+        state->unk20 -= D_800BE9A4;
+        if (state->unk20 < 0.0f) {
+            state->unk0 = func_150ADA68() * state->unk30 + state->unk2C;
+            state->unk20 = func_150ADA68() * state->unk28 + state->unk24;
+            /* Retail writes both stack locals before querying the status flags.
+             * Neither local is a pointer argument to func_1000E770. */
+            ticks = func_151EF610() % 1200 + state->unk14 * 800 - 2400;
+            savedScale = 60 - state->unk14 * 10;
+            savedOffset = ticks;
+            func_1000E770(0, 0);
+            state->unk14--;
+        }
+    } else {
+        state->unk8 -= D_800BE9A4;
+        if (state->unk8 < 0.0f) {
+            state->unk14 = (u32)func_150ADA20() % (state->unk1C + 1) + state->unk18;
+            state->unk20 = 0.0f;
+            state->unk8 = func_150ADA68() * state->unk10 + state->unkC;
+        }
+    }
+    return 1;
 }
 struct225 *func_15163414(Header *header, f32* arg1, f32* arg2, f32* arg3, s8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 argA, u8 argB, s32 argC, u8 argD, s32 argE) {
     struct225 *temp_v0;

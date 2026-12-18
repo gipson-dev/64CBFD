@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Burst timer and decay - 2026-12-18
+
+[Note 3306](WORKING_NOTES/3306-game-burst-timer-match-20261218.md) covers `func_151630F4`. This callback publishes the current value before decay and schedules the next group of pulses. The 200-word slot matches with 47 guards and two inserted no-ops.
+
+Total **5,269 / 5,526 (95.35%)**, Game **4,596 / 4,853 (94.70%)**, zero address drift. **257** Game functions remain.
+
+- [x] Verify the decay loop, strict timer thresholds and status query.
+- [ ] Check visible timing in the running port.
+
 ## Composite effect emitter - 2026-12-18
 
 [Note 3305](WORKING_NOTES/3305-game-composite-emitter-match-20261218.md) covers `func_1515D130`. The two emission profiles now drive composite packets around the source. All 193 instructions compile directly from C and the final 12 bytes are alignment padding.

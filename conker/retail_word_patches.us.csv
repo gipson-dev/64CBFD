@@ -61396,3 +61396,50 @@ generated_142560,func_1511B51C,0x29C,0x0C000000,0x44042000,R_MIPS_26:func_15173C
 generated_142560,func_1511B51C,0x2A0,0x00000000,0x0C000000,-,R_MIPS_26:func_15173C60,Assign channel argument and weight stack slots and schedule calls,,,false
 generated_142560,func_1511B51C,0x2A4,0x8FBF001C,0x00000000,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
 generated_142560,func_1511B51C,0x2A8,0xD7B40010,0x8FBF0014,-,-,Assign channel argument and weight stack slots and schedule calls,,,false
+game_18D770,func_151630F4,0x00C,0x8C820014,0x8C830014,-,-,Restore conversion control and schedule tick loads,,,false
+game_18D770,func_151630F4,0x018,0x904E0009,0x906E0009,-,-,Restore conversion control and schedule tick loads,,,false
+game_18D770,func_151630F4,0x020,0x3C030000,0x3C020000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Restore conversion control and schedule tick loads,,,false
+game_18D770,func_151630F4,0x02C,0x100000B5,0x100000B7,-,-,Restore conversion control and schedule tick loads,,,false
+game_18D770,func_151630F4,0x0B0,0xA058002F,0x44CFF800,-,-,Restore conversion control and schedule tick loads,,,false
+game_18D770,func_151630F4,0x0B4,0x8C630000,0xA078002F,R_MIPS_LO16:D_800BE9E4,-,Restore conversion control and schedule tick loads,0x00000000,,false
+game_18D770,func_151630F4,0x0B8,0x44CFF800,0x8C420000,-,R_MIPS_LO16:D_800BE9E4,Restore conversion control and schedule tick loads,,,false
+game_18D770,func_151630F4,0x0BC,0x1060003C,0x1040003C,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x0C0,0x30640003,0x30440003,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x0CC,0x00831021,0x00821821,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x0D8,0x2463FFFF,0x2442FFFF,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x0E0,0x50430009,0x50620009,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x0EC,0x2463FFFF,0x2442FFFF,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x0FC,0x5443FFFB,0x5462FFFB,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x10C,0x50600029,0x50400029,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x11C,0x2463FFFC,0x2442FFFC,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x124,0x50600015,0x50400015,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x130,0x2463FFFC,0x2442FFFC,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x170,0x5460FFEF,0x5440FFEF,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x1B8,0x5B200034,0x5B200035,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x1E4,0x45020047,0x45020048,-,-,Allocate decay loop registers and adjust local branches,,,false
+game_18D770,func_151630F4,0x21C,0x0C000000,0xE6040020,R_MIPS_26:func_151EF610,-,Schedule the timer store before the call and preserve its empty delay slot,,,false
+game_18D770,func_151630F4,0x220,0xE6040020,0x0C000000,-,R_MIPS_26:func_151EF610,Schedule the timer store before the call and preserve its empty delay slot,0x00000000,,false
+game_18D770,func_151630F4,0x22C,0x8E060014,0x8E030014,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x238,0x00064880,0x00034880,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x23C,0x01264823,0x01234823,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x244,0x00065080,0x01234821,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x248,0x01264821,0x00035080,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x24C,0x01465021,0x00094940,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x250,0x00094940,0x01435021,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x254,0x000A5040,0x01093821,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x258,0x01091821,0x000A5040,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x25C,0x016A6023,0x24E7F6A0,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x260,0x2463F6A0,0x016A3023,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x264,0xAFAC0020,0xAFA60020,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x268,0xAFA30024,0xAFA70024,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x278,0x8E0D0014,0x8E0C0014,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x27C,0x25AEFFFF,0x258DFFFF,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x284,0xAE0E0014,0xAE0D0014,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2B8,0x8E0F001C,0x8E0E001C,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2BC,0x8E080018,0x8E190018,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2C4,0x25F80001,0x25CF0001,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2C8,0x0058001B,0x004F001B,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2CC,0x0000C810,0x0000C010,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2D0,0x03284821,0x03194021,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2D4,0x17000002,0x15E00002,-,-,Schedule pulse parameters and allocate temporaries,,,false
+game_18D770,func_151630F4,0x2E0,0xAE090014,0xAE080014,-,-,Schedule pulse parameters and allocate temporaries,,,false
