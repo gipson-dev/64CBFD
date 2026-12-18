@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Trail samples - 2026-12-18
+
+[Note 3244](WORKING_NOTES/3244-game-trail-samples-match-20261218.md) covers `func_150F81BC`, the callback that emits a sample for each 20-unit step while more than 20 units remain.
+
+Total **5,208 / 5,527 (94.23%)**, Game **4,535 / 4,854 (93.43%)**, zero address drift. **43 more** matches reach 95%.
+
+- [x] Verify the movement threshold, age update, failed allocations and complete 249-word slot.
+
 ## Effect payload - 2026-12-18
 
 [Note 3243](WORKING_NOTES/3243-game-effect-payload-match-20261218.md) covers `func_1514B8E4`, which creates an effect and copies 80 bytes of parameters after successful allocation.

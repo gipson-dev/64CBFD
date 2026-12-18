@@ -157,8 +157,124 @@ void func_150F802C(OwnerEffectRecord150F802C *source,s16 parameter,u8 slot,s32 c
     }
 }
 
-s32 func_150F81BC() {
-    return 0;
+extern u8 D_800A4AA0[];
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+s32 func_15146078(struct17 *, struct17 *, struct17 *);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+
+typedef struct {
+    f32 *source;
+    struct17 previous;
+    f32 age;
+} Trail150F81BC;
+
+typedef struct {
+    u8 kind, mode;
+    s16 type, life, pad06;
+    s32 user, phase;
+    u8 color[4];
+    f32 zero14, zero18;
+    struct17 position;
+    OwnerEffectVector150F802C reference;
+    struct17 scale;
+    u32 flags;
+    u8 opacity, alpha, zero46, mask;
+    s32 zero48;
+    u8 value4C, pad4D[3];
+    s32 zero50, pad54;
+} TrailRequest150F81BC;
+
+typedef struct {
+    struct17 first, second;
+    f32 remaining, angle, x, y, z;
+} TrailPayload150F81BC;
+
+/* Emit trail samples at 20-unit intervals, retaining the fractional remainder. */
+s32 func_150F81BC(u8 *actor) {
+    Trail150F81BC *trail = (Trail150F81BC *)(actor + 0x170);
+    f32 count;
+    f32 ageStep;
+    struct17 delta;
+    f32 length, inverse;
+    struct17 direction;
+    f32 *source = trail->source;
+
+    *(f32 *)(actor + 0x38) = source[0];
+    *(f32 *)(actor + 0x3C) = source[1];
+    *(f32 *)(actor + 0x40) = source[2];
+    *(f32 *)(actor + 0x20) = source[3];
+    *(f32 *)(actor + 0x24) = source[4];
+    *(f32 *)(actor + 0x28) = source[5];
+    delta.unk0 = *(f32 *)(actor + 0x38) - trail->previous.unk0;
+    delta.unk4 = *(f32 *)(actor + 0x3C) - trail->previous.unk4;
+    delta.unk8 = *(f32 *)(actor + 0x40) - trail->previous.unk8;
+    trail->age += D_800BE9A4;
+    if (func_15145128(&delta, &direction, &length, &inverse)) {
+
+        struct17 step;
+        step.unk0 = direction.unk0 * 20.0f;
+        step.unk4 = direction.unk4 * 20.0f;
+        step.unk8 = direction.unk8 * 20.0f;
+        count = length * 0.05f;
+        if (count > 1.0f) {
+            TrailRequest150F81BC request;
+            TrailPayload150F81BC payload;
+            ageStep = trail->age / count;
+            func_15146078(&delta, &payload.first, &payload.second);
+            payload.x = 0.4630000293f;
+            payload.y = 8.241000175f;
+            payload.z = 3.888999939f;
+            request.kind = 0x7A;
+            request.mode = 0;
+            request.type = 0x4404;
+            request.life = 10;
+            request.user = 0;
+            request.phase = 0;
+            request.color[0] = 255;
+            request.color[1] = 255;
+            request.color[2] = 255;
+            request.color[3] = 255;
+            request.zero14 = request.zero18 = 0.0f;
+            request.reference = D_800A5480;
+            request.scale.unk0 = 1.0f;
+            request.scale.unk4 = 1.0f;
+            request.scale.unk8 = 1.0f;
+            request.flags = 0xCC0008;
+            request.alpha = 255;
+            request.zero46 = 0;
+            request.mask = 6;
+            request.zero48 = 0;
+            request.value4C = 255;
+            request.zero50 = 0;
+            do {
+                u8 *child;
+                payload.angle = 4.712388992f;
+                payload.remaining = 27.0f - trail->age;
+                request.position = trail->previous;
+#if defined(__sgi) && !defined(__GNUC__)
+                request.opacity = (u8)(u32)(payload.remaining * 6.481481552f);
+#else
+                /* The guest conversion yields all ones for invalid unsigned input. */
+                {
+                    f32 opacity = payload.remaining * 6.481481552f;
+                    request.opacity = opacity > -1.0f && opacity < 4294967296.0f ?
+                        (u8)(u32)opacity : 255;
+                }
+#endif
+                child = func_1513D2F0(&request, (s32)D_800A4AA0, 0x24, 0, 0, 33,
+                    0, 0, 0, 0x2C, actor[0xC], actor[1]);
+                if (child) {
+                    memcpy(child + 0x110, &payload, sizeof(payload));
+                }
+                trail->previous.unk0 += step.unk0;
+                trail->previous.unk4 += step.unk4;
+                trail->previous.unk8 += step.unk8;
+                trail->age -= ageStep;
+                count -= 1.0f;
+            } while (count > 1.0f);
+        }
+    }
+    return 1;
 }
 
 typedef struct { f32 x, y, z; } CompositeEffectPosition;
