@@ -3,7 +3,8 @@
 
 /* Recovered routines for the text-only asm slice asm/6C960.s. */
 
-s32 func_1505E0C4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4,
+struct AnimEntry;
+void func_1505E0C4(struct127 *arg0, struct AnimEntry *arg1, u8 *arg2, s32 arg3, s32 arg4,
                   s32 arg5, s32 arg6, f32 arg7, f32 arg8, f32 arg9,
                   f32 arg10, s32 arg11);
 
@@ -39,16 +40,16 @@ void func_1503F4B0(u8 *node) {
     }
 }
 
-s32 func_1503F5B8(u8 *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
+void func_1503F5B8(u8 *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4,
                   s32 arg5) {
-    return func_1505E0C4(0, 0, arg0, 0, arg1, arg2, arg0[0x3F5], arg3,
-                         arg4, 0.0f, 0.0f, arg5);
+    func_1505E0C4(0, 0, arg0, 0, arg1, arg2, arg0[0x3F5], arg3,
+                  arg4, 0.0f, 0.0f, arg5);
 }
 
 void *allocate_memory(s32, s32, s32, s32);
 s32 func_1502FE10(s32, u8 **, u8 *, u8 **, u8 **, u8 **, u32 *);
 void func_10004074(void *);
-s32 func_1503F5B8(u8 *, s32, s32, f32, f32, s32);
+void func_1503F5B8(u8 *, s32, s32, f32, f32, s32);
 
 s32 func_1503F62C(s32 kind, s32 selector, u8 **records, u8 *count,
         u8 **source, u8 **transform, u8 **attached) {

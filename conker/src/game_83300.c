@@ -39,7 +39,6 @@ s32 func_1505D6F0(s32 arg0, s32 arg1);
 s32 func_1505DADC();
 s8 func_1505DDA8(struct127 *, u8, u16, f32);
 f32 func_1505DF10(struct127 *, u8, u16 *, f32 *, f32 *, s32);
-s32 func_1505E0C4();
 u8 *func_1505ED34(void);
 struct127 *func_1505EEF4(s32);
 struct127 *func_1505EFD0(s32);
@@ -1260,10 +1259,162 @@ void func_1505E060(u8 *arg0) {
     *(s32 *)(arg0 + 0x2C) = *(s32 *)(arg0 + 0x28);
     bcopy(arg0 + 0x40, arg0 + 0x210, 0x1D0);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505E0C4.s. */
-s32 func_1505E0C4() {
-    return 0;
+
+/* The actor path supplies a table entry. Standalone animation nodes pass
+ * neither an actor nor an entry and use the model and animation IDs. */
+typedef struct AnimEntry {
+    u16 component;
+    u16 table;
+    u32 flags;
+} AnimEntry;
+extern u32 D_8008630C[];
+extern u16 D_800993F8[];
+extern f32 D_8009953C;
+u32 *func_1502AF04(u32, void *, u32, u32);
+u32 *func_1502B110(u32, u32, void *, u32, ...);
+
+#define ANIM_FIELD(type, off) (*(type *)(state + (off)))
+void func_1505E0C4(struct127 *actor, AnimEntry *entry, u8 *state, s32 unused,
+                   s32 force, s32 id, s32 model, f32 rate, f32 blend,
+                   f32 frame, f32 limit, s32 flag) {
+    s32 slot;
+    s32 reload;
+    s32 component;
+    s32 group;
+    s32 size;
+    u32 address;
+    u32 *range;
+    u32 buffer[13];
+    s32 aligned;
+    s32 mask;
+    s16 previous;
+
+    reload = 0;
+    if (force) {
+        reload = 1;
+        blend = 0.0f;
+    } else if (id != (ANIM_FIELD(u16, 4) & ~0x8000)) {
+        reload = 1;
+    } else if (actor && (id != actor->unk84.uh ||
+                         actor->unk84.uh == 0xFFFF || actor->unk103)) {
+        reload = 1;
+    }
+    if (reload) {
+        if (actor) {
+            slot = actor - D_800CC2D0;
+            group = 2;
+            model = actor->unk6;
+        } else {
+            group = 10;
+        }
+        if (entry) component = entry->component;
+        else component = id * 2;
+        if (actor) {
+            actor->unk84.uh = id;
+            actor->animation_speed = rate;
+            actor->pad1C4 = entry->flags;
+            actor->unk138 = 0;
+            actor->unk103 = 0;
+            actor->animationFrame = 0.0f;
+            if (slot < D_8008FD8C) {
+                ((u8 *)D_800CC2D0[slot].unk31C)[0x58] = 0;
+                *(u16 *)((u8 *)D_800CC2D0[slot].unk31C + 0x5A) = 0;
+                ((u8 *)D_800CC2D0[slot].unk31C)[0x59] = 0;
+            }
+        }
+
+        /* Preserve the old clip for blending, reversing an active blend
+         * when switching back to the previously selected clip. */
+        if (ANIM_FIELD(u32, 0x28)) {
+            previous = ANIM_FIELD(s16, 0x3C);
+            if (blend >= 1.0f) {
+                ANIM_FIELD(s16, 0x3A) = 500 / (s16)blend;
+                if (ANIM_FIELD(s16, 0x3C) > 0 && id == (ANIM_FIELD(u16, 6) & ~0x8000)) {
+                    ANIM_FIELD(s16, 0x3C) = 1023 - ANIM_FIELD(s16, 0x3C);
+                    previous = 0;
+                } else if (previous < 600) {
+                    ANIM_FIELD(s16, 0x3C) = 1023;
+                }
+            } else {
+                ANIM_FIELD(s16, 0x3C) = 0;
+            }
+            if (previous < 600) {
+                ANIM_FIELD(u16, 6) = ANIM_FIELD(u16, 4);
+                ANIM_FIELD(f32, 12) = ANIM_FIELD(f32, 8);
+                ANIM_FIELD(f32, 20) = ANIM_FIELD(f32, 16);
+                ANIM_FIELD(f32, 36) = ANIM_FIELD(f32, 32);
+                ANIM_FIELD(f32, 28) = ANIM_FIELD(f32, 24);
+                ANIM_FIELD(s8, 0x39) = ANIM_FIELD(s8, 0x38);
+                ANIM_FIELD(u32, 44) = ANIM_FIELD(u32, 40);
+                bcopy(state + 0x40, state + 0x210, 0x1D0);
+            }
+        }
+        ANIM_FIELD(u16, 4) = id;
+        if (flag) ANIM_FIELD(u16, 4) |= 0x8000;
+        ANIM_FIELD(f32, 8) = frame;
+        ANIM_FIELD(f32, 16) = rate;
+        ANIM_FIELD(f32, 32) = limit;
+        if (entry) ANIM_FIELD(u32, 0) = D_8008630C[entry->table];
+        else ANIM_FIELD(u32, 0) = 0;
+
+        /* Retail expects a valid component path. A zero-length descriptor
+         * triggers cleanup. A missing descriptor leaves size and address
+         * undefined in the original code. */
+        if (actor && actor->pad58) {
+            range = func_1502AF04(actor->pad58, buffer, component, 2);
+        } else {
+            range = func_1502B110(0, 2, buffer, 3, group, model, component);
+        }
+        if (range) {
+            size = range[1];
+            address = range[0];
+            ANIM_FIELD(u32, 40) = range[2];
+        }
+        if (size == 0) {
+            func_1505DFDC((u8 *)actor);
+            return;
+        }
+        /* The transfer size is rounded up before choosing the loader. */
+        aligned = (size + 15) & ~15;
+        if (aligned < 200) func_1000480C(address, state + 64, aligned);
+        else func_10004514(address, state + 64, aligned, 1);
+        ANIM_FIELD(f32, 24) = state[0x43];
+        if (state[0x43] == 255 && actor) {
+            switch (actor->id) {
+                case 0x92:
+                    ANIM_FIELD(f32, 24) = D_800993F8[actor->unk84.uh];
+                    break;
+                case 0xB7: case 0xB8: case 0xB9:
+                    ANIM_FIELD(f32, 24) = D_8009953C;
+                    break;
+            }
+        }
+
+        mask = 0x303;
+        if (actor) {
+            actor->unk24E = 0;
+            actor->unk1FC |= 2;
+            actor->unk1FC &= ~1;
+            if (!actor->stunned) mask = 0x30B;
+            actor->unkF4 &= ~mask;
+            if (actor->unkF4 & 0x20) {
+                actor->unkF4 |= 2;
+                actor->unkF4 &= ~0x20;
+            }
+            if (state[0x47] & 0x20) actor->unk1FD = state[0x4B];
+            else actor->unk1FD = 0;
+        }
+        if (!state[0x45]) ANIM_FIELD(u32, 40) = 1;
+    } else {
+        if (actor) actor->animation_speed = rate;
+        ANIM_FIELD(f32, 16) = rate;
+        if (flag) ANIM_FIELD(u16, 4) |= 0x8000;
+        else ANIM_FIELD(u16, 4) &= ~0x8000;
+        if (D_800C35EA == 1 && (ANIM_FIELD(u16, 4) & 0x8000)) ANIM_FIELD(f32, 8) = frame;
+    }
+    if (actor && reload) func_150627D4(actor);
 }
+#undef ANIM_FIELD
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505E650.s")
 /* Find the first matching record in the actor's 0x18-byte table. */
 u32 func_1505E7CC(s32 key, struct127 *actor) {

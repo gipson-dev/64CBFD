@@ -48604,8 +48604,6 @@ generated_215960,func_151ED90C,0xb4,0x8EAC0024,0x8EAA0024,-,-,Normalize proved d
 generated_215960,func_151ED90C,0xc0,0xAD9003E0,0xAD5003E0,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0xc4,0x8EAD0024,0x8EAB0024,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0xcc,0xADB103E4,0xAD7103E4,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
-generated_215960,func_151ED90C,0xe4,0x92A30014,0x92A20014,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
-generated_215960,func_151ED90C,0xf0,0x18600027,0x18400027,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0xfc,0x8EAE0000,0x8EAC0000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0x108,0x01D37821,0x01936821,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0x10c,0x8DE30000,0x8DA30000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
@@ -48614,9 +48612,6 @@ generated_215960,func_151ED90C,0x11c,0x0007C602,0x00047602,-,-,Normalize proved 
 generated_215960,func_151ED90C,0x120,0x331900FF,0x31CF00FF,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0x124,0x5639FFFB,0x55F1FFFB,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0x128,0x8C670000,0x8C640000,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
-generated_215960,func_151ED90C,0x174,0x92A30014,0x92A20014,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
-generated_215960,func_151ED90C,0x180,0x0243082A,0x0242082A,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
-generated_215960,func_151ED90C,0x190,0x18600024,0x18400024,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0x198,0x3C0A0050,0x3C080050,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0x19c,0x3C09FFFE,0x3C07FFFE,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0x1a0,0x3529FFFF,0x34E7FFFF,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
@@ -61686,3 +61681,13 @@ game_83300,func_150611E8,0x3C4,0x344E0001,0x34590001,-,-,Allocate path steering 
 game_83300,func_150611E8,0x3C8,0x4600503C,0x4602903C,-,-,Allocate path steering temporaries,,,false
 game_83300,func_150611E8,0x3D8,0xA46E0068,0xA4790068,-,-,Allocate path steering temporaries,,,false
 game_83300,func_150611E8,0x3E0,0x8FA40038,0x00000000,-,-,Reuse live actor argument,,,false
+game_83300,func_1505E0C4,0x374,0x26050040,0x14600005,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x378,0x14600005,0x2466000F,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x37C,0x2466000F,0x0C000000,-,R_MIPS_26:func_1505DFDC,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x380,0x0C000000,0x02202025,R_MIPS_26:func_1505DFDC,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x384,0x02202025,0x1000007D,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x388,0x1000007C,0x8FBF002C,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x38C,0x8FBF002C,0x00C16824,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x390,0x00C16824,0x29A100C8,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x394,0x29A100C8,0x01A03025,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false
+game_83300,func_1505E0C4,0x39C,0x01A03025,0x26050040,-,-,Schedule animation transfer destination in delay slot and preserve zero-size cleanup branch,,,false

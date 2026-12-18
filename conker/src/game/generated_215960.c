@@ -1757,7 +1757,7 @@ Gfx *func_151ED430(Gfx *commands, u8 *image, s32 x, s32 y, s32 width, s32 height
 void *allocate_memory(s32, s32, s32, s32);
 void func_10004074(void *);
 s32 func_1503F62C(s32, s32, u8 **, u8 *, u8 **, u8 **, u8 **);
-s32 func_1503F5B8(u8 *, s32, s32, f32, f32, s32);
+void func_1503F5B8(u8 *, s32, s32, f32, f32, s32);
 
 /* Copy a loaded resource's display lists into privately patched buffers. */
 ResourceOwner215960 *func_151ED90C(s32 kind, s32 selector, s32 mode, f32 scale) {

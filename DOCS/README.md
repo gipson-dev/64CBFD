@@ -1,5 +1,14 @@
 # Documentation
 
+## Animation loading and blending - 2026-12-18
+
+[Note 3314](WORKING_NOTES/3314-game-animation-clip-load-match-20261218.md) covers `func_1505E0C4`, which selects animation data for actors and standalone nodes and preserves the outgoing clip during a blend.
+
+Total **5,277 / 5,526 (95.49%)**, Game **4,604 / 4,853 (94.87%)**, zero address drift. **249** Game functions remain.
+
+- [x] Verify blend reversal, transfer sizes, actor updates and both callers.
+- [ ] Verify resource paths and animation changes during gameplay.
+
 ## Actor movement on slopes - 2026-12-18
 
 [Note 3313](WORKING_NOTES/3313-game-actor-motion-plane-match-20261218.md) covers `func_15059C84`. IDO emits all 320 words directly from C, including the contact-plane calculation and water-state branches.
