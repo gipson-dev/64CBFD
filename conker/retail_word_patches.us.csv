@@ -59869,3 +59869,11 @@ generated_176A00,func_1514A6A0,0x194,0x46107102,0x460A6300,-,-,Schedule independ
 generated_176A00,func_1514A6A0,0x198,0x46081080,0x46047380,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
 generated_176A00,func_1514A6A0,0x19C,0x460A6300,0xE7B40068,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
 generated_176A00,func_1514A6A0,0x1A0,0x46047380,0xE7B60064,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
+generated_F21D0,func_150C4E9C,0x0C0,0x1000005E,0x1000005F,-,-,Adjust branch over inserted comparison NOP,,,false
+generated_F21D0,func_150C4E9C,0x110,0x1000004A,0x1000004B,-,-,Adjust branch over inserted comparison NOP,,,false
+generated_F21D0,func_150C4E9C,0x118,0x10000048,0x10000049,-,-,Adjust branch over inserted comparison NOP,,,false
+generated_F21D0,func_150C4E9C,0x124,0x14610045,0x14610046,-,-,Adjust branch over inserted comparison NOP,,,false
+generated_F21D0,func_150C4E9C,0x130,0xC5000008,0x3C050000,-,R_MIPS_HI16:D_800BE9C0,Schedule independent texture scroll address loads and comparison,,,false
+generated_F21D0,func_150C4E9C,0x134,0x3C050000,0xC5000008,R_MIPS_HI16:D_800BE9C0,-,Schedule independent texture scroll address loads and comparison,,,false
+generated_F21D0,func_150C4E9C,0x13C,0x4600103C,0x3C0B0000,-,R_MIPS_HI16:D_800BE9E4,Schedule independent texture scroll address loads and comparison,,,false
+generated_F21D0,func_150C4E9C,0x140,0x3C0B0000,0x4600103C,R_MIPS_HI16:D_800BE9E4,-,Schedule independent texture scroll address loads and comparison,0x00000000,,false

@@ -63,8 +63,96 @@ void func_150C4D20(AnglePhaseRecord *state) {
     }
 }
 
-s32 func_150C4E9C() {
-    return 0;
+extern u8 D_800BE9C0;
+extern u8 D_2C1[], D_1C0[];
+s32 allocate_memory(s32, s32, s32, s32);
+s32 func_1511A410(s8 *, s32 *);
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+void func_1510D874(s32, s32, s32, s32, s32);
+
+typedef struct {
+    s32 palette;
+    s16 origin;
+    f32 speed, phase;
+} ScrollState150C4E9C;
+
+typedef struct {
+    u8 pad00[0x16];
+    u16 count;
+    u8 pad18[4];
+    s8 *records;
+    Vtx *bank[2], *source;
+    u8 pad2C[0x47];
+    u8 flags;
+    u8 pad74[8];
+    ScrollState150C4E9C *state;
+} ScrollRecord150C4E9C;
+
+/* Scroll the active vertex bank and select the texture for script preset 37.
+ * Mode 1 stops on the original T coordinate modulo one texture repeat. */
+void func_150C4E9C(ScrollRecord150C4E9C *record) {
+    s32 resource, extent;
+    u32 address, palette;
+    ScrollState150C4E9C *state;
+    s32 mode, current, origin, i;
+
+    mode = record->flags & 3;
+    if (!record->state) {
+        state = (ScrollState150C4E9C *)allocate_memory(16, 1, 0, 0);
+        record->state = state;
+        func_1511A410(record->records, &state->palette);
+        state->origin = record->source->v.tc[1];
+        state->speed = 0.0f;
+        state->phase = 0.0f;
+    } else {
+        state = record->state;
+    }
+    if (mode == 0 || mode == 2) {
+        resource = (s32)D_2C1;
+    } else {
+        resource = (s32)D_1C0;
+    }
+    if (mode == 0 || mode == 3) {
+        state->speed = 0.0f;
+        state->phase = 0.0f;
+    } else if (mode == 2) {
+        if (state->speed < 300.0f) {
+            state->speed += 25.0f * D_800BE9E4;
+        } else {
+            state->speed = 300.0f;
+        }
+    } else if (mode == 1) {
+        if (state->speed > 100.0f) {
+            state->speed -= 25.0f * D_800BE9E4;
+        } else {
+            state->speed = 100.0f;
+            current = record->bank[D_800BE9C0][0].v.tc[1] % 1024;
+            while (current < 0) current += 1024;
+            origin = state->origin % 1024;
+            while (origin < 0) origin += 1024;
+            if (current >= origin && current - state->speed <= origin) {
+                state->speed = current - origin;
+                record->flags &= ~3;
+                record->flags |= 3;
+            }
+        }
+    }
+    if (state->speed) {
+        for (i = 0; i < record->count; i++) {
+            record->bank[D_800BE9C0][i].v.tc[1] -= state->speed;
+        }
+    }
+    if (record->bank[D_800BE9C0][0].v.tc[1] < -10240) {
+        for (i = 0; i < record->count; i++) {
+            record->bank[D_800BE9C0][i].v.tc[1] += 10240;
+        }
+    }
+    palette = 0;
+    address = func_1510D0EC(resource, &extent, 3, 0);
+    if (state->palette) {
+        palette = extent + address - 512;
+    }
+    func_1510D874((s32)record, address, palette, 4, 5);
 }
 
 void func_150C522C(void) {

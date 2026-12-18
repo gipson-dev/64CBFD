@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Preset scroll - 2026-12-18
+
+[Note 3264](WORKING_NOTES/3264-game-preset-scroll-match-20261218.md) covers `func_150C4E9C`, the script preset 37 texture scroll callback.
+
+Total **5,228 / 5,527 (94.59%)**, Game **4,555 / 4,854 (93.84%)**, zero address drift. **23 more** matches reach 95%.
+
+- [x] Verify all four scroll modes, both vertex banks, palette selection and all 228 words with eight guards.
+
 ## Motor pulses - 2026-12-18
 
 [Note 3263](WORKING_NOTES/3263-game-motor-pulses-match-20261218.md) covers `func_1501C1B0`, the four-port Rumble Pak update.
