@@ -1,5 +1,13 @@
 # Working Notes
 
+## Burst parent and children - 2026-12-18
+
+[Note 3236](WORKING_NOTES/3236-game-burst-children-match-20261218.md) covers `func_15177F90`, which creates a parent effect and distributes children around its origin.
+
+Total **5,200 / 5,527 (94.08%)**, Game **4,527 / 4,854 (93.26%)**, zero address drift. **51 more** matches reach 95%.
+
+- [x] Verify the direct 182-word match, random draws, allocation failures and partial payload initialization.
+
 ## Four-segment matrix chain - 2026-12-18
 
 [Note 3235](WORKING_NOTES/3235-game-chain-matrices-match-20261218.md) covers `func_1503CB98`, which orients and scales four matrices along five points.

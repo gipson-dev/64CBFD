@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/1A5440.s. */
+/* Recovered effects and remaining placeholders for asm/1A5440.s. */
 
 typedef struct CleanupNode {
     u8 pad0[8];
@@ -33,8 +33,110 @@ void func_100111C8(u16 arg0);
 void func_1516972C(u8 *arg0);
 void func_15169824(u8 *arg0);
 
-s32 func_15177F90() {
-    return 0;
+typedef struct {
+    u8 pad0[16];
+    u32 packedXY, packedZ;
+    s32 x, y, z;
+    u8 pad24[10];
+    s16 tick, age, limit;
+    u8 variant, count, visibility, flags;
+} BurstParent15177F90;
+
+typedef struct {
+    u32 resource;
+    BurstParent15177F90 *parent;
+    u8 retained08[4];
+    s16 unk0C, unk0E, x, y, z, dx, dy, dz;
+    u8 retained1C[3];
+    u8 type;
+    s16 pitch, yaw, width, height, alpha;
+    u8 mode, life, red, green, blue, opacity;
+    u8 retained30[4];
+    s16 timer;
+    u8 retained36[2];
+} BurstPayload15177F90;
+
+extern u32 D_8008CA64;
+void *func_15167A68(s32, s32, s32, s32, u8, u8);
+s32 func_150ADA20(void);
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+
+/* Create the burst parent even when count is zero. The child template is
+ * partially initialized in retail. Preserve its untouched ranges and stop
+ * on the first allocation failure without removing earlier children. */
+void func_15177F90(u8 count, void *source, u8 variant, s32 x, s32 y, s32 z,
+                   s32 unused, s32 alpha, s32 channel, s32 flags, s32 small) {
+    BurstPayload15177F90 payload;
+    BurstParent15177F90 *parent;
+    s32 i;
+    s32 angle;
+    f32 xFactor, zFactor, radius;
+    s32 px, py, pz;
+    s8 *child;
+    s32 originY;
+    s32 framePad; /* Keep the copied payload at sp + 0xB8. */
+
+    parent = func_15167A68(0x3A, 0, 0x38, 0, (u8)channel, 1);
+    if (parent == NULL) return;
+    small = small == 0 ? 280 : 140;
+    if (source != NULL) {
+        parent->packedXY = (u32)source;
+        parent->packedZ = 0x80000000;
+    } else {
+        parent->packedXY = ((u32)x << 16) | (y & 0xFFFF);
+        parent->packedZ = (u32)z << 16;
+    }
+    originY = y;
+    parent->x = x;
+    parent->y = y;
+    parent->z = z;
+    parent->age = 0;
+    parent->limit = 800;
+    parent->count = count;
+    parent->variant = variant;
+    parent->flags = flags;
+    parent->tick = 0;
+    payload.resource = D_8008CA64;
+    payload.parent = parent;
+    payload.dx = 0;
+    payload.dy = 0;
+    payload.dz = 0;
+    payload.type = 6;
+    payload.pitch = 0;
+    payload.yaw = 0;
+    payload.width = small;
+    payload.height = small;
+    payload.alpha = alpha;
+    payload.mode = 0;
+    payload.red = 255;
+    payload.green = 255;
+    payload.blue = 255;
+    payload.opacity = 255;
+    payload.timer = 0;
+    i = 0;
+    if (i < count) {
+        do {
+            angle = func_150ADA20() & 0xFF;
+            xFactor = func_15048A40(angle);
+            zFactor = func_150489B0(angle);
+            radius = ((u32)func_150ADA20() & 0xFFFF) * 50.0f * (1.0f / 65536.0f);
+            px = x + radius * xFactor;
+            pz = z + radius * zFactor;
+            py = ((u32)func_150ADA20() & 255) + originY - 78;
+            payload.life = (func_150ADA20() & 7) + 7;
+            payload.unk0C = 0;
+            payload.unk0E = 0;
+            payload.x = px;
+            payload.y = py;
+            payload.z = pz;
+            child = func_15167A68(0x3B, 0, 0x4C, 0, (u8)channel, 1);
+            if (child == NULL) return;
+            bcopy(&payload, child + 0x10, sizeof(payload));
+            child[0x48] = -1;
+            i++;
+        } while (i != count);
+    }
 }
 
 s32 func_15178268() {
