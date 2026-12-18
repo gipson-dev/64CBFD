@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/1C0B10.s. */
+/* Effect callbacks for asm/1C0B10.s. */
 
 extern f32 D_800A81E8;
 
@@ -135,6 +135,109 @@ s32 func_151938E4(u8 *arg0) {
     return 1;
 }
 
-s32 func_151938FC() {
-    return 0;
+typedef struct { f32 x, y, z; } Point151938FC;
+typedef struct {
+    u8 kind, flags, enabled;
+    s8 first, second, pad05;
+    s16 lifetime;
+    s32 field08, field0C, field10, flags14, flags18, field1C, field20, field24, field28;
+    u8 zero, type, pad2E[2], color[8], mode, pad39[3];
+    u8 *parent;
+    u8 id, active, pad42[2];
+    Point151938FC position;
+    s32 pad50;
+    s16 count, range;
+} Request151938FC;
+typedef struct {
+    Point151938FC angles;
+    f32 size;
+    Point151938FC delta, spread;
+    f32 gravity, damping;
+    u8 flags, pad31[3];
+} Payload151938FC;
+typedef struct {
+    u8 pad00, context, pad02[10], channel, pad0D[15];
+    u8 *parent;
+    u8 pad20[84];
+    f32 factor;
+} Owner151938FC;
+extern f32 D_800A81EC, D_800A81F0, D_800A81F4, D_800A81F8, D_800A81FC, D_800A8200, D_800A8204, D_800A8208;
+s32 func_1515C0F8(void *, f32 **);
+s32 func_15157898(s32, void *, s32, f32, s32, s32, u8 *, u8, s32);
+u32 func_150ADA20(void);
+f32 func_150ADA68(void);
+f32 sqrtf(f32);
+#pragma intrinsic (sqrtf)
+/* Emit along the segment only when the parent passes the speed threshold. */
+void func_151938FC(Point151938FC *from, Point151938FC *to,
+                   Point151938FC *unusedStepA, Point151938FC *unusedStepB,
+                   f32 step, Owner151938FC *owner) {
+    /* The helper copies 0x38 bytes, including the first four request bytes. */
+    struct { Payload151938FC payload; Request151938FC request; } block;
+    f32 *v;
+    f32 x, y, z, speed;
+
+    if (!func_1515C0F8(owner->parent, &v) || owner->parent[0xAD]) {
+        return;
+    }
+    x = v[0];
+    y = v[1];
+    z = v[2];
+    speed = sqrtf(x * x + y * y + z * z);
+    if (speed < D_800A81EC) {
+        return;
+    }
+    block.request.mode = 0;
+    block.request.kind = 39;
+    block.request.flags = 0;
+    block.request.enabled = 1;
+    block.request.first = -1;
+    block.request.second = -1;
+    block.request.lifetime = func_150ADA20() % 41 + 90;
+    block.request.field08 = 160;
+    block.request.field0C = 19;
+    block.request.field10 = 0;
+    block.request.flags14 = 0x220405;
+    block.request.flags18 = 0x40200;
+    block.request.zero = 0;
+    block.request.type = 8;
+    block.request.field1C = 1;
+    block.request.field20 = 56;
+    block.request.field24 = 128;
+    block.request.field28 = 32;
+    block.request.color[0] = 255;
+    block.request.color[1] = 255;
+    block.request.color[2] = 255;
+    block.request.color[3] = 255;
+    block.request.color[4] = 255;
+    block.request.color[5] = 255;
+    block.request.color[6] = 255;
+    block.request.color[7] = 255;
+    block.request.parent = owner->parent;
+    block.request.id = owner->parent[0x3B];
+    block.request.active = 1;
+    block.request.position = *from;
+    block.payload.delta.x = (to->x - from->x) * owner->factor;
+    block.payload.delta.y = (to->y - from->y) * owner->factor;
+    block.payload.delta.z = (to->z - from->z) * owner->factor;
+    block.request.position.x += block.payload.delta.x * step;
+    block.request.position.y += block.payload.delta.y * step;
+    block.request.position.z += block.payload.delta.z * step;
+    block.payload.angles.x = func_150ADA68() * 360.0f;
+    block.payload.angles.y = func_150ADA68() * 360.0f;
+    block.payload.angles.z = func_150ADA68() * 360.0f;
+    /* Retail advances the random stream even though the size is fixed. */
+    func_150ADA68();
+    block.payload.size = 340.0f * D_800A81F0;
+    block.payload.spread.x = (func_150ADA68() * 1000.0f + (-500.0f)) * D_800A81F4;
+    block.payload.spread.y = 0.0f;
+    block.payload.spread.z = (func_150ADA68() * 1000.0f + (-500.0f)) * D_800A81F8;
+    block.payload.gravity = (func_150ADA68() * 121.0f + (-135.0f)) * D_800A81FC;
+    block.request.count = 25;
+    block.request.range = 10;
+    block.payload.flags = 15;
+    block.payload.damping = D_800A8200;
+    func_15157898((s32)&block.request, &block, 0,
+                  func_150ADA68() * D_800A8204 * D_800A8208, 0, 0, NULL,
+                  owner->channel, owner->context);
 }

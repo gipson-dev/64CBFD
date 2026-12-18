@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Segment speed callback - 2026-12-17
+
+[Note 3228](WORKING_NOTES/3228-game-segment-speed-callback-match-20261217.md) covers `func_151938FC`, which emits a particle along a segment when the parent passes a speed check.
+
+Total **5,192 / 5,527 (93.94%)**, Game **4,519 / 4,854 (93.10%)**, zero address drift. **59 more** matches reach 95%.
+
+- [x] Verify all 232 instructions directly from C, selector 3 and the random stream.
+
 ## Quadratic fade creation - 2026-12-17
 
 [Note 3227](WORKING_NOTES/3227-game-quadratic-fade-match-20261217.md) covers `func_15131EE4`, which creates the effect and five-float payload consumed by `func_15131DEC`.
