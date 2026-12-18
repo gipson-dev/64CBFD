@@ -1599,7 +1599,7 @@ void func_15060D54(struct127 *removed) {
 extern u8 *D_800D210C;
 s32 func_1514D310(u8 *);
 void func_151695F0(void *, u8);
-s32 func_15084558(struct127 *);
+void func_15084558(struct127 *);
 void func_1504AF10(struct127 *, s32, s32);
 void func_1503E260(s32);
 s32 func_150303E4(u8 *);

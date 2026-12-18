@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Shared actor resources - 2026-12-18
+
+[Note 3310](WORKING_NOTES/3310-game-shared-resources-match-20261218.md) covers `func_15084558`. The cleanup routine now checks other actors before releasing shared resources.
+
+Total **5,273 / 5,526 (95.42%)**, Game **4,600 / 4,853 (94.79%)**, zero address drift. **253** Game functions remain.
+
+- [x] Verify shared resources, duplicate primary pointers, and relocation carry boundaries.
+- [ ] Check resource lifetimes during gameplay as actors enter and leave a level.
+
 ## Actor cleanup - 2026-12-18
 
 [Note 3309](WORKING_NOTES/3309-game-actor-release-match-20261218.md) covers `func_15060F28`, the cleanup routine called after linked actor contact and from other removal paths.

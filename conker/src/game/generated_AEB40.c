@@ -779,8 +779,96 @@ void func_15084488(u8 *record, s32 unused, s32 context) {
     }
 }
 
-s32 func_15084558() {
-    return 0;
+extern s32 D_800C5C08[];
+extern s32 D_800C6070[];
+extern void *D_800C6360[];
+
+/* Release resources only when no other active actor shares them. */
+void func_15084558(struct127 *actor) {
+    s32 i, j, k, slot;
+    s32 count;
+    s32 m;
+    u8 *ids;
+    struct127 *other;
+    u8 *list;
+    u8 *base;
+    u8 otherCount;
+    s32 freeId, freePrimary, freeSecondary;
+    s32 identity;
+    u32 primary;
+
+    identity = actor->id;
+    if (identity == 255 || D_800D19A0[identity] == 0) {
+        return;
+    }
+    count = actor->unk2C9;
+    ids = *(u8 **)((u8 *)actor + 0x2C4);
+    func_1508434C((u8 *)actor);
+    base = D_800CC2D0;
+    slot = actor - (struct127 *)D_800CC2D0;
+    for (i = 0; i < count; i++) {
+        freeId = 1;
+        freePrimary = 1;
+        freeSecondary = 1;
+        /* Retail walks prior IDs without changing the release flags. */
+        for (j = 0; j < i; j++) {
+            if (ids[i] == ids[j]) {
+                /* The comparison has no observable effect. */
+            }
+        }
+        for (j = 0; j < 25; j++) {
+            if (j != slot) {
+                other = &((struct127 *)base)[j];
+                if (other->interaction_state == 0 || other->id == 255 || other->unk5 == 2) {
+                    continue;
+                }
+                list = *(u8 **)((u8 *)other + 0x2C4);
+                otherCount = other->unk2C9;
+                for (k = 0; k < otherCount; k++) {
+                    if (list[k] == ids[i]) {
+                        freeId = 0;
+                    }
+                    if (D_800D1588[list[k]] == D_800D1588[ids[i]] &&
+                            D_800D1588[list[k]] != 0) {
+                        freePrimary = 0;
+                    }
+                    if (D_800D1C90[list[k]] == D_800D1C90[ids[i]] &&
+                            D_800D1C90[list[k]] != 0) {
+                        freeSecondary = 0;
+                    }
+                }
+            }
+        }
+
+        /* Primary allocations may have multiple table entries. */
+        if (freePrimary && D_800D1588[ids[i]] != 0) {
+            primary = D_800D1588[ids[i]];
+            func_100043B4((s32 *)(primary - 16), 3);
+            for (m = 0; m < 187; m++) {
+                if (D_800D1588[m] == primary) {
+                    D_800D1588[m] = 0;
+                }
+            }
+        }
+        if (freeSecondary && D_800D1C90[ids[i]] != 0) {
+            func_100043B4((s32 *)(D_800D1C90[ids[i]] - 16), 3);
+            D_800D1C90[ids[i]] = 0;
+        }
+
+        /* These three tables are keyed by the owner, not by the list entry. */
+        if (freeId && D_800D19A0[ids[i]] != 0) {
+            if (D_800C5C08[identity] != 0) {
+                func_10004074((void *)D_800C5C08[identity]);
+                D_800C5C08[identity] = 0;
+                func_10004074((void *)D_800C6070[identity]);
+                D_800C6070[identity] = 0;
+            }
+            if (D_800C6360[identity] != 0) {
+                func_10004074(D_800C6360[identity]);
+                D_800C6360[identity] = 0;
+            }
+        }
+    }
 }
 
 s32 func_150849A0(u8 *arg0) {
@@ -821,7 +909,6 @@ typedef struct {
 } ResourceReleaseEntryAEB40;
 extern ResourceReleaseEntryAEB40 *D_800C5338[];
 extern u16 D_800C5628[];
-extern s32 D_800C5C08[];
 extern u8 D_800D2040[];
 extern s32 D_800D121C;
 void func_1510D720(s32);
