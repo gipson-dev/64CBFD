@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Actor visibility - 2026-12-18
+
+[Note 3296](WORKING_NOTES/3296-game-actor-view-gate-match-20261218.md) covers `func_150623F4`. C emits 189 of 190 words directly. One checked relocation selects the retail far-distance constant.
+
+Total **5,259 / 5,526 (95.17%)**, Game **4,586 / 4,853 (94.50%)**, zero address drift. **267** Game functions remain.
+
+- [x] Verify per-view state, spawn proximity and early exit on the first visible view.
+
 ## Frustum depth - 2026-12-18
 
 [Note 3295](WORKING_NOTES/3295-game-frustum-depth-assembly-20261218.md) restores the 86 handwritten words of `func_150A6360` and verifies the adjacent shared return. The previous C placeholder counted as converted. Removing it leaves **5,258 / 5,526 (95.15%)** exact C functions overall and **4,585 / 4,853 (94.48%)** in Game, with zero drift and **268** still different. The exact C count is unchanged.
