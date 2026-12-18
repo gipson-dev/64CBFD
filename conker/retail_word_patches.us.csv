@@ -59877,3 +59877,7 @@ generated_F21D0,func_150C4E9C,0x130,0xC5000008,0x3C050000,-,R_MIPS_HI16:D_800BE9
 generated_F21D0,func_150C4E9C,0x134,0x3C050000,0xC5000008,R_MIPS_HI16:D_800BE9C0,-,Schedule independent texture scroll address loads and comparison,,,false
 generated_F21D0,func_150C4E9C,0x13C,0x4600103C,0x3C0B0000,-,R_MIPS_HI16:D_800BE9E4,Schedule independent texture scroll address loads and comparison,,,false
 generated_F21D0,func_150C4E9C,0x140,0x3C0B0000,0x4600103C,R_MIPS_HI16:D_800BE9E4,-,Schedule independent texture scroll address loads and comparison,0x00000000,,false
+generated_3C740,func_1500F40C,0x17C,0xE7AE0044,0xE7A00030,-,-,Schedule independent position stores before velocity stores,,,false
+generated_3C740,func_1500F40C,0x180,0xE7AC003C,0xE7A20038,-,-,Schedule independent position stores before velocity stores,,,false
+generated_3C740,func_1500F40C,0x184,0xE7A00030,0xE7AE0044,-,-,Schedule independent position stores before velocity stores,,,false
+generated_3C740,func_1500F40C,0x188,0xE7A20038,0xE7AC003C,-,-,Schedule independent position stores before velocity stores,,,false

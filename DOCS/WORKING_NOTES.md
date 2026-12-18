@@ -1,5 +1,13 @@
 # Working Notes
 
+## Scene motion effects - 2026-12-18
+
+[Note 3266](WORKING_NOTES/3266-game-scene-motion-match-20261218.md) covers `func_1500F40C`, the setup routine for scene slot 8.
+
+Total **5,230 / 5,527 (94.63%)**, Game **4,557 / 4,854 (93.88%)**, zero address drift. **21 more** matches reach 95%.
+
+- [x] Verify the four retained object pointers and all nine effect descriptors against retail.
+
 ## View matrices - 2026-12-18
 
 [Note 3265](WORKING_NOTES/3265-game-view-matrices-match-20261218.md) covers `func_15113218`, the per-view actor matrix update.
