@@ -59495,3 +59495,4 @@ generated_1BA1D0,func_1518CD20,0x444,0x000FA403,0x0011CC00,-,-,Pair independent 
 generated_1BA1D0,func_1518CD20,0x448,0x0011CC00,0x000FA403,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
 generated_1BA1D0,func_1518CD20,0x44C,0x1E80FF9B,0x00198C03,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,,,false
 generated_1BA1D0,func_1518CD20,0x450,0x00198C03,0x5E80FF9B,-,-,Pair independent halfword updates and fill the taken delay slot from the loop header,0x8FA30104,,false
+generated_C1D70,func_15094AB8,0x3DC,0x00000000,0x00000000,-,-,Preserve the second retail return after the rotation epilogue,0x03E00008,,false

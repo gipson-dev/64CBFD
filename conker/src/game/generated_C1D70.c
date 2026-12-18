@@ -126,8 +126,29 @@ void func_1509499C(PackedPointSource948C0 *source, s16 **slots) {
     }
 }
 
-s32 func_15094AB8() {
-    return 0;
+extern f32 D_8009DEA0;
+typedef s16 TexturePairC1D70[2];
+
+/* Rotate packed texture coordinates about the tile center in 5-bit fractional units. */
+void func_15094AB8(Vtx *vertices, s16 *uv, s32 count, f32 angle, s32 width, s32 height) {
+    f32 cosine;
+    f32 centerS;
+    f32 sine;
+    f32 centerT;
+    s32 i;
+    s32 pad;
+    f32 radians = angle * D_8009DEA0;
+
+    sine = sinf(radians);
+    cosine = cosf(radians);
+    for (i = 0; i < count; i++) {
+        centerS = (width / 2) * 32;
+        centerT = (height / 2) * 32;
+        vertices[i].v.tc[0] = (((TexturePairC1D70 *)uv)[i][0] - centerS) * cosine
+                            - (((TexturePairC1D70 *)uv)[i][1] - centerT) * sine + centerS;
+        vertices[i].v.tc[1] = (((TexturePairC1D70 *)uv)[i][0] - centerS) * sine
+                            + (((TexturePairC1D70 *)uv)[i][1] - centerT) * cosine + centerT;
+    }
 }
 
 /* Convert the view's live fixed matrix pair, then combine them in order. */

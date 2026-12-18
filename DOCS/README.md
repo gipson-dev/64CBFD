@@ -1,5 +1,13 @@
 # Documentation
 
+## Texture coordinate rotation - 2026-12-18
+
+[Note 3233](WORKING_NOTES/3233-game-uv-rotation-match-20261218.md) covers `func_15094AB8`, which rotates packed texture coordinates around the tile center.
+
+Total **5,197 / 5,527 (94.03%)**, Game **4,524 / 4,854 (93.20%)**, zero address drift. **54 more** matches reach 95%.
+
+- [x] Verify the 248-word C body, the extra return pair and the existing slot builder.
+
 ## Damped record rendering - 2026-12-17
 
 [Note 3232](WORKING_NOTES/3232-game-damped-record-draw-match-20261217.md) covers `func_15187A98`, the draw callback for the twelve damped effect records updated by `func_15187978`.
