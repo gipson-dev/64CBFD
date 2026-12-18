@@ -1,5 +1,13 @@
 # PC Port Roadmap located in another project folder
 
+## Directional particle burst - 2026-12-17
+
+[Note 3226](WORKING_NOTES/3226-game-particle-direction-burst-match-20261217.md) covers `func_150B5088`, which scatters particles around a stored direction and decrements the burst counter.
+
+Total **5,190 / 5,527 (93.90%)**, Game **4,517 / 4,854 (93.06%)**, zero address drift. **61 more** matches reach 95%.
+
+- [x] Verify all 193 words directly from C, the retail owner argument and the order of all 12 helper calls.
+
 ## Height mesh simulation - 2026-12-17
 
 [Note 3225](WORKING_NOTES/3225-game-height-mesh-step-match-20261217.md) covers `func_151827D0`, the last placeholder in `generated_1AFC80.c`. All four functions in that file now match retail.

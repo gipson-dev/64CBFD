@@ -196,8 +196,80 @@ void func_150B5060(u8 *arg0) {
     temp_v0[0x1C] |= 1;
 }
 
-s32 func_150B5088() {
-    return 0;
+typedef struct {
+    f32 radius, speed, speedRange, size, sizeRange, rate, rateRange;
+    s16 life, lifeRange, count, countRange;
+} BurstPreset150B5088;
+typedef struct {
+    ParticlePosition150B3F5C direction;
+    u8 pad0C[24], color, pad25;
+    s16 alpha;
+    u8 pad28[16], preset, pad39[27];
+    f32 remaining;
+} BurstState150B5088;
+typedef struct {
+    u8 pad00, context, pad02[10], channel, pad0D[3];
+    ParticlePosition150B3F5C position;
+    u8 pad1C[124];
+    BurstState150B5088 *state;
+} BurstOwner150B5088;
+typedef struct { s32 fields[7]; u8 flags, type, pad[2]; } BurstRender150B5088;
+typedef struct { f32 size, vx, vy, vz, rate; u8 pad14[4], mode, style, color, alpha, pad1C[4]; } BurstPayload150B5088;
+extern BurstPreset150B5088 D_8009FBF0[];
+f32 func_150ADA68(void);
+f32 func_151423D8(u8);
+u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32, u8, s32);
+
+/* Scatter particles around the stored direction, consuming the burst counter. */
+void func_150B5088(BurstOwner150B5088 *owner) {
+    BurstRender150B5088 render;
+    s32 pad;
+    ParticleRequest150B3F5C request;
+    BurstPayload150B5088 payload;
+    f32 speed, x, z, y;
+    f32 sx, cx, sy;
+    u8 yaw, pitch;
+    BurstState150B5088 *state = owner->state;
+    BurstPreset150B5088 *preset = &D_8009FBF0[state->preset];
+
+    render.fields[0] = 0;
+    render.fields[1] = 1;
+    render.fields[2] = 0x160600;
+    render.fields[3] = 3;
+    render.fields[4] = 16;
+    render.fields[5] = 128;
+    render.fields[6] = 32;
+    render.flags = 0;
+    render.type = 9;
+    request.flags = 1;
+    payload.style = 6;
+    payload.color = state->color;
+    payload.mode = 8;
+    payload.alpha = state->alpha;
+    request.position = owner->position;
+    do {
+        speed = func_150ADA68() * preset->speedRange + preset->speed;
+        yaw = func_150ADA20() & 255;
+        pitch = func_150ADA20() & 255;
+        sx = func_151423D8(yaw - 64);
+        cx = func_151423D8(yaw);
+        sy = func_151423D8(pitch - 64);
+        /* Reuse the pitch cosine for both horizontal axes before storing Z. */
+        z = func_151423D8(pitch);
+        x = state->direction.x + preset->radius * z * sx;
+        y = state->direction.y - preset->radius * sy;
+        z = state->direction.z + preset->radius * z * cx;
+        request.count = func_150ADA20() % (preset->countRange + 1) + preset->count;
+        request.lifetime = func_150ADA20() % (preset->lifeRange + 1) + preset->life;
+        payload.size = func_150ADA68() * preset->sizeRange + preset->size;
+        payload.rate = func_150ADA68() * preset->rateRange + preset->rate;
+        payload.vx = speed * x;
+        payload.vy = speed * y;
+        payload.vz = speed * z;
+        func_15147DA0(&request, &payload, 0, 1, 7, 0, 0, 0, 0, 0, 0,
+                      &render, 0, owner->channel, owner->context);
+        state->remaining -= 1.0f;
+    } while (state->remaining > 1.0f);
 }
 
 void func_150B538C(u8 *arg0, u8 arg1, u8 arg2) {
