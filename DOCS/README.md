@@ -1,5 +1,14 @@
 # Documentation
 
+## Actor movement on slopes - 2026-12-18
+
+[Note 3313](WORKING_NOTES/3313-game-actor-motion-plane-match-20261218.md) covers `func_15059C84`. IDO emits all 320 words directly from C, including the contact-plane calculation and water-state branches.
+
+Total **5,276 / 5,526 (95.48%)**, Game **4,603 / 4,853 (94.85%)**, zero address drift. **250** Game functions remain.
+
+- [x] Compare actor updates and the 36-byte plane argument against retail.
+- [ ] Check movement on slopes and in water during gameplay.
+
 ## Path steering - 2026-12-18
 
 [Note 3312](WORKING_NOTES/3312-game-path-steering-match-20261218.md) covers `func_150611E8`. Actors now select a path segment from their XZ position and pass its heading and speed to the movement routine.

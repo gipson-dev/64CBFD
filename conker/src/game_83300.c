@@ -29,7 +29,7 @@ s32 func_150562FC();
 void func_15056A00(void *, u8, u8);
 s32 func_15056B08(s32 arg0);
 void func_150597FC(struct127 *);
-s32 func_15059C84(s32 arg0);
+void func_15059C84(struct127 *);
 void func_1505A770(struct127 *);
 s32 func_1505A9AC();
 s32 func_1505C7D8(void *arg0, s32 arg1);
@@ -796,9 +796,91 @@ void func_150597FC(struct127 *actor) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_150599C8.s")
 /* Original signed turn direction, including acceleration-limited turns. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15059B54.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15059C84.s. */
-s32 func_15059C84(s32 arg0) {
-    return 0;
+typedef struct { f32 a[3], b[3], c[3]; } PlanePoints;
+void func_15049350(PlanePoints points);
+
+/* Integrate velocity and external offsets, preserving travel
+ * distance when projecting movement onto the contact plane. */
+void func_15059C84(struct127 *actor) {
+    f32 dx, dz, dy;
+    f32 speed;
+    u16 yaw;
+    union { PlanePoints plane; f32 v[3][3]; } tri;
+    s32 i;
+    f32 slope, horizontal, length;
+
+    speed = actor->xz_velocity;
+    yaw = actor->unk76;
+    if (D_800D1548 == 1) return;
+    if (actor->unk1FC & 8) {
+        actor->unk1FC &= ~8;
+        return;
+    }
+    if (actor->unk127 != 255 && *(s16 *)((u8 *)actor->unk31C + 0x46) > 0) {
+        yaw += *(u16 *)((u8 *)actor->unk31C + 0x10);
+        actor->unk7A = yaw;
+    }
+    if (actor->xz_velocity < 1.0f && actor->xz_velocity >= 0.0f && !(actor->unk1FC & 1)) {
+        if (actor->unk7E < 250) actor->unk7E++;
+        if (actor->unk164 == 0.0f && actor->unk168 == 0.0f && actor->unk16C == 0.0f && actor->unk170 == 0.0f) {
+            *(f32 *)&actor->unk1F4 = 0.0f;
+            return;
+        }
+    } else {
+        actor->unk7E = 0;
+    }
+
+    /* The pitch argument shares storage with the X output. */
+    if ((actor->in_water && (!actor->unk31C || !((u8 *)actor->unk31C)[0x21])) || (actor->unk22C & 8)) {
+        dx = actor->unkB8;
+        if (dx > 90.0f) dx = 90.0f;
+        else if (dx < -90.0f) dx = -90.0f;
+    } else {
+        dx = 0.0f;
+    }
+
+    /* This actor variant stores the previous speed as a float at 0x1F4. */
+    if (actor->unk1FC & 1) {
+        actor->unk1FC &= ~1;
+        if (D_800D1550[0]) {
+            speed = 2.0f * ((*(f32 *)&actor->unk1F4 * actor->xz_scale) / D_800D1550[0]);
+        }
+        *(f32 *)&actor->unk1F4 = actor->xz_velocity;
+        yaw = actor->unk7A;
+    }
+    *(f32 *)&actor->unk1F4 = speed;
+    func_1505A184(yaw, speed, dx, &dx, &dz, &dy);
+    dx += actor->unk164 + actor->unk16C;
+    dz += actor->unk168 + actor->unk170;
+    if (actor->in_water == 10) dy = 0.0f;
+    if ((actor->interaction_state != 1 || !((u8 *)actor->unk31C)[0x4F]) &&
+        actor->unk28 <= 0.0f && !actor->in_water && !(actor->unk22C & 8)) {
+        /* Three packed signed XYZ triples start at offset 0x18C. */
+        for (i = 0; i < 3; i++) {
+            tri.v[i][0] = ((s16 *)((u8 *)actor + 0x18C))[i * 3];
+            tri.v[i][1] = ((s16 *)((u8 *)actor + 0x18C))[i * 3 + 1];
+            tri.v[i][2] = ((s16 *)((u8 *)actor + 0x18C))[i * 3 + 2];
+        }
+        func_15049350(tri.plane);
+        if (D_800CC214 != 0.0f) {
+            slope = (-D_800CC210 * dx - D_800CC218 * dz) / D_800CC214;
+            if (slope > 4.0f || actor->interaction_state != 1 || ((u8 *)actor->unk31C)[0x4E] != 2) {
+                length = sqrtf(dx * dx + dz * dz + slope * slope);
+                if (length != 0.0f) {
+                    horizontal = sqrtf(dx * dx + dz * dz);
+                    dx = dx * horizontal / length;
+                    dy = slope * horizontal / length;
+                    dz = dz * horizontal / length;
+                }
+            }
+        }
+    }
+    dx *= D_800D1550[0];
+    dz *= D_800D1550[0];
+    dy *= D_800D1550[0];
+    actor->x_position += dx;
+    actor->z_position += dz;
+    actor->y_position += dy;
 }
 /* Form X/Z/Y offsets with captured pitch and yaw trig results. */
 void func_1505A184(u16 yaw, f32 distance, f32 pitch, f32 *x, f32 *z, f32 *y) {
