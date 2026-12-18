@@ -1,5 +1,13 @@
 # Current Decomp Status
 
+## Timed flight callback - 2026-12-18
+
+[Note 3276](WORKING_NOTES/3276-game-flight-callback-match-20261218.md) covers `func_150DE7C0`. The callback matches all 195 words after frame and register corrections.
+
+Total **5,240 / 5,527 (94.81%)**, Game **4,567 / 4,854 (94.09%)**, zero address drift. **11 more** matches reach 95%.
+
+- [x] Verify callback table slot 104, timer expiry, both flight kinds, conditional payload copy and inherited stack data.
+
 ## Billboard submission - 2026-12-18
 
 [Note 3275](WORKING_NOTES/3275-game-billboard-submission-match-20261218.md) covers `func_15149550`. The effect factory and conditional target copy match all 186 words directly.

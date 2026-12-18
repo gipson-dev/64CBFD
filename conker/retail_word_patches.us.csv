@@ -60063,3 +60063,82 @@ generated_176A00,func_1514B034,0x22C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_176A00,func_1514B034,0x230,0xC4320038,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A582C,Bind verified spray literal to its retail address,,,false
 generated_176A00,func_1514B034,0x284,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5830,Bind verified spray literal to its retail address,,,false
 generated_176A00,func_1514B034,0x288,0xC426003C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A5830,Bind verified spray literal to its retail address,,,false
+generated_10B7D0,func_150DE7C0,0x000,0x27BDFEF8,0x27BDFF00,-,-,Restore 256-byte frame and emitter pointer spill at sp+0x44,,,false
+generated_10B7D0,func_150DE7C0,0x040,0x27A80058,0x27A80050,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x05C,0x8DCE0058,0x8DCE0050,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x064,0x27A5007C,0x27A50074,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x068,0xA3AE0060,0xA3AE0058,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x074,0xAFA30048,0xAFA30044,-,-,Restore 256-byte frame and emitter pointer spill at sp+0x44,,,false
+generated_10B7D0,func_150DE7C0,0x078,0x8FAF0048,0x8FAF0044,-,-,Restore 256-byte frame and emitter pointer spill at sp+0x44,,,false
+generated_10B7D0,func_150DE7C0,0x07C,0x27A500F8,0x27A500F0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x088,0xC7A400F8,0xC7A400F0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x08C,0xC7A6007C,0xC7A60074,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x090,0xC7AA00FC,0xC7AA00F4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x094,0xC7B00080,0xC7B00078,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x09C,0xC7A60084,0xC7A6007C,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0A0,0xC7A40100,0xC7A400F8,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0A8,0xE7A800EC,0xE7A800E4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0AC,0x27A400EC,0x27A400E4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0B4,0xE7B200F0,0xE7B200E8,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0B8,0x27A500B8,0x27A500B0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0BC,0x27A600E8,0x27A600E0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0C0,0xE7A800F4,0xE7A800EC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0C8,0x27A700E4,0x27A700DC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0E8,0x93B80060,0x93B80058,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0F0,0xC7A600B8,0xC7A600B0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x0F4,0x46128080,0x46128300,-,-,Exchange f2 and f12 for flight speed,,,false
+generated_10B7D0,func_150DE7C0,0x0FC,0x46001306,0x46006086,-,-,Exchange f2 and f12 for flight speed,,,false
+generated_10B7D0,func_150DE7C0,0x108,0x46041302,0x46046082,-,-,Exchange f2 and f12 for flight speed,,,false
+generated_10B7D0,func_150DE7C0,0x110,0x460C3202,0x46023202,-,-,Exchange f2 and f12 for flight speed,,,false
+generated_10B7D0,func_150DE7C0,0x114,0xC7A600E8,0xC7A600E0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x118,0xC7AA00BC,0xC7AA00B4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x11C,0xC7B200C0,0xC7B200B8,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x120,0x27A400D4,0x27A400CC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x124,0x460C5402,0x46025402,-,-,Exchange f2 and f12 for flight speed,,,false
+generated_10B7D0,func_150DE7C0,0x128,0xC7AA00EC,0xC7AA00E4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x12C,0xE7A800B8,0xE7A800B0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x130,0x460C9102,0x46029102,-,-,Exchange f2 and f12 for flight speed,,,false
+generated_10B7D0,func_150DE7C0,0x134,0xC7B200F4,0xC7B200EC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x140,0xE7B000BC,0xE7B000B4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x148,0x460C3203,0x46023203,-,-,Exchange f2 and f12 for flight speed,,,false
+generated_10B7D0,func_150DE7C0,0x14C,0xE7A400C0,0xE7A400B8,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x154,0xE7AA00D4,0xE7AA00CC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x158,0xE7B200DC,0xE7B200D4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x15C,0xE7B000D8,0xE7B000D0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x164,0xE7A800C4,0xE7A800BC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x168,0xC7A400DC,0xC7A400D4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x170,0xC7AA00D4,0xC7AA00CC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x17C,0xE7A600C8,0xE7A600C0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x184,0xE7A800CC,0xE7A800C4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x188,0xE7AA00D0,0xE7AA00C8,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x190,0x27B90088,0x27B90080,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1C0,0xA3A00061,0xA3A00059,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1C4,0xA7AC0062,0xA7AC005A,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1C8,0xA7AD0064,0xA7AD005C,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1CC,0xAFA00068,0xAFA00060,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1D0,0xAFA0006C,0xAFA00064,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1D4,0xA3AE0070,0xA3AE0068,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1D8,0xA3AF0071,0xA3AF0069,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1DC,0xA3B80072,0xA3B8006A,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1E4,0xA3A90073,0xA3A9006B,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x1F4,0xC4300000,0xC42C0000,R_MIPS_LO16:D_800A0D5C,R_MIPS_LO16:D_800A0D5C,Allocate fixed dimensions in f12,,,false
+generated_10B7D0,func_150DE7C0,0x200,0xE7B00078,0xE7AC0070,-,-,Allocate fixed dimensions in f12,,,false
+generated_10B7D0,func_150DE7C0,0x204,0xE7B00074,0xE7AC006C,-,-,Allocate fixed dimensions in f12,,,false
+generated_10B7D0,func_150DE7C0,0x20C,0x27A80088,0x27A80080,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x228,0xAFAD00A0,0xAFAD0098,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x254,0xA3AE00A4,0xA3AE009C,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x258,0xA3AF00A5,0xA3AF009D,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x25C,0xA3A000A6,0xA3A0009E,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x260,0xA3B800A7,0xA3B8009F,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x264,0xAFA000A8,0xAFA000A0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x268,0xA3A900AC,0xA3A900A4,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x26C,0xAFA000B0,0xAFA000A8,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x270,0xA7AB00B4,0xA7AB00AC,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x274,0xA7AA00B6,0xA7AA00AE,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x290,0xE7A20094,0xE7A2008C,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x294,0xE7A20098,0xE7A20090,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x298,0xE7A2009C,0xE7A20094,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x2B0,0x27A40060,0x27A40058,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x2CC,0x27A500B8,0x27A500B0,-,-,Preserve local address relative to incoming sp,,,false
+generated_10B7D0,func_150DE7C0,0x2E8,0x8FAB0048,0x8FAB0044,-,-,Restore 256-byte frame and emitter pointer spill at sp+0x44,,,false
+generated_10B7D0,func_150DE7C0,0x300,0x27BD0108,0x27BD0100,-,-,Restore 256-byte frame and emitter pointer spill at sp+0x44,,,false

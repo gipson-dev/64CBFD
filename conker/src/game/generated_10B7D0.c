@@ -178,8 +178,105 @@ void func_150DE6D8(ActorPhaseMotion *actor) {
     actor->phaseZ += (u32)D_800BE9E4 * 24;
 }
 
-s32 func_150DE7C0() {
-    return 0;
+typedef struct { f32 x, y, z; } FlightVector;
+typedef struct { s32 modes[2]; } FlightModes;
+typedef struct { s16 timer; void *start, *end; } FlightEmitter;
+typedef struct {
+    u8 kind, mode;
+    s16 type, lifetime;
+    s32 user, phase;
+    u8 color[4];
+    f32 width, height;
+    FlightVector position, velocity, scale;
+    u32 flags;
+    u8 shade[4];
+    s32 extra;
+    u8 alpha;
+    s32 offset;
+    s16 state, blend;
+} FlightRequest;
+typedef struct {
+    FlightVector velocity;
+    f32 duration;
+    FlightVector side, horizontal;
+} FlightPayload;
+extern FlightModes D_800A0D00;
+extern FlightVector D_800A5480;
+extern u8 D_800A4AA0[];
+extern f32 D_800A0D58, D_800A0D5C;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_1514470C(void *, void *);
+s32 func_15145128(FlightVector *, FlightVector *, f32 *, f32 *);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+
+/* Launch between two sampled endpoints when the signed timer expires. */
+void func_150DE7C0(u8 *actor) {
+    f32 speed;
+    FlightVector end, delta;
+    f32 length, inverse;
+    f32 scale;
+    FlightPayload payload;
+    FlightRequest request;
+    FlightModes choices;
+    FlightEmitter *state;
+    u8 *child;
+
+    state = (FlightEmitter *)(actor + 0x28);
+    state->timer = (u32)state->timer - (u32)D_800BE9E4;
+    if (state->timer < 0) {
+        choices = D_800A0D00;
+        request.kind = choices.modes[func_150ADA20() & 1];
+        func_1514470C(state->start, &request.position);
+        func_1514470C(state->end, &end);
+        delta.x = end.x - request.position.x;
+        delta.y = end.y - request.position.y;
+        delta.z = end.z - request.position.z;
+        /* Coincident points leave both outputs untouched in retail. */
+        func_15145128(&delta, &payload.velocity, &length, &inverse);
+        speed = func_150ADA68() * 30.0f + 25.0f;
+        scale = speed;
+        if (request.kind == 0xBF) scale = speed * D_800A0D58;
+        payload.velocity.x *= scale;
+        payload.velocity.y *= scale;
+        payload.velocity.z *= scale;
+        payload.duration = length / scale;
+        payload.horizontal.x = delta.x;
+        payload.horizontal.y = 0.0f;
+        payload.horizontal.z = delta.z;
+        func_15145128(&payload.horizontal, &payload.horizontal, NULL, NULL);
+        payload.side.x = -payload.horizontal.z;
+        payload.side.y = 0.0f;
+        payload.side.z = payload.horizontal.x;
+        request.velocity = D_800A5480;
+        request.mode = 0;
+        request.type = 0x3B03;
+        request.lifetime = 300;
+        request.user = 0;
+        request.phase = 0;
+        request.color[0] = 255;
+        request.color[1] = 255;
+        request.color[2] = 255;
+        request.color[3] = 255;
+        /* Retail consumes a draw before assigning the fixed dimensions. */
+        func_150ADA68();
+        request.width = request.height = D_800A0D5C;
+        request.velocity = D_800A5480;
+        request.scale.x = request.scale.y = request.scale.z = 1.0f;
+        request.flags = 0x065C0000;
+        request.shade[0] = 255;
+        request.shade[1] = 255;
+        request.shade[2] = 0;
+        request.shade[3] = 7;
+        request.extra = 0;
+        request.alpha = 255;
+        request.offset = 0;
+        request.state = 1;
+        request.blend = 255;
+        child = func_1513D2F0(&request, (s32)D_800A4AA0, 40, 0, 0, 38, 0, 3, 255, 40, actor[12], actor[1]);
+        if (child) memcpy(child + 0x110, &payload, 40);
+        state->timer = (u32)func_150ADA20() % 201u + 200;
+    }
 }
 
 // Matches retail directly from the explicit timestep pointer.
