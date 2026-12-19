@@ -65,8 +65,122 @@ s32 func_151AF6C0(s32 arg0, s32 arg1) {
     return 0xC;
 }
 
-s32 func_151AF6D4() {
-    return 0;
+struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+};
+
+typedef struct {
+    u8 kind;
+    s16 flags, lifetime;
+    s32 field08, field0C;
+    u8 rgba[4];
+    f32 scaleX, scaleY;
+    f32 x, y, z;
+    f32 dx, dy, dz;
+    f32 scaleDX, scaleDY, scaleDZ;
+    u32 mode;
+    u8 field44, field45, field46, field47;
+    u8 tail[16];
+} SurfaceFlash;
+
+typedef struct {
+    s16 red, green, blue, alpha, pad;
+} SurfaceColor;
+
+extern s32 D_800BE9F0;
+extern f32 D_800AA108, D_800AA10C;
+void func_150CCD90(f32, f32 *, f32 *, f32 *);
+void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, void *, u8);
+u8 *func_1513D668(void *, s32, u8, u8, u8, u8, s16, f32, f32, s32, void *, u8, s32, u8, s32);
+void *memcpy(void *, const void *, size_t);
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+
+/* Place a surface flash below the selected actor offset, then emit a second effect at the offset. */
+void func_151AF6D4(u8 *actor, s32 side, s32 unused) {
+    f32 position[3];
+    HeightResult71820 surface;
+    f32 red, green, blue;
+    u8 *created;
+    Generated1DCA70MotionRecord motion;
+    SurfaceFlash flash;
+    u8 r;
+    SurfaceColor colors[4];
+    s16 duration;
+    u8 g, b;
+
+    if (actor == NULL) return;
+    if (*(void **)(actor + 0x1D4) == NULL) {
+        return;
+    }
+    if (!func_151AF5C0(position, actor, &surface, side)) {
+        return;
+    }
+    if (D_800BE9F0 == 20) {
+        func_150CCD90(position[2], &red, &green, &blue);
+        r = red;
+        g = green;
+        b = blue;
+    } else {
+        r = g = b = 255;
+    }
+    colors[0].red = r;
+    colors[0].green = g;
+    colors[0].blue = b;
+    colors[0].alpha = 180;
+    colors[0].pad = 0;
+    colors[1].red = r;
+    colors[1].green = g;
+    colors[1].blue = b;
+    colors[1].alpha = 180;
+    colors[1].pad = 0;
+    colors[2].red = r;
+    colors[2].green = g;
+    colors[2].blue = b;
+    colors[2].alpha = 180;
+    colors[2].pad = 0;
+    colors[3].red = r;
+    colors[3].green = g;
+    colors[3].blue = b;
+    colors[3].alpha = 180;
+    colors[3].pad = 0;
+    flash.kind = 80;
+    flash.flags = 0x2502;
+    flash.lifetime = (u32)func_150ADA20() % 61 + 88;
+    flash.field08 = 0;
+    flash.field0C = 0;
+    flash.rgba[0] = 255;
+    flash.rgba[1] = 255;
+    flash.rgba[2] = 255;
+    flash.rgba[3] = 255;
+    flash.scaleX = flash.scaleY = (func_150ADA68() * 21.0f + 91.0f) * D_800AA108;
+    flash.mode = 0x401C0001;
+    flash.scaleDZ = flash.scaleDY = flash.scaleDX = 1.0f;
+    flash.x = position[0];
+    flash.y = surface.height;
+    flash.z = position[2];
+    flash.dz = flash.dy = flash.dx = 0.0f;
+    flash.field44 = (u32)func_150ADA20() % 41 + 80;
+    flash.field45 = 255;
+    motion.threshold = flash.lifetime - ((u32)func_150ADA20() % 6) - 8;
+    motion.rate = (func_150ADA68() * 40.0f + 51.0f) * flash.scaleX * D_800AA10C;
+    flash.field46 = 0;
+    flash.field47 = 6;
+    created = func_1513D668(&flash, (s32)colors, 0, 22, 0, 0,
+                           (*(u16 *)(actor + 0x7A) >> 8) - (side == 1 ? -10 : 10),
+                           500.0f, 500.0f, 0, surface.vertices, 1, 8, 255, 0);
+    if (created != NULL) {
+        memcpy(created + 0x128, &motion, sizeof(motion));
+    }
+    duration = (u32)func_150ADA20() % 11 + 5;
+    func_1514C678(position[0], position[1], position[2], func_150ADA68() * 17.0f + 29.0f,
+                  0, 255, duration, 16, 0, 0.0f, NULL, 255);
 }
 
 s32 func_151AFBD4(u8 *arg0) {

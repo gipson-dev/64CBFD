@@ -862,7 +862,7 @@ extern f32 D_800A5834, D_800A5838, D_800A583C, D_800A5840, D_800A5844, D_800A584
 s32 func_15046C80(struct17 *, u16, f32, u8 *);
 void func_15152B38(CompositeBurst *, u8, s32);
 void func_15152F70(GroundSpray *, u8);
-void func_1513D668(GroundFlash *, s32, u8, u8, u8, u8, s16, f32, f32, s32, u8 *, u8, s32, u8, s32);
+u8 *func_1513D668(void *, s32, u8, u8, u8, u8, s16, f32, f32, s32, void *, u8, s32, u8, s32);
 
 void func_1514B364(struct17 *actor, u8 *surface, u8 channel, s32 group) {
     struct17 origin, raised;

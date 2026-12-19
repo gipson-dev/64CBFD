@@ -1,5 +1,9 @@
 # Working Notes
 
+## Surface flash - 2026-12-19
+
+[Note 3406](WORKING_NOTES/3406-game-surface-flash-match-20261219.md) records the direct C match of `func_151AF6D4`. Production reached 5,358 / 5,513 (97.19%) with 155 Game differences remaining.
+
 ## Attached actor state - 2026-12-19
 
 [Note 3405](WORKING_NOTES/3405-game-attached-actor-state-match-20261219.md) records the direct C match of `func_15054A94`. Production reached 5,357 / 5,513 (97.17%) with 156 Game differences remaining.
