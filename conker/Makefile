@@ -578,6 +578,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_C1D70.c.o: RETAIL_PAIRED_FUNCTION := func
 
 RETAIL_PAIR_FLAGS := -Wo,-loopunroll,2
 
+# Keep both neighboring camera helpers on their normal compiler profile.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIRED_FUNCTION := func_15128CB0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIR_FLAGS := -Wo,-rege,5
+
 $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<

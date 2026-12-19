@@ -1,5 +1,11 @@
 # Documentation
 
+## Camera command interpreter - 2026-12-19
+
+[Note 3330](WORKING_NOTES/3330-game-camera-command-interpreter-match-20261219.md) covers the guard-assisted match for `func_15128CB0`. The next unmatched dependency is `func_150A11C4`.
+
+Total **5,293 / 5,526 (95.78%)**, Game **4,620 / 4,853 (95.20%)**, zero address drift. **233** Game functions remain.
+
 ## Camera command processing - 2026-12-18
 
 [Note 3329](WORKING_NOTES/3329-game-camera-command-processing-match-20261218.md) covers `func_1512E8E0` in `generated_15BD90.c`.

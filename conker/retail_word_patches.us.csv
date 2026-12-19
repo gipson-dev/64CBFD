@@ -62654,3 +62654,436 @@ generated_15BD90,func_1512E8E0,0x1468,0x8E0E06C8,0x8E0B06C8,-,-,Preserve retirin
 generated_15BD90,func_1512E8E0,0x146C,0x550E0028,0x550B0028,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
 generated_15BD90,func_1512E8E0,0x1474,0xA60F0272,0xA60E0272,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
 generated_15BD90,func_1512E8E0,0x1484,0xAE380000,0xAE2F0000,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_156160,func_15128CB0,0x084,0x8E390734,0x8E380734,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x088,0x3C180000,0x3C090000,R_MIPS_HI16:D_800D3098,R_MIPS_HI16:D_800D3098,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x08C,0x8F180000,0x8D290000,R_MIPS_LO16:D_800D3098,R_MIPS_LO16:D_800D3098,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x090,0x33290FFF,0x33190FFF,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x094,0x00095080,0x00194080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x098,0x01495023,0x01194023,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x09C,0x000A5080,0x00084080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0A0,0x01495021,0x01194021,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0A4,0x000A5080,0x00084080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0AC,0x030A3021,0x01093021,-,-,Preserve commutative operand order and temporary allocation,,,false
+generated_156160,func_15128CB0,0x0B0,0x8E2B0734,0x8E2A0734,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0B4,0x316C0FFF,0x314B0FFF,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0BC,0xA62C0700,0xA62B0700,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0D8,0x8E2D002C,0x8E2C002C,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0E0,0x31AE0001,0x318D0001,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x0E4,0x51C002B9,0x51A002BD,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x0F4,0x100002B5,0x100002B9,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x104,0x144002B0,0x144002B4,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x108,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A35D0,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0x10C,0xC43E0000,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A35D0,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0x110,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A35D4,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0x114,0xC43C0004,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A35D4,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0x144,0x8C4F0000,0x8C4E0000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x14C,0x25F9FFFF,0x25CFFFFF,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x150,0x2F21000A,0x2DE1000A,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x154,0x10200298,0x1020029C,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x158,0x0019C880,0x000F7880,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x15C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A35D8,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0x160,0x00390821,0x002F0821,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x164,0x8C390008,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A35D8,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0x168,0x03200008,0x01E00008,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x178,0x90490078,0x90580078,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x17C,0x313800FF,0x331900FF,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x180,0x17000019,0x17200019,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x184,0xA229023E,0xA238023E,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x190,0x8E2A03D4,0x8E2803D4,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x194,0x240C0001,0x240A0001,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x198,0x240D0002,0x240B0002,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x19C,0xA1400198,0xA1000198,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1A0,0x8E2B03D4,0x8E2903D4,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1A8,0xA1600197,0xA1200197,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1AC,0x8E2E03D4,0x8E2C03D4,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1B0,0xA62C05F8,0xA62A05F8,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1B4,0xA62D05FC,0xA62B05FC,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1B8,0xA1C00198,0xA1800198,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1C4,0x922F023D,0x922D023D,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1C8,0x000FC880,0x000D7080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1CC,0x02794821,0x026E7821,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1D0,0xAD200000,0xADE00000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1D8,0x00185080,0x0018C880,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1DC,0x028A5821,0x02994021,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1E4,0xAD600000,0xAD000000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1E8,0x922D023D,0x922A023D,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1EC,0x904C0197,0x90490197,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1F0,0x000D7080,0x000A5880,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1F4,0x026E7821,0x026B6021,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1F8,0xADEC0000,0xAD890000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x1FC,0x8E3903D4,0x8E2D03D4,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x200,0x9238023D,0x922F023D,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x204,0x93290198,0x91AE0198,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x208,0x00185080,0x000FC080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x20C,0x028A5821,0x0298C821,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x210,0xAD690000,0xAF2E0000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x21C,0x922D084C,0x9228084C,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x220,0x51A00005,0x51000005,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x224,0x922A023D,0x922F023D,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x234,0x922A023D,0x922F023D,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x238,0x8E0C0004,0x8E0B0004,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x23C,0x3C180000,0x3C0D0000,R_MIPS_HI16:D_800DBFF0,R_MIPS_HI16:D_800DBFF0,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x240,0x000A4880,0x000FC080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x244,0x012A4821,0x030FC021,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x248,0x000C7880,0x000B4880,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x24C,0x00094880,0x0018C080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x250,0x01EC7821,0x012B4821,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x254,0x000F7880,0x00094880,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x258,0x012A4823,0x030FC023,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x25C,0x8F180000,0x8DAD0000,R_MIPS_LO16:D_800DBFF0,R_MIPS_LO16:D_800DBFF0,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x260,0x00094880,0x0018C080,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x264,0x3C0E0000,0x3C0A0000,R_MIPS_HI16:D_800DC010,R_MIPS_HI16:D_800DC010,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x268,0x01EC7823,0x012B4823,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x26C,0x8DCE0000,0x8D4A0000,R_MIPS_LO16:D_800DC010,R_MIPS_LO16:D_800DC010,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x270,0x000F7880,0x00094880,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x274,0x012A4821,0x030FC021,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x278,0x00094940,0x0018C140,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x27C,0x01EC7821,0x012B4821,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x280,0x000F7940,0x00094940,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x284,0x03095821,0x01B87021,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x288,0x256C099C,0x25C8099C,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x28C,0x01CFC821,0x01496021,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x290,0x8D610000,0x8DC10000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x294,0x256B000C,0x25CE000C,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x298,0x2739000C,0x258C000C,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x29C,0xAF21FFF4,0xAD81FFF4,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2A0,0x8D61FFF8,0x8DC1FFF8,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2A4,0xAF21FFF8,0xAD81FFF8,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2A8,0x8D61FFFC,0x8DC1FFFC,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2AC,0x156CFFF8,0x15C8FFF8,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x2B0,0xAF21FFFC,0xAD81FFFC,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2B4,0x8D610000,0x8DC10000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2B8,0x240E000A,0x240B000A,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2C0,0xAF210000,0xAD810000,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2C4,0xAFAE0010,0xAFAB0010,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2D8,0x8E2F05F0,0x8E2A05F0,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2E4,0x35EA0004,0x35490004,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2E8,0xAE2A05F0,0xAE2905F0,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x2EC,0x10000232,0x10000236,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x2F4,0x8E3803D4,0x8E2F03D4,-,-,Preserve pending command and camera save temporaries,,,false
+generated_156160,func_15128CB0,0x300,0x93090078,0x91ED0078,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x304,0xA229023E,0xA22D023E,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x310,0x244DFFFF,0x2458FFFF,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x314,0x10000228,0x1000022C,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x318,0xAC2D0000,0xAC380000,R_MIPS_LO16:D_80089520,R_MIPS_LO16:D_80089520,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x31C,0x8E2C002C,0x8E39002C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x324,0x02202025,0x3C020000,-,R_MIPS_HI16:D_800D2DB0,Share pending yaw address across load and conditional reset,,,false
+generated_156160,func_15128CB0,0x328,0x15810223,0x17210227,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x32C,0x3C010000,0x24420000,R_MIPS_HI16:D_800D2DB0,R_MIPS_LO16:D_800D2DB0,Share pending yaw address across load and conditional reset,,,false
+generated_156160,func_15128CB0,0x330,0xC4200000,0xC4400000,R_MIPS_LO16:D_800D2DB0,-,Share pending yaw address across load and conditional reset,,,false
+generated_156160,func_15128CB0,0x338,0x3C010000,0x02202025,R_MIPS_HI16:D_800D2DB0,-,Share pending yaw address across load and conditional reset,,,false
+generated_156160,func_15128CB0,0x350,0xE43E0000,0xE45E0000,R_MIPS_LO16:D_800D2DB0,-,Share pending yaw address across load and conditional reset,,,false
+generated_156160,func_15128CB0,0x35C,0x3C0B0000,0x3C080000,R_MIPS_HI16:D_800C3672,R_MIPS_HI16:D_800C3672,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x360,0x916B0000,0x91080000,R_MIPS_LO16:D_800C3672,R_MIPS_LO16:D_800C3672,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x364,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800DBFF0,R_MIPS_HI16:D_800DC010,Schedule live and saved camera addresses across restore branch,,,false
+generated_156160,func_15128CB0,0x368,0x3C0C0000,0x3C090000,R_MIPS_HI16:D_800BE728,R_MIPS_HI16:D_800BE728,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x36C,0x11600004,0x11000004,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x370,0x3C0A0000,0x3C0C0000,R_MIPS_HI16:D_800BE710,R_MIPS_HI16:D_800BE710,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x380,0x96390834,0x962E0834,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x384,0x3C090000,0x02202025,R_MIPS_HI16:D_800DC010,-,Schedule live and saved camera addresses across restore branch,,,false
+generated_156160,func_15128CB0,0x388,0x02202025,0x263202BC,-,-,Schedule live and saved camera addresses across restore branch,,,false
+generated_156160,func_15128CB0,0x38C,0x172000D8,0x55C000DA,-,-,Execute destination access in taken-only branch delay,,,false
+generated_156160,func_15128CB0,0x390,0x263202BC,0x9222023D,-,-,Execute destination access in taken-only branch delay,,,false
+generated_156160,func_15128CB0,0x398,0x922F023D,0x922B023D,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x39C,0x8D290000,0x8DEF0000,R_MIPS_LO16:D_800DC010,R_MIPS_LO16:D_800DC010,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3A0,0x000D6080,0x000DC080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3A4,0x018D6021,0x030DC021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3A8,0x000F5080,0x000B5080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3AC,0x000C6080,0x0018C080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3B0,0x014F5021,0x014B5021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3B8,0x018D6023,0x030DC023,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3BC,0x000C6080,0x0018C080,-,-,Preserve camera restore register allocation,0x3C0C0000,R_MIPS_HI16:D_800DBFF0,false
+generated_156160,func_15128CB0,0x3C0,0x014F5023,0x014B5023,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3C4,0x8DCE0000,0x8D8C0000,R_MIPS_LO16:D_800DBFF0,R_MIPS_LO16:D_800DBFF0,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3CC,0x018D6021,0x030DC021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3D0,0x000C6140,0x0018C140,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3D4,0x014F5021,0x014B5021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3DC,0x012C5821,0x01F8C821,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3E0,0x256F099C,0x272E099C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3E4,0x01CAC021,0x018A4821,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3E8,0x8D610000,0x8F210000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3EC,0x256B000C,0x2739000C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3F0,0x2718000C,0x2529000C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3F4,0xAF01FFF4,0xAD21FFF4,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3F8,0x8D61FFF8,0x8F21FFF8,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x3FC,0xAF01FFF8,0xAD21FFF8,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x400,0x8D61FFFC,0x8F21FFFC,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x404,0x156FFFF8,0x172EFFF8,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x408,0xAF01FFFC,0xAD21FFFC,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x40C,0x8D610000,0x8F210000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x410,0x3C0E0000,0x3C0B0000,R_MIPS_HI16:D_800BE728,R_MIPS_HI16:D_800BE728,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x414,0x3C190000,0x3C180000,R_MIPS_HI16:D_800BE710,R_MIPS_HI16:D_800BE710,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x418,0xAF010000,0xAD210000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x420,0x8DCE0000,0x8D6B0000,R_MIPS_LO16:D_800BE728,R_MIPS_LO16:D_800BE728,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x424,0x8E2B03D4,0x8E2803D4,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x428,0x00025080,0x00026080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x42C,0x01CA6821,0x016C5021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x430,0x8DA90000,0x8D4D0000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x434,0x00026040,0x00027840,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x438,0x032CC821,0x030FC021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x43C,0xAE29036C,0xAE2D036C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x440,0x97390000,0x97180000,R_MIPS_LO16:D_800BE710,R_MIPS_LO16:D_800BE710,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x444,0x240F0001,0x24190001,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x448,0xA22F023C,0x262D0304,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x44C,0xA639036A,0xA638036A,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x450,0x91780078,0x910E0078,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x454,0x262E02F8,0xA239023C,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x458,0x262902C8,0x262A02C8,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x45C,0xA238023E,0xA22E023E,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x460,0x262C0304,0x262C02F8,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x464,0x262D02EC,0x262B02EC,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x468,0x262A02E0,0x262902E0,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x46C,0xAFAE00D4,0xAFA9009C,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x470,0xAFAA009C,0xAFAB0094,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x474,0xAFAD0094,0xAFAC0090,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x478,0xAFAC008C,0xAFAD0088,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x480,0xAFA90090,0xAFAA008C,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x488,0x8FB000D4,0x8FB00090,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x48C,0x0002C880,0x00027880,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x490,0x02997821,0x028FC021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x494,0x8DEB0000,0x8F080000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x498,0x03201025,0x01E01025,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x49C,0x02624821,0x02626021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4A0,0x5160000B,0x5100000B,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x4A4,0x8D2C0000,0x8D8A0000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4A8,0x9638036A,0x962E036A,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4B0,0x370E0010,0x35D90010,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4B4,0xA62E036A,0xA639036A,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4B8,0x944A0000,0x94490000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4BC,0x354D0010,0x352B0010,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4C0,0xA44D0000,0xA44B0000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4CC,0x8D2C0000,0x8D8A0000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4D0,0x51800033,0x51400033,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x4D4,0x8E3803D4,0x8E2F03D4,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4E8,0x8E3903D0,0x8E2D03D0,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x4F0,0x972F0084,0x95AF0084,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x500,0x962A036A,0x9639036A,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x504,0x8E2B036C,0x8E38036C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x508,0x95780000,0x97080000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x50C,0x330E0010,0x310E0010,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x514,0x8E2A03D4,0x8E2E03D4,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x518,0x962A036A,0x9639036A,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x524,0x354D0010,0x37290010,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x528,0xA62D036A,0xA629036A,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x52C,0x94490000,0x944B0000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x530,0x352C0010,0x356C0010,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x538,0x9239023D,0x922A023D,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x53C,0x8E2E03D4,0x8E2803D4,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x540,0x00197880,0x000A6880,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x544,0x026F5821,0x026D7821,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x548,0x8D780000,0x8DF80000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x54C,0xA1D80197,0xA1180197,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x560,0x8E2A03D4,0x8E2E03D4,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x568,0xA1400198,0xA1C00198,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x56C,0x922D023D,0x9239023D,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x574,0x000D4880,0x00194880,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x578,0x02696021,0x02695821,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x57C,0xAD800000,0xAD600000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x580,0x9239023D,0x922C023D,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x584,0x00197880,0x000C5080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x588,0x028F5821,0x028A6821,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x590,0xAD600000,0xADA00000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x59C,0x8E3803D4,0x8E2F03D4,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5A4,0xA3000198,0xA1E00198,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5B8,0x8E2E05F0,0x8E3805F0,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5BC,0x31CA0002,0x33080002,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5C0,0x11400004,0x11000004,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x5C8,0x8E2D03D0,0x8E2E03D0,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5CC,0xC5A60040,0xC5C60040,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5E8,0x8FA9009C,0x8FB9009C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5EC,0xAD210000,0xAF210000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5F0,0x8E590004,0x8E4B0004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5F4,0xAD390004,0xAF2B0004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x5FC,0xAD210008,0xAF210008,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x604,0x8FAF0094,0x8FAC0094,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x608,0xADE10000,0xAD810000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x60C,0x8E180004,0x8E0D0004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x610,0xADF80004,0xAD8D0004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x618,0xADE10008,0xAD810008,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x620,0x8FAE0090,0x8FAF008C,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x624,0xADC10000,0xADE10000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x628,0x8E4D0004,0x8E480004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x62C,0xADCD0004,0xADE80004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x634,0xADC10008,0xADE10008,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x63C,0x8FAC008C,0x8FAE0088,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x640,0xAD810000,0xADC10000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x648,0xAD990004,0xADD90004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x650,0xAD810008,0xADC10008,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x660,0x3C180000,0x3C0C0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x664,0x27180000,0x258C0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x668,0x000B7880,0x000B5080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x66C,0x01EB7823,0x014B5023,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x670,0x000F7880,0x000A5080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x674,0x01EB7821,0x014B5021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x678,0x000F7880,0x000A5080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x67C,0x01EB7823,0x014B5023,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x680,0x000F7880,0x000A5080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x684,0x01EB7823,0x014B5023,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x688,0x000F7880,0x000A5080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x690,0x01F82021,0x014C2021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6BC,0x8E2A05F0,0x8E2D05F0,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6C8,0x240D0001,0x240F0001,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6CC,0x24090001,0x24080001,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6D0,0x354E0004,0x35B80004,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6D4,0xAE2E05F0,0xAE3805F0,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6E0,0xA22D08ED,0xA22F08ED,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6E4,0xA229023C,0xA228023C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6E8,0x10000133,0x10000136,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x6F4,0x8D8C0000,0x8D290000,R_MIPS_LO16:D_800BE728,R_MIPS_LO16:D_800BE728,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x6FC,0x0002C880,0x00027080,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x700,0x01995821,0x012EC821,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x704,0x8D6F0000,0x8F2B0000,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x708,0x0002C040,0x00025040,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x70C,0x01585021,0x018A6021,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x710,0xAE2F036C,0xAE2B036C,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x714,0x954A0000,0x958C0000,R_MIPS_LO16:D_800BE710,R_MIPS_LO16:D_800BE710,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x720,0xA62A036A,0xA62C036A,-,-,Preserve camera restore register allocation,,,false
+generated_156160,func_15128CB0,0x730,0x10000121,0xA220023C,-,-,Complete command store before exit branch and retain empty delay,,,false
+generated_156160,func_15128CB0,0x734,0xA220023C,0x10000123,-,-,Complete command store before exit branch and retain empty delay,0x00000000,-,false
+generated_156160,func_15128CB0,0x738,0x8C4E0004,0x8C430004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x73C,0xC5D0000C,0xC470000C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x740,0x1000011D,0xE63003A4,-,-,Complete command store before exit branch and retain empty delay,,,false
+generated_156160,func_15128CB0,0x744,0xE63003A4,0x1000011E,-,-,Complete command store before exit branch and retain empty delay,0x00000000,-,false
+generated_156160,func_15128CB0,0x750,0x10000119,0x1000011A,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x758,0x8C500004,0x8C430004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x75C,0x8E090010,0x8C780010,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x760,0xA6290834,0xA6380834,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x764,0xC600000C,0xC460000C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x768,0x461E0032,0x4600F032,-,-,Preserve commutative operand order and temporary allocation,,,false
+generated_156160,func_15128CB0,0x770,0x45000006,0x45020007,-,-,Execute destination access in taken-only branch delay,,,false
+generated_156160,func_15128CB0,0x774,0x00000000,0xE6200820,-,-,Execute destination access in taken-only branch delay,,,false
+generated_156160,func_15128CB0,0x778,0x8E2C03D0,0x8E2F03D0,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x77C,0xC5840040,0xC5E40040,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x784,0x1000010C,0x1000010D,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x78C,0x1000010A,0xE6200820,-,-,Complete command store before exit branch and retain empty delay,,,false
+generated_156160,func_15128CB0,0x790,0xE6200820,0x1000010A,-,-,Complete command store before exit branch and retain empty delay,0x00000000,-,false
+generated_156160,func_15128CB0,0x79C,0x262802A4,0x262402A4,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x7CC,0x3C180000,0x3C190000,R_MIPS_HI16:D_80089544,R_MIPS_HI16:D_80089544,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x808,0x8D010000,0x8C810000,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x810,0x8D0B0004,0x8C890004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x814,0xAE4B0004,0xAE490004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x818,0x8D010008,0x8C810008,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x820,0xE63A03A8,0xC604002C,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x824,0xE63A05E8,0xE63A03A8,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x828,0xE63A038C,0xE63A05E8,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x82C,0xC604002C,0xE63A038C,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x838,0x27180000,0x27390000,R_MIPS_LO16:D_80089544,R_MIPS_LO16:D_80089544,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x83C,0x8F010000,0x8F210000,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x840,0x27AF00B4,0x27AE00B4,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x844,0x8F0E0004,0x8F2A0004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x848,0xADE10000,0xADC10000,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x84C,0x8F010008,0x8F210008,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x850,0xADEE0004,0xADCA0004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x854,0xADE10008,0xADC10008,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x8F4,0xAFA800D4,0xAFA4009C,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0x920,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800DBFF4,R_MIPS_HI16:D_800DBFF4,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x924,0x91AD0000,0x918C0000,R_MIPS_LO16:D_800DBFF4,R_MIPS_LO16:D_800DBFF4,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x92C,0x11A0000C,0x1180000C,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0x940,0xC634037C,0xC62C037C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x948,0x461CA182,0x461C6182,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x960,0xC634037C,0xC62C037C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x964,0x4600A306,0x46006506,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x980,0x46149100,0x4612A500,-,-,Preserve commutative operand order and temporary allocation,,,false
+generated_156160,func_15128CB0,0x984,0x461C2502,0x461CA502,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x990,0xC7A600BC,0xC7A400BC,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x998,0x46060202,0x46040182,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9A0,0xE7A800B4,0xE7A600B4,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9A4,0xC7AA00BC,0xC7A800BC,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9A8,0x460A0402,0xC7B000B4,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9AC,0xE7B000BC,0xC7A600B8,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9B0,0xC7B200B4,0x46080282,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9B4,0xC6040014,0xE7AA00BC,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9B8,0x46049180,0xC6120014,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9BC,0xE7A600B4,0x46128100,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9C0,0xC7A800B8,0xC7B000BC,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9C4,0xC60A0018,0xE7A400B4,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9C8,0x460A4400,0xC6080018,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9CC,0xE7B000B8,0x46083280,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9D0,0xC7B200BC,0xE7AA00B8,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0x9D4,0xC604001C,0xC612001C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9D8,0x46049180,0x46128100,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9DC,0xE7A600BC,0xE7A400BC,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9E0,0xC608002C,0xC606002C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9E4,0xE628019C,0xE626019C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9E8,0xC60A0030,0xC6080030,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9EC,0xE62A01A0,0xE62801A0,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9F0,0xC610002C,0xC60A002C,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9F4,0xE63001A4,0xE62A01A4,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9F8,0xC6120030,0xC6100030,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0x9FC,0xE63201A8,0xE63001A8,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA00,0xC7A400B4,0xC7B200B4,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA04,0xE62402A4,0xE63202A4,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA08,0xC7A600B8,0xC7A400B8,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA0C,0xE62602A8,0xE62402A8,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA10,0xC7A800BC,0xC7A600BC,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA14,0xE62802AC,0xE62602AC,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA18,0x8FA900D4,0x8FAD009C,-,-,Schedule vector pointers and reuse disjoint camera spill slots,,,false
+generated_156160,func_15128CB0,0xA1C,0x8D210000,0x8DA10000,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA24,0x8D390004,0x8DAF0004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA28,0xAE590004,0xAE4F0004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA2C,0x8D210008,0x8DA10008,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA40,0x8E0B0004,0x8E080004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA44,0x3C0A0000,0x3C090000,R_MIPS_HI16:D_800C35EA,R_MIPS_HI16:D_800C35EA,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA4C,0x014B5021,0x01284821,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA50,0x914A0000,0x91290000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C35EA,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA54,0x1541000A,0x1521000A,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0xA5C,0xC60A0008,0xC6080008,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA68,0xE42A0000,0xE4280000,R_MIPS_LO16:D_800C3648,R_MIPS_LO16:D_800C3648,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA80,0x3C0F0000,0x3C0B0000,R_MIPS_HI16:D_800DBFF4,R_MIPS_HI16:D_800DBFF4,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA84,0x91EF0000,0x916B0000,R_MIPS_LO16:D_800DBFF4,R_MIPS_LO16:D_800DBFF4,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA88,0x11E00003,0x11600003,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0xA98,0x3C180000,0x3C0E0000,R_MIPS_HI16:D_800BEAC0,R_MIPS_HI16:D_800BEAC0,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xA9C,0x93180000,0x91CE0000,R_MIPS_LO16:D_800BEAC0,R_MIPS_LO16:D_800BEAC0,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xAA8,0x17000043,0x15C00043,-,-,Preserve camera command branch target and condition registers,,,false
+generated_156160,func_15128CB0,0xAAC,0x262E0640,0x26390640,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xAB0,0xAFAE0010,0xAFB90010,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xAB8,0xC63002F8,0xC62A02F8,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xABC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3600,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0xAC0,0xC4240030,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3600,Bind command constant or dispatch table to its retail data symbol,,,false
+generated_156160,func_15128CB0,0xAC4,0xE7B00018,0xE7AA0018,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xAD8,0xC6320300,0xC6300300,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xAE4,0xE7A40030,0xE7B20030,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xAF4,0xE7B20020,0xE7B00020,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xB08,0x8C4D0004,0x8C4A0004,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xB0C,0x91AC0017,0x914C0017,-,-,Preserve transition and orbit register allocation,,,false
+generated_156160,func_15128CB0,0xB14,0x8C490004,0x8C580004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB18,0x8D390018,0x8F0D0018,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB1C,0xAE390718,0xAE2D0718,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB20,0x8C4B0004,0x8C4F0004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB24,0x8D6A001C,0x8DE8001C,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB28,0xAE2A071C,0xAE28071C,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB2C,0x8C4F0004,0x8C490004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB30,0x8DF80020,0x8D2B0020,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB34,0xAE380704,0xAE2B0704,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB3C,0x85CD0000,0x85D90000,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB40,0xA62D070C,0xA639070C,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB44,0x8C4C0004,0x8C4A0004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB48,0x85890002,0x854C0002,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB4C,0xA629070E,0xA62C070E,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB50,0x8C590004,0x8C580004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB54,0x872B0004,0x870D0004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB58,0xA62B0710,0xA62D0710,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB5C,0x8C4A0004,0x8C4F0004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB60,0x854F0006,0x85E80006,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB64,0x240A0001,0x240F0001,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB68,0xA62F0712,0xA6280712,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB6C,0x8C580004,0x8C490004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB70,0x870E0008,0x852B0008,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB74,0xA62E0714,0xA62B0714,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB78,0x8C4D0004,0x8C4E0004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB7C,0x85AC000A,0x85D9000A,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB80,0xA62C0716,0xA6390716,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB84,0x8C490004,0x8C4A0004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB88,0xC5260028,0xC5440028,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB8C,0xE6260720,0xE6240720,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB90,0x8C590004,0x8C4C0004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB94,0xC7280024,0xC5860024,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB98,0xE6280724,0xE6260724,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xB9C,0x8C4B0004,0x8C580004,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xBA0,0xC56A0030,0xC7080030,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xBA4,0xA62A06CC,0xE6280728,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0xBA8,0xE62A0728,0x8C4D0004,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0xBAC,0x8C4F0004,0xC5AA002C,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0xBB0,0xC5F0002C,0xA62F06CC,-,-,Schedule independent camera vector operations,,,false
+generated_156160,func_15128CB0,0xBB4,0xE630072C,0xE62A072C,-,-,Preserve camera command payload registers,,,false
+generated_156160,func_15128CB0,0xBC0,0x1040FD5E,0x1040FD5A,-,-,Preserve camera command branch target and condition registers,,,false

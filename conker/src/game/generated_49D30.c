@@ -1359,7 +1359,7 @@ typedef struct {
     u8 retained8B;
 } SequenceLinkedObject49D30;
 extern f32 D_800C3620, D_800C3624, D_800C3628;
-s32 func_15128CB0(u8 *);
+void func_15128CB0(struct108 *camera);
 void func_1517D5FC(s16, s16, s16, s32, s32, s32);
 
 s32 func_15023264(s32, s32);
@@ -1407,7 +1407,7 @@ void func_15020EC4(s32 group) {
 
                     if (!(camera->unk2C & 0x40000)) {
                         if (D_800C3671 == 0) func_1512D560((u8 *)camera, 5, (void *)(u32)group);
-                        func_15128CB0((u8 *)camera);
+                        func_15128CB0(camera);
                     }
                     value = &((SequenceAppliedValues49D30 *)D_800C3958[group])[index];
                     if (value->parameter34 == -9999.0f) {

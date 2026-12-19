@@ -129,7 +129,7 @@ void func_1511FC60(struct108 *);
 void func_15097798(s32 view);
 void func_1510B128(s32 index, f32 offsetX, f32 offsetY, f32 scale, f32 nearFallback);
 void func_151287E0(struct108 *, f32 *, f32 *);
-s32 func_15128CB0();
+void func_15128CB0(struct108 *camera);
 void func_1512B100(u8 *camera);
 void func_1512BB10(struct108 *camera);
 void func_1512C068(struct108 *camera);
