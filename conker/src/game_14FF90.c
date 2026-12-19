@@ -165,7 +165,7 @@ void func_151283B8(struct108 *camera);
 s32 func_15128540(s32 arg0);
 
 void func_15120158(struct108 *);
-s32 func_15121C80();
+void func_15121C80(struct108 *, f32);
 void func_151220D0(struct108 *);
 void func_15122170(struct108 *);
 void func_15122440(struct108 *);
@@ -1537,7 +1537,7 @@ void func_151283B8(struct108 *camera) {
         func_15122980(camera);
         break;
     case 8:
-        func_15121C80(camera, 0);
+        func_15121C80(camera, 0.0f);
         break;
     case 2:
         func_151220D0(camera);

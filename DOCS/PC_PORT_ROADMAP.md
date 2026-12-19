@@ -1,5 +1,8 @@
 # PC Port Roadmap located in another project folder
 
+## Mode-8 camera heading - 2026-12-19
+
+[Note 3388](WORKING_NOTES/3388-game-mode8-heading-match-20261219.md) records the recovery of `func_15121C80`. All 273 instructions match directly from C. The production recount reached 5,342 / 5,515 (96.86%) with 173 Game functions remaining.
 ## Actor surface effects - 2026-12-19
 
 [Note 3387](WORKING_NOTES/3387-game-actor-surface-effects-direct-match-20261219.md) records the recovery of `func_1513783C`. All 266 instructions match directly from C. The production recount reached 5,341 / 5,515 (96.84%) with 174 Game functions remaining.
