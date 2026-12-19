@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Camera command processing - 2026-12-18
+
+[Note 3329](WORKING_NOTES/3329-game-camera-command-processing-match-20261218.md) covers `func_1512E8E0` in `generated_15BD90.c`.
+
+Total **5,292 / 5,526 (95.77%)**, Game **4,619 / 4,853 (95.18%)**, zero address drift. **234** Game functions remain.
+
+- [x] Recover the command processor and type its caller in `game_14FF90.c`.
+- [ ] Investigate the two missing calls in `func_15128CB0` and verify transitions in gameplay.
+
 ## Camera vertical offset - 2026-12-18
 
 [Note 3328](WORKING_NOTES/3328-game-camera-vertical-offset-match-20261218.md) covers `func_1512E140` in `generated_15B5F0.c`.

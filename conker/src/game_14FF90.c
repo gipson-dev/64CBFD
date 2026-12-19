@@ -139,7 +139,7 @@ void func_1512C200(s32 address);
 void func_1512C20C();
 void func_1512D390(u8 *camera);
 void func_1512D980(struct108 *camera);
-s32 func_1512E8E0();
+void func_1512E8E0(struct108 *camera);
 void func_15130230(s32 address, s32 mode);
 void func_151284C4(struct108 *camera);
 void func_15122C5C(struct108 *);

@@ -62525,3 +62525,132 @@ generated_15B5F0,func_1512E140,0x2F4,0x46001101,0x46001481,-,-,Preserve vertical
 generated_15B5F0,func_1512E140,0x2F8,0xE6040344,0xE6120344,-,-,Preserve vertical camera offset float register allocation,,,false
 generated_15B5F0,func_1512E140,0x31C,0xC4260000,0xC4240000,R_MIPS_LO16:D_800A3720,R_MIPS_LO16:D_800A3720,Preserve vertical camera offset float register allocation,,,false
 generated_15B5F0,func_1512E140,0x324,0x46003032,0x46002032,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x005C,0x514B0014,0x02002025,-,-,Hoist camera argument and preserve command ID branch delay,,,false
+generated_15BD90,func_1512E8E0,0x0060,0x8E2D0000,0x514B0013,-,-,Hoist camera argument and preserve command ID branch delay,,,false
+generated_15BD90,func_1512E8E0,0x0064,0xA200092C,0x8E2D0000,-,-,Hoist camera argument and preserve command ID branch delay,,,false
+generated_15BD90,func_1512E8E0,0x0068,0xA4600006,0xA200092C,-,-,Hoist camera argument and preserve command ID branch delay,,,false
+generated_15BD90,func_1512E8E0,0x0070,0x02002025,0xA4600006,-,-,Hoist camera argument and preserve command ID branch delay,,,false
+generated_15BD90,func_1512E8E0,0x0080,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x00A8,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x00F8,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x00FC,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x014C,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0150,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0204,0xAFA50034,0xAFA5003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0230,0xAFA8002C,0xAFA80038,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x023C,0x3C0F0000,0x3C0E0000,R_MIPS_HI16:D_800D2350,R_MIPS_HI16:D_800D2350,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0240,0x8DEF0000,0x8DCE0000,R_MIPS_LO16:D_800D2350,R_MIPS_LO16:D_800D2350,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0244,0x00037100,0x00037900,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0284,0xAFA8002C,0xAFA80038,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x02DC,0x46083381,0x46083001,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x02EC,0x460E7282,0x46000282,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x02F4,0x46083401,0x46083301,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0300,0x46108202,0x460C6202,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0308,0x46083000,0x46083380,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x030C,0x460A003C,0x460A703C,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x031C,0xE7A000C4,0xE7AE00C4,-,-,Preserve neighbor projection register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0340,0x8FA8002C,0x8FA80038,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0344,0x24010005,0x24E70001,-,-,Schedule independent neighbor loop increment and comparison constant,,,false
+generated_15BD90,func_1512E8E0,0x0348,0x24E70001,0x24010005,-,-,Schedule independent neighbor loop increment and comparison constant,,,false
+generated_15BD90,func_1512E8E0,0x05F4,0x8FA40034,0x8FA4003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0744,0x02002025,0x240F000C,-,-,Schedule waypoint call arguments across dispatch delay,,,false
+generated_15BD90,func_1512E8E0,0x0748,0x240F000C,0xAFAF0010,-,-,Schedule waypoint call arguments across dispatch delay,,,false
+generated_15BD90,func_1512E8E0,0x074C,0xAFAF0010,0x02002025,-,-,Schedule waypoint call arguments across dispatch delay,,,false
+generated_15BD90,func_1512E8E0,0x0840,0xC60E0288,0xC6000288,-,-,Preserve waypoint coordinate register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0868,0xE60E02F8,0xE60002F8,-,-,Preserve waypoint coordinate register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0870,0xE60E027C,0xE600027C,-,-,Preserve waypoint coordinate register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0884,0xC6000290,0xC60C0290,-,-,Preserve waypoint coordinate register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0888,0xE6000300,0xE60C0300,-,-,Preserve waypoint coordinate register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0890,0xE6000284,0xE60C0284,-,-,Preserve waypoint coordinate register allocation,,,false
+generated_15BD90,func_1512E8E0,0x09DC,0x544100A9,0x544100A8,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0AE8,0x46043200,0x46062200,-,-,Preserve camera orbit register allocation and commutative sum order,,,false
+generated_15BD90,func_1512E8E0,0x0AEC,0xC606037C,0xC604037C,-,-,Preserve camera orbit register allocation and commutative sum order,,,false
+generated_15BD90,func_1512E8E0,0x0AF4,0xC4240000,0xC4260000,R_MIPS_LO16:D_800A3748,R_MIPS_LO16:D_800A3748,Preserve camera orbit register allocation and commutative sum order,,,false
+generated_15BD90,func_1512E8E0,0x0AF8,0x46043302,0x46062302,-,-,Preserve camera orbit register allocation and commutative sum order,,,false
+generated_15BD90,func_1512E8E0,0x0B0C,0xC60402AC,0xC60602AC,-,-,Preserve camera orbit register allocation and commutative sum order,,,false
+generated_15BD90,func_1512E8E0,0x0B10,0x460A4182,0x460A4102,-,-,Preserve camera orbit register allocation and commutative sum order,,,false
+generated_15BD90,func_1512E8E0,0x0BBC,0xC42E0000,0xC4300000,R_MIPS_LO16:D_800A374C,R_MIPS_LO16:D_800A374C,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0BCC,0x460E5102,0x46105102,-,-,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0BE0,0x460E5102,0x46105102,-,-,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0BF4,0x460E5102,0x46105102,-,-,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0C50,0x468051A0,0x04610004,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C54,0xE7A400C4,0x468051A0,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C58,0x04610004,0x44814000,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C5C,0xC7A400C4,0x00000000,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C60,0x44814000,0x46083180,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C64,0x00000000,0x46043001,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C68,0x46083180,0xE600034C,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C6C,0x46043381,0x8E2F0008,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C70,0xE60E034C,0xA62F0034,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C74,0x8E2F0008,0x10000226,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C78,0x10000224,0x8FBF0024,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C7C,0xA62F0034,0x2401000F,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C80,0x2401000F,0x54410015,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C84,0x14410013,0x24010003,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C88,0x02002025,0x8E070134,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C8C,0x8E070134,0x24180002,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C90,0x24180002,0xAFB80010,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0C94,0xAFB80010,0x02002025,-,-,Fold actor height spill and restore taken-only command dispatch delays,,,false
+generated_15BD90,func_1512E8E0,0x0DF4,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0E08,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0E64,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0E88,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0E8C,0x46044401,0x46044301,-,-,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0E98,0x46108282,0x460C6282,-,-,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0EC8,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0ECC,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0EF4,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0F78,0x8E0B06FC,0x2401000D,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x0FB4,0x46065381,0x46065301,-,-,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0FB8,0x460E7102,0x460C6102,-,-,Preserve camera smoothing and distance float register allocation,,,false
+generated_15BD90,func_1512E8E0,0x0FDC,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x0FE8,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1104,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1108,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1130,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1230,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1240,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1250,0x8E0B06FC,0x2401000D,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x1254,0x2401000D,0x5441000B,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x1258,0x02002025,0x44808000,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x125C,0x15610008,0x8E05002C,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x1260,0x00003025,0x8E070134,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x1264,0x8E05002C,0x240B0002,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x1268,0x8E070134,0xAFAB0010,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x126C,0x240E0002,0x02002025,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x1274,0xAFAE0010,0x00003025,-,-,Reuse live command kind and restore taken-only transition reset delay,,,false
+generated_15BD90,func_1512E8E0,0x1284,0x240DFFFF,0x2409FFFF,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1298,0x860F06CC,0x860E06CC,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12A0,0x55E00003,0x55C00003,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12A4,0x8E1806C8,0x8E0F06C8,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12AC,0x8E1806C8,0x8E0F06C8,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12B0,0x55180014,0x550F0014,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12B4,0x8E09002C,0x8E19002C,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12B8,0x84790004,0x84780004,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12BC,0x55190011,0x55180011,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12C0,0x8E09002C,0x8E19002C,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12E0,0x46002200,0x46040200,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12E8,0xC60E02AC,0xC60202AC,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12F0,0x460E3281,0x46023281,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x12F8,0x460E2200,0x46041200,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1300,0x8E09002C,0x8E19002C,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1308,0x55210008,0x57210008,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x130C,0x8E0C06C8,0x8E0D06C8,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1310,0xA60D0272,0xA6090272,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1318,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1320,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1328,0x8E0C06C8,0x8E0D06C8,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1330,0x550C0015,0x550D0015,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1334,0x920A023C,0x920C023C,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1374,0xAFA30034,0xAFA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x137C,0x8FA30034,0x8FA3003C,-,-,Map isolated camera transition and neighbor cursor spill slots,,,false
+generated_15BD90,func_1512E8E0,0x1384,0x920A023C,0x920C023C,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1388,0x240FFFFF,0x240EFFFF,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x138C,0x2418000D,0x240F000D,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1390,0x11400009,0x11800009,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1450,0x846B0004,0x846A0004,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1454,0x550B0004,0x550A0004,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1468,0x8E0E06C8,0x8E0B06C8,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x146C,0x550E0028,0x550B0028,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1474,0xA60F0272,0xA60E0272,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
+generated_15BD90,func_1512E8E0,0x1484,0xAE380000,0xAE2F0000,-,-,Preserve retiring camera register allocation and commutative interpolation sum order,,,false
