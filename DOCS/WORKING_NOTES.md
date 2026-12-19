@@ -1,5 +1,9 @@
 # Working Notes
 
+## HUD sprite spawn flag - 2026-12-19
+
+[Note 3370](WORKING_NOTES/3370-game-hud-spawn-stack-20261219.md) traces the incoming stack word used by `func_1508F9F4` and verifies its timer boundaries. Matching totals are unchanged.
+
 ## Text measurement - 2026-12-19
 
 [Note 3369](WORKING_NOTES/3369-game-text-measurer-guarded-match-20261219.md) records the recovery of `func_150428D4`. The guarded production build matches all 219 words. Total exact C is 5,325 / 5,515 (96.55%). Game accounts for all 190 remaining functions.
