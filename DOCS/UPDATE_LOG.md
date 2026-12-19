@@ -1,5 +1,9 @@
 # Update Log
 
+## Sky face renderer - 2026-12-19
+
+[Note 3362](WORKING_NOTES/3362-game-sky-face-renderer-guarded-match-20261219.md) records the guarded match for `func_15111AF4` and the recovery of `func_15110CFC`. The helper remains non-matching. The production recount leaves 203 Game functions.
+
 ## Scene view dispatch - 2026-12-19
 
 [Note 3361](WORKING_NOTES/3361-game-scene-view-dispatch-guarded-match-20261219.md) records the guarded match for `func_1510FEA0`. The production recount leaves 204 Game functions.

@@ -60963,9 +60963,6 @@ generated_FECC0,func_150D1810,0x2BC,0x03253821,0x03223821,-,-,Defer the scroll l
 generated_FECC0,func_150D1810,0x2DC,0x01C54021,0x01C24021,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
 generated_13D350,func_151108C4,0x2F0,0x00000000,0x24030140,-,-,Schedule default view limit before the threshold comparison,,,false
 generated_13D350,func_151108C4,0x310,0x24020140,0x00601025,-,-,Schedule default view limit before the threshold comparison,,,false
-generated_13D350,func_15111858,0x070,0xC43A0120,0xC43A0124,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve the four-byte retail constant pool gap at D_800A2F20,,,false
-generated_13D350,func_15111858,0x08C,0xC4380124,0xC4380128,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve the four-byte retail constant pool gap at D_800A2F20,,,false
-generated_13D350,func_15111858,0x14C,0xC4240128,0xC424012C,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve the four-byte retail constant pool gap at D_800A2F20,,,false
 generated_AEB40,func_150825C0,0x0A0,0x3C040000,0x8FAD0050,R_MIPS_HI16:D_800BE9A0,-,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x0AC,0x8FAD0050,0x3C040000,-,R_MIPS_HI16:D_800BE9A0,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x0B0,0x5060000D,0x29A10005,-,-,Schedule respawn timer and proximity flag checks,,,false
@@ -64942,3 +64939,29 @@ generated_13D350,func_1510FEA0,0x198,0x000D68C0,0x000B58C0,-,-,Preserve view and
 generated_13D350,func_1510FEA0,0x19C,0x25CE0000,0x258C0000,R_MIPS_LO16:D_800DCDE0,R_MIPS_LO16:D_800DCDE0,Preserve view and player index registers and independent stride updates,,,false
 generated_13D350,func_1510FEA0,0x1A0,0x01AE1821,0x016C1821,-,-,Preserve view and player index registers and independent stride updates,,,false
 generated_13D350,func_1510FEA0,0x1A4,0x016C1021,0x01AE1021,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_15111AF4,0xD8,0x1461000F,0xC7A201F4,-,-,Schedule independent yaw load before scene branch,,,false
+generated_13D350,func_15111AF4,0xDC,0x3C0142EE,0x1461000E,-,-,Schedule independent yaw load before scene branch,,,false
+generated_13D350,func_15111AF4,0xE0,0xC7A201F4,0x3C0142EE,-,-,Schedule independent yaw load before scene branch,,,false
+generated_13D350,func_15111AF4,0x220,0x1701000A,0x1701000B,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x228,0x3C0FFCFF,0x02001025,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x22C,0x3C19FFFC,0x3C0FFCFF,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x230,0x3739F279,0x3C19FFFC,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x234,0x35EFFFFF,0x3739F279,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x238,0xAC4F0000,0x35EFFFFF,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x23C,0xAC590004,0xAC4F0000,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x240,0x26100008,0xAC590004,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x244,0x10000017,0x26100008,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x248,0x00000000,0x10000016,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x24C,0x02001025,0x00000000,-,-,Keep repeated command pointer copy on white combine path and adjust branch distances,,,false
+generated_13D350,func_15111AF4,0x504,0x24090004,0x24020004,-,-,Keep initial face in v0,,,false
+generated_13D350,func_15111AF4,0x520,0x00004825,0x00001025,-,-,Keep initial face in v0,,,false
+generated_13D350,func_15111AF4,0x524,0x012D082A,0x004D082A,-,-,Keep initial face in v0,,,false
+generated_13D350,func_15111AF4,0x52C,0x01205825,0x00405825,-,-,Keep initial face in v0,,,false
+generated_13D350,func_15111AF4,0x6EC,0x24090078,0x24080078,-,-,Preserve axis and face coordinate register assignment,,,false
+generated_13D350,func_15111AF4,0x6F4,0x84480006,0x84490006,-,-,Preserve axis and face coordinate register assignment,,,false
+generated_13D350,func_15111AF4,0x6F8,0x84480006,0x84490006,-,-,Preserve axis and face coordinate register assignment,,,false
+generated_13D350,func_15111AF4,0x700,0x2409007A,0x2408007A,-,-,Preserve axis and face coordinate register assignment,,,false
+generated_13D350,func_15111AF4,0x704,0x15180003,0x15380003,-,-,Preserve axis and face coordinate register assignment,,,false
+generated_13D350,func_15111AF4,0x710,0x24090079,0x24080079,-,-,Preserve axis and face coordinate register assignment,,,false
+generated_13D350,func_15111AF4,0x74C,0x44883000,0x44893000,-,-,Preserve axis and face coordinate register assignment,,,false
+generated_13D350,func_15111AF4,0x7F0,0xAFA90030,0xAFA80030,-,-,Preserve axis and face coordinate register assignment,,,false

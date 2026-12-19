@@ -25,7 +25,7 @@ void func_150A7A48(f32 [4][4], f32 [4][4], f32 [4][4]);
 typedef struct {
     u8 pad0[0x24];
     f32 top, bottom, left, right;
-    u8 pad34[0x88];
+    u8 pad34[0x84]; u16 perspNorm; u16 padBA;
     f32 mtx[4][4];
     u8 padFC[0x84];
 } Record13D350;
@@ -307,8 +307,188 @@ s32 func_151108C4(f32 x, f32 y, f32 z, f32 angle, f32 yaw) {
     return result;
 }
 
-s32 func_15110CFC() {
-    return 0;
+typedef struct {
+    u8 *image;
+    s32 tile;
+} SkyBatch13D350;
+extern u8 D_800DBEAB, D_800DBEAC;
+s32 func_150A6210(f32 matrix[4][4], f32, f32, f32, f32, f32, f32);
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+/* Walk a sky face in texture order, retaining partial batches between faces. */
+Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 width, u32 height,
+                   u32 stepX, u32 stepY, f32 x, f32 y, f32 z, u8 axis, f32 matrix[4][4], s32 limit,
+                   s32 *pending, s32 *start, SkyBatch13D350 *batch, s32 *previous, u8 *bias, u8 *shift,
+                   s16 *offset, u8 *palette, u8 *tiles, s32 face) {
+    Vtx *vertices;
+    u32 py, px;
+    s32 u, v, originU, originV;
+    s32 ax, ay, az, cx, cy, cz, bx, by, bz, dx, dy, dz;
+    s32 i, tile, id, rows;
+    Vtx *out;
+    u16 t, s, left, top;
+    s32 dxStep, dyStep, centerX, centerY;
+    u8 *image;
+    s32 col, row, index, faceOffset, last, count, first;
+    s32 texel;
+
+    vertices = *buffer;
+    x *= 8.0f;
+    y *= 8.0f;
+    z *= 8.0f;
+    first = *start;
+    count = *pending;
+    last = *previous;
+    if (axis == 'x') {
+        originU = z;
+        originV = y;
+    } else if (axis == 'y') {
+        originU = x;
+        originV = z;
+    } else if (axis == 'z') {
+        originU = x;
+        originV = y;
+    }
+    row = 0;
+    if (face < 4) {
+        if (limit > 320)
+            limit = 320;
+        limit = (limit * (s32)(height / stepY) + 319) / 320;
+    } else
+        limit = 32767;
+    dyStep = stepY * 8;
+    v = originV - dyStep;
+    for (py = 0; py < height; py += stepY, v -= dyStep, row++) {
+        col = 0;
+        u = originU;
+        for (px = 0; px < width; px += stepX, u += stepX * 8, col++) {
+            switch (axis) {
+            case 'X':
+            case 'x':
+                ax = cx = bx = dx = x;
+                ay = by = v;
+                cy = dy = v + (s32)stepY * 8;
+                az = dz = u;
+                bz = cz = u + (s32)stepX * 8;
+                break;
+            case 'Y':
+            case 'y':
+                ax = dx = u;
+                bx = cx = u + (s32)stepX * 8;
+                ay = by = cy = dy = y;
+                az = bz = v;
+                cz = dz = v + (s32)stepY * 8;
+                break;
+            case 'Z':
+            case 'z':
+                ax = dx = u;
+                bx = cx = u + (s32)stepX * 8;
+                ay = by = v;
+                cy = dy = v + (s32)stepY * 8;
+                az = bz = cz = dz = z;
+                break;
+            }
+            centerX = (ax + cx) >> 1;
+            centerY = (ay + cy) >> 1;
+            dxStep = stepX * 8;
+            if (func_150A6210(matrix, centerX, centerY, (az + cz) >> 1, dxStep, (s32)(stepY * 8),
+                              20000.0f)) {
+                /* Some scenes request offscreen tiles before applying the row limit. */
+                if (!D_800DBEAB && row >= limit)
+                    continue;
+                rows = height / stepY;
+                index = col * rows + row;
+                id = col * rows + base + row;
+                if (D_800DBEAC && D_800B0DF0[9] == 1 && face == 2 && row >= 4 && row < 7 && col >= 2 &&
+                    col < 4) {
+                    id = 5747 + col * 3 + row - 10;
+                }
+                image = (u8 *)func_1510D0EC(id, NULL, 3, 0);
+                if (D_800DBEAB && row >= limit)
+                    continue;
+                left = top = 16;
+                t = (s32)((stepY + 0.5f) * 32.0f);
+                s = (s32)((stepX + 0.5f) * 32.0f);
+                out = &vertices[first + count];
+                faceOffset = face * (width / stepX) * rows;
+                /* Overlap the outer quads of the horizontal faces to hide seams. */
+                if (axis == 'y' && (px == 0 || px == width - stepX)) {
+                    ax -= 3;
+                    dx -= 3;
+                    cx += 3;
+                    bx += 3;
+                    az -= 3;
+                    cz += 3;
+                    bz -= 3;
+                    dz += 3;
+                }
+                {
+                    Vtx *vertex = &out[0];
+                    vertex->v.ob[0] = ax;
+                    vertex->v.ob[1] = ay;
+                    vertex->v.ob[2] = az;
+                    vertex->v.flag = 0;
+                    vertex->v.tc[0] = left;
+                    vertex->v.tc[1] = top;
+                }
+                {
+                    Vtx *vertex = &out[1];
+                    vertex->v.ob[0] = bx;
+                    vertex->v.ob[1] = by;
+                    vertex->v.ob[2] = bz;
+                    vertex->v.flag = 0;
+                    vertex->v.tc[0] = s;
+                    vertex->v.tc[1] = top;
+                }
+                {
+                    Vtx *vertex = &out[2];
+                    vertex->v.ob[0] = cx;
+                    vertex->v.ob[1] = cy;
+                    vertex->v.ob[2] = cz;
+                    vertex->v.flag = 0;
+                    vertex->v.tc[0] = s;
+                    vertex->v.tc[1] = t;
+                }
+                {
+                    Vtx *vertex = &out[3];
+                    vertex->v.ob[0] = dx;
+                    vertex->v.ob[1] = dy;
+                    vertex->v.ob[2] = dz;
+                    vertex->v.flag = 0;
+                    vertex->v.tc[0] = left;
+                    vertex->v.tc[1] = t;
+                }
+                batch[count >> 2].image = image;
+                texel = index + faceOffset;
+                batch[count >> 2].tile = ((u8 *)D_800DBE80)[texel];
+                count += 4;
+                if (count == 16) {
+                    gSPVertex(dl++, vertices + first, 16, 0);
+                    for (i = 0; i < 16; i += 4) {
+                        tile = batch[i >> 2].tile;
+                        gDPPipeSync(dl++);
+                        gDPSetTextureImage(dl++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, batch[i >> 2].image);
+                        gDPLoadBlock(dl++, 7, 0, 0, ((2048 + bias[tile]) >> shift[tile]) - 1, 0);
+                        gDPSetTextureImage(dl++, 0, 2, 1, batch[i >> 2].image + offset[tile]);
+                        gDPLoadSync(dl++);
+                        gDPLoadTLUTCmd(dl++, 6, palette[tile]);
+                        if (tile != last) {
+                            last = tile;
+                            gSPTexture(dl++, 65535, 65535, 0, tiles[tile], G_ON);
+                        }
+                        gSP1Triangle(dl++, i + 2, i, i + 1, 0);
+                        gSP1Triangle(dl++, i + 3, i, i + 2, 0);
+                    }
+                    count = 0;
+                    first += 16;
+                }
+            }
+        }
+    }
+    *pending = count;
+    *start = first;
+    *buffer = vertices;
+    return dl;
 }
 
 /* Process a requested mode change and optional slot cleanup. */
@@ -385,9 +565,176 @@ void func_15111858(void) {
 
 #undef POINT_HIGH_16
 
-s32 func_15111AF4() {
-    return 0;
+typedef struct {
+    u16 w, h;
+    s16 x, y, z, endX, endY, endZ;
+} SkyFace13D350;
+
+extern SkyFace13D350 D_800A2DA0[];
+extern Mtx D_80089470;
+extern u16 D_800891EC, D_800891F0, D_800891F8, D_800891FC;
+extern u32 D_800891F4;
+typedef union {
+    u16 packed;
+    u8 bytes[2];
+} SkyPair;
+typedef union {
+    u32 packed;
+    s16 halves[2];
+} SkyOffsets;
+extern u8 D_800BE9C0;
+extern Mtx *D_800DBEB0;
+extern Vtx *D_800DBE88[][2];
+#define VIEW D_800BE628[D_80082FA4]
+#define SKY_CMD(x, y)                                                                                  \
+    {                                                                                                  \
+        Gfx *g = dl++;                                                                                 \
+        g->words.w0 = (x);                                                                             \
+        g->words.w1 = (y);                                                                             \
+    }
+/* Dispatch visible sky faces, then flush the remaining quads. */
+Gfx *func_15111AF4(Gfx *dl, f32 x, f32 y, f32 z, f32 pitch, f32 yaw, f32 roll, s32 limit) {
+    s32 face, end, mode, index, i, tile;
+    s32 *textures;
+    f32 rotation[4][4], combined[4][4];
+    Vtx *vertices;
+    s32 count, first;
+    SkyBatch13D350 batch[4];
+    SkyFace13D350 *faceInfo;
+    s32 last;
+    f32 halfFov;
+    u8 rgb[3];
+    SkyPair loadBias;
+    SkyPair loadShift;
+    SkyOffsets paletteOffsets;
+    SkyPair paletteSizes;
+    SkyPair tiles;
+
+    loadBias.packed = D_800891EC;
+    loadShift.packed = D_800891F0;
+    paletteOffsets.packed = D_800891F4;
+    paletteSizes.packed = D_800891F8;
+    tiles.packed = D_800891FC;
+    gSPTexture(dl++, 65535, 65535, 0, 0, G_ON);
+    dl = (Gfx *)func_1501A490(dl, D_80082FA6, 0, 0, 0, 0);
+    dl = func_1501A680(dl);
+    if (D_80082FA0 != 1)
+        halfFov = 80.0f;
+    else
+        halfFov = 95.0f;
+    if (D_800BE9F0 == 65) {
+        yaw -= 119.0f;
+        if (yaw < 0)
+            yaw += 360.0f;
+    } else if (D_800BE9F0 == 60 ||
+               (D_800BE9F0 == 19 && D_800C35EA == 1 && (D_800C35E8 == 2 || D_800C35E8 == 1))) {
+        dl = func_15110544(dl, VIEW.left, VIEW.top, VIEW.right - 1.0f, VIEW.bottom, 0, 0, 0);
+    }
+    rgb[0] = D_800B0DF0[5];
+    rgb[1] = D_800B0DF0[6];
+    rgb[2] = D_800B0DF0[7];
+    gDPPipeSync(dl++);
+    if (rgb[0] + rgb[1] + rgb[2] == 765) {
+        SKY_CMD(0xfcffffff, 0xfffcf279);
+    } else {
+        gDPSetEnvColor(dl++, rgb[0], rgb[1], rgb[2], 255);
+        SKY_CMD(0xfc129a25, 0xff37ffff);
+    }
+    SKY_CMD(0xef08ac0f, 0x0f0a4004);
+    SKY_CMD(0xf5500000, 0x07000000);
+    SKY_CMD(0xf5481000, 0x00080200);
+    SKY_CMD(0xf2000000, 0x000f407c);
+    SKY_CMD(0xf5400800, 0x01080200);
+    SKY_CMD(0xf2000000, 0x010f407c);
+    SKY_CMD(0xf5000100, 0x06000000);
+    func_151102CC(rotation, pitch, yaw, roll);
+    func_150A7A48(rotation, VIEW.mtx, combined);
+    guMtxF2L(combined, &D_800DBEB0[D_80082FA4 * 2 + D_800BE9C0]);
+    gSPMatrix(dl++, &D_800DBEB0[D_80082FA4 * 2 + D_800BE9C0],
+              G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix(dl++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPPerspNormalize(dl++, VIEW.perspNorm);
+    textures = D_800891BC[D_800B0DF0[9]];
+    vertices = D_800DBE88[D_80082FA4][D_800BE9C0];
+    count = 0;
+    first = 0;
+    last = -1;
+    if (limit < 0)
+        limit = 0;
+    if (D_800BE9F0 == 12)
+        end = 6;
+    else
+        end = 5;
+    mode = D_800BE9F0 != 25 ? 0 : 4;
+    for (face = mode; face < end; face++) {
+        switch (face) {
+        case 0:
+            if (yaw <= 180 && yaw > halfFov)
+                continue;
+            if (yaw > 180 && yaw < 360 - halfFov)
+                continue;
+            break;
+        case 1:
+            if (yaw > 270 + halfFov || yaw < 270 - halfFov)
+                continue;
+            break;
+        case 2:
+            if (yaw > 180 + halfFov || yaw < 180 - halfFov)
+                continue;
+            break;
+        case 3:
+            if (yaw > 90 + halfFov || yaw < 90 - halfFov)
+                continue;
+            break;
+        case 4:
+            if (pitch > -90 + halfFov || pitch < -90 - halfFov)
+                continue;
+            break;
+        case 5:
+            if (pitch > 90 + halfFov || pitch < 90 - halfFov)
+                continue;
+            if (limit < 300)
+                continue;
+            break;
+        }
+        faceInfo = &D_800A2DA0[face];
+        if (faceInfo->endX == faceInfo->x)
+            mode = 'x';
+        else if (faceInfo->endY == faceInfo->y)
+            mode = 'y';
+        else
+            mode = 'z';
+        if (face == 5)
+            index = 0;
+        else
+            index = face;
+        dl = func_15110CFC(dl, &vertices, textures[index], 0, 2, faceInfo->w, faceInfo->h, 60, 30,
+                           (f32)faceInfo->x, (f32)faceInfo->y, (f32)faceInfo->z, mode, rotation, limit,
+                           &count, &first, batch, &last, loadBias.bytes, loadShift.bytes,
+                           paletteOffsets.halves, paletteSizes.bytes, tiles.bytes, index);
+    }
+    if (count) {
+        gSPVertex(dl++, vertices + first, count, 0);
+        for (i = 0; i < count; i += 4) {
+            tile = batch[i >> 2].tile;
+            gDPPipeSync(dl++);
+            gDPSetTextureImage(dl++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, batch[i >> 2].image);
+            gDPLoadBlock(dl++, 7, 0, 0, 2047, 0);
+            gDPSetTextureImage(dl++, 0, 2, 1, batch[i >> 2].image + paletteOffsets.halves[tile]);
+            gDPLoadSync(dl++);
+            gDPLoadTLUTCmd(dl++, 6, paletteSizes.bytes[tile]);
+            if (tile != last) {
+                last = tile;
+                gSPTexture(dl++, 65535, 65535, 0, tiles.bytes[tile], G_ON);
+            }
+            gSP1Triangle(dl++, i + 2, i, i + 1, 0);
+            gSP1Triangle(dl++, i + 3, i, i + 2, 0);
+        }
+    }
+    return dl;
 }
+#undef SKY_CMD
+#undef VIEW
 
 s32 func_15112520() {
     return 0;
