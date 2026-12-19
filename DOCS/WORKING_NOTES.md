@@ -1,5 +1,9 @@
 # Working Notes
 
+## Camera-facing strip vertices - 2026-12-19
+
+[Note 3353](WORKING_NOTES/3353-game-strip-vertices-direct-match-20261219.md) records the direct match for `func_150D2D6C`. The production recount leaves 211 Game functions.
+
 ## Attachment trail update callback - 2026-12-19
 
 [Note 3352](WORKING_NOTES/3352-game-attachment-trail-update-guarded-match-20261219.md) records the guarded match for `func_151C6A28`. The production recount leaves 212 Game functions.

@@ -198,8 +198,95 @@ void func_150D2924(u8 *record) {
     }
 }
 
-s32 func_150D2D6C() {
-    return 0;
+typedef struct {
+    u8 pad00[0x2C];
+    f32 halfWidth;
+    u8 pad30[4];
+    struct17 start, end;
+    u8 pad4C[0x74];
+    Vtx vertexTemplate[4];
+    u8 *buffers[4];
+    f32 texCoord[2];
+} StripOwner150D2D6C;
+
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+void func_150AD8B0(f32 *, f32 *, f32 *);
+f32 sqrtf(f32);
+
+/* Offset both endpoints across the view direction and update the S coordinate. */
+Vtx *func_150D2D6C(StripOwner150D2D6C *owner, s16 view) {
+    Vtx *cursor, *first;
+    struct17 *eye;
+    struct17 delta, end, midpoint, direction, side;
+    f32 length;
+    f32 *tex;
+    u8 fresh;
+
+    func_151D5D60(owner->buffers, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        /* Seed both vertex buffers on first use. */
+        if (fresh) {
+            memcpy(owner->buffers[view], owner->vertexTemplate, 0x40);
+            memcpy(owner->buffers[view] + 0x40, owner->vertexTemplate, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+    eye = (struct17 *)func_15144B34(view);
+    delta.unk0 = owner->end.unk0 - owner->start.unk0;
+    delta.unk4 = owner->end.unk4 - owner->start.unk4;
+    delta.unk8 = owner->end.unk8 - owner->start.unk8;
+    end.unk0 = owner->start.unk0 + delta.unk0;
+    end.unk4 = owner->start.unk4 + delta.unk4;
+    end.unk8 = owner->start.unk8 + delta.unk8;
+    midpoint.unk0 = owner->start.unk0 + delta.unk0 * 0.5f;
+    midpoint.unk4 = owner->start.unk4 + delta.unk4 * 0.5f;
+    midpoint.unk8 = owner->start.unk8 + delta.unk8 * 0.5f;
+    direction.unk0 = midpoint.unk0 - eye->unk0;
+    direction.unk4 = midpoint.unk4 - eye->unk4;
+    direction.unk8 = midpoint.unk8 - eye->unk8;
+    /* The cross product gives the strip width axis in the camera plane. */
+    func_150AD8B0((f32 *)&delta, (f32 *)&direction, (f32 *)&side);
+    tex = owner->texCoord;
+    length = side.unk0 * side.unk0 + side.unk4 * side.unk4 + side.unk8 * side.unk8;
+    if (length != 0.0f) {
+        f32 scale;
+        length = sqrtf(length);
+        scale = owner->halfWidth / length;
+        side.unk0 *= scale;
+        side.unk4 *= scale;
+        side.unk8 *= scale;
+    } else {
+        side.unk0 = 0;
+        side.unk4 = 0;
+        side.unk8 = 0;
+    }
+    cursor->v.ob[0] = owner->start.unk0 - side.unk0;
+    cursor->v.ob[1] = owner->start.unk4 - side.unk4;
+    cursor->v.ob[2] = owner->start.unk8 - side.unk8;
+    cursor->v.tc[0] = tex[1];
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = end.unk0 - side.unk0;
+    cursor->v.ob[1] = end.unk4 - side.unk4;
+    cursor->v.ob[2] = end.unk8 - side.unk8;
+    cursor->v.tc[0] = tex[0];
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = end.unk0 + side.unk0;
+    cursor->v.ob[1] = end.unk4 + side.unk4;
+    cursor->v.ob[2] = end.unk8 + side.unk8;
+    cursor->v.tc[0] = tex[0];
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = owner->start.unk0 + side.unk0;
+    cursor->v.ob[1] = owner->start.unk4 + side.unk4;
+    cursor->v.ob[2] = owner->start.unk8 + side.unk8;
+    cursor->v.tc[0] = tex[1];
+    cursor->v.flag = 0;
+    return first;
 }
 
 /* Update the record oscillation and report whether its timer remains positive. */
