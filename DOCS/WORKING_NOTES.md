@@ -1,5 +1,9 @@
 # Working Notes
 
+## Texture vertex run - 2026-12-19
+
+[Note 3416](WORKING_NOTES/3416-game-scroll-vertex-run-match-20261219.md) records the guarded C match of `func_1510BF60`. Production reached 5,368 / 5,513 (97.37%) with 145 Game differences remaining.
+
 ## Lift motion - 2026-12-19
 
 [Note 3415](WORKING_NOTES/3415-game-lift-motion-match-20261219.md) records the direct C match of `func_150BF21C`. Production reached 5,367 / 5,513 (97.35%) with 146 Game differences remaining.

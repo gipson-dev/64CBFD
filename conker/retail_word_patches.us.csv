@@ -66711,3 +66711,28 @@ generated_14D110,func_1511FC60,0x290,0xAFA50024,0xAFA50020,-,-,Keep the saved ac
 generated_14D110,func_1511FC60,0x29C,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
 generated_14D110,func_1511FC60,0x2A8,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
 generated_14D110,func_1511FC60,0x2AC,0x8FA50024,0x8FA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_138520,func_1510BF60,0x074,0x10000131,0x1000012E,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x07C,0x144D0125,0x144D0126,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x098,0x55D9011F,0x15D9011F,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x09C,0x2404FFDF,0x00000000,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x0A0,0x1040011C,0x1040011D,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x0B4,0x17E90020,0x57E90021,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x134,0x2610FFF8,0x2610FFF8,-,-,Reuse signed end opcode across scan branches and align stage test,0x24010002,-,false
+generated_138520,func_1510BF60,0x138,0x57E100F7,0x17E100F6,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x13C,0x2404FFDF,0x8FB80094,-,-,Schedule display-list exit loads in branch delays,,,false
+generated_138520,func_1510BF60,0x144,0x00000000,0x25190001,-,-,Schedule display-list exit loads in branch delays,,,false
+generated_138520,func_1510BF60,0x148,0x100000F5,0x100000F4,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x15C,0x594000EE,0x194000ED,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x160,0x2404FFDF,0x00000000,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x164,0x100000EE,0x100000ED,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x16C,0x1449000E,0x1449000D,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x17C,0x2404FFDF,0x2404FFDF,-,-,Reuse signed end opcode across scan branches and align stage test,,,true
+generated_138520,func_1510BF60,0x194,0x502000E0,0x102000E0,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x198,0x2404FFDF,0x00000000,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x1B8,0x553800D7,0x153800D7,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x1BC,0x2404FFDF,0x00000000,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
+generated_138520,func_1510BF60,0x520,0x8FB80094,0x8FB80094,-,-,Schedule display-list exit loads in branch delays,,,true
+generated_138520,func_1510BF60,0x524,0x25190001,0x25190001,-,-,Schedule display-list exit loads in branch delays,,,true
+generated_138520,func_1510BF60,0x530,0x01E31023,0x01E32023,-,-,Return vertex count directly in v0,,,false
+generated_138520,func_1510BF60,0x534,0x0002C903,0x00041103,-,-,Return vertex count directly in v0,,,false
+generated_138520,func_1510BF60,0x538,0x03201025,0x03201025,-,-,Return vertex count directly in v0,,,true

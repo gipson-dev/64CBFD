@@ -337,9 +337,137 @@ Gfx *func_1510B9D0(Gfx *arg0, s16 arg1) {
 
 #undef VIEW_SLOT_BIT_1510B9D0
 
-s32 func_1510BF60() {
-    return 0;
+extern u32 D_800B0E58[];
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+#define SCROLL_OPCODE(p) (*(s8 *)(p))
+#define SCROLL_TRIANGLE(x) ((x) == 5 || (x) == 6 || ((x) >> 4) == 1)
+
+/* Find the vertex span for one texture occurrence in a valid display list. */
+s32 func_1510BF60(Gfx *dl, s32 id, Vtx **out, s32 skip) {
+    s32 stage, extent;
+    s32 max, depth;
+    Vtx *base;
+    s32 i, count, unused, indices[12];
+    s32 trim;
+    s32 seen;
+    s32 min;
+    s8 op;
+    Vtx *last;
+    func_1510D0EC(id, &extent, 3, 0);
+    *out = NULL;
+    stage = 0;
+    max = 0;
+    depth = 0;
+    trim = 0;
+    while (1) {
+        op = SCROLL_OPCODE(dl);
+        if (stage == 0) {
+            if (op == -33)
+                return 0;
+            if (op == -3) {
+                if (dl->words.w1 == D_800B0E58[id]) {
+                    if (skip-- <= 0) {
+                        stage++;
+                        dl++;
+                        continue;
+                    }
+                }
+            }
+        } else if (stage == 1) {
+            seen = 0;
+            while (!SCROLL_TRIANGLE(op)) {
+                if (op == 1) {
+                    seen = 1;
+                    break;
+                }
+                dl++;
+                op = SCROLL_OPCODE(dl);
+            }
+            stage++;
+            /* A triangle before a load reuses vertices from the previous run. */
+            if (!seen) {
+                trim = 1;
+                while (op != 1) {
+                    if (op == -3)
+                        depth--;
+                    dl--;
+                    op = SCROLL_OPCODE(dl);
+                }
+            }
+            dl--;
+            continue;
+        } else if (stage == 2) {
+            if (op == -33) {
+                last = &base[max + 1];
+                goto done;
+            }
+            if (op == -3) {
+                depth++;
+                if (depth > 0) {
+                    last = &base[max + 1];
+                    goto done;
+                }
+            } else if (op == 1) {
+                base = (Vtx *)dl->words.w1;
+                max = 0;
+                if (!*out || base < *out)
+                    *out = base;
+            } else if (SCROLL_TRIANGLE(op)) {
+                if (op == 5) {
+                    count = 3;
+                    indices[0] = (dl->words.w0 >> 16) & 255;
+                    indices[1] = (dl->words.w0 >> 8) & 255;
+                    indices[2] = (dl->words.w0 >> 0) & 255;
+                    for (i = 0; i < count; i++)
+                        indices[i] >>= 1;
+                } else if (op == 6) {
+                    count = 6;
+                    indices[0] = (dl->words.w0 >> 16) & 255;
+                    indices[1] = (dl->words.w0 >> 8) & 255;
+                    indices[2] = (dl->words.w0 >> 0) & 255;
+                    indices[3] = (dl->words.w1 >> 16) & 255;
+                    indices[4] = (dl->words.w1 >> 8) & 255;
+                    indices[5] = (dl->words.w1 >> 0) & 255;
+                    for (i = 0; i < count; i++)
+                        indices[i] >>= 1;
+                } else {
+                    count = 12;
+                    indices[0] = (dl->words.w1 >> 25) & 31;
+                    indices[1] = (dl->words.w1 >> 20) & 31;
+                    indices[2] = (dl->words.w1 >> 15) & 31;
+                    indices[3] = (dl->words.w1 >> 10) & 31;
+                    indices[4] = (dl->words.w1 >> 5) & 31;
+                    indices[5] = (dl->words.w1 >> 0) & 31;
+                    indices[6] = (dl->words.w0 >> 10) & 31;
+                    indices[7] = (dl->words.w0 >> 5) & 31;
+                    indices[8] = (dl->words.w0 >> 0) & 31;
+                    indices[9] = (dl->words.w0 >> 23) & 31;
+                    indices[10] = (dl->words.w0 >> 18) & 31;
+                    indices[11] = ((dl->words.w1 >> 30) & 3) + (((dl->words.w0 >> 15) & 7) << 2);
+                }
+                for (i = 0; i < count; i++)
+                    if (indices[i] > max)
+                        max = indices[i];
+                /* Only the first triangle group sets the lower bound. */
+                if (depth == 0 && trim) {
+                    min = indices[0];
+                    for (i = 1; i < count; i++)
+                        if (indices[i] < min)
+                            min = indices[i];
+                    min = (u8)min;
+                    *out += min;
+                    trim = 0;
+                }
+            }
+        }
+        dl++;
+        continue;
+    }
+done:
+    return last - *out;
 }
+#undef SCROLL_OPCODE
+#undef SCROLL_TRIANGLE
 
 typedef struct {
     s16 s, t;
