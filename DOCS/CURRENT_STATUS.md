@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor pose matrix generation - 2026-12-19
+
+[Note 3356](WORKING_NOTES/3356-game-actor-pose-matrix-generation-guarded-match-20261219.md) records the guarded match for `func_1502DB84`. The production recount leaves 208 Game functions.
+
 ## Paired platform height update - 2026-12-19
 
 [Note 3355](WORKING_NOTES/3355-game-paired-platform-height-update-direct-match-20261219.md) records the direct match for `func_150BFA7C`. The production recount leaves 209 Game functions.

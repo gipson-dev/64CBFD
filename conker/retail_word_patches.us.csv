@@ -64726,3 +64726,58 @@ generated_1F3780,func_151C6A28,0x118,0x8FA6013C,0xE7A80114,-,-,Schedule independ
 generated_1F3780,func_151C6A28,0x120,0xE7A80114,0x8FA6013C,-,-,Schedule independent direction store and context load,,,false
 generated_1F3780,func_151C6A28,0x1B4,0x27A30068,0x27A30064,-,-,Align private trail copy and endpoint in the retail frame,,,false
 generated_1F3780,func_151C6A28,0x278,0x27A90094,0x27A90090,-,-,Align private trail copy and endpoint in the retail frame,,,false
+generated_58F80,func_1502DB84,0x74,0x03202025,0x8E060144,-,-,Schedule actor setup arguments and preserve the animation branch delay,,,false
+generated_58F80,func_1502DB84,0x78,0x00002825,0x03202025,-,-,Schedule actor setup arguments and preserve the animation branch delay,,,false
+generated_58F80,func_1502DB84,0x7C,0x8E060144,0x00002825,-,-,Schedule actor setup arguments and preserve the animation branch delay,,,false
+generated_58F80,func_1502DB84,0xB8,0x02002025,0x15C00007,-,-,Schedule actor setup arguments and preserve the animation branch delay,,,false
+generated_58F80,func_1502DB84,0xBC,0x00002825,0x02002025,-,-,Schedule actor setup arguments and preserve the animation branch delay,,,false
+generated_58F80,func_1502DB84,0xC0,0x15C00005,0x00002825,-,-,Schedule actor setup arguments and preserve the animation branch delay,,,false
+generated_58F80,func_1502DB84,0xE8,0x03191821,0x03193821,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0xEC,0x94690000,0x94E90000,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x110,0xAFA30034,0xAFA70034,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x140,0x8FA30034,0x8FA70034,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x15C,0xAFA30034,0xAFA70034,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x168,0x8FA30034,0x8FA70034,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x16C,0x3C0A0000,0x27A60054,R_MIPS_HI16:D_800D1C90,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x178,0x254A0000,0x3C0A0000,R_MIPS_LO16:D_800D1C90,R_MIPS_HI16:D_800D1C90,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x17C,0x27A40054,0x254A0000,-,R_MIPS_LO16:D_800D1C90,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x180,0x012A3821,0x012A1821,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x184,0x8CEB0000,0x8C6B0000,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x18C,0x916C0029,0x00C02025,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x190,0x5180001B,0x916C0029,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x194,0x27A403CC,0x5180001A,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x198,0xA0200000,0x27A403CC,R_MIPS_LO16:D_800C3FFA,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x19C,0x94650000,0xA0200000,-,R_MIPS_LO16:D_800C3FFA,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1A0,0x0C000000,0x94E50000,R_MIPS_26:bzero,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1A4,0xAFA70030,0x0C000000,-,R_MIPS_26:bzero,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1A8,0x8FA70030,0xAFA30030,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1AC,0x3C020000,0x8FA30030,R_MIPS_HI16:D_8008422C,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1B0,0x240100FF,0x3C020000,-,R_MIPS_HI16:D_8008422C,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1B4,0x8CED0000,0x240500FF,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1B8,0x27A60054,0x8C6D0000,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1BC,0x240400FF,0x27A60054,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1D0,0x90430000,0x90440000,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1D4,0x50610009,0x50A40009,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1E0,0x00C3C021,0x00C4C021,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1EC,0x90430000,0x90440000,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x1F0,0x5483FFFB,0x54A4FFFB,-,-,Keep count and model pointers live and share the mapping terminator,,,false
+generated_58F80,func_1502DB84,0x268,0x8E0602D0,0x8FAE03BC,-,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x26C,0x8FAE03BC,0x8FA803C4,-,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x270,0x8FA803C4,0x3C070000,-,R_MIPS_HI16:D_800C4BE0,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x274,0x3C070000,0x27AF03CC,R_MIPS_HI16:D_800C4BE0,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x278,0x27AF03CC,0x00ED3821,-,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x27C,0x00ED3821,0x8CE70000,-,R_MIPS_LO16:D_800C4BE0,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x280,0x8CE70000,0xAFAF0014,R_MIPS_LO16:D_800C4BE0,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x284,0xAFAF0014,0x8FA50420,-,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x288,0xAFA2001C,0x8E0602D0,-,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x28C,0x8FA50420,0xAFA2001C,-,-,Schedule matrix builder arguments,,,false
+generated_58F80,func_1502DB84,0x358,0xC60A014C,0xC608014C,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x360,0xC606003C,0xC610003C,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x368,0xC4500018,0xC44A0018,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x36C,0x46049202,0x46049002,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x370,0x44819000,0x44813000,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x374,0x46085002,0x46004002,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x378,0x46100003,0x460A0003,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x37C,0x46003003,0x46008003,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x380,0x46120102,0x46060482,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DB84,0x384,0xE4440010,0xE4520010,-,-,Keep the animation rate in f0 across scale and division,,,false

@@ -980,8 +980,107 @@ s32 func_1502DB20(s32 arg0) {
     }
 }
 
-s32 func_1502DB84() {
-    return 0;
+typedef struct {
+    u8 pad00[4], id, pad05[0x37];
+    f32 speed;
+    u8 pad40[0x3C];
+    s16 result;
+    u8 pad7E[0x2E], flagsAC, padAD[0x1F];
+    s16 pitch;
+    u8 padCE[0x76];
+    u8 *config;
+    u32 pad148;
+    f32 scale, amplitude;
+    u8 pad154[0x80];
+    s32 matrices;
+    u8 pad1D8[0x1C];
+    f32 delta, previous;
+    u8 flags, pad1FD[0x49], options, pad247[0x89];
+    u8 *animation;
+} ActorPose1502DB84;
+extern u8 *D_800D19A0[], *D_8008422C[], *D_800C4BE0[];
+extern u16 D_800C3E7C;
+extern u8 D_800C3FFA;
+extern s32 D_8008857C, D_80088558, D_80088554;
+s32 func_1503CF20(s32, s32, u8 *, s32, s32);
+s32 func_150838EC(u8 *, s32, s32, f32);
+void func_15033FE0(u8 *, s32);
+void func_150A81D0(u8 **, void *, u8 *, u8 *, s32, s16 *, s32, s32);
+
+/* Build one actor's pose matrices and apply the animation's displacement. */
+void func_1502DB84(void *matrix, s32 slot) {
+    s16 pose[42];
+    s32 id;
+    u8 *mapping;
+    u8 *pair;
+    s32 count;
+    u8 scratch[804];
+    u8 indices[68];
+    ActorPose1502DB84 *actor;
+    f32 value;
+    s32 amount;
+    s32 pad;
+
+    actor = (ActorPose1502DB84 *)&D_800CC2D0[slot];
+    id = actor->id;
+    mapping = NULL;
+    /* A successful request can still leave the model table empty. */
+    if (!D_800D19A0[id]) {
+        if (func_1503CF20(id, 0, actor->config, 1, actor->flagsAC)) {
+            actor->matrices = 0;
+            return;
+        }
+        if (!D_800D19A0[id]) {
+            actor->matrices = 0;
+            return;
+        }
+    }
+    if (!actor->animation && func_150838EC((u8 *)actor, 0, 0, 1.0f)) return;
+    if (D_800C4ED0[id] > 1 && !actor->animation) return;
+    count = func_1502DB20(id);
+    if (((u32)D_800C3E88 + (u32)count * 64 - (u32)D_800C3E8C) > D_800C3E7C * 64U) {
+        actor->matrices = 0;
+        return;
+    }
+    func_1502FD70((u8 *)actor);
+    actor->matrices = D_800C3E88;
+    /* Sparse byte pairs override the default joint mapping. */
+    if (D_800D1C90[id][0x29]) {
+        D_800C3FFA = 0;
+        bzero(indices, D_800C4ED0[id]);
+        pair = D_8008422C[D_800D1C90[id][0x29]];
+        if (*pair != 255) {
+            do {
+                indices[pair[0]] = pair[1];
+                pair += 2;
+            } while (*pair != 0xFFU);
+        }
+        mapping = indices;
+    }
+    func_15033FE0((u8 *)pose, slot);
+    func_1502D824(NULL, (u8 *)actor, scratch);
+    func_150A81D0((u8 **)&D_800C3E88, matrix, actor->animation, D_800C4BE0[id],
+                  count, pose, (s32)mapping, D_800C35EA != 1 ? (s16)(actor->amplitude * actor->pitch) : 0);
+    actor->result = D_8008857C;
+    amount = D_80088558;
+    if (amount) {
+        value = D_80088554 / 32768.0f;
+        if (actor->flags & 4) actor->previous -= amount * 0.03125f;
+        actor->delta = value - actor->previous;
+        actor->previous = value;
+        if (actor->flags & 2) {
+            actor->delta = actor->speed;
+            actor->flags &= ~3;
+        } else actor->flags |= 1;
+        if (actor->options & 0x40) {
+            value = amount * 0.03125f;
+            value = actor->scale * value;
+            value /= *(f32 *)(actor->animation + 0x18);
+            value = actor->speed / value;
+            *(f32 *)(actor->animation + 0x10) = value * 0.5f;
+        }
+    }
+    D_800C3E7A += count;
 }
 
 s32 func_1502DF38() {
