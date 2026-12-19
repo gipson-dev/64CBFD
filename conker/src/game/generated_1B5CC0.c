@@ -362,9 +362,90 @@ void func_15188F84(ListNode15188A58 *record) {
 }
 
 
-s32 func_15189118() {
-    return 0;
+f32 sqrtf(f32);
+
+/* The low half is signed here, including when its top bit is set. */
+#define TRAIL_COORD(m, i) ((f32)(s32)(((u32)((s16 *)(m))[12 + (i)] << 16) + (u32)((s16 *)(m))[28 + (i)]) * (1.0f / 65536.0f))
+
+/* Walk newest to oldest, limiting the gap to the next snapshot. */
+void func_15189118(s32 list) {
+#if defined(__sgi) && !defined(__GNUC__)
+    ListNode15188A58 *node = *(ListNode15188A58 **)((u8 *)&D_800DF7C8 + (u32)list * 4);
+#else
+    /* The adjacent retail heads are separate globals on the host. */
+    ListNode15188A58 *node = list ? D_800DF7CC : (ListNode15188A58 *)D_800DF7C8;
+#endif
+    s32 stride, count, start, frame, i;
+    Mtx *dst, *src, *live;
+    f32 limit, factor, distance;
+    f32 x, y, z, u, v, w, dx, dy, dz;
+
+    while (node) {
+        if (node->mode) {
+            stride = node->kind;
+            count = func_1502DB20(((u8 *)node->key)[4]);
+            start = D_800BE9C0 * count * stride;
+            limit = (u32)node->mode;
+            for (frame = node->cleared - 1; frame >= 0; frame--) {
+                dst = (Mtx *)node->buffer + (frame * count + start);
+                if (frame + 1 == node->cleared) {
+                    /* The newest frame follows the live pose. */
+                    live = *(Mtx **)(node->key + 0x1D4);
+                    if (!live) {
+                        node->cleared = 0;
+                        break;
+                    }
+                    src = live;
+                } else {
+                    src = (Mtx *)node->buffer + ((frame + 1) * count + start);
+                }
+                x = TRAIL_COORD(dst, 0);
+                y = TRAIL_COORD(dst, 1);
+                z = TRAIL_COORD(dst, 2);
+                u = TRAIL_COORD(src, 0);
+                v = TRAIL_COORD(src, 1);
+                w = TRAIL_COORD(src, 2);
+                dx = x - u;
+                dy = y - v;
+                dz = z - w;
+                distance = sqrtf(dx * dx + dy * dy + dz * dz);
+                if (distance > limit) {
+                    if (distance == 0.0f) continue;
+                    factor = limit / distance;
+                    /* Use the first matrix distance for the entire pose. */
+                    for (i = 0; i < count; i++) {
+                        x = TRAIL_COORD(dst, 0);
+                        y = TRAIL_COORD(dst, 1);
+                        z = TRAIL_COORD(dst, 2);
+                        u = TRAIL_COORD(src, 0);
+                        v = TRAIL_COORD(src, 1);
+                        w = TRAIL_COORD(src, 2);
+                        dx = x - u;
+                        dx *= factor;
+                        x = dx + u;
+                        dy = y - v;
+                        dy *= factor;
+                        y = dy + v;
+                        dz = z - w;
+                        dz *= factor;
+                        z = dz + w;
+                        ((s16 *)dst)[12] = (s32)x;
+                        ((s16 *)dst)[13] = (s32)y;
+                        ((s16 *)dst)[14] = (s32)z;
+                        ((s16 *)dst)[28] = 0;
+                        ((s16 *)dst)[29] = 0;
+                        ((s16 *)dst)[30] = 0;
+                        dst++;
+                        src++;
+                    }
+                }
+            }
+        }
+        node = node->next;
+    }
 }
+
+#undef TRAIL_COORD
 
 s32 func_151895A4(u8 *arg0) {
     u8 *temp_a2 = arg0;

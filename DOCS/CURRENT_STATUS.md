@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Matrix trail distance limiter - 2026-12-19
+
+[Note 3354](WORKING_NOTES/3354-game-matrix-trail-distance-limiter-direct-match-20261219.md) records the direct match for `func_15189118`. The production recount leaves 210 Game functions.
+
 ## Camera-facing strip vertices - 2026-12-19
 
 [Note 3353](WORKING_NOTES/3353-game-strip-vertices-direct-match-20261219.md) records the direct match for `func_150D2D6C`. The production recount leaves 211 Game functions.

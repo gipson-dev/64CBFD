@@ -82,7 +82,7 @@ Gfx *func_151E84B0(Gfx *);
 s32 func_15043384(s32);
 void func_150347E8(void);
 void func_1502E474(void);
-s32 func_15189118(s32);
+void func_15189118(s32);
 void func_15084A18(void);
 void func_15125628(void);
 void func_1510D404(void);
