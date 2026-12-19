@@ -165,8 +165,140 @@ s32 func_15101378() {
     return 0;
 }
 
-s32 func_151019C4() {
-    return 0;
+extern f32 D_800A2288;
+typedef struct {
+    u8 *source;
+    u8 pad04[30], view, flags;
+    u8 pad24[20];
+    f32 halfWidth;
+    u8 pad3C[8];
+    f32 length, frequency, amplitude, phase, unused, offset;
+} RibbonState151019C4;
+typedef struct {
+    u8 pad00[52];
+    struct17 start, end;
+    u8 pad4C[116];
+    Vtx vertexTemplate[4];
+    u8 *buffers[4];
+    RibbonState151019C4 state;
+} RibbonOwner151019C4;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+void *memcpy(void *, const void *, u32);
+f32 *func_15144B34(s32);
+void func_15145548(struct17 *, struct17 *, struct17 *, struct17 *, f32 *);
+f32 sqrtf(f32);
+f32 sinf(f32);
+
+/* Limit the ribbon length and orient its width toward the selected camera. */
+Vtx *func_151019C4(RibbonOwner151019C4 *owner, s16 view) {
+    RibbonState151019C4 *state = &owner->state;
+    Vtx *cursor, *first;
+    struct17 *eye;
+    struct17 delta, closest, eyeDelta, side;
+    f32 squared, scale;
+    f32 limit;
+    struct17 start, tip;
+    f32 length;
+    u8 fresh;
+    s32 u0, u1, span, wrapped;
+    f32 rate;
+    if (view == owner->state.view && (!owner->state.source || (*(u8 **)(owner->state.source + 796))[407]))
+        return NULL;
+    if (!(state->flags & 1))
+        goto empty;
+    func_151D5D60(owner->buffers, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(owner->buffers[view], owner->vertexTemplate, 0x40);
+            memcpy(owner->buffers[view] + 0x40, owner->vertexTemplate, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    eye = (struct17 *)func_15144B34(view);
+    limit = D_800A2288;
+    start = owner->start;
+
+    if (limit < state->length) {
+        f32 ratio = limit / state->length;
+        delta.unk0 = (owner->end.unk0 - start.unk0) * ratio;
+        delta.unk4 = (owner->end.unk4 - start.unk4) * ratio;
+        delta.unk8 = (owner->end.unk8 - start.unk8) * ratio;
+        tip.unk0 = start.unk0 + delta.unk0;
+        tip.unk4 = start.unk4 + delta.unk4;
+        tip.unk8 = start.unk8 + delta.unk8;
+        length = D_800A2288;
+    } else {
+        tip = owner->end;
+        delta.unk0 = tip.unk0 - start.unk0;
+        delta.unk4 = tip.unk4 - start.unk4;
+        delta.unk8 = tip.unk8 - start.unk8;
+        length = state->length;
+    }
+    func_15145548(&start, &delta, eye, &closest, NULL);
+    eyeDelta.unk0 = closest.unk0 - eye->unk0;
+    eyeDelta.unk4 = closest.unk4 - eye->unk4;
+    eyeDelta.unk8 = closest.unk8 - eye->unk8;
+    side.unk0 = delta.unk4 * eyeDelta.unk8 - eyeDelta.unk4 * delta.unk8;
+    side.unk4 = delta.unk8 * eyeDelta.unk0 - eyeDelta.unk8 * delta.unk0;
+    side.unk8 = delta.unk0 * eyeDelta.unk4 - eyeDelta.unk0 * delta.unk4;
+    squared = side.unk0 * side.unk0 + side.unk4 * side.unk4 + side.unk8 * side.unk8;
+    if (squared == 0.0f) {
+        side.unk8 = side.unk4 = side.unk0 = 0.0f;
+    } else {
+        scale = state->halfWidth / sqrtf(squared);
+        side.unk0 *= scale;
+        side.unk4 *= scale;
+        side.unk8 *= scale;
+    }
+
+    rate = sinf(state->phase);
+    rate = state->frequency + state->amplitude * rate;
+    u0 = state->offset;
+    u1 = state->offset + length * rate;
+    span = u1 - u0;
+    /* Keep the texture span intact when rebasing into signed vertex coordinates. */
+    if (u1 > 32767 || u0 < -32768) {
+        wrapped = u0;
+        while (wrapped > 8192)
+            wrapped -= 8192;
+        while (wrapped < 0)
+            wrapped += 8192;
+        u0 = wrapped - 32768;
+        u1 = wrapped + span - 32768;
+    }
+    cursor->v.ob[0] = tip.unk0 + side.unk0;
+    cursor->v.ob[1] = tip.unk4 + side.unk4;
+    cursor->v.ob[2] = tip.unk8 + side.unk8;
+    cursor->v.tc[1] = 0;
+    cursor->v.tc[0] = u1;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = tip.unk0 - side.unk0;
+    cursor->v.ob[1] = tip.unk4 - side.unk4;
+    cursor->v.ob[2] = tip.unk8 - side.unk8;
+    cursor->v.tc[1] = 1984;
+    cursor->v.tc[0] = u1;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = start.unk0 - side.unk0;
+    cursor->v.ob[1] = start.unk4 - side.unk4;
+    cursor->v.ob[2] = start.unk8 - side.unk8;
+    cursor->v.tc[1] = 1984;
+    cursor->v.tc[0] = u0;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = start.unk0 + side.unk0;
+    cursor->v.ob[1] = start.unk4 + side.unk4;
+    cursor->v.ob[2] = start.unk8 + side.unk8;
+    cursor->v.tc[1] = 0;
+    cursor->v.tc[0] = u0;
+    cursor->v.flag = 0;
+    return first;
+empty:
+    return NULL;
 }
 
 typedef struct {
@@ -180,8 +312,6 @@ typedef struct {
     s16 triangle[9];
 } SurfaceQuad15101F50;
 
-void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
-void *memcpy(void *, const void *, u32);
 s32 func_15144E80(s16 *, f32 *, f32 *, f32 *);
 s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
 
@@ -334,7 +464,6 @@ typedef struct {
     PairedSineState state;
 } PairedSineOwner;
 extern f32 D_800BE9A4;
-f32 sinf(f32);
 f32 func_15144B68(f32);
 
 /* Update both sine outputs, advance their phases, then normalize each phase. */

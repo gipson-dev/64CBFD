@@ -1,5 +1,9 @@
 # Documentation
 
+## Clipped ribbon - 2026-12-19
+
+[Note 3422](WORKING_NOTES/3422-game-clipped-ribbon-match-20261219.md) records the guarded C match of `func_151019C4`. Production reached 5,374 / 5,513 (97.48%) with 139 Game differences remaining.
+
 ## Cached model display - 2026-12-19
 
 [Note 3421](WORKING_NOTES/3421-game-cached-model-display-match-20261219.md) records the direct C match of `func_150900F0`. Production reached 5,373 / 5,513 (97.46%) with 140 Game differences remaining.
