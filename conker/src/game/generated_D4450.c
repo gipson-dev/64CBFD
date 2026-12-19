@@ -1,78 +1,22 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/D4450.s. */
+/* The five wave paths use 16-byte vertices and update the 12-bit phase at
+ * A2+0x10. Their internal jumps preserve live registers across labels. */
 
-s32 func_150A6FA0() {
-    return 0;
-}
+/* Per-vertex amplitudes. Only positive entries displace the source height. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D4450/func_150A6FA0.s")
 
-s32 func_150A7068() {
-    return 0;
-}
+/* Uniform amplitude at A2+4. The height conversion uses the active FPU rounding mode. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D4450/func_150A70C0.s")
 
-s32 func_150A7080() {
-    return 0;
-}
+/* Uniform amplitude with three base and scale byte pairs in A3 for RGB. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D4450/func_150A71C8.s")
 
-s32 func_150A70C0() {
-    return 0;
-}
+/* Per-vertex amplitudes and RGB pairs. Inactive entries use the base colors. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D4450/func_150A7360.s")
 
-s32 func_150A717C() {
-    return 0;
-}
-
-s32 func_150A71C8() {
-    return 0;
-}
-
-s32 func_150A72B4() {
-    return 0;
-}
-
-s32 func_150A7360() {
-    return 0;
-}
-
-s32 func_150A745C() {
-    return 0;
-}
-
-s32 func_150A74CC() {
-    return 0;
-}
-
-s32 func_150A751C() {
-    return 0;
-}
-
-s32 D_150A75BC() {
-    return 0;
-}
-
-s32 D_150A75F0() {
-    return 0;
-}
-
-s32 D_150A760C() {
-    return 0;
-}
-
-s32 D_150A7624() {
-    return 0;
-}
-
-s32 D_150A763C() {
-    return 0;
-}
-
-s32 D_150A7654() {
-    return 0;
-}
-
-s32 func_150A769C() {
-    return 0;
-}
+/* Per-vertex displacement and normals. Six continuations return through V0. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D4450/func_150A751C.s")
 
 /* Handwritten phase lookup: T4 is the byte phase, S6 the 65-word table,
  * S7/T9 the folding constants 128/256, and F8 the result. Returns through V0;

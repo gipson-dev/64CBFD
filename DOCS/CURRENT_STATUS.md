@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Wave vertex routines - 2026-12-19
+
+[Note 3364](WORKING_NOTES/3364-game-wave-vertex-restoration-20261219.md) covers five handwritten wave routines and 13 internal labels. The C match count remains 5,323. Reclassifying the five placeholders leaves 197 unmatched Game C functions.
+
 ## Sky tile visibility - 2026-12-19
 
 [Note 3363](WORKING_NOTES/3363-game-sky-tile-visibility-restoration-20261219.md) records the restoration of the handwritten visibility test used by the sky renderer. The exact C count stays at 5,323. Reclassifying the placeholder leaves 202 unmatched Game C functions.

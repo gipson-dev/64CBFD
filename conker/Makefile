@@ -522,6 +522,21 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: RETAIL_POOL_CHECK := check_fra
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: ../tools/check_framebuffer_bounds_150ce200_pool.py ../tools/experiments/game_framebuffer_bounds_150ce200_pool_manifest.json
 
 # Retain the visibility decoder loop export inside its complete C owner.
+# Keep the wave branches and lookup continuations in their enclosing functions.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_D4450.c.o: RETAIL_INTERNAL_LABELS := \
+    --internal-label func_150A7068=func_150A6FA0+0xC8 \
+    --internal-label func_150A7080=func_150A6FA0+0xE0 \
+    --internal-label func_150A717C=func_150A70C0+0xBC \
+    --internal-label func_150A72B4=func_150A71C8+0xEC \
+    --internal-label func_150A745C=func_150A7360+0xFC \
+    --internal-label func_150A74CC=func_150A7360+0x16C \
+    --internal-label D_150A75BC=func_150A751C+0xA0 \
+    --internal-label D_150A75F0=func_150A751C+0xD4 \
+    --internal-label D_150A760C=func_150A751C+0xF0 \
+    --internal-label D_150A7624=func_150A751C+0x108 \
+    --internal-label D_150A763C=func_150A751C+0x120 \
+    --internal-label D_150A7654=func_150A751C+0x138 \
+    --internal-label func_150A769C=func_150A751C+0x180
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --internal-label func_150A67D0=func_150A6760+0x70
 
 # Limit the trigger scan's register profile to its own function.
