@@ -1,35 +1,14 @@
 #include <ultra64.h>
 
-/* Recovered visibility decoding and retained routines from asm/D3040.s. */
+/* Scan the visibility bitset up to D_800D3694.
+ * Append three 20-byte vertices per accepted face. Return the output cursor. */
 
-s32 func_150A5B90() {
-    return 0;
-}
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A5B90.s")
 
-s32 func_150A5C88() {
-    return 0;
-}
+/* Walk the halfword entity list up to D_800DF0E4 and test each triangle range.
+ * Append three 20-byte vertices per accepted face. Return the output cursor. */
 
-typedef struct {
-    f32 x, y, z;
-    s16 first, second, third;
-    u8 retained[2];
-} ClipVertex;
-
-/* ABI-only placeholder for the handwritten provider: matrix and limit are
- * pointer arguments, and the result is the output cursor. Body unrecovered. */
-ClipVertex *func_150A5E44(s16 *indices, ClipVertex *out,
-                         f32 transform[4][4], ClipVertex *limit) {
-    return 0;
-}
-
-s32 func_150A5FA4() {
-    return 0;
-}
-
-s32 func_150A60C4() {
-    return 0;
-}
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A5E44.s")
 
 /* Handwritten vertex transform/clip helper: T4 is the signed XYZ vertex;
  * F20..F31 hold the matrix, F16/F17 the projection scales, F18/F19 the

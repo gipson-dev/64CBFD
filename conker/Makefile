@@ -545,7 +545,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_45880.c.o: RETAIL_INTERNAL_LABELS := \
     --internal-label func_1501863C=func_15018500+0x13C \
     --internal-label func_150186A0=func_15018500+0x1A0 \
     --internal-label func_150186B0=func_15018500+0x1B0
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --internal-label func_150A67D0=func_150A6760+0x70
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --internal-label func_150A67D0=func_150A6760+0x70 \
+    --internal-label func_150A5C88=func_150A5B90+0xF8 \
+    --internal-label func_150A5FA4=func_150A5E44+0x160 \
+    --internal-label func_150A60C4=func_150A5E44+0x280
 
 # Limit the trigger scan's register profile to its own function.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_PAIRED_FUNCTION := func_150A11C4

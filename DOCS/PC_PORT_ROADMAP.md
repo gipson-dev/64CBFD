@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Triangle collectors - 2026-12-19
+
+[Note 3368](WORKING_NOTES/3368-game-triangle-collector-restoration-20261219.md) records the restored visibility and entity collectors. The two handwritten routines replace C placeholders, leaving 191 unmatched Game C functions. The exact C count stays at 5,324.
+
 ## Descriptor position writer - 2026-12-19
 
 [Note 3367](WORKING_NOTES/3367-game-descriptor-position-writer-guarded-match-20261219.md) records a guarded C match for `func_1514470C`. The production recount gives 5,324 / 5,517 (96.50%) overall and 4,651 / 4,844 (96.02%) in Game. All 193 remaining differences are in Game.
