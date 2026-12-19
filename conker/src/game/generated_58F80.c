@@ -1322,108 +1322,104 @@ void func_1502F3C8(void) {
     }
 }
 
+/* Carry a point between two poses using the joint triangle in the XZ plane. */
 void func_1502F490(ActorCopy58F80 *actor, f32 *x, f32 *y, f32 *z, s32 joint) {
-    ActorRange58F80 *range;
+    f32 offset[3];
+    f32 mappedOffset[3];
+    u32 matrixIndices[3];
+    s32 actorId;
     s32 i;
-    f32 relative[3];
-    f32 blend[3];
-    u32 matrices[3];
-    ActorVertex58F80 **vertex;
-    u32 *matrix;
-    f32 (*point)[3];
-    f32 (*triangle)[3];
-    u8 *base;
+    u32 resolvedMask;
+    s32 j;
+    u8 *matrixBase;
     ActorVertex58F80 *vertices[3];
     f32 points[6][3];
     f32 edgeA[2][3];
     f32 edgeB[2][3];
-    s32 j;
-    u32 mask;
+    u8 *vertexBase;
     f32 weightA;
     f32 weightB;
 
-    matrix = D_800C6070[actor->id];
-    if (matrix == NULL) {
+    /* Resolve the three vertex offsets for this joint. */
+    actorId = actor->id;
+    if (D_800C6070[actorId] == NULL) {
         return;
     }
-    base = D_800D19A0[actor->id];
+    vertexBase = D_800D19A0[actorId];
+    joint *= 3;
     for (i = 0; i != 3; i++) {
-        vertices[i] = (ActorVertex58F80 *)(base + matrix[joint * 3 + i]);
+        vertices[i] = (ActorVertex58F80 *)(vertexBase + D_800C6070[actorId][joint + i]);
     }
-    mask = 0;
-    for (i = 0; ; i++) {
-        if (i == D_800C5EF8[actor->id]) {
+
+    /* Use the first matching range for each vertex. */
+    i = 0;
+    resolvedMask = 0;
+    for (; resolvedMask != 7; i++) {
+        j = 0;
+        if (i == D_800C5EF8[actorId]) {
             return;
         }
-        for (j = 0; j != 3; j++) {
-            if ((mask & (1u << j)) == 0) {
-                range = D_800C5C08[actor->id] + i;
-                if ((u32)vertices[j] >= range->start &&
-                    (u32)vertices[j] < range->start + (range->count << 4)) {
-                    matrices[j] = range->matrix;
-                    mask |= 1u << j;
+        do {
+            if ((resolvedMask & (1u << j)) == 0) {
+                if ((u32)vertices[j] >= D_800C5C08[actorId][i].start &&
+                    (u32)vertices[j] < D_800C5C08[actorId][i].start + (D_800C5C08[actorId][i].count << 4)) {
+                    matrixIndices[j] = D_800C5C08[actorId][i].matrix;
+                    resolvedMask = (1u << j) | resolvedMask;
                 }
             }
-        }
-        if (mask == 7) {
-            break;
-        }
+        } while (++j < 3);
     }
-    base = actor->buffer;
-    if (base == NULL || actor->source == NULL) {
+    if (actor->buffer == NULL || actor->source == NULL) {
         return;
     }
-    triangle = points;
-    do {
-        if (triangle == points + 3) {
-            base = actor->source;
+
+    /* Transform the same triangle in both poses. */
+    matrixBase = actor->buffer;
+    for (i = 0; i < 2; i++) {
+        if (i == 1) {
+            matrixBase = actor->source;
         }
-        vertex = vertices;
-        matrix = matrices;
-        point = triangle;
-        do {
-            func_150A7960((f32 *)(base + (*matrix << 6)),
-                         (f32)(*vertex)->x, (f32)(*vertex)->y, (f32)(*vertex)->z,
-                         &(*point)[0], &(*point)[1], &(*point)[2]);
-            vertex++;
-            matrix++;
-            point++;
-        } while (matrix != matrices + 3);
-        triangle += 3;
-    } while (triangle < points + 6);
-    for (i = 0; i != 2; i++) {
+        for (j = 0; j < 3; j++) {
+            func_150A7960((f32 *)(matrixBase + (matrixIndices[j] << 6)),
+                         (f32)vertices[j]->x, (f32)vertices[j]->y, (f32)vertices[j]->z,
+                         &points[i * 3 + j][0], &points[i * 3 + j][1], &points[i * 3 + j][2]);
+        }
+    }
+    for (i = 0; i < 2; i++) {
         for (j = 0; j != 3; j++) {
             edgeA[i][j] = points[i * 3 + 1][j] - points[i * 3][j];
             edgeB[i][j] = points[i * 3 + 2][j] - points[i * 3][j];
         }
     }
-    relative[0] = *x - points[0][0];
-    relative[1] = *y - points[0][1];
-    relative[2] = *z - points[0][2];
-    weightB = edgeA[0][0] * edgeB[0][2] - edgeB[0][0] * edgeA[0][2];
-    if (weightB == 0.0f) {
-        weightA = -100.0f;
+
+    /* Solve in XZ. The two weights are bounded independently. */
+    offset[0] = *x - points[0][0];
+    offset[1] = *y - points[0][1];
+    offset[2] = *z - points[0][2];
+    weightA = edgeA[0][0] * edgeB[0][2] - edgeA[0][2] * edgeB[0][0];
+    if (weightA != 0.0f) {
+        weightA = (offset[0] * edgeB[0][2] - offset[2] * edgeB[0][0]) / weightA;
     } else {
-        weightA = (relative[0] * edgeB[0][2] - edgeB[0][0] * relative[2]) / weightB;
+        weightA = -100.0f;
     }
     if (weightA < 0.0f || 1.0f < weightA) {
         return;
     }
-    if (edgeB[0][2] == 0.0f) {
-        weightB = -100.0f;
+    if (edgeB[0][2] != 0.0f) {
+        weightB = (offset[2] - weightA * edgeA[0][2]) / edgeB[0][2];
     } else {
-        weightB = (relative[2] - weightA * edgeA[0][2]) / edgeB[0][2];
+        weightB = -100.0f;
     }
     if (weightB < 0.0f || 1.0f < weightB) {
         return;
     }
     for (j = 0; j != 3; j++) {
-        blend[j] = edgeB[1][j] * weightB + weightA * edgeA[1][j];
+        mappedOffset[j] = weightA * edgeA[1][j] + edgeB[1][j] * weightB;
     }
-    relative[1] = edgeB[0][1] * weightB + weightA * edgeA[0][1];
-    *x += ((blend[0] + points[3][0]) - relative[0]) - points[0][0];
-    *y += ((blend[1] + points[3][1]) - relative[1]) - points[0][1];
-    *z += ((blend[2] + points[3][2]) - relative[2]) - points[0][2];
+    offset[1] = weightA * edgeA[0][1] + edgeB[0][1] * weightB;
+    *x += ((mappedOffset[0] + points[3][0]) - offset[0]) - points[0][0];
+    *y += ((mappedOffset[1] + points[3][1]) - offset[1]) - points[0][1];
+    *z += ((mappedOffset[2] + points[3][2]) - offset[2]) - points[0][2];
 }
 
 s32 allocate_memory(s32, s32, s32, s32);

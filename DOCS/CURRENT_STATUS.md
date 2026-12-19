@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Joint triangle transfer - 2026-12-19
+
+[Note 3341](WORKING_NOTES/3341-game-joint-triangle-transfer-guarded-match-20261219.md) records the guarded match for `func_1502F490`. The production recount leaves 223 Game functions.
+
 ## Shared resource acquisition - 2026-12-19
 
 [Note 3340](WORKING_NOTES/3340-game-shared-resource-acquisition-guarded-match-20261219.md) records the guarded match for `func_1513264C`. The production recount leaves 224 Game functions.
