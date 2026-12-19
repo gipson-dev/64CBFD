@@ -1,5 +1,8 @@
 # Working Notes
 
+## Sequence selection - 2026-12-19
+
+[Note 3394](WORKING_NOTES/3394-game-sequence-selection-match-20261219.md) records the recovery of `func_1507EFD0`. The production recount reached 5,347 / 5,514 (96.97%) with 167 Game functions remaining.
 ## Motion emitter - 2026-12-19
 
 [Note 3393](WORKING_NOTES/3393-game-motion-emitter-match-20261219.md) records the recovery of `func_15189A00`. The production recount reached 5,346 / 5,514 (96.95%) with 168 Game functions remaining.

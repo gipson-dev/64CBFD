@@ -155,8 +155,121 @@ void func_1507EFA0(s32 arg0, u8 *arg1) {
     }
 }
 
-s32 func_1507EFD0() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} NearbyPositionAC030;
+
+typedef struct {
+    u8 retained0[0x14];
+    NearbyPositionAC030 position;
+    u8 retained20[0x30C];
+} NearbyActorAC030;
+
+extern u8 D_800D18C0, D_800C3E78, D_800CC2D0[];
+s32 func_1515942C(u8 *, s16, s16, s16, s16, s16);
+s32 func_1503195C(u8 *, s32, u32);
+s32 func_1507F4C0(s32);
+s32 func_1507FFD8(NearbyActorAC030 *);
+
+/* Choose the next player sequence, avoiding the five recent entries. */
+void func_1507EFD0(void) {
+    u8 *state = *(u8 **)(D_800D154C + 0x31C) + 0x58;
+    u8 candidates[40], choices[40];
+    s32 count = 0;
+    s32 available;
+    s32 index;
+    u8 *history;
+    s32 group;
+    s32 reused;
+    s32 sequence;
+
+    if (D_800D154C[0x13A]) {
+        if (D_800D154C[0x139] < 33) {
+            func_1507EB80(candidates, &count, D_800D154C[0x139]);
+        }
+    } else if (D_800D18C0 & 2) {
+        func_1507EB80(candidates, &count, 3);
+        D_800D18C0 = 0;
+    } else if (*(s16 *)(*(u8 **)(D_800D154C + 0x31C) + 0x66) &&
+               !(*(u8 **)(D_800D154C + 0x31C))[0x78]) {
+        if (*(u16 *)(state + 2) > 120) {
+            *(s16 *)(*(u8 **)(D_800D154C + 0x31C) + 0x66) = 0;
+            sequence = 12;
+            *(u16 *)(state + 2) = 0;
+            state[12] = 0;
+            func_1507FF94(D_800D154C);
+        } else {
+            sequence = 11;
+        }
+        func_1507EB80(candidates, &count, sequence);
+    } else if (D_800D154C[0x1CA] < 2) {
+        func_1507EB80(candidates, &count, 0);
+    } else if (func_1515942C(D_800CC2D0 + D_800C3E78 * 0x32C, 0, 0, -1, -1, -1)) {
+        func_1507EB80(candidates, &count, 0);
+    } else if (*(u16 *)(state + 2) >= func_1507F4C0(state[12])) {
+        func_1507EEF4();
+        group = -1;
+        if (*(u16 *)(D_800D154C + 0x2F8) & 0x200) {
+            group = 2;
+        } else if ((*(u8 **)(D_800D154C + 0x31C))[0x78] == 9) {
+            group = 5;
+        } else if ((*(u8 **)(D_800D154C + 0x31C))[0x78] == 0x23) {
+            group = 9;
+        } else if ((*(u8 **)(D_800D154C + 0x31C))[0x78] == 0x16) {
+            group = 10;
+        } else if (func_1503195C(D_800D154C, 0x17, 0)) {
+            group = 6;
+        } else if (D_800BE9F0 == 0x31) {
+            if (D_800D18C0 & 4) {
+                group = 8;
+            } else {
+                group = 7;
+            }
+        } else if (D_800D154C[4] == 0x96 || D_800BE9F0 == 0x10 ||
+                   D_800BE9F0 == 0x1B || D_800BE9F0 == 0x1E || D_800BE9F0 == 0x26 ||
+                   D_800BE9F0 == 0x2F || D_800BE9F0 == 0xE || D_800BE9F0 == 0x28 ||
+                   D_800BE9F0 == 0x23 || D_800BE9F0 == 0x1C || D_800BE9F0 == 0x36 ||
+                   D_800BE9F0 == 0x3A) {
+            group = 2;
+        } else if (D_800D18C0) {
+            if (D_800D18C0 & 1) {
+                group = 4;
+            }
+            D_800D18C0 = 0;
+        }
+        if (group != -1) {
+            count = 0;
+            func_1507EBB8(candidates, &count, group);
+        } else if (state[12] == 1) {
+            func_1507EBB8(candidates, &count, 0);
+        } else {
+            func_1507EBB8(candidates, &count, 1);
+            if (state[12] == 2 && state[13] >= 4 &&
+                func_1507FFD8((NearbyActorAC030 *)D_800D154C)) {
+                func_1507EBB8(candidates, &count, 3);
+            }
+        }
+    } else {
+        func_1507EB80(candidates, &count, 0);
+    }
+
+    history = state + 7;
+    reused = func_1507EC38(candidates, count, choices, &available, history);
+    if (available >= 2) {
+        index = (u32)func_150ADA20() % available;
+    } else {
+        index = 0;
+    }
+    state[4] = choices[index];
+    state[5] = 0;
+    state[13]++;
+    if (state[12]) {
+        *(u16 *)(state + 2) = 0;
+    }
+    if (reused) {
+        func_1507EFA0(state[4], history);
+    }
+    func_1507EE58(state[4], history);
 }
 
 s32 func_1507F454(void) {
@@ -364,16 +477,6 @@ void func_1507FF94(u8 *arg0) {
     func_15191B8C(&rec, 0xD);
     func_151494E0(rec_ptr, 0xD);
 }
-
-typedef struct {
-    f32 x, y, z;
-} NearbyPositionAC030;
-
-typedef struct {
-    u8 retained0[0x14];
-    NearbyPositionAC030 position;
-    u8 retained20[0x30C];
-} NearbyActorAC030;
 
 typedef struct NearbyNodeAC030 {
     u8 retained0[8];
