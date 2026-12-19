@@ -65966,3 +65966,25 @@ generated_142560,func_1511B07C,0x460,0x241809C4,0x240D09C4,-,-,Normalize sliding
 generated_142560,func_1511B07C,0x464,0x24190001,0x240E0001,-,-,Normalize sliding object register allocation and spill order,,,false
 generated_142560,func_1511B07C,0x468,0xAFB90014,0xAFAE0014,-,-,Normalize sliding object register allocation and spill order,,,false
 generated_142560,func_1511B07C,0x46C,0xAFB80010,0xAFAD0010,-,-,Normalize sliding object register allocation and spill order,,,false
+game_161520,func_15134E48,0x188,0x46082280,0x27B200D4,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x18C,0xE60A0070,0x27B300C8,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x190,0xC6000070,0x46082280,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x194,0x4600B03C,0xE60A0070,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x198,0x00000000,0xC6000070,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x19C,0x45020094,0x4600B03C,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1A0,0x82020051,0x00000000,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1A4,0x4600B383,0x45020092,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1A8,0xC6060078,0x82020051,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1AC,0xC5040000,0x4600B383,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1B0,0x26020058,0xC6060078,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1B4,0x27B200D4,0xC5040000,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1B8,0x46043500,0x26020058,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x1C0,0x27B300C8,0x46043500,-,-,Schedule trail point addresses before the emission threshold test,,,false
+game_161520,func_15134E48,0x214,0xAFA30090,0xAFA30078,-,-,Normalize trail interpolation spill slots,,,false
+game_161520,func_15134E48,0x218,0xAFA20094,0xAFA2007C,-,-,Normalize trail interpolation spill slots,,,false
+game_161520,func_15134E48,0x32C,0xE7A2007C,0xE7A20084,-,-,Normalize trail interpolation spill slots,,,false
+game_161520,func_15134E48,0x334,0xE7AC0078,0xE7AC0080,-,-,Normalize trail interpolation spill slots,,,false
+game_161520,func_15134E48,0x338,0xC7A2007C,0xC7A20084,-,-,Normalize trail interpolation spill slots,,,false
+game_161520,func_15134E48,0x33C,0xC7AC0078,0xC7AC0080,-,-,Normalize trail interpolation spill slots,,,false
+game_161520,func_15134E48,0x3B0,0x8FAF0094,0x8FAF007C,-,-,Normalize trail interpolation spill slots,,,false
+game_161520,func_15134E48,0x3D0,0x8FAA0090,0x8FAA0078,-,-,Normalize trail interpolation spill slots,,,false

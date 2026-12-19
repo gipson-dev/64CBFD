@@ -1,5 +1,8 @@
 # Documentation
 
+## Trail sampling - 2026-12-19
+
+[Note 3396](WORKING_NOTES/3396-game-trail-sampling-match-20261219.md) records the recovery of `func_15134E48`. The production recount reached 5,349 / 5,514 (97.01%) with 165 Game functions remaining.
 ## Sliding object - 2026-12-19
 
 [Note 3395](WORKING_NOTES/3395-game-sliding-object-match-20261219.md) records the recovery of `func_1511B07C`. The production recount reached 5,348 / 5,514 (96.99%) with 166 Game functions remaining.

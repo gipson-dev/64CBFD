@@ -48,7 +48,6 @@ s32 func_151342BC();
 void func_151347CC(struct102 *record, s32 *request, u8 command);
 s32 func_151349D0();
 s32 func_15134CEC();
-s32 func_15134E48();
 s32 func_151356D4();
 s32 func_15135BF8();
 s32 func_15135DD0();
@@ -342,9 +341,124 @@ void *func_15134DAC(s32 arg0, s32 arg1) {
     *(f32*)((u8*)temp + 0x78) = 0.0f;
     return temp;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15134E48.s. */
-s32 func_15134E48() {
-    return 0;
+typedef struct {
+    u8 header[0x10];
+    u32 flags;
+    u8 reserved14[4], identity, reserved19[3];
+    u8 *actor;
+    u8 joint, reserved21[3];
+    Position161520 localA, localB;
+    u8 options, reserved3D;
+    s16 duration, delay, lifetime;
+    u8 reserved44[2];
+    s8 begin, emit, sample;
+    u8 reserved49[3];
+    f32 rate;
+    u8 reserved50;
+    s8 update;
+    u8 reserved52[2];
+    s16 timer;
+    u8 reserved56[2];
+    Position161520 previousA, previousB;
+    f32 amount, value, elapsed;
+} Trail161520;
+
+extern s32 (*D_80089B1C[])(Trail161520 *);
+extern void (*D_80089B38[])(Position161520 *, Position161520 *, Position161520 *,
+                            Position161520 *, f32, Trail161520 *);
+extern f32 (*D_80089B5C[])(Trail161520 *);
+extern s32 (*D_80089B6C[])(Trail161520 *);
+void func_15135424(s32, s32, s32, s32, s32);
+
+/* Sample two joint-relative points and emit along their motion since the previous sample. */
+void func_15134E48(Trail161520 *trail) {
+    u8 *actor;
+    u8 expired = 0;
+    u8 *matrix;
+    Position161520 a, b, velocityA, velocityB;
+    f32 fraction, elapsed, timeStep;
+    Position161520 pointA, pointB, diffA, diffB, stepA, stepB;
+
+    actor = trail->actor;
+    if (!*(s32 *)actor || trail->identity != actor[0x3B]) {
+        expired = 1;
+    }
+    if (trail->flags & 1) {
+        if (!expired && *(u8 **)(actor + 0x1D4) && (actor[0x74] & 15) != 15) {
+            matrix = *(u8 **)(actor + 0x1D4) + trail->joint * 64;
+            trail->timer -= D_800BE9E4;
+            if (trail->timer < -trail->delay) {
+                trail->timer = trail->duration;
+                func_15135424((s32)matrix, (s32)&trail->localA, (s32)&trail->localB,
+                              (s32)&trail->previousA, (s32)&trail->previousB);
+                if (trail->begin != -1 && !D_80089B1C[trail->begin](trail)) {
+                    expired = 1;
+                    trail->timer = -1;
+                }
+            }
+            if (trail->timer > 0) {
+                if (trail->sample != -1) {
+                    trail->value = D_80089B5C[trail->sample](trail);
+                }
+                trail->amount += trail->rate * D_800BE9A4;
+                if (trail->amount > 1.0f) {
+                    fraction = 1.0f / trail->amount;
+                    elapsed = trail->elapsed + D_800BE9A4;
+                    timeStep = elapsed * fraction;
+                    pointA = trail->previousA;
+                    pointB = trail->previousB;
+                    func_15135424((s32)matrix, (s32)&trail->localA, (s32)&trail->localB,
+                                  (s32)&a, (s32)&b);
+                    diffA.x = a.x - trail->previousA.x;
+                    diffA.y = a.y - trail->previousA.y;
+                    diffA.z = a.z - trail->previousA.z;
+                    diffB.x = b.x - trail->previousB.x;
+                    diffB.y = b.y - trail->previousB.y;
+                    diffB.z = b.z - trail->previousB.z;
+                    stepA.x = diffA.x * fraction;
+                    stepA.y = diffA.y * fraction;
+                    stepA.z = diffA.z * fraction;
+                    stepB.x = diffB.x * fraction;
+                    stepB.y = diffB.y * fraction;
+                    stepB.z = diffB.z * fraction;
+                    velocityA.x = diffA.x * D_800BE9A8;
+                    velocityA.y = diffA.y * D_800BE9A8;
+                    velocityA.z = diffA.z * D_800BE9A8;
+                    velocityB.x = diffB.x * D_800BE9A8;
+                    velocityB.y = diffB.y * D_800BE9A8;
+                    velocityB.z = diffB.z * D_800BE9A8;
+                    do {
+                        if (trail->emit != -1) {
+                            D_80089B38[trail->emit](&pointA, &pointB, &velocityA, &velocityB, elapsed, trail);
+                        }
+                        pointA.x += stepA.x;
+                        pointA.y += stepA.y;
+                        pointA.z += stepA.z;
+                        pointB.x += stepB.x;
+                        pointB.y += stepB.y;
+                        pointB.z += stepB.z;
+                        elapsed -= timeStep;
+                        trail->amount -= 1.0f;
+                    } while (trail->amount > 1.0f);
+                    trail->previousA = pointA;
+                    trail->previousB = pointB;
+                    trail->elapsed = elapsed;
+                }
+            }
+        }
+        if (trail->update != -1 && !D_80089B6C[trail->update](trail)) {
+            expired = 1;
+        }
+        if (trail->options & 2) {
+            trail->lifetime -= D_800BE9E4;
+            if (trail->lifetime < 0) {
+                expired = 1;
+            }
+        }
+    }
+    if (expired) {
+        func_1516972C((struct102 *)trail);
+    }
 }
 // NON-MATCHING: only differs from us by the jal target address of the still-unmatched
 // func_15169804 - this function's own code is verified byte-identical otherwise.
