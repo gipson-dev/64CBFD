@@ -72,7 +72,7 @@ s32 func_151606A8(struct225 *arg0);
 struct225 *func_15160A58(u8 *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
 s32 func_15160B74();
 
-s32 func_15160E30();
+s32 func_15160E30(struct225 *);
 void func_151618BC(u16, s16, u8, s32, struct17 *, s16, s16);
 void func_151621B8(struct260 *record);
 struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
@@ -349,10 +349,96 @@ void *func_15160CDC(u8 *owner, u8 kind, GameEffectVector15160CDC *firstVector,
     if (result != 0) memcpy((u8 *)result + 0x18, &payload, sizeof(payload));
     return result;
 }
-// similar to func_15160B74
-/* Non-matching C placeholders for asm/nonmatchings/game_18D770/func_15160E30.s. */
-s32 func_15160E30() {
-    return 0;
+
+/* The provider stores the two-vector payload inline after the effect header. */
+typedef struct {
+    struct127 *target;
+    f32 distance;
+    GameEffectVector15160CDC point;
+    u8 pad14[0x45];
+    u8 hit;
+    u8 pad5A[10];
+} TwoVectorTrace;
+
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, TwoVectorTrace *,
+                   f32, s32, s32, s32, s32, s32, s32);
+
+/* Follow the owner unless both transformed points define a ray that hits. */
+s32 func_15160E30(struct225 *effect) {
+    TwoVectorPayload15160CDC *payload;
+    struct127 *owner;
+    s32 hit;
+    GameEffectVector15160CDC origin, direction;
+    TwoVectorTrace trace;
+    struct17 *input[2], *output[2];
+    f32 length, reciprocal;
+    f32 intensity;
+    u32 value;
+
+    payload = (TwoVectorPayload15160CDC *)((u8 *)effect + 0x18);
+    owner = (struct127 *)payload->owner;
+    if (!owner->interaction_state) {
+        return 0;
+    }
+    if (owner->unique_id != payload->identity) {
+        return 0;
+    }
+    if (owner->unk1D4 && (payload->flags & 1) && (((u8 *)owner)[0x74] & 15) != 15) {
+        input[0] = (struct17 *)&payload->first;
+        input[1] = (struct17 *)&payload->second;
+        output[0] = (struct17 *)&origin;
+        output[1] = (struct17 *)&direction;
+        func_15145EA4(input, output, (u8 *)owner->unk1D4 + payload->kind * 64, 2);
+        direction.x -= origin.x;
+        direction.y -= origin.y;
+        direction.z -= origin.z;
+        if (!func_15145128((struct17 *)&direction, (struct17 *)&direction, &length, &reciprocal)) {
+            effect->unk14->unkE = owner->x_position;
+            effect->unk14->unk10 = owner->y_position;
+            effect->unk14->unk12 = owner->z_position;
+            effect->unk14->unk2F = 0;
+            effect->unk14->unk9 = 1;
+            return 1;
+        }
+        func_15081690((u8 *)owner, origin.x, origin.y, origin.z,
+                      direction.x, direction.y, direction.z, &trace,
+                      0.0f, 0, 0, 1, -1, 0, 0);
+        hit = trace.hit;
+        if (!hit) {
+            effect->unk14->unkE = owner->x_position;
+            effect->unk14->unk10 = owner->y_position;
+            effect->unk14->unk12 = owner->z_position;
+            effect->unk14->unk2F = 0;
+            effect->unk14->unk9 = 1;
+            return 1;
+        }
+        /* Only a hit code of two or higher exposes the target used by the second flag. */
+        if ((payload->flags & 2) && hit >= 2 && trace.target->id == 0x9E) {
+            trace.target->unk2E4 = 1;
+        }
+        effect->unk14->unkE = trace.point.x;
+        effect->unk14->unk10 = trace.point.y;
+        effect->unk14->unk12 = trace.point.z;
+        intensity = payload->scale * trace.distance;
+        if (intensity > 255.0f) {
+            intensity = 255.0f;
+        }
+        if (intensity < 0.0f) {
+            intensity = 0.0f;
+        }
+        value = (u32)intensity;
+        effect->unk14->unk2F = value;
+        effect->unk14->unk9 = 0;
+        return 1;
+    }
+    effect->unk14->unkE = owner->x_position;
+    effect->unk14->unk10 = owner->y_position;
+    effect->unk14->unk12 = owner->z_position;
+    effect->unk14->unk2F = 0;
+    effect->unk14->unk9 = 1;
+    return 1;
 }
 s32 func_15161238(struct127 *arg0, struct127 *arg1) {
     if (arg0->interaction_state == 0) {

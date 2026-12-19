@@ -1,5 +1,9 @@
 # Documentation
 
+## Two-vector effect trace - 2026-12-19
+
+[Note 3380](WORKING_NOTES/3380-game-two-vector-trace-guarded-match-20261219.md) records the recovery of `func_15160E30`. All 258 words match after 52 guarded adjustments, including one inserted NOP. The production recount reached 5,334 / 5,515 (96.72%) with 181 Game functions remaining.
+
 ## Formatted text lines - 2026-12-19
 
 [Note 3379](WORKING_NOTES/3379-game-text-line-guarded-match-20261219.md) covers `func_15042ECC`. IDO matches 236 of 252 words directly. Sixteen guarded changes complete the match. The production recount reached 5,333 / 5,515 (96.70%) with 182 Game functions remaining.

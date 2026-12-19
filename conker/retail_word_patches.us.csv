@@ -65344,3 +65344,55 @@ game_70200,func_15042ECC,0x27C,0x3C080000,0x8FA20048,R_MIPS_HI16:D_800CBD74,-,Sc
 game_70200,func_15042ECC,0x280,0x5320FF8B,0x3C080000,-,R_MIPS_HI16:D_800CBD74,Schedule line pointer reload before loop branch and preserve branch target,,,false
 game_70200,func_15042ECC,0x284,0x92430000,0x5320FF8A,-,-,Schedule line pointer reload before loop branch and preserve branch target,,,false
 game_70200,func_15042ECC,0x288,0x8FA20048,0x92430000,-,-,Schedule line pointer reload before loop branch and preserve branch target,,,false
+game_18D770,func_15160E30,0x028,0x100000F1,0x100000F2,-,-,Adjust forward branch across conversion delay NOP,,,false
+game_18D770,func_15160E30,0x040,0x100000EB,0x100000EC,-,-,Adjust forward branch across conversion delay NOP,,,false
+game_18D770,func_15160E30,0x04C,0x532000D1,0x532000D2,-,-,Adjust forward branch across conversion delay NOP,,,false
+game_18D770,func_15160E30,0x05C,0x512000CD,0x512000CE,-,-,Adjust forward branch across conversion delay NOP,,,false
+game_18D770,func_15160E30,0x074,0x116100C6,0x116100C7,-,-,Adjust forward branch across conversion delay NOP,,,false
+game_18D770,func_15160E30,0x0B8,0xC7A400DC,0x27A400DC,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0BC,0xC7A600E8,0xC7A400DC,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0C0,0xC7AA00E0,0xC7A600E8,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0C4,0xC7B000EC,0xC7AA00E0,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0C8,0x46062201,0xC7B000EC,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0CC,0xC7A600F0,0x46062201,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0D0,0xC7A400E4,0xC7A600F0,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0D4,0x46105481,0xC7A400E4,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0D8,0xE7A800DC,0x46105481,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0DC,0x27A400DC,0xE7A800DC,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0E0,0x46062201,0x00802825,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0E4,0xE7B200E0,0x46062201,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x0E8,0x00802825,0xE7B200E0,-,-,Schedule direction address before coordinate loads,,,false
+game_18D770,func_15160E30,0x160,0x100000A3,0x100000A4,-,-,Adjust forward branch across conversion delay NOP,,,false
+game_18D770,func_15160E30,0x238,0x1000006D,0x1000006E,-,-,Adjust forward branch across conversion delay NOP,,,false
+game_18D770,func_15160E30,0x2B4,0x8E2A0014,0x8E290014,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x2BC,0x44092000,0x44082000,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x2C4,0xA5490012,0xA5280012,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x2C8,0xC7A8007C,0xC4660020,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x2CC,0xC4660020,0xC7A8007C,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x2F4,0x4448F800,0x444AF800,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x2FC,0x4448F800,0x444AF800,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x378,0x44C8F800,0x44CAF800,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x37C,0x24020001,0xA18B002F,-,-,Schedule hit and fallback returns around conversion delay NOP,0x00000000,,false
+game_18D770,func_15160E30,0x380,0xA18B002F,0x8E2D0014,-,-,Schedule hit and fallback returns around conversion delay NOP,,,false
+game_18D770,func_15160E30,0x384,0x8E2D0014,0xA1A00009,-,-,Schedule hit and fallback returns around conversion delay NOP,,,false
+game_18D770,func_15160E30,0x38C,0xA1A00009,0x24020001,-,-,Schedule hit and fallback returns around conversion delay NOP,,,false
+game_18D770,func_15160E30,0x3A0,0x24020001,0x440F9000,-,-,Schedule hit and fallback returns around conversion delay NOP,,,false
+game_18D770,func_15160E30,0x3A4,0x440F9000,0x00000000,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3A8,0x00000000,0xA72F000E,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3AC,0xA72F000E,0xC6040018,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3B0,0xC6040018,0x8E290014,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3B4,0x8E2A0014,0x4600218D,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3B8,0x4600218D,0x44083000,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3BC,0x44093000,0x00000000,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3C0,0x00000000,0xA5280010,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3C4,0xA5490010,0xC608001C,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3C8,0xC608001C,0x8E2C0014,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3CC,0x8E2C0014,0x4600428D,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3D0,0x4600428D,0x440B5000,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3D4,0x440B5000,0x00000000,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3D8,0x00000000,0xA58B0012,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3DC,0xA58B0012,0x8E2D0014,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3E0,0x8E2D0014,0xA1A0002F,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3E4,0xA1A0002F,0x8E2F0014,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3E8,0x8E2F0014,0xA1EE0009,-,-,Align position and conversion temporaries and independent loads,,,false
+game_18D770,func_15160E30,0x3EC,0xA1EE0009,0x24020001,-,-,Schedule hit and fallback returns around conversion delay NOP,,,false
