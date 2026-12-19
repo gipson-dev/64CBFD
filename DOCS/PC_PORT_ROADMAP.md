@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Scene script dispatch - 2026-12-18
+
+[Note 3324](WORKING_NOTES/3324-game-scene-script-dispatch-match-20261218.md) covers `func_1509C440` and the adjacent switch in `generated_C98F0.c`.
+
+Total **5,287 / 5,526 (95.67%)**, Game **4,614 / 4,853 (95.08%)**, zero address drift. **239** Game functions remain.
+
+- [x] Verify six commands, both jump tables and the temporary scene override.
+- [ ] Confirm immediate and queued scene changes in gameplay.
+
 ## Actor axis response - 2026-12-18
 
 [Note 3323](WORKING_NOTES/3323-game-actor-axis-response-match-20261218.md) covers `func_150511E8` in `game_77AD0.c`.

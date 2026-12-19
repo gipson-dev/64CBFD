@@ -62308,3 +62308,26 @@ game_77AD0,func_150511E8,0x344,0x46001387,0x46009307,-,-,Preserve axis clamp reg
 game_77AD0,func_150511E8,0x34C,0xE7A20068,0xE7A2005C,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 game_77AD0,func_150511E8,0x350,0xE7B0005C,0xE7B2006C,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 game_77AD0,func_150511E8,0x358,0xE7B2006C,0x46007387,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x01C,0x102000D4,0x102000D5,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x024,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009E440,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x02C,0x8C2E0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009E440,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x0E8,0x100000A1,0x100000A2,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x0F0,0x1000009F,0x100000A0,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x180,0x1000007B,0x1000007C,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x188,0x10000079,0x1000007A,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x230,0x1000004F,0x10000050,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x238,0x1000004D,0x1000004E,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x240,0x8FAA0040,0x3C050000,-,R_MIPS_HI16:D_800C35C3,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x24C,0x8D030000,0x24A50000,-,R_MIPS_LO16:D_800C35C3,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x250,0x3C050000,0x8FAA0040,R_MIPS_HI16:D_800C35C3,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x254,0x3C010000,0x8D030000,R_MIPS_HI16:D_800C35C2,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x258,0x254B0001,0x3C010000,-,R_MIPS_HI16:D_800C35C2,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x25C,0x24A50000,0x254B0001,R_MIPS_LO16:D_800C35C3,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x2B8,0x1000002E,0x1000002F,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x2C4,0x5441002B,0x5441002C,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x2D8,0x15C10005,0x55C10006,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x2DC,0x00000000,0xA0A40000,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x2E8,0x10000022,0x10000023,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x2F0,0x1000001F,0xA0A40000,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
+generated_C98F0,func_1509C440,0x2F4,0xA0A40000,0x10000020,-,-,Bind scene command switch and preserve branch delay scheduling,0x8FBF0024,,false
+generated_C98F0,func_1509C7C8,0x01C,0x8C2E0018,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Remove second table offset already included in jtbl_8009E458,,,false
