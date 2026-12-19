@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Frame timing - 2026-12-19
+
+[Note 3335](WORKING_NOTES/3335-game-frame-timing-match-20261219.md) records the guarded match for `func_15019F20`. The production recount leaves 228 Game functions.
+
 ## Radial sprite emitter - 2026-12-19
 
 [Note 3334](WORKING_NOTES/3334-game-radial-sprite-emitter-match-20261219.md) resolves the speed capture issue in `func_151B9690`. The guarded production match leaves 229 Game functions. The packed rotation matrix candidate remains private.

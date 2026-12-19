@@ -649,8 +649,9 @@ void func_15019F20(void) {
     if (D_800BE9A4 != 0) {
         D_800BE9A8 = 1.0f / D_800BE9A4;
     } else {
-        D_800BE9A4 = 0.0f;
+        /* IDO schedules the time clear before the reciprocal clear and reload. */
         D_800BE9A8 = 0.0f;
+        D_800BE9A4 = 0.0f;
     }
     D_800BE9AC += D_800BE9E4;
     D_800BE9B0 = (s32)D_800BE9AC % 30;
