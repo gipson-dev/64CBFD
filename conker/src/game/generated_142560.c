@@ -25,7 +25,7 @@ f32 func_151172D8(u8 *arg0, f32 arg1);
 f32 func_15117518(u8 *arg0, f32 arg1);
 
 extern f32 D_800A31F4;
-s32 func_151189AC();
+void func_151189AC(u8 *actor, s32 action);
 
 void func_151150B0(s32 arg0) {
 }
@@ -711,8 +711,8 @@ void func_15116EA4(FrameActor15116EA4 *actor) {
 }
 
 typedef struct {
-    s16 soundIds[2];
-    u8 retained04[8];
+    s16 soundIds[4];
+    u8 retained08[4];
 } AngleSpringSound151172D8;
 extern AngleSpringSound151172D8 D_80089260[];
 extern f32 D_800A2FD8;
@@ -975,24 +975,130 @@ s32 func_15117F3C() {
     return 0;
 }
 
-void func_1511896C(register s32 arg0) {
+void func_1511896C(register u8 *arg0) {
     func_151189AC(arg0, 0);
 }
 
-void func_1511898C(register s32 arg0) {
+void func_1511898C(register u8 *arg0) {
     func_151189AC(arg0, 3);
 }
 
-s32 func_151189AC() {
-    return 0;
-}
-
-extern f32 D_800A3148, D_800A314C, D_800A3150, D_800A3154, D_800A3158;
+extern f32 D_800A3138, D_800A313C, D_800A3140, D_800A3144;
+void func_1000E75C(s32 value);
+void func_15173C90(s32 value, s32 index, s32 limit);
 void func_1511F990(u8 *record, s32 action);
-void func_151669A0(s32 x, s32 y, s32 z, f32 scale, u8 selector, s32 category);
 extern u8 D_800BE9B4;
 void func_1518804C(s32 index, f32 value);
 void func_15173C60(s32 value, s32 index);
+
+void func_151189AC(u8 *actor, s32 action) {
+    f32 velocity, target, angle, difference, damping, speed;
+    s32 phaseOrChannel, channel, extent, soundSetOrValue;
+    s32 sound = 0;
+    s32 slow = 0;
+    f32 weight;
+
+    func_1511F990(actor, action);
+    /* Phases 0 and 3 hold the endpoints. Phases 1 and 2 spring toward them. */
+    phaseOrChannel = actor[0x73] & 3;
+    soundSetOrValue = ((s32) * (u32 *)(actor + 60) & 0xfc00) >> 10;
+    extent = (s32)(*(u32 *)(actor + 60) << 22) >> 22;
+
+    target = extent;
+    angle = *(f32 *)(actor + 4);
+    velocity = *(f32 *)(actor + 132);
+    if (phaseOrChannel == 0 || phaseOrChannel == 1) {
+        target = 0.0f;
+        if (phaseOrChannel == 1 && (actor[0x73] & 4))
+            slow = 1;
+    }
+    if (phaseOrChannel == 0 || phaseOrChannel == 3) {
+        angle = target;
+        velocity = 0.0f;
+    }
+    if (angle != target || velocity != 0.0f) {
+        if (*(f32 *)(actor + 124) == 0.0f) {
+            if (slow)
+                *(f32 *)(actor + 124) = D_800A3138;
+            else
+                *(f32 *)(actor + 124) = D_800A313C;
+        }
+        damping = *(f32 *)(actor + 124);
+        if (*(f32 *)(actor + 128) == 0.0f) {
+            if (slow)
+                *(f32 *)(actor + 128) = D_800A3140;
+            else
+                *(f32 *)(actor + 128) = D_800A3144;
+        }
+        speed = *(f32 *)(actor + 128);
+        if (velocity == 0.0f) {
+            if (target == 0.0f)
+                sound = D_80089260[soundSetOrValue].soundIds[1];
+            else
+                sound = D_80089260[soundSetOrValue].soundIds[0];
+        }
+        angle += velocity;
+        difference = func_15048A70(angle, target);
+        if (fabsf(difference) < fabsf(velocity)) {
+            velocity = -velocity * damping;
+            if (fabsf(velocity) < 1.0f) {
+                velocity = 0.0f;
+                angle = target;
+                if (target == 0.0f) {
+                    phaseOrChannel = 0;
+                    sound = D_80089260[soundSetOrValue].soundIds[3];
+                } else {
+                    phaseOrChannel = 3;
+                    sound = D_80089260[soundSetOrValue].soundIds[2];
+                }
+            } else {
+                speed *= 0.5f;
+                *(f32 *)(actor + 128) = speed;
+            }
+        } else if (difference > 0.0f) {
+            velocity += speed;
+            if (velocity > 5.0f)
+                velocity = 5.0f;
+        } else {
+            velocity -= speed;
+            if (velocity < -5.0f)
+                velocity = -5.0f;
+        }
+        if ((difference < 0 ? -difference : difference) > 30.0f && difference * velocity < 0.0f)
+            velocity = 0.0f;
+        if (angle < -180.0f)
+            angle += 360.0f;
+        else if (angle >= 180.0f)
+            angle -= 360.0f;
+        actor[0x73] &= ~3;
+        actor[0x73] |= phaseOrChannel;
+        if (sound)
+            func_15114D24(actor, sound, 24000, 2500, 4500, 0);
+    }
+    *(f32 *)(actor + 132) = velocity;
+    if (D_800BE9B4 || angle != *(f32 *)(actor + 4)) {
+        /* A blocked turn keeps the old angle for output without undoing velocity. */
+        if (D_800C35EA == 1 && func_15022B08((actor - D_800DBEF4) / 160, 0))
+            angle = *(f32 *)(actor + 4);
+        else
+            *(f32 *)(actor + 4) = angle;
+        channel = (*(s32 *)(actor + 60) >> 24) & 255;
+        if (D_800BE9F0 == 2) {
+            func_1000E75C(255.0f - fabsf((angle - (f32)extent) * 255.0f / (f32)extent));
+        } else if (channel) {
+            weight = 1.0f - fabsf((fabsf(angle) - (extent < 0 ? -extent : extent)) / (f32)extent);
+            phaseOrChannel = channel - 1;
+            func_1518804C(phaseOrChannel, weight);
+            soundSetOrValue = weight * 255.0f;
+            func_15173C60(soundSetOrValue, phaseOrChannel);
+            if (D_800BE9F0 == 1 && phaseOrChannel == 0)
+                func_15173C90(soundSetOrValue, 0, 248);
+        }
+    }
+}
+
+extern f32 D_800A3148, D_800A314C, D_800A3150, D_800A3154, D_800A3158;
+void func_151669A0(s32 x, s32 y, s32 z, f32 scale, u8 selector, s32 category);
 
 /* Reflect the angular velocity at either endpoint and update the selected channel. */
 void func_15118F24(u8 *actor) {

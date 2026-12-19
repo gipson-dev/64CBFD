@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Angle spring output - 2026-12-19
+
+[Note 3418](WORKING_NOTES/3418-game-angle-spring-output-match-20261219.md) records the direct C match of `func_151189AC`. Production reached 5,370 / 5,513 (97.41%) with 143 Game differences remaining.
+
 ## Six-position effects - 2026-12-19
 
 [Note 3417](WORKING_NOTES/3417-game-six-position-effects-match-20261219.md) records the guarded C match of `func_15010A60`. Production reached 5,369 / 5,513 (97.39%) with 144 Game differences remaining.
