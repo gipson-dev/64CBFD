@@ -3,6 +3,7 @@
 #include "functions.h"
 #include "variables.h"
 
+void func_15179008(s32);
 
 void func_150DEC90(s32 arg0) {
     func_15179008(0);

@@ -35,7 +35,7 @@ typedef struct {
 
 void func_150F55C8(u8 *record);
 
-s32 func_15179008();
+void func_15179008(s32);
 
 typedef struct {
     u8 *owner;

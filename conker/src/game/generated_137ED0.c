@@ -7,7 +7,7 @@ s32 func_15114D24(u8 *, s32, s32, s16, s16, s32);
 
 /* Recovered routines for the text-only asm slice asm/137ED0.s. */
 
-s32 func_15179008();
+void func_15179008(s32);
 
 void func_1510AA20(s32 arg0) {
     func_15179008(0);

@@ -1,5 +1,8 @@
 # Current Decomp Status
 
+## Display state - 2026-12-19
+
+[Note 3392](WORKING_NOTES/3392-game-display-state-match-20261219.md) records the recovery of `func_15179008`. The production recount reached 5,345 / 5,514 (96.94%) with 169 Game functions remaining.
 ## Floor impact - 2026-12-19
 
 [Note 3391](WORKING_NOTES/3391-game-floor-impact-match-20261219.md) records the recovery of `func_1518AD20`. The production recount reached 5,344 / 5,514 (96.92%) with 170 Game functions remaining.

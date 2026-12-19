@@ -8,7 +8,7 @@ extern u8 D_800C3E78;
 void func_1516972C(struct102 *);
 extern s32 D_800BE9F0;
 s32 func_150AF200(s32, u8);
-s32 func_15179008(s32);
+void func_15179008(s32);
 void func_151CF898(u8 *, f32, f32);
 extern f32 D_800BE9A4;
 f32 func_15144B68(f32);

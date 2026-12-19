@@ -65788,3 +65788,6 @@ generated_1B81D0,func_1518AD20,0x090,0xE7A000FC,0xA7AE012E,-,-,Preserve fragment
 generated_1B81D0,func_1518AD20,0x448,0x10000001,0x10000002,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x44C,0x00001825,0x00001025,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x450,0x00601025,0x24020001,-,-,Normalize fragment callback boolean return and delay slots,,,false
+generated_1A6360,func_15179008,0x0D0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A71F0_game,Bind display state dispatch to the five retail cases,,,false
+generated_1A6360,func_15179008,0x0D8,0x8C2C0000,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A71F0_game,Bind display state dispatch to the five retail cases,,,false
+generated_1A6360,func_15179008,0x0F8,0x10710006,0x12230006,-,-,Preserve commutative display mode comparison,,,false
