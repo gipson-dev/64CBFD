@@ -4,6 +4,10 @@
 
 [Note 3377](WORKING_NOTES/3377-game-scene-buffer-direct-match-20261219.md) records the recovery of `func_150045C4`. IDO emits all 248 words directly. The production recount reached 5,331 / 5,515 (96.66%) with 184 Game functions remaining.
 
+## Actor route selection - 2026-12-19
+
+[Note 3378](WORKING_NOTES/3378-game-route-selection-guarded-match-20261219.md) covers `func_15077508`. Its 250 words match retail after 91 guarded adjustments. The production recount reached 5,332 / 5,515 (96.68%) with 183 Game functions remaining.
+
 ## Actor particle emitter - 2026-12-19
 
 [Note 3376](WORKING_NOTES/3376-game-particle-emitter-direct-match-20261219.md) covers `func_150B19E0`. IDO emits all 242 instructions directly from C. With the two zero padding words the full 976-byte slot matches. The production recount reached 5,330 / 5,515 (96.65%) with 185 Game functions remaining.

@@ -7,7 +7,7 @@
 void func_15075938(void);
 void func_1507602C();
 void func_15076768(void);
-s32 func_15077508();
+void func_15077508(void);
 void func_15077F64(void);
 void func_150793D8();
 s32 func_15079B30();
@@ -769,9 +769,109 @@ void func_150774B4(void) {
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_A28B0/func_15077508.s. */
-s32 func_15077508() {
-    return 0;
+extern u8 *D_800D2350;
+extern s32 D_800D2354;
+s32 func_15086098(f32, f32, f32, s8, s8, u8 *, u8 *);
+s32 func_15086364(s32, s8, s8, u8 *, u8 *);
+s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+
+/* Choose a route node and write a laterally offset destination to path slot one. */
+void func_15077508(void) {
+    s32 next;
+    f32 x, y, z;
+    s8 goals, avoid;
+    s32 i;
+    s32 choice, current;
+    u8 *node;
+    f32 reserved[2]; /* Preserve the original local layout. */
+    f32 best, score;
+    f32 radius, width, dx, dz, distance;
+    s32 result;
+
+    next = 0xFF;
+    /* The path timer occupies the halfword at actor offset 0x216. */
+    if (D_800D1890 != 1) {
+        if (D_800D154C->unk20F == D_800D154C->unk211) {
+            *(u16 *)((u8 *)D_800D154C + 0x216) = 0;
+            D_800D154C->unk25C |= 0x800;
+            return;
+        }
+        if (D_800D154C->unk211 == 0xFF) {
+            *(u16 *)((u8 *)D_800D154C + 0x216) = 0;
+        }
+    }
+    D_800D154C->unk25C &= ~0x800;
+    if (D_800D2108[D_800D154C->unk13F] - 1 <= 0) {
+        return;
+    }
+    goals = avoid = 0;
+    if (D_800D154C->unk211 != 0xFF) {
+        goals = 1;
+    }
+    if (D_800D154C->unk212[0] != 0xFF) {
+        avoid = 1;
+    }
+    current = D_800D154C->unk20F;
+    if (current == 0xFF) {
+        if (D_800D1890 == 1) {
+            goals = avoid = 0;
+            next = D_800D154C->pad210;
+        }
+        if (next == 0xFF) {
+            next = func_15086098(D_800D154C->x_position, D_800D154C->y_position,
+                                 D_800D154C->z_position, goals, avoid,
+                                 &D_800D154C->unk211, D_800D154C->unk212);
+        }
+    } else if (current != 0xFF) {
+        if (D_800D1890 == 1) {
+            node = D_800D2350 + D_800D154C->unk20F * 16;
+            /* Exclude the previous node until the fallback below. */
+            choice = D_800D154C->pad210;
+            if (choice != 0xFF) {
+                choice = 0xFF;
+            }
+            best = 10.0f;
+            for (i = 0; i < 5; i++) {
+                if (node[9 + i] != 0xFF && node[9 + i] != D_800D154C->pad210) {
+                    score = func_150ADA68();
+                    if (score < best) {
+                        best = score;
+                        choice = node[9 + i];
+                    }
+                }
+            }
+            result = choice;
+            if (result == 0xFF) {
+                D_800D154C->unk25C |= 0x800;
+                result = D_800D154C->pad210;
+            }
+            next = result;
+        } else {
+            next = func_15086364(current, goals, avoid,
+                                 &D_800D154C->unk211, D_800D154C->unk212);
+        }
+    }
+    if (next != 0xFF) {
+        D_800D154C->unk21E = 0;
+        if (func_15086CBC(next, &x, &y, &z)) {
+            *(u16 *)((u8 *)D_800D154C + 0x216) = D_800D2354;
+            D_800D154C->pad210 = D_800D154C->unk20F;
+            D_800D154C->unk20F = next;
+            radius = (u32)(D_800D2350 + next * 16)[8];
+            dx = x - D_800D154C->x_position;
+            dz = z - D_800D154C->z_position;
+            width = radius + radius;
+            distance = sqrtf(dx * dx + dz * dz);
+            if (distance > 1.0f) {
+                radius = (func_150ADA68() * width) / distance;
+                x -= dz * radius;
+                z += dx * radius;
+            }
+            ((PathNode8 **)D_800D2104)[D_800D154C->unk13F][1].x = x;
+            ((PathNode8 **)D_800D2104)[D_800D154C->unk13F][1].pad2 = y;
+            ((PathNode8 **)D_800D2104)[D_800D154C->unk13F][1].z = z;
+        }
+    }
 }
 
 // Matches after recovering D_800D2108 as a pointer-owned path-count table.
