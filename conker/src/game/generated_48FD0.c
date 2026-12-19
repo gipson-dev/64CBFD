@@ -7,7 +7,7 @@ extern OSMesgQueue D_8003B218;
 extern u8 D_800BE93C[];
 extern u8 D_80084060[];
 
-/* Non-matching placeholders for the text-only asm slice asm/48FD0.s. */
+/* Controller polling and Rumble Pak support. */
 
 void func_1501BB20(void) {
     if (D_80084064 != 0) {
@@ -17,9 +17,92 @@ void func_1501BB20(void) {
     }
 }
 
-s32 func_1501BBB8() {
-    return 0;
+extern u16 D_800BE700[], D_800BE708[], D_800BE710[], D_800BE718[], D_800BE720[], D_800BE930[];
+extern OSContPad D_800BE748[], D_800BE918[];
+extern struct14 D_800BE730;
+extern u8 D_800BE740, D_800E0B94, D_800E0B95;
+extern s8 D_8008FD90;
+extern s32 D_800BE9F0;
+extern OSMesgQueue D_800BE900;
+extern OSMesg D_800BE990;
+void func_1501C57C(void);
+void func_151DD8C0(void);
+
+#define FILTER_AXIS(x) (((x) < 0 ? -(x) : (x)) > 7 ? (x) - ((x) < 0 ? -1 : 1) * 7 : 0)
+
+/* Read physical pads, map them to player slots, and track new button presses
+ * separately before and after the recorded-input override. */
+s32 func_1501BBB8(void) {
+    s32 i, j;
+    s32 playback;
+    s32 count;
+    OSContPad pads[4];
+
+    for (i = 0; i < 4; i++) {
+        D_800BE718[i] = D_800BE748[i].button;
+    }
+    osRecvMesg(&D_800BE900, &D_800BE990, OS_MESG_BLOCK);
+    osContGetReadData(pads);
+    func_1501C57C();
+    D_80084064 = 1;
+    D_800BE740 = 0;
+    for (i = 0; i < 4; i++) {
+        if (pads[i].errno) {
+            pads[i].button = 0;
+            pads[i].stick_x = 0;
+            pads[i].stick_y = 0;
+        } else {
+            D_800BE740 |= 1 << i;
+        }
+    }
+    if (D_800BE9F0 != 0x1D) {
+        count = D_8008FD90;
+    } else {
+        count = 4;
+    }
+    /* Consume pending buttons once, even when ports are mapped twice. */
+    for (j = 0; j < 4; j++) {
+        i = D_80084060[j];
+        if (i < 4 && j < count) {
+            D_800BE748[j].button = pads[i].button;
+            D_800BE748[j].stick_x = pads[i].stick_x;
+            D_800BE748[j].stick_y = pads[i].stick_y;
+            D_800BE748[j].button |= D_800BE720[i];
+            D_800BE720[i] = 0;
+        } else {
+            D_800BE748[j].button = 0;
+            D_800BE748[j].stick_x = 0;
+            D_800BE748[j].stick_y = 0;
+        }
+    }
+    /* Save filtered physical input before recorded playback replaces slot zero. */
+    for (i = 0; i < 4; i++) {
+        j = D_800BE748[i].button;
+        D_800BE930[i] = ~D_800BE708[i] & j;
+        D_800BE708[i] = D_800BE918[i].button = j;
+        D_800BE918[i].stick_x = FILTER_AXIS(D_800BE748[i].stick_x);
+        D_800BE918[i].stick_y = FILTER_AXIS(D_800BE748[i].stick_y);
+    }
+
+    if (D_800E0B94 == 2 || D_800E0B95 == 2) {
+        playback = 1;
+        func_151DD8C0();
+    } else {
+        playback = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        j = D_800BE748[i].button;
+        D_800BE710[i] = ~D_800BE700[i] & j;
+        D_800BE700[i] = j;
+        if (!playback) {
+            D_800BE748[i].stick_x = FILTER_AXIS(D_800BE748[i].stick_x);
+            D_800BE748[i].stick_y = FILTER_AXIS(D_800BE748[i].stick_y);
+        }
+    }
+    return (s32)&D_800BE730;
 }
+
+#undef FILTER_AXIS
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_48FD0/func_1501C010.s")
 

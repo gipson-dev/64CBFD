@@ -1,5 +1,8 @@
 # Update Log
 
+## Controller polling - 2026-12-19
+
+[Note 3390](WORKING_NOTES/3390-game-controller-poll-match-20261219.md) records the recovery of `func_1501BBB8`. The production recount reached 5,343 / 5,514 (96.90%) with 171 Game functions remaining.
 ## Point renderer - 2026-12-19
 
 [Note 3389](WORKING_NOTES/3389-game-point-renderer-restoration-20261219.md) records the handwritten restoration of `func_150FB4C0`. All 256 words match. Reclassifying the placeholder leaves 5,342 / 5,514 C functions byte-exact (96.88%) and 172 Game differences.
