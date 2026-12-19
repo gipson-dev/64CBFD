@@ -835,7 +835,7 @@ extern s32 D_800BE9F0;
 void func_151C9F38(void *, s32, u8, s8, u8);
 void func_151CC524(void *, s32, s32, s32, u8, u8);
 void func_151CC840(void *, s32, s32, s32, u8, u8);
-s32 func_151CCF08();
+void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel);
 void func_150BDE90(void *, u8, s32);
 void func_151CB5FC(void *, s32, u8, s8, u8);
 
@@ -844,7 +844,7 @@ void func_151C9DE8(void *owner, u8 slot, s8 kind, u8 selector, s32 value) {
     func_151C9F38(owner, 4, slot, kind, selector);
     func_151CC524(owner, 0, 50, 255, slot, selector);
     func_151CC840(owner, 0, 50, 255, slot, selector);
-    func_151CCF08(owner, slot & 0xFF, kind, selector & 0xFF);
+    func_151CCF08(owner, slot, kind, selector);
     func_150BDE90(owner, selector, value);
     func_151CB5FC(owner, 2, slot, kind, selector);
     if (D_800BE9F0 == 0x27) {
@@ -1138,8 +1138,90 @@ void func_151CC290(void *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CCE94.s")
 
-s32 func_151CCF08() {
-    return 0;
+extern s32 D_80082FA0;
+extern f32 D_800AAD8C[], D_800AADB4[];
+typedef struct { u8 id[4]; } RowResources151CCF08;
+extern RowResources151CCF08 D_8008FC28;
+typedef struct {
+    u8 *owner;
+    f32 initial, range;
+    u8 flags, mode, reserved[10];
+    f32 offset, phase, scale;
+    u8 pad[48];
+    s8 kind;
+    u8 tail[3];
+} RowState151CCF08;
+typedef struct {
+    f32 x, y, width, height;
+    u8 resource, pad11;
+    u16 lifetime, flags, value16, alpha;
+    u8 style, colors[9];
+    u32 zero24, mask, mode, value30, value34, value38, value3C;
+    u8 zero40, value41, pad42[2], slot, pad45[3];
+    f32 scaleX, scaleY, offsetX, offsetY;
+} RowSprite151CCF08;
+
+void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel) {
+    RowSprite151CCF08 sprite;
+    u8 *result;
+    RowState151CCF08 state;
+    u8 row;
+    u8 column;
+
+    /* The two display modes use different vertical offsets and scales. */
+    state.phase = 0;
+    state.offset = D_800AAD8C[D_80082FA0 == 1];
+    state.scale = D_800AADB4[D_80082FA0 == 1];
+    state.owner = owner;
+    state.initial = 0;
+    state.range = 130;
+    state.flags = (s32)(kind == -1 ? 0 : 4);
+    state.kind = kind;
+    sprite.lifetime = 300;
+    sprite.flags = (slot ? 0x40 : 0) | 0x10 | 0x20;
+    sprite.value16 = 1;
+    sprite.alpha = 255;
+    sprite.style = 7;
+    sprite.colors[0] = 255;
+    sprite.colors[1] = 255;
+    sprite.colors[2] = 255;
+    sprite.colors[3] = 255;
+    sprite.colors[4] = 255;
+    sprite.colors[5] = 255;
+    sprite.colors[6] = 255;
+    sprite.colors[7] = 255;
+    sprite.colors[8] = 255;
+    sprite.zero24 = 0;
+    sprite.mask = 0x200004;
+    sprite.mode = 0x1F0601;
+    sprite.value30 = 8;
+    sprite.value34 = 19;
+    sprite.value38 = 128;
+    sprite.value3C = 32;
+    sprite.zero40 = 0;
+    sprite.value41 = 0;
+    sprite.offsetX = 0;
+    sprite.offsetY = 0;
+    sprite.scaleX = 1;
+    sprite.scaleY = 1;
+    sprite.width = 35.75f;
+    sprite.height = 16;
+    sprite.slot = owner[0x23D];
+    /* Share the four resource IDs. Only the second row adds flag 4. */
+    for (row = 0; row < 2; row++) {
+        RowResources151CCF08 resources;
+        resources = D_8008FC28;
+        sprite.y = row ? 92.0f : -90.0f;
+        sprite.flags |= row ? 4 : 0;
+        if (row) state.mode = 5;
+        else state.mode = 4;
+        for (column = 0; column < 4; column++) {
+            sprite.x = (u32)column * 71.5f + 35.75f - 143.0f;
+            sprite.resource = resources.id[column];
+            result = func_1515548C((u8 *)&sprite, 11, NULL, 0, sizeof(state), channel, 1);
+            if (result != NULL) memcpy(result + 0x70, &state, sizeof(state));
+        }
+    }
 }
 
 void func_151CD224(u8 *arg0) {

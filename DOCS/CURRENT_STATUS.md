@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Two sprite rows - 2026-12-18
+
+[Note 3322](WORKING_NOTES/3322-game-two-sprite-rows-match-20261218.md) covers `func_151CCF08` and its caller in `generated_1F4650.c`.
+
+Total **5,285 / 5,526 (95.64%)**, Game **4,612 / 4,853 (95.03%)**, zero address drift. **241** Game functions remain.
+
+- [x] Verify all 256 allocation masks and preserve caller output with the typed declaration.
+- [ ] Check both rows in gameplay.
+
 ## Four effect submissions - 2026-12-18
 
 [Note 3321](WORKING_NOTES/3321-game-four-effect-submissions-match-20261218.md) covers `func_150113E0` and completes the three slots in `game_3E890.c`.
