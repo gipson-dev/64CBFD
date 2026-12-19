@@ -76,7 +76,7 @@ s32 func_150727F0();
 void func_15072B44(void);
 s32 func_15072F10();
 struct127 *func_15073118(struct127 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
-s32 func_1507342C();
+void func_1507342C(void);
 s32 func_15073A50();
 void func_15073B38(void);
 s32 func_15073FA0();
@@ -2763,10 +2763,79 @@ struct127 *func_15073118(struct127 *actor, s32 bone, s32 type, f32 x, f32 y, f32
     func_1514EC1C((s32)func_15158BD0((u8 *)effect, 1, 0), (s32)effect, 19);
     return effect;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1507342C.s. */
-s32 func_1507342C() {
-    return 0;
+extern f32 D_8009A09C, D_8009A0A0, D_8009A0A4, D_8009A0A8, D_8009A0AC;
+extern f32 D_8009A0B0, D_8009A0B4, D_8009A0B8, D_8009A0BC;
+extern f32 D_8009A0C0, D_8009A0C4, D_8009A0C8, D_8009A0CC, D_8009A0D0, D_8009A0D4;
+s32 func_15037698(s32, s32, s32, f32, f32, f32, f32 *, f32, s32, s32);
+
+#define EFFECT_SPREAD() ((s32)((u32)func_150ADA20() % 40) - 20)
+/* Animation command at 0x80086604. Consume the random draws in retail order. */
+void func_1507342C(void) {
+    struct127 *effect;
+    s32 yaw;
+    f32 rise, speed;
+    f32 output[8];
+    struct108 *camera;
+    s32 directed;
+    f32 dx, dy, dz;
+    f32 distance, heading, angle, spread;
+
+    if (D_800D1580 == 0) {
+        directed = 0;
+        camera = D_800D154C->camera;
+        if (func_15037698(D_800D154C - D_800CC2D0, 23, 23, camera->unk2F8, camera->unk2FC,
+                          camera->unk300, output, 30.0f, 0, 0) && (u32)func_150ADA20() % 1000 < 200) {
+            directed = 1;
+        }
+        effect = func_15073118(D_800D154C, 23, 31, 0.0f, 0.0f, 16.0f, 0.0f,
+                               D_8009A09C, D_8009A0A0, D_8009A0A4, 100);
+        effect->unkF8 |= 0x1000000;
+        if (directed) {
+            /* Aim at the camera with constant vertical velocity and a signed turn. */
+            dx = camera->unk2F8 - effect->x_position;
+            dy = camera->unk2FC - effect->y_position;
+            dz = camera->unk300 - effect->z_position;
+            heading = func_150484A0(dx, dz) * D_8009A0A8;
+            angle = heading;
+            if (heading > 180.0f) angle = heading - 360.0f;
+            distance = sqrtf(dx * dx + dz * dz);
+            rise = effect->xz_velocity * dy / distance;
+            effect->gravity = 0.0f;
+            effect->unk2E4 = 1;
+            effect->y_velocity = rise;
+            yaw = (s16)(s32)(angle * D_8009A0AC) - 0x4000;
+            effect->unk76 = effect->unk7A = yaw;
+            return;
+        }
+        effect->unk2E4 = 0;
+        /* Keep the separate exit block so IDO schedules the flag clear in the likely slot. */
+        goto finishAim;
+finishAim:
+        return;
+    } else if (D_800D1580 == 1) {
+        /* Randomize rise, speed and angle independently. */
+        spread = D_800D154C->unk2E4 * D_8009A0B0;
+        rise = EFFECT_SPREAD() * spread;
+        rise = D_8009A0B4 + rise;
+        speed = EFFECT_SPREAD() * spread;
+        speed = D_8009A0B8 + speed;
+        angle = EFFECT_SPREAD() * spread;
+        func_15073118(D_800D154C, 14, 66, 0.0f, 0.0f, 16.0f, angle, speed, rise, D_8009A0BC, 100);
+    } else if (D_800D1580 == 2) {
+        effect = func_15073118(D_800D154C, 9, 53, 0.0f, D_8009A0C0, 0.0f, 180.0f,
+                               D_8009A0C4, D_8009A0C8, 3.5f, 100);
+        effect->unkB8 = 180.0f;
+        effect->unkF8 |= 0x1000000;
+    } else if (D_800D1580 == 3) {
+        rise = EFFECT_SPREAD() * 10.0f;
+        rise = D_8009A0CC + rise;
+        speed = EFFECT_SPREAD() * 10.0f;
+        speed = D_8009A0D0 + speed;
+        angle = EFFECT_SPREAD() * 10.0f;
+        func_15073118(D_800D154C, 14, 136, 0.0f, 0.0f, 16.0f, angle, speed, rise, D_8009A0D4, 100);
+    }
 }
+#undef EFFECT_SPREAD
 void func_150738E8(void) {
     u8 temp_v0 = (u8)(D_800D154C->unk13C - 100);
 

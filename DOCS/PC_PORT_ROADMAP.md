@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Animation effect dispatch - 2026-12-18
+
+[Note 3318](WORKING_NOTES/3318-game-animation-effect-dispatch-direct-match-20261218.md) covers `func_1507342C`, the animation command 0x82 handler.
+
+Total **5,281 / 5,526 (95.57%)**, Game **4,608 / 4,853 (94.95%)**, zero address drift. **245** Game functions remain.
+
+- [x] Recover all four calls to the attached effect constructor and verify the command table.
+- [ ] Check camera targeting and spread in gameplay.
+
 ## Attached effect construction - 2026-12-18
 
 [Note 3317](WORKING_NOTES/3317-game-attached-effect-constructor-match-20261218.md) covers `func_15073118`, which creates an effect at a transformed attachment point or at the parent actor's position.
