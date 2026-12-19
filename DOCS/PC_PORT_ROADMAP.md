@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Capture queue processing - 2026-12-19
+
+[Note 3342](WORKING_NOTES/3342-game-capture-queue-guarded-match-20261219.md) records the guarded match for `func_151742EC`. The production recount leaves 222 Game functions.
+
 ## Joint triangle transfer - 2026-12-19
 
 [Note 3341](WORKING_NOTES/3341-game-joint-triangle-transfer-guarded-match-20261219.md) records the guarded match for `func_1502F490`. The production recount leaves 223 Game functions.
