@@ -1,16 +1,32 @@
 #include <ultra64.h>
 
-#include "functions.h"
+#include "structs.h"
+
+/* This slice calls the scale helper with floating-point arguments. */
+void func_15043D90(Mtx *m, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
+f32 func_15048A40(u8 arg0);
+void func_1508F9C4(void);
+void func_15093818(s32 arg0);
+void func_15093878(void);
+s32  func_150ADA20(void);
+void func_150A7CB0(f32 m[4][4], f32, f32, f32);
+void func_150A8050(f32 m[4][4], f32, f32, f32);
+void func_15043EC8(f32 m[4][4], f32, f32, f32, f32, f32, f32);
+void func_15043E68(Mtx *, f32, f32, f32, f32, f32, f32);
+void func_150A7A48(f32[4][4], f32[4][4], f32[4][4]);
+Gfx *func_1518C900(s32);
 
 /* Use the same perspective matrix and normalization types as game_44A90.c. */
 extern Mtx D_800D23D0;
 extern u16 D_800D2454;
 extern u8 D_800BE9C0, D_800BE616, D_800C35EA, D_8008CD00;
 extern s32 D_800BE9F0;
-extern s16 D_8009DCB4[3];
-extern f32 D_800D2410[6], D_800D2428[3];
-extern s32 D_800D2448, D_800D244C, D_800D24C0, D_800D2588;
-extern u8 D_800D2456, D_800D2458, D_800D246D, D_800D247D, D_800D2590;
+extern s16 D_8009DCB4[6], D_8009DC90[][3], D_8008FDCC;
+extern f32 D_800D2410[6], D_800D2428[3], D_800D2438[3], D_8009DD1C;
+extern s32 D_800D2448, D_800D244C, D_800D24C0;
+extern Gfx *D_800D2588;
+extern u8 D_800D2456, D_800D2458, D_800D246D, D_800D247D, D_800CC49A;
+extern Mtx D_800D2590[][2];
 extern struct256 *D_800D245C;
 extern u8 D_800D2460[6][16];
 extern struct17 D_800D2890;
@@ -18,7 +34,7 @@ extern struct17 D_800D2890;
 /* Generated placeholder declarations. */
 s32 func_1508F0D4();
 void func_1508F9F4(void);
-s32 func_150900F0();
+s32 func_150900F0(Gfx *, s32);
 Gfx *func_15090630(Gfx *);
 s32 func_1509093C();
 Gfx *func_150911F4(Gfx *);
@@ -65,7 +81,7 @@ void func_1508F7BC(void) {
     temp_v0 = allocate_memory(sizeof(*temp_v0), 1, 1, 0);
     temp_v0->unk80 = D_800D245C;
     D_800D245C = temp_v0;
-    guMtxL2F(&sp48, (D_800D2456 << 7) + ((D_800BE9C0 ^ 1) << 6) + &D_800D2590);
+    guMtxL2F(&sp48, (D_800D2456 << 7) + ((D_800BE9C0 ^ 1) << 6) + (u8 *)D_800D2590);
     func_1503E5F8(&sp48, &temp_v0->unk84, &temp_v0->unk88, &temp_v0->unk8C, &temp_v0->unk9C, &temp_v0->unkA0, &temp_v0->unkA4, &sp44, &sp44, &sp44);
 
     temp_v0->unk90 = (u32)((func_150ADA20() & 0xF) + 10);
@@ -147,10 +163,94 @@ Gfx *func_1508FD38(Gfx *cursor) {
     return cursor;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_150900F0.s. */
-s32 func_150900F0() {
-    return 0;
+#define MODEL_COMMAND(hi, lo)                                                                              \
+    {                                                                                                      \
+        Gfx *p = cursor++;                                                                                 \
+        p->words.w0 = (hi);                                                                                \
+        p->words.w1 = (lo);                                                                                \
+    }
+s32 func_150900F0(Gfx *cursor, s32 alternate) {
+    s32 i, count;
+    f32 x, y, z;
+    f32 scale;
+    f32 model[4][4], base[4][4];
+    struct256 *node;
+    Gfx *list;
+    s32 op;
+    if (!D_800D2588)
+        D_800D2588 = func_1518C900(184);
+    MODEL_COMMAND(0xd9f1fdfe, 0);
+    MODEL_COMMAND(0xd7000002, 0xffffffff);
+    MODEL_COMMAND(0xd9ffffff, 1024);
+    gDPPipeSync(cursor++);
+    gDPSetPrimColor(cursor++, 0, 0, 0, 0, 0, 255);
+    if (!alternate) {
+        MODEL_COMMAND(0xef08ac0f, 0x55204c);
+        MODEL_COMMAND(0xfc127e24, 0xfffff9fc);
+        gDPSetEnvColor(cursor++, 0, 0, 0, 0);
+    } else {
+        gSPPerspNormalize(cursor++, D_800D2454);
+        gSPMatrix(cursor++, &D_800D23D0, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+        MODEL_COMMAND(0xef08ac0f, 0x5041cc);
+        MODEL_COMMAND(0xfc12d225, 0xffa7ffff);
+        gDPSetEnvColor(cursor++, 255, 255, 255, D_8008FDCC);
+    }
+    count = D_800D2456;
+    list = D_800D2588;
+    if (alternate) {
+        x = D_8009DCB4[3] - 54.0f;
+        y = D_8009DCB4[4] - 52.0f;
+        z = D_8009DCB4[5] - D_8009DD1C;
+        count = D_800CC49A;
+        func_150A8050(base, 50.0f, -20.0f, -20.0f);
+        scale = 1.0f;
+        {
+            Gfx *scan = list;
+            do {
+                op = (scan->words.w0 >> 24) & 255;
+                switch (op) {
+                case 0xfc:
+                    scan->words.w0 = 0;
+                    break;
+                case 0xef:
+                    scan->words.w1 = 0x5041c8;
+                    break;
+                }
+                scan++;
+            } while (op != 0xdf);
+        }
+    } else {
+        x = D_800D2428[0];
+        y = D_800D2428[1];
+        z = D_800D2428[2];
+        func_150A8050(base, D_800D2438[0] + 50.0f, -20.0f, D_800D2438[2] + -20.0f);
+    }
+    func_15043EC8(base, 1.0f, 1.0f, 1.0f, x, y, z);
+    for (i = 0; i < count; i++) {
+        if (!alternate)
+            scale = D_800D2410[i];
+        func_150A7CB0(model, scale, scale, scale);
+        model[3][0] = D_8009DC90[i][0];
+        model[3][1] = D_8009DC90[i][1];
+        model[3][2] = D_8009DC90[i][2];
+        func_150A7A48(model, base, model);
+        guMtxF2L(model, &D_800D2590[i][D_800BE9C0]);
+        gSPMatrix(cursor++, &D_800D2590[i][D_800BE9C0], G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+        gSPDisplayList(cursor++, list);
+    }
+    if (!alternate) {
+        /* Only the regular pass includes the linked models. */
+        for (node = D_800D245C; node; node = node->unk80) {
+            func_15043E68(&((Mtx *)node)[D_800BE9C0], node->unk9C, node->unkA0, node->unkA4, node->unk84,
+                          node->unk88, node->unk8C);
+            gSPMatrix(cursor++, &((Mtx *)node)[D_800BE9C0], G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+            gSPDisplayList(cursor++, list);
+        }
+    }
+    return (s32)cursor;
 }
+
+#undef MODEL_COMMAND
 
 /* Shared texture and packet layouts from generated_C1D70.c. */
 typedef struct {
@@ -421,7 +521,7 @@ void func_15093818(s32 arg0) {
 }
 
 void func_15093878(void) {
-    D_800D2448 = func_1518C900(0xBA);
+    D_800D2448 = (s32)func_1518C900(0xBA);
     D_800D244C = allocate_memory(0x80, 1, 1, 0);
 }
 

@@ -1,5 +1,9 @@
 # Documentation
 
+## Cached model display - 2026-12-19
+
+[Note 3421](WORKING_NOTES/3421-game-cached-model-display-match-20261219.md) records the direct C match of `func_150900F0`. Production reached 5,373 / 5,513 (97.46%) with 140 Game differences remaining.
+
 ## Trail emitter - 2026-12-19
 
 [Note 3420](WORKING_NOTES/3420-game-trail-emitter-match-20261219.md) records the guarded C match of `func_150C0C38`. Production reached 5,372 / 5,513 (97.44%) with 141 Game differences remaining.
