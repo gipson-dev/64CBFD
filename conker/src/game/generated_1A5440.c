@@ -45,14 +45,14 @@ typedef struct {
 typedef struct {
     u32 resource;
     BurstParent15177F90 *parent;
-    u8 retained08[4];
-    s16 unk0C, unk0E, x, y, z, dx, dy, dz;
+    s32 steering;
+    s16 animationFlags, unk0E, x, y, z, dx, dz, heading;
     u8 retained1C[3];
     u8 type;
-    s16 pitch, yaw, width, height, alpha;
+    s16 vertical, lift, width, height, alpha;
     u8 mode, life, red, green, blue, opacity;
     u8 retained30[4];
-    s16 timer;
+    s16 flip;
     u8 retained36[2];
 } BurstPayload15177F90;
 
@@ -100,11 +100,11 @@ void func_15177F90(u8 count, void *source, u8 variant, s32 x, s32 y, s32 z,
     payload.resource = D_8008CA64;
     payload.parent = parent;
     payload.dx = 0;
-    payload.dy = 0;
     payload.dz = 0;
+    payload.heading = 0;
     payload.type = 6;
-    payload.pitch = 0;
-    payload.yaw = 0;
+    payload.vertical = 0;
+    payload.lift = 0;
     payload.width = small;
     payload.height = small;
     payload.alpha = alpha;
@@ -113,7 +113,7 @@ void func_15177F90(u8 count, void *source, u8 variant, s32 x, s32 y, s32 z,
     payload.green = 255;
     payload.blue = 255;
     payload.opacity = 255;
-    payload.timer = 0;
+    payload.flip = 0;
     i = 0;
     if (i < count) {
         do {
@@ -125,7 +125,7 @@ void func_15177F90(u8 count, void *source, u8 variant, s32 x, s32 y, s32 z,
             pz = z + radius * zFactor;
             py = ((u32)func_150ADA20() & 255) + originY - 78;
             payload.life = (func_150ADA20() & 7) + 7;
-            payload.unk0C = 0;
+            payload.animationFlags = 0;
             payload.unk0E = 0;
             payload.x = px;
             payload.y = py;
@@ -139,8 +139,130 @@ void func_15177F90(u8 count, void *source, u8 variant, s32 x, s32 y, s32 z,
     }
 }
 
-s32 func_15178268() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} BurstVector15178268;
+
+typedef struct {
+    u8 header[0x10];
+    BurstPayload15177F90 payload;
+} BurstChild15178268;
+
+extern u8 *D_800DBFF0;
+extern f32 D_800A71E0;
+extern u32 D_8008CA4C[];
+s32 func_150490A8(BurstVector15178268 *);
+
+/* Turn toward the parent and select the sprite from camera-relative motion. */
+void func_15178268(BurstChild15178268 *child) {
+    s32 frame, turn, magnitude, dx, dz;
+    s32 heading, target, delay;
+    f32 originZ, rx;
+    /* Preserve the retail stack round trip before the radius check. */
+    volatile f32 x, y, z;
+    s32 lift;
+    BurstVector15178268 offset;
+    f32 distance, rz, sine, cosine, speed;
+    u8 camera;
+    u8 *view;
+    BurstParent15177F90 *parent;
+    s32 fast;
+    f32 originX;
+
+    parent = child->payload.parent;
+    heading = child->payload.heading;
+    x = originX = parent->x;
+    y = parent->y;
+    z = originZ = parent->z;
+    if (parent->limit > 800) {
+        fast = 1;
+    } else {
+        fast = 0;
+    }
+    y += parent->age;
+    rx = x - originX;
+    rz = z - originZ;
+    distance = sqrtf(rx * rx + rz * rz);
+    if (distance > 100.0f) {
+        distance = 100.0f / distance;
+        x = rx * distance + originX;
+        z = rz * distance + originZ;
+    }
+    /* The heading helper reads only the horizontal components. */
+    offset.x = x - child->payload.x;
+    offset.z = z - child->payload.z;
+    /* The low nibble counts down until the next heading change. */
+    delay = child->payload.steering & 15;
+    if (delay == 0) {
+        target = func_150490A8(&offset);
+        target += (func_150ADA20() & 31) - 15;
+        if (!fast) {
+            delay = 10;
+        } else {
+            delay = 2;
+        }
+    } else {
+        delay--;
+        target = (child->payload.steering >> 4) & 255;
+    }
+    child->payload.steering = ((target & 255) << 4) | delay;
+    magnitude = child->payload.life;
+    if (fast) {
+        magnitude *= 2;
+    }
+    turn = heading < target ? magnitude : -magnitude;
+    magnitude = target - heading;
+    if ((magnitude < 0 ? -magnitude : magnitude) >= 128) {
+        turn = -turn;
+    }
+    heading += turn;
+    if (heading < 0) {
+        heading += 256;
+    } else if (heading >= 256) {
+        heading -= 256;
+    }
+    speed = parent->limit;
+    dx = func_15048A40(heading) * speed;
+    dz = -func_150489B0(heading) * speed;
+    child->payload.dx = dx;
+    child->payload.dz = dz;
+    child->payload.heading = heading;
+    lift = (func_150ADA20() & 127) + 100;
+    if ((f32)((u32)func_150ADA20() & 63) + (y + 50.0f) < child->payload.y) {
+        child->payload.lift = -lift;
+    } else {
+        child->payload.lift = lift;
+    }
+    if (child->payload.vertical > 1024) {
+        child->payload.vertical = 1024;
+    } else if (child->payload.vertical < -1024) {
+        child->payload.vertical = -1024;
+    }
+    view = D_800DBFF0;
+    camera = (u32)(*(f32 *)(view + 0x380) * D_800A71E0);
+    sine = func_15048A40(camera);
+    cosine = func_150489B0(camera);
+    frame = child->payload.dx * cosine - child->payload.dz * sine;
+    if (frame >= 0) {
+        child->payload.flip = 0;
+    } else {
+        child->payload.flip = 4;
+        frame = -frame;
+    }
+    if (frame > 512) {
+        frame = 6;
+    } else if (frame > 256) {
+        frame = 7;
+    } else {
+        frame = child->payload.dx * sine + child->payload.dz * cosine;
+        if (frame >= 0) {
+            frame = 8;
+        } else {
+            frame = 9;
+        }
+    }
+    child->payload.resource = D_8008CA4C[frame];
+    child->payload.animationFlags ^= 0x100;
 }
 
 s32 func_15178750(u8 *cursor, u8 *state, s16 view) {

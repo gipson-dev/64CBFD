@@ -1,5 +1,8 @@
 # Documentation
 
+## Burst steering - 2026-12-19
+
+[Note 3397](WORKING_NOTES/3397-game-burst-steering-match-20261219.md) records the recovery of `func_15178268`. The production recount reached 5,350 / 5,514 (97.03%) with 164 Game functions remaining.
 ## Trail sampling - 2026-12-19
 
 [Note 3396](WORKING_NOTES/3396-game-trail-sampling-match-20261219.md) records the recovery of `func_15134E48`. The production recount reached 5,349 / 5,514 (97.01%) with 165 Game functions remaining.

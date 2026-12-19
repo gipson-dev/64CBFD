@@ -65988,3 +65988,11 @@ game_161520,func_15134E48,0x338,0xC7A2007C,0xC7A20084,-,-,Normalize trail interp
 game_161520,func_15134E48,0x33C,0xC7AC0078,0xC7AC0080,-,-,Normalize trail interpolation spill slots,,,false
 game_161520,func_15134E48,0x3B0,0x8FAF0094,0x8FAF007C,-,-,Normalize trail interpolation spill slots,,,false
 game_161520,func_15134E48,0x3D0,0x8FAA0090,0x8FAA0078,-,-,Normalize trail interpolation spill slots,,,false
+generated_1A5440,func_15178268,0x074,0x3C0142C8,0x44893000,-,-,Schedule burst parent height and radius operations,,,false
+generated_1A5440,func_15178268,0x078,0x44893000,0x00000000,-,-,Schedule burst parent height and radius operations,,,false
+generated_1A5440,func_15178268,0x07C,0x00000000,0x46803220,-,-,Schedule burst parent height and radius operations,,,false
+generated_1A5440,func_15178268,0x080,0x46803220,0xC7A60064,-,-,Schedule burst parent height and radius operations,,,false
+generated_1A5440,func_15178268,0x088,0xE7AA0060,0xC7A4005C,-,-,Schedule burst parent height and radius operations,,,false
+generated_1A5440,func_15178268,0x08C,0xC7A60064,0xE7AA0060,-,-,Schedule burst parent height and radius operations,,,false
+generated_1A5440,func_15178268,0x090,0xC7A4005C,0x46023381,-,-,Schedule burst parent height and radius operations,,,false
+generated_1A5440,func_15178268,0x094,0x46023381,0x3C0142C8,-,-,Schedule burst parent height and radius operations,,,false
