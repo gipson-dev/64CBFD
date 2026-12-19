@@ -66692,3 +66692,13 @@ generated_20AE20,func_151DFF38,0x370,0xA0200000,0x0C000000,R_MIPS_LO16:D_80082BC
 generated_20AE20,func_151DFF38,0x374,0xAFAD004C,0x81A4000E,-,-,Swap t5 and t6 and save the local sound after the chapter call,,,false
 generated_20AE20,func_151DFF38,0x378,0x0C000000,0x240E0500,R_MIPS_26:func_150076BC,-,Swap t5 and t6 and save the local sound after the chapter call,,,false
 generated_20AE20,func_151DFF38,0x37C,0x81C4000E,0xAFAE004C,-,-,Swap t5 and t6 and save the local sound after the chapter call,,,false
+generated_142560,func_1511C638,0x090,0x51A00012,0x51A00013,-,-,Advance the branch across the child address setup,,,false
+generated_142560,func_1511C638,0x098,0x15C10009,0x15C1000A,-,-,Advance the branch across the child address setup,,,false
+generated_142560,func_1511C638,0x09C,0x24070001,0x260200A0,-,-,Materialize the adjacent record address in the branch delay slot,,,false
+generated_142560,func_1511C638,0x0A0,0x240F00FF,0x240F00FF,-,-,Schedule the true flag after the opacity constant,0x24070001,-,false
+generated_142560,func_1511C638,0x0A8,0xA207010E,0xA047006E,-,-,Address the flag at offset 110 from the adjacent record in v0,,,false
+generated_142560,func_1511C638,0x0C4,0xA200010E,0xA040006E,-,-,Address the flag at offset 110 from the adjacent record in v0,,,false
+generated_142560,func_1511C638,0x2C8,0xAFAA0040,0xAFAA0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
+generated_142560,func_1511C638,0x2F0,0x8FAF0040,0x8FAF0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
+generated_142560,func_1511C638,0x37C,0x8FAD0040,0x8FAD0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
+generated_142560,func_1511C638,0x3DC,0x8FAD0040,0x8FAD0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false

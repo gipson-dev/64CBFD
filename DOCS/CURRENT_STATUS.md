@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor transition effects - 2026-12-19
+
+[Note 3412](WORKING_NOTES/3412-game-actor-transition-effects-match-20261219.md) records the guarded C match of `func_1511C638`. Production reached 5,364 / 5,513 (97.30%) with 149 Game differences remaining.
+
 ## Save slot menu - 2026-12-19
 
 [Note 3411](WORKING_NOTES/3411-game-save-slot-menu-match-20261219.md) records the guarded C match of `func_151DFF38`. Production reached 5,363 / 5,513 (97.28%) with 150 Game differences remaining.

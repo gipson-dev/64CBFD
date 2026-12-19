@@ -2002,8 +2002,124 @@ void func_1511C548(u8 *state) {
     }
 }
 
-s32 func_1511C638() {
-    return 0;
+typedef struct {
+    u16 id[3];
+} TransitionSounds;
+
+extern TransitionSounds D_800A2F84;
+extern u8 D_800BE9B4;
+extern s32 D_800BE9F0, D_800BE9E4;
+void func_15173C60(s32, s32);
+void func_15170F4C(u8 *, u8, s32);
+s32 func_150ADA20(void);
+void func_150B2740(u8, u8);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+s32 func_1000EC24();
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+
+/* Advance the low two state bits and synchronize the adjacent records. */
+void func_1511C638(u8 *actor) {
+    s32 state;
+    s32 pad; /* Preserve the state and third-record stack slots. */
+    u8 *third;
+    u16 first, second;
+    TransitionSounds sounds;
+
+    u8 **childSlot;
+    u8 *child;
+
+    /* Keep the child pointer in its own slot across the effect calls. */
+    childSlot = &child;
+    state = actor[0x73] & 3;
+    if (D_800BE9F0 == 4) {
+        third = actor + 0x140;
+    } else {
+        third = NULL;
+    }
+    if (state == 1) {
+        state = 0;
+        actor[0x8A] = 0;
+        actor[0x10E] = 0;
+        if (third) third[0x6E] = 0;
+        if (*(s32 *)(actor + 0x3C) != 255) {
+            func_15173C60(0, *(s32 *)(actor + 0x3C));
+        }
+    }
+    if (D_800BE9B4) {
+        if (state == 3) {
+            actor[0x8A] = 255;
+            actor[0x10E] = 1;
+            if (third) third[0x6E] = 1;
+        } else {
+            actor[0x8A] = 0;
+            actor[0x10E] = 0;
+            if (third) third[0x6E] = 0;
+        }
+    }
+    if (state == 2) {
+        if (*(s32 *)(actor + 0x7C) < 0) {
+            *(s32 *)(actor + 0x7C) += D_800BE9E4;
+        } else {
+            *childSlot = actor + 0xA0;
+            if (*(s32 *)(actor + 0x80) == 0) {
+                switch (*(s32 *)(child + 0x3C) & 255) {
+                    case 1:
+                        func_15170F4C(child, 255, 0);
+                        func_10010F30(702, 32767, 64, 0, 0);
+                        break;
+                    case 0:
+                        /* Choose distinct entries while preserving the six random draws. */
+                        first = (u32)func_150ADA20() % 3;
+                        sounds = D_800A2F84;
+                        second = (((u32)func_150ADA20() & 1) + first + 1) % 3;
+                        first = sounds.id[first];
+                        second = sounds.id[second];
+                        func_10010F30(695, 32767, 64, 0, 0);
+                        func_10010F30(first, 32767, 10, 0, 0);
+                        func_10010F30(second, 32767, 54, 0, 0);
+                        first = (u32)func_150ADA20() % 5;
+                        second = (((u32)func_150ADA20() & 3) + first + 1) % 5;
+                        func_1000FA64(first + 689, *(s16 *)(actor + 16), *(s16 *)(actor + 18),
+                                      *(s16 *)(actor + 20), 16384, 10001, 10000, (s32)func_1000EC24,
+                                      (void *)0x1001E, 0, 512, 0);
+                        func_1000FA64(second + 689, *(s16 *)(actor + 16), *(s16 *)(actor + 18),
+                                      *(s16 *)(actor + 20), 16384, 10001, 10000, (s32)func_1000EC24,
+                                      (void *)0x1001E, 0, 0, 0);
+                        first = (u32)func_150ADA20() % 5;
+                        second = (((u32)func_150ADA20() & 3) + first + 1) % 5;
+                        func_1000FA64(first + 689, *(s16 *)(actor + 16), *(s16 *)(actor + 18),
+                                      *(s16 *)(actor + 20), 16384, 10001, 10000, (s32)func_1000EC24,
+                                      (void *)60, 0, 768, 0);
+                        func_1000FA64(second + 689, *(s16 *)(actor + 16), *(s16 *)(actor + 18),
+                                      *(s16 *)(actor + 20), 16384, 10001, 10000, (s32)func_1000EC24,
+                                      (void *)60, 0, 256, 0);
+                        break;
+                    case 2:
+                        break;
+                    case 3:
+                        func_150B2740(*(s32 *)(child + 0x3C) >> 8, 255);
+                        break;
+                }
+            }
+            actor[0x8A] = 255;
+            child[0x6E] = 1;
+            if (third) third[0x6E] = 1;
+            *(s32 *)(actor + 0x80) += D_800BE9E4 * 30;
+            if (*(s32 *)(actor + 0x80) >= 255) {
+                *(s32 *)(actor + 0x80) = 255;
+                state = 3;
+            }
+            if (*(s32 *)(actor + 0x3C) != 255) {
+                func_15173C60(*(s32 *)(actor + 0x80), *(s32 *)(actor + 0x3C));
+            }
+            if (state == 3) {
+                *(s32 *)(actor + 0x7C) = 0;
+                *(s32 *)(actor + 0x80) = 0;
+            }
+        }
+    }
+    actor[0x73] &= ~3;
+    actor[0x73] |= state;
 }
 
 void func_1511CB2C(s32 arg0, f32 *arg1) {
