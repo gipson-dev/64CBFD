@@ -1360,60 +1360,92 @@ f32 func_1514462C(struct134 *arg0) {
     return ret;
 }
 void func_1514470C(void *descriptor, void *output) {
-    u8 *record = descriptor;
-    f32 *position = output;
-    f32 width = *(s16 *)(record + 6);
-    f32 height = *(s16 *)(record + 8);
-    f32 depth = *(s16 *)(record + 0xA);
-    f32 coefficient24 = *(f32 *)(record + 0x24);
-    f32 coefficient28 = *(f32 *)(record + 0x28);
-    f32 coefficient2C = *(f32 *)(record + 0x2C);
-    f32 coefficient30 = *(f32 *)(record + 0x30);
-    f32 radius;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 transformed;
-    f32 angle0;
-    f32 angle1;
-    f32 period;
-    u8 angle;
-    vertex point;
+    /* Depth is only needed in box mode. The other paths reuse it for
+     * the original X coordinate or the angular period. */
+    f32 depthOrTemp, height, width;
+    f32 coefficient24, coefficient28, coefficient2C, coefficient30;
+    width = *(s16 *)((u8 *)descriptor + 6);
+    height = *(s16 *)((u8 *)descriptor + 8);
+    depthOrTemp = *(s16 *)((u8 *)descriptor + 0xA);
+    coefficient24 = *(f32 *)((u8 *)descriptor + 0x24);
+    coefficient28 = *(f32 *)((u8 *)descriptor + 0x28);
+    coefficient2C = *(f32 *)((u8 *)descriptor + 0x2C);
+    coefficient30 = *(f32 *)((u8 *)descriptor + 0x30);
 
-    switch (record[0x15] & 3) {
-        case 0:
-            radius = func_150ADA68() * width;
-            angle = func_150ADA20();
+    switch (((u8 *)descriptor)[0x15] & 3) {
+        default:
+            ((f32 *)output)[0] = *(s16 *)((u8 *)descriptor + 0);
+            ((f32 *)output)[1] = *(s16 *)((u8 *)descriptor + 2);
+            ((f32 *)output)[2] = *(s16 *)((u8 *)descriptor + 4);
+            break;
+        /* Sample the box before rotating the two axes. */
+        case 2: {
+            f32 z;
+            f32 y;
+            f32 x;
+            f32 transformed;
+            f32 oldY;
+            f32 oldX;
+            x = func_150ADA68() * (width + width) - width;
+            y = func_150ADA68() * height;
+            z = func_150ADA68() * (depthOrTemp + depthOrTemp) - depthOrTemp;
+
+            oldY = y;
+            transformed = oldY * coefficient24 + z * coefficient28;
+            oldX = x;
+            x = x * coefficient30 + transformed * coefficient2C;
+            y = oldY * coefficient28 - z * coefficient24;
+            z = transformed * coefficient30 - oldX * coefficient2C;
+            ((f32 *)output)[0] = *(s16 *)((u8 *)descriptor + 0) + x;
+            ((f32 *)output)[1] = *(s16 *)((u8 *)descriptor + 2) + y;
+            ((f32 *)output)[2] = *(s16 *)((u8 *)descriptor + 4) + z;
+            break;
+        }
+        /* Sample a disk and independent vertical offset. */
+        case 0: {
+            f32 z;
+            f32 y;
+            f32 x;
+            f32 transformed;
+            f32 oldY;
+            f32 radialScale;
+            f32 radius;
+            u8 angle;
+            radialScale = func_150ADA68();
+            radius = radialScale * width;
+            angle = func_150ADA20() & 0xFF;
             x = func_151423D8((u8)(angle - 0x40)) * radius;
             y = func_150ADA68() * height;
             z = func_151423D8(angle) * radius;
+
+            oldY = y;
+            transformed = oldY * coefficient24 + z * coefficient28;
+            depthOrTemp = x;
+            x = x * coefficient30 + transformed * coefficient2C;
+            y = oldY * coefficient28 - z * coefficient24;
+            z = transformed * coefficient30 - depthOrTemp * coefficient2C;
+            ((f32 *)output)[0] = *(s16 *)((u8 *)descriptor + 0) + x;
+            ((f32 *)output)[1] = *(s16 *)((u8 *)descriptor + 2) + y;
+            ((f32 *)output)[2] = *(s16 *)((u8 *)descriptor + 4) + z;
             break;
-        case 2:
-            x = func_150ADA68() * (width + width) - width;
-            y = func_150ADA68() * height;
-            z = func_150ADA68() * (depth + depth) - depth;
-            break;
-        case 1:
+        }
+        /* Fetch the angular period after the last random draw. */
+        case 1: {
+            vertex point;
+            f32 radius;
+            f32 angle1;
+            f32 angle0;
             angle0 = func_150ADA68();
             angle1 = func_150ADA68();
             radius = func_150ADA68();
-            period = D_800A56A0;
-            func_151436B4(angle0 * period, angle1 * period, radius * width, &point);
-            position[0] = *(s16 *)(record + 0) + point.x;
-            position[1] = *(s16 *)(record + 2) + point.y;
-            position[2] = *(s16 *)(record + 4) + point.z;
-            return;
-        default:
-            position[0] = *(s16 *)(record + 0);
-            position[1] = *(s16 *)(record + 2);
-            position[2] = *(s16 *)(record + 4);
-            return;
+            depthOrTemp = D_800A56A0;
+            func_151436B4(angle0 * depthOrTemp, angle1 * depthOrTemp, radius * width, &point);
+            ((f32 *)output)[0] = *(s16 *)((u8 *)descriptor + 0) + point.x;
+            ((f32 *)output)[1] = *(s16 *)((u8 *)descriptor + 2) + point.y;
+            ((f32 *)output)[2] = *(s16 *)((u8 *)descriptor + 4) + point.z;
+            break;
+        }
     }
-
-    transformed = y * coefficient24 + z * coefficient28;
-    position[0] = *(s16 *)(record + 0) + (x * coefficient30 + transformed * coefficient2C);
-    position[1] = *(s16 *)(record + 2) + (y * coefficient28 - z * coefficient24);
-    position[2] = *(s16 *)(record + 4) + (transformed * coefficient30 - x * coefficient2C);
 }
 // Matched with guarded commutative-add normalization.
 f32 func_15144A74(f32 *arg0, f32 *arg1) {

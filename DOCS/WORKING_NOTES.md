@@ -1,5 +1,9 @@
 # Working Notes
 
+## Descriptor position writer - 2026-12-19
+
+[Note 3367](WORKING_NOTES/3367-game-descriptor-position-writer-guarded-match-20261219.md) records a guarded C match for `func_1514470C`. The production recount gives 5,324 / 5,517 (96.50%) overall and 4,651 / 4,844 (96.02%) in Game. All 193 remaining differences are in Game.
+
 ## Rotation matrix constructor - 2026-12-19
 
 [Note 3366](WORKING_NOTES/3366-game-rotation-matrix-restoration-20261219.md) records the handwritten rotation matrix constructor and its five retail call sites. The exact C count stays at 5,323. Game has 194 unmatched C functions, including the caller.

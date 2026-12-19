@@ -64965,3 +64965,17 @@ generated_13D350,func_15111AF4,0x704,0x15180003,0x15380003,-,-,Preserve axis and
 generated_13D350,func_15111AF4,0x710,0x24090079,0x24080079,-,-,Preserve axis and face coordinate register assignment,,,false
 generated_13D350,func_15111AF4,0x74C,0x44883000,0x44893000,-,-,Preserve axis and face coordinate register assignment,,,false
 generated_13D350,func_15111AF4,0x7F0,0xAFA90030,0xAFA80030,-,-,Preserve axis and face coordinate register assignment,,,false
+game_16EE20,func_1514470C,0x06C,0x1320004F,0x13200050,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
+game_16EE20,func_1514470C,0x074,0x1321008D,0x1321008F,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
+game_16EE20,func_1514470C,0x0BC,0x100000A3,0x100000A5,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
+game_16EE20,func_1514470C,0x1A4,0x10000069,0xE6240008,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
+game_16EE20,func_1514470C,0x1A8,0xE6240008,0x1000006B,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,0x8FBF001C,-,false
+game_16EE20,func_1514470C,0x2A4,0x10000029,0xE6240008,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,,,false
+game_16EE20,func_1514470C,0x2A8,0xE6240008,0x1000002A,-,-,Schedule final Z stores before the exit branches and preload saved RA in both delay slots,0x8FBF001C,-,false
+game_16EE20,func_1514470C,0x2B8,0xE7A0002C,0xE7A00028,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
+game_16EE20,func_1514470C,0x2C0,0xE7A00030,0xE7A0002C,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
+game_16EE20,func_1514470C,0x2C8,0xC4320000,0xC4300000,R_MIPS_LO16:D_800A56A0,R_MIPS_LO16:D_800A56A0,Move spherical sample spills down one word and carry the period in F16,,,false
+game_16EE20,func_1514470C,0x2CC,0xC7A8002C,0xC7A80028,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
+game_16EE20,func_1514470C,0x2D0,0xC7AA0030,0xC7AA002C,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
+game_16EE20,func_1514470C,0x2D8,0x46124302,0x46104302,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
+game_16EE20,func_1514470C,0x2E0,0x46125382,0x46105382,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
