@@ -68,8 +68,126 @@ s32 func_150BF0F4(u8 *record) {
     return 0;
 }
 
-s32 func_150BF21C() {
-    return 0;
+extern f32 fabsf(f32);
+#pragma intrinsic(fabsf)
+extern u8 D_800C35EA, D_800C35E8, D_800BE9B4, D_800BE9C0;
+extern f32 D_800BE9A4;
+s32 func_15114D24(void *, s32, s32, s32, s32, s32);
+void func_15114F04(void *, s32, s32);
+f32 sinf(f32);
+f32 cosf(f32);
+void func_150A7DA0(void *, f32, f32, f32);
+void func_15043F6C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_150A7A48(void *, void *, void *);
+void func_150A7960(void *, f32, f32, f32, f32 *, f32 *, f32 *);
+typedef struct {
+    f32 ax, ay, az;
+    u8 padC[4];
+    s16 x, y, z;
+    u16 count;
+    u8 pad18[8];
+    Vtx *buffers[2], *source;
+    f32 sx, sy, sz;
+    u8 pad38[4];
+    s32 target;
+    u8 pad40[0x33];
+    u8 flags;
+    u16 sound;
+    u8 pad76[6];
+    f32 height, phase, speed;
+    u8 pad88[0x54];
+    s32 state;
+    u8 padE0[0x44];
+    f32 offset;
+} LiftEC420;
+
+/* Update vertical motion and sway, then transform source vertices into the active buffer. */
+void func_150BF21C(LiftEC420 *a) {
+    Vtx *dst, *src;
+    f32 delta, x, y, z, speed;
+    s32 skip;
+    f32 strength;
+    f32 translate[4][4], transform[4][4];
+    f32 rate;
+    s32 i;
+    s32 pad[1]; /* Preserve the retail matrix spill offset. */
+    y = a->height;
+    strength = 0.0f;
+    rate = 0.05f;
+    if (!D_800C35EA)
+        skip = 0;
+    else if (D_800C35E8 == 1)
+        skip = 0;
+    else
+        skip = 1;
+    if (D_800BE9B4) {
+        y = a->target;
+        a->height = y;
+    }
+    if (!skip) {
+        delta = a->target - y;
+        if (delta == 0.0f) {
+            a->phase += rate;
+            a->speed = 0.0f;
+            strength = (y / 1500.0f + 1.0f) * D_800BE9A4;
+            if (strength < 0.0f)
+                strength = 0.0f;
+            func_15114D24(a, -1, 32000, 500, 2000, 0);
+        } else {
+            rate = 0.2f;
+            a->phase = 0.0f;
+            speed = a->speed;
+            if (delta < 0.0f) {
+                if (speed > -60.0f)
+                    speed -= 5.0f;
+            } else {
+                if (speed < 6.0f)
+                    speed += 0.5f;
+                func_15114D24(a, 185, 32000, 500, 2000, 1);
+            }
+            a->speed = speed;
+            if (fabsf(speed) < fabsf(delta)) {
+                y += speed * D_800BE9A4;
+                if (speed < -25.0f)
+                    a->offset = -10.0f;
+                else
+                    a->offset = speed * 0.4f;
+                a->state = 32000;
+                a->flags &= ~3;
+                a->flags |= 2;
+                if (!a->sound)
+                    func_15114D24(a, 185, 16000, 1000, 4000, 0);
+                func_15114F04(a, 16000, (s32)(speed * 500.0f));
+            } else {
+                y = a->target;
+                if (speed < 0.0f)
+                    a->state = 128;
+                a->offset = 0.0f;
+                a->flags &= ~3;
+                a->flags |= 3;
+                func_15114D24(a, -1, 0, 0, 0, 0);
+            }
+            a->height = y;
+            a->speed = speed;
+        }
+        a->ax += (strength * 3.0f * sinf(a->phase) - a->ax) * rate;
+        a->ay += (strength * 4.0f * sinf(a->phase * 1.1f) - a->ay) * rate;
+        a->az += (strength * 3.0f * cosf(a->phase) - a->az) * rate;
+    } else
+        y = 0.0f;
+    func_150A7DA0(translate, 0.0f, y, 0.0f);
+    func_15043F6C(transform, a->ax, a->ay, a->az, a->sx, a->sy, a->sz, a->x, a->y, a->z);
+    func_150A7A48(translate, transform, translate);
+    src = a->source;
+    dst = a->buffers[D_800BE9C0];
+    for (i = 0; i < a->count; i++) {
+        func_150A7960(translate, src->v.ob[0], src->v.ob[1], src->v.ob[2], &x, &y, &z);
+        dst->v.ob[0] = (s32)x;
+        dst->v.ob[1] = (s32)y;
+        dst->v.ob[2] = (s32)z;
+        src++;
+        dst++;
+    }
 }
 
 /* This callback only accesses byte +0x02 of each 48-byte resource record. */

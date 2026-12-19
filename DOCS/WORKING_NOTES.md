@@ -1,5 +1,9 @@
 # Working Notes
 
+## Lift motion - 2026-12-19
+
+[Note 3415](WORKING_NOTES/3415-game-lift-motion-match-20261219.md) records the direct C match of `func_150BF21C`. Production reached 5,367 / 5,513 (97.35%) with 146 Game differences remaining.
+
 ## Motion and contact - 2026-12-19
 
 [Note 3414](WORKING_NOTES/3414-game-motion-contact-match-20261219.md) records the direct C match of `func_15132DDC`. Production reached 5,366 / 5,513 (97.33%) with 147 Game differences remaining.
