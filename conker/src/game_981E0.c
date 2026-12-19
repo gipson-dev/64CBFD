@@ -51,7 +51,7 @@ f32 func_1506AD30(struct127 *, f32, u8);
 void func_1506B3B8(void);
 void func_1506B634(u8 choiceCount);
 void func_1506BCC8(void);
-s32 func_1506BF5C();
+void func_1506BF5C(void);
 void func_1506C32C(void);
 s32 func_1506CE6C();
 s32 func_1506D2E8();
@@ -540,10 +540,90 @@ void func_1506BF1C(void) {
         func_1506BF5C();
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506BF5C.s. */
-s32 func_1506BF5C() {
-    return 0;
+extern u8 *D_80086CAC[];
+extern f32 D_80099C48;
+extern u32 D_800D187C;
+s32 func_1000F568(s32, u32);
+u32 func_1510F8CC(u32);
+
+/* Use the unsigned view so advancing a deferred command wraps at 32 bits. */
+#define SOUND_COMMAND (*(u32 *)&D_800D1580)
+
+/* Dispatch the packed animation sound command for the current actor. */
+void func_1506BF5C(void) {
+    u32 sound = SOUND_COMMAND & 0x7FF;
+    s32 actorId;
+    u16 volume;
+    struct124 *resource = D_800D1C90[D_800D154C->id];
+    u32 filter = SOUND_COMMAND >> 24;
+    f32 speed;
+    s32 surface;
+    f32 limit;
+
+    /* Indirect actor resources carry their ID in the referenced data. */
+    if (resource->unk4) {
+        actorId = *D_80086CAC[(u8)resource->unk5];
+    } else {
+        actorId = D_800D154C->id;
+    }
+    D_800D187C = 0;
+    switch (SOUND_COMMAND & 0xC000) {
+    case 0x4000:
+        if (actorId != filter) return;
+        break;
+    case 0x8000:
+        if (actorId == filter) return;
+        break;
+    }
+    if (SOUND_COMMAND & 0x10000) {
+        D_800D187C = SOUND_COMMAND + 1;
+        return;
+    }
+
+    volume = 32000;
+    switch (SOUND_COMMAND & 0x3800) {
+    case 0x2000:
+        if (D_80082FA0 >= 2) return;
+        surface = func_1510F8CC(D_800D154C->unk184);
+        if (surface == 12 && D_800D154C->unkCC > -17.0f) {
+            sound = func_1000F568(156, 2);
+        } else if (D_800D154C->unk118 != D_80099C48 && D_800D154C->y_position <= D_800D154C->unk118) {
+            sound = func_10011EB8(8, NULL, sound);
+            surface = 8;
+        } else {
+            sound = func_10011EB8(surface, (s16 *)&volume, sound);
+        }
+        if (!sound) break;
+        /* Map the clamped speed to half through full volume. */
+        speed = D_800D154C->unk31C ? *(f32 *)D_800D154C->unk31C : D_800D154C->y_velocity;
+        limit = surface == 12 ? 10.0f : 30.0f;
+        if (speed > limit) speed = limit;
+        if (speed < 0.0f) speed = 0.0f;
+        speed *= 0.5f / limit;
+        speed += .5f;
+        volume *= speed;
+        if (surface == 8) {
+            func_10010630(sound, D_800D154C, volume, 500, 2500);
+            return;
+        }
+        /* fall through */
+    case 0:
+        func_10010154(sound, D_800D154C, volume, 500, 2500);
+        break;
+    case 0x1000:
+        func_10010344(sound, D_800D154C, volume, 500, 2500);
+        break;
+    case 0x3800:
+        if (func_1001147C(D_800D154C->unk8E) != sound) {
+            func_10010154(sound, D_800D154C, volume, 500, 2500);
+        }
+        break;
+    case 0x3000:
+        func_10010630(sound, D_800D154C, volume, 500, 2500);
+        break;
+    }
 }
+#undef SOUND_COMMAND
 /* ROM animation command 0x0A: choose an authored alternative for the
  * pending sound, preserving the original packed flag and index semantics. */
 extern u32 D_800D187C;

@@ -1,5 +1,14 @@
 # Working Notes
 
+## Animation sound dispatch - 2026-12-18
+
+[Note 3316](WORKING_NOTES/3316-game-animation-sound-dispatch-match-20261218.md) covers `func_1506BF5C`, which filters animation sound requests by actor, selects a surface sound and adjusts its volume.
+
+Total **5,279 / 5,526 (95.53%)**, Game **4,606 / 4,853 (94.91%)**, zero address drift. **247** Game functions remain.
+
+- [x] Verify both callers, deferred commands, surface lookup and playback arguments.
+- [ ] Check the audible result during gameplay.
+
 ## Player action selection - 2026-12-18
 
 [Note 3315](WORKING_NOTES/3315-game-player-action-selector-match-20261218.md) covers `func_150642AC`, which consumes a pending player action, updates movement state and selects an animation.
