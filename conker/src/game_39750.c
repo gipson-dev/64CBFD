@@ -4,7 +4,6 @@
 #include "variables.h"
 
 /* Generated placeholder declarations. */
-s32 func_1500C8D0();
 s32 func_1500CE4C();
 /* End generated placeholder declarations. */
 
@@ -21,10 +20,6 @@ void func_1500C2A0(void) {
 }
 
 
-/* Non-matching C placeholders for asm/nonmatchings/game_39750/func_1500C8D0.s. */
-s32 func_1500C8D0() {
-    return 0;
-}
 /* Non-matching C placeholders for asm/nonmatchings/game_39750/func_1500CE4C.s. */
 s32 func_1500CE4C() {
     return 0;
@@ -486,5 +481,121 @@ void func_1500C2F0(u8 *region, f32 density) {
     }
 }
 
+typedef struct {
+    u32 flags, reserved04;
+    s16 code, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba[4], tint[4], opacity, palette;
+    s16 enabled, alpha, active;
+    f32 scale, width, height, x, y, z, velocity[3], angle, center, rate, amplitude;
+    u32 renderFlags;
+    u8 *leaf;
+    s8 callbacks[6];
+    u8 retained66[10];
+} RegionEffect1500C8D0;
+typedef struct {
+    f32 size;
+    u8 phaseX, phaseY, stepX, stepY;
+    f32 radiusX, radiusY, scaleX, scaleY;
+    u32 reserved;
+} Motion1500C8D0;
+
+typedef struct {
+    u8 reserved[4];
+    f32 lower, upper;
+    u32 reserved2;
+    Motion1500C8D0 motion;
+    RegionEffect1500C8D0 p;
+} RegionPacket1;
+#define REGION_UNIT() (EFFECT_SAMPLE() * (1.0f / 65535.0f))
+
+/* Mode 1 selects a palette and initializes motion for each allocated effect. */
+void func_1500C8D0(u8 *region, f32 density) {
+    f32 remaining, size;
+    RegionPacket1 tmp;
+    f32 span, upperDistance, lowerDistance;
+    remaining = func_1514462C((struct134 *)region) * density * 2e-6f;
+    if (remaining > 1.0f) {
+        tmp.p.code = 0x4403;
+        tmp.p.flags = 0x200005;
+        tmp.p.reserved04 = 0;
+        tmp.p.zero0C = 0;
+        tmp.p.zero10 = 0;
+        tmp.p.rgba[0] = 0;
+        tmp.p.rgba[1] = 0;
+        tmp.p.rgba[2] = 0;
+        tmp.p.rgba[3] = 255;
+        tmp.p.tint[0] = 0;
+        tmp.p.tint[1] = 0;
+        tmp.p.tint[2] = 0;
+        tmp.p.opacity = 255;
+        tmp.p.velocity[0] = 0.0f;
+        tmp.p.velocity[1] = 0.0f;
+        tmp.p.velocity[2] = 0.0f;
+        tmp.p.active = 1;
+        tmp.p.scale = 1.0f;
+        tmp.p.lifetime = 300;
+        tmp.p.enabled = 1;
+        tmp.p.alpha = 255;
+        tmp.p.callbacks[0] = 6;
+        tmp.p.callbacks[1] = 8;
+        tmp.p.callbacks[2] = 23;
+        tmp.p.callbacks[3] = -1;
+        tmp.p.callbacks[4] = -1;
+        tmp.p.callbacks[5] = 0;
+
+        tmp.motion.phaseX = 0;
+        tmp.motion.phaseY = 0;
+        tmp.motion.scaleX = 1.0f;
+        tmp.motion.scaleY = 1.0f;
+
+        do {
+            u8 *effect;
+            size = REGION_UNIT() * 350.0f + 50.0f;
+            if (func_150ADA20() & 1) {
+                tmp.p.palette = 88;
+                tmp.motion.size = tmp.p.height = tmp.p.width = size;
+            } else {
+                tmp.p.palette = 64;
+                tmp.motion.size = tmp.p.height = tmp.p.width = size * .7f;
+            }
+            tmp.p.tint[3] = REGION_PRODUCT() % 101 + 50;
+            tmp.motion.stepX = (REGION_PRODUCT() & 3) + 2;
+            tmp.motion.stepY = (REGION_PRODUCT() & 3) + 2;
+            tmp.motion.radiusX = (REGION_UNIT() * 0.25f + .2f) * tmp.motion.size;
+            tmp.motion.radiusY = (REGION_UNIT() * 0.25f + .2f) * tmp.motion.size;
+#if defined(__GNUC__)
+            {
+                u32 flags = (func_150ADA20() & 1) ? 64 : 0;
+                if (func_150ADA20() & 1)
+                    flags |= 128;
+                tmp.p.renderFlags = flags | 0x3c000;
+            }
+#else
+            tmp.p.renderFlags = ((func_150ADA20() & 1) ? 64 : 0) | ((func_150ADA20() & 1) ? 128 : 0) |
+                                0xc000 | 0x10000 | 0x20000;
+#endif
+            func_15008340((struct134 *)region, &tmp.p.x, &tmp.p.z, &tmp.upper, &tmp.lower);
+            span = tmp.upper - tmp.lower;
+            tmp.p.y = tmp.p.center = REGION_UNIT() * (span * 0.5f) + (tmp.lower + span * 0.25f);
+            upperDistance = fabsf(tmp.p.center - tmp.upper);
+            lowerDistance = fabsf(tmp.p.center - tmp.lower);
+            span = lowerDistance < upperDistance ? lowerDistance : upperDistance;
+            tmp.p.amplitude = (REGION_UNIT() * 0.75f + 0.25f) * span;
+            {
+                f32 sample = REGION_UNIT();
+                tmp.p.angle = (sample + sample) * 3.1415927f;
+            }
+            tmp.p.rate = REGION_UNIT() * .013f + .00500000035f;
+            func_1510F800(0);
+            tmp.p.leaf = func_1510FD20(tmp.p.x, tmp.p.z);
+            effect = func_15130280(&tmp.p, 2, NULL, sizeof(tmp.motion), 255, 1);
+            if (effect)
+                memcpy(effect + 168, &tmp.motion, sizeof(tmp.motion));
+        } while ((remaining -= 1.0f) > 1.0f);
+    }
+}
+
+#undef REGION_UNIT
 #undef REGION_PRODUCT
 #undef EFFECT_SAMPLE

@@ -66925,3 +66925,80 @@ game_39750,func_1500C2F0,0x3E4,0xC432006C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_
 game_39750,func_1500C2F0,0x428,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096138,Bind verified mode zero region literal,,,false
 game_39750,func_1500C2F0,0x42C,0xC4320070,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096138,Bind verified mode zero region literal,,,false
 game_39750,func_1500C2F0,0x5A8,0x4501FED2,0x4501FED1,-,-,Adjust region loop branches,,,false
+game_39750,func_1500C8D0,0x040,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009613C,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x044,0xC4260074,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009613C,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x080,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096140,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x084,0x44800000,0x44800000,-,-,Schedule mode one setup and size stores,0x00000000,-,false
+game_39750,func_1500C8D0,0x088,0xC43E0078,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096140,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096144,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x0D8,0xA7A800CA,0xE7A000E4,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0DC,0xE7BC00CC,0xE7A000E8,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0E0,0xA7A900B2,0xE7A000EC,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0E4,0xA7AA00C6,0xA7A800CA,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0E8,0xA7AB00C8,0xE7BC00CC,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0EC,0xA3AC0108,0xA7A900B2,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0F0,0xA3AD0109,0xA7AA00C6,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0F4,0xA3AE010A,0xA7AB00C8,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0F8,0xA3AF010B,0xA3AC0108,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x0FC,0xA3B8010C,0xA3AD0109,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x100,0xA3A0010D,0xA3AE010A,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x104,0xA3A00090,0xA3AF010B,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x108,0xA3A00091,0xA3B8010C,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x10C,0xE7BC009C,0xA3A0010D,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x110,0xE7BC00A0,0xA3A00090,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x114,0xC436007C,0xA3A00091,R_MIPS_LO16:.rodata,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x118,0xE7A000E4,0xE7BC009C,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x11C,0xE7A000E8,0xE7BC00A0,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x120,0xE7A000EC,0xC4360000,-,R_MIPS_LO16:D_80096144,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x184,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096148,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x194,0xE7B4008C,0xE7B400D0,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x19C,0xE7B400D0,0xE7B4008C,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x1A0,0xC4300080,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096148,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x1B4,0xE7A0008C,0xE7A000D0,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x1B8,0xE7A000D0,0xE7A0008C,-,-,Schedule mode one setup and size stores,,,false
+game_39750,func_1500C8D0,0x2E4,0xAFA30060,0xAFA30064,-,-,Adjust flag spill offset,,,false
+game_39750,func_1500C8D0,0x2F0,0x8FA30060,0x8FA30064,-,-,Adjust flag spill offset,,,false
+game_39750,func_1500C8D0,0x300,0x0203C825,0x02034025,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x304,0x3728C000,0x3509C000,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x30C,0x01014825,0x01215025,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x314,0x01215025,0x01415825,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x318,0x27AB0080,0x27AC0080,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x31C,0xAFAA0100,0xAFAB0100,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x320,0xAFAB0010,0xAFAC0010,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x35C,0x00006012,0x00006812,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x360,0x318DFFFF,0x31AEFFFF,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x364,0x448D8000,0x448E8000,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x368,0x05A10004,0x05C10004,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x3A8,0x46081001,0xE7A200F4,-,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x3AC,0xE7A200DC,0x46081001,-,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x3B0,0xE7A200F4,0x46000305,-,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x3B4,0x46000305,0x460E1001,-,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x3B8,0x460E1001,0xE7A200DC,-,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x3C8,0x45000003,0x45020004,-,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x3CC,0x00000000,0x46006506,-,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x3F4,0x00007012,0x00007812,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x3F8,0x31CFFFFF,0x31F8FFFF,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x3FC,0x448F9000,0x44989000,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x400,0x05E10004,0x07010004,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x44C,0x0000C012,0x0000C812,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x450,0x3319FFFF,0x3328FFFF,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x454,0x44993000,0x44883000,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x458,0x07210004,0x05010004,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x470,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009614C,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x474,0xC4320084,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009614C,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x480,0xE7A400F0,0x0C000000,-,R_MIPS_26:osGetCount,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x484,0x0C000000,0xE7A400F0,R_MIPS_26:osGetCount,-,Schedule height selection and angle delay slot,,,false
+game_39750,func_1500C8D0,0x488,0x00000000,0x00000000,-,-,Schedule height selection and angle delay slot,,,true
+game_39750,func_1500C8D0,0x49C,0x00004012,0x00004812,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x4A0,0x3109FFFF,0x312AFFFF,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x4A4,0x44893000,0x448A3000,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x4A8,0x05210004,0x05410004,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x4C0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096150,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x4C4,0xC4320088,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096150,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x4C8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096154,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x4CC,0xC426008C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096154,Bind mode one region literal,,,false
+game_39750,func_1500C8D0,0x504,0x240C00FF,0x240D00FF,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x508,0x240D0001,0x240E0001,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x510,0xAFAD0014,0xAFAE0014,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x514,0xAFAC0010,0xAFAD0010,-,-,Rotate temporary registers after mode one flag selection,,,false
+game_39750,func_1500C8D0,0x54C,0x4501FEF5,0x4501FEF6,-,-,Adjust loop branch for moved delay slot,,,false

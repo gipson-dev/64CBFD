@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Region emission mode one - 2026-12-19
+
+[Note 3427](WORKING_NOTES/3427-game-region-emission-mode-one-match-20261219.md) records the guarded C match of `func_1500C8D0`. Production reached 5,379 / 5,513 (97.57%) with 134 Game differences remaining.
+
 ## Region emission mode zero - 2026-12-19
 
 [Note 3426](WORKING_NOTES/3426-game-region-emission-mode-zero-match-20261219.md) records the guarded C match of `func_1500C2F0`. Production reached 5,378 / 5,513 (97.55%) with 135 Game differences remaining.
