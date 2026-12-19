@@ -1,5 +1,9 @@
 # Working Notes
 
+## Region sampler - 2026-12-19
+
+[Note 3404](WORKING_NOTES/3404-game-region-sampler-match-20261219.md) records the guarded C recovery of `func_15008340`. Production reached 5,356 / 5,513 (97.15%) with 157 Game differences remaining.
+
 ## Type-46 strip renderer - 2026-12-19
 
 [Note 3403](WORKING_NOTES/3403-game-type46-strip-renderer-match-20261219.md) records the guarded C match of `func_150C56A4`. Production reached 5,355 / 5,513 (97.13%) with 158 Game differences remaining.

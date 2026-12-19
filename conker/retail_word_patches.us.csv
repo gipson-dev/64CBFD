@@ -66519,3 +66519,41 @@ generated_F2820,func_150C56A4,0x4B0,0xAC4E0000,0xAC4B0000,-,-,Normalize type46 s
 generated_F2820,func_150C56A4,0x4B4,0xAC4F0004,0xAC4C0004,-,-,Normalize type46 strip vertex register allocation and length operand order,,,false
 generated_F2820,func_150C56A4,0x4B8,0xACB80000,0xACAD0000,-,-,Normalize type46 strip vertex register allocation and length operand order,,,false
 generated_F2820,func_150C56A4,0x4C0,0xACF90000,0xACEE0000,-,-,Normalize type46 strip vertex register allocation and length operand order,,,false
+game_357F0,func_15008340,0x024,0x24010001,0x322E0003,-,-,Normalize sample region mode dispatch delay slot,,,false
+game_357F0,func_15008340,0x028,0x322E0003,0x11C0008B,-,-,Normalize sample region mode dispatch delay slot,,,false
+game_357F0,func_15008340,0x02C,0x11C0008A,0x24010001,-,-,Normalize sample region mode dispatch delay slot,,,false
+game_357F0,func_15008340,0x030,0x00000000,0x00000000,-,-,Normalize sample region mode dispatch delay slot,,,true
+game_357F0,func_15008340,0x034,0x11C100D8,0x11C100DA,-,-,Normalize sample region mode dispatch delay slot,,,false
+game_357F0,func_15008340,0x0B8,0x10000109,0x1000010B,-,-,Normalize sample region shared epilogue branch,,,false
+game_357F0,func_15008340,0x250,0x100000A3,0xE5280000,-,-,Normalize sample region shared epilogue branch,,,false
+game_357F0,func_15008340,0x254,0xE5280000,0x100000A5,-,-,Normalize sample region shared epilogue branch,0x8FBF001C,-,false
+game_357F0,func_15008340,0x26C,0x00005012,0x3C014F80,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x270,0x314BFFFF,0x00005012,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x274,0x448B9000,0x314BFFFF,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x278,0x05610005,0x448B9000,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x27C,0x468091A0,0x05610004,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x280,0x3C014F80,0x468091A0,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x2B4,0xC7AC0038,0xE7A00034,-,-,Normalize sample region cosine argument schedule,,,false
+game_357F0,func_15008340,0x2BC,0xE7A00034,0xC7AC0038,-,-,Normalize sample region cosine argument schedule,,,false
+game_357F0,func_15008340,0x2D4,0x00006012,0x3C014F80,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x2D8,0x318DFFFF,0x00006012,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x2DC,0x448D5000,0x318DFFFF,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x2E0,0x05A10005,0x448D5000,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x2E4,0x468051A0,0x05A10004,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x2E8,0x3C014F80,0x468051A0,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x390,0x10000053,0xE5AA0000,-,-,Normalize sample region shared epilogue branch,,,false
+game_357F0,func_15008340,0x394,0xE5AA0000,0x10000054,-,-,Normalize sample region shared epilogue branch,0x8FBF001C,-,false
+game_357F0,func_15008340,0x3AC,0x00007012,0x3C014F80,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x3B0,0x31CFFFFF,0x00007012,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x3B4,0x448F4000,0x31CFFFFF,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x3B8,0x05E10005,0x448F4000,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x3BC,0x468044A0,0x05E10004,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x3C0,0x3C014F80,0x468044A0,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x3F4,0xC7AC0028,0xE7A00024,-,-,Normalize sample region cosine argument schedule,,,false
+game_357F0,func_15008340,0x3FC,0xE7A00024,0xC7AC0028,-,-,Normalize sample region cosine argument schedule,,,false
+game_357F0,func_15008340,0x414,0x0000C012,0x3C014F80,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x418,0x3319FFFF,0x0000C012,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x41C,0x44992000,0x3319FFFF,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x420,0x07210005,0x44992000,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x424,0x468024A0,0x07210004,-,-,Normalize sample region unsigned float conversion schedule,,,false
+game_357F0,func_15008340,0x428,0x3C014F80,0x468024A0,-,-,Normalize sample region unsigned float conversion schedule,,,false
