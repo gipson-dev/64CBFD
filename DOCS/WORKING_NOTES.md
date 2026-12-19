@@ -1,5 +1,9 @@
 # Working Notes
 
+## Vertex UV wave callback - 2026-12-19
+
+[Note 3348](WORKING_NOTES/3348-game-uv-wave-guarded-match-20261219.md) records the guarded match for `func_1511D394`. The production recount leaves 216 Game functions.
+
 ## Projected quad vertices - 2026-12-19
 
 [Note 3347](WORKING_NOTES/3347-game-projected-quad-guarded-match-20261219.md) records the guarded match for `func_151725FC`. The production recount leaves 217 Game functions.

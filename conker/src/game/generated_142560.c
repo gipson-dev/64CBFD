@@ -1223,7 +1223,16 @@ typedef struct {
 } MaterialAnimationEntry1511A494;
 
 extern MaterialAnimationEntry1511A494 D_80089324[24];
-extern MaterialAnimationEntry1511A494 D_80089444[];
+typedef struct {
+    f32 gain, acceleration;
+    u16 baseS, rangeS;
+    u8 phaseOffset, pad;
+    u16 rangeT;
+    u8 brightnessOffset, brightnessPhase;
+    u8 unused[2];
+} UVWave1511D394;
+
+extern UVWave1511D394 D_80089444[];
 u32 func_1510D0EC(s32 id, s32 *extent, s32 priority, s32 retain);
 void func_1510D874(s32 record, s32 address, s32 palette, s32 bank, s32 paletteBank);
 
@@ -1245,7 +1254,7 @@ void func_1511A494(u8 *record, s32 *materialOutput, s32 *animationOutput) {
 
     /* Category-specific material IDs use bit 15. A material of 0xFF matches any ID. */
     entry = D_80089324;
-    end = D_80089444;
+    end = (MaterialAnimationEntry1511A494 *)D_80089444;
     do {
         material = entry->material;
         if (-1 != entry->category) {
@@ -1675,8 +1684,87 @@ s32 func_1511CB44() {
     return 0;
 }
 
-s32 func_1511D394() {
-    return 0;
+/* Cache original S coordinates, follow the linked animation phase, then
+ * write the active vertex buffer. The brightness clock belongs to the preset. */
+void func_1511D394(u8 *record) {
+    u8 *state;
+    s32 pad0[2];
+    u8 offset;
+    s16 *existing;
+
+    f32 target;
+    s32 shiftS, packed;
+    s32 rangeS, baseS, rangeT;
+    s32 i;
+    s16 *coords;
+    UVWave1511D394 *wave;
+    f32 gain;
+    s32 fresh;
+    f32 vertical;
+    f32 acceleration;
+    s32 phase;
+    f32 delta;
+
+    packed = *(s32 *)(record + 0x3C);
+    state = func_151149AC(packed & 0xFF);
+    if (state == NULL) return;
+    state = *(u8 **)(state + 0x7C);
+    if (state == NULL) return;
+    wave = &D_80089444[(*(s32 *)(record + 0x3C) >> 8) & 0xFF];
+    rangeS = wave->rangeS;
+    baseS = wave->baseS;
+    offset = wave->phaseOffset;
+    gain = wave->gain;
+    acceleration = wave->acceleration;
+
+    rangeT = wave->rangeT;
+
+    existing = *(s16 **)(record + 0x7C);
+
+    if (existing == NULL) {
+        coords = (s16 *)allocate_memory(*(u16 *)(record + 0x16) * 2, 1, 0, 0);
+        *(s16 **)(record + 0x7C) = coords;
+        for (i = 0; i < *(u16 *)(record + 0x16); i++) {
+            coords[i] = (*(Vtx **)(record + 0x28))[i].v.tc[0];
+        }
+        wave->brightnessPhase = 0;
+        fresh = 1;
+    } else {
+        coords = existing;
+        fresh = 0;
+    }
+
+    phase = *(u16 *)(state + 4);
+    phase = ((phase >> 8) + offset) & 0xFF;
+    target = (func_150489B0(phase & 0xFF) + 1.0f) * 0.5f;
+    vertical = (func_15048A40(phase & 0xFF) + 0.5f) * 0.5f;
+    if (fresh) {
+        *(f32 *)(record + 0x84) = target;
+        *(f32 *)(record + 0x80) = 0.0f;
+    } else {
+        delta = (target - *(f32 *)(record + 0x84)) * gain;
+        if (delta > 0.0f) {
+            *(f32 *)(record + 0x80) += acceleration;
+            if (*(f32 *)(record + 0x80) > delta) *(f32 *)(record + 0x80) = delta;
+        } else {
+            *(f32 *)(record + 0x80) -= acceleration;
+            if (*(f32 *)(record + 0x80) < delta) *(f32 *)(record + 0x80) = delta;
+        }
+        *(f32 *)(record + 0x84) += *(f32 *)(record + 0x80);
+    }
+
+    shiftS = (s32)(*(f32 *)(record + 0x84) * rangeS) + baseS;
+    rangeT = (s32)(rangeT * vertical);
+    if ((*(Vtx **)(record + 0x20 + D_800BE9C0 * 4))->v.tc[1] > 2048) rangeT -= 2048;
+    for (i = 0; i < *(u16 *)(record + 0x16); i++) {
+        ((Vtx **)(record + 0x20))[D_800BE9C0][i].v.tc[0] = coords[i] - shiftS;
+        ((Vtx **)(record + 0x20))[D_800BE9C0][i].v.tc[1] =
+            ((Vtx **)(record + 0x20))[!D_800BE9C0][i].v.tc[1] + rangeT;
+    }
+
+    wave->brightnessPhase += (u32)D_800BE9E4 * 2;
+    phase = wave->brightnessPhase + wave->brightnessOffset;
+    record[0x8A] = (func_150489B0(phase & 0xFF) + 1.0f) * 0.5f * 205.0f + 50.0f;
 }
 
 s32 allocate_memory(s32, s32, s32, s32);
