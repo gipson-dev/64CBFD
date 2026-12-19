@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Projectile motion - 2026-12-19
+
+[Note 3338](WORKING_NOTES/3338-game-projectile-motion-guarded-match-20261219.md) records the guarded 488-word match for `func_1505528C`. The production recount leaves 226 Game functions.
+
 ## Animation timeline - 2026-12-19
 
 [Note 3337](WORKING_NOTES/3337-game-animation-timeline-direct-match-20261219.md) records a direct 287-word IDO match for `func_1507BDB0`. The recount leaves 227 Game functions.
