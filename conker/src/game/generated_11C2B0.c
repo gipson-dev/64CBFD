@@ -178,13 +178,13 @@ typedef struct {
     u8 *owner;
     u8 identity;
     u8 *source;
-    u8 kind, selector;
+    u8 sourceIdentity, selector;
     f32 angleA, angleB;
     u8 active;
     u8 *trails[2], *callback, *ray;
     struct225 *light;
-    EffectRayVector origin;
-    f32 phase, scale;
+    EffectRayVector direction;
+    f32 length, inverseLength;
 } TwinTrailPayload;
 
 typedef struct {
@@ -246,12 +246,12 @@ s32 func_150EEF80(u8 *owner, u8 selector, u8 value, s32 flags) {
     payload.owner = owner;
     payload.identity = owner[0x3B];
     payload.source = func_15083E90(0x12);
-    payload.kind = 0x12;
+    payload.sourceIdentity = 0x12;
     payload.selector = selector;
-    payload.origin = D_800A5480;
+    payload.direction = D_800A5480;
     payload.active = 0;
-    payload.phase = 0.0f;
-    payload.scale = 1.0f;
+    payload.length = 0.0f;
+    payload.inverseLength = 1.0f;
 
     request.kind = 0x94;
     request.mode = 7;
@@ -330,8 +330,100 @@ s32 func_150EEF80(u8 *owner, u8 selector, u8 value, s32 flags) {
     return (s32)parent;
 }
 
-s32 func_150EF38C() {
-    return 0;
+typedef struct {
+    u8 pad00[0x2C];
+    f32 width;
+    u8 pad30[4];
+    EffectRayVector start, end;
+    u8 pad4C[0x10];
+    u8 alpha;
+    u8 pad5D[0xB3];
+    TwinTrailPayload payload;
+} TwinTrailEffect;
+
+typedef struct {
+    struct127 *target;
+    u8 pad04[0x55];
+    u8 hit;
+    u8 pad5A[10];
+} TwinTrailTrace;
+
+extern f32 D_800A181C, D_800A1820, D_800BE9A4;
+extern struct127 D_800CC2D0[26];
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+f32 func_15144B68(f32);
+f32 sinf(f32);
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, TwinTrailTrace *,
+                   f32, s32, s32, s32, s32, s32, s32);
+void func_1502EA98(u8 *, u8, u8, u8, u8, s32, u8);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+
+/* Update the animated trail, its attached light and the hit response. */
+s32 func_150EF38C(TwinTrailEffect *effect) {
+    TwinTrailPayload *trail;
+    struct127 *owner;
+    struct127 *source;
+    u32 pad; /* Preserve the trace result at sp + 0x64. */
+    TwinTrailTrace trace;
+    struct { s16 x, y, z; } *position;
+    struct127 *target;
+
+    trail = &effect->payload;
+    owner = (struct127 *)trail->owner;
+    source = (struct127 *)trail->source;
+    if (owner->unique_id != trail->identity || !owner->interaction_state || owner->id == 255) {
+        return 0;
+    }
+    if (source->unique_id != trail->sourceIdentity || !source->interaction_state) {
+        return 0;
+    }
+    if (owner->unk94 & D_800A163C[trail->selector]) {
+        return 0;
+    }
+
+    /* Only bit zero belongs to this frame. Keep other trail flags intact. */
+    trail->active &= ~1;
+    if (owner->unk1D4) {
+        func_15143134((f32 *)((u8 *)D_800A15F0 + trail->selector * 12), &effect->start.x,
+                      (u8 *)owner->unk1D4 + (D_800A1638[trail->selector] << 6));
+        effect->end.x = source->x_position;
+        effect->end.y = source->y_position;
+        effect->end.z = source->z_position;
+        trail->direction.x = effect->end.x - effect->start.x;
+        trail->direction.y = effect->end.y - effect->start.y;
+        trail->direction.z = effect->end.z - effect->start.z;
+        if (func_15145128((struct17 *)&trail->direction, (struct17 *)&trail->direction,
+                          &trail->length, &trail->inverseLength)) {
+            trail->active |= 1;
+        }
+    }
+    trail->angleA += D_800A181C * D_800BE9A4;
+    trail->angleA = func_15144B68(trail->angleA);
+    effect->width = sinf(trail->angleA) * 5.0f + 16.0f;
+    trail->angleB += D_800A1820 * D_800BE9A4;
+    trail->angleB = func_15144B68(trail->angleB);
+    effect->alpha = sinf(trail->angleB) * 25.0f + 230.0f;
+
+    if (trail->active & 1) {
+        if (trail->light) {
+            trail->light->unk14->unk9 = 0;
+            position = (void *)&trail->light->unk14->unkE;
+            position->x = effect->start.x;
+            position->y = effect->start.y;
+            position->z = effect->start.z;
+        }
+        func_15081690((u8 *)owner, effect->start.x, effect->start.y, effect->start.z,
+                      trail->direction.x, trail->direction.y, trail->direction.z,
+                      &trace, trail->length, 1, 0, 1, 4, 0, 0);
+        if (trace.hit >= 2) {
+            target = trace.target;
+            func_1502EA98((u8 *)target, 255, 0, 0, 0x90, 0, 1);
+            func_1505D024(target, 0xA0038, 0, owner - D_800CC2D0);
+        }
+    } else if (trail->light) {
+        trail->light->unk14->unk9 = 1;
+    }
+    return 1;
 }
 
 s32 func_150EF784(u8 *arg0, u8 arg1, u8 arg2) {

@@ -1,5 +1,8 @@
 # Current Decomp Status
 
+## Twin trail update - 2026-12-19
+
+[Note 3382](WORKING_NOTES/3382-game-twin-trail-direct-match-20261219.md) records the recovery of `func_150EF38C`. All 254 words match directly from C. The production recount reached 5,336 / 5,515 (96.75%) with 179 Game functions remaining.
 ## Surface quad basis - 2026-12-19
 
 [Note 3381](WORKING_NOTES/3381-game-quad-basis-guarded-match-20261219.md) records the recovery of `func_1513D6FC`. The production build matches all 257 words with 184 checked guard rows. The recount reached 5,335 / 5,515 (96.74%) with 180 Game functions remaining.
