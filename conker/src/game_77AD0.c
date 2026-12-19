@@ -8,7 +8,8 @@ s32 func_1504A730();
 s32 func_1504B0FC();
 s32 func_1504C0E8();
 s32 func_1504CB98();
-s32 func_150511E8();
+void func_150511E8(struct127 *actor);
+void func_1510F820(void *, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
 s32 func_15051558();
 s32 func_15052260();
 void func_15052590(struct127 *);
@@ -613,7 +614,7 @@ f32 func_1504B0FC(struct127 *arg0, f32 arg1) {
             f32 sp4C;
             f32 sp48;
 
-            func_1510F820(arg0->pad188, &arg0->unk18C, &sp58, &sp54, &sp50, &sp4C, &sp48);
+            func_1510F820((void *)arg0->pad188, &arg0->unk18C, &sp58, &sp54, &sp50, &sp4C, &sp48);
             sp4C = func_1505210C(arg0, sp4C, sp48, &sp48, 180.0f);
             temp_f2 = arg0->unkB8;
             if (sp48 < temp_f2) {
@@ -1035,9 +1036,70 @@ void func_1504CA60(struct127 *arg0) {
 s32 func_1504CB98() {
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_150511E8.s. */
-s32 func_150511E8() {
-    return 0;
+extern f32 D_800992D8, D_800992DC, D_800992E0, D_800992E4, D_800992E8, D_800992EC;
+extern f32 D_800992F0, D_800992F4, D_800992F8, D_800992FC, D_80099300;
+void func_1505A250(f32, f32, f32, f32 *, f32 *);
+
+void func_150511E8(struct127 *actor) {
+    f32 x, z, directionX, directionZ, rate;
+    s32 clamped;
+    f32 turnScale, blend, scale, stepScale;
+    f32 primary, secondary, magnitude;
+
+
+    /* The direction query leaves the rate output untouched. Set it on every path to the final step. */
+    if (actor->unk28 <= 0.0f) {
+        turnScale = D_800992D8;
+        blend = D_800992DC;
+        scale = 35.0f;
+        stepScale = D_800992E0;
+        if (actor->id == 40 || actor->id == 119) {
+            turnScale = D_800992E4;
+            blend = D_800992E8;
+            scale = 7.0f;
+            stepScale = D_800992EC;
+        }
+        func_1510F820((void *)actor->pad188, &actor->unk18C, &directionX, &directionZ, &rate, &x, &z);
+        if (actor->unkF8 & 0x100000) {
+            func_1510F820((void *)actor->pad188, &actor->unk18C, &directionX, &directionZ, &rate, &x, &z);
+            primary = func_1505210C(actor, x, z, &secondary, 50.0f);
+            secondary *= turnScale;
+            actor->unkB8 += (secondary - actor->unkB8) * blend;
+            actor->unkC4 += (primary * turnScale - actor->unkC4) * blend;
+        }
+        if (!(actor->unkF8 & 0x80000)) return;
+        if (actor->unk226) scale = (u32)actor->unk226;
+        if (fabsf(x) < D_800992F0 && fabsf(z) < D_800992F0) {
+            x = 0.0f; z = 0.0f;
+            rate = D_800992F4;
+        } else {
+            /* Limit each raw component independently before measuring the step. */
+            directionZ = z;
+            clamped = 0;
+            if (fabsf(x) > 1.0f) {
+                x = x < 0 ? -1.0f : 1.0f;
+                clamped = 1;
+            }
+            if (fabsf(directionZ) > 1.0f) {
+                directionZ = directionZ < 0 ? -1.0f : 1.0f;
+                clamped = 1;
+            }
+            z = directionZ;
+            directionX = x;
+            if (clamped && actor->id == 119) {
+                if (actor->xz_velocity > 15.0f) actor->xz_velocity *= D_800992F8;
+                if (actor->disable_run < 8) actor->disable_run = 6;
+            }
+            x = directionX;
+            rate = sqrtf(x*x + z*z) * stepScale + D_800992FC;
+            x *= scale;
+            z *= scale;
+        }
+    } else {
+        x = 0.0f; z = 0.0f;
+        rate = D_80099300;
+    }
+    func_1505A250(-x, -z, rate, &actor->unk164, &actor->unk168);
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15051558.s. */
 s32 func_15051558() {

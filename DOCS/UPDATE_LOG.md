@@ -1,5 +1,14 @@
 # Update Log
 
+## Actor axis response - 2026-12-18
+
+[Note 3323](WORKING_NOTES/3323-game-actor-axis-response-match-20261218.md) covers `func_150511E8` in `game_77AD0.c`.
+
+Total **5,286 / 5,526 (95.66%)**, Game **4,613 / 4,853 (95.05%)**, zero address drift. **240** Game functions remain.
+
+- [x] Check the axis clamps, turn blending, and actor 119 slowdown against retail.
+- [ ] Verify the response during gameplay.
+
 ## Two sprite rows - 2026-12-18
 
 [Note 3322](WORKING_NOTES/3322-game-two-sprite-rows-match-20261218.md) covers `func_151CCF08` and its caller in `generated_1F4650.c`.
