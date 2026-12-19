@@ -137,8 +137,108 @@ void func_15171FC0(QuadEffect19F150 *record) {
     }
 }
 
-s32 func_151720C4() {
-    return 0;
+extern u32 D_800DD1B4, D_800D2C9C;
+extern s32 D_800DD1B8;
+extern s16 D_800DD1BC, D_800DD1C0, D_800DD1C2, D_800DD1C4, D_800DD1C6;
+s32 func_15094F70(s32, u8 *, s32, u8 *, s32, s32, s32, s32, s32);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Draw a live animated quad, retaining texture, render mode and tint across draws. */
+Gfx *func_151720C4(Gfx *dl, QuadEffect19F150 *record, s32 context) {
+    s32 red, green, blue, alpha, next;
+    s32 mode, combine;
+    s32 other;
+    u32 bits;
+
+    u32 scratch[5];
+    u32 image;
+    s32 frame;
+    s32 sync;
+    u8 *descriptor;
+    /* On a hit, IDO reloads the two words from the previous use of
+     * this guest frame. Native replay supplies them explicitly below. */
+    volatile u32 cycle, render;
+
+    sync = 1;
+    if (record->lifetime >= 2) {
+        descriptor = D_8008CA4C[record->imageIndex];
+        image = *(u32 *)descriptor;
+        frame = record->frame >> 8;
+        if (*(u32 *)descriptor >= 0x10000000) {
+            image = ((u32 *)*(u32 *)descriptor)[frame];
+            frame = 0;
+        }
+        if (image != D_800DD1B4 || frame != D_800DD1B8) {
+            dl = (Gfx *)func_15094F70((s32)dl, descriptor, record->frame, (u8 *)scratch, 0, 0, 0, 2, 3);
+            D_800DD1B4 = image;
+            D_800DD1B8 = frame;
+        }
+        mode = D_800DD1BC & 15;
+        combine = D_800DD1BC & 0xF0;
+        next = !(record->flags & 1) ? 1 : 2;
+        if (descriptor[10] == 5) next += 2;
+        if (mode != next) {
+            mode = next;
+            if (sync) gDPPipeSync(dl++);
+            sync = 0;
+            switch (next) {
+                case 1: cycle = G_CYC_1CYCLE; render = 0x504DD8; break;
+                case 2: cycle = G_CYC_1CYCLE; render = 0x504B50; break;
+                case 3: cycle = G_CYC_2CYCLE; render = 0xC184DD8; break;
+                case 4: cycle = G_CYC_2CYCLE; render = 0xC184B50; break;
+            }
+            gDPSetAlphaCompare(dl++, G_AC_NONE);
+            gSPClearGeometryMode(dl++, G_FOG | G_LOD);
+        }
+#if !defined(__sgi) || defined(__GNUC__)
+        else {
+            extern u32 overlayRenderStackWord(s32);
+            cycle = overlayRenderStackWord(-76);
+            render = overlayRenderStackWord(-80);
+        }
+#endif
+        bits = cycle | G_TP_PERSP | D_800D2C9C;
+        /* The helper sees the high byte of the guest sync word. */
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+        dl = func_15142FBC(dl, bits | 0x2CB0, render, (u8 *)&sync + 3);
+#else
+        dl = func_15142FBC(dl, bits | 0x2CB0, render, (u8 *)&sync);
+#endif
+        if (!(record->flags & 8)) {
+            if (descriptor[10] == 0) other = record->color ? 0x10 : 0x20;
+            else if (descriptor[10] == 5) other = record->color ? 0x60 : 0x50;
+            else other = 0x30;
+        } else other = 0x40;
+        if (combine != other) {
+            combine = other;
+            if (sync) gDPPipeSync(dl++);
+            switch (other) {
+                case 0x10: gDPSetCombine(dl++, 0x30B261, 0xFF67FFFF); break;
+                case 0x20: gDPSetCombine(dl++, 0xFFB3FF, 0xFF64FE7F); break;
+                case 0x30: gDPSetCombine(dl++, 0xFF97FF, 0xFF2DFEFF); break;
+                case 0x40: gDPSetCombine(dl++, 0xFFFFFF, 0xFFFCF279); break;
+                case 0x50: gDPSetCombine(dl++, 0xFFB5FF, 0xFFFCFE38); break;
+                case 0x60: gDPSetCombine(dl++, 0x30B5FF, 0xFFFFFE38); break;
+            }
+        }
+        D_800DD1BC = mode | combine;
+        red = (record->color >> 8) & 248;
+        green = (record->color >> 3) & 248;
+        blue = (record->color << 2) & 248;
+        alpha = record->lifetime > 25 ? 255 : record->lifetime * 10;
+        if (red != D_800DD1C0 || green != D_800DD1C2 || blue != D_800DD1C4 || alpha != D_800DD1C6) {
+            D_800DD1C0 = red;
+            D_800DD1C2 = green;
+            D_800DD1C4 = blue;
+            D_800DD1C6 = alpha;
+            if (sync) gDPPipeSync(dl++);
+            gDPSetPrimColor(dl++, 1, 0, red, green, blue, alpha);
+        }
+        gSPVertex(dl++, record->vertices, 4, 0);
+        gSP1Triangle(dl++, 0, 1, 2, 0);
+        gSP1Triangle(dl++, 0, 2, 3, 0);
+    }
+    return dl;
 }
 
 s32 func_151725FC(Vtx *vertices, void *indirectVertices, f32 x, f32 y, f32 z,
