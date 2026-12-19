@@ -66900,3 +66900,28 @@ game_39750,func_1500DE88,0x564,0x240F0001,0x24180001,-,-,Rotate temporary regist
 game_39750,func_1500DE88,0x56C,0xAFAF0014,0xAFB80014,-,-,Rotate temporary registers after mode five flag selection,,,false
 game_39750,func_1500DE88,0x570,0xAFAE0010,0xAFAF0010,-,-,Rotate temporary registers after mode five flag selection,,,false
 game_39750,func_1500DE88,0x5A8,0x4501FEE0,0x4501FEDF,-,-,Adjust mode five loop branches,,,false
+game_39750,func_1500C2F0,0x044,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096120,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x048,0xC4260058,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096120,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x078,0x4502014E,0x4502014F,-,-,Adjust region loop branches,,,false
+game_39750,func_1500C2F0,0x090,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096124,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x0EC,0xC436005C,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096124,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x1B0,0x46081001,0xE7A200CC,-,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x1B4,0xE7A200C0,0x46081001,-,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x1B8,0xE7A200CC,0x46000305,-,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x1BC,0x46000305,0x460E1001,-,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x1C0,0x460E1001,0xE7A200C0,-,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x1D0,0x45000003,0x45020004,-,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x1D4,0x00000000,0x46006506,-,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x238,0x0C000000,0xE7A400E0,R_MIPS_26:osGetCount,-,Schedule region height selection and clock delay slot,,,false
+game_39750,func_1500C2F0,0x23C,0xE7A400E0,0x0C000000,-,R_MIPS_26:osGetCount,Schedule region height selection and clock delay slot,0x00000000,-,false
+game_39750,func_1500C2F0,0x274,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096128,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x278,0xC4260060,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096128,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x2C0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009612C,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x2C4,0xC4260064,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009612C,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x2C8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096130,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x2CC,0xC42A0068,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096130,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x3E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096134,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x3E4,0xC432006C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096134,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x428,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096138,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x42C,0xC4320070,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096138,Bind verified mode zero region literal,,,false
+game_39750,func_1500C2F0,0x5A8,0x4501FED2,0x4501FED1,-,-,Adjust region loop branches,,,false

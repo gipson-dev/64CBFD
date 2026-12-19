@@ -1,5 +1,9 @@
 # Documentation
 
+## Region emission mode zero - 2026-12-19
+
+[Note 3426](WORKING_NOTES/3426-game-region-emission-mode-zero-match-20261219.md) records the guarded C match of `func_1500C2F0`. Production reached 5,378 / 5,513 (97.55%) with 135 Game differences remaining.
+
 ## Region emission mode five - 2026-12-19
 
 [Note 3425](WORKING_NOTES/3425-game-region-emission-mode-five-match-20261219.md) records the guarded C match of `func_1500DE88`. Production reached 5,377 / 5,513 (97.53%) with 136 Game differences remaining.
