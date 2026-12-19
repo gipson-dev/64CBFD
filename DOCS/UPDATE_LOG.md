@@ -1,5 +1,9 @@
 # Update Log
 
+## Type-46 strip renderer - 2026-12-19
+
+[Note 3403](WORKING_NOTES/3403-game-type46-strip-renderer-match-20261219.md) records the guarded C match of `func_150C56A4`. Production reached 5,355 / 5,513 (97.13%) with 158 Game differences remaining.
+
 ## Short IMDCT - 2026-12-19
 
 [Note 3402](WORKING_NOTES/3402-game-handwritten-short-imdct-restoration-20261219.md) records the handwritten assembly restoration of `func_151F9BF0`. Removing the stub from the C denominator leaves 5,354 / 5,513 (97.12%) and 159 Game differences. This adds zero C matches.

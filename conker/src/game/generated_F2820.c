@@ -126,9 +126,106 @@ void func_150C5568(u8 *owner) {
     }
 }
 
-s32 func_150C56A4() {
-    return 0;
+extern u8 D_800BE9C0;
+extern u8 *D_800DBFF0;
+extern u8 D_80090DE8[];
+extern u8 D_800D9B78[][3], D_800D9B68[][3];
+extern u32 D_800D2C9C, D_800A4AC8[];
+extern f32 D_800A0400;
+f32 sqrtf(f32);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+#define STRIP_RECORD(p) ((Type46DistanceRecord *)(p))
+
+/* Draw a type-0x46 strip perpendicular to the segment and view direction. */
+Gfx *func_150C56A4(Gfx *gfx, void *node, s16 view) {
+    Vtx *vertices;
+    u8 dirty;
+    f32 *eye;
+    f32 width;
+    struct { f32 x, y, z; } segment, sight;
+    f32 x, y, z;
+    f32 squared;
+    f32 scale;
+    s32 length;
+
+    if (STRIP_RECORD(node)->active & 1) {
+        dirty = 1;
+        vertices = (Vtx *)((u8 *)node + (D_800BE9C0 << 6) + 0x40);
+        eye = (f32 *)(D_800DBFF0 + view * 0x9A0 + 0x2F8);
+        gfx = func_15142B7C(gfx, 1, 0x600);
+        gfx = func_15142E24(gfx, D_80090DE8, 0, 0, 0, 0, 0x36, 0, 0, &dirty, 3);
+        if (*(u32 *)(D_800DBFF0 + view * 0x9A0 + 0x5F0) & 1) {
+            gfx = func_15142C10(gfx, D_800D9B78[view][0], D_800D9B78[view][1], D_800D9B78[view][2], 255, &dirty);
+            gfx = func_15142CF0(gfx, 0xF2, 0, D_800D9B68[view][0], D_800D9B68[view][1], D_800D9B68[view][2], 255, &dirty);
+            gfx = func_1513F4E4(gfx, 0x1E, &dirty);
+        } else {
+            gfx = func_15142C10(gfx, 0, 0, 0, 0, &dirty);
+            gfx = func_15142CF0(gfx, 0, 0, 0, 0, 0, 0, &dirty);
+            gfx = func_1513F4E4(gfx, 0x13, &dirty);
+        }
+        gfx = func_15142FBC(gfx, D_800D2C9C | 0x80000 | 0x2CA0, D_800A4AC8[2] | D_800A4AC8[3], &dirty);
+
+        /* The cross product vanishes for a collapsed or end-on segment. */
+        segment.x = STRIP_RECORD(node)->payload.second[0] - STRIP_RECORD(node)->payload.first[0];
+        segment.y = STRIP_RECORD(node)->payload.second[1] - STRIP_RECORD(node)->payload.first[1];
+        segment.z = STRIP_RECORD(node)->payload.second[2] - STRIP_RECORD(node)->payload.first[2];
+        sight.y = STRIP_RECORD(node)->payload.second[1] - eye[1];
+        sight.z = STRIP_RECORD(node)->payload.second[2] - eye[2];
+        sight.x = STRIP_RECORD(node)->payload.second[0] - eye[0];
+        x = segment.y * sight.z - sight.y * segment.z;
+        y = segment.z * sight.x - sight.z * segment.x;
+        z = segment.x * sight.y - sight.x * segment.y;
+        squared = x * x + y * y + z * z;
+        if (squared == 0.0f) {
+            z = y = x = 0.0f;
+        } else {
+            width = D_800A0400;
+            scale = width / sqrtf(squared);
+            x *= scale;
+            y *= scale;
+            z *= scale;
+        }
+
+        /* Texture coordinates use 1/32 texel units. Leave flags and colors intact. */
+        length = STRIP_RECORD(node)->distance * *(f32 *)&STRIP_RECORD(node)->payload.attributes[4] * 64.0f;
+        vertices->v.ob[0] = STRIP_RECORD(node)->payload.second[0] + x;
+        vertices->v.ob[1] = STRIP_RECORD(node)->payload.second[1] + y;
+        vertices->v.ob[2] = STRIP_RECORD(node)->payload.second[2] + z;
+        vertices->v.tc[0] = 0;
+        vertices->v.tc[1] = 0;
+        vertices++;
+        vertices->v.ob[0] = STRIP_RECORD(node)->payload.second[0] - x;
+        vertices->v.ob[1] = STRIP_RECORD(node)->payload.second[1] - y;
+        vertices->v.ob[2] = STRIP_RECORD(node)->payload.second[2] - z;
+        vertices->v.tc[0] = 960;
+        vertices->v.tc[1] = 0;
+        vertices++;
+        vertices->v.ob[0] = STRIP_RECORD(node)->payload.first[0] - x;
+        vertices->v.ob[1] = STRIP_RECORD(node)->payload.first[1] - y;
+        vertices->v.ob[2] = STRIP_RECORD(node)->payload.first[2] - z;
+        vertices->v.tc[0] = 960;
+        vertices->v.tc[1] = length;
+        vertices++;
+        vertices->v.ob[0] = STRIP_RECORD(node)->payload.first[0] + x;
+        vertices->v.ob[1] = STRIP_RECORD(node)->payload.first[1] + y;
+        vertices->v.ob[2] = STRIP_RECORD(node)->payload.first[2] + z;
+        vertices->v.tc[0] = 0;
+        vertices->v.tc[1] = length;
+        vertices++;
+
+        gSPVertex(gfx++, vertices - 4, 4, 0);
+        gSP1Triangle(gfx++, 0, 1, 2, 0);
+        gSP1Triangle(gfx++, 0, 2, 3, 0);
+    }
+    return gfx;
 }
+#undef STRIP_RECORD
 
 s32 func_150C5B88(u8 *arg0) {
     u8 *temp_v1 = arg0 + 0xC8;
