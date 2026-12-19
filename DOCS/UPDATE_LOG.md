@@ -1,5 +1,9 @@
 # Update Log
 
+## Menu panel transition - 2026-12-19
+
+[Note 3374](WORKING_NOTES/3374-game-menu-transition-guarded-match-20261219.md) covers the fade, actor animation and input logic in `func_151DF1BC`. All 238 words match with 45 guarded adjustments. The production recount reached 5,328 / 5,515 (96.61%) with 187 Game functions remaining.
+
 ## Display-list validator - 2026-12-19
 
 [Note 3373](WORKING_NOTES/3373-game-display-list-validator-guarded-match-20261219.md) records the recovery of `func_150403C8` and its 77-entry switch table. All 217 words match after guarded adjustments. The production recount reached 5,327 / 5,515 (96.59%) with 188 Game functions remaining.

@@ -233,10 +233,6 @@ s32 func_151DE8F0() {
     return 0;
 }
 
-s32 func_151DF1BC() {
-    return 0;
-}
-
 s32 func_151DF574() {
     return 0;
 }
@@ -1215,5 +1211,103 @@ void func_151E83E8(void) {
         D_800E0A90 = 0;
         D_800D2E40 = 0;
         func_1501C730(6, 0x21, 0, 0, 1);
+    }
+}
+
+extern u8 D_800E0A94, D_800E0A97, D_8008FE34, D_800BE9EC, D_800C3E78;
+extern s8 D_8008FEF8;
+extern f32 D_8008FDE8;
+extern u8 D_800AB800[];
+extern struct127 *D_800D154C;
+u8 *func_15083E90(u8 selector);
+s32 func_150ADA20(void);
+void func_1001263C(s32, s32, s32);
+s32 func_1507BB28(s32, s32);
+void func_1000DE1C(s32, s32);
+u16 func_1000EA94(s32);
+void func_15007668(void);
+
+/* Fade between the menu and the alternate panel, changing the actor animation at zero opacity. */
+void func_151DF1BC(void) {
+    s32 opacity;
+    s32 animation;
+    struct127 *actor;
+    struct127 *volatile found;
+
+    found = (struct127 *)func_15083E90(9);
+    if (D_800E0A96 != -1) {
+        opacity = D_800E0A95 - ((u32)D_800BE9E4 << 5);
+        if (opacity <= 0) {
+            opacity = 0;
+            D_8008FEF8 = (D_8008FEF8 == 0);
+            if (!D_8008FEF8) {
+                animation = 14;
+                func_1001263C(((u32)func_150ADA20() % 2) + 200, 32000, 64);
+            } else {
+                animation = 15;
+                func_1001263C(((u32)func_150ADA20() % 3) + 190, 32000, 64);
+            }
+            actor = found;
+            if (actor != NULL) {
+                actor->unk232 = animation;
+                D_800D154C = actor;
+                D_800C3E78 = D_800D154C - D_800CC2D0;
+                /* The animation ID slot now holds the resolved animation. */
+                animation = func_1507BB28(0, actor->unk232);
+                actor = found;
+                actor->unk218 = (struct216 *)animation;
+                actor->unk21C = 0;
+                actor->pad201[0] = 20;
+            }
+            D_800E0A96 = -1;
+        }
+        *(u16 *)(D_8008FDD4 + 0x20) &= ~0x30;
+    } else {
+        opacity = D_800E0A95 + ((u32)D_800BE9E4 << 5);
+        if (opacity > 255) {
+            opacity = 255;
+        }
+    }
+    D_800E0A95 = opacity;
+    opacity = (D_800E0A94 * opacity) >> 8;
+    if (opacity >= 254) {
+        opacity = 255;
+    }
+    if (!D_8008FEF8) {
+        func_151E3344(0x200200, 0, 1, (u8)opacity, 1);
+        if (D_8008FE34 == 9 && (*(u16 *)(D_8008FDD4 + 0x20) & 0xC)) {
+            func_151E7E9C();
+            func_1000DE1C(D_800E0A97, 0);
+            D_800E0A97 = func_1000EA94(D_800E0BE9);
+        }
+        if ((*(u16 *)(D_8008FDD4 + 0x20) & 0x10) && D_8008FE34 == 21 && D_8008FDE8 == 0.0f) {
+            D_800E0A96 = 1;
+            *(u16 *)(D_8008FDD4 + 0x20) &= ~0x30;
+        }
+        if (*(u16 *)(D_8008FDD4 + 0x20) & 0x20) {
+            func_15007668();
+        }
+    }
+    if (found != NULL) {
+        if (func_151F2CDC() == 1) {
+            actor = found;
+            if (!actor->unk1FF) {
+                actor->unk1FF = 1;
+            }
+        } else {
+            actor = found;
+            actor->unk1FF = 0;
+        }
+    }
+    if (D_8008FEF8) {
+        if (*(u16 *)(D_8008FDD4 + 0x20) & 0x20) D_800E0A96 = 1;
+        *(u16 *)(D_8008FDD4 + 0x20) &= ~0x20;
+        if (D_8008FEF8) {
+            func_1504332C(255, 0, 0, opacity);
+            func_15042D94(148, 20, 129, (s32)D_800AB800, 16);
+        }
+        D_800BE9EC = 0;
+        if (D_800E9D00 & 0x400000) D_800BE9EC = 1;
+        if (D_800E9D00 & 0x800000) D_800BE9EC = 2;
     }
 }
