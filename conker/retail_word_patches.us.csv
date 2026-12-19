@@ -65328,3 +65328,19 @@ game_A28B0,func_15077508,0x3C0,0x018EC821,0x010A6821,-,-,Align route lookup and 
 game_A28B0,func_15077508,0x3C4,0x8F290000,0x8DAF0000,-,-,Align route lookup and destination temporary registers and scheduling,,,false
 game_A28B0,func_15077508,0x3C8,0x440B3000,0x44193000,-,-,Align route lookup and destination temporary registers and scheduling,,,false
 game_A28B0,func_15077508,0x3D0,0xA52B000C,0xA5F9000C,-,-,Align route lookup and destination temporary registers and scheduling,,,false
+game_70200,func_15042ECC,0x004,0xAFB3002C,0xAFB40030,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x010,0x00A09825,0x00A0A025,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x028,0xAFB40030,0xAFB3002C,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x050,0x3C140000,0x3C130000,R_MIPS_HI16:D_80085CC0,R_MIPS_HI16:D_80085CC0,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x054,0x26940004,0x26730004,R_MIPS_LO16:D_80085CC0,R_MIPS_LO16:D_80085CC0,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x0D4,0x02831021,0x02631021,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x124,0x02684821,0x02884821,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x138,0x02802825,0x02602825,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x164,0x026C6821,0x028C6821,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x1B8,0x0278C821,0x0298C821,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x1CC,0x02802825,0x02602825,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x224,0x026B6021,0x028B6021,-,-,Exchange text argument and format scratch registers,,,false
+game_70200,func_15042ECC,0x27C,0x3C080000,0x8FA20048,R_MIPS_HI16:D_800CBD74,-,Schedule line pointer reload before loop branch and preserve branch target,,,false
+game_70200,func_15042ECC,0x280,0x5320FF8B,0x3C080000,-,R_MIPS_HI16:D_800CBD74,Schedule line pointer reload before loop branch and preserve branch target,,,false
+game_70200,func_15042ECC,0x284,0x92430000,0x5320FF8A,-,-,Schedule line pointer reload before loop branch and preserve branch target,,,false
+game_70200,func_15042ECC,0x288,0x8FA20048,0x92430000,-,-,Schedule line pointer reload before loop branch and preserve branch target,,,false

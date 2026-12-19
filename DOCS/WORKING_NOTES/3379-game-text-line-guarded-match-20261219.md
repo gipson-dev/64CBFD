@@ -1,0 +1,9 @@
+# Note 3379 - Formatted text lines
+
+The two callers `func_15042D94` and `func_15042E3C` pass a format pointer and a buffer of 16 argument words. Their code and relocations are unchanged. The builder allocates 92-byte records, links them at the tail, and copies the active text style. The highlight command consumes the next format byte and one argument. A highlighted line uses white RGB and skips the usual 11-unit advance.
+
+The four-byte prefix at 0x80085CC0 precedes the conversion scratch at 0x80085CC4. Floating conversions dereference a pointer to a float and promote it to double. Two empty strings occupy the o32 argument registers, placing the double at SP + 16. All 51 switch targets at 0x80098B98 agree with retail.
+
+The original placeholder symbol was 16 bytes. The replacement occupies the 1,008-byte slot at ROM 0x7037C. Twelve guards exchange the saved registers for the argument buffer and conversion scratch. Four reorder the line pointer reload across the loop branch and preserve its destination. The independent prediction includes eight adjacent symbol-table pair exchanges. The isolated Make and production ELF both match SHA-256 `0831f94874a3c007c295695733fbaf90c2a35f23f0dbaf34165f94441cf23333`. The audit preserved 5,925 other functions, 1,454 other objects and 189,088 protected bytes.
+
+Tools commit `33b1d282` verifies the installed code and table and reverses the guards for 256 guest comparisons. The cases reached 249 retail words and covered empty input, multiple lines, existing tails, allocation failures, anchored scaling, highlighting, numeric and string conversions and escaped percent signs. The private 32-bit harness checked the same cases at -O0 and -O2. Both harnesses model allocator and formatting calls. Malformed input and live gameplay were outside these checks.
