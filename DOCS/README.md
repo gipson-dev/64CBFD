@@ -1,5 +1,9 @@
 # Documentation
 
+## Moving trail - 2026-12-19
+
+[Note 3423](WORKING_NOTES/3423-game-moving-trail-match-20261219.md) records the direct C match of `func_150F78B4`. Production reached 5,375 / 5,513 (97.50%) with 138 Game differences remaining.
+
 ## Clipped ribbon - 2026-12-19
 
 [Note 3422](WORKING_NOTES/3422-game-clipped-ribbon-match-20261219.md) records the guarded C match of `func_151019C4`. Production reached 5,374 / 5,513 (97.48%) with 139 Game differences remaining.

@@ -66788,3 +66788,13 @@ generated_12DAB0,func_151019C4,0x3B8,0x240207C0,0xA5F90000,-,-,Schedule vertex c
 generated_12DAB0,func_151019C4,0x3BC,0xA5F90000,0xC7A60070,-,-,Schedule vertex conversion before the texture wrap loop and retain branch targets,,,false
 generated_12DAB0,func_151019C4,0x3C0,0xC7A60070,0x8FA900C8,-,-,Schedule vertex conversion before the texture wrap loop and retain branch targets,,,false
 generated_12DAB0,func_151019C4,0x3C4,0x8FA900C8,0x240207C0,-,-,Schedule vertex conversion before the texture wrap loop and retain branch targets,,,false
+generated_124920,func_150F78B4,0x260,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BC4,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x280,0xC4260018,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BC4,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x284,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BC8,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x29C,0xC420001C,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BC8,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x300,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BCC,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x304,0xC4300020,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BCC,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x374,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BD0,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x378,0xC43C0024,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BD0,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x388,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BD4,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x3B4,0xC4380028,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BD4,Bind verified moving trail literal,,,false

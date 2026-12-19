@@ -11,9 +11,7 @@ extern u8 D_800A1C40[][2];
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_124920/func_150F7470.s")
 
-s32 func_150F78B4() {
-    return 0;
-}
+s32 func_150F78B4(u8 *actor);
 
 #include <math.h>
 
@@ -539,4 +537,134 @@ void func_150F9950(u8 *actor, u8 selector, s32 parameter) {
             func_150FF474(&origin, points, selector, parameter);
         }
     }
+}
+
+typedef struct {
+    u8 pad[56];
+    struct17 direction;
+    u8 pad44[36];
+    f32 remaining, speed;
+    u8 flags, pad71[3];
+    struct17 first, second;
+    f32 distance, age, ageStep;
+    struct17 previous, step;
+    s8 filter;
+} MovingTrail;
+typedef struct {
+    void *target;
+    u32 pad;
+    struct17 point;
+    u8 pad14[12];
+    struct17 normal;
+    u8 pad2C[45];
+    u8 kind;
+    u8 tail[22];
+} TrailContact;
+void func_1000F9D4(u16, s16, s16, s16);
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
+void func_151D4DAC(void *, u8 *, struct17 *, struct17 *, void *, s32, struct17 *, u8, s32);
+
+
+/* Advance the moving trail until contact or expiry, sampling every 70 units. */
+s32 func_150F78B4(u8 *actor) {
+    MovingTrail *trail = (MovingTrail *)(actor + 368);
+    u8 *owner;
+    s8 active = 1;
+    f32 dt;
+    f32 distance;
+    TrailContact hit;
+
+    owner = *(u8 **)(actor + 124);
+    dt = trail->remaining < D_800BE9A4 ? trail->remaining : D_800BE9A4;
+    if (*(u32 *)(actor + 136))
+        func_1000F9D4(*(u32 *)(actor + 136), *(f32 *)(actor + 56), *(f32 *)(actor + 60),
+                      *(f32 *)(actor + 64));
+    distance = trail->speed * dt;
+    if (trail->flags & 2) {
+        func_15081690(owner, *(f32 *)(actor + 56), *(f32 *)(actor + 60), *(f32 *)(actor + 64),
+                      trail->direction.unk0, trail->direction.unk4, trail->direction.unk8, &hit, distance, 1,
+                      0, !(trail->flags & 4), trail->filter, 0, 0);
+        if (hit.kind >= 2) {
+            func_151D4DAC(hit.target, owner, &hit.point, &hit.normal, &hit, 26, &trail->direction, actor[12],
+                          actor[1]);
+            if (trail->flags & 1)
+                func_150F7F8C(&hit.point, actor[12], actor[1]);
+            active = 0;
+        }
+    }
+    *(f32 *)(actor + 56) += *(f32 *)(actor + 68) * dt;
+    *(f32 *)(actor + 60) += *(f32 *)(actor + 72) * dt;
+    *(f32 *)(actor + 64) += *(f32 *)(actor + 76) * dt;
+    if (active == 1) {
+        trail->remaining -= D_800BE9A4;
+        if (trail->remaining <= 0.0f) {
+            active = 0;
+            if (trail->flags & 1)
+                func_150F7F8C((struct17 *)(actor + 56), actor[12], actor[1]);
+        }
+    }
+    {
+        f32 count;
+        trail->distance += distance;
+        trail->age += dt;
+        count = trail->distance * 0.01428571436f;
+        if (count > 1.0f) {
+            TrailRequest150F81BC request;
+            TrailPayload150F81BC payload;
+            payload.first = trail->first;
+            payload.second = trail->second;
+            payload.y = payload.z = 8.318000793f;
+            payload.x = 0.4670000076f;
+            request.kind = 0x7A;
+            request.mode = 0;
+            request.type = 0x4404;
+            request.life = 10;
+            request.user = 0;
+            request.phase = 0;
+            request.color[0] = 255;
+            request.color[1] = 255;
+            request.color[2] = 255;
+            request.color[3] = 255;
+            request.zero14 = request.zero18 = 0.0f;
+            request.reference = D_800A5480;
+            request.scale.unk0 = 1.0f;
+            request.scale.unk4 = 1.0f;
+            request.scale.unk8 = 1.0f;
+            request.flags = 0xCC0008;
+            request.alpha = 255;
+            request.zero46 = 0;
+            request.mask = 6;
+            request.zero48 = 0;
+            request.value4C = 255;
+            request.zero50 = 0;
+            do {
+                u8 *child;
+                payload.angle = 4.712388992f;
+                payload.remaining = 27.0f - trail->age;
+                request.position = trail->previous;
+#if defined(__sgi) && !defined(__GNUC__)
+                request.opacity = (u8)(u32)(payload.remaining * 6.481481552f);
+#else
+                /* The guest conversion yields all ones for invalid unsigned input. */
+                {
+                    f32 opacity = payload.remaining * 6.481481552f;
+                    request.opacity = opacity > -1.0f && opacity < 4294967296.0f ? (u8)(u32)opacity : 255;
+                }
+#endif
+                child = func_1513D2F0(&request, (s32)D_800A4AA0, 0x24, 0, 0, 33, 0, 0, 0, 0x2C, actor[0xC],
+                                      actor[1]);
+                if (child) {
+                    memcpy(child + 0x110, &payload, sizeof(payload));
+                }
+
+                trail->distance -= 70.0f;
+                trail->age -= trail->ageStep;
+                trail->previous.unk0 += trail->step.unk0;
+                trail->previous.unk4 += trail->step.unk4;
+                trail->previous.unk8 += trail->step.unk8;
+                count -= 1.0f;
+            } while (count > 1.0f);
+        }
+    }
+    return active;
 }
