@@ -555,136 +555,106 @@ s32 func_1513D594(s32 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, s16 ar
 void func_1513D668(s32 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, s16 arg6, f32 arg7, f32 arg8, s32 arg9, s32 argA, u8 argB, s32 argC, u8 argD, s32 argE) {
     func_1513D594(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, argA, 0, 0, argB, argC, argD, argE);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_169510/func_1513D6FC.s. */
-s32 func_1513D6FC(struct211 *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
-    return 0;
+extern f32 sqrtf(f32);
+#pragma intrinsic (sqrtf)
+s32 func_1510E388(void *, void *, f32 *, f32 *);
+s32 func_15144E80(s16 *, struct17 *, struct17 *, struct17 *);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+
+/* Construct the two axes of a textured quad on a surface. The slope
+ * path uses the original half-unit vertical bias on both axes. */
+s32 func_1513D6FC(struct211 *out, s16 angle, f32 width, f32 height,
+                  s32 indirect, s32 packed, u8 useSlopes) {
+    f32 slopeX, slopeZ;
+    f32 sine, cosine;
+    f32 widthX, widthZ, heightZ, heightX;
+    s32 pad[4]; /* Preserve the retail slope scratch offsets. */
+    f32 riseX, factorX;
+    volatile f32 riseZ; /* Spill the vertical contribution across the zero case. */
+    f32 factorZ;
+    f32 axisSin, axisCos;
+    struct17 first, second, normal;
+    f32 length, inverse;
+    f32 a, b;
+    s32 tail; /* Keep the 0xC0 frame with the two vector arrays. */
+    f32 zRise, numerator, denominator;
+
+    if (useSlopes) {
+        sine = func_151423D8(angle - 64);
+        cosine = func_151423D8(angle);
+        widthX = width * cosine;
+        heightZ = height * cosine;
+        if (!func_1510E388((void *)indirect, (void *)packed, &slopeX, &slopeZ)) {
+            return 0;
+        }
+        heightX = height * sine;
+        zRise = heightZ * slopeZ;
+        numerator = fabsf(heightZ);
+        denominator = sqrtf(heightZ * heightZ + zRise * zRise);
+        if (heightX != 0.0f) {
+            riseX = heightX * slopeX;
+            factorX = fabsf(heightX) / sqrtf(heightX * heightX + riseX * riseX);
+        } else {
+            riseX = 0.0f;
+            factorX = 0.0f;
+        }
+        if (heightZ != 0.0f) {
+            riseZ = zRise;
+            factorZ = numerator / denominator;
+        } else {
+            riseZ = 0.0f;
+            factorZ = 0.0f;
+        }
+        out->unk0 = factorX * heightX;
+        out->unk8 = factorZ * heightZ;
+        out->unk4 = factorX * riseX + factorZ * riseZ + 0.5f;
+        widthZ = -(width * sine);
+        zRise = widthZ * slopeZ;
+        numerator = fabsf(widthZ);
+        denominator = sqrtf(widthZ * widthZ + zRise * zRise);
+        if (widthX != 0.0f) {
+            riseX = widthX * slopeX;
+            factorX = fabsf(widthX) / sqrtf(widthX * widthX + riseX * riseX);
+        } else {
+            riseX = 0.0f;
+            factorX = 0.0f;
+        }
+        if (widthZ != 0.0f) {
+            riseZ = zRise;
+            factorZ = numerator / denominator;
+        } else {
+            riseZ = 0.0f;
+            factorZ = 0.0f;
+        }
+        out->unkC = factorX * widthX;
+        out->unk10 = factorX * riseX + factorZ * riseZ + 0.5f;
+        out->unk14 = factorZ * widthZ;
+        return 1;
+    } else {
+        axisSin = func_151423D8(angle - 64);
+        axisCos = func_151423D8(angle);
+        if (!func_15144E80((s16 *)packed, &first, &second, &normal)) {
+            return 0;
+        }
+        if (!func_15145128(&first, &first, &length, &inverse)) {
+            return 0;
+        }
+        if (!func_15145128(&second, &second, &length, &inverse)) {
+            return 0;
+        }
+        a = width * axisCos;
+        b = width * axisSin;
+        out->unk0 = a * first.unk0 + b * second.unk0;
+        out->unk4 = a * first.unk4 + b * second.unk4;
+        out->unk8 = a * first.unk8 + b * second.unk8;
+        a = -height * axisSin;
+        b = height * axisCos;
+        out->unkC = a * first.unk0 + b * second.unk0;
+        out->unk10 = a * first.unk4 + b * second.unk4;
+        out->unk14 = a * first.unk8 + b * second.unk8;
+    }
+    return 1;
 }
-// s32 func_1513D6FC(struct211 *arg0, s16 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
-//     f32 spBC;
-//     f32 spB8;
-//     f32 spB4;
-//     s32 spB0;
-//     f32 spAC;
-//     s32 spA8;
-//     f32 spA4;
-//     s32 spA0;
-//     s32 sp9C;
-//     s32 sp98;
-//     s32 sp94;
-//     s32 sp90;
-//     f32 sp8C;
-//     f32 sp88;
-//     f32 sp84;
-//     s32 sp80;
-//     f32 sp7C;
-//     f32 sp78;
-//     f32 sp74;
-//     f32 sp70;
-//     f32 sp6C;
-//     f32 sp68;
-//     f32 sp64;
-//     f32 sp60;
-//     s32 sp5C;
-//     s32 sp58;
-//     s32 sp54; // ?
-//     s32 sp50; // ?
-//     s32 sp4C; // ?
-//     s32 sp48; // ?
-//     s32 sp44; // ?
-//     s32 sp40; // ?
-//     s32 sp3C; // ?
-//     s32 sp38; // ?
-//     s32 sp34; // ?
-//     s32 sp30; // ?
-//     f32 sp2C;
-//     f32 sp28;
-//     f32 sp24;
-//
-//     f32 temp_f0;
-//     f32 temp_f16;
-//     f32 temp_f18;
-//     f32 phi_f12;
-//     f32 phi_f14;
-//     f32 phi_f12_2;
-//
-//     if (arg6 != 0) {
-//         spB4 = func_151423D8(arg1 - 64);
-//         temp_f0 = func_151423D8(arg1);
-//         spAC = arg2 * temp_f0;
-//         spA4 = arg3 * temp_f0;
-//         if (func_1510E388(arg4, arg5, &spBC, &spB8) == 0) {
-//             return 0;
-//         }
-//         temp_f18 = spA4 * spB8;
-//         sp2C = fabsf(spA4);
-//         temp_f16 = arg3 * spB4;
-//         sp28 = sqrtf((spA4 * spA4) + (temp_f18 * temp_f18));
-//         if (temp_f16 != 0.0f) {
-//             sp8C = temp_f16 * spBC;
-//             sp88 = fabsf(temp_f16) / sqrtf((temp_f16 * temp_f16) + (sp8C * sp8C));
-//         } else {
-//             sp8C = 0.0f;
-//             sp88 = 0.0f;
-//         }
-//         if (spA4 != 0.0f) {
-//             sp84 = temp_f18;
-//             phi_f12 = sp2C / sp28;
-//         } else {
-//             sp84 = 0.0f;
-//             phi_f12 = 0.0f;
-//         }
-//         arg0->unk0 = sp88 * temp_f16;
-//         arg0->unk8 = phi_f12 * spA4;
-//         arg0->unk4 = (sp88 * sp8C) + (phi_f12 * sp84) + 0.5f;
-//         temp_f18 = -(arg2 * spB4);
-//         temp_f16 = temp_f18 * spB8;
-//         sp28 = fabsf(temp_f18);
-//         sp2C = temp_f16;
-//         sp24 = sqrtf((temp_f18 * temp_f18) + (temp_f16 * temp_f16));
-//         if (spAC != 0.0f) {
-//             temp_f0 = spAC * spBC;
-//             sp8C = temp_f0;
-//             phi_f14 = fabsf(spAC) / sqrtf((spAC * spAC) + (temp_f0 * temp_f0));
-//         } else {
-//             sp8C = 0.0f;
-//             sp88 = 0.0f;
-//             phi_f14 = 0.0f;
-//         }
-//         if (temp_f18 != 0.0f) {
-//             sp84 = sp2C;
-//             phi_f12_2 = sp28 / sp24;
-//         } else {
-//             sp84 = 0.0f;
-//             phi_f12_2 = 0.0f;
-//         }
-//         arg0->unkC = phi_f14 * spAC;
-//         arg0->unk14 = phi_f12_2 * temp_f18;
-//         arg0->unk10 = (phi_f14 * sp8C) + (phi_f12_2 * sp84) + 0.5f;
-//     } else {
-//         sp7C = func_151423D8(arg1 - 64);
-//         sp78 = func_151423D8(arg1);
-//         if (func_15144E80(arg5, &sp6C, &sp60, &sp54) == 0) {
-//             return 0;
-//         }
-//         if (func_15145128(&sp6C, &sp6C, &sp50, &sp4C) == 0) {
-//             return 0;
-//         }
-//         if (func_15145128(&sp60, &sp60, &sp50, &sp4C) == 0) {
-//             return 0;
-//         }
-//         temp_f0 = arg2 * sp78;
-//         temp_f18 = arg2 * sp7C;
-//         arg0->unk0 = (temp_f0 * sp6C) + (temp_f18 * sp60);
-//         arg0->unk4 = (temp_f0 * sp70) + (temp_f18 * sp64);
-//         arg0->unk8 = (temp_f0 * sp74) + (temp_f18 * sp68);
-//         temp_f0 = -arg3 * sp7C;
-//         temp_f18 = arg3 * sp78;
-//         arg0->unkC = (temp_f0 * sp6C) + (temp_f18 * sp60);
-//         arg0->unk10 = (temp_f0 * sp70) + (temp_f18 * sp64);
-//         arg0->unk14 = (temp_f0 * sp74) + (temp_f18 * sp68);
-//     }
-//     return 1;
-// }
 /* Select a per-view vertex builder and submit its quad with the actor's render state. */
 Gfx *func_1513DB00(Gfx *output, u8 *actor, s16 view) {
     s32 pad; /* Keep the sync byte and color outputs in their retail stack slots. */

@@ -65396,3 +65396,187 @@ game_18D770,func_15160E30,0x3E0,0x8E2D0014,0xA1A0002F,-,-,Align position and con
 game_18D770,func_15160E30,0x3E4,0xA1A0002F,0x8E2F0014,-,-,Align position and conversion temporaries and independent loads,,,false
 game_18D770,func_15160E30,0x3E8,0x8E2F0014,0xA1EE0009,-,-,Align position and conversion temporaries and independent loads,,,false
 game_18D770,func_15160E30,0x3EC,0xA1EE0009,0x24020001,-,-,Schedule hit and fallback returns around conversion delay NOP,,,false
+game_169510,func_1513D6FC,0x064,0x46004302,0x46004382,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x074,0xE7AC00A4,0xE7AE00A4,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x07C,0xC7AC00A4,0xC7AE00A4,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x080,0x100000D8,0x100000DB,-,-,Align exit displacement after retail success branch,,,false
+game_169510,func_1513D6FC,0x088,0xC7AA00B8,0xC7A400B8,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x08C,0x46006005,0x46007285,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x090,0xC7A800CC,0x46047482,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x094,0x460A6402,0xE7AA002C,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x098,0xE7A00038,0x460E7182,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x09C,0xC7AA00B4,0x00000000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0A0,0x460C6102,0x46129202,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0A4,0x00000000,0x46083280,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0A8,0x46108182,0xC7A800B4,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0AC,0x46062000,0xC7A600CC,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0B0,0x460A4382,0x46005104,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0B4,0x44802000,0x44805000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0B8,0xC7A600BC,0x46083402,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0BC,0x46000004,0xE7A40028,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0C0,0x460E2032,0xC7A400BC,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0C4,0xE7A00034,0x460A8032,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0C8,0x4501000C,0x00000000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0CC,0x00000000,0x4501000C,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0D0,0x46067082,0x00000000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0D4,0x46007485,0x46048302,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0D8,0x460E7202,0x46008085,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0DC,0x00000000,0x46108182,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0E0,0x46021282,0x00000000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0E4,0xE7A2008C,0x460C6202,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0E8,0x460A4000,0xE7AC008C,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0EC,0x46000004,0x46083000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0F0,0x46009103,0x46000004,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0F4,0x10000005,0x46001283,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0F8,0xE7A40088,0x10000005,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x0FC,0x44803000,0xE7AA0088,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x100,0x44804000,0x44802000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x104,0xE7A6008C,0x44803000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x108,0xE7A80088,0xE7A4008C,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x10C,0x44805000,0xE7A60088,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x110,0x00000000,0x44804000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x114,0x460A6032,0x00000000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x118,0x00000000,0x46087032,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x11C,0x45030007,0x00000000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x120,0x44804000,0x45030007,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x124,0xC7A40038,0x44805000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x128,0xC7A60034,0xC7A2002C,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x12C,0xE7B00084,0xC7A00028,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x130,0x10000004,0xE7B20084,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x134,0x46062083,0x10000004,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x138,0x44804000,0x46001303,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x13C,0x44801000,0x44805000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x140,0xE7A80084,0x44806000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x144,0xC7AA0088,0xE7AA0084,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x148,0x3C013F00,0xC7A40088,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x14C,0x460E5102,0x3C013F00,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x150,0x00000000,0x46102182,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x154,0x460C1182,0xE6060000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x158,0xE6040000,0xC7AA008C,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x15C,0xE6060008,0xC7A80088,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x160,0xC7AA008C,0xC7A60084,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x164,0xC7A80088,0x460A4102,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x168,0xC7A60084,0x00000000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x16C,0x460A4102,0x46066202,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x170,0x00000000,0x44813000,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x174,0x46061202,0x46082280,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x178,0x44813000,0x460E6202,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x17C,0x46082280,0x46065100,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x180,0x46065100,0xE6080008,-,-,Align height projection register and spill schedule,,,false
+game_169510,func_1513D6FC,0x188,0xC7AA00B4,0xC7A600B4,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x18C,0xC7A800C8,0xC7AA00C8,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x190,0xC7A600B8,0xC7A800B8,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x194,0x460A4402,0x46065482,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x198,0xC7AA00AC,0x46009487,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x19C,0x46008407,0x46089082,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1A0,0x46068482,0x46009105,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1A4,0x46008005,0x46129282,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1A8,0x44803000,0xE7A40028,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1AC,0x46108102,0x46021182,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1B0,0xE7A00038,0xE7A2002C,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1B4,0x46065032,0x46065100,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1B8,0x46129202,0x44803000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1BC,0x46082000,0xC7AA00AC,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1C0,0x46000004,0x46002204,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1C4,0x4501000F,0xC7A400BC,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1C8,0xE7A00034,0x46065032,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1CC,0xC7A400BC,0xE7A80024,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1D0,0xE7B20024,0x4501000C,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1D4,0x46005485,0x00000000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1D8,0x46045082,0x46045302,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1DC,0x00000000,0x46005085,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1E0,0x460A5202,0x46005406,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1E4,0x00000000,0x460A5202,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1E8,0x46021182,0x00000000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1EC,0xE7A2008C,0x460C6182,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1F0,0x46064000,0xE7AC008C,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1F4,0x46000004,0x46064000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1F8,0x46009383,0x46000004,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x1FC,0x10000005,0x10000006,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x200,0xC7B20024,0x46001383,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x20C,0xE7AA008C,0xC7B000AC,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x210,0xE7AE0088,0xE7AA008C,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x214,0x44804000,0xE7AE0088,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x218,0x00000000,0x44804000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x21C,0x46088032,0x46107282,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x220,0x00000000,0xC7A6002C,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x224,0x45030007,0x46089032,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x228,0x44802000,0x00000000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x22C,0xC7A60038,0x45030007,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x230,0xC7AA0034,0x44806000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x234,0xE7B20084,0xC7A20028,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x238,0x10000004,0xC7A00024,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x23C,0x460A3083,0xE7A60084,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x240,0x44802000,0x10000004,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x244,0x44801000,0x46001303,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x248,0xE7A40084,0x44806000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x24C,0xC7A800AC,0x00000000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x250,0x3C013F00,0xE7AC0084,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x254,0x24020001,0xE60A000C,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x258,0x46087182,0xC7A4008C,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x25C,0xE606000C,0xC7A60084,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x260,0xC7AA008C,0x3C013F00,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x264,0xC7A80084,0x46047202,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x268,0x460A7102,0x00000000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x26C,0x00000000,0x46066282,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x270,0x46081182,0x44813000,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x274,0x44814000,0x460A4100,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x278,0x46062280,0x46126282,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x27C,0x46101182,0x46062200,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x280,0x46085100,0xE60A0014,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x284,0xE6060014,0xE6080010,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x288,0x10000056,0x10000059,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x28C,0xE6040010,0x24020001,-,-,Schedule width projection and zero paths across independent products,,,false
+game_169510,func_1513D6FC,0x2C4,0x27A5006C,0x27A4006C,-,-,Align normalization argument registers,,,false
+game_169510,func_1513D6FC,0x2C8,0x10000046,0x10000049,-,-,Align exit displacement after retail success branch,,,false
+game_169510,func_1513D6FC,0x2D0,0x00A02025,0x00802825,-,-,Align normalization argument registers,,,false
+game_169510,func_1513D6FC,0x2E4,0x27A50060,0x27A40060,-,-,Align normalization argument registers,,,false
+game_169510,func_1513D6FC,0x2E8,0x1000003E,0x10000041,-,-,Align exit displacement after retail success branch,,,false
+game_169510,func_1513D6FC,0x2F0,0x00A02025,0x00802825,-,-,Align normalization argument registers,,,false
+game_169510,func_1513D6FC,0x304,0xC7B20078,0xC7B0007C,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x308,0x10000036,0x10000039,-,-,Align exit displacement after retail success branch,,,false
+game_169510,func_1513D6FC,0x310,0xC7AA00C8,0xC7B20078,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x314,0xC7B0007C,0xC7A400C8,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x318,0xC7A8006C,0xC7A6006C,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x31C,0x46125002,0xC7AA0060,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x320,0xC7A60060,0x46122002,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x324,0x24020001,0x00000000,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x328,0x46105082,0x46102082,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x330,0x46080102,0x46060202,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x338,0x46061282,0x460A1102,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x33C,0x460A2200,0x46044180,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x340,0xE6080000,0xE6060000,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x344,0xC7A60070,0xC7AA0070,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x348,0xC7AA0064,0xC7A40064,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x34C,0x46060102,0x460A0202,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x354,0x460A1202,0x46041182,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x358,0x46082180,0x46064280,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x35C,0xE6060004,0xE60A0004,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x360,0xC7AA0074,0xC7A40074,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x364,0xC7A80068,0xC7A60068,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x368,0x460A0102,0x46040202,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x370,0x46081182,0x46061282,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x374,0x46062280,0x460A4100,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x378,0xE60A0008,0xE6040008,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x37C,0xC7A800CC,0xC7A600CC,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x380,0xC7A6006C,0xC7AA006C,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x384,0x46004107,0x46003207,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x388,0x46102302,0x46104302,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x38C,0xC7A40060,0xC7A80060,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x390,0x46124382,0x46123382,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x398,0x46066282,0x460A6102,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3A0,0x46047202,0x46087182,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3A4,0x46085180,0x46062280,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3A8,0xE606000C,0xE60A000C,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3AC,0xC7A40070,0xC7A80070,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3B0,0xC7A80064,0xC7A60064,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3B4,0x46046282,0x46086102,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3BC,0x46087182,0x46067282,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3C0,0x46065100,0x460A2200,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3C4,0xE6040010,0xE6080010,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3C8,0xC7A80074,0xC7A60074,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3CC,0xC7A60068,0xC7AA0068,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3D0,0x46086282,0x46066102,-,-,Schedule triangle basis loads and rotate floating temporaries,,,false
+game_169510,func_1513D6FC,0x3D8,0x46067102,0x460A7202,-,-,Restore success branch and repeated return constant after final component,0x46082180,,false
+game_169510,func_1513D6FC,0x3DC,0x46045200,0xE6060014,-,-,Restore success branch and repeated return constant after final component,0x10000002,,false
+game_169510,func_1513D6FC,0x3E0,0xE6080014,0x24020001,-,-,Restore success branch and repeated return constant after final component,0x24020001,,false

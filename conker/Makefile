@@ -272,6 +272,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game_33990.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A00_ga
 $(BUILD_DIR)/$(SRC_DIR)/game/entrypoint.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A30_game
 $(BUILD_DIR)/$(SRC_DIR)/game_433F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_800966C0_game
 $(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009B884_game
+# Use the floating constant profile only for the quad basis builder.
+$(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: private QUAD_BASIS := -Wo,-no_const_in_reg
+$(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A5188_game
 # Actor classification emits the original two-table pool at one fixed anchor.
 $(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A5218_game
@@ -503,10 +506,11 @@ $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../to
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $(BUILD_DIR)/$<)
+	$(if $(QUAD_BASIS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(QUAD_BASIS) $(MIPSBIT) -o $@.basis.compact $(BUILD_DIR)/$<)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $(if $(HUD_UPDATE),$@.hud.compact) $@.padded.s
+	rm -f $@.compact $(if $(HUD_UPDATE),$@.hud.compact) $(if $(QUAD_BASIS),$@.basis.compact) $@.padded.s
 endif
 endif
 
