@@ -66738,3 +66738,22 @@ generated_138520,func_1510BF60,0x534,0x0002C903,0x00041103,-,-,Return vertex cou
 generated_138520,func_1510BF60,0x538,0x03201025,0x03201025,-,-,Return vertex count directly in v0,,,true
 game_3DF10,func_15010A60,0x148,0x27B300A4,0x27B300A0,-,-,Place the temporary XYZ copy in the retail 16-byte stack slot below the owner pointer,,,false
 game_3DF10,func_15010A60,0x434,0x01C22021,0x004E2021,-,-,Preserve companion payload base plus offset operand order,,,false
+generated_EDE60,func_150C0C38,0x0C8,0x24050001,0x2413FFFF,-,-,Schedule the independent sentinel and emit initializers,,,false
+generated_EDE60,func_150C0C38,0x0D8,0x2413FFFF,0x24050001,-,-,Schedule the independent sentinel and emit initializers,,,false
+generated_EDE60,func_150C0C38,0x214,0x44806000,0x00000000,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x23C,0xA7A9009E,0xE7A200C8,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x240,0xA7AA00A0,0xE7A200CC,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x244,0xAFAB00D8,0xE7A200D0,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x248,0xA3AC00E0,0xE7A200D4,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x24C,0xA3AD00E1,0xA7A9009E,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x250,0xA3B300E2,0xA7AA00A0,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x254,0xA3A000E3,0xAFAB00D8,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x258,0xA3B300E4,0xA3AC00E0,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x25C,0xA3A000E5,0xA3AD00E1,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x260,0xAFB0007C,0xA3B300E2,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x264,0xE7A200C8,0xA3A000E3,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x268,0xE7A200D4,0xA3B300E4,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x26C,0xE7AC00CC,0xA3A000E5,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x270,0xE7AC00D0,0xAFB0007C,-,-,Share positive zero in f2 and group acceleration stores before callback setup,,,false
+generated_EDE60,func_150C0C38,0x454,0xAFA7005C,0xAFA70060,-,-,Use free stack slot 96 for the entry offset across memcpy,,,false
+generated_EDE60,func_150C0C38,0x458,0x8FA7005C,0x8FA70060,-,-,Use free stack slot 96 for the entry offset across memcpy,,,false

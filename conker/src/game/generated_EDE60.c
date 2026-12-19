@@ -70,8 +70,165 @@ u8 *func_150C0AC0(u8 *descriptor, u8 slot, s32 context) {
     return allocation.result;
 }
 
-s32 func_150C0C38() {
-    return 0;
+extern f32 D_800BE9A4, D_800A01C0;
+extern s32 D_800BE9E4;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+f32 func_151423D8(u8);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+typedef struct {
+    f32 x, y, z;
+} TrailVec;
+typedef struct {
+    u8 *actor;
+    s16 next, pad;
+} TrailEntry;
+typedef struct {
+    u8 header[24];
+    TrailVec *pos;
+    u32 retained1C;
+    u8 *source;
+    u8 identity, pad25[3];
+    f32 rate;
+    s16 capacity, timer;
+    u8 flags, pad31[3];
+    f32 lastX, lastZ, count;
+    TrailEntry *entries;
+    s16 active, freeHead;
+} TrailOwner;
+typedef struct {
+    u32 flags, mask;
+    s16 code, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba[4], tint[4], opacity, palette;
+    s16 start, end, duration;
+    f32 scale, width, height;
+    TrailVec position, velocity, acceleration;
+    f32 field54;
+    u32 renderFlags;
+    u32 retained5C;
+    s8 callbacks[6];
+    u8 retained66[10];
+} TrailEffect;
+void func_150C0C38(TrailOwner *owner) {
+    TrailOwner *self = owner;
+    u8 remove = 0;
+    TrailVec pos;
+    s32 cursor;
+    TrailEffect p;
+    TrailOwner *payload;
+    s32 index;
+    u8 emit;
+    u8 angle;
+    f32 speed, x, z;
+    if (!(owner->flags & 2)) {
+        if (!*(u32 *)owner->source)
+            remove = 1;
+        if (owner->identity != owner->source[59])
+            remove = 1;
+        pos.x = *(f32 *)(owner->source + 20);
+        pos.y = *(f32 *)(owner->source + 384);
+        pos.z = *(f32 *)(owner->source + 28);
+    } else {
+        memcpy(&pos, owner->pos, 12);
+        pos.y -= 65.0f;
+    }
+    emit = 1;
+    if (!remove) {
+        /* Move existing children even when the source cannot emit. */
+        cursor = owner->active;
+        while (cursor != -1) {
+            *(TrailVec *)(owner->entries[cursor].actor + 64) = pos;
+            cursor = owner->entries[cursor].next;
+        }
+        if ((owner->flags & 4) && *(u16 *)(owner->source + 132) != 29 &&
+            *(u16 *)(owner->source + 132) != 30)
+            emit = 0;
+        if (*(f32 *)(owner->source + 60) < 3.0f)
+            emit = 0;
+        if ((pos.x != owner->lastX || pos.z != owner->lastZ) && emit) {
+            owner->count += owner->rate * D_800BE9A4;
+            if (owner->count > 1.0f) {
+                p.palette = 108;
+                p.code = 0x5103;
+                p.flags = 0x200005;
+                p.mask = 0x1f0600;
+                p.zero0C = 0;
+                p.zero10 = 0;
+                p.rgba[3] = 255;
+                p.opacity = 255;
+                p.acceleration.x = 0;
+                p.acceleration.y = 0.0f;
+                p.acceleration.z = 0.0f;
+                p.field54 = 0;
+                p.start = 30;
+                p.end = 8;
+                p.renderFlags = 0x80de01;
+                p.callbacks[0] = 8;
+                p.callbacks[1] = 6;
+                p.callbacks[2] = -1;
+                p.callbacks[3] = 0;
+                p.callbacks[4] = -1;
+                p.callbacks[5] = 0;
+                payload = owner;
+                while (owner->count > 1.0f && self->freeHead != -1) {
+                    index = owner->freeHead;
+                    angle = func_150ADA20() & 255;
+                    x = func_151423D8(angle - 64);
+                    z = func_151423D8(angle);
+                    speed = func_150ADA68() * 33.0f + 40.0f;
+                    p.tint[0] = 82;
+                    p.tint[1] = 107;
+                    p.tint[2] = 151;
+                    p.rgba[0] = 135;
+                    p.rgba[1] = 107;
+                    p.rgba[2] = 151;
+                    p.tint[3] = (u32)func_150ADA20() % 121 + 80;
+                    p.width = p.height = func_150ADA68() * 17.0f + 67.0f;
+                    p.position = pos;
+                    p.velocity.x = speed * x;
+                    p.velocity.y = 0.0f;
+                    p.velocity.z = speed * z;
+                    p.renderFlags &= ~192;
+
+/* Retail draws the 0x80 bit first. Sequence both draws explicitly on native hosts. */
+#if defined(__GNUC__)
+                    {
+                        u32 flips = (func_150ADA20() & 1) ? 128 : 0;
+                        if (func_150ADA20() & 1)
+                            flips |= 64;
+                        p.renderFlags |= flips;
+                    }
+#else
+                    p.renderFlags |= ((func_150ADA20() & 1) ? 64 : 0) | ((func_150ADA20() & 1) ? 128 : 0);
+#endif
+                    p.lifetime = p.duration = (u32)func_150ADA20() % 22 + 70;
+                    p.scale = D_800A01C0;
+                    owner->entries[index].actor =
+                        func_15130280(&p, 1, NULL, sizeof(payload), owner->header[12], owner->header[1]);
+                    if (owner->entries[index].actor) {
+                        memcpy(owner->entries[index].actor + 168, &payload, sizeof(payload));
+                        owner->freeHead = owner->entries[index].next;
+                        owner->entries[index].next = owner->active;
+                        owner->active = index;
+                    }
+                    owner->count -= 1.0f;
+                }
+                /* Discard excess whole steps when the free chain is empty. */
+                while (owner->count > 1.0f)
+                    owner->count -= 1.0f;
+            }
+        }
+        owner->lastX = pos.x;
+        owner->lastZ = pos.z;
+    }
+    if (owner->flags & 1) {
+        owner->timer -= D_800BE9E4;
+        if (owner->timer < 0)
+            remove = 1;
+    }
+    if (remove)
+        func_1516972C(owner);
 }
 
 typedef struct { void *actor; s16 next; s16 unused; } OwnerChainEntry150C1198;

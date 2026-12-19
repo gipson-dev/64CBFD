@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Trail emitter - 2026-12-19
+
+[Note 3420](WORKING_NOTES/3420-game-trail-emitter-match-20261219.md) records the guarded C match of `func_150C0C38`. Production reached 5,372 / 5,513 (97.44%) with 141 Game differences remaining.
+
 ## Multiplayer slot menu - 2026-12-19
 
 [Note 3419](WORKING_NOTES/3419-game-multiplayer-slot-menu-match-20261219.md) records the direct C match of `func_151E1214`. Production reached 5,371 / 5,513 (97.42%) with 142 Game differences remaining.
