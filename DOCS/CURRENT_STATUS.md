@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Camera blend transition - 2026-12-18
+
+[Note 3325](WORKING_NOTES/3325-game-camera-blend-transition-match-20261218.md) covers `func_15128030` in `game_14FF90.c`.
+
+Total **5,288 / 5,526 (95.69%)**, Game **4,615 / 4,853 (95.10%)**, zero address drift. **238** Game functions remain.
+
+- [x] Check cancellation, initialization, countdown, completion and the return register.
+- [ ] Recover the height helper `func_15124C38` and verify the integrated camera in gameplay.
+
 ## Scene script dispatch - 2026-12-18
 
 [Note 3324](WORKING_NOTES/3324-game-scene-script-dispatch-match-20261218.md) covers `func_1509C440` and the adjacent switch in `generated_C98F0.c`.

@@ -128,7 +128,7 @@ void func_1511FC60(struct108 *);
 /* Camera update helpers. */
 void func_15097798(s32 view);
 void func_1510B128(s32 index, f32 offsetX, f32 offsetY, f32 scale, f32 nearFallback);
-s32 func_151287E0();
+void func_151287E0(struct108 *, f32 *, f32 *);
 s32 func_15128CB0();
 void func_1512B100(u8 *camera);
 void func_1512BB10(struct108 *camera);
@@ -160,7 +160,7 @@ s32 func_15126378();
 s32 func_15127520(CameraSoundRecord14FF90 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
 s32 func_151277B0(CameraSoundRecord14FF90 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
 s32 func_151279A0();
-s32 func_15128030();
+s32 func_15128030(struct108 *);
 void func_151283B8(struct108 *camera);
 s32 func_15128540(s32 arg0);
 
@@ -1343,9 +1343,102 @@ void func_15127FEC(struct108 *arg0, s32 arg1, s32 arg2) {
     arg0->unk800 = *(f32*)&arg0->unk2AC;
     func_1512A390(arg0);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_14FF90/func_15128030.s. */
-s32 func_15128030() {
-    return 0;
+extern f32 D_800A35A0, D_800A35A4, D_800A35A8;
+extern f32 D_800DC000, D_800DC004;
+/* Camera blend record starting at camera offset 0x7F4. */
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u16 state, unused;
+    f32 x, y, z, tx, ty, tz;
+    f32 distance, heading, unused24, endDistance, endHeading, unused30;
+    f32 shift, tilt, fraction;
+    u16 duration;
+} Blend15128030;
+
+s32 func_15128030(struct108 *c) {
+    Blend15128030 *b = (Blend15128030 *)&c->unk7F4;
+    s32 done;
+    f32 angle;
+    if (c->unk23C) {
+        *(f32 *)((u8 *)c + 0x820) = D_800A35A0;
+        *(u16 *)((u8 *)c + 0x834) = 0;
+        c->unk7F4 = 0;
+        return 0;
+    }
+    switch (b->state) {
+    case 0:
+        return 0;
+    case 1:
+        b->distance = sqrtf((c->unk2F8 - c->unk3D0->x_position) * (c->unk2F8 - c->unk3D0->x_position) +
+                            (c->unk300 - c->unk3D0->z_position) * (c->unk300 - c->unk3D0->z_position));
+        *(f32 *)((u8 *)c + 0x83C) = c->unk2FC - c->unk35C;
+        c->unk5E8 = 0.0f;
+        *(f32 *)((u8 *)c + 0x660) = 0.0f;
+        c->unk3A8 = 0.0f;
+        *(f32 *)((u8 *)c + 0x65C) = 0.0f;
+        func_15125594(c);
+        b->heading = c->unk37C;
+        func_151287E0(c, &b->shift, &b->tilt);
+        *(s16 *)((u8 *)c + 0x840) = b->duration;
+        b->fraction = 0.0f;
+        b->state = 2;
+        /* Fall through to apply the initial sample in the same frame. */
+    case 2:
+        done = *(s16 *)((u8 *)c + 0x840) == 0;
+        if (c->unk23C) {
+            b->fraction = 1.0f;
+            done = 1;
+            *(s16 *)((u8 *)c + 0x840) = 0;
+        } else {
+            b->fraction = 1.0f - (f32)*(s16 *)((u8 *)c + 0x840) / b->duration;
+        }
+        func_15123568(c);
+        b->endDistance = c->unk374;
+        *(f32 *)((u8 *)c + 0x838) = c->unk348;
+        b->tx = c->unk3D0->x_position;
+        func_15124C38((s32)c, (s32)&b->ty);
+        b->tz = c->unk3D0->z_position;
+        angle = b->endHeading;
+        while (angle < 0.0f) angle += 360.0f;
+        c->unk2A4 = c->unk3D0->x_position;
+        c->unk2A8 = c->unk3D0->y_position;
+        *(f32 *)&c->unk2AC = c->unk3D0->z_position;
+        c->unk390 = angle;
+        while (c->unk390 < -360.0f) c->unk390 += 360.0f;
+        c->unk2BC = b->x + (b->tx - b->x) * b->fraction;
+        c->unk2C0 = b->y + (b->ty - b->y) * b->fraction;
+        c->unk2C4 = b->z + (b->tz - b->z) * b->fraction;
+        if (c->unk2C != 0x40) {
+            c->unk37C = func_15048720(b->fraction, b->heading, b->endHeading);
+            c->unk39C = c->unk37C * D_800A35A4;
+        }
+        D_800DC000 = b->distance + (b->endDistance - b->distance) * b->fraction;
+        D_800DC004 = (*(f32 *)((u8 *)c + 0x838) - *(f32 *)((u8 *)c + 0x83C)) * b->fraction + *(f32 *)((u8 *)c + 0x83C);
+        c->unk5E8 = func_15048720(b->fraction, 0.0f, b->shift);
+        c->unk3A8 = func_15048720(b->fraction, 0.0f, b->tilt);
+        if (done) {
+            *(f32 *)((u8 *)c + 0x820) = D_800A35A8;
+            *(u16 *)((u8 *)c + 0x834) = 0;
+            c->unk7F4 = 0;
+            c->unk84 |= 8;
+        } else {
+            *(s16 *)((u8 *)c + 0x840) -= D_800BE9E4;
+            if (*(s16 *)((u8 *)c + 0x840) < 0) *(s16 *)((u8 *)c + 0x840) = 0;
+            return 1;
+        }
+#ifdef __GNUC__
+        /* The last angle call preserves the actor address in v0 on retail. */
+        return (s32)c->unk3D0;
+#endif
+        break;
+    }
+#ifdef __GNUC__
+    /* Unknown states leave their halfword in v0. */
+    return b->state;
+#endif
 }
 /* Dispatch the camera update selected by its sparse mode word. */
 void func_151283B8(struct108 *camera) {
@@ -1411,7 +1504,7 @@ extern void func_1512E4B0(struct108 *);
 /* Dispatch camera transitions in the original flag-priority order. */
 s32 func_15128540(s32 address) {
     if (func_151253CC((struct108 *)address)) return 1;
-    if (func_15128030(address)) return 0;
+    if (func_15128030((struct108 *)address)) return 0;
     if (*(u32 *)((u8 *)address + 0x2C) & 0x80000) {
         func_1512A360((u8 *)address);
         *(CameraPositionBits14FF90 *)((u8 *)address + 0x2BC) = *(CameraPositionBits14FF90 *)((u8 *)address + 0x2A4);

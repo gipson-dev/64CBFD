@@ -62331,3 +62331,31 @@ generated_C98F0,func_1509C440,0x2E8,0x10000022,0x10000023,-,-,Bind scene command
 generated_C98F0,func_1509C440,0x2F0,0x1000001F,0xA0A40000,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
 generated_C98F0,func_1509C440,0x2F4,0xA0A40000,0x10000020,-,-,Bind scene command switch and preserve branch delay scheduling,0x8FBF0024,,false
 generated_C98F0,func_1509C7C8,0x01C,0x8C2E0018,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Remove second table offset already included in jtbl_8009E458,,,false
+game_14FF90,func_15128030,0x05C,0x86020840,0x4480A000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x100,0x86020840,0x4480A000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x104,0x4480A000,0x02002025,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x108,0x10600007,0x86020840,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x10C,0x2C450001,0x3C013F80,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x110,0x3C013F80,0x10600006,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x114,0x44819000,0x2C450001,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x118,0x24050001,0x44819000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x11C,0xE632003C,0x24050001,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x120,0x10000011,0xE632003C,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x124,0xA6000840,0x10000011,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x128,0x96380040,0xA6000840,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x12C,0x44822000,0x96380040,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x130,0x3C014F80,0x44822000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x134,0x44984000,0x3C014F80,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x138,0x468021A0,0x44984000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x13C,0x07010004,0x468021A0,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x140,0x468042A0,0x07010004,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x144,0x44818000,0x468042A0,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x148,0x00000000,0x44818000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x14C,0x46105280,0x00000000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x150,0x460A3483,0x46105280,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x154,0x3C013F80,0x460A3483,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x158,0x44812000,0x3C013F80,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x15C,0x00000000,0x44812000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x160,0x46122201,0x00000000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x164,0xE628003C,0x46122201,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
+game_14FF90,func_15128030,0x168,0x02002025,0xE628003C,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
