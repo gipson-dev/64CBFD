@@ -438,8 +438,144 @@ Gfx *func_15132B80(Gfx *commands, void *inputActor, s16 view) {
     return commands;
 }
 
-s32 func_15132DDC() {
-    return 0;
+typedef struct {
+    s16 values[9];
+} ContactVertices;
+
+typedef struct {
+    u8 pad00[16];
+    f32 radius;
+    u8 pad14[12];
+    f32 angles[3];
+    u8 pad2C[12];
+    f32 position[3], velocity[3], spin[3], gravity;
+    u32 flags;
+    u8 pad64[15];
+    u8 floorCallback, type3Callback, wallCallback;
+    u8 pad76[154];
+    f32 height;
+    ContactVertices vertices;
+    u8 pad126[6];
+    u8 surfaceFlags, surfaceType;
+    u8 pad12E[6];
+    f32 contact[3], speed, inverseSpeed;
+    u8 hits, pad149, heading;
+} Motion15F680;
+
+typedef struct {
+    s32 mode;
+    u8 pad04[16];
+    f32 position[3];
+    u8 pad20[8];
+    f32 scale;
+    u8 pad2C[184];
+    s16 width, height;
+    u8 padE8[16];
+    s32 flags;
+    u8 padFC[80];
+    f32 xzScale, yScale;
+    u8 pad154[44];
+    f32 floorHeight;
+    u8 pad184[4];
+    s32 field188;
+    ContactVertices vertices;
+    u8 pad19E[398];
+} Probe15F680;
+
+extern f32 D_800BE9A4, D_800A386C, D_800A3870;
+extern s32 (*D_80089934[])(Motion15F680 *, f32, f32, f32, f32, ContactVertices *);
+extern s32 (*D_80089970[])(Motion15F680 *, f32, f32, f32, f32);
+extern s32 (*D_80089974[])(Motion15F680 *, Probe15F680 *, f32, f32, f32);
+struct HeightResult71820;
+struct ContextActor71820;
+s32 func_15046C80(f32 *, u16, f32, struct HeightResult71820 *);
+s32 func_15044380(f32, f32, f32, struct ContextActor71820 *, s32, s32);
+f32 func_150484A0(f32, f32);
+f32 sqrtf(f32);
+
+/* Integrate motion and let contact handlers cancel further processing. */
+s32 func_15132DDC(Motion15F680 *actor) {
+    f32 old[3];
+    f32 query[3];
+    f32 pad; /* Keep the probe at the retail stack offset. */
+    Probe15F680 probe;
+    f32 speed;
+
+    if (actor->flags & 7) memcpy(old, actor->position, 12);
+    if (actor->flags & 8) actor->velocity[1] += actor->gravity * D_800BE9A4;
+    if (actor->flags & 0x20) {
+        actor->position[0] += actor->velocity[0] * D_800BE9A4;
+        actor->position[1] += actor->velocity[1] * D_800BE9A4;
+        actor->position[2] += actor->velocity[2] * D_800BE9A4;
+    }
+    if (actor->flags & 0x40) {
+        actor->angles[0] += actor->spin[0] * D_800BE9A4;
+        actor->angles[1] += actor->spin[1] * D_800BE9A4;
+        actor->angles[2] += actor->spin[2] * D_800BE9A4;
+    }
+    if (actor->flags & 7) {
+        query[0] = actor->position[0];
+        query[1] = old[1];
+        query[2] = actor->position[2];
+        if (func_15046C80(query, 0, actor->position[1] - actor->radius,
+                          (struct HeightResult71820 *)&actor->height)) {
+            if (actor->surfaceType == 1 || (actor->surfaceType == 2 && (actor->surfaceFlags & 1))) {
+                actor->hits |= 1;
+                if (actor->flags & 0x10) {
+                    speed = sqrtf(actor->velocity[2] * actor->velocity[2] +
+                                  (actor->velocity[1] * actor->velocity[1] +
+                                   actor->velocity[0] * actor->velocity[0]));
+                    if (speed > 1.0f) {
+                        actor->hits |= 8;
+                        actor->speed = speed;
+                        actor->inverseSpeed = 1.0f / speed;
+                    }
+                }
+                if (actor->floorCallback && !D_80089934[actor->floorCallback](
+                        actor, old[0], old[1], old[2], actor->height, &actor->vertices)) return 0;
+                if (actor->flags & 0x10) memcpy(actor->contact, actor->position, 12);
+            }
+            if (actor->surfaceType == 3) {
+                actor->hits |= 2;
+                if (actor->type3Callback && !D_80089970[actor->type3Callback](
+                        actor, old[0], old[1], old[2], actor->height)) return 0;
+            }
+        }
+        if (actor->flags & 4) {
+            probe.mode = 4;
+            probe.position[0] = actor->position[0];
+            probe.position[1] = actor->position[1];
+            probe.position[2] = actor->position[2];
+            probe.field188 = 0;
+            probe.vertices = actor->vertices;
+            probe.scale = 1.0f;
+            probe.xzScale = 1.0f;
+            probe.width = actor->radius;
+            probe.yScale = 1.0f;
+            probe.height = actor->radius;
+            probe.floorHeight = (actor->surfaceFlags & 2) ? actor->height : D_800A386C;
+            probe.flags = 0;
+            if (func_15044380(old[0], old[1], old[2], (struct ContextActor71820 *)&probe, 0, 0)) {
+                actor->hits |= 4;
+                if (actor->flags & 0x10) {
+                    speed = sqrtf(actor->velocity[2] * actor->velocity[2] +
+                                  (actor->velocity[1] * actor->velocity[1] +
+                                   actor->velocity[0] * actor->velocity[0]));
+                    if (speed > 1.0f) {
+                        actor->hits |= 0x10;
+                        actor->speed = speed;
+                        actor->inverseSpeed = 1.0f / speed;
+                        actor->heading = (s32)(func_150484A0(probe.position[0] - actor->position[0],
+                                                              probe.position[2] - actor->position[2]) * D_800A3870);
+                    }
+                }
+                if (actor->wallCallback && !D_80089974[actor->wallCallback](
+                        actor, &probe, old[0], old[1], old[2])) return 0;
+                if (actor->flags & 0x10) memcpy(actor->contact, actor->position, 12);
+            }
+        }
+    }
+    return 1;
 }
 
 

@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Motion and contact - 2026-12-19
+
+[Note 3414](WORKING_NOTES/3414-game-motion-contact-match-20261219.md) records the direct C match of `func_15132DDC`. Production reached 5,366 / 5,513 (97.33%) with 147 Game differences remaining.
+
 ## Camera entry - 2026-12-19
 
 [Note 3413](WORKING_NOTES/3413-game-camera-entry-match-20261219.md) records the guarded C match of `func_1511FC60`. Production reached 5,365 / 5,513 (97.32%) with 148 Game differences remaining.
