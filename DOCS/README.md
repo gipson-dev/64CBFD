@@ -1,5 +1,9 @@
 # Documentation
 
+## Scene buffer update - 2026-12-19
+
+[Note 3377](WORKING_NOTES/3377-game-scene-buffer-direct-match-20261219.md) records the recovery of `func_150045C4`. IDO emits all 248 words directly. The production recount reached 5,331 / 5,515 (96.66%) with 184 Game functions remaining.
+
 ## Actor particle emitter - 2026-12-19
 
 [Note 3376](WORKING_NOTES/3376-game-particle-emitter-direct-match-20261219.md) covers `func_150B19E0`. IDO emits all 242 instructions directly from C. With the two zero padding words the full 976-byte slot matches. The production recount reached 5,330 / 5,515 (96.65%) with 185 Game functions remaining.
