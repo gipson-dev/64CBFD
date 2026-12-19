@@ -1,5 +1,8 @@
 # Working Notes
 
+## Vertex jobs - 2026-12-19
+
+[Note 3399](WORKING_NOTES/3399-game-vertex-jobs-match-20261219.md) records the recovery of `func_15177A94`. The production recount reached 5,352 / 5,514 (97.06%) with 162 Game functions remaining.
 ## Angle motion - 2026-12-19
 
 [Note 3398](WORKING_NOTES/3398-game-angle-motion-match-20261219.md) records the recovery of `func_1511E780`. The production recount reached 5,351 / 5,514 (97.04%) with 163 Game functions remaining.
