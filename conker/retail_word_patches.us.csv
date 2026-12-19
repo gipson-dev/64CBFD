@@ -64426,3 +64426,16 @@ generated_1A11B0,func_151742EC,0x2AC,0xAFAC0014,0xAFAA0014,-,-,Normalize capture
 generated_1A11B0,func_151742EC,0x2B4,0xAFB70018,0xAFB50018,-,-,Normalize capture register allocation and two-pass scheduling,,,false
 generated_1A11B0,func_151742EC,0x2BC,0x26310001,0x26520001,-,-,Normalize capture register allocation and two-pass scheduling,,,false
 generated_1A11B0,func_151742EC,0x2C0,0x163EFFA6,0x1657FFA7,-,-,Normalize capture register allocation and two-pass scheduling,,,false
+generated_1A89B0,func_1517D7B0,0x634,0xAFAF0048,0x8FB10054,-,-,Normalize quad batch independent pass reload and index store,,,false
+generated_1A89B0,func_1517D7B0,0x640,0x8FB10054,0xAFAF0048,-,-,Normalize quad batch independent pass reload and index store,,,false
+generated_1A89B0,func_1517D7B0,0x648,0x3C0ED9FF,0x3C19D9FF,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x64C,0x35CEFFFF,0x3739FFFF,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x650,0x24590008,0x24580008,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x654,0xAE190000,0xAE180000,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x658,0x3C0F0020,0x3C0E0020,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x65C,0xAC4F0004,0xAC4E0004,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x660,0xAC4E0000,0xAC590000,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x668,0x3C19E700,0x3C18E700,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x66C,0x24580008,0x244F0008,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x670,0xAE180000,0xAE0F0000,-,-,Normalize quad batch final geometry and sync registers,,,false
+generated_1A89B0,func_1517D7B0,0x678,0xAC590000,0xAC580000,-,-,Normalize quad batch final geometry and sync registers,,,false

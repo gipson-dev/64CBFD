@@ -1,5 +1,9 @@
 # Documentation
 
+## Quad batch renderer - 2026-12-19
+
+[Note 3345](WORKING_NOTES/3345-game-quad-batch-guarded-match-20261219.md) records the guarded match for `func_1517D7B0`. The production recount leaves 219 Game functions.
+
 ## Queued textured quad - 2026-12-19
 
 [Note 3344](WORKING_NOTES/3344-game-queued-textured-quad-direct-match-20261219.md) records the direct C match for `func_1517D074`. The production recount leaves 220 Game functions.

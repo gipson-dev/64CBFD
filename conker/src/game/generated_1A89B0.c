@@ -312,11 +312,76 @@ Gfx *func_1517D690(Gfx *displayList, u16 *pixels) {
     return displayList;
 }
 
-s32 func_1517D7B0() {
-    return 0;
+extern s32 D_800DDD20;
+extern u16 *D_800DDD24;
+Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
+
+/* Draw matching quads in groups of four, reusing the current texture when possible. */
+void func_1517D7B0(Gfx **dl, s32 pass) {
+    u32 count;
+    s32 base;
+    u32 cursor;
+    u32 i;
+    u32 mask;
+    s32 texture;
+    s16 w, h;
+
+    texture = 0xFFFF;
+    if (D_800DDD10[D_800BE9C0] == NULL) return;
+    *dl = func_1517D690(*dl, D_800DDD24);
+    if (D_800DDD20 == 0) return;
+    cursor = 0;
+    if (D_800DDD58 == 0) return;
+    gSPDisplayList((*dl)++, D_8008CFA0);
+    *dl = func_1510CDB8(*dl, 255, 255, 0);
+    for (base = 0; base < D_800DDD58; base += 4) {
+        count = D_800DDD58 - base > 4 ? 16 : (D_800DDD58 - base) * 4;
+        /* One bit per quad, indexed by its first vertex. */
+        mask = 0;
+        for (i = 0; i < count; i += 4) {
+            if (pass != D_800DDD10[D_800BE9C0][base * 4 + i + 1].v.flag) {
+                mask |= 1 << i;
+            }
+        }
+        if (mask != 0x1111) {
+            gSPVertex((*dl)++, &D_800DDD10[D_800BE9C0][base * 4], count, 0);
+            for (i = 0; i < count; i += 4) {
+                while (cursor < count && (texture != D_800DDD10[D_800BE9C0][base * 4 + cursor].v.flag ||
+                                           (mask & (1 << cursor)))) {
+                    cursor += 4;
+                }
+                if (cursor >= count && mask != 0x1111) {
+                    cursor = 0;
+                    while (mask & (1 << cursor)) cursor += 4;
+                    /* Retail reads the flag before checking the partial batch limit. */
+                    if (texture != D_800DDD10[D_800BE9C0][base * 4 + cursor].v.flag && cursor < count) {
+                        texture = D_800DDD10[D_800BE9C0][base * 4 + cursor].v.flag;
+                        w = (D_800DDD10[D_800BE9C0][base * 4 + cursor + 2].v.tc[0] + 1) >> 5;
+                        h = (D_800DDD10[D_800BE9C0][base * 4 + cursor + 2].v.tc[1] + 1) >> 5;
+                        gDPLoadTextureBlock((*dl)++, ((void **)&D_800DD478)[texture], G_IM_FMT_RGBA, G_IM_SIZ_16b, w, (h * 5 + 3) >> 2, 0,
+                            G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
+                        /* Tile 1 reads the alpha plane immediately after the color texels. */
+                        gDPSetTile((*dl)++, G_IM_FMT_I, G_IM_SIZ_4b, ((w >> 1) + 7) >> 3, (w * h) >> 2, 1, 0,
+                            G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+                        gDPSetTileSize((*dl)++, 1, 0, 0, (w - 1) << 2, (h - 1) << 2);
+                    }
+                }
+                if (cursor < count && !(mask & (1 << cursor))) {
+                    D_800DDD10[D_800BE9C0][base * 4 + cursor].v.flag =
+                    D_800DDD10[D_800BE9C0][base * 4 + cursor + 1].v.flag =
+                    D_800DDD10[D_800BE9C0][base * 4 + cursor + 2].v.flag =
+                    D_800DDD10[D_800BE9C0][base * 4 + cursor + 3].v.flag = 0;
+                    gSP1Triangle((*dl)++, cursor, cursor + 2, cursor + 1, 0);
+                    gSP1Triangle((*dl)++, cursor, cursor + 3, cursor + 2, 0);
+                    mask |= 1 << cursor;
+                }
+            }
+        }
+    }
+    gSPSetGeometryMode((*dl)++, G_SHADING_SMOOTH);
+    gDPPipeSync((*dl)++);
 }
 
-extern s32 D_800DDD20;
 extern struct127 D_800CC2D0[];
 extern u8 D_800DDB80[];
 
