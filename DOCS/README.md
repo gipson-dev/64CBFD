@@ -1,5 +1,14 @@
 # Documentation
 
+## Player action selection - 2026-12-18
+
+[Note 3315](WORKING_NOTES/3315-game-player-action-selector-match-20261218.md) covers `func_150642AC`, which consumes a pending player action, updates movement state and selects an animation.
+
+Total **5,278 / 5,526 (95.51%)**, Game **4,605 / 4,853 (94.89%)**, zero address drift. **248** Game functions remain.
+
+- [x] Check all 12 switch entries, fallback clips and the caller's void declaration.
+- [ ] Check animation transitions and movement effects during gameplay.
+
 ## Animation loading and blending - 2026-12-18
 
 [Note 3314](WORKING_NOTES/3314-game-animation-clip-load-match-20261218.md) covers `func_1505E0C4`, which selects animation data for actors and standalone nodes and preserves the outgoing clip during a blend.

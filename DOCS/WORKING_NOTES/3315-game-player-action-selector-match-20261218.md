@@ -1,0 +1,9 @@
+# 3315 — Player action selection
+
+`func_1506045C` calls `func_150642AC` at 0x1506075C. The caller ignores the result and now declares the function void. This change preserved the entire caller object. The recovered body in `conker/src/game/generated_90840.c` replaces a 28-byte zero-return placeholder. It consumes the action at player offset 0x7B, handles movement locks, position and effect updates, then checks the button fallback. Forced movement suppresses the final animation call while retaining earlier effects.
+
+The original 12-entry switch table at 0x800997A0 agrees with the compiled offsets, including the shared cases and default. The Makefile binds the generated object's read-only data reference to that table. IDO emitted the 112-byte frame and 445 words, with 286 directly identical. The other 159 expected-word guards account for temporary registers, scheduling and associated branch offsets. In particular, retail loads 255 earlier in the two water checks. The relocation audit covered 40 references and five paired link layouts. All 18 neighboring object functions stayed unchanged.
+
+The 4,096 deterministic cases compared the original instructions with the unpatched compiler output. Native 32-bit GCC at both -O0 and -O2 produced the same 671,744 bytes of callback and state observations. The suite reached 444 of 445 retail words. Word 358 follows an unconditional branch and the likely branch at word 335 loads the same byte in its delay slot before jumping to word 359. The tests simulate helpers and assume valid actor, player and lookup pointers. Gameplay and 64-bit portability remain unverified.
+
+The predicted, private and production ELF SHA-256 is `1b16b66484bd5b1bbd75bb614933d9a1e616d1488e71b50a81010d0cb433f0f0`. Sixteen symbol table positions moved. All 5,947 other checked routine slots and 189,088 protected data bytes stayed unchanged. The 762-test suite includes the new player action selector regression.

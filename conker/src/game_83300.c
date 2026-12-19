@@ -13,7 +13,7 @@ void func_1503B840(struct127 *);
 extern u8 D_800CBFA8[];
 s32 func_15080738(s32 command);
 s32 func_15065A5C(struct127 *, u32, u32, f32, s32, s32, s32, s32, s32);
-s32 func_150642AC(struct127 *, u32, f32, s32, s32);
+void func_150642AC(struct127 *, u32, f32, s32, s32);
 
 typedef struct {
     u8 reserved[8];
