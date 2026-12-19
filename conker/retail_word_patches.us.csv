@@ -30822,9 +30822,6 @@ generated_EBD00,func_150BE850,0x144,0xE6080674,0xE60A0674,,,Normalize closed flo
 generated_C4DC0,func_15099C14,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_C4DC0,func_15099C14,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_C4DC0,func_15099C14,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CD860,func_150A04D8,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CD860,func_150A04D8,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_CD860,func_150A04D8,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_C9EC0,func_1509DBBC,0x40,0x14c10042,0x14c1003f,-,-,Restore retail list traversal and branch scheduling,,,false
 generated_C9EC0,func_1509DBBC,0x48,0x15c20040,0x15c2003d,-,-,Restore retail list traversal and branch scheduling,,,false
 generated_C9EC0,func_1509DBBC,0xbc,0x0,0x601025,-,-,Restore retail list traversal and branch scheduling,,,false
@@ -66606,3 +66603,20 @@ generated_10EF60,func_150E28DC,0x484,0x244E0018,0x244D0018,-,-,Normalize quad dr
 generated_10EF60,func_150E28DC,0x488,0xAFAE0128,0xAFAD0128,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
 generated_10EF60,func_150E28DC,0x49C,0x240D0001,0x24190001,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
 generated_10EF60,func_150E28DC,0x4A0,0xA20D00DB,0xA21900DB,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_CD860,func_150A04D8,0x024,0x1020012B,0x1020012C,-,-,Advance the branch target across the duplicated result reload,,,false
+generated_CD860,func_150A04D8,0x064,0x10610014,0x10610015,-,-,Advance the branch target across the duplicated result reload,,,false
+generated_CD860,func_150A04D8,0x06C,0x10000016,0x10000017,-,-,Advance the branch target across the duplicated result reload,,,false
+generated_CD860,func_150A04D8,0x084,0x10000114,0x10000115,-,-,Advance the branch target across the duplicated result reload,,,false
+generated_CD860,func_150A04D8,0x0B0,0x10000004,0xAFA2008C,-,-,Store the actor query result before the join branch,,,false
+generated_CD860,func_150A04D8,0x0B4,0xAFA2008C,0x10000005,-,-,Duplicate the shared result reload into the actor branch delay slot,0x8FA8008C,-,false
+generated_CD860,func_150A04D8,0x3E4,0x1440000A,0x3C090000,-,R_MIPS_HI16:D_800D3098,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x3EC,0x01525023,0x14400009,-,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x3F0,0x3C090000,0x24010001,R_MIPS_HI16:D_800D3098,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x3F4,0x8D290000,0x01525023,R_MIPS_LO16:D_800D3098,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x3F8,0x000A5080,0x8D290000,-,R_MIPS_LO16:D_800D3098,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x3FC,0x01525021,0x000A5080,-,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x400,0x000A5080,0x01525021,-,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x404,0x012A5821,0x000A5080,-,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x408,0x10000033,0x012A5821,-,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x40C,0x91620017,0x10000032,-,-,Schedule field selector address setup and comparison across branches,,,false
+generated_CD860,func_150A04D8,0x410,0x24010001,0x91620017,-,-,Schedule field selector address setup and comparison across branches,,,false

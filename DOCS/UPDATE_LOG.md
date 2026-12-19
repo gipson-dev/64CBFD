@@ -1,5 +1,9 @@
 # Update Log
 
+## Record query dispatch - 2026-12-19
+
+[Note 3408](WORKING_NOTES/3408-game-record-query-dispatch-match-20261219.md) records the guarded C match of `func_150A04D8`. Production reached 5,360 / 5,513 (97.22%) with 153 Game differences remaining.
+
 ## Quad draw - 2026-12-19
 
 [Note 3407](WORKING_NOTES/3407-game-quad-draw-match-20261219.md) records the guarded C match of `func_150E28DC`. Production reached 5,359 / 5,513 (97.21%) with 154 Game differences remaining.
