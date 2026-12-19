@@ -1,5 +1,9 @@
 # Working Notes
 
+## Sky tile visibility - 2026-12-19
+
+[Note 3363](WORKING_NOTES/3363-game-sky-tile-visibility-restoration-20261219.md) records the restoration of the handwritten visibility test used by the sky renderer. The exact C count stays at 5,323. Reclassifying the placeholder leaves 202 unmatched Game C functions.
+
 ## Sky face renderer - 2026-12-19
 
 [Note 3362](WORKING_NOTES/3362-game-sky-face-renderer-guarded-match-20261219.md) records the guarded match for `func_15111AF4` and the recovery of `func_15110CFC`. The helper remains non-matching. The production recount leaves 203 Game functions.

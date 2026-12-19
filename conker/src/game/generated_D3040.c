@@ -36,9 +36,10 @@ s32 func_150A60C4() {
  * depth limits. Returns F13/F14/F15 and T3; updates the caller's S2 mask. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A613C.s")
 
-s32 func_150A6210() {
-    return 0;
-}
+/* Sky tile visibility. A0 is the matrix, A1..A3 carry center XYZ.
+ * Stack arguments supply the two margins and far limit. Both exits
+ * restore F20/F21 through func_150A6354 and return depth or zero. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A6210.s")
 
 // Shared assembly epilogue entered by func_150A6210 with a non-linking jump.
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_D3040/func_150A6354.s")

@@ -41,16 +41,16 @@ Snapshot verified on 2026-12-19. "Converted" means a function has C source;
 
 | Section | Converted functions | Converted bytes |
 | --- | ---: | ---: |
-| Total | 5,526 / 6,051 (91.32%) | 86.40% |
+| Total | 5,525 / 6,051 (91.31%) | 86.39% |
 | Init | 492 / 539 (91.28%) | 92.53% |
-| Game | 4,853 / 5,330 (91.05%) | 85.80% |
+| Game | 4,852 / 5,330 (91.03%) | 85.78% |
 | Debugger | 181 / 182 (99.45%) | 99.19% |
 
 | Section | Byte-exact | Address drift | Still different |
 | --- | ---: | ---: | ---: |
-| Total | `[#####################---]` 5,323 / 5,526 (96.33%) | 0 | 203 |
+| Total | `[#####################---]` 5,323 / 5,525 (96.34%) | 0 | 202 |
 | Init | `[########################]` 492 / 492 (100.00%) | 0 | 0 |
-| Game | `[#####################---]` 4,650 / 4,853 (95.82%) | 0 | 203 |
+| Game | `[#####################---]` 4,650 / 4,852 (95.84%) | 0 | 202 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
 
 Function-by-function recovery updates and their supporting working-note links
