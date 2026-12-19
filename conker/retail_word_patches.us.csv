@@ -62110,3 +62110,44 @@ game_3E890,func_1501175C,0x208,0xAFA000A4,0xA3B900A1,-,-,Schedule independent ef
 game_3E890,func_1501175C,0x20C,0xE7A00090,0xA3A000A2,-,-,Schedule independent effect setup loads and stack stores in retail order,,,false
 game_3E890,func_1501175C,0x210,0xE7A00094,0xA3AA00A3,-,-,Schedule independent effect setup loads and stack stores in retail order,,,false
 game_3E890,func_1501175C,0x218,0xE7A00098,0xAFA000A4,-,-,Schedule independent effect setup loads and stack stores in retail order,,,false
+game_3E890,func_150113E0,0x00C,0x44817000,0x44811000,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x014,0x44818000,0x44816000,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x01C,0x27BDFEF8,0x44817000,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x020,0x44819000,0x3C010000,-,R_MIPS_HI16:D_800964C0,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x024,0xAFBF002C,0xC4300000,-,R_MIPS_LO16:D_800964C0,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x028,0x3C010000,0x3C010000,R_MIPS_HI16:D_800964C0,R_MIPS_HI16:D_800964C4,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x02C,0xC4220000,0x27BDFEF8,R_MIPS_LO16:D_800964C0,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x030,0x3C010000,0xAFBF002C,R_MIPS_HI16:D_800964C4,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x034,0xC42C0000,0xC4320000,R_MIPS_LO16:D_800964C4,R_MIPS_LO16:D_800964C4,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x124,0xE7AE0068,0xE7A20068,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x128,0xE7AE006C,0xE7A2006C,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x12C,0xE7B00070,0xE7AC0070,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x130,0xE7B20074,0xE7AE0074,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x134,0xE7B0007C,0xE7AC007C,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x138,0xE7B20080,0xE7AE0080,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x15C,0xA3A00100,0xE7B000B0,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x160,0xA3A00101,0xE7B000AC,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x164,0xA3A00102,0xE7B200B8,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x168,0xA3A00103,0xE7B200B4,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x16C,0xA3A00104,0xA3A00100,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x170,0xE7A000F4,0xA3A00101,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x174,0xAFAE0010,0xA3A00102,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x178,0xAFAF001C,0xA3A00103,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x17C,0xAFB80020,0xE7A000F4,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x180,0xAFB90024,0xA3A00104,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x184,0x27A400AC,0xAFAE0010,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x188,0x2405007C,0xAFAF001C,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x18C,0x27A60054,0xAFB80020,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x190,0x00003825,0xAFB90024,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x194,0xAFA00014,0x27A400AC,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x198,0xAFA00018,0x2405007C,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x19C,0xE7A200B0,0x27A60054,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x1A0,0xE7A200AC,0x00003825,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x1A4,0xE7AC00B8,0xAFA00014,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x1A8,0xE7AC00B4,0xAFA00018,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x260,0x44811000,0x44810000,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x268,0xC4200000,0xC4220000,R_MIPS_LO16:D_800964FC,R_MIPS_LO16:D_800964FC,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x2B4,0xE7A20074,0xE7A00074,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x2B8,0xE7A20080,0xE7A00080,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x2BC,0xE7A00078,0xE7A20078,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false
+game_3E890,func_150113E0,0x2C0,0xE7A00084,0xE7A20084,-,-,Preserve four-effect setup register allocation and independent stack stores,,,false

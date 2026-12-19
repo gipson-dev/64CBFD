@@ -1,5 +1,14 @@
 # Working Notes
 
+## Four effect submissions - 2026-12-18
+
+[Note 3321](WORKING_NOTES/3321-game-four-effect-submissions-match-20261218.md) covers `func_150113E0` and completes the three slots in `game_3E890.c`.
+
+Total **5,284 / 5,526 (95.62%)**, Game **4,611 / 4,853 (95.01%)**, zero address drift. **242** Game functions remain.
+
+- [x] Verify all 16 allocation masks, callback slot 13 and the 28-byte copies.
+- [ ] Check visible effects and investigate whether any consumer reads the four unspecified bytes before the final seven floats.
+
 ## Linked actor effects - 2026-12-18
 
 [Note 3320](WORKING_NOTES/3320-game-linked-actor-effects-match-20261218.md) covers `func_1501175C`, which creates a parent record and two child effects.
