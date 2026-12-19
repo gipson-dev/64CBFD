@@ -186,6 +186,108 @@ void func_150B17DC(struct127 *actor) {
     actor->unk40 = (f32)(s16)(actor->unk7A + 0x4000) * 0.0054931640625f;
 }
 
-s32 func_150B19E0() {
-    return 0;
+extern f32 D_8009F8CC, D_800CC2E4, D_800CC2EC;
+extern u32 D_800CC250, D_8008CAE0;
+extern u8 D_800B86A4[][0x32C];
+s32 func_150562FC(struct127 *);
+void func_150597FC(struct127 *);
+s32 func_150ADA20(void);
+f32 func_150489B0(u8);
+f32 func_15048A40(u8);
+void func_1510F800(s32);
+s32 func_1510F8D8(s32, s32, s32, u8 **);
+u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+
+typedef struct {
+    /* Only fields written by the retail emitter are initialized. */
+    u32 image;
+    s32 height;
+    u8 pad08[4];
+    s16 phase, frame;
+    s16 x, y, z;
+    s16 dx, dz, dy;
+    u8 pad1C[3];
+    u8 mode;
+    s16 drift, gravity, size, growth, lifetime;
+    u8 flags, angle, red, green, blue, alpha;
+    u8 pad30[4];
+    s16 timer;
+    u8 pad36[2];
+} ActorParticle150B19E0;
+
+/* Update the actor and occasionally emit a particle around its position. */
+void func_150B19E0(struct127 *actor) {
+    f32 target;
+    f32 radius;
+    f32 speed;
+    f32 x, z;
+    ActorParticle150B19E0 packet;
+    s32 radiusStep;
+    u8 angle;
+    u16 intensity;
+
+    target = 0.0f;
+    actor->unkB0 = 25;
+    actor->unkF8 &= ~4;
+    actor->unk13C = 0;
+    actor->unkF8 |= 0x80;
+    if (actor->xz_velocity > 1.0f) {
+        actor->unkF8 |= 4;
+    }
+    actor->stunned = 10;
+    actor->unk239 = 3;
+    actor->unkFC = 0xA7;
+    actor->unk80 = 1;
+    if (actor->unk25C & 0x40) {
+        actor->unk25C &= ~0x40;
+        actor->old_x_position = D_800CC2E4;
+        actor->old_z_position = D_800CC2EC;
+    }
+    if (actor->unk13D) {
+        func_150562FC(actor);
+        if ((!D_800B86A4[actor->unk13D][0] || (D_800CC250 & 4)) && actor->unk21C >= 9) {
+            target = -20.0f;
+        }
+    }
+    actor->unkB8 += (target - actor->unkB8) * D_8009F8CC;
+    actor->unk40 = (f32)(s16)(actor->unk7A + 0x4000) * 0.0054931640625f;
+    func_15059140(actor);
+    func_150597FC(actor);
+    func_1505E650(actor, 0, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+    func_1502178C(actor, 0, -1);
+    if (actor->unk13D && ((u32)func_150ADA20() & 0xFF) < 40) {
+        radiusStep = (u32)func_150ADA20() % 40;
+        radius = actor->xz_scale * (u32)radiusStep;
+        angle = func_150ADA20();
+        x = func_150489B0(angle);
+        z = func_15048A40(angle);
+        packet.image = D_8008CAE0;
+        packet.phase = 0;
+        packet.frame = 0;
+        packet.x = actor->x_position + x * radius;
+        packet.y = actor->y_position;
+        packet.z = actor->z_position + z * radius;
+        func_1510F800(0);
+        packet.height = func_1510F8D8(packet.x, packet.y, packet.z, NULL);
+        speed = D_800CC2D0[0].xz_velocity * 64.0f;
+        angle = D_800CC2D0[0].unk76 >> 8;
+        packet.dx = func_150489B0(angle) * speed;
+        packet.dz = func_15048A40(angle) * -speed;
+        packet.dy = -30;
+        packet.mode = 7;
+        packet.drift = 0;
+        packet.gravity = -80;
+        intensity = (u8)func_150ADA20();
+        packet.angle = intensity;
+        packet.size = (intensity << 12) / 5100 + 204;
+        packet.growth = (intensity << 12) / 12750 + 81;
+        packet.lifetime = 400;
+        packet.flags = 0;
+        packet.red = 255;
+        packet.green = 255;
+        packet.blue = 0;
+        packet.alpha = 255;
+        packet.timer = 0;
+        func_15167D84(&packet, 0, 0, -1, 255, 0);
+    }
 }

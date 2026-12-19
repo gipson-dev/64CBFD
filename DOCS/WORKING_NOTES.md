@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor particle emitter - 2026-12-19
+
+[Note 3376](WORKING_NOTES/3376-game-particle-emitter-direct-match-20261219.md) covers `func_150B19E0`. IDO emits all 242 instructions directly from C. With the two zero padding words the full 976-byte slot matches. The production recount reached 5,330 / 5,515 (96.65%) with 185 Game functions remaining.
+
 ## Bidirectional trace callback - 2026-12-19
 
 [Note 3375](WORKING_NOTES/3375-game-bidirectional-trace-guarded-match-20261219.md) records the recovery of `func_151C71A0`. All 243 words match with two instruction pairs reordered. The production recount reached 5,329 / 5,515 (96.63%) with 186 Game functions remaining.
