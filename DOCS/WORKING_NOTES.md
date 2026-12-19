@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment trail update callback - 2026-12-19
+
+[Note 3352](WORKING_NOTES/3352-game-attachment-trail-update-guarded-match-20261219.md) records the guarded match for `func_151C6A28`. The production recount leaves 212 Game functions.
+
 ## Actor trail renderer callback - 2026-12-19
 
 [Note 3351](WORKING_NOTES/3351-game-actor-trail-renderer-guarded-match-20261219.md) records the guarded match for `func_151B6928`. The production recount leaves 213 Game functions.

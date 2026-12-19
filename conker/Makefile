@@ -1032,6 +1032,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game_6D800.c.o: \
 	rm -f $@.compact $@.padded.s
 endif
 
+# The attachment trail uses a single 1.1f scale constant.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F3780.c.o: RETAIL_RODATA_SYMBOL := D_800AAC04
 # Sound-record dispatch retains its original five-entry switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19F150.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7000_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F480_game

@@ -18,8 +18,81 @@ void func_151C69A0(s32 arg0, u8 arg1, s32 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F3780/func_151C69CC.s")
 
 
-s32 func_151C6A28() {
-    return 0;
+typedef struct { f32 x, y, z; } TrailVector151C6A28;
+typedef struct { u32 header[2]; TrailVector151C6A28 start; u8 pad[24]; TrailVector151C6A28 end; u8 rest[33]; u8 count; u8 tail[10]; } TrailRecord151C6A28;
+extern f32 D_800AAC08, D_800AAC0C;
+extern s32 D_800AAB00[];
+extern TrailVector151C6A28 D_800AAB08[], D_800AAB38[], D_800AAB50[];
+s32 func_15142A5C(s32 *);
+void func_151D5148(u8 *);
+void func_15145EA4(TrailVector151C6A28 **, TrailVector151C6A28 **, void *, s32);
+void func_151D3F14(TrailVector151C6A28 *, u8, s32);
+void func_151D4408(TrailVector151C6A28 *, TrailVector151C6A28 *, void *, u8 *, f32, u8, s32);
+void func_151C6D70(u8 *, u8, TrailVector151C6A28 *, s32, u8, s32);
+s32 func_1514ECE0(void *, s32, u8 **);
+void func_150F7470(TrailVector151C6A28 *, s32, s32, s32, s32, TrailRecord151C6A28 *, f32, f32, f32, u8 *,
+                   s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+
+/* Transform the attachment on the selected side, then emit a private
+ * trail copy so extending its endpoint cannot alter the saved samples. */
+void func_151C6A28(u8 *actor, u8 side, volatile u8 slot, s32 context) {
+    TrailVector151C6A28 origin, base, dir;
+    u8 *matrix;
+    TrailVector151C6A28 *in[3], *out[3];
+    u8 *state;
+    TrailVector151C6A28 end;
+    u8 *record;
+
+    TrailRecord151C6A28 *trail;
+    f32 x, y, z;
+    TrailRecord151C6A28 copy;
+    if (!actor) goto done;
+    if (side >= 2) goto done;
+    if (func_15142A5C((s32 *)actor)) goto done;
+    func_151D5148(actor);
+    matrix = *(u8 **)(actor + 0x1D4);
+    if (!matrix) goto done;
+    matrix = D_800AAB00[side] + matrix;
+    in[0] = &D_800AAB08[side];
+    in[1] = &D_800AAB38[side];
+    in[2] = &D_800AAB50[side];
+    out[0] = &origin;
+    out[1] = &base;
+    out[2] = &dir;
+    func_15145EA4(in, out, matrix, 3);
+    dir.x -= base.x;
+    dir.y -= base.y;
+    dir.z -= base.z;
+    func_151D3F14(&origin, slot, context);
+    func_151D4408(&base, &dir, matrix, actor, 1.0f, slot, context);
+    /* Reload the original side byte for the attachment callback. */
+    func_151C6D70(actor, *(u8 *)&side, &origin, -1, slot, context);
+    if (!func_1514ECE0(*(void **)(actor+0x2F4), 27, &record)) goto done;
+    state = *(u8 **)(record+16);
+    /* Reuse the matrix cursor for the effect payload after the last transform. */
+    matrix = state + 0x28;
+    if (!(state[0x9C]&1)) goto done;
+    trail = (TrailRecord151C6A28 *)(matrix+16);
+    if (!matrix[0x69]) goto done;
+    /* A single sample uses the start point without extrapolation. */
+    if (trail->count >= 2) {
+        f32 scale;
+        x = trail->start.x-origin.x;
+        y = trail->start.y-origin.y;
+        scale = 1.1f;
+        z = trail->start.z-origin.z;
+        end.x = x*scale+origin.x;
+        end.y = y*scale+origin.y;
+        end.z = z*scale+origin.z;
+    } else {
+        end = trail->start;
+    }
+    copy = *trail;
+    copy.end = end;
+    func_150F7470(&origin, 0, 0, 0, 0, &copy, D_800AAC08, D_800AAC0C, 500.0f,
+                  actor, 0, trail->count >= 2 ? 0 : 1, 1, 0, 26, -1, 0, 1, slot, context);
+done:
+    return;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F3780/func_151C6D70.s")

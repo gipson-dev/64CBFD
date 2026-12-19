@@ -64711,3 +64711,18 @@ generated_1E37D0,func_151B6928,0x0E4,0xAFAE0010,0xAFAF0010,-,-,Allocate trail se
 generated_1E37D0,func_151B6928,0x6D4,0x02001025,0x02001825,-,-,Allocate second trail triangle packet pointer,,,false
 generated_1E37D0,func_151B6928,0x6D8,0xAC4D0000,0xAC6D0000,-,-,Allocate second trail triangle packet pointer,,,false
 generated_1E37D0,func_151B6928,0x6DC,0xAC400004,0xAC600004,-,-,Allocate second trail triangle packet pointer,,,false
+generated_1F3780,func_151C6A28,0x044,0x93A20137,0x93A30137,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x04C,0x8DE601D4,0x8DE201D4,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x050,0x0002C080,0x0003C080,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x058,0x10C000B7,0x104000B7,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x05C,0x00024080,0x00034080,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x064,0x01024023,0x01034023,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x074,0x00025880,0x00035880,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x078,0x00027080,0x00037080,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x080,0x01625823,0x01635823,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x088,0x01C27023,0x01C37023,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x0A0,0x03263021,0x03223021,-,-,Allocate side and matrix base to retail registers,,,false
+generated_1F3780,func_151C6A28,0x118,0x8FA6013C,0xE7A80114,-,-,Schedule independent direction store and context load,,,false
+generated_1F3780,func_151C6A28,0x120,0xE7A80114,0x8FA6013C,-,-,Schedule independent direction store and context load,,,false
+generated_1F3780,func_151C6A28,0x1B4,0x27A30068,0x27A30064,-,-,Align private trail copy and endpoint in the retail frame,,,false
+generated_1F3780,func_151C6A28,0x278,0x27A90094,0x27A90090,-,-,Align private trail copy and endpoint in the retail frame,,,false
