@@ -53,12 +53,80 @@ typedef struct {
     f32 scale;
 } Func151CD224Record;
 
-s32 func_151C71A0() {
+typedef struct {
+    s16 x, y, z, pad6, height, padA;
+    f32 angleX, angleY;
+    u8 mode, pad15[3];
+    u32 flags, color, scales;
+} TracePairSource;
+
+extern f32 D_800AAC38, D_800AAC3C;
+void func_150A8050(f32 [4][4], f32, f32, f32);
+void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, void *,
+                  f32 *, f32 *, f32 *, f32 *, s32 *, s32, f32);
+
+/* The consumer remains a placeholder. Its two scale arguments are single precision. */
+s32 func_151C756C(struct17 *start, void *first, struct17 *end, void *second,
+                  TracePairSource *source, TracePairSource *owner,
+                  u8 r, u8 g, u8 b, u8 flag24, s16 a, s16 c, s16 d,
+                  u8 flag25, u8 flag26, u8 flag27, u8 flag29, u8 flag30,
+                  u8 flag28, f32 scaleX, f32 scaleY, u8 flag31, u8 alpha, s32 count) {
     return 0;
 }
 
-s32 func_151C756C() {
-    return 0;
+/* Trace in both directions from the midpoint of the rotated segment. */
+s32 func_151C71A0(TracePairSource *source) {
+    struct17 origin, end, delta, unused, middle; /* Preserve the original local vector layout. */
+    f32 matrix[4][4];
+    s32 firstHit, secondHit;
+    u32 first[5], second[5];
+    struct17 startPoint, endPoint;
+    f32 startDistance, endDistance;
+    s32 startIndex, endIndex;
+
+    s32 flag27, flag29, flag30, flag31;
+
+    if (source->mode == 1) {
+        return 1;
+    }
+    origin.unk0 = source->x;
+    origin.unk4 = source->y;
+    origin.unk8 = source->z;
+    func_150A8050(matrix, source->angleX, source->angleY, 0.0f);
+    func_150A7960(matrix, 0.0f, source->height, 0.0f, &end.unk0, &end.unk4, &end.unk8);
+    end.unk0 += origin.unk0;
+    end.unk4 += origin.unk4;
+    end.unk8 += origin.unk8;
+    delta.unk0 = end.unk0 - origin.unk0;
+    delta.unk4 = end.unk4 - origin.unk4;
+    delta.unk8 = end.unk8 - origin.unk8;
+    middle.unk0 = delta.unk0 * 0.5f + origin.unk0;
+    middle.unk4 = delta.unk4 * 0.5f + origin.unk4;
+    middle.unk8 = delta.unk8 * 0.5f + origin.unk8;
+    firstHit = func_150AC9C0(middle.unk0, middle.unk4, middle.unk8,
+        -delta.unk0, -delta.unk4, -delta.unk8, 0, first,
+        &startPoint.unk0, &startPoint.unk4, &startPoint.unk8, &startDistance, &startIndex, 0, 0.0f);
+    secondHit = func_150AC9C0(middle.unk0, middle.unk4, middle.unk8,
+        delta.unk0, delta.unk4, delta.unk8, 0, second,
+        &endPoint.unk0, &endPoint.unk4, &endPoint.unk8, &endDistance, &endIndex, 0, 0.0f);
+    if (!firstHit || !secondHit) {
+        return 1;
+    }
+
+    flag27 = ((source->flags & 0x08000000) >> 27) == 0;
+    flag29 = ((source->flags & 0x20000000) >> 29) == 0;
+    flag30 = ((source->flags & 0x40000000) >> 30) ? 1 : 0;
+    flag31 = ((source->flags & 0x80000000) >> 31) == 0;
+
+    func_151C756C(&startPoint, first, &endPoint, second, source, source,
+        source->color & 255, (source->color & 0xff00) >> 8, (source->color & 0xff0000) >> 16,
+        (source->flags & 0x1000000) >> 24, source->flags & 255, (source->flags & 0xff00) >> 8,
+        (source->flags & 0xff0000) >> 16, (source->flags & 0x2000000) >> 25, (source->flags & 0x4000000) >> 26,
+        flag27, flag29, flag30, (source->flags & 0x10000000) >> 28,
+        (source->scales & 255) * D_800AAC38, ((source->scales & 0xff00) >> 8) * D_800AAC3C,
+        flag31, 255, 1);
+    return 1;
 }
 
 void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
@@ -391,7 +459,6 @@ u8 *func_151C8FCC(u8 *owner, struct17 *point0, struct17 *point1,
     }
     return result;
 }
-
 
 extern f32 D_800AAC7C;
 s32 func_15144E80(s16 *, struct17 *, struct17 *, struct17 *);

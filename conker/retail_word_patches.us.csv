@@ -65233,3 +65233,7 @@ generated_20AE20,func_151DF1BC,0x390,0x07010002,0x07210002,-,-,Align menu actor 
 generated_20AE20,func_151DF1BC,0x394,0x00027A00,0x00024A00,-,-,Align menu actor and input register allocation,,,false
 generated_20AE20,func_151DF1BC,0x39C,0x05E30003,0x05230003,-,-,Align menu actor and input register allocation,,,false
 generated_20AE20,func_151DF1BC,0x3A4,0xA0790000,0xA06A0000,-,-,Align menu actor and input register allocation,,,false
+generated_1F4650,func_151C71A0,0x258,0x2DEB0001,0x3C014000,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false
+generated_1F4650,func_151C71A0,0x25C,0x3C014000,0x2DEB0001,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false
+generated_1F4650,func_151C71A0,0x264,0x000CCF42,0x000FC782,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false
+generated_1F4650,func_151C71A0,0x268,0x000FC782,0x000CCF42,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false

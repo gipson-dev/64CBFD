@@ -1,5 +1,9 @@
 # Update Log
 
+## Bidirectional trace callback - 2026-12-19
+
+[Note 3375](WORKING_NOTES/3375-game-bidirectional-trace-guarded-match-20261219.md) records the recovery of `func_151C71A0`. All 243 words match with two instruction pairs reordered. The production recount reached 5,329 / 5,515 (96.63%) with 186 Game functions remaining.
+
 ## Menu panel transition - 2026-12-19
 
 [Note 3374](WORKING_NOTES/3374-game-menu-transition-guarded-match-20261219.md) covers the fade, actor animation and input logic in `func_151DF1BC`. All 238 words match with 45 guarded adjustments. The production recount reached 5,328 / 5,515 (96.61%) with 187 Game functions remaining.
