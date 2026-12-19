@@ -53,13 +53,12 @@ s32 func_151356D4();
 s32 func_15135BF8();
 s32 func_15135DD0();
 s32 func_15136404();
-s32 func_15136698();
+void *func_15136698(f32, f32, u8, u8, s16, s16 *, Position161520 *, s32, s32, u8, s32);
 s32 func_15136918();
 s32 func_15136AE4();
 void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 reduced, u8 channel, s32 context);
 s32 func_15136F50();
 s32 func_15137610();
-s32 func_1513783C();
 s32 func_15137C64();
 s32 func_15137E60();
 void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
@@ -633,10 +632,85 @@ void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 red
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136F50.s")
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137610.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15137610.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_1513783C.s. */
-s32 func_1513783C() {
-    return 0;
-}/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137C64.s. */
+extern u8 D_800A3FE6[];
+extern f32 D_800A481C, D_800A4820, D_800A4824;
+s32 func_1514672C(Position161520 *);
+s32 func_15046C80(Position161520 *, u16, f32, Ground161520 *);
+typedef void *SurfaceModelFactory(const Position161520 *, const Position161520 *, f32,
+                                  const Position161520 *, const Position161520 *, f32,
+                                  s16, u8, u32, f32, u8, u8, u8, s32);
+SurfaceModelFactory func_151B5BF0, func_151B6010;
+
+/* Emit the actor burst and add surface effects when the sampled floor allows them. */
+void func_1513783C(u8 *actor, u8 channel, s32 context) {
+    Position161520 position;
+    f32 width, height, scale;
+    Position161520 point;
+    Ground161520 ground;
+    s32 type;
+    u8 special;
+    Position161520 origin, velocity, rotation, spin;
+    SurfaceModelFactory *spawn;
+
+    if (actor == NULL) return;
+    type = func_15134070(actor);
+    if (type == 99) return;
+    scale = (*(f32 *)(actor + 0x150) + *(f32 *)(actor + 0x14C)) * 0.5f;
+    func_1515C244(actor, &position, &width, &height);
+    func_1504715C(&ground, actor);
+    point.x = position.x;
+    point.y = position.y + 100.0f;
+    point.z = position.z;
+    if (!func_1514672C(&point)) return;
+    if (func_15046C80(&point, 0, point.y - 500.0f, &ground)) {
+        special = (ground.flags & 1) ? 1 : 0;
+        point.y = ground.height;
+    } else {
+        point = position;
+        special = 0;
+    }
+    func_1513A24C(&position, D_80089A20[type] + 2, D_800A3C30, D_800A3F14[type] - 2,
+                  scale, type, D_800A3F64[type], actor, &ground, channel, context);
+    if (D_800A3FE6[type * 16] != 2) {
+        func_1513A48C(&position, channel, context);
+        if (special) {
+            /* IDO draws arguments left to right. Keep that order on native compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+            func_15136698((func_150ADA68() * 25.0f + 75.0f) * D_800A481C,
+                          (func_150ADA68() * 106.0f + 75.0f) * D_800A4820,
+                          (u32)func_150ADA20() % 101U + 155,
+                          (u32)func_150ADA20() % 101U + 100,
+                          (u32)func_150ADA20() % 56U + 203,
+                          ground.vertices, &point, 1, 1, channel, context);
+#else
+            {
+                f32 first = func_150ADA68();
+                f32 second = func_150ADA68();
+                u32 red = (u32)func_150ADA20() % 101U + 155;
+                u32 green = (u32)func_150ADA20() % 101U + 100;
+                u32 duration = (u32)func_150ADA20() % 56U + 203;
+                func_15136698((first * 25.0f + 75.0f) * D_800A481C,
+                              (second * 106.0f + 75.0f) * D_800A4820,
+                              red, green, duration, ground.vertices, &point, 1, 1, channel, context);
+            }
+#endif
+            if (func_150ADA20() & 1) spawn = func_151B5BF0;
+            else spawn = func_151B6010;
+            origin.x = point.x;
+            origin.y = point.y + 10.0f;
+            origin.z = point.z;
+            velocity.z = velocity.y = velocity.x = 0.0f;
+            rotation.x = func_150ADA68() * 360.0f;
+            rotation.y = func_150ADA68() * 360.0f;
+            rotation.z = func_150ADA68() * 360.0f;
+            spin.z = spin.y = spin.x = 0.0f;
+            spawn(&origin, &velocity, (func_150ADA68() * 101.0f + 600.0f) * D_800A4824,
+                  &rotation, &spin, 0.0f, 1000, 255, 255, 1.0f, 3, 0, channel, context);
+        }
+    }
+    func_15145A50((struct127 *)actor);
+}
+/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137C64.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15137C64.s")
 s32 func_15137E10(struct102 *arg0) {
     arg0->unk74 = (func_150ADA68() * 50.0f + 580.0f) * D_800A4828;
