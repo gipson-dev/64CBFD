@@ -1,5 +1,14 @@
 # Working Notes
 
+## Actor burst effects - 2026-12-18
+
+[Note 3319](WORKING_NOTES/3319-game-actor-burst-effects-direct-match-20261218.md) covers `func_15136C3C`, which selects effects from the actor type and ground data.
+
+Total **5,282 / 5,526 (95.58%)**, Game **4,609 / 4,853 (94.97%)**, zero address drift. **244** Game functions remain.
+
+- [x] Verify the descriptor branches, effect arguments and random draw order.
+- [ ] Verify visible effects in gameplay and recover the two remaining retail caller paths.
+
 ## Animation effect dispatch - 2026-12-18
 
 [Note 3318](WORKING_NOTES/3318-game-animation-effect-dispatch-direct-match-20261218.md) covers `func_1507342C`, the animation command 0x82 handler.

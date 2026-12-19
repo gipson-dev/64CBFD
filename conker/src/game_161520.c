@@ -56,7 +56,7 @@ s32 func_15136404();
 s32 func_15136698();
 s32 func_15136918();
 s32 func_15136AE4();
-s32 func_15136C3C();
+void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 reduced, u8 channel, s32 context);
 s32 func_15136F50();
 s32 func_15137610();
 s32 func_1513783C();
@@ -542,10 +542,94 @@ void func_15136A50(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 arg5) {
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136AE4.s. */
 /* Note 362: original ROM blood effect and dependencies. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136AE4.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136C3C.s. */
-s32 func_15136C3C() {
-    return 0;
-}/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136F50.s. */
+extern s32 *D_80089A20[];
+extern s32 D_800A3F14[], D_800A3F64[], D_800A3FF8, D_800A40C8, D_800A40F8;
+extern f32 D_800A3C30[], D_800A4630;
+void func_1515C244(u8 *, Position161520 *, f32 *, f32 *);
+typedef struct {
+    f32 height;
+    s16 vertices[9], pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} Ground161520;
+void func_1504715C(Ground161520 *, u8 *);
+void func_15150D1C(void *, u8, s32);
+void func_151A9834(Position161520 *, f32, f32, void *, s32, s32, u8 *, u8, s32);
+void func_151C61A0(Position161520 *, void *, u8, s32);
+typedef struct {
+    s32 count, range;
+    Position161520 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical;
+    s16 lifetime, lifetimeRange;
+    u8 special;
+} Burst161520;
+
+/* Each surface descriptor is 16 bytes. Compare addresses to select special effects. */
+#define BURST_DESCRIPTOR(index) ((u8 *)&D_800A3FD8 + (index) * 16)
+void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 reduced, u8 channel, s32 context) {
+    Position161520 position;
+    f32 width, height, scale;
+    Ground161520 ground;
+    s32 type;
+    Burst161520 config;
+    u8 special;
+
+    if (actor == NULL) return;
+    scale = (*(f32 *)(actor + 0x150) + *(f32 *)(actor + 0x14C)) * 0.5f;
+    func_1515C244(actor, &position, &width, &height);
+    type = func_15134070(actor);
+    if (type == 99) return;
+    func_1504715C(&ground, actor);
+    if (burst) {
+        func_1513A24C(&position, D_80089A20[type], D_800A3C30,
+                      reduced || (type == 4 && actor[4] != 22) ? D_800A3F14[type] - 2 : D_800A3F14[type],
+                      scale, type,
+                      D_800A3F64[type], actor, &ground, channel, context);
+    }
+    if (BURST_DESCRIPTOR(type)[14] == 2) return;
+    if (particles) {
+        config.count = 12;
+        config.range = 3;
+        config.position = position;
+        config.angle = 0;
+        config.angleRange = 255;
+        config.pitch = -64;
+        config.pitchRange = 69;
+        config.speed = D_800A4630;
+        config.speedRange = 25.0f;
+        config.vertical = 10.0f;
+        config.lifetime = 150;
+        config.lifetimeRange = 100;
+        if ((u8 *)&D_800A3FF8 == BURST_DESCRIPTOR(type) ||
+            (u8 *)&D_800A40C8 == BURST_DESCRIPTOR(type) ||
+            (u8 *)&D_800A40F8 == BURST_DESCRIPTOR(type))
+            config.special = 1;
+        else
+            config.special = 0;
+        func_15150D1C(&config, channel, context);
+    }
+    if (plume) {
+        if ((u8 *)&D_800A3FF8 == BURST_DESCRIPTOR(type) ||
+            (u8 *)&D_800A40C8 == BURST_DESCRIPTOR(type) ||
+            (u8 *)&D_800A40F8 == BURST_DESCRIPTOR(type))
+            special = 1;
+        else
+            special = 0;
+        func_151A9834(&position, position.y - 300.0f, 300.0f, &ground,
+                      (u32)func_150ADA20() % 6 + 18, 0, &special, channel, context);
+    }
+    if (extra) {
+        if ((u8 *)&D_800A3FF8 == BURST_DESCRIPTOR(type) ||
+            (u8 *)&D_800A40C8 == BURST_DESCRIPTOR(type))
+            func_151C61A0(&position, &ground, channel, context);
+        else
+            func_1513A48C(&position, channel, context);
+    }
+}
+#undef BURST_DESCRIPTOR/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136F50.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136F50.s")
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137610.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15137610.s")
