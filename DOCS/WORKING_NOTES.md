@@ -1,5 +1,9 @@
 # Working Notes
 
+## HUD sprite update - 2026-12-19
+
+[Note 3372](WORKING_NOTES/3372-game-hud-sprite-update-guarded-match-20261219.md) records the guarded match for all 209 words of `func_1508F9F4`. The production recount reached 5,326 / 5,515 (96.57%). All 189 remaining functions are in Game.
+
 ## HUD sprite helper verification - 2026-12-19
 
 [Note 3371](WORKING_NOTES/3371-game-hud-connected-helpers-20261219.md) records the 209-word candidate and tests with the original random-number and wave routines. The candidate remains private.

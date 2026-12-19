@@ -492,15 +492,19 @@ $(UNPADDED_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c include/variables.h incl
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 
 ifeq ($(VERSION),us)
+# Keep the HUD growth loop rolled without changing its neighbors.
+$(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: private HUD_UPDATE := -Wo,-loopunroll,0
+$(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: Makefile
 $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv include/variables.h include/structs.h include/functions.h
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(LOOP_UNROLL) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $(BUILD_DIR)/$<)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.padded.s
+	rm -f $@.compact $(if $(HUD_UPDATE),$@.hud.compact) $@.padded.s
 endif
 endif
 

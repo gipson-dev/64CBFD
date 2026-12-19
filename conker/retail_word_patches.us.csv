@@ -65014,3 +65014,121 @@ generated_6E770,func_150428D4,0x2B8,0x3C010000,0x3C020000,R_MIPS_HI16:D_800380A0
 generated_6E770,func_150428D4,0x2C8,0xC4240000,0xC4440000,R_MIPS_LO16:D_800380A0,-,Keep the horizontal scale address in V0 across the three conversions,,,false
 generated_6E770,func_150428D4,0x2F8,0x3C010000,0x3C010000,R_MIPS_HI16:D_800380A0,R_MIPS_HI16:D_800380A0,Keep the horizontal scale address in V0 across the three conversions,,,true
 generated_6E770,func_150428D4,0x320,0xC4320000,0xC4520000,R_MIPS_LO16:D_800380A0,-,Keep the horizontal scale address in V0 across the three conversions,,,false
+game_BC510,func_1508F9F4,0x004,0xAFB70030,0xAFB6002C,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x008,0x3C170000,0x3C160000,R_MIPS_HI16:D_800D24C0,R_MIPS_HI16:D_800D24C0,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x00C,0x26F70000,0x26D60000,R_MIPS_LO16:D_800D24C0,R_MIPS_LO16:D_800D24C0,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x014,0xAFB6002C,0xAFB70030,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x030,0x8EE20000,0x8EC20000,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x054,0xAEE20000,0xAEC20000,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x05C,0xAEE20000,0xAEC20000,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x084,0x14200011,0x1420000F,-,-,Preserve incoming HUD stack slots and branch to shared lifetime exit,,,false
+game_BC510,func_1508F9F4,0x094,0x0000B012,0x0000B812,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x098,0x2AC10007,0x2AE10007,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x0A4,0x24160006,0x24170006,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x0A8,0x0316B023,0x0317B823,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x0AC,0x0016C8C0,0x0017C8C0,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x0B0,0x0336C821,0x0337C821,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x0B4,0x17200003,0x17200005,-,-,Preserve incoming HUD stack slots and branch to shared lifetime exit,,,false
+game_BC510,func_1508F9F4,0x0B8,0x0320B025,0x0320B825,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x0BC,0x10000006,0x10000003,-,-,Preserve incoming HUD stack slots and branch to shared lifetime exit,,,false
+game_BC510,func_1508F9F4,0x0C4,0x10000004,0x10000004,-,-,Preserve incoming HUD stack slots and branch to shared lifetime exit,,,true
+game_BC510,func_1508F9F4,0x0C8,0xAFB60044,0xAFB60044,-,-,Preserve incoming HUD stack slots and branch to shared lifetime exit,,,true
+game_BC510,func_1508F9F4,0x0D0,0xAFA0003C,0xAFA0003C,-,-,Preserve incoming HUD stack slots and branch to shared lifetime exit,,,true
+game_BC510,func_1508F9F4,0x0D4,0x8FB6003C,0x8FB7003C,-,-,Exchange saved cooldown and lifetime registers,,,false
+game_BC510,func_1508F9F4,0x0F0,0x24010001,0x1663000B,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x0F4,0x1663000B,0x00000000,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x0F8,0x00000000,0x8602000A,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x0FC,0x8608000A,0x8E480000,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x100,0x8E490000,0x24090003,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x104,0x240A0003,0x00481023,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x108,0x01091023,0x5C400004,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x10C,0x5C400004,0xA602000A,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x110,0xA602000A,0x24020006,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x114,0xA20A000D,0xA209000D,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x118,0x24020006,0xA602000A,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x11C,0xA602000A,0x9203000D,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x120,0x9203000D,0x10600009,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x124,0x5060000A,0x24010001,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x128,0x8FAB0044,0x8FAB0044,-,-,Schedule HUD timer and state dispatch delay slots,,,true
+game_BC510,func_1508F9F4,0x130,0x8E4C0000,0x8E4A0000,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x13C,0x50610070,0x50610073,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x140,0x8618000A,0x860C000A,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x144,0x10000071,0x10000074,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x14C,0x8FAB0044,0x8FAA0044,-,-,Schedule HUD timer and state dispatch delay slots,,,false
+game_BC510,func_1508F9F4,0x150,0x1160006E,0x11400071,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x158,0x8EEC0000,0x8ECB0000,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x15C,0x240D0001,0x240C0001,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x160,0x240E0060,0x240D0060,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x164,0x15800069,0x1560006C,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x16C,0xAEF40000,0xAED40000,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x170,0xA20D000D,0xA20C000D,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x178,0xA60E0002,0xA60D0002,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x188,0x240F0500,0x240E0500,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x190,0xA60F0008,0xA60E0008,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x19C,0x86180008,0x860F0008,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1A4,0xA616000A,0xA617000A,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1A8,0x44982000,0x448F2000,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1BC,0x44085000,0x44195000,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1C4,0x00084A03,0x00194203,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1C8,0x02A95023,0x02A84823,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1CC,0x1000004F,0x10000052,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1D0,0xA60A0004,0xA6090004,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1D4,0x8E4C0000,0x8E4A0000,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1D8,0x860B0006,0x86020006,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1DC,0x240E0002,0x240C0002,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1E0,0x000C6880,0x000A5880,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1E4,0x01AC6823,0x016A5823,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1E8,0x000D68C0,0x000B58C0,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1EC,0x01AC6821,0x016A5821,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1F0,0x000D68C0,0x000B58C0,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x1F4,0x016D1021,0x004B1021,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x204,0xA20E000D,0xA20C000D,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x20C,0x1000003F,0x10000042,-,-,Align HUD spawn and growth temporaries and exits,,,false
+game_BC510,func_1508F9F4,0x214,0x9204000C,0x9206000C,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x220,0x28810020,0x28C10020,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x224,0x10200008,0x10200008,-,-,Schedule sprite speed and signed per-tick growth loop,0x00C01025,-,false
+game_BC510,func_1508F9F4,0x228,0x00056080,0x00056080,-,-,Schedule sprite speed and signed per-tick growth loop,,,true
+game_BC510,func_1508F9F4,0x22C,0x00851021,0x00451021,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x244,0x304400FF,0x304600FF,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x248,0x00A40019,0x00A60019,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x24C,0x860F0002,0x86040002,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x250,0x00057100,0x00055100,-,-,Schedule sprite speed and signed per-tick growth loop,0x0005C880,-,false
+game_BC510,func_1508F9F4,0x254,0x01C57023,0x01455023,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x258,0x86020006,0x0325C821,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x25C,0x01856021,0x000A5040,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x260,0x000E7040,0x00006812,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x264,0x0000C012,0x000D7103,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x268,0x0018C903,0x008E2023,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x26C,0x01F94023,0xA6040002,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x270,0x18A00007,0x18A00008,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x274,0xA6080002,0x86020006,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x27C,0x24630001,0x24630001,-,-,Schedule sprite speed and signed per-tick growth loop,0x0065082A,-,false
+game_BC510,func_1508F9F4,0x284,0x00024A03,0x00027A03,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x288,0x1465FFFB,0x1420FFFA,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x28C,0x01201025,0x01E01025,-,-,Schedule sprite speed and signed per-tick growth loop,,,false
+game_BC510,func_1508F9F4,0x290,0x920A000E,0x9218000E,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x294,0x860D0008,0x86090008,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x29C,0x014C5821,0x03194021,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2A0,0x01AEC021,0x012A5821,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2A4,0xA20B000E,0xA208000E,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2A8,0xA6180008,0xA60B0008,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2B0,0x316400FF,0x310400FF,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2B4,0x860F0008,0x860C0008,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2BC,0x9208000F,0x86180004,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2C0,0x448F8000,0x448C8000,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2C8,0x860D0004,0x9208000F,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2D0,0x46009102,0x46120102,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2D8,0x010A6021,0x010A5821,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2DC,0xA20C000F,0xA20B000F,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2E4,0x44023000,0x440E3000,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2EC,0x00025A03,0x000E7A03,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2F0,0x016D7021,0x01F8C821,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2F4,0x10000005,0xA6190000,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x2F8,0xA60E0000,0x10000005,-,-,Align wave and phase registers and independent stores,0x00000000,-,false
+game_BC510,func_1508F9F4,0x2FC,0x8618000A,0x860C000A,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x300,0x17000002,0x15800002,-,-,Align wave and phase registers and independent stores,,,false
+game_BC510,func_1508F9F4,0x30C,0x3C0F0000,0x3C0D0000,R_MIPS_HI16:D_800D2460,R_MIPS_HI16:D_800D24C0,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,false
+game_BC510,func_1508F9F4,0x310,0x25EF0000,0x25AD0000,R_MIPS_LO16:D_800D2460,R_MIPS_LO16:D_800D24C0,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,false
+game_BC510,func_1508F9F4,0x314,0x25F90060,0x25F90060,-,-,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,true
+game_BC510,func_1508F9F4,0x31C,0x5619FF74,0x160DFF72,-,-,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,false
+game_BC510,func_1508F9F4,0x320,0x9203000D,0x9203000D,-,-,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,true

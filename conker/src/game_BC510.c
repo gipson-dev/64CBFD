@@ -17,7 +17,7 @@ extern struct17 D_800D2890;
 
 /* Generated placeholder declarations. */
 s32 func_1508F0D4();
-s32 func_1508F9F4();
+void func_1508F9F4(void);
 s32 func_150900F0();
 Gfx *func_15090630(Gfx *);
 s32 func_1509093C();
@@ -79,11 +79,6 @@ void func_1508F7BC(void) {
 
 void func_1508F9C4(void) {
     D_800D2410[D_800D2456++] = 0.0f;
-}
-
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_1508F9F4.s. */
-s32 func_1508F9F4() {
-    return 0;
 }
 
 extern Gfx *D_800BE9C8[];
@@ -191,13 +186,13 @@ typedef struct {
 
 typedef struct {
     s16 x, y;
-    s16 unk4;
+    s16 originX;
     s16 size;
-    s16 unk8;
+    s16 amplitude;
     s16 timer;
-    u8 unkC;
+    u8 riseSpeed;
     u8 kind;
-    u8 unkE;
+    u8 angle;
     u8 phase;
 } HudSprite;
 
@@ -468,4 +463,114 @@ Gfx *func_150938BC(Gfx *cursor) {
 /* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_15093B58.s. */
 s32 func_15093B58() {
     return 0;
+}
+
+extern u8 D_800CC2D0[];
+
+/* Advance the six HUD sprites. The frame driver leaves its display-list
+ * cursor address in the incoming spawn slot (Working Note 3370). */
+void func_1508F9F4(void) {
+    struct {
+        s32 pad;
+        volatile s32 inactive;
+        s32 reserved;
+        volatile s32 enabled;
+        s32 tail[2];
+    } gate;
+    s32 remaining, value;
+    s32 lifetime;
+    HudSprite *sprite;
+    s32 i, delta, growth;
+    f32 wave;
+
+    value = D_800D24C0;
+    if (value) {
+        value = value - D_800BE9E4;
+        if (value < 0) value = 0;
+        D_800D24C0 = value;
+    }
+
+    value = ((u8 *)D_800CC2D0)[0xAD] ? *(u16 *)((u8 *)D_800CC2D0 + 0xB2) : 0;
+    if (value > 90) {
+        lifetime = value / 240;
+        if (lifetime > 6) lifetime = 6;
+        lifetime = 6 - lifetime;
+        lifetime *= 9;
+        /* A normal frame supplies a nonzero flag. The guest build keeps
+         * the caller's word at sp+0x44 when lifetime is positive. */
+        if (lifetime == 0) {
+            gate.enabled = 0;
+        } else {
+            gate.enabled = lifetime;
+        }
+    } else {
+        gate.enabled = 0;
+        gate.inactive = 0;
+        lifetime = gate.inactive;
+    }
+
+    sprite = (HudSprite *)D_800D2460;
+    do {
+        if (sprite->kind == 2) {
+            remaining = sprite->timer - D_800BE9E4;
+            if (remaining <= 0) {
+                sprite->kind = 3;
+                remaining = 6;
+            }
+            sprite->timer = remaining;
+        }
+        switch (sprite->kind) {
+        case 0:
+            if (gate.enabled && !D_800D24C0) {
+                D_800D24C0 = 10;
+                sprite->kind = 1;
+                sprite->x = 252;
+                sprite->y = 96;
+                sprite->size = 0;
+                sprite->riseSpeed = 0;
+                sprite->angle = func_150ADA20();
+                sprite->amplitude = 1280;
+                sprite->originX = 252 - ((s32)(func_15048A40(sprite->angle) * sprite->amplitude) >> 8);
+                sprite->phase = 0;
+                sprite->timer = lifetime;
+            }
+            break;
+        case 1:
+            value = sprite->size + D_800BE9E4 * 200;
+            if (value >= 0x666) {
+                sprite->kind = 2;
+                value = 0x666;
+            }
+            sprite->size = value;
+            break;
+        case 2:
+            delta = D_800BE9E4;
+            if (sprite->riseSpeed < 32) {
+                value = sprite->riseSpeed + delta;
+                if (value > 32) value = 32;
+                sprite->riseSpeed = value;
+            }
+            sprite->y -= (delta * sprite->riseSpeed) >> 4;
+            growth = sprite->size;
+            i = 0;
+            if (delta > 0) {
+                do {
+                    growth = (growth * 260) >> 8;
+                    i++;
+                } while (i < delta);
+            }
+            sprite->size = growth;
+            sprite->angle += delta * 5;
+            sprite->amplitude += delta * 30;
+            wave = func_15048A40(sprite->angle);
+            value = (s32)(wave * sprite->amplitude);
+            sprite->phase += D_800BE9E4 * 10;
+            sprite->x = (value >> 8) + sprite->originX;
+            break;
+        case 3:
+            if (sprite->timer == 0) sprite->kind = 0;
+            break;
+        }
+        sprite++;
+    } while (sprite != (HudSprite *)(D_800D2460 + 6));
 }

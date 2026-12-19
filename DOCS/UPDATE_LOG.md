@@ -1,5 +1,9 @@
 # Update Log
 
+## HUD sprite update - 2026-12-19
+
+[Note 3372](WORKING_NOTES/3372-game-hud-sprite-update-guarded-match-20261219.md) records the guarded match for all 209 words of `func_1508F9F4`. The production recount reached 5,326 / 5,515 (96.57%). All 189 remaining functions are in Game.
+
 ## Text measurement - 2026-12-19
 
 [Note 3369](WORKING_NOTES/3369-game-text-measurer-guarded-match-20261219.md) records the recovery of `func_150428D4`. The guarded production build matches all 219 words. Total exact C is 5,325 / 5,515 (96.55%). Game accounts for all 190 remaining functions.
