@@ -1,5 +1,8 @@
 # Update Log
 
+## Actor joint spray - 2026-12-19
+
+[Note 3386](WORKING_NOTES/3386-game-actor-joint-spray-match-20261219.md) records the recovery of `func_150AE790`. The production build matches all 259 words with 48 checked rows. The recount reached 5,340 / 5,515 (96.83%) with 175 Game functions remaining.
 ## Floor scatter effects - 2026-12-19
 
 [Note 3385](WORKING_NOTES/3385-game-floor-scatter-match-20261219.md) records the recovery of `func_1518B2A8`. All 257 instructions match directly from C with ten relocation bindings for five constants. The production recount reached 5,339 / 5,515 (96.81%) with 176 Game functions remaining.

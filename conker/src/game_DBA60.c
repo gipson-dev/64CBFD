@@ -5,7 +5,6 @@ s32 func_1509BE40(s32, ...);
 #include "variables.h"
 
 /* Generated placeholder declarations. */
-s32 func_150AE790();
 void func_150AEB9C(u8 *);
 /* End generated placeholder declarations. */
 
@@ -42,9 +41,148 @@ void func_150AE5B0(struct108 *arg0) {
 }
 
 
-/* Non-matching C placeholders for asm/nonmatchings/game_DBA60/func_150AE790.s. */
-s32 func_150AE790() {
-    return 0;
+typedef struct {
+    vertex position;
+    s16 lifetime, field0E;
+    s32 active;
+    u8 reserved14, count, reserved16[6];
+} BurstRequest;
+
+typedef struct {
+    f32 field00;
+    vertex velocity;
+    f32 field10, field14;
+    u8 field18, kind, alpha, field1B;
+    u8 reserved1C[4];
+} BurstPayload;
+
+typedef struct {
+    s32 field00, field04, field08, field0C, field10, field14, field18;
+    u8 field1C, field1D, reserved1E[2];
+} BurstRender;
+
+u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32,
+                    s32, s32, s32, void *, s32, u8, s32);
+
+typedef struct {
+    u8 *texture;
+    u32 renderSettings;
+    s32 orientation;
+    s16 phase, speed;
+    s16 x, y, z;
+    s16 velocityX, velocityZ;
+    s16 retained1A;
+    u8 fractionX, fractionZ, fractionY;
+    s8 callbackIndex;
+    s16 velocityY, accelerationY;
+    s16 width, height, remaining;
+    s8 fadeStep;
+    u8 retained2B;
+    u8 red, green, blue, alpha;
+    u8 environmentRed, environmentGreen, environmentBlue;
+    u8 unidentified33;
+    u16 flags;
+    u8 unidentified36[2];
+} BurstPacket;
+
+typedef struct {
+    struct127 *actor;
+    u8 identity, joint;
+} BurstAttachment;
+
+extern u8 *D_8008CB14;
+void func_15142314(void *, s32, vertex *);
+u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+
+/* Emit a spray from a live actor joint and finish with a white particle. */
+void func_150AE790(u8 *owner) {
+    BurstAttachment *attachment;
+    BurstRequest request;
+    BurstPayload payload;
+    s32 count;
+    BurstRender render;
+    u8 yaw, pitch;
+    f32 yawSin, yawCos, pitchSin, pitchCos;
+    f32 speed;
+    BurstPacket packet;
+    f32 horizontal, divisor, extent;
+
+    attachment = (BurstAttachment *)(owner + 0x28);
+    if (!attachment->actor || !*(u32 *)attachment->actor || !attachment->actor->unk1D4 ||
+        attachment->identity != *((u8 *)attachment->actor + 0x3B)) {
+        return;
+    }
+    func_15142314(attachment->actor->unk1D4, attachment->joint, &request.position);
+    request.active = 1;
+    request.field0E = 1;
+    payload.kind = 0;
+    /* Bits 5 and 6 select one of four opacity levels. */
+    payload.alpha = 255 - ((((u32)attachment->actor->unk184 >> 5) & 3) << 6);
+    payload.field14 = attachment->actor->unk180;
+    payload.field18 = 8;
+    payload.field1B = 255;
+    count = (u32)func_150ADA20() % 9U + 12;
+    render.field00 = 0;
+    render.field04 = 1;
+    render.field08 = 0x160600;
+    render.field0C = 3;
+    render.field10 = 16;
+    render.field14 = 128;
+    render.field18 = 32;
+    render.field1C = 0;
+    render.field1D = 9;
+    while (count != 0) {
+        yaw = func_150ADA20() & 255;
+        pitch = (u32)func_150ADA20() % 51U;
+        yawSin = func_151423D8(yaw);
+        yawCos = func_151423D8(yaw - 64);
+        pitchSin = func_151423D8(pitch);
+        pitchCos = func_151423D8(pitch - 64);
+        speed = func_150ADA68() * 0.5f + 18.8f;
+        request.count = 4;
+        request.lifetime = (func_150ADA20() & 15) + 35;
+        payload.field00 = func_150ADA68() * 2.3f + 2.9f;
+        payload.field10 = func_150ADA68() * 0.1f + 0.7f;
+        horizontal = speed * pitchSin;
+        payload.velocity.x = horizontal * yawCos;
+        payload.velocity.y = -speed * pitchCos;
+        payload.velocity.z = horizontal * yawSin;
+        func_15147DA0(&request, &payload, 0, 1, 2, 0, 0, 0, 0, 0, 0,
+                      &render, 0, owner[12], owner[1]);
+        count--;
+    }
+
+    divisor = func_150ADA68() + 2.5f;
+    extent = func_150ADA68() * 200.0f + 600.0f;
+    packet.width = packet.height = 0;
+    packet.red = 255;
+    packet.green = 255;
+    packet.blue = 255;
+    packet.environmentRed = 0;
+    packet.environmentGreen = 0;
+    packet.environmentBlue = 0;
+    packet.retained1A = (s32)extent;
+    packet.remaining = 100;
+    packet.alpha = 255;
+    packet.fadeStep = 0;
+    packet.phase = 0;
+    packet.speed = 0;
+    packet.fractionX = 0;
+    packet.fractionY = 0;
+    packet.fractionZ = 0;
+    packet.velocityX = 0;
+    packet.velocityZ = 0;
+    packet.velocityY = packet.accelerationY = 0;
+    packet.callbackIndex = 11;
+    packet.flags = 0;
+    packet.renderSettings = (s32)(extent / divisor);
+    packet.retained2B = 0;
+    packet.orientation = 0;
+    packet.texture = D_8008CB14;
+    packet.x = (s32)request.position.x;
+    packet.y = (s32)request.position.y;
+    packet.z = (s32)request.position.z;
+    func_15167D84(&packet, 0, 0, -1, owner[12], owner[1]);
 }
 typedef struct { u8 kind; u8 pad; s16 lifetime; } ChecksumRecordEntry;
 extern s32 D_800886E0;

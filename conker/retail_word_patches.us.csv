@@ -65663,3 +65663,51 @@ generated_1B81D0,func_1518B2A8,0x2C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_1B81D0,func_1518B2A8,0x2C8,0xC428000C,0xC428000C,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A73E0,Bind scatter constants to their retail data base,,,false
 generated_1B81D0,func_1518B2A8,0x2CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A73E0,Bind scatter constants to their retail data base,,,false
 generated_1B81D0,func_1518B2A8,0x2D0,0xC4300010,0xC4300010,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A73E0,Bind scatter constants to their retail data base,,,false
+game_DBA60,func_150AE790,0x064,0x8C4401D4,0x8C4301D4,-,-,Preserve actor model branch delay and load allocation,,,false
+game_DBA60,func_150AE790,0x068,0x508000D8,0x506000D8,-,-,Preserve actor model branch delay and load allocation,,,false
+game_DBA60,func_150AE790,0x080,0x571900D2,0x171900D1,-,-,Preserve actor model branch delay and load allocation,,,false
+game_DBA60,func_150AE790,0x084,0x8FBF0094,0x00602025,-,-,Preserve actor model branch delay and load allocation,,,false
+game_DBA60,func_150AE790,0x1C8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x1CC,0xC4280000,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x1F0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x1F4,0xC42A0004,0xC42A0004,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x1F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x1FC,0xC4320008,0xC4320008,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x210,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x214,0xC426000C,0xC426000C,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x21C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x224,0xC42A0010,0xC42A0010,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
+game_DBA60,func_150AE790,0x2D4,0x241900FF,0x240C00FF,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x2D8,0xA3B900E0,0xA3AC00E1,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x2DC,0x240900FF,0x3C180000,-,R_MIPS_HI16:D_8008CB14,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x2E0,0x240D00FF,0x8F180000,-,R_MIPS_LO16:D_8008CB14,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x2E4,0xA3A900E2,0x240D00FF,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x2F0,0xA3AD00E3,0xA3AD00E2,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x2F8,0x3C190000,0x240B00FF,R_MIPS_HI16:D_8008CB14,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x2FC,0x8F390000,0x240F0064,R_MIPS_LO16:D_8008CB14,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x304,0x44099000,0x240E00FF,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x308,0x240800FF,0x240D000B,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x30C,0x240C0064,0xA7A000DA,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x314,0x240F000B,0xA7A000D8,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x318,0xA7A000DA,0xA3AB00E0,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x31C,0xA7A000D8,0xA3A000E4,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x320,0x440B3000,0x44083000,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x324,0xA3A800E1,0xA3A000E5,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x328,0xA3A000E4,0xA3A000E6,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x32C,0xA7AB00CE,0xA7A800CE,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x330,0xA3A000E5,0x44089000,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x334,0xA3A000E6,0xA7AF00DC,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x338,0xA7AC00DC,0xA3AE00E3,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x36C,0x440B3000,0xA7A000D4,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x370,0xA7A000D4,0xA3AD00D3,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x374,0x44185000,0x440A5000,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x37C,0xA3AF00D3,0xA7A000E8,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x380,0xA7A000E8,0xAFAA00B8,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x384,0xA3A000DF,0x440A3000,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x388,0x440D5000,0x440C5000,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x38C,0xAFA000BC,0xA3A000DF,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x390,0xAFB900B4,0xAFA000BC,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x394,0xA7A900C4,0xAFB800B4,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x398,0xA7AB00C6,0xA7A800C4,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x39C,0xAFB800B8,0xA7AA00C6,-,-,Normalize final particle packet register allocation and independent stores,,,false
+game_DBA60,func_150AE790,0x3A0,0xA7AD00C8,0xA7AC00C8,-,-,Normalize final particle packet register allocation and independent stores,,,false
