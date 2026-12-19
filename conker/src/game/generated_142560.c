@@ -1187,8 +1187,98 @@ s32 func_15119938() {
     return 0;
 }
 
-s32 func_15119FC0() {
-    return 0;
+extern f32 D_800A3170, D_800A3174, D_800A3178, D_800A317C, D_800BE9A4;
+extern s8 D_8008FD8C;
+void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
+s32 func_15060BA4(struct127 *, s32);
+void func_1508EE0C(u16, u16);
+s32 func_10010344(u16, void *, s32, s16, u16);
+typedef struct HeightActor71820 HeightActor71820;
+typedef struct {
+    u8 retained00[0x10];
+    s16 position[3];
+} EffectPosition151D69B4;
+void func_151D69B4(EffectPosition151D69B4 *, HeightActor71820 *);
+
+/* Bob the health pickup, check player overlap, then count down to respawn. */
+
+void func_15119FC0(u8 *record) {
+    f32 dz, dx;
+    u16 height, width, depth;
+    f32 phaseOrDistanceSq;
+    struct127 *actor;
+
+    /* During the last 32 ticks the pickup fades back in. */
+    if (*(s32 *)(record + 0x84) < 32) {
+        if (*(s32 *)(record + 0x80) == 0) {
+            *(s32 *)(record + 0x80) = *(s16 *)(record + 0x12);
+        }
+        *(f32 *)record = sinf(*(f32 *)(record + 0x7C)) * 15.0f;
+        *(f32 *)(record + 4) = *(f32 *)(record + 0x7C) * D_800A3170;
+        *(f32 *)(record + 8) = cosf(*(f32 *)(record + 0x7C)) * 15.0f;
+        *(f32 *)(record + 0x7C) += D_800A3178 * D_800BE9A4;
+        phaseOrDistanceSq = *(f32 *)(record + 0x7C);
+        if (phaseOrDistanceSq >= D_800A3174) {
+            *(f32 *)(record + 0x7C) = phaseOrDistanceSq - D_800A3174;
+            phaseOrDistanceSq = *(f32 *)(record + 0x7C);
+        }
+        *(s16 *)(record + 0x12) = *(s32 *)(record + 0x80) + (s32)(cosf(phaseOrDistanceSq + phaseOrDistanceSq) * 10.0f) + 10;
+        if (*(s32 *)(record + 0x84) == 0) {
+            actor = D_800CC2D0;
+            if (D_8008FD8C > 0) {
+                do {
+                    if (!actor->interaction_state || ((u8 *)actor)[0x127] == 255 || *(s32 *)(record + 0x3C) < 0) {
+                        goto nextActor;
+                    }
+                    dz = *(s16 *)(record + 0x14) - actor->z_position;
+                    dx = *(s16 *)(record + 0x10) - actor->x_position;
+                    phaseOrDistanceSq = dz * dz + dx * dx;
+                    if (phaseOrDistanceSq < 6400.0f) {
+                        func_1507C3E0(actor, &height, &width, &depth);
+                        record[0x4F] = 49;
+                        if (actor->y_position < *(s16 *)(record + 0x12) + 80.0f &&
+                            actor->y_position + (s16)height > *(s16 *)(record + 0x12) - 80.0f && actor->health > 0) {
+                            if (func_15060BA4(actor, 1)) {
+                                if (*(s32 *)(record + 0x3C)) {
+                                    *(s32 *)(record + 0x84) = ((*(s32 *)(record + 0x3C) >> 16) & 0xFFFF) * 60;
+                                    record[0x70] |= 4;
+                                } else {
+                                    record[0x6E] = 1;
+                                    func_1508EE0C(2, (record - D_800DBEF4) / 0xA0);
+                                }
+                                record[0x4F] = 32;
+                                func_10010344(0x1CF, actor, 32000, 200, 2500);
+                                func_151D69B4((EffectPosition151D69B4 *)record, (HeightActor71820 *)actor);
+                            } else {
+                                phaseOrDistanceSq *= D_800A317C;
+                                record[0x4F] = 49;
+                                record[0x8A] = (0.25f + phaseOrDistanceSq) * 255.0f;
+                            }
+                            break;
+                        }
+                    } else {
+                        record[0x8A] = 255;
+                        record[0x4F] = 33;
+                    }
+                nextActor:
+                    actor++;
+                } while (actor < &D_800CC2D0[D_8008FD8C]);
+            }
+        } else {
+            record[0x4F] = 49;
+            record[0x8A] = (32U - (u32)*(s32 *)(record + 0x84)) << 3;
+        }
+    }
+
+    /* A successful pickup consumes the first tick immediately. */
+    if (*(s32 *)(record + 0x84) > 0) {
+        *(s32 *)(record + 0x84) -= D_800BE9E4;
+        if (*(s32 *)(record + 0x84) <= 0) {
+            *(s32 *)(record + 0x84) = 0;
+            record[0x8A] = 255;
+            record[0x4F] = 33;
+        }
+    }
 }
 
 s32 func_1511A410(s8 *records, s32 *second_index) {

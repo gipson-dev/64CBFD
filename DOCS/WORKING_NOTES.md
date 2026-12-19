@@ -1,5 +1,9 @@
 # Working Notes
 
+## Health pickup callback - 2026-12-19
+
+[Note 3349](WORKING_NOTES/3349-game-health-pickup-guarded-match-20261219.md) records the guarded match for `func_15119FC0`. The production recount leaves 215 Game functions.
+
 ## Vertex UV wave callback - 2026-12-19
 
 [Note 3348](WORKING_NOTES/3348-game-uv-wave-guarded-match-20261219.md) records the guarded match for `func_1511D394`. The production recount leaves 216 Game functions.
