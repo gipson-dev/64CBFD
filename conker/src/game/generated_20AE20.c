@@ -237,9 +237,128 @@ s32 func_151DF574() {
     return 0;
 }
 
-s32 func_151DFF38() {
-    return 0;
+/* Save-slot menu. Choices 0/1 select play/erase, 2/3 confirm erasure. */
+typedef struct {
+    u32 seconds;
+    s32 cash;
+    s32 progress;
+    u8 state, unused;
+    s8 chapter, pad;
+} SaveSlotView;
+
+extern SaveSlotView D_800BE3F8[];
+extern s8 D_8008FE2C;
+extern s8 D_8008FDA8;
+extern u8 D_8008FDA4;
+extern u8 D_800E0A94, D_80082BC0;
+extern s16 D_800BE3DC;
+extern s32 D_800BE3E4;
+extern s32 D_800E0A88;
+void func_1504332C(u8, u8, u8, u8);
+void func_15042D94(s32, s32, u8, s32, ...);
+extern char D_800AB814[], D_800AB818[], D_800AB828[], D_800AB82C[], D_800AB830[];
+extern char D_800AB834[], D_800AB838[], D_800AB83C[], D_800AB840[];
+void func_151E327C(void);
+void func_150076BC(s32);
+void func_15007750(s32);
+void func_15017790(void);
+void func_150432FC(s16, s16);
+void func_150432BC(f32);
+void func_15042E3C(s32, ...);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+
+void func_151DFF38(void) {
+    s32 index;
+    u8 alpha;
+    s32 sound;
+    s32 amount;
+    s32 offset;
+    u32 elapsed, seconds;
+    u32 pad; /* Preserve the retail stack layout. */
+    SaveSlotView *slot;
+
+    alpha = D_800E0A94;
+    index = D_8008FDD4[44] - 3;
+    sound = 0;
+    if (D_8008FE2C < 2) {
+        if (*(u16 *)(D_8008FDD4 + 32) & 12) {
+            D_8008FE2C = 1 - D_8008FE2C;
+            sound = 1581;
+        }
+    } else if (*(u16 *)(D_8008FDD4 + 32) & 12) {
+        D_8008FE2C = 5 - D_8008FE2C;
+        sound = 1581;
+    }
+    func_150432FC(148, 70);
+    slot = &D_800BE3F8[index];
+    if (slot->progress == -1) D_8008FE2C = 0;
+    if (index == 2) func_1504332C(255, 55, 55, alpha);
+    else if (index == 1) func_1504332C(120, 255, 22, alpha);
+    else func_1504332C(32, 85, 255, alpha);
+    if (slot->progress != -1) {
+        amount = slot->cash;
+        offset = 0;
+        if (amount == 32000) {
+            amount = 1000000;
+            func_150432BC(0.75f);
+            offset = 2;
+        }
+        func_15042D94(112, 51 + offset, 0, (s32)D_800AB814, amount);
+        func_150432BC(1.0f);
+        elapsed = slot->seconds;
+        seconds = elapsed % 60;
+        elapsed /= 60;
+        func_15042D94(164, 51, 0, (s32)D_800AB818,
+                      elapsed / 60, elapsed % 60, seconds);
+    }
+    func_1504332C(255, 255, 255, alpha);
+    if (slot->progress >= 0) {
+        func_15042D94(148, 175, 1, (s32)D_800AB828, 26);
+        func_150432FC(88, 175);
+        if (D_8008FE2C < 2) func_15042E3C((s32)D_800AB82C, 22 + (D_8008FE2C == 0));
+        else func_15042D94(148, 145, 1, (s32)D_800AB830, 25);
+    } else func_15042D94(148, 110, 1, (s32)D_800AB834, 49);
+    func_150432FC(208, 175);
+    if (D_8008FE2C < 2) {
+        if (slot->progress >= 0) func_15042E3C((s32)D_800AB838, 24 + (D_8008FE2C != 0));
+        if (D_8008FE2C == 0) {
+            if (*(u16 *)(D_8008FDD4 + 32) & 16) {
+                D_800E0B94 = 7;
+                D_800E0A88 = (s32)func_151E327C;
+                D_8008FD74 = 3;
+                D_8008FDA8 = index;
+                D_800BE3DC = -1;
+                D_80082BC0 = 0;
+                sound = 1280;
+                func_150076BC(slot->chapter);
+            }
+        } else if (*(u16 *)(D_8008FDD4 + 32) & 16) {
+            D_8008FE2C = 2;
+            sound = 1280;
+        }
+    } else {
+        func_15042D94(108, 175, 1, (s32)D_800AB83C, 31 + (D_8008FE2C == 3));
+        func_15042D94(188, 175, 1, (s32)D_800AB840, 29 + (D_8008FE2C == 2));
+        if (*(u16 *)(D_8008FDD4 + 32) & 16) {
+            if (D_8008FE2C == 3) {
+                D_8008FE2C = 0;
+                func_15007750(index);
+                D_800BE3DF = 41;
+                D_800BE3E0 = 0;
+                D_800BE3E4 = 0;
+                func_15017790();
+                slot->state = 24;
+                slot->cash = 0;
+                slot->progress = -1;
+                D_8008FDA4 = 0;
+            } else D_8008FE2C = 1;
+            sound = 1280;
+        } else if (*(u16 *)(D_8008FDD4 + 32) & 32) D_8008FE2C = 1;
+        *(u16 *)(D_8008FDD4 + 32) &= ~32;
+    }
+    if (sound) func_10010F30(sound, 18000, 64, 0, 0);
 }
+
 
 s32 func_151E0424() {
     return 0;
@@ -599,7 +718,7 @@ s32 func_151E43DC() {
     return 0;
 }
 
-extern u8 D_8008FE2C, D_800E0A86;
+extern u8 D_800E0A86;
 extern s8 D_800AB68C[];
 extern u16 D_8008FDC0;
 extern s8 D_800E0AC0, D_800E0AC1, D_800E0AC2, D_800E0AC3;
@@ -823,7 +942,6 @@ void func_151E530C(void) {
     }
 }
 
-extern u8 D_8008FE2C;
 extern s8 D_800AB68C[];
 extern u16 D_8008FDC0;
 extern u8 D_800E0A86;

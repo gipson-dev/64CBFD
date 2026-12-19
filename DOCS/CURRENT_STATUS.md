@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Save slot menu - 2026-12-19
+
+[Note 3411](WORKING_NOTES/3411-game-save-slot-menu-match-20261219.md) records the guarded C match of `func_151DFF38`. Production reached 5,363 / 5,513 (97.28%) with 150 Game differences remaining.
+
 ## Tracking angles - 2026-12-19
 
 [Note 3410](WORKING_NOTES/3410-game-tracking-angles-match-20261219.md) records the guarded C match of `func_15112520`. Production reached 5,362 / 5,513 (97.26%) with 151 Game differences remaining.

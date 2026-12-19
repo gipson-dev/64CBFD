@@ -66669,3 +66669,26 @@ generated_13D350,func_15112520,0x53C,0x18400003,0x18A00004,-,-,Use direct timer 
 generated_13D350,func_15112520,0x540,0xA4A20000,0xA4250000,-,R_MIPS_LO16:D_80089234,Use direct timer stores and the retail sound threshold register,,,false
 generated_13D350,func_15112520,0x544,0x244BFFFF,0x24ABFFFF,-,-,Use direct timer stores and the retail sound threshold register,0x3C010000,R_MIPS_HI16:D_80089234,false
 generated_13D350,func_15112520,0x548,0xA4AB0000,0xA42B0000,-,R_MIPS_LO16:D_80089234,Use direct timer stores and the retail sound threshold register,,,false
+generated_20AE20,func_151DFF38,0x190,0x8FAD0028,0x2403003C,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x194,0x2403003C,0x8FAD0028,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x19C,0x8DA20000,0x24E70000,-,R_MIPS_LO16:D_800AB818,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1A0,0x24E70000,0x8DA20000,R_MIPS_LO16:D_800AB818,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1A8,0x0043001B,0x24050033,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1AC,0x00004010,0x0043001B,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1B0,0x00001012,0x00004010,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1B4,0xAFA80018,0x00001012,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1B8,0x14600002,0xAFA80018,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1BC,0x00000000,0x14600002,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1C0,0x0007000D,0x00000000,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1C4,0x0043001B,0x0007000D,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1C8,0x00007810,0x0043001B,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1CC,0x00007012,0x00007810,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1D0,0xAFAE0010,0x00007012,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1D4,0xAFAF0014,0xAFAE0010,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x1D8,0x24050033,0xAFAF0014,-,-,Schedule the time label and Y argument around the two unsigned divisions,,,false
+generated_20AE20,func_151DFF38,0x364,0x8FAE0028,0x8FAD0028,-,-,Swap t5 and t6 and save the local sound after the chapter call,,,false
+generated_20AE20,func_151DFF38,0x36C,0x240D0500,0xA0200000,-,R_MIPS_LO16:D_80082BC0,Swap t5 and t6 and save the local sound after the chapter call,,,false
+generated_20AE20,func_151DFF38,0x370,0xA0200000,0x0C000000,R_MIPS_LO16:D_80082BC0,R_MIPS_26:func_150076BC,Swap t5 and t6 and save the local sound after the chapter call,,,false
+generated_20AE20,func_151DFF38,0x374,0xAFAD004C,0x81A4000E,-,-,Swap t5 and t6 and save the local sound after the chapter call,,,false
+generated_20AE20,func_151DFF38,0x378,0x0C000000,0x240E0500,R_MIPS_26:func_150076BC,-,Swap t5 and t6 and save the local sound after the chapter call,,,false
+generated_20AE20,func_151DFF38,0x37C,0x81C4000E,0xAFAE004C,-,-,Swap t5 and t6 and save the local sound after the chapter call,,,false
