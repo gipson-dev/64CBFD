@@ -1,5 +1,9 @@
 # Update Log
 
+## Radial sprite emitter - 2026-12-19
+
+[Note 3334](WORKING_NOTES/3334-game-radial-sprite-emitter-match-20261219.md) resolves the speed capture issue in `func_151B9690`. The guarded production match leaves 229 Game functions. The packed rotation matrix candidate remains private.
+
 ## Flamethrower collision - 2026-12-19
 
 [Note 3333](WORKING_NOTES/3333-game-flamethrower-collision-match-20261219.md) covers the 151-word guard-assisted match for `func_15198570`. The production recount leaves 230 Game functions. Next inspect `func_150A7DF0`.

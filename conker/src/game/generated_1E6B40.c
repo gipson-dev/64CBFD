@@ -17,12 +17,119 @@ typedef struct {
 
 /* Recovered emitter constructor/update and remaining placeholders from asm/1E6B40.s. */
 
-/* The callee is still a placeholder. Scaled vertical parameters use word ABI. */
-s32 func_151B9690(s32 textureIndex, s32 orientation, s16 x, s16 y, s16 z,
-    s32 unused, f32 heading, s32 headingRange, s32 verticalBase,
-    s32 verticalRange, s32 speedBase, s16 speedRange, s16 spawnDistance,
-    s16 packedHigh, s16 size, u8 view, s32 owner) {
-    return 0;
+typedef struct {
+    u8 *texture;
+    u32 renderSettings;
+    s32 orientation;
+    s16 phase, rate;
+    s16 x, y, z;
+    s16 velocityX, velocityZ;
+    s16 parameter1A;
+    u8 fractionX, fractionZ, fractionY;
+    s8 callbackIndex;
+    s16 velocityY, accelerationY;
+    s16 width, height, remaining;
+    s8 fadeStep;
+    u8 randomByte;
+    u8 red, green, blue, alpha;
+    u8 environmentRed, environmentGreen, environmentBlue;
+    u8 unidentified33;
+    u16 flags;
+    u8 unidentified36[2];
+} RadialSpritePacket1E6B40;
+
+extern u8 *D_8008CA4C[];
+extern f32 D_800AA580;
+s32 func_150ADA20(void);
+f32 sinf(f32);
+f32 cosf(f32);
+u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+
+/* Emit a randomized radial sprite while retaining the original packed Y. */
+void func_151B9690(s32 textureIndex, s32 orientation, s16 x, s16 y, s16 z,
+                  s32 unused, f32 heading, s32 headingRange,
+                  s32 verticalBase, s32 verticalRange, volatile s16 speedBase,
+                  s16 speedRange, s16 spawnDistance, s16 packedHigh,
+                  s16 size, u8 view, s32 owner) {
+    RadialSpritePacket1E6B40 packet;
+    s32 initialY;
+    f32 velocityX;
+    f32 degreesToRadians;
+    f32 offsetX;
+    f32 offsetZ;
+    f32 sine;
+    f32 cosine;
+    f32 baseSpeed;
+    f32 speed;
+    s32 velocityY;
+    u8 red;
+    u8 green;
+    u8 blue;
+
+    initialY = y;
+    heading += 180.0f;
+    heading += (s32)((u32)func_150ADA20() % (u32)(s32)((s16)headingRange) -
+                     (u32)(((s16)headingRange) >> 1));
+    degreesToRadians = D_800AA580;
+    sine = sinf(heading * degreesToRadians);
+    cosine = cosf(heading * degreesToRadians);
+    /* Snapshot the signed speed before the second random draw. */
+    baseSpeed = speedBase;
+    if (speedRange == 0) {
+        speedRange = 1;
+    }
+    speed = baseSpeed + (s32)((u32)func_150ADA20() % (u32)(s32)speedRange -
+                   (u32)(speedRange >> 1));
+    y++;
+    offsetX = spawnDistance * sine;
+    offsetZ = spawnDistance * cosine;
+    x = (s32)(x + offsetX);
+    z = (s32)(z + offsetZ);
+    velocityY = (s32)((u32)(s32)((s16)verticalBase) +
+        ((u32)func_150ADA20() % (u32)(s32)((s16)verticalRange) -
+        (u32)(((s16)verticalRange) >> 1)));
+    switch (orientation) {
+    case 2:
+        red = 104;
+        green = 56;
+        blue = 16;
+        break;
+    case 0:
+    case 1:
+    case 3:
+    default:
+        blue = 255;
+        green = 255;
+        red = 255;
+        break;
+    }
+    /* Fraction and environment bytes are left untouched by this emitter. */
+    packet.texture = D_8008CA4C[textureIndex];
+    packet.renderSettings = ((u32)(s32)packedHigh << 16) | (initialY & 0xFFFF);
+    packet.orientation = orientation;
+    packet.phase = 0;
+    packet.rate = 256;
+    packet.x = x;
+    packet.y = y;
+    packet.z = z;
+    velocityX = speed * sine;
+    packet.velocityX = (s32)velocityX;
+    packet.velocityZ = (s32)(speed * cosine);
+    packet.parameter1A = size;
+    packet.callbackIndex = 0;
+    packet.velocityY = velocityY;
+    packet.accelerationY = -160;
+    packet.width = size;
+    packet.height = size;
+    packet.remaining = 400;
+    packet.fadeStep = 0;
+    packet.randomByte = func_150ADA20();
+    packet.red = red;
+    packet.green = green;
+    packet.blue = blue;
+    packet.alpha = 255;
+    packet.flags = 0;
+    func_15167D84(&packet, 0, 0, -1, view, owner);
 }
 
 typedef struct {

@@ -63918,3 +63918,49 @@ generated_1C2C60,func_15198570,0x154,0x02402025,0x8FCE0000,-,-,Preserve collisio
 generated_1C2C60,func_15198570,0x158,0x02A02825,0x94C60000,-,R_MIPS_LO16:D_800CC34A,Preserve collision arithmetic and event argument schedule,,,false
 generated_1C2C60,func_15198570,0x168,0x9646007A,0x02A02825,-,-,Preserve collision arithmetic and event argument schedule,,,false
 generated_1C2C60,func_15198570,0x200,0x562CFFA1,0x562CFF9B,-,-,Retarget ring loop branch after field address expansion,,,false
+generated_1E6B40,func_151B9690,0x58,0xC4200000,0xC42A0000,R_MIPS_LO16:D_800AA580,R_MIPS_LO16:D_800AA580,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x70,0x46007302,0x460A7302,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x94,0x448A5000,0x448A8000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x9C,0x468050A0,0x468080A0,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xAC,0xE7A20038,0xE7A20024,-,-,Reuse radians spill for captured speed across RNG2,,,false
+generated_1E6B40,func_151B9690,0xB4,0x87B800C2,0x87AE00C2,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xB8,0x87B9009A,0x87AF009A,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xC0,0x44982000,0x448E3000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xCC,0x46802020,0x46803020,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xD4,0x448D8000,0x448D9000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xD8,0xC7AA0040,0xC7B00040,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xDC,0x44993000,0x448F4000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xE0,0x468084A0,0x46809120,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xE4,0x460A0402,0x46100482,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xE8,0xC7A20038,0xC7A20024,-,-,Reuse radians spill for captured speed across RNG2,,,false
+generated_1E6B40,func_151B9690,0xEC,0x87AC00A2,0x87AA00A2,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0xF0,0x87AE009E,0x87AD009E,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x100,0x46803220,0x468042A0,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x104,0x448C3000,0x448A4000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x108,0x25CF0001,0x25AE0001,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x10C,0xA7AF009E,0xA7AE009E,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x110,0x46029300,0x46041300,-,-,Order centered speed and vertical sums,,,false
+generated_1E6B40,func_151B9690,0x114,0x46104480,0x46125100,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x118,0xC7A8003C,0xC7AA003C,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x120,0x468032A0,0x46804420,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x124,0x46080402,0x460A0482,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x128,0x4600910D,0x4600218D,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x12C,0x46105480,0x46128100,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x130,0x440B2000,0x44193000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x134,0x4600910D,0x4600218D,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x138,0xA7AB009A,0xA7B9009A,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x13C,0x440E2000,0x440C3000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x144,0xA7AE00A2,0xA7AC00A2,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x17C,0x032A2821,0x01592821,-,-,Order centered speed and vertical sums,,,false
+generated_1E6B40,func_151B9690,0x1C0,0xC7A60040,0xC7A80040,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x1C4,0xC7B0003C,0xC7B2003C,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x1CC,0x46066202,0x46086282,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x1D8,0x46106482,0x46126102,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x1F0,0x4600428D,0x4600540D,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x1F4,0x3319FFFF,0x330AFFFF,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x1FC,0x4600910D,0x4600218D,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x200,0x01F95025,0x01EAC825,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x204,0xAFAA005C,0xAFB9005C,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x218,0x440F5000,0x440F8000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x21C,0x440A2000,0x44193000,-,-,Preserve radial sprite construction register lifetimes,,,false
+generated_1E6B40,func_151B9690,0x274,0xA7AA0070,0xA7B90070,-,-,Preserve radial sprite construction register lifetimes,,,false
