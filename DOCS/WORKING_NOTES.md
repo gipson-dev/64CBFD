@@ -1,5 +1,8 @@
 # Working Notes
 
+## Floor impact - 2026-12-19
+
+[Note 3391](WORKING_NOTES/3391-game-floor-impact-match-20261219.md) records the recovery of `func_1518AD20`. The production recount reached 5,344 / 5,514 (96.92%) with 170 Game functions remaining.
 ## Controller polling - 2026-12-19
 
 [Note 3390](WORKING_NOTES/3390-game-controller-poll-match-20261219.md) records the recovery of `func_1501BBB8`. The production recount reached 5,343 / 5,514 (96.90%) with 171 Game functions remaining.
