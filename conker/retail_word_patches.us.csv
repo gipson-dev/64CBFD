@@ -66702,3 +66702,12 @@ generated_142560,func_1511C638,0x2C8,0xAFAA0040,0xAFAA0044,-,-,Move the saved ef
 generated_142560,func_1511C638,0x2F0,0x8FAF0040,0x8FAF0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
 generated_142560,func_1511C638,0x37C,0x8FAD0040,0x8FAD0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
 generated_142560,func_1511C638,0x3DC,0x8FAD0040,0x8FAD0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
+generated_14D110,func_1511FC60,0x1D0,0xAFA50024,0xAFA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x1D8,0xAFA30018,0xAFA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x1E0,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x1E4,0x8FA50024,0x8FA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x28C,0xAFA30018,0xAFA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x290,0xAFA50024,0xAFA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x29C,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x2A8,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
+generated_14D110,func_1511FC60,0x2AC,0x8FA50024,0x8FA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false

@@ -1,5 +1,9 @@
 # Documentation
 
+## Camera entry - 2026-12-19
+
+[Note 3413](WORKING_NOTES/3413-game-camera-entry-match-20261219.md) records the guarded C match of `func_1511FC60`. Production reached 5,365 / 5,513 (97.32%) with 148 Game differences remaining.
+
 ## Actor transition effects - 2026-12-19
 
 [Note 3412](WORKING_NOTES/3412-game-actor-transition-effects-match-20261219.md) records the guarded C match of `func_1511C638`. Production reached 5,364 / 5,513 (97.30%) with 149 Game differences remaining.

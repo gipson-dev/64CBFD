@@ -5,8 +5,132 @@ void func_151C9ED4(void *);
 
 /* Restored functions and remaining placeholders for asm/14D110.s. */
 
-s32 func_1511FC60() {
-    return 0;
+extern u8 D_800D1940;
+extern f32 D_800A3380, D_800A3384, D_800A3388;
+void func_151C9BA0(struct108 *, s32);
+void func_151216F8(u8 *);
+void func_15048758(f32 *);
+f32 sqrtf(f32);
+
+typedef struct {
+    u8 pad[32];
+    f32 yaw, distance, height, mode, targetY;
+    f32 targetYaw, pitch, pitchStart, unused, targetDistance, limit;
+    u8 override, follow;
+    s8 direction;
+    u8 pad4F;
+    f32 pitchOverride, yawOffset, distanceOverride;
+    u8 pad5C[8];
+    s32 timer;
+} CameraEntry;
+
+/* Set the camera transition targets for the active actor type. */
+void func_1511FC60(struct108 *camera) {
+    s32 type = camera->unk23E;
+    CameraEntry *state = (CameraEntry *)((u8 *)camera + 0x740);
+
+    *(s16 *)((u8 *)camera + 0x84A) = 60;
+    if ((camera->unk5F0 & 2) || camera->unk23E == 9 || camera->unk23E == 56 ||
+            camera->unk23E == 57 || camera->unk23E == 55 || camera->unk23E == 59) {
+        /* Retail writes both values on this path. */
+        ((volatile CameraEntry *)state)->follow = 0;
+        state->follow = 1;
+    } else {
+        state->follow = 1;
+    }
+    ((u8 *)camera)[0x84C] = 0;
+    if (*(s32 *)((u8 *)camera + 0x34) == 64) {
+        state->targetYaw = camera->unk37C;
+    } else if (state->follow) {
+        if (camera->unk23E == 9 || camera->unk23E == 56 ||
+            camera->unk23E == 57 || camera->unk23E == 55 || camera->unk23E == 59 ||
+            camera->unk23E == 21 || camera->unk23E == 38 || camera->unk23E == 58) {
+            state->targetYaw = (*(u16 *)((u8 *)camera->unk3D0 + 0x7A) -
+                                *(s16 *)((u8 *)camera->unk3D4 + 0x12) + 0xC000) * (360.0f / 65536.0f);
+        } else if (D_800D1940 == 66 && type == 26) {
+            state->targetYaw = *(f32 *)((u8 *)camera->unk3D0 + 64);
+        } else {
+            state->targetYaw = *(f32 *)((u8 *)camera->unk3D0 + 64) - 180.0f;
+        }
+    } else {
+        state->targetYaw = camera->unk37C;
+        *(s32 *)((u8 *)camera + 0x84) &= ~0x280;
+    }
+    if (type == 9 || type == 56 || type == 57 || type == 55 ||
+        type == 59 || type == 21 || type == 38 || type == 58) {
+        state->pitch = 0.0f;
+        state->pitchStart = 0.0f;
+        func_151C9BA0(camera, type);
+        ((u8 *)camera)[0x84C] = 1;
+    } else if (type == 2 || type == 19) {
+        state->pitch = 0.0f;
+        state->pitchStart = 0.0f;
+    } else if (type != 28) {
+        if (type == 52) {
+            state->pitch = 0.0f;
+            state->pitchStart = 0.0f;
+        } else if (type == 15) {
+            state->pitch = 27.0f;
+            state->pitchStart = 27.0f;
+            state->targetYaw = *(f32 *)((u8 *)camera->unk3D0 + 64) + 225.0f;
+        } else {
+            state->pitch = 0.0f;
+            state->pitchStart = 0.0f;
+        }
+    }
+    func_151216F8(((u8 *)camera));
+    func_15048758(&state->targetYaw);
+    if (state->override) {
+        state->pitch = state->pitchOverride;
+        state->pitchStart = state->pitchOverride;
+        state->targetDistance = state->distanceOverride;
+        state->targetYaw += state->yawOffset;
+    }
+    state->yaw = camera->unk37C;
+    state->mode = camera->unk134;
+    if (((u8 *)camera)[0x92C]) {
+        state->distance = sqrtf((camera->unk2BC - camera->unk2F8) *
+                               (camera->unk2BC - camera->unk2F8) +
+                               (camera->unk2C4 - camera->unk300) *
+                               (camera->unk2C4 - camera->unk300));
+        state->height = *(f32 *)((u8 *)camera + 0x344);
+        state->targetY = camera->unk354;
+    } else {
+        state->distance = camera->unk374;
+        state->height = camera->unk348;
+        state->targetY = camera->unk354;
+    }
+    camera->unk35C = camera->unk2C0;
+    camera->unk354 = camera->unk2C0;
+    state->targetDistance = 110.0f;
+    camera->unk348 = 30.0f;
+    *(f32 *)((u8 *)camera->unk3D4 + 364) = state->targetYaw;
+    if (type == 0 || type == 12 || type == 9 || type == 56 || type == 57 || type == 55 ||
+        type == 59 || type == 21 || type == 38 || type == 58) {
+        camera->unk348 += 30.0f;
+    }
+    state->timer = 0;
+    camera->unk73C = 1;
+    if (camera->unk23C) {
+        state->targetYaw = *(f32 *)((u8 *)camera->unk3D0 + 64) - 180.0f;
+        camera->unk37C = state->targetYaw;
+        camera->unk39C = camera->unk37C * D_800A3380;
+        camera->unk194 = *(f32 *)((u8 *)camera + 0x198);
+        camera->unk18C = camera->unk190;
+    }
+    if (state->targetDistance < *(f32 *)((u8 *)camera + 0x370)) {
+        state->limit = state->targetDistance * D_800A3384;
+        state->direction = -1;
+    } else {
+        state->limit = state->targetDistance * D_800A3388;
+        state->direction = 1;
+    }
+    if (type == 10 || type == 2 || type == 18 || type == 3 || type == 52) {
+        state->limit = camera->unk374;
+        state->direction = -1;
+    }
+    *(s32 *)((u8 *)camera + 0x84) &= ~0x280;
+    camera->unk374 = state->targetDistance;
 }
 
 s32 func_15120158() {
