@@ -149,7 +149,7 @@ void func_15123568(struct108 *camera);
 void func_151236D0(struct108 *camera);
 s32 func_15123A54();
 void func_151247C0(CameraPosition14FF90 *camera);
-s32 func_15124C38(s32 arg0, s32 arg1);
+void func_15124C38(struct108 *, f32 *);
 void func_151256BC(CameraWobble14FF90 *camera);
 void func_15125924(struct108 *camera);
 void func_15125A6C(struct108 *camera);
@@ -763,10 +763,94 @@ void func_15124B18(struct108 *arg0) {
         arg0->unk34C = arg0->unk348;
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_14FF90/func_15124C38.s. */
-s32 func_15124C38(s32 arg0, s32 arg1) {
-    return 0;
+extern f32 D_800A3504, D_800A3508, D_800A350C, D_800A3510, D_800A3514, D_800A3518;
+void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
+void func_1507E1D0(struct127 *, f32 *, f32 *, f32 *);
+#define HEIGHT_FIELD(o) (*(f32 *)((u8 *)c + (o)))
+#define ACTOR_HEIGHT ((s16)*(u16 *)(state + 0x114))
+/* Return a sampled height through out, or update the live camera when out is null.
+ * The special position mode always smooths the live camera. */
+void func_15124C38(struct108 *c, f32 *out) {
+    f32 target, speed, offset;
+    u16 height, baseRadius, radius;
+    f32 position[3];
+    f32 limit;
+    u8 *state;
+    if (c->unk7F4 && !out) return;
+    state = (u8 *)c->unk3D4;
+    if (state) {
+        if ((state[0x4E] & 15) == 1) {
+            if (c->unk2C & 0x100) offset = ACTOR_HEIGHT * D_800A3504;
+            else offset = ACTOR_HEIGHT * D_800A3508;
+        } else if (c->unk2C & 0x100) {
+            if (!c->unk23E) {
+                if (HEIGHT_FIELD(0x77C) < -15.0f) offset = c->unk3D0->unkCC + ACTOR_HEIGHT * D_800A350C;
+                else offset = c->unk3D0->unkCC + ACTOR_HEIGHT * 0.75f;
+            } else offset = c->unk3D0->unkCC + ACTOR_HEIGHT * D_800A3510;
+        } else if (!c->unk23C && c->pad600[0]) {
+            offset = (f32)c->unk3D0->unkCC + (f32)ACTOR_HEIGHT;
+        } else offset = c->unk3D0->unkCC + ACTOR_HEIGHT * 0.75f;
+        if (c->unk5F0 & 0x100) offset += 50.0f;
+        else if (c->unk5F0 & 0x200) offset += 150.0f;
+        else if (c->unk5F0 & 0x800) offset = 135.0f;
+    } else {
+        func_1507C3E0(c->unk3D0, &height, &baseRadius, &radius);
+        offset = (s16)height;
+        state = (u8 *)c->unk3D4;
+    }
+    /* Retail reloads the state after the dimension query. A native caller
+     * without a state can still use the fallback height. */
+#ifdef __GNUC__
+    if (state && state[0x120]) {
+#else
+    if (state[0x120]) {
+#endif
+        func_1507E1D0(c->unk3D0, &position[0], &position[1], &position[2]);
+        func_150495B0(&c->unk2C0, position[1], &HEIGHT_FIELD(0x2A0), 4.0f, 8.0f, c->unk7B4);
+        return;
+    }
+    if ((c->unk23E == 12 || c->unk23E == 9 || c->unk23E == 56 || c->unk23E == 57 ||
+         c->unk23E == 55 || c->unk23E == 59 || c->unk23E == 18 || c->unk23E == 21 ||
+         c->unk23E == 38 || c->unk23E == 58) && (c->unk2C & 0x100)) offset += 30.0f;
+    if ((c->unk2C & 0x80) || func_15125490(c)) {
+        target = c->unk3D0->y_position + offset * 0.25f;
+    } else if (c->unk84 & 0x20000000) {
+        target = c->unk3D0->unk180 + offset;
+    } else if (D_800C3671 || c->unk3D0->unk137 || c->unk3D0->unk84.uh == 0x194 || c->unk3D0->in_water == 1) {
+        target = c->unk3D0->y_position + offset;
+    } else if (D_800A3514 == HEIGHT_FIELD(0x360) && !(c->unk84 & 0x20000000) &&
+               !(c->unk84 & 0x200000) && c->unk3D0->unk28 < 170.0f && HEIGHT_FIELD(0x370) > 300.0f) {
+        target = c->unk3D0->unk180 + offset;
+    } else {
+        /* Blend from ground height as the actor rises. */
+        speed = c->unk3D0->unk28 * D_800A3518;
+        speed = speed < 0.0f ? 0.0f : (speed > 1.0f ? 1.0f : speed);
+        target = c->unk3D0->unk180 + c->unk3D0->unk28 * speed + offset;
+    }
+    if (c->unk3D0->unk102) {
+        if (HEIGHT_FIELD(0x370) < 100.0f) {
+            if (c->unk2FC < c->unk3D0->y_position) target = c->unk3D0->y_position - 10.0f;
+            else target = c->unk3D0->y_position + 10.0f;
+        } else target = c->unk3D0->y_position;
+    }
+    if (out) *out = target;
+    else if (c->unk23C) {
+        c->unk2C0 = target;
+        HEIGHT_FIELD(0x2A0) = 0.0f;
+    } else {
+        if (c->unk5F0 & 0x80) { speed = 5.0f; limit = 8.0f; }
+        else if (c->unk2C & 0x100) { speed = 5.0f; limit = 9.0f; }
+        else if (c->unk3D0->unk102) { speed = 7.0f; limit = 9.0f; }
+        else { speed = 4.0f; limit = 8.0f; }
+        if ((c->unk84 & 0x200000) && target < HEIGHT_FIELD(0x2CC)) {
+            speed += speed;
+            limit += limit;
+        }
+        func_150495B0(&c->unk2C0, target, &HEIGHT_FIELD(0x2A0), speed, limit, c->unk7B4);
+    }
 }
+#undef ACTOR_HEIGHT
+#undef HEIGHT_FIELD
 void func_1512523C(struct108 *arg0) {
     f32 temp_f12;
     f32 temp_f2;
@@ -1399,7 +1483,7 @@ s32 func_15128030(struct108 *c) {
         b->endDistance = c->unk374;
         *(f32 *)((u8 *)c + 0x838) = c->unk348;
         b->tx = c->unk3D0->x_position;
-        func_15124C38((s32)c, (s32)&b->ty);
+        func_15124C38(c, &b->ty);
         b->tz = c->unk3D0->z_position;
         angle = b->endHeading;
         while (angle < 0.0f) angle += 360.0f;

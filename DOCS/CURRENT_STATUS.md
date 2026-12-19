@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Camera height target - 2026-12-18
+
+[Note 3326](WORKING_NOTES/3326-game-camera-height-target-match-20261218.md) covers `func_15124C38` in `game_14FF90.c`.
+
+Total **5,289 / 5,526 (95.71%)**, Game **4,616 / 4,853 (95.12%)**, zero address drift. **237** Game functions remain.
+
+- [x] Recover the height calculation and exercise it with the camera transition from Note 3325.
+- [ ] Match the actor dimension fallback `func_1507C3E0` and verify camera behavior in gameplay.
+
 ## Camera blend transition - 2026-12-18
 
 [Note 3325](WORKING_NOTES/3325-game-camera-blend-transition-match-20261218.md) covers `func_15128030` in `game_14FF90.c`.
