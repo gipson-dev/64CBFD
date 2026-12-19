@@ -1,5 +1,9 @@
 # Update Log
 
+## Reflection matrix - 2026-12-19
+
+[Note 3339](WORKING_NOTES/3339-game-reflection-matrix-direct-match-20261219.md) records the direct 288-word IDO match for `func_15047700`. The production recount leaves 225 Game functions.
+
 ## Projectile motion - 2026-12-19
 
 [Note 3338](WORKING_NOTES/3338-game-projectile-motion-guarded-match-20261219.md) records the guarded 488-word match for `func_1505528C`. The production recount leaves 226 Game functions.

@@ -1260,6 +1260,7 @@ void func_15047688(Mtx *m, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt,
     guMtxF2L(mf, m);
 }
 
+/* Build the view matrix and the two reflection directions for the RSP. */
 void func_15047700(f32 mf[4][4], LookAt *l, f32 xEye, f32 yEye, f32 zEye,
                    f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp) {
     f32 len;
@@ -1349,10 +1350,10 @@ void func_15047700(f32 mf[4][4], LookAt *l, f32 xEye, f32 yEye, f32 zEye,
     mf[1][2] = yLook;
     mf[2][2] = zLook;
     mf[3][2] = -(xEye * xLook + yEye * yLook + zEye * zLook);
-    mf[0][3] = 0;
-    mf[1][3] = 0;
-    mf[2][3] = 0;
-    mf[3][3] = 1;
+    mf[0][3] = 0.0f;
+    mf[1][3] = 0.0f;
+    mf[2][3] = 0.0f;
+    mf[3][3] = 1.0f;
 }
 
 void func_15047B80(Mtx *m, LookAt *l, f32 xEye, f32 yEye, f32 zEye,
