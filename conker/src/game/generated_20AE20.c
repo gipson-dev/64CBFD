@@ -421,8 +421,88 @@ s32 func_151E0B70() {
     return 0;
 }
 
-s32 func_151E1214() {
-    return 0;
+extern s8 D_8008FE40, D_8008FE44[], D_8008FDA0;
+extern s8 D_800AB691[], D_800AB692[], D_8008FEE3[];
+extern s8 D_800AB74C[][4];
+extern char D_800AB858[], D_800AB85C[], D_800AB860[];
+s32 func_151E2834();
+void func_151E4314(void);
+
+void func_151E1214(void) {
+    s32 alpha, i, slotCount, x;
+    s8 *slotLimits;
+    if (D_800E0A96 != -1) {
+        *(u16 *)(D_8008FDD4 + 32) &= ~32;
+        alpha = (s32)((u32)D_800E0A95 - ((u32)D_800BE9E4 << 5));
+        if (alpha <= 0) {
+            D_800E0A95 = 0;
+            D_8008FDD4[63] = D_800E0A96;
+            D_800E0A96 = -1;
+            return;
+        }
+        D_800E0A95 = alpha;
+    } else {
+        alpha = (s32)((u32)D_800E0A95 + ((u32)D_800BE9E4 << 5));
+        if (alpha > 255)
+            alpha = 255;
+        D_800E0A95 = alpha;
+    }
+    func_1504332C(255, 255, 255, alpha);
+    /* Player counts are one-based. Each mode supplies four limits. */
+    slotLimits = D_800AB74C[D_8008FEE3[-D_800AB691[D_8008FDD4[66] * 10]]];
+    slotCount = *(s8 *)((unsigned long)slotLimits + D_8008FE40 - 1);
+    for (i = 0; i < D_8008FE40; i++) {
+        if (D_8008FE44[i] >= 0) {
+            if (((u16 *)(D_8008FDD4 + 34))[D_8008FE44[i]] & 9) {
+                D_8008FDA0++;
+                if (D_8008FE40 + D_8008FDA0 <= slotCount)
+                    func_10010F30(1279, 18000, 64, 0, 0);
+            }
+            if (((u16 *)(D_8008FDD4 + 34))[D_8008FE44[i]] & 6) {
+                D_8008FDA0--;
+                if (D_8008FDA0 >= 0)
+                    func_10010F30(1279, 18000, 64, 0, 0);
+            }
+            if (D_8008FDA0 < 0)
+                D_8008FDA0 = 0;
+        }
+    }
+    if (D_8008FE40 + D_8008FDA0 > slotCount)
+        D_8008FDA0 = slotCount - D_8008FE40;
+    slotCount = D_8008FE40 + D_8008FDA0;
+    if (slotCount < 2)
+        slotCount = 2;
+    D_8008FDA0 = slotCount - D_8008FE40;
+    /* Fill extra slots with -2 and clear the unused tail to -1. */
+    for (i = D_8008FE40; i < slotCount; i++) {
+        D_8008FE44[i] = -2;
+        D_800E0C00[i] = 0;
+    }
+    for (i = slotCount; i < 16; i++) D_8008FE44[i] = -1;
+    if (alpha == 255 && (*(u16 *)(D_8008FDD4 + 32) & 16)) {
+        D_800E0B94 = 7;
+        D_8008FD74 = 8;
+        func_10010F30(1280, 32000, 64, 0, 0);
+        if (D_800AB692[D_8008FDD4[66] * 10] == -1)
+            D_800E0A88 = (s32)func_151E2834;
+        else
+            D_800E0A88 = (s32)func_151E4314;
+    }
+    func_15042D94(148, 85, 1, (s32)D_800AB858, 26);
+    x = -(D_8008FE40 * 13) - D_8008FDA0 * 10 + 161;
+    for (i = 0; i < slotCount; i++) {
+        func_150432FC(x, 130);
+        if (D_8008FE44[i] >= 0) {
+            func_15042E3C((s32)D_800AB85C, D_8008FE44[i] + 1);
+            x += 26;
+        } else {
+            func_15042E3C((s32)D_800AB860, 5);
+            x += 20;
+        }
+    }
+    if (alpha == 255 && (*(u16 *)(D_8008FDD4 + 32) & 32))
+        D_800E0A96 = 4;
+    *(u16 *)(D_8008FDD4 + 32) &= ~32;
 }
 
 s32 func_151E1744() {
@@ -507,7 +587,7 @@ void func_151E2404(void) {
     func_150076A0();
 }
 
-extern s8 D_800E0BCE[], D_800AB694[], D_800E0BEE, D_8008FE44[];
+extern s8 D_800E0BCE[], D_800AB694[], D_800E0BEE;
 extern u8 D_800BE740;
 
 /* List available slots, or insert them into both menu tables. */

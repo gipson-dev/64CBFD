@@ -1,5 +1,9 @@
 # Documentation
 
+## Multiplayer slot menu - 2026-12-19
+
+[Note 3419](WORKING_NOTES/3419-game-multiplayer-slot-menu-match-20261219.md) records the direct C match of `func_151E1214`. Production reached 5,371 / 5,513 (97.42%) with 142 Game differences remaining.
+
 ## Angle spring output - 2026-12-19
 
 [Note 3418](WORKING_NOTES/3418-game-angle-spring-output-match-20261219.md) records the direct C match of `func_151189AC`. Production reached 5,370 / 5,513 (97.41%) with 143 Game differences remaining.
