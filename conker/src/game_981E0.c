@@ -75,7 +75,7 @@ void func_1507266C(void);
 s32 func_150727F0();
 void func_15072B44(void);
 s32 func_15072F10();
-s32 func_15073118();
+struct127 *func_15073118(struct127 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
 s32 func_1507342C();
 s32 func_15073A50();
 void func_15073B38(void);
@@ -2696,9 +2696,72 @@ void func_150730D0(void) {
         temp_v0->unk2F8 &= 0xFEFF;
       }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15073118.s. */
-s32 func_15073118() {
-    return 0;
+extern u8 D_800C3E90;
+extern f32 D_8009A098;
+u8 *func_1505ED34(void);
+u8 *func_1515D480(s32);
+u8 *func_1515D440(void);
+void *func_15158BD0(u8 *, u8, s32);
+s32 func_1514EC1C(s32, s32, s16);
+
+/* Spawn an effect at a transformed attachment point or at the parent origin. */
+struct127 *func_15073118(struct127 *actor, s32 bone, s32 type, f32 x, f32 y, f32 z,
+                         f32 angle, f32 speed, f32 rise, f32 gravity, s32 timer) {
+    struct127 *effect;
+    f32 converted[4][4];
+    f32 *matrix;
+    f32 px, py, pz;
+    s32 i;
+
+    effect = (struct127 *)func_1505ED34();
+    effect->gravity = gravity;
+    effect->y_velocity = rise;
+    effect->xz_velocity = speed;
+    effect->unk83 = timer;
+
+    if (actor->unk1D4 && bone != -1) {
+        matrix = (f32 *)((Mtx *)actor->unk1D4 + bone);
+        if (D_800C3E90) {
+            guMtxL2F(converted, (Mtx *)matrix);
+            matrix = &converted[0][0];
+        }
+        func_150A7960(matrix, x, y, z, &px, &py, &pz);
+    } else {
+        px = actor->x_position;
+        py = actor->y_position;
+        pz = actor->z_position;
+    }
+    effect->x_position = px;
+    effect->y_position = py;
+    effect->z_position = pz;
+    effect->unk76 = effect->unk7A = (u32)(actor->unk7A + angle * D_8009A098);
+    effect->interaction_state = 33;
+    effect->immune = 255U;
+    effect->unkF8 = 2;
+    if (type != 66) effect->unkF8 = 0x100E;
+    ((u8 *)effect)[0x66] = ((u8 *)actor)[0x66] & 12;
+    effect->unkE4 = 10;
+    effect->unkE6 = 10;
+    effect->unkEC = 1.0f;
+    effect->unkF0 = 1.0f;
+    effect->unkDC = 1.0f;
+    effect->unkE0 = 1.0f;
+    effect->xz_scale = 0.5f;
+    effect->y_scale = 0.5f;
+    if (type == 31) *(f32 *)&effect->padC8 = 10.0f;
+    effect->unk278 = type;
+    effect->unk5 = 5;
+    effect->unique_id = 255U - (effect - D_800CC2D0);
+    func_15083568(effect, type, 1.0f, 0);
+
+    /* The player index is inclusive. Retail tests only the last allocation. */
+    for (i = 0; i <= D_80082FA0; i++) {
+        *(u8 **)((u8 *)effect + 0x304 + i * 4) = func_1515D480(1);
+    }
+    if (*(u8 **)((u8 *)effect + 0x300 + i * 4)) effect->unk301[0] = 1;
+    *(u8 **)((u8 *)effect + 0x314) = func_1515D440();
+    func_1514EC1C((s32)func_15158BD0((u8 *)effect, 1, 0), (s32)effect, 19);
+    return effect;
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1507342C.s. */
 s32 func_1507342C() {

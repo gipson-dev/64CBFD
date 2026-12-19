@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Attached effect construction - 2026-12-18
+
+[Note 3317](WORKING_NOTES/3317-game-attached-effect-constructor-match-20261218.md) covers `func_15073118`, which creates an effect at a transformed attachment point or at the parent actor's position.
+
+Total **5,280 / 5,526 (95.55%)**, Game **4,607 / 4,853 (94.93%)**, zero address drift. **246** Game functions remain.
+
+- [x] Verify matrix selection, angle conversion and per-player allocations.
+- [ ] Recover the four remaining retail calls in `func_1507342C` and check effects in gameplay.
+
 ## Animation sound dispatch - 2026-12-18
 
 [Note 3316](WORKING_NOTES/3316-game-animation-sound-dispatch-match-20261218.md) covers `func_1506BF5C`, which filters animation sound requests by actor, selects a surface sound and adjusts its volume.
