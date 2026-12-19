@@ -1,5 +1,9 @@
 # Working Notes
 
+## Six-position effects - 2026-12-19
+
+[Note 3417](WORKING_NOTES/3417-game-six-position-effects-match-20261219.md) records the guarded C match of `func_15010A60`. Production reached 5,369 / 5,513 (97.39%) with 144 Game differences remaining.
+
 ## Texture vertex run - 2026-12-19
 
 [Note 3416](WORKING_NOTES/3416-game-scroll-vertex-run-match-20261219.md) records the guarded C match of `func_1510BF60`. Production reached 5,368 / 5,513 (97.37%) with 145 Game differences remaining.

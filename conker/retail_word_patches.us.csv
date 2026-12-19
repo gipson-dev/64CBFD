@@ -66736,3 +66736,5 @@ generated_138520,func_1510BF60,0x524,0x25190001,0x25190001,-,-,Schedule display-
 generated_138520,func_1510BF60,0x530,0x01E31023,0x01E32023,-,-,Return vertex count directly in v0,,,false
 generated_138520,func_1510BF60,0x534,0x0002C903,0x00041103,-,-,Return vertex count directly in v0,,,false
 generated_138520,func_1510BF60,0x538,0x03201025,0x03201025,-,-,Return vertex count directly in v0,,,true
+game_3DF10,func_15010A60,0x148,0x27B300A4,0x27B300A0,-,-,Place the temporary XYZ copy in the retail 16-byte stack slot below the owner pointer,,,false
+game_3DF10,func_15010A60,0x434,0x01C22021,0x004E2021,-,-,Preserve companion payload base plus offset operand order,,,false
