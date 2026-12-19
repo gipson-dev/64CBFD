@@ -64979,3 +64979,38 @@ game_16EE20,func_1514470C,0x2CC,0xC7A8002C,0xC7A80028,-,-,Move spherical sample 
 game_16EE20,func_1514470C,0x2D0,0xC7AA0030,0xC7AA002C,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
 game_16EE20,func_1514470C,0x2D8,0x46124302,0x46104302,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
 game_16EE20,func_1514470C,0x2E0,0x46125382,0x46105382,-,-,Move spherical sample spills down one word and carry the period in F16,,,false
+generated_6E770,func_150428D4,0x078,0x92420000,0x92440000,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,0x00801025,-,false
+generated_6E770,func_150428D4,0x088,0x10000082,0x10000081,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,,,false
+generated_6E770,func_150428D4,0x094,0x304400FF,0x00000000,-,-,Keep the zero-extended byte in A0 and carry its copy in V0 through the control test,,,false
+generated_6E770,func_150428D4,0x0A0,0x14610009,0x305300FF,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0A4,0x305300FF,0x14610008,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0A8,0x8E290000,0x00004025,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0AC,0x2A01000C,0x8E290000,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0B0,0x00004025,0x2A01000C,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0B8,0x1020005F,0x1020005E,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0C0,0x1000005D,0x1000005C,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0CC,0x14200005,0x14200002,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0D4,0x50200004,0x14200057,-,-,Share the zero font flag across the space and formatting branches,,,false
+generated_6E770,func_150428D4,0x0D8,0x286100A8,0x286100A8,-,-,Share the zero font flag across the space and formatting branches,,,true
+generated_6E770,func_150428D4,0x0DC,0x10000056,0x10000056,-,-,Share the zero font flag across the space and formatting branches,,,true
+generated_6E770,func_150428D4,0x0E0,0x00004025,0x00004025,-,-,Share the zero font flag across the space and formatting branches,,,true
+generated_6E770,func_150428D4,0x0E8,0x1420003D,0x1420003F,-,-,Schedule icon arguments and save the zero font flag in the call delay slot,,,false
+generated_6E770,func_150428D4,0x0F0,0x1020003B,0x1020003D,-,-,Schedule icon arguments and save the zero font flag in the call delay slot,,,false
+generated_6E770,func_150428D4,0x108,0xAFA00068,0x27A50064,-,-,Schedule icon arguments and save the zero font flag in the call delay slot,,,false
+generated_6E770,func_150428D4,0x10C,0x27A50064,0x27A60060,-,-,Schedule icon arguments and save the zero font flag in the call delay slot,,,false
+generated_6E770,func_150428D4,0x110,0x27A60060,0x27A7005C,-,-,Schedule icon arguments and save the zero font flag in the call delay slot,,,false
+generated_6E770,func_150428D4,0x118,0x27A7005C,0xAFA80068,-,-,Schedule icon arguments and save the zero font flag in the call delay slot,,,false
+generated_6E770,func_150428D4,0x1C8,0x4500001B,0x4500001D,-,-,Keep the icon baseline store before the exit branch and reuse the cleared flag,,,false
+generated_6E770,func_150428D4,0x1D8,0x10000017,0x00000000,-,-,Keep the icon baseline store before the exit branch and reuse the cleared flag,0xAECE0000,-,false
+generated_6E770,func_150428D4,0x1DC,0xAECE0000,0x10000017,-,-,Keep the icon baseline store before the exit branch and reuse the cleared flag,0x00000000,-,false
+generated_6E770,func_150428D4,0x1E8,0x00004025,0x00000000,-,-,Keep the icon baseline store before the exit branch and reuse the cleared flag,,,false
+generated_6E770,func_150428D4,0x280,0x03294021,0x03292021,-,-,Use A0 for glyph height and carry the next byte in V0 on the loop edge,,,false
+generated_6E770,func_150428D4,0x284,0x0110082A,0x0090082A,-,-,Use A0 for glyph height and carry the next byte in V0 on the loop edge,,,false
+generated_6E770,func_150428D4,0x290,0x01008025,0x00808025,-,-,Use A0 for glyph height and carry the next byte in V0 on the loop edge,,,false
+generated_6E770,func_150428D4,0x294,0x92420000,0x92440000,-,-,Use A0 for glyph height and carry the next byte in V0 on the loop edge,,,false
+generated_6E770,func_150428D4,0x298,0x5440FF79,0x1480FF79,-,-,Use A0 for glyph height and carry the next byte in V0 on the loop edge,,,false
+generated_6E770,func_150428D4,0x29C,0x240100BC,0x00801025,-,-,Use A0 for glyph height and carry the next byte in V0 on the loop edge,,,false
+generated_6E770,func_150428D4,0x2B8,0x3C010000,0x3C020000,R_MIPS_HI16:D_800380A0,R_MIPS_HI16:D_800380A0,Keep the horizontal scale address in V0 across the three conversions,0x24420000,R_MIPS_LO16:D_800380A0,false
+generated_6E770,func_150428D4,0x2C8,0xC4240000,0xC4440000,R_MIPS_LO16:D_800380A0,-,Keep the horizontal scale address in V0 across the three conversions,,,false
+generated_6E770,func_150428D4,0x2F8,0x3C010000,0x3C010000,R_MIPS_HI16:D_800380A0,R_MIPS_HI16:D_800380A0,Keep the horizontal scale address in V0 across the three conversions,,,true
+generated_6E770,func_150428D4,0x320,0xC4320000,0xC4520000,R_MIPS_LO16:D_800380A0,-,Keep the horizontal scale address in V0 across the three conversions,,,false

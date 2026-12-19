@@ -149,8 +149,86 @@ s32 func_150417AC() {
     return 0;
 }
 
-s32 func_150428D4() {
-    return 0;
+typedef struct {
+    u8 width, height, x, y;
+} BlockInfo42DC0;
+extern BlockInfo42DC0 *D_80085994[];
+extern f32 D_800380A0, D_800380A4;
+s32 func_15042C40(u8 character);
+
+/* Measure the widest line and the sum of line heights, including embedded icons. */
+void func_150428D4(u8 *text, s32 *width, s32 *height, s32 *offset) {
+    s32 lineHeight;
+    u8 code;
+    s32 widest;
+    s32 start;
+    s32 raw;
+    struct {
+        f32 factor;
+        s32 mode;
+        f32 shift;
+        s32 h, w;
+        volatile s32 regular;
+    } metrics;
+    s32 regular;
+    s32 size;
+
+    if (text == NULL) {
+        return;
+    }
+    *width = 0;
+    *height = 0;
+    *offset = 0;
+    widest = 0;
+    lineHeight = 0;
+    start = 0;
+    if (!*text) *height += 12;
+    while (text[start]) {
+        raw = text[start];
+        if (raw == 0xBC) {
+            /* Skip both the control byte and its argument. */
+            start += 2;
+        } else {
+            code = func_15042C40(text[start]);
+            if (code == 0x60) {
+                regular = 0;
+                *width += 4U;
+                if (lineHeight < 12) lineHeight = 12;
+            } else if (code >= 0xA1 && code < 0xA8) {
+                regular = 0;
+            } else if (code >= 0xA8 && code < 0x100) {
+                /* The icon call shares a stack record with the font flag.
+                 * Capture the flag before writing through the output pointers. */
+                func_150415E0((metrics.regular = 0, code), &metrics.w, &metrics.h,
+                              &metrics.shift, &metrics.mode, &metrics.factor);
+                regular = metrics.regular;
+                *width += metrics.w * metrics.factor;
+                size = (s32)((s32)(metrics.h * metrics.factor) - metrics.shift) + 1;
+                if (lineHeight < size) lineHeight = size;
+                if (*offset < metrics.shift) *offset = metrics.shift;
+            } else if (code < 0xA1) {
+                regular = 0;
+                if (text[start] == 10) {
+                    if (widest < *width) widest = *width;
+                    *width = 0;
+                    if (lineHeight < 12) lineHeight = 12;
+                    *height += (u32)lineHeight;
+                    lineHeight = 0;
+                } else regular = 1;
+            } else regular = 0;
+            if (regular) {
+                *width = D_80085994[0][code].x + (D_80085994[0][code].width + (u32)*width) - 1;
+                size = D_80085994[0][code].height + D_80085994[0][code].y;
+                if (size >= lineHeight) lineHeight = size;
+            }
+            start++;
+        }
+    }
+    if (*width < widest) *width = widest;
+    *height += (u32)lineHeight;
+    *width *= D_800380A0;
+    *height *= D_800380A4;
+    *offset *= D_800380A0;
 }
 
 s32 func_15042C40(u8 character) {

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Text measurement - 2026-12-19
+
+[Note 3369](WORKING_NOTES/3369-game-text-measurer-guarded-match-20261219.md) records the recovery of `func_150428D4`. The guarded production build matches all 219 words. Total exact C is 5,325 / 5,515 (96.55%). Game accounts for all 190 remaining functions.
+
 ## Triangle collectors - 2026-12-19
 
 [Note 3368](WORKING_NOTES/3368-game-triangle-collector-restoration-20261219.md) records the restored visibility and entity collectors. The two handwritten routines replace C placeholders, leaving 191 unmatched Game C functions. The exact C count stays at 5,324.
