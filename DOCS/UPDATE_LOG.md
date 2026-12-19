@@ -1,5 +1,9 @@
 # Update Log
 
+## Capture scanline copy - 2026-12-19
+
+[Note 3343](WORKING_NOTES/3343-game-capture-scanline-direct-match-20261219.md) records the direct C match for `func_15173D00`. The production recount leaves 221 Game functions.
+
 ## Capture queue processing - 2026-12-19
 
 [Note 3342](WORKING_NOTES/3342-game-capture-queue-guarded-match-20261219.md) records the guarded match for `func_151742EC`. The production recount leaves 222 Game functions.

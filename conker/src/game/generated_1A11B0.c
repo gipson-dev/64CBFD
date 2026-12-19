@@ -17,15 +17,8 @@ typedef struct {
 extern CaptureRequest1A11B0 D_800DD348[];
 extern CaptureRequest1A11B0 D_800DD3FC[];
 
-/* Non-matching placeholders for the text-only asm slice asm/1A11B0.s. */
-
-s32 func_15173D00() {
-    return 0;
-}
-
-
 typedef struct { u32 shift, bias; } CaptureScale;
-typedef struct { u8 pad[0x24]; f32 top, bottom, left, right; u8 tail[0x14C]; } CaptureView;
+typedef struct { u8 pad[4]; f32 width; u8 pad08[0x1C]; f32 top, bottom, left, right; u8 tail[0x14C]; } CaptureView;
 extern const CaptureScale D_80089630[];
 extern u8 D_800BE9C0;
 extern u16 D_800DD310[][4], D_800DD328[][4];
@@ -34,6 +27,41 @@ extern u32 D_800DD340;
 extern CaptureView *D_800BE628;
 extern void (*D_8008A080[])(CaptureRequest1A11B0 *, s32, s32, s32);
 void func_1501A764(s16, f32, f32, f32, f32 *, f32 *, f32 *);
+
+extern s32 D_800BE620, D_800BE9C4, D_8002AAE8[2];
+extern s16 D_80082FA6;
+Gfx *func_1501A680(Gfx *);
+s32 func_1501A490(Gfx *, s16, s32, s32, s32, s32);
+
+/* Copy four depth and color samples from the selected scanline. */
+Gfx *func_15173D00(Gfx *dl, s32 x, s32 y, s32 unused, u16 *depth, u16 *color, s16 view) {
+    gDPPipeSync(dl++);
+    gDPSetRenderMode(dl++, G_RM_NOOP, G_RM_NOOP2);
+    gDPSetTexturePersp(dl++, G_TP_NONE);
+    gDPSetCycleType(dl++, G_CYC_COPY);
+    gDPSetAlphaCompare(dl++, G_AC_NONE);
+    gDPSetTextureLUT(dl++, G_TT_NONE);
+    gDPSetColorDither(dl++, G_CD_DISABLE);
+    gDPSetAlphaDither(dl++, G_AD_DISABLE);
+
+    gDPLoadTextureBlock(dl++, y * D_800BE620 * 2 + (u32)D_800BE9C4,
+        G_IM_FMT_RGBA, G_IM_SIZ_16b, (s32)D_800BE628[view].width, 1, 0,
+        G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    gDPSetColorImage(dl++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 4, depth);
+    gDPSetScissor(dl++, G_SC_NON_INTERLACE, 0, 0, (s32)D_800BE628[view].width, 1);
+    gSPTextureRectangle(dl++, 0, 0, 3 << 2, 4, G_TX_RENDERTILE, x << 5, 0, 4 << 10, 1 << 10);
+
+    gDPLoadTextureBlock(dl++, (u32)D_8002AAE8[D_800BE9C0] + y * D_800BE620 * 2,
+        G_IM_FMT_RGBA, G_IM_SIZ_16b, (s32)D_800BE628[view].width, 1, 0,
+        G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    gDPSetColorImage(dl++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 4, color);
+    gSPTextureRectangle(dl++, 0, 0, 3 << 2, 4, G_TX_RENDERTILE, x << 5, 0, 4 << 10, 1 << 10);
+
+    dl = func_1501A680(dl);
+    dl = (Gfx *)func_1501A490(dl, D_80082FA6, 0, 0, 0, 0);
+    gDPSetTexturePersp(dl++, G_TP_PERSP);
+    return dl;
+}
 
 /* Retire completed depth samples, then project and submit newly queued requests. */
 Gfx *func_151742EC(Gfx *dl, volatile s32 view) {
@@ -86,7 +114,7 @@ Gfx *func_151742EC(Gfx *dl, volatile s32 view) {
             vp = &D_800BE628[current];
             if (sx >= (s32)vp->left && sx < (s32)vp->right &&
                 sy >= (s32)vp->top && sy < (s32)vp->bottom) {
-                dl = (Gfx *)func_15173D00(dl, sx, sy, 1, D_800DD310[i], D_800DD328[i], (s16)current);
+                dl = func_15173D00(dl, sx, sy, 1, D_800DD310[i], D_800DD328[i], (s16)current);
             }
         }
     }
