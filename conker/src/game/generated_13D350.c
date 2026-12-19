@@ -781,7 +781,7 @@ extern Mtx **D_80089250[];
 extern Mtx D_80089470;
 Gfx *func_151733D8(Gfx *, s32);
 Gfx *func_1515E544(Gfx *, s32, u8, u8, u8 *);
-Gfx *func_151137D4();
+Gfx *func_151137D4(Gfx *, u8 *, Mtx *, s32, s32, s32);
 
 /* Read the current pair through the mutable view root; helpers may replace it. */
 #define VIEW_DRAW_ITEM_151135C4(view, byte_offset) \
@@ -895,9 +895,81 @@ Gfx *func_151135C4(Gfx *gfx, s32 mode, s16 view) {
 }
 #undef VIEW_DRAW_ITEM_151135C4
 
-/* Typed return only; the six-word retail helper body remains a placeholder. */
-Gfx *func_151137D4() {
-    return NULL;
+extern Gfx D_80083D40[], D_80083EC0[];
+extern u8 D_800D9C10[];
+extern Gfx *D_800BE9C8[];
+extern s32 D_800BEBA4;
+Gfx *func_1511FC2C(Gfx *, f32, f32, f32, f32, s32);
+Gfx *func_1511FC44(Gfx *, f32, f32, f32, s32);
+Gfx *func_1510CDB8(Gfx *, s32, s32, s32);
+Gfx *func_1510D8C0(Gfx *, u8 *);
+Gfx *func_150CF5E8(Gfx *);
+Gfx *func_150A50C0(Gfx *, Gfx *, u8 *, s32, s32, u32);
+
+/* Draw one actor in its selected opacity pass. Roll the cursor back on overflow. */
+Gfx *func_151137D4(Gfx *gfx, u8 *actor, Mtx *matrix, s32 view, s32 parameter, s32 pass) {
+    s32 alpha;
+    Gfx *start;
+
+    start = gfx;
+    if (*(actor + view + 0x8B) == 255 && actor[0x8A] == 255) {
+        alpha = 255;
+    } else {
+        alpha = actor[0x8A] * *(actor + view + 0x8B) / 255;
+        if (!alpha) return gfx;
+    }
+    if (alpha == 255) {
+        if (pass == (actor[0x4F] & 0x10)) return gfx;
+    } else if (pass) {
+        return gfx;
+    }
+    if (*(u16 *)(actor + 0x6C)) {
+        if (*(u16 *)(actor + 0x6C) & 1) {
+            gfx = func_1511FC2C(gfx, *(s16 *)(actor + 0x10),
+                *(f32 *)(actor + 0x18) + *(s16 *)(actor + 0x12),
+                *(s16 *)(actor + 0x14), *(f32 *)(actor + 4), view);
+        } else if (*(u16 *)(actor + 0x6C) & 0x10) {
+            gfx = func_1511FC2C(gfx, *(s16 *)(actor + 0x10),
+                *(f32 *)(actor + 0x18) + *(s16 *)(actor + 0x12),
+                *(s16 *)(actor + 0x14), *(s32 *)(actor + 0x7C), view);
+        } else if (*(u16 *)(actor + 0x6C) & 0x20) {
+            gfx = func_1511FC44(gfx, *(s16 *)(actor + 0x10),
+                *(f32 *)(actor + 0x18) + *(s16 *)(actor + 0x12),
+                *(s16 *)(actor + 0x14), view);
+        }
+    }
+
+    gDPPipeSync(gfx++);
+    if (alpha < 255) {
+        gSPSegment(gfx++, 8, D_80083D40);
+    } else {
+        gSPSegment(gfx++, 8, D_80083EC0);
+    }
+    if ((actor[0x4F] & 2) == 2) {
+        gSPSetGeometryMode(gfx++, 0x00400000);
+    } else {
+        gSPClearGeometryMode(gfx++, 0x00400000);
+    }
+    gSPSetGeometryMode(gfx++, G_LIGHTING);
+    gfx = func_1510CDB8(gfx, 255, alpha, view);
+    gfx = func_1510D8C0(gfx, actor);
+    if (!pass) {
+        gSPSetGeometryMode(gfx++, 0x110000);
+    }
+    gSPSegment(gfx++, 1, ((Vtx **)(actor + 0x20))[D_800BE9C0]);
+    gSPMatrix(gfx++, matrix, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPClearGeometryMode(gfx++, G_TEXTURE_GEN_LINEAR);
+    if (*(u16 *)(actor + 0x6C) & 0x200) gfx = func_150CF5E8(gfx);
+    if ((actor[0x70] & 2) == 2) {
+        gfx = func_150A50C0(*(Gfx **)(actor + 0x1C), gfx, D_800D9C10 + view * 64,
+                             0, 0, (u32)((Vtx **)(actor + 0x20))[D_800BE9C0] - 0x01000000);
+    } else {
+        gSPDisplayList(gfx++, *(Gfx **)(actor + 0x1C));
+    }
+    gSPClearGeometryMode(gfx++, 0x110000);
+    gDPPipeSync(gfx++);
+    if ((D_800BEBA4 < gfx - D_800BE9C8[D_800BE9C0]) ? 1 : 0) return start;
+    return gfx;
 }
 
 #include "structs.h"

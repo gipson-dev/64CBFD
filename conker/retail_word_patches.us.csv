@@ -66334,3 +66334,6 @@ game_33990,func_15006BEC,0x43C,0x00054900,0x00055100,-,-,Normalize save writer c
 game_33990,func_15006BEC,0x440,0x25250004,0x25450004,-,-,Normalize save writer checksum schedule and registers,,,false
 game_33990,func_15006BEC,0x444,0x30AA00FF,0x30AF00FF,-,-,Normalize save writer checksum schedule and registers,,,false
 game_33990,func_15006BEC,0x450,0x01402825,0x01E02825,-,-,Normalize save writer checksum schedule and registers,,,false
+generated_13D350,func_151137D4,0x438,0x02001825,0x02001025,-,-,Normalize final pipe sync cursor from v1 to v0,,,false
+generated_13D350,func_151137D4,0x440,0xAC6A0000,0xAC4A0000,-,-,Normalize final pipe sync cursor from v1 to v0,,,false
+generated_13D350,func_151137D4,0x444,0xAC600004,0xAC400004,-,-,Normalize final pipe sync cursor from v1 to v0,,,false

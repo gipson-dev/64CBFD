@@ -1,5 +1,8 @@
 # Working Notes
 
+## Actor draw - 2026-12-19
+
+[Note 3401](WORKING_NOTES/3401-game-actor-draw-match-20261219.md) records the recovery of `func_151137D4`. The production recount reached 5,354 / 5,514 (97.10%) with 160 Game functions remaining.
 ## Save writer - 2026-12-19
 
 [Note 3400](WORKING_NOTES/3400-game-save-writer-match-20261219.md) records the recovery of `func_15006BEC`. The production recount reached 5,353 / 5,514 (97.08%) with 161 Game functions remaining.
