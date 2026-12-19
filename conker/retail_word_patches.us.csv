@@ -52194,7 +52194,7 @@ generated_1B1600,func_1518652C,0x234,0x00591023,0x004D1023,-,-,"Normalize proved
 generated_CB3D0,func_1509E3DC,0x010,0x1020008E,0x1020008D,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
 generated_CB3D0,func_1509E3DC,0x014,0x00001025,0x00000000,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,true
 generated_CB3D0,func_1509E3DC,0x01C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F370_game,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
-generated_CB3D0,func_1509E3DC,0x024,0x8C2E0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F370_game,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
+generated_CB3D0,func_1509E3DC,0x024,0x8C2E006C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F370_game,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
 generated_CB3D0,func_1509E3DC,0x044,0x10000082,0x10000083,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
 generated_CB3D0,func_1509E3DC,0x098,0x1000006D,0x1000006E,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
 generated_CB3D0,func_1509E3DC,0x0A8,0x10000069,0x1000006A,-,-,"Normalize proved query default-zero schedule, four allocation fields and immutable switch binding",,,false
@@ -65580,3 +65580,76 @@ game_169510,func_1513D6FC,0x3D0,0x46086282,0x46066102,-,-,Schedule triangle basi
 game_169510,func_1513D6FC,0x3D8,0x46067102,0x460A7202,-,-,Restore success branch and repeated return constant after final component,0x46082180,,false
 game_169510,func_1513D6FC,0x3DC,0x46045200,0xE6060014,-,-,Restore success branch and repeated return constant after final component,0x10000002,,false
 game_169510,func_1513D6FC,0x3E0,0xE6080014,0x24020001,-,-,Restore success branch and repeated return constant after final component,0x24020001,,false
+generated_CB3D0,func_1509DFC4,0x018,0x102000F7,0x102000F9,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x020,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F304,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x028,0x8C2E0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F304,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x03C,0x100000EF,0x100000F1,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x098,0x100000D7,0x100000D9,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x0A8,0x100000D3,0x100000D5,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x0B8,0x100000D0,0x100000D2,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x0C8,0x100000CD,0x100000CF,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x0D8,0x100000C9,0x100000CB,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x0E8,0x100000C5,0x100000C7,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x0F8,0x100000C1,0x100000C3,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x108,0x100000BD,0x100000BF,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x12C,0x100000B4,0x100000B6,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x13C,0x100000B0,0x100000B2,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x14C,0x100000AC,0x100000AE,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x160,0x100000A7,0x100000A9,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x170,0x100000A3,0x100000A5,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x180,0x1000009F,0x100000A1,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x194,0x1000009A,0x1000009C,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x1A8,0x10410093,0x10410095,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x1E4,0x10000085,0x10000087,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x1FC,0x1000007F,0x10000081,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x218,0x10000078,0x1000007A,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x22C,0x10000073,0x10000075,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x240,0x1000006E,0x10000070,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x254,0x10000069,0x1000006B,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x268,0x10000065,0x10000067,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x278,0x10000060,0x10000062,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x280,0x8E0E000C,0x3C013780,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x284,0x8E180010,0x44810000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,0x00000000,-,false
+generated_CB3D0,func_1509DFC4,0x288,0x8E190014,0x8E0E000C,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x28C,0x448E3000,0x8E180010,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x290,0x44988000,0x8E190014,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x294,0x3C013780,0x448E3000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x298,0x46803220,0x44988000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x29C,0x44810000,0x3C030000,-,R_MIPS_HI16:D_800DBFF0,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2A0,0x44993000,0x46803220,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2A4,0x3C030000,0x44993000,R_MIPS_HI16:D_800DBFF0,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2AC,0x468084A0,0x8E020008,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2B0,0x46004282,0x3C0D0000,-,R_MIPS_HI16:D_800D2FD8,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2B4,0x8E020008,0x468084A0,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2B8,0x3C0D0000,0x46004282,R_MIPS_HI16:D_800D2FD8,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2C4,0x46009102,0x25EF0000,-,R_MIPS_LO16:D_800D2FC0,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2C8,0x25EF0000,0x25AD0000,R_MIPS_LO16:D_800D2FC0,R_MIPS_LO16:D_800D2FD8,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2CC,0x44055000,0x46009102,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2D0,0x25AD0000,0x018D2021,R_MIPS_LO16:D_800D2FD8,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2D4,0x018D2021,0x44055000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2DC,0x46803220,0x01801025,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2E0,0x44072000,0x46803220,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x2E4,0x01801025,0x44072000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x328,0x10000035,0x10000036,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x330,0x8E0D000C,0x3C013780,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x334,0x8E0F0010,0x44810000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,0x00000000,-,false
+generated_CB3D0,func_1509DFC4,0x338,0x8E180014,0x8E0D000C,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x33C,0x448D5000,0x8E0F0010,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x340,0x448F2000,0x8E180014,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x344,0x3C013780,0x448D5000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x348,0x46805420,0x448F2000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x34C,0x44810000,0x3C030000,-,R_MIPS_HI16:D_800DBFF0,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x350,0x44985000,0x46805420,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x354,0x3C030000,0x44985000,R_MIPS_HI16:D_800DBFF0,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x35C,0x468021A0,0x8E020008,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x360,0x46008482,0x3C0C0000,-,R_MIPS_HI16:D_800D2FD8,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x364,0x8E020008,0x468021A0,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x368,0x3C0C0000,0x46008482,R_MIPS_HI16:D_800D2FD8,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x374,0x46003202,0x25CE0000,-,R_MIPS_LO16:D_800D2FC0,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x378,0x25CE0000,0x258C0000,R_MIPS_LO16:D_800D2FC0,R_MIPS_LO16:D_800D2FD8,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x37C,0x44059000,0x46003202,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x380,0x258C0000,0x016C2021,R_MIPS_LO16:D_800D2FD8,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x384,0x016C2021,0x44059000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x38C,0x46805420,0x01601025,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x390,0x44074000,0x46805420,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
+generated_CB3D0,func_1509DFC4,0x394,0x01601025,0x44074000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false

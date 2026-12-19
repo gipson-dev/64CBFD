@@ -1,5 +1,8 @@
 # Current Decomp Status
 
+## Script command dispatcher - 2026-12-19
+
+[Note 3384](WORKING_NOTES/3384-game-script-command-dispatch-guarded-match-20261219.md) records the recovery of `func_1509DFC4`. All 262 words match with 73 checked guard rows. The production recount reached 5,338 / 5,515 (96.79%) with 177 Game functions remaining.
 ## Actor transition loop - 2026-12-19
 
 [Note 3383](WORKING_NOTES/3383-game-actor-transition-loop-direct-match-20261219.md) records the recovery of `func_1507C8FC`. All 260 words match directly from C. The production recount reached 5,337 / 5,515 (96.77%) with 178 Game functions remaining.
