@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Attached actor state - 2026-12-19
+
+[Note 3405](WORKING_NOTES/3405-game-attached-actor-state-match-20261219.md) records the direct C match of `func_15054A94`. Production reached 5,357 / 5,513 (97.17%) with 156 Game differences remaining.
+
 ## Region sampler - 2026-12-19
 
 [Note 3404](WORKING_NOTES/3404-game-region-sampler-match-20261219.md) records the guarded C recovery of `func_15008340`. Production reached 5,356 / 5,513 (97.15%) with 157 Game differences remaining.

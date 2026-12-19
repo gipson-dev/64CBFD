@@ -17,7 +17,7 @@ s32 func_15052760();
 s32 func_150528C8();
 void func_15053750(struct127 *);
 s32 func_150538CC();
-s32 func_15054A94();
+void func_15054A94(struct127 *);
 void func_15054F74(struct127 *);
 /* End generated placeholder declarations. */
 
@@ -1550,9 +1550,130 @@ void func_15054A5C(struct127 *arg0, struct127 *arg1) {
     func_15060F28(arg0, 0);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15054A94.s. */
-s32 func_15054A94() {
-    return 0;
+void func_15188810(u8 *, s32, s32);
+void func_150836CC(u8 *, s32);
+void func_1507C324(struct127 *, struct127 *);
+s32 func_151026BC(u8 *, int, int, int, int, s32);
+
+/* Synchronize an attached actor with its owner's animation and action state. */
+void func_15054A94(struct127 *actor) {
+    struct197 *animation;
+    struct127 *owner;
+    struct197 *ownerAnimation;
+    s32 state;
+    s32 follow;
+    struct126 *player;
+    s32 active;
+    s32 idle;
+    s32 trigger;
+    s32 effect;
+
+    animation = actor->unk2D0;
+    if (animation == NULL || actor->unk65 == 0) {
+        return;
+    }
+    owner = &D_800CC2D0[actor->unk65 - 1];
+    ownerAnimation = owner->unk2D0;
+    if (ownerAnimation == NULL) {
+        return;
+    }
+    if (actor->id == 0x41) {
+        if (owner->unk84.uh != 0x48 && owner->unk84.uh != 0x4B) {
+            func_15060F28(actor, 0);
+            return;
+        }
+        if (actor->unk84.uh == 0 && animation->unk8 == 0.0f) {
+            func_15188810((u8 *)actor, 100, 0);
+        }
+        if (actor->unk84.uh == 0 && owner->unk84.uh == 0x4B) {
+            func_1505E650(actor, 1, 1.0f, 3.0f, 0.0f, 0.0f, 0);
+        }
+        if (actor->unk84.uh == 1 && animation->unk8 >= animation->unk18 - 1.0f) {
+            func_15060F28(actor, 0);
+        }
+    } else if (actor->id == 0x1D || actor->id == 0x6E || actor->id == 0x2F) {
+        if (actor->unk65 == 0 || owner->unk65 != 0 || owner->health == 0) {
+            func_15054A5C(actor, owner);
+            return;
+        }
+        player = owner->unk31C;
+        if (player->unk78 != 0x12 && player->unk78 != 0x18 && player->unk78 != 0x41 && player->unk11A != 3) {
+            func_15054A5C(actor, owner);
+            return;
+        }
+        if (actor->id == 0x1D) {
+            idle = 0xC4;
+            trigger = 0xC7;
+            effect = 0x39;
+        } else if (actor->id == 0x6E) {
+            idle = 0xFB;
+            trigger = 0xFC;
+            effect = 0x51;
+        } else {
+            idle = 0x2C8;
+            trigger = 0x2C9;
+            effect = 0x51;
+        }
+        if (owner->unk13C != 0) {
+            func_15054A5C(actor, owner);
+            return;
+        }
+        if (actor->id == 0x1D && owner->stunned != 0) {
+            func_15054A5C(actor, owner);
+            return;
+        }
+        /* Start once in [6, 11) and clear the latch on exit. */
+        follow = 1;
+        if (owner->unk84.uh == trigger) {
+            state = 2;
+            if (actor->unk2E4 == 0) {
+                if (ownerAnimation->unk8 >= 6.0f && ownerAnimation->unk8 < 11.0f) {
+                    actor->unk2E4 = 1;
+                    func_15083568(actor, effect, 1.0f, 0);
+                }
+            } else if (ownerAnimation->unk8 >= 11.0f) {
+                actor->unk2E4 = 0;
+                func_150836CC((u8 *)actor, effect);
+            }
+        } else {
+            if (actor->unk2E4 == 1) {
+                actor->unk2E4 = 0;
+                func_150836CC((u8 *)actor, effect);
+            }
+            if (owner->unk84.uh == idle) {
+                state = 0;
+            } else if (owner->unk84.uh == 0xC6) {
+                state = 3;
+            } else {
+                state = 1;
+                follow = 0;
+            }
+        }
+        func_1505E650(actor, state, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+        if (follow) {
+            func_1507C324(actor, owner);
+        }
+        /* The animation and follow callbacks may replace the player state. */
+        player = owner->unk31C;
+        if (player->unk78 == 0x12) {
+            active = 1;
+        } else {
+            active = player->pad196[1];
+            if (!player->unk84 && owner - D_800CC2D0 < 4 &&
+                !(*(*(u16 ***)D_800BE728)[owner - D_800CC2D0] & 0x10)) {
+                active = 0;
+            }
+        }
+        if (owner->unk84.uh == 0x10A && ownerAnimation->unk3C <= 0 && active && (*(u16 *)&player->unk8A & 0x2000)) {
+            if (actor->unk2E8 == 0) {
+                func_151026BC((u8 *)owner, -1, 3, 1, 255, 1);
+                actor->unk2E8 = 1;
+            }
+        } else if (actor->unk2E8 == 1) {
+            actor->unk2E8 = 0;
+            func_151027E8(owner);
+        }
+    }
 }
 
 void func_1508B20C(f32, f32, f32, f32);
