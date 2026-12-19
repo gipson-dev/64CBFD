@@ -1,5 +1,8 @@
 # PC Port Roadmap located in another project folder
 
+## Point renderer - 2026-12-19
+
+[Note 3389](WORKING_NOTES/3389-game-point-renderer-restoration-20261219.md) records the handwritten restoration of `func_150FB4C0`. All 256 words match. Reclassifying the placeholder leaves 5,342 / 5,514 C functions byte-exact (96.88%) and 172 Game differences.
 ## Mode-8 camera heading - 2026-12-19
 
 [Note 3388](WORKING_NOTES/3388-game-mode8-heading-match-20261219.md) records the recovery of `func_15121C80`. All 273 instructions match directly from C. The production recount reached 5,342 / 5,515 (96.86%) with 173 Game functions remaining.
