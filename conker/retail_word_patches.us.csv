@@ -65132,3 +65132,59 @@ game_BC510,func_1508F9F4,0x310,0x25EF0000,0x25AD0000,R_MIPS_LO16:D_800D2460,R_MI
 game_BC510,func_1508F9F4,0x314,0x25F90060,0x25F90060,-,-,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,true
 game_BC510,func_1508F9F4,0x31C,0x5619FF74,0x160DFF72,-,-,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,false
 game_BC510,func_1508F9F4,0x320,0x9203000D,0x9203000D,-,-,Fold six-sprite end address into cooldown symbol and schedule loop delay,,,true
+game_6D800,func_150403C8,0x058,0x130000B5,0x130000B6,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x060,0x502000B4,0x502000B5,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x0A0,0x10200074,0x10200075,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80098960_game,Bind the validator switch to its verified retail table,,,false
+game_6D800,func_150403C8,0x0B4,0x8C280018,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80098960_game,Bind the validator switch to its verified retail table,,,false
+game_6D800,func_150403C8,0x1A0,0x10000036,0x10000037,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x1C8,0x1000002C,0x1000002D,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x1D0,0x1000002A,0x1000002B,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x1DC,0x10000027,0x10000028,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x1F4,0x10000021,0x10000022,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x204,0x1000001D,0x1000001E,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x214,0x10000019,0x1000001A,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x21C,0x10000017,0x10000018,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x224,0x10000015,0x10000016,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x22C,0x10000013,0x10000014,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x23C,0x8E230004,0x8E250004,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x240,0x00025402,0x00021C02,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x244,0x314B00FF,0x306A00FF,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x248,0x1561000C,0x1541000D,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x24C,0x304CFFFF,0x3044FFFF,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x250,0x05810003,0x04810003,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x254,0x000C6883,0x00045883,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x258,0x25810003,0x24810003,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x25C,0x00016883,0x00015883,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x264,0x000D7080,0x000B6080,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x268,0x002E0821,0x002C0821,-,-,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x26C,0x10000003,0xAC250000,-,R_MIPS_LO16:D_800C6860,Allocate segment fields and issue table store before exit branch,,,false
+game_6D800,func_150403C8,0x270,0xAC230000,0x10000003,R_MIPS_LO16:D_800C6860,-,Allocate segment fields and issue table store before exit branch,0x00000000,-,false
+game_6D800,func_150403C8,0x280,0x8FAA0040,0x8FA80040,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x284,0x93CF0000,0x93CD0000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x288,0x51E0000E,0x51A0000E,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x28C,0x8FAA0040,0x8FA80040,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2A4,0x92580000,0x924E0000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2A8,0x0278C823,0x026E7823,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2B0,0xA2590000,0xA24F0000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2B4,0x92480000,0x92580000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2B8,0x02684823,0x0278C823,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2BC,0xA2490000,0xA2590000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2C0,0x8FAA0040,0x8FA80040,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2C8,0x5140000D,0x5100000D,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2CC,0x8FAF0054,0x8FAD0054,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2E0,0x924B0000,0x92490000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2E4,0x026B6023,0x02695023,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2EC,0xA24C0000,0xA24A0000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2F0,0x924D0000,0x924B0000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2F4,0x026D7023,0x026B6023,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2F8,0xA24E0000,0xA24C0000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x2FC,0x8FAF0054,0x8FAD0054,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x304,0x55E00006,0x55A00006,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x308,0x8FB90054,0x8FAF0054,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x30C,0x82380000,0x822E0000,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x314,0x5701FF55,0x55C1FF54,-,-,Adjust branches across the segment store delay slot,,,false
+game_6D800,func_150403C8,0x31C,0x8FB90054,0x8FAF0054,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x320,0x13200003,0x11E00003,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x324,0x0239082B,0x022F082B,-,-,Rotate temporary registers after segment field allocation,,,false
+game_6D800,func_150403C8,0x328,0x5420FF50,0x5420FF4F,-,-,Adjust branches across the segment store delay slot,,,false

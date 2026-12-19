@@ -1065,7 +1065,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_6D800.c.o: \
         $(SRC_DIR)/game_6D800.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile \
         ../tools/check_display_list_interpreter_15040a78_pool.py ../tools/experiments/game_display_list_interpreter_15040a78_pool_manifest.json
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
-	$(PYTHON) ../tools/check_display_list_interpreter_15040a78_pool.py $@.compact
+	$(PYTHON) ../tools/check_display_list_interpreter_15040a78_pool.py $@.compact --with-validator
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_6D800 $@.padded.s --word-patches retail_word_patches.us.csv --rodata-symbol jtbl_80098A94_game
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s

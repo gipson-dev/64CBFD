@@ -20,11 +20,6 @@ void func_15040350(void *arg0, u32 arg1) {
     func_150403C8(arg0, arg1, 0);
 }
 
-// contains jump relative
-/* Non-matching C placeholders for asm/nonmatchings/game_6D800/func_150403C8.s. */
-void func_150403C8(void *arg0, u32 arg1, s32 arg2) {
-}
-
 s32 func_1504072C(s32 arg0) {
     if ((arg0 & 7) != 0) {
         return 1;
@@ -121,8 +116,8 @@ void func_150408B4(s32 arg0) {
 void func_150408C0(s32 arg0) {
 }
 
-void func_150408CC(struct148 *arg0) {
-    func_1504072C(arg0->unk4);
+s32 func_150408CC(struct148 *arg0) {
+    return func_1504072C(arg0->unk4);
 }
 
 void func_150408F0(s32 arg0) {
@@ -347,3 +342,126 @@ void func_15040D6C(s32 arg0) {
 
 void func_15040D78(s32 arg0) {
 }
+
+void func_10007DA0(void);
+
+/* Read the signed command byte on either host byte order. */
+#if defined(__BYTE_ORDER__) && (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+#define VALIDATOR_OPCODE(cmd) ((s8)((cmd)->unk0 >> 24))
+#else
+#define VALIDATOR_OPCODE(cmd) (*(s8 *)(cmd))
+#endif
+
+#define DL_REPORT() do { D_8003C8E0 = 0x0C00005B; func_150AD770(); } while (0)
+#define DL_REFRESH() do { D_800BE9C0 = 1 - D_800BE9C0; func_10007DA0(); D_800BE9C0 = 1 - D_800BE9C0; } while (0)
+
+/* With no end address, stop before G_ENDDL. A bounded walk checks every
+ * command through the last full slot below the exclusive end address.
+ * The parent argument identifies the calling command in a nested list. */
+void func_150403C8(void *start, u32 end, s32 parent) {
+    struct148 *cmd;
+    struct {
+        s32 failed;
+        s32 pad[2];
+    } state;
+    u32 segment;
+    s32 checkSync;
+    u32 address;
+    s32 offset;
+    u32 header;
+    u32 base;
+
+    state.failed = 0;
+    cmd = start;
+    while ((!end && VALIDATOR_OPCODE(cmd) != -33) || (end && (u32)cmd < end)) {
+        checkSync = 0;
+        switch (VALIDATOR_OPCODE(cmd)) {
+            case -34: /* G_DL */
+                address = cmd->unk4;
+                state.failed = func_150408CC(cmd);
+                segment = (address >> 24) & 15;
+                address &= 0xFFFFFF;
+                address += D_800C6860[segment];
+                address |= 0x80000000;
+                if (++D_800C68A1 == 20) {
+                    func_15040CC8((u8 *)cmd);
+                    DL_REPORT();
+                }
+                if (address > 0x80000000 && address < 0xA0000000 && !(address & 7)) {
+                    func_150403C8((void *)address, 0, (s32)cmd);
+                } else {
+                    func_15040CC8((u8 *)cmd);
+                    DL_REPORT();
+                    DL_REFRESH();
+                }
+                if (D_800C68A1 > 0) {
+                    D_800C68A1--;
+                } else {
+                    DL_REPORT();
+                    DL_REFRESH();
+                }
+                break;
+            case -25: /* G_RDPPIPESYNC */
+                D_800C68A0 = 0;
+                break;
+            case -28: case -27: case -10: case 6: case 7:
+            case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23:
+            case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31:
+                D_800C68A0 = 1;
+                break;
+            case 5: /* G_TRI1 */
+                state.failed = func_1504082C((u32 *)cmd);
+                D_800C68A0 = 1;
+                break;
+            case 1: /* G_VTX */
+                state.failed = func_15040754(cmd);
+                break;
+            case -3: /* G_SETTIMG */
+                D_800848B0 = cmd->unk4;
+                break;
+            case -1:
+                checkSync = 1;
+                break;
+            case -30: case -29: case -20: case -19: case -18:
+            case -9: case -8: case -7: case -5: case -4: case -2:
+                checkSync = 1;
+                break;
+            case -22: case -21:
+                checkSync = 1;
+                break;
+            case -37: /* G_MOVEWORD, segment table */
+                header = cmd->unk0;
+                base = cmd->unk4;
+                offset = header & 0xFFFF;
+                if (((header >> 16) & 0xFF) == 6) {
+                    D_800C6860[offset / 4] = base;
+                }
+                break;
+            case -45: case -44: case -43: case -42: case -41: case -40: case -39:
+            case -38: case -36: case -35: case -33: case -32: case -31: case -26:
+            case -24: case -23: case -17: case -16: case -15: case -14: case -13:
+            case -12: case -11: case -6: case 0: case 2: case 3: case 4: case 8:
+                break;
+            default:
+                DL_REPORT();
+                break;
+        }
+        if (checkSync && D_800C68A0) {
+            func_15040CC8((u8 *)cmd);
+            D_800C68A0 = 0;
+            DL_REPORT();
+            DL_REFRESH();
+        }
+        if (state.failed) {
+            state.failed = 0;
+            func_15040CC8((u8 *)cmd);
+            DL_REPORT();
+            DL_REFRESH();
+        }
+        cmd++;
+    }
+}
+
+#undef VALIDATOR_OPCODE
+#undef DL_REPORT
+#undef DL_REFRESH
