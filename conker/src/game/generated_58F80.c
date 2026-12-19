@@ -158,7 +158,7 @@ void func_1502DF38(s32, s32);
 void func_1502C608(s32 slot);
 void func_1502FBE8(u8 *);
 void func_1502E4C4(s32);
-s32 func_1503A08C();
+struct BoundsActor64120; void func_1503A08C(struct BoundsActor64120 *);
 void func_150345E4(s32 slot);
 void func_1503A830(u8 *);
 void func_1503DF48(s32);
@@ -189,7 +189,7 @@ void func_1502BD84(ActorUpdate58F80 *actor, s32 slot) {
     }
     func_1502E4C4(slot);
     func_1502DF38(slot, 0);
-    func_1503A08C(actor);
+    func_1503A08C((struct BoundsActor64120 *)actor);
     if (actor->work == 0) {
         actor->status = 2;
     } else {

@@ -688,8 +688,101 @@ f32 *func_15039ED0(s32 mode, f32 *first, f32 *second,
     return bounds;
 }
 
-s32 func_1503A08C() {
-    return 0;
+typedef struct BoundsActor64120 {
+    u8 pad00[4], id, pad05[15];
+    f32 x, y, z;
+    u8 pad20[0x130];
+    f32 scale;
+    u8 pad154[0x50];
+    s16 cx, cy, cz, top, ax, ay, az, bx, by, bz;
+    s8 nx, ny, nz;
+    u8 pad1BB[25];
+    f32 (*matrices)[4][4];
+    u8 pad1D8[0xF2], status;
+} BoundsActor64120;
+
+extern s8 *D_800D1C90[];
+s32 func_1503D774(s32, s32);
+void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
+f32 sqrtf(f32);
+
+void func_1503A08C(BoundsActor64120 *actor) {
+    f32 x, y, z, length;
+    f32 (*m)[4];
+    f32 extent;
+    f32 dx, dy, dz;
+    f32 width;
+    f32 ux, uy, uz;
+
+    s8 *model;
+    s16 h, a, b;
+    s32 base;
+
+    if (actor->id == 255) return;
+    if (actor->matrices && D_800D1C90[actor->id]) {
+        if (func_1503D774(actor->id, 0)) return;
+
+        model = D_800D1C90[actor->id];
+        m = actor->matrices[(u8)model[0x26]];
+
+        /* Scale each joint axis independently so nonuniform poses retain their proportions. */
+        width = (u8)model[0x3A] * actor->scale;
+        if (width != 0) {
+            x = m[0][0]; y = m[0][1]; z = m[0][2];
+            length = x * x + y * y + z * z;
+            if (length != 0) length = sqrtf(length);
+            if (length != 0) length = width / length;
+            dx = x * length; dy = y * length; dz = z * length;
+        } else {
+            dz = 0.0f; dy = 0.0f; dx = 0.0f;
+        }
+        extent = *(s16 *)model * actor->scale;
+        if (extent != 0) {
+            x = m[1][0]; y = m[1][1]; z = m[1][2];
+            length = sqrtf(x * x + y * y + z * z);
+            if (length != 0) length = extent / length;
+            ux = x * length; uy = y * length; uz = z * length;
+        } else {
+            ux = uy = uz = 0.0f;
+        }
+        /* A zero forward offset still needs a signed normal for the actor. */
+        extent = model[0x30] * actor->scale;
+        x = m[2][0]; y = m[2][1]; z = m[2][2];
+        if (extent != 0) {
+            length = sqrtf(x * x + y * y + z * z);
+            if (length != 0) length = extent / length;
+            x *= length; y *= length; z *= length;
+            length = 127.0f / extent;
+            actor->nx = x * length; actor->ny = y * length; actor->nz = z * length;
+        } else {
+            length = sqrtf(x * x + y * y + z * z);
+            if (length != 0) length = 127.0f / length;
+            actor->nx = x * length; actor->ny = y * length; actor->nz = z * length;
+            x = y = z = 0.0f;
+        }
+        actor->cx = m[3][0] + x;
+        actor->cy = m[3][1] + y;
+        actor->cz = m[3][2] + z;
+        actor->top = m[3][1] + uy;
+        actor->ax = actor->cx + dx + ux;
+        actor->ay = actor->cy + dy + uy;
+        actor->az = actor->cz + dz + uz;
+        actor->bx = actor->cx - dx + ux;
+        actor->by = actor->cy - dy + uy;
+        actor->bz = actor->cz - dz + uz;
+    } else {
+        /* Without a joint transform, collapse both endpoints onto the vertical bound. */
+        base = D_800D1C90[actor->id] ? *(s16 *)D_800D1C90[actor->id] : 0;
+        func_1507C3E0((struct127 *)actor, (u16 *)&h, (u16 *)&a, (u16 *)&b);
+        actor->cx = actor->x;
+        actor->cy = actor->y + (h * 7) / 8;
+        actor->cz = actor->z;
+        actor->top = actor->cy + base * actor->scale;
+        actor->status = 0;
+        actor->ax = actor->cx; actor->bx = actor->cx;
+        actor->az = actor->cz; actor->bz = actor->cz;
+        actor->ay = actor->top; actor->by = actor->top;
+    }
 }
 
 void func_1503A60C(void) {

@@ -64856,3 +64856,73 @@ generated_58F80,func_1502E4C4,0x470,0x26520001,0x8D290000,-,R_MIPS_LO16:D_80082F
 generated_58F80,func_1502E4C4,0x474,0x0100B825,0x26520001,-,-,Advance mask and view cursors before loop branch,,,false
 generated_58F80,func_1502E4C4,0x478,0x0132082A,0x26940180,-,-,Advance mask and view cursors before loop branch,,,false
 generated_58F80,func_1502E4C4,0x47C,0x26940180,0x0132082A,-,-,Advance mask and view cursors before loop branch,,,false
+generated_64120,func_1503A08C,0x40,0x00027880,0x00027080,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x6C,0x8E0A01D4,0x8E0201D4,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x74,0x906B0026,0x906A0026,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x7C,0x906D003A,0x906C003A,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x80,0x000B6180,0x000A5980,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x88,0x448D3000,0x448C3000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x8C,0x014C1021,0x004B1021,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x90,0x05A10004,0x05810004,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x154,0x846E0000,0x846D0000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x160,0x448E2000,0x448D2000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x1F8,0x806F0030,0x806E0030,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x204,0x448F2000,0x448E2000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x294,0x44194000,0x44184000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x29C,0xA21901B8,0xA21801B8,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x2A8,0x440B3000,0x44093000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x2AC,0x440C4000,0x440B4000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x2B0,0xA20B01B9,0xA20901B9,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x2B8,0xA20C01BA,0xA20B01BA,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x318,0x440E4000,0x440D4000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x320,0xA20E01B8,0xA20D01B8,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x328,0x44183000,0x440F3000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x32C,0x44094000,0x44194000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x330,0xA21801B9,0xA20F01B9,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x334,0xA20901BA,0xA21901BA,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x354,0x860901A4,0x861901A4,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x360,0x440D3000,0x440C3000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x368,0xA60D01A6,0xA60C01A6,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x370,0x860C01A6,0x860B01A6,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x37C,0x440F2000,0x440E2000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x384,0xA60F01A8,0xA60E01A8,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x390,0x860F01A8,0x860E01A8,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x398,0x44893000,0x44993000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x3A4,0x44192000,0x44182000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x3AC,0xA61901AA,0xA61801AA,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x3C0,0x448C4000,0x448B4000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x3E8,0x448F3000,0x448E3000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x3F4,0x440E2000,0x440D2000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x3FC,0xA60E01AE,0xA60D01AE,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x414,0x44193000,0x44183000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x41C,0xA61901B0,0xA61801B0,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x434,0x440B5000,0x44095000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x43C,0xA60B01B2,0xA60901B2,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x458,0x440C4000,0x440B4000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x460,0xA60C01B4,0xA60B01B4,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x470,0x440E4000,0x440D4000,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x478,0xA60E01B6,0xA60D01B6,-,-,Restore actor joint and endpoint temporary registers,,,false
+generated_64120,func_1503A08C,0x47C,0x00027880,0x00027080,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x484,0x006F1821,0x006E1821,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4C4,0x44193000,0x44183000,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4CC,0xA61901A4,0xA61801A4,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4D0,0x87A90036,0x87B90036,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4DC,0x000958C0,0x001948C0,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4E0,0x01695823,0x01394823,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4E4,0x05610003,0x05210003,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4E8,0x000B50C3,0x000950C3,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x4EC,0x25610007,0x25210007,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x518,0x440D4000,0x440C4000,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x524,0xA60D01A6,0xA60C01A6,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x528,0x861801A6,0x860F01A6,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x52C,0x440F2000,0x440E2000,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x530,0x44983000,0x448F3000,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x538,0xA60F01A8,0xA60E01A8,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x53C,0x860301A8,0x860401A8,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x540,0xA60301B0,0xA60401B0,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x548,0xA60301B6,0xA60401B6,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x554,0x44093000,0x44193000,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x55C,0xA60901AA,0xA61901AA,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x560,0x860201AA,0x860301AA,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x564,0xA60201AE,0xA60301AE,-,-,Restore fallback bounds temporary registers,,,false
+generated_64120,func_1503A08C,0x568,0xA60201B4,0xA60301B4,-,-,Restore fallback bounds temporary registers,,,false

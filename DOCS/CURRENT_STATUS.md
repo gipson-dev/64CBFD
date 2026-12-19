@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor joint bounds - 2026-12-19
+
+[Note 3359](WORKING_NOTES/3359-game-actor-joint-bounds-guarded-match-20261219.md) records the guarded match for `func_1503A08C`. The production recount leaves 205 Game functions.
+
 ## Actor visibility by view - 2026-12-19
 
 [Note 3358](WORKING_NOTES/3358-game-actor-visibility-by-view-guarded-match-20261219.md) records the guarded match for `func_1502E4C4`. The production recount leaves 206 Game functions.
