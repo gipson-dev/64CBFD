@@ -157,7 +157,7 @@ extern u8 D_800C666F[];
 void func_1502DF38(s32, s32);
 void func_1502C608(s32 slot);
 void func_1502FBE8(u8 *);
-s32 func_1502E4C4();
+void func_1502E4C4(s32);
 s32 func_1503A08C();
 void func_150345E4(s32 slot);
 void func_1503A830(u8 *);
@@ -1234,8 +1234,100 @@ void func_1502E474(void) {
     D_800C3E90 = 1;
 }
 
-s32 func_1502E4C4() {
-    return 0;
+extern u16 D_800D2340;
+extern u8 D_800C3660;
+extern u8 *D_800BE628;
+extern PoseMatrix58F80 D_800D9C10[];
+extern f32 D_80096F00;
+s32 func_150A6360(u8 *, f32 [4][4], f32, f32, f32, f32, f32, f32);
+void func_1506160C(struct127 *, u8, u8, u8, u8);
+s32 func_1503F904(void *, s32, s32);
+void func_1502E9FC(s32, s32);
+
+void func_1502E4C4(s32 slot) {
+    PoseActor58F80 *actor;
+    s32 id;
+    s32 flag;
+    s32 view;
+    f32 radius, height, offset, nearLimit;
+    s32 distance;
+    s32 hidden;
+    s32 mode;
+    s32 mask = 1;
+    s32 limit;
+    s32 maximum;
+    s32 oldVisibility;
+
+    u8 *camera;
+    f32 (*matrix)[4];
+
+    actor = (PoseActor58F80 *)&D_800CC2D0[slot];
+
+    id = actor->id;
+    if (((u8 *)actor)[5] == 7) {
+        actor->visibility &= ~15;
+        return;
+    }
+    /* Start hidden in all four views. A parent supplies the entire visibility byte. */
+    oldVisibility = actor->visibility;
+    actor->visibility |= 15;
+    if (D_800C3638 && !D_800C3656 && !func_150229E4((struct127 *)actor)) return;
+    flag = ((u8 *)actor)[0x127];
+    if (flag != 255 && !(D_800D2340 & (1U << flag))) return;
+    if ((actor->attachment & 1) == 1 || !((u8 *)actor)[7]) return;
+    if (actor->parent) {
+        actor->visibility = ((PoseActor58F80 *)D_800CC2D0)[actor->parent - 1].visibility;
+        return;
+    }
+
+    radius = *(u16 *)(D_800D1C90[id] + 14) * actor->scale;
+    height = *(u16 *)(D_800D1C90[id] + 14) * actor->vertical;
+    offset = (*(s16 *)(D_800D1C90[id] + 16) + actor->offset) * actor->vertical;
+    *(f32 *)((u8 *)actor + 0x270) = radius;
+    limit = *(u16 *)((u8 *)actor + 16);
+    if (D_800C35EA == 1 && !D_800C3660) limit = 0;
+    maximum = 0;
+    if (actor->attachment & 0x80) nearLimit = 0.0f;
+    else if (*(u16 *)(D_800D1C90[id] + 62) == 0) nearLimit = *(s16 *)((u8 *)actor + 0xE4);
+    else if (*(u16 *)(D_800D1C90[id] + 62) == 1) nearLimit = 0.0f;
+    else nearLimit = *(u16 *)(D_800D1C90[id] + 62) * actor->scale;
+    /* A zero projection rejects the actor. Otherwise use absolute depth for the range checks. */
+    for (view = 0; view <= D_80082FA0; mask <<= 1, view++) {
+        camera = D_800BE628 + view * 0x180;
+        matrix = D_800D9C10[view];
+        hidden = 0;
+        mode = (*(u8 **)(D_800DBFF0 + view * 0x9A0 + 0x3D4))[0x197] ? 100000 : limit;
+        distance = func_150A6360(camera, matrix, actor->x,
+                                 actor->y + offset, actor->z, radius, height, D_80096F00);
+        if (!distance) hidden = 1;
+        else {
+            if (distance < 0) distance = -distance;
+            if (maximum < distance) maximum = distance;
+            if ((actor->flags & 0x80) != 0x80 && distance <= nearLimit && D_800C35EA != 1) hidden = 1;
+        }
+        if (!hidden) {
+            if (mode && view != slot) {
+                mode = mode < distance ? 8 : 9;
+                func_1506160C((struct127 *)actor, mode, 0, 0, view);
+            } else {
+                ((u8 *)actor)[15] |= (1 << view) << 4;
+                func_1506160C((struct127 *)actor, 9, 0, 0, view);
+                /* The per-view bit already selects command 9. Skip its second pass. */
+                mode = -1;
+            }
+            if ((*(u32 *)((u8 *)actor + 0xF8) & 0x800000) && mode != 8 && D_800C35EA != 1 &&
+                func_1503F904(actor, view, oldVisibility)) hidden = 1;
+        } else mode = 10;
+        if (mode != -1) func_1506160C((struct127 *)actor, mode, 1, 0, view);
+        if (!hidden) actor->visibility &= ~mask;
+        if (!func_1506196C((ActorDisplay58F80 *)actor, view)) actor->visibility |= mask;
+
+    }
+    func_1502E9FC((s32)actor, maximum);
+    if (*(u8 **)((u8 *)actor + 0x318) &&
+        (*(s32 *)(*(u8 **)((u8 *)actor + 0x318) + 44) == 0x10000 || actor->owner[0x197]))
+        actor->visibility |= 1U << slot;
+    if (D_800C35EA != 1 && ((u8 *)actor)[0x2FC]) actor->visibility |= ((u8 *)actor)[0x2FC];
 }
 
 void func_1502E9FC(s32 arg0, s32 arg1) {
