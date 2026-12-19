@@ -537,6 +537,14 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_D4450.c.o: RETAIL_INTERNAL_LABELS := \
     --internal-label D_150A763C=func_150A751C+0x120 \
     --internal-label D_150A7654=func_150A751C+0x138 \
     --internal-label func_150A769C=func_150A751C+0x180
+# Keep the visibility decoder and prefix tree branches in their enclosing functions.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_45880.c.o: RETAIL_INTERNAL_LABELS := \
+    --internal-label func_15018470=func_150183D0+0xA0 \
+    --internal-label func_150184B8=func_150183D0+0xE8 \
+    --internal-label func_150185D4=func_15018500+0xD4 \
+    --internal-label func_1501863C=func_15018500+0x13C \
+    --internal-label func_150186A0=func_15018500+0x1A0 \
+    --internal-label func_150186B0=func_15018500+0x1B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --internal-label func_150A67D0=func_150A6760+0x70
 
 # Limit the trigger scan's register profile to its own function.

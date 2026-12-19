@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Visibility prefix tree and row cursors - 2026-12-19
+
+[Note 3365](WORKING_NOTES/3365-game-visibility-prefix-tree-restoration-20261219.md) records the shared stack frame restoration in the visibility decoder. Two handwritten routines replace placeholders, leaving 195 unmatched Game C functions. The exact C count remains 5,323.
+
 ## Wave vertex routines - 2026-12-19
 
 [Note 3364](WORKING_NOTES/3364-game-wave-vertex-restoration-20261219.md) covers five handwritten wave routines and 13 internal labels. The C match count remains 5,323. Reclassifying the five placeholders leaves 197 unmatched Game C functions.
