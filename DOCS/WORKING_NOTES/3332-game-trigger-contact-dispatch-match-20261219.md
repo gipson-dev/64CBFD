@@ -1,9 +1,6 @@
-# Note 3332 — Trigger contact dispatch
+# Note 3332 â€” Trigger contact dispatch
 
-## Trigger contact dispatch - 2026-12-19
-
-[Note 3332](WORKING_NOTES/3332-game-trigger-contact-dispatch-match-20261219.md) covers the guard-assisted match for `func_150A11C4` and the host stack dependency for actor slots 16 and above. The production recount leaves 231 Game functions. Next inspect `func_150A70C0` (66 words).
-
+The guard-assisted match covers `func_150A11C4`. The production recount leaves 231 Game functions.
 
 The camera interpreter calls this routine with an actor. It checks cached regions and forced contacts across three 64-bit masks, selects a region by priority, updates contact history and dispatches record commands. The camera declaration now returns void. The selector `func_15080500` takes the fifth argument stored in the call delay slot at 0x150A1C10. It ignores that field. Its 5,312-byte object stayed identical.
 
@@ -26,3 +23,9 @@ Isolated and production Make each ran five compiles. Their maps agreed and both 
 Total 5,295 / 5,526 (95.82%). Game 4,622 / 4,853 (95.24%). Init 492 / 492 and Debugger 181 / 181. Zero address drift.
 
 The end comparison in `func_150A2864` now uses the address of the shared pointer symbol `D_800D3270` instead of a conflicting array declaration. Its emitted code is unchanged. The scoped Graphify refresh checked 39 definitions across three files and retained all 113,391 prior node IDs.
+
+## Next candidate audit
+
+In `conker/asm/D4450.s`, `func_150A70C0` spans 66 words through 0x150A71C4. As [Note 2970](2970-game-interior-label-inventory-and-retail-layout-reconciliation-20261210.md) records, `func_150A717C` is an interior label. Three quadrant branches jump there with live FPU state. Keep the two labels together.
+
+The routine adds a scaled, rounded wave displacement to the signed halfword at offset 2 of each 16-byte vertex, using the fifth argument as the source array. The lookup folds an 8-bit index around the quarter-wave table at D_8009A220. It advances the phase at offset 0x10 by the signed byte at 0x12 and masks it to 12 bits. The loop checks its end after writing. Check positive counts, FCSR rounding and aliasing at call sites before attempting a C replacement. The unusual pre-frame store and trapping arithmetic suggest handwritten assembly. No matching credit was added for this routine.
