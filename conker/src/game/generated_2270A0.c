@@ -1,7 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/2270A0.s. */
-
-s32 func_151F9BF0() {
-    return 0;
-}
+/* Handwritten short-block IMDCT. A0 holds three six-float windows, modified
+ * in place. A1 selects subband parity. A2 receives 18 samples and A3
+ * supplies the previous overlap before receiving the next 18 samples. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_2270A0/func_151F9BF0.s")

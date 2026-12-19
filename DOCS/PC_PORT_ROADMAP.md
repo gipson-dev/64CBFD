@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Short IMDCT - 2026-12-19
+
+[Note 3402](WORKING_NOTES/3402-game-handwritten-short-imdct-restoration-20261219.md) records the handwritten assembly restoration of `func_151F9BF0`. Removing the stub from the C denominator leaves 5,354 / 5,513 (97.12%) and 159 Game differences. This adds zero C matches.
+
 ## Actor draw - 2026-12-19
 
 [Note 3401](WORKING_NOTES/3401-game-actor-draw-match-20261219.md) records the recovery of `func_151137D4`. The production recount reached 5,354 / 5,514 (97.10%) with 160 Game functions remaining.

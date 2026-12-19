@@ -249,3 +249,6 @@ conker/asm/nonmatchings/generated_225D20/*
 !conker/asm/nonmatchings/generated_225D20/func_151F8960.s
 !conker/asm/nonmatchings/generated_225D20/func_151F8994.s
 !conker/asm/nonmatchings/generated_225D20/func_151F8B4C.s
+!conker/asm/nonmatchings/generated_2270A0/
+conker/asm/nonmatchings/generated_2270A0/*
+!conker/asm/nonmatchings/generated_2270A0/func_151F9BF0.s
