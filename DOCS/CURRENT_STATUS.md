@@ -1,5 +1,14 @@
 # Current Decomp Status
 
+## Camera mode selection - 2026-12-18
+
+[Note 3327](WORKING_NOTES/3327-game-camera-mode-selection-match-20261218.md) covers `func_1512FE00` in `generated_15BD90.c`.
+
+Total **5,290 / 5,526 (95.73%)**, Game **4,617 / 4,853 (95.14%)**, zero address drift. **236** Game functions remain.
+
+- [x] Recover the mode switch and verify every entry against the retail jump table.
+- [ ] Recover camera helper `func_1512E140` and then its caller `func_1512E8E0` and verify camera behavior in gameplay.
+
 ## Camera height target - 2026-12-18
 
 [Note 3326](WORKING_NOTES/3326-game-camera-height-target-match-20261218.md) covers `func_15124C38` in `game_14FF90.c`.
