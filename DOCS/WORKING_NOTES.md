@@ -1,5 +1,9 @@
 # Working Notes
 
+## HUD sprite helper verification - 2026-12-19
+
+[Note 3371](WORKING_NOTES/3371-game-hud-connected-helpers-20261219.md) records the 209-word candidate and tests with the original random-number and wave routines. The candidate remains private.
+
 ## HUD sprite spawn flag - 2026-12-19
 
 [Note 3370](WORKING_NOTES/3370-game-hud-spawn-stack-20261219.md) traces the incoming stack word used by `func_1508F9F4` and verifies its timer boundaries. Matching totals are unchanged.
