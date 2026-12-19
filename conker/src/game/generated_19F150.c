@@ -241,9 +241,104 @@ Gfx *func_151720C4(Gfx *dl, QuadEffect19F150 *record, s32 context) {
     return dl;
 }
 
+extern f32 D_800A7144, D_800A7148, D_800A714C, D_800A7150;
+extern s16 D_800A6FD0[][2], D_800A6FE0[][2], D_800A6FF0[][2];
+
+f32 cosf(f32);
+f32 sinf(f32);
+f32 sqrtf(f32);
+s32 func_1510E388(void *, void *, f32 *, f32 *);
+
+/* Project a quad onto the hit triangle and rotate its texture about the image center. */
 s32 func_151725FC(Vtx *vertices, void *indirectVertices, f32 x, f32 y, f32 z,
                    f32 rotation, s32 scale, u8 imageControl) {
-    return 0;
+    f32 pad[7];
+    f32 axis[2][3];
+    f32 span, rise, slopeZ, slopeX, divisor;
+    f32 sine, cosine, length;
+    s32 i;
+    f32 centerT;
+    s32 radius;
+    s16 (*uv)[2];
+    f32 radians;
+
+    radius = scale / 16;
+    if (radius == 0) {
+        radius = 1;
+    }
+    if (!func_1510E388(indirectVertices, NULL, &slopeX, &slopeZ)) {
+        return 0;
+    }
+
+    /* Start along negative Z, then solve for a perpendicular axis in the plane. */
+    axis[0][0] = 0.0f;
+    axis[0][2] = -radius;
+    axis[0][1] = axis[0][2] * slopeZ + slopeX * axis[0][0];
+    axis[1][0] = axis[0][2];
+    span = -axis[0][2] - axis[0][2];
+    rise = -axis[0][1] - axis[0][1];
+    divisor = (span + span) + (slopeZ + slopeZ) * rise;
+    if (0.0f == divisor) {
+        divisor = D_800A7144;
+    }
+    rise = slopeX * axis[1][0];
+    axis[1][1] = (rise + rise) * span / divisor;
+    span = 0.0f == slopeZ ? 0.0f : (axis[1][1] - rise) / slopeZ;
+    axis[1][2] = span;
+
+    /* Bound both squared lengths before normalizing the opposing vertex pairs. */
+    length = (axis[0][0] * axis[0][0] + axis[0][1] * axis[0][1]) + axis[0][2] * axis[0][2];
+    if (length > D_800A7148) {
+        length = D_800A7148;
+    }
+    if (length < radius * radius) {
+        length = radius * radius;
+    }
+    length = sqrtf(length);
+    divisor = (axis[1][1] * axis[1][1] + axis[1][0] * axis[1][0]) + span * span;
+    if (divisor > D_800A714C) {
+        divisor = D_800A714C;
+    }
+    if (divisor < radius * radius) {
+        divisor = radius * radius;
+    }
+    divisor = sqrtf(divisor);
+
+    for (i = 0; i < 3; i++) {
+        axis[0][i] = axis[0][i] * scale / length;
+        axis[1][i] = axis[1][i] * scale / divisor;
+        vertices[0].v.ob[i] = axis[0][i];
+        vertices[1].v.ob[i] = axis[1][i];
+        vertices[2].v.ob[i] = -axis[0][i];
+        vertices[3].v.ob[i] = -axis[1][i];
+    }
+
+    radians = (rotation - 225.0f) * D_800A7150;
+    cosine = cosf(radians);
+    sine = sinf(radians);
+
+    /* Reuse rise for the S center in fixed-point texture coordinates. */
+    if (imageControl == 16) {
+        centerT = rise = 256.0f;
+        uv = D_800A6FF0;
+    } else if (imageControl == 32) {
+        centerT = rise = 512.0f;
+        uv = D_800A6FE0;
+    } else {
+        centerT = rise = 1024.0f;
+        uv = D_800A6FD0;
+    }
+    for (i = 0; i < 4; i++) {
+        vertices[i].v.tc[0] = (uv[i][0] - rise) * cosine - (uv[i][1] - centerT) * sine + rise + 8192.0f;
+        vertices[i].v.tc[1] = (uv[i][0] - rise) * sine + (uv[i][1] - centerT) * cosine + centerT + 8192.0f;
+    }
+    /* The local offsets truncate to s16 before the world translation. */
+    for (i = 0; i < 4; i++) {
+        vertices[i].v.ob[0] += x;
+        vertices[i].v.ob[1] += y;
+        vertices[i].v.ob[2] += z;
+    }
+    return 1;
 }
 
 extern f32 D_800A7154, D_800A7158;

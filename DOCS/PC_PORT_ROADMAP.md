@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Projected quad vertices - 2026-12-19
+
+[Note 3347](WORKING_NOTES/3347-game-projected-quad-guarded-match-20261219.md) records the guarded match for `func_151725FC`. The production recount leaves 217 Game functions.
+
 ## Animated quad renderer - 2026-12-19
 
 [Note 3346](WORKING_NOTES/3346-game-animated-quad-guarded-match-20261219.md) records the guarded match for `func_151720C4`. The production recount leaves 218 Game functions.
