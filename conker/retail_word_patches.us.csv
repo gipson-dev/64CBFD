@@ -66620,3 +66620,14 @@ generated_CD860,func_150A04D8,0x404,0x012A5821,0x000A5080,-,-,Schedule field sel
 generated_CD860,func_150A04D8,0x408,0x10000033,0x012A5821,-,-,Schedule field selector address setup and comparison across branches,,,false
 generated_CD860,func_150A04D8,0x40C,0x91620017,0x10000032,-,-,Schedule field selector address setup and comparison across branches,,,false
 generated_CD860,func_150A04D8,0x410,0x24010001,0x91620017,-,-,Schedule field selector address setup and comparison across branches,,,false
+game_39750,func_1500D3AC,0x094,0x45000110,0x45000111,-,-,Adjust effect loop branch for the clock delay slot,,,false
+game_39750,func_1500D3AC,0x1A4,0x46081001,0xE7A200CC,-,-,Schedule paired height stores around distance calculations,,,false
+game_39750,func_1500D3AC,0x1A8,0xE7A200C0,0x46081001,-,-,Schedule paired height stores around distance calculations,,,false
+game_39750,func_1500D3AC,0x1AC,0xE7A200CC,0x46000305,-,-,Schedule paired height stores around distance calculations,,,false
+game_39750,func_1500D3AC,0x1B0,0x46000305,0x460E1001,-,-,Schedule paired height stores around distance calculations,,,false
+game_39750,func_1500D3AC,0x1B4,0x460E1001,0xE7A200C0,-,-,Schedule paired height stores around distance calculations,,,false
+game_39750,func_1500D3AC,0x1C4,0x45000003,0x45020004,-,-,Move the upper distance selection into the likely branch delay slot,,,false
+game_39750,func_1500D3AC,0x1C8,0x00000000,0x46006506,-,-,Move the upper distance selection into the likely branch delay slot,,,false
+game_39750,func_1500D3AC,0x22C,0x0C000000,0xE7A400E0,R_MIPS_26:osGetCount,-,Separate the vertical scale store from the next clock call,,,false
+game_39750,func_1500D3AC,0x230,0xE7A400E0,0x0C000000,-,R_MIPS_26:osGetCount,Separate the vertical scale store from the next clock call,0x00000000,-,false
+game_39750,func_1500D3AC,0x4D0,0x4503FF13,0x4503FF12,-,-,Adjust effect loop branch for the clock delay slot,,,false

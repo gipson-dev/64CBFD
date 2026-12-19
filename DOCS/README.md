@@ -1,5 +1,9 @@
 # Documentation
 
+## Region emission - 2026-12-19
+
+[Note 3409](WORKING_NOTES/3409-game-region-emission-match-20261219.md) records the guarded C match of `func_1500D3AC`. Production reached 5,361 / 5,513 (97.24%) with 152 Game differences remaining.
+
 ## Record query dispatch - 2026-12-19
 
 [Note 3408](WORKING_NOTES/3408-game-record-query-dispatch-match-20261219.md) records the guarded C match of `func_150A04D8`. Production reached 5,360 / 5,513 (97.22%) with 153 Game differences remaining.
