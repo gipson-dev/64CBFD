@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor trail renderer callback - 2026-12-19
+
+[Note 3351](WORKING_NOTES/3351-game-actor-trail-renderer-guarded-match-20261219.md) records the guarded match for `func_151B6928`. The production recount leaves 213 Game functions.
+
 ## Angular motion callback - 2026-12-19
 
 [Note 3350](WORKING_NOTES/3350-game-angular-motion-direct-match-20261219.md) records the direct match for `func_15118F24`. The production recount leaves 214 Game functions.

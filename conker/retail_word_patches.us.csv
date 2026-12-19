@@ -64695,3 +64695,19 @@ generated_142560,func_15119FC0,0x0E8,0x24120031,0x3C030000,-,R_MIPS_HI16:D_8008F
 generated_142560,func_15119FC0,0x1E4,0x44817000,0x44816000,-,-,Normalize health pickup constant loads and vertical bound register,,,false
 generated_142560,func_15119FC0,0x1FC,0x460E1180,0x460C1180,-,-,Normalize health pickup constant loads and vertical bound register,,,false
 generated_142560,func_15119FC0,0x214,0x460E1281,0x460C1281,-,-,Normalize health pickup constant loads and vertical bound register,,,false
+generated_1E37D0,func_151B6928,0x060,0x92260025,0x92390025,-,-,Allocate trail vertex buffer size temporaries,,,false
+generated_1E37D0,func_151B6928,0x06C,0x0006C940,0x00197140,-,-,Allocate trail vertex buffer size temporaries,,,false
+generated_1E37D0,func_151B6928,0x070,0x272600A0,0x25C600A0,-,-,Allocate trail vertex buffer size temporaries,,,false
+generated_1E37D0,func_151B6928,0x07C,0x8FAE00FC,0x8FAF00FC,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x084,0x51C001B4,0x51E001B4,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x098,0x240F0001,0x24180001,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x0A0,0x2418001F,0x2419001F,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x0A4,0x24190003,0x240E0003,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x0A8,0xA3AF00F3,0xA3B800F3,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x0AC,0xAFB90028,0xAFAE0028,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x0B0,0xAFB80018,0xAFB90018,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x0E0,0x240E00FF,0x240F00FF,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x0E4,0xAFAE0010,0xAFAF0010,-,-,Allocate trail setup temporaries,,,false
+generated_1E37D0,func_151B6928,0x6D4,0x02001025,0x02001825,-,-,Allocate second trail triangle packet pointer,,,false
+generated_1E37D0,func_151B6928,0x6D8,0xAC4D0000,0xAC6D0000,-,-,Allocate second trail triangle packet pointer,,,false
+generated_1E37D0,func_151B6928,0x6DC,0xAC400004,0xAC600004,-,-,Allocate second trail triangle packet pointer,,,false
