@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Shared resource acquisition - 2026-12-19
+
+[Note 3340](WORKING_NOTES/3340-game-shared-resource-acquisition-guarded-match-20261219.md) records the guarded match for `func_1513264C`. The production recount leaves 224 Game functions.
+
 ## Reflection matrix - 2026-12-19
 
 [Note 3339](WORKING_NOTES/3339-game-reflection-matrix-direct-match-20261219.md) records the direct 288-word IDO match for `func_15047700`. The production recount leaves 225 Game functions.

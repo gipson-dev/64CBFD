@@ -216,17 +216,15 @@ void func_151325C8(ResourceOwner15F680 *arg0) {
     }
 }
 
+/* Acquire a shared resource and initialize its extended actor state. */
 void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
                     ExtendedState15F680 *state, s32 payloadBytes, u8 slot, s32 context) {
     u8 *result;
     ExtendedResourceNode15F680 *node;
+    s32 i;
     s32 kind;
     s32 pool;
     s32 remaining;
-    s32 i;
-    f32 x;
-    f32 y;
-    f32 z;
 
     if (D_800DC63C > 300) {
         return NULL;
@@ -246,38 +244,44 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
             func_10004074(result);
             return NULL;
         }
-        if (!func_151336A8(*(u16 *)(descriptor + 0x56), node, result)) {
+        if (func_151336A8(*(u16 *)(descriptor + 0x56), node, result)) {
+            node->next = D_800DC460;
+            if (node->next != NULL) {
+                node->next->previous = node;
+            } else {
+                D_800DC464 = node;
+            }
+            D_800DC460 = node;
+            node->previous = NULL;
+            node->id = *(u16 *)(descriptor + 0x56);
+            if (*(u32 *)(descriptor + 0x50) & 0x100000) {
+                if (D_800BE9F0 == 0x3B || D_800BE9F0 == 6 || D_800BE9F0 == 0x13 ||
+                    D_800BE616 != 0 || D_800BE9F0 == 2) {
+                    node->retained = 0;
+                } else {
+                    node->retained = 1;
+                }
+            } else {
+                node->retained = 0;
+            }
+        } else {
             func_15168A9C(result);
             func_10004074(result);
             func_10004074(node);
             return NULL;
         }
-        node->next = D_800DC460;
-        if (D_800DC460 != NULL) {
-            D_800DC460->previous = node;
-        } else {
-            D_800DC464 = node;
-        }
-        D_800DC460 = node;
-        node->previous = NULL;
-        node->id = *(u16 *)(descriptor + 0x56);
-        node->retained = 0;
-        if ((*(u32 *)(descriptor + 0x50) & 0x100000) &&
-            D_800BE9F0 != 0x3B && D_800BE9F0 != 6 && D_800BE9F0 != 0x13 &&
-            D_800BE616 == 0 && D_800BE9F0 != 2) {
-            node->retained = 1;
-        }
     } else {
         node = D_800DC460;
+        /* Stop after 100 links even if the resource list cycles. */
         remaining = 100;
-        if (node->id != *(u16 *)(descriptor + 0x56)) {
+        if (*(u16 *)(descriptor + 0x56) != node->id) {
             do {
                 remaining--;
                 node = node->next;
                 if (remaining <= 0) {
                     break;
                 }
-            } while (node->id != *(u16 *)(descriptor + 0x56));
+            } while (*(u16 *)(descriptor + 0x56) != node->id);
         }
         if (remaining <= 0) {
             func_15168A9C(result);
@@ -293,12 +297,12 @@ void *func_1513264C(u8 *descriptor, s32 resource, s32 value,
     *(f32 *)(result + 0x134) = 0.0f;
     *(f32 *)(result + 0x138) = 0.0f;
     *(f32 *)(result + 0x13C) = 0.0f;
-    x = *(f32 *)(descriptor + 0x34);
-    y = *(f32 *)(descriptor + 0x38);
-    z = *(f32 *)(descriptor + 0x3C);
+    *(f32 *)(result + 0x140) = sqrtf(
+        ((*(f32 *)(descriptor + 0x34)) * (*(f32 *)(descriptor + 0x34)) +
+         (*(f32 *)(descriptor + 0x38)) * (*(f32 *)(descriptor + 0x38))) +
+        (*(f32 *)(descriptor + 0x3C)) * (*(f32 *)(descriptor + 0x3C)));
     result[0x148] = 0;
     *(f32 *)(result + 0x144) = 1.0f;
-    *(f32 *)(result + 0x140) = sqrtf((x * x + y * y) + z * z);
     if (state != NULL) {
         *(ExtendedState15F680 *)(result + 0x110) = *state;
     } else {
