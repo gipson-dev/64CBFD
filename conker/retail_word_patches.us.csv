@@ -65791,3 +65791,41 @@ generated_1B81D0,func_1518AD20,0x450,0x00601025,0x24020001,-,-,Normalize fragmen
 generated_1A6360,func_15179008,0x0D0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A71F0_game,Bind display state dispatch to the five retail cases,,,false
 generated_1A6360,func_15179008,0x0D8,0x8C2C0000,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A71F0_game,Bind display state dispatch to the five retail cases,,,false
 generated_1A6360,func_15179008,0x0F8,0x10710006,0x12230006,-,-,Preserve commutative display mode comparison,,,false
+generated_1B6DB0,func_15189A00,0x040,0x14400110,0x14400113,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x050,0x3C040000,0x3C020000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x05C,0x86020060,0x86030060,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x060,0x0441002F,0x0461002F,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x064,0x24590032,0x24790032,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x06C,0x8C840000,0x8C420000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x074,0x00004025,0x00002025,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x078,0x04800027,0x04400027,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x084,0x01091821,0x3C060000,-,R_MIPS_HI16:D_800DBFF0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x088,0x3C060000,0x3C010000,R_MIPS_HI16:D_800DBFF0,R_MIPS_HI16:D_800A73A0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x08C,0x3C010000,0xC4340000,R_MIPS_HI16:D_800A73A0,R_MIPS_LO16:D_800A73A0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x090,0xC4340000,0x8CC60000,R_MIPS_LO16:D_800A73A0,R_MIPS_LO16:D_800DBFF0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x094,0x8CC60000,0x00891821,R_MIPS_LO16:D_800DBFF0,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x098,0x240809A0,0x00493821,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x09C,0x00893821,0xC60E0018,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x0A0,0xC60E0018,0xC610001C,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x0A4,0xC610001C,0xC6120020,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x0A8,0xC6120020,0x240809A0,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x118,0x50A000DB,0x50A000DE,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x148,0x3C010000,0x240B0001,R_MIPS_HI16:D_800A73A4,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x14C,0x240B0001,0x240C0005,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x158,0x240C0005,0x240D0010,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x15C,0x240D0010,0x240E000F,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x164,0x240E000F,0x3C010000,-,R_MIPS_HI16:D_800A73A4,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x190,0x450200BD,0x450200C0,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x21C,0x17200002,0xA3AB0121,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x220,0x00000000,0x17200002,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x224,0x0007000D,0x00000000,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x228,0xA3AB0121,0x0007000D,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x26C,0x0C000000,0xE7A40114,R_MIPS_26:func_150ADA68,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x270,0xE7A40114,0x0C000000,-,R_MIPS_26:func_150ADA68,Normalize emitter registers and scheduling around three empty call delay slots,0x00000000,-,false
+generated_1B6DB0,func_15189A00,0x284,0x0C000000,0xE7A400EC,R_MIPS_26:func_150ADA20,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x288,0xE7A400EC,0x0C000000,-,R_MIPS_26:func_150ADA20,Normalize emitter registers and scheduling around three empty call delay slots,0x00000000,-,false
+generated_1B6DB0,func_15189A00,0x370,0x0C000000,0xE7A800F8,R_MIPS_26:func_150ADA68,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x374,0xE7A800F8,0x0C000000,-,R_MIPS_26:func_150ADA68,Normalize emitter registers and scheduling around three empty call delay slots,0x00000000,-,false
+generated_1B6DB0,func_15189A00,0x454,0x8C440098,0x8C420098,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x460,0x24840048,0x24440048,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
+generated_1B6DB0,func_15189A00,0x47C,0x4501FF5F,0x4501FF5C,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false

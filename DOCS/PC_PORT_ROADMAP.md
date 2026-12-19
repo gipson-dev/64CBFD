@@ -1,5 +1,8 @@
 # PC Port Roadmap located in another project folder
 
+## Motion emitter - 2026-12-19
+
+[Note 3393](WORKING_NOTES/3393-game-motion-emitter-match-20261219.md) records the recovery of `func_15189A00`. The production recount reached 5,346 / 5,514 (96.95%) with 168 Game functions remaining.
 ## Display state - 2026-12-19
 
 [Note 3392](WORKING_NOTES/3392-game-display-state-match-20261219.md) records the recovery of `func_15179008`. The production recount reached 5,345 / 5,514 (96.94%) with 169 Game functions remaining.
