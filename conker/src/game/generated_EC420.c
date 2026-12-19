@@ -152,8 +152,135 @@ void func_150BF760(u8 *owner) {
 }
 
 
-s32 func_150BFA7C() {
-    return 0;
+extern u8 D_800CC2D0[], D_800BE9EB;
+extern u8 *D_800DBEF4;
+void func_1518B6B0(f32, f32, f32, u8, s32);
+void func_1518CD20(u8 *, u8, s32);
+void func_15164F0C(u8, u8, s32, u8, s32);
+u8 *func_151D8868(u8 *, s32, u8, s32);
+s32 func_151EF610(void);
+void func_1508EE0C(u16, u16);
+typedef struct {
+    f32 jitterX, unused04, jitterZ;
+    u8 pad0C[6];
+    s16 height;
+    u8 pad14[0x28];
+    s32 config;
+    u8 pad40[15], contact, pad50[30], hidden, pad6F[4], flags, pad74[8];
+    s32 home, timer, emitted;
+    u8 pad88[24];
+} MovingRecord150BFA7C;
+typedef struct { u8 kind, pad; s16 time; u8 value, enabled; s8 slot; } Request150BFA7C;
+
+/* Move a pair of 0xA0-byte script records between the rest and lower heights. */
+void func_150BFA7C(MovingRecord150BFA7C *r) {
+    s16 start;
+    s16 home;
+    s16 bounds[2];
+    s32 threshold;
+    s32 travel;
+    s32 step = 16;
+    s32 distance;
+    s32 state;
+    s32 mode;
+    Request150BFA7C request;
+
+    mode = (r->config >> 16) & 0xFFFF;
+    state = r->flags & 3;
+    travel = 0;
+    if (mode == 0) travel = 130;
+    else if (mode == 2) {
+        travel = 1570;
+        step = 48;
+    }
+    if (!r->home) r->home = r->height | 0x80000000;
+    home = r->home & 0xFFFF;
+    /* The threshold and destination wrap separately at signed halfword width. */
+    distance = home - 80;
+    start = distance;
+    threshold = (s16)distance;
+    bounds[1] = threshold - travel;
+    if (mode == 1) {
+        distance = home - r->height;
+        if (distance != r->timer) r->height = home + r->timer;
+        return;
+    }
+    if ((r->contact & 4) && (*(u8 **)(D_800CC2D0 + 0x31C))[0x57] == 1) {
+        func_1518B6B0(*(f32 *)(D_800CC2D0+20), *(f32 *)(D_800CC2D0+24), *(f32 *)(D_800CC2D0+28), 255, 0);
+        if (!state) {
+            func_15164F0C(3, D_800BE9EB, 0, 255, 0);
+            request.kind = 1;
+            request.time = 60;
+            request.enabled = 1;
+            request.value = 8;
+            request.slot = -1;
+            func_151D8868((u8 *)&request, 0, 255, 0);
+        }
+    }
+    if (state == 3) {
+        if (r->height != threshold) r->height = threshold;
+        if (!(r->contact & 4) && !(r->flags & 4)) state = 1;
+    } else if (!state) {
+        if (r->height != home) r->height = home;
+    } else if (state == 2) {
+        r->timer = (s32)((u32)r->timer + (u32)D_800BE9E4);
+        if (r->timer < 0) {
+            r->jitterX = (func_151EF610() % 5 - 2.0f) * 0.125f;
+            r->jitterZ = (func_151EF610() % 5 - 2.0f) * 0.125f;
+        } else {
+            if (r->timer < 40) {
+                r->jitterX = (func_151EF610() % 5 - 2.0f) / 12.0f;
+                r->jitterZ = (func_151EF610() % 5 - 2.0f) / 12.0f;
+            } else {
+                r->jitterX = r->jitterZ = 0.0f;
+            }
+            if (r->height < threshold) {
+                if (mode == 0) {
+                    step = ((r->height - (s16)(threshold - travel) + 16) * step) / travel;
+                    if (!r->emitted) {
+                        func_1518CD20((u8 *)r, 255, 0);
+                        r->emitted = 1;
+                    }
+                }
+                r->height -= step;
+                r[1].timer = r->height - threshold;
+                distance = (s16)(threshold - travel);
+            } else {
+                r->height -= step;
+                r->emitted = 0;
+                distance = (s16)(threshold - travel);
+            }
+            if (r->height <= distance || step == 0) {
+                r->height = bounds[1];
+                /* Shift both home heights by the completed drop and mark them initialized. */
+                threshold = bounds[1] - *(s16 *)&start;
+                r->home = (s32)((u32)r->home + (u32)threshold);
+                r->home |= 0x80000000;
+                r[1].home = (s32)((u32)r[1].home + (u32)threshold);
+                r->timer = 0;
+                r[1].home |= 0x80000000;
+                r[1].timer = 0;
+                if (mode == 4 && state != 3) func_1518CD20((u8 *)r, 255, 0);
+                state = 3;
+                r->jitterX = r->jitterZ = 0.0f;
+                if (mode == 2) {
+                    r->hidden = 1;
+                    r[1].hidden = 1;
+                    func_1508EE0C(2, ((u8 *)r - D_800DBEF4) / 160);
+                    func_1508EE0C(2, ((u8 *)&r[1] - D_800DBEF4) / 160);
+                }
+            }
+        }
+    } else if (state == 1) {
+        state = 1;
+        r->height += 3;
+        if (r->height >= home) {
+            r->height = home;
+            state = 0;
+        }
+    }
+    r->flags &= ~3;
+    r->flags |= state;
 }
 
 typedef struct { f32 x, y, z; } EmissionPositionEC420;

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Paired platform height update - 2026-12-19
+
+[Note 3355](WORKING_NOTES/3355-game-paired-platform-height-update-direct-match-20261219.md) records the direct match for `func_150BFA7C`. The production recount leaves 209 Game functions.
+
 ## Matrix trail distance limiter - 2026-12-19
 
 [Note 3354](WORKING_NOTES/3354-game-matrix-trail-distance-limiter-direct-match-20261219.md) records the direct match for `func_15189118`. The production recount leaves 210 Game functions.
