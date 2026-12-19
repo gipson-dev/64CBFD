@@ -1,5 +1,8 @@
 # Update Log
 
+## Angle motion - 2026-12-19
+
+[Note 3398](WORKING_NOTES/3398-game-angle-motion-match-20261219.md) records the recovery of `func_1511E780`. The production recount reached 5,351 / 5,514 (97.04%) with 163 Game functions remaining.
 ## Burst steering - 2026-12-19
 
 [Note 3397](WORKING_NOTES/3397-game-burst-steering-match-20261219.md) records the recovery of `func_15178268`. The production recount reached 5,350 / 5,514 (97.03%) with 164 Game functions remaining.
