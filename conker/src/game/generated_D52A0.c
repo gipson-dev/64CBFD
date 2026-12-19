@@ -1,7 +1,7 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/D52A0.s. */
+/* Build a split 16.16 rotation matrix from three angles in degrees.
+ * The 32-byte frame saves the even single registers F20 through F30.
+ * Temporary stack slots hold the output pointer and space for trig calls. */
 
-s32 func_150A7DF0() {
-    return 0;
-}
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D52A0/func_150A7DF0.s")

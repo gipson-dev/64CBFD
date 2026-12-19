@@ -1,5 +1,9 @@
 # Working Notes
 
+## Rotation matrix constructor - 2026-12-19
+
+[Note 3366](WORKING_NOTES/3366-game-rotation-matrix-restoration-20261219.md) records the handwritten rotation matrix constructor and its five retail call sites. The exact C count stays at 5,323. Game has 194 unmatched C functions, including the caller.
+
 ## Visibility prefix tree and row cursors - 2026-12-19
 
 [Note 3365](WORKING_NOTES/3365-game-visibility-prefix-tree-restoration-20261219.md) records the shared stack frame restoration in the visibility decoder. Two handwritten routines replace placeholders, leaving 195 unmatched Game C functions. The exact C count remains 5,323.
