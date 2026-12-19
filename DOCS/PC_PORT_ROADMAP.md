@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Tracking angles - 2026-12-19
+
+[Note 3410](WORKING_NOTES/3410-game-tracking-angles-match-20261219.md) records the guarded C match of `func_15112520`. Production reached 5,362 / 5,513 (97.26%) with 151 Game differences remaining.
+
 ## Region emission - 2026-12-19
 
 [Note 3409](WORKING_NOTES/3409-game-region-emission-match-20261219.md) records the guarded C match of `func_1500D3AC`. Production reached 5,361 / 5,513 (97.24%) with 152 Game differences remaining.

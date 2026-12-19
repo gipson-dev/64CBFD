@@ -736,9 +736,100 @@ Gfx *func_15111AF4(Gfx *dl, f32 x, f32 y, f32 z, f32 pitch, f32 yaw, f32 roll, s
 #undef SKY_CMD
 #undef VIEW
 
-s32 func_15112520() {
-    return 0;
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+typedef struct {
+    f32 trackingRate, returnRate, maxStep;
+    f32 maxYaw, minYaw, yawMargin;
+    f32 maxPitch, minPitch, pitchMargin;
+    f32 homeYaw, homePitch, range;
+    u16 sound, delay;
+} TrackingLimits;
+
+typedef struct {
+    f32 pitch, yaw;
+    u8 pad08[8];
+    s16 x, y, z;
+    u8 pad16[0x26];
+    TrackingLimits *limits;
+} TrackingNode;
+
+extern u8 D_800CC2D0[];
+extern f32 D_800DBEC0, D_800A2F50, D_800A2F54;
+extern s16 D_80089234;
+f32 func_150484A0(f32, f32);
+f32 func_15048A70(f32, f32);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+
+#define TRACK_WRAP(a) if ((a) < 0.0f) (a) += 360.0f; else if ((a) >= 360.0f) (a) -= 360.0f
+
+/* Track the elevated player position within the configured yaw and pitch limits.
+ * The distance attenuates the sound eligibility check, not the submitted volume. */
+void func_15112520(TrackingNode *node) {
+    f32 dx, dy, dz;
+    f32 yaw, pitch;
+    f32 delta, absolute, rate;
+    TrackingLimits *p = node->limits;
+
+    s32 timer;
+
+    dx = *(f32 *)(D_800CC2D0 + 20) - node->x;
+    dy = *(f32 *)(D_800CC2D0 + 24) + 65.0f - node->y;
+    dz = *(f32 *)(D_800CC2D0 + 28) - node->z;
+
+    D_800DBEC0 = dx*dx + dy*dy + dz*dz;
+    if (D_800DBEC0 > p->range * p->range) {
+        yaw = p->homeYaw;
+        pitch = p->homePitch;
+        if (pitch < 0.0f) pitch += 360.0f;
+        rate = p->returnRate;
+    } else {
+        yaw = func_150484A0(dx, dz);
+        pitch = func_150484A0(dy, sqrtf(dx*dx+dz*dz));
+        yaw *= D_800A2F50;
+        pitch *= D_800A2F50;
+        TRACK_WRAP(pitch);
+        TRACK_WRAP(yaw);
+        delta = func_15048A70(p->homeYaw, yaw);
+        if (pitch > 180.0f) pitch -= 360.0f;
+        if (delta > p->maxYaw + p->yawMargin || delta < p->minYaw - p->yawMargin) {
+            yaw = p->homeYaw;
+            pitch = p->homePitch;
+            rate = p->returnRate;
+        } else {
+            rate = p->trackingRate;
+            delta = delta < p->minYaw ? p->minYaw : (delta > p->maxYaw ? p->maxYaw : delta);
+            yaw = p->homeYaw + delta;
+            TRACK_WRAP(yaw);
+            if (pitch > p->maxPitch + p->pitchMargin || pitch < p->minPitch - p->pitchMargin) {
+                pitch = 0.0f;
+            } else {
+                pitch = pitch < p->minPitch ? p->minPitch : (pitch > p->maxPitch ? p->maxPitch : pitch);
+            }
+        }
+        if (pitch < 0.0f) pitch += 360.0f;
+    }
+    delta = func_15048A70(node->yaw, yaw);
+    absolute = fabsf(delta);
+    if (absolute > p->maxStep) delta = (delta < 0.0f ? -1.0f : 1.0f) * p->maxStep;
+    node->yaw += delta * rate;
+    timer = D_80089234;
+    if (timer == 0 && absolute > 4.0f) D_80089234 = timer = -1;
+    TRACK_WRAP(node->yaw);
+    delta = func_15048A70(node->pitch, 360.0f - pitch);
+    node->pitch += delta * rate;
+    timer = D_80089234;
+    if (timer == 0 && fabsf(delta) > 4.0f) timer = -1;
+    TRACK_WRAP(node->pitch);
+    if (timer == -1 && p->delay != 0) {
+        D_80089234 = p->delay;
+        if((s32)(32000.0f - D_800DBEC0 * D_800A2F54)>0) func_10010F30(p->sound, 32000, 64, 0, 0);
+    } else {
+        D_80089234 = timer;
+        if (timer > 0) D_80089234 = timer - 1;
+    }
 }
+#undef TRACK_WRAP
 
 s32 func_15112A80() {
     return 0;

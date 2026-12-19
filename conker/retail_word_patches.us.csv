@@ -66631,3 +66631,41 @@ game_39750,func_1500D3AC,0x1C8,0x00000000,0x46006506,-,-,Move the upper distance
 game_39750,func_1500D3AC,0x22C,0x0C000000,0xE7A400E0,R_MIPS_26:osGetCount,-,Separate the vertical scale store from the next clock call,,,false
 game_39750,func_1500D3AC,0x230,0xE7A400E0,0x0C000000,-,R_MIPS_26:osGetCount,Separate the vertical scale store from the next clock call,0x00000000,-,false
 game_39750,func_1500D3AC,0x4D0,0x4503FF13,0x4503FF12,-,-,Adjust effect loop branch for the clock delay slot,,,false
+generated_13D350,func_15112520,0x108,0xC4220000,0xC42C0000,R_MIPS_LO16:D_800A2F50,R_MIPS_LO16:D_800A2F50,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x114,0x4602A502,0x460CA502,-,-,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x120,0x46020402,0x460C0082,-,-,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x128,0x4604803C,0x4604103C,-,-,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x12C,0x00000000,0x46001406,-,-,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x144,0x46128400,0x46121400,-,-,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x150,0x4610903E,0x4602903E,-,-,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x160,0x46128401,0x46121401,-,-,Keep pitch conversion and wrap in separate floating registers,,,false
+generated_13D350,func_15112520,0x3B0,0x24A50000,0x84A50000,R_MIPS_LO16:D_80089234,R_MIPS_LO16:D_80089234,Fold yaw timer load and reschedule the branch delay store,,,false
+generated_13D350,func_15112520,0x3C0,0xE4840004,0x14A00009,-,-,Fold yaw timer load and reschedule the branch delay store,0xE4840004,-,false
+generated_13D350,func_15112520,0x3C4,0x84A20000,0x00000000,-,-,Fold yaw timer load and reschedule the branch delay store,,,true
+generated_13D350,func_15112520,0x3C8,0x54400009,0x00000000,-,-,Fold yaw timer load and reschedule the branch delay store,,,true
+generated_13D350,func_15112520,0x3CC,0xC4800004,0x00000000,-,-,Fold yaw timer load and reschedule the branch delay store,,,true
+generated_13D350,func_15112520,0x3D0,0x44815000,0x44815000,-,-,Fold yaw timer load and reschedule the branch delay store,0x3C010000,R_MIPS_HI16:D_80089234,false
+generated_13D350,func_15112520,0x3D4,0x2419FFFF,0x2405FFFF,-,-,Fold yaw timer load and reschedule the branch delay store,,,false
+generated_13D350,func_15112520,0x3E8,0xA4B90000,0xA4250000,-,R_MIPS_LO16:D_80089234,Fold yaw timer load and reschedule the branch delay store,,,false
+generated_13D350,func_15112520,0x44C,0x8FA8003C,0x84A50000,-,R_MIPS_LO16:D_80089234,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,false
+generated_13D350,func_15112520,0x450,0x24A50000,0x3C0143B4,R_MIPS_LO16:D_80089234,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,false
+generated_13D350,func_15112520,0x454,0x3C0143B4,0x44819000,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,false
+generated_13D350,func_15112520,0x458,0x44819000,0x8FA8003C,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,false
+generated_13D350,func_15112520,0x468,0xE4840000,0x14A00008,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,0xE4840000,-,false
+generated_13D350,func_15112520,0x46C,0x84A20000,0x00000000,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,true
+generated_13D350,func_15112520,0x470,0x54400009,0x00000000,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,true
+generated_13D350,func_15112520,0x474,0xC4800000,0x00000000,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,true
+generated_13D350,func_15112520,0x490,0x2402FFFF,0x2405FFFF,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,false
+generated_13D350,func_15112520,0x4D0,0x1441001A,0x14A1001B,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,false
+generated_13D350,func_15112520,0x4E0,0x10600016,0x10600017,-,-,Fold pitch timer load and carry cooldown in a1 through the sound gate,,,false
+generated_13D350,func_15112520,0x4E8,0xA4A30000,0x00000000,-,-,Use direct timer stores and the retail sound threshold register,,,true
+generated_13D350,func_15112520,0x500,0x460A3202,0x460A3202,-,-,Use direct timer stores and the retail sound threshold register,0x3C010000,R_MIPS_HI16:D_80089234,false
+generated_13D350,func_15112520,0x504,0x24057D00,0xA4230000,-,R_MIPS_LO16:D_80089234,Use direct timer stores and the retail sound threshold register,0x24057D00,-,false
+generated_13D350,func_15112520,0x518,0x440A5000,0x44025000,-,-,Use direct timer stores and the retail sound threshold register,,,false
+generated_13D350,func_15112520,0x520,0x5940000B,0x5840000D,-,-,Use direct timer stores and the retail sound threshold register,,,false
+generated_13D350,func_15112520,0x534,0x10000006,0x10000008,-,-,Use direct timer stores and the retail sound threshold register,,,false
+generated_13D350,func_15112520,0x538,0x8FBF0024,0x8FBF0024,-,-,Use direct timer stores and the retail sound threshold register,0x3C010000,R_MIPS_HI16:D_80089234,false
+generated_13D350,func_15112520,0x53C,0x18400003,0x18A00004,-,-,Use direct timer stores and the retail sound threshold register,,,false
+generated_13D350,func_15112520,0x540,0xA4A20000,0xA4250000,-,R_MIPS_LO16:D_80089234,Use direct timer stores and the retail sound threshold register,,,false
+generated_13D350,func_15112520,0x544,0x244BFFFF,0x24ABFFFF,-,-,Use direct timer stores and the retail sound threshold register,0x3C010000,R_MIPS_HI16:D_80089234,false
+generated_13D350,func_15112520,0x548,0xA4AB0000,0xA42B0000,-,R_MIPS_LO16:D_80089234,Use direct timer stores and the retail sound threshold register,,,false
