@@ -7,7 +7,6 @@
 s32 func_1500C2F0();
 s32 func_1500C8D0();
 s32 func_1500CE4C();
-s32 func_1500D8C8();
 s32 func_1500DE88();
 /* End generated placeholder declarations. */
 
@@ -137,12 +136,108 @@ void func_1500D3AC(u8 *region, f32 density) {
     }
 }
 
+typedef struct { u16 ids[14]; } RegionModels;
+extern RegionModels D_80096104;
+/* Mode 4 chooses one of 14 region models and shrinks model 57. */
+void func_1500D8C8(u8 *region, f32 density) {
+
+    f32 lowerDistance;
+    f32 reserved[2];
+    struct171 tmp;
+    f32 upperDistance;
+    RegionModels choices;
+    f32 sample;
+    f32 span;
+    f32 remaining;
+
+    remaining = func_1514462C((struct134 *)region) * density * 2e-6f;
+
+    if (remaining > 1.0f) {
+        tmp.unk8 = 1.0f;
+        tmp.unkC = 1.0f;
+        tmp.unk24 = 1.0f;
+        tmp.unk28 = 1.0f;
+        tmp.unk2C = 1.0f;
+        tmp.unk58 = 19776;
+        tmp.unk5C = 300;
+        tmp.unk60 = 0;
+        *(u8 *)&tmp.unk68 = 255;
+        tmp.unk69 = 14;
+        tmp.unk6A = 0;
+        tmp.unk6B = 0;
+        tmp.unk6C = 0;
+        tmp.unk6D = 0;
+        tmp.unk6E = 0;
+        tmp.unk6F = 0;
+        tmp.unk70 = 2;
+        tmp.unk72 = 0;
+        tmp.unk74 = 0;
+        tmp.unk78 = 0;
+        tmp.unk7A = 1;
+        tmp.unk7C = 0xFF;
+        tmp.unk4C = 0.0f;
+
+        do {
+            choices = D_80096104;
+            func_15008340((struct134 *)region, &tmp.unk30, &tmp.unk38, &tmp.unk4, &tmp.unk0);
+            span = tmp.unk4 - tmp.unk0;
+            sample = EFFECT_SAMPLE();
+            tmp.unk34 = tmp.unk40 = (sample * (1.0f / 65535.0f) * (span * 0.5f)) + (tmp.unk0 + (span * 0.25f));
+
+            upperDistance = fabsf(tmp.unk40 - tmp.unk4);
+            lowerDistance = fabsf(tmp.unk40 - tmp.unk0);
+
+            span = lowerDistance < upperDistance ? lowerDistance : upperDistance;
+            sample = EFFECT_SAMPLE();
+            tmp.unk54 = ((sample * (1.0f / 65535.0f) * 0.75f) + 0.25f) * span;
+
+            sample = EFFECT_SAMPLE();
+            tmp.unk3C = ((sample * (1.0f / 65535.0f)) + (sample * (1.0f / 65535.0f))) * 3.1415927f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.unk44 = (sample * (1.0f / 65535.0f) * 0.013f) + 0.00500000035f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.unk18 = sample * (1.0f / 65535.0f) * 360.0f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.unk1C = sample * (1.0f / 65535.0f) * 360.0f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.unk20 = sample * (1.0f / 65535.0f) * 360.0f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.unk48 = sample * (1.0f / 65535.0f) * 1.6f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.unk50 = sample * (1.0f / 65535.0f) * 1.6f;
+
+#if defined(__GNUC__)
+            {
+                u32 ticks = osGetCount();
+                tmp.unk5E = choices.ids[(ticks * (u32)func_150ADA20()) % 14U];
+            }
+#else
+            tmp.unk5E = choices.ids[(osGetCount() * (u32)func_150ADA20()) % 14U];
+#endif
+            sample = EFFECT_SAMPLE();
+            tmp.unk10 = tmp.unk14 = (sample * (1.0f / 65535.0f) * 0.25f) + 0.5f;
+            if (57 == (u16)tmp.unk5E) {
+                tmp.unk10 *= 0.35f;
+                tmp.unk14 *= 0.35f;
+            }
+
+            func_1510F800(0);
+            tmp.unk64 = (s32)func_1510FD20(tmp.unk30, tmp.unk38);
+            /* The first two floats are sampling bounds, outside the effect descriptor. */
+            func_15132A4C(&tmp.unk8, 3, 0xFF, 0, 0xFF, 1);
+
+        } while ((remaining -= 1.0f) > 1.0f);
+    }
+}
+
 #undef EFFECT_SAMPLE
 
-/* Non-matching C placeholders for asm/nonmatchings/game_39750/func_1500D8C8.s. */
-s32 func_1500D8C8() {
-    return 0;
-}
 
 /* Non-matching C placeholders for asm/nonmatchings/game_39750/func_1500DE88.s. */
 s32 func_1500DE88() {

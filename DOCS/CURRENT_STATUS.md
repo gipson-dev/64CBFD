@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Region emission mode four - 2026-12-19
+
+[Note 3424](WORKING_NOTES/3424-game-region-emission-mode-four-match-20261219.md) records the guarded C match of `func_1500D8C8`. Production reached 5,376 / 5,513 (97.51%) with 137 Game differences remaining.
+
 ## Moving trail - 2026-12-19
 
 [Note 3423](WORKING_NOTES/3423-game-moving-trail-match-20261219.md) records the direct C match of `func_150F78B4`. Production reached 5,375 / 5,513 (97.50%) with 138 Game differences remaining.
