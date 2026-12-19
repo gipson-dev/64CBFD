@@ -154,7 +154,7 @@ typedef struct ActorUpdate58F80 {
 } ActorUpdate58F80;
 
 extern u8 D_800C666F[];
-s32 func_1502DF38();
+void func_1502DF38(s32, s32);
 void func_1502C608(s32 slot);
 void func_1502FBE8(u8 *);
 s32 func_1502E4C4();
@@ -1083,8 +1083,148 @@ void func_1502DB84(void *matrix, s32 slot) {
     D_800C3E7A += count;
 }
 
-s32 func_1502DF38() {
-    return 0;
+typedef f32 PoseMatrix58F80[4][4];
+typedef struct {
+    u8 reserved00[4], id, reserved05[15];
+    f32 x, y, z;
+    u8 reserved20[0x20];
+    f32 yaw;
+    u8 reserved44[0x18];
+    s32 joint;
+    u8 reserved60[5], parent, flags, reserved67[13], visibility, reserved75[0x43];
+    f32 pitch;
+    u8 reservedBC[8];
+    f32 roll, lift;
+    s16 offset;
+    u8 reservedCE[0x33], attachment, reserved102[0x4A];
+    f32 scale, vertical, savedScale, savedVertical;
+    u8 reserved15C[0x78];
+    PoseMatrix58F80 *matrices;
+    u8 reserved1D8[0xF8];
+    u8 *animation;
+    u8 reserved2D4[0x48];
+    u8 *owner;
+    u8 reserved320[12];
+} PoseActor58F80;
+typedef struct { PoseMatrix58F80 *matrices; u8 pad[808]; } MatrixRow58F80;
+extern MatrixRow58F80 D_800CC4A4[];
+extern s32 D_80082FA4;
+extern u8 D_800C3E78;
+extern f32 D_80096EF8, D_80096EFC;
+struct127 *func_15072208(struct127 *, s32);
+void func_150A9B0C(f32 [4][4], f32, f32, f32, f32, f32, f32);
+f32 sqrtf(f32);
+
+void func_1502DF38(s32 slot, s32 single) {
+    PoseMatrix58F80 m;
+    PoseActor58F80 *actor;
+    PoseActor58F80 *parent;
+    s32 i, j;
+    s32 checkVisibility = 1;
+    s32 best;
+    s32 value;
+    PoseMatrix58F80 *src;
+    f32 scale, length;
+
+    actor = (PoseActor58F80 *)&D_800CC2D0[slot];
+    if (actor->scale == 0.0f) {
+        length = D_80096EF8;
+        actor->scale = length;
+        actor->savedScale = length;
+    }
+    length = D_80096EFC;
+    if (actor->vertical == 0.0f) {
+        actor->vertical = length;
+        actor->savedVertical = length;
+    }
+    /* Keep the owner and exitLoop labels for IDO branch layout. */
+    if ((actor->flags & 0x20) == 0x20) {
+        checkVisibility = 0;
+        goto owner;
+    }
+owner:
+    if (actor->owner && actor->owner[0x197]) checkVisibility = 0;
+    if (D_800C3E74 & (1U << slot)) checkVisibility = 0;
+    if (actor->id == 0x8A) {
+        parent = (PoseActor58F80 *)func_15072208((struct127 *)actor, 0);
+        if (parent && parent->owner && parent->owner[0x197]) checkVisibility = 0;
+    }
+    if (checkVisibility) {
+        if ((actor->visibility & 15) == 15) return;
+        best = 0;
+        for (i = 0; i <= D_80082FA4; i++) {
+            value = func_1506196C((ActorDisplay58F80 *)actor, i);
+            if (best < value) best = value;
+        }
+        if (!best) return;
+    }
+    D_800C3E78 = slot;
+    if (actor->parent && !(actor->attachment & 0x10)) {
+        /* Parent slots are one-based. Bit 2 removes inherited axis scale. */
+        value = actor->parent - 1;
+        src = D_800CC4A4[value].matrices;
+        if (!src) return;
+        src += actor->joint;
+        if (!(actor->attachment & 4)) {
+            for (i = 0; i < 3; i++) {
+                scale = i == 1 ? actor->vertical : actor->scale;
+                j = 0;
+                do {
+                    m[i][j] = (*src)[i][j] * scale;
+                    j++;
+                } while (j < 3);
+                m[i][3] = 0.0f;
+                m[3][i] = (*src)[3][i];
+            }
+            m[3][3] = 1.0f;
+        } else {
+            for (i = 0; i < 3; i++) {
+                f32 z = (*src)[i][2], x = (*src)[i][0], y = (*src)[i][1];
+                length = sqrtf(z*z + (x*x + y*y));
+                scale = i == 1 ? actor->vertical / length : actor->scale / length;
+                j = 0;
+                do {
+                    m[i][j] = (*src)[i][j] * scale;
+                    j++;
+                } while (j < 3);
+                m[i][3] = 0.0f;
+                m[3][i] = (*src)[3][i];
+            }
+            m[3][3] = 1.0f;
+            goto final;
+        }
+exitLoop: ;
+    } else {
+        func_150A9B0C(m, actor->pitch, actor->yaw, actor->roll, actor->scale, actor->vertical, actor->scale);
+        if (actor->attachment & 0x10) {
+            parent = (PoseActor58F80 *)&D_800CC2D0[actor->parent];
+            parent--;
+            src = parent->matrices;
+            if (!src) {
+                m[3][0] = 0; m[3][1] = 0; m[3][2] = 0;
+            } else {
+                src += actor->joint;
+                m[3][0] = (*src)[3][0];
+                m[3][1] = (*src)[3][1];
+                m[3][2] = (*src)[3][2];
+            }
+        } else {
+            parent = actor;
+            m[3][0] = actor->x;
+            m[3][1] = actor->y + actor->vertical * actor->lift;
+            m[3][2] = actor->z;
+        }
+        if (parent->animation && !*(u32 *)(parent->animation + 0x28)) m[3][1] += parent->offset;
+    }
+final:
+    if (single) {
+        actor->matrices = (PoseMatrix58F80 *)D_800C3E88;
+        bcopy(m, actor->matrices, 64);
+        D_800C3E88 += 64;
+        D_800C3E7A++;
+    } else {
+        func_1502DB84(m, slot);
+    }
 }
 
 void func_1502E474(void) {

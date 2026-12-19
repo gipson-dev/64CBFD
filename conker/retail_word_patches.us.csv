@@ -64781,3 +64781,44 @@ generated_58F80,func_1502DB84,0x378,0x46100003,0x460A0003,-,-,Keep the animation
 generated_58F80,func_1502DB84,0x37C,0x46003003,0x46008003,-,-,Keep the animation rate in f0 across scale and division,,,false
 generated_58F80,func_1502DB84,0x380,0x46120102,0x46060482,-,-,Keep the animation rate in f0 across scale and division,,,false
 generated_58F80,func_1502DB84,0x384,0xE4440010,0xE4520010,-,-,Keep the animation rate in f0 across scale and division,,,false
+generated_58F80,func_1502DF38,0x54,0x24100001,0x3C010000,-,R_MIPS_HI16:D_80096EF8,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0x58,0x3C010000,0x24100001,R_MIPS_HI16:D_80096EF8,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0x88,0x00000000,0x02202025,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0xA4,0x332E0020,0x8FB800C8,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0xA8,0x55C10003,0x332E0020,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0xAC,0x8E22031C,0x15C10003,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0xB0,0x00008025,0x00000000,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0xB4,0x8E22031C,0x10000001,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0xB8,0x8FB800C8,0x00008025,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0xBC,0x02202025,0x8E22031C,-,-,Schedule owner gate and share owner load,,,false
+generated_58F80,func_1502DF38,0x274,0xE4720000,0x24630004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x294,0xE4720000,0x24630004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x298,0x24630004,0x24840004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x29C,0x24840004,0xE472FFFC,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x34C,0xE4720000,0x24630004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x36C,0xE4720000,0x24630004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x370,0x24630004,0x24840004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x374,0x24840004,0xE472FFFC,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x380,0x25080010,0x24C60004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x384,0x25290010,0x25080010,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x388,0xE4CA0030,0x25290010,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x38C,0x24C60004,0x254A0010,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x390,0x254A0010,0x256B0004,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x394,0x256B0004,0x24E70010,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x39C,0x24E70010,0xE4CA002C,-,-,Advance matrix pointers before delayed stores,,,false
+generated_58F80,func_1502DF38,0x3A8,0x1000004A,0x00000000,-,-,Share final mode load,,,false
+generated_58F80,func_1502DF38,0x428,0x2463FCD4,0x2464FCD4,-,-,Keep translation actor in a0,,,false
+generated_58F80,func_1502DF38,0x478,0x02201825,0x02202025,-,-,Keep translation actor in a0,,,false
+generated_58F80,func_1502DF38,0x4A0,0x8C6202D0,0x8C8202D0,-,-,Keep translation actor in a0,,,false
+generated_58F80,func_1502DF38,0x4B8,0x846F00CC,0x848F00CC,-,-,Keep translation actor in a0,,,false
+generated_58F80,func_1502DF38,0x4D8,0x13200010,0x3C100000,-,R_MIPS_HI16:D_800C3E88,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x4DC,0x3C100000,0x26100000,R_MIPS_HI16:D_800C3E88,R_MIPS_LO16:D_800C3E88,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x4E0,0x26100000,0x1320000E,R_MIPS_LO16:D_800C3E88,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x4E4,0x8E050000,0x27A40088,-,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x4E8,0x27A40088,0x8E050000,-,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x500,0x8E0E0000,0x8E180000,-,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x504,0x94590000,0x944F0000,-,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x508,0x25CF0040,0x270E0040,-,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x50C,0x27380001,0x25F90001,-,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x510,0xAE0F0000,0xAE0E0000,-,-,Schedule matrix cursor and count updates,,,false
+generated_58F80,func_1502DF38,0x518,0xA4580000,0xA4590000,-,-,Schedule matrix cursor and count updates,,,false

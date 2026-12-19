@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor transform dispatch - 2026-12-19
+
+[Note 3357](WORKING_NOTES/3357-game-actor-transform-dispatch-guarded-match-20261219.md) records the guarded match for `func_1502DF38`. The production recount leaves 207 Game functions.
+
 ## Actor pose matrix generation - 2026-12-19
 
 [Note 3356](WORKING_NOTES/3356-game-actor-pose-matrix-generation-guarded-match-20261219.md) records the guarded match for `func_1502DB84`. The production recount leaves 208 Game functions.
