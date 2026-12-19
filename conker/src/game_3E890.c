@@ -5,7 +5,7 @@
 
 /* Generated placeholder declarations. */
 s32 func_150113E0();
-s32 func_1501175C();
+void func_1501175C(struct127 *actor, u8 channel, s32 context);
 /* End generated placeholder declarations. */
 
 #if 0
@@ -179,9 +179,109 @@ s32 func_150113E0() {
 //     }
 // }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_3E890/func_1501175C.s. */
-s32 func_1501175C() {
-    return 0;
+extern f32 D_80096508, D_8009650C, D_80096510, D_80096514, D_80096518, D_8009651C, D_80096520, D_80096524;
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+typedef struct { struct127 *actor; u8 id; u8 *effect; struct225 *other; } Links3E890;
+typedef struct {
+    struct127 *actor; u8 id;
+    f32 values[18];
+    struct260 *parent;
+    f32 scale;
+    u8 state;
+} Data3E890;
+typedef struct {
+    u8 type, mode; s16 flags, duration;
+    s32 a, b;
+    u8 color[4];
+    f32 u, v;
+    struct17 start, end;
+    f32 x, y, z;
+    u32 bits;
+    u8 params[4];
+    s32 next;
+    u8 pad[12];
+} Setup3E890;
+
+void func_1501175C(struct127 *actor, u8 channel, s32 context) {
+    struct260 *parent;
+    Links3E890 initial;
+    Links3E890 *links;
+    Data3E890 data;
+    Setup3E890 setup;
+    s32 zero[3];
+    Header header;
+
+    /* Keep the owner ID with both effects so a reused actor slot can be detected. */
+    initial.actor = actor;
+    initial.id = actor->unique_id;
+    initial.effect = NULL;
+    initial.other = NULL;
+    parent = func_15149130(300, -1, 84, -1, 0, 52, (struct37 *)16, channel, context);
+    if (parent != NULL) {
+        links = (Links3E890 *)((u8 *)parent + 40);
+        memcpy(links, &initial, 16);
+        data.state = 0;
+        data.scale = (actor->xz_scale + actor->y_scale) * 0.5f;
+        data.actor = actor;
+        data.id = actor->unique_id;
+        data.values[0] = D_80096508;
+        data.values[2] = D_8009650C;
+        data.values[4] = D_80096510;
+        data.values[1] = D_80096514;
+        data.values[3] = D_80096518;
+        data.values[6] = D_8009651C;
+        data.values[5] = D_80096520;
+        data.values[7] = 0;
+        data.values[8] = 0;
+        data.values[9] = 160;
+        data.values[10] = 95;
+        data.values[11] = D_80096524;
+        data.values[12] = 0;
+        setup.u = 0;
+        setup.v = 0;
+        data.values[13] = 0;
+        data.values[16] = 1;
+        data.values[14] = 1;
+        data.values[17] = 1;
+        data.values[15] = 1;
+        data.parent = parent;
+        setup.type = 95;
+        setup.mode = 9;
+        setup.flags = 0x2203;
+        setup.duration = 300;
+        setup.a = 0;
+        setup.b = 0;
+        setup.color[0] = 255;
+        setup.color[1] = 255;
+        setup.color[2] = 255;
+        setup.color[3] = 255;
+        setup.start = *(struct17 *)&D_800A5480;
+        setup.end = *(struct17 *)&D_800A5480;
+        setup.x = 1;
+        setup.y = 1;
+        setup.z = 1;
+        setup.bits = 0x40ec0000;
+        setup.params[0] = 0;
+        setup.params[1] = 255;
+        setup.params[2] = 0;
+        setup.params[3] = 7;
+        setup.next = 0;
+        /* The first child is optional. Its private data starts at offset 0x110. */
+        links->effect = func_1513D2F0(&setup, (s32)&D_800A4AA0, 0, 37, 0, 29,
+                                     ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0, 92, channel, context);
+        if (links->effect != NULL) {
+            memcpy(links->effect + 0x110, &data, 92);
+        }
+        /* Submit the second child even if the first allocation failed. */
+        header.unk0 = 2;
+        header.unk1 = -1;
+        header.unk2 = 300;
+        header.unk4 = 0;
+        zero[0] = 0;
+        zero[1] = 0;
+        zero[2] = 0;
+        links->other = func_151602C0(&header, (Header2 *)zero, 40, 255, 255, 255, 255, 1, 0, channel, context);
+    }
 }
 
 void func_15011A78(struct127 *arg0, u8 arg1, s32 arg2) {

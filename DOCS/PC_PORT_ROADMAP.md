@@ -1,5 +1,14 @@
 # PC Port Roadmap located in another project folder
 
+## Linked actor effects - 2026-12-18
+
+[Note 3320](WORKING_NOTES/3320-game-linked-actor-effects-match-20261218.md) covers `func_1501175C`, which creates a parent record and two child effects.
+
+Total **5,283 / 5,526 (95.60%)**, Game **4,610 / 4,853 (94.99%)**, zero address drift. **243** Game functions remain.
+
+- [x] Verify child allocation failures, both random variants and the scheduling guards.
+- [ ] Check visible effects in gameplay.
+
 ## Actor burst effects - 2026-12-18
 
 [Note 3319](WORKING_NOTES/3319-game-actor-burst-effects-direct-match-20261218.md) covers `func_15136C3C`, which selects effects from the actor type and ground data.
