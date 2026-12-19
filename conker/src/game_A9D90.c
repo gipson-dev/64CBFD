@@ -6,7 +6,7 @@
 void func_15143134(f32 *, f32 *, u8 *);
 
 /* Generated placeholder declarations. */
-s32 func_1507C8FC();
+
 s32 func_1507CD64();
 void func_1507D1D8(struct127 *actor);
 s32 func_1507D754();
@@ -19,10 +19,86 @@ void func_1507C8E0(struct127 *arg0, s32 arg1) {
     arg0->unk31C->unk124 = arg1;
 }
 
-// "goto" hell
-/* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507C8FC.s. */
-s32 func_1507C8FC() {
-    return 0;
+void func_1507CD0C(struct127 *);
+void func_1507D4F8(s32);
+void func_1507E1D0(struct127 *, f32 *, f32 *, f32 *);
+void func_1517EE40(s32, s32, s32, s32, s8, s32);
+s32 func_1517EFAC(s32);
+void func_1517F814(s32, f32, f32, f32, s32);
+
+/* Advance actor transitions and track the fade origin for each player view. */
+void func_1507C8FC(void) {
+    s32 i;
+    f32 x, y, z;
+
+    if (D_800BEAC0) return;
+    for (i = 0; i < D_8008FD8C; i++) {
+        if (!D_800CC2D0[i].unk31C) continue;
+        if (D_800CC2D0[i].unk31C->unk120 == 0) {
+            (*(s16 *)&D_800CC2D0[i].unk31C->pad126) = 0;
+            continue;
+        }
+        if (D_800CC2D0[i].unk31C->unk120 == 1) continue;
+        if (i <= D_80082FA0) {
+            if (D_800BE616 && (D_800D18A2 & (1 << i))) {
+                D_800CC2D0[i].unk31C->unk120 = 2;
+                D_800CC2D0[i].unk31C->unk124 = 60;
+            }
+            if (D_800CC2D0[i].unk31C->unk120 == 11) {
+                func_1517EE40(0, 0, 0, 15, 1, i);
+                D_800CC2D0[i].unk31C->unk120 = 12;
+                continue;
+            }
+            if (D_800CC2D0[i].unk31C->unk120 == 12) {
+                if (func_1517EFAC(i)) func_1507D4F8(i);
+                continue;
+            }
+            if (D_800CC2D0[i].unk31C->unk120 == 2) {
+                if (D_800CC2D0[i].unk31C->unk124 > 0) {
+                    D_800CC2D0[i].unk31C->unk124 -= D_800BE9E4;
+                } else {
+                    func_1507CD0C(&D_800CC2D0[i]);
+                }
+            } else if (D_800CC2D0[i].unk31C->unk120 == 7) {
+                if (D_800CC2D0[i].unk31C->unk124 > 0) {
+                    D_800CC2D0[i].unk31C->unk124 -= D_800BE9E4;
+                } else {
+                    D_800CC2D0[i].unk31C->unk120 = 8;
+                    func_1506160C(&D_800CC2D0[i], 2, 0, 60, 0);
+                }
+            }
+            (*(s16 *)&D_800CC2D0[i].unk31C->pad126) += D_800BE9E4;
+            if ((D_800BE710[i] & 0x8000) || (D_800BE616 && !D_800CC2D0[i].unk31C->unk84) ||
+                func_150859AC(i, 3) < 2 ||
+                (D_800CC2D0[i].unk31C->unk84 == 1 && (*(s16 *)&D_800CC2D0[i].unk31C->pad126) > 180)) {
+                D_800CC2D0[i].unk31C->unk122 = 1;
+            }
+            if (D_8008FDBC & 0x80) D_800CC2D0[i].unk31C->unk122 = 0;
+            func_1507E1D0(&D_800CC2D0[i], &x, &y, &z);
+            func_1517F814(0, x, y, z, i);
+            if (D_800CC2D0[i].unk31C->unk122 && D_800CC2D0[i].unk31C->unk120 == 5)
+                D_800CC2D0[i].unk31C->unk120 = 6;
+            if (D_800CC2D0[i].unk31C->unk120 == 9) func_1507D4F8(i);
+        } else {
+            if (D_800CC2D0[i].unk31C->unk120 == 11) {
+                func_1507D4F8(i);
+                continue;
+            }
+            if (D_800CC2D0[i].unk31C->unk120 == 2) {
+                if (D_800CC2D0[i].unk31C->unk124 > 0)
+                    D_800CC2D0[i].unk31C->unk124 -= D_800BE9E4;
+                else
+                    D_800CC2D0[i].unk31C->unk120 = 7;
+            } else {
+                (*(s16 *)&D_800CC2D0[i].unk31C->pad126) += D_800BE9E4;
+                if (((u8 *)&D_800CC2D0[i])[7] == 255 && (*(s16 *)&D_800CC2D0[i].unk31C->pad126) > 160)
+                    func_1506160C(&D_800CC2D0[i], 2, 0, 60, 0);
+                if ((*(s16 *)&D_800CC2D0[i].unk31C->pad126) > 180 && D_800CC2D0[i].unk31C->unk120 != 10)
+                    func_1507D4F8(i);
+            }
+        }
+    }
+    D_8008FDBC &= ~0x80;
 }
 
 void func_1507CD0C(struct127 *arg0) {
