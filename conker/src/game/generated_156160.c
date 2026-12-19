@@ -24,7 +24,7 @@ void func_1501B320(s32);
 f32 func_15048A70(f32, f32);
 s32 func_1509BE40(s32, ...);
 void func_150A09D0(s32);
-s32 func_150A11C4(struct127 *);
+void func_150A11C4(struct127 *);
 void func_1510B128(s32, f32, f32, f32, f32);
 void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
 void func_151236D0(struct108 *);

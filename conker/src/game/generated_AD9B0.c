@@ -12,8 +12,9 @@ extern u8 *D_800D199C;
 
 /* Non-matching placeholders for the text-only asm slice asm/AD9B0.s. */
 
-/* Select an actor-state command while honoring protected status bytes. */
-void func_15080500(struct127 *actor, struct178 *record, s32 secondary, s32 command) {
+/* Select an actor-state command while honoring protected status bytes.
+ * The trigger caller supplies field18, but the selector never reads it. */
+void func_15080500(struct127 *actor, struct178 *record, s32 secondary, s32 command, s32 unusedField18) {
     if ((actor != NULL) && (actor->interaction_state != 0) && (actor->unk127 != 0xFF)) {
         if ((command == 0x2B) || (command == 0x2C)) {
             D_800D1940 = command;

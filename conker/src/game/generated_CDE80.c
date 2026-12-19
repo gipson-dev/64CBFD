@@ -252,9 +252,257 @@ void func_150A104C(struct108 *view, GeneratedCDE80Record **records, s32 count) {
     }
 }
 
-s32 func_150A11C4() {
-    return 0;
+typedef struct {
+    u64 mask[3];
+    u8 priority, pad19;
+    s16 minX, maxX, minY, maxY, minZ, maxZ;
+    u16 pad26;
+} TriggerRegion;
+
+extern struct127 D_800CC2D0[];
+extern TriggerRegion *D_800D309C;
+extern u64 D_800D30A0[3], D_800D30B8[3], D_800D30F0[];
+extern u16 D_800D30D0[16];
+extern GeneratedCDE80Record **D_800D3270;
+extern s32 D_800D3274, D_800D3278, D_800BE9F0;
+extern u8 D_800DF0E0, D_800DF0E1, D_800E0B94;
+extern s8 D_80041FD8;
+extern f32 D_8009F640;
+void func_150806A8(s32);
+void func_150829D8(u8 *);
+void func_1512D560(u8 *, s32, void *);
+void func_15055C88(struct127 *);
+void func_1000D96C(s32, s32, s32);
+void func_150A24C0(GeneratedCDE80Record *, s32);
+void func_150A25D4(GeneratedCDE80Record *, struct127 *, s32, u64);
+void func_15172E7C(struct127 *, s32, s32);
+void func_151AE06C(u8 *, u8 *);
+void func_1501D348(s32,s32,s32,s32,s32);
+/* Retail passes field18 at sp+0x10 even though the selector ignores it. */
+void func_15080500(struct127 *, struct178 *, s32, s32, s32);
+void __osPiGetAccess(void);
+void __osPiRelAccess(void);
+s32 osPiRawReadIo(u32, u32 *);
+
+#define IN_REGION(r, depth) ((r)->minX < x && x < (r)->maxX && (r)->minY < y && y < (r)->maxY && (r)->minZ < (depth) && (depth) < (r)->maxZ)
+#define RECORD (&D_800D3098[index])
+#define HEIGHT (*(s16 *)((u8 *)actor + 0x120))
+
+/* Narrow the candidate set by region, then apply triggers in record order.
+ * Only the first sixteen actors have persistent region and contact masks. */
+void func_150A11C4(struct127 *actor) {
+    u64 *block, *contactWord, *dst, *src;
+    u32 priority = 1000;
+    s32 selector = actor->unk127;
+    s32 actorSlot;
+    s16 x, y, z;
+    struct108 *camera = actor->camera;
+    s32 index;
+    u32 blockBase;
+    u64 candidates[3];
+    TriggerRegion *region;
+    f32 elevation;
+    u64 pendingMask, previousMask;
+    struct126 *state;
+    s32 count;
+    s32 actionValue;
+    u32 angleDelta;
+
+    if (!camera) selector = 255;
+    else if (D_800D3274) func_150A104C(camera, D_800D3270, D_800D3274);
+    x = actor->x_position;
+    y = actor->y_position;
+    z = actor->z_position;
+    if (actor->unk127 != 255) func_150806A8(actor->unk127);
+    func_150829D8((u8 *)actor);
+    HEIGHT = -10000;
+    D_800D3278 = 0;
+    actorSlot = actor - D_800CC2D0;
+
+    /* Count the cached regions used (zero or one) before scanning records. */
+    count = 0;
+    if (actorSlot < 16) {
+        if (D_800D30D0[actorSlot] > 0) {
+            region = &D_800D309C[D_800D30D0[actorSlot] - 1];
+            if (IN_REGION(region, z)) {
+                for (dst = candidates, src = region->mask; dst != candidates + 3; )
+                    *dst++ = *src++;
+                count = 1;
+            }
+        }
+        D_800D30D0[actorSlot] = 0;
+    }
+    if (!count) {
+        for (dst = candidates, src = D_800D30B8; src != D_800D30B8 + 3; )
+            *dst++ = *src++;
+    }
+
+    /* Each mask word covers 64 records. Keep only intersecting regions. */
+    count = D_800D3094;
+    block = candidates;
+    pendingMask = *block;
+    for (index = blockBase = 0; index < (u32)count; index++) {
+        if (!pendingMask) {
+            blockBase += 64;
+            index = blockBase;
+            if (blockBase >= (u32)count) continue;
+            pendingMask = *++block;
+        }
+        if (pendingMask & 1) {
+            region = &D_800D309C[index];
+            if (IN_REGION(region, z)) {
+                for (dst = candidates, src = region->mask; dst != candidates + 3; )
+                    *dst++ &= *src++;
+                if (actorSlot < 16 && region->priority < priority) {
+                    D_800D30D0[actorSlot] = index + 1;
+                    priority = region->priority;
+                }
+            } else {
+                *block ^= (u64)1 << (index - blockBase);
+            }
+        }
+        pendingMask >>= 1;
+        count = D_800D3094;
+    }
+
+    /* Forced triggers bypass region filtering. */
+    for (dst = candidates, src = D_800D30A0; src < D_800D30A0 + 3; )
+        *dst++ |= *src++;
+    block = candidates;
+    pendingMask = *block;
+    if (actorSlot < 16) {
+        contactWord = &D_800D30F0[actorSlot * 3];
+        previousMask = *contactWord;
+        *contactWord = 0;
+    } else {
+        contactWord = NULL;
+        /* Retail leaves the previous-mask stack slot untouched here. */
+#ifdef __GNUC__
+        extern u64 triggerPreviousMaskAtStackOffset(s32);
+        previousMask = triggerPreviousMaskAtStackOffset(0x80);
+#endif
+    }
+    for (index = blockBase = 0; index < (u32)count; index++) {
+        if (!pendingMask) {
+            blockBase += 64;
+            index = blockBase;
+            if (blockBase >= (u32)count) continue;
+            pendingMask = *++block;
+            if (contactWord) {
+                previousMask = *++contactWord;
+                *contactWord = 0;
+            }
+        }
+        if ((pendingMask & 1) && func_150A1DA0(actor, (s32)RECORD, 0) == 0) {
+            switch (RECORD->flags >> 2) {
+            case 0:
+                if (camera && RECORD->field17 != 12) {
+                    func_1512D560((u8 *)camera, 1, RECORD);
+                    *(s16 *)((u8 *)camera + 0x700) = index;
+                }
+                break;
+            case 1:
+                switch (RECORD->field17) {
+                case 0: actor->unkF8 &= ~4; break;
+                case 1: actor->unkF8 &= ~2; break;
+                case 2: HEIGHT = RECORD->heightOffset + RECORD->origin1; break;
+                case 3: actor->unkF8 |= 2; break;
+                case 4: func_15055C88(actor); break;
+                case 5:
+                    state = actor->unk31C;
+                    if (!*(u8 *)&state->unk95 && !actor->stunned && actor->health && !actor->disable_run &&
+                        (!state->unk11A || D_800BE9F0 == 6) && actor->unk44 > 8.0f) {
+                        elevation = RECORD->heightOffset + RECORD->origin1;
+                        /* A half turn reverses the accepted approach direction. */
+                        actionValue = 0;
+                        angleDelta = (u16)(u32)(RECORD->parameter10 * D_8009F640);
+                        angleDelta = ((u32)angleDelta - state->unk4C) & 0xFFFF;
+                        if (elevation < actor->y_position + 250.0f && actor->unk28 == 0.0f) {
+                            angleDelta = (u16)(angleDelta + 0x8000);
+                            actionValue = 1;
+                        }
+                        if ((u16)angleDelta > 0x2000 && (u16)angleDelta < 0x6000) {
+                            state->unk97 = actionValue;
+                            actor->unk31C->pad96 = 0;
+                            actor->disable_jump = 18;
+                            actor->unk31C->unk95 = index + 1;
+                            if (RECORD->field18) *(u8 *)&actor->unk31C->unk95 |= 0x80;
+                        }
+                    }
+                    break;
+                case 6: actor->unkF8 |= 4; break;
+                case 7: actor->unkF4 |= 0x100000; break;
+                case 8:
+                    if (RECORD->field18) D_800DF0E1 |= 1U << actorSlot;
+                    else D_800DF0E0 |= 1U << actorSlot;
+                    break;
+                case 9: actor->unkF8 |= 0x08000000; break;
+                }
+                break;
+            case 2: func_150A23E4(RECORD); break;
+            case 7:
+                if ((actionValue = RECORD->field20) == 0) {
+                    if (func_1000E46C(RECORD->field17, 100, RECORD->field18, 0) &&
+                        func_1000E46C(RECORD->field17, 0, RECORD->field1C, 0))
+                        RECORD->field20 = 1;
+                } else {
+                    RECORD->field20 = 1;
+                }
+                break;
+            case 14:
+                if (selector == 255) break;
+                if (!(previousMask & 1)) {
+                    func_1000D96C(RECORD->field17, RECORD->field18, RECORD->field1C & 255);
+                    if (RECORD->field17) func_1000E46C(RECORD->field17, 0, RECORD->field20 & 0xffff, 0);
+                }
+                break;
+            case 25:
+                if (!RECORD->field17) D_80041FD8 = RECORD->field18;
+                break;
+            case 4: func_150A24C0(RECORD, selector); break;
+            case 8: {
+                u32 value;
+                __osPiGetAccess();
+                osPiRawReadIo(func_150A1040(0xB0000054), &value);
+                __osPiRelAccess();
+                value = func_150A1040(value);
+                if (value == 0x01090C2B && !D_800C35EA && (actionValue = actor->health)) {
+                    /* The handler may change the current record table. */
+                    actionValue = RECORD->field17;
+                    func_15172E7C(actor, actionValue, RECORD->field18);
+                    if (D_800BE9F0 != (actionValue = RECORD->field17)) {
+                        actor->immune = 255;
+                        actor->unk1CC = actor->y_position;
+                    }
+                }
+                break;
+            }
+            case 11:
+                func_15080500(actor, (struct178 *)RECORD, 1, RECORD->field17, RECORD->field18);
+                break;
+            case 12: func_150A25D4(RECORD, actor, selector, previousMask); break;
+            case 3:
+                if (RECORD->field17 == 5) func_151AE06C((u8 *)actor, (u8 *)RECORD);
+                break;
+            case 13:
+                if (selector != 255 && !(previousMask & 1) && !D_800E0B94 && actor->health && !D_800C35EA) {
+                    if (!RECORD->field17) RECORD->disabled = 1;
+                    func_1501D348(D_800BE9F0, RECORD->field18, 0, 0, 0);
+                    RECORD->field1C++;
+                }
+                break;
+            }
+            if (contactWord) *contactWord |= (u64)1 << (index - blockBase);
+        }
+        pendingMask >>= 1;
+        previousMask >>= 1;
+        count = D_800D3094;
+    }
 }
+#undef HEIGHT
+#undef RECORD
+#undef IN_REGION
+
 
 extern f32 fabsf(f32);
 #pragma intrinsic (fabsf)
@@ -506,7 +754,7 @@ void func_150A278C(struct127 *actor) {
 }
 
 extern u64 D_800D30F0[];
-extern u64 D_800D3270[];
+
 
 /* Set a resource status byte and clear its bit from each active-set row. */
 void func_150A2864(u32 identity, s32 status) {
@@ -522,7 +770,7 @@ void func_150A2864(u32 identity, s32 status) {
         for (shift = identity & 0x3F, word = identity >> 6, row = D_800D30F0; ; ) {
             row[word] = row[word] & ~(1ULL << shift);
             row += 3;
-            if (row == D_800D3270) break;
+            if (row == (u64 *)&D_800D3270) break;
         }
     }
 }

@@ -27171,7 +27171,7 @@ generated_CDE80,func_150A09D0,0x30c,0x26B50001,0x26D60001,-,-,Normalize closed r
 generated_CDE80,func_150A09D0,0x310,0x02A5082B,0x02C5082B,-,-,Normalize closed record-state roles and independent register schedule,,,false
 generated_CDE80,func_150A25D4,0x24,0x1020005D,0x1020005F,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x2c,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F648,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
-generated_CDE80,func_150A25D4,0x34,0x8C2E0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F648,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
+generated_CDE80,func_150A25D4,0x34,0x8C2E0090,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F648,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x48,0x93A40033,0x240500FF,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x4c,0x11E10053,0x11E10055,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
 generated_CDE80,func_150A25D4,0x50,0x240500FF,0x01E02025,-,-,Normalize dispatcher address allocation and return scheduling; preserve narrow provider argument padding,,,false
@@ -63420,3 +63420,450 @@ generated_CDE80,func_150A1DA0,0x5F4,0x4600203E,0x4600303E,-,-,Normalize trigger 
 generated_CDE80,func_150A1DA0,0x604,0x860B0008,0x860A0008,-,-,Normalize trigger plane crossing register and instruction layout,,,false
 generated_CDE80,func_150A1DA0,0x608,0x448B4000,0x448A2000,-,-,Normalize trigger plane crossing register and instruction layout,,,false
 generated_CDE80,func_150A1DA0,0x610,0x468042A0,0x468022A0,-,-,Normalize trigger plane crossing register and instruction layout,,,false
+generated_CDE80,func_150A11C4,0x030,0x92220127,0x92250127,-,-,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x038,0x3C030000,0x3C060000,R_MIPS_HI16:D_800D3274,R_MIPS_HI16:D_800D3274,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x03C,0xAFA200C8,0xAFA500C8,-,-,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x054,0x8C630000,0x8CC60000,R_MIPS_LO16:D_800D3274,R_MIPS_LO16:D_800D3274,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x05C,0x3C050000,0x50C00006,R_MIPS_HI16:D_800D3270,-,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x060,0x10600004,0xC630001C,-,-,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x064,0x00603025,0x3C050000,-,R_MIPS_HI16:D_800D3270,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x070,0x92220127,0x92250127,-,-,Preserve trigger camera argument registers and taken Z preload,,,false
+generated_CDE80,func_150A11C4,0x088,0x00402025,0x00A02025,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x090,0x440B9000,0x44099000,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x09C,0x000B7C00,0x0009CC00,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0A0,0x000FC403,0x00195403,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0A8,0x00137400,0x00135C00,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0AC,0x000E9C03,0x000B9C03,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0B0,0x0015CC00,0x00157400,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0B4,0x0019AC03,0x000EAC03,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0B8,0x10410004,0x10A10004,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0BC,0x03005825,0x01404825,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0C4,0xA7B800BE,0xA7AA00BE,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0C8,0x87AB00BE,0x87A900BE,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0D4,0xA7AB00BE,0xA7A900BE,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0D8,0x87AB00BE,0x87A900BE,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0DC,0x2419D8F0,0x240BD8F0,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0E0,0xA6390120,0xA62B0120,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0E8,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0F0,0x25AD0000,0x258C0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0F4,0x022D7023,0x022C6823,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x0FC,0x01C1001A,0x01A1001A,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x100,0x00007812,0x00007012,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x104,0x29E10010,0x29C10010,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x108,0x00005025,0x00001825,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x10C,0x10200032,0x10200033,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x110,0xAFAF0050,0xAFAE0050,-,-,Preserve trigger actor coordinate and slot temporaries,,,false
+generated_CDE80,func_150A11C4,0x114,0x3C190000,0x3C180000,R_MIPS_HI16:D_800D30D0,R_MIPS_HI16:D_800D30D0,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x118,0x27390000,0x27180000,R_MIPS_LO16:D_800D30D0,R_MIPS_LO16:D_800D30D0,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x11C,0x000FC040,0x000E7840,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x120,0x03196021,0x01F82821,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x124,0x95820000,0x94A20000,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x128,0x3C0E0000,0x3C060000,R_MIPS_HI16:D_800D309C,R_MIPS_HI16:D_800D309C,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x12C,0x18400029,0x24C60000,-,R_MIPS_LO16:D_800D309C,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x130,0x00026880,0x18400029,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x134,0x8DCE0000,0x0002C880,R_MIPS_LO16:D_800D309C,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x138,0x01A26821,0x8CCA0000,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x13C,0x000D68C0,0x0322C821,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x140,0x01AE4021,0x0019C8C0,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x144,0x850FFFF2,0x032A2021,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x148,0x2508FFD8,0x848BFFF2,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x14C,0x01F3082A,0x2484FFD8,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x150,0x50200021,0x0173082A,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x154,0xA5800000,0x50200021,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x158,0x8518001C,0xA4A00000,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x15C,0x0278082A,0x848C001C,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x160,0x5020001D,0x026C082A,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x164,0xA5800000,0x5020001D,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x168,0x8519001E,0xA4A00000,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x16C,0x0335082A,0x848D001E,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x170,0x50200019,0x01B5082A,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x174,0xA5800000,0x50200019,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x178,0x850D0020,0xA4A00000,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x17C,0x02AD082A,0x848E0020,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x180,0x50200015,0x02AE082A,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x184,0xA5800000,0x50200015,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x188,0x850E0022,0xA4A00000,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x18C,0x01CB082A,0x848F0022,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x190,0x50200011,0x01E9082A,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x194,0xA5800000,0x50200011,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x198,0x850F0024,0xA4A00000,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x19C,0x27A90098,0x84980024,-,-,Preserve trigger cached region bounds and pointer setup,,,false
+generated_CDE80,func_150A11C4,0x1A0,0x01201025,0x27A20098,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1A4,0x016F082A,0x0138082A,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1A8,0x1020000A,0x5020000C,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1AC,0x01001825,0xA4A00000,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1B0,0x8C780000,0x00801825,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1B4,0x8C790004,0x27A400B0,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1B8,0x252D0018,0x8C6A0000,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1BC,0x24420008,0x8C6B0004,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1C0,0x24630008,0x24420008,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1C4,0xAC58FFF8,0x24630008,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1C8,0x144DFFF9,0xAC4AFFF8,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1CC,0xAC59FFFC,0x1444FFFA,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1D0,0x240A0001,0xAC4BFFFC,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1D4,0xA5800000,0x24030001,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1D8,0x1540000D,0xA4A00000,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1DC,0x27A90098,0x1460000D,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1E0,0x3C080000,0x27B60098,R_MIPS_HI16:D_800D30B8,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1E4,0x25080000,0x3C030000,R_MIPS_LO16:D_800D30B8,R_MIPS_HI16:D_800D30B8,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1E8,0x01001825,0x3C040000,-,R_MIPS_HI16:D_800D30D0,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1EC,0x01201025,0x24840000,-,R_MIPS_LO16:D_800D30D0,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1F0,0x8C6E0000,0x24630000,-,R_MIPS_LO16:D_800D30B8,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1F4,0x8C6F0004,0x27A20098,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1F8,0x25180018,0x8C6C0000,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x1FC,0x24630008,0x8C6D0004,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x200,0x24420008,0x24630008,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x204,0xAC4EFFF8,0x24420008,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x208,0x1478FFF9,0xAC4CFFF8,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x20C,0xAC4FFFFC,0x1464FFFA,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x210,0x3C0A0000,0xAC4DFFFC,R_MIPS_HI16:D_800D3094,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x214,0x8D4A0000,0x3C040000,R_MIPS_LO16:D_800D3094,R_MIPS_HI16:D_800D3094,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x218,0x8FAE0098,0x8C840000,-,R_MIPS_LO16:D_800D3094,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x21C,0x8FAF009C,0x8FAE0098,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x220,0x0120B025,0x8FAF009C,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x224,0x0000A025,0x00009025,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x228,0x00009025,0x0000A025,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x230,0x11400071,0x10800070,-,-,Preserve trigger initial mask copy and adjacent cache boundary,,,false
+generated_CDE80,func_150A11C4,0x238,0x8FB80088,0x27A800B0,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x23C,0x8FB9008C,0x8FB80088,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x240,0x5700000F,0x3C060000,-,R_MIPS_HI16:D_800D309C,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x244,0x8FB9008C,0x24C60000,-,R_MIPS_LO16:D_800D309C,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x248,0x5720000D,0x1700000E,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x250,0x26940040,0x5720000D,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x254,0x028A082B,0x8FAD008C,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x258,0x14200003,0x8ECA0008,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x25C,0x02809025,0x8ECB000C,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x260,0x1000005F,0x26940040,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x264,0x26500001,0x0284082B,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x268,0x8ECE0008,0x02809025,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x26C,0x8ECF000C,0x26D60008,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x270,0x26D60008,0xAFAA0088,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x274,0xAFAE0088,0x14200003,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x278,0xAFAF008C,0xAFAB008C,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x27C,0x8FB9008C,0x10000058,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x280,0x00126880,0x26500001,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x284,0x3C180000,0x8FAD008C,R_MIPS_HI16:D_800D309C,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x288,0x332F0001,0x0012C080,-,-,Preserve trigger empty mask prefetch and record skip,,,false
+generated_CDE80,func_150A11C4,0x28C,0x51E00048,0x31AF0001,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x290,0x8FA40088,0x51E00047,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x294,0x8F180000,0x8FA40088,R_MIPS_LO16:D_800D309C,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x298,0x01B26821,0x8CD90000,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x29C,0x000D68C0,0x0312C021,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2A0,0x01B84021,0x0018C0C0,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2A4,0x8519001A,0x03192021,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2A8,0x24040000,0x848A001A,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2AC,0x24050001,0x24060000,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2B0,0x0333082A,0x24050001,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2B4,0x10200033,0x0153082A,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2B8,0x02543823,0x10200032,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2BC,0x850E001C,0x02543823,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2C0,0x026E082A,0x848B001C,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2C4,0x50200030,0x026B082A,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2C8,0x24060000,0x5020002F,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2CC,0x850F001E,0x24040000,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2D0,0x01F5082A,0x848C001E,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2D4,0x5020002C,0x0195082A,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2D8,0x24060000,0x5020002B,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2DC,0x850D0020,0x24040000,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2E0,0x02AD082A,0x848D0020,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2E4,0x50200028,0x02AD082A,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2E8,0x24060000,0x50200027,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2EC,0x85180022,0x24040000,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2F0,0x030B082A,0x848E0022,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2F4,0x50200024,0x01C9082A,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2F8,0x24060000,0x50200023,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x2FC,0x85190024,0x24040000,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x300,0x01201025,0x848F0024,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x304,0x01001825,0x27A20098,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x308,0x0179082A,0x00801825,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x30C,0x5020001E,0x012F082A,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x310,0x24060000,0x5020001D,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x314,0x8C4E0000,0x24040000,-,-,Preserve trigger region limits and shift arguments,,,false
+generated_CDE80,func_150A11C4,0x318,0x8C4F0004,0x8C580000,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x31C,0x8C780000,0x8C590004,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x320,0x8C790004,0x8C6A0000,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x324,0x252D0018,0x8C6B0004,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x32C,0x01D87024,0x030A6024,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x330,0x01F97824,0x032B6824,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x334,0xAC4FFFFC,0x24630008,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x338,0xAC4EFFF8,0xAC4DFFFC,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x33C,0x144DFFF5,0x1448FFF6,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x340,0x24630008,0xAC4CFFF8,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x344,0x8FB80050,0x8FAE0050,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x348,0x8FAE00CC,0x8FB800CC,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x34C,0x2B010010,0x29C10010,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x358,0x91190018,0x908F0018,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x35C,0x264F0001,0x26590001,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x360,0x00186840,0x000E5040,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x364,0x032E082B,0x01F8082B,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x370,0x002D0821,0x002A0821,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x374,0xA42F0000,0xA4390000,R_MIPS_LO16:D_800D30D0,R_MIPS_LO16:D_800D30D0,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x378,0x91190018,0x908B0018,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x380,0xAFB900CC,0xAFAB00CC,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x384,0x24060000,0x24040000,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x38C,0xA7AB00BE,0xA7A900BE,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x398,0x87AB00BE,0x87A900BE,-,-,Preserve trigger intersection and priority cache updates,,,false
+generated_CDE80,func_150A11C4,0x3C4,0xA7AB00BE,0xA7A900BE,-,-,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3C8,0x3C0A0000,0x3C040000,R_MIPS_HI16:D_800D3094,R_MIPS_HI16:D_800D3094,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3CC,0x27A90098,0x8C840000,-,R_MIPS_LO16:D_800D3094,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3D0,0x87AB00BE,0x27A800B0,-,-,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3D4,0xAFA20088,0x87A900BE,-,-,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3D8,0xAFA3008C,0xAFA20088,-,-,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3DC,0x8D4A0000,0xAFA3008C,R_MIPS_LO16:D_800D3094,-,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3E0,0x020A082B,0x0204082B,-,-,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3E4,0x1420FF94,0x1420FF95,-,-,Preserve trigger region cursor and count reload,,,false
+generated_CDE80,func_150A11C4,0x3EC,0x0120B025,0x27B60098,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x3F4,0x00009025,0x3C030000,-,R_MIPS_HI16:D_800D30A0,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x3F8,0x3C030000,0x3C050000,R_MIPS_HI16:D_800D30A0,R_MIPS_HI16:D_800D30B8,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x3FC,0x3C080000,0x24A50000,R_MIPS_HI16:D_800D30A0,R_MIPS_LO16:D_800D30B8,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x400,0x25080018,0x24630000,R_MIPS_LO16:D_800D30A0,R_MIPS_LO16:D_800D30A0,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x404,0x24630000,0x27A20098,R_MIPS_LO16:D_800D30A0,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x408,0x01201025,0x8C4A0000,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x40C,0x8C580000,0x8C4B0004,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x410,0x8C590004,0x8C6C0000,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x414,0x8C6E0000,0x8C6D0004,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x418,0x8C6F0004,0x24630008,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x41C,0x24630008,0x0065082B,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x420,0x0068082B,0x014CC025,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x424,0x030EC025,0x016DC825,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x428,0x032FC825,0x24420008,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x42C,0xAC590004,0xAC59FFFC,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x430,0xAC580000,0x1420FFF5,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x434,0x1420FFF5,0xAC58FFF8,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x438,0x24420008,0x8FAE0050,-,-,Preserve trigger forced mask end pointer and stores,,,false
+generated_CDE80,func_150A11C4,0x43C,0x8FA30050,0x3C0A0000,-,R_MIPS_HI16:D_800D30F0,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x440,0x8FAE0098,0x254A0000,-,R_MIPS_LO16:D_800D30F0,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x444,0x8FAF009C,0x29C10010,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x448,0x28610010,0x1020000D,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x44C,0xAFAE0088,0x000E7880,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x450,0x10200010,0x01EE7823,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x454,0xAFAF008C,0x000F78C0,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x458,0x00036880,0x01EAA821,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x45C,0x01A36823,0x8EAC0000,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x460,0x3C190000,0x8EAD0004,R_MIPS_HI16:D_800D30F0,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x464,0x27390000,0x24180000,R_MIPS_LO16:D_800D30F0,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x468,0x000DC0C0,0x24190000,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x46C,0x0319A821,0xAFAC0080,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x470,0x8EAE0000,0xAFAD0084,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x474,0x8EAF0004,0xAEB90004,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x478,0x24190000,0x10000002,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x47C,0x24180000,0xAEB80000,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x480,0xAFAE0080,0x0000A825,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x484,0xAFAF0084,0x8FAE0098,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x488,0xAEB90004,0x8FAF009C,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x48C,0x10000002,0x00009025,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x490,0xAEB80000,0xAFAE0088,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x494,0x0000A825,0x108001C7,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x498,0x114001C6,0xAFAF008C,-,-,Preserve trigger contact history initialization,,,false
+generated_CDE80,func_150A11C4,0x4A4,0x8FAE0088,0x8FAA0088,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4A8,0x8FAF008C,0x8FAB008C,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4AC,0x55C00019,0x55400019,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4B0,0x8FAF008C,0x8FAB008C,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4B4,0x55E00017,0x55600017,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4B8,0x8FAF008C,0x8FAB008C,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4C0,0x028A082B,0x0284082B,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4D4,0x8ED80008,0x8ECC0008,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4D8,0x8ED9000C,0x8ECD000C,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4E0,0xAFB80088,0xAFAC0088,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4E8,0xAFB9008C,0xAFAD008C,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4EC,0x8EAE0008,0x8EB80008,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4F0,0x8EAF000C,0x8EB9000C,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4F4,0x24180000,0x240E0000,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4F8,0xAFAE0080,0xAFB80080,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x4FC,0xAFAF0084,0xAFB90084,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x500,0x24190000,0x240F0000,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x508,0xAEB90004,0xAEAF0004,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x50C,0xAEB80000,0xAEAE0000,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x510,0x8FAF008C,0x8FAB008C,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x51C,0x31F90001,0x316D0001,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x520,0x13200190,0x11A00190,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x52C,0x8E6D0000,0x8E780000,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x540,0x020D2821,0x02182821,-,-,Preserve trigger trigger block advance and record address,,,false
+generated_CDE80,func_150A11C4,0x554,0x904E0015,0x90590015,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x558,0x000E7882,0x00197082,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x55C,0x2DE1001A,0x2DC1001A,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x564,0x000F7880,0x000E7080,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x568,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F5B0,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x56C,0x002F0821,0x002E0821,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x570,0x8C2F0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F5B0,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x574,0x01E00008,0x01C00008,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x57C,0x8FB800B8,0x8FAF00B8,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x580,0x1300016C,0x11E0016C,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x588,0x90590017,0x904A0017,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x590,0x03002025,0x01E02025,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x594,0x13210167,0x11410167,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5A4,0x8FAD00B8,0x8FAB00B8,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5AC,0xA5B20700,0xA5720700,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5B0,0x904E0017,0x904C0017,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5B4,0x2DC1000A,0x2D81000A,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5BC,0x000E7080,0x000C6080,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5C0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009F618,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5C4,0x002E0821,0x002C0821,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5C8,0x8C2E0068,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009F618,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5CC,0x01C00008,0x01800008,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5D4,0x8E2F00F8,0x8E2D00F8,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5DC,0x01E1C824,0x01A1C024,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5E4,0xAE3900F8,0xAE3800F8,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5E8,0x8E3800F8,0x8E3900F8,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5F0,0x03016824,0x03217024,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5F8,0xAE2D00F8,0xAE2E00F8,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x5FC,0x844E0002,0x844A0008,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x600,0x844F0008,0x844F0002,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x604,0x01CFC821,0x014F5821,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x60C,0xA6390120,0xA62B0120,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x610,0x8E3800F8,0x8E2C00F8,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x614,0x370D0002,0x358D0002,-,-,Preserve trigger dispatch and subtype registers,,,false
+generated_CDE80,func_150A11C4,0x630,0x8E29031C,0x8E24031C,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x634,0x912E0095,0x90980095,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x638,0x15C0013E,0x1700013E,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x640,0x922F0104,0x92390104,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x644,0x15E0013B,0x1720013B,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x64C,0x923901CA,0x922E01CA,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x650,0x13200138,0x11C00138,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x658,0x92380089,0x922A0089,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x65C,0x17000135,0x15400135,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x664,0x912D011A,0x908F011A,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x668,0x3C0E0000,0x3C0B0000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x66C,0x51A00005,0x51E00005,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x674,0x8DCE0000,0x8D6B0000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x67C,0x15C1012D,0x1561012D,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x6A0,0x844F0002,0x844C0008,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x6A4,0x84590008,0x844D0002,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x6B0,0x01F9C021,0x018DC021,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x6C0,0x00004025,0x00002825,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x6CC,0x444DF800,0x4459F800,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x748,0x44CDF800,0x44D9F800,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x754,0x952F004C,0x948A004C,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x760,0x01CF1823,0x01CA1823,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x764,0x3079FFFF,0x306FFFFF,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x768,0x03201825,0x01E01825,-,-,Preserve trigger approach angle conversion temporaries,,,false
+generated_CDE80,func_150A11C4,0x778,0x3062FFFF,0x28612001,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x784,0x34018000,0x24018000,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x794,0x3062FFFF,0x28612001,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x798,0x03211821,0x01E11821,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x79C,0x3078FFFF,0x306BFFFF,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7A0,0x03001825,0x01601825,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7A4,0x24080001,0x24050001,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7A8,0x3062FFFF,0x28612001,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7AC,0x28412001,0x142000E1,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7B0,0x142000E0,0x28616000,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7B4,0x28416000,0x102000DF,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7B8,0x102000DE,0x00000000,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7BC,0x00000000,0xA0850097,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7C0,0xA1280097,0x8E2C031C,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7C4,0x8E2D031C,0x240D0012,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7C8,0x240E0012,0x26580001,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7CC,0x264F0001,0xA1800096,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7D0,0xA1A00096,0x8E39031C,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7D4,0x8E39031C,0xA22D008A,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7D8,0xA22E008A,0xA3380095,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7DC,0xA32F0095,0x8E6E0000,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7E0,0x8E780000,0x01D05021,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7E4,0x03106821,0x8D4F0018,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7E8,0x8DAE0018,0x11E000D2,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7EC,0x11C000D1,0x00000000,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7F0,0x00000000,0x8E24031C,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7F4,0x8E22031C,0x908B0095,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7F8,0x904F0095,0x356C0080,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x7FC,0x35F90080,0xA08C0095,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x804,0xA0590095,0x00000000,-,-,Preserve trigger masked half turn and scheduled flag store,,,false
+generated_CDE80,func_150A11C4,0x808,0x8E3800F8,0x8E2D00F8,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x80C,0x370D0004,0x35B80004,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x814,0xAE2D00F8,0xAE3800F8,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x818,0x8E2E00F4,0x8E3900F4,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x820,0x01C17825,0x03217025,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x828,0xAE2F00F4,0xAE2E00F4,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x82C,0x8C4D0018,0x8C4B0018,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x830,0x8FB90050,0x8FAA0050,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x834,0x24180001,0x240F0001,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x838,0x11A00007,0x11600007,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x83C,0x03381804,0x014F1804,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x840,0x3C0E0000,0x3C0C0000,R_MIPS_HI16:D_800DF0E1,R_MIPS_HI16:D_800DF0E1,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x844,0x91CE0000,0x918C0000,R_MIPS_LO16:D_800DF0E1,R_MIPS_LO16:D_800DF0E1,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x84C,0x01C37825,0x01836825,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x854,0xA02F0000,0xA02D0000,R_MIPS_LO16:D_800DF0E1,R_MIPS_LO16:D_800DF0E1,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x870,0x8E2D00F8,0x8E2E00F8,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x878,0x01A17025,0x01C17825,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x880,0xAE2E00F8,0xAE2F00F8,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x894,0x8C480020,0x8C4A0020,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8A0,0x15000014,0x15400014,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8A4,0x240E0001,0x24190001,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8BC,0x8E6F0000,0x8E6B0000,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8C8,0x01F01021,0x01701021,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8E0,0x8E790000,0x8E6D0000,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8E4,0x24180001,0x240C0001,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8E8,0x03306821,0x01B0C021,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8F0,0xADB80020,0xAF0C0020,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8F8,0xAC4E0020,0xAC590020,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x8FC,0x8FAF00C8,0x8FAE00C8,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x900,0x240100FF,0x8FAB0084,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x904,0x8FB90084,0x240100FF,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x908,0x11E1008A,0x11C1008A,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x90C,0x332F0001,0x316D0001,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x910,0x15E00088,0x15A00088,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x924,0x30CD00FF,0x30CF00FF,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x92C,0x01A03025,0x01E03025,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x970,0x8C4F0018,0x8C4A0018,-,-,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x97C,0xA02F0000,0xA02A0000,R_MIPS_LO16:D_80041FD8,R_MIPS_LO16:D_80041FD8,Preserve trigger trigger action arguments and flag branches,,,false
+generated_CDE80,func_150A11C4,0x9D0,0xAFA20068,0x3C0B0000,-,R_MIPS_HI16:D_800C35EA,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9D4,0x3C0D0000,0x916B0000,R_MIPS_HI16:D_800C35EA,R_MIPS_LO16:D_800C35EA,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9D8,0x91AD0000,0x15600056,R_MIPS_LO16:D_800C35EA,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9DC,0x15A00055,0x00000000,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9E0,0x00000000,0x922C01CA,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9E4,0x922801CA,0x11800053,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9E8,0x11000052,0x00000000,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9EC,0x00000000,0x8E6D0000,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9F0,0x8E780000,0x02202025,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9F4,0x02202025,0x01B01021,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9F8,0x03101021,0x90450017,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0x9FC,0x90450017,0x0C000000,-,R_MIPS_26:func_15172E7C,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA00,0x0C000000,0x8C460018,R_MIPS_26:func_15172E7C,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA04,0x8C460018,0x8E780000,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA08,0x8E790000,0x3C0F0000,-,R_MIPS_HI16:D_800BE9F0,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA0C,0x3C0F0000,0x8DEF0000,R_MIPS_HI16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA10,0x8DEF0000,0x0310C821,R_MIPS_LO16:D_800BE9F0,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA14,0x03307021,0x932E0017,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA18,0x91C80017,0x11EE0046,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA1C,0x240D00FF,0x00000000,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA20,0x110F0044,0xC6240018,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA24,0x00000000,0x240A00FF,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA28,0xC6240018,0xA22A0125,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA2C,0xA22D0125,0xE62401CC,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA34,0xE62401CC,0x00000000,-,-,Preserve trigger keep converted IO result in register and complete both actor stores before exit,,,false
+generated_CDE80,func_150A11C4,0xA38,0x8C580018,0x8C4B0018,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xA50,0xAFB80010,0xAFAB0010,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xA5C,0x8FAE0080,0x8FAC0080,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xA60,0x8FAF0084,0x8FAD0084,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xA70,0xAFAE0010,0xAFAC0010,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xA78,0xAFAF0014,0xAFAD0014,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xA84,0x90590017,0x90580017,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xA90,0x17210028,0x17010028,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAA8,0x8FAD00C8,0x8FB900C8,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAAC,0x8FB90084,0x8FAF0084,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAB4,0x11A1001F,0x1321001F,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAB8,0x332F0001,0x31EB0001,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xABC,0x15E0001D,0x1560001D,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAC0,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800E0B94,R_MIPS_HI16:D_800E0B94,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAC4,0x91AD0000,0x918C0000,R_MIPS_LO16:D_800E0B94,R_MIPS_LO16:D_800E0B94,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAC8,0x15A0001A,0x1580001A,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAD0,0x923801CA,0x922D01CA,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAD4,0x3C190000,0x3C180000,R_MIPS_HI16:D_800C35EA,R_MIPS_HI16:D_800C35EA,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAD8,0x13000016,0x11A00016,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAE0,0x93390000,0x93180000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C35EA,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAEC,0x17200011,0x17000011,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAF4,0x904E0017,0x90590017,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAF8,0x240F0001,0x240E0001,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xAFC,0x55C00005,0x57200005,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB04,0xA04F0014,0xA04E0014,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB08,0x8E6D0000,0x8E6F0000,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB0C,0x01B01021,0x01F01021,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB20,0x8E780000,0x8E6A0000,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB24,0x03101021,0x01501021,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB28,0x8C59001C,0x8C4B001C,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB2C,0x272E0001,0x256C0001,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB30,0xAC4E001C,0xAC4C001C,-,-,Preserve trigger event arguments and delayed record updates,,,false
+generated_CDE80,func_150A11C4,0xB98,0x3C0A0000,0x3C040000,R_MIPS_HI16:D_800D3094,R_MIPS_HI16:D_800D3094,Preserve trigger contact masks and loop count lifetime,,,false
+generated_CDE80,func_150A11C4,0xB9C,0xAFA20080,0x8C840000,-,R_MIPS_LO16:D_800D3094,Preserve trigger contact masks and loop count lifetime,,,false
+generated_CDE80,func_150A11C4,0xBA0,0xAFA30084,0xAFA20080,-,-,Preserve trigger contact masks and loop count lifetime,,,false
+generated_CDE80,func_150A11C4,0xBA4,0x8D4A0000,0xAFA30084,R_MIPS_LO16:D_800D3094,-,Preserve trigger contact masks and loop count lifetime,,,false
+generated_CDE80,func_150A11C4,0xBA8,0x020A082B,0x0204082B,-,-,Preserve trigger contact masks and loop count lifetime,,,false

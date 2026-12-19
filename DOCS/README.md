@@ -1,5 +1,9 @@
 # Documentation
 
+## Trigger contact dispatch - 2026-12-19
+
+[Note 3332](WORKING_NOTES/3332-game-trigger-contact-dispatch-match-20261219.md) covers the guard-assisted match for `func_150A11C4` and the host stack dependency for actor slots 16 and above. The production recount leaves 231 Game functions. Next inspect `func_150A70C0` (66 words).
+
 ## Trigger volume test - 2026-12-19
 
 [Note 3331](WORKING_NOTES/3331-game-trigger-volume-test-match-20261219.md) covers the guard-assisted match for `func_150A1DA0`. The next target is its caller `func_150A11C4`.
