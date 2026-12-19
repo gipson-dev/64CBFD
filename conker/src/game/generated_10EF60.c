@@ -105,8 +105,92 @@ s32 func_150E1D14() {
     return 0;
 }
 
-s32 func_150E28DC() {
-    return 0;
+typedef struct { u8 pad[0x2F8]; vertex eye; u8 rest[0x9A0 - 0x304]; } ViewE28DC;
+extern ViewE28DC *D_800DBFF0;
+extern u8 D_800BE9C0;
+extern u32 D_800D2C9C;
+Gfx *func_15094F70(Gfx *, QuadTextureE1AB0 *, s32, u8 *, s32, s32, s32, s32, s32);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Draw the camera-facing quad for descriptor 11 in the active vertex bank. */
+Gfx *func_150E28DC(Gfx *dl, QuadFactoryRecordE1AB0 *q, s16 view) {
+    vertex ends[2]; vertex eye[1]; vertex normal[1]; vertex delta[1];
+    f32 length, factor;
+    vertex corners[4];
+    f32 width;
+    s32 i;
+    f32 swap;
+
+    f32 dist[2];
+    u8 texturePacket[24];
+    u8 state;
+
+    s32 j;
+    if (q->countD6 > 0) {
+        ends[0].x = q->x;
+        ends[0].y = q->y;
+        ends[0].z = q->z;
+        ends[1].x = q->x + q->radiusC0 * q->zeroC4;
+        ends[1].y = q->y + q->radiusC0 * q->zeroC8;
+        ends[1].z = q->z + q->radiusC0 * q->zeroCC;
+        eye[0].x = D_800DBFF0[view].eye.x;
+        eye[0].y = D_800DBFF0[view].eye.y;
+        eye[0].z = D_800DBFF0[view].eye.z;
+        width = q->radiusBC;
+        /* Retail computes both squared distances but always reverses the endpoints. */
+        for (i = 0; &ends[i] < ends+2; i++) {
+            length = ends[i].z - eye[0].z;
+            factor = ends[i].x - eye[0].x;
+            swap = ends[i].y - eye[0].y;
+            dist[i] = length*length+(factor*factor+swap*swap);
+        }
+        swap = ends[1].x;
+        ends[1].x = ends[0].x;
+        ends[0].x = swap;
+        swap = ends[1].y;
+        ends[1].y = ends[0].y;
+        ends[0].y = swap;
+        swap = ends[1].z;
+        ends[1].z = ends[0].z;
+        ends[0].z = swap;
+        delta[0].x = eye[0].x - q->x;
+        delta[0].y = eye[0].y - q->y;
+        delta[0].z = eye[0].z - q->z;
+        normal[0].x = delta[0].y*q->zeroCC - delta[0].z*q->zeroC8;
+        normal[0].y = delta[0].z*q->zeroC4 - delta[0].x*q->zeroCC;
+        normal[0].z = delta[0].x*q->zeroC8 - delta[0].y*q->zeroC4;
+        for (i = 0; i < 2; i++) {
+            delta[0].x = ends[i].x - eye[0].x;
+            delta[0].y = ends[i].y - eye[0].y;
+            delta[0].z = ends[i].z - eye[0].z;
+            normal[0].x = delta[0].y*q->zeroCC - delta[0].z*q->zeroC8;
+            normal[0].y = delta[0].z*q->zeroC4 - delta[0].x*q->zeroCC;
+            normal[0].z = delta[0].x*q->zeroC8 - delta[0].y*q->zeroC4;
+            length = sqrtf(normal[0].x*normal[0].x+normal[0].y*normal[0].y+normal[0].z*normal[0].z);
+            if (length == 0.0f) return dl;
+            factor = width / length;
+            normal[0].x *= factor;
+            normal[0].y *= factor;
+            normal[0].z *= factor;
+            corners[i*2].x = ends[i].x + normal[0].x;
+            corners[i*2].y = ends[i].y + normal[0].y;
+            corners[i*2].z = ends[i].z + normal[0].z;
+            corners[i*2+1].x = ends[i].x - normal[0].x;
+            corners[i*2+1].y = ends[i].y - normal[0].y;
+            corners[i*2+1].z = ends[i].z - normal[0].z;
+        }
+        for (i = 0; i < 4; i++)
+            for (j = 0; j < 3; j++)
+                q->vertices[D_800BE9C0 * 4 + i].v.ob[j] = ((f32 *)&corners[i])[j];
+        dl = func_15094F70(dl, D_8008CA4C[q->textureIndex], 0, texturePacket, 0, 0, 0, 2, 3);
+        state = 0;
+        dl = func_15142FBC(dl, (D_800D2C9C | 0x80000) | 0x2CA0, 0x504A50, &state);
+        gSPVertex(dl++, &q->vertices[D_800BE9C0 * 4], 4, 0);
+        gSP1Triangle(dl++, 0, 1, 3, 0);
+        gSP1Triangle(dl++, 0, 3, 2, 0);
+    }
+    q->phaseDB = 1;
+    return dl;
 }
 
 s32 func_150E2DA4(register s32 arg0, s32 arg1) {

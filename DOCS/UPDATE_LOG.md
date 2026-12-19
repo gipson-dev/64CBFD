@@ -1,5 +1,9 @@
 # Update Log
 
+## Quad draw - 2026-12-19
+
+[Note 3407](WORKING_NOTES/3407-game-quad-draw-match-20261219.md) records the guarded C match of `func_150E28DC`. Production reached 5,359 / 5,513 (97.21%) with 154 Game differences remaining.
+
 ## Surface flash - 2026-12-19
 
 [Note 3406](WORKING_NOTES/3406-game-surface-flash-match-20261219.md) records the direct C match of `func_151AF6D4`. Production reached 5,358 / 5,513 (97.19%) with 155 Game differences remaining.

@@ -66557,3 +66557,52 @@ game_357F0,func_15008340,0x41C,0x44992000,0x3319FFFF,-,-,Normalize sample region
 game_357F0,func_15008340,0x420,0x07210005,0x44992000,-,-,Normalize sample region unsigned float conversion schedule,,,false
 game_357F0,func_15008340,0x424,0x468024A0,0x07210004,-,-,Normalize sample region unsigned float conversion schedule,,,false
 game_357F0,func_15008340,0x428,0x3C014F80,0x468024A0,-,-,Normalize sample region unsigned float conversion schedule,,,false
+generated_10EF60,func_150E28DC,0x00C,0x00067C00,0x0006C400,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x010,0x000F3403,0x00183403,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x030,0x861900D6,0x860A00D6,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x034,0x5B20011A,0x5940011A,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x038,0x240D0001,0x24190001,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x040,0x00065880,0x00067080,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x044,0x01665821,0x01C67021,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x050,0x000B5880,0x000E7080,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x054,0x01665823,0x01C67023,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x060,0x3C0A0000,0x3C0B0000,R_MIPS_HI16:D_800DBFF0,R_MIPS_HI16:D_800DBFF0,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x064,0x8D4A0000,0x8D6B0000,R_MIPS_LO16:D_800DBFF0,R_MIPS_LO16:D_800DBFF0,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x078,0x000B5880,0x000E7080,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x080,0x01665821,0x01C67021,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x084,0x000B5940,0x000E7140,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x088,0x014B2821,0x016E2821,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x08C,0x27A30110,0x27A200A0,-,-,Exchange independent endpoint and distance base initializations,,,false
+generated_10EF60,func_150E28DC,0x090,0x27A200A0,0x27A30110,-,-,Exchange independent endpoint and distance base initializations,,,false
+generated_10EF60,func_150E28DC,0x178,0xC7AC011C,0xC7A0011C,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x184,0xE7AC0110,0xE7A00110,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x188,0xC7AC0120,0xC7A00120,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x194,0xE7AC0114,0xE7A00114,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x198,0xC7AC0124,0xC7A00124,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x1A4,0xE7AC0118,0xE7A00118,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x338,0x00007012,0x00006812,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x33C,0x00AE1021,0x00AD1021,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x3AC,0x00046100,0x00047100,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x3BC,0x016C7021,0x016E6021,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x3C0,0x440F5000,0x44185000,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x3C4,0x01C26821,0x01826821,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x3D4,0xA5AF0010,0xA5B80010,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x3E4,0x861800D8,0x860F00D8,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x3F0,0x0018C880,0x000FC880,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x430,0x00A16025,0x00A16825,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x438,0x35852CA0,0x35A52CA0,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x454,0x3C0F0100,0x3C190100,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x458,0x35EF4008,0x37394008,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x45C,0xAC4F0000,0xAC590000,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x460,0x91180000,0x910A0000,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x464,0x3C0C0500,0x3C180500,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x468,0x358C0206,0x37180206,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x46C,0x0018C980,0x000A5980,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x470,0x02195021,0x020B7021,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x474,0x254B0010,0x25CC0010,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x478,0xAC4B0004,0xAC4C0004,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x47C,0xAC4C0008,0xAC580008,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x484,0x244E0018,0x244D0018,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x488,0xAFAE0128,0xAFAD0128,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x49C,0x240D0001,0x24190001,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
+generated_10EF60,func_150E28DC,0x4A0,0xA20D00DB,0xA21900DB,-,-,Normalize quad draw temporary register allocation within verified live intervals,,,false
