@@ -117,7 +117,7 @@ void func_15019F20(void);
 Gfx *func_151674F8(Gfx *output, s32 selector, s16 view, s32 row);
 
 /* Helper declarations not present in functions.h. */
-s32  func_1510FEA0(s32 arg0, s32 arg1);
+Gfx *func_1510FEA0(Gfx *commands, s32 scene);
 s32  func_1517F4D8(s32 arg0, s32 arg1);
 s32  func_1517F3A0(s32 arg0, s32 arg1);
 s32  func_15180580(s32 arg0, s32 arg1);
@@ -465,7 +465,7 @@ Gfx *func_15019464(Gfx *commands, s16 view) {
     if (D_80084480 != 0) {
         return commands;
     }
-    commands = (Gfx *)func_1510FEA0((s32)commands, D_800BE9F0);
+    commands = func_1510FEA0(commands, D_800BE9F0);
     if (func_1517EFAC(view) != 0 || (D_800D18A0 & (1U << view)) != 0) {
         return commands;
     }

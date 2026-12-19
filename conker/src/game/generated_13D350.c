@@ -36,8 +36,100 @@ extern s32 *D_800DBF94;
 
 /* Partially recovered text-only slice asm/13D350.s. */
 
-s32 func_1510FEA0() {
-    return 0;
+typedef struct {
+    u8 pad0[0x2F8];
+    f32 x, y, z;
+    u8 pad304[0x7C];
+    f32 yaw;
+    u8 pad384[4];
+    f32 pitch;
+    u8 pad38C[0x260];
+    f32 roll;
+    u8 pad5F0[0x3B0];
+} Player13D350;
+
+typedef struct {
+    f32 position[3];
+    f32 pitch, yaw, roll;
+} ViewOffset13D350;
+
+extern ViewOffset13D350 D_800DCDE0[];
+extern u8 D_800BE635, D_800C35EA, D_800C3681, D_800C3682;
+extern s16 D_80082FA6;
+extern Gfx *(*D_800891D8[])(Gfx *, f32, f32, f32, f32, f32, f32, s32);
+Gfx *func_151106A8(Gfx *);
+s32 func_151108C4(f32, f32, f32, f32, f32);
+extern u8 D_800D9B68, D_800D9B69, D_800D9B6A, D_800D9B78, D_800D9B79, D_800D9B7A;
+extern u8 D_800D9B6B, D_800D9B6C, D_800D9B6D, D_800D9B7B, D_800D9B7C, D_800D9B7D;
+extern u8 D_800D9B6E, D_800D9B6F, D_800D9B70, D_800D9B7E, D_800D9B7F, D_800D9B80;
+extern u8 D_800D9B71, D_800D9B72, D_800D9B73, D_800D9B81, D_800D9B82, D_800D9B83;
+
+Gfx *func_1510FEA0(Gfx *dl, s32 scene) {
+    s32 view;
+    f32 pitch, yaw, roll;
+    ViewOffset13D350 *offset;
+    f32 x, y, z;
+    Player13D350 *player;
+    s32 limit;
+
+    /* Clear the two banks of four RGB triplets, leaving their padding untouched. */
+    D_800D9B68 = 0;
+    D_800D9B69 = 0;
+    D_800D9B6A = 0;
+    D_800D9B78 = 0;
+    D_800D9B79 = 0;
+    D_800D9B7A = 0;
+    D_800D9B6B = 0;
+    D_800D9B6C = 0;
+    D_800D9B6D = 0;
+    D_800D9B7B = 0;
+    D_800D9B7C = 0;
+    D_800D9B7D = 0;
+    D_800D9B6E = 0;
+    D_800D9B6F = 0;
+    D_800D9B70 = 0;
+    D_800D9B7E = 0;
+    D_800D9B7F = 0;
+    D_800D9B80 = 0;
+    D_800D9B71 = 0;
+    D_800D9B72 = 0;
+    D_800D9B73 = 0;
+    D_800D9B81 = 0;
+    D_800D9B82 = 0;
+    D_800D9B83 = 0;
+    gSPClearGeometryMode(dl++, G_CULL_BOTH);
+    dl = func_151106A8(dl);
+    gDPPipeSync(dl++);
+    if (D_800BE635) dl = func_15110544(dl, 0, 0, D_800BE620, D_800BE624, 0, 0, 0);
+    if (D_800C35EA == 1 && D_800C3681) return dl;
+
+    view = D_80082FA4;
+    offset = &D_800DCDE0[view];
+    player = &((Player13D350 *)D_800DBFF0)[view];
+    /* Pitch and roll wrap at 180 degrees. Yaw wraps at 360. */
+    pitch = 360.0f - (offset->pitch + player->pitch);
+    while (pitch < -180.0f) pitch += 360.0f;
+    while (pitch >= 180.0f) pitch -= 360.0f;
+    yaw = 360.0f - (offset->yaw + player->yaw);
+    while (yaw < 0.0f) yaw += 360.0f;
+    while (yaw >= 360.0f) yaw -= 360.0f;
+    roll = offset->roll + player->roll;
+    while (roll < -180.0f) roll += 360.0f;
+    while (roll >= 180.0f) roll -= 360.0f;
+    x = player->x;
+    y = player->y;
+    z = player->z;
+    if (D_800C3682) {
+        return func_15110544(dl, D_800BE628[view].left,
+            D_800BE628[view].top, D_800BE628[view].right - 1.0f,
+            D_800BE628[view].bottom, 22, 28, 27);
+    }
+    /* The selected scene callback receives the full orientation and the view limit. */
+    limit = func_151108C4(x, y, z, pitch, yaw);
+    if (limit) dl = D_800891D8[D_800B0DF0[8]](dl, x, y, z, pitch, yaw, roll, limit);
+    dl = (Gfx *)func_1501A490(dl, D_80082FA6, 0, 0, 0, 0);
+    gSPSetGeometryMode(dl++, G_CULL_BACK);
+    return dl;
 }
 
 /* Compose separate Y, X and Z rotations using one temporary matrix. */
@@ -145,7 +237,7 @@ s32 func_150A29C8(u32, u32);
 
 /* Select the scene-dependent limit passed to the view callback.
  * Zero skips the callback. Preserve the order of the two actor queries. */
-s32 func_151108C4(f32 x, f32 y, f32 z, f32 angle) {
+s32 func_151108C4(f32 x, f32 y, f32 z, f32 angle, f32 yaw) {
     s32 result;
     s32 active;
     switch (D_800BE9F0) {

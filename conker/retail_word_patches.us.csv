@@ -64926,3 +64926,19 @@ generated_64120,func_1503A08C,0x55C,0xA60901AA,0xA61901AA,-,-,Restore fallback b
 generated_64120,func_1503A08C,0x560,0x860201AA,0x860301AA,-,-,Restore fallback bounds temporary registers,,,false
 generated_64120,func_1503A08C,0x564,0xA60201AE,0xA60301AE,-,-,Restore fallback bounds temporary registers,,,false
 generated_64120,func_1503A08C,0x568,0xA60201B4,0xA60301B4,-,-,Restore fallback bounds temporary registers,,,false
+generated_13D350,func_1510FEA0,0x168,0x3C0B0000,0x3C0D0000,R_MIPS_HI16:D_800DBFF0,R_MIPS_HI16:D_800DBFF0,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x16C,0x8D6B0000,0x8DAD0000,R_MIPS_LO16:D_800DBFF0,R_MIPS_LO16:D_800DBFF0,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x170,0x00086080,0x00087080,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x174,0x01886021,0x01C87021,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x178,0x000C6080,0x000E7080,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x17C,0x01886023,0x01C87023,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x180,0x000C6080,0x000E7080,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x184,0x00086880,0x00085880,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x188,0x3C0E0000,0x3C0C0000,R_MIPS_HI16:D_800DCDE0,R_MIPS_HI16:D_800DCDE0,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x18C,0x01886021,0x01685823,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x190,0x01A86823,0x01C87021,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x194,0x000C6140,0x000E7140,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x198,0x000D68C0,0x000B58C0,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x19C,0x25CE0000,0x258C0000,R_MIPS_LO16:D_800DCDE0,R_MIPS_LO16:D_800DCDE0,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x1A0,0x01AE1821,0x016C1821,-,-,Preserve view and player index registers and independent stride updates,,,false
+generated_13D350,func_1510FEA0,0x1A4,0x016C1021,0x01AE1021,-,-,Preserve view and player index registers and independent stride updates,,,false

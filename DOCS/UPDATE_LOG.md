@@ -1,5 +1,9 @@
 # Update Log
 
+## Scene view dispatch - 2026-12-19
+
+[Note 3361](WORKING_NOTES/3361-game-scene-view-dispatch-guarded-match-20261219.md) records the guarded match for `func_1510FEA0`. The production recount leaves 204 Game functions.
+
 ## Actor dimension switch audit - 2026-12-19
 
 [Note 3360](WORKING_NOTES/3360-game-actor-dimension-switch-audit-20261219.md) maps the three subtype tables for `func_1507C3E0`. The draft passed 8,192 cases but still differs in frame layout and branch destinations. The 205 remaining Game functions are unchanged.
