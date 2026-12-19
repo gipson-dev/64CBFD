@@ -1143,8 +1143,57 @@ void func_15198054(u8 *owner, s32 eventAddress, u8 command) {
     }
 }
 
+extern struct127 D_800CC2D0[26];
+extern u8 D_800A8A84[];
+s32 func_1505D024(struct127 *, s32, u16, s32);
+s32 func_1518D1C0(void *, s16, s16, u8, u8, u8, void *);
+
+/* Walk the active flamethrower samples newest first. A hit on actor zero
+ * retires older samples up to the hit, leaving the hit in the ring. */
 s32 func_15198570(u8 *owner) {
-    return 0;
+    EffectPayload15196438 *payload;
+    EffectRecord15196748 *records;
+    register const s32 hitCommand = 0x60006;
+    register u8 *effectLabel = D_800A8A84;
+    EffectPoint15196438 point;
+    EffectPoint15196438 *localPoint;
+    s32 cursor;
+    f32 width;
+    f32 height;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+
+    payload = (EffectPayload15196438 *)*(u8 **)(owner + 0x98);
+    records = (EffectRecord15196748 *)*(u8 **)(owner + 0x94);
+    cursor = *(s8 *)(owner + 0x2E);
+    localPoint = &point;
+    while (cursor != *(s8 *)(owner + 0x2D)) {
+        cursor--;
+        if (cursor < 0) {
+            cursor = owner[0x25] - 1;
+        }
+        *localPoint = records[cursor].point;
+        width = D_800CC2D0[0].unkE4;
+        height = D_800CC2D0[0].unkE6;
+        dx = localPoint->axis[0] - D_800CC2D0[0].x_position;
+        dz = localPoint->axis[2] - D_800CC2D0[0].z_position;
+        dy = localPoint->axis[1] - (D_800CC2D0[0].y_position + (s16)D_800CC2D0[0].unkE8);
+        dy *= (1.0f + width / height) * 0.5f;
+        if (dx * dx + dy * dy + dz * dz < width * width) {
+            func_1505D024(D_800CC2D0, hitCommand, D_800CC2D0[0].unk7A,
+                         payload->owner - D_800CC2D0);
+            func_1518D1C0(D_800CC2D0, 0xB, 0, 1, owner[0xC], owner[1], effectLabel);
+            while (cursor != *(s8 *)(owner + 0x2D)) {
+                (*(s8 *)(owner + 0x2D))++;
+                if (owner[0x25] == *(s8 *)(owner + 0x2D)) {
+                    *(s8 *)(owner + 0x2D) = 0;
+                }
+                (*(s8 *)(owner + 0x2C))--;
+            }
+        }
+    }
+    return 1;
 }
 
 extern struct127 D_800CC2D0[26];

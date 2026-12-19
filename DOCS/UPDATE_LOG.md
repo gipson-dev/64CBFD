@@ -1,5 +1,9 @@
 # Update Log
 
+## Flamethrower collision - 2026-12-19
+
+[Note 3333](WORKING_NOTES/3333-game-flamethrower-collision-match-20261219.md) covers the 151-word guard-assisted match for `func_15198570`. The production recount leaves 230 Game functions. Next inspect `func_150A7DF0`.
+
 ## Trigger contact dispatch - 2026-12-19
 
 [Note 3332](WORKING_NOTES/3332-game-trigger-contact-dispatch-match-20261219.md) covers the guard-assisted match for `func_150A11C4` and the host stack dependency for actor slots 16 and above. The production recount leaves 231 Game functions. Next inspect `func_150A70C0` (66 words).
