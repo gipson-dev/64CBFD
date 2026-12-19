@@ -1,5 +1,8 @@
 # Documentation
 
+## Sliding object - 2026-12-19
+
+[Note 3395](WORKING_NOTES/3395-game-sliding-object-match-20261219.md) records the recovery of `func_1511B07C`. The production recount reached 5,348 / 5,514 (96.99%) with 166 Game functions remaining.
 ## Sequence selection - 2026-12-19
 
 [Note 3394](WORKING_NOTES/3394-game-sequence-selection-match-20261219.md) records the recovery of `func_1507EFD0`. The production recount reached 5,347 / 5,514 (96.97%) with 167 Game functions remaining.
