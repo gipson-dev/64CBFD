@@ -1,5 +1,8 @@
 # PC Port Roadmap located in another project folder
 
+## Save writer - 2026-12-19
+
+[Note 3400](WORKING_NOTES/3400-game-save-writer-match-20261219.md) records the recovery of `func_15006BEC`. The production recount reached 5,353 / 5,514 (97.08%) with 161 Game functions remaining.
 ## Vertex jobs - 2026-12-19
 
 [Note 3399](WORKING_NOTES/3399-game-vertex-jobs-match-20261219.md) records the recovery of `func_15177A94`. The production recount reached 5,352 / 5,514 (97.06%) with 162 Game functions remaining.

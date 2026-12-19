@@ -7,7 +7,7 @@ typedef union { u16 checksum; u8 bytes[0x70]; } SaveBlock33990;
 extern SaveBlock33990 D_800BE2F0;
 extern u8 D_800BE2F2;
 extern u8 D_800BE2F3;
-extern u8 D_800BE35A[28];
+extern u8 D_800BE35A[126];
 extern s8 D_800E0BE0[28];
 extern s8 D_800E0BFC[];
 extern u8 D_8002AC5C;
@@ -22,7 +22,7 @@ void func_151E7EF8(void);
 
 /* Generated placeholder declarations. */
 s32 func_15006590();
-s32 func_15006BEC();
+void func_15006BEC(s32 slot);
 void func_1500707C(s32 slot);
 void func_15007168(void);
 void func_1500727C(void);
@@ -48,9 +48,117 @@ void func_150064E0(void) {
 s32 func_15006590() {
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_33990/func_15006BEC.s. */
-s32 func_15006BEC() {
-    return 0;
+typedef struct {
+    u8 reserved[8];
+    s32 generation;
+    u8 pad[2];
+    s8 page;
+    u8 tail;
+} SaveSlot33990;
+
+extern u8 D_800BE35B, D_800BE35C[], D_800BE428[];
+extern s64 __ll_lshift(s64, s64);
+extern u8 *D_800BE3F0;
+extern u32 D_800BE3E4;
+void *func_1502B5C8(s32 *, u32, ...);
+
+/* Select the highest unused page and serialize one 128-byte save record. */
+void func_15006BEC(s32 slot) {
+    u64 mask;
+    s32 generation;
+    u32 unused;
+    volatile s32 result;
+    s32 i;
+    s32 page;
+    s32 j;
+    u8 *out, *p;
+    SaveSlot33990 *entry, *selected;
+    u8 bits, bit;
+    u16 checksum;
+
+    entry = (SaveSlot33990 *)(u32)&D_800BE3F8;
+    selected = &entry[slot];
+    generation = (selected->generation + 1U) & 0x7FFFFFFF;
+    unused = -1;
+    do {
+        if (entry->generation >= 0) {
+            unused &= ~(1U << entry->page);
+        }
+        entry++;
+    } while ((u32)entry < (u32)D_800BE428);
+    page = 0;
+    i = 0;
+    do {
+        if ((1 << i) & unused) page = i;
+    } while (++i < 4);
+    selected->page = page;
+    selected->generation = generation;
+    if (D_8002AC5C == 0) {
+        for (i = 0; i != 8; i++) D_800BE358[i] = 0xFE;
+        osWritebackDCacheAll();
+        func_151DD4E0(&D_800BE900, (page << 4) + 19, D_800BE358);
+    }
+    i = 0;
+    if (!D_800BE3F0) {
+        D_800BE3F0 = (u8 *)func_1502B5C8(NULL, 1, 7) + 8;
+    }
+    out = D_800BE35A;
+    out[0] = slot;
+    out[1] = generation >> 24;
+    out[2] = generation >> 16;
+    out[3] = generation >> 8;
+    out[4] = generation;
+    out = (u8 *)((u32)out + 5);
+    do {
+        *out++ = ((u8 *)D_800D2E4C)[i];
+        i++;
+    } while (i < 27);
+    p = D_800D2E60;
+    do {
+        *out++ = *p++;
+    } while (p < D_800D2E60 + 9);
+    *out++ = *(s8 *)&D_800BE3DF;
+    *out++ = D_800BE3E0;
+    D_800BE3E4 = func_150859AC(0, 6);
+    *out++ = D_800BE3E4 >> 8;
+    *out++ = D_800BE3E4;
+    *out++ = (u32)D_800BE3E8 >> 24;
+    *out++ = (u32)D_800BE3E8 >> 16;
+    *out++ = (u32)D_800BE3E8 >> 8;
+    *out++ = D_800BE3E8;
+    p = out;
+    for (i = 0; i < 69; i++) *p++ = 0;
+
+    /* Pack high bits first. Retail emits only complete bytes. */
+    bits = 0;
+    bit = 0x80;
+    for (i = 0; i < 69; i++) {
+        mask = __ll_lshift(1, D_800BE3F0[i] - 1);
+        for (j = 0; j < D_800BE3F0[i]; j++) {
+            if (D_800C3A60[i] & mask) bits |= bit;
+            if (bit == 1) {
+                *out++ = bits;
+                bits = 0;
+                bit = 0x80;
+            } else {
+                bit >>= 1;
+            }
+            mask >>= 1;
+        }
+    }
+    checksum = 0xCC;
+    checksum += D_800BE35A[0] << 2;
+    checksum += D_800BE35B << 3;
+    p = D_800BE35C;
+    i = 4;
+    do {
+        checksum += *p++ << (i++ & 3);
+    } while (i < 128);
+    *(u16 *)D_800BE358 = checksum;
+    osWritebackDCacheAll();
+    if (D_8002AC5C == 0) {
+        result = func_151DCEF0(&D_800BE900, (u8)((page << 4) + 4), D_800BE358, 128);
+    }
 }
 /* Erase both EEPROM blocks for every matching signed slot ID; ignore write errors. */
 void func_1500707C(s32 slot) {

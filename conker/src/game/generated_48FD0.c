@@ -215,7 +215,7 @@ s32 func_151DCFD8(s32);
 s32 func_151DD460(OSMesgQueue *);
 void func_150064E0(void);
 s32 func_15006590(s32);
-s32 func_15006BEC(s32);
+void func_15006BEC(s32);
 void func_1500707C(s32);
 void func_15007168(void);
 void func_1500727C(void);

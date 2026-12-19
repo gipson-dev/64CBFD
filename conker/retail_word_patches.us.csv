@@ -66165,3 +66165,172 @@ generated_1A48C0,func_15177A94,0x4A0,0x8FA20078,0x8FAB0068,-,-,Normalize vertex 
 generated_1A48C0,func_15177A94,0x4A8,0x03CA082A,0x03C9082A,-,-,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x4AC,0x244E0004,0x25790004,-,-,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x4B4,0xAFAE0078,0xAFB90068,-,-,Normalize vertex job cursor and transform stack layout,,,false
+game_33990,func_15006BEC,0x030,0x3C060000,0x3C0F0000,R_MIPS_HI16:D_800BE3F8,R_MIPS_HI16:D_800BE3F8,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x034,0x24C20000,0x25E20000,R_MIPS_LO16:D_800BE3F8,R_MIPS_LO16:D_800BE3F8,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x03C,0x01C23821,0x01C22821,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x040,0x8CF00008,0x8CB00008,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x050,0x02017824,0x0201C024,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x054,0x3C050000,0x3C030000,R_MIPS_HI16:D_800BE428,R_MIPS_HI16:D_800BE428,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x058,0x01E08025,0x03008025,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x05C,0x2403FFFF,0x2413FFFF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x060,0x24A50000,0x24630000,R_MIPS_LO16:D_800BE428,R_MIPS_LO16:D_800BE428,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x064,0x8C580008,0x8C590008,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x068,0x07020007,0x07220007,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x070,0x8059000E,0x8048000E,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x078,0x03295004,0x01095004,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x080,0x006B1824,0x026B9824,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x088,0x0045082B,0x0043082B,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x090,0x8C580008,0x8C590008,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x094,0x00004025,0x00003825,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0A4,0x01A37024,0x01B37024,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0B0,0x02A04025,0x02A03825,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0C4,0xA0E8000E,0xA0A7000E,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0C8,0xACF00008,0xACB00008,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0CC,0x3C0F0000,0x3C180000,R_MIPS_HI16:D_8002AC5C,R_MIPS_HI16:D_8002AC5C,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0D0,0x91EF0000,0x93180000,R_MIPS_LO16:D_8002AC5C,R_MIPS_LO16:D_8002AC5C,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0D4,0x3C030000,0x3C020000,R_MIPS_HI16:D_800BE358,R_MIPS_HI16:D_800BE358,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0D8,0xAFA80044,0xAFA70044,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0DC,0x15E00016,0x17000016,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0E0,0x24630000,0x24420000,R_MIPS_LO16:D_800BE358,R_MIPS_LO16:D_800BE358,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0EC,0x240200FE,0x240300FE,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0F0,0x24630004,0x24420004,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0F4,0xA062FFFC,0xA043FFFC,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0F8,0xA062FFFD,0xA043FFFD,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x0FC,0xA062FFFE,0xA043FFFE,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x100,0x1464FFFB,0x1444FFFB,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x104,0xA062FFFF,0xA043FFFF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x10C,0xAFA80044,0xAFA70044,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x11C,0x0005C100,0x00057900,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x120,0x27050013,0x25E50013,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x124,0x30A900FF,0x30B900FF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x128,0x01202825,0x03202825,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x140,0x8FD90000,0x8FC90000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x144,0x8FA80044,0x8FA70044,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x148,0x0000A825,0x00002025,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x14C,0x17200008,0x15200007,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x150,0x00002025,0x24050001,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x154,0x24050001,0x24060007,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x158,0x24060007,0x0C000000,-,R_MIPS_26:func_1502B5C8,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x15C,0x0C000000,0xAFA70044,R_MIPS_26:func_1502B5C8,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x160,0xAFA80044,0x24480008,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x164,0x244A0008,0xAFC80000,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x168,0xAFCA0000,0x8FA70044,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x16C,0x8FA80044,0x3C020000,-,R_MIPS_HI16:D_800BE35A,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x170,0x3C030000,0x24420000,R_MIPS_HI16:D_800BE35A,R_MIPS_LO16:D_800BE35A,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x174,0x24630000,0x00105E03,R_MIPS_LO16:D_800BE35A,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x178,0x00105E03,0x00106C03,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x17C,0x00106403,0x0010C203,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x180,0x00106A03,0xA0510000,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x184,0x3C020000,0xA04B0001,R_MIPS_HI16:D_800D2E4C,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x188,0xA0710000,0xA04D0002,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x18C,0xA06B0001,0xA0580003,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x190,0xA06C0002,0xA0500004,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x194,0xA06D0003,0x24540005,-,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x198,0xA0700004,0x3C020000,-,R_MIPS_HI16:D_800D2E4C,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x19C,0x24740005,0x24420000,-,R_MIPS_LO16:D_800D2E4C,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x1A0,0x24420000,0x0000A825,R_MIPS_LO16:D_800D2E4C,-,Normalize save writer width lookup and loop initialization schedule,,,false
+game_33990,func_15006BEC,0x1A4,0x8C4E0000,0x8C590000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1AC,0x01D57821,0x03354821,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1B0,0x91F80000,0x91280000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1C0,0xA298FFFF,0xA288FFFF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1C4,0x3C040000,0x3C020000,R_MIPS_HI16:D_800D2E60,R_MIPS_HI16:D_800D2E60,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1C8,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D2E60,R_MIPS_HI16:D_800D2E60,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1CC,0x24840000,0x24630009,R_MIPS_LO16:D_800D2E60,R_MIPS_LO16:D_800D2E60,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1D0,0x24420009,0x24420000,R_MIPS_LO16:D_800D2E60,R_MIPS_LO16:D_800D2E60,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1D4,0x90890000,0x904A0000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1D8,0x24840001,0x24420001,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1DC,0x0082082B,0x0043082B,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1E8,0xA289FFFF,0xA28AFFFF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1EC,0x3C190000,0x3C0B0000,R_MIPS_HI16:D_800BE3DF,R_MIPS_HI16:D_800BE3DF,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1F0,0x83390000,0x816B0000,R_MIPS_LO16:D_800BE3DF,R_MIPS_LO16:D_800BE3DF,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1F4,0x3C0A0000,0x3C0C0000,R_MIPS_HI16:D_800BE3E0,R_MIPS_HI16:D_800BE3E0,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x1FC,0xA299FFFE,0xA28BFFFE,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x200,0x914A0000,0x918C0000,R_MIPS_LO16:D_800BE3E0,R_MIPS_LO16:D_800BE3E0,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x20C,0xA28AFFFF,0xA28CFFFF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x214,0xAFA80044,0xAFA70044,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x224,0x00026202,0x0002C202,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x228,0xA28C0000,0xA2980000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x22C,0x8CCD0000,0x8CD90000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x238,0xA28D0001,0xA2990001,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x23C,0x8CAE0000,0x8CA90000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x248,0x000E7E02,0x00095602,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x24C,0xA28FFFFC,0xA28AFFFC,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x250,0x8CB80000,0x8CAB0000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x25C,0x00184C02,0x000B6C02,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x260,0xA289FFFD,0xA28DFFFD,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x264,0x8CB90000,0x8CAE0000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x270,0x00195202,0x000E7A02,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x274,0xA28AFFFE,0xA28FFFFE,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x278,0x8CAB0000,0x8CA90000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x27C,0xA28BFFFF,0xA289FFFF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x29C,0x924C0000,0x92480000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2A8,0x2587FFFF,0x2507FFFF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2B8,0x8FCE0000,0x8FCB0000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2C4,0x01D59021,0x01759021,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2C8,0x924F0000,0x924C0000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2CC,0x3C090000,0x3C0E0000,R_MIPS_HI16:D_800C3A60,R_MIPS_HI16:D_800C3A60,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2D0,0x25290000,0x25CE0000,R_MIPS_LO16:D_800C3A60,R_MIPS_LO16:D_800C3A60,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2D4,0x19E00026,0x19800026,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2D8,0x0015C0C0,0x001568C0,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2DC,0x0309B021,0x01AEB021,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2E0,0x8ECA0000,0x8ED80000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2E4,0x8FAC0058,0x8FA80058,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2E8,0x8ECB0004,0x8ED90004,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2EC,0x8FAD005C,0x8FA9005C,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2F0,0x014C7024,0x03085024,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2F4,0x15C00003,0x15400003,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2F8,0x016D7824,0x03295824,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x2FC,0x11E00004,0x11600004,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x308,0x321900FF,0x320F00FF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x30C,0x03208025,0x01E08025,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x330,0x323800FF,0x322C00FF,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x334,0x03008825,0x01808825,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x34C,0x8FC90000,0x8FCD0000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x358,0x01359021,0x01B59021,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x35C,0x924A0000,0x924E0000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x364,0x026A082A,0x026E082A,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x36C,0x8ECA0000,0x8ED80000,-,-,Normalize save writer temporary registers and independent schedule,,,false
+game_33990,func_15006BEC,0x380,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE35A,R_MIPS_HI16:D_800BE35A,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x384,0x90420000,0x90630000,R_MIPS_LO16:D_800BE35A,R_MIPS_LO16:D_800BE35A,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x388,0x3C0D0000,0x3C080000,R_MIPS_HI16:D_800BE35B,R_MIPS_HI16:D_800BE35B,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x38C,0x91AD0000,0x91080000,R_MIPS_LO16:D_800BE35B,R_MIPS_LO16:D_800BE35B,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x390,0x00025880,0x0003C080,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x394,0x256C00CC,0x271900CC,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x398,0x000D70C0,0x000848C0,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x39C,0x018E1021,0x03291821,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3A0,0x304FFFFF,0x306AFFFF,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3A4,0x3C040000,0x3C020000,R_MIPS_HI16:D_800BE35C,R_MIPS_HI16:D_800BE35C,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3A8,0x01E01025,0x24420000,-,R_MIPS_LO16:D_800BE35C,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3AC,0x24840000,0x01401825,R_MIPS_LO16:D_800BE35C,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3B4,0x24030080,0x24040080,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3B8,0x90990000,0x904B0000,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3BC,0x908B0001,0x904E0001,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3C0,0x32B80003,0x32AF0003,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3C4,0x26AC0001,0x26B80001,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3C8,0x03194804,0x33190003,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3CC,0x318D0003,0x01EB6004,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3D0,0x90990002,0x904A0002,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3D4,0x00495021,0x032E4004,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3D8,0x01AB7004,0x90580003,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3DC,0x014E7821,0x006C6821,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3E0,0x26B80002,0x26AB0002,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3E4,0x908B0003,0x316F0003,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3E8,0x33090003,0x01A84821,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3EC,0x26AD0003,0x26AE0003,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3F0,0x01395004,0x31D90003,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3F4,0x01EA6021,0x01EA6004,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3F8,0x31AE0003,0x012C6821,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x3FC,0x01CB7804,0x03384004,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x400,0x018F1021,0x01A81821,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x404,0x3058FFFF,0x3069FFFF,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x40C,0x03001025,0x01201825,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x410,0x16A3FFE9,0x16A4FFE9,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x414,0x24840004,0x24420004,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x420,0xA4380000,0xA4290000,R_MIPS_LO16:D_800BE358,R_MIPS_LO16:D_800BE358,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x424,0x3C190000,0x3C0B0000,R_MIPS_HI16:D_8002AC5C,R_MIPS_HI16:D_8002AC5C,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x428,0x93390000,0x916B0000,R_MIPS_LO16:D_8002AC5C,R_MIPS_LO16:D_8002AC5C,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x434,0x1720000A,0x1560000A,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x43C,0x00054900,0x00055100,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x440,0x25250004,0x25450004,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x444,0x30AA00FF,0x30AF00FF,-,-,Normalize save writer checksum schedule and registers,,,false
+game_33990,func_15006BEC,0x450,0x01402825,0x01E02825,-,-,Normalize save writer checksum schedule and registers,,,false
