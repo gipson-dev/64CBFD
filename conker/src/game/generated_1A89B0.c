@@ -207,10 +207,58 @@ void func_1517CFC4(void) {
     }
 }
 
-Gfx *func_1517D074(Gfx *displayList, s32 x, s32 y, s32 z, f32 angle,
-                       s32 halfWidth, s32 halfHeight, s32 textureWidth, s32 textureHeight,
-                       u16 *pixels) {
-    return 0;
+extern Vtx *D_800DDD10[];
+extern u8 D_800BE9C0;
+extern s32 D_800DDD0C;
+extern Gfx D_8008CFA0[];
+extern f32 D_800A7248;
+f32 cosf(f32);
+f32 sinf(f32);
+
+/* Draw a vertical quad with RGBA16 color followed by a packed I4 alpha plane. */
+Gfx *func_1517D074(Gfx *dl, s16 x, s16 y, s16 z, f32 angle,
+                   s32 halfWidth, s32 halfHeight, u8 w, u8 h, u16 *pixels) {
+    u32 index;
+    s16 dx, dz;
+    Vtx *v;
+
+    index = D_800DDD58;
+    v = &D_800DDD10[D_800BE9C0][index * 4];
+    if (D_800DDD58 >= D_800DDD0C) return dl;
+    gSPDisplayList(dl++, D_8008CFA0);
+    gDPSetCombineLERP(dl++, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL1, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
+    gSPClearGeometryMode(dl++, G_CULL_BACK);
+    gDPSetOtherMode(dl++, 0x182C3F, 0x0C184B50);
+
+    angle *= D_800A7248;
+    dx = cosf(angle) * halfWidth;
+    dz = sinf(angle) * halfWidth;
+    v[0].v.ob[0] = v[3].v.ob[0] = x + dx;
+    v[0].v.ob[1] = v[1].v.ob[1] = y;
+    v[0].v.ob[2] = v[3].v.ob[2] = z - dz;
+    v[1].v.ob[0] = v[2].v.ob[0] = x - dx;
+    v[2].v.ob[1] = v[3].v.ob[1] = y + halfHeight + halfHeight;
+    v[1].v.ob[2] = v[2].v.ob[2] = z + dz;
+    v[1].v.tc[0] = v[2].v.tc[0] = (w << 5) - 1;
+    v[2].v.tc[1] = v[3].v.tc[1] = (h << 5) - 1;
+
+    gSPVertex(dl++, &D_800DDD10[D_800BE9C0][index * 4], 4, 0);
+    gDPLoadTextureBlock(dl++, pixels, G_IM_FMT_RGBA, G_IM_SIZ_16b, w, (h * 5 + 3) >> 2, 0,
+        G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
+    /* Tile 1 reads the alpha plane immediately after the color texels. */
+    gDPSetTile(dl++, G_IM_FMT_I, G_IM_SIZ_4b, ((w >> 1) + 7) >> 3, (w * h) >> 2, 1, 0,
+        G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+    gDPSetTileSize(dl++, 1, 0, 0, (w - 1) << 2, (h - 1) << 2);
+
+    D_800DDD10[D_800BE9C0][index * 4].v.flag =
+    D_800DDD10[D_800BE9C0][index * 4 + 1].v.flag =
+    D_800DDD10[D_800BE9C0][index * 4 + 2].v.flag =
+    D_800DDD10[D_800BE9C0][index * 4 + 3].v.flag = 0;
+    gSP1Triangle(dl++, 0, 2, 1, 0);
+    gSP1Triangle(dl++, 0, 3, 2, 0);
+    gSPSetGeometryMode(dl++, G_SHADING_SMOOTH);
+    D_800DDD58++;
+    return dl;
 }
 
 void func_1517D578(s16 arg0, s16 arg1, s16 arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {

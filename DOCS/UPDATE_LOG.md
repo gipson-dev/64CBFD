@@ -1,5 +1,9 @@
 # Update Log
 
+## Queued textured quad - 2026-12-19
+
+[Note 3344](WORKING_NOTES/3344-game-queued-textured-quad-direct-match-20261219.md) records the direct C match for `func_1517D074`. The production recount leaves 220 Game functions.
+
 ## Capture scanline copy - 2026-12-19
 
 [Note 3343](WORKING_NOTES/3343-game-capture-scanline-direct-match-20261219.md) records the direct C match for `func_15173D00`. The production recount leaves 221 Game functions.
