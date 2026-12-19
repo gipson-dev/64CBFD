@@ -66809,3 +66809,94 @@ game_39750,func_1500D8C8,0x1FC,0x00000000,0x46006506,-,-,Schedule region height 
 game_39750,func_1500D8C8,0x260,0x0C000000,0xE7A40100,R_MIPS_26:osGetCount,-,Separate vertical scale store from clock call,,,false
 game_39750,func_1500D8C8,0x264,0xE7A40100,0x0C000000,-,R_MIPS_26:osGetCount,Separate vertical scale store from clock call,0x00000000,-,false
 game_39750,func_1500D8C8,0x574,0x4503FEE9,0x4503FEE8,-,-,Adjust region loop branch for clock delay slot,,,false
+game_39750,func_1500DE88,0x080,0x4500014B,0x4500014C,-,-,Adjust mode five loop branches,,,false
+game_39750,func_1500DE88,0x08C,0xC43E0040,0x24110003,R_MIPS_LO16:.rodata,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x090,0x3C010000,0xC43E0040,R_MIPS_HI16:.rodata,R_MIPS_LO16:.rodata,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x094,0xA7AE00A8,0x3C010000,-,R_MIPS_HI16:.rodata,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x098,0xAFAF00A0,0xA7AE00A8,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x09C,0xA3B800B7,0xAFAF00A0,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0A0,0xA3B900BC,0xA3B800B7,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0A4,0xC43C0044,0xA3B900BC,R_MIPS_LO16:.rodata,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0A8,0x240E0017,0xC43C0044,-,R_MIPS_LO16:.rodata,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0AC,0x240FFFFF,0x240E0017,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0B0,0x2418FFFF,0x240FFFFF,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0B4,0x2419006C,0x2418FFFF,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0B8,0x3C010000,0x2419006C,R_MIPS_HI16:.rodata,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0BC,0xAFA000A4,0x3C010000,-,R_MIPS_HI16:.rodata,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0C0,0xAFA000AC,0xAFA000A4,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0C4,0xAFA000B0,0xAFA000AC,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0C8,0xA3A000B5,0xAFA000B0,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0CC,0xA3A000B6,0xA3A000B5,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0D0,0xA3A000B9,0xA3A000B6,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0D4,0xA3A000BA,0xA3A000B9,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0D8,0xA7A800C2,0xA3A000BA,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0DC,0xE7BA00C4,0xE7A000DC,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0E0,0xA7A900AA,0xE7A000E0,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0E4,0xA7AA00BE,0xE7A000E4,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0E8,0xA7AB00C0,0xA7A800C2,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0EC,0xA3AC0100,0xE7BA00C4,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0F0,0xA3AD0101,0xA7A900AA,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0F4,0xA3AE0102,0xA7AA00BE,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0F8,0xA3AF0103,0xA7AB00C0,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x0FC,0xA3B80104,0xA3AC0100,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x100,0xA3A00105,0xA3AD0101,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x104,0xA3A00088,0xA3AE0102,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x108,0xA3A00089,0xA3AF0103,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x10C,0xE7BA0094,0xA3B80104,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x110,0xE7BA0098,0xA3A00105,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x114,0xA3B900BD,0xA3A00088,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x118,0xC4360048,0xA3A00089,R_MIPS_LO16:.rodata,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x11C,0x24110003,0xE7BA0094,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x120,0xE7A000DC,0xE7BA0098,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x124,0xE7A000E0,0xA3B900BD,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x128,0xE7A000E4,0xC4360048,-,R_MIPS_LO16:.rodata,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x180,0xE7A000C8,0xE7A000CC,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x184,0xE7A00084,0xE7A000C8,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x18C,0xE7A000CC,0xE7A00084,-,-,Schedule mode five initialization and size stores,,,false
+game_39750,func_1500DE88,0x2FC,0x02036825,0x02037025,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x300,0x35AEC000,0x35CFC000,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x308,0x01C17825,0x01E1C025,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x310,0x01E1C025,0x0301C825,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x318,0xAFB800F8,0xAFB900F8,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x32C,0x0000C812,0x00004012,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x338,0x0321001B,0x0101001B,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x33C,0x00004010,0x00004810,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x340,0x25090050,0x252A0050,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x348,0xA3A900B8,0xA3AA00B8,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x35C,0x27AD0078,0x27AE0078,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x360,0xAFAD0010,0xAFAE0010,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x374,0x00005012,0x00005812,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x380,0x0141001B,0x0161001B,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x384,0x00005810,0x00006010,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x388,0x256C00B4,0x258D00B4,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x390,0xA3AC00B4,0xA3AD00B4,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x3B8,0x00007012,0x00007812,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x3BC,0x31CFFFFF,0x31F8FFFF,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x3C0,0x448F4000,0x44984000,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x3C4,0x05E10004,0x07010004,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x408,0x460A1001,0xE7A200EC,-,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x40C,0xE7A200D4,0x460A1001,-,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x410,0xE7A200EC,0x46000305,-,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x414,0x46000305,0x460E1001,-,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x418,0x460E1001,0xE7A200D4,-,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x428,0x45000003,0x45020004,-,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x42C,0x00000000,0x46006506,-,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x454,0x0000C012,0x0000C812,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x458,0x3319FFFF,0x3328FFFF,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x45C,0x44992000,0x44882000,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x460,0x07210004,0x05010004,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x494,0x0C000000,0xE7B200F4,R_MIPS_26:osGetCount,-,Schedule height selection and clock delay slot,,,false
+game_39750,func_1500DE88,0x498,0xE7B200F4,0x0C000000,-,R_MIPS_26:osGetCount,Schedule height selection and clock delay slot,0x00000000,-,false
+game_39750,func_1500DE88,0x4AC,0x00004012,0x00004812,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x4B0,0x3109FFFF,0x312AFFFF,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x4B4,0x44894000,0x448A4000,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x4B8,0x05210004,0x05410004,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x4F8,0x00005012,0x00005812,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x4FC,0x314BFFFF,0x316CFFFF,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x500,0x448B4000,0x448C4000,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x504,0x05610004,0x05810004,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x560,0x240E00FF,0x240F00FF,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x564,0x240F0001,0x24180001,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x56C,0xAFAF0014,0xAFB80014,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x570,0xAFAE0010,0xAFAF0010,-,-,Rotate temporary registers after mode five flag selection,,,false
+game_39750,func_1500DE88,0x5A8,0x4501FEE0,0x4501FEDF,-,-,Adjust mode five loop branches,,,false

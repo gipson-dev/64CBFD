@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Region emission mode five - 2026-12-19
+
+[Note 3425](WORKING_NOTES/3425-game-region-emission-mode-five-match-20261219.md) records the guarded C match of `func_1500DE88`. Production reached 5,377 / 5,513 (97.53%) with 136 Game differences remaining.
+
 ## Region emission mode four - 2026-12-19
 
 [Note 3424](WORKING_NOTES/3424-game-region-emission-mode-four-match-20261219.md) records the guarded C match of `func_1500D8C8`. Production reached 5,376 / 5,513 (97.51%) with 137 Game differences remaining.

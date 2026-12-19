@@ -7,7 +7,6 @@
 s32 func_1500C2F0();
 s32 func_1500C8D0();
 s32 func_1500CE4C();
-s32 func_1500DE88();
 /* End generated placeholder declarations. */
 
 void func_1500C2A0(void) {
@@ -236,123 +235,164 @@ void func_1500D8C8(u8 *region, f32 density) {
     }
 }
 
-#undef EFFECT_SAMPLE
-
-
-/* Non-matching C placeholders for asm/nonmatchings/game_39750/func_1500DE88.s. */
-s32 func_1500DE88() {
-    return 0;
+#include "libc/string.h"
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+/* Full products select integer ranges. The fractional draws only use the low half. */
+#if defined(__GNUC__)
+static u32 regionProduct(void) {
+    u32 ticks = osGetCount();
+    return ticks * (u32)func_150ADA20();
 }
-// NON-MATCHING: not a bad start..
-// void func_1500DE88(s32 arg0, f32 arg1) {
-//
-//     f32 temp_f0;    // tmp
-//     f32 phi_f10;    // tmp
-//     f32 temp_f12;   // another tmp
-//     f32 temp_f22;   // D_800961B4
-//     f32 temp_f28;   // D_800961B0
-//     f32 temp_f30;   // D_800961AC
-//     struct21 *temp_v0;    // dummy struct
-//     s32 phi_v1;
-//     struct170 tmp;
-//
-//
-//     f32 phi_f24 = func_1514462C(arg0) * arg1 * D_800961A8;
-//
-//     if (phi_f24 > 1.0f) {
-//         tmp.unk48 = 20739;
-//         tmp.unk40 = 0x200005;
-//         tmp.unk57 = 0xFF;
-//         tmp.unk5C = 0xFF;
-//         tmp.unk44 = 0.0f;
-//         tmp.unk4C = 0.0f;
-//         tmp.unk50 = 0.0f;
-//         tmp.unk55 = 0;
-//         tmp.unk56 = 0;
-//         tmp.unk59 = 0;
-//         tmp.unk5A = 0;
-//         tmp.unk7C = 0.0f;
-//         tmp.unk80 = 0.0f;
-//         tmp.unk84 = 0.0f;
-//         tmp.unk62 = 1;
-//         tmp.unk64 = 1.0f;
-//         tmp.unk4A = 300;
-//         tmp.unk5E = 1;
-//         tmp.unk60 = 0xFF;
-//         tmp.unkA0 = 8;
-//         tmp.unkA1 = 6;
-//         tmp.unkA2 = 23;
-//         tmp.unkA3 = -1;
-//         tmp.unkA4 = -1;
-//         tmp.unkA5 = 0;
-//         tmp.unk28 = 0;
-//         tmp.unk29 = 0;
-//         tmp.unk34 = 1.0f;
-//         tmp.unk38 = 1.0f;
-//         tmp.unk5D = 108;
-//
-//         temp_f30 = D_800961AC;
-//         temp_f28 = D_800961B0;
-//         temp_f22 = D_800961B4;
-//
-//         do {
-//             phi_f10 = (u16) (osGetCount() * func_150ADA20()) ;
-//
-//             tmp.unk68 = tmp.unk6C = tmp.unk24 = (phi_f10 * temp_f22 * 600.0f) + 200.0f;
-//
-//             tmp.unk5B = (osGetCount() * func_150ADA20()) % 0x47U + 0x32;
-//             tmp.unk2A = (osGetCount() * func_150ADA20()) % 3U;
-//             tmp.unk2B = (osGetCount() * func_150ADA20()) % 3U;
-//
-//             phi_f10 = (u16) (osGetCount() * func_150ADA20());
-//             tmp.unk2C = ((phi_f10 * temp_f22 * temp_f28) + temp_f30) * tmp.unk24;
-//
-//             phi_f10 = (u16) (osGetCount() * func_150ADA20());
-//             tmp.unk30 = ((phi_f10 * temp_f22 * temp_f28) + temp_f30) * tmp.unk24;
-//
-//             if ((func_150ADA20() & 1) != 0) {
-//                 tmp.unk0 = 0x40;
-//             } else {
-//                 tmp.unk0 = 0;
-//             }
-//
-//             if ((func_150ADA20() & 1) != 0) {
-//                 phi_v1 = 0x80;
-//             } else {
-//                 phi_v1 = 0;
-//             }
-//             tmp.unk98 = phi_v1 | tmp.unk0 | 0xC000 | 0x20000 | 0x800000;
-//             tmp.unk58 = ((osGetCount() * func_150ADA20()) % 0x38U) + 0x50;
-//             tmp.unk54 = ((osGetCount() * func_150ADA20()) % 0x2EU) + 0xB4;
-//             func_15008340(arg0, &tmp.unk70, &tmp.unk78, &tmp.unk1C, &tmp.unk18);
-//
-//             phi_f10 = (u16) (osGetCount() * func_150ADA20());
-//
-//             temp_f0 = tmp.unk1C - tmp.unk18;
-//             tmp.unk8C = (phi_f10 * temp_f22 * (temp_f0 * 0.5f)) + (tmp.unk18 + (temp_f0 * 0.25f));
-//             tmp.unk74 = fabsf(tmp.unk8C - tmp.unk1C);
-//             temp_f0 = fabsf(tmp.unk74 - tmp.unk18);
-//             if (tmp.unk74 < temp_f0) {
-//                 temp_f0 = tmp.unk74;
-//             }
-//
-//             phi_f10 = (u16) (osGetCount() * func_150ADA20());
-//             tmp.unk94 = ((phi_f10 * temp_f22 * 0.75f) + 0.25f) * span;
-//
-//             phi_f10 = (u16) (osGetCount() * func_150ADA20());
-//             temp_f0 = phi_f10 * temp_f22;
-//             tmp.unk88 = (temp_f0 + temp_f0) * D_800961B8;
-//
-//             phi_f10 = (u16) (osGetCount() * func_150ADA20());
-//             tmp.unk90 = (phi_f10 * temp_f22 * D_800961BC) + D_800961C0;
-//             func_1510F800(0);
-//             tmp.unk9C = func_1510FD20(tmp.unk70, tmp.unk78);
-//             temp_v0 = func_15130280(&tmp.unk40, 2, 0, 28, 255, 1);
-//             if (temp_v0 != NULL) {
-//                 memcpy(&temp_v0->unkA8, &tmp.unk24, 28); // memcpy  temp_v0->A8 ?
-//             }
-//             phi_f24 -= 1.0f;
-//         }
-//         while (phi_f24 > 1.0f);
-//     }
-// }
+#define REGION_PRODUCT() regionProduct()
+#else
+#define REGION_PRODUCT() (osGetCount() * (u32)func_150ADA20())
+#endif
+
+typedef struct {
+    u8 reserved[8];
+    f32 bottom;
+    f32 top;
+    u8 pad20[0x4];
+    f32 size;
+    s8 unk28;
+    s8 unk29;
+    s8 variantX;
+    s8 variantY;
+    f32 width;
+    f32 height;
+    f32 scaleX;
+    f32 scaleY;
+    u8 pad3C[0x4];
+    s32 descriptorFlags;
+    s32 unk44;
+    s16 type;
+    s16 lifetime;
+    s32 unk4C;
+    s32 unk50;
+    u8 unk54;
+    u8 unk55;
+    u8 unk56;
+    u8 unk57;
+    u8 unk58;
+    u8 unk59;
+    u8 unk5A;
+    u8 unk5B;
+    u8 unk5C;
+    u8 unk5D;
+    s16 unk5E;
+    s16 unk60;
+    s16 unk62;
+    f32 unk64;
+    f32 sizeX;
+    f32 sizeY;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 velocityX;
+    f32 velocityY;
+    f32 velocityZ;
+    f32 angle;
+    f32 centerY;
+    f32 rate;
+    f32 radius;
+    s32 flags;
+    s32 leaf;
+    s8 unkA0;
+    s8 unkA1;
+    s8 unkA2;
+    s8 unkA3;
+    s8 unkA4;
+    s8 unkA5;
+} RegionEffect5;
+/* Mode 5 submits a descriptor and copies 28 bytes of per-child state on success. */
+void func_1500DE88(u8 *region, f32 density) {
+    f32 lower, upper, span, sample;
+    RegionEffect5 tmp;
+    f32 remaining;
+    remaining = func_1514462C((struct134 *)region) * density * 2e-6f;
+    if (remaining > 1.0f) {
+        tmp.type = 20739;
+        tmp.descriptorFlags = 0x200005;
+        tmp.unk57 = 0xFF;
+        tmp.unk5C = 0xFF;
+        tmp.unk44 = 0;
+        tmp.unk4C = 0;
+        tmp.unk50 = 0;
+        tmp.unk55 = 0;
+        tmp.unk56 = 0;
+        tmp.unk59 = 0;
+        tmp.unk5A = 0;
+        tmp.velocityX = 0.0f;
+        tmp.velocityY = 0.0f;
+        tmp.velocityZ = 0.0f;
+        tmp.unk62 = 1;
+        tmp.unk64 = 1.0f;
+        tmp.lifetime = 300;
+        tmp.unk5E = 1;
+        tmp.unk60 = 0xFF;
+        tmp.unkA0 = 8;
+        tmp.unkA1 = 6;
+        tmp.unkA2 = 23;
+        tmp.unkA3 = -1;
+        tmp.unkA4 = -1;
+        tmp.unkA5 = 0;
+        tmp.unk28 = 0;
+        tmp.unk29 = 0;
+        tmp.scaleX = 1.0f;
+        tmp.scaleY = 1.0f;
+        tmp.unk5D = 108;
+
+        do {
+
+            u8 *child;
+            sample = EFFECT_SAMPLE();
+
+            tmp.size = tmp.sizeX = tmp.sizeY = (sample * (1.0f / 65535.0f) * 600.0f) + 200.0f;
+
+            tmp.unk5B = REGION_PRODUCT() % 0x47U + 0x32;
+            tmp.variantX = REGION_PRODUCT() % 3U;
+            tmp.variantY = REGION_PRODUCT() % 3U;
+
+            sample = EFFECT_SAMPLE();
+            tmp.width = ((sample * (1.0f / 65535.0f) * 0.15f) + 0.3f) * tmp.size;
+
+            sample = EFFECT_SAMPLE();
+            tmp.height = ((sample * (1.0f / 65535.0f) * 0.15f) + 0.3f) * tmp.size;
+
+#if defined(__GNUC__)
+            {
+                s32 first = (func_150ADA20() & 1) ? 64 : 0;
+                s32 second = (func_150ADA20() & 1) ? 128 : 0;
+                tmp.flags = first | second | 0x82C000;
+            }
+#else
+            tmp.flags = ((func_150ADA20() & 1) ? 64 : 0) | ((func_150ADA20() & 1) ? 128 : 0) | 0xC000 |
+                        0x20000 | 0x800000;
+#endif
+            tmp.unk58 = (REGION_PRODUCT() % 0x38U) + 0x50;
+            tmp.unk54 = (REGION_PRODUCT() % 0x2EU) + 0xB4;
+            func_15008340((struct134 *)region, &tmp.x, &tmp.z, &tmp.top, &tmp.bottom);
+
+            span = tmp.top - tmp.bottom;
+            sample = EFFECT_SAMPLE();
+            tmp.y = tmp.centerY = sample * (1.0f / 65535.0f) * (span * 0.5f) + (tmp.bottom + span * 0.25f);
+            upper = fabsf(tmp.centerY - tmp.top);
+            lower = fabsf(tmp.centerY - tmp.bottom);
+            span = lower < upper ? lower : upper;
+            sample = EFFECT_SAMPLE();
+            tmp.radius = (sample * (1.0f / 65535.0f) * 0.75f + 0.25f) * span;
+            sample = EFFECT_SAMPLE();
+            tmp.angle = (sample * (1.0f / 65535.0f) + sample * (1.0f / 65535.0f)) * 3.1415927f;
+            sample = EFFECT_SAMPLE();
+            tmp.rate = sample * (1.0f / 65535.0f) * 0.0100000007f + 0.002f;
+            func_1510F800(0);
+            tmp.leaf = (s32)func_1510FD20(tmp.x, tmp.z);
+            child = func_15130280(&tmp.descriptorFlags, 2, NULL, 28, 255, 1);
+            if (child)
+                memcpy(child + 168, &tmp.size, 28);
+        } while ((remaining -= 1.0f) > 1.0f);
+    }
+}
+
+#undef REGION_PRODUCT
+#undef EFFECT_SAMPLE
