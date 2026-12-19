@@ -1,5 +1,11 @@
 # PC Port Roadmap located in another project folder
 
+## Trigger volume test - 2026-12-19
+
+[Note 3331](WORKING_NOTES/3331-game-trigger-volume-test-match-20261219.md) covers the guard-assisted match for `func_150A1DA0`. The next target is its caller `func_150A11C4`.
+
+Total **5,294 / 5,526 (95.80%)**, Game **4,621 / 4,853 (95.22%)**, zero address drift. **232** Game functions remain.
+
 ## Camera command interpreter - 2026-12-19
 
 [Note 3330](WORKING_NOTES/3330-game-camera-command-interpreter-match-20261219.md) covers the guard-assisted match for `func_15128CB0`. The next unmatched dependency is `func_150A11C4`.

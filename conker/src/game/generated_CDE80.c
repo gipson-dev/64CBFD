@@ -9,11 +9,12 @@ typedef struct {
     s16 origin2;
     s16 radius;
     s16 heightOffset;
-    u8 padA[6];
+    s16 halfDepth;
+    f32 angle0;
     f32 parameter10;
     u8 disabled;
     u8 flags;
-    u8 pad16;
+    u8 heightFlags;
     u8 field17;
     s32 field18;
     s32 field1C;
@@ -255,8 +256,115 @@ s32 func_150A11C4() {
     return 0;
 }
 
-s32 func_150A1DA0(struct127 *arg0, s32 arg1, s32 arg2) {
-    return 0;
+extern f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+extern f32 D_8009F644;
+s32 func_150AD960(s32, s32, s32, s32);
+
+/* Zero means inside the trigger or crossing its plane in the allowed direction.
+ * The distance helpers take signed 16-bit local coordinates. Keep the
+ * intermediate depth in floating point until the second rotation. */
+s32 func_150A1DA0(struct127 *actor, s32 address, s32 expand) {
+    GeneratedCDE80Record *record = (GeneratedCDE80Record *)address;
+    s16 x;
+    s16 y;
+    volatile s16 z; /* Preserve the signed halfword spill across shape tests. */
+    s16 margin;
+    s16 crossingX;
+    s16 oldX, oldY, oldZ;
+    f32 axis, depth, otherAxis, oldDepth;
+    f32 cosine, sine, fraction;
+    f32 ox, oy, oz;
+
+#ifdef __GNUC__
+    /* Retail reads the flag first. Avoid dereferencing a null host pointer. */
+    if (record == 0) return 1;
+#endif
+    if (record->disabled == 1 || actor == 0 || record == 0) return 1;
+    ox = record->origin0;
+    x = actor->x_position - ox;
+    oy = record->origin1;
+    y = actor->y_position - oy;
+    oz = record->origin2;
+    z = actor->z_position - oz;
+    if (expand) {
+        margin = actor->unkE4;
+    } else {
+        margin = 0;
+    }
+    if ((record->heightFlags & 1) && !((s32)actor->y_position - actor->unk180 <= 5.0f)) goto outside;
+
+    switch (record->flags & 3) {
+    case 0: /* Cylinder with optional rotation */
+        if (record->angle0 > D_8009F644 || record->parameter10 > D_8009F644) {
+            cosine = record->coefficient2;
+            sine = record->coefficient1;
+            axis = x;
+            otherAxis = z;
+            x = axis * cosine - otherAxis * sine;
+            depth = otherAxis * cosine + axis * sine;
+            cosine = record->scale;
+            sine = record->coefficient0;
+            z = depth * cosine - y * sine;
+            y = y * cosine + depth * sine;
+        }
+        if (func_150AD960(x, z, 0, 0) < record->radius + margin &&
+            y > 0 && y < record->heightOffset) return 0;
+        break;
+    case 1: /* Sphere */
+        if (func_150AD9A0(x, y, z) < record->radius + margin) return 0;
+        break;
+    case 2: /* Oriented box */
+        cosine = record->coefficient2;
+        sine = record->coefficient1;
+        axis = x;
+        x = axis * cosine - z * sine;
+        if (x < record->radius + margin && x > -record->radius - margin) {
+            depth = z * cosine + axis * sine;
+            cosine = record->scale;
+            sine = record->coefficient0;
+            axis = y;
+            z = depth * cosine - axis * sine;
+            if (z < record->halfDepth + margin && z > -record->halfDepth - margin) {
+                y = axis * cosine + depth * sine;
+                if (y < record->heightOffset && y > 0) return 0;
+            }
+        }
+        break;
+    case 3: /* One-way crossing from negative to nonnegative local Z */
+        oldX = actor->old_x_position - ox;
+        oldY = actor->old_y_position - oy;
+        oldZ = actor->old_z_position - oz;
+        cosine = record->coefficient2;
+        sine = record->coefficient1;
+        axis = x;
+        depth = z;
+        otherAxis = oldX;
+        crossingX = axis * cosine - depth * sine;
+        oldX = otherAxis * cosine - oldZ * sine;
+        depth = depth * cosine + axis * sine;
+        oldDepth = oldZ * cosine + otherAxis * sine;
+        cosine = record->scale;
+        sine = record->coefficient0;
+        axis = y;
+        otherAxis = oldY;
+        z = depth * cosine - axis * sine;
+        oldZ = oldDepth * cosine - otherAxis * sine;
+        if (oldZ >= 0 || z < 0) break;
+        {
+            y = axis * cosine + depth * sine;
+            fraction = (f32)oldZ / (oldZ - z);
+            axis = oldX + fraction * (crossingX - oldX);
+            if (fabsf(axis) < record->radius) {
+                oldY = otherAxis * cosine + oldDepth * sine;
+                axis = oldY + fraction * (y - oldY);
+                if (axis >= 0.0f && axis < record->heightOffset) return 0;
+            }
+        }
+        break;
+    }
+outside:
+    return 1;
 }
 
 u16 func_1000FA64(u16,s16,s16,s16,s32,u16,s16,s32,void*,s32,s32,s32);
