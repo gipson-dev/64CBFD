@@ -62438,3 +62438,90 @@ game_14FF90,func_15124C38,0x4EC,0x44812000,0x44815000,-,-,Preserve camera target
 game_14FF90,func_15124C38,0x4F4,0x46040300,0x460A0300,-,-,Preserve camera target height register allocation addition order and delay scheduling,,,false
 game_14FF90,func_15124C38,0x5E0,0xC60A07B4,0xC60607B4,-,-,Preserve camera target height register allocation addition order and delay scheduling,,,false
 game_14FF90,func_15124C38,0x5F0,0xE7AA0014,0xE7A60014,-,-,Preserve camera target height register allocation addition order and delay scheduling,,,false
+generated_15B5F0,func_1512E140,0x054,0x46062201,0x44806000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x058,0xE7A80048,0x46062201,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x05C,0x8E0505F0,0xE7A80048,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x060,0x30AA0010,0x8E0505F0,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x064,0x1140000A,0x30AA0010,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x068,0x30A30400,0x1140000A,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x06C,0x8E0B036C,0x30A30400,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x070,0x3C0142BE,0x8E0B036C,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x074,0x956C0000,0x3C0142BE,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x078,0x318D0010,0x956C0000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x07C,0x51A00005,0x318D0010,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x080,0xC60E0348,0x51A00005,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x084,0x44817000,0xC6100348,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x088,0x10000002,0x44818000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x08C,0x00000000,0x10000002,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x090,0xC60E0348,0x00000000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x094,0x10600005,0xC6100348,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x098,0x3C013FC0,0x10600005,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x09C,0x44815000,0x3C013FC0,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0A0,0x00000000,0x44815000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0A4,0x460A7382,0x00000000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0A8,0x00000000,0x460A8402,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0AC,0x8E0E0084,0x00000000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0B0,0x30A90040,0x8E0E0084,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0B4,0x31CF0010,0x30A90040,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0B8,0x55E0001A,0x31CF0010,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0BC,0x44806000,0x55E0001A,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0C0,0x8E0203D0,0xC60006F0,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0C4,0x3C014220,0x8E0203D0,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0C8,0xC44C017C,0x3C014220,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0CC,0xC4500180,0xC442017C,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0D0,0x460C803C,0xC4520180,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0D4,0x00000000,0x4602903C,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0D8,0x45020012,0x00000000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0DC,0x44806000,0x45020012,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0E0,0x44819000,0xC60006F0,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0E4,0xC6000354,0x44812000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0E8,0x46126081,0xC6000354,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0EC,0x460E0100,0x46041381,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0F0,0x4604103C,0x46100180,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0F4,0x00000000,0x4606703C,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0F8,0x45020009,0x00000000,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x0FC,0xAFA00044,0x45020009,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x100,0x4602003C,0xAFA00044,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x104,0x24180001,0x460E003C,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x108,0x45020005,0x24180001,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x10C,0xAFA00044,0x45020005,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x110,0x46001381,0xAFA00044,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x114,0x10000002,0x46007401,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x118,0xAFB80044,0x10000002,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x11C,0xAFA00044,0xAFB80044,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x120,0x44806000,0xAFA00044,-,-,Hoist floating zero and schedule lower bound loads in taken delay slots,,,false
+generated_15B5F0,func_1512E140,0x150,0x4600703C,0x4600803C,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x15C,0x460E103C,0x4610103C,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x164,0x46000386,0x46000406,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x168,0x460E103C,0x4610103C,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x174,0x46007006,0x46008006,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x180,0x46007006,0x46008006,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x184,0x46000386,0x46000406,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x194,0xC42E0000,0xC4300000,R_MIPS_LO16:D_800DC004,R_MIPS_LO16:D_800DC004,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1A4,0x44803000,0x44804000,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1AC,0xE606025C,0xE608025C,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1B4,0xE7AE0048,0xE7B00048,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1CC,0x44807000,0x44808000,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1E0,0x44807000,0x44808000,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1F4,0x44814000,0x44815000,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1F8,0xC44A0018,0xC4520018,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x1FC,0xC4500180,0xC4440180,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x200,0x46105481,0x46049181,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x204,0x4612403C,0x4606503C,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x28C,0x44812000,0x44814000,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x290,0x44057000,0x44058000,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x298,0xE7A40010,0xE7A80010,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x29C,0xC60607B4,0xC61207B4,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2AC,0xE7A60014,0xE7B20014,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2B8,0xC60A03B8,0xC60403B8,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2C0,0x44057000,0x44058000,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2C4,0xE7AA0010,0xE7A40010,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2C8,0xC61007B4,0xC60A07B4,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2D4,0xE7B00014,0xE7AA0014,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2DC,0xC7A80048,0xC7A60048,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2E8,0x46080480,0x46060200,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2EC,0xE61202FC,0xE60802FC,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2F4,0x46001101,0x46001481,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x2F8,0xE6040344,0xE6120344,-,-,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x31C,0xC4260000,0xC4240000,R_MIPS_LO16:D_800A3720,R_MIPS_LO16:D_800A3720,Preserve vertical camera offset float register allocation,,,false
+generated_15B5F0,func_1512E140,0x324,0x46003032,0x46002032,-,-,Preserve vertical camera offset float register allocation,,,false

@@ -1,5 +1,14 @@
 # Working Notes
 
+## Camera vertical offset - 2026-12-18
+
+[Note 3328](WORKING_NOTES/3328-game-camera-vertical-offset-match-20261218.md) covers `func_1512E140` in `generated_15B5F0.c`.
+
+Total **5,291 / 5,526 (95.75%)**, Game **4,618 / 4,853 (95.16%)**, zero address drift. **235** Game functions remain.
+
+- [x] Recover the vertical offset helper and compare both initial stack flag values.
+- [ ] Reconstruct the camera update `func_1512E8E0` and check vertical smoothing during gameplay.
+
 ## Camera mode selection - 2026-12-18
 
 [Note 3327](WORKING_NOTES/3327-game-camera-mode-selection-match-20261218.md) covers `func_1512FE00` in `generated_15BD90.c`.
