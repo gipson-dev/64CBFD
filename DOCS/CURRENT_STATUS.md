@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Animation timeline - 2026-12-19
+
+[Note 3337](WORKING_NOTES/3337-game-animation-timeline-direct-match-20261219.md) records a direct 287-word IDO match for `func_1507BDB0`. The recount leaves 227 Game functions.
+
 ## Frame timing - 2026-12-19
 
 [Note 3335](WORKING_NOTES/3335-game-frame-timing-match-20261219.md) records the guarded match for `func_15019F20`. The production recount leaves 228 Game functions.

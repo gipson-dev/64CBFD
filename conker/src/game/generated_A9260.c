@@ -52,13 +52,15 @@ typedef struct {
     f32 unk960;
 } DimensionCameraA9260;
 
+/* Advance the animation timeline and detect sequence changes made by callbacks. */
 void func_1507BDB0(struct197 *input, f32 step, struct127 *actor, s32 mode) {
-    AnimationTimelineA9260 *state = (AnimationTimelineA9260 *)input;
     f32 frame;
-    f32 result;
     u32 flags;
+    u8 changed;
+    f32 delta;
     s32 sequence;
-    u8 changed = 0;
+    f32 result;
+    AnimationTimelineA9260 *state = (AnimationTimelineA9260 *)input;
 
     if (state->sequence == 0) {
         return;
@@ -77,18 +79,22 @@ void func_1507BDB0(struct197 *input, f32 step, struct127 *actor, s32 mode) {
     if (D_800BEA0C != 0) {
         step = 0.0f;
     }
-    frame = state->rate * step;
-    if (state->end < frame) {
+    delta = state->rate * step;
+    if (state->end < delta) {
         frame = state->end + state->frame;
     } else {
+        frame = delta;
         frame += state->frame;
     }
     flags = state->flags & 0x8000;
     if (actor != NULL) {
+        flags |= actor->unkF4 & 0xE;
         actor->unk1FC &= ~4;
         D_800C3E78 = ((s32)actor - (s32)D_800CC2D0) / 0x32C;
-        flags |= actor->unkF4 & 0xE;
         D_800D154C = actor;
+    }
+    changed = 0;
+    if (actor != NULL) {
         if (((&D_800C35EA)[mode] != 1) || (D_800C365E[mode] != 0)) {
             result = func_1506AD30(D_800D154C, frame, 0);
             if (result != 0.0f) {

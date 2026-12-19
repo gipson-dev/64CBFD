@@ -1,5 +1,9 @@
 # Working Notes
 
+## Animation timeline - 2026-12-19
+
+[Note 3337](WORKING_NOTES/3337-game-animation-timeline-direct-match-20261219.md) records a direct 287-word IDO match for `func_1507BDB0`. The recount leaves 227 Game functions.
+
 ## Visibility prefix tree - 2026-12-19
 
 [Note 3336](WORKING_NOTES/3336-game-visibility-prefix-tree-private-20261219.md) records two private C variants and the remaining shared-frame mismatch.
