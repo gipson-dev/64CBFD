@@ -1,5 +1,9 @@
 # Working Notes
 
+## Visibility prefix tree - 2026-12-19
+
+[Note 3336](WORKING_NOTES/3336-game-visibility-prefix-tree-private-20261219.md) records two private C variants and the remaining shared-frame mismatch.
+
 ## Frame timing - 2026-12-19
 
 [Note 3335](WORKING_NOTES/3335-game-frame-timing-match-20261219.md) records the guarded match for `func_15019F20`. The production recount leaves 228 Game functions.
