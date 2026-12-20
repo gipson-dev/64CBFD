@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension radius doubling - 2026-12-20
+
+[Note 3475](WORKING_NOTES/3475-game-dimension-state-radius-20261220.md) records five recovered branch destinations and 128 additional camera and state checks for `func_1507C3E0`.
+
 ## Actor dimension output block - 2026-12-20
 
 [Note 3474](WORKING_NOTES/3474-game-dimension-publish-block-20261220.md) records six branches to the retail output block, 108 matching body words and expanded stack checks for `func_1507C3E0`.
