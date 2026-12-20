@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension call sites - 2026-12-20
+
+[Note 3478](WORKING_NOTES/3478-game-dimension-call-sites-20261220.md) records 13 verified direct call sites and 27 complete height-caller scenarios per implementation.
+
 ## Actor dimension list caller - 2026-12-20
 
 [Note 3477](WORKING_NOTES/3477-game-dimension-list-caller-20261220.md) records the original signature, 122 matching body words and 96 list scenarios per implementation of `func_1507C3E0`.
