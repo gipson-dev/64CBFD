@@ -125,8 +125,200 @@ s32 func_150BBB5C() {
     return 0;
 }
 
-s32 func_150BC488() {
-    return 0;
+extern f32 D_8009FEBC, D_8009FEC0, D_8009FEC4, D_8009FEC8, D_8009FECC, D_8009FED0, D_8009FED4, D_8009FED8, D_8009FEDC, D_8009FEE0;
+u8 *func_151DA6F8(void *, void *, f32, s16, s32, f32, s32, s32,
+                  f32, f32, s32, s32, s32, s16, s16, s32, s32, s32);
+
+/* Type 32 must be checked before the active word. The caller ignores v0.
+ * A failed factory call stops only the first burst, leaving both later passes active. */
+s32 func_150BC488(u8 *actor) {
+    f32 width;
+    f32 speed, sine;
+    s32 count;
+    s32 coin;
+    ActorEmitterDescriptorE8C10 packet;
+    f32 pitchCos;
+    f32 sample;
+    f32 retainedStack[2];
+    f32 offsetX, offsetZ;
+    f32 trailSpeed;
+    f32 sizeDraw;
+    f32 cosine;
+    f32 retainedStack2;
+    f32 trailSin;
+    f32 xComponent;
+    f32 trailCos;
+    f32 zComponent;
+    f32 verticalScale;
+    f32 position[3], velocity[3];
+    f32 retainedStack3;
+    f32 radius;
+    f32 radialSpeed;
+    f32 endSize;
+    f32 widthScale;
+    s16 heading;
+    s16 pitch;
+    s16 trailAngle;
+    s32 remaining;
+    s32 activeOrCount;
+    s8 index;
+    s32 durationDraw;
+    s32 alphaDraw;
+    u8 angle;
+
+    if (actor[4] != 0x20) {
+        return 1;
+    }
+    if ((actor != NULL) && (*(s32 *)actor != 0)) {
+        width = (f32) *(s16 *)(actor + 0xE4);
+        remaining = (func_150ADA20() & 3) + 6;
+        packet.resource = 1;
+        packet.flags = 0x29E9;
+        packet.field58 = 0;
+        packet.field5C = 0;
+        packet.field60 = 0xFF;
+        packet.field61 = 1;
+        packet.field62 = 0;
+        packet.field63 = 2;
+        packet.field64 = 0;
+        packet.field65 = 0;
+        packet.field66 = 0;
+        packet.field67 = 0;
+        packet.field68 = 0;
+        packet.field6A = 0;
+        packet.owner = 0;
+        packet.field70 = 0;
+        packet.field72 = 0x20;
+        packet.field74 = 7;
+        activeOrCount = 1;
+        packet.scale[0] = 1.0f;
+        packet.scale[1] = 1.0f;
+        packet.scale[2] = 1.0f;
+        packet.field04 = D_8009FEBC;
+        packet.field48 = 0.0f;
+        packet.field4C = -1.5f;
+        if (remaining != 0) {
+            do {
+                void *created;
+                angle = func_150ADA20();
+                sample = func_151423D8(angle);
+                cosine = func_151423D8(angle - 0x40);
+                radius = func_150ADA68() * width;
+                offsetX = sample * radius;
+                offsetZ = -cosine * radius;
+                angle = func_150ADA20();
+                sample = func_151423D8(angle);
+                cosine = func_151423D8(angle - 0x40);
+                radialSpeed = (func_150ADA68() * 4.0f) + 4.0f;
+                xComponent = cosine * radialSpeed;
+                zComponent = sample * radialSpeed;
+                verticalScale = *(f32 *)(actor + 0x20) * D_8009FEC0;
+                sample = (func_150ADA68() * D_8009FEC4) + D_8009FEC8;
+                endSize = (func_150ADA68() * D_8009FECC) + D_8009FED0;
+                packet.field08 = sample;
+                packet.field0C = endSize;
+                packet.field00 = (sample + endSize) * 0.5f;
+                packet.rotation[0] = func_150ADA68() * 360.0f;
+                packet.rotation[1] = func_150ADA68() * 360.0f;
+                packet.rotation[2] = func_150ADA68() * 360.0f;
+                packet.position[0] = *(f32 *)(actor + 0x14) + offsetX;
+                packet.position[1] = *(f32 *)(actor + 0x18);
+                packet.position[2] = *(f32 *)(actor + 0x1C) + offsetZ;
+                packet.velocity[0] = xComponent;
+                packet.velocity[1] = verticalScale;
+                packet.velocity[2] = zComponent;
+                packet.field40 = 25.0f - (func_150ADA68() * 50.0f);
+                packet.field44 = 25.0f - (func_150ADA68() * 50.0f);
+                packet.duration = (func_150ADA20() & 0x3F) + 0x64;
+                created = func_15132A4C(&packet, 3, 0xFF, 0, 0xFF, 0);
+                remaining -= 1;
+                if (!created) {
+                    activeOrCount = 0;
+                }
+            } while (remaining && activeOrCount);
+        }
+
+        activeOrCount = (func_150ADA20() & 3) + 2;
+        if (activeOrCount > 0) {
+            widthScale = D_8009FED4;
+            verticalScale = D_8009FED8;
+            do {
+                trailSpeed = (func_150ADA68() * 7.0f) + 7.0f;
+                trailAngle = func_150ADA20() & 0xFF;
+                trailSin = func_151423D8(trailAngle);
+                trailCos = func_151423D8(trailAngle - 0x40);
+                position[0] = *(f32 *)(actor + 0x14);
+                position[1] = *(f32 *)(actor + 0x18) + (func_150ADA68() * 5.0f);
+                position[2] = *(f32 *)(actor + 0x1C);
+                velocity[0] = trailCos * trailSpeed;
+                velocity[1] = 0.0f;
+                velocity[2] = trailSin * trailSpeed;
+                durationDraw = func_150ADA20();
+                alphaDraw = func_150ADA20();
+                sizeDraw = func_150ADA68();
+                func_151DA6F8(position, velocity, verticalScale,
+                              (s16) ((durationDraw & 7) + 0x19), (alphaDraw & 0x7F) + 0x80,
+                              (sizeDraw * widthScale * width) + 5.0f, (func_150ADA20() & 1) + 2,
+                              0, 1.0f, 1.0f, 1, 1, 0, 0x10, 0xF, 0, 0xFF, 0);
+                activeOrCount -= 1;
+            } while (activeOrCount != 0);
+        }
+
+        coin = func_150ADA20();
+        count = (func_150ADA20() & 1) + (coin & 1);
+        if (count != 0) {
+            packet.resource = 0;
+            packet.duration = (func_150ADA20() & 0xF) + 0x10;
+            packet.field04 = D_8009FEDC;
+            packet.rotation[0] = *(f32 *)(actor + 0xB8);
+            packet.rotation[1] = *(f32 *)(actor + 0x40);
+            packet.rotation[2] = *(f32 *)(actor + 0xC4);
+            packet.scale[0] = 1.0f;
+            packet.scale[1] = 1.0f;
+            packet.scale[2] = 1.0f;
+            packet.field48 = 0.0f;
+            packet.field4C = D_8009FEE0;
+            packet.flags = 0x39E8;
+            packet.position[0] = *(f32 *)(actor + 0x14);
+            packet.position[1] = *(f32 *)(actor + 0x18);
+            packet.position[2] = *(f32 *)(actor + 0x1C);
+            packet.field00 = *(f32 *)(actor + 0x14C) * 20.0f;
+            packet.field08 = 2.0f * *(f32 *)(actor + 0x14C);
+            packet.field58 = 0;
+            packet.field5C = 0;
+            packet.field60 = 0xFF;
+            packet.field61 = 1;
+            packet.field62 = 0;
+            packet.field63 = 0;
+            packet.field64 = 0;
+            packet.field65 = 0;
+            packet.field66 = 0;
+            packet.field67 = 0;
+            packet.field68 = 0;
+            packet.field6A = 0;
+            packet.owner = 0;
+            packet.field70 = 0;
+            packet.field72 = 0x10;
+            packet.field74 = 0xF;
+            packet.field0C = packet.field08;
+            for (index = 0; index < count; index++) {
+                speed = (func_150ADA68() * 5.0f) + 8.0f;
+                heading = func_150ADA20() & 0x7F;
+                pitch = 0x20 - ((u32)func_150ADA20() & 0x3F);
+                sine = func_151423D8(heading);
+                xComponent = func_151423D8(heading - 0x40);
+                zComponent = func_151423D8(pitch);
+                pitchCos = func_151423D8(pitch - 0x40);
+                radius = speed * zComponent;
+                packet.velocity[0] = radius * xComponent;
+                packet.velocity[1] = -speed * pitchCos;
+                packet.velocity[2] = radius * sine;
+                packet.field40 = 30.0f - (func_150ADA68() * 60.0f);
+                packet.field44 = 30.0f - (func_150ADA68() * 60.0f);
+                func_15132A4C(&packet, 3, 0xFF, 0, 0xFF, 0);
+            }
+        }
+    }
 }
 
 /* Try one particle on either side of a type-32 actor. The caller ignores v0. */

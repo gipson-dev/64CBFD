@@ -1,5 +1,9 @@
 # Documentation
 
+## Type-32 actor bursts - 2026-12-19
+
+[Note 3449](WORKING_NOTES/3449-game-type32-burst-match-20261219.md) records the direct C match of `func_150BC488`. Production reached 5,401 / 5,513 (97.97%) with 112 Game differences remaining.
+
 ## Paired emitters - 2026-12-19
 
 [Note 3448](WORKING_NOTES/3448-game-paired-emitters-match-20261219.md) records the guarded C match of `func_150BD070`. Production reached 5,400 / 5,513 (97.95%) with 113 Game differences remaining.
