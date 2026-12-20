@@ -1783,16 +1783,18 @@ void func_1506FF50(s32 arg0) {
     func_151AB930((u8 *)D_800D154C);
 }
 
+void func_150CBF80(u8 *actor, u8 index, s32 group, u8 alpha);
+
 void func_1506FF78(s32 arg0) {
-    func_150CBF80(D_800D154C, 0, 1, 0xFF);
+    func_150CBF80((u8 *)D_800D154C, 0, 1, 0xFF);
 }
 
 void func_1506FFAC(s32 arg0) {
-    func_150CBF80(D_800D154C, 1, 1, 0xFF);
+    func_150CBF80((u8 *)D_800D154C, 1, 1, 0xFF);
 }
 
 void func_1506FFE0(s32 arg0) {
-    func_150CBF80(D_800D154C, 2, 1, 0xFF);
+    func_150CBF80((u8 *)D_800D154C, 2, 1, 0xFF);
 }
 
 void func_15070014(s32 arg0) {

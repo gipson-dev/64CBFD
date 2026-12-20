@@ -23,8 +23,174 @@ typedef struct {
 
 extern f32 D_800BE9A4;
 
-s32 func_150CBF80() {
-    return 0;
+typedef struct HeightResult71820 HeightResult71820;
+struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+};
+
+typedef struct {
+    u8 kind;
+    s16 flags, lifetime;
+    s32 field08, field0C;
+    u8 rgba[4];
+    f32 scaleX, scaleY;
+    f32 x, y, z;
+    f32 dx, dy, dz;
+    f32 scaleDX, scaleDY, scaleDZ;
+    u32 mode;
+    u8 field44, field45, field46, field47;
+    u8 tail[16];
+} SurfaceFlash;
+
+typedef struct {
+    s16 red, green, blue, alpha, pad;
+} SurfaceColor;
+
+typedef struct { f32 x, y, z; } FlashPoint;
+typedef struct {
+    u8 kind, joint;
+    f32 offset[3];
+    u8 alpha, alphaRange;
+    s16 delay, delayRange;
+    f32 scale, scaleRange, rate, rateRange;
+    s16 yaw;
+} FlashPreset;
+typedef struct {
+    FlashPoint origin;
+    s8 active, variant;
+    f32 radius;
+    s32 count;
+    s16 lifetime, fade;
+    f32 fadeStep;
+    s16 duration;
+    f32 step, phase;
+    s8 field2C, field2D;
+} FlashRing;
+
+extern FlashPreset D_800A0640[];
+extern f32 D_800A06C4, D_800A06C8;
+void func_1504715C(HeightResult71820 *, void *);
+void func_15143134(f32 *, f32 *, u8 *);
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+void *func_150C88D0(FlashRing *, s32, u8, s32);
+void func_151D5404(f32 *, f32, f32, f32, s32, s32, s32, s32);
+void func_150CCD90(f32, f32 *, f32 *, f32 *);
+void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, void *, u8);
+u8 *func_1513D668(void *, s32, u8, u8, u8, u8, s16, f32, f32, s32, void *, u8, s32, u8, s32);
+void *memcpy(void *, const void *, unsigned int);
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+
+/* Project a joint offset onto the surface and emit its flash, ring and particles. */
+void func_150CBF80(u8 *actor, u8 index, s32 group, u8 alpha) {
+    FlashPoint point;
+    FlashPreset *preset;
+    f32 red, green, blue;
+    u8 r, g, b;
+    HeightResult71820 surface;
+    f32 start[3];
+    GeneratedF9430MotionRecord motion;
+    SurfaceFlash flash;
+    u8 *created;
+    SurfaceColor colors[4];
+    f32 ringSpan;
+    FlashRing ring;
+    s32 pad68; /* Keep the RGB triplet at its retail stack offset. */
+    s16 duration;
+    u8 tint[3];
+
+    if (actor == NULL || *(void **)(actor + 0x1D4) == NULL) return;
+    func_1504715C(&surface, actor);
+    preset = &D_800A0640[index];
+    func_15143134(preset->offset, (f32 *)&point, *(u8 **)(actor + 0x1D4) + preset->joint * 64);
+    start[0] = point.x;
+    start[1] = point.y + 200.0f;
+    start[2] = point.z;
+    if (!func_15046C80(start, 0, point.y - 2000.0f, &surface)) return;
+    point.y = surface.height;
+    func_150CCD90(point.z, &red, &green, &blue);
+    r = red;
+    g = green;
+    b = blue;
+    colors[0].red = r;
+    colors[0].green = g;
+    colors[0].blue = b;
+    colors[0].alpha = 255;
+    colors[0].pad = 0;
+    colors[1].red = r;
+    colors[1].green = g;
+    colors[1].blue = b;
+    colors[1].alpha = 255;
+    colors[1].pad = 0;
+    colors[2].red = r;
+    colors[2].green = g;
+    colors[2].blue = b;
+    colors[2].alpha = 255;
+    colors[2].pad = 0;
+    colors[3].red = r;
+    colors[3].green = g;
+    colors[3].blue = b;
+    colors[3].alpha = 255;
+    colors[3].pad = 0;
+    flash.kind = preset->kind;
+    flash.flags = 0x2601;
+    flash.lifetime = (u32)func_150ADA20() % 51 + 132;
+    flash.field08 = 0;
+    flash.field0C = 0;
+    flash.rgba[0] = 255;
+    flash.rgba[1] = 255;
+    flash.rgba[2] = 255;
+    flash.rgba[3] = 255;
+    flash.scaleX = flash.scaleY = func_150ADA68() * preset->scaleRange + preset->scale;
+    flash.scaleDZ = flash.scaleDY = flash.scaleDX = 1.0f;
+    flash.x = point.x;
+    flash.y = point.y + 10.0f;
+    flash.mode = 0x1C0001;
+    flash.z = point.z;
+    flash.dz = flash.dy = flash.dx = 0.0f;
+    flash.field44 = (u32)func_150ADA20() % (preset->alphaRange + 1) + preset->alpha;
+    flash.field45 = 255;
+    flash.field46 = 0;
+    flash.field47 = 6;
+    motion.threshold = flash.lifetime - (u32)func_150ADA20() % (preset->delayRange + 1) - preset->delay;
+    motion.rate = (func_150ADA68() * preset->rateRange + preset->rate) * flash.scaleX;
+    created = func_1513D668(&flash, (s32)colors, 0, 24, 0, 0,
+                           (*(u16 *)(actor + 0x7A) >> 8) + preset->yaw,
+                           500.0f, 500.0f, 0, surface.vertices, 1, 8, alpha, group);
+    if (created != NULL) memcpy(created + 0x128, &motion, sizeof(motion));
+    /* The first particle has a fixed lifetime but still consumes a random draw. */
+    duration = (u32)func_150ADA20() % 1 + 41;
+    func_1514C678(point.x, point.y, point.z, func_150ADA68() * 50.0f + 80.0f,
+                  0, 255, duration, 17, 0, 0.0f, NULL, alpha);
+    ringSpan = D_800A06C4;
+    ring.origin = point;
+    ring.active = 1;
+    ring.variant = -1;
+    ring.radius = D_800A06C8;
+    ring.count = 12;
+    ring.lifetime = 40;
+    ring.fade = 30;
+    ring.fadeStep = ringSpan / (ring.lifetime - ring.fade);
+    ring.duration = 25;
+    ring.step = ringSpan / ring.duration;
+    ring.phase = 0.0f;
+    ring.field2C = -1;
+    ring.field2D = -1;
+    func_150C88D0(&ring, 0, 255, 1);
+    /* The first particle has a fixed lifetime but still consumes a random draw. */
+    duration = (u32)func_150ADA20() % 14 + 15;
+    tint[0] = r;
+    tint[1] = g;
+    tint[2] = b;
+    func_1514C678(point.x, point.y, point.z, func_150ADA68() * 70.0f + 70.0f,
+                  0, 255, duration, 18, 0, 0.0f, tint, alpha);
+    func_151D5404((f32 *)&point, 500.0f, 5000.0f, 1.0f / 5000.0f, 12, 15, 255, 0);
 }
 
 /* Note 527: flag-gated motion threshold and paired accumulator update. */

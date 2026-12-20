@@ -67503,3 +67503,57 @@ generated_F8590,func_150CB1F4,0x270,0x30E400FF,0xA3A700F1,-,-,Schedule FCSR rest
 generated_F8590,func_150CB1F4,0x274,0x44CEF800,0x30E400FF,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
 generated_F8590,func_150CB1F4,0x278,0x24010001,0x8FA90134,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
 generated_F8590,func_150CB1F4,0x27C,0xA3A700F1,0x24010001,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
+generated_F9430,func_150CBF80,0x084,0x3C014348,0xC7AE0178,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x088,0x44813000,0x3C014348,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x08C,0x3C0144FA,0x44813000,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x090,0xC7AE0178,0x3C0144FA,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x098,0xC7A40174,0x46067200,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x09C,0x46067200,0xC7A40174,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x0A4,0x27A40130,0x46107481,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x0A8,0x46107481,0xE7A80134,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x0AC,0xE7A80134,0x27A40130,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x0B4,0x27A7013C,0x44069000,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x0B8,0x44069000,0x27A7013C,-,-,Schedule independent surface probe setup,,,false
+generated_F9430,func_150CBF80,0x0D0,0xC7AC017C,0xE7AE0178,-,-,Schedule independent surface height store and RGB pointers,,,false
+generated_F9430,func_150CBF80,0x0D4,0x27A5016C,0xC7AC017C,-,-,Schedule independent surface height store and RGB pointers,,,false
+generated_F9430,func_150CBF80,0x0D8,0x27A60168,0x27A5016C,-,-,Schedule independent surface height store and RGB pointers,,,false
+generated_F9430,func_150CBF80,0x0DC,0x27A70164,0x27A60168,-,-,Schedule independent surface height store and RGB pointers,,,false
+generated_F9430,func_150CBF80,0x0E4,0xE7AE0178,0x27A70164,-,-,Schedule independent surface height store and RGB pointers,,,false
+generated_F9430,func_150CBF80,0x288,0x30E400FF,0x44CEF800,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x290,0xA7A200A4,0x30E400FF,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x294,0xA7A300A6,0xA7A200A4,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x298,0xA7A400A8,0xA7A300A6,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x29C,0xA7AF00AA,0xA7A400A8,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2A0,0xA7A000AC,0xA7AF00AA,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2A4,0xA7A200AE,0xA7A000AC,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2A8,0xA7A300B0,0xA7A200AE,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2AC,0xA7A400B2,0xA7A300B0,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2B0,0xA7B800B4,0xA7A400B2,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2B4,0xA7A000B6,0xA7B800B4,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2B8,0xA7A200B8,0xA7A000B6,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2BC,0xA7A300BA,0xA7A200B8,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2C0,0xA7A400BC,0xA7A300BA,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2C4,0xA7B900BE,0xA7A400BC,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2C8,0xA7A000C0,0xA7B900BE,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2CC,0xA7A200C2,0xA7A000C0,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2D0,0xA7A300C4,0xA7A200C2,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2D4,0xA7A400C6,0xA7A300C4,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2D8,0xA7A800C8,0xA7A400C6,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2DC,0xA7A000CA,0xA7A800C8,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2E0,0x920A0000,0xA7A000CA,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x2E4,0x44CEF800,0x920A0000,-,-,Schedule independent FCSR restore and vertex color stores,,,false
+generated_F9430,func_150CBF80,0x52C,0x27B80174,0x27A40070,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x530,0x8F010000,0x27B80174,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x534,0x27A40070,0x8F010000,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x53C,0xAC810000,0x24190019,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x540,0x8F0F0004,0xAC810000,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x544,0x24190019,0x8F0F0004,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x54C,0xAC8F0004,0x44992000,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x550,0x8F010008,0xAC8F0004,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x554,0x44992000,0x8F010008,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x55C,0xAC810008,0x44805000,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x560,0x3C010000,0xAC810008,R_MIPS_HI16:D_800A06C8,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x564,0xC4280000,0x3C010000,R_MIPS_LO16:D_800A06C8,R_MIPS_HI16:D_800A06C8,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x568,0x44805000,0xC4280000,-,R_MIPS_LO16:D_800A06C8,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x570,0xE7A80080,0x24080001,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F9430,func_150CBF80,0x574,0x24080001,0xE7A80080,-,-,Schedule independent ring copy and fade calculations,,,false

@@ -1,5 +1,9 @@
 # Update Log
 
+## Joint surface effect - 2026-12-19
+
+[Note 3443](WORKING_NOTES/3443-game-joint-surface-effect-match-20261219.md) records the guarded C match of `func_150CBF80`. Production reached 5,395 / 5,513 (97.86%) with 118 Game differences remaining.
+
 ## Tinted surface flash - 2026-12-19
 
 [Note 3442](WORKING_NOTES/3442-game-tinted-surface-flash-match-20261219.md) records the guarded C match of `func_150CB1F4`. Production reached 5,394 / 5,513 (97.84%) with 119 Game differences remaining.
