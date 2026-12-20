@@ -163,9 +163,193 @@ void func_15096D08(void) {
     }
 }
 
-s32 func_15096D78() {
+extern s32 D_800D3840, D_80089520;
+extern u8 D_800C365C;
+extern struct127 D_800CC2D0[];
+extern s32 D_800DC310[][26];
+extern f32 D_800D2DB0;
+s32 func_15123934(struct108 *, s32, s32, s32, s32);
+s32 func_151239CC(struct108 *, s32);
+void func_1512A390(void *);
+void func_1512D748(struct108 *, s32, s32);
+void func_151254F4(struct108 *, s32);
+void func_15124770(struct108 *, s32);
+void func_1512868C(struct108 *);
+s32 func_15084000(s32);
+
+#define CAMERA_FIELD(type, offset) (*(type *)((u8 *)camera + (offset)))
+#define CAMERA_FIXED(value) ((value) * (1.0f / 65536.0f))
+
+/* Dispatch camera script commands. The first two words precede the operands. */
+s32 func_15096D78(s32 view, s32 command, s32 *p) {
+    CameraShiftC3E20 *camera = &D_800DBFF0[view];
+    CameraQueryPoint *point;
+    CameraQueryPoint *dest;
+
+    if (view > D_80082FA0) return 0;
+    switch (command) {
+    case 12:
+        D_800D2DC0[p[2]].restore = camera->value37C;
+        D_800D2DC0[p[2]].view = view;
+        D_800D2DC0[p[2]].point = p[3];
+        D_800D2DC0[p[2]].timer = p[4];
+        D_800D2DC0[p[2]].state = 1;
+        if (D_800D3840 >= 6) D_800D2DC0[p[2]].flags = p[5];
+        else D_800D2DC0[p[2]].flags = 0;
+        if (D_800D3840 >= 7) D_800D2DC0[p[2]].scale = CAMERA_FIXED(p[6]);
+        else D_800D2DC0[p[2]].scale = 1.0f;
+        if (!func_150969A0(p[2])) {
+            func_15096A68(p[2]);
+            return 0;
+        }
+        break;
+    case 4:
+        func_15123934((struct108 *)camera, p[2], p[3], p[4], 17);
+        return 1;
+    case 5:
+        func_151239CC((struct108 *)camera, 17);
+        return 1;
+    case 6:
+        if (p[2]) CAMERA_FIELD(s32, 0x84) |= p[3];
+        else CAMERA_FIELD(s32, 0x84) &= ~p[3];
+        return 1;
+    case 8:
+        if (CAMERA_FIELD(u8 *, 0x3D4)[0x120] == 0) {
+            CAMERA_FIELD(f32, 0x374) = p[2];
+            CAMERA_FIELD(f32, 0x34C) = p[3];
+            CAMERA_FIELD(f32, 0x348) = p[3];
+        }
+        return 1;
+    case 7:
+        CAMERA_FIELD(s16, 0x1E0) = p[2];
+        CAMERA_FIELD(s16, 0x1B4) = p[3];
+        return 1;
+    case 9:
+        CAMERA_FIELD(s32, 0x134) = p[2];
+        return 1;
+    case 10:
+        point = D_800DC020;
+        point = (p[2] & 0xFFF) + point;
+        D_800D2DB4 = 1;
+        D_800DBFF4[view] = 3;
+        D_800C3600.active = 1;
+        D_800C3600.word04 = 0;
+        D_800C3600.x = point->x;
+        D_800C3600.y = point->y;
+        D_800C3600.z = point->z;
+        D_800C3600.value20 = point->value14;
+        D_800C3600.value24 = point->value0C;
+        D_800C3600.value28 = point->value10;
+        D_800C3600.zero08 = 0.0f;
+        D_800C365C = 0;
+        func_1512D560((u8 *)camera, 5, NULL);
+        func_1512D560((u8 *)camera, 7, &D_800C3600);
+        D_800CC2D0[0].unk25C |= 0x200;
+        return 0;
+    case 11:
+        func_1512D560((u8 *)camera, 6, NULL);
+        D_800D2DB4 = 0;
+        D_800CC2D0[0].unk25C &= ~0x200;
+        break;
+    case 14:
+        camera->origin.unk0 = p[2];
+        camera->origin.unk4 = p[3];
+        camera->origin.unk8 = p[4];
+        CAMERA_FIELD(f32, 0x2BC) = p[2];
+        camera->value2C0 = p[3];
+        CAMERA_FIELD(f32, 0x2C4) = p[4];
+        camera->target.unk0 = p[5];
+        camera->target.unk4 = p[6];
+        camera->target.unk8 = p[7];
+        CAMERA_FIELD(f32, 0x358) = camera->target.unk4;
+        func_1512A390(camera);
+        return 0;
+    case 2:
+        camera->target.unk0 = p[2];
+        camera->target.unk4 = p[3];
+        camera->target.unk8 = p[4];
+        CAMERA_FIELD(f32, 0x358) = camera->target.unk4;
+        func_1512A390(camera);
+        return 0;
+    case 3:
+        camera->origin.unk0 = p[2];
+        camera->origin.unk4 = p[3];
+        camera->origin.unk8 = p[4];
+        break;
+    case 15:
+        CAMERA_FIELD(f32, 0x198) = p[2];
+        if (D_800D3840 == 4) CAMERA_FIELD(f32, 0x194) = p[3];
+        break;
+    case 16:
+        CAMERA_FIELD(f32, 0x190) = p[2];
+        if (D_800D3840 == 4) CAMERA_FIELD(f32, 0x18C) = p[3];
+        break;
+    case 17:
+        if (D_800D3840 == 5 && p[4]) {
+            func_1512D748((struct108 *)camera, p[2], p[3]);
+            return 1;
+        }
+        if (D_800DC310[view][0] == 5) {
+            func_1512D748((struct108 *)camera, p[2], p[3]);
+            return 1;
+        }
+        return 0;
+    case 18:
+        func_151254F4((struct108 *)camera, func_15084000(p[2] & 0xFFF));
+        return 0;
+    case 19:
+        func_15124770((struct108 *)camera, func_15084000(p[2] & 0xFFF));
+        return 0;
+    case 20:
+        CAMERA_FIELD(f32, 0x1A4) = CAMERA_FIXED(p[2]);
+        CAMERA_FIELD(f32, 0x1A8) = CAMERA_FIXED(p[3]);
+        if (D_800D3840 == 5 && p[4]) {
+            CAMERA_FIELD(f32, 0x19C) = CAMERA_FIELD(f32, 0x1A4);
+            CAMERA_FIELD(f32, 0x1A0) = CAMERA_FIELD(f32, 0x1A8);
+        }
+        break;
+    case 21:
+        dest = D_800DC020;
+        dest = (p[2] & 0xFFF) + dest;
+        dest->x = p[3];
+        dest->y = p[4];
+        dest->z = p[5];
+        return 0;
+    case 22:
+        CAMERA_FIELD(u8, 0x23C) = 1;
+        break;
+    case 23:
+        CAMERA_FIELD(f32, 0x7C0) = CAMERA_FIXED(p[2]);
+        break;
+    case 24:
+        if (D_800D3840 == 5) {
+            CAMERA_FIELD(u8, 0x78C) = 1;
+            CAMERA_FIELD(f32, 0x794) = p[2];
+            CAMERA_FIELD(f32, 0x790) = p[3];
+            CAMERA_FIELD(f32, 0x798) = p[4];
+        } else {
+            CAMERA_FIELD(u8, 0x78C) = 0;
+        }
+        break;
+    case 25:
+        camera->value3A4 = CAMERA_FIXED(p[2]);
+        D_800D2DB0 = camera->value3A4;
+        break;
+    case 26:
+        func_1512868C((struct108 *)camera);
+        return 0;
+    case 27:
+        D_80089520 = p[2] - 1;
+        break;
+    case 13:
+        break;
+    default:
+        return 0;
+    }
     return 0;
 }
+#undef CAMERA_FIXED
+#undef CAMERA_FIELD
 
 /* Query the active flag, two fixed-point camera values, distance or facing side. */
 s32 func_1509759C(s32 view, s32 command, s32 *parameters) {

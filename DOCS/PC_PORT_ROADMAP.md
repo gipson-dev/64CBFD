@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Camera script commands - 2026-12-20
+
+[Note 3540](WORKING_NOTES/3540-game-camera-commands-match-20261220.md) covers `func_15096D78`. The 521-word handler now matches retail after guarded scheduling, register and table fixes. Production matches 5,444 / 5,512 (98.77%) overall and 4,771 / 4,839 (98.59%) in Game. All 68 remaining differences are in Game.
+
 ## Actor orientation dispatch - 2026-12-20
 
 [Note 3539](WORKING_NOTES/3539-game-orientation-dispatch-match-20261220.md) covers `func_15036F34`. All 473 words match after restoring a fallthrough branch, adjusting its crossing branches and binding the switch and constants. Production matches 5,443 / 5,512 (98.75%) overall and 4,770 / 4,839 (98.57%) in Game. All 69 remaining differences are in Game.

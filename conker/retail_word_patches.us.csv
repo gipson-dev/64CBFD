@@ -72008,3 +72008,37 @@ generated_64120,func_15036F34,0x28C,0x10000005,0x10000006,-,-,Adjust branch acro
 generated_64120,func_15036F34,0x29C,0x24080009,0x24080009,-,-,Keep retail fallthrough branch with profile 11 in its delay slot,0x10000001,-,false
 generated_64120,func_15036F34,0x610,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80098628,Bind orientation query constant or actor switch to retail address,,,false
 generated_64120,func_15036F34,0x614,0xC42003C8,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80098628,Bind orientation query constant or actor switch to retail address,,,false
+generated_C3E20,func_15096D78,0x06C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009DED0_game,Bind camera commands to their retail jump table,,,false
+generated_C3E20,func_15096D78,0x074,0x8C280000,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009DED0_game,Bind camera commands to their retail jump table,,,false
+generated_C3E20,func_15096D78,0x2B4,0x8E0B0008,0x3C070000,-,R_MIPS_HI16:D_800C3600,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2B8,0x8FAF0028,0x24E70000,-,R_MIPS_LO16:D_800C3600,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2C0,0x3C010000,0x8E0B0008,R_MIPS_HI16:D_800D2DB4,-,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2C4,0xAC230000,0x8FAF0028,R_MIPS_LO16:D_800D2DB4,-,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2C8,0x3C020000,0x3C010000,R_MIPS_HI16:D_800DC020,R_MIPS_HI16:D_800D2DB4,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2CC,0x3C010000,0xAC230000,R_MIPS_HI16:D_800DBFF4,R_MIPS_LO16:D_800D2DB4,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2D0,0x31790FFF,0x3C020000,-,R_MIPS_HI16:D_800DC020,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2D4,0x8C420000,0x3C010000,R_MIPS_LO16:D_800DC020,R_MIPS_HI16:D_800DBFF4,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2D8,0x3C070000,0x31790FFF,R_MIPS_HI16:D_800C3600,-,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2DC,0x00196880,0x8C420000,-,R_MIPS_LO16:D_800DC020,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2E0,0x240A0003,0x00196880,-,-,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2E4,0x002F0821,0x240A0003,-,-,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x2E8,0x24E70000,0x002F0821,R_MIPS_LO16:D_800C3600,-,Normalize camera setup scheduling,,,false
+generated_C3E20,func_15096D78,0x388,0x3C030000,0x3C020000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x38C,0x24630000,0x24420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x390,0x8C69025C,0x8C49025C,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x394,0x00001025,0x35280200,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x398,0x35280200,0xAC48025C,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x3A0,0xAC68025C,0x00001025,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x3B4,0x3C030000,0x3C020000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x3BC,0x24630000,0x24420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x3C4,0x8C6B025C,0x8C4B025C,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x3D4,0xAC79025C,0xAC59025C,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x6E4,0x3C030000,0x3C020000,R_MIPS_HI16:D_800DC020,R_MIPS_HI16:D_800DC020,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x6E8,0x8C630000,0x8C420000,R_MIPS_LO16:D_800DC020,R_MIPS_LO16:D_800DC020,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x700,0x01C31821,0x01C21021,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x704,0xA46C0000,0xA44C0000,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x70C,0x00001025,0xA4490002,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x710,0xA4690002,0x8E080014,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x714,0x8E080014,0xA4480004,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_15096D78,0x71C,0xA4680004,0x00001025,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
+generated_C3E20,func_1509759C,0x060,0x8C390068,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve camera query table binding after adding command switch,,,false
