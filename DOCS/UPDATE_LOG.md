@@ -1,5 +1,9 @@
 # Update Log
 
+## Title input fields - 2026-12-20
+
+[Note 3545](WORKING_NOTES/3545-game-title-input-fields-20261220.md) records eleven checked offsets and 293 of 563 matching words in the experimental `func_151DE8F0`. Production remains at 5,446 / 5,512.
+
 ## Title input layout - 2026-12-20
 
 [Note 3544](WORKING_NOTES/3544-game-title-input-layout-20261220.md) records the retail frame, 12 switch destinations and isolated link for `func_151DE8F0`. The experimental callback still differs in 274 words. Production remains at 5,446 / 5,512.
