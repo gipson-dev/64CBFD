@@ -211,6 +211,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: RETAIL_RODATA_SYMBOL := D_800
 # Linked pair projection uses the original 381.0f radius literal.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_121A20.c.o: RETAIL_RODATA_SYMBOL := D_800A1AA4
 # Owner-record dispatch uses its preserved nine-entry retail switch table.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B5370.c.o: RETAIL_RODATA_SYMBOL := D_800A7398
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7410
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B21B0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009D970
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0

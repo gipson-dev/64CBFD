@@ -1,5 +1,9 @@
 # Update Log
 
+## Color effect pool update - 2026-12-20
+
+[Note 3537](WORKING_NOTES/3537-game-color-pool-match-20261220.md) covers `func_151880C0`. All 466 instructions match directly from C and the two padding words match. Production matches 5,441 / 5,512 (98.71%) overall and 4,768 / 4,839 (98.53%) in Game. All 71 remaining differences are in Game.
+
 ## Ground quad update - 2026-12-20
 
 [Note 3536](WORKING_NOTES/3536-game-ground-quad-match-20261220.md) covers `func_1510DA84`. The C compiler produces 353 of 423 matching words directly. All 423 match with 70 checked adjustments. Production matches 5,440 / 5,512 (98.69%) overall and 4,767 / 4,839 (98.51%) in Game. All 72 remaining differences are in Game.
