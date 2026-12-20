@@ -22,7 +22,7 @@ extern Mtx *D_800DBEB0, D_80089470;
 extern Vtx *D_800DBE88[][2];
 s32 func_1501A490(Gfx *, s16, s32, s32, s32, s32);
 Gfx *func_1501A680(Gfx *);
-s32 func_150950D4(s32, Texture150D1810 *, s32, s32, s32, s32, s32, s32, s32, s32);
+Gfx *func_150950D4(Gfx *, Texture150D1810 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_151102CC(f32 [4][4], f32, f32, f32);
 void func_150A7A48(f32 [4][4], f32 [4][4], f32 [4][4]);
 
@@ -55,7 +55,7 @@ Gfx *func_150D1810(Gfx *dl, f32 unused1, f32 unused2, f32 unused3, f32 scroll, f
     gDPSetCombine(dl++, 0xFFFFFF, 0xFFFCF279);
     dl = (Gfx *)func_1501A490(dl, (s16)D_80082FA4, 0, 0, 0, 0);
     dl = func_1501A680(dl);
-    dl = (Gfx *)func_150950D4((s32)dl, &texture, 0, 0, 0, 0, 2, 256, 256, 3);
+    dl = func_150950D4(dl, &texture, 0, 0, 0, 0, 2, 256, 256, 3);
 
     func_151102CC(rotation, 0.0f, 0.0f, angle);
     func_150A7A48(rotation, D_800BE628[D_80082FA4].matrix, combined);

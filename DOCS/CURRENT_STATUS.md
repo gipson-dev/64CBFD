@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Texture frame loader - 2026-12-19
+
+[Note 3429](WORKING_NOTES/3429-game-texture-frame-loader-match-20261219.md) records the direct C match of `func_150950D4`. Production reached 5,381 / 5,513 (97.61%) with 132 Game differences remaining.
+
 ## Region emission mode two - 2026-12-19
 
 [Note 3428](WORKING_NOTES/3428-game-region-emission-mode-two-match-20261219.md) records the guarded C match of `func_1500CE4C`. Production reached 5,380 / 5,513 (97.59%) with 133 Game differences remaining.

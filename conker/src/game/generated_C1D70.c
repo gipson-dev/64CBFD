@@ -42,7 +42,7 @@ typedef struct {
 
 s32 func_15095A90(s32, s32, f32, f32, f32, s32, s32, s32, s32);
 void func_15095B08(s32, f32, f32, f32, s32, s32 *);
-extern s32 D_800D2CA0;
+extern u32 D_800D2CA0;
 extern u8 D_800873D0[];
 
 typedef struct {
@@ -56,12 +56,12 @@ typedef struct {
 } structC1D70Source;
 
 typedef struct {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
+    u32 image;
+    u16 width;
+    u16 height;
+    u8 format;
+    u8 size;
+    u8 frames;
     u8 padB;
 } structC1D70Descriptor;
 
@@ -81,7 +81,7 @@ s32 func_15095D34(Gfx *, ProjectedPacket95B08 *, s32, s32, s32);
 extern structC1D70Descriptor D_800D2C90;
 
 void func_15095060(structC1D70Source *, s32, u8 *);
-s32 func_150950D4(s32, structC1D70Descriptor *, s32, s32, s32, s32, s32, s32, s32, s32);
+Gfx *func_150950D4(Gfx *, structC1D70Descriptor *, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Non-matching placeholders for the text-only asm slice asm/C1D70.s. */
 
@@ -175,7 +175,7 @@ u32 *func_15094F40(u32 *arg0) {
 s32 func_15094F70(s32 arg0, structC1D70Source *arg1, s32 arg2, u8 *arg3,
                   s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     func_15095060(arg1, arg2, arg3);
-    return func_150950D4(arg0, &D_800D2C90, arg4, arg5, 0, arg6, arg7,
+    return (s32)func_150950D4((Gfx *)arg0, &D_800D2C90, arg4, arg5, 0, arg6, arg7,
                          0x100, 0x100, arg8);
 }
 
@@ -183,7 +183,7 @@ s32 func_15094FE8(s32 arg0, structC1D70Source *arg1, s32 arg2, u8 *arg3,
                   s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
                   s32 arg10) {
     func_15095060(arg1, arg2, arg3);
-    return func_150950D4(arg0, &D_800D2C90, arg4, arg5, 0, arg6, arg7,
+    return (s32)func_150950D4((Gfx *)arg0, &D_800D2C90, arg4, arg5, 0, arg6, arg7,
                          arg8, arg9, arg10);
 }
 
@@ -198,21 +198,86 @@ void func_15095060(structC1D70Source *arg0, s32 arg1, u8 *arg2) {
 
     value = arg0->unk0;
     if (value < 0x10000000) {
-        descriptor->unk0 = value;
+        descriptor->image = value;
     } else {
-        descriptor->unk0 = ((u32 *) value)[arg1 >> 8];
+        descriptor->image = ((u32 *) value)[arg1 >> 8];
     }
 
-    descriptor->unk4 = arg0->unk6;
-    descriptor->unk6 = arg0->unk8;
-    descriptor->unk8 = arg0->unkA;
-    descriptor->unk9 = arg0->unkB;
-    descriptor->unkA = arg0->unk4;
+    descriptor->width = arg0->unk6;
+    descriptor->height = arg0->unk8;
+    descriptor->format = arg0->unkA;
+    descriptor->size = arg0->unkB;
+    descriptor->frames = arg0->unk4;
 }
 
-s32 func_150950D4(s32 arg0, structC1D70Descriptor *arg1, s32 arg2, s32 arg3,
-                  s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    return 0;
+extern u8 D_8009DEB0[], D_8009DEB4[], D_8009DEB8[], D_8009DEBC[];
+extern s32 D_800D2C9C;
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+/* Load a texture frame into TMEM and configure its render tile. */
+Gfx *func_150950D4(Gfx *out, structC1D70Descriptor *texture, s32 tmem, s32 tile,
+                  s32 frame, s32 fractionS, s32 wrap, s32 originS, s32 originT, s32 bank) {
+    s32 width;
+    s32 count;
+    s32 maskS, maskT, limit;
+    s32 format;
+
+    if (texture->frames == 0) {
+        frame = 0;
+    }
+
+    count = D_8009DEB0[texture->size] + (texture->width * texture->height);
+    if (texture->format == 5) {
+        count += (texture->width * texture->height) / 4;
+    }
+    count >>= D_8009DEB4[texture->size];
+    D_800D2CA0 = texture->image;
+    if ((u32)D_800D2CA0 < 0x10000000) {
+        D_800D2CA0 = func_1510D0EC(D_800D2CA0, NULL, bank, 0);
+    }
+    if ((u32)D_800D2CA0 != 0x80000000) {
+        D_800D2CA0 += (count + count) * frame;
+    }
+    width = texture->size == 0 ? texture->width >> 1 : texture->width;
+    for (maskS = 1, limit = 2; limit < texture->width; maskS++, limit <<= 1) {}
+    for (maskT = 1, limit = 2; limit < texture->height; maskT++, limit <<= 1) {}
+    format = texture->format != 5 ? texture->format : G_IM_FMT_RGBA;
+    gDPPipeSync(out++);
+    gDPSetTextureImage(out++, format, D_8009DEBC[texture->size], 1, D_800D2CA0);
+    gDPSetTile(out++, format, D_8009DEBC[texture->size], 0, tmem, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0);
+    gDPLoadBlock(out++, G_TX_LOADTILE, 0, 0, count - 1, 0);
+    gDPSetTile(out++, format, texture->size, (D_8009DEB8[texture->size] * width + 7) >> 3,
+               tmem, tile, 0, wrap, maskT, 0, wrap, maskS, 0);
+    gDPSetTileSize(out++, tile, (originS << 2) + fractionS, originT << 2,
+                   ((texture->width + originS - 1) << 2) + fractionS, (texture->height + originT - 1) << 2);
+
+    /* Format 5 stores a second intensity plane. Its upper T is already in tile units. */
+    if (texture->format == 5) {
+        gDPSetTile(out++, G_IM_FMT_I, G_IM_SIZ_4b, (D_8009DEB8[0] * (width >> 1) + 7) >> 3,
+                   tmem + (width * texture->height) / 4, tile + 1, 0, wrap, maskT, 0, wrap, maskS, 0);
+        gDPSetTileSize(out++, tile + 1, (originS << 2) + fractionS, originT,
+                       ((texture->width + originS - 1) << 2) + fractionS, (texture->height + originT - 1) << 2);
+    }
+
+    /* Indexed textures carry the palette immediately after the image. */
+    if (texture->format == G_IM_FMT_CI) {
+        s32 bits, entries;
+        if (texture->size == 0) {
+            bits = 4;
+            entries = 15;
+        } else {
+            bits = 8;
+            entries = 255;
+        }
+        gDPSetTextureImage(out++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1,
+                           (texture->width * texture->height * bits) / 8 + D_800D2CA0);
+        gDPLoadSync(out++);
+        gDPLoadTLUTCmd(out++, 6, entries);
+        D_800D2C9C = G_TT_RGBA16;
+    } else {
+        D_800D2C9C = G_TT_NONE;
+    }
+    return out;
 }
 
 /* Clip transformed coordinates, then map both outputs before either store. */
@@ -330,8 +395,8 @@ void func_15095B08(s32 packetAddress, f32 x, f32 y, f32 divisor, s32 projected, 
             }
             descriptor = packet->descriptor;
             inverse = 1.0f / divisor;
-            width = (f32)(u32)descriptor->unk4 * scaleX * inverse;
-            height = (f32)(u32)descriptor->unk6 * scaleY * inverse;
+            width = (f32)(u32)descriptor->width * scaleX * inverse;
+            height = (f32)(u32)descriptor->height * scaleY * inverse;
             x -= width * 0.5f;
             y -= height * 0.5f;
             if (view->clipLeft <= x + width && x < view->clipRight &&
@@ -401,11 +466,11 @@ s32 func_15095D34(Gfx *output, ProjectedPacket95B08 *packet, s32 sOffset, s32 in
     if (packet->flipFlags != 0) {
         flipFlags = packet->flipFlags;
         if (flipFlags & 1) {
-            textureS = (packet->descriptor->unk4 + 255) << 5;
+            textureS = (packet->descriptor->width + 255) << 5;
             stepS = (u16)(0u - (u32)originalStepS);
         }
         if (flipFlags & 2) {
-            textureT = (s32)((u32)((packet->descriptor->unk6 + 255) << 5) - (u32)fractionalT);
+            textureT = (s32)((u32)((packet->descriptor->height + 255) << 5) - (u32)fractionalT);
             stepT = (u16)(0u - (u32)stepT);
         }
     }
@@ -413,9 +478,9 @@ s32 func_15095D34(Gfx *output, ProjectedPacket95B08 *packet, s32 sOffset, s32 in
         (s32)((u32)((s32)((f32)widthAdjust + width - 1.0f) + integerX) << 2),
         (s32)((u32)((s32)(height - 1.0f) + integerY) << 2), 0, textureS, textureT, stepS, stepT);
 
-    if (packet->descriptor->unkA != 0) {
+    if (packet->descriptor->frames != 0) {
         animationDelta = packet->animationStep * D_800BE9A0;
-        if (packet->descriptor->unkA & 0x80) {
+        if (packet->descriptor->frames & 0x80) {
             if (packet->animationFrame & 0x80) {
                 packet->animationFrame -= animationDelta;
                 if (!(packet->animationFrame & 0x80)) {
@@ -423,14 +488,14 @@ s32 func_15095D34(Gfx *output, ProjectedPacket95B08 *packet, s32 sOffset, s32 in
                 }
             } else {
                 packet->animationFrame += animationDelta;
-                if (packet->animationFrame >= ((packet->descriptor->unkA & 0x7F) << 3)) {
+                if (packet->animationFrame >= ((packet->descriptor->frames & 0x7F) << 3)) {
                     packet->animationFrame = (packet->animationFrame - animationDelta) | 0x80;
                 }
             }
         } else {
             packet->animationFrame += animationDelta;
-            if (packet->animationFrame >= (packet->descriptor->unkA << 3)) {
-                packet->animationFrame -= packet->descriptor->unkA << 3;
+            if (packet->animationFrame >= (packet->descriptor->frames << 3)) {
+                packet->animationFrame -= packet->descriptor->frames << 3;
             }
         }
     }

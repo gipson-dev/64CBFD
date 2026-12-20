@@ -176,7 +176,7 @@ extern u8 D_800D2DA8, D_800D2DA9, D_800D2DAA, D_800D2DAB;
 f32 fabsf(f32);
 #pragma intrinsic (fabsf)
 Gfx *func_1517EA4C(Gfx *);
-s32 func_150950D4(s32, FlareDescriptor1AB530 *, s32, s32, s32, s32, s32, s32, s32, s32);
+Gfx *func_150950D4(Gfx *, FlareDescriptor1AB530 *, s32, s32, s32, s32, s32, s32, s32, s32);
 Gfx *func_15095A48(Gfx *, FlareDrawPacket1AB530 *, f32, f32);
 
 /* Smooth flare intensity, prepare the sprite state, then submit its palette row. */
@@ -243,7 +243,7 @@ Gfx *func_1517E4A8(Gfx *commands, ListRecord1AB530 *record, s32 group,
         packet.flipFlags = 0;
         if (D_800DDD60 == 0) {
             commands = func_1517EA4C(commands);
-            commands = (Gfx *)(u32)func_150950D4((s32)commands, &D_800903AC, 0, 0, 0, 0, 2, 256, 256, 3);
+            commands = func_150950D4(commands, &D_800903AC, 0, 0, 0, 0, 2, 256, 256, 3);
             D_800DDD60 = 1;
         }
         value = (record->state28 * record->second30) >> 8;
