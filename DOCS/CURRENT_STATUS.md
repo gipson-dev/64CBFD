@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Effect trail drawing - 2026-12-20
+
+[Note 3569](WORKING_NOTES/3569-game-trail-draw-match-20261220.md) covers the guarded match for `func_150DD640` and the native fallback for a stale retail alpha index. Production matches 5,460 / 5,511 (99.07%) overall and 4,787 / 4,838 (98.95%) in Game. All 51 remaining differences are in Game.
+
 ## Projected particle drawing - 2026-12-20
 
 [Note 3568](WORKING_NOTES/3568-game-particle-draw-match-20261220.md) covers the guarded C match for `func_15130A9C`. Production matches 5,459 / 5,511 (99.06%) overall and 4,786 / 4,838 (98.93%) in Game. All 52 remaining differences are in Game.

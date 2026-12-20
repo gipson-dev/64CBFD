@@ -844,8 +844,180 @@ s32 func_150DCEA0(EffectActorDCEA0 *actor) {
     return 1;
 }
 
-s32 func_150DD640() {
-    return 0;
+typedef struct {
+    OrientedEffectPosition pos;
+    f32 velocityY, width;
+    s16 alpha;
+    u8 texture, pad;
+} TrailPoint;
+typedef struct { u8 pad[6]; u16 width; u32 tail; } RibbonTexture;
+extern RibbonTexture D_80090B60[];
+extern u32 D_800A4AC8[][2], D_800D2C9C;
+extern f32 D_800DD1D8[], D_800DD1E8[];
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+Gfx *func_15142E24(Gfx *, RibbonTexture *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Walk the trail backwards, reusing the last vertex pair until the texture wraps. */
+Gfx *func_150DD640(EffectActorDCEA0 *actor, Gfx *dl, s16 view) {
+    Vtx *cursor;
+    s32 pad; /* Keep the two position copies at the retail stack offsets. */
+    OrientedEffectPosition next, start;
+    s32 index, previous;
+    TrailPoint *points;
+    u8 axis[2]; /* Texture coordinates along and across the strip. */
+    u8 phase, oldPhase;
+    u8 sync, blend, material;
+    EffectPayloadDBD70 *p;
+    f32 sine, cosine;
+
+    if (actor->count >= 2) {
+        func_151D5D60((u8 *)actor + 0x84, view, sizeof(Vtx) * (actor->capacity * 2 + 10), &cursor, NULL);
+        if (cursor != NULL) {
+            p = actor->payload;
+            points = (TrailPoint *)actor->points;
+            sync = 1;
+            blend = p->renderModes & 15;
+            material = (p->renderModes & 0xF0) >> 4;
+            sine = D_800DD1D8[view];
+            cosine = D_800DD1E8[view];
+            if (p->variant == 2) {
+                axis[0] = 1;
+                axis[1] = 0;
+            } else {
+                axis[0] = 0;
+                axis[1] = 1;
+            }
+            dl = func_15142E24(dl, &D_80090B60[p->textureIndex], 0, 0, 0, 0, p->textureIndex, 0, NULL, &sync, 3);
+            dl = func_15142C10(dl, p->intensity, p->intensity, p->intensity, 255, &sync);
+            dl = func_1513F4E4(dl, material, &sync);
+            dl = func_15142B7C(dl, 1, 0x160600);
+            dl = func_15142FBC(dl, D_800D2C9C | 0x80000 | 0x2CA0, D_800A4AC8[blend][0] | D_800A4AC8[blend][1], &sync);
+            if (actor->flags & 2) {
+                index = actor->head - 1;
+                if (index < 0) index = actor->capacity - 1;
+#ifdef __GNUC__
+                start.x = actor->x;
+                start.y = actor->y;
+                start.z = actor->z;
+#else
+                start = *(OrientedEffectPosition *)&actor->x;
+#endif
+                next = points[index].pos;
+                oldPhase = phase = points[index].texture;
+#ifdef __GNUC__
+                /* Retail reads a stale stack index here. Use the newest point on native builds. */
+                previous = index;
+#endif
+            } else {
+                previous = actor->head - 1;
+                if (previous < 0) previous = actor->capacity - 1;
+                index = previous - 1;
+                if (index < 0) index = actor->capacity - 1;
+                start = points[previous].pos;
+
+                next = points[index].pos;
+                oldPhase = points[previous].texture;
+                phase = points[index].texture;
+            }
+            cursor->v.ob[0] = start.x + points[index].width * cosine;
+            cursor->v.ob[1] = start.y;
+            cursor->v.ob[2] = start.z - points[index].width * sine;
+            if (axis[0]) {
+                cursor->v.tc[axis[0]] = oldPhase << 6;
+            } else {
+                cursor->v.tc[axis[0]] = oldPhase << 6;
+            }
+            cursor->v.tc[axis[1]] = 0;
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = points[previous].alpha;
+            cursor->v.flag = 0;
+            cursor++;
+            cursor->v.ob[0] = start.x - points[index].width * cosine;
+            cursor->v.ob[1] = start.y;
+            cursor->v.ob[2] = start.z + points[index].width * sine;
+            if (axis[0]) {
+                cursor->v.tc[axis[0]] = oldPhase << 6;
+            } else {
+                cursor->v.tc[axis[0]] = oldPhase << 6;
+            }
+            if (axis[1]) {
+                cursor->v.tc[axis[1]] = (D_80090B60[p->textureIndex].width - 1) << 6;
+            } else {
+                cursor->v.tc[axis[1]] = (D_80090B60[p->textureIndex].width - 1) << 6;
+            }
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = points[previous].alpha;
+            cursor->v.flag = 0;
+            cursor++;
+
+            do {
+                cursor->v.ob[0] = next.x + points[index].width * cosine;
+                cursor->v.ob[1] = next.y;
+                cursor->v.ob[2] = next.z - points[index].width * sine;
+                if (axis[0]) {
+                    cursor->v.tc[axis[0]] = phase << 6;
+                } else {
+                    cursor->v.tc[axis[0]] = phase << 6;
+                }
+                cursor->v.tc[axis[1]] = 0;
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = points[index].alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                cursor->v.ob[0] = next.x - points[index].width * cosine;
+                cursor->v.ob[1] = next.y;
+                cursor->v.ob[2] = next.z + points[index].width * sine;
+                if (axis[0]) {
+                    cursor->v.tc[axis[0]] = phase << 6;
+                } else {
+                    cursor->v.tc[axis[0]] = phase << 6;
+                }
+                if (axis[1]) {
+                    cursor->v.tc[axis[1]] = (D_80090B60[p->textureIndex].width - 1) << 6;
+                } else {
+                    cursor->v.tc[axis[1]] = (D_80090B60[p->textureIndex].width - 1) << 6;
+                }
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = points[index].alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                gSPVertex(dl++, cursor - 4, 4, 0);
+                gSP1Triangle(dl++, 0, 1, 2, 0);
+                gSP1Triangle(dl++, 1, 3, 2, 0);
+                /* Duplicate the seam before moving the old edge back one texture period. */
+                if (oldPhase < phase) {
+                    memcpy(cursor, cursor - 2, 32);
+                    cursor[-2].v.tc[axis[0]] -= 16384;
+                    cursor++;
+                    cursor[-2].v.tc[axis[0]] -= 16384;
+                    cursor++;
+                }
+                oldPhase = phase;
+                previous = index;
+                index--;
+
+                if (index < 0) {
+                    index = actor->capacity - 1;
+                }
+                start = points[previous].pos;
+                next = points[index].pos;
+                phase = points[index].texture;
+            } while (previous != actor->tail);
+        }
+    }
+    return dl;
 }
 
 /* Create a short-lived record, then select its byte mode from the owner's subtype. */
