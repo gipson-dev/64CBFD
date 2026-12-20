@@ -73057,3 +73057,149 @@ game_77AD0,func_1504A730,0x658,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800CC2D0,R_MI
 game_77AD0,func_1504A730,0x65C,0x27180000,0x25EF0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Allocate player record and visibility temporaries,,,false
 game_77AD0,func_1504A730,0x664,0xAC380000,0xAC2F0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Allocate player record and visibility temporaries,,,false
 game_77AD0,func_1504A730,0x6A0,0x27BD0078,0x27BD0070,-,-,Allocate player record and visibility temporaries,,,false
+game_BC510,func_1508F0D4,0x138,0xC52A0000,0xC5260000,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x13C,0x448A3000,0x448A4000,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x144,0x46803220,0x468042A0,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x148,0x460A4032,0x460A3032,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x1D8,0xC5260000,0xC5320000,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x1DC,0x448D9000,0x448D2000,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x1E4,0x46809120,0x46802220,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x1E8,0x46062032,0x46089032,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x238,0xC5200000,0xC5220000,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x24C,0x448E4000,0x448E3000,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x254,0x468040A0,0x46803020,-,-,Allocate HUD position and target comparison registers,,,false
+game_BC510,func_1508F0D4,0x358,0x10000067,0x10000068,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x35C,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x37C,0x44812000,0x44819000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x380,0x448B3000,0x448B4000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x38C,0x46803220,0x468041A0,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x390,0x46082282,0x46069282,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x394,0x460A0480,0x460A1100,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x398,0xE5320000,0xE5240000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x39C,0xC5260000,0xC5280000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x3A0,0x4606103E,0x4608003E,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x3A8,0x45000053,0x45020054,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x3AC,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x3B4,0xE5220000,0xE5200000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x3F0,0x10000041,0x10000042,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x3F4,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x400,0x44812000,0x44819000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x404,0x448C4000,0x448C3000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x410,0x468042A0,0x468032A0,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x414,0x460A2482,0x460A9102,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x418,0x46120180,0x46041200,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x41C,0xE5260000,0xE5280000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x420,0xC5280000,0xC5260000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x424,0x4608103E,0x4606003E,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x42C,0x45000032,0x45020033,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x430,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x438,0xE5220000,0xE5200000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x45C,0x10000026,0x10000027,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x460,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x470,0x448D2000,0x448D9000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x478,0x468020A0,0x46809320,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x47C,0x46020032,0x460C1032,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x484,0x4501001C,0x4503001D,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x488,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4A0,0xC4280000,0xC4260000,R_MIPS_LO16:D_8009DD10,R_MIPS_LO16:D_8009DD10,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4A4,0x468054A0,0x46805120,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4A8,0x46009181,0x46022201,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4AC,0x46083302,0x46064002,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4B0,0x460E603C,0x460E003C,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4C0,0x46007306,0x46007006,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4C8,0x448F2000,0x448F9000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4D0,0x468022A0,0x468092A0,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4D4,0x460A6482,0x460A0102,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4D8,0x46120181,0x46041201,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4DC,0xE5260000,0xE5280000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4E0,0xC5280000,0xC5260000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4E4,0x4602403C,0x460C303C,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4EC,0x45000002,0x45020003,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4F0,0x00000000,0x3C013F80,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4F4,0xE5220000,0xE52C0000,-,-,Schedule HUD slide and scale constant delay slots,,,false
+game_BC510,func_1508F0D4,0x4F8,0x3C030000,0x3C013F80,R_MIPS_HI16:D_800D2410,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x4FC,0x24630000,0x44811000,R_MIPS_LO16:D_800D2410,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x500,0x3C013F80,0x3C010000,-,R_MIPS_HI16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x504,0x44810000,0xC42C0000,-,R_MIPS_LO16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x508,0xC4620000,0x24040002,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x50C,0x24040002,0x3C0B0000,-,R_MIPS_HI16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x510,0x00045080,0x460C1032,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x514,0x46020032,0x256B0000,-,R_MIPS_LO16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x518,0x006A1021,0x00045080,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x51C,0x45010010,0x014B1021,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x520,0x00000000,0x4501000F,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x524,0x8E180000,0x00000000,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x528,0x3C010000,0x8E180000,R_MIPS_HI16:D_8009DD14,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x52C,0xC4320000,0x3C010000,R_MIPS_LO16:D_8009DD14,R_MIPS_HI16:D_8009DD14,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x530,0x44982000,0xC42E0000,-,R_MIPS_LO16:D_8009DD14,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x534,0x00000000,0x44989000,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x538,0x468022A0,0x3C010000,-,R_MIPS_HI16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x53C,0x46125182,0x468092A0,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x540,0x46061200,0x460E5002,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x544,0xE4680000,0x46006300,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x548,0xC4640000,0x460C103C,-,-,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x54C,0x4604003C,0xE42C0000,-,R_MIPS_LO16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x550,0x00000000,0x3C010000,-,R_MIPS_HI16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x55C,0xE4600000,0xE4220000,-,R_MIPS_LO16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x560,0x3C010000,0x3C010000,R_MIPS_HI16:D_8009DD18,R_MIPS_HI16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x564,0xC42C0000,0xC42C0004,R_MIPS_LO16:D_8009DD18,R_MIPS_LO16:D_800D2410,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x568,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D2410,R_MIPS_HI16:D_8009DD18,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x56C,0xC4220004,0xC42E0000,R_MIPS_LO16:D_800D2410,R_MIPS_LO16:D_8009DD18,Rematerialize first scale address and forward its sum,,,false
+game_BC510,func_1508F0D4,0x570,0x46020032,0x460C1032,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x57C,0xC4420000,0xC44C0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x588,0x44995000,0x44992000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x590,0x468054A0,0x46802220,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x594,0x460C9182,0x460E4002,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x598,0x46061080,0x46006300,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x59C,0x4602003C,0x460C103C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5A0,0xE4220004,0xE42C0004,R_MIPS_LO16:D_800D2410,R_MIPS_LO16:D_800D2410,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5AC,0xC4420000,0xC44C0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5B0,0xE4200004,0xE4220004,R_MIPS_LO16:D_800D2410,R_MIPS_LO16:D_800D2410,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5B4,0xC4420000,0xC44C0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5B8,0x46020032,0x460C1032,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5C4,0xC4420004,0xC44C0004,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5C8,0x8E0B0000,0x8E0C0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5CC,0x448B4000,0x448C3000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5D4,0x46804120,0x468034A0,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5D8,0x460C2282,0x460E9002,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5DC,0x460A1480,0x46006280,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5E0,0xE4520000,0xE44A0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5E4,0xC4460000,0xC4440000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5E8,0x4606003C,0x4604103C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5F4,0xC4420004,0xC44C0004,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5F8,0xE4400000,0xE4420000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x5FC,0xC4420004,0xC44C0004,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x600,0x46020032,0x460C1032,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x60C,0xC4420008,0xC44C0008,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x610,0x8E0C0000,0x8E0D0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x614,0x448C4000,0x448D4000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x61C,0x46804120,0x468041A0,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x620,0x460C2282,0x460E3002,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x624,0x460A1480,0x46006480,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x62C,0xC4460004,0xC44A0004,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x630,0x4606003C,0x460A103C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x63C,0xC4420008,0xC44C0008,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x640,0xE4400004,0xE4420004,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x644,0xC4420008,0xC44C0008,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x648,0x46020032,0x460C1032,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x654,0xC442000C,0xC44C000C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x658,0x8E0D0000,0x8E0E0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x65C,0x448D4000,0x448E2000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x664,0x46804120,0x46802220,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x668,0x460C2282,0x460E4002,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x66C,0x460A1480,0x46006180,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x670,0xE4520008,0xE4460008,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x674,0xC4460008,0xC4520008,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x678,0x4606003C,0x4612103C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x684,0xC442000C,0xC44C000C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x688,0xE4400008,0xE4420008,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x68C,0xC442000C,0xC44C000C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x690,0x46020032,0x460C1032,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6A0,0x8E0E0000,0x8E0F0000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6A4,0x448E4000,0x448F5000,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6AC,0x46804120,0x46805120,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6B0,0x460C2282,0x460E2002,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6B4,0x460A1480,0x46006200,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6B8,0xE452000C,0xE448000C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6C0,0x4606003C,0x4606103C,-,-,Allocate unrolled HUD scale registers,,,false
+game_BC510,func_1508F0D4,0x6D0,0xE440000C,0xE442000C,-,-,Allocate unrolled HUD scale registers,,,false

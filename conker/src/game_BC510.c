@@ -32,7 +32,7 @@ extern u8 D_800D2460[6][16];
 extern struct17 D_800D2890;
 
 /* Generated placeholder declarations. */
-s32 func_1508F0D4();
+void func_1508F0D4(void);
 void func_1508F9F4(void);
 s32 func_150900F0(Gfx *, s32);
 Gfx *func_15090630(Gfx *);
@@ -65,9 +65,110 @@ void func_1508F0A4(void) {
     func_1509093C();
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_1508F0D4.s. */
-s32 func_1508F0D4() {
-    return 0;
+extern s32 D_800BE9E4, D_800D2444;
+extern u8 D_800D2457;
+extern s16 D_8009DCBA;
+extern f32 D_8009DD04, D_8009DD08, D_8009DD0C, D_8009DD10, D_8009DD14, D_8009DD18;
+void func_1508F7BC(void);
+void func_100043B4(s32 *, u32);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+
+/* Animate the six HUD pieces and the fragments that fall away when one is lost. */
+void func_1508F0D4(void) {
+    s32 i, j;
+    f32 damping, spring;
+    s32 count;
+    struct256 *node;
+    struct256 **link;
+    s32 life;
+    f32 speed, rate;
+
+    /* The allocator helper only tags the block. Its next link stays readable. */
+    link = &D_800D245C;
+    for (node = D_800D245C; node; node = node->unk80) {
+        node->unk94 -= 5.0f;
+        node->unk84 += node->unk90;
+        node->unk88 += node->unk94;
+        node->unk8C += node->unk98;
+        node->unk9C += node->unkA8;
+        node->unkA0 += node->unkAC;
+        node->unkA4 += node->unkB0;
+        life = node->unkB4;
+        life -= D_800BE9E4;
+        if (life <= 0) {
+            *link = node->unk80;
+            func_100043B4((s32 *)node, 3);
+        } else {
+            node->unkB4 = life;
+            link = &node->unk80;
+        }
+    }
+
+    /* Track the requested count even while the display is sliding in. */
+    if (D_800D2457 > D_800CC49A) {
+        D_800D2444 = 240;
+        while (D_800CC49A != D_800D2457) {
+            D_800D2457--;
+            if (D_8009DCBA == D_800D2428[0]) func_1508F7BC();
+        }
+        func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
+    } else if (D_800D2457 < D_800CC49A) {
+        D_800D2444 = 240;
+        while (D_800CC49A != D_800D2457) {
+            D_800D2457++;
+            if (D_8009DCBA == D_800D2428[0]) func_1508F9C4();
+        }
+    }
+
+    if (D_800D2444) {
+        if (D_8009DCBA == D_800D2428[0]) {
+            D_800D2444 -= D_800BE9E4;
+            if (D_800D2444 <= 0) D_800D2444 = 0;
+            damping = D_8009DD04;
+            spring = D_8009DD08;
+            for (i = 0; i < 4; i += 2) {
+                for (j = 0; j < D_800BE9E4; j++) {
+                    ((f32 *)&D_800D2890)[i] += D_800D2438[i] * spring;
+                    ((f32 *)&D_800D2890)[i] *= damping;
+                    D_800D2438[i] += ((f32 *)&D_800D2890)[i] * D_800BE9E4;
+                }
+            }
+        } else if (D_800D2456 > D_800D2457) {
+            D_800D2428[0] += 50.0f * D_800BE9E4;
+            if (D_8009DCBA <= D_800D2428[0]) {
+                D_800D2428[0] = D_8009DCBA;
+                count = D_800D2456 - D_800D2457;
+                for (j = 0; j < count; j++) func_1508F7BC();
+                func_10010F30(0x1A6, 0x7FFF, 0x40, 0, 0);
+            }
+        } else {
+            D_800D2428[0] += 50.0f * D_800BE9E4;
+            if (D_8009DCBA <= D_800D2428[0]) {
+                D_800D2428[0] = D_8009DCBA;
+                count = D_800D2457 - D_800D2456;
+                for (j = 0; j < count; j++) func_1508F9C4();
+            }
+        }
+    } else if (D_800D2428[0] != D_8009DCB4[0]) {
+        spring = D_8009DD0C;
+        speed = (D_8009DCBA - D_800D2428[0]) * D_8009DD10;
+        if (speed < spring) speed = spring;
+        D_800D2428[0] -= speed * D_800BE9E4;
+        if (D_800D2428[0] < D_8009DCB4[0]) D_800D2428[0] = D_8009DCB4[0];
+    }
+
+    /* Piece zero and the other five have separate growth constants. */
+    if (1.0f != D_800D2410[0]) {
+        D_800D2410[0] += D_800BE9E4 * D_8009DD14;
+        if (D_800D2410[0] > 1.0f) D_800D2410[0] = 1.0f;
+    }
+    rate = D_8009DD18;
+    for (j = 1; j < 6; j++) {
+        if (1.0f != D_800D2410[j]) {
+            D_800D2410[j] += D_800BE9E4 * rate;
+            if (D_800D2410[j] > 1.0f) D_800D2410[j] = 1.0f;
+        }
+    }
 }
 
 void func_1508F7BC(void) {

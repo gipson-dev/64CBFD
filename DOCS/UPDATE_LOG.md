@@ -1,5 +1,9 @@
 # Update Log
 
+## HUD piece update - 2026-12-20
+
+[Note 3561](WORKING_NOTES/3561-game-hud-piece-update-match-20261220.md) covers the guarded match for `func_1508F0D4`. Production matches 5,453 / 5,512 (98.93%) overall and 4,780 / 4,839 (98.78%) in Game. All 59 remaining differences are in Game.
+
 ## Alternate actor update - 2026-12-20
 
 [Note 3560](WORKING_NOTES/3560-game-alternate-actor-update-match-20261220.md) covers the guarded match for `func_1504A730`. Production matches 5,452 / 5,512 (98.91%) overall and 4,779 / 4,839 (98.76%) in Game. The remaining 60 differences are all in Game.
