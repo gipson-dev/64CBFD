@@ -72469,3 +72469,151 @@ generated_A9260,func_1507C3E0,0x4E0,0x440B5000,0x8FBF001C,-,-,Restore the saved 
 generated_A9260,func_1507C3E0,0x4E4,0x00000000,0xD7B40010,-,-,Restore the saved dimension registers and frame,,,false
 generated_A9260,func_1507C3E0,0x4E8,0xA52B0000,0x27BD00A0,-,-,Restore the saved dimension registers and frame,,,false
 generated_A9260,func_1507C3E0,0x4F0,0x27BD00A0,0x00000000,-,-,Restore the saved dimension registers and frame,,,false
+generated_5D2C0,func_15030468,0x044,0x27B50280,0x4481B000,-,-,Cache node matrix pointers and loop bounds,,,false
+generated_5D2C0,func_15030468,0x048,0x4481B000,0x4480A000,-,-,Cache node matrix pointers and loop bounds,,,false
+generated_5D2C0,func_15030468,0x04C,0x4480A000,0xAFA001A0,-,-,Cache node matrix pointers and loop bounds,,,false
+generated_5D2C0,func_15030468,0x054,0xAFA001A8,0x27BE0278,-,-,Cache node matrix pointers and loop bounds,,,false
+generated_5D2C0,func_15030468,0x058,0x02A0F025,0x24170006,-,-,Cache node matrix pointers and loop bounds,,,false
+generated_5D2C0,func_15030468,0x05C,0x27B70278,0x27B60280,-,-,Cache node matrix pointers and loop bounds,,,false
+generated_5D2C0,func_15030468,0x060,0x24160006,0x8FB501EC,-,-,Cache node matrix pointers and loop bounds,0x8FB401F0,-,false
+generated_5D2C0,func_15030468,0x068,0x8FAF01A8,0x8FAE01A4,-,-,Cache node matrix pointers and loop bounds,,,false
+generated_5D2C0,func_15030468,0x070,0x8FB801A4,0x8FAF01A0,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x074,0x15E10003,0x15C10003,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x07C,0x53000172,0x51E00174,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x08C,0x8FAB01A8,0x8FB801A4,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x090,0x8FB901A8,0x8FB801A4,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x09C,0x5720000B,0x5700000B,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x0A4,0x962B001E,0x9639001E,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x0A8,0x240C0001,0x240B0001,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x0AC,0x11600004,0x13200004,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x0B4,0xAFAC01A4,0xAFAB01A0,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x0CC,0x962D001E,0x962C001E,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x0D0,0x15A00003,0x15800003,-,-,Schedule deferred and root passes,,,false
+generated_5D2C0,func_15030468,0x0E8,0x240E0001,0x240D0001,-,-,Allocate actor and preserve callback dispatch,,,false
+generated_5D2C0,func_15030468,0x0EC,0x0040A025,0x00409825,-,-,Allocate actor and preserve callback dispatch,,,false
+generated_5D2C0,func_15030468,0x0F4,0xA22E0005,0xA22D0005,-,-,Allocate actor and preserve callback dispatch,,,false
+generated_5D2C0,func_15030468,0x118,0x00027880,0x00027080,-,-,Allocate actor and preserve callback dispatch,,,false
+generated_5D2C0,func_15030468,0x11C,0x032FC821,0x032EC821,-,-,Allocate actor and preserve callback dispatch,,,false
+generated_5D2C0,func_15030468,0x128,0x02802825,0x02602825,-,-,Allocate actor and preserve callback dispatch,,,false
+generated_5D2C0,func_15030468,0x150,0x8E220034,0x8E230034,-,-,Allocate actor and preserve callback dispatch,,,false
+generated_5D2C0,func_15030468,0x154,0x54400005,0x54600005,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x158,0x8E8401D4,0x8E6401D4,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x15C,0x8E380048,0x8E220048,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x160,0x5300010A,0x104000F7,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x164,0x9639000A,0x00000000,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x168,0x8E8401D4,0x8E6401D4,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x16C,0x00009825,0x00009825,-,-,Share attachment test and resolve parent matrices,,,true
+generated_5D2C0,func_15030468,0x170,0x508000F1,0x508000F2,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x174,0xAFA001EC,0x0000A025,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x178,0x9623001E,0x9622001E,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x180,0x10600027,0x10400028,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x184,0x00602825,0x00402825,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x18C,0x02802025,0x02602025,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x1A4,0x10000120,0x10000121,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x1B0,0x02802825,0x02602825,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x1B4,0x27A601A0,0x27A60198,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x1BC,0x27A7019C,0x27A70194,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x1D0,0x10000115,0x10000116,-,-,Share attachment test and resolve parent matrices,,,false
+generated_5D2C0,func_15030468,0x1D8,0x8E4B0048,0x8E580048,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1DC,0x27B301AC,0x27AF01A8,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1E0,0x8FAC01A0,0x01E0A025,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1E4,0x1160000A,0x1300000B,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1E8,0x27A401AC,0x27A401A8,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1EC,0x962D0020,0x962C0020,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1F0,0x27A401AC,0x8FAB0198,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1F4,0xAFA401EC,0x01E02025,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1F8,0x000D7180,0x000C6980,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x1FC,0x018E2821,0x016D2821,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x200,0x0C000000,0xAFA50198,R_MIPS_26:guMtxL2F,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x204,0xAFA501A0,0x0C000000,-,R_MIPS_26:guMtxL2F,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x208,0x10000003,0x01E0A825,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x20C,0x00000000,0x10000003,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x210,0x0C000000,0x00000000,R_MIPS_26:guMtxL2F,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x214,0x8FA501A0,0x0C000000,-,R_MIPS_26:guMtxL2F,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x218,0x10000004,0x8FA50198,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x21C,0x8E220034,0x10000004,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x220,0x92390002,0x8E230034,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x224,0x0019C180,0x92390002,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x228,0x03049821,0x0019C180,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x22C,0x104000BF,0x0098A021,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x230,0x3C0B0000,0x106000BF,R_MIPS_HI16:D_800BE9C0,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x234,0x916B0000,0x3C0C0000,R_MIPS_LO16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x238,0x27A60274,0x918C0000,-,R_MIPS_LO16:D_800BE9C0,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x23C,0x00C03825,0x8E2D0044,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x240,0x000B6980,0x02802825,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x244,0x004D6021,0x000C5980,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x248,0xAFAC01EC,0x11A0004D,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x24C,0x8E2E0044,0x006BA821,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x250,0x00C04825,0x27A60274,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x254,0x02602825,0x00C03825,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x258,0x11C00049,0x00C04825,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x25C,0x02604025,0x02804025,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x260,0x02605025,0x02805025,-,-,Schedule parent conversion and cache the output bank,,,false
+generated_5D2C0,func_15030468,0x2F4,0x14D5FFDB,0x14D6FFDB,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x328,0x8E390044,0x8E2F0044,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x334,0xC72A0000,0xC5EA0000,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x340,0x8E380044,0x8E390044,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x344,0xC7080004,0xC7280004,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x34C,0x8E2B0044,0x8E380044,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x350,0xC5720008,0xC7120008,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x374,0x8FA501EC,0x02A02825,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x378,0x1000006C,0x1000006D,-,-,Allocate transform and normalized basis temporaries,,,false
+generated_5D2C0,func_15030468,0x380,0x922D0016,0x922C0016,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x388,0x02602825,0x02802825,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x38C,0x15A1004B,0x1581004C,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x398,0x02604025,0x02804025,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x3A0,0x02605025,0x02805025,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x3D0,0x14D70004,0x14DE0004,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x430,0x24C60004,0x24C60004,-,-,Retain scaled and rotated matrix pointers,0x27AD0280,-,false
+generated_5D2C0,func_15030468,0x448,0x14DEFFD6,0x14CDFFD5,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x474,0x27A4015C,0x27A40154,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x488,0x27A4015C,0x27A40154,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x494,0x27A6011C,0x27A60114,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x498,0x27A4011C,0x27A40114,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4A0,0x8FA501EC,0x02A02825,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4B0,0x8FA501EC,0x02A02825,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4BC,0xE674000C,0xE694000C,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4C0,0xE674001C,0xE694001C,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4C4,0xE674002C,0xE694002C,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4C8,0xE676003C,0xE696003C,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4D0,0x02602025,0x02802025,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x4EC,0x27A400DC,0x27A400D4,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x500,0x27A400DC,0x27A400D4,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x504,0x02602825,0x02802825,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x50C,0x27A6009C,0x27A60094,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x510,0x27A4009C,0x27A40094,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x518,0x8FA501EC,0x02A02825,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x528,0x8FA501EC,0x02A02825,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x52C,0x10000003,0x10000004,-,-,Retain scaled and rotated matrix pointers,,,false
+generated_5D2C0,func_15030468,0x530,0x8E220048,0x8E220048,-,-,Publish the selected attachment matrix,0x0000A025,-,false
+generated_5D2C0,func_15030468,0x534,0xAFA001EC,0x0000A825,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x53C,0x50400013,0x50400012,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x540,0x9639000A,0x962E000A,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x548,0x3C190000,0x3C0F0000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x54C,0x3C0D0000,0x3C0C0000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x550,0x11C00007,0x11C00006,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x558,0x93390000,0x91EF0000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x55C,0x8FAF01EC,0x8FAF01EC,-,-,Publish the selected attachment matrix,,,true
+generated_5D2C0,func_15030468,0x560,0x0019C080,0x000FC880,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x564,0x00585821,0x0059C021,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x56C,0xAD6F03E0,0xAF1503E0,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x570,0x91AD0000,0x918C0000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x574,0x000D6080,0x000C5880,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x578,0x004C7021,0x004B6821,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x57C,0xADD303E0,0xADB403E0,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x588,0x9639000A,0x962E000A,-,-,Publish the selected attachment matrix,,,false
+generated_5D2C0,func_15030468,0x58C,0x24120001,0x24050001,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x594,0x13200012,0x11C00012,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x5AC,0x96980084,0x966F0084,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x5B0,0x17040003,0x15E40003,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x5BC,0x00009025,0x00002825,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x5C0,0x1456FFF6,0x1457FFF6,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x5C8,0x12400005,0x10A00005,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x608,0x00437823,0x0043C823,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x610,0xA62F001C,0xA639001C,-,-,Schedule actor state and lifetime checks,,,false
+generated_5D2C0,func_15030468,0x62C,0x8FB901A8,0x8FB801A4,-,-,Test the signed pass limit and spill cached pointers,,,false
+generated_5D2C0,func_15030468,0x630,0x8FAB01A8,0x8FB801A4,-,-,Test the signed pass limit and spill cached pointers,,,false
+generated_5D2C0,func_15030468,0x634,0x24010002,0x270C0001,-,-,Test the signed pass limit and spill cached pointers,,,false
+generated_5D2C0,func_15030468,0x638,0x256D0001,0x29810002,-,-,Test the signed pass limit and spill cached pointers,0x1420FE8A,-,false
+generated_5D2C0,func_15030468,0x63C,0x15A1FE8A,0xAFAC01A4,-,-,Test the signed pass limit and spill cached pointers,,,false
+generated_5D2C0,func_15030468,0x640,0xAFAD01A8,0xAFB501EC,-,-,Test the signed pass limit and spill cached pointers,0xAFB401F0,-,false

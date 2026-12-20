@@ -274,8 +274,204 @@ s32 func_150303E4(u8 *arg0) {
     return result;
 }
 
-s32 func_15030468() {
-    return 0;
+extern s32 (*D_800841C0[])(u8 *, u8 *);
+s32 func_15031070(u8 *, u8 *, Mtx **, Mtx **);
+void func_150A8050(f32 [4][4], f32, f32, f32);
+void func_1503F4B0(u8 *);
+f32 sqrtf(f32);
+
+/* Update roots before dependent nodes. Save the next link before any
+ * callback or removal because those calls can unlink the current node. */
+void func_15030468(void) {
+    u8 *node;
+    u8 *next;
+    u8 *actor;
+    u8 *parent;
+    s32 rejected;
+    s32 i, j;
+    f32 basis[4][4];
+    f32 local[4][4];
+    f32 product[4][4];
+    f32 (*source)[4];
+    Mtx *output;
+    f32 converted[4][4];
+    s32 pass;
+    s32 deferred;
+    Mtx *primary;
+    Mtx *secondary;
+    f32 spin[4][4];
+    f32 spun[4][4];
+    f32 rotation[4][4];
+    f32 rotated[4][4];
+    f32 length, factor;
+
+    deferred = 0;
+    pass = 0;
+    do {
+        if (pass == 1 && !deferred) {
+            return;
+        }
+        node = D_800C3EE0;
+        if (node == NULL) goto next_pass;
+        do {
+            next = *(u8 **)(node + 0x54);
+            rejected = 0;
+            if (pass == 0) {
+                if (*(u16 *)(node + 0x1E)) {
+                    deferred = 1;
+                    node = next;
+                    continue;
+                }
+            } else if (!*(u16 *)(node + 0x1E)) {
+                node = next;
+                continue;
+            }
+            actor = func_15083E90(node[0]);
+            node[5] = 1;
+            if (actor == NULL) {
+                func_15030158(node, 0);
+                node = next;
+                continue;
+            }
+            if (node[7] != 0) {
+                rejected = D_800841C0[node[7]](node, actor);
+            }
+            if (rejected) {
+                func_15030158(node, 0);
+                node = next;
+                continue;
+            }
+            if (*(Mtx **)(node + 0x34) || *(u8 **)(node + 0x48)) {
+                if (*(Mtx **)(actor + 0x1D4)) {
+                    if (*(u16 *)(node + 0x1E)) {
+                        parent = (u8 *)func_1503195C(actor, *(u16 *)(node + 0x1E), 0);
+                        if (!parent) {
+                            func_15030158(node, 0);
+                            node = next;
+                            continue;
+                        }
+                        if (!func_15031070(parent, actor, &primary, &secondary)) {
+                            func_15030158(node, 0);
+                            node = next;
+                            continue;
+                        }
+                        source = converted;
+                        if (*(u8 **)(parent + 0x48)) {
+                            primary += *(u16 *)(node + 0x20);
+                            output = (Mtx *)converted;
+                            guMtxL2F(converted, primary);
+                        } else {
+                            guMtxL2F(converted, primary);
+                        }
+                    } else {
+                        source = (f32 (*)[4])(*(Mtx **)(actor + 0x1D4) + node[2]);
+                    }
+                    if (*(Mtx **)(node + 0x34)) {
+                        output = *(Mtx **)(node + 0x34) + D_800BE9C0;
+                        if (*(f32 **)(node + 0x44)) {
+                            for (i = 0; i < 3; i++) {
+                                length = sqrtf(source[i][0] * source[i][0] + source[i][1] * source[i][1] + source[i][2] * source[i][2]);
+                                factor = 1.0f / length;
+                                for (j = 0; j < 3; j++) {
+                                    basis[i][j] = source[i][j] * factor;
+                                }
+                                basis[i][3] = 0.0f;
+                                basis[3][i] = source[3][i];
+                            }
+                            basis[3][3] = 1.0f;
+                            func_150A9B0C(local, (*(f32 **)(node + 0x44))[3],
+                                (*(f32 **)(node + 0x44))[4], (*(f32 **)(node + 0x44))[5],
+                                *(f32 *)(node + 0x40), *(f32 *)(node + 0x40), *(f32 *)(node + 0x40));
+                            local[3][0] = (*(f32 **)(node + 0x44))[0];
+                            local[3][1] = (*(f32 **)(node + 0x44))[1];
+                            local[3][2] = (*(f32 **)(node + 0x44))[2];
+                            local[0][3] = 0.0f;
+                            local[1][3] = 0.0f;
+                            local[2][3] = 0.0f;
+                            local[3][3] = 1.0f;
+                            func_150A7A48(local, basis, product);
+                            guMtxF2L(product, output);
+                        } else if (node[0x16] == 4) {
+                            for (i = 0; i < 3; i++) {
+                                length = sqrtf(source[i][0] * source[i][0] + source[i][1] * source[i][1] + source[i][2] * source[i][2]);
+                                /* Retail branches on the middle row even though both scales agree. */
+                                if (i == 1) {
+                                    factor = *(f32 *)(node + 0x40) / length;
+                                } else {
+                                    factor = *(f32 *)(node + 0x40) / length;
+                                }
+                                for (j = 0; j < 3; j++) {
+                                    basis[i][j] = source[i][j] * factor;
+                                }
+                                basis[i][3] = 0.0f;
+                                basis[3][i] = source[3][i];
+                            }
+                            basis[3][3] = 1.0f;
+                            if (*(s16 *)(node + 0x22)) {
+                                func_150A8050(spin, 0.0f, 0.0f, *(s16 *)(node + 0x22) * (180.0f / 32768.0f));
+                                func_150A7A48(spin, basis, spun);
+                                guMtxF2L(spun, output);
+                            } else {
+                                guMtxF2L(basis, output);
+                            }
+                        } else {
+                            source[0][3] = 0.0f;
+                            source[1][3] = 0.0f;
+                            source[2][3] = 0.0f;
+                            source[3][3] = 1.0f;
+                            if (*(s16 *)(node + 0x22)) {
+                                func_150A8050(rotation, 0.0f, 0.0f, *(s16 *)(node + 0x22) * (180.0f / 32768.0f));
+                                func_150A7A48(rotation, source, rotated);
+                                guMtxF2L(rotated, output);
+                            } else {
+                                guMtxF2L(source, output);
+                            }
+                        }
+                    }
+                } else {
+                    source = NULL;
+                    output = NULL;
+                }
+                if (*(u8 **)(node + 0x48)) {
+                    if (*(Mtx **)(node + 0x34)) {
+                        ((Mtx **)(*(u8 **)(node + 0x48) + 0x3E0))[D_800BE9C0] = output;
+                    } else {
+                        ((f32 (**)[4])(*(u8 **)(node + 0x48) + 0x3E0))[D_800BE9C0] = source;
+                    }
+                    func_1503F4B0(*(u8 **)(node + 0x48));
+                }
+            }
+            if (*(u16 *)(node + 0xA)) {
+                rejected = 1;
+                for (i = 0; i < 3; i++) {
+                    if (((u16 *)(node + 0xA))[i] &&
+                        *(u16 *)(actor + 0x84) == ((u16 *)(node + 0xA))[i]) {
+                        rejected = 0;
+                        break;
+                    }
+                }
+                if (rejected) {
+                    func_15030158(node, 0);
+                    node = next;
+                    continue;
+                }
+            }
+            if (*(u16 *)(node + 0x1C) != 0xFFFF) {
+                if (*(u16 *)(node + 0x1C)) {
+                    if (*(u16 *)(node + 0x1C) > D_800BE9E4) {
+                        *(u16 *)(node + 0x1C) -= D_800BE9E4;
+                    } else {
+                        *(u16 *)(node + 0x1C) = 0;
+                    }
+                } else {
+                    func_15030158(node, 0);
+                }
+            }
+            node = next;
+        } while (node);
+next_pass:
+        pass++;
+    } while (pass < 2);
 }
 
 void func_15031A50(u8 *, u8 *);

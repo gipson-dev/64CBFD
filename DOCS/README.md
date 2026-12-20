@@ -1,5 +1,9 @@
 # Documentation
 
+## Scene node update match - 2026-12-20
+
+[Note 3557](WORKING_NOTES/3557-game-scene-node-update-match-20261220.md) covers the guarded match for `func_15030468` and the typed caller in `func_1502BEE4`. Production matches 5,449 / 5,512 (98.86%) overall and 4,776 / 4,839 (98.70%) in Game. All 63 remaining differences are in Game.
+
 ## Actor dimension match - 2026-12-20
 
 [Note 3555](WORKING_NOTES/3555-game-actor-dimension-match-20261220.md) covers the guarded match for `func_1507C3E0`. Production matches 5,448 / 5,512 (98.84%) overall and 4,775 / 4,839 (98.68%) in Game. All 64 remaining differences are in Game.

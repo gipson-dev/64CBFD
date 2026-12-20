@@ -233,7 +233,7 @@ extern ActorUpdate58F80 D_800D121C[];
 void func_1503F964(void);
 void func_1502F3C8(void);
 void func_1502F948(ActorCopy58F80 *actor);
-s32 func_15030468();
+void func_15030468(void);
 s32 func_1507C22C();
 
 /* Update roots first, then dependency levels in stable actor-slot order. */

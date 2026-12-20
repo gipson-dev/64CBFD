@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scene node update match - 2026-12-20
+
+[Note 3557](WORKING_NOTES/3557-game-scene-node-update-match-20261220.md) covers the guarded match for `func_15030468` and the typed caller in `func_1502BEE4`. Production matches 5,449 / 5,512 (98.86%) overall and 4,776 / 4,839 (98.70%) in Game. All 63 remaining differences are in Game.
+
 ## Scene node update study - 2026-12-20
 
 [Note 3556](WORKING_NOTES/3556-game-scene-node-update-study-20261220.md) records a private two-pass update for `func_15030468`, paired guest comparisons and the isolated link. The production stub remains unchanged.
