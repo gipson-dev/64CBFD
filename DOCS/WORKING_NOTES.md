@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment strip stack layout - 2026-12-20
+
+[Note 3491](WORKING_NOTES/3491-game-attachment-strip-stack-layout-20261220.md) records 143 direct words and the stricter dispatcher checks for `func_15197148`. The routine remains unmatched.
+
 ## Attachment strip recovery - 2026-12-20
 
 [Note 3490](WORKING_NOTES/3490-game-attachment-strip-recovery-20261220.md) records the C recovery and 256 dispatcher comparisons for `func_15197148`. The routine remains unmatched.
