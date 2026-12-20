@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension output block - 2026-12-20
+
+[Note 3474](WORKING_NOTES/3474-game-dimension-publish-block-20261220.md) records six branches to the retail output block, 108 matching body words and expanded stack checks for `func_1507C3E0`.
+
 ## Actor dimension output lifetimes - 2026-12-20
 
 [Note 3473](WORKING_NOTES/3473-game-dimension-early-output-lifetimes-20261220.md) records 89 matching body words for `func_1507C3E0` with all 122 switch entries preserved.
