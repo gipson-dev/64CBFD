@@ -6,9 +6,32 @@ The only direct call in the US image is at 0x1508F0BC (ROM 0xBC56C) in `func_150
 
 The active player's halfword at offset 0xB2 controls visibility above 90. On first use the routine loads model 185, keeps the original vertex array, copies it for the second frame buffer and stores a compact copy of the original positions and colors. Resource category 24 supplies the second shape. The current frame receives interpolated positions. Texture choices change at 480, 960 and 1200. A color ramp runs from 720 to 1200, with a separate tint for vertices 208 through 219. The vertical angle reflects at ?2. Horizontal movement begins at 1440.
 
-## In-slot draft verified on 2026-12-20
+## HUD address and scheduling experiments on 2026-12-20
 
-Use `bt4.c` and `bt4.bin` for the next experiment. The files named `current.*` below retain the earlier overflow case for regression testing. Both drafts remain in the ignored local build directory. Production still has the placeholder and gets no credit.
+Resume from local `model.c` in the directory below. Production still contains the placeholder. Tools commit `83acb637` tests private replacement rows in a temporary copy of the ledger. Each run rebuilds the owner, checks the result against the supplied bytes and replays the slot.
+
+```sh
+d=conker/build/game-hud-model-1509093C-n2123-private
+python3 -B -m tools.tests.test_game_hud_model_1509093c --build --source "$d/model.c" --raw "$d/model.bin"
+python3 -B -m tools.tests.test_game_hud_model_1509093c --build --source "$d/model.c" --patches "$d/model-bind.csv" --raw "$d/model-bound.bin"
+python3 -B -m tools.tests.test_game_hud_model_1509093c --build --source "$d/model.c" --patches "$d/hud-schedule.csv" --raw "$d/hud-scheduled.bin"
+```
+
+| Trial | Private rows | Equal words | Different words |
+| --- | ---: | ---: | ---: |
+| IDO with the US HUD address | 0 | 234 | 324 |
+| Nine symbolic address pairs | 18 | 234 | 324 |
+| Address pairs plus register, stack and scheduling changes | 140 | 342 | 216 |
+
+All seven calls align at word indices 35, 128, 147, 156, 166, 217 and 518. IDO rematerializes the fixed address across calls. Native GCC uses the symbol. The binding experiment converts the low halves from ORI to ADDIU and attaches HI16 and LO16 relocations for D_800D24C8. The scheduling experiment also exchanges t0 and t1, moves three stack slots, reorders words 130 through 146 and changes the loop counter through word 287. The first 173 words now agree. Extending that counter change into the color loop clobbered a second live value and failed case 49. Keep the two live ranges separate.
+
+All three trials preserved 17 neighbors and passed the 452 guest and native cases over 4,887,969 trace bytes. Both isolated links agreed with their respective candidate predictions, preserving 5,922 other bodies and 189,088 protected bytes with 13 symbol metadata moves each. The scheduled ELF SHA-256 is `6d8cf5a39ed92d7dd6a7e02392a87da1d880177f164679e5cd3a9abf9b2567c9`. These checks grant no matching credit.
+
+Next compare the base shape copy at word 173 and the second shape loop's zero-based induction variable with the retail one-based loop. Recover the accent calculations before the color loop without the earlier stack spills. Keep the schedule as diagnostic evidence while improving the C.
+
+## Earlier in-slot draft verified on 2026-12-20
+
+The previous in-slot experiment used `bt4.c` and `bt4.bin`. The files named `current.*` below retain the earlier overflow case for regression testing. Both drafts remain in the ignored local build directory. Production still has the placeholder and gets no credit.
 
 The new draft keeps the base shape pointer while saving vertex attributes, reads the loop limit through the HUD state address and computes the three accent channels before the color loop. It uses the retail 160-byte frame, saves ra at sp+36 and no longer saves s0. The 558 words fill the slot without a trampoline or new guards. **36 words match in place and 522 differ.** Equal length and matching traces do not establish a retail match.
 

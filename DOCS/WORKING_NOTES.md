@@ -2,7 +2,7 @@
 
 ## HUD model replay - 2026-12-20
 
-[Note 3570](WORKING_NOTES/3570-game-hud-model-replay-20261220.md) records the 452-case comparison for `func_1509093C`. The new draft fits all 558 words in the retail slot and restores the 160-byte frame. It remains outside production with 522 word differences and no matching credit.
+[Note 3570](WORKING_NOTES/3570-game-hud-model-replay-20261220.md) records the 452-case comparison for `func_1509093C`. All seven calls align. The raw draft matches 234 of 558 words and a private scheduling experiment matches 342. Both remain outside production with no credit.
 
 ## Effect trail drawing - 2026-12-20
 
