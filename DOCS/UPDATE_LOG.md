@@ -1,5 +1,9 @@
 # Update Log
 
+## Trail impact and sound callback - 2026-12-20
+
+[Note 3525](WORKING_NOTES/3525-game-effect-impact-direct-match-20261220.md) records the direct 594-word IDO match for `func_150DC558`. Production matches 5,431 / 5,512 (98.53%) overall and 4,758 / 4,839 (98.33%) in Game. All 81 remaining differences are in Game.
+
 ## Trail emission and expiry - 2026-12-20
 
 [Note 3524](WORKING_NOTES/3524-game-effect-trail-guarded-match-20261220.md) covers the guarded match for `func_150DCEA0`. Production matches 5,430 / 5,512 (98.51%) overall and 4,757 / 4,839 (98.31%) in Game. All 82 remaining differences are in Game.

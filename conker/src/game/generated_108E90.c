@@ -221,22 +221,23 @@ typedef struct {
     s32 field94;
     s8 field98;
     u8 pad99[3];
-    f32 value9C, valueA0, valueA4;
-    s16 fieldA8, fieldAA;
-    f32 valueAC, valueB0, valueB4, valueB8, valueBC, valueC0;
-    s16 fieldC4, fieldC6, fieldC8;
+    f32 impactRate, impactCredit, impactRadius;
+    s16 impactAngle, impactAngleRange;
+    f32 impactSpeed, impactSpeedRange, impactTime, impactTimeRange, impactScale, impactScaleRange;
+    s16 impactDuration, impactSelector, impactSelectorRange;
     u8 fieldCA, padCB;
-    f32 valueCC, valueD0, valueD4;
-    s16 fieldD8, fieldDA;
-    f32 valueDC, valueE0;
-    s16 fieldE4, fieldE6, fieldE8, fieldEA, fieldEC, fieldEE;
-    f32 valueF0;
+    f32 sprayRate, sprayCredit, sprayRadius;
+    s16 sprayAngle, sprayAngleRange;
+    f32 spraySpeed, spraySpeedRange;
+    s16 sprayScale, spraySize, spraySizeRange, sprayVariation, sprayVariationRange, sprayDuration;
+    f32 sprayDurationRange;
     void *resourceF4;
     s32 fieldF8;
     s8 fieldFC;
     u8 padFD[3];
-    f32 value100, value104, value108, value10C, value110;
-    s16 pad114, field116, field118, pad11A;
+    f32 surfaceY, surfaceRate, surfaceCredit, surfaceSize, surfaceSizeRange;
+    u8 soundTimer, pad115;
+    s16 field116, field118, pad11A;
 } EffectPayloadDBD70;
 
 extern u8 D_800903C8[], D_80090414[];
@@ -322,43 +323,43 @@ u8 *func_150DBD70(u8 selector) {
         payload.resource90 = D_800903C8;
         payload.field94 = 0;
         payload.field98 = -1;
-        payload.value9C = 0.225f;
-        payload.valueA0 = 0.0f;
-        payload.valueA4 = 25.0f;
-        payload.fieldA8 = -63;
-        payload.fieldAA = 43;
-        payload.valueAC = 5.95f;
-        payload.valueB0 = 5.63f;
-        payload.valueB4 = 5.0f;
-        payload.valueB8 = 6.0f;
-        payload.valueBC = 1.1f;
-        payload.valueC0 = 0.42f;
-        payload.fieldC4 = 86;
-        payload.fieldC6 = 3;
-        payload.fieldC8 = 3;
+        payload.impactRate = 0.225f;
+        payload.impactCredit = 0.0f;
+        payload.impactRadius = 25.0f;
+        payload.impactAngle = -63;
+        payload.impactAngleRange = 43;
+        payload.impactSpeed = 5.95f;
+        payload.impactSpeedRange = 5.63f;
+        payload.impactTime = 5.0f;
+        payload.impactTimeRange = 6.0f;
+        payload.impactScale = 1.1f;
+        payload.impactScaleRange = 0.42f;
+        payload.impactDuration = 86;
+        payload.impactSelector = 3;
+        payload.impactSelectorRange = 3;
         payload.fieldCA = 12;
-        payload.valueCC = 1.48f;
-        payload.valueD0 = 0.0f;
-        payload.valueD4 = 17.19f;
-        payload.fieldD8 = -62;
-        payload.fieldDA = 7;
-        payload.valueDC = 270.0f;
-        payload.valueE0 = 154.0f;
-        payload.fieldE4 = 56;
-        payload.fieldE6 = -57;
-        payload.fieldE8 = 21;
-        payload.fieldEA = 7;
-        payload.fieldEC = 3;
-        payload.fieldEE = 309;
-        payload.valueF0 = 173.0f;
+        payload.sprayRate = 1.48f;
+        payload.sprayCredit = 0.0f;
+        payload.sprayRadius = 17.19f;
+        payload.sprayAngle = -62;
+        payload.sprayAngleRange = 7;
+        payload.spraySpeed = 270.0f;
+        payload.spraySpeedRange = 154.0f;
+        payload.sprayScale = 56;
+        payload.spraySize = -57;
+        payload.spraySizeRange = 21;
+        payload.sprayVariation = 7;
+        payload.sprayVariationRange = 3;
+        payload.sprayDuration = 309;
+        payload.sprayDurationRange = 173.0f;
         payload.resourceF4 = D_800903C8;
         payload.fieldF8 = 0;
         payload.fieldFC = -1;
-        payload.value100 = 60.0f;
-        payload.value104 = 0.0f;
-        payload.value108 = 0.0f;
-        payload.value10C = 100.0f;
-        payload.value110 = 100.0f;
+        payload.surfaceY = 60.0f;
+        payload.surfaceRate = 0.0f;
+        payload.surfaceCredit = 0.0f;
+        payload.surfaceSize = 100.0f;
+        payload.surfaceSizeRange = 100.0f;
         break;
     case 1:
     case 2:
@@ -442,43 +443,43 @@ u8 *func_150DBD70(u8 selector) {
         payload.resource90 = D_80090414;
         payload.field94 = 171;
         payload.field98 = 12;
-        payload.value9C = 0.31f;
-        payload.valueA0 = 0.0f;
-        payload.valueA4 = 139.53f;
-        payload.fieldA8 = -58;
-        payload.fieldAA = 11;
-        payload.valueAC = 18.8f;
-        payload.valueB0 = 25.0f;
-        payload.valueB4 = 15.0f;
-        payload.valueB8 = 12.0f;
-        payload.valueBC = 2.75f;
-        payload.valueC0 = 1.19f;
-        payload.fieldC4 = 70;
-        payload.fieldC6 = 4;
-        payload.fieldC8 = 2;
+        payload.impactRate = 0.31f;
+        payload.impactCredit = 0.0f;
+        payload.impactRadius = 139.53f;
+        payload.impactAngle = -58;
+        payload.impactAngleRange = 11;
+        payload.impactSpeed = 18.8f;
+        payload.impactSpeedRange = 25.0f;
+        payload.impactTime = 15.0f;
+        payload.impactTimeRange = 12.0f;
+        payload.impactScale = 2.75f;
+        payload.impactScaleRange = 1.19f;
+        payload.impactDuration = 70;
+        payload.impactSelector = 4;
+        payload.impactSelectorRange = 2;
         payload.fieldCA = 9;
-        payload.valueCC = 0.72f;
-        payload.valueD0 = 0.0f;
-        payload.valueD4 = 131.0f;
-        payload.fieldD8 = -56;
-        payload.fieldDA = 10;
-        payload.valueDC = 2366.0f;
-        payload.valueE0 = 1231.0f;
-        payload.fieldE4 = 600;
-        payload.fieldE6 = -223;
-        payload.fieldE8 = 64;
-        payload.fieldEA = 6;
-        payload.fieldEC = 4;
-        payload.fieldEE = 1300;
-        payload.valueF0 = 500.0f;
+        payload.sprayRate = 0.72f;
+        payload.sprayCredit = 0.0f;
+        payload.sprayRadius = 131.0f;
+        payload.sprayAngle = -56;
+        payload.sprayAngleRange = 10;
+        payload.spraySpeed = 2366.0f;
+        payload.spraySpeedRange = 1231.0f;
+        payload.sprayScale = 600;
+        payload.spraySize = -223;
+        payload.spraySizeRange = 64;
+        payload.sprayVariation = 6;
+        payload.sprayVariationRange = 4;
+        payload.sprayDuration = 1300;
+        payload.sprayDurationRange = 500.0f;
         payload.resourceF4 = D_80090414;
         payload.fieldF8 = 171;
         payload.fieldFC = 12;
-        payload.value100 = 3.0f;
-        payload.value104 = 0.078f;
-        payload.value108 = 0.0f;
-        payload.value10C = 100.0f;
-        payload.value110 = 100.0f;
+        payload.surfaceY = 3.0f;
+        payload.surfaceRate = 0.078f;
+        payload.surfaceCredit = 0.0f;
+        payload.surfaceSize = 100.0f;
+        payload.surfaceSizeRange = 100.0f;
         break;
     default:
         return NULL;
@@ -490,10 +491,6 @@ u8 *func_150DBD70(u8 selector) {
         memcpy(*(void **)(created + 0x98), &payload, 284);
     }
     return created;
-}
-
-s32 func_150DC558() {
-    return 0;
 }
 
 typedef struct {
@@ -509,7 +506,9 @@ typedef struct {
     u16 flags;
     u8 pad20[5], capacity, pad26[6];
     s8 count, tail, head;
-    u8 pad2F, emitting, pad31[0x63];
+    u8 pad2F, emitting, pad31[0x23];
+    OrientedEffectPosition anchor;
+    u8 pad60[0x34];
     EffectPointDCEA0 *points;
     EffectPayloadDBD70 *payload;
 } EffectActorDCEA0;
@@ -529,6 +528,184 @@ extern s32 D_800BE9E4;
 extern f32 D_800BE9A4, D_800A0CF4;
 f32 func_151423D8(u8);
 u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+
+extern f32 D_800A0CF0;
+u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8, f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+struct210 *func_1513C5B0(s32, s32, u8, u8, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+
+/* Integrate newest to oldest. The first point below the surface becomes the new tail. */
+s32 func_150DC558(EffectActorDCEA0 *actor) {
+    EffectPayloadDBD70 *p = actor->payload;
+    EffectPointDCEA0 *points;
+    EffectPointDCEA0 *point;
+    OrientedEffectPosition pos, vel;
+    f32 speed, sinA, cosA, sinB, cosB, distance, radius;
+    f32 speed2, sinA2;
+    EffectParticleDCEA0 particle;
+    f32 cosA2, sinB2, cosB2, distance2, radius2;
+    u8 angle, available, active;
+    f32 size;
+    u8 bearing, elevation, elevation2;
+    s32 timer;
+    EffectDescriptor108E90 desc;
+    EffectDescriptor108E90 *request = &desc;
+    s32 index;
+
+    points = actor->points;
+    index = actor->head;
+    while (index != actor->tail) {
+        if (--index < 0) {
+            index = actor->capacity - 1;
+        }
+        point = (EffectPointDCEA0 *)((u8 *)points + index * 24);
+        point->velocityY += p->accelerationY * D_800BE9A4;
+        point->y += point->velocityY * D_800BE9A4;
+        if (point->y < p->height) {
+            p->impactCredit += p->impactRate;
+            while (p->impactCredit > 1.0f) {
+                speed = func_150ADA68() * p->impactSpeedRange + p->impactSpeed;
+                angle = func_150ADA20();
+                sinA = func_151423D8(angle);
+                cosA = func_151423D8(angle - 64);
+                elevation = (u32)func_150ADA20() % (p->impactAngleRange + 1) + p->impactAngle;
+                sinB = func_151423D8(elevation);
+                cosB = func_151423D8(elevation - 64);
+                distance = func_150ADA68() * p->impactRadius;
+                pos.x = point->x + distance * cosA;
+                pos.y = p->height;
+                pos.z = point->z + distance * sinA;
+                radius = speed * sinB;
+                vel.x = radius * cosA;
+                vel.y = -speed * cosB;
+                vel.z = radius * sinA;
+                /* IDO draws scale, time, then selector in argument order. */
+                func_151DA6F8(&pos, &vel, func_150ADA68() * p->impactScaleRange + p->impactScale, p->impactDuration,
+                    p->textureIndex == 24 ? 125 : 255, func_150ADA68() * p->impactTimeRange + p->impactTime,
+                    (u32)func_150ADA20() % (p->impactSelectorRange + 1) + p->impactSelector,
+                    1, D_800A0CF0, D_800A0CF0, 1, p->textureIndex == 24 ? 7 : 2, 0, 16, 15, 0, actor->channel, actor->owner);
+                p->impactCredit -= 1.0f;
+            }
+            p->sprayCredit += p->sprayRate;
+            if (p->sprayCredit > 1.0f) {
+                particle.red = 0;
+                particle.blue = 0;
+                particle.green = 0;
+                particle.r = 255;
+                particle.g = 255;
+                particle.b = 255;
+                particle.dr = 0;
+                particle.dg = 0;
+                particle.db = 0;
+                particle.a = 255;
+                particle.marker = p->fieldFC;
+                particle.kind = 18;
+                particle.zero = 0;
+                particle.index = p->fieldF8;
+                particle.resource = p->resourceF4;
+                particle.y = p->height;
+                particle.scale = p->sprayScale;
+                available = 1;
+                do {
+                    speed2 = func_150ADA68() * p->spraySpeedRange + p->spraySpeed;
+                    bearing = func_150ADA20();
+                    sinA2 = func_151423D8(bearing);
+                    cosA2 = func_151423D8(bearing - 64);
+                    elevation2 = (u32)func_150ADA20() % (p->sprayAngleRange + 1) + p->sprayAngle;
+                    sinB2 = func_151423D8(elevation2);
+                    cosB2 = func_151423D8(elevation2 - 64);
+                    distance2 = func_150ADA68() * p->sprayRadius;
+                    particle.x = point->x + distance2 * cosA2;
+                    particle.z = point->z + distance2 * sinA2;
+                    radius2 = speed2 * sinB2;
+                    particle.vx = radius2 * cosA2;
+                    particle.vy = -speed2 * cosB2;
+                    particle.vz = radius2 * sinA2;
+                    particle.size = (u32)func_150ADA20() % (p->spraySizeRange + 1) + p->spraySize;
+                    particle.variation = (u32)func_150ADA20() % (p->sprayVariationRange + 1) + p->sprayVariation;
+                    particle.lifetime = particle.initialLifetime = func_150ADA68() * p->sprayDurationRange + p->sprayDuration;
+                    if (func_15167D84(&particle, 0, 0, -1, actor->channel, actor->owner) == NULL) {
+                        available = 0;
+                    }
+                    p->sprayCredit -= 1.0f;
+                } while (p->sprayCredit > 1.0f && available);
+                while (p->sprayCredit > 1.0f) {
+                    p->sprayCredit -= 1.0f;
+                }
+            }
+            p->surfaceCredit += p->surfaceRate;
+            if (p->surfaceCredit > 1.0f) {
+                active = 1;
+                request->value8 = 0;
+                request->valueC = 0;
+                request->flags = 1;
+                request->lifetime = 100;
+                request->value10 = 255;
+                request->value11 = 255;
+                request->value12 = 0;
+                request->value13 = 0;
+                request->value14 = 0;
+                request->value15 = 255;
+                request->resource = 0x30001;
+                do {
+                    size = func_150ADA68() * p->surfaceSizeRange + p->surfaceSize;
+                    switch (func_150ADA20() & 1) {
+                        case 0: request->kind = 29; break;
+                        case 1: request->kind = 30; break;
+                    }
+                    /* IDO draws the phase before both single-bit variations. */
+                    if (func_1513C5B0((s32)request, 0, 5, 0, point->x, p->surfaceY, point->z,
+                            size, size, func_150ADA20() & 255, (func_150ADA20() & 1) + (func_150ADA20() & 1), 0, 255, 0) == NULL) {
+                        active = 0;
+                    }
+                    p->surfaceCredit -= 1.0f;
+                } while (p->surfaceCredit > 1.0f && active);
+                while (p->surfaceCredit > 1.0f) {
+                    p->surfaceCredit -= 1.0f;
+                }
+            }
+            while (index != actor->tail) {
+                if (++actor->tail == actor->capacity) {
+                    actor->tail = 0;
+                }
+                actor->count--;
+            }
+            points[actor->tail].y = p->height;
+        }
+    }
+    index = actor->tail;
+    points[index].alpha = 0;
+    if (++index == actor->capacity) {
+        index = 0;
+    }
+    point = (EffectPointDCEA0 *)((u8 *)points + index * 24);
+    point->alpha = 63;
+    if (++index == actor->capacity) {
+        index = 0;
+    }
+    point = (EffectPointDCEA0 *)((u8 *)points + index * 24);
+    point->alpha = 127;
+    if (++index == actor->capacity) {
+        index = 0;
+    }
+    point = (EffectPointDCEA0 *)((u8 *)points + index * 24);
+    point->alpha = 190;
+    if (p->field116 != 0) {
+        timer = p->soundTimer;
+        timer -= D_800BE9E4;
+        if (timer <= 0) {
+            func_10010F30((u32)func_150ADA20() % 10 + p->field116, 32767, 64, 0, 0);
+            timer = func_150ADA20() & 12;
+        }
+        p->soundTimer = timer;
+    }
+    if (actor->count > 0) {
+        actor->anchor = *(OrientedEffectPosition *)((u8 *)points + actor->tail * 24);
+    } else {
+        actor->anchor.z = actor->anchor.y = actor->anchor.x = 0.0f;
+    }
+    return 1;
+}
 
 /* Interpolate the emitter path, append points and fade the newest edge at expiry. */
 s32 func_150DCEA0(EffectActorDCEA0 *actor) {
