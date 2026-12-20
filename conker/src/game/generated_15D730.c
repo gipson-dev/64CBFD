@@ -191,11 +191,164 @@ void func_151303EC(Particle151303EC *p) {
 }
 
 
-s32 func_15130A9C() {
-    return 0;
-}
+typedef struct {
+    u8 pad0[0x10];
+    u32 geometry0, geometry1;
+    u16 material;
+    s16 life;
+    s32 frame;
+    u8 pad20[11], alpha, opacity, texture;
+    u8 pad2E[10];
+    f32 width, height;
+    struct17 pos, offset;
+    u8 pad58[16];
+    u32 flags;
+    s16 *owner;
+    u8 modes[4];
+    s8 filter;
+    u8 pad75, views, pad77;
+    s16 minimum;
+    u16 pad7A;
+    f32 maximum;
+} ParticleDraw15D730;
+
+typedef struct {
+    u8 pad0[0x1C];
+    f32 scaleX, scaleY, top, bottom, left, right;
+    u8 pad34[0x10];
+    struct { s16 scaleZ, pad[3], centerZ, tail[3]; } depth[2];
+    u8 pad64[0x11C];
+} ParticleView15D730;
+
+typedef struct {
+    u32 unk0;
+    u8 unk4, pad5;
+    u16 unk6, unk8;
+    u8 unkA, unkB;
+} GameTextureSource;
+
+extern s32 (*D_80089804[])(ParticleDraw15D730 *, s16);
+extern ParticleView15D730 *D_800BE628;
+extern f32 D_800A37FC;
+extern u8 D_800BE9C0;
+extern GameTextureSource D_80090B60[];
+extern u32 D_800D2C9C, D_800A4AC8[][2];
 
 void func_1513137C(s16 *, s16 *, s16 *, s16 *, u8 *);
+void func_1513164C(s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, u8 *);
+s32 func_15144CEC(struct17 *, f32 *, f32 *, f32 *, f32 *, u8);
+void func_1515E888(s32, s32, s32, s32, s32, u8 *, s32, u32);
+Gfx *func_15142E24(Gfx *, GameTextureSource *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Project a particle into the selected view and draw a depth-tested texture rectangle. */
+Gfx *func_15130A9C(Gfx *dl, ParticleDraw15D730 *p, s16 view) {
+    f32 scale;
+    struct17 pos;
+    u8 sync;
+    u8 mode, material;
+    s16 red, green, blue, alpha;
+    s16 envR, envG, envB, envA;
+    f32 screen[2], z, w, reciprocal;
+    f32 halfWidth, halfHeight;
+    f32 xl, yl, xh, yh;
+    f32 width, height;
+    f32 texWidth, texHeight;
+    s32 s, t, dsdx, dtdy;
+
+    /* Apply both the particle and optional owner view masks. */
+    if ((p->flags & 0x40000) && !(p->views & (1 << view))) return dl;
+    sync = 1;
+    material = (p->material & 0xFF00) >> 8;
+    mode = p->material & 0xFF;
+    if ((p->flags & 0x8000) && p->filter != -1 && !D_80089804[p->filter](p, view)) return dl;
+    if ((p->flags & 0x20000) && p->owner && !(p->owner[1] & (1 << view))) return dl;
+
+    if (p->flags & 0x1000) {
+        pos.unk0 = p->pos.unk0 + p->offset.unk0;
+        pos.unk4 = p->pos.unk4 + p->offset.unk4;
+        pos.unk8 = p->pos.unk8 + p->offset.unk8;
+    } else {
+        pos = p->pos;
+    }
+    if (func_15144CEC(&pos, screen, &z, &w, &reciprocal, view)) {
+        scale = D_800A37FC;
+        halfWidth = p->width * reciprocal * D_800BE628[view].scaleX * scale;
+        halfHeight = p->height * reciprocal * D_800BE628[view].scaleY * scale;
+        if (p->flags & 0x200000) {
+            if (halfWidth > p->maximum) halfWidth = p->maximum;
+            if (halfHeight > p->maximum) halfHeight = p->maximum;
+        }
+        if (p->flags & 0x400000) {
+            if (halfWidth < p->minimum) halfWidth = p->minimum;
+            if (halfHeight < p->minimum) halfHeight = p->minimum;
+        }
+        if (screen[0] + halfWidth >= D_800BE628[view].left &&
+            screen[0] - halfWidth <= D_800BE628[view].right &&
+            screen[1] + halfHeight >= D_800BE628[view].top &&
+            screen[1] - halfHeight <= D_800BE628[view].bottom) {
+            /* The SDK rectangle uses quarter pixels and signed 10.5 texture origins. */
+            xl = (screen[0] - halfWidth) * 4.0f;
+            yl = (screen[1] - halfHeight) * 4.0f;
+            xh = (screen[0] + halfWidth) * 4.0f;
+            yh = (screen[1] + halfHeight) * 4.0f;
+            if (sync) {
+                gDPPipeSync(dl++);
+                sync = 0;
+            }
+            gDPSetPrimDepth(dl++, (s32)((D_800BE628[view].depth[D_800BE9C0].centerZ +
+                z * reciprocal * D_800BE628[view].depth[D_800BE9C0].scaleZ) * 32.0f), 0);
+            texWidth = (u32)D_80090B60[p->texture].unk6;
+            texHeight = (u32)D_80090B60[p->texture].unk8;
+            width = xh - xl;
+            height = yh - yl;
+            dsdx = width > 0.0f ? (s32)(4096.0f * texWidth / width) : 0;
+            dtdy = height > 0.0f ? (s32)(4096.0f * texHeight / height) : 0;
+            s = 0;
+            t = 0;
+            if (p->flags & 0x40) {
+                s = (D_80090B60[p->texture].unk6 - 1U) << 5;
+                dsdx = (0U - (u32)dsdx) & 0xFFFF;
+            }
+            if (p->flags & 0x80) {
+                t = (D_80090B60[p->texture].unk8 - 1U) << 5;
+                dtdy = (0U - (u32)dtdy) & 0xFFFF;
+            }
+            /* Dynamic lighting replaces only the environment RGB channels. */
+            if (p->flags & 0x10000) {
+                u8 rgb[3];
+
+                func_1513137C(&red, &green, &blue, &alpha, (u8 *)p);
+                func_1515E888(view, pos.unk0, pos.unk4, pos.unk8, 255, rgb, 0, 0);
+                envR = rgb[0];
+                envG = rgb[1];
+                envB = rgb[2];
+                envA = p->alpha;
+            } else {
+                func_1513164C(&red, &green, &blue, &alpha, &envR, &envG, &envB, &envA, (u8 *)p);
+            }
+            dl = func_1513F4E4(dl, material, &sync);
+            dl = func_15142B7C(dl, p->geometry0, p->geometry1 | 0x10000 | 0x100000);
+            dl = func_15142CF0(dl, 0, 0, red, green, blue, alpha, &sync);
+            dl = func_15142C10(dl, envR, envG, envB, envA, &sync);
+            dl = func_15142E24(dl, &D_80090B60[p->texture], p->frame, 2,
+                0, 0, p->texture, 0, NULL, &sync, (p->flags & 0x800000) ? 62 : 3);
+            dl = func_15142FBC(dl,
+                ((p->flags & 0x100) ? 0x100000 : 0) | D_800D2C9C | 0x2CA0,
+                4 | D_800A4AC8[mode][1] | D_800A4AC8[mode][0], &sync);
+            gSPScisTextureRectangle(dl++, (s32)xl, (s32)yl, (s32)xh, (s32)yh,
+                G_TX_RENDERTILE, s, t, dsdx, dtdy);
+        }
+    }
+    {
+        Gfx *result = dl;
+        return result;
+    }
+}
 
 /* Select the record's color mode and write four halfword output channels. */
 void func_15131514(s16 *red, s16 *green, s16 *blue, s16 *alpha, register u8 *record) {

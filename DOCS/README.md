@@ -1,5 +1,9 @@
 # Documentation
 
+## Projected particle drawing - 2026-12-20
+
+[Note 3568](WORKING_NOTES/3568-game-particle-draw-match-20261220.md) covers the guarded C match for `func_15130A9C`. Production matches 5,459 / 5,511 (99.06%) overall and 4,786 / 4,838 (98.93%) in Game. All 52 remaining differences are in Game.
+
 ## Actor texture and palette update - 2026-12-20
 
 [Note 3567](WORKING_NOTES/3567-game-actor-visuals-match-20261220.md) covers the guarded C match for `func_15061B4C`. Production matches 5,458 / 5,511 (99.04%) overall and 4,785 / 4,838 (98.90%) in Game. All 53 remaining differences are in Game.

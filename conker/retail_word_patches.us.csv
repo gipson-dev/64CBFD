@@ -73767,3 +73767,194 @@ game_83300,func_15061B4C,0x790,0x240E000C,0x240F0015,-,-,Schedule texture animat
 game_83300,func_15061B4C,0x7D0,0x93B9009D,0x93B900A9,-,-,Schedule texture animation frame and phase counters,,,false
 game_83300,func_15061B4C,0x834,0xA3A8009D,0xA3A800A9,-,-,Schedule texture animation frame and phase counters,,,false
 game_83300,func_15061B4C,0x8A4,0x27BD00B0,0x27BD00B8,-,-,Schedule texture animation frame and phase counters,,,false
+generated_15D730,func_15130A9C,0x050,0x96190018,0x960F0018,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x054,0x332FFF00,0x31EBFF00,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x058,0x000F5A03,0x000BCA03,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x05C,0xA3AB00ED,0xA3B900ED,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x060,0xA3B900EE,0xA3AF00EE,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x170,0x87A8010A,0x3C010000,-,R_MIPS_HI16:D_800A37FC,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x174,0xC6060038,0xC4200000,-,R_MIPS_LO16:D_800A37FC,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x178,0xC7A800C8,0x24E70000,-,R_MIPS_LO16:D_800BE628,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x17C,0x24E70000,0x87A8010A,R_MIPS_LO16:D_800BE628,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x180,0x8CF90000,0xC6060038,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x184,0x46083282,0xC7A800C8,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x188,0x00085880,0x8CEB0000,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x18C,0x01685823,0x0008C880,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x190,0x000B59C0,0x46083282,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x194,0x032B1821,0x0328C823,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x198,0xC464001C,0x0019C9C0,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x19C,0x3C010000,0x032B1821,R_MIPS_HI16:D_800A37FC,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1A0,0xC4200000,0xC464001C,R_MIPS_LO16:D_800A37FC,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1A4,0x460A2182,0x8E020068,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1A8,0xC604003C,0x46045182,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1AC,0x8E020068,0xC60A003C,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1C0,0x46082282,0x46085102,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1C8,0x460A3102,0x46062282,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1CC,0xC7A600D4,0xC7A400D4,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x1D0,0x46002482,0x46005482,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x20C,0x46023300,0x46022380,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x240,0x46023300,0x46022380,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x248,0x46023300,0x46022380,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x24C,0xC46A002C,0xC466002C,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x250,0x460C503E,0x460E303E,-,-,Allocate particle projection and material registers,,,false
+generated_15D730,func_15130A9C,0x258,0x4502019B,0x4500019A,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x25C,0x8FAA0100,0x00000000,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x260,0x46023381,0x46022301,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x264,0xC4640030,0xC46A0030,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x26C,0x4604703E,0x460A603E,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x274,0x45020194,0x45000193,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x278,0x8FAA0100,0x00000000,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x27C,0x46124080,0x46124400,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x280,0xC46A0024,0xC4660024,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x284,0x4602503E,0x4610303E,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x28C,0x4502018E,0x4500018D,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x290,0x8FAA0100,0x00000000,-,-,Share particle rejection cursor reload,,,false
+generated_15D730,func_15130A9C,0x294,0x46124401,0x46124081,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x298,0xC4660028,0xC4640028,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2A4,0x4606803E,0x4604103E,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2C0,0x93AC00EF,0x00000000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2C4,0x46007482,0x46006482,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2C8,0x00000000,0x93AC00EF,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2CC,0x46008102,0x46001282,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2D4,0x46006282,0x46007182,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2DC,0x46001202,0x46008202,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2E0,0xE7A400B8,0xE7AA00B8,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x2E4,0xE7AA00B4,0xE7A600B4,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x324,0xC7A400C8,0xC7AA00C8,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x338,0xC7A600D0,0xC7A400D0,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x344,0x46043282,0x460A2182,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x350,0x468041A0,0x46804120,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x358,0x460A3102,0x46043282,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x364,0x46062280,0x460A3100,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x368,0x46085102,0x46082182,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x36C,0x4600218D,0x4600328D,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x370,0x440F3000,0x440F5000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3A0,0x44855000,0x44852000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3A8,0x46805020,0x46802020,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3B0,0xC7AA00B4,0xC7A400B4,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3C8,0x44862000,0x44863000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3D0,0x468020A0,0x468030A0,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3D8,0x44813000,0x44815000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3E0,0x46061080,0x460A1080,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3E4,0x460A903C,0x4604903C,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3F8,0x46125181,0x46122281,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x3FC,0x46004102,0x46004182,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x400,0x46062203,0x460A3203,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x404,0x4600428D,0x4600410D,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x408,0x44185000,0x44182000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x410,0xAFB80094,0xAFB80090,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x414,0xAFA00094,0xAFA00090,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x418,0xC7A400B0,0xC7A600B0,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x41C,0xC7A600B8,0xC7AA00B8,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x424,0x46062001,0x460A3001,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x438,0x44815000,0x44812000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x440,0x46025102,0x46022182,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x444,0x46002183,0x46003283,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x448,0x4600320D,0x4600520D,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x454,0xAFAE0090,0xAFAE008C,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x458,0xAFA00090,0xAFA0008C,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x45C,0xAFA0009C,0xAFA00098,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x460,0xAFA00098,0xAFA00094,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x474,0x8FAB0094,0x8FAB0090,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x488,0xAFB9009C,0xAFB90098,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x48C,0xAFAF0094,0xAFAF0090,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x498,0x8FB90090,0x8FB9008C,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4AC,0xAFAD0098,0xAFAD0094,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4B0,0xAFB80090,0xAFB8008C,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4D8,0xC7AA00F0,0xC7A400F0,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4DC,0xC7A600F4,0xC7AA00F4,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4E4,0x4600510D,0x4600218D,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4E8,0xC7AA00F8,0xC7A400F8,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4EC,0x27AB0084,0x27AB0080,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4F0,0x4600320D,0x4600520D,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4F4,0x44052000,0x44053000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x4FC,0x4600510D,0x4600218D,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x50C,0x44072000,0x44073000,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x51C,0x93B80084,0x93B80080,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x520,0x93AF0085,0x93AF0081,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x524,0x93AE0086,0x93AE0082,-,-,Schedule rectangle depth and texture step temporaries,,,false
+generated_15D730,func_15130A9C,0x684,0x93AD00EE,0x93B800EE,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x694,0x3C0B0000,0x8DCE0000,R_MIPS_HI16:D_800A4AC8,R_MIPS_LO16:D_800D2C9C,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x698,0x8DCE0000,0x001878C0,R_MIPS_LO16:D_800D2C9C,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x69C,0x256B0000,0x27A700EF,R_MIPS_LO16:D_800A4AC8,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6A0,0x000DC8C0,0x006EC825,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6A4,0x032B1021,0x3C0E0000,-,R_MIPS_HI16:D_800A4AC8,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6A8,0x8C580000,0x25CE0000,-,R_MIPS_LO16:D_800A4AC8,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6AC,0x006E2825,0x01EE1021,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6B0,0x8C4E0004,0x8C4C0004,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6B4,0x34AC2CA0,0x8C4D0000,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6B8,0x370F0004,0x37252CA0,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6BC,0x01802825,0x018D3025,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6C0,0x27A700EF,0x34D90004,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6C8,0x01EE3025,0x03203025,-,-,Schedule render mode table and flags,,,false
+generated_15D730,func_15130A9C,0x6CC,0xC7A600B4,0xC7AA00B4,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x6D0,0xC7AA00B0,0xC7A400B0,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x6D8,0x4600320D,0x4600520D,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x6E4,0x4600510D,0x4600218D,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x6F0,0x44042000,0x44043000,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x6F4,0x00036C00,0x0003C400,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x6F8,0x000DCC03,0x00187C03,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x6FC,0x1B200003,0x19E00003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x700,0x0004C400,0x00046400,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x708,0x03202825,0x01E02825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x70C,0x00187C03,0x000C6C03,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x710,0x19E00003,0x19A00003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x714,0x30AD0FFF,0x30B80FFF,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x71C,0x01E01825,0x01A01825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x724,0x306E0FFF,0x30790FFF,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x728,0x01C16025,0x03215825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x72C,0x000DCB00,0x00187B00,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x730,0x01995825,0x016F7025,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x734,0xAC4B0000,0xAC4E0000,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x738,0xC7A600BC,0xC7AA00BC,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x73C,0xC7AA00B8,0xC7A400B8,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x744,0x4600320D,0x4600520D,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x74C,0x4600510D,0x4600218D,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x758,0x00067C00,0x00066C00,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x75C,0x000F7403,0x000DCC03,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x760,0x44082000,0x44083000,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x764,0x19C00003,0x1B200003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x768,0x01C03025,0x03203025,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x770,0x01C02825,0x03202825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x778,0x00076403,0x00075C03,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x77C,0x19800003,0x19600003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x780,0x01803825,0x01603825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x788,0x01801825,0x01601825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x78C,0x30AB0FFF,0x30AE0FFF,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x790,0x000BC300,0x000E6300,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x794,0x30790FFF,0x306F0FFF,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x798,0x03387825,0x01EC6825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x79C,0xAC4F0004,0xAC4D0004,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7A0,0x3C0EE100,0x3C19E100,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7A8,0xAD2E0000,0xAD390000,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7AC,0x87A30096,0x87A30092,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7C4,0x000269C3,0x0002C1C3,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7C8,0x19A00003,0x1B000003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7D4,0x01A02025,0x03002025,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7EC,0x000261C3,0x000259C3,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7F0,0x05810003,0x05610003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x7FC,0x01801825,0x01601825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x814,0x8FB80098,0x8FAC0094,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x818,0x87A30092,0x87A3008E,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x830,0x000259C3,0x000271C3,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x834,0x19600003,0x19C00003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x840,0x01601825,0x01C01825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x848,0x8FAD009C,0x8FB80098,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x858,0x0002C9C3,0x000279C3,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x85C,0x07210003,0x05E10003,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x868,0x03201825,0x01E01825,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x87C,0x8FAD009C,0x8FB80098,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x880,0x03037823,0x01836823,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x884,0x31EEFFFF,0x31B9FFFF,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x888,0x01A45823,0x03047023,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x88C,0x000BCC00,0x000E7C00,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x890,0x01D9C025,0x032F6025,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x894,0xAD380004,0xAD2C0004,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x89C,0x3C0FF100,0x3C0DF100,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x8A0,0xAC4F0000,0xAC4D0000,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x8A4,0x8FAE0090,0x8FB9008C,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x8A8,0x8FAC0094,0x8FAB0090,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x8B0,0x31D9FFFF,0x332FFFFF,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x8B4,0x000C5C00,0x000B7400,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x8B8,0x0179C025,0x01CF6025,-,-,Allocate SDK clipped texture rectangle registers,,,false
+generated_15D730,func_15130A9C,0x8BC,0xAC580004,0xAC4C0004,-,-,Allocate SDK clipped texture rectangle registers,,,false
