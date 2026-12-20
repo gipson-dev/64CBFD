@@ -1,5 +1,9 @@
 # Working Notes
 
+## Native quad record stride - 2026-12-20
+
+[Note 3484](WORKING_NOTES/3484-game-quad-native-stride-20261220.md) records the corrected 168-byte stride and native comparisons for `func_15166268`.
+
 ## Type-4 quad callback dispatch - 2026-12-20
 
 [Note 3483](WORKING_NOTES/3483-game-quad-callback-dispatch-20261220.md) records the signed callback argument and 40 retail list-walk comparisons for `func_15166268`.
