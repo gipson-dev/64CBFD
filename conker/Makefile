@@ -580,6 +580,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --in
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_PAIRED_FUNCTION := func_150A11C4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_PAIR_FLAGS := -Wo,-rege,7
 
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_D3D10.c.o: RETAIL_INTERNAL_LABELS := --internal-label func_150A6A5C=func_150A6860+0x1FC \
+    --internal-label func_150A6E3C=func_150A6860+0x5DC \
+    --internal-label func_150A6F2C=func_150A6860+0x6CC
+
 # Original assembly bodies in generated slices still need retail function padding.
 $(GLOBAL_ASM_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) $$(wildcard asm/nonmatchings/generated_$$*/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile

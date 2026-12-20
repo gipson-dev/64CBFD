@@ -1,5 +1,9 @@
 # Working Notes
 
+## Billboard renderer restoration - 2026-12-20
+
+[Note 3562](WORKING_NOTES/3562-game-billboard-renderer-restoration-20261220.md) restores `func_150A6860` as handwritten assembly. Removing the placeholder from the C count leaves 5,453 / 5,511 exact (98.95%) overall and 4,780 / 4,838 (98.80%) in Game. All 58 remaining C differences are in Game.
+
 ## HUD piece update - 2026-12-20
 
 [Note 3561](WORKING_NOTES/3561-game-hud-piece-update-match-20261220.md) covers the guarded match for `func_1508F0D4`. Production matches 5,453 / 5,512 (98.93%) overall and 4,780 / 4,839 (98.78%) in Game. All 59 remaining differences are in Game.

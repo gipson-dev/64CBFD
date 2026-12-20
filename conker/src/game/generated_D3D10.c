@@ -1,19 +1,5 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/D3D10.s. */
-
-s32 func_150A6860() {
-    return 0;
-}
-
-s32 func_150A6A5C() {
-    return 0;
-}
-
-s32 func_150A6E3C() {
-    return 0;
-}
-
-s32 func_150A6F2C() {
-    return 0;
-}
+/* Handwritten billboard renderer. The three internal jump targets belong
+ * to this routine and share its saved registers and 80-byte frame. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_D3D10/func_150A6860.s")
