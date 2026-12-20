@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Viewport bands - 2026-12-20
+
+[Note 3463](WORKING_NOTES/3463-game-viewport-bands-match-20261220.md) records the direct match of `func_15181EE0`. Production reached 5,415 / 5,513 (98.22%) with 98 Game differences remaining.
+
 ## Moving object callback - 2026-12-20
 
 [Note 3462](WORKING_NOTES/3462-game-moving-object-match-20261220.md) records the guarded match of `func_1511BEBC`. Production reached 5,414 / 5,513 (98.20%) with 99 Game differences remaining.

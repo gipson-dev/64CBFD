@@ -134,7 +134,7 @@ s32  func_151D61B0(s32 arg0);
 s32  func_1501A680(s32 arg0);
 Gfx *func_1517E28C(Gfx *commands, s32 category);
 Gfx *func_15172F70(Gfx *commands);
-s32  func_15181EE0(s32 arg0);
+Gfx *func_15181EE0(Gfx *commands);
 Gfx *func_1517F564(Gfx *commands);
 Gfx *func_1508FD38(Gfx *cursor);
 s32  func_15096934(s32 arg0);
@@ -551,7 +551,7 @@ s32 func_150198FC(Gfx *commands) {
     if (func_1517EFAC(0) == 0) {
         commands = func_1517E28C(commands, D_800BE9F0);
         commands = func_15172F70(commands);
-        commands = (Gfx *)func_15181EE0((s32)commands);
+        commands = func_15181EE0(commands);
     }
     commands = func_1517F564(commands);
     if (D_800BEAC0 == 0 && D_800BEAC1 == 0) {

@@ -6,7 +6,7 @@ extern f32 D_800A7280, D_800A7284, D_800A7288;
 void func_150A7A00(f32 matrix[4][4], f32 x, f32 y, f32 z,
     f32 *outX, f32 *outY, f32 *outZ, f32 *outW);
 typedef struct {
-    u8 padding00[0xC];
+    u8 padding00[4]; f32 width, height;
     f32 extentX, extentY;
     u8 padding14[0x10];
     f32 top, bottom, left, right;
@@ -400,9 +400,89 @@ void func_15181E18(s32 channel) {
     D_800DDDD8[channel] = D_800A72B4;
 }
 
-s32 func_15181EE0() {
-    return 0;
+extern s32 D_800DDE18;
+extern f32 D_800A72B8, D_800A72BC, D_800A72C0;
+extern s32 D_800902C8, D_800902CC;
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+#define LOAD_EDGE_15181EE0(dl, id) \
+    gDPSetTextureImage(dl++, G_IM_FMT_I, G_IM_SIZ_16b, 1, func_1510D0EC(id, NULL, 3, 0)); \
+    gDPSetTile(dl++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0); \
+    gDPLoadBlock(dl++, 7, 0, 0, 2047, 0); \
+    gDPSetTile(dl++, G_IM_FMT_I, G_IM_SIZ_4b, 8, 0, 0, 0, G_TX_CLAMP, 7, 0, G_TX_CLAMP, 7, 0); \
+    gDPSetTileSize(dl++, 0, 2, 2, 510, 254)
+
+/* Fill the upper and lower viewport bands and texture their moving edges. */
+Gfx *func_15181EE0(Gfx *commands) {
+    s32 pad[2]; /* Retail frame reserves eight bytes above the clipping bounds. */
+    s16 top, left, bottom, right;
+    s32 upper, lower;
+    s16 x0, y0, x1, y1;
+    s32 dsdx;
+    f32 span;
+    s32 dtdy;
+    f32 amount;
+
+    if (!D_800DDE18) {
+        return commands;
+    }
+    amount = *(f32 *)D_800DDE18;
+    amount *= D_800A72B8;
+    amount = amount < 0.0f ? 0.0f : amount > 1.0f ? 1.0f : amount;
+    if (amount == 0.0f) {
+        return commands;
+    }
+
+    gDPPipeSync(commands++);
+    gDPSetFillColor(commands++, 0x00010001);
+    gSPClearGeometryMode(commands++, 0x001F0001);
+    gSPSetGeometryMode(commands++, 0x00200004);
+    gDPSetOtherMode(commands++, G_CYC_FILL | 0x2C0F, G_ZS_PRIM);
+    top = OVERLAY_VIEWS_1AC2F0->top;
+    left = OVERLAY_VIEWS_1AC2F0->left;
+    bottom = OVERLAY_VIEWS_1AC2F0->bottom;
+    right = OVERLAY_VIEWS_1AC2F0->right;
+    span = OVERLAY_VIEWS_1AC2F0->height * D_800A72BC;
+    span += 30.0f;
+    span *= amount;
+    upper = OVERLAY_VIEWS_1AC2F0->top - 30.0f + span;
+    commands = func_1517F9F4(commands, left, top, right, (s16)upper, 0);
+    span = OVERLAY_VIEWS_1AC2F0->height * (1.0f - D_800A72C0);
+    span += 30.0f;
+    span *= amount;
+    lower = OVERLAY_VIEWS_1AC2F0->bottom + 30.0f - span;
+    commands = func_1517F9F4(commands, left, (s16)lower, right, bottom, 0);
+
+    /* Black edges use the texture alpha and a 30-pixel transition. */
+    gDPPipeSync(commands++);
+    gSPTexture(commands++, 0xFFFF, 0xFFFF, 0, 0, G_ON);
+    gDPSetOtherMode(commands++, 0x002CFF, 0x005011C4);
+    gDPSetCombineLERP(commands++, 0, 0, 0, 0, 0, 0, 0, TEXEL0, 0, 0, 0, 0, 0, 0, 0, TEXEL0);
+
+    LOAD_EDGE_15181EE0(commands, D_800902C8);
+    dsdx = (128.0f / OVERLAY_VIEWS_1AC2F0->width) * 1024.0f;
+
+    x0 = left;
+    y0 = (s16)upper;
+    x1 = right;
+    y1 = (s16)(upper + 30);
+    dtdy = 546;
+    gSPScisTextureRectangle(commands++, x0 * 4, y0 * 4, x1 * 4, y1 * 4,
+                            G_TX_RENDERTILE, 0, 0, dsdx, dtdy);
+
+    LOAD_EDGE_15181EE0(commands, D_800902CC);
+
+    x0 = left;
+    y0 = (s16)(lower - 30);
+    x1 = right;
+    y1 = (s16)lower;
+    dtdy = 546;
+    gSPScisTextureRectangle(commands++, x0 * 4, y0 * 4, x1 * 4, y1 * 4,
+                            G_TX_RENDERTILE, 0, 0, dsdx, dtdy);
+    gSPSetGeometryMode(commands++, G_ZBUFFER);
+    return commands;
 }
+#undef LOAD_EDGE_15181EE0
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1AC2F0/func_15182670.s")
 
