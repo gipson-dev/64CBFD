@@ -998,6 +998,100 @@ s32 func_150A34B0(u8 *arg0, f32 *start, f32 *end, f32 *output) {
     return 0;
 }
 
+extern f32 D_8009F674, D_8009F678;
+f32 sqrtf(f32);
+
+/* Clip the segment to the record's local height and radial intervals.
+ * Retail rejects motion parallel to the cylinder axis. */
 s32 func_150A3504(u8 *record, f32 *start, f32 *end, f32 *output) {
-    return 0;
+    GeneratedCDE80Record *r = (GeneratedCDE80Record *)record;
+    f32 bottom, top, temp;
+    f32 local[6];
+    f32 sine, cosine, angle;
+    f32 x, y, z;
+    f32 delta[3], origin[3];
+    f32 discriminant, inverse, near, far;
+    struct { f32 x, y, z; } hit;
+    f32 a, b, c;
+    f32 *point;
+
+    x = start[0] - r->origin0;
+    y = start[1] - r->origin1;
+    z = start[2] - r->origin2;
+    for (point = local; point != local + 6; point += 3) {
+        cosine = r->coefficient2;
+        sine = r->coefficient1;
+        point[0] = x * cosine - z * sine;
+        z = z * cosine + x * sine;
+        cosine = r->scale;
+        sine = r->coefficient0;
+        point[2] = z * cosine - y * sine;
+        point[1] = y * cosine + z * sine;
+        if (point == local) {
+            x = end[0] - r->origin0;
+            y = end[1] - r->origin1;
+            z = end[2] - r->origin2;
+        }
+    }
+    origin[0] = local[0];
+    origin[1] = local[1];
+    origin[2] = local[2];
+    delta[0] = local[3] - local[0];
+    delta[1] = local[4] - local[1];
+    delta[2] = local[5] - local[2];
+    if (delta[1] != 0.0f) {
+        inverse = 1.0f / delta[1];
+        bottom = -local[1] * inverse;
+        top = (r->heightOffset - local[1]) * inverse;
+        if (top < bottom) {
+            temp = bottom;
+            bottom = top;
+            top = temp;
+        }
+        if (top < 0.0f || bottom > 1.0f) return 0;
+        if (bottom < 0.0f) bottom = 0.0f;
+        if (top > 1.0f) top = 1.0f;
+    } else {
+        if (origin[1] < 0.0f || local[1] > r->heightOffset) return 0;
+        bottom = 0.0f;
+        top = 1.0f;
+    }
+    a = delta[2] * delta[2] + delta[0] * delta[0];
+    if (a == 0.0f) return 0;
+    b = local[2] * delta[2] + delta[0] * local[0];
+    b += b;
+    c = local[2] * local[2] + local[0] * local[0] - r->radius * r->radius;
+    discriminant = b * b - c * (4.0f * a);
+    if (discriminant < 0.0f) return 0;
+    discriminant = sqrtf(discriminant);
+    inverse = 0.5f / a;
+    near = (-b + discriminant) * inverse;
+    far = (-b - discriminant) * inverse;
+    if (far < near) {
+        temp = near;
+        near = far;
+        far = temp;
+    }
+    if (far < 0.0f || near > 1.0f) return 0;
+    if (near < 0.0f) near = 0.0f;
+    if (far > 1.0f) far = 1.0f;
+    if (far < bottom || top < near) return 0;
+    temp = near < bottom ? bottom : near;
+    hit.x = delta[0] * temp + origin[0];
+    hit.y = delta[1] * temp + origin[1];
+    hit.z = delta[2] * temp + origin[2];
+    angle = -(r->angle0 * D_8009F674);
+    sine = func_150AD78C(angle);
+    cosine = func_150AD780(angle);
+    output[2] = hit.z * cosine - hit.y * sine;
+    output[1] = hit.y * cosine + hit.z * sine;
+    angle = -(r->parameter10 * D_8009F678);
+    sine = func_150AD78C(angle);
+    cosine = func_150AD780(angle);
+    output[0] = hit.x * cosine - output[2] * sine;
+    output[2] = output[2] * cosine + hit.x * sine;
+    output[0] += r->origin0;
+    output[1] += r->origin1;
+    output[2] += r->origin2;
+    return 1;
 }

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Rotated cylinder segment test - 2026-12-20
+
+[Note 3508](WORKING_NOTES/3508-game-cylinder-guarded-match-20261220.md) records the guarded C match of `func_150A3504`. Production reached 5,423 / 5,512 (98.39%) overall and 4,750 / 4,839 (98.16%) in Game. All 89 remaining C differences are in Game.
+
 ## Trail feed production match - 2026-12-20
 
 [Note 3506](WORKING_NOTES/3506-game-trail-feed-guarded-match-20261220.md) records the guarded C match of `func_15199C34`. Production reached 5,422 / 5,512 (98.37%) overall and 4,749 / 4,839 (98.14%) in Game. All 90 remaining C differences are in Game.

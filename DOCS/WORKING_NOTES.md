@@ -1,5 +1,9 @@
 # Working Notes
 
+## Rotated cylinder segment test - 2026-12-20
+
+[Note 3508](WORKING_NOTES/3508-game-cylinder-guarded-match-20261220.md) records the guarded C match of `func_150A3504`. Production reached 5,423 / 5,512 (98.39%) overall and 4,750 / 4,839 (98.16%) in Game. All 89 remaining C differences are in Game.
+
 ## Rotated cylinder clipping - 2026-12-20
 
 [Note 3507](WORKING_NOTES/3507-game-cylinder-study-20261220.md) records the MIPS and native replay for `func_150A3504`. Production is unchanged.
