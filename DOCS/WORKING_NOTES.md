@@ -1,5 +1,9 @@
 # Working Notes
 
+## Title roster index - 2026-12-20
+
+[Note 3548](WORKING_NOTES/3548-game-title-input-roster-20261220.md) records 348 of 563 matching words and 2,584 guest comparisons for the experimental `func_151DE8F0`. Production remains at 5,446 / 5,512.
+
 ## Title repeat mask - 2026-12-20
 
 [Note 3547](WORKING_NOTES/3547-game-title-input-repeat-20261220.md) records 342 of 563 matching words and 2,536 guest comparisons for the experimental `func_151DE8F0`. Production remains at 5,446 / 5,512.
