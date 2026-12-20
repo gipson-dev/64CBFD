@@ -7,7 +7,7 @@
 typedef struct RingMotionOwner RingMotionOwner;
 s32 func_1515C388(u8 *);
 s32 func_1515C534(u8 *);
-s32 func_1515C6F4();
+Gfx *func_1515C6F4(RingMotionOwner *, Gfx *, s16);
 void func_1515D130(struct260 *);
 /* End owner forward declarations. */
 
@@ -45,9 +45,11 @@ typedef struct {
     f32 decayValue;
     f32 velocityX, initialVelocityY, velocityZ, accelerationY;
     u8 flags;
-    u8 reserved15[5];
+    u8 environment, primitive, redLimit, greenLimit, blueLimit;
     u8 lifetimeLimit;
-    u8 reserved1B[0x11];
+    u8 red, green, blue, alpha, blend;
+    u8 renderMode, combine, reserved22[2];
+    u32 clear, set;
     s16 limitBefore, lifetimeScale, decayBefore;
     u8 decayStopped, reserved33;
     f32 decayFactor;
@@ -156,9 +158,179 @@ s32 func_1515C534(u8 *actor) {
     return 1;
 }
 #undef RING_DECAY_OWNER
-/* Non-matching C placeholders for asm/nonmatchings/game_1897A0/func_1515C6F4.s. */
-s32 func_1515C6F4() {
-    return 0;
+extern u8 D_80090E78[];
+extern f32 sqrtf(f32);
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+extern u32 D_800A4AC8[], D_800D2C9C;
+void func_151441A4(s16 *, s16 *, s16 *, s16 *,
+    u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *,
+    u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, void *, u8 *, s32);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Walk the live points from newest to oldest, sharing each edge between quads. */
+Gfx *func_1515C6F4(RingMotionOwner *owner, Gfx *out, s16 view) {
+    Vtx *v;
+    RingMotionParameters *parameters;
+    u8 sync;
+    RingMotionXYZ next, current;
+    s32 index, previous;
+    RingMotionXYZ *eye;
+    RingMotionPoint *points;
+    f32 dx, dy, dz, cx, cy, cz, square, scale;
+    f32 x, y;
+    s16 er, eg, eb, ea, pr, pg, pb, pa;
+    f32 z;
+    s32 u, fade, uStep, fadeStep, alpha;
+
+    if (owner->count < 2) {
+        goto done;
+    }
+    func_151D5D60((u8 *)owner + 0x84, view, (owner->capacity * 2 + 10) * sizeof(Vtx), &v, NULL);
+    if (v == NULL) {
+        goto done;
+    }
+    parameters = owner->parameters;
+    sync = 1;
+    eye = (RingMotionXYZ *)((u8 *)&D_800DBFF0[view] + 0x2F8);
+    points = owner->points;
+    func_151441A4(&er, &eg, &eb, &ea,
+        parameters->red, parameters->green, parameters->blue, parameters->alpha,
+        parameters->redLimit, parameters->greenLimit, parameters->blueLimit,
+        parameters->lifetimeLimit, parameters->blend, parameters->environment);
+    func_151442FC(&pr, &pg, &pb, &pa,
+        parameters->red, parameters->green, parameters->blue, parameters->alpha,
+        parameters->redLimit, parameters->greenLimit, parameters->blueLimit,
+        parameters->lifetimeLimit, parameters->blend, parameters->primitive);
+    out = func_15142E24(out, D_80090E78, 0, 0, 0, 0, 66, 0, NULL, &sync, 62);
+    out = func_1513F4E4(out, parameters->combine, &sync);
+    out = func_15142B7C(out, parameters->clear, parameters->set);
+    out = func_15142CF0(out, 0, 0, er, eg, eb, ea, &sync);
+    out = func_15142C10(out, pr, pg, pb, pa, &sync);
+    out = func_15142FBC(out, ((parameters->flags & 1) ? 0x100000 : 0) | 0x80000 | D_800D2C9C | 0x2CA0,
+        D_800A4AC8[parameters->renderMode * 2] | D_800A4AC8[parameters->renderMode * 2 + 1], &sync);
+
+    /* The head points to the next insertion slot. Wrap both sample indices. */
+    index = owner->head - 1;
+    if (index < 0) {
+        index = owner->capacity - 1;
+    }
+    previous = index - 1;
+    if (previous < 0) {
+        previous = owner->capacity - 1;
+    }
+    current = points[index].position;
+    next = points[previous].position;
+    uStep = 2048 / (owner->count - 1);
+    fadeStep = 255 / (owner->count - 1);
+    x = current.x - eye->x;
+    y = current.y - eye->y;
+    z = current.z - eye->z;
+    dx = current.x - next.x;
+    dy = current.y - next.y;
+    dz = current.z - next.z;
+    cx = dy * z - y * dz;
+    cy = dz * x - z * dx;
+    cz = dx * y - x * dy;
+    square = cx * cx + cy * cy + cz * cz;
+    if (square == 0.0f) {
+        cx = 0.0f;
+        cy = 0.0f;
+        cz = 0.0f;
+    } else {
+        scale = parameters->decayValue / sqrtf(square);
+        cx = cx * scale;
+        cy = cy * scale;
+        cz = cz * scale;
+    }
+    v->v.ob[0] = current.x + cx;
+    v->v.ob[1] = current.y + cy;
+    v->v.ob[2] = current.z + cz;
+    v->v.tc[0] = 0;
+    v->v.tc[1] = 1023;
+    v->v.cn[0] = 255;
+    v->v.cn[1] = 255;
+    v->v.cn[2] = 255;
+    v->v.cn[3] = 0;
+    v->v.flag = 0;
+    v++;
+    v->v.ob[0] = current.x - cx;
+    v->v.ob[1] = current.y - cy;
+    v->v.ob[2] = current.z - cz;
+    v->v.tc[0] = 0;
+    v->v.tc[1] = 0;
+    v->v.cn[0] = 255;
+    v->v.cn[1] = 255;
+    v->v.cn[2] = 255;
+    v->v.cn[3] = 0;
+    v->v.flag = 0;
+    v++;
+    /* The first pair is transparent. Fade and texture steps truncate separately. */
+    u = uStep;
+    fade = fadeStep;
+    do {
+        x = next.x - eye->x;
+        y = next.y - eye->y;
+        z = next.z - eye->z;
+        dx = current.x - next.x;
+        dy = current.y - next.y;
+        dz = current.z - next.z;
+        cx = dy * z - y * dz;
+        cy = dz * x - z * dx;
+        cz = dx * y - x * dy;
+        square = cx * cx + cy * cy + cz * cz;
+        if (square == 0.0f) {
+            cx = 0.0f;
+            cy = 0.0f;
+            cz = 0.0f;
+        } else {
+            scale = parameters->decayValue / sqrtf(square);
+            cx = cx * scale;
+            cy = cy * scale;
+            cz = cz * scale;
+        }
+        alpha = (parameters->lifetimeLimit * fade) >> 8;
+        v->v.ob[0] = next.x + cx;
+        v->v.ob[1] = next.y + cy;
+        v->v.ob[2] = next.z + cz;
+        v->v.tc[0] = u;
+        v->v.tc[1] = 1023;
+        v->v.cn[0] = 255;
+        v->v.cn[1] = 255;
+        v->v.cn[2] = 255;
+        v->v.cn[3] = alpha;
+        v->v.flag = 0;
+        v++;
+        v->v.ob[0] = next.x - cx;
+        v->v.ob[1] = next.y - cy;
+        v->v.ob[2] = next.z - cz;
+        v->v.tc[0] = u;
+        v->v.tc[1] = 0;
+        v->v.cn[0] = 255;
+        v->v.cn[1] = 255;
+        v->v.cn[2] = 255;
+        v->v.cn[3] = alpha;
+        v->v.flag = 0;
+        v++;
+        gSPVertex(out++, v - 4, 4, 0);
+        gSP1Triangle(out++, 0, 1, 2, 0);
+        gSP1Triangle(out++, 1, 3, 2, 0);
+        u += uStep;
+        fade += fadeStep;
+        index = previous;
+        if (--previous < 0) {
+            previous = owner->capacity - 1;
+        }
+        current = next;
+        next = points[previous].position;
+    } while (index != owner->tail);
+done:
+    return out;
 }
 s32 func_1515CF9C(u8 *arg0, s8 *arg1) {
     u8 *base;

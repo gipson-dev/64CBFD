@@ -71244,3 +71244,233 @@ generated_1E26F0,func_151B5328,0x728,0x8FAD0144,0x8FAF0144,-,-,Align ribbon vert
 generated_1E26F0,func_151B5328,0x730,0x11800002,0x11C00002,-,-,Align ribbon vertex temporaries and loop setup schedule,,,false
 generated_1E26F0,func_151B5328,0x734,0x240AFFFF,0x240CFFFF,-,-,Align ribbon vertex temporaries and loop setup schedule,,,false
 generated_1E26F0,func_151B5328,0x738,0xA5AA000E,0xA5EC000E,-,-,Align ribbon vertex temporaries and loop setup schedule,,,false
+game_1897A0,func_1515C6F4,0x0D8,0x032E5821,0x032E6021,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x0E4,0x256B02F8,0x258C02F8,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x130,0xAFAB0110,0xAFAC0110,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x258,0x8FAB0110,0x8FAC0110,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x284,0x01F82825,0x01F8C825,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x288,0x922F0020,0x03207825,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x28C,0x34B92CA0,0x92390020,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x290,0x03202825,0x35E52CA0,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x294,0x3C190000,0x3C0F0000,R_MIPS_HI16:D_800A4AC8,R_MIPS_HI16:D_800A4AC8,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x298,0x27390000,0x25EF0000,R_MIPS_LO16:D_800A4AC8,R_MIPS_LO16:D_800A4AC8,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x29C,0x000FC0C0,0x001970C0,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x2A0,0x03191021,0x01CF1021,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x2A4,0x8C4E0004,0x8C580004,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x2A8,0x8C4F0000,0x8C590000,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x2AC,0xAFAB0110,0xAFAC0110,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x2B8,0x01CF3025,0x03193025,-,-,Align view and render mode temporary registers,,,false
+game_1897A0,func_1515C6F4,0x2C0,0x8FAB0110,0x8FAC0110,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x2E4,0x000AC100,0x000A7100,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x2F0,0x03D8C821,0x03CE7821,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x2F4,0x8F210000,0x8DE10000,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x2FC,0x0007C100,0x00077100,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x304,0x8F2F0004,0x8DF90004,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x308,0x03D84821,0x03CE4821,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x30C,0x27AC0128,0x27AB0128,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x310,0xAEEF0004,0xAEF90004,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x314,0x8F210008,0x8DE10008,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x318,0x240F0800,0x24190800,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x31C,0x241800FF,0x240E00FF,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x32C,0xAD810000,0xAD610000,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x330,0x8D390004,0x8D2F0004,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x334,0xAD990004,0xAD6F0004,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x33C,0xAD810008,0xAD610008,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x348,0xC5660000,0xC5860000,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x350,0x01E2001A,0x0322001A,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x358,0xC56A0004,0xC58A0004,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x360,0x0302001A,0x01C2001A,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x364,0x46062001,0x46062501,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x384,0x15E10002,0x17210002,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x390,0x460A4301,0x460A4581,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x394,0xC56A0008,0xC58A0008,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3B0,0x17010002,0x15C10002,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3BC,0x460A3481,0x460A3601,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3C8,0x460A4581,0x460A4081,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3D0,0x46083601,0x46083481,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3D4,0x4612B282,0x46181282,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3DC,0x46186182,0x4612B182,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3E0,0x46082501,0x46082001,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3E4,0x46065081,0x46065301,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3E8,0x4600C282,0x46149282,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3F0,0x46149182,0x4600C182,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x3F8,0x460CA102,0x46160102,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x400,0x46160202,0x4602A202,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x408,0x46021282,0x460C6282,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x450,0x46005303,0x46005083,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x454,0x460C1482,0x46026482,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x45C,0x460C7502,0x46027502,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x464,0x460C8582,0x46028582,-,-,Align ring indices and initial cross product registers,,,false
+game_1897A0,func_1515C6F4,0x470,0x8FAF013C,0x8FB9013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x48C,0x44194000,0x440F4000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x498,0xA5F90000,0xA72F0000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4A0,0x8FB9013C,0x8FAF013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4B8,0x440E2000,0x44182000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4C0,0xA72E0002,0xA5F80002,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4C8,0x8FAE013C,0x8FB8013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4D4,0x44183000,0x440E3000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4DC,0xA5D80004,0xA70E0004,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4E0,0x8FB9013C,0x8FAF013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4E4,0xA7200008,0xA5E00008,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4E8,0x8FAF013C,0x8FB9013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4EC,0xA5F4000A,0xA734000A,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4F0,0x8FB8013C,0x8FAE013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4F4,0xA305000C,0xA1C5000C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4F8,0x8FAE013C,0x8FB8013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x4FC,0xA1C5000D,0xA305000D,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x500,0x8FB9013C,0x8FAF013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x504,0xA325000E,0xA1E5000E,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x508,0x8FAF013C,0x8FB9013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x50C,0xA1E0000F,0xA320000F,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x510,0x8FB8013C,0x8FAE013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x514,0xA7000006,0xA5C00006,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x51C,0x8FAE013C,0x8FB8013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x524,0x25D90010,0x270F0010,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x528,0xAFB9013C,0xAFAF013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x530,0x44185000,0x440E5000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x538,0xA7380000,0xA5EE0000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x540,0x8FB8013C,0x8FAE013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x54C,0x440F4000,0x44194000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x554,0xA70F0002,0xA5D90002,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x55C,0x8FAF013C,0x8FB9013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x568,0x440E2000,0x44182000,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x570,0xA5EE0004,0xA7380004,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x574,0x8FB8013C,0x8FAE013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x578,0xA7000008,0xA5C00008,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x57C,0x8FB9013C,0x8FAF013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x580,0xA720000A,0xA5E0000A,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x584,0x8FAE013C,0x8FB8013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x588,0xA1C5000C,0xA305000C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x58C,0x8FAF013C,0x8FB9013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x590,0xA1E5000D,0xA325000D,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x594,0x8FB8013C,0x8FAE013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x598,0xA305000E,0xA1C5000E,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x59C,0x8FB9013C,0x8FAF013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x5A0,0xA320000F,0xA1E0000F,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x5A4,0x8FAE013C,0x8FB8013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x5A8,0xA5C00006,0xA7000006,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x5AC,0x8FAF013C,0x8FB9013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x5B0,0x25F80010,0x272E0010,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x5B4,0xAFB8013C,0xAFAE013C,-,-,Align initial trail vertex register allocation,,,false
+game_1897A0,func_1515C6F4,0x5BC,0xC56A0000,0xC58A0000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5C4,0xC5640004,0xC5840004,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5C8,0x460A4001,0x460A4501,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5D4,0x46043301,0x46043581,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5D8,0xC5640008,0xC5840008,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5E0,0x2529FFF0,0x46045601,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5E4,0x46045481,0xC7A40120,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5E8,0xC7A40120,0x46062081,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5EC,0x46062581,0xC7A40124,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5F0,0xC7A40124,0x460A2481,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5F4,0x460A2601,0x46181182,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5F8,0x4612B182,0xC7AA011C,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x5FC,0xC7AA011C,0x4612B102,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x600,0x46186102,0x46085001,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x604,0x46085501,0x46043301,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x608,0x46043081,0x46149182,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x60C,0x4600C182,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x610,0x00000000,0x4600C102,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x614,0x46149102,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x618,0x00000000,0x46160282,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x61C,0x460CA282,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x620,0x00000000,0x4602A202,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x624,0x46160202,0x46043381,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x628,0x46043381,0x460C6182,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x62C,0x46021182,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x630,0x00000000,0x460E7102,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x634,0x460E7102,0x46085401,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x638,0x46085401,0x46108202,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x63C,0x46108202,0x46043280,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x640,0x46043280,0xC7A40128,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x644,0xC7A40128,0x46085700,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x648,0x46085700,0x461CF032,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x64C,0x461CF032,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x650,0x00000000,0x45000005,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x654,0x45000005,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x658,0x00000000,0x4600F486,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x65C,0x4600F486,0x4600F506,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x660,0x4600F506,0x1000000A,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x664,0x1000000A,0x4600F586,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x668,0x4600F586,0x4600E004,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x66C,0x4600E004,0xC6260000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x670,0xC6260000,0x46003083,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x674,0x46003303,0x46026482,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x678,0x460C1482,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x67C,0x00000000,0x46027502,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x680,0x460C7502,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x684,0x00000000,0x46028582,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x688,0x460C8582,0x00000000,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x68C,0x00000000,0x46122280,-,-,Schedule ring pointer decrement and cross product temporaries,,,false
+game_1897A0,func_1515C6F4,0x690,0x46122280,0x922F001A,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x694,0x9239001A,0x4600520D,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x698,0x4600520D,0x01E80019,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x69C,0x03280019,0x8FAF013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6A0,0x8FB9013C,0x01164021,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6A4,0x44184000,0x440E4000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6AC,0xA7380000,0xA5EE0000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6B4,0x8FB8013C,0x8FAE013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6C0,0x00027203,0x0002C203,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6C4,0x01C01025,0x03001025,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6CC,0x440F5000,0x44195000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6D4,0xA70F0002,0xA5D90002,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6DC,0x8FAF013C,0x8FB9013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6E8,0x440E2000,0x44182000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6F0,0xA5EE0004,0xA7380004,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6F4,0x8FB8013C,0x8FAE013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6F8,0xA7060008,0xA5C60008,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x6FC,0x8FB9013C,0x8FAF013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x700,0xA734000A,0xA5F4000A,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x704,0x8FAE013C,0x8FB8013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x708,0xA1C5000C,0xA305000C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x70C,0x8FAF013C,0x8FB9013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x710,0xA1E5000D,0xA325000D,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x714,0x8FB8013C,0x8FAE013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x718,0xA305000E,0xA1C5000E,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x71C,0x8FB9013C,0x8FAF013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x720,0xA322000F,0xA1E2000F,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x724,0x8FAE013C,0x8FB8013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x728,0xA5C00006,0xA7000006,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x730,0x8FAF013C,0x8FB9013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x738,0x25F80010,0x272E0010,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x73C,0xAFB8013C,0xAFAE013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x744,0x440E3000,0x44183000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x74C,0xA70E0000,0xA5D80000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x754,0x8FAE013C,0x8FB8013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x760,0x44194000,0x440F4000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x768,0xA5D90002,0xA70F0002,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x770,0x8FB9013C,0x8FAF013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x77C,0x440F5000,0x44195000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x784,0xA72F0004,0xA5F90004,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x788,0x8FAE013C,0x8FB8013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x78C,0xA5C60008,0xA7060008,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x790,0x8FB8013C,0x8FAE013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x798,0xA700000A,0xA5C0000A,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x79C,0x8FAF013C,0x8FB9013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7A0,0xA1E5000C,0xA325000C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7A4,0x8FB9013C,0x8FAF013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7A8,0xA325000D,0xA1E5000D,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7AC,0x8FAE013C,0x8FB8013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7B0,0xA1C5000E,0xA305000E,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7B4,0x8FB8013C,0x8FAE013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7B8,0xA302000F,0xA1C2000F,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7BC,0x8FAF013C,0x8FB9013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7C4,0xA5E00006,0xA7200006,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7C8,0x8FB9013C,0x8FAF013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7CC,0x272E0010,0x25F80010,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7D0,0xAFAE013C,0xAFB8013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7D8,0x8FB8013C,0x8FAE013C,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7E4,0x270FFFC0,0x25D9FFC0,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x7E8,0xAC4F0004,0xAC590004,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x80C,0x01164021,0x2529FFF0,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x818,0x0007C900,0x00077900,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x81C,0x03D94821,0x03CF4821,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x820,0x8D810000,0x8D610000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x824,0x8D980004,0x8D6E0004,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x82C,0x8D810008,0x8D610008,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x830,0xAEF80004,0xAEEE0004,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x83C,0xAD810000,0xAD610000,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x840,0x8D390004,0x8D2F0004,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x844,0xAD990004,0xAD6F0004,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x84C,0xAD810008,0xAD610008,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x850,0x826E002D,0x8278002D,-,-,Align trail fade and vertex register scheduling,,,false
+game_1897A0,func_1515C6F4,0x854,0x554EFF59,0x5558FF59,-,-,Align trail fade and vertex register scheduling,,,false

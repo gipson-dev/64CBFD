@@ -1,5 +1,9 @@
 # Working Notes
 
+## Ring trail renderer - 2026-12-20
+
+[Note 3522](WORKING_NOTES/3522-game-ring-trail-guarded-match-20261220.md) records the guarded match of `func_1515C6F4`. The raw C matches 324 of 554 words. Production reaches 5,428 / 5,512 (98.48%) overall and 4,755 / 4,839 (98.26%) in Game. All 84 remaining C differences are in Game.
+
 ## Resource-pair ribbon renderer - 2026-12-20
 
 [Note 3521](WORKING_NOTES/3521-game-resource-ribbon-guarded-match-20261220.md) records the guarded match of `func_151B5328`. The raw C matches 307 of 477 words. The production build reaches 5,427 / 5,512 (98.46%) overall and 4,754 / 4,839 (98.24%) in Game. All 85 remaining C differences are in Game.
