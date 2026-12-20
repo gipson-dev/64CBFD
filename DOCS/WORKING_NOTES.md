@@ -1,5 +1,9 @@
 # Working Notes
 
+## Title input layout - 2026-12-20
+
+[Note 3544](WORKING_NOTES/3544-game-title-input-layout-20261220.md) records the retail frame, 12 switch destinations and isolated link for `func_151DE8F0`. The experimental callback still differs in 274 words. Production remains at 5,446 / 5,512.
+
 ## Title input experiment - 2026-12-20
 
 [Note 3543](WORKING_NOTES/3543-game-title-input-candidate-20261220.md) records the `func_151DE8F0` candidate, 1,312 successful guest comparisons and two neighboring table offsets to preserve. The candidate remains outside production. All 66 unmatched Game functions remain open.
