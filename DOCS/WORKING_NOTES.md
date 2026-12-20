@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment strip vertex calculations - 2026-12-20
+
+[Note 3493](WORKING_NOTES/3493-game-attachment-strip-vertex-limits-20261220.md) records 157 direct words and 288 dispatcher comparisons for `func_15197148`. The routine remains unmatched.
+
 ## Attachment strip vector loads - 2026-12-20
 
 [Note 3492](WORKING_NOTES/3492-game-attachment-strip-vector-loads-20261220.md) records 151 direct words and the vector scheduling trials for `func_15197148`. The routine remains unmatched.
