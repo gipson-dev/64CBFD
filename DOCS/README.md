@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor orientation dispatch - 2026-12-20
+
+[Note 3539](WORKING_NOTES/3539-game-orientation-dispatch-match-20261220.md) covers `func_15036F34`. All 473 words match after restoring a fallthrough branch, adjusting its crossing branches and binding the switch and constants. Production matches 5,443 / 5,512 (98.75%) overall and 4,770 / 4,839 (98.57%) in Game. All 69 remaining differences are in Game.
+
 ## Per-view overlay update - 2026-12-20
 
 [Note 3538](WORKING_NOTES/3538-game-overlay-update-match-20261220.md) covers `func_151814FC`. All 499 words match after 62 checked adjustments to the 496-word compiler output. Production matches 5,442 / 5,512 (98.73%) overall and 4,769 / 4,839 (98.55%) in Game. All 70 remaining differences are in Game.

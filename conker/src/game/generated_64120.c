@@ -133,9 +133,361 @@ void func_15036CE8(void) {
     D_800C3FFA++;
 }
 
-s32 func_15036F34() {
-    return 0;
+extern u8 D_800BE616;
+void func_1503B708(f32 *, s32, s32, s32, f32, s32, f32 *, s32, s32, s32, s32);
+
+/* Select the actor's orientation pair and query the point on the requested pass. */
+void func_15036F34(void) {
+    s32 first;
+    s32 second;
+    s32 mode = 1;
+    s32 profile = 2;
+    s32 count = 3;
+    f32 *params;
+    f32 distance = 1600000000.0f;
+    f32 offset;
+    s32 fixed;
+    s32 range = 256;
+    s32 invert;
+    s32 special;
+    s32 flag;
+    s32 refresh;
+    s32 invalid;
+    s32 following = 1;
+    s32 variant;
+
+#define ORIENTATION_ACTOR (D_800CC2D0 + (u32)D_800C3E78 * 0x32CU)
+    refresh = 0;
+    fixed = 0;
+    invert = 0;
+    special = 0;
+    flag = 0;
+    variant = 0;
+    offset = 0.0f;
+    invalid = 0;
+    switch (ORIENTATION_ACTOR[4]) {
+    case 130:
+        first = 12;
+        second = 1;
+        break;
+    case 162:
+        first = 4;
+        second = 3;
+        break;
+    case 164:
+        first = 4;
+        second = 3;
+        break;
+    case 94:
+        first = 4;
+        second = 3;
+        break;
+    case 151:
+        first = 4;
+        second = 3;
+        break;
+    case 49:
+        first = 5;
+        second = 4;
+        break;
+    case 139:
+        first = 33;
+        second = 32;
+        break;
+    case 135:
+    case 181:
+        first = 4;
+        second = 3;
+        break;
+    case 134:
+        if (D_800C3FFA == 0) {
+            first = 4;
+            second = 3;
+            mode = 10;
+        } else {
+            first = 5;
+            second = 4;
+        }
+        break;
+    case 153:
+        if (D_800C3FFA == 0) {
+            first = 4;
+            second = 3;
+            mode = 10;
+        } else {
+            first = 5;
+            second = 4;
+        }
+        break;
+    case 17:
+        if (D_800C3FFA == 0) {
+            first = 4;
+            second = 3;
+            mode = 10;
+        } else {
+            first = 5;
+            second = 4;
+        }
+        break;
+    case 20:
+        if (D_800C3FFA == 0) {
+            first = 4;
+            second = 3;
+            mode = 10;
+        } else {
+            first = 5;
+            second = 4;
+        }
+        break;
+    case 121:
+        first = 27;
+        second = 26;
+        break;
+    case 33:
+        first = 25;
+        second = 24;
+        break;
+    /* Later passes either refresh a different pair or publish the sentinel. */
+    case 123:
+        if (D_800C3FFA == 0) {
+            first = 3;
+            second = 2;
+        } else {
+            offset = -165.0f;
+            profile = 10;
+            mode = 7;
+            switch (*(u16 *)(ORIENTATION_ACTOR + 0x84)) {
+            case 7:
+            case 9:
+                invert = 1;
+                break;
+            case 20:
+                range = 126;
+                offset = 0.0f;
+                mode = 9;
+                profile = 11;
+                break;
+            default:
+                invalid = 1;
+                break;
+            }
+            if (D_800C3FFA == 1) {
+                first = 22;
+                second = 22;
+                variant = 2;
+                refresh = 1;
+            } else {
+                first = 26;
+                second = 26;
+                variant = 1;
+            }
+        }
+        flag = 1;
+        break;
+    case 124:
+        first = 1;
+        second = 0;
+        invert = 1;
+        variant = 3;
+        break;
+    case 108:
+        first = 17;
+        second = 16;
+        break;
+    case 52:
+        first = 4;
+        second = 3;
+        break;
+    case 118:
+        first = 4;
+        second = 3;
+        break;
+    case 105:
+        first = 4;
+        second = 3;
+        break;
+    case 138:
+        if (D_800BE616 || *(s32 *)(ORIENTATION_ACTOR + 0x2E8) == 1) return;
+        first = 4;
+        second = 0;
+        offset = -100.0f;
+        count = 2;
+        profile = 12;
+        break;
+    case 90:
+    case 95:
+    case 116:
+    case 122:
+    case 141:
+        first = 3;
+        second = 2;
+        break;
+    case 88:
+        first = 4;
+        second = 3;
+        break;
+    case 91:
+        first = 4;
+        second = 3;
+        break;
+    case 84:
+        first = 29;
+        second = 28;
+        invert = 1;
+        break;
+    case 41:
+        first = 2;
+        second = 1;
+        break;
+    case 75:
+        if (D_800C3FFA == 0) {
+            first = 43;
+            second = 4;
+            mode = 6;
+            following = 0;
+        } else {
+            first = 44;
+            second = 4;
+        }
+        invert = 1;
+        flag = 1;
+        break;
+    case 80:
+    case 154:
+    case 155:
+        first = 13;
+        second = 2;
+        break;
+    case 74:
+        first = 1;
+        second = 0;
+        count = 1;
+        fixed = 1;
+        break;
+    case 71:
+        first = 1;
+        second = 0;
+        count = 1;
+        fixed = 1;
+        break;
+    case 68:
+        first = 3;
+        second = 3;
+        break;
+    case 40:
+        if (D_800C3FFA == 0) {
+            first = 2;
+            second = 0;
+            count = 1;
+            fixed = 1;
+            mode = 4;
+            special = 1;
+        } else {
+            first = 3;
+            second = 2;
+            count = 2;
+            fixed = 1;
+            mode = 4;
+            special = 1;
+        }
+        break;
+    case 43:
+        first = 1;
+        second = 0;
+        profile = 3;
+        mode = 3;
+        count = 1;
+        fixed = 1;
+        invert = 1;
+        break;
+    case 58:
+    case 61:
+        first = 5;
+        second = 4;
+        profile = 5;
+        break;
+    case 83:
+    case 165:
+        first = 5;
+        second = 0;
+        profile = 7;
+        break;
+    case 54:
+        first = 4;
+        second = 3;
+        profile = 4;
+        break;
+    case 45:
+        first = 5;
+        second = 4;
+        invert = 1;
+        break;
+    case 12:
+    case 22:
+    case 34:
+    case 179:
+        first = 4;
+        second = 3;
+        break;
+    case 125:
+        first = 4;
+        second = 3;
+        break;
+    case 32:
+    case 140:
+    case 147:
+        first = 2;
+        second = 1;
+        break;
+    case 5:
+    case 173:
+    case 174:
+    case 175:
+        if (D_800C3FFA == 0) {
+            first = 1;
+            second = 0;
+            mode = 2;
+            following = 0;
+        } else {
+            first = 16;
+            second = 1;
+        }
+        break;
+    case 18:
+        count = 2;
+        profile = 8;
+        flag = 1;
+        if (D_800C3FFA == 0) {
+            first = 1;
+            second = 0;
+        } else if (D_800C3FFA == 1) {
+            first = 3;
+            second = 0;
+        } else {
+            first = 5;
+            second = 0;
+        }
+        invert = 1;
+        break;
+    default:
+        return;
+    }
+
+    if (invalid) {
+        D_800C3FE8[0] = -99999.0f;
+        D_800C3FE8[1] = -99999.0f;
+        D_800C3FE8[2] = -99999.0f;
+    } else if (D_800C3FFA == 0 || refresh) {
+        params = (f32 *)(D_80098068 + profile * 24);
+        func_1503B708(D_800C3FE8, first, second, D_800C3E78, params[-6] + params[-2],
+                      range, &distance, fixed, invert, flag, variant);
+        D_800C3FE8[1] += offset;
+    }
+    func_15038620(first, second, D_800C3FE8, D_800C3E78, profile, mode, D_800C3FFA,
+                  count, fixed, special, 0, following, variant);
+    D_800C3FFA++;
 }
+#undef ORIENTATION_ACTOR
 
 typedef struct {
     f32 (*matrices)[4][4];

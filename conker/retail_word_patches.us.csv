@@ -56762,7 +56762,7 @@ generated_64120,func_1503A830,0x07C,0xAFAC0080,0xAFB90080,-,-,Schedule scalar ta
 generated_64120,func_1503A830,0x0F4,0x00085880,0x0008C080,-,-,Schedule scalar target copy and rename initial temporaries,,,false
 generated_64120,func_1503A830,0x0F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80098660,Schedule scalar target copy and rename initial temporaries,,,false
 generated_64120,func_1503A830,0x0FC,0x002B0821,0x00380821,-,-,Schedule scalar target copy and rename initial temporaries,,,false
-generated_64120,func_1503A830,0x100,0x8C2B0100,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80098660,Schedule scalar target copy and rename initial temporaries,,,false
+generated_64120,func_1503A830,0x100,0x8C2B03CC,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80098660,Schedule scalar target copy and rename initial temporaries,,,false
 generated_64120,func_1503A830,0x104,0x01600008,0x03000008,-,-,Schedule scalar target copy and rename initial temporaries,,,false
 generated_64120,func_1503A830,0x154,0x00003025,0x00001825,-,-,Schedule scalar target copy and rename initial temporaries,,,false
 generated_64120,func_1503A830,0x158,0x10C00013,0x10600013,-,-,Schedule scalar target copy and rename initial temporaries,,,false
@@ -56966,10 +56966,10 @@ generated_64120,func_1503A830,0x668,0x54410021,0x14410020,-,-,Fetch angle scales
 generated_64120,func_1503A830,0x66C,0x24010006,0x3C010000,-,R_MIPS_HI16:D_800986DC,Bind orientation table and literal pool to verified symbols,,,false
 generated_64120,func_1503A830,0x670,0x820B0284,0xC4200000,-,R_MIPS_LO16:D_800986DC,Bind orientation table and literal pool to verified symbols,,,false
 generated_64120,func_1503A830,0x674,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800986E0,Bind orientation table and literal pool to verified symbols,,,false
-generated_64120,func_1503A830,0x678,0xC420017C,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E0,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x678,0xC4200448,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E0,Bind orientation table and literal pool to verified symbols,,,false
 generated_64120,func_1503A830,0x67C,0x448B5000,0x820D0284,-,-,Fetch angle scales before actor offsets,,,false
 generated_64120,func_1503A830,0x680,0x3C010000,0x448D4000,R_MIPS_HI16:.rodata,-,Fetch angle scales before actor offsets,,,false
-generated_64120,func_1503A830,0x684,0xC4220180,0x00000000,R_MIPS_LO16:.rodata,-,Fetch angle scales before actor offsets,,,false
+generated_64120,func_1503A830,0x684,0xC422044C,0x00000000,R_MIPS_LO16:.rodata,-,Fetch angle scales before actor offsets,,,false
 generated_64120,func_1503A830,0x688,0x46805220,0x468041A0,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x68C,0x46004182,0x46003102,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x690,0xE7A600D0,0xE7A400D0,-,-,Rename orientation temporaries,,,false
@@ -57005,11 +57005,11 @@ generated_64120,func_1503A830,0x7A4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_
 generated_64120,func_1503A830,0x7A8,0x318D0004,0x318E0004,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x7AC,0x11A00004,0x11C00004,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x7B4,0x15C0007D,0x1560007D,-,-,Rename orientation temporaries,,,false
-generated_64120,func_1503A830,0x7C0,0xC4220184,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E4,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x7C0,0xC4220450,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E4,Bind orientation table and literal pool to verified symbols,,,false
 generated_64120,func_1503A830,0x808,0x240A0004,0x24180004,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x818,0xAFAA00A0,0xAFB800A0,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x940,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800986E8,Bind orientation table and literal pool to verified symbols,,,false
-generated_64120,func_1503A830,0x944,0xC4220188,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E8,Bind orientation table and literal pool to verified symbols,,,false
+generated_64120,func_1503A830,0x944,0xC4220454,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800986E8,Bind orientation table and literal pool to verified symbols,,,false
 generated_64120,func_1503A830,0x9A0,0xAFAA00A0,0xAFB800A0,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x9BC,0x960F0282,0x960A0282,-,-,Rename orientation temporaries,,,false
 generated_64120,func_1503A830,0x9C8,0x15E0000C,0x1540000C,-,-,Rename orientation temporaries,,,false
@@ -71979,3 +71979,32 @@ generated_1AC2F0,func_151814FC,0x648,0x10000021,0xE60A0000,-,-,Restore independe
 generated_1AC2F0,func_151814FC,0x64C,0xE60A0000,0x10000021,-,-,Restore independent overlay scheduling and delay slots,0x00000000,-,false
 generated_1AC2F0,func_151814FC,0x6A8,0xC4280020,0xC4280028,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind overlay literals after preceding constants,,,false
 generated_1AC2F0,func_151814FC,0x778,0x1020FE46,0x1020FE43,-,-,Restore overlay branch displacement,,,false
+generated_64120,func_15036F34,0x060,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80098360,Bind orientation query constant or actor switch to retail address,,,false
+generated_64120,func_15036F34,0x064,0xC4240100,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80098360,Bind orientation query constant or actor switch to retail address,,,false
+generated_64120,func_15036F34,0x0A0,0x102001AA,0x102001AB,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80098364,Bind orientation query constant or actor switch to retail address,,,false
+generated_64120,func_15036F34,0x0B4,0x8C380104,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80098364,Bind orientation query constant or actor switch to retail address,,,false
+generated_64120,func_15036F34,0x0CC,0x1000014F,0x10000150,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x0E0,0x1000014A,0x1000014B,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x0F4,0x10000145,0x10000146,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x108,0x10000140,0x10000141,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x11C,0x1000013B,0x1000013C,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x130,0x10000136,0x10000137,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x144,0x10000131,0x10000132,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x158,0x1000012C,0x1000012D,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x17C,0x10000123,0x10000124,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x184,0x10000121,0x10000122,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x1A8,0x10000118,0x10000119,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x1B0,0x10000116,0x10000117,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x1D4,0x1000010D,0x1000010E,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x1DC,0x1000010B,0x1000010C,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x200,0x10000102,0x10000103,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x208,0x10000100,0x10000101,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x21C,0x100000FB,0x100000FC,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x230,0x100000F6,0x100000F7,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x250,0x100000EE,0x100000EF,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x284,0x10000007,0x10000008,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x28C,0x10000005,0x10000006,-,-,Adjust branch across retail case 20 delay slot,,,false
+generated_64120,func_15036F34,0x29C,0x24080009,0x24080009,-,-,Keep retail fallthrough branch with profile 11 in its delay slot,0x10000001,-,false
+generated_64120,func_15036F34,0x610,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80098628,Bind orientation query constant or actor switch to retail address,,,false
+generated_64120,func_15036F34,0x614,0xC42003C8,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80098628,Bind orientation query constant or actor switch to retail address,,,false
