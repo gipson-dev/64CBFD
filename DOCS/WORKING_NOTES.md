@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trail child stack and interpolation miss - 2026-12-20
+
+[Note 3502](WORKING_NOTES/3502-game-trail-child-stack-20261220.md) covers the child request, argument stores and an out-of-range negative test for `func_1519A9A4`.
+
 ## Trail clipping and opacity - 2026-12-20
 
 [Note 3501](WORKING_NOTES/3501-game-trail-clipping-and-opacity-20261220.md) records 313 direct word matches for `func_1519A9A4` and checks the clipping exits, unsigned conversion and call positions. Production is unchanged.
