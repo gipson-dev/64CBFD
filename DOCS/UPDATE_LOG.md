@@ -1,5 +1,9 @@
 # Update Log
 
+## Title input experiment - 2026-12-20
+
+[Note 3543](WORKING_NOTES/3543-game-title-input-candidate-20261220.md) records the `func_151DE8F0` candidate, 1,312 successful guest comparisons and two neighboring table offsets to preserve. The candidate remains outside production. All 66 unmatched Game functions remain open.
+
 ## Actor shape blending - 2026-12-20
 
 [Note 3542](WORKING_NOTES/3542-game-actor-shape-blend-match-20261220.md) covers `func_1517AD00`. Its 512-word slot now matches retail after guarded compiler adjustments. Production matches 5,446 / 5,512 (98.80%) overall and 4,773 / 4,839 (98.64%) in Game. All 66 remaining differences are in Game.
