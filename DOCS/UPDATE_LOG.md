@@ -1,5 +1,9 @@
 # Update Log
 
+## Scene audio - 2026-12-19
+
+[Note 3440](WORKING_NOTES/3440-game-scene-audio-match-20261219.md) records the direct C match of `func_150000B0`. Production reached 5,392 / 5,513 (97.81%) with 121 Game differences remaining.
+
 ## Scene initialization - 2026-12-19
 
 [Note 3439](WORKING_NOTES/3439-game-scene-initialization-match-20261219.md) records the guarded C match of `func_15007B3C`. Production reached 5,391 / 5,513 (97.79%) with 122 Game differences remaining.

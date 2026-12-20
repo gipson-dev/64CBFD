@@ -3,10 +3,10 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
+void func_150000B0(void);
 void func_1501D044(s32 slot);
 void func_1501D348(s32 scene, s32 sequence, s32 slot, s32 hook, s32 parameter);
-/* End generated placeholder declarations. */
+
 
 void func_15007A70(s16 arg0, s16 arg1, s16 arg2) {
 

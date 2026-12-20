@@ -912,6 +912,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_CCD00.c.o: RETAIL_RODATA_SYMBOL := D_8009
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CD860.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F550
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C98F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009E458
 $(BUILD_DIR)/$(SRC_DIR)/game_34F20.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A50_game
+$(BUILD_DIR)/$(SRC_DIR)/game_2D4B0.c.o: RETAIL_RODATA_SYMBOL := D_80091A30
 $(BUILD_DIR)/$(SRC_DIR)/game_A28B0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009A1E8_game
 
 # Palette-state initializer: preserve both loops and direct address constants.
