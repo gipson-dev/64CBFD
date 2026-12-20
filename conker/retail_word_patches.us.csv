@@ -67492,3 +67492,9 @@ game_34F20,func_15007B3C,0x66C,0x11410003,0x11610003,-,-,Match scene initializat
 game_34F20,func_15007B3C,0x684,0x3C0B0000,0x3C0C0000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Match scene initialization temporary registers,,,false
 game_34F20,func_15007B3C,0x688,0x8D6B0000,0x8D8C0000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Match scene initialization temporary registers,,,false
 game_34F20,func_15007B3C,0x694,0xAC2B0000,0xAC2C0000,R_MIPS_LO16:D_800BE9F4,R_MIPS_LO16:D_800BE9F4,Match scene initialization temporary registers,,,false
+game_A28B0,func_15078A60,0x01C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009A14C_game,Bind actor field switch to its separate retail table,,,false
+game_A28B0,func_15078A60,0x024,0x8C2E0024,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009A14C_game,Bind actor field switch to its separate retail table,,,false
+game_A28B0,func_15078A60,0x208,0x3C014F00,0x93A5001B,-,-,Schedule independent actor heading and comparison loads,,,false
+game_A28B0,func_15078A60,0x210,0x93A5001B,0x3C014F00,-,-,Schedule independent actor heading and comparison loads,,,false
+game_A28B0,func_15078A60,0x504,0x3C030000,0x8FBF0014,R_MIPS_HI16:D_800D1893,-,Schedule independent actor heading and comparison loads,,,false
+game_A28B0,func_15078A60,0x50C,0x8FBF0014,0x3C030000,-,R_MIPS_HI16:D_800D1893,Schedule independent actor heading and comparison loads,,,false

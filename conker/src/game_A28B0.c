@@ -1233,84 +1233,7 @@ void func_15078A08(void) {
     temp_v0->unkC = (f32) temp_a0->unkC;
 }
 
-s32 func_15078A60(s32 arg0) {
-    struct127 *obj;
-    struct126 *extra;
-    s32 value;
-    s32 target;
-
-    obj = &D_800CC2D0[arg0];
-    value = 0;
-
-    if (D_800D1892 == 0) {
-        value = obj->xz_velocity;
-    } else if (D_800D1892 == 1) {
-        value = obj->unk2E4;
-    } else if (D_800D1892 == 2) {
-        value = obj->unk2E8;
-    } else if (D_800D1892 == 3) {
-        value = obj->unk2EC;
-    } else if (D_800D1892 == 4) {
-        value = obj->y_position;
-    } else if (D_800D1892 == 5) {
-        value = obj->unk44;
-    } else if (D_800D1892 == 6) {
-        value = ((s32)(func_150484A0(obj->x_position - D_800D154C->x_position,
-                                     obj->z_position - D_800D154C->z_position) * D_8009A198) -
-                 ((obj->unk7A >> 8) - 0x40)) & 0xFF;
-        if (value >= 0x81) {
-            value = 0x100 - value;
-        }
-    } else if (D_800D1892 == 7) {
-        value = obj->unk13C;
-    } else if (D_800D1892 == 8) {
-        value = obj->stunned;
-    } else if (D_800D1892 == 9) {
-        extra = obj->unk31C;
-        if ((extra->unk8 != 0) && (extra->unk16 != 0)) {
-            value = 2;
-        }
-    } else if (D_800D1892 == 10) {
-        value = obj->unk28;
-    } else if (D_800D1892 == 11) {
-        value = D_800CC2D0[0].unk31C->unk78;
-    } else if (D_800D1892 == 12) {
-        value = D_800CC2D0[0].unk31C->matrix_physics;
-    } else if (D_800D1892 == 13) {
-        value = D_800CC2D0[0].unk102;
-    } else if (D_800D1892 == 14) {
-        value = D_800BE9EC;
-    } else if (D_800D1892 == 15) {
-        value = D_800CC2D0[D_800D154C->unk222].id;
-    } else if (D_800D1892 == 16) {
-        value = obj->health;
-    } else if (D_800D1892 == 17) {
-        value = D_800CC2D0[D_800D154C->unk222].unk232;
-    } else if (D_800D1892 == 18) {
-        value = obj->disable_run;
-    }
-
-    target = D_800D1893;
-    if (D_800D1891 == 0) {
-        return value == target;
-    }
-    if (D_800D1891 == 1) {
-        return value != target;
-    }
-    if (D_800D1891 == 2) {
-        return value < target;
-    }
-    if (D_800D1891 == 3) {
-        return target < value;
-    }
-    if (D_800D1891 == 4) {
-        return value <= target;
-    }
-    if (D_800D1891 == 5) {
-        return value >= target;
-    }
-    return 0;
-}
+s32 func_15078A60(s32 actorIndex);
 
 void func_1507900C(void) {
     if (func_15078A60(0) != 0) {
@@ -2276,4 +2199,97 @@ void func_1507BC14(struct127 *arg0) {
             arg0->unk218 = (u8 *)(arg0->unk218) + 5;
         }
     }
+}
+
+/* The script supplies a field selector from 0 through 18 and a comparison from 0 through 5. */
+
+s32 func_15078A60(s32 actorIndex) {
+    s32 value;
+    struct126 *extra;
+    struct127 *subject;
+    u8 facing;
+    u8 delta;
+#if !defined(__sgi) || defined(__GNUC__)
+    /* Retail leaves the comparison operand unset for unsupported selectors.
+     * Keep the zero fallback in portable builds. */
+    value = 0;
+#endif
+    switch (D_800D1892) {
+    case 0:
+        value = D_800CC2D0[actorIndex].xz_velocity;
+        break;
+    case 1:
+        value = D_800CC2D0[actorIndex].unk2E4;
+        break;
+    case 2:
+        value = D_800CC2D0[actorIndex].unk2E8;
+        break;
+    case 3:
+        value = D_800CC2D0[actorIndex].unk2EC;
+        break;
+    case 4:
+        value = D_800CC2D0[actorIndex].y_position;
+        break;
+    case 5:
+        value = D_800CC2D0[actorIndex].unk44;
+        break;
+    case 6: /* Compare the smaller angular distance in a 256-unit turn. */
+        subject = &D_800CC2D0[actorIndex];
+        facing = subject->unk7A >> 8;
+        facing -= 64;
+        delta = (u8)(u32)(func_150484A0(subject->x_position - D_800D154C->x_position,
+                                        subject->z_position - D_800D154C->z_position) *
+                          D_8009A198) -
+                facing;
+        value = delta;
+        if (value >= 129)
+            value = 256 - value;
+        break;
+    case 7:
+        value = D_800CC2D0[actorIndex].unk13C;
+        break;
+    case 8:
+        value = D_800CC2D0[actorIndex].stunned;
+        break;
+    case 9:
+        extra = D_800CC2D0[actorIndex].unk31C;
+        value = 0;
+
+        if (((s16)extra->unk8 != 0) && (extra->unk16 != 0)) {
+            value = 2;
+        }
+        break;
+    case 10:
+        value = D_800CC2D0[actorIndex].unk28;
+        break;
+    case 11:
+        value = D_800CC2D0[0].unk31C->unk78;
+        break;
+    case 12:
+        value = D_800CC2D0[0].unk31C->matrix_physics;
+        break;
+    case 13:
+        value = D_800CC2D0[0].unk102;
+        break;
+    case 14:
+        value = D_800BE9EC;
+        break;
+    case 15:
+        value = D_800CC2D0[D_800D154C->unk222].id;
+        break;
+    case 16:
+        value = D_800CC2D0[actorIndex].health;
+        break;
+    case 17:
+        value = D_800CC2D0[D_800D154C->unk222].unk232;
+        break;
+    case 18:
+        value = D_800CC2D0[actorIndex].disable_run;
+        break;
+    }
+    if ((D_800D1891 == 0 && value == D_800D1893) || (D_800D1891 == 1 && value != D_800D1893) ||
+        (D_800D1891 == 2 && value < D_800D1893) || (D_800D1891 == 3 && value > D_800D1893) ||
+        (D_800D1891 == 4 && value <= D_800D1893) || (D_800D1891 == 5 && value >= D_800D1893))
+        return 1;
+    return 0;
 }

@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor field comparison - 2026-12-19
+
+[Note 3441](WORKING_NOTES/3441-game-actor-field-comparison-match-20261219.md) records the guarded C match of `func_15078A60`. Production reached 5,393 / 5,513 (97.82%) with 120 Game differences remaining.
+
 ## Scene audio - 2026-12-19
 
 [Note 3440](WORKING_NOTES/3440-game-scene-audio-match-20261219.md) records the direct C match of `func_150000B0`. Production reached 5,392 / 5,513 (97.81%) with 121 Game differences remaining.
