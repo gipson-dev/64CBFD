@@ -67577,3 +67577,64 @@ generated_F5800,func_150CA150,0x344,0x240BFFFF,0x3C010000,-,R_MIPS_HI16:D_800A05
 generated_F5800,func_150CA150,0x348,0xAC810008,0xE7A600F4,-,-,Schedule independent ring position copy and fade calculations,,,false
 generated_F5800,func_150CA150,0x34C,0x3C010000,0xC42A0000,R_MIPS_HI16:D_800A05A8,R_MIPS_LO16:D_800A05A8,Schedule independent ring position copy and fade calculations,,,false
 generated_F5800,func_150CA150,0x354,0xC42A0000,0x240BFFFF,R_MIPS_LO16:D_800A05A8,-,Schedule independent ring position copy and fade calculations,,,false
+generated_DFBF0,func_150B2740,0x398,0x8E210000,0x27B000F4,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x39C,0x27B000F4,0x8E210000,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3A4,0xAE010000,0x922B000C,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3A8,0x8E210008,0xAE010000,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3AC,0xAE180004,0x8E210008,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3B0,0x922B000C,0xAE180004,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3B4,0xAE010008,0x256AFFE7,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3B8,0x3C0141A0,0xAE010008,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3BC,0x44812000,0x3C0141A0,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3C0,0x3C014220,0x44812000,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3C4,0x44813000,0x3C014220,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3C8,0x3C014120,0x44813000,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3CC,0x44814000,0x3C014120,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3D0,0x3C0141F0,0x44814000,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3D4,0x44815000,0x3C0141F0,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3D8,0x3C013FC0,0x44815000,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3DC,0x44818000,0x3C013FC0,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x3E0,0x256AFFE7,0x44818000,-,-,Normalize spray position copy and heading,,,false
+generated_DFBF0,func_150B2740,0x51C,0x240900FF,0xA3AA00C4,-,-,Normalize particle opacity,,,false
+generated_DFBF0,func_150B2740,0x520,0xA3AA00C4,0x240900FF,-,-,Normalize particle opacity,,,false
+generated_DFBF0,func_150B2740,0x598,0xA7A900C6,0x240E0002,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x59C,0x240E0002,0x240D0005,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5A0,0x240D0005,0x240F0004,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5A4,0x240F0004,0x240C001E,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5A8,0x240C001E,0x24180006,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5AC,0x24180006,0x24190005,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5B0,0x24190005,0x24080033,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5B4,0x24080033,0x240B0003,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5B8,0x240B0003,0x240A0055,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5BC,0x240A0055,0x27A20090,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5C0,0x3C090000,0x27B30084,R_MIPS_HI16:D_8009F950,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5C4,0xA3AE00D0,0xA7A900C6,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5C8,0xA3AD00D1,0xA3AE00D0,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5CC,0xA3AF00B0,0xA3AD00D1,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5D0,0xA3A000D8,0xA3AF00B0,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5D4,0xA7AC00D6,0xA3A000D8,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5D8,0xA3B800BC,0xA7AC00D6,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5DC,0xA3B900D2,0xA3B800BC,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5E0,0xA3A800D3,0xA3B900D2,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5E4,0xA3AB00D4,0xA3A800D3,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5E8,0xA3AA00D5,0xA3AB00D4,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x5EC,0x25290000,0xA3AA00D5,R_MIPS_LO16:D_8009F950,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x608,0x8D210000,0x3C090000,-,R_MIPS_HI16:D_8009F950,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x60C,0x27A20090,0x25290000,-,R_MIPS_LO16:D_8009F950,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x610,0x3C0C0000,0x8D210000,R_MIPS_HI16:D_8009F95C,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x614,0xAC410000,0x3C0C0000,-,R_MIPS_HI16:D_8009F95C,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x618,0x8D2F0004,0x258C0000,-,R_MIPS_LO16:D_8009F95C,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x61C,0x258C0000,0xAC410000,R_MIPS_LO16:D_8009F95C,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x620,0x27B20084,0x8D2F0004,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x624,0xAC4F0004,0x27B2009C,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x628,0x8D210008,0x02402025,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x62C,0x27B3009C,0xAC4F0004,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x630,0x02602025,0x8D210008,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x634,0xAC410008,0x24050017,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x638,0x8D810000,0xAC410008,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x63C,0x24050017,0x8D810000,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x640,0xAE410000,0xAE610000,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x648,0xAE480004,0xAE680004,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x650,0xAE410008,0xAE610008,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x670,0x02507021,0x02707021,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_DFBF0,func_150B2740,0x678,0x02602025,0x02402025,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false

@@ -1,9 +1,286 @@
 #include <ultra64.h>
 
-/* Recovered effects and remaining non-matching code for asm/DFBF0.s. */
+/* Recovered effects for asm/DFBF0.s. */
 
-s32 func_150B2740() {
-    return 0;
+typedef struct { f32 x, y, z; } EffectPoint;
+typedef struct { EffectPoint point; u8 heading, pad[3]; } EffectPreset;
+typedef struct { s32 ids[3]; } EffectIds;
+typedef struct { u8 data[2464]; } EffectPlayer;
+extern EffectPlayer *D_800DBFF0;
+extern s32 D_800BE9E8;
+extern EffectPreset D_8009F920[];
+extern EffectIds D_8009F950, D_8009F95C;
+extern const f32 D_8009FB40, D_8009FB44, D_8009FB48, D_8009FB4C, D_8009FB50, D_8009FB54, D_8009FB58, D_8009FB60, D_8009FB64, D_8009FB68, D_8009FB6C, D_8009FB70, D_8009FB74, D_8009FB78, D_8009FB7C, D_8009FB80, D_8009FB84, D_8009FB88;
+typedef struct {
+    s16 count;
+    u8 pad2[2];
+    EffectPoint position;
+    s16 duration;
+    u8 pad12[2];
+    f32 radius;
+    s16 angle0, range0, angle1, range1;
+    f32 speed, speedRange;
+    f32 unk28, unk2C;
+    f32 direction[3];
+    f32 scale, scaleRange;
+    f32 unk44, unk48, unk4C, unk50;
+    u8 unk54, unk55;
+    s16 unk56, unk58;
+    u8 pad5A[2];
+} TransitionBurst;
+typedef struct {
+    s16 countBase;
+    s16 countRange;
+    EffectPoint origin;
+    s16 firstAngleBase;
+    s16 secondAngleBase;
+    s16 firstAngleRange;
+    s16 secondAngleRange;
+    f32 firstValueBase;
+    f32 firstValueRange;
+    f32 secondValueBase;
+    f32 secondValueRange;
+    u8 copiedBytes[9];
+    u8 private31;
+    s16 shortBase;
+    s16 shortRange;
+    u16 fixed36;
+    f32 floatBase;
+    f32 floatRange;
+    u8 byteBase;
+    u8 byteRange;
+    s16 fixed42;
+    s16 fixed44;
+    u8 kind;
+    u8 privateTail47;
+} WidePacketInput;
+typedef struct {
+    EffectPoint position;
+    f32 fieldCBase;
+    f32 field10Range;
+    f32 field14Base;
+    f32 field18Range;
+    f32 speedBase;
+    f32 speedRange;
+    s16 countBase;
+    s16 countRange;
+    s16 firstAngleBase;
+    s16 firstAngleRange;
+    s16 secondAngleBase;
+    s16 secondAngleRange;
+    s16 byteBase;
+    s16 byteRange;
+    s16 shortBase;
+    s16 shortRange;
+    u8 fixed38;
+    u8 fixed39;
+    u8 private3A[2];
+    s32 argument3C;
+    s32 argument40;
+    s32 argument44;
+    s32 argument48;
+    s32 argument4C;
+    s32 argument50;
+    u8 fixed54;
+    u8 fixed55;
+    u8 privateTail56[2];
+} OrientedEffectInput;
+typedef union {
+    struct {
+        EffectPoint direction;
+        f32 field0C;
+        u8 field10;
+        u8 retained11[3];
+        f32 field14;
+        f32 field18;
+        u8 field1C;
+        u8 retained1D[3];
+        f32 field20;
+        u8 field24;
+        u8 retained25;
+        s16 field26;
+        f32 field28;
+        f32 field2C;
+        u8 field30;
+        u8 field31;
+        u8 field32;
+        u8 field33;
+        u8 field34;
+        u8 field35;
+        s16 field36;
+        u8 field38;
+        u8 retained39[3];
+        f32 field3C;
+    } fields;
+    f32 words[16];
+} TransitionParticles;
+
+void func_1512D748(EffectPlayer *, s32, s32);
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+f32 func_151423D8(u8);
+void func_151A6F00(TransitionBurst *, u8, u8, s32);
+void func_1514C858(f32, f32, f32, f32, s16, s16, s16, s16, u8, s32, f32, s32, u8);
+void func_151539B4(WidePacketInput *, u8);
+void func_15152F70(OrientedEffectInput *, u8);
+void func_151494E0(void *, u8);
+u8 *func_150B3F5C(f32 *, EffectPoint *, s16);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+
+/* Emit the selected transition effects and play both positional sounds. */
+void func_150B2740(u8 index, u8 slot) {
+    TransitionBurst burst;
+    s32 pad[2];
+    WidePacketInput wide;
+    OrientedEffectInput spray;
+    f32 sine, cosine;
+    EffectPoint point;
+    TransitionParticles packet;
+    u8 id[4];
+    EffectIds first, second;
+    s16 count;
+
+    func_1512D748(&D_800DBFF0[D_800BE9E8], 7, 1);
+    burst.count = (u32)func_150ADA20() % 2 + 3;
+
+    burst.position = D_8009F920[index].point;
+    burst.duration = 300;
+    burst.radius = 170.0f;
+    burst.angle0 = D_8009F920[index].heading - 32;
+    burst.range0 = 65;
+    burst.angle1 = -40;
+    burst.range1 = 80;
+    burst.speed = D_8009FB40;
+    burst.speedRange = D_8009FB44;
+    burst.unk28 = D_8009FB48;
+    burst.unk2C = D_8009FB4C;
+    burst.direction[0] = 0.0f;
+    burst.direction[1] = 0.0f;
+    burst.direction[2] = 0.0f;
+    burst.scale = D_8009FB50;
+    burst.scaleRange = D_8009FB54;
+    burst.unk44 = -1.0f;
+    burst.unk48 = D_8009FB58;
+    burst.unk4C = -5.0f;
+    burst.unk50 = 10.0f;
+    burst.unk54 = 1;
+    burst.unk55 = 0;
+    burst.unk56 = 50;
+    burst.unk58 = 25;
+    func_151A6F00(&burst, 0, slot, 1);
+    count = (u32)func_150ADA20() % 2 + 1;
+    while (count--) {
+        f32 radius = func_150ADA68() * 73.0f + 31.0f;
+        func_1514C858(D_8009F920[index].point.x, D_8009F920[index].point.y, D_8009F920[index].point.z,
+                      radius, D_8009F920[index].heading + 64,
+                      0, 255, (u32)func_150ADA20() % 3 + 4, 9, 0, 0.009615385f, 0, slot);
+    }
+
+    wide.countBase = 30;
+    wide.countRange = 15;
+    wide.origin = D_8009F920[index].point;
+    wide.firstAngleBase = D_8009F920[index].heading - 64;
+    wide.firstAngleRange = 128;
+    wide.secondAngleBase = -45;
+    wide.secondAngleRange = 90;
+    wide.firstValueBase = 6.0f;
+    wide.firstValueRange = D_8009FB60;
+    wide.secondValueBase = D_8009FB64;
+    wide.secondValueRange = D_8009FB68;
+    wide.copiedBytes[0] = 255;
+    wide.copiedBytes[1] = 255;
+    wide.copiedBytes[2] = 255;
+    wide.copiedBytes[3] = 255;
+    wide.copiedBytes[4] = 255;
+    wide.copiedBytes[5] = 255;
+    wide.copiedBytes[6] = 255;
+    wide.copiedBytes[7] = 255;
+    wide.copiedBytes[8] = 9;
+    wide.shortBase = 16;
+    wide.shortRange = 22;
+    wide.fixed36 = 0x1601;
+    wide.floatBase = D_8009FB6C;
+    wide.floatRange = D_8009FB70;
+    wide.byteBase = 127;
+    wide.byteRange = 127;
+    wide.fixed42 = 10;
+    wide.fixed44 = 25;
+    wide.kind = 0;
+    func_151539B4(&wide, slot);
+
+    spray.position = D_8009F920[index].point;
+    spray.countBase = 15;
+    spray.countRange = 8;
+    spray.firstAngleBase = D_8009F920[index].heading - 25;
+    spray.firstAngleRange = 50;
+    spray.secondAngleBase = -50;
+    spray.secondAngleRange = 60;
+    spray.speedBase = 20.0f;
+    spray.speedRange = 40.0f;
+    spray.fieldCBase = 10.0f;
+    spray.field10Range = 30.0f;
+    spray.field14Base = 1.5f;
+    spray.field18Range = 1.0f;
+    spray.byteBase = 3;
+    spray.byteRange = 2;
+    spray.shortBase = 60;
+    spray.shortRange = 20;
+    spray.fixed38 = 6;
+    spray.fixed39 = 8;
+    spray.argument3C = 1;
+    spray.argument40 = 7;
+    spray.argument44 = 0;
+    spray.argument48 = 0;
+    spray.argument4C = 0;
+    spray.argument50 = 0;
+    spray.fixed54 = 255;
+    spray.fixed55 = 160;
+    func_15152F70(&spray, slot);
+    spray.countBase = 10;
+    spray.countRange = 6;
+    spray.shortBase = 100;
+    spray.shortRange = 0;
+    spray.fixed39 = 9;
+    spray.argument48 = 5;
+    func_15152F70(&spray, slot);
+
+    sine = func_151423D8(D_8009F920[index].heading);
+    cosine = func_151423D8(D_8009F920[index].heading - 64);
+    point.x = D_8009F920[index].point.x - 150.0f * cosine;
+    point.y = D_8009F920[index].point.y;
+    point.z = D_8009F920[index].point.z - 150.0f * sine;
+    packet.fields.direction.x = 10.0f * cosine;
+    packet.fields.direction.y = 3.0f;
+    packet.fields.direction.z = 10.0f * sine;
+    packet.fields.field0C = D_8009FB74;
+    packet.fields.field24 = 128;
+    packet.fields.field26 = 255;
+    packet.fields.field30 = 2;
+    packet.fields.field31 = 5;
+    packet.fields.field10 = 4;
+    packet.fields.field38 = 0;
+    packet.fields.field36 = 30;
+    packet.fields.field1C = 6;
+    packet.fields.field32 = 5;
+    packet.fields.field33 = 51;
+    packet.fields.field34 = 3;
+    packet.fields.field35 = 85;
+    packet.fields.field20 = D_8009FB78;
+    packet.fields.field2C = 47.0f;
+    packet.fields.field28 = D_8009FB7C;
+    packet.fields.field14 = D_8009FB80;
+    packet.fields.field18 = D_8009FB84;
+    packet.fields.field3C = D_8009FB88;
+
+    first = D_8009F950;
+    second = D_8009F95C;
+    id[0] = first.ids[index];
+    func_151494E0(id, 23);
+    id[0] = second.ids[index];
+    func_151494E0(id, 23);
+    func_150B3F5C(packet.words, &point, 20);
+    func_10010F88(231, 32767, 0, 2, 0, D_8009F920[index].point.x, D_8009F920[index].point.y, D_8009F920[index].point.z, 1000, 3000);
+    func_10010F88(34, 32767, 0, 0, 0, D_8009F920[index].point.x, D_8009F920[index].point.y, D_8009F920[index].point.z, 1000, 3000);
 }
 
 typedef struct {

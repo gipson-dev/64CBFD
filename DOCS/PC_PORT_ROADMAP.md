@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Transition effects - 2026-12-19
+
+[Note 3446](WORKING_NOTES/3446-game-transition-effects-match-20261219.md) records the guarded C match of `func_150B2740`. Production reached 5,398 / 5,513 (97.91%) with 115 Game differences remaining.
+
 ## Segment effects - 2026-12-19
 
 [Note 3445](WORKING_NOTES/3445-game-segment-effects-match-20261219.md) records the direct C match of `func_151C899C`. Production reached 5,397 / 5,513 (97.90%) with 116 Game differences remaining.
