@@ -194,6 +194,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: RETAIL_RODATA_SYMBOL := D_8009
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E0560.c.o: RETAIL_RODATA_SYMBOL := D_800AA3B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_108E90.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A0C40_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009FD00_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1570E0.c.o: RETAIL_RODATA_SYMBOL := D_800A3620
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_15BD90.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A376C
 # Bind the shadow projection constants at their original pool address.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_RODATA_SYMBOL := D_800A7354

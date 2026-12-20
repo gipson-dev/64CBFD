@@ -1,5 +1,9 @@
 # Update Log
 
+## Free camera controls - 2026-12-20
+
+[Note 3532](WORKING_NOTES/3532-game-free-camera-match-20261220.md) covers `func_15129C30`. IDO matches 441 of 460 words directly. The remaining 19 guards adjust floating-point registers. Production matches 5,437 / 5,512 (98.64%) overall and 4,764 / 4,839 (98.45%) in Game. All 75 remaining differences are in Game.
+
 ## Pivot lift callback - 2026-12-20
 
 [Note 3531](WORKING_NOTES/3531-game-pivot-lift-match-20261220.md) covers `func_15117F3C`. IDO matches 452 of 652 words directly. Register allocation and a delayed radius reload account for 200 guarded differences. Production matches 5,436 / 5,512 (98.62%) overall and 4,763 / 4,839 (98.43%) in Game. All 76 remaining differences are in Game.
