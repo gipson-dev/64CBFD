@@ -1,5 +1,9 @@
 # Working Notes
 
+## Long IMDCT - 2026-12-20
+
+[Note 3466](WORKING_NOTES/3466-game-long-imdct-restoration-20261220.md) records the assembly restoration of `func_151F8CF0`. Reclassifying the false C stub leaves 5,415 / 5,512 byte-exact C functions (98.24%) and 97 remaining Game differences. No new C credit.
+
 ## Tiled sprite trace - 2026-12-20
 
 [Note 3465](WORKING_NOTES/3465-game-tiled-sprite-trace-20261220.md) records the 422-word candidates and the retail packet comparison. No match credit.

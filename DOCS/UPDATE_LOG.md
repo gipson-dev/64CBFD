@@ -1,5 +1,9 @@
 # Update Log
 
+## Long IMDCT - 2026-12-20
+
+[Note 3466](WORKING_NOTES/3466-game-long-imdct-restoration-20261220.md) records the assembly restoration of `func_151F8CF0`. Reclassifying the false C stub leaves 5,415 / 5,512 byte-exact C functions (98.24%) and 97 remaining Game differences. No new C credit.
+
 ## Viewport bands - 2026-12-20
 
 [Note 3463](WORKING_NOTES/3463-game-viewport-bands-match-20261220.md) records the direct match of `func_15181EE0`. Production reached 5,415 / 5,513 (98.22%) with 98 Game differences remaining.

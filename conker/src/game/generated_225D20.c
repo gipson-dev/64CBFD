@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/225D20.s. */
+/* Bitstream decoding and long-block audio synthesis from asm/225D20.s. */
 
 /* Handwritten Huffman pair decoder. A0/T0 are the byte/bit cursors,
  * A2 selects the lookup bank, S5 holds the fast tables, and S0 the tree.
@@ -23,6 +23,7 @@
  * Preserve custom child registers, signed traps and both saved RA words. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_225D20/func_151F8B4C.s")
 
-s32 func_151F8CF0() {
-    return 0;
-}
+/* Long-block IMDCT. A0 is the in-place 18-float input, A1 the band,
+ * A2 the output and A3 the overlap buffer. The fifth argument selects
+ * the 36 window coefficients. Odd bands invert odd output samples. */
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_225D20/func_151F8CF0.s")
