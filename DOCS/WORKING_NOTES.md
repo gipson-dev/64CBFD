@@ -1,5 +1,9 @@
 # Working Notes
 
+## Oriented strip component order - 2026-12-20
+
+[Note 3468](WORKING_NOTES/3468-game-strip-component-order-20261220.md) records 24 more matching words for `func_1513FAB4` and all five private stack checks. The study still differs in 216 words.
+
 ## Oriented strip - 2026-12-20
 
 [Note 3467](WORKING_NOTES/3467-game-oriented-strip-layout-20261220.md) records the recovered frame and control flow of `func_1513FAB4`. The private C study still differs in 240 of 336 words.
