@@ -1,5 +1,9 @@
 # Working Notes
 
+## Oriented strip caller execution - 2026-12-20
+
+[Note 3471](WORKING_NOTES/3471-game-strip-caller-execution-20261220.md) records 126 caller executions and 34 matching words across both privately repaired wrappers. No production count change.
+
 ## Oriented strip compiler context - 2026-12-20
 
 [Note 3470](WORKING_NOTES/3470-game-strip-owner-context-20261220.md) records the compiler context needed for cursor trials and the revised flag write. The study matches 121 of 336 words.
