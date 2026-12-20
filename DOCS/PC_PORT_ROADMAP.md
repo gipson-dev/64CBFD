@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Resource-pair ribbon renderer - 2026-12-20
+
+[Note 3521](WORKING_NOTES/3521-game-resource-ribbon-guarded-match-20261220.md) records the guarded match of `func_151B5328`. The raw C matches 307 of 477 words. The production build reaches 5,427 / 5,512 (98.46%) overall and 4,754 / 4,839 (98.24%) in Game. All 85 remaining C differences are in Game.
+
 ## View-facing strip renderer - 2026-12-20
 
 [Note 3512](WORKING_NOTES/3512-game-strip-guarded-match-20261220.md) records the guarded match of `func_1513FAB4`. Of 336 words, 116 match directly and 220 require guards. Production reached 5,426 / 5,512 (98.44%) overall and 4,753 / 4,839 (98.22%) in Game. All 86 remaining C differences are in Game.
