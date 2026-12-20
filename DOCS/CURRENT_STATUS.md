@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Moving object callback - 2026-12-20
+
+[Note 3462](WORKING_NOTES/3462-game-moving-object-match-20261220.md) records the guarded match of `func_1511BEBC`. Production reached 5,414 / 5,513 (98.20%) with 99 Game differences remaining.
+
 ## Attachment particle producer - 2026-12-20
 
 [Note 3461](WORKING_NOTES/3461-game-attachment-producer-match-20261220.md) records the guarded match of `func_1519D454`. Production reached 5,413 / 5,513 (98.19%) with 100 Game differences remaining.

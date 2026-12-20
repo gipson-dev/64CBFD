@@ -68149,3 +68149,88 @@ generated_1CA420,func_1519D454,0x4EC,0xC6460058,0x46067001,-,-,Schedule independ
 generated_1CA420,func_1519D454,0x4F0,0xC4A80018,0xC6460058,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
 generated_1CA420,func_1519D454,0x4F4,0xC4AA001C,0xC4A80018,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
 generated_1CA420,func_1519D454,0x4F8,0x24130024,0xC4AA001C,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_142560,func_1511BEBC,0x0B0,0x44989000,0x44982000,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0B4,0xC42A0000,0x00403825,R_MIPS_LO16:D_800A31E4,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0B8,0x00403825,0x00077400,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0BC,0x46809120,0x468021A0,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0C0,0x00077400,0xC4240000,-,R_MIPS_LO16:D_800A31E4,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0D4,0xE7A40074,0xE7A60074,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0E0,0x44993000,0x44994000,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0E8,0x46803220,0x468042A0,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0EC,0x460A4480,0x46045180,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0F0,0xE7B20078,0xE7A60078,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x0F8,0x448E2000,0x448E4000,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x100,0x468021A0,0x468042A0,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x108,0xE7A6007C,0xE7AA007C,-,-,Normalize floating register allocation and independent scheduling in pre-step coordinates,,,false
+generated_142560,func_1511BEBC,0x128,0x44818000,0x44819000,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x16C,0xC7AA0078,0xC7A60078,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x170,0xC44E0018,0xC4500018,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x174,0x46107200,0x46128100,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x178,0x460A403C,0x4606203C,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x18C,0xC448001C,0x44994000,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x190,0x44999000,0x00000000,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x194,0x00000000,0x468042A0,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x198,0x46809120,0xC448001C,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x19C,0xC7B2007C,0x460A8100,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1A0,0x46124081,0xC7AA007C,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1A4,0x46047180,0x46062001,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1A8,0xC4440014,0xC7A60074,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1AC,0x460A3001,0xC4440014,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1B0,0xC7A60074,0x460A4081,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1B8,0x460C6282,0x460C6202,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1C0,0x46000202,0x46000282,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1C4,0x46085480,0x460A4100,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1C8,0x46021102,0x46021182,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1CC,0xC7AA0044,0xC7A80044,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1D0,0x46122180,0x46043380,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x1D4,0x460A303C,0x4608703C,-,-,Normalize floating register allocation and independent scheduling in player distance check,,,false
+generated_142560,func_1511BEBC,0x334,0xC7A80038,0xC7AA0038,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3B0,0x44812000,0x44813000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3BC,0x46044480,0x46065100,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3C4,0xE7B20038,0xE7A40038,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3CC,0x44993000,0x44994000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3D4,0x468032A0,0x468042A0,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3D8,0x44873000,0x46045181,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3DC,0x46125201,0x44875000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3E0,0x44819000,0x4600320D,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3E4,0x468032A0,0x44813000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3E8,0x4600410D,0x46805120,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3EC,0x46125001,0x440F4000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3F0,0x440F2000,0x00000000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3F4,0x00000000,0xA60F0012,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3F8,0xA60F0012,0x86180012,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x3FC,0x86180012,0x46062001,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x408,0x46804120,0x468042A0,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x40C,0x4600203E,0x4600503E,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x41C,0x4600018D,0x4600010D,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x420,0x44805000,0x44803000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x42C,0x440E3000,0x440E2000,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x43C,0xE7AA0038,0xE7A60038,-,-,Normalize floating register allocation and independent scheduling in descent,,,false
+generated_142560,func_1511BEBC,0x49C,0xC7B20074,0xC7A80074,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x4A0,0x4600920D,0x4600428D,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x4A8,0x440E4000,0x440E5000,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x4CC,0xC7AA007C,0xC7A8007C,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x4D4,0x4600548D,0x4600428D,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x4D8,0x44189000,0x44185000,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x560,0xC7A80074,0xC7A40074,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x564,0x4600410D,0x4600218D,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x56C,0x44182000,0x44183000,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x578,0xC7A60078,0xC7A80078,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x580,0x4600328D,0x4600428D,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x590,0xC7B2007C,0xC7A4007C,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x598,0x4600920D,0x4600218D,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x59C,0x440E4000,0x440E3000,-,-,Normalize floating register allocation and independent scheduling in attachment coordinates,,,false
+generated_142560,func_1511BEBC,0x5BC,0xC7A40038,0xC7A80038,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5D0,0x240A0001,0x3C010000,-,R_MIPS_HI16:D_800A31E8,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5D8,0x44829000,0xC42A0000,-,R_MIPS_LO16:D_800A31E8,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5DC,0x3C010000,0x44823000,R_MIPS_HI16:D_800A31E8,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5E0,0xC4260000,0x240A0001,R_MIPS_LO16:D_800A31E8,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5E4,0x46809220,0x460A4100,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5E8,0x46062280,0x46803220,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5EC,0x46085100,0xE7A40038,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5F0,0xE7AA0038,0x46044280,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x5F4,0x4600218D,0x4600518D,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x614,0x44809000,0x44804000,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x624,0xE7B20038,0xE7A80038,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x668,0xC7AA0038,0xC7A40038,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_142560,func_1511BEBC,0x66C,0xE60A0084,0xE6040084,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false

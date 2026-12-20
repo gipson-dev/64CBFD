@@ -2079,9 +2079,170 @@ void func_1511BE5C(u8 *arg0) {
         D_800A31E0;
 }
 
-s32 func_1511BEBC() {
-    return 0;
+extern f32 D_800A31E4, D_800A31E8;
+void func_15060A30(s32, struct127 *);
+void func_150DDED0(u8 *);
+
+#define LIFT_LINK(a) ((u8 *)(a)->unk31C)
+#define LIFT_X (*(s16 *)(state + 0x10))
+#define LIFT_Y (*(s16 *)(state + 0x12))
+#define LIFT_Z (*(s16 *)(state + 0x14))
+#define LIFT_PACKED (*(s32 *)(state + 0x7C))
+
+/* Track the player under the moving object and publish its pre-step position. */
+void func_1511BEBC(u8 *state) {
+    f32 point[3];
+    s16 homeY;
+    struct127 *player;
+    struct127 *candidate;
+    s32 index;
+    f32 dx;
+    s32 mode;
+    f32 dy, dz, magnitude;
+    s32 holdPosition;
+    s32 timer;
+    /* Keep both floating-point values in their retail stack slots across calls. */
+    f32 radiusSquared[1];
+    s32 alternateMode;
+    s32 activated;
+    f32 verticalSpeed[1];
+
+    func_1511BE5C(state);
+    mode = state[0x73] & 3;
+    alternateMode = state[0x73] & 4;
+    holdPosition = state[0x73] & 8;
+    activated = *(s32 *)(state + 0x80);
+    verticalSpeed[0] = *(f32 *)(state + 0x84);
+    if (D_800BE9F0 != 10) return;
+    magnitude = *(f32 *)(state + 0x34) * 100.0f;
+    radiusSquared[0] = magnitude * magnitude;
+    /* The high half is the signed countdown. The low half retains home Y. */
+    if (!LIFT_PACKED) {
+        if (!LIFT_Y) LIFT_Y = 1;
+        LIFT_PACKED = (u16)LIFT_Y;
+        homeY = LIFT_Y;
+        if (mode == 3) LIFT_Y = homeY;
+    }
+    homeY = LIFT_PACKED & 0xFFFF;
+    timer = LIFT_PACKED >> 16;
+    point[0] = LIFT_X;
+    point[1] = LIFT_Y + D_800A31E4;
+    point[2] = LIFT_Z;
+    player = NULL;
+    if (mode != 3 && mode != 1) {
+        for (index = 0; index < D_8008FD8C; index++) {
+            u8 *record = D_800DBFF0 + index * 0x9A0;
+            if ((*(u8 **)(record + 0x3D4))[0x6B] >= 4) continue;
+            candidate = *(struct127 **)(record + 0x3D0);
+            if (candidate->y_position + 40.0f < point[1]) {
+                dy = candidate->y_position + *(s16 *)((u8 *)candidate + 0xE6) - point[1];
+                dz = candidate->z_position - point[2];
+                dx = candidate->x_position - point[0];
+                magnitude = dz * dz + (dx * dx + dy * dy);
+                if (magnitude < radiusSquared[0]) {
+                    player = candidate;
+                    break;
+                }
+            }
+        }
+    }
+    /* Resume an existing player binding during either travel phase. */
+    if (!player && (mode == 2 || mode == 1)) {
+        for (index = 0; index < D_8008FD8C; index++) {
+            if (LIFT_LINK(&D_800CC2D0[index])[0x6B]) {
+                player = &D_800CC2D0[index];
+                break;
+            }
+        }
+    }
+    if (player || mode == 2) {
+        if (player && !activated) func_15060A30(363, player);
+        if (!alternateMode) {
+            /* This transition also runs for an already active object. */
+            mode = 2;
+            if (!activated) {
+                void (*spawn)(u8 *);
+                timer = 50;
+                activated = (s32)((u32)activated + 1);
+                spawn = func_150DDED0;
+                if (spawn) spawn(state);
+            }
+            if (player) {
+                if (timer) LIFT_LINK(player)[0x6B] = 1;
+                else LIFT_LINK(player)[0x6B] = 2;
+            }
+            if (timer) {
+                if (D_800BE9E4 < timer) timer -= D_800BE9E4;
+                else {
+                    timer = 0;
+                    func_10010F88(420, 32767, 0, 0, 0, LIFT_X, LIFT_Y, LIFT_Z, 1500, 3500);
+                }
+            } else {
+                verticalSpeed[0] += 1.0f;
+                LIFT_Y -= verticalSpeed[0];
+                if (LIFT_Y <= homeY - 300.0f) {
+                    LIFT_Y = homeY - 300.0f;
+                    mode = 3;
+                    activated = 0;
+                    verticalSpeed[0] = 0.0f;
+                    if (player) LIFT_LINK(player)[0x6B] = 0;
+                    func_10010F88(421, 32767, 0, 0, 0, LIFT_X, LIFT_Y, LIFT_Z, 1500, 3500);
+                }
+            }
+            /* Retail publishes twice on the normal path. */
+            if (player) {
+                *(s16 *)(LIFT_LINK(player) + 108) = point[0];
+                *(s16 *)(LIFT_LINK(player) + 110) = point[1];
+                *(s16 *)(LIFT_LINK(player) + 112) = point[2];
+            }
+        } else if (player) {
+            if (!activated && !LIFT_LINK(player)[0x6B]) {
+                timer = 50;
+                activated = (s32)((u32)activated + 1);
+            }
+            if (timer) LIFT_LINK(player)[0x6B] = 3;
+            else if (LIFT_LINK(player)[0x6B] == 3) {
+                LIFT_LINK(player)[0x6B] = 4;
+                activated = 0;
+            }
+            if (timer) {
+                if (D_800BE9E4 < timer) timer -= D_800BE9E4;
+                else timer = 0;
+            }
+        }
+        if (player) {
+            *(s16 *)(LIFT_LINK(player) + 108) = point[0];
+            *(s16 *)(LIFT_LINK(player) + 110) = point[1];
+            *(s16 *)(LIFT_LINK(player) + 112) = point[2];
+        }
+    } else if (!holdPosition || mode == 1) {
+        s16 height = LIFT_Y;
+        if (height < homeY) {
+            mode = 1;
+            if (!activated) activated = (s32)((u32)activated + 1);
+            verticalSpeed[0] += D_800A31E8;
+            LIFT_Y = verticalSpeed[0] + height;
+            if (LIFT_Y >= homeY) {
+                LIFT_Y = homeY;
+                activated = 0;
+                mode = 0;
+                verticalSpeed[0] = 0.0f;
+            }
+        }
+        if (player) LIFT_LINK(player)[0x6B] = 0;
+    }
+    *(s32 *)(state + 0x80) = activated;
+    state[0x73] &= ~3;
+    state[0x73] |= mode;
+    LIFT_PACKED &= 0xFFFF;
+    LIFT_PACKED |= (u32)timer << 16;
+    *(f32 *)(state + 0x84) = verticalSpeed[0];
 }
+#undef LIFT_LINK
+#undef LIFT_X
+#undef LIFT_Y
+#undef LIFT_Z
+#undef LIFT_PACKED
 
 void func_1511C540() {
 }
