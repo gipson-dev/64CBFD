@@ -1,5 +1,9 @@
 # Working Notes
 
+## HUD model replay - 2026-12-20
+
+[Note 3570](WORKING_NOTES/3570-game-hud-model-replay-20261220.md) records the 452-case comparison for `func_1509093C`. The draft exceeds its slot by 15 words. It remains outside production with no matching credit.
+
 ## Effect trail drawing - 2026-12-20
 
 [Note 3569](WORKING_NOTES/3569-game-trail-draw-match-20261220.md) covers the guarded match for `func_150DD640` and the native fallback for a stale retail alpha index. Production matches 5,460 / 5,511 (99.07%) overall and 4,787 / 4,838 (98.95%) in Game. All 51 remaining differences are in Game.
