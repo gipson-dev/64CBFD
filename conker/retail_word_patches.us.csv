@@ -45077,10 +45077,6 @@ generated_F5800,func_150C8730,0x174,0x4600040D,0x4600848D,-,-,Normalize attached
 generated_F5800,func_150C8730,0x178,0x44038000,0x440F9000,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x180,0xA4430076,0xA44F0076,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x184,0xA443007A,0xA44F007A,-,-,Normalize attached matrix-effect temporary allocation,,,false
-generated_49D30,func_150235DC,0x184,0x80640287,0x80620287,-,-,Normalize closed actor-reset signed-byte temporary allocation,,,false
-generated_49D30,func_150235DC,0x194,0xA0640286,0xA0620286,-,-,Normalize closed actor-reset signed-byte temporary allocation,,,false
-generated_49D30,func_150235DC,0x198,0xA0640285,0xA0620285,-,-,Normalize closed actor-reset signed-byte temporary allocation,,,false
-generated_49D30,func_150235DC,0x19C,0xA0640284,0xA0620284,-,-,Normalize closed actor-reset signed-byte temporary allocation,,,false
 generated_183640,func_15157010,0x11C,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
 generated_183640,func_15157010,0x120,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
 generated_183640,func_15157010,0x150,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
@@ -67760,3 +67756,44 @@ generated_1B1600,func_15184368,0x808,0xC44E0000,0x4600C306,-,-,Schedule the two 
 generated_1B1600,func_15184368,0x810,0x4600C306,0xC44E0000,-,-,Schedule the two perspective arguments across the call delay slot,,,false
 generated_1B1600,func_15184368,0xA2C,0x46004102,0x46080102,-,-,Preserve commutative opacity operand order,,,false
 generated_1B1600,func_15184368,0xA3C,0x46003200,0x46060200,-,-,Preserve commutative opacity operand order,,,false
+generated_AC030,func_1507F640,0x268,0x24010016,0x13000004,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x26C,0x53000005,0x24010016,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x270,0x90B9004E,0x54C10003,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x274,0x54C10003,0x90B9004E,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x278,0x90B9004E,0x240202C5,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x27C,0x240202C5,0x90B9004E,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x280,0x90B9004E,0x24010002,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x284,0x24010002,0x57210003,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x288,0x57210003,0x84AB0008,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x28C,0x84AB0008,0x24020005,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x290,0x24020005,0x84AB0008,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x294,0x84AB0008,0x11600005,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x29C,0x51600006,0x44811000,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2A0,0x90AC001A,0x3C013FC0,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2A4,0x44811000,0x44816000,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2A8,0x3C013FC0,0x240200AB,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2AC,0x44816000,0x90AC001A,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2B0,0x240200AB,0x3C014100,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2B4,0x90AC001A,0x44810000,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2B8,0x3C014100,0x11800003,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2BC,0x44810000,0x2401FFFF,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2C0,0x11800003,0x24020063,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2C4,0x2401FFFF,0x46000086,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2C8,0x24020063,0x94A30032,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2CC,0x46000086,0x306D0002,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2D0,0x94A30032,0x51A00005,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2D4,0x306D0002,0x306E0001,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2D8,0x11A00004,0x2402006B,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2DC,0x306E0001,0x10000006,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2E0,0x2402006B,0x46000086,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2E4,0x10000005,0x306E0001,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2E8,0x46000086,0x11C00003,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2EC,0x11C00003,0x00000000,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2F0,0x00000000,0x240200AF,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2F4,0x240200AF,0x46000086,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2F8,0x46000086,0x5041000C,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x2FC,0x1041000A,0x908F013C,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x300,0x3045FFFF,0x44800000,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x304,0x44800000,0x44066000,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x308,0x44066000,0x44071000,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false
+generated_AC030,func_1507F640,0x30C,0x44071000,0x3045FFFF,-,-,Preserve retail branch-likely scheduling of player animation overrides and fallback loads,,,false

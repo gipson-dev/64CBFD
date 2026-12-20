@@ -2369,7 +2369,7 @@ struct163 *func_150234A4(u32 key, s32 reset) {
 extern f32 D_80096A1C;
 extern struct127 *D_800D154C;
 void func_1508F060(void);
-s32 func_1507F640(void);
+void func_1507F640(void);
 
 /* Reset the selected actor's movement, water state and transient flags. */
 void func_150235DC(struct127 *unused_actor) {

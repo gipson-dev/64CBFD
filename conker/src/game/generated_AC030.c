@@ -345,9 +345,224 @@ void func_1507F54C(u8 *actor) {
     }
 }
 
-s32 func_1507F640() {
-    return 0;
+extern u8 D_800C3E78, D_800BE616;
+extern s8 D_8008FD8C;
+extern u8 D_8009B8B0[];
+extern f32 D_8009BCFC, D_8009BD00;
+s32 func_1507CD64(u8 *, s32);
+
+#define PLAYER_EXTRA (*(u8 **)(D_800D154C + 796))
+#define PLAYER_HALFWORD(p, o) (*(u16 *)((p) + (o)))
+#define PLAY_PLAYER_ANIMATION(animId, s, b)                                                      \
+    func_1505E650(D_800D154C, animId, s, b, 0.0f, 0.0f, 0)
+void func_1507F640(void) {
+    s32 sequenceAnimation;
+    u8 *entry, *state;
+    s32 animation;
+    f32 speed = 1.0f, blend = 4.0f;
+    s32 alternateAnimation;
+    s32 fallbackIndex;
+    s32 entryIndex;
+    s32 sequence, cursor;
+    if (D_800C35EA == 1 || D_800D154C[5] == 4 || D_800C3E78 >= D_8008FD8C) {
+        return;
+    }
+    /* The active flag is visible even on a paused or cooling-down frame. */
+    state = PLAYER_EXTRA + 88;
+    state[0] = 1;
+    if (PLAYER_HALFWORD(D_800D154C, 760) & 32 || PLAYER_EXTRA[288]) {
+        return;
+    }
+    if (state[1] > 0) {
+        state[1]--;
+        PLAYER_HALFWORD(state, 2) = 0;
+        return;
+    }
+    if (!D_800D154C[458]) {
+        func_1507CD64(D_800D154C, 0);
+        return;
+    }
+    alternateAnimation = 79;
+    if (D_800D154C[137] >= 250) {
+        D_800D154C[137] = 0;
+    }
+    if (D_800D154C[138] == 255) {
+        D_800D154C[138] = 0;
+    }
+    D_800D154C[131] = 0;
+    D_800D154C[170] = 0;
+    PLAYER_HALFWORD(D_800D154C, 118) = PLAYER_HALFWORD(D_800D154C, 122);
+    D_800D154C[256] &= 0xfe;
+    PLAYER_HALFWORD(D_800D154C, 760) &= ~7;
+    /* Retail repeats the halfword access after clearing the low three bits. */
+    PLAYER_HALFWORD(D_800D154C, 760) |= 0;
+    if (PLAYER_EXTRA[23]) {
+        if (func_150ADA20() & 3) {
+            alternateAnimation = 77;
+        }
+        PLAY_PLAYER_ANIMATION(alternateAnimation, 1.0f, 4.0f);
+        return;
+    }
+    /* Later status overrides take priority over the state animation. */
+    animation = -1;
+    switch (PLAYER_EXTRA[120]) {
+    case 2:
+    case 19:
+        animation = 62;
+        break;
+    case 56:
+        animation = 479;
+        break;
+    case 57:
+        animation = 490;
+        break;
+    case 55:
+        animation = 499;
+        break;
+    case 59:
+        animation = 545;
+        break;
+    case 38:
+        animation = 375;
+        break;
+    case 58:
+        animation = 506;
+        break;
+    case 37:
+        animation = 216;
+        break;
+    case 45:
+    case 46:
+        animation = 431;
+        break;
+    case 21:
+        animation = 226;
+        break;
+    case 12:
+        animation = 189;
+        break;
+    case 20:
+    case 63:
+        animation = 249;
+        break;
+    case 34:
+        animation = 346;
+        break;
+    case 33:
+        animation = 290;
+        break;
+    case 25:
+    case 64:
+        animation = 271;
+        break;
+    case 18:
+        animation = 266;
+        break;
+    case 24:
+    case 65:
+        animation = 197;
+        break;
+    case 36:
+        animation = 339;
+        break;
+    }
+    if (PLAYER_EXTRA[434] && PLAYER_EXTRA[120] == 22) {
+        animation = 709;
+    }
+    if (PLAYER_EXTRA[78] == 2) {
+        animation = 5;
+    }
+    if (*(s16 *)(PLAYER_EXTRA + 8)) {
+        animation = 171;
+        speed = 1.5f;
+        blend = 8.0f;
+    }
+    if (PLAYER_EXTRA[26]) {
+        animation = 99;
+        blend = 8.0f;
+    }
+    if (PLAYER_HALFWORD(PLAYER_EXTRA, 50) & 2) {
+        animation = 107;
+        blend = 8.0f;
+    } else if (PLAYER_HALFWORD(PLAYER_EXTRA, 50) & 1) {
+        animation = 175;
+        blend = 8.0f;
+    }
+    if (animation != -1) {
+        PLAY_PLAYER_ANIMATION(animation, speed, blend);
+        return;
+    }
+    if (D_800D154C[316] >= 100) {
+        func_1507F54C(D_800D154C);
+        return;
+    }
+    if (D_800BE616 && PLAYER_EXTRA[120] != 35 && PLAYER_EXTRA[120] != 22 && PLAYER_EXTRA[120] != 9) {
+        PLAY_PLAYER_ANIMATION(15, 1.0f, 3.0f);
+        return;
+    }
+    if (func_1507F454()) {
+        if (PLAYER_EXTRA[408] && !state[4]) {
+            switch (PLAYER_EXTRA[120]) {
+            case 3:
+                sequenceAnimation = 44;
+                break;
+            case 22:
+                sequenceAnimation = 189;
+                break;
+            case 9:
+                sequenceAnimation = 127;
+                break;
+            case 35:
+                sequenceAnimation = 357;
+                break;
+            default:
+                func_1507F54C(D_800D154C);
+                return;
+            }
+            if (sequenceAnimation != -1) {
+                PLAY_PLAYER_ANIMATION(sequenceAnimation, 1.0f, 4.0f);
+                return;
+            }
+        }
+        func_1507EFD0();
+    }
+    /* An empty sequence entry can still select a contextual fallback. */
+    sequence = state[4];
+    cursor = state[5];
+    entryIndex = D_80086BA0[sequence][cursor];
+    entry = D_8009B8B0 + entryIndex * 8;
+    if (!entryIndex) {
+        fallbackIndex = -1;
+        switch (PLAYER_EXTRA[120]) {
+        case 9:
+            fallbackIndex = 58;
+            break;
+        case 35:
+            fallbackIndex = 66;
+            break;
+        case 22:
+            fallbackIndex = 68;
+            break;
+        default:
+            if (D_800D154C[458] == 1) {
+                fallbackIndex = 14;
+            } else if (PLAYER_EXTRA[26]) {
+                fallbackIndex = 37;
+            }
+            break;
+        }
+        if (fallbackIndex != -1) {
+            entry = D_8009B8B0 + fallbackIndex * 8;
+        }
+    }
+    PLAY_PLAYER_ANIMATION(PLAYER_HALFWORD(entry, 0), entry[2] * D_8009BCFC, entry[3] * D_8009BD00);
+    state[1] = entry[4];
+    state[0] = 1;
 }
+#undef PLAY_PLAYER_ANIMATION
+#undef PLAYER_HALFWORD
+#undef PLAYER_EXTRA
+
 
 typedef struct struct127 struct127;
 extern u8 D_8009B8B0[];
