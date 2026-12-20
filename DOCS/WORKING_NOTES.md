@@ -1,5 +1,9 @@
 # Working Notes
 
+## Oriented strip cursor advances - 2026-12-20
+
+[Note 3511](WORKING_NOTES/3511-game-strip-cursor-sequence-20261220.md) records all six cursor stores in the private `func_1513FAB4` reconstruction. Production totals are unchanged.
+
 ## Type-4 quad renderer - 2026-12-20
 
 [Note 3510](WORKING_NOTES/3510-game-quad-guarded-match-20261220.md) records the guarded 404-word match of `func_15166268` with 288 directly matching words. Production reached 5,425 / 5,512 (98.42%) overall and 4,752 / 4,839 (98.20%) in Game. All 87 remaining C differences are in Game.
