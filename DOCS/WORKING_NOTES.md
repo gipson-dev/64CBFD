@@ -1,5 +1,9 @@
 # Working Notes
 
+## Title demo and reset - 2026-12-20
+
+[Note 3550](WORKING_NOTES/3550-game-title-input-demo-20261220.md) records 367 of 563 matching words in the experimental `func_151DE8F0` and retail comparisons for all 256 demo flag values. Production remains at 5,446 / 5,512.
+
 ## Title countdown - 2026-12-20
 
 [Note 3549](WORKING_NOTES/3549-game-title-input-countdown-20261220.md) records 363 of 563 matching words for the experimental `func_151DE8F0` and native checks across the signed timer range. Production remains at 5,446 / 5,512.
