@@ -1,5 +1,9 @@
 # Update Log
 
+## Title input lock - 2026-12-20
+
+[Note 3552](WORKING_NOTES/3552-game-title-input-lock-20261220.md) records the four-port read order for all 256 lock values and a mutation invisible to output comparisons. The experimental callback remains at 396 of 563 matching words.
+
 ## Controller repeat mask - 2026-12-20
 
 [Note 3551](WORKING_NOTES/3551-game-title-input-mask-20261220.md) records 396 of 563 matching words for the experimental `func_151DE8F0`, including 176 consecutive input words. Production remains at 5,446 / 5,512.
