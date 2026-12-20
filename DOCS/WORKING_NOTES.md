@@ -1,5 +1,9 @@
 # Working Notes
 
+## Particle burst - 2026-12-19
+
+[Note 3430](WORKING_NOTES/3430-game-particle-burst-match-20261219.md) records the direct C match of `func_150E9890`. Production reached 5,382 / 5,513 (97.62%) with 131 Game differences remaining.
+
 ## Texture frame loader - 2026-12-19
 
 [Note 3429](WORKING_NOTES/3429-game-texture-frame-loader-match-20261219.md) records the direct C match of `func_150950D4`. Production reached 5,381 / 5,513 (97.61%) with 132 Game differences remaining.
