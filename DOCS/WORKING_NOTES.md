@@ -1,5 +1,9 @@
 # Working Notes
 
+## Per-view billboard replay - 2026-12-20
+
+[Note 3572](WORKING_NOTES/3572-game-billboard-replay-20261220.md) records the private C draft of `func_151408A4`. It passes 512 cases and fits its 576-word slot. Only 22 words agree in place. No production credit was added.
+
 ## HUD model updater - 2026-12-20
 
 [Note 3571](WORKING_NOTES/3571-game-hud-model-match-20261220.md) records the guarded match for `func_1509093C`. Production matches 5,461 / 5,511 (99.09%) overall and 4,788 / 4,838 (98.97%) in Game. The remaining 50 differences are in Game.
