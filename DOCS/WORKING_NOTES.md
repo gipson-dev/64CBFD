@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trail constructor and native validation - 2026-12-20
+
+[Note 3500](WORKING_NOTES/3500-game-trail-constructor-and-native-validation-20261220.md) records four retail constructor inputs, 512 paired MIPS cases and 32-bit GCC checks for `func_1519A9A4`. Production is unchanged.
+
 ## Trail update and child emission study - 2026-12-20
 
 [Note 3499](WORKING_NOTES/3499-game-trail-update-study-20261220.md) records the 709-word candidate for `func_1519A9A4` and 320 paired actor timer checks. Production is unchanged.
