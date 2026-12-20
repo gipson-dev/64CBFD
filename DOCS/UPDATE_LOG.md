@@ -1,5 +1,9 @@
 # Update Log
 
+## Title input timer - 2026-12-20
+
+[Note 3546](WORKING_NOTES/3546-game-title-input-timer-20261220.md) records 318 of 563 matching words and 19 of 21 call sites at retail offsets in the experimental `func_151DE8F0`. Production remains at 5,446 / 5,512.
+
 ## Title input fields - 2026-12-20
 
 [Note 3545](WORKING_NOTES/3545-game-title-input-fields-20261220.md) records eleven checked offsets and 293 of 563 matching words in the experimental `func_151DE8F0`. Production remains at 5,446 / 5,512.
