@@ -161,9 +161,216 @@ s32 func_15101350(u8 *arg0) {
     func_1513175C(arg0);
 }
 
-s32 func_15101378() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} BeamVec15101378;
+typedef struct {
+    s16 v[9];
+} BeamSurface15101378;
+typedef struct {
+    u8 pad[180];
+    f32 distance;
+    BeamVec15101378 target;
+    u8 pad196[36];
+    BeamVec15101378 direction;
+    BeamSurface15101378 plane;
+    u8 pad262[3], mode;
+} BeamAim15101378;
+typedef struct {
+    s32 active;
+    u8 pad[55], tag, pad60[56], mask, pad117[351];
+    u8 *bones;
+    u8 pad472[324];
+    BeamAim15101378 *aim;
+} BeamParent15101378;
+typedef struct {
+    u8 pad[9], hidden, pad10[4];
+    s16 x, y, z;
+} BeamMarker15101378;
+typedef struct {
+    u8 on, pad;
+    BeamSurface15101378 plane;
+} BeamHit15101378;
+typedef struct {
+    u8 pad[4], on;
+} BeamTip15101378;
+typedef struct {
+    u8 pad[20];
+    BeamMarker15101378 *marker;
+    u8 pad24[28];
+    BeamVec15101378 pos, end;
+    u8 pad76[12];
+    u32 flags;
+    u8 pad92[76];
+    f32 width, height;
+    u8 pad176[36], visible, pad213[59], on, pad273;
+    BeamSurface15101378 plane;
+    u8 pad292[80], enabled;
+} BeamChild15101378;
+typedef struct {
+    BeamParent15101378 *actor;
+    u8 tag, pad5[3];
+    BeamVec15101378 a, b;
+    u8 bone, pad33[2], flags;
+    BeamChild15101378 *beam, *hit, *marker, *line, *tip;
+    f32 scale, pad60[2], distance;
+} BeamState15101378;
+typedef struct {
+    u8 pad[52];
+    BeamVec15101378 pos, end;
+    u8 pad76[196];
+    BeamState15101378 state;
+} BeamRay15101378;
+extern u8 D_800C35EA;
+void func_15143134(f32 *, f32 *, u8 *);
+f32 func_15143E64(f32 *);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, f32 *, BeamSurface15101378 *, f32 *, f32 *, f32 *, f32 *,
+                  s32 *, s32, f32);
+/* Track a bone ray and update its impact, tip, marker and two beam resources. */
+s32 func_15101378(BeamRay15101378 *r) {
+    volatile s8 alive = 1;
+    BeamState15101378 *s = &r->state;
+    BeamParent15101378 *p = s->actor;
+    s8 result;
+    BeamSurface15101378 plane;
+    BeamVec15101378 delta;
+    u8 contact;
+    u8 *matrix;
+    BeamVec15101378 dir;
+    f32 fraction;
+    u8 mode;
+    BeamChild15101378 *obj;
+    BeamHit15101378 *h;
+    BeamTip15101378 *t; /* Preserve the retail frame and collision output offsets. */
+    u8 reserved[56];
+    if (!p->active || p->tag != s->tag) {
+        alive = 0;
+    } else {
+        contact = 1;
+        if (p->bones && (D_800C35EA != 1 || (p->mask & 15) != 15)) {
+            matrix = p->bones + s->bone * 64;
+            func_15143134(&s->a.x, &r->pos.x, matrix);
+            if (s->flags & 2) {
+                mode = p->aim->mode;
+                if (mode) {
+                    r->end = p->aim->target;
+                    s->distance = p->aim->distance;
+                    plane = p->aim->plane;
+                    delta.x = r->end.x - r->pos.x;
+                    delta.y = r->end.y - r->pos.y;
+                    delta.z = r->end.z - r->pos.z;
+                } else {
+                    contact = 0;
+                    mode = 2;
+                    s->distance = 2000.0f;
+                    delta.x = p->aim->direction.x * 2000.0f;
+                    delta.y = p->aim->direction.y * 2000.0f;
+                    delta.z = p->aim->direction.z * 2000.0f;
+                    r->end.x = r->pos.x + delta.x;
+                    r->end.y = r->pos.y + delta.y;
+                    r->end.z = r->pos.z + delta.z;
+                }
+            } else {
+                func_15143134(&s->b.x, &dir.x, matrix);
+                dir.x = dir.x - r->pos.x;
+                dir.y = dir.y - r->pos.y;
+                dir.z = dir.z - r->pos.z;
+                {
+                    if (func_150AC9C0(r->pos.x, r->pos.y, r->pos.z, dir.x, dir.y, dir.z, &fraction,
+                                      &plane, &r->end.x, &r->end.y, &r->end.z, NULL, NULL, 0, 0)) {
+                        delta.x = r->end.x - r->pos.x;
+                        delta.y = r->end.y - r->pos.y;
+                        delta.z = r->end.z - r->pos.z;
+                        result = 1;
+                        s->distance = func_15143E64(&delta.x);
+                    } else {
+                        result = 0;
+                    }
+                    mode = result;
+                }
+            }
+        } else {
+            mode = 0;
+        }
+        if (mode) {
+            s->flags |= 1;
+            if (s->hit) {
+                /* Offset long contact rays twenty units back from the impact. */
+                obj = s->hit;
+                h = (BeamHit15101378 *)((u8 *)obj + 272);
+                if (mode == 1 && contact) {
+                    if (s->distance > 40.0f) {
+                        f32 inv = 1.0f / s->distance;
+                        obj->pos.x = r->end.x - delta.x * inv * 20.0f;
+                        obj->pos.y = r->end.y - delta.y * inv * 20.0f;
+                        obj->pos.z = r->end.z - delta.z * inv * 20.0f;
+                    } else {
+                        obj->pos = r->end;
+                    }
+                    h->plane = plane;
+                    h->on |= 1;
+                } else {
+                    h->on &= ~1;
+                }
+            }
+            if (s->tip) {
+                obj = s->tip;
+                t = (BeamTip15101378 *)((u8 *)obj + 168);
+                if ((mode == 2 || mode == 3) && contact) {
+                    obj->end = r->end;
+                    t->on |= 1;
+                } else {
+                    t->on &= ~1;
+                }
+            }
+            if (s->marker) {
+                obj = s->marker;
+                obj->marker->x = r->end.x;
+                obj->marker->y = r->end.y;
+                obj->marker->z = r->end.z;
+                if (contact) {
+                    obj->marker->hidden = 0;
+                } else {
+                    obj->marker->hidden = 1;
+                }
+            }
+            if (s->beam) {
+                obj = s->beam;
+                obj->end = r->pos;
+                obj->pos.y = obj->width * s->scale;
+                obj->pos.z = obj->height * s->scale;
+                obj->visible |= 1;
+            }
+            if (s->line) {
+                obj = s->line;
+                obj->pos = r->pos;
+                obj->end = r->end;
+                obj->flags &= ~4;
+                obj->enabled |= 1;
+            }
+            return alive;
+        } else {
+            s->flags &= ~1;
+            if (s->hit) {
+                s->hit->on &= ~1;
+            }
+            if (s->marker) {
+                s->marker->marker->hidden = 1;
+            }
+            if (s->beam) {
+                s->beam->visible &= ~1;
+            }
+            if (s->line) {
+                s->line->enabled &= ~1;
+            }
+            if (s->tip) {
+                *((u8 *)s->tip + 172) &= ~1;
+            }
+        }
+    }
+    return alive;
 }
+
 
 extern f32 D_800A2288;
 typedef struct {

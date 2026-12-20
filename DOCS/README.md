@@ -1,5 +1,9 @@
 # Documentation
 
+## Beam anchor - 2026-12-20
+
+[Note 3456](WORKING_NOTES/3456-game-beam-anchor-match-20261220.md) records the guarded C match of `func_15101378`. Production reached 5,408 / 5,513 (98.10%) with 105 Game differences remaining.
+
 ## Attachment emitter - 2026-12-20
 
 [Note 3455](WORKING_NOTES/3455-game-attachment-emitter-match-20261220.md) records the guarded C match of `func_15190898`. Production reached 5,407 / 5,513 (98.08%) with 106 Game differences remaining.

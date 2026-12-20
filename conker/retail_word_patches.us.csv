@@ -68053,3 +68053,54 @@ generated_1BA1D0,func_15190898,0x694,0xAFAA0014,0xAFB90014,-,-,Preserve attachme
 generated_1BA1D0,func_15190898,0x698,0xAFAB0018,0xAFAF0018,-,-,Preserve attachment emitter register allocation and scheduling,,,false
 generated_1BA1D0,func_15190898,0x6B8,0x93B90183,0x93AA0183,-,-,Preserve attachment emitter register allocation and scheduling,,,false
 generated_1BA1D0,func_15190898,0x6BC,0x53200004,0x51400004,-,-,Preserve attachment emitter register allocation and scheduling,,,false
+generated_12DAB0,func_15101378,0x0C8,0x8C43031C,0x8C44031C,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x0D0,0x90650109,0x90850109,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x0DC,0x8C6100B8,0x8C8100B8,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x0E8,0x8C6A00BC,0x8C8A00BC,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x0F0,0x8C6100C0,0x8C8100C0,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x280,0x10400019,0x10400018,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x290,0x24020001,0x24030001,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x2C4,0xA3A200E3,0xA3A300E3,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x2D0,0x83A200E3,0x8FA8005C,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x2D4,0x8FA8005C,0x93A300E3,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x2DC,0x304500FF,0x10000002,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x2E0,0x10000004,0xE5000044,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x2E4,0xE5000044,0x00001825,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x2E8,0x00001025,0x00602825,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x2F0,0x304500FF,0x00000000,-,-,Merge collision hit and miss at the zero-extended result copy,,,false
+generated_12DAB0,func_15101378,0x318,0x00601025,0x00602025,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x36C,0xE4440034,0xE4840034,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x388,0xE44A0038,0xE48A0038,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3A4,0xE452003C,0xE492003C,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3B4,0xAC410034,0xAC810034,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3BC,0xAC4B0038,0xAC8B0038,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3C4,0xAC41003C,0xAC81003C,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3CC,0x24430110,0x24820110,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3D0,0x906F0000,0x904F0000,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3D4,0xA8610002,0xA8410002,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3D8,0xB8610005,0xB8410005,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3E4,0xA86D0006,0xA84D0006,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3E8,0xB86D0009,0xB84D0009,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3F0,0xA861000A,0xA841000A,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3F4,0xB861000D,0xB841000D,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x3FC,0xA86D000E,0xA84D000E,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x400,0xB86D0011,0xB84D0011,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x408,0xA0780000,0xA0580000,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x410,0xA4610012,0xA4410012,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x414,0x24430110,0x24820110,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x418,0x90790000,0x90590000,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x420,0xA06A0000,0xA04A0000,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x43C,0x00601025,0x00602025,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x448,0x244300A8,0x248200A8,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x450,0x244300A8,0x248200A8,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x458,0x244300A8,0x248200A8,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x45C,0xAC410040,0xAC810040,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x464,0xAC4C0044,0xAC8C0044,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x46C,0xAC410048,0xAC810048,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x470,0x906E0004,0x904E0004,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x47C,0xA06D0004,0xA04D0004,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x480,0x244300A8,0x248200A8,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x484,0x906F0004,0x904F0004,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x48C,0xA0780004,0xA0580004,-,-,Preserve beam callback register assignment,,,false
+generated_12DAB0,func_15101378,0x554,0x10600014,0x50600038,-,-,Load return byte in the null line branch delay slot,,,false
+generated_12DAB0,func_15101378,0x558,0x00000000,0x83A200EF,-,-,Load return byte in the null line branch delay slot,,,false
