@@ -67279,3 +67279,109 @@ generated_20AE20,func_151E2834,0x450,0x24630001,0x24A50001,-,-,Match multiplayer
 generated_20AE20,func_151E2834,0x56C,0x5448001C,0x5502001C,-,-,Match multiplayer setup register allocation and commutative operands,,,false
 generated_20AE20,func_151E2834,0x58C,0xAFA30020,0xAFA30024,-,-,Keep character cursor at stack offset 0x24 around random call,,,false
 generated_20AE20,func_151E2834,0x59C,0x8FA30020,0x8FA30024,-,-,Keep character cursor at stack offset 0x24 around random call,,,false
+generated_20AE20,func_151E43DC,0x068,0x03194821,0x03194021,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x070,0x81250002,0x81050002,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x07C,0x02604025,0x02601825,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x090,0x3C030000,0x3C040000,R_MIPS_HI16:D_800E0AC0,R_MIPS_HI16:D_800E0AC0,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x094,0x24630000,0x24840000,R_MIPS_LO16:D_800E0AC0,R_MIPS_LO16:D_800E0AC0,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0B4,0x006C6821,0x008C6821,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0C4,0x00004025,0x00001825,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0D8,0x51000008,0x50600008,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0DC,0x85240000,0x85040000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0E4,0x81250003,0x81050003,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0F0,0x85240000,0x85040000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0F4,0x81250003,0x81050003,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x0F8,0x85240000,0x85040000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x158,0x3C190000,0x3C0C0000,R_MIPS_HI16:D_800E0B9A,R_MIPS_HI16:D_800E0B9A,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x2D4,0xAFAE0034,0xAFAE0038,-,-,Match results score and time pointer spill slots,,,false
+generated_20AE20,func_151E43DC,0x2D8,0xAFAA0030,0xAFAA0034,-,-,Match results score and time pointer spill slots,,,false
+generated_20AE20,func_151E43DC,0x2EC,0x8FB90034,0x8FB90038,-,-,Match results score and time pointer spill slots,,,false
+generated_20AE20,func_151E43DC,0x304,0x8FAB0030,0x8FAB0034,-,-,Match results score and time pointer spill slots,,,false
+generated_20AE20,func_151E43DC,0x478,0x24080056,0x24030056,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x47C,0x24080057,0x24030057,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x488,0xAFA80010,0xAFA30010,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5A8,0x82480000,0x82580000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5AC,0x3C010000,0x3C070000,R_MIPS_HI16:D_8008FF3C,R_MIPS_HI16:D_800AB8FC,Match independent results selection label and previous axis stores and address setup,,,false
+generated_20AE20,func_151E43DC,0x5B0,0x3C070000,0x3C010000,R_MIPS_HI16:D_800AB8FC,R_MIPS_HI16:D_8008FF3C,Match independent results selection label and previous axis stores and address setup,,,false
+generated_20AE20,func_151E43DC,0x5B4,0x2D0F0001,0x2F0A0001,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5B8,0x25F80021,0x25590021,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5BC,0xA0300000,0xAFB90010,R_MIPS_LO16:D_8008FF3C,-,Match independent results selection label and previous axis stores and address setup,,,false
+generated_20AE20,func_151E43DC,0x5C0,0xAFB80010,0xA0300000,-,R_MIPS_LO16:D_8008FF3C,Match independent results selection label and previous axis stores and address setup,,,false
+generated_20AE20,func_151E43DC,0x5D8,0x824A0000,0x824B0000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5E4,0x026AC826,0x026B6026,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5E8,0x2F390001,0x2D8C0001,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5EC,0x272B000E,0x258D000E,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x5F0,0xAFAB0010,0xAFAD0010,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x608,0x240C001A,0x240E001A,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x60C,0xAFAC0010,0xAFAE0010,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x624,0x3C0D0000,0x3C0F0000,R_MIPS_HI16:D_800E0B9A,R_MIPS_HI16:D_800E0B9A,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x628,0x85AD0000,0x85EF0000,R_MIPS_LO16:D_800E0B9A,R_MIPS_LO16:D_800E0B9A,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x62C,0x3C0F0000,0x3C0A0000,R_MIPS_HI16:D_800E0A90,R_MIPS_HI16:D_800E0A90,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x630,0x3C180000,0x3C190000,R_MIPS_HI16:D_800C35EA,R_MIPS_HI16:D_800C35EA,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x634,0x31AE8000,0x31F88000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x638,0x15C00005,0x17000005,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x640,0x8DEF0000,0x8D4A0000,R_MIPS_LO16:D_800E0A90,R_MIPS_LO16:D_800E0A90,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x644,0x29E10961,0x29410961,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x650,0x93180000,0x93390000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C35EA,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x654,0x16780007,0x16790007,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x674,0x3C0A0000,0x3C0B0000,R_MIPS_HI16:D_800E0A90,R_MIPS_HI16:D_800E0A90,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x678,0x8D4A0000,0x8D6B0000,R_MIPS_LO16:D_800E0A90,R_MIPS_LO16:D_800E0A90,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x680,0x3C060000,0x3C090000,R_MIPS_HI16:D_8008FD70,R_MIPS_HI16:D_8008FD70,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x684,0x29410961,0x29610961,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x68C,0x3C0D0000,0x3C0F0000,R_MIPS_HI16:D_8008FDD4,R_MIPS_HI16:D_8008FDD4,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x694,0x824B0000,0x824D0000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x69C,0x24190007,0x240C0007,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6A0,0x15600023,0x15A00023,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6A4,0xA0590000,0xA04C0000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6A8,0x24C60000,0x25290000,R_MIPS_LO16:D_8008FD70,R_MIPS_LO16:D_8008FD70,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6AC,0x80C40000,0x81250000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6B0,0x3C0B0000,0x3C0D0000,R_MIPS_HI16:func_151E2834,R_MIPS_HI16:func_151E2834,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6B4,0x240C0010,0x240E0010,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6B8,0x1080001A,0x10A0001A,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6BC,0x256B0000,0x25AD0000,R_MIPS_LO16:func_151E2834,R_MIPS_LO16:func_151E2834,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6C0,0x01844023,0x01C54023,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6C4,0x0088082A,0x00A8082A,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6CC,0x00848021,0x00A51821,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6D0,0x3C0D0000,0x3C0F0000,R_MIPS_HI16:D_8008FE44,R_MIPS_HI16:D_8008FE44,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6D4,0x25AD0000,0x25EF0000,R_MIPS_LO16:D_8008FE44,R_MIPS_LO16:D_8008FE44,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6D8,0x008D1821,0x00AF2021,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6DC,0x02241021,0x02251021,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6E0,0x3C0E0000,0x3C180000,R_MIPS_HI16:D_800E0C00,R_MIPS_HI16:D_800E0C00,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6E4,0x25CE0000,0x27180000,R_MIPS_LO16:D_800E0C00,R_MIPS_LO16:D_800E0C00,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6E8,0x3C040000,0x3C050000,R_MIPS_HI16:D_8008FE44,R_MIPS_HI16:D_8008FE44,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6EC,0x24840000,0x24A50000,R_MIPS_LO16:D_8008FE44,R_MIPS_LO16:D_8008FE44,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6F0,0x010E2821,0x01183021,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6F4,0x00907821,0x00A35021,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6F8,0x02305021,0x02235821,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x6FC,0x81F80000,0x81590000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x700,0x81590000,0x816C0000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x708,0x0045082B,0x0046082B,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x70C,0x26100001,0x24630001,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x710,0x24630001,0x24840001,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x714,0xA078FFFF,0xA099FFFF,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x71C,0xA059FFFF,0xA04CFFFF,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x720,0xA0C00000,0xA1200000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x72C,0xAC2B0000,0xAC2D0000,R_MIPS_LO16:D_800E0A88,R_MIPS_LO16:D_800E0A88,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x730,0x8DAD0000,0x8DEF0000,R_MIPS_LO16:D_8008FDD4,R_MIPS_LO16:D_8008FDD4,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x734,0x240C0004,0x240E0004,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x738,0x3C0E0000,0x3C180000,R_MIPS_HI16:D_8008FD80,R_MIPS_HI16:D_8008FD80,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x73C,0xA1AC003F,0xA1EE003F,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x740,0x91CE0000,0x93180000,R_MIPS_LO16:D_8008FD80,R_MIPS_LO16:D_8008FD80,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x748,0x240F0003,0x240A0003,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x74C,0x15C10003,0x17010003,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x758,0xA04F0000,0xA04A0000,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x75C,0x3C180000,0x3C190000,R_MIPS_HI16:func_151E4E00,R_MIPS_HI16:func_151E4E00,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x760,0x27180000,0x27390000,R_MIPS_LO16:func_151E4E00,R_MIPS_LO16:func_151E4E00,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x768,0xAC380000,0xAC390000,R_MIPS_LO16:D_800E0A88,R_MIPS_LO16:D_800E0A88,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x76C,0x240A0008,0x240B0008,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x774,0xA02A0000,0xA02B0000,R_MIPS_LO16:D_8008FD74,R_MIPS_LO16:D_8008FD74,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7A0,0x87390000,0x858C0000,R_MIPS_LO16:D_800E0B9A,R_MIPS_LO16:D_800E0B9A,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7AC,0x17200003,0x15800003,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7B0,0x3C0B0000,0x3C0D0000,R_MIPS_HI16:D_800C3C8C,R_MIPS_HI16:D_800C3C8C,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7B4,0x916B0000,0x91AD0000,R_MIPS_LO16:D_800C3C8C,R_MIPS_LO16:D_800C3C8C,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7B8,0x148B0006,0x148D0006,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7C8,0x240C0002,0x240E0002,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7D0,0xA02C0000,0xA02E0000,R_MIPS_LO16:D_8008FD80,R_MIPS_LO16:D_8008FD80,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7D4,0x944D0020,0x944F0020,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7D8,0x31AEFFDF,0x31F8FFDF,-,-,Match results menu register assignment,,,false
+generated_20AE20,func_151E43DC,0x7DC,0xA44E0020,0xA4580020,-,-,Match results menu register assignment,,,false

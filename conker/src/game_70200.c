@@ -23,7 +23,7 @@ void func_15042D78(u8 arg0) {
 void func_15042ECC(u8 *, s32 *);
 
 /* Copy sixteen o32 variadic payload words and submit the text command. */
-void func_15042D94(s32 arg0, s32 arg1, u8 arg2, s32 arg3, ...) {
+void func_15042D94(s32 arg0, s32 arg1, u8 arg2, u8 *arg3, ...) {
     char *va;
     s32 buf[16];
     s32 i;
