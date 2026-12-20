@@ -1,5 +1,9 @@
 # Working Notes
 
+## Camera view matrix - 2026-12-20
+
+[Note 3533](WORKING_NOTES/3533-game-view-matrix-match-20261220.md) covers `func_1512C490`. IDO matches 743 of 760 words directly. The other 17 words set up the look-at call in a different order. Production matches 5,438 / 5,512 (98.66%) overall and 4,765 / 4,839 (98.47%) in Game. All 74 remaining differences are in Game.
+
 ## Free camera controls - 2026-12-20
 
 [Note 3532](WORKING_NOTES/3532-game-free-camera-match-20261220.md) covers `func_15129C30`. IDO matches 441 of 460 words directly. The remaining 19 guards adjust floating-point registers. Production matches 5,437 / 5,512 (98.64%) overall and 4,764 / 4,839 (98.45%) in Game. All 75 remaining differences are in Game.
