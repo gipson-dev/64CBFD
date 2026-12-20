@@ -29,11 +29,14 @@ extern u8 D_8008FD74;
 extern s8 D_8008FE30;
 extern u8 D_8008FD80;
 extern u8 D_8008FD84;
-typedef struct {
-    struct127 *unk0;
-    struct127 *unk4;
-    struct127 *unk8;
-    struct127 *unkC;
+typedef union {
+    struct127 *slots[4];
+    struct {
+        struct127 *unk0;
+        struct127 *unk4;
+        struct127 *unk8;
+        struct127 *unkC;
+    } named;
 } Unk800E0BA0;
 extern Unk800E0BA0 D_800E0BA0;
 extern u8 D_80084060[];
@@ -360,8 +363,8 @@ void func_151DFF38(void) {
 }
 
 
-extern u8 D_800E0A95, D_8008FE34;
-extern s8 D_800E0A96, D_8008FDE0, D_8008FDDC, D_8008FDA0, D_8008FDC4, D_800E0B8C, D_8008FE2C, D_800E0B90,
+extern u8 D_800E0A95, D_8008FE34, D_800E0B8C;
+extern s8 D_800E0A96, D_8008FDE0, D_8008FDDC, D_8008FDA0, D_8008FDC4, D_8008FE2C, D_800E0B90[],
     D_8008FE40;
 extern s8 D_8008FE9B[], D_8008FE9C[], D_800AB691[], D_8008FEC4[];
 extern s8 D_800AB68C[];
@@ -496,9 +499,9 @@ void func_151E0424(void) {
                 D_800E0BE0[0] = D_8008FDD4[65];
                 key = D_800AB691[D_8008FDD4[66] * 10];
                 if (key < 0) {
-                    D_800E0B90 = D_8008FEC4[(0xFFFFFFFFU - key) << 2];
+                    D_800E0B90[0] = D_8008FEC4[(0xFFFFFFFFU - key) << 2];
                 } else {
-                    D_800E0B90 = 0;
+                    D_800E0B90[0] = 0;
                 }
                 D_8008FE40 = 1;
             } else {
@@ -563,9 +566,184 @@ void func_151E09DC(void) {
     *(u16 *)(menu + 0x20) &= 0xFFDF;
 }
 
-s32 func_151E0B70() {
-    return 0;
+extern s8 D_8008FE44[];
+extern u32 D_8008FEA4[];
+extern s32 D_800AB854;
+extern u16 D_800BE930[];
+void func_15060F28(struct127 *, s32);
+void func_151E7F60(s32, s32);
+
+/* Maintain the multiplayer roster and each controller's character selection. */
+#define MENU_KEYS (*(u16 *)(D_8008FDD4 + 32))
+void func_151E0B70(void) {
+    s32 fade;
+    s32 slot;
+    s32 index;
+    s32 other;
+    s32 direction;
+
+    s32 removed;
+    s32 nextMenu;
+    s8 *defaults = NULL;
+    u32 available = -1;
+    s8 portLimit;
+    s8 refresh = 0;
+
+    if (D_800E0A96 != -1) {
+        MENU_KEYS &= ~32;
+        fade = D_800E0A95 - D_800BE9E4 * 32;
+        if (fade <= 0) {
+            D_800E0A95 = 0;
+            D_8008FDD4[63] = D_800E0A96;
+            D_800E0A96 = -1;
+            for (index = 0; index < 4; index++) {
+                if (D_800E0BA0.slots[index]) {
+                    func_15060F28(D_800E0BA0.slots[index], 1);
+                    D_800E0BA0.slots[index] = NULL;
+                }
+            }
+            return;
+        }
+        D_800E0A95 = fade;
+    } else {
+        fade = D_800E0A95 + D_800BE9E4 * 32;
+        if (fade > 255) {
+            fade = 255;
+        }
+        D_800E0A95 = fade;
+    }
+    func_1504332C(255, 255, 255, fade);
+
+    /* Negative chapter keys index the default characters and unlock masks. */
+    if (D_800AB68C[D_8008FDD4[66] * 10 + 5] < 0) {
+        nextMenu = 5;
+        index = 0xFFFFFFFFU - D_800AB68C[D_8008FDD4[66] * 10 + 5];
+        defaults = &D_8008FEC4[index << 2];
+        available = D_8008FEA4[index];
+        if (D_800E9D00 & 0x20) {
+            available |= 0x8000;
+        }
+        if (D_800E9D00 & 0x10) {
+            available |= 0x10000;
+        }
+        if (D_800E9D00 & 0x40) {
+            available |= 0x30;
+        }
+        if (D_800E9D00 & 0x80) {
+            available |= 0x43C0;
+        }
+        if (D_800E9D00 & 0x100) {
+            available |= 0xE0800;
+        }
+        if (D_800E9D00 & 0x10000) {
+            available |= 0xA;
+        }
+        if (D_800E9D00 & 0x20000) {
+            available |= 0x300000;
+        }
+    } else {
+        nextMenu = 1;
+    }
+    if (D_8008FDD4[44] == 7) {
+        portLimit = 2;
+    } else {
+        portLimit = 4;
+    }
+    D_800E0B8C = 0;
+    if (nextMenu == 5 && D_800AB68C[D_8008FDD4[66] * 10 + 8] != 8) {
+        if (!D_800E0BA0.named.unk0) {
+            func_151E7F60(0, D_800E0B90[0]);
+        }
+        func_15042D94(148, 155, 1, (s32)&D_800AB854, 26);
+        D_800E0B8C = 1;
+    }
+
+    /* Keep controller IDs sorted and move their selections with them. */
+    for (index = 1; index < 4; index++) {
+        if (index < portLimit && fade == 255 && (D_800BE930[index] & 0x1000)) {
+            removed = 0;
+            for (slot = 0; slot < D_8008FE40; slot++) {
+                if (D_8008FE44[slot] == index) {
+                    D_8008FE40--;
+                    removed = 1;
+                    for (other = slot; other < D_8008FE40; other++) {
+                        D_8008FE44[other] = D_8008FE44[other + 1];
+                        D_800E0B90[other] = D_800E0B90[other + 1];
+                    }
+                }
+            }
+            if (!removed) {
+                for (slot = 0; slot < D_8008FE40 && D_8008FE44[slot] < index; slot++) {
+                }
+                for (other = D_8008FE40; other > slot; other--) {
+                    D_8008FE44[other] = D_8008FE44[other - 1];
+                    D_800E0B90[other] = D_800E0B90[other - 1];
+                }
+                D_8008FE44[slot] = index;
+                if (defaults) {
+                    D_800E0B90[slot] = defaults[index];
+                } else {
+                    D_800E0B90[slot] = index;
+                }
+                D_8008FE40++;
+                if (D_800E0BA0.slots[index]) {
+                    refresh = 1;
+                }
+            }
+        }
+    }
+
+    /* Cycle through the 22 characters, skipping locked entries. */
+    for (index = 0; index < D_8008FE40; index++) {
+        D_800E0C00[index] = index;
+        if (D_800E0B8C) {
+            slot = D_8008FE44[index];
+            other = D_800E0B90[index];
+            direction = 1;
+            if (((u16 *)(D_8008FDD4 + 34))[slot] & 8) {
+                D_800E0B90[index]++;
+                if (D_800E0B90[index] >= 22) {
+                    D_800E0B90[index] = 0;
+                }
+            }
+            if (((u16 *)(D_8008FDD4 + 34))[slot] & 4) {
+                D_800E0B90[index]--;
+                direction = -1;
+                if (D_800E0B90[index] < 0) {
+                    D_800E0B90[index] = 21;
+                }
+            }
+            while (!((1 << D_800E0B90[index]) & available)) {
+                D_800E0B90[index] += direction;
+                if (D_800E0B90[index] < 0) {
+                    D_800E0B90[index] = 21;
+                }
+                if (D_800E0B90[index] >= 22) {
+                    D_800E0B90[index] = 0;
+                }
+            }
+            if (other != D_800E0B90[index] || refresh) {
+                func_151E7F60(slot, D_800E0B90[index]);
+            }
+        }
+    }
+    for (index = D_8008FE40; index < 16; index++) {
+        D_8008FE44[index] = -1;
+    }
+    if (fade == 255) {
+        if (MENU_KEYS & 16) {
+            D_8008FD74 = 8;
+            func_10010F30(1280, 32000, 64, 0, 0);
+            D_800E0A96 = nextMenu;
+        }
+        if (MENU_KEYS & 32) {
+            D_800E0A96 = 0;
+            D_8008FE2C = 0;
+        }
+    }
+    MENU_KEYS &= ~32;
 }
+#undef MENU_KEYS
 
 extern s8 D_8008FE40, D_8008FE44[], D_8008FDA0;
 extern s8 D_800AB691[], D_800AB692[], D_8008FEE3[];
@@ -1108,7 +1286,7 @@ void func_151E50C8(void) {
 
 extern s32 D_8003C8E0;
 extern u8 D_800E0BDC;
-extern u16 D_800BE930;
+
 extern void (*D_8008FDEC[])(void);
 void func_15042D78(u8);
 void func_151E6964(s32);
@@ -1120,7 +1298,7 @@ void func_151E51EC(void) {
     D_8003C8E0 = 0x08000000;
     D_800E0BDC = 255;
     func_15042D78(0x81);
-    D_800E0B9A = D_800BE930;
+    D_800E0B9A = D_800BE930[0];
     if (D_8008FE28 != 0) {
         D_8008FE28--;
         D_800E0B9A = 0;
@@ -1426,7 +1604,7 @@ void func_151E7F60(s32 arg0, s32 arg1) {
     s32 position_index;
     s32 object_id;
 
-    slot = &D_800E0BA0.unk0 + arg0;
+    slot = &D_800E0BA0.slots[arg0];
     if (*slot != NULL) {
         func_15060F28(*slot, 1);
     }
@@ -1474,7 +1652,7 @@ void func_151E7F60(s32 arg0, s32 arg1) {
 }
 
 void func_151E81EC(void) {
-    D_800E0BA0.unkC = D_800E0BA0.unk8 = D_800E0BA0.unk0 = D_800E0BA0.unk4 = 0;
+    D_800E0BA0.named.unkC = D_800E0BA0.named.unk8 = D_800E0BA0.named.unk0 = D_800E0BA0.named.unk4 = 0;
     D_8008FD84 = 0;
 }
 

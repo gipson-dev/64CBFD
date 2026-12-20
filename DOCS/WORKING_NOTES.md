@@ -1,5 +1,9 @@
 # Working Notes
 
+## Multiplayer roster - 2026-12-19
+
+[Note 3435](WORKING_NOTES/3435-game-multiplayer-roster-match-20261219.md) records the direct C match of `func_151E0B70`. Production reached 5,387 / 5,513 (97.71%) with 126 Game differences remaining.
+
 ## Chapter menu - 2026-12-19
 
 [Note 3434](WORKING_NOTES/3434-game-chapter-menu-match-20261219.md) records the direct C match of `func_151E0424`. Production reached 5,386 / 5,513 (97.70%) with 127 Game differences remaining.
