@@ -1,5 +1,9 @@
 # Documentation
 
+## Attachment strip renderer - 2026-12-20
+
+[Note 3494](WORKING_NOTES/3494-game-attachment-strip-guarded-match-20261220.md) records the guarded C match of `func_15197148`. Production reached 5,418 / 5,512 (98.29%) overall and 4,745 / 4,839 (98.06%) in Game. All 94 remaining C differences are in Game.
+
 ## Particle ribbon renderer - 2026-12-20
 
 [Note 3489](WORKING_NOTES/3489-game-particle-ribbon-guarded-match-20261220.md) records the guarded C match of `func_150B4710`. Production reached 5,417 / 5,512 (98.28%) overall and 4,744 / 4,839 (98.04%) in Game. All 95 remaining C differences are in Game.

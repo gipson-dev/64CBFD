@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment strip renderer - 2026-12-20
+
+[Note 3494](WORKING_NOTES/3494-game-attachment-strip-guarded-match-20261220.md) records the guarded C match of `func_15197148`. Production reached 5,418 / 5,512 (98.29%) overall and 4,745 / 4,839 (98.06%) in Game. All 94 remaining C differences are in Game.
+
 ## Attachment strip vertex calculations - 2026-12-20
 
 [Note 3493](WORKING_NOTES/3493-game-attachment-strip-vertex-limits-20261220.md) records 157 direct words and 288 dispatcher comparisons for `func_15197148`. The routine remains unmatched.

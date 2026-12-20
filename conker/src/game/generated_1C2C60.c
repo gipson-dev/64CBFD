@@ -953,8 +953,201 @@ s32 func_15196B4C(u8 *owner) {
 
 
 
-s32 func_15197148() {
-    return 0;
+typedef struct {
+    u32 texture;
+    u16 width, height;
+    u8 field8, field9, fieldA;
+} EffectTexture15197148;
+typedef struct {
+    u32 *texture;
+    u8 field4, pad5;
+    u16 width, height;
+    u8 fieldA, fieldB;
+} EffectMaterial15197148;
+extern EffectTexture15197148 D_800915B0;
+extern struct108 *D_800DBFF0;
+f32 sqrtf(f32);
+extern u32 D_800D2C9C;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+
+/* Draw a camera-facing strip through the attachment history, preserving texture wraps. */
+Gfx *func_15197148(u8 *owner, Gfx *output, s16 view) {
+    Vtx *cursor;
+    s32 index;
+    EffectPoint15196438 position, previousPosition;
+    s32 previous;
+    EffectRecord15196748 *entry, *entries;
+    EffectPayload15196438 *profile;
+    f32 dx, dy, dz, eyeX, eyeY, eyeZ;
+    f32 normalZ, normalX, normalY;
+    f32 crossY;
+    u8 phase, previousPhase, sync;
+    f32 firstWidth;
+    f32 *eye;
+    EffectMaterial15197148 material;
+    u32 texture;
+    f32 crossZ;
+    f32 length, scale;
+    s16 alpha, u;
+    u32 textureBase;
+
+    if (*(s8 *)(owner + 0x2C) >= 2) {
+        func_151D5D60(owner + 0x84, view, (owner[0x25] << 5) + 160, &cursor, NULL);
+        if (cursor) {
+            eye = (f32 *)&D_800DBFF0[view].unk2F8;
+            sync = 1;
+            profile = *(EffectPayload15196438 **)(owner + 0x98);
+            /* The material points to a local copy of the texture word. */
+            texture = D_800915B0.texture;
+            material.texture = &texture;
+            material.field4 = D_800915B0.fieldA;
+            material.width = D_800915B0.width;
+            material.height = D_800915B0.height;
+            material.fieldA = D_800915B0.field8;
+            material.fieldB = D_800915B0.field9;
+            entries = *(EffectRecord15196748 **)(owner + 0x94);
+            output = func_15142E24(output, &material, 0, 0, 256, 256, 0, 4, NULL, &sync, 3);
+            output = func_15142C10(output, profile->mode, profile->mode, profile->mode, 255, &sync);
+            output = func_15142B7C(output, 1, 0x160600);
+            output = func_1513F4E4(output, 11, &sync);
+            output = func_15142FBC(output, D_800D2C9C | 0x80000 | 0x2CA0, 0x5049D8, &sync);
+            if (*(u16 *)(owner + 0x1E) & 2) {
+                index = *(s8 *)(owner + 0x2E) - 1;
+                if (index < 0) index = owner[0x25] - 1;
+                previousPosition = *(EffectPoint15196438 *)(owner + 0x10);
+                entry = &entries[index];
+                position = entry->point;
+                phase = entry->field20;
+                previousPhase = phase;
+                firstWidth = profile->field5C;
+            } else {
+                previous = *(s8 *)(owner + 0x2E) - 1;
+                if (previous < 0) previous = owner[0x25] - 1;
+                index = previous - 1;
+                if (index < 0) index = owner[0x25] - 1;
+                previousPosition = entries[previous].point;
+                entry = &entries[index];
+                position = entry->point;
+                previousPhase = entries[previous].field20;
+                phase = entry->field20;
+                firstWidth = entry->size;
+            }
+            eyeX = previousPosition.axis[0] - eye[0];
+            eyeY = previousPosition.axis[1] - eye[1];
+            dz = previousPosition.axis[2] - position.axis[2];
+            dy = previousPosition.axis[1] - position.axis[1];
+            eyeZ = previousPosition.axis[2] - eye[2];
+            dx = previousPosition.axis[0] - position.axis[0];
+            normalX = dy * eyeZ - eyeY * dz;
+            normalY = dz * eyeX - eyeZ * dx;
+            normalZ = dx * eyeY - eyeX * dy;
+            length = sqrtf(normalX * normalX + normalY * normalY + normalZ * normalZ);
+            if (length == 0.0f) normalX = normalY = normalZ = 0.0f;
+            else {
+                scale = firstWidth / length;
+                normalX = normalX * scale;
+                normalY = normalY * scale;
+                normalZ = normalZ * scale;
+            }
+            textureBase = 0x4000;
+            alpha = (entry->mark * entry->lifetime) >> 8;
+            u = (previousPhase + 256) << 6;
+            cursor->v.ob[0] = (s32)(previousPosition.axis[0] + normalX);
+            cursor->v.ob[1] = (s32)(previousPosition.axis[1] + normalY);
+            cursor->v.ob[2] = (s32)(previousPosition.axis[2] + normalZ);
+            cursor->v.tc[0] = u;
+            cursor->v.tc[1] = 0x47C0;
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = alpha;
+            cursor->v.flag = 0;
+            cursor++;
+            cursor->v.ob[0] = (s32)(previousPosition.axis[0] - normalX);
+            cursor->v.ob[1] = (s32)(previousPosition.axis[1] - normalY);
+            cursor->v.ob[2] = (s32)(previousPosition.axis[2] - normalZ);
+            cursor->v.tc[0] = u;
+            cursor->v.tc[1] = textureBase;
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = alpha;
+            cursor->v.flag = 0;
+            cursor++;
+            do {
+                dz = previousPosition.axis[2] - position.axis[2];
+                dy = previousPosition.axis[1] - position.axis[1];
+                eyeX = position.axis[0] - eye[0];
+                dx = previousPosition.axis[0] - position.axis[0];
+                eyeZ = position.axis[2] - eye[2];
+                eyeY = position.axis[1] - eye[1];
+                normalX = dy * eyeZ - eyeY * dz;
+                crossY = dz * eyeX - eyeZ * dx;
+                crossZ = dx * eyeY - eyeX * dy;
+                length = sqrtf(normalX * normalX + crossY * crossY + crossZ * crossZ);
+                /* The tangent is consumed. Reuse dy and dz for the scaled side vector. */
+                if (length == 0.0f) normalX = dy = dz = 0.0f;
+                else {
+                    scale = entry->size / length;
+                    normalX = normalX * scale;
+                    dy = crossY * scale;
+                    dz = crossZ * scale;
+                }
+                alpha = entry->mark;
+                alpha = (alpha * entry->lifetime) >> 8;
+                u = (phase + 256) << 6;
+                cursor->v.ob[0] = (s32)(position.axis[0] + normalX);
+                cursor->v.ob[1] = (s32)(position.axis[1] + dy);
+                cursor->v.ob[2] = (s32)(position.axis[2] + dz);
+                cursor->v.tc[0] = u;
+                cursor->v.tc[1] = 0x47C0;
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                cursor->v.ob[0] = (s32)(position.axis[0] - normalX);
+                cursor->v.ob[1] = (s32)(position.axis[1] - dy);
+                cursor->v.ob[2] = (s32)(position.axis[2] - dz);
+                cursor->v.tc[0] = u;
+                cursor->v.tc[1] = textureBase;
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                gSPVertex(output++, cursor - 4, 4, 0);
+                gSP1Triangle(output++, 0, 1, 2, 0);
+                gSP1Triangle(output++, 1, 3, 2, 0);
+                if (previousPhase < phase) {
+                    /* Preserve the next segment before shifting both emitted seam vertices. */
+                    memcpy(cursor, cursor - 2, sizeof(Vtx) * 2);
+                    cursor[-2].v.tc[0] -= 0x4000;
+                    cursor++;
+                    cursor[-2].v.tc[0] -= 0x4000;
+                    cursor++;
+                }
+                previous = index--;
+                if (index < 0) {
+                    index = owner[0x25] - 1;
+                }
+                entry = &entries[index];
+                previousPosition = entries[previous].point;
+                position = entry->point;
+                previousPhase = phase;
+                phase = entry->field20;
+            } while (previous != *(s8 *)(owner + 0x2D));
+        }
+    }
+    return output;
 }
 
 f32 func_151979F8(s32 arg0) {
