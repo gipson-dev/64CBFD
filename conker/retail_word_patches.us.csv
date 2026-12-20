@@ -68234,3 +68234,25 @@ generated_142560,func_1511BEBC,0x614,0x44809000,0x44804000,-,-,Normalize floatin
 generated_142560,func_1511BEBC,0x624,0xE7B20038,0xE7A80038,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
 generated_142560,func_1511BEBC,0x668,0xC7AA0038,0xC7A40038,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
 generated_142560,func_1511BEBC,0x66C,0xE60A0084,0xE6040084,-,-,Normalize floating register allocation and independent scheduling in return motion,,,false
+generated_1E37D0,func_151B7C38,0x060,0x1000017D,0x1000017F,-,-,Retarget trail branches across normalization spacing and delay copies,,,false
+generated_1E37D0,func_151B7C38,0x068,0x92260025,0x92390025,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x074,0x0006C940,0x00197140,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x078,0x272600A0,0x25C600A0,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x08C,0x8FAE0090,0x8FAF0090,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x098,0x15C00003,0x15E00003,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x0A0,0x1000016D,0x1000016F,-,-,Retarget trail branches across normalization spacing and delay copies,,,false
+generated_1E37D0,func_151B7C38,0x0B4,0x240F0001,0x24180001,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x0BC,0x24180078,0x24190078,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x0C0,0x24190003,0x240E0003,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x0C4,0xA3AF0097,0xA3B80097,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x0C8,0xAFB90028,0xAFAE0028,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x0CC,0xAFB80018,0xAFB90018,-,-,Normalize trail allocation and setup register lifetimes,,,false
+generated_1E37D0,func_151B7C38,0x27C,0x4501000D,0x4501000E,-,-,Retarget trail branches across normalization spacing and delay copies,,,false
+generated_1E37D0,func_151B7C38,0x2A8,0x460E8782,0x460E8782,-,-,Preserve retail multiply spacing before the trail normalization exit,0x00000000,-,false
+generated_1E37D0,func_151B7C38,0x2AC,0x10000005,0x10000006,-,-,Retarget trail branches across normalization spacing and delay copies,,,false
+generated_1E37D0,func_151B7C38,0x2B0,0x00000000,0x46024180,-,-,Copy first vertex coordinate add into the nonzero path delay slot,,,false
+generated_1E37D0,func_151B7C38,0x47C,0x4501000D,0x4501000E,-,-,Retarget trail branches across normalization spacing and delay copies,,,false
+generated_1E37D0,func_151B7C38,0x4A8,0x460E8782,0x460E8782,-,-,Preserve retail multiply spacing before the trail normalization exit,0x00000000,-,false
+generated_1E37D0,func_151B7C38,0x4AC,0x10000005,0x10000006,-,-,Retarget trail branches across normalization spacing and delay copies,,,false
+generated_1E37D0,func_151B7C38,0x4B0,0x00000000,0x46025180,-,-,Copy first vertex coordinate add into the nonzero path delay slot,,,false
+generated_1E37D0,func_151B7C38,0x64C,0x5482FF63,0x5482FF62,-,-,Retarget trail branches across normalization spacing and delay copies,,,false

@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## History trail renderer - 2026-12-20
+
+[Note 3486](WORKING_NOTES/3486-game-history-trail-renderer-match-20261220.md) records the guarded C match of `func_151B7C38`. Production reached 5,416 / 5,512 (98.26%) overall and 4,743 / 4,839 (98.02%) in Game. All 96 remaining C differences are in Game.
+
 ## Long IMDCT - 2026-12-20
 
 [Note 3466](WORKING_NOTES/3466-game-long-imdct-restoration-20261220.md) records the assembly restoration of `func_151F8CF0`. Reclassifying the false C stub leaves 5,415 / 5,512 byte-exact C functions (98.24%) and 97 remaining Game differences. No new C credit.

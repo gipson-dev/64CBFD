@@ -784,8 +784,126 @@ s32 func_151B7998(TrailOwner151B77F4 *owner) {
 }
 
 
-s32 func_151B7C38() {
-    return 0;
+extern u8 D_80091100[];
+
+/* Render the 20-byte history from func_151B7998 as camera-facing pairs of trail vertices. */
+Gfx *func_151B7C38(TrailOwner151B77F4 *actor, Gfx *commands, s16 index) {
+    ActorPosition151B6320 current, previous;
+    s32 i, last;
+    f32 *eye;
+    TrailRecord151B77F4 *samples;
+    ActorPosition151B6320 tangent, view, side;
+    f32 length;
+    u8 dirty;
+    Vtx *v;
+    s32 alpha, prevAlpha;
+
+    if (actor->count < 2) return commands;
+    samples = actor->records;
+    func_151D5D60((u8 *)actor + 0x84, index, (actor->capacity << 5) + 160, &v, NULL);
+    if (!v) return commands;
+
+    eye = func_15144B34(index);
+    dirty = 1;
+    commands = func_15142E24(commands, D_80091100, 0, 0, 0, 0, 120, 0, NULL, &dirty, 3);
+    commands = func_15142B7C(commands, 0x200005, 0x1F0600);
+    commands = func_1513F4E4(commands, 86, &dirty);
+    commands = func_15142FBC(commands, (D_800D2C9C | 0x80000) | 0x2CA0, D_800A4AC8[6] | D_800A4AC8[7], &dirty);
+
+    /* Walk backward from the newest saved pair through the tail. */
+    last = actor->head - 1;
+    if (last < 0) last = actor->capacity - 1;
+    i = last - 1;
+    if (i < 0) i = actor->capacity - 1;
+    previous = samples[last].position;
+    prevAlpha = samples[last].opacity;
+    current = samples[i].position;
+    alpha = samples[i].opacity;
+    tangent.x = previous.x - current.x;
+    tangent.y = previous.y - current.y;
+    tangent.z = previous.z - current.z;
+    view.x = previous.x - eye[0];
+    view.y = previous.y - eye[1];
+    view.z = previous.z - eye[2];
+    side.x = tangent.y * view.z - view.y * tangent.z;
+    side.y = tangent.z * view.x - view.z * tangent.x;
+    side.z = tangent.x * view.y - view.x * tangent.y;
+    length = side.x * side.x + side.y * side.y + side.z * side.z;
+    if (length != 0.0f) {
+        length = 29.0f / sqrtf(length);
+        side.x *= length;
+        side.y *= length;
+        side.z *= length;
+    } else {
+        side.z = side.y = side.x = 0.0f;
+    }
+
+    /* Only the alpha byte of each vertex color is written. */
+    v->v.ob[0] = (s16)(s32)(previous.x + side.x);
+    v->v.ob[1] = (s16)(s32)(previous.y + side.y);
+    v->v.ob[2] = (s16)(s32)(previous.z + side.z);
+    v->v.tc[0] = 5;
+    v->v.tc[1] = 0;
+    v->v.cn[3] = prevAlpha;
+    v->v.flag = 0;
+    v++;
+    /* Only the alpha byte of each vertex color is written. */
+    v->v.ob[0] = (s16)(s32)(previous.x - side.x);
+    v->v.ob[1] = (s16)(s32)(previous.y - side.y);
+    v->v.ob[2] = (s16)(s32)(previous.z - side.z);
+    v->v.tc[0] = 8100;
+    v->v.tc[1] = 0;
+    v->v.cn[3] = prevAlpha;
+    v->v.flag = 0;
+    v++;
+
+    /* Reuse the preceding pair for the next two triangles. */
+    do {
+        tangent.x = previous.x - current.x;
+        tangent.y = previous.y - current.y;
+        tangent.z = previous.z - current.z;
+        view.x = current.x - eye[0];
+        view.y = current.y - eye[1];
+        view.z = current.z - eye[2];
+        side.x = tangent.y * view.z - view.y * tangent.z;
+        side.y = tangent.z * view.x - view.z * tangent.x;
+        side.z = tangent.x * view.y - view.x * tangent.y;
+        length = side.x * side.x + side.y * side.y + side.z * side.z;
+        if (length != 0.0f) {
+            length = 29.0f / sqrtf(length);
+            side.x *= length;
+            side.y *= length;
+            side.z *= length;
+        } else {
+            side.z = side.y = side.x = 0.0f;
+        }
+        v->v.ob[0] = (s16)(s32)(current.x + side.x);
+        v->v.ob[1] = (s16)(s32)(current.y + side.y);
+        v->v.ob[2] = (s16)(s32)(current.z + side.z);
+        v->v.tc[0] = 5;
+        v->v.tc[1] = 0;
+        v->v.cn[3] = alpha;
+        v->v.flag = 0;
+        v++;
+        v->v.ob[0] = (s16)(s32)(current.x - side.x);
+        v->v.ob[1] = (s16)(s32)(current.y - side.y);
+        v->v.ob[2] = (s16)(s32)(current.z - side.z);
+        v->v.tc[0] = 8100;
+        v->v.tc[1] = 0;
+        v->v.cn[3] = alpha;
+        v->v.flag = 0;
+        v++;
+        gSPVertex(commands++, v - 4, 4, 0);
+        gSP2Triangles(commands++, 0, 1, 2, 0, 1, 3, 2, 0);
+        last = i;
+        if (--i < 0) i = actor->capacity - 1;
+        if (last != actor->tail) {
+            previous = samples[last].position;
+            current = samples[i].position;
+            alpha = samples[i].opacity;
+        }
+    } while (last != actor->tail);
+    return commands;
 }
 
 void func_151B82CC(u8 *arg0, s32 arg1, u8 arg2) {
