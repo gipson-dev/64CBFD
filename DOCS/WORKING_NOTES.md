@@ -1,5 +1,9 @@
 # Working Notes
 
+## Type-4 quad callback dispatch - 2026-12-20
+
+[Note 3483](WORKING_NOTES/3483-game-quad-callback-dispatch-20261220.md) records the signed callback argument and 40 retail list-walk comparisons for `func_15166268`.
+
 ## Rotated quad cosine delay slots - 2026-12-20
 
 [Note 3482](WORKING_NOTES/3482-game-quad-cosine-delay-slots-20261220.md) records the recovered angle loads and delay stores in `func_15166268`.
