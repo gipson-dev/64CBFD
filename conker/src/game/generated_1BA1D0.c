@@ -1592,9 +1592,275 @@ s32 func_1519086C(u8 *arg0) {
     func_15169824(arg0);
 }
 
-s32 func_15190898() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} AttachmentPoint15190898;
+typedef struct {
+    f32 x, y;
+} AttachmentPair15190898;
+typedef struct {
+    s16 base, range;
+    AttachmentPair15190898 a, b;
+} AttachmentPreset15190898;
+typedef struct {
+    AttachmentPoint15190898 pos;
+    u8 bone, pad[3];
+} AttachmentAnchor15190898;
+typedef struct {
+    u8 kind, pad[3];
+    s32 count;
+    AttachmentAnchor15190898 *anchors;
+    f32 rate;
+    s32 max;
+    s16 base, range;
+} AttachmentSetup15190898;
+typedef struct {
+    AttachmentPoint15190898 velocity;
+    f32 accel, size;
+    s16 start, end;
+    f32 spin, scale;
+    u8 kind, pad33, pad34, dx, dy, pad37[3];
+    AttachmentPair15190898 a, b;
+    u8 ground[36];
+    u8 mode, pad93[3];
+} AttachmentMotion15190898;
+typedef struct {
+    u8 pad0[28];
+    s16 timer;
+    u8 pad30[22];
+    AttachmentPoint15190898 pos, prev;
+    u8 pad76[12];
+    u32 flags;
+    u8 pad92[180];
+    AttachmentMotion15190898 motion;
+} AttachmentChild15190898;
+typedef struct AttachmentSlot15190898 {
+    AttachmentChild15190898 *child;
+    s32 ticks;
+    struct AttachmentSlot15190898 *next;
+} AttachmentSlot15190898;
+typedef struct {
+    s32 active;
+    u8 pad4[55];
+    u8 tag;
+    u8 pad60[220];
+    f32 height;
+    u8 pad284[184];
+    u8 *bones;
+} AttachmentParent15190898;
+typedef struct {
+    u8 pad0[16];
+    AttachmentParent15190898 *actor;
+    u8 tag, pad21;
+    s16 timer;
+    u8 flags, pad25, setup, pad27;
+    f32 amount;
+    s32 used;
+    AttachmentSlot15190898 *slots;
+    u8 pad40[4];
+    u8 mode;
+} AttachmentEmitter15190898;
+typedef struct {
+    u8 id, pad1;
+    u16 flags;
+    s16 timer;
+    u8 pad6[2];
+    s32 a, b;
+    u8 r, g, b2, alpha;
+    f32 p, q;
+    AttachmentPoint15190898 pos, prev, scale;
+    s32 d;
+    u8 opacity, extra, pad70[18];
+} AttachmentSpawn15190898;
+extern f32 D_800A8014;
+extern AttachmentSetup15190898 D_8008FA70[];
+extern u8 D_800AB310[], D_800AB404[];
+void func_1504715C(void *, void *);
+void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+u8 *func_151491F4(s16, s8, s8, u8, u8, s32, u8, s32);
+/* Follow bone anchors until each child detaches, then reuse free slots for new effects. */
+void func_15190898(AttachmentEmitter15190898 *self) {
+    AttachmentEmitter15190898 *volatile owner = self;
+    u8 done = 0;
+    AttachmentSetup15190898 *setup;
+    AttachmentSlot15190898 *slot, *tail, *head;
+    s32 i, freeCount;
+    u8 available;
+    AttachmentMotion15190898 *motion;
+    AttachmentEmitter15190898 *emitter;
+    AttachmentPreset15190898 *preset;
+    f32 dz;
+    f32 scale;
+    AttachmentChild15190898 *child;
+    AttachmentSpawn15190898 spawn;
+    AttachmentMotion15190898 data;
+    s32 choice;
+    u8 *other;
+    if (self->flags & 1) {
+        self->timer -= D_800BE9E4;
+        if (self->timer < 0) {
+            done = 1;
+        }
+    }
+    if (!done && (!self->actor->active || self->actor->tag != self->tag)) {
+        done = 1;
+    }
+    if (done) {
+        goto finish;
+    }
+    {
+        if (self->actor->bones) { /* Thread unused entries into a circular list for random selection. */
+            head = NULL;
+            tail = NULL;
+            freeCount = 0;
+            setup = &D_8008FA70[self->setup];
+
+            for (i = 0, slot = self->slots; i < setup->count; i++, slot++) {
+                if (slot->child) {
+                    slot->child->prev = slot->child->pos;
+                    func_15143134(&setup->anchors[i].pos.x, &slot->child->pos.x,
+                                  self->actor->bones + setup->anchors[i].bone * 64);
+                    slot->ticks -= D_800BE9E4;
+                    if (slot->ticks < 0) {
+                        f32 dx;
+                        child = slot->child;
+                        dx = (child->pos.x - child->prev.x);
+                        dz = (child->pos.z - child->prev.z);
+                        scale = D_800BE9A8;
+                        motion = &slot->child->motion;
+                        preset = &((AttachmentPreset15190898 *)D_800A9D40)[motion->kind];
+
+                        motion->velocity.x = dx * scale;
+                        motion->velocity.z = dz * scale;
+                        motion->velocity.y = 0;
+                        func_1513F680((struct171 *)slot->child, 13, 18, 0, 13);
+                        slot->child->timer = ((u32)func_150ADA20() % (preset->range + 1)) + preset->base;
+                        slot->child->flags |= 1;
+                        slot->child = NULL;
+                        self->used--;
+                        available = 1;
+                    } else {
+                        available = 0;
+                    }
+                } else {
+                    available = 1;
+                }
+                if (available != 0) {
+                    freeCount++;
+                    if (!tail) {
+                        tail = slot;
+                    }
+                    slot->next = head;
+                    head = slot;
+                }
+            }
+            if (!freeCount) {
+                goto finish;
+            }
+            {
+                self->amount += setup->rate * D_800BE9A4;
+                if (!(self->amount > 1.0f)) {
+                    goto finish;
+                }
+                {
+                    u8 flags;
+                    tail->next = head;
+                    preset = &((AttachmentPreset15190898 *)D_800A9D40)[setup->kind];
+                    data.velocity.x = data.velocity.y = data.velocity.z = 0;
+                    data.accel = -1.0f;
+                    data.size = D_800A8014;
+                    data.start = 15;
+                    data.end = 17;
+                    data.spin = 0;
+                    data.scale = D_800A8014;
+                    data.kind = setup->kind;
+                    func_1504715C(data.ground, self->actor);
+                    data.mode = self->mode;
+                    spawn.id = D_800AB310[self->mode];
+                    spawn.flags = 4097;
+                    spawn.timer = 300;
+                    spawn.a = 0;
+                    spawn.b = 0;
+                    spawn.r = spawn.g = spawn.b2 = 0;
+                    spawn.alpha = 255;
+                    spawn.prev.x = spawn.prev.y = spawn.prev.z = 0;
+                    spawn.scale.x = spawn.scale.y = spawn.scale.z = 1.0f;
+                    spawn.d = 0;
+                    spawn.extra = 255;
+                    data.pad33 = data.pad34 = 0;
+                    do {
+                        choice = ((u32)func_150ADA20() % (freeCount));
+                        while (choice--) {
+                            tail = head;
+                            head = tail->next;
+                        }
+                        {
+                            choice = head - self->slots;
+                            spawn.opacity = ((u32)func_150ADA20() % (101)) + 100;
+                            spawn.p = 0;
+                            spawn.q = 0;
+                            data.a = preset->a;
+                            data.b = preset->b;
+                            data.dx = ((u32)func_150ADA20() % (5)) + 4;
+                            data.dy = ((u32)func_150ADA20() % (5)) + 4;
+                            func_15143134(&setup->anchors[choice].pos.x, &spawn.pos.x,
+                                          self->actor->bones + setup->anchors[choice].bone * 64);
+                        }
+                        spawn.prev = spawn.pos;
+                        if (spawn.pos.y - data.a.y - data.b.y > self->actor->height) {
+                            AttachmentChild15190898 *created;
+                            flags = ((u32)func_150ADA20() % (1)); /* Retail consumes this draw even
+                                                                     though the flag is always zero. */
+                            created =
+                                func_1513D524(&spawn, 12, 0, 0, 13,
+                                              (D_800AB404[self->mode] ? 0 : 2) | flags, 96, 255, 0);
+                            head->child = created;
+                            if (!created) {
+                                goto advance;
+                            }
+                            {
+                                memcpy(&created->motion, &data, 96);
+                                head->ticks = ((u32)func_150ADA20() % (setup->range + 1)) + setup->base;
+                                freeCount--;
+                                head = head->next;
+                                tail->next = head;
+                                self->used++;
+                            }
+                        }
+                    advance:
+                        self->amount -= 1.0f;
+                        emitter = owner;
+                        if (!(self->amount > 1.0f && freeCount && emitter->used < setup->max)) {
+                            break;
+                        }
+                    } while (1);
+                }
+            }
+        } else {
+            /* Without bone data, transfer the attachment to the fallback effect. */
+            done = 1;
+            {
+                s16 timer;
+                u8 flags;
+                if (self->flags & 1) {
+                    flags = 1;
+                    timer = self->timer;
+                } else {
+                    flags = 0;
+                    timer = 300;
+                }
+                if ((other = func_151491F4(timer, -1, 13, flags, 8, 12, 255, 0)) != NULL) {
+                    memcpy(other + 40, &self->actor, 12);
+                }
+            }
+        }
+    }
+finish:
+    if (done) {
+        func_1516972C((struct102 *)self);
+    }
 }
+
 
 /* Advance two phase bytes and ease the planar position toward their sampled offsets. */
 s32 func_15190F9C(u8 *state) {

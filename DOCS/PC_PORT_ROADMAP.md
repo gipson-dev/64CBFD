@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Attachment emitter - 2026-12-20
+
+[Note 3455](WORKING_NOTES/3455-game-attachment-emitter-match-20261220.md) records the guarded C match of `func_15190898`. Production reached 5,407 / 5,513 (98.08%) with 106 Game differences remaining.
+
 ## Grouped visibility - 2026-12-20
 
 [Note 3454](WORKING_NOTES/3454-game-grouped-visibility-match-20261220.md) records the guarded C match of `func_15112A80`. Production reached 5,406 / 5,513 (98.06%) with 107 Game differences remaining.
