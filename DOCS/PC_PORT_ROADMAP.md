@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Sky tile batching - 2026-12-20
+
+[Note 3564](WORKING_NOTES/3564-game-sky-tile-batcher-match-20261220.md) covers the guarded C match for `func_15110CFC`. Production matches 5,455 / 5,511 (98.98%) overall and 4,782 / 4,838 (98.84%) in Game. All 56 remaining differences are in Game.
+
 ## Movement animation selection - 2026-12-20
 
 [Note 3563](WORKING_NOTES/3563-game-movement-animation-selection-match-20261220.md) covers the C recovery of `func_1504C0E8`. Production matches 5,454 / 5,511 (98.97%) overall and 4,781 / 4,838 (98.82%) in Game. All 57 remaining differences are in Game.

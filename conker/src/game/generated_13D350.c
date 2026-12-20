@@ -315,6 +315,9 @@ extern u8 D_800DBEAB, D_800DBEAC;
 s32 func_150A6210(f32 matrix[4][4], f32, f32, f32, f32, f32, f32);
 u32 func_1510D0EC(s32, s32 *, s32, s32);
 
+/* Absolute linker symbol for the first of six alternate sky textures (5747). */
+extern u8 D_1673[];
+
 /* Walk a sky face in texture order, retaining partial batches between faces. */
 Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 width, u32 height,
                    u32 stepX, u32 stepY, f32 x, f32 y, f32 z, u8 axis, f32 matrix[4][4], s32 limit,
@@ -326,18 +329,19 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
     s32 ax, ay, az, cx, cy, cz, bx, by, bz, dx, dy, dz;
     s32 i, tile, id, rows;
     Vtx *out;
-    u16 t, s, left, top;
+    s32 t, s;
+    u16 left, top;
     s32 dxStep, dyStep, centerX, centerY;
     u8 *image;
-    s32 col, row, index, faceOffset, last, count, first;
-    s32 texel;
+    s32 col, row, texel, faceOffset, last, count, first;
+    SkyBatch13D350 *slot;
 
     vertices = *buffer;
+    count = *pending;
+    first = *start;
     x *= 8.0f;
     y *= 8.0f;
     z *= 8.0f;
-    first = *start;
-    count = *pending;
     last = *previous;
     if (axis == 'x') {
         originU = z;
@@ -353,63 +357,62 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
     if (face < 4) {
         if (limit > 320)
             limit = 320;
-        limit = (limit * (s32)(height / stepY) + 319) / 320;
+        limit = ((s32)(limit * (height / stepY)) + 319) / 320;
     } else
         limit = 32767;
-    dyStep = stepY * 8;
+    dyStep = (s32)stepY * 8;
     v = originV - dyStep;
     for (py = 0; py < height; py += stepY, v -= dyStep, row++) {
         col = 0;
         u = originU;
-        for (px = 0; px < width; px += stepX, u += stepX * 8, col++) {
+        for (px = 0; px < width; px += stepX, u += (s32)stepX * 8, col++) {
+            dxStep = (s32)stepX * 8;
             switch (axis) {
             case 'X':
             case 'x':
                 ax = cx = bx = dx = x;
                 ay = by = v;
-                cy = dy = v + (s32)stepY * 8;
+                cy = dy = v + dyStep;
                 az = dz = u;
-                bz = cz = u + (s32)stepX * 8;
+                bz = cz = u + dxStep;
                 break;
             case 'Y':
             case 'y':
                 ax = dx = u;
-                bx = cx = u + (s32)stepX * 8;
+                bx = cx = u + dxStep;
                 ay = by = cy = dy = y;
                 az = bz = v;
-                cz = dz = v + (s32)stepY * 8;
+                cz = dz = v + dyStep;
                 break;
             case 'Z':
             case 'z':
                 ax = dx = u;
-                bx = cx = u + (s32)stepX * 8;
+                bx = cx = u + dxStep;
                 ay = by = v;
-                cy = dy = v + (s32)stepY * 8;
+                cy = dy = v + dyStep;
                 az = bz = cz = dz = z;
                 break;
             }
             centerX = (ax + cx) >> 1;
             centerY = (ay + cy) >> 1;
-            dxStep = stepX * 8;
-            if (func_150A6210(matrix, centerX, centerY, (az + cz) >> 1, dxStep, (s32)(stepY * 8),
+            if (func_150A6210(matrix, centerX, centerY, (az + cz) >> 1, dxStep, dyStep,
                               20000.0f)) {
                 /* Some scenes request offscreen tiles before applying the row limit. */
                 if (!D_800DBEAB && row >= limit)
                     continue;
                 rows = height / stepY;
-                index = col * rows + row;
                 id = col * rows + base + row;
                 if (D_800DBEAC && D_800B0DF0[9] == 1 && face == 2 && row >= 4 && row < 7 && col >= 2 &&
                     col < 4) {
-                    id = 5747 + col * 3 + row - 10;
+                    id = (col * 3 + row - 10) + (s32)D_1673;
                 }
                 image = (u8 *)func_1510D0EC(id, NULL, 3, 0);
                 if (D_800DBEAB && row >= limit)
                     continue;
                 left = top = 16;
-                t = (s32)((stepY + 0.5f) * 32.0f);
-                s = (s32)((stepX + 0.5f) * 32.0f);
-                out = &vertices[first + count];
+                t = (u16)(s32)((stepY + 0.5f) * 32.0f);
+                s = (u16)(s32)((stepX + 0.5f) * 32.0f);
+                out = vertices + first + count;
                 faceOffset = face * (width / stepX) * rows;
                 /* Overlap the outer quads of the horizontal faces to hide seams. */
                 if (axis == 'y' && (px == 0 || px == width - stepX)) {
@@ -423,7 +426,7 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
                     dz += 3;
                 }
                 {
-                    Vtx *vertex = &out[0];
+                    Vtx *vertex = out;
                     vertex->v.ob[0] = ax;
                     vertex->v.ob[1] = ay;
                     vertex->v.ob[2] = az;
@@ -450,20 +453,20 @@ Gfx *func_15110CFC(Gfx *dl, Vtx **buffer, s32 base, s32 unused, s32 layer, u32 w
                     vertex->v.tc[1] = t;
                 }
                 {
-                    Vtx *vertex = &out[3];
-                    vertex->v.ob[0] = dx;
-                    vertex->v.ob[1] = dy;
-                    vertex->v.ob[2] = dz;
-                    vertex->v.flag = 0;
-                    vertex->v.tc[0] = left;
-                    vertex->v.tc[1] = t;
+                    out[3].v.ob[0] = dx;
+                    out[3].v.ob[1] = dy;
+                    out[3].v.ob[2] = dz;
+                    out[3].v.flag = 0;
+                    out[3].v.tc[0] = left;
+                    out[3].v.tc[1] = t;
                 }
-                batch[count >> 2].image = image;
-                texel = index + faceOffset;
-                batch[count >> 2].tile = ((u8 *)D_800DBE80)[texel];
+                slot = batch + (count >> 2);
+                slot->image = image;
                 count += 4;
+                texel = col * rows + row + faceOffset;
+                slot->tile = ((u8 *)D_800DBE80)[texel];
                 if (count == 16) {
-                    gSPVertex(dl++, vertices + first, 16, 0);
+                    gSPVertex(dl++, (u32)vertices + first * sizeof(Vtx), 16, 0);
                     for (i = 0; i < 16; i += 4) {
                         tile = batch[i >> 2].tile;
                         gDPPipeSync(dl++);
