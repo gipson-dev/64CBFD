@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Trail emission and expiry - 2026-12-20
+
+[Note 3524](WORKING_NOTES/3524-game-effect-trail-guarded-match-20261220.md) covers the guarded match for `func_150DCEA0`. Production matches 5,430 / 5,512 (98.51%) overall and 4,757 / 4,839 (98.31%) in Game. All 82 remaining differences are in Game.
+
 ## Effect profile constructor - 2026-12-20
 
 [Note 3523](WORKING_NOTES/3523-game-effect-profile-guarded-match-20261220.md) records the guarded match of `func_150DBD70`. The raw 505-word body matches 416 words at the same offsets. Production reaches 5,429 / 5,512 (98.49%) overall and 4,756 / 4,839 (98.28%) in Game. All 83 remaining C differences are in Game.

@@ -193,30 +193,30 @@ typedef struct {
 } EffectRequestDBD70;
 
 typedef struct {
-    f32 value00;
-    u8 state04, pad05;
-    s16 step06;
-    f32 value08;
-    u8 state0C, pad0D;
-    s16 step0E;
-    f32 originX, originZ, value18, value1C, value20, height;
-    u8 red, green, pad2A[2];
-    f32 value2C, value30;
-    u8 state34, pad35;
-    s16 count;
-    f32 value38;
-    u8 mode, pad3D;
-    s16 layers;
-    u8 state40, kind, channel, pad43;
+    f32 amplitudeX;
+    u8 phaseX, pad05;
+    s16 phaseRangeX;
+    f32 amplitudeZ;
+    u8 phaseZ, pad0D;
+    s16 phaseRangeZ;
+    f32 originX, originZ, accelerationY, pointRate, pointCredit, height;
+    u8 intensity, pointAlpha, pad2A[2];
+    f32 baseWidth, widthAmplitude;
+    u8 widthPhase, pad35;
+    s16 widthPhaseRange;
+    f32 initialVelocityY;
+    u8 textureStep, pad3D;
+    s16 textureRange;
+    u8 texturePhase, textureIndex, renderModes, pad43;
     s32 options[7];
     u8 variant, pad61[3];
-    f32 value64, value68, value6C;
-    s16 field70, field72;
-    f32 value74, value78;
-    s16 field7C, field7E;
-    f32 value80;
-    s16 field84, field86, field88, pad8A;
-    f32 value8C;
+    f32 particleRate, particleCredit, particleRadius;
+    s16 elevationBase, elevationRange;
+    f32 speedBase, speedRange;
+    s16 particleScale, sizeBase;
+    f32 sizeRange;
+    s16 variationBase, variationRange, durationBase, pad8A;
+    f32 durationRange;
     void *resource90;
     s32 field94;
     s8 field98;
@@ -252,10 +252,10 @@ u8 *func_150DBD70(u8 selector) {
     u8 *resource;
 
     /* Retail copies the full records, including untouched padding. */
-    payload.value20 = 0.0f;
-    payload.state40 = 0;
+    payload.pointCredit = 0.0f;
+    payload.texturePhase = 0;
     request.flags = 0;
-    payload.state34 = 0;
+    payload.widthPhase = 0;
     switch (selector) {
     case 0:
     case 5:
@@ -278,25 +278,25 @@ u8 *func_150DBD70(u8 selector) {
         payload.field118 = 120;
         payload.originX = request.x;
         payload.originZ = request.z;
-        payload.value18 = -1.6f;
-        payload.value1C = 1.67f;
-        payload.red = 255;
-        payload.green = 255;
-        payload.value2C = 14.0f;
-        payload.value30 = 4.0f;
-        payload.count = 12;
-        payload.value38 = 0.0f;
-        payload.mode = 2;
-        payload.layers = 2;
-        payload.value00 = 6.0f;
-        payload.state04 = 0;
-        payload.step06 = 10;
-        payload.value08 = 3.6f;
-        payload.state0C = 0;
-        payload.step0E = 5;
+        payload.accelerationY = -1.6f;
+        payload.pointRate = 1.67f;
+        payload.intensity = 255;
+        payload.pointAlpha = 255;
+        payload.baseWidth = 14.0f;
+        payload.widthAmplitude = 4.0f;
+        payload.widthPhaseRange = 12;
+        payload.initialVelocityY = 0.0f;
+        payload.textureStep = 2;
+        payload.textureRange = 2;
+        payload.amplitudeX = 6.0f;
+        payload.phaseX = 0;
+        payload.phaseRangeX = 10;
+        payload.amplitudeZ = 3.6f;
+        payload.phaseZ = 0;
+        payload.phaseRangeZ = 5;
         request.flags = 1;
-        payload.kind = 24;
-        payload.channel = 81;
+        payload.textureIndex = 24;
+        payload.renderModes = 81;
         payload.options[0] = 8;
         payload.options[1] = 0;
         payload.options[2] = 0;
@@ -305,20 +305,20 @@ u8 *func_150DBD70(u8 selector) {
         payload.options[5] = 5;
         payload.options[6] = 0;
         payload.variant = 1;
-        payload.value64 = 0.0f;
-        payload.value68 = 0.0f;
-        payload.value6C = 45.19f;
-        payload.field70 = 63;
-        payload.field72 = 0;
-        payload.value74 = 40.0f;
-        payload.value78 = 25.0f;
-        payload.field7C = 56;
-        payload.field7E = -128;
-        payload.value80 = -185.0f;
-        payload.field84 = 8;
-        payload.field86 = 10;
-        payload.field88 = 385;
-        payload.value8C = 385.0f;
+        payload.particleRate = 0.0f;
+        payload.particleCredit = 0.0f;
+        payload.particleRadius = 45.19f;
+        payload.elevationBase = 63;
+        payload.elevationRange = 0;
+        payload.speedBase = 40.0f;
+        payload.speedRange = 25.0f;
+        payload.particleScale = 56;
+        payload.sizeBase = -128;
+        payload.sizeRange = -185.0f;
+        payload.variationBase = 8;
+        payload.variationRange = 10;
+        payload.durationBase = 385;
+        payload.durationRange = 385.0f;
         payload.resource90 = D_800903C8;
         payload.field94 = 0;
         payload.field98 = -1;
@@ -398,25 +398,25 @@ u8 *func_150DBD70(u8 selector) {
         payload.field118 = 110;
         payload.originX = request.x;
         payload.originZ = request.z;
-        payload.value18 = -2.0f;
-        payload.value1C = 1.26f;
-        payload.red = 255;
-        payload.green = 255;
-        payload.value2C = 132.0f;
-        payload.value30 = 17.6f;
-        payload.count = 12;
-        payload.value38 = -9.1f;
-        payload.mode = 1;
-        payload.layers = 3;
-        payload.value00 = 22.0f;
-        payload.state04 = 0;
-        payload.step06 = 6;
-        payload.value08 = 22.0f;
-        payload.state0C = 0;
-        payload.step0E = 6;
+        payload.accelerationY = -2.0f;
+        payload.pointRate = 1.26f;
+        payload.intensity = 255;
+        payload.pointAlpha = 255;
+        payload.baseWidth = 132.0f;
+        payload.widthAmplitude = 17.6f;
+        payload.widthPhaseRange = 12;
+        payload.initialVelocityY = -9.1f;
+        payload.textureStep = 1;
+        payload.textureRange = 3;
+        payload.amplitudeX = 22.0f;
+        payload.phaseX = 0;
+        payload.phaseRangeX = 6;
+        payload.amplitudeZ = 22.0f;
+        payload.phaseZ = 0;
+        payload.phaseRangeZ = 6;
         request.flags |= 1;
-        payload.kind = 25;
-        payload.channel = 81;
+        payload.textureIndex = 25;
+        payload.renderModes = 81;
         payload.options[0] = 8;
         payload.options[1] = 0;
         payload.options[2] = 6;
@@ -425,20 +425,20 @@ u8 *func_150DBD70(u8 selector) {
         payload.options[5] = 0;
         payload.options[6] = 0;
         payload.variant = 2;
-        payload.value64 = 0.32f;
-        payload.value68 = 0.0f;
-        payload.value6C = 114.9f;
-        payload.field70 = 36;
-        payload.field72 = 26;
-        payload.value74 = 1039.0f;
-        payload.value78 = 769.0f;
-        payload.field7C = 600;
-        payload.field7E = -72;
-        payload.value80 = -51.0f;
-        payload.field84 = 6;
-        payload.field86 = 3;
-        payload.field88 = 1300;
-        payload.value8C = 500.0f;
+        payload.particleRate = 0.32f;
+        payload.particleCredit = 0.0f;
+        payload.particleRadius = 114.9f;
+        payload.elevationBase = 36;
+        payload.elevationRange = 26;
+        payload.speedBase = 1039.0f;
+        payload.speedRange = 769.0f;
+        payload.particleScale = 600;
+        payload.sizeBase = -72;
+        payload.sizeRange = -51.0f;
+        payload.variationBase = 6;
+        payload.variationRange = 3;
+        payload.durationBase = 1300;
+        payload.durationRange = 500.0f;
         payload.resource90 = D_80090414;
         payload.field94 = 171;
         payload.field98 = 12;
@@ -496,8 +496,175 @@ s32 func_150DC558() {
     return 0;
 }
 
-s32 func_150DCEA0() {
-    return 0;
+typedef struct {
+    f32 x, y, z, velocityY, width;
+    s16 alpha;
+    u8 texture, pad17;
+} EffectPointDCEA0;
+
+typedef struct {
+    u8 pad00, owner, pad02[10], channel, pad0D[3];
+    f32 x, y, z;
+    u8 pad1C[2];
+    u16 flags;
+    u8 pad20[5], capacity, pad26[6];
+    s8 count, tail, head;
+    u8 pad2F, emitting, pad31[0x63];
+    EffectPointDCEA0 *points;
+    EffectPayloadDBD70 *payload;
+} EffectActorDCEA0;
+
+typedef struct {
+    void *resource;
+    u8 pad04[8];
+    s16 zero, index, x, y, z, vx, vz;
+    u8 pad1A[2], red, green, blue;
+    s8 marker;
+    s16 vy, size, lifetime, initialLifetime, scale;
+    u8 variation, pad2B, r, g, b, a, dr, dg, db, pad33;
+    s16 kind, pad36;
+} EffectParticleDCEA0;
+
+extern s32 D_800BE9E4;
+extern f32 D_800BE9A4, D_800A0CF4;
+f32 func_151423D8(u8);
+u8 *func_15167D84(void *, s32, s32, s8, u8, s32);
+
+/* Interpolate the emitter path, append points and fade the newest edge at expiry. */
+s32 func_150DCEA0(EffectActorDCEA0 *actor) {
+    EffectPayloadDBD70 *p = actor->payload;
+    EffectPointDCEA0 *points = actor->points;
+    f32 inverse, elapsed;
+    /* Keep the frame interval in its original stack slot across particle calls. */
+    volatile f32 interval;
+    f32 dx, dz, x, z;
+    f32 speed, sinA, cosA;
+    EffectParticleDCEA0 particle;
+    f32 sinB, cosB;
+    u8 elevation;
+    u8 angle, available;
+    s32 index;
+    f32 delta, radius;
+    f32 stepX, stepZ;
+
+    p->phaseX += ((u32)func_150ADA20() % (p->phaseRangeX + 1)) * D_800BE9E4;
+    p->phaseZ += ((u32)func_150ADA20() % (p->phaseRangeZ + 1)) * D_800BE9E4;
+    p->pointCredit += p->pointRate * D_800BE9A4;
+    if (p->pointCredit > D_800A0CF4) {
+        inverse = 1.0f / p->pointCredit;
+        delta = D_800BE9A4;
+        interval = delta * inverse;
+        elapsed = delta;
+        x = p->originX;
+        z = p->originZ;
+        dx = func_151423D8(p->phaseX - 64) * p->amplitudeX + actor->x - p->originX;
+        dz = func_151423D8(p->phaseZ - 64) * p->amplitudeZ + actor->z - p->originZ;
+        stepX = dx * inverse;
+        stepZ = dz * inverse;
+        while (p->pointCredit > 1.0f) {
+            p->particleCredit += p->particleRate;
+            if (p->particleCredit > 1.0f) {
+                particle.red = 0;
+                particle.blue = 0;
+                particle.green = 0;
+                particle.r = 255;
+                particle.g = 255;
+                particle.b = 255;
+                particle.dr = 0;
+                particle.dg = 0;
+                particle.db = 0;
+                particle.a = 255;
+                particle.marker = p->field98;
+                particle.kind = 18;
+                particle.zero = 0;
+                particle.index = p->field94;
+                particle.resource = p->resource90;
+                particle.y = actor->y;
+                particle.scale = p->particleScale;
+                available = 1;
+                do {
+                    speed = func_150ADA68() * p->speedRange + p->speedBase;
+                    angle = func_150ADA20();
+                    sinA = func_151423D8(angle);
+                    cosA = func_151423D8(angle - 64);
+                    elevation = (u32)func_150ADA20() % (p->elevationRange + 1) + p->elevationBase;
+                    sinB = func_151423D8(elevation);
+                    cosB = func_151423D8(elevation - 64);
+                    particle.x = actor->x + p->particleRadius * cosA;
+                    particle.z = actor->z + p->particleRadius * sinA;
+                    radius = speed * sinB;
+                    particle.vx = radius * cosA;
+                    particle.vy = -speed * cosB;
+                    particle.vz = radius * sinA;
+                    particle.size = func_150ADA68() * p->sizeRange + p->sizeBase;
+                    particle.variation = (u32)func_150ADA20() % (p->variationRange + 1) + p->variationBase;
+                    particle.lifetime = particle.initialLifetime = func_150ADA68() * p->durationRange + p->durationBase;
+                    if (func_15167D84(&particle, 0, 0, -1, actor->channel, actor->owner) == NULL) {
+                        available = 0;
+                    }
+                    p->particleCredit -= 1.0f;
+                } while (p->particleCredit > 1.0f && available);
+                /* Discard the remaining whole emissions after allocation failure. */
+                while (p->particleCredit > 1.0f) {
+                    p->particleCredit -= 1.0f;
+                }
+            }
+
+            points[actor->head].x = x;
+            points[actor->head].y = actor->y;
+            points[actor->head].z = z;
+            points[actor->head].velocityY = p->initialVelocityY;
+            p->widthPhase += (u32)func_150ADA20() % (p->widthPhaseRange + 1);
+            points[actor->head].width = func_151423D8(p->widthPhase - 64) * p->widthAmplitude + p->baseWidth;
+            points[actor->head].alpha = p->pointAlpha;
+            points[actor->head].texture = p->texturePhase;
+            p->texturePhase += p->textureStep + (u32)func_150ADA20() % (p->textureRange + 1);
+            points[actor->head].velocityY += p->accelerationY * elapsed;
+            points[actor->head].y += points[actor->head].velocityY * elapsed;
+            if (++actor->head == actor->capacity) {
+                actor->head = 0;
+            }
+            actor->count++;
+            if (actor->head == actor->tail) {
+                if (++actor->tail == actor->capacity) {
+                    actor->tail = 0;
+                }
+                actor->count--;
+            }
+            x += stepX;
+            z += stepZ;
+            elapsed -= interval;
+            p->pointCredit -= 1.0f;
+        }
+        p->originX = x;
+        p->originZ = z;
+    }
+    p->field118 -= D_800BE9E4;
+    if (p->field118 < 0) {
+        index = actor->head - 1;
+        if (index < 0) {
+            index = actor->capacity - 1;
+        }
+        points[index].alpha = 0;
+        index--;
+        if (index < 0) {
+            index = actor->capacity - 1;
+        }
+        points[index].alpha = 63;
+        index--;
+        if (index < 0) {
+            index = actor->capacity - 1;
+        }
+        points[index].alpha = 127;
+        index--;
+        if (index < 0) {
+            index = actor->capacity - 1;
+        }
+        points[index].alpha = 190;
+        actor->emitting = 0;
+        actor->flags &= ~2;
+    }
+    return 1;
 }
 
 s32 func_150DD640() {
