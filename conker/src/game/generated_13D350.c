@@ -831,9 +831,149 @@ void func_15112520(TrackingNode *node) {
 }
 #undef TRACK_WRAP
 
-s32 func_15112A80() {
-    return 0;
+typedef struct {
+    u8 pad[980];
+    u8 *actor;
+    u8 tail[1480];
+} VisibilityPlayer;
+typedef struct {
+    u8 pad[16];
+    s16 x, y, z;
+    u8 pad22[2];
+    f32 height;
+    u8 pad28[51];
+    u8 flags;
+    u16 radius, depth;
+    u8 pad84[24];
+    u16 mask;
+    u8 mode, views, group;
+    u8 pad113[23];
+    u16 fadeThreshold;
+    u8 active, alpha[4], pad143;
+    u16 limit;
+    u8 pad146[6], node[8];
+} VisibilityRecord;
+typedef struct {
+    u16 actor_index, parameter;
+} ViewDrawItem151135C4;
+extern s32 D_80082FA0, D_800DBEF0, D_800BE9E4;
+#define VIS_RECORDS ((VisibilityRecord *)D_800DBEF4)
+extern Record13D350 *D_800BE628;
+
+extern u16 D_800DBEE8[];
+extern u8 D_800C3658, D_800D9C10[];
+extern f32 D_800D9B1C;
+extern ViewDrawItem151135C4 **D_80089240[];
+s32 func_150859AC(s16, s16);
+s32 func_15022B08(s32, s32);
+s32 func_1503F800(void *, s32, s32, s32, s32);
+s32 func_150A6360(Record13D350 *, void *, f32, f32, f32, f32, f32, f32);
+void func_15112A80(s32 mode) {
+    /* Retail reuses this scratch space. A skipped member of a visible group
+     * keeps the prior slot contents. Only tested records write distances. */
+    s32 distances[20];
+    s32 index, visibleMask, last, first;
+    VisibilityRecord *record;
+    s32 view, limit, fade;
+    Record13D350 *camera;
+    s32 alphaStep;
+    s32 offset;
+    for (view = 0; view <= D_80082FA0; view++) {
+        camera = &D_800BE628[view];
+        if (!func_150859AC(view, 0)) {
+            continue;
+        }
+        D_800DBEE8[view] = 0;
+        for (index = 0; index < D_800DBEF0;) {
+            /* The high nibble counts the records following the group leader. */
+            offset = VIS_RECORDS[index].group;
+            visibleMask = 0;
+            first = index;
+            last = index + (offset >> 4);
+            for (; index <= last; index++) {
+                offset = index - first;
+                record = &VIS_RECORDS[index];
+                record->views &= ~(1 << view);
+                if (record->mode == 1 || record->group & 8 || !(record->flags & 1) || !record->active) {
+                    continue;
+                }
+                /* Recheck the mode after the first visibility callback. */
+                if (!(&D_800C3658)[mode] && (&D_800C35EA)[mode] == 1 && !func_15022B08(index, mode)) {
+                    continue;
+                }
+                if (((&D_800C35EA)[mode] != 1 || !func_15022B08(index, mode)) && (record->mask & 256) &&
+                    func_1503F800(record->node, record->x, record->z, view, 0)) {
+                    continue;
+                }
+                if (((VisibilityPlayer *)D_800DBFF0)[view].actor[407]) {
+                    limit = D_800D9B1C;
+                } else if (record->limit == 0) {
+                    limit = D_800D9B1C;
+                } else if (record->limit == 1) {
+                    limit = 40000;
+                } else {
+                    limit = record->limit;
+                }
+                distances[offset] =
+                    func_150A6360(camera, D_800D9C10 + view * 64, record->x, record->y + record->height,
+                                  record->z, record->radius, record->depth, limit);
+                if (distances[offset] < 0) {
+                    distances[offset] = -distances[offset];
+                }
+                if (!distances[offset]) {
+                    record->alpha[view] = 0;
+                    continue;
+                }
+                if (distances[offset] > limit) {
+                    record->alpha[view] = 0;
+                    continue;
+                }
+                if (distances[offset] < limit - 200) {
+                    alphaStep = D_800BE9E4 * 10;
+                    if (record->fadeThreshold) {
+                        if (distances[offset] < record->fadeThreshold) {
+                            if (record->alpha[view] > alphaStep) {
+                                record->alpha[view] -= alphaStep;
+                            } else {
+                                record->alpha[view] = 0;
+                            }
+                        } else {
+                            if (record->alpha[view] < 255 - alphaStep) {
+                                record->alpha[view] += alphaStep;
+                            } else {
+                                record->alpha[view] = 255;
+                            }
+                        }
+                        if (!record->alpha[view]) {
+                            continue;
+                        }
+                    } else {
+                        record->alpha[view] = 255;
+                    }
+                } else {
+                    fade = (limit - distances[offset]) * 255 / 200;
+                    if (fade > 255) {
+                        fade = 255;
+                    }
+                    record->alpha[view] = fade;
+                }
+                visibleMask |= 1 << view;
+            }
+            /* One visible member submits the whole group in source order. */
+            if (visibleMask) {
+                for (index = first; index <= last; index++) {
+                    offset = index - first;
+                    VIS_RECORDS[index].views |= 1 << view;
+                    (*D_80089240[view])[D_800DBEE8[view]].actor_index = index;
+                    (*D_80089240[view])[D_800DBEE8[view]].parameter = distances[offset];
+                    D_800DBEE8[view]++;
+                }
+            }
+        }
+    }
 }
+#undef VIS_RECORDS
+
 
 /* Refresh bit 0x40 from each record's flags and attached-object state. */
 void func_15113180(void) {
@@ -858,10 +998,6 @@ void func_15113180(void) {
     }
 }
 
-typedef struct {
-    u16 actor_index;
-    u16 parameter;
-} ViewDrawItem151135C4;
 extern u8 D_800BE9C0;
 extern u8 D_800D9BD0[];
 extern s32 D_800D9E10[];

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Grouped visibility - 2026-12-20
+
+[Note 3454](WORKING_NOTES/3454-game-grouped-visibility-match-20261220.md) records the guarded C match of `func_15112A80`. Production reached 5,406 / 5,513 (98.06%) with 107 Game differences remaining.
+
 ## Player animation selection - 2026-12-20
 
 [Note 3453](WORKING_NOTES/3453-game-player-animation-selector-match-20261220.md) records the guarded C match of `func_1507F640` and retirement of four caller guards. Production reached 5,405 / 5,513 (98.04%) with 108 Game differences remaining.
