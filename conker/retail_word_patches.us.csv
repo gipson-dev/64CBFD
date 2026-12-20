@@ -67724,3 +67724,5 @@ generated_E8C10,func_150BD070,0x674,0x85D90004,0x85690004,-,-,Normalize paired e
 generated_E8C10,func_150BD070,0x680,0x44998000,0x44898000,-,-,Normalize paired emitter temporary register allocation,,,false
 generated_E8C10,func_150BD070,0x684,0xAFA80014,0xAFAE0014,-,-,Normalize paired emitter temporary register allocation,,,false
 generated_E8C10,func_150BD070,0x688,0xAFAB0010,0xAFAC0010,-,-,Normalize paired emitter temporary register allocation,,,false
+generated_E8C10,func_150BBB5C,0x784,0x461C0482,0x461C0202,-,-,Restore speed and actor scale registers before their shared multiply,,,false
+generated_E8C10,func_150BBB5C,0x788,0xC6680150,0xC6720150,-,-,Restore speed and actor scale registers before their shared multiply,,,false

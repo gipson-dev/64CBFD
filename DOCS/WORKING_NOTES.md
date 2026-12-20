@@ -1,5 +1,9 @@
 # Working Notes
 
+## Marked actor burst - 2026-12-20
+
+[Note 3450](WORKING_NOTES/3450-game-marked-burst-match-20261220.md) records the guarded C match of `func_150BBB5C`. Production reached 5,402 / 5,513 (97.99%) with 111 Game differences remaining.
+
 ## Type-32 actor bursts - 2026-12-19
 
 [Note 3449](WORKING_NOTES/3449-game-type32-burst-match-20261219.md) records the direct C match of `func_150BC488`. Production reached 5,401 / 5,513 (97.97%) with 112 Game differences remaining.

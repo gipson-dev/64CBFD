@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Recovered C and remaining placeholders for asm/E8C10.s. */
+/* Recovered C for asm/E8C10.s. */
 
 /* The factory consumes all 124 bytes, including the untouched reserved bytes. */
 typedef struct {
@@ -121,13 +121,244 @@ s32 func_150BB760(u8 *actor) {
     }
 }
 
-s32 func_150BBB5C() {
-    return 0;
+extern f32 D_8009FEA8, D_8009FEAC, D_8009FEB0, D_8009FEB4, D_8009FEB8;
+u8 *func_151DA6F8(void *, void *, f32, s16, s32, f32, s32, s32,
+                  f32, f32, s32, s32, s32, s16, s16, s32, s32, s32);
+
+typedef struct {
+    u8 reserved[128];
+    u32 alpha;
+    u8 reserved84[4];
+    s16 rotation, angle, x, y, z, width, height, ground, kind;
+    u8 reserved9A[6];
+    u8 mode, flags;
+    s8 index;
+    u8 reservedA3[9];
+} BurstMark;
+void func_1516865C(void *, u8, u8, u8, u8);
+void *func_15168800(void *, u8, s32);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+
+/* Emit a mark, two particle passes and a final pair with inherited motion.
+ * The assembly caller ignores v0. Only the type rejection sets it explicitly. */
+s32 func_150BBB5C(u8 *actor) {
+    ActorEmitterDescriptorE8C10 packet;
+    BurstMark mark;
+    f32 width, height;
+    f32 sizeDraw;
+    f32 sample;
+    f32 retainedStack;
+    f32 trailSize;
+    f32 speed;
+    f32 driftX, driftZ;
+    f32 cosine;
+    f32 trailCos;
+    f32 headingSin;
+    f32 radialX;
+    f32 retainedStack2;
+    f32 offsetZ, offsetX;
+    f32 headingCos;
+    f32 radialZ;
+    f32 retainedStack3;
+    f32 pitchSin;
+    f32 baseSize;
+    f32 radius;
+    f32 endSize;
+    f32 position[3], velocity[3];
+    f32 horizontal;
+    f32 directionCos;
+    f32 retainedStack4;
+    f32 vertical;
+    s16 heading;
+    s16 pitch;
+    s16 trailAngle;
+    s32 remaining;
+    s32 trails;
+    s32 alpha;
+    s8 index;
+    s32 durationDraw;
+    s32 alphaDraw;
+    u8 angle;
+
+    if (actor[4] != 0x20) {
+        return 1;
+    }
+    if ((actor != NULL) && (*(s32 *)actor != 0)) {
+        width = (f32) *(s16 *)(actor + 0xE4);
+        height = (f32) *(s16 *)(actor + 0xE6);
+        remaining = (func_150ADA20() & 3) + 6;
+        trails = (func_150ADA20() & 3) + 0xA;
+        sample = func_151423D8((s32) *(u16 *)(actor + 0x76) >> 8);
+        directionCos = func_151423D8(((s32) *(u16 *)(actor + 0x76) >> 8) + 0x40);
+        radius = *(f32 *)(actor + 0x3C);
+        driftX = radius * sample * 0.5f;
+        driftZ = radius * directionCos * 0.5f;
+        if (*(s32 *)(actor + 0x1D4) != 0) {
+            alpha = (u8)(255 - ((*(u32 *)(actor + 0x184) >> 5 & 3) << 6));
+        } else {
+            alpha = 255;
+        }
+
+        mark.angle = 0x80;
+        mark.rotation = 0;
+        mark.x = (s16) (s32) *(f32 *)(actor + 0x14);
+        mark.y = (s16) (s32) (*(f32 *)(actor + 0x180) + 60.0f);
+        mark.z = (s16) (s32) *(f32 *)(actor + 0x1C);
+        mark.width = (s16) (s32) width;
+        mark.height = (s16) (s32) height;
+        mark.ground = (s16) (s32) *(f32 *)(actor + 0x180);
+        mark.index = -1;
+        mark.mode = 0x2E;
+        mark.kind = 0x34;
+        mark.alpha = alpha;
+        mark.flags = 0;
+        func_1516865C(&mark, 0xFF, 0xFF, 0xFF, 0xFF);
+        func_15168800(&mark, 0xFF, 0);
+
+        packet.resource = 1;
+        packet.duration = 0x78;
+        packet.flags = 0x29E9;
+        packet.field58 = 0;
+        packet.field5C = 0;
+        packet.field60 = 0xFF;
+        packet.field61 = 1;
+        packet.field62 = 0;
+        packet.field63 = 2;
+        packet.field64 = 0;
+        packet.field65 = 0;
+        packet.field66 = 0;
+        packet.field67 = 0;
+        packet.field68 = 0;
+        packet.field6A = 0;
+        packet.owner = 0;
+        packet.field70 = 0;
+        packet.field72 = 0x20;
+        packet.field74 = 7;
+        packet.field04 = D_8009FEA8;
+        packet.scale[0] = 1.0f;
+        packet.scale[1] = 1.0f;
+        packet.scale[2] = 1.0f;
+        packet.field48 = 0.0f;
+        packet.field4C = -1.5f;
+        if (remaining > 0) {
+            baseSize = D_8009FEAC;
+            do {
+                angle = func_150ADA20();
+                sample = func_151423D8(angle);
+                cosine = func_151423D8(angle - 0x40);
+                radius = func_150ADA68() * width;
+                offsetX = sample * radius;
+                offsetZ = -cosine * radius;
+                angle = func_150ADA20();
+                sample = func_151423D8(angle);
+                cosine = func_151423D8(angle - 0x40);
+                radius = (func_150ADA68() * 4.0f) + 2.0f;
+                radialX = cosine * radius;
+                radialZ = sample * radius;
+                sample = (func_150ADA68() * baseSize) + baseSize;
+                sizeDraw = func_150ADA68() * baseSize;
+                packet.field08 = sample;
+                endSize = sizeDraw + baseSize;
+                packet.field0C = endSize;
+                packet.field00 = (sample + endSize) * 0.5f;
+                packet.rotation[0] = func_150ADA68() * 360.0f;
+                packet.rotation[1] = func_150ADA68() * 360.0f;
+                packet.rotation[2] = func_150ADA68() * 360.0f;
+                packet.position[0] = *(f32 *)(actor + 0x14) + offsetX;
+                packet.position[1] = *(f32 *)(actor + 0x18) + (func_150ADA68() * height) + 5.0f;
+                packet.position[2] = *(f32 *)(actor + 0x1C) + offsetZ;
+                packet.velocity[0] = driftX + radialX;
+                vertical = (func_150ADA68() * 7.0f) + 13.0f;
+                packet.velocity[1] = vertical;
+                packet.velocity[2] = driftZ + radialZ;
+                packet.field40 = 25.0f - (func_150ADA68() * 50.0f);
+                packet.field44 = 25.0f - (func_150ADA68() * 50.0f);
+                func_15132A4C(&packet, 3, 0xFF, 0, 0xFF, 0);
+                remaining -= 1;
+            } while (remaining > 0);
+        }
+
+        if (trails > 0) {
+            do {
+                radialX = func_150ADA68() * width;
+                radialZ = (func_150ADA68() * 7.0f) + 7.0f;
+                trailAngle = func_150ADA20() & 0xFF;
+                sample = func_151423D8(trailAngle);
+                trailCos = func_151423D8(trailAngle - 0x40);
+                position[0] = *(f32 *)(actor + 0x14) + (sample * radialX);
+                position[1] = *(f32 *)(actor + 0x18) + (func_150ADA68() * height) + 5.0f;
+                position[2] = *(f32 *)(actor + 0x1C) - (trailCos * radialX);
+                velocity[0] = (trailCos * radialZ) + driftX;
+                velocity[1] = (func_150ADA68() * 9.0f) + 15.0f;
+                velocity[2] = (sample * radialZ) + driftZ;
+                durationDraw = func_150ADA20();
+                alphaDraw = func_150ADA20();
+                trailSize = func_150ADA68();
+                func_151DA6F8(position, velocity, 1.6f,
+                              (s16) ((durationDraw & 7) + 0x19), (alphaDraw & 0x7F) + 0x80,
+                              (trailSize * D_8009FEB0 * width) + 13.0f, (func_150ADA20() & 3) + 2,
+                              0, 1.0f, 1.0f, 1, 1, 0, 0x10, 0xF, 0, 0xFF, 0);
+                trails -= 1;
+            } while (trails > 0);
+        }
+
+        packet.resource = 0;
+        packet.duration = (func_150ADA20() & 0xF) + 0x10;
+        packet.field04 = D_8009FEB4;
+        packet.rotation[0] = *(f32 *)(actor + 0xB8);
+        packet.rotation[1] = *(f32 *)(actor + 0x40);
+        packet.rotation[2] = *(f32 *)(actor + 0xC4);
+        packet.flags = 0x39E8;
+        packet.scale[0] = 1.0f;
+        packet.scale[1] = 1.0f;
+        packet.scale[2] = 1.0f;
+        packet.field48 = 0.0f;
+        packet.field4C = D_8009FEB8;
+        packet.position[0] = *(f32 *)(actor + 0x14);
+        packet.position[1] = *(f32 *)(actor + 0x18);
+        packet.position[2] = *(f32 *)(actor + 0x1C);
+        packet.field00 = *(f32 *)(actor + 0x14C) * 20.0f;
+        packet.field08 = 2.0f * *(f32 *)(actor + 0x14C);
+        packet.field58 = 0;
+        packet.field5C = 0;
+        packet.field60 = 0xFF;
+        packet.field61 = 1;
+        packet.field62 = 0;
+        packet.field63 = 0;
+        packet.field64 = 0;
+        packet.field65 = 0;
+        packet.field66 = 0;
+        packet.field67 = 0;
+        packet.field68 = 0;
+        packet.field6A = 0;
+        packet.owner = 0;
+        packet.field70 = 0;
+        packet.field72 = 0x10;
+        packet.field74 = 0xF;
+        packet.field0C = packet.field08;
+        for (index = 0; index < 2; index++) {
+            speed = func_150ADA68() * 30.0f * *(f32 *)(actor + 0x150) + 10.0f;
+            heading = func_150ADA20() & 0x7F;
+            pitch = -0x20 - (func_150ADA20() & 0x1F);
+            headingSin = func_151423D8(heading);
+            headingCos = func_151423D8(heading - 0x40);
+            pitchSin = func_151423D8(pitch);
+            directionCos = func_151423D8(pitch - 0x40);
+            horizontal = speed * pitchSin;
+            packet.velocity[0] = (horizontal * headingCos) + driftX;
+            packet.velocity[1] = -speed * directionCos;
+            packet.velocity[2] = (horizontal * headingSin) + driftZ;
+            packet.field40 = 30.0f - (func_150ADA68() * 60.0f);
+            packet.field44 = 30.0f - (func_150ADA68() * 60.0f);
+            func_15132A4C(&packet, 3, 0xFF, 0, 0xFF, 0);
+        }
+        func_10010F88(0xAA, 0x6590, 0, 0, 0,
+                      (s32) *(f32 *)(actor + 0x14), (s32) *(f32 *)(actor + 0x18),
+                      (s32) *(f32 *)(actor + 0x1C), 0xC8, 0x7D0);
+    }
 }
 
 extern f32 D_8009FEBC, D_8009FEC0, D_8009FEC4, D_8009FEC8, D_8009FECC, D_8009FED0, D_8009FED4, D_8009FED8, D_8009FEDC, D_8009FEE0;
-u8 *func_151DA6F8(void *, void *, f32, s16, s32, f32, s32, s32,
-                  f32, f32, s32, s32, s32, s16, s16, s32, s32, s32);
 
 /* Type 32 must be checked before the active word. The caller ignores v0.
  * A failed factory call stops only the first burst, leaving both later passes active. */
