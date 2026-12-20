@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension output branches - 2026-12-20
+
+[Note 3534](WORKING_NOTES/3534-game-dimension-output-branches-20261220.md) records a private layout for `func_1507C3E0` that aligns 47 of 49 retail branches. The earlier draft retains more direct word matches. Production counts are unchanged.
+
 ## Camera view matrix - 2026-12-20
 
 [Note 3533](WORKING_NOTES/3533-game-view-matrix-match-20261220.md) covers `func_1512C490`. IDO matches 743 of 760 words directly. The other 17 words set up the look-at call in a different order. Production matches 5,438 / 5,512 (98.66%) overall and 4,765 / 4,839 (98.47%) in Game. All 74 remaining differences are in Game.
