@@ -69974,3 +69974,527 @@ generated_1C2C60,func_1519A9A4,0xAC0,0x46002202,0x46004102,-,-,Schedule trail ca
 generated_1C2C60,func_1519A9A4,0xAC8,0x46001182,0x46008282,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xACC,0x44064000,0x44062000,-,-,Schedule trail callback and midpoint operands,,,false
 generated_1C2C60,func_1519A9A4,0xAD0,0x44073000,0x44075000,-,-,Schedule trail callback and midpoint operands,,,false
+generated_1C2C60,func_15199C34,0x004,0xAFB1005C,0xAFB20060,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x008,0x00808825,0x00809025,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x010,0xAFB20060,0xAFB1005C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x020,0x8E290094,0x8E490094,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x024,0x8E300098,0x8E500098,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x02C,0x8E120000,0x8E110000,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x030,0x8E4D0000,0x8E2D0000,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x040,0x9258003B,0x9238003B,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x048,0x924F0074,0x922F0074,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x054,0x924F0074,0x922F0074,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x05C,0x02402025,0x02202025,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x068,0x27A50244,0x27A50248,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x088,0x8E4D01D4,0x8E2D01D4,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x090,0x27A60238,0x27A6023C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x094,0x11A0001D,0x11A0001E,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0B8,0xAFAE0260,0xAFAE0264,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0BC,0xAFB80264,0xAFB80268,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0C0,0xAFAF0268,0xAFAF026C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0C4,0xAFAB026C,0xAFAB0270,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0C8,0xAFAA0250,0xAFAA0254,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0CC,0xAFAC0254,0xAFAC0258,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0D0,0xAFB90258,0xAFB9025C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0D4,0xAFA9025C,0xAFA90260,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0DC,0x8E4D01D4,0x8E2D01D4,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0E0,0xAFB20270,0xAFB102A4,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0E8,0x27A40260,0x27A40264,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x0EC,0x27A50250,0x27A50254,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x104,0x10000020,0xA20B0150,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x108,0xA20B0150,0x10000021,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x10C,0x44804000,0x3C013F80,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x110,0xAFB20270,0x44802000,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x114,0x0C000000,0xAFB102A4,R_MIPS_26:func_15145740,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x118,0xE7A80010,0x0C000000,-,R_MIPS_26:func_15145740,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x11C,0x8FAA0270,0xE7A40010,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x120,0x3C010000,0x8FAA02A4,R_MIPS_HI16:D_800A8AE0,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x124,0xC4200000,0x3C010000,R_MIPS_LO16:D_800A8AE0,R_MIPS_HI16:D_800A8AE0,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x128,0xC5460014,0xC4200000,-,R_MIPS_LO16:D_800A8AE0,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x12C,0x3C014204,0xC5460014,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x130,0x44812000,0x3C014204,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x134,0xE7A60298,0x44815000,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x138,0xC54A0018,0xE7A60298,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x13C,0x46045200,0xC5480018,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x140,0xC7A40244,0x460A4100,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x144,0x46002102,0xC7AA0248,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x148,0xE7A8029C,0x46005282,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x14C,0xC54A001C,0xE7A4029C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x150,0xE7AA02A0,0xC548001C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x154,0x46062100,0xE7A802A0,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x158,0xC7A60248,0x46065280,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x15C,0xE7A4028C,0xC7A6024C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x160,0x46003102,0xE7AA028C,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x164,0x46082180,0x46003282,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x168,0xC7A4024C,0x46045180,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x16C,0x46002202,0xC7AA0250,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x170,0xE7A60290,0x46005102,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x174,0x460A4180,0xE7A60290,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x178,0xE7A60294,0x46082180,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x17C,0x920C0150,0xE7A60294,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x180,0x35990001,0x920C0150,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x184,0xA2190150,0x35990001,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x188,0x3C013F80,0xA2190150,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x18C,0x44816000,0x3C013F80,-,-,Align trail attachment transform and flags,,,false
+generated_1C2C60,func_15199C34,0x190,0x27A90298,0x4481B000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x194,0x8D210000,0x27A90298,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x198,0x27A20204,0x8D210000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x19C,0xAE210010,0x27A2020C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1A0,0x8D2D0004,0xAE410010,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1A4,0xAE2D0014,0x8D2D0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1A8,0x8D210008,0xAE4D0014,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1AC,0xAE210018,0x8D210008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1B0,0x3C010000,0xAE410018,R_MIPS_HI16:D_800BE9A4,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1B4,0xC4280000,0x3C010000,R_MIPS_LO16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1B8,0xC6040024,0xC4240000,-,R_MIPS_LO16:D_800BE9A4,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1BC,0xC606012C,0xC60A0024,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1C0,0x46082282,0xC606012C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1C4,0x460A3100,0x46045202,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1C8,0xE604012C,0x46083280,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1CC,0xC602012C,0xE60A012C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1D0,0x4602603C,0xC602012C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1D4,0x00000000,0x4602B03C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1D8,0x450200BE,0x00000000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1DC,0x8FA40270,0x450200BF,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1E0,0x46026003,0x8FA402A4,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1E4,0x3C010000,0x4602B003,R_MIPS_HI16:D_800BE9A4,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1E8,0xC4260000,0x3C010000,R_MIPS_LO16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1EC,0xC6080128,0xC4260000,-,R_MIPS_LO16:D_800BE9A4,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1F0,0x26030110,0xC6040128,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1F4,0x2608011C,0x26030110,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1F8,0x46064500,0x2608011C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x1FC,0x27AA01F8,0x46062500,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x200,0x24120028,0x27AA0200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x204,0x4600A282,0x24110028,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x208,0xE7AA022C,0x4600A202,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x20C,0x8C610000,0xE7A80230,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x210,0xAC410000,0x8C610000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x214,0x8C6B0004,0xAC410000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x218,0xAC4B0004,0x8C6B0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x21C,0x8C610008,0xAC4B0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x220,0xAC410008,0x8C610008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x224,0x8D010000,0xAC410008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x228,0xAD410000,0x8D010000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x22C,0x8D0E0004,0xAD410000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x230,0xAD4E0004,0x8D0E0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x234,0x8D010008,0xAD4E0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x238,0xAD410008,0x8D010008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x23C,0xC6080110,0xAD410008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x240,0xC7A40298,0xC6040110,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x244,0xC60A0114,0xC7AA0298,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x248,0xC7A6029C,0xC7A8029C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x24C,0x46082581,0x46045181,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x250,0xC7A802A0,0xE7A60224,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x254,0x3C013F80,0xC60A0114,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x258,0x460A3101,0x460A4101,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x25C,0x4600B082,0xC7A802A0,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x260,0x4481B000,0xE7A40228,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x264,0xE7A40220,0xC60A0118,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x268,0xC6060118,0xE7A60068,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x26C,0x46064281,0x460A4201,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x270,0xC7A8028C,0xC7AA028C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x274,0xE7AA0224,0xE7A8022C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x27C,0xE7A40068,0xE7A4006C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x280,0x46064201,0x46065281,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x288,0xE7A80210,0xE7AA0218,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x290,0xE7AA006C,0xE7A80070,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x29C,0xE7A60214,0xE7A6021C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2A0,0xC60A0124,0xC6080124,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2A4,0xAFA80090,0xAFA80098,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2A8,0xAFA30094,0xAFA3009C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2AC,0x460A2101,0x46082101,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2B0,0xC7AA0068,0xC7A80068,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2B4,0xE7A40218,0xE7A40220,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2BC,0x46005302,0x46004082,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2C0,0xC7AA0218,0xC7A80070,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2C4,0x46002382,0x46002302,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2C8,0x00000000,0xC7A40220,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2CC,0x46004402,0x46004382,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2D4,0x46003482,0x46005402,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2DC,0x46005102,0x46003482,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2E0,0xE7A4007C,0x00000000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2E4,0x8229002E,0x46002202,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2E8,0x8FAF02A8,0xE7A80084,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2EC,0x27A20204,0x27A2020C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2F0,0x01320019,0x8249002E,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2F4,0x8C410000,0x8FAF02A8,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2F8,0x4407A000,0x8C410000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x2FC,0x00006812,0x01310019,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x300,0x01AF2021,0x4407A000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x304,0xAC810000,0x00006812,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x308,0x8C590004,0x01AF2021,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x30C,0x2485000C,0xAC810000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x310,0xAC990004,0x8C590004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x314,0x8C410008,0x2485000C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x318,0xAC810008,0xAC990004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x31C,0xC7A60204,0x8C410008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x320,0xC7A801F8,0xAC810008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x324,0x46064281,0xC7A6020C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x328,0xE48A000C,0xC7AA0200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x32C,0xC7A80208,0x46065101,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x330,0xC7A401FC,0xE484000C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x334,0x46082181,0xC7AA0210,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x338,0xE4860010,0xC7A80204,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x33C,0xC7A4020C,0x460A4181,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x340,0xC7AA0200,0xE4860010,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x344,0x46045201,0xC7A80214,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x348,0x44805000,0xC7A40208,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x34C,0xE4880014,0x46082281,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x350,0xC606002C,0x44802000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x354,0xE48A001C,0xE48A0014,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x358,0xE4860018,0xC606002C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x35C,0x920C003A,0xE484001C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x360,0xA08C0020,0xE4860018,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x364,0xC6040144,0x920C003A,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x368,0xE4840024,0xA08C0020,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x36C,0x8E060020,0xC6080144,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x370,0xE7B20080,0xE4880024,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x374,0xE7B00084,0x8E060020,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x378,0xE7AE0088,0xE7B20088,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x37C,0xE7AC008C,0xE7B0008C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x380,0xE7A20098,0xE7AE0090,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x384,0x0C000000,0xE7AC0094,R_MIPS_26:func_1519BE1C,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x388,0xAFA401DC,0xE7A200A0,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x38C,0xC6060030,0x0C000000,-,R_MIPS_26:func_1519BE1C,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x390,0x8FA401DC,0xAFA401E4,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x394,0xC7A20098,0xC6060030,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x398,0x46143282,0x8FA401E4,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x39C,0xC4880018,0xC7A200A0,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3A0,0xC7AC008C,0x46143102,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3A4,0xC7AE0088,0xC48A0018,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3A8,0xC7B00084,0xC7AC0094,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3AC,0xC7B20080,0xC7AE0090,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3B0,0x460A4100,0xC7B0008C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3B4,0xE4840018,0xC7B20088,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3B8,0x822A002E,0x46045200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3BC,0x92290025,0xE4880018,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3C0,0x254E0001,0x824A002E,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3C4,0xA22E002E,0x92490025,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3C8,0x8222002E,0x254E0001,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3CC,0x54490004,0xA24E002E,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3D0,0x822D002C,0x8242002E,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3D4,0xA220002E,0x55220004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3D8,0x8222002E,0x824D002C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3DC,0x822D002C,0xA240002E,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3E0,0x8223002D,0x8242002E,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3E4,0x25AF0001,0x824D002C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3E8,0x1462000B,0x8243002D,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3EC,0xA22F002C,0x25AF0001,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3F0,0x246B0001,0x1462000B,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3F4,0xA22B002D,0xA24F002C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3F8,0x8238002D,0x246B0001,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x3FC,0x92390025,0xA24B002D,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x400,0x57190003,0x8259002D,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x404,0x822C002C,0x92580025,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x408,0xA220002D,0x57190003,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x40C,0x822C002C,0x824C002C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x410,0x258AFFFF,0xA240002D,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x414,0xA22A002C,0x824C002C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x418,0xC7AA0208,0x258AFFFF,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x41C,0xC7A60204,0xA24A002C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x420,0x460C5100,0xC7A40210,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x424,0xC7AA01F8,0xC7A6020C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x428,0x46023200,0x460C2200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x42C,0xC7A6020C,0xC7A40200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x430,0xE7A40208,0x46023280,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x434,0x46105100,0xC7A60214,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x438,0xE7A80204,0xE7A80210,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x43C,0xC7AA0200,0x46102200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x440,0x460E3200,0xE7AA020C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x444,0xC7A601FC,0xC7A40208,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x448,0xE7A401F8,0x460E3280,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x44C,0xC7A4007C,0xC7A60204,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x450,0xE7A8020C,0xE7A80200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x454,0x46123200,0xC7A80084,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x458,0x46045180,0xE7AA0214,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x45C,0xE7A801FC,0x46123280,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x460,0xC7A8022C,0x46082180,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x464,0xE7A60200,0xE7AA0204,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x468,0xC60A012C,0xC7AA0230,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x46C,0x4608A501,0xE7A60208,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x470,0x46165101,0xC604012C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x474,0xE604012C,0x460AA501,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x478,0xC606012C,0x46162201,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x47C,0x4606B03C,0xE608012C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x480,0x00000000,0xC606012C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x484,0x4503FF98,0x4606B03C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x488,0x8229002E,0x00000000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x48C,0x27A90204,0x4503FF98,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x490,0x8D210000,0x27A2020C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x494,0x8FAE0094,0x27A9020C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x498,0x27B801F8,0x8D210000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x49C,0xADC10000,0x8FAE009C,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4A0,0x8D2F0004,0x27B80200,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4A4,0xADCF0004,0xADC10000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4A8,0x8D210008,0x8D2F0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4AC,0xADC10008,0xADCF0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4B0,0x8F010000,0x8D210008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4B4,0x8FAB0090,0xADC10008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4B8,0xAD610000,0x8F010000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4BC,0x8F0C0004,0x8FAB0098,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4C0,0xAD6C0004,0xAD610000,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4C4,0x8F010008,0x8F0C0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4C8,0xAD610008,0xAD6C0004,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4CC,0xE6140128,0x8F010008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4D0,0x8FA40270,0xAD610008,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4D4,0x3C013F80,0xE6140128,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4D8,0x4481B000,0x8FA402A4,-,-,Schedule ring interpolation and cursor wrap,,,false
+generated_1C2C60,func_15199C34,0x4E4,0x8FA40270,0x8FA402A4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x4F8,0x8FA40270,0x8FA402A4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x504,0xC60A00A0,0xC60400A0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x508,0xC608009C,0xC60A009C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x510,0x460A0102,0x46040202,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x514,0xC42A0000,0xC4240000,R_MIPS_LO16:D_800BE9A4,R_MIPS_LO16:D_800BE9A4,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x52C,0x46044180,0x46085180,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x530,0xC6040138,0xC6080138,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x53C,0x460A3202,0x46043282,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x554,0x46082180,0x460A4180,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x55C,0xC60A0138,0xC6040138,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x560,0x460AB03C,0x4604B03C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x56C,0x8FA40270,0x8FA402A4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x570,0xC4240000,0xC4280000,R_MIPS_LO16:D_800A8AE4,R_MIPS_LO16:D_800A8AE4,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x574,0xAFA90184,0xAFA9018C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x578,0xAFAF0188,0xAFAF0190,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x57C,0xAFB9018C,0xAFB90194,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x580,0xAFAB0190,0xAFAB0198,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x584,0x240900FF,0x2409FFFF,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x594,0xAFA00180,0xAFA00188,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x598,0xAFB80194,0xAFB8019C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x59C,0xAFAC0198,0xAFAC01A0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5A0,0xA3A0019C,0xA3A001A4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5A4,0xA3AA019D,0xA3AA01A5,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5A8,0xA7AD01CE,0xA7AD01D6,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5AC,0xAFAE01D0,0xAFAE01D8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5B0,0xA3A901D4,0xA3A901DC,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5B4,0xA3AF01B8,0xA3AF01C0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5B8,0xA3B901B9,0xA3B901C1,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5BC,0xA3AB01BA,0xA3AB01C2,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5C0,0xE7A401B4,0xE7A801BC,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5C8,0xA7B801BC,0xA7B801C4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x5D0,0xA7AC01BE,0xA7AC01C6,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x600,0xA3AF01D5,0xA3AF01DD,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x630,0xA7AA01CC,0xA7AA01D4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x63C,0xC60800B4,0xC60A00B4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x640,0xC60A00B0,0xC60400B0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x644,0x27AE0298,0x27A4017C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x648,0x46080182,0x460A0182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x64C,0x27AD01C0,0x27AE0298,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x650,0x27AB0280,0x46043200,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x654,0x27A40174,0xE7A801A8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x658,0x27A50168,0x8DC10000,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x65C,0x27A6015C,0x27AD01C8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x660,0x460A3100,0x27AB0280,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x664,0xE7A401A0,0xADA10000,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x668,0x8DC10000,0x8DD90004,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x66C,0xADA10000,0x27A50170,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x670,0x8DD90004,0x27A60164,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x698,0xC7A80174,0xC7AA017C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x69C,0xC7A601C0,0xC7A601C8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6A0,0xC7A40178,0xC7A80180,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6A4,0x46064281,0x46065101,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6A8,0xC7A801C4,0xC7AA01CC,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6AC,0x46082181,0x460A4181,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6B0,0xE7AA0174,0xE7A4017C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6B4,0xC7AA017C,0xC7A40184,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6B8,0xC7A401C8,0xC7A801D0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6BC,0xE7A60178,0xE7A60180,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6C0,0x46045201,0x46082281,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6C8,0xE7A8017C,0xE7AA0184,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6D0,0xC6040138,0xC6080138,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6E0,0xC60400B8,0xC60800B8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6E4,0x46060282,0x46060102,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6EC,0x46045500,0x46082500,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6F4,0x00409025,0x00408825,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6F8,0xC60800C0,0xC60A00C0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x6FC,0x324400FF,0x322400FF,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x704,0x46080182,0x460A0182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x70C,0x27A60154,0x27A6015C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x710,0x27A70158,0x27A70160,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x720,0xC7A00154,0xC7A0015C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x724,0xC7AA0168,0xC7A40170,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x728,0xC7A20158,0xC7A20160,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x72C,0xC7A8015C,0xC7AA0164,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x730,0x46005102,0x46002202,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x738,0x46024182,0x46025182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x73C,0xC7A80174,0xC7AA017C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x740,0x46062280,0x46064100,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x744,0x46085100,0x460A2200,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x748,0xC7AA016C,0xC7A40174,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x74C,0x46142182,0x46144182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x750,0xC7A40160,0xC7A80168,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x754,0x46005202,0x46002282,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x758,0xE7A601A4,0xE7A601AC,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x75C,0x46022182,0x46024182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x760,0xC7A40178,0xC7A80180,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x764,0x46064280,0x46065100,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x768,0x46045200,0x46082280,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x76C,0xC7AA0170,0xC7A40178,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x770,0x46144182,0x46145182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x774,0xC7A80164,0xC7AA016C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x778,0x46005102,0x46002202,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x77C,0xE7A601A8,0xE7A601B0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x780,0x46024182,0x46025182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x784,0xC7A8017C,0xC7AA0184,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x788,0x46062280,0x46064100,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x78C,0x46085100,0x460A2200,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x790,0x46142182,0x46144182,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x798,0xE7A601AC,0xE7A601B4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x79C,0xC60A00C8,0xC60400C8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7A0,0xC60400C4,0xC60800C4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7A4,0x460A0202,0x46040282,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7A8,0x46044180,0x46085180,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7B0,0xE7A601B0,0xE7A601B8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7C0,0x448D5000,0x448D2000,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7CC,0x46805220,0x468022A0,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7D0,0x27A401C0,0x27A401C8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7D4,0x27A501A0,0x27A501A8,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7D8,0x27B80180,0x27B80188,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7DC,0x468032A0,0x46803120,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7E0,0x46080102,0x460A0202,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7E4,0x460A2200,0x46044280,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x7F4,0x460041A4,0x460051A4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x814,0x46064181,0x46065181,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x860,0xA3AC01BB,0xA3AC01C3,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x888,0x922B000C,0x924B000C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x898,0x922A0001,0x924A0001,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x8A8,0xC6040138,0xC6080138,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x8AC,0x46162281,0x46164101,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x8B0,0xE60A0138,0xE6040138,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x8B4,0xC6080138,0xC60A0138,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x8B8,0x4608B03C,0x460AB03C,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x8C8,0x8FA40270,0x8FA402A4,-,-,Align trail burst packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x8F4,0xC60400E4,0xC60800E4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x900,0x46040282,0x46080102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x904,0xC4240000,0xC4280000,R_MIPS_LO16:D_800BE9A4,R_MIPS_LO16:D_800BE9A4,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x908,0x3C0C001F,0x3C0C0020,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x90C,0x3C180020,0x3C18001F,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x918,0x358C0600,0x358C0005,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x91C,0x460A3200,0x46043280,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x920,0xC60A013C,0xC604013C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x924,0x37180005,0x37180600,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x92C,0x46044182,0x46085182,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x940,0x46065200,0x46062280,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x944,0xE608013C,0xE60A013C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x948,0xC604013C,0xC608013C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x94C,0x4604B03C,0x4608B03C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x95C,0xA3AE00F9,0xA3AE0105,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x960,0xA7B900E4,0xA7B900F0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x964,0xAFB800DC,0xAFB800EC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x970,0xAFAC00E0,0xAFAC00E8,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x974,0xAFA000EC,0xAFA000F4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x978,0xAFA000E8,0xAFA000F8,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x97C,0xA3AB00F0,0xA3AB00FC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x980,0xA3AA00F1,0xA3AA00FD,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x984,0xA3AF00F2,0xA3AF00FE,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x988,0xA3A900F3,0xA3A900FF,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x98C,0xA3AD00F4,0xA3AD0100,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x990,0xA3AE00F5,0xA3AE0101,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x994,0xA3B900F6,0xA3B90102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9A0,0x27AC010C,0x27AC0118,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9A4,0x44805000,0x44802000,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9B4,0x44804000,0x44805000,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9CC,0xE7AA0118,0xE7A40124,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9D0,0xE7A6011C,0xE7A60128,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9D4,0xE7A80120,0xE7AA012C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9E4,0xA7A900FA,0xA7A90106,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9F8,0xA7AE00FE,0xA7AE010A,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0x9FC,0xE7B60100,0xE7B6010C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA00,0xAFB90134,0xAFB90140,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA04,0xA3AA013C,0xA3AA0148,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA08,0xA3AB013D,0xA3AB0149,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA0C,0xA3AF013E,0xA3AC014A,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA10,0xA3B8013F,0xA3B8014B,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA14,0xA3AC0140,0xA3AF014C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA18,0xA3A00141,0xA3A0014D,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA1C,0xA7AD00FC,0xA7AD0108,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA4C,0xA7AA00E6,0xA7AA00F2,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA7C,0xA3A900F7,0xA3A90103,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA88,0xC60400F4,0xC60800F4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA90,0x27AD0274,0x27A400DC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA94,0x46040282,0x46080102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA98,0x27A400D0,0x27AD0274,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xA9C,0x27A500C4,0x46062280,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAA0,0x27A600B8,0xE7AA0114,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAA4,0x46065200,0xE7AA0110,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAA8,0xE7A80108,0x8DA10000,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAAC,0xE7A80104,0x27A500D0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAB0,0x8DA10000,0x27A600C4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAC8,0xC7A400D0,0xC7A800DC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xACC,0xC7AA010C,0xC7A40118,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAD0,0xC7A800D4,0xC7AA00E0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAD4,0x460A2181,0x46044181,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAD8,0xC7A40110,0xC7A8011C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xADC,0x46044281,0x46085101,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAE0,0xE7A600D0,0xE7A600DC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAE4,0xC7A600D8,0xC7A600E4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAE8,0xC7A80114,0xC7AA0120,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAEC,0xE7AA00D4,0xE7A400E0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAF0,0x46083101,0x460A3201,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xAF8,0xE7A400D8,0xE7A800E4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB0C,0xC60A00FC,0xC60400FC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB10,0xC60800F8,0xC60A00F8,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB14,0x460A0182,0x46040182,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB1C,0x46083500,0x460A3500,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB24,0x00409025,0x00408825,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB28,0xC6040100,0xC6080100,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB2C,0x324400FF,0x322400FF,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB34,0x46040282,0x46080102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB3C,0x27A600B0,0x27A600BC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB40,0x27A700B4,0x27A700C0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB44,0x44055000,0x44052000,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB50,0xC7A000B0,0xC7A000BC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB54,0xC7A600C4,0xC7A600D0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB58,0xC7A200B4,0xC7A200C0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB5C,0xC7A400B8,0xC7A800C4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB60,0x46003202,0x46003282,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB68,0x46022282,0x46024102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB6C,0xC7A400D0,0xC7A800DC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB70,0x460A4180,0x46045180,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB74,0x46043200,0x46083280,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB78,0xC7A600C8,0xC7A600D4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB7C,0x46144282,0x46145102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB80,0xC7A800BC,0xC7AA00C8,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB84,0x46003102,0x46003202,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB88,0xE7AA0124,0xE7A40130,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB8C,0x46024282,0x46025102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB90,0xC7A800D4,0xC7AA00E0,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB94,0x460A2180,0x46044180,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB98,0x46083100,0x460A3200,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xB9C,0xC7A600CC,0xC7A600D8,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBA0,0x46142282,0x46144102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBA4,0xC7A400C0,0xC7A800CC,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBA8,0x46003202,0x46003282,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBAC,0xE7AA0128,0xE7A40134,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBB0,0x46022282,0x46024102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBB4,0xC7A400D8,0xC7A800E4,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBB8,0x460A4180,0x46045180,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBBC,0x46043200,0x46083280,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBC0,0x46144282,0x46145102,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBC8,0xE7AA012C,0xE7A40138,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBD0,0xC6080104,0xC60A0104,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBD4,0x27A400DC,0x27A400E8,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBD8,0x46060102,0x46060202,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBE8,0x46082280,0x460A4100,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBEC,0xE7AA0130,0xE7A4013C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBF0,0x9238000C,0x9258000C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xBF8,0x922F0001,0x924F0001,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xC08,0x46163101,0x46163201,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xC0C,0xE604013C,0xE608013C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xC10,0xC608013C,0xC60A013C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xC14,0x4608B03C,0x460AB03C,-,-,Align trail sprite packet and velocity registers,,,false
+generated_1C2C60,func_15199C34,0xC34,0x8FA40270,0x8FA402A4,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xCB8,0xA3AA00A0,0xA3AA00AC,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xCBC,0x24120015,0x24110015,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xCC0,0x0052001B,0x0051001B,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xCC4,0x8FB80270,0x8FB802A4,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xCD0,0xA7AC00A2,0xA7AC00AE,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xCDC,0x16400002,0x16200002,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xCF4,0xA3AE00A5,0xA3AE00B1,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD08,0x240B00FF,0x240BFFFF,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD0C,0xA3AA00A4,0xA3AA00B0,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD10,0xA3AB00A6,0xA3AB00B2,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD14,0x92270001,0x92470001,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD18,0x9226000C,0x9246000C,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD1C,0x27A400A0,0x27A400AC,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD30,0x0052001B,0x0051001B,-,-,Schedule trail counter and event operands,,,false
+generated_1C2C60,func_15199C34,0xD40,0x16400002,0x16200002,-,-,Schedule trail counter and event operands,,,false

@@ -2063,8 +2063,284 @@ s32 func_15199A10(u8 *state) {
     return 1;
 }
 
-s32 func_15199C34() {
-    return 0;
+typedef struct {
+    u8 *source;
+    u8 identity, matrix, pad06[2];
+    KinematicVector local, localEnd;
+    f32 acceleration, rate, limit, width, growth;
+    u8 gap34[6], opacity, gap3B[85];
+    KinematicVector localBurst;
+    f32 burstRate, burstRange;
+    s32 count, countRange;
+    s16 lifetime, lifetimeRange;
+    f32 gravity, gravityRange, speed, speedRange, spread, threshold, thresholdRange;
+    s16 alpha, alphaRange, fieldD0, fieldD2;
+    KinematicVector localSprite;
+    f32 spriteRate, spriteRange;
+    s16 duration, durationRange, fade, fadeRange;
+    f32 size, sizeRange, launch, launchRange, radius, drag, dragRange;
+    s16 field10C, field10E;
+    KinematicVector previous, previousEnd;
+    f32 elapsed, pending, field130, field134, bursts, sprites, field140, textureU;
+    u8 gap148[8], flags;
+    s8 timer;
+    s16 countdown;
+} TrailFeed15199C34;
+
+typedef struct {
+    f32 gravity;
+    KinematicVector velocity;
+    f32 threshold, field14;
+    u8 flags, kind, channel, alpha;
+    s16 field1C, field1E;
+} BurstMotion15199C34;
+
+typedef struct {
+    u32 flags, settings;
+    s16 code, duration;
+    s32 field0C, field10;
+    u8 color[7], fade, field1C, palette;
+    s16 field1E, field20, field22;
+    f32 scale, sizeX, sizeY;
+    KinematicVector position, rotation, velocity;
+    f32 drag;
+    s32 mode, field5C;
+    u8 field60, field61;
+    s8 field62, field63, field64, field65;
+    u8 gap66[2];
+    s16 field68;
+    u8 gap6A[2];
+    f32 coefficient;
+} TrailSprite15199C34;
+
+extern f32 D_800A8AE0, D_800A8AE4;
+void func_15145740(u8 *, KinematicVector *, KinematicVector *, KinematicVector *, f32);
+s32 func_15146078(KinematicVector *, KinematicVector *, KinematicVector *);
+void func_15143874(s16, f32, f32 *, f32 *);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+u8 *func_151D8868(u8 *, s32, u8, s32);
+
+/* Second timer selector 12 feeds the trail ring from an attached actor. */
+s32 func_15199C34(u8 *owner) {
+    u8 *savedOwner = owner;
+    RingPoint15199A10 *points;
+    TrailFeed15199C34 *feed = *(TrailFeed15199C34 **)(savedOwner + 152);
+    KinematicVector start, end, burst, sprite;
+    u8 *actor;
+    struct17 *inputs[4], *outputs[4];
+    points = *(RingPoint15199A10 **)(savedOwner + 148);
+    actor = feed->source;
+    if (!*(s32 *)actor || feed->identity != actor[59]) return 0;
+    if ((actor[116] & 15) == 15) feed->flags |= 16;
+    else feed->flags &= ~16;
+    if (*(u8 **)(actor + 468)) {
+        inputs[0] = (struct17 *)&feed->local;
+        inputs[1] = (struct17 *)&feed->localEnd;
+        inputs[2] = (struct17 *)&feed->localBurst;
+        inputs[3] = (struct17 *)&feed->localSprite;
+        outputs[0] = (struct17 *)&start;
+        outputs[1] = (struct17 *)&end;
+        outputs[2] = (struct17 *)&burst;
+        outputs[3] = (struct17 *)&sprite;
+        func_15145EA4(inputs, outputs, *(u8 **)(actor + 468) + feed->matrix * 64, 4);
+        feed->flags &= ~1;
+    } else {
+        KinematicVector forward, side;
+        f32 length;
+        func_15145740(actor, &forward, &side, NULL, 0.0f);
+        length = D_800A8AE0;
+        start.x = *(f32 *)(actor + 20);
+        start.y = *(f32 *)(actor + 24) + 33.0f;
+        start.z = *(f32 *)(actor + 28);
+        end.x = forward.x * length + start.x;
+        end.y = forward.y * length + start.y;
+        end.z = forward.z * length + start.z;
+        feed->flags |= 1;
+    }
+    *(KinematicVector *)(savedOwner + 16) = start;
+    feed->pending += feed->rate * D_800BE9A4;
+    if (feed->pending > 1) {
+        f32 elapsed, step, inverse;
+        KinematicVector delta, endDelta, current, currentEnd, advance, endAdvance;
+        RingPoint15199A10 *point;
+        inverse = 1 / feed->pending;
+        elapsed = feed->elapsed + D_800BE9A4;
+        step = elapsed * inverse;
+        current = feed->previous;
+        currentEnd = feed->previousEnd;
+        delta.x = start.x - feed->previous.x;
+        delta.y = start.y - feed->previous.y;
+        delta.z = start.z - feed->previous.z;
+        endDelta.x = end.x - feed->previousEnd.x;
+        endDelta.y = end.y - feed->previousEnd.y;
+        endDelta.z = end.z - feed->previousEnd.z;
+        advance.x = delta.x * inverse;
+        advance.y = delta.y * inverse;
+        advance.z = delta.z * inverse;
+        endAdvance.x = endDelta.x * inverse;
+        endAdvance.y = endDelta.y * inverse;
+        endAdvance.z = endDelta.z * inverse;
+        do {
+            point = &points[*(s8 *)(savedOwner + 46)];
+            point->position = current;
+            point->velocity.x = currentEnd.x - current.x;
+            point->velocity.y = currentEnd.y - current.y;
+            point->velocity.z = currentEnd.z - current.z;
+            point->width = feed->width;
+            point->length = 0.0f;
+            point->opacity = feed->opacity;
+            point->textureU = feed->textureU;
+            func_1519BE1C(&point->position, &point->velocity, feed->acceleration, elapsed);
+            point->width += feed->growth * elapsed;
+            if (++*(s8 *)(savedOwner + 46) == savedOwner[37]) savedOwner[46] = 0;
+            ++*(s8 *)(savedOwner + 44);
+            if (*(s8 *)(savedOwner + 45) == *(s8 *)(savedOwner + 46)) {
+                if (++*(s8 *)(savedOwner + 45) == savedOwner[37]) savedOwner[45] = 0;
+                --*(s8 *)(savedOwner + 44);
+            }
+            current.x += advance.x;
+            current.y += advance.y;
+            current.z += advance.z;
+            currentEnd.x += endAdvance.x;
+            currentEnd.y += endAdvance.y;
+            currentEnd.z += endAdvance.z;
+            elapsed -= step;
+            feed->pending -= 1.0f;
+        } while (feed->pending > 1.0f);
+        feed->previous = current;
+        feed->previousEnd = currentEnd;
+        feed->elapsed = elapsed;
+    }
+    if (*(u8 **)(actor + 468) && (actor[116] & 15) != 15) {
+        feed->bursts += (feed->burstRate + func_150ADA68() * feed->burstRange) * D_800BE9A4;
+        if (feed->bursts > 1.0f) {
+            EffectRequest15196438 request;
+            BurstMotion15199C34 motion;
+            ChildRender15198D88 render;
+            KinematicVector direction, side, up;
+            f32 v, u, speed;
+            s32 angle;
+            /* The last two bytes of the 32-byte render record are padding. */
+            render.field00 = 0;
+            render.field04 = 0x200005;
+            render.flags = 0x1F0600;
+            render.field0C = 3;
+            render.field10 = 34;
+            render.field14 = 128;
+            render.field18 = 32;
+            render.field1C = 0;
+            render.field1D = 7;
+            request.flags = 21;
+            request.kind = 1;
+            request.gap14 = -1;
+            motion.flags = 104;
+            motion.kind = 10;
+            motion.channel = 255;
+            motion.field14 = D_800A8AE4;
+            motion.field1C = feed->fieldD0;
+            motion.field1E = feed->fieldD2;
+            do {
+                request.count = (u32)func_150ADA20() % (feed->countRange + 1) + feed->count;
+                request.lifetime = (u32)func_150ADA20() % (feed->lifetimeRange + 1) + feed->lifetime;
+                motion.gravity = func_150ADA68() * feed->gravityRange + feed->gravity;
+                request.point = *(EffectPoint15196438 *)&start;
+                direction = burst;
+                direction.x -= request.point.axis[0];
+                direction.y -= request.point.axis[1];
+                direction.z -= request.point.axis[2];
+                if (func_15146078(&direction, &side, &up)) {
+                    speed = func_150ADA68() * feed->speedRange + feed->speed;
+                    angle = func_150ADA20();
+                    func_15143874(angle & 255, func_150ADA68() * feed->spread, &u, &v);
+                    motion.velocity.x = (side.x * u + up.x * v + direction.x) * speed;
+                    motion.velocity.y = (side.y * u + up.y * v + direction.y) * speed;
+                    motion.velocity.z = (side.z * u + up.z * v + direction.z) * speed;
+                    motion.threshold = func_150ADA68() * feed->thresholdRange + feed->threshold;
+                    motion.alpha = func_150ADA68() * feed->alphaRange + feed->alpha;
+                    func_15147DA0(&request, &motion, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+                                  &render, 0, savedOwner[12], savedOwner[1]);
+                }
+                feed->bursts -= 1.0f;
+            } while (feed->bursts > 1.0f);
+        }
+    }
+    if (*(u8 **)(actor + 468) && (actor[116] & 15) != 15) {
+        feed->sprites += (feed->spriteRate + func_150ADA68() * feed->spriteRange) * D_800BE9A4;
+        if (feed->sprites > 1.0f) {
+            TrailSprite15199C34 packet;
+            KinematicVector direction, side, up;
+            f32 v, u, speed;
+            s32 angle;
+            /* Retail copies 112 bytes, leaving +0x1C, +0x5C..5F and
+             * +0x66..6F untouched in the packet. */
+            packet.palette = 40;
+            packet.code = 0x2203;
+            packet.settings = 0x1F0600;
+            packet.flags = 0x200005;
+            packet.field0C = packet.field10 = 0;
+            packet.color[0] = 255;
+            packet.color[1] = 255;
+            packet.color[2] = 255;
+            packet.color[3] = 255;
+            packet.color[4] = 255;
+            packet.color[5] = 255;
+            packet.color[6] = 255;
+            packet.position = start;
+            packet.rotation.x = 0.0f;
+            packet.rotation.y = 0.0f;
+            packet.rotation.z = 0.0f;
+            packet.field1E = feed->field10C;
+            packet.field20 = feed->field10E;
+            packet.field22 = 1;
+            packet.scale = 1.0f;
+            packet.mode = 0xC207;
+            packet.field60 = 6;
+            packet.field61 = 8;
+            packet.field62 = packet.field63 = packet.field64 = -1;
+            packet.field65 = 0;
+            do {
+                packet.duration = (u32)func_150ADA20() % (feed->durationRange + 1) + feed->duration;
+                packet.fade = (u32)func_150ADA20() % (feed->fadeRange + 1) + feed->fade;
+                packet.sizeX = packet.sizeY = func_150ADA68() * feed->sizeRange + feed->size;
+                direction = sprite;
+                direction.x -= packet.position.x;
+                direction.y -= packet.position.y;
+                direction.z -= packet.position.z;
+                if (func_15146078(&direction, &side, &up)) {
+                    speed = func_150ADA68() * feed->launchRange + feed->launch;
+                    angle = func_150ADA20();
+                    func_15143874(angle & 255, func_150ADA68() * feed->radius, &u, &v);
+                    packet.velocity.x = (side.x * u + up.x * v + direction.x) * speed;
+                    packet.velocity.y = (side.y * u + up.y * v + direction.y) * speed;
+                    packet.velocity.z = (side.z * u + up.z * v + direction.z) * speed;
+                    packet.drag = func_150ADA68() * feed->dragRange + feed->drag;
+                    func_15130280(&packet, 1, NULL, 0, savedOwner[12], savedOwner[1]);
+                }
+                feed->sprites -= 1.0f;
+            } while (feed->sprites > 1.0f);
+        }
+    }
+    feed->timer += D_800BE9E4;
+    if (feed->timer > 60) {
+        if (feed->source && *(u8 **)(feed->source + 796)) {
+            ++*(s16 *)(*(u8 **)(feed->source + 796) + 426);
+        }
+        feed->timer = 0;
+    }
+    if ((feed->flags & 8) && *(u8 **)(actor + 792)) {
+        feed->countdown -= D_800BE9E4;
+        if (feed->countdown < 0) {
+            struct { u8 type, pad; s16 duration; u8 intensity, mask, index, reserved; } event;
+            event.type = 1;
+            event.duration = (u32)func_150ADA20() % 21 + 20;
+            event.mask = 1 << (*(u8 **)(actor + 792))[573];
+            event.intensity = (u32)func_150ADA20() % 7 + 2;
+            event.index = 255;
+            func_151D8868((u8 *)&event, 0, savedOwner[12], savedOwner[1]);
+            feed->countdown = (u32)func_150ADA20() % 21 + 120;
+        }
+    }
+    return 1;
 }
 
 typedef struct {
