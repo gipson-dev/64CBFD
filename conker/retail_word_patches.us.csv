@@ -68135,3 +68135,17 @@ game_33990,func_15006590,0x408,0x0002C900,0x0003C900,-,-,Preserve EEPROM checksu
 game_33990,func_15006590,0x410,0xA0220000,0xA0230000,R_MIPS_LO16:D_800BE3D8,R_MIPS_LO16:D_800BE3D8,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
 game_33990,func_15006590,0x4E8,0xA0A9000E,0xACA80008,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
 game_33990,func_15006590,0x4EC,0xACA80008,0xA0A9000E,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+generated_1CA420,func_1519D454,0x204,0x8E450000,0x24130024,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4A4,0x4503FF93,0x4501FF92,-,-,Restore ordinary loop backedge with the same cursor load at loop entry instead of its taken-only delay slot,,,false
+generated_1CA420,func_1519D454,0x4A8,0x8238002E,0x00000000,-,-,Restore ordinary loop backedge with the same cursor load at loop entry instead of its taken-only delay slot,,,false
+generated_1CA420,func_1519D454,0x4D0,0x8E450000,0x24130024,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4D4,0xC6460050,0x8E450000,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4D8,0x8223002E,0xC6460050,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4DC,0xC4AE0014,0x8223002E,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4E0,0x8239002D,0xC4AE0014,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4E4,0xC6440054,0x8239002D,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4E8,0x46067001,0xC6440054,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4EC,0xC6460058,0x46067001,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4F0,0xC4A80018,0xC6460058,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4F4,0xC4AA001C,0xC4A80018,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false
+generated_1CA420,func_1519D454,0x4F8,0x24130024,0xC4AA001C,-,-,Schedule independent particle stride before owner displacement loads on both paths,,,false

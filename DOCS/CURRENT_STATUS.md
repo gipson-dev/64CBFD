@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Attachment particle producer - 2026-12-20
+
+[Note 3461](WORKING_NOTES/3461-game-attachment-producer-match-20261220.md) records the guarded match of `func_1519D454`. Production reached 5,413 / 5,513 (98.19%) with 100 Game differences remaining.
+
 ## MPEG-1 scalefactors - 2026-12-20
 
 [Note 3460](WORKING_NOTES/3460-game-mpeg1-scalefactors-match-20261220.md) records the direct C match of `func_151F4F38`. Production reached 5,412 / 5,513 (98.17%) with 101 Game differences remaining.
