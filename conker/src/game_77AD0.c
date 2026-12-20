@@ -13,8 +13,8 @@ void func_1510F820(void *, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
 s32 func_15051558();
 s32 func_15052260();
 void func_15052590(struct127 *);
-s32 func_15052760();
-s32 func_150528C8();
+void func_15052760(struct127 *, s16);
+void func_150528C8(struct127 *);
 void func_15053750(struct127 *);
 s32 func_150538CC();
 void func_15054A94(struct127 *);
@@ -1240,9 +1240,107 @@ void func_15052590(struct127 *actor) {
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15052760.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_77AD0/func_15052760.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_150528C8.s. */
-s32 func_150528C8() {
-    return 0;
+extern f32 D_80099350, D_80099354, D_80099358, D_8009935C, D_80099360, D_80099364;
+void func_150D7790(struct127 *, s32);
+
+/* Actor update slot 12. Follow a path height or another actor, then
+ * use the saved heading and process the actor's channel state. */
+void func_150528C8(struct127 *actor) {
+    f32 target;
+    /* The path speed and height override are signed in this callback. */
+    f32 speed = (s8)actor->unk22B;
+    f32 rate;
+    s16 heading = actor->unk76;
+    f32 ceiling = ((s16 *)D_800D2104[actor->unk13F])[1];
+    s32 adjust = 1;
+    s32 settle = 0;
+    f32 difference;
+    f32 tolerance;
+    f32 tilt;
+
+    if (actor->id == 79 && actor->unk65 && actor->unk1D4) {
+        actor->y_position = D_800CC2D0[actor->unk65].y_position
+                          + D_800CC2D0[actor->unk65 - 1].y_scale * 284.0f;
+    }
+    actor->unkF8 |= 0x10000;
+    actor->unk80 = 10;
+    if (actor->id == 10) {
+        target = D_800CC2D0[actor->unk222].y_position + 80.0f;
+    } else {
+        target = ((s16 (*)[4])D_800D2104[actor->unk13F])[actor->unk21E + 1][1];
+    }
+    if ((s16)actor->unk224) target = (s16)actor->unk224;
+    if (actor->unk223 == 14 || actor->unk223 == 3) {
+        target = D_800CC2D0[actor->unk222].y_position - 40.0f;
+    }
+    if (actor->id == 79 || actor->id == 131) {
+        if (actor->unk251 == 1) {
+            adjust = 0;
+            actor->unkB8 = (u32)func_1505A630(actor->xz_velocity, actor->y_velocity, 0) * -0.005493164f;
+        } else {
+            settle = 1;
+            if (D_800CC2D0[actor->unk124 - 1].unk127 == 255) {
+                actor->unkB8 *= D_80099350;
+            }
+        }
+    }
+    if (actor->id == 8) {
+        target = D_800CC2D0[actor->unk222].y_position - 40.0f;
+        if ((s16)actor->unk224) target = (s16)actor->unk224;
+        if (ceiling < actor->y_position && actor->y_velocity > 0.0f) {
+            actor->y_velocity *= D_80099354;
+        }
+        if (actor->unk223 != 3) settle = 1;
+    }
+    if (ceiling < target) target = ceiling;
+    if (settle) {
+        tolerance = speed * D_800BE9A4;
+        difference = target - actor->y_position;
+        if (difference < tolerance && -tolerance < difference) {
+            actor->y_position += difference * D_80099358;
+            actor->y_velocity = 0.0f;
+            actor->gravity = 0.0f;
+            settle = 2;
+        }
+    }
+    if (actor->unk226 == 255) {
+        struct126 *statePtr = actor->unk31C;
+        if (statePtr) {
+            /* This counter lies within struct126's pad129. */
+            struct TimerView { u8 pad[0x12C]; u16 ticks; } *timer = (void *)statePtr;
+            if (timer->ticks > D_800BE9E4) {
+                timer->ticks -= D_800BE9E4;
+                if (actor->health > 0) actor->xz_velocity = 254.0f;
+            } else {
+                timer->ticks = 0;
+            }
+            if ((actor->unk31C->unk8C & 0x2000) && actor->health) {
+                func_150D7790(actor, actor->unk31C->unk75 & 0x7F);
+            }
+        }
+        func_1504CA60(actor);
+        tilt = -actor->y_velocity;
+        if (tilt > 30.0f) tilt = 30.0f;
+        actor->unkB8 += (tilt - actor->unkB8) * D_8009935C;
+    } else {
+        if (settle != 2 && actor->unk226) {
+            rate = (u32)actor->unk226 * D_80099360;
+            func_15058EA4(actor, target, rate, target, -rate, speed, -speed);
+        }
+        if (adjust && actor->id != 73 && !(actor->unk22C & 8)) {
+            actor->unkB8 += (actor->y_velocity * -2.5f - actor->unkB8) * D_80099364;
+        }
+    }
+    if (actor->stunned) func_150585F0(actor, 0.05f);
+    else func_15056B08((s32)actor);
+    actor->unk40 = (s16)(actor->unk7A + 0x4000) * 0.005493164f;
+    func_15059140(actor);
+    if (adjust) func_15052760(actor, heading);
+    if (actor->id == 158) actor->unk2E4 = 0;
+    /* The first condition bypasses the channel predicate. */
+    if ((D_800BE616 && D_800C3E78 < D_8008FD90) || func_150535F4(actor) == 0) {
+        func_1502178C(actor, 0, -1);
+    }
 }
 
 void func_15052EF0(struct127 *arg0) {

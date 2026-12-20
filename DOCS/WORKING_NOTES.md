@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor height update - 2026-12-20
+
+[Note 3509](WORKING_NOTES/3509-game-actor-height-direct-match-20261220.md) records the direct 394-word match of `func_150528C8` without guards. Production reached 5,424 / 5,512 (98.40%) overall and 4,751 / 4,839 (98.18%) in Game. All 88 remaining C differences are in Game.
+
 ## Rotated cylinder segment test - 2026-12-20
 
 [Note 3508](WORKING_NOTES/3508-game-cylinder-guarded-match-20261220.md) records the guarded C match of `func_150A3504`. Production reached 5,423 / 5,512 (98.39%) overall and 4,750 / 4,839 (98.16%) in Game. All 89 remaining C differences are in Game.
