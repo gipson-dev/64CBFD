@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment strip recovery - 2026-12-20
+
+[Note 3490](WORKING_NOTES/3490-game-attachment-strip-recovery-20261220.md) records the C recovery and 256 dispatcher comparisons for `func_15197148`. The routine remains unmatched.
+
 ## Particle ribbon renderer - 2026-12-20
 
 [Note 3489](WORKING_NOTES/3489-game-particle-ribbon-guarded-match-20261220.md) records the guarded C match of `func_150B4710`. Production reached 5,417 / 5,512 (98.28%) overall and 4,744 / 4,839 (98.04%) in Game. All 95 remaining C differences are in Game.
