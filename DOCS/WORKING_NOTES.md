@@ -1,5 +1,9 @@
 # Working Notes
 
+## Oriented strip cursor lifetime - 2026-12-20
+
+[Note 3469](WORKING_NOTES/3469-game-strip-cursor-lifetime-20261220.md) documents the stale cursor found in two variants and the nine frame words now checked against the model.
+
 ## Oriented strip component order - 2026-12-20
 
 [Note 3468](WORKING_NOTES/3468-game-strip-component-order-20261220.md) records 24 more matching words for `func_1513FAB4` and all five private stack checks. The study still differs in 216 words.
