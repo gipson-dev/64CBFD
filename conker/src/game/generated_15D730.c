@@ -64,9 +64,132 @@ void *func_151303BC(void *arg0, u8 arg1, s32 arg2) {
     return func_15130374(arg0, arg1, arg2, 0xFF, 0);
 }
 
-s32 func_151303EC() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} Vec151303EC;
+typedef struct {
+    u8 pad[26];
+    s16 life;
+    s32 frame, step;
+    u8 pad36[7], alpha, pad44, sprite;
+    s16 fade, decay, resize;
+    f32 rate, width, height;
+    Vec151303EC pos;
+    u8 pad76[12];
+    Vec151303EC velocity;
+    f32 gravity;
+    u32 flags;
+    u8 pad108[6];
+    s8 update, finish;
+} Particle151303EC;
+typedef struct {
+    u8 count, pad[11];
+} ParticleSprite151303EC;
+extern ParticleSprite151303EC D_80090B64[];
+extern s32 (*D_80089760[])(Particle151303EC *, Vec151303EC *);
+extern void (*D_80089800[])(Particle151303EC *);
+void func_1516972C(void *);
+/* Integrate a particle, advance its fixed-point animation and dispatch its callbacks. */
+void func_151303EC(Particle151303EC *p) {
+    /* Preserve the retail stack offset of the pre-integration position. */
+    u32 reserved;
+    Vec151303EC prev;
+    u8 done = 0;
+
+    s32 value, limit;
+    if (p->flags & 1) {
+        p->life -= D_800BE9E4;
+        if (p->life < 0) {
+            done = 1;
+        }
+    }
+    if (p->flags & 2) {
+        p->velocity.y += p->gravity * D_800BE9A4;
+    }
+    prev = p->pos;
+    if (p->flags & 4) {
+        p->pos.x += p->velocity.x * D_800BE9A4;
+        p->pos.y += p->velocity.y * D_800BE9A4;
+        p->pos.z += p->velocity.z * D_800BE9A4;
+    }
+    if (p->flags & 0x200) {
+        s16 remaining = p->life;
+        if (remaining < p->fade) {
+            value = (s16)(remaining * p->decay);
+            if (value < p->alpha) {
+                p->alpha = value;
+            }
+        }
+    }
+    if ((p->flags & 0x400) && p->life < p->resize) {
+        if (p->flags & 0x800) {
+            value = D_800BE9E4;
+            if (p->flags & 0x80000) {
+                for (; value != 0; value--) {
+                    p->width *= p->rate;
+                }
+            } else if (p->flags & 0x100000) {
+                for (; value != 0; value--) {
+                    p->height *= p->rate;
+                }
+            } else {
+                for (; value != 0; value--) {
+                    p->width *= p->rate;
+                    p->height *= p->rate;
+                }
+            }
+        } else {
+            if (!(p->flags & 0x80000)) {
+                p->height += p->rate * D_800BE9E4;
+            }
+            if (!(p->flags & 0x100000)) {
+                p->width += p->rate * D_800BE9E4;
+            }
+        }
+    }
+    if (!done && p->step) {
+        u8 count = D_80090B64[p->sprite].count;
+
+        /* Retail wraps at the last fractional frame, not at count << 16. */
+        limit = (count << 16) - 1;
+        p->frame += p->step * D_800BE9E4;
+        if (p->frame > limit) {
+            if (p->flags & 16) {
+                done = 1;
+            } else if (p->flags & 8) {
+                p->frame = limit - p->frame % limit;
+                p->step = -p->step;
+            } else {
+                do {
+                    p->frame -= limit;
+                } while (p->frame > limit);
+            }
+        } else if (p->frame < 0) {
+            if (p->flags & 32) {
+                done = 1;
+            } else if (p->flags & 8) {
+                p->frame = (-p->frame) % limit;
+                p->step = -p->step;
+            } else {
+                do {
+                    p->frame += limit;
+                } while (p->frame < 0);
+            }
+        }
+    }
+    if (p->update != -1 && !done) {
+        if (!D_80089760[p->update](p, &prev)) {
+            done = 1;
+        }
+    }
+    if (done) {
+        if (p->finish != -1) {
+            D_80089800[p->finish](p);
+        }
+        func_1516972C(p);
+    }
 }
+
 
 s32 func_15130A9C() {
     return 0;

@@ -1,5 +1,9 @@
 # Documentation
 
+## Particle update - 2026-12-20
+
+[Note 3457](WORKING_NOTES/3457-game-particle-tick-match-20261220.md) records the direct C match of `func_151303EC`. Production reached 5,409 / 5,513 (98.11%) with 104 Game differences remaining.
+
 ## Beam anchor - 2026-12-20
 
 [Note 3456](WORKING_NOTES/3456-game-beam-anchor-match-20261220.md) records the guarded C match of `func_15101378`. Production reached 5,408 / 5,513 (98.10%) with 105 Game differences remaining.
