@@ -1883,8 +1883,153 @@ void func_1511A7C0(u8 *arg0) {
     }
 }
 
-s32 func_1511A838() {
-    return 0;
+extern f32 D_800A3180, D_800A3184;
+s32 func_150ADA20(void);
+extern f32 sqrtf(f32);
+
+typedef struct {
+    u8 *phase;
+    f32 *height, *response, *weight;
+    f32 displacement, amplitude, threshold;
+    u8 angle, step, active, pad1F;
+    s32 material, animation;
+} MeshRippleState;
+
+typedef struct {
+    u8 pad00[0x16];
+    u16 count;
+    u8 pad18[8];
+    Vtx *buffers[2], *base;
+    u8 pad2C[0x10];
+    s32 config;
+    u8 pad40[0x33], flags, pad74[12];
+    MeshRippleState *state;
+    s32 phases;
+} MeshRippleRecord;
+
+void func_1511A838(MeshRippleRecord *mesh) {
+    Vtx *src = mesh->base;
+    Vtx *dst;
+    f32 matrix[4][4];
+    f32 x, y, z;
+    f32 offsetX, offsetZ, inverse, distance, dx;
+    f32 wave;
+    u8 phases[4];
+    u8 *phase;
+    f32 *height, *response, *weight;
+    f32 amplitude = mesh->config & 255;
+    MeshRippleState *state;
+    s32 displacement;
+    f32 limit, dz, decay, delta;
+    u8 angle, previous;
+    s32 i, j;
+
+    if (mesh->state == NULL) {
+        state = mesh->state = (MeshRippleState *)allocate_memory(sizeof(MeshRippleState), 1, 0, 0);
+        phase = state->phase = (u8 *)allocate_memory(mesh->count, 1, 0, 0);
+        height = state->height = (f32 *)allocate_memory(mesh->count * sizeof(f32), 1, 0, 0);
+        response = state->response = (f32 *)allocate_memory(mesh->count * sizeof(f32), 1, 0, 0);
+        weight = state->weight = (f32 *)allocate_memory(mesh->count * sizeof(f32), 1, 0, 0);
+        limit = (mesh->config >> 16) & 0xffff;
+        if (limit == 0.0f) {
+            inverse = 1.0f;
+        } else {
+            inverse = 1.0f / limit;
+        }
+        /* Keep both random draws per vertex, even though the second pass replaces the first. */
+        for (i = 0; i < mesh->count; i++) {
+            phase[i] = (u32)func_150ADA20() % 255;
+            dx = src[i].v.ob[0];
+            dz = src[i].v.ob[2];
+            dx *= dx;
+            dz *= dz;
+            distance = sqrtf(dx + dz);
+            weight[i] = (limit - distance) * inverse;
+            response[i] = (limit - distance * D_800A3180) * inverse;
+            if (response[i] < 0.0f) {
+                response[i] = 0.0f;
+            }
+        }
+        for (i = 0; i < mesh->count; i++) {
+            /* The last copy of a coincident vertex sets the phase for the whole group. */
+            phase[i] = func_150ADA20();
+            for (j = 0; j < mesh->count; j++) {
+                if (src[i].v.ob[0] == src[j].v.ob[0] && src[i].v.ob[1] == src[j].v.ob[1] &&
+                    src[i].v.ob[2] == src[j].v.ob[2]) {
+                    phase[j] = phase[i];
+                }
+            }
+        }
+        state->displacement = 0.0f;
+        state->active = 0;
+        for (i = 0; i < mesh->count; i++) {
+            height[i] = 0.0f;
+        }
+        state->material = 0;
+        state->animation = 0;
+    }
+    state = mesh->state;
+    phase = state->phase;
+    height = state->height;
+    response = state->response;
+    weight = state->weight;
+    if ((mesh->flags & 3) == 3) {
+        func_1511A7C0((u8 *)mesh);
+        mesh->flags &= ~3;
+    }
+    if (state->active) {
+        previous = state->angle;
+        state->angle += state->step * D_800BE9E4;
+        decay = state->amplitude < state->threshold ? 0.5f : D_800A3184;
+        /* Decay once when the phase wraps or passes the half-cycle boundary. */
+        if (state->angle < previous || (state->angle > 128 && previous <= 128)) {
+            state->amplitude *= decay;
+        }
+        wave = func_15048A40(state->angle);
+        state->displacement = state->amplitude * wave;
+        if (state->amplitude <= 3.0f) {
+            state->displacement = 0.0f;
+            state->active = 0;
+        }
+        for (i = 0; i < mesh->count; i++, response++) {
+            delta = state->displacement - height[i];
+            height[i] += delta * *response;
+        }
+    }
+    func_1511490C(matrix, (u8 *)mesh);
+    dst = mesh->buffers[D_800BE9C0];
+    phases[0] = mesh->phases & 255;
+    phases[1] = (mesh->phases >> 8) & 255;
+    phases[2] = (mesh->phases >> 16) & 255;
+    phases[3] = mesh->phases >> 24;
+    displacement = 0;
+    for (i = 0; i < mesh->count; i++, dst++, src++) {
+        /* Pinned vertices still receive the mesh transform. */
+        if (!(dst->v.flag & 0x4000)) {
+            angle = phase[i] + phases[phase[i] & 3];
+            if (phase[i] & 128) {
+                angle = -angle;
+            }
+            offsetX = func_15048A40(angle) * amplitude;
+            offsetZ = func_150489B0(angle) * amplitude;
+            if (state->active) {
+                displacement = height[i] * weight[i];
+            }
+            func_150A7960(matrix, src->v.ob[0] + offsetX, src->v.ob[1] + displacement,
+                          src->v.ob[2] + offsetZ, &x, &y, &z);
+        } else {
+            func_150A7960(matrix, src->v.ob[0], src->v.ob[1], src->v.ob[2], &x, &y, &z);
+        }
+        dst->v.ob[0] = x;
+        dst->v.ob[1] = y;
+        dst->v.ob[2] = z;
+    }
+    phases[0]++;
+    phases[1] += 2;
+    phases[2] += 3;
+    phases[3] += 4;
+    mesh->phases = ((u32)phases[3] << 24) | (phases[1] << 8) | (phases[2] << 16) | phases[0];
+    func_1511A494((u8 *)mesh, &state->material, &state->animation);
 }
 
 s32 func_150ADA20(void);

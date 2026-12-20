@@ -1,5 +1,9 @@
 # Update Log
 
+## Mesh ripple callback - 2026-12-20
+
+[Note 3529](WORKING_NOTES/3529-game-mesh-ripple-match-20261220.md) covers `func_1511A838`. IDO matches 381 of 446 words directly and 65 guarded adjustments complete the match. Production matches 5,434 / 5,512 (98.58%) overall and 4,761 / 4,839 (98.39%) in Game. All 78 remaining differences are in Game.
+
 ## Three-axis travel and sound callback - 2026-12-20
 
 [Note 3528](WORKING_NOTES/3528-game-three-axis-travel-direct-match-20261220.md) records a direct 428-word IDO match for `func_1511575C`. Production matches 5,433 / 5,512 (98.57%) overall and 4,760 / 4,839 (98.37%) in Game. All 79 remaining differences are in Game.
