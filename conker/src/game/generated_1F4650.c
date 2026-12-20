@@ -6,7 +6,7 @@ s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
 s32 func_151451F0(struct17 *, struct17 *, struct17 *, f32, f32,
     struct17 *, struct17 *, f32 *, f32 *);
 s32 func_151C87E0(u8 *actor, u8 *owner);
-s32 func_151C899C();
+void func_151C899C(u8 *actor, u8 *owner);
 extern f32 D_800AAC70, D_800AAC74, D_800AAC78;
 u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
 void *memcpy(void *, const void *, size_t);
@@ -316,7 +316,7 @@ void func_151C86AC(u8 *owner, u8 *event, u8 eventCode) {
         if ((state[0x86] & 0x10) &&
                 *(s32 *)(state + 0x28) == *(s32 *)(event + 4) &&
                 func_151C87E0((u8 *)*(s32 *)event, *ownerHome) != 0) {
-            func_151C899C(*(s32 *)event, *ownerHome);
+            func_151C899C((u8 *)*(s32 *)event, *ownerHome);
             return;
         }
         return;
@@ -403,8 +403,110 @@ s32 func_151C87E0(u8 *actor, u8 *owner) {
     return 0;
 }
 
-s32 func_151C899C() {
-    return 0;
+f32 func_150ADA68(void);
+u32 func_150ADA20(void);
+void func_150E7FEC(f32, u8, s16 *, f32 *, u32, s32, s32, s32, s32, s32, u8, s32);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+typedef struct { s16 vertices[9]; } ContactVertices;
+typedef struct { u8 pad[90]; ContactVertices first,second; u8 gap[22],index; } SegmentState151C899C;
+typedef struct {
+    struct17 direction;
+    ContactVertices surface;
+    f32 radius;
+    s32 kind, count;
+    struct17 point;
+    f32 params[6];
+    s32 steps, variants;
+    f32 values[4];
+    s16 settings[6];
+    u8 flags;
+} ContactBurst;
+typedef struct { u8 kind, pad; s16 duration; u8 mode, active; s8 index; } ContactCue;
+extern f32 D_800AAC58,D_800AAC5C,D_800AAC60,D_800AAC64,D_800AAC68,D_800AAC6C;
+extern s32 D_800AAC30[];
+void func_1514FBFC(ContactBurst *, u8, s32);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+void func_15164F0C(u8, u8, s32, u8, s32);
+u8 *func_151D8868(u8 *, s32, u8, s32);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+s32 func_1000EC24(struct251 *, s32, s32 *, struct11 *, struct04 *, s32 *, u16 *);
+u16 func_1000FA64(u16,s16,s16,s16,s32,u16,s16,s32,void *,s32,s32,s32);
+
+/* Emit paired surface effects and positional sounds as the segment expires. */
+void func_151C899C(u8 *actor, u8 *owner) {
+    SegmentState151C899C *const state = (SegmentState151C899C *)(owner + 0x110);
+    ContactBurst burst;
+    Header2 point;
+    Header flash;
+    ContactCue cue;
+
+    burst.radius = D_800AAC58;
+    burst.params[0] = D_800AAC5C;
+    burst.params[1] = D_800AAC60;
+    burst.params[2] = 30.0f;
+    burst.params[3] = 83.0f;
+    burst.kind = 5;
+    burst.count = 3;
+    burst.steps = 5;
+    burst.variants = 4;
+    burst.settings[0] = 18;
+    burst.settings[1] = 9;
+    burst.settings[2] = 100;
+    burst.settings[3] = 100;
+    burst.settings[4] = 12;
+    burst.settings[5] = 15;
+    burst.flags = 0;
+    burst.params[4] = 211.0f;
+    burst.params[5] = 150.0f;
+    burst.values[0] = 21.0f;
+    burst.values[1] = D_800AAC64;
+    burst.values[2] = D_800AAC68;
+    burst.values[3] = D_800AAC6C;
+    burst.point = *((struct17 *)(owner + 0x34));
+    burst.direction = *(struct17 *)(owner + 0x4C);
+    burst.surface = *(ContactVertices *)(owner + 0x16A);
+    func_1514FBFC(&burst, owner[12], owner[1]);
+    burst.point = *((struct17 *)(owner + 0x40));
+    burst.direction.unk0 = -*(f32 *)(owner + 76);
+    burst.direction.unk4 = -*(f32 *)(owner + 80);
+    burst.direction.unk8 = -*(f32 *)(owner + 84);
+    burst.surface = state->second;
+    func_1514FBFC(&burst, owner[12], owner[1]);
+
+    point.unk0 = *(f32 *)(owner + 52);
+    point.unk4 = *(f32 *)(owner + 56);
+    point.unk8 = *(f32 *)(owner + 60);
+    flash.unk0 = 3;
+    flash.unk1 = -1;
+    flash.unk2 = func_150ADA20() % 9 + 17;
+    flash.unk4 = 0;
+    func_151602C0(&flash, &point, func_150ADA20() % 9 + 5, 255, 89, 0, 255, 0, 0, owner[12], owner[1]);
+
+    point.unk0 = *(f32 *)(owner + 64);
+    point.unk4 = *(f32 *)(owner + 68);
+    point.unk8 = *(f32 *)(owner + 72);
+    func_151602C0(&flash, &point, func_150ADA20() % 9 + 5, 255, 89, 0, 255, 0, 0, owner[12], owner[1]);
+    func_150E7FEC(func_150ADA68() * 101.0f + 55.0f, func_150ADA20() % 66 + 190,
+                  state->first.vertices, &((struct17 *)(owner + 0x34))->unk0, -1, 1, 1, 0, 0, 0, owner[12], 0);
+    func_150E7FEC(func_150ADA68() * 101.0f + 55.0f, func_150ADA20() % 66 + 190,
+                  state->second.vertices, &((struct17 *)(owner + 0x40))->unk0, -1, 1, 1, 0, 0, 0, owner[12], 0);
+
+    if (actor) {
+        func_15164F0C(2, (*(u8 **)(actor + 792))[573], 0, owner[12], owner[1]);
+        cue.kind = 1;
+        cue.duration = 40;
+        cue.active = 1;
+        cue.mode = 8;
+        cue.index = -1;
+        func_151D8868((u8 *)&cue, 0, 255, 0);
+    }
+    if (actor) func_1505D024((struct127 *)actor, D_800AAC30[state->index], 0, -1);
+
+    func_10010F88(757, 32767, func_150ADA20() % 500, 0, 0,
+                  *(f32 *)(owner + 52), *(f32 *)(owner + 56), *(f32 *)(owner + 60), 2000, 2200);
+    func_1000FA64(758, *(f32 *)(owner + 64), *(f32 *)(owner + 68), *(f32 *)(owner + 72),
+                  32767, 2200, 2000, (s32)func_1000EC24, (void *)5, 0, 0, func_150ADA20() % 500);
+    func_1516972C(owner);
 }
 
 /* Construct a segment child and attach its owner on success. */
