@@ -65,7 +65,6 @@ void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
 void func_15138120(struct102 *, s32, u8);
 struct ActorEffectSurface;
 void func_151382E0(Position161520 *, s32, struct ActorEffectSurface *, u8, s32);
-s32 func_15138424();
 s32 func_151389A8(ReboundEffect161520 *, f32, f32, f32, f32, s32);
 void func_15138BC0(struct102 *actor, u8 group, s32 context);
 s32 func_15138C80();
@@ -977,9 +976,144 @@ void func_151382E0(Position161520 *position, s32 type, struct ActorEffectSurface
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15138424.s. */
-s32 func_15138424() {
-    return 0;
+typedef struct {
+    int items[2];
+} PartTable161520_2;
+typedef struct {
+    int items[3];
+} PartTable161520_3;
+typedef struct {
+    int items[4];
+} PartTable161520_4;
+extern PartTable161520_3 D_800A4118;
+extern PartTable161520_3 D_800A4124;
+extern PartTable161520_4 D_800A4130;
+extern PartTable161520_4 D_800A4140;
+extern PartTable161520_2 D_800A4150;
+extern PartTable161520_2 D_800A4158;
+
+typedef struct {
+    f32 size, drag, width, height;
+    Position161520 axis, scale, position, velocity, spin;
+    f32 angle;
+    s32 value;
+    s16 life, id;
+    u8 flag;
+    s32 data;
+    u8 bytes[12];
+    u8 *owner;
+    u8 group;
+    s16 first, last;
+
+} PointSpawn161520;
+typedef struct {
+    u8 pad[12];
+    u16 id;
+    u8 mode, unused;
+} SurfaceType161520;
+extern s32 D_800A4018, D_800A4028, D_800A4038;
+extern f32 D_800A4844, D_800A4848, D_800A484C, D_800A4850, D_800A4854, D_800A4858, D_800A485C, D_800A4860,
+    D_800A4864, D_800A4868;
+void func_1503F404(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+
+void func_15143794(s16, s16, f32, Position161520 *);
+void *func_1513264C(void *, s32, s32, void *, s32, u8, s32);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+
+/* Emit the point effect, then add the matching attachment or each unmasked part. */
+void func_15138424(struct102 *source, Position161520 *position, s32 type, struct ActorEffectSurface *surface,
+                   u8 group, s32 context) {
+    Position161520 axis;
+    SurfaceType161520 *desc;
+    PointSpawn161520 e;
+    Position161520 a, b;
+
+    func_1503F404(*(u8 **)((u8 *)source + 468) + 768, &a.x, &a.y, &a.z, &axis.x, &axis.y, &axis.z, &b.x, &b.y,
+                  &b.z);
+    desc = (SurfaceType161520 *)((u8 *)&D_800A3FD8 + type * 16);
+    e.scale.x = 1.0f;
+    e.size = 20.0f;
+    e.drag = D_800A4844;
+    if (desc->mode == 1) {
+        e.scale.y = 1.0f;
+    } else {
+        e.scale.y = 0.0f;
+    }
+    if (desc->mode == 2) {
+        e.scale.y = 2.0f;
+    }
+    e.scale.z = 1.0f;
+    e.value = 14825;
+    e.spin.y = 0;
+    e.life = (u32)func_150ADA20() % 51 + 250;
+    e.id = desc->id;
+    e.width = e.height = ((*(f32 *)((u8 *)source + 332) + *(f32 *)((u8 *)source + 336)) * 0.5f) *
+                         ((void *)desc == &D_800A40C8 ? D_800A4848 : 1.0f);
+    e.angle = (func_150ADA68() * 292.0f + D_800A484C) * D_800A4850;
+    e.position = *position;
+    {
+
+        /* IDO evaluates the two angle draws before the speed draw. */
+        func_15143794(func_150ADA20() & 255, (u32)func_150ADA20() % 21 - 83, func_150ADA68() * 8.0f + 9.0f,
+                      &e.velocity);
+    }
+    e.axis = axis;
+    e.spin.x = (func_150ADA68() * D_800A4854 + D_800A4858) * D_800A485C;
+    e.spin.z = (func_150ADA68() * D_800A4860 + D_800A4864) * D_800A4868;
+    e.flag = 0;
+    e.data = 0;
+    e.bytes[0] = 255;
+    e.bytes[1] = 13;
+    e.bytes[2] = 0;
+    e.bytes[3] = 8;
+    e.bytes[4] = 0;
+    e.bytes[5] = 0;
+    e.bytes[6] = 0;
+    e.bytes[7] = 0;
+    e.bytes[8] = 2;
+    e.bytes[10] = 1;
+    e.owner = (u8 *)source;
+    e.group = ((u8 *)source)[59];
+    e.first = 12;
+    e.last = 21;
+    func_1513264C(&e, 3, 255, surface, 0, group, context);
+    if ((void *)desc == &D_800A4018) {
+        /* Stop at the first attached part. */
+        PartTable161520_3 keys = D_800A4118;
+        u8 i = 0, found = 0;
+        for (; i < 3 && !found;) {
+            if (func_1503195C((struct127 *)source, keys.items[i], 0)) {
+                found = 1;
+            } else {
+                i++;
+            }
+        }
+        if (found) {
+            PartTable161520_3 ids = D_800A4124;
+            e.id = ids.items[i];
+            func_15132A4C(&e, 3, 255, 0, group, context);
+        }
+    } else if ((void *)desc == &D_800A4028) {
+        PartTable161520_4 masks = D_800A4130;
+        u8 i;
+        PartTable161520_4 ids = D_800A4140;
+        for (i = 0; i < 4; i++) {
+            if (!(*(s32 *)((u8 *)source + 148) & masks.items[i])) {
+                e.id = ids.items[i];
+                func_15132A4C(&e, 3, 255, 0, group, context);
+            }
+        }
+    } else if ((void *)desc == &D_800A4038) {
+        PartTable161520_2 masks = D_800A4150;
+        u8 i;
+        PartTable161520_2 ids = D_800A4158;
+        for (i = 0; i < 2; i++) {
+            if (!(*(s32 *)((u8 *)source + 148) & masks.items[i])) {
+                e.id = ids.items[i];
+                func_15132A4C(&e, 3, 255, 0, group, context);
+            }
+        }
+    }
 }
 
 

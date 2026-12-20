@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor point effects - 2026-12-19
+
+[Note 3433](WORKING_NOTES/3433-game-actor-point-effects-match-20261219.md) records the direct C match of `func_15138424`. Production reached 5,385 / 5,513 (97.68%) with 128 Game differences remaining.
+
 ## MP3 granule dispatch - 2026-12-19
 
 [Note 3432](WORKING_NOTES/3432-game-mp3-granule-match-20261219.md) records the direct C match of `func_151F78B4`. Production reached 5,384 / 5,513 (97.66%) with 129 Game differences remaining.
