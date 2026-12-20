@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension switch - 2026-12-20
+
+[Note 3472](WORKING_NOTES/3472-game-actor-dimension-retail-tables-20261220.md) records a 317-word private draft of `func_1507C3E0` with all 122 retail table destinations and 8,192 successful guest comparisons. The body still differs in 249 words.
+
 ## Oriented strip caller execution - 2026-12-20
 
 [Note 3471](WORKING_NOTES/3471-game-strip-caller-execution-20261220.md) records 126 caller executions and 34 matching words across both privately repaired wrappers. No production count change.
