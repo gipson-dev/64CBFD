@@ -20,8 +20,8 @@ extern u8 D_8008FE30;
 s32 func_151DD9E4();
 void func_151E7EF8(void);
 
-/* Generated placeholder declarations. */
-s32 func_15006590();
+/* Save page operations. */
+void func_15006590(s32 page);
 void func_15006BEC(s32 slot);
 void func_1500707C(s32 slot);
 void func_15007168(void);
@@ -44,10 +44,154 @@ void func_150064E0(void) {
     D_800D2E45 = 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_33990/func_15006590.s. */
-s32 func_15006590() {
-    return 0;
+typedef struct {
+    s32 time;
+    u32 value;
+    s32 generation;
+    s8 level;
+    u8 progress;
+    s8 page;
+    u8 pad;
+} SaveSummary33990;
+
+extern u8 *D_800BE3F0;
+extern u32 D_800BE3E4;
+extern s64 __ll_lshift(s64, s64);
+void *func_1502B5C8(s32 *, u32, ...);
+#define SAVE_SUMMARY(n) (((SaveSummary33990 *)&D_800BE3F8)[n])
+
+/* Read one EEPROM page. During the four-page scan, keep each slot's newest
+ * generation and retain the progress bitmap with the highest bit count. */
+void func_15006590(s32 page) {
+    u64 mask;
+    s32 i, j;
+    u8 *in, *p;
+    u8 byte, bit;
+    s32 count;
+
+    u8 val;
+    s32 block;
+    u16 checksum;
+    s32 progress;
+    u8 slot;
+    s32 generation;
+    u8 old[27];
+
+    for (i = 0; i < 27; i++) {
+        old[i] = ((u8 *)D_800D2E4C)[i];
+    }
+    if (!D_800BE3F0) {
+        D_800BE3F0 = (u8 *)func_1502B5C8(NULL, 1, 7) + 8;
+    }
+    osWritebackDCache(D_800BE358, 128);
+    osInvalDCache(D_800BE358, 128);
+    block = (page << 4) + 4;
+    func_151DD3A0(&D_800BE900, block, D_800BE358, 128);
+    in = D_800BE358;
+    checksum = 204;
+    for (i = 2; i < 128; i++) {
+        checksum += in[i] << (i & 3);
+    }
+    in += 2;
+    i = 0;
+    if (checksum != *(u16 *)D_800BE358) {
+        func_150064E0();
+        if (D_800BE3DC >= 0 && D_80082BC0) {
+            for (i = 0; i < 27; i++) {
+                ((u8 *)D_800D2E4C)[i] = old[i];
+            }
+        }
+        if (block == 52) {
+            D_80082BC0 = 0;
+        }
+        return;
+    }
+    slot = *in++;
+    generation = (u32)*in++ << 24;
+    generation |= *in++ << 16;
+    generation |= *in++ << 8;
+    generation |= *in++;
+    do {
+        ((u8 *)D_800D2E4C)[i] = *in++;
+        i++;
+    } while (i < 27);
+    p = D_800D2E60;
+    do {
+        *p++ = *in++;
+    } while (p < D_800D2E60 + 9);
+    D_800BE3DF = *in++;
+    D_800BE3E0 = *in++;
+    D_800BE3E4 = *in++ << 8;
+    D_800BE3E4 |= *in++;
+    func_15085710(0, 9, D_800BE3E4);
+    count = (u32)*in++ << 24;
+    count |= *in++ << 16;
+    count |= *in++ << 8;
+    count |= *in++;
+    D_800BE3E8 = count;
+    /* Fields are packed most significant bit first and can span bytes. */
+    byte = *in++;
+    bit = 128;
+    for (i = 0; i < 69; i++) {
+        D_800C3A60[i] = 0;
+        mask = __ll_lshift(1, D_800BE3F0[i] - 1);
+        for (j = 0; j < D_800BE3F0[i]; j++) {
+            if (byte & bit) {
+                D_800C3A60[i] |= mask;
+            }
+            if (bit == 1) {
+                byte = *in++;
+                bit = 128;
+            } else {
+                bit >>= 1;
+            }
+            mask >>= 1;
+        }
+    }
+    if (D_80082BC0 && slot < 3) {
+        ((u8 *)&D_800BE3D8)[page] = slot;
+
+        if (SAVE_SUMMARY(slot).generation < generation) {
+            progress = 0;
+            for (i = 0; i < 27; i++) {
+                {
+                    val = ((u8 *)D_800D2E4C)[i];
+                    for (j = 8; j > 0; j--) {
+                        if (val & 1) {
+                            progress++;
+                        }
+                        val >>= 1;
+                    }
+                }
+            }
+            SAVE_SUMMARY(slot).time = D_800BE3E8;
+            SAVE_SUMMARY(slot).progress = progress;
+            SAVE_SUMMARY(slot).level = *(s8 *)&D_800BE3DF;
+            SAVE_SUMMARY(slot).value = D_800BE3E4;
+            SAVE_SUMMARY(slot).page = page;
+            SAVE_SUMMARY(slot).generation = generation;
+            if ((u8)progress >= D_800BE3DC) {
+                D_800BE3DC = (u8)progress;
+                if (D_800D2E60[8] & 32) {
+                    D_800BE3DE = 1;
+                }
+            } else {
+                for (i = 0; i < 27; i++) {
+                    ((u8 *)D_800D2E4C)[i] = old[i];
+                }
+            }
+        } else {
+            for (i = 0; i < 27; i++) {
+                ((u8 *)D_800D2E4C)[i] = old[i];
+            }
+        }
+    }
+    if (block == 52) {
+        D_80082BC0 = 0;
+    }
 }
+#undef SAVE_SUMMARY
+
 typedef struct {
     u8 reserved[8];
     s32 generation;

@@ -68122,3 +68122,16 @@ generated_B21B0,func_15084D70,0x3A0,0x8FB9009C,0xAFB8009C,-,-,Schedule independe
 generated_B21B0,func_15084D70,0x3A4,0xAFA000A0,0x8FB9009C,-,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
 generated_B21B0,func_15084D70,0x3A8,0x25290000,0xA0D901B0,R_MIPS_LO16:D_800BE616,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
 generated_B21B0,func_15084D70,0x3AC,0xA0D901B0,0xAFA000A0,-,-,Schedule independent spawn setup and multiplayer address reload around unchanged branch delays,,,false
+game_33990,func_15006590,0x0CC,0x240400CC,0x240200CC,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x0E8,0x008E2021,0x004E1021,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x0EC,0x2AA10080,0x304FFFFF,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x0F0,0x308FFFFF,0x2AA10080,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x0F8,0x01E02025,0x01E01025,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x240,0x24420000,0x24630009,R_MIPS_LO16:D_800D2E60,R_MIPS_LO16:D_800D2E60,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x244,0x24630009,0x24420000,R_MIPS_LO16:D_800D2E60,R_MIPS_LO16:D_800D2E60,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x3E4,0x93A2007F,0x93A3007F,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x3EC,0x28410003,0x28610003,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x408,0x0002C900,0x0003C900,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x410,0xA0220000,0xA0230000,R_MIPS_LO16:D_800BE3D8,R_MIPS_LO16:D_800BE3D8,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x4E8,0xA0A9000E,0xACA80008,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false
+game_33990,func_15006590,0x4EC,0xACA80008,0xA0A9000E,-,-,Preserve EEPROM checksum and slot registers and independent instruction order,,,false

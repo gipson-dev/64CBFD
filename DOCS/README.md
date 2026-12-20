@@ -1,5 +1,9 @@
 # Documentation
 
+## EEPROM page reader - 2026-12-20
+
+[Note 3459](WORKING_NOTES/3459-game-eeprom-reader-match-20261220.md) records the guarded match of `func_15006590`. Production reached 5,411 / 5,513 (98.15%) with 102 Game differences remaining.
+
 ## Actor placement - 2026-12-20
 
 [Note 3458](WORKING_NOTES/3458-game-actor-placement-match-20261220.md) records the guarded match of `func_15084D70`. Production reached 5,410 / 5,513 (98.13%) with 103 Game differences remaining.
