@@ -1,5 +1,9 @@
 # Documentation
 
+## Multiplayer match setup - 2026-12-19
+
+[Note 3436](WORKING_NOTES/3436-game-multiplayer-match-setup-match-20261219.md) records the guarded C match of `func_151E2834`. Production reached 5,388 / 5,513 (97.73%) with 125 Game differences remaining.
+
 ## Multiplayer roster - 2026-12-19
 
 [Note 3435](WORKING_NOTES/3435-game-multiplayer-roster-match-20261219.md) records the direct C match of `func_151E0B70`. Production reached 5,387 / 5,513 (97.71%) with 126 Game differences remaining.

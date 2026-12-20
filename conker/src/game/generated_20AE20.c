@@ -1,10 +1,11 @@
 #include <ultra64.h>
 
 extern s8 D_80087260, D_8008FD8C, D_8008FD90, D_800BE3DF;
-extern u8 D_80087270[], D_800BE618, D_800D23A8, D_800E0B94;
+extern s8 D_80087270[];
+extern u8 D_800BE618, D_800D23A8, D_800E0B94;
 extern u8 D_800D2E40, D_800BE3E0, D_800E0B99, D_800E0BB1;
-extern s16 D_8008FDBC;
-extern s32 D_8008FD94;
+extern u16 D_8008FDBC;
+extern s8 D_8008FD94;
 extern u32 D_800E9D00;
 void func_1501C730(s32, s32, s32, s32, s32);
 void func_151E7EF8(void);
@@ -749,7 +750,7 @@ extern s8 D_8008FE40, D_8008FE44[], D_8008FDA0;
 extern s8 D_800AB691[], D_800AB692[], D_8008FEE3[];
 extern s8 D_800AB74C[][4];
 extern char D_800AB858[], D_800AB85C[], D_800AB860[];
-s32 func_151E2834();
+void func_151E2834(void);
 void func_151E4314(void);
 
 void func_151E1214(void) {
@@ -976,11 +977,247 @@ s32 func_151E24F0(s32 *output) {
     return 0;
 }
 
-s32 func_151E2834() {
-    return 0;
+extern s8 D_80087264;
+extern s8 D_80087268;
+extern s32 D_8008FD78;
+extern s8 D_8008FD7C;
+extern s8 D_8008FD88;
+extern s8 D_8008FD9C;
+extern s8 D_8008FE48[]; /* Roster slots 4 through 15. */
+extern s8 D_8008FF37[];
+extern s16 D_800AB77C[];
+extern s16 D_800AB790[];
+extern s8 D_800BEAC0;
+extern s8 D_800D2130;
+extern s16 D_800D2132;
+extern s16 D_800E0AA0[];
+extern u8 D_800E0AA8;
+extern s8 D_800E0AA9;
+extern s8 D_800E0AAA;
+extern s8 D_800E0AB0[];
+extern s8 D_800E0AD0[32];
+extern s8 D_800E0BB8[16];
+extern s8 D_800E0BD0;
+extern s16 D_800E0C10[];
+extern s32 D_800E0C18[];
+extern s8 D_800E0C20;
+extern u16 D_8008FDC0;
+extern s8 D_8008FD70, D_800E0AC0[];
+s32 func_150ADA20(void);
+
+/* Apply the selected rules, assign characters and teams, then launch the match. */
+void func_151E2834(void) {
+    s32 index;
+    s32 mask;
+    s32 limit;
+    s32 scene;
+    s32 startSlot;
+    s32 playerMask;
+    s32 value;
+    s8 *rules;
+    s8 *roster;
+    s8 *teams;
+    rules = (D_8008FDD4[66] * 0xA) + D_800AB68C;
+    if (D_800E0BE0[3] < 3) {
+        D_800E0BE0[3] = 0;
+    }
+    /* Move the roster and team entries together when removing temporary slots. */
+    if (D_8008FD9C != 0) {
+        index = D_8008FD70;
+        if (index) {
+            limit = 16 - index;
+            roster = D_8008FE44;
+            teams = D_800E0C00;
+            value = index + index;
+            for (; index < limit; value++, index++) {
+                D_8008FE44[index] = roster[value];
+                teams[index] = D_800E0C00[value];
+            }
+        }
+    }
+    D_8008FD9C = 0;
+    D_8008FD70 = 0;
+    func_15017790();
+    D_800BE3E4 = 0;
+    bzero(D_8008FDD4 + 0x66, 0x30);
+    bzero(D_8008FDD4 + 0x46, 0x20);
+    bzero(D_800E0AD0, 0x20);
+    D_800BEAC1 = 0;
+    D_800BEAC0 = 0;
+    D_800E0B94 = 0;
+    D_8008FDA8 = -1;
+    D_80084060[1] = 255;
+    D_80084060[2] = 255;
+    D_80084060[3] = 255;
+    scene = (s32)(*(s16 *)((char *)(rules) + 0x2));
+    D_8008FDC8 = rules[5] < 0;
+
+    /* Apply the rule flags before setting up the four local controllers. */
+    index = D_800AB754[rules[4]];
+    D_8008FDC0 = D_800AB77C[rules[4]];
+    D_8008FDBC = D_800AB790[rules[4]] | 1;
+    if (index & 0x80000) {
+        D_800D23A8 = D_800E0BE0[19];
+    } else {
+        D_800D23A8 = 0;
+    }
+    if (index & 8) {
+        D_8008FD78 = D_800E0BE0[3] * 0xE10;
+    } else {
+        D_8008FD78 = 0;
+    }
+    if (index & 0x10000) {
+        D_800E0BD0 = D_800E0BE0[16];
+    } else {
+        D_800E0BD0 = 2;
+    }
+    if ((index & 4) && (D_8008FD78 == 0)) {
+        D_8008FDC0 = (u16)D_8008FDC0 | 2;
+        D_8008FDBC = (u16)D_8008FDBC & 0xFFFE;
+    }
+    if (D_8008FDC0 & 0x80) {
+        D_8008FDC0 |= 0x1000;
+    }
+    if ((index & 0x20000) && D_800E0BE0[17]) {
+        D_8008FDC0 |= 0x20;
+    }
+    if ((D_8008FDC0 & 0x100) && D_8008FD78) {
+        D_8008FDC0 &= 0xFEFF;
+        D_8008FDC0 |= 0x200;
+    }
+    D_80087260 = D_800E0BE0[2];
+    D_800D2130 = 3;
+    D_80087264 = 0;
+    D_800D2132 = 0;
+    D_80087268 = D_800E0BE0[4];
+    if (D_800E0BE0[3] >= 3) {
+        D_80087260 = 0x63;
+    }
+    if (rules[8] == 8) {
+        for (index = 0; index < 16; index++) D_80087270[index] = 8;
+        D_8008FD70 = func_151E24F0(0);
+    }
+    /* The first four slots also supply local controller assignments. */
+    playerMask = 1;
+    D_8008FD88 = 1;
+    value = D_8008FE44[1];
+    if (value != -1) {
+        playerMask = 3;
+        D_80084060[1] = (s8)value;
+        D_8008FD88 += 1;
+    }
+    index = 4; roster = D_8008FE48;
+    mask = D_8008FE44[2];
+    if (mask != -1) {
+        playerMask |= 4;
+        D_8008FD88 += 1;
+        D_80084060[2] = (s8)mask;
+    }
+    value = D_8008FE44[3];
+    if (value != -1) {
+        playerMask |= 8;
+        D_80084060[3] = (s8)value;
+        D_8008FD88 += 1;
+    }
+    for (; index < 16; index++, roster++) {
+        if (*roster != -1) {
+            playerMask |= 1 << index;
+            D_8008FD88 += 1;
+        }
+    }
+    if (rules[8] != 8) {
+        startSlot = 0;
+        if (D_800E0B8C) {
+            for (index = 0; D_8008FE44[index] >= 0 && index != 4; index++) {
+                D_80087270[index] = D_800AB57C[D_800E0B90[index]].setup_id;
+            }
+            startSlot = index;
+        } else {
+            startSlot = 0;
+        }
+        for (index = startSlot; index < 16; index++) {
+            D_80087270[index] = rules[8];
+            value = D_8008FDD4[66];
+            if (value == 7) {
+                if (D_8008FE44[index] < -1) {
+                    D_80087270[index] = 0xB;
+                }
+            } else {
+                if (value == 2) {
+                    if (D_800E0C00[index] == 0) {
+                        D_80087270[index] = 0xB;
+                    }
+                } else if (8 == value) {
+                    if (D_800E0C00[index] != 0) {
+                        D_80087270[index] = 3;
+                    } else {
+                        D_80087270[index] = (func_150ADA20() & 0xF) + 0x11;
+                    }
+                } else if ((D_800E0C00[index] != 0) && (rules[8] == 4)) {
+                    D_80087270[index] = 3;
+                } else if ((D_8008FE44[index] < -1) && (rules[8] == 0xB)) {
+                    D_80087270[index] = (index & 3) + 0xC;
+                }
+            }
+        }
+    }
+    D_800E0B99 = 2;
+    D_8008FD90 = 0;
+    D_800E0AA8 = 0;
+    /* Count human players and collect their team bits. */
+    index = 0;
+    D_8008FD8C = D_8008FD88;
+    if (D_8008FD88 > 0) {
+        do {
+            if (D_8008FE44[index] >= 0) {
+                D_8008FD90 += 1;
+                D_800E0AA8 |= 1 << (s32)(D_800E0C00[index]);
+            }
+            index += 1;
+        } while (index < D_8008FD88);
+    }
+    D_8008FD94 = D_8008FD90;
+    D_800BE618 = D_8008FD8C;
+    bzero(D_800E0BB8, 0x10);
+    D_800E0AAA = -1;
+    D_800E0AA9 = 4;
+    for (index = 0; index < 16; index++) {
+        D_800E0AB0[index] = -1;
+        D_800E0AC0[index] = 0;
+    }
+    /* Reserve human teams and give CPU players the next unused team. */
+    mask = 0;
+    if (D_8008FDC8 != 0) {
+        limit = 0;
+        D_800E0AA9 = D_8008FD8C;
+        for (index = 0; index < D_8008FD88; index++) {
+            if (D_8008FE44[index] >= 0) {
+                D_800E0C00[index] = D_8008FE44[index];
+                mask |= 1 << D_800E0C00[index];
+            } else {
+                while (mask & (1 << limit)) {
+                    limit++;
+                }
+                D_800E0C00[index] = limit;
+                mask |= 1 << limit;
+                limit++;
+            }
+        }
+    }
+    D_800E0C10[0] = -1;
+    D_800E0C10[1] = -1;
+    D_800E0C18[0] = -1;
+    D_800E0C18[1] = -1;
+    D_800E0AA0[0] = 0;
+    D_800E0AA0[1] = 0;
+    func_151E7EF8();
+    D_800E0C20 = 0;
+    D_800D2E40 = 0;
+    D_8008FD7C = (s8)D_80087270[0];
+    func_1501C730(6, scene, 0U, D_8008FF37[D_8008FD88], playerMask);
 }
 
-extern u8 D_8008FDB4, D_8008FF04, D_800DD2C0, D_800E0BD1, D_8008FD70;
+extern u8 D_8008FDB4, D_8008FF04, D_800DD2C0, D_800E0BD1;
 extern s8 D_8008FF00, D_8008FDA8;
 extern u8 D_800D18A8;
 extern s16 D_8008FDAC;
@@ -1027,7 +1264,7 @@ void func_151E30C4(void) {
     D_8008FD8C = 1;
     D_8008FD90 = 1;
     /* Retail changes only the first representation byte of this word. */
-    *(s8 *)&D_8008FD94 = 1;
+    D_8008FD94 = 1;
     *(s8 *)&D_800BE618 = 1;
     D_80087260 = 3;
     if (D_800E9D00 & 0x200) {
@@ -1051,7 +1288,7 @@ void func_151E327C(void) {
     D_8008FD8C = 1;
     D_8008FD90 = 1;
     /* Retail changes only the first representation byte of this word. */
-    *(s8 *)&D_8008FD94 = 1;
+    D_8008FD94 = 1;
     D_8008FDBC = 0;
     *(s8 *)&D_800BE618 = 1;
     D_800D23A8 = 0;
@@ -1125,7 +1362,7 @@ s32 func_151E43DC() {
 extern u8 D_800E0A86;
 extern s8 D_800AB68C[];
 extern u16 D_8008FDC0;
-extern s8 D_800E0AC0, D_800E0AC1, D_800E0AC2, D_800E0AC3;
+extern s8 D_800E0AC0[], D_800E0AC1, D_800E0AC2, D_800E0AC3;
 extern s16 D_800AB7BC[];
 /* Resolve the selected menu action after checking the active player slots. */
 void func_151E4BD8(void) {
@@ -1142,7 +1379,7 @@ void func_151E4BD8(void) {
     action = D_800AB68C[menu[0x42] * 10 + 7];
     D_8008FDC0 &= 0xF369;
     if (D_800AB68C[menu[0x42] * 10 + 5] >= 0) {
-        if (D_800E0AC0 == 1) multiplePlayers++;
+        if (D_800E0AC0[0] == 1) multiplePlayers++;
         if (D_800E0AC1 == 1) multiplePlayers++;
         if (D_800E0AC2 == 1) multiplePlayers++;
         if (D_800E0AC3 == 1) multiplePlayers++;
