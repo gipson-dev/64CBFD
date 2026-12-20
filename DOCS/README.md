@@ -1,5 +1,9 @@
 # Documentation
 
+## Moving effect update - 2026-12-20
+
+[Note 3541](WORKING_NOTES/3541-game-moving-effect-match-20261220.md) covers `func_15169C70`. Its 481 words match retail after guarded adjustments for a floating-point reload, branches and register allocation. Production matches 5,445 / 5,512 (98.78%) overall and 4,772 / 4,839 (98.62%) in Game. All 67 remaining differences are in Game.
+
 ## Camera script commands - 2026-12-20
 
 [Note 3540](WORKING_NOTES/3540-game-camera-commands-match-20261220.md) covers `func_15096D78`. The 521-word handler now matches retail after guarded scheduling, register and table fixes. Production matches 5,444 / 5,512 (98.77%) overall and 4,771 / 4,839 (98.59%) in Game. All 68 remaining differences are in Game.

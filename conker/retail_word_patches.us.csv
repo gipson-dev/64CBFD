@@ -72042,3 +72042,22 @@ generated_C3E20,func_15096D78,0x710,0xA4690002,0x8E080014,-,-,Normalize camera f
 generated_C3E20,func_15096D78,0x714,0x8E080014,0xA4480004,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
 generated_C3E20,func_15096D78,0x71C,0xA4680004,0x00001025,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
 generated_C3E20,func_1509759C,0x060,0x8C390068,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve camera query table binding after adding command switch,,,false
+generated_197120,func_15169C70,0x1B8,0x45020152,0x45020154,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x1D0,0x4502014C,0x4502014E,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x35C,0x10000103,0x10000105,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x3F8,0x100000DC,0x100000DE,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x4EC,0x1000009F,0x100000A1,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x520,0x10000091,0x10000093,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x530,0xC60200D8,0xC60000D8,-,-,Use retail friction register before the zero reload,,,false
+generated_197120,func_15169C70,0x544,0x10000089,0x1000008B,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x54C,0xC60200D8,0xC60000D8,-,-,Use retail friction register before the zero reload,,,false
+generated_197120,func_15169C70,0x55C,0x46023102,0x46003102,-,-,Use retail friction register before the zero reload,,,false
+generated_197120,func_15169C70,0x568,0x46029202,0x46009202,-,-,Use retail friction register before the zero reload,,,false
+generated_197120,func_15169C70,0x594,0x45020009,0x4502000B,-,-,Retarget branch crossing the COP1 reload pair,,,false
+generated_197120,func_15169C70,0x598,0x920D00E9,0x920D00E9,-,-,Restore zero reload and COP1 interlock before stopping the effect,0x44800000,-,false
+generated_197120,func_15169C70,0x59C,0xE60000A8,0x00000000,-,-,Restore zero reload and COP1 interlock before stopping the effect,0xE60000A8,-,false
+generated_197120,func_15169C70,0x718,0x3C080000,0x3C180000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Normalize fade counter and alpha registers,,,false
+generated_197120,func_15169C70,0x72C,0x8D080000,0x8F180000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Normalize fade counter and alpha registers,,,false
+generated_197120,func_15169C70,0x730,0x921800E5,0x920300E5,-,-,Normalize fade counter and alpha registers,,,false
+generated_197120,func_15169C70,0x738,0x00084880,0x00184080,-,-,Normalize fade counter and alpha registers,,,false
+generated_197120,func_15169C70,0x73C,0x03091823,0x00681823,-,-,Normalize fade counter and alpha registers,,,false
