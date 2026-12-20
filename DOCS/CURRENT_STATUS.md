@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Tiled sprite renderer - 2026-12-20
+
+[Note 3559](WORKING_NOTES/3559-game-tiled-sprite-match-20261220.md) covers the guarded match for `func_1509629C`. Production matches 5,451 / 5,512 (98.89%) overall and 4,778 / 4,839 (98.74%) in Game. The remaining 61 differences are all in Game.
+
 ## Queued text and icon renderer - 2026-12-20
 
 [Note 3558](WORKING_NOTES/3558-game-text-queue-match-20261220.md) covers the guarded match for `func_15043384`. Production matches 5,450 / 5,512 (98.88%) overall and 4,777 / 4,839 (98.72%) in Game. All 62 remaining differences are in Game.

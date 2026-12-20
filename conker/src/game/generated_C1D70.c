@@ -502,13 +502,97 @@ s32 func_15095D34(Gfx *output, ProjectedPacket95B08 *packet, s32 sOffset, s32 in
     return (s32)output;
 }
 
-/* Signature recovered from callers; the renderer body is still a placeholder. */
+/* Draw a tiled sprite from its center, clipping each scaled tile to the screen. */
 Gfx *func_1509629C(Gfx *output, structC1D70Source *texture,
                    f32 scaleX, f32 scaleY,
                    f32 screenX, f32 screenY,
                    s32 sourceWidth, s32 sourceHeight, s32 flags,
                    s32 textureOffsetX, s32 textureOffsetY, s32 frame) {
-    return 0;
+    s32 width, height, fullWidth, firstHeight, fullHeight;
+    s32 x0, y0, dx, dy, col, row, s, t;
+    s32 stepX, stepY, columns, rows;
+    f32 x, y;
+    s32 startS, startT;
+    f32 rowHeight, nextY, nextX;
+    f32 pixels = 32.0f, unit = 4096, twice = 8192.0f;
+    structC1D70Source tile;
+
+    /* Bit 0 excludes a one-texel border on both sides of each tile. */
+    width = texture->unk6;
+    height = texture->unk8;
+    if (flags & 1) {
+        width -= 2;
+        height -= 2;
+    }
+
+    fullWidth = width;
+    fullHeight = height;
+
+    /* Bits 1 and 2 reverse the S and T texture steps independently. */
+    if (flags & 2) {
+        stepX = (s32)(-4194304.0f / scaleX) & 0xffff;
+        startS = (texture->unk6 + 255) << 5;
+    } else {
+        stepX = (s32)(4194304.0f / scaleX);
+        startS = 8192;
+    }
+    if (flags & 4) {
+        stepY = (s32)(-4194304.0f / scaleY) & 0xffff;
+        startT = (texture->unk8 + 255) << 5;
+    } else {
+        stepY = 4194304.0f / scaleY;
+        startT = 8192;
+    }
+
+    columns = (sourceWidth + width - 1) / width;
+    rows = (sourceHeight + height - 1) / height;
+    screenX -= sourceWidth * scaleX / twice;
+    screenY -= sourceHeight * scaleY / twice;
+    tile.unk0 = texture->unk0 + frame * columns * rows;
+    tile.unk4 = 1;
+    tile.unk6 = texture->unk6;
+    tile.unkA = texture->unkA;
+    tile.unkB = texture->unkB;
+
+    /* Every column starts with the remainder row. Only the last column narrows. */
+    firstHeight = sourceHeight - (rows - 1) * height;
+
+    x = screenX;
+    for (col = 0; col < columns;) {
+        rowHeight = firstHeight * scaleY / unit;
+        tile.unk8 = firstHeight;
+        y = screenY;
+        if (++col == columns) {
+            width = sourceWidth - (col - 1) * fullWidth;
+            tile.unk6 = width;
+            if (flags & 1) tile.unk6 += 2;
+        }
+        nextX = x + width * scaleX / unit;
+        s = startS;
+        if (flags & 1) s += (s32)(32.0f - (x - (s32)x) * pixels * (4096.0f / scaleX));
+        s += textureOffsetX;
+        if (flags & 1) tile.unk8 = firstHeight + 2;
+        for (row = 0; row < rows; row++) {
+            nextY = y + rowHeight;
+            t = startT;
+            if (flags & 1) t += (s32)(32.0f - (y - (s32)y) * pixels * (4096.0f / scaleY));
+            x0 = x;
+            y0 = y;
+            dx = (s32)nextX - (s32)x;
+            dy = (s32)nextY - (s32)y;
+            output = (Gfx *)func_15094F70((s32)output, &tile, 0, NULL, 0, 0, 0, 2, 3);
+            tile.unk0++;
+            gSPScisTextureRectangle(output++, x0 * 4, y0 * 4,
+                (x0 + dx + textureOffsetY) * 4, (y0 + dy) * 4, 0, s, t, stepX, stepY);
+            if (!row) {
+                tile.unk8 = texture->unk8;
+                rowHeight = fullHeight * scaleY / unit;
+            }
+            y = nextY;
+        }
+        x = nextX;
+    }
+    return output;
 }
 
 u8 *func_15096934(u8 *arg0) {
