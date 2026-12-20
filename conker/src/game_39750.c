@@ -3,10 +3,6 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-s32 func_1500CE4C();
-/* End generated placeholder declarations. */
-
 void func_1500C2A0(void) {
     s32 i;
 
@@ -19,11 +15,6 @@ void func_1500C2A0(void) {
     D_800DC63C = 0;
 }
 
-
-/* Non-matching C placeholders for asm/nonmatchings/game_39750/func_1500CE4C.s. */
-s32 func_1500CE4C() {
-    return 0;
-}
 
 void func_15008340(struct134 *, f32 *, f32 *, f32 *, f32 *);
 void func_1510F800(s32);
@@ -593,6 +584,104 @@ void func_1500C8D0(u8 *region, f32 density) {
             if (effect)
                 memcpy(effect + 168, &tmp.motion, sizeof(tmp.motion));
         } while ((remaining -= 1.0f) > 1.0f);
+    }
+}
+
+typedef struct { f32 x, y, z; } RegionVector;
+typedef struct { s32 modes[2]; } RegionModes;
+typedef struct { s16 timer; void *start, *end; } RegionEmitter;
+typedef struct {
+    u8 kind, mode;
+    s16 type, lifetime;
+    s32 user, phase;
+    u8 color[4];
+    f32 width, height;
+    RegionVector position, velocity, scale;
+    u32 flags;
+    u8 shade[4];
+    s32 extra;
+    u8 alpha;
+    s32 offset;
+    s16 state, blend;
+} RegionRequest;
+
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+
+/* Mode 2 centers each child inside the middle half of the vertical span.
+ * Its 28-byte motion payload limits travel to the nearer boundary. */
+void func_1500CE4C(u8 *region, f32 density) {
+    struct {
+        f32 bottom, top;
+        f32 data[7];
+        RegionRequest r;
+    } tmp;
+    f32 upperDistance;
+    f32 span;
+
+    density = func_1514462C((struct134 *)region) * density * 2e-7f;
+    if (density > 1.0f) {
+        tmp.r.kind = 87;
+        tmp.r.mode = 0;
+        tmp.r.type = 0x3B03;
+        tmp.r.lifetime = 300;
+        tmp.r.user = 0;
+        tmp.r.phase = 0;
+        tmp.r.color[3] = 255;
+        tmp.r.scale.x = 0.0f;
+        tmp.r.scale.y = 0.0f;
+        tmp.r.scale.z = 0.0f;
+        tmp.r.flags = 0x037C0000;
+        tmp.r.shade[1] = 255;
+        tmp.r.shade[2] = 0;
+        tmp.r.shade[3] = 6;
+        tmp.data[5] = 0.0f;
+        tmp.r.color[0] = 255;
+        tmp.r.color[1] = 255;
+        tmp.r.color[2] = 255;
+        do {
+            f32 sample;
+
+            sample = EFFECT_SAMPLE();
+            tmp.r.width = tmp.r.height = sample * (1.0f / 65535.0f) * 12.0f + 10.0f;
+            func_15008340((struct134 *)region, &tmp.r.position.x, &tmp.r.position.z, &tmp.top, &tmp.bottom);
+            span = tmp.top - tmp.bottom;
+            sample = EFFECT_SAMPLE();
+            tmp.data[0] = tmp.r.position.y = (sample * (1.0f / 65535.0f) * (span * 0.5f)) + (tmp.bottom + (span * 0.25f));
+
+            upperDistance = fabsf(tmp.r.position.y - tmp.top);
+            span = fabsf(tmp.r.position.y - tmp.bottom);
+
+            span = span < upperDistance ? span : upperDistance;
+            sample = EFFECT_SAMPLE();
+            tmp.data[1] = ((sample * (1.0f / 65535.0f) * 0.75f) + 0.25f) * span;
+
+            sample = EFFECT_SAMPLE();
+            tmp.data[2] = (sample * (1.0f / 65535.0f) * 2.0f) * 3.1415927f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.data[3] = (sample * (1.0f / 65535.0f) * 0.013f) + 0.00500000035f;
+
+            sample = EFFECT_SAMPLE();
+            tmp.data[4] = sample * (1.0f / 65535.0f);
+            sample = EFFECT_SAMPLE();
+            tmp.data[6] = sample * (1.0f / 65535.0f);
+            sample = EFFECT_SAMPLE();
+            tmp.r.velocity.x = sample * (1.0f / 65535.0f) * 360.0f;
+            sample = EFFECT_SAMPLE();
+            tmp.r.velocity.y = sample * (1.0f / 65535.0f) * 360.0f;
+            sample = EFFECT_SAMPLE();
+            tmp.r.velocity.z = sample * (1.0f / 65535.0f) * 360.0f;
+
+            tmp.r.shade[0] = REGION_PRODUCT() % 156u + 100;
+            func_1510F800(0);
+            tmp.r.extra = (s32)func_1510FD20(tmp.r.position.x, tmp.r.position.z);
+            {
+                u8 *child = func_1513D2F0(&tmp.r, (s32)&D_800A4AA0, 35, 0, 0, 30, 0, 3, 255, 28, 255, 1);
+                if (child) {
+                    memcpy(child + 0x110, tmp.data, sizeof(tmp.data));
+                }
+            }
+        } while ((density -= 1.0f) > 1.0f);
     }
 }
 

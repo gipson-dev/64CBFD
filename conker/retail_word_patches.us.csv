@@ -67002,3 +67002,207 @@ game_39750,func_1500C8D0,0x508,0x240D0001,0x240E0001,-,-,Rotate temporary regist
 game_39750,func_1500C8D0,0x510,0xAFAD0014,0xAFAE0014,-,-,Rotate temporary registers after mode one flag selection,,,false
 game_39750,func_1500C8D0,0x514,0xAFAC0010,0xAFAD0010,-,-,Rotate temporary registers after mode one flag selection,,,false
 game_39750,func_1500C8D0,0x54C,0x4501FEF5,0x4501FEF6,-,-,Adjust loop branch for moved delay slot,,,false
+game_39750,func_1500CE4C,0x004,0xF7BA0050,0xF7B40030,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x008,0xAFB30074,0xAFB30070,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x00C,0x4485D000,0x4485A000,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x014,0xAFBF007C,0xAFBF0074,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x018,0xAFB40078,0xAFB2006C,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x01C,0xAFB20070,0xAFB10068,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x020,0xAFB1006C,0xAFB00064,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x024,0xAFB00068,0xF7BE0058,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x028,0xF7BE0060,0xF7BC0050,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x02C,0xF7BC0058,0xF7BA0048,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x030,0xF7B80048,0xF7B80040,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x034,0xF7B60040,0xF7B60038,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x038,0xF7B40038,0x0C000000,-,R_MIPS_26:func_1514462C,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x03C,0x0C000000,0x02602025,R_MIPS_26:func_1514462C,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x040,0x02602025,0x46140102,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x044,0x461A0102,0x3C013F80,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x048,0x3C013F80,0x4481F000,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x04C,0x4481F000,0x3C010000,-,R_MIPS_HI16:D_80096158,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x050,0x3C010000,0xC4260000,R_MIPS_HI16:.rodata,R_MIPS_LO16:D_80096158,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x054,0xC4260090,0x240E0057,R_MIPS_LO16:.rodata,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x058,0x3C140000,0x240F3B03,R_MIPS_HI16:D_800A4AA0,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x05C,0x240E0057,0x46062682,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x060,0x46062682,0x2418012C,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x064,0x240F3B03,0x241900FF,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x068,0x2418012C,0x3C08037C,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x06C,0x241900FF,0x240900FF,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x070,0x3C08037C,0x240A0006,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x074,0x240900FF,0x240B00FF,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x078,0x240A0006,0x461AF03C,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x07C,0x461AF03C,0x240C00FF,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x080,0x240B00FF,0x240D00FF,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x084,0x240C00FF,0x3C013E80,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x088,0x240D00FF,0x45000128,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x08C,0x45000126,0x2412009C,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x090,0x26940000,0x44800000,R_MIPS_LO16:D_800A4AA0,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x094,0x44800000,0x27B10094,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x098,0x3C013E80,0x4481E000,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x09C,0x4481E000,0x3C0143B4,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0A0,0x3C0143B4,0x4481C000,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0A4,0x4481C000,0x3C010000,-,R_MIPS_HI16:D_8009615C,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x0A8,0x3C010000,0xA3AE00B8,R_MIPS_HI16:.rodata,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0AC,0xA3AE00C0,0xA3A000B9,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0B0,0xA3A000C1,0xA7AF00BA,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0B4,0xA7AF00C2,0xA7B800BC,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0B8,0xA7B800C4,0xAFA000C0,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0BC,0xAFA000C8,0xAFA000C4,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0C0,0xAFA000CC,0xA3B900CB,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0C4,0xA3B900D3,0xE7A000EC,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0C8,0xAFA80100,0xE7A000F0,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0CC,0xA3A90105,0xE7A000F4,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0D0,0xA3A00106,0xAFA800F8,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0D4,0xA3AA0107,0xA3A900FD,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0D8,0xA3AB00D0,0xA3A000FE,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0DC,0xA3AC00D1,0xA3AA00FF,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0E0,0xA3AD00D2,0xE7A000B0,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0E4,0xC4360094,0xA3AB00C8,R_MIPS_LO16:.rodata,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0E8,0x2412009C,0xA3AC00C9,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0EC,0x27B1009C,0xA3AD00CA,-,-,Schedule mode two saves and request initialization,,,false
+game_39750,func_1500CE4C,0x0F0,0xE7A000F4,0xC4360000,-,R_MIPS_LO16:D_8009615C,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x0F4,0xE7A000F8,0x0C000000,-,R_MIPS_26:osGetCount,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x0F8,0xE7A000FC,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x0FC,0xE7A000B8,0x0C000000,-,R_MIPS_26:func_150ADA20,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x100,0x0C000000,0x00408025,R_MIPS_26:osGetCount,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x104,0x00000000,0x00500019,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x108,0x0C000000,0x3C014F80,R_MIPS_26:func_150ADA20,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x10C,0x00408025,0x00007012,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x110,0x00500019,0x31CFFFFF,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x114,0x3C014F80,0x448F4000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x118,0x00007012,0x05E10004,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x11C,0x31CFFFFF,0x468042A0,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x120,0x448F4000,0x44818000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x124,0x05E10004,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x128,0x468042A0,0x46105280,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x12C,0x44818000,0x46165482,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x130,0x00000000,0x3C014140,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x134,0x46105280,0x44812000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x138,0x46165482,0x3C014120,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x13C,0x3C014140,0x44814000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x140,0x44812000,0x02602025,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x144,0x3C014120,0x27A500D4,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x148,0x44814000,0x46049182,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x14C,0x02602025,0x27A600DC,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x150,0x27A500DC,0x27A70098,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x154,0x46049182,0xAFB10010,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x158,0x27A600E4,0x46083000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x15C,0x27A700A0,0xE7A000CC,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x160,0xAFB10010,0x0C000000,-,R_MIPS_26:func_15008340,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x164,0x46083000,0xE7A000D0,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x168,0xE7A000D4,0xC7AE0094,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x16C,0x0C000000,0xC7B00098,R_MIPS_26:func_15008340,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x170,0xE7A000D8,0x0C000000,-,R_MIPS_26:osGetCount,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x174,0xC7AE009C,0x460E8501,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x178,0xC7B000A0,0x0C000000,-,R_MIPS_26:func_150ADA20,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x17C,0x0C000000,0x00408025,R_MIPS_26:osGetCount,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x180,0x460E8501,0x00500019,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x184,0x0C000000,0xC7AE0094,R_MIPS_26:func_150ADA20,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x188,0x00408025,0x3C014F80,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x18C,0x00500019,0x0000C012,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x190,0xC7AE009C,0x3319FFFF,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x194,0x3C014F80,0x44995000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x198,0x0000C012,0x07210004,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x19C,0x3319FFFF,0x468054A0,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1A0,0x44995000,0x44812000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1A4,0x07210004,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1A8,0x468054A0,0x46049480,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1AC,0x44812000,0x3C013F00,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1B0,0x00000000,0x46169182,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1B4,0x46049480,0x44814000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1B8,0x3C013F00,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1BC,0x46169182,0x4608A402,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1C0,0x44814000,0xC7A80098,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1C4,0x00000000,0x46103282,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1C8,0x4608A402,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1CC,0xC7A800A0,0x461CA102,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1D0,0x46103282,0x46047480,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1D4,0x00000000,0x46125080,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1D8,0x461CA102,0xE7A2009C,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1DC,0x46047480,0x46081001,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1E0,0x46125080,0x46000305,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1E4,0x46081001,0x460E1001,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1E8,0xE7A200A4,0xE7A200D8,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1EC,0xE7A200E0,0x46000005,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1F0,0x46000305,0x460C003C,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1F4,0x460E1001,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1F8,0x46000505,0x45020004,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x1FC,0x460CA03C,0x46006506,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x200,0x00000000,0x10000002,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x204,0x45010002,0x46000506,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x208,0x00000000,0x46006506,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x20C,0x46006506,0x0C000000,-,R_MIPS_26:osGetCount,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x210,0x0C000000,0x00000000,R_MIPS_26:osGetCount,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x214,0x00000000,0x0C000000,-,R_MIPS_26:func_150ADA20,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x218,0x0C000000,0x00408025,R_MIPS_26:func_150ADA20,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x21C,0x00408025,0x00500019,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x220,0x00500019,0x3C014F80,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x224,0x3C014F80,0x00004012,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x228,0x00004012,0x3109FFFF,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x22C,0x3109FFFF,0x44893000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x230,0x44893000,0x05210004,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x234,0x05210004,0x46803420,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x238,0x46803420,0x44812000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x23C,0x44812000,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x240,0x00000000,0x46048400,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x244,0x46048400,0x46168282,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x248,0x46168282,0x3C013F40,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x24C,0x3C013F40,0x44819000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x250,0x44819000,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x254,0x00000000,0x46125202,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x258,0x46125202,0x461C4180,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x25C,0x461C4180,0x46143102,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x260,0x46143102,0xE7A400A0,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x268,0xE7A400A8,0x00000000,-,-,Schedule nearer boundary selection and payload store,,,false
+game_39750,func_1500CE4C,0x2A0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096160,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x2A4,0xC4260098,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096160,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x2B4,0xE7A400AC,0xE7A400A4,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x2EC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096164,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x2F0,0xC426009C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096164,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x2F4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80096168,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x2F8,0xC43000A0,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80096168,Bind mode two region literal,,,false
+game_39750,func_1500CE4C,0x308,0xE7AA00B0,0xE7AA00A8,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x344,0xE7A400B4,0xE7A400AC,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x380,0xE7A600BC,0xE7A600B4,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x3C4,0xE7AA00E8,0xE7AA00E0,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x408,0xE7B200EC,0xE7B200E4,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x44C,0xE7A400F0,0xE7A400E8,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x484,0xA3B80104,0xA3B800FC,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x490,0xC7B200DC,0xC7B200D4,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x494,0xC7B000E4,0xC7B000DC,-,-,Adjust mode two payload and request offsets,,,false
+game_39750,func_1500CE4C,0x4B0,0xAFA20108,0x3C050000,-,R_MIPS_HI16:D_800A4AA0,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4CC,0xAFAE002C,0xAFA20100,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4D0,0xAFAD0028,0xAFAE002C,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4D4,0xAFAC0024,0xAFAD0028,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4D8,0xAFAB0020,0xAFAC0024,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4DC,0xAFAA001C,0xAFAB0020,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4E0,0xAFA90014,0xAFAA001C,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4E4,0x27A400C0,0xAFA90014,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4E8,0x02802825,0x24A50000,-,R_MIPS_LO16:D_800A4AA0,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4EC,0x24060023,0x27A400B8,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4F0,0x00003825,0x24060023,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4F4,0xAFA00010,0x00003825,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4F8,0x0C000000,0xAFA00010,R_MIPS_26:func_1513D2F0,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x4FC,0xAFA00018,0x0C000000,-,R_MIPS_26:func_1513D2F0,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x500,0x10400004,0xAFA00018,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x504,0x24440110,0x10400004,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x508,0x27A500A4,0x24440110,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x50C,0x0C000000,0x27A5009C,R_MIPS_26:memcpy,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x510,0x2406001C,0x0C000000,-,R_MIPS_26:memcpy,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x514,0x461ED681,0x2406001C,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x518,0x461AF03C,0x461ED681,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x51C,0x00000000,0x461AF03C,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x520,0x4501FEF7,0x00000000,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x524,0x00000000,0x4501FEF3,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x528,0x8FBF007C,0x00000000,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x52C,0xD7B40038,0x8FBF0074,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x530,0xD7B60040,0xD7B40030,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x534,0xD7B80048,0xD7B60038,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x538,0xD7BA0050,0xD7B80040,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x53C,0xD7BC0058,0xD7BA0048,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x540,0xD7BE0060,0xD7BC0050,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x544,0x8FB00068,0xD7BE0058,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x548,0x8FB1006C,0x8FB00064,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x54C,0x8FB20070,0x8FB10068,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x550,0x8FB30074,0x8FB2006C,-,-,Restore mode two effect address at call and adjust saved registers,,,false
+game_39750,func_1500CE4C,0x554,0x8FB40078,0x8FB30070,-,-,Restore mode two effect address at call and adjust saved registers,,,false
