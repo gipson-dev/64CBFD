@@ -67,7 +67,6 @@ f32 func_1504A400(f32, f32);
 
 
 /* Generated placeholder declarations. */
-s32 func_151F63C4();
 s32 func_151F78B4();
 /* End generated placeholder declarations. */
 
@@ -570,10 +569,106 @@ s32 func_151F578C(void *arg0, s32 arg1, s32 arg2) {
     }
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_221290/func_151F63C4.s. */
-s32 func_151F63C4() {
-    return 0;
+
+extern s16 D_800AE840[2][3][22];
+extern u8 D_800AE948[2][3][13];
+extern s32 D_800AE7B8[];
+s32 func_151F8994(u8 *, s32 *, s32, s32, s32, s32, s16 **, u8 **);
+s32 func_151F8B4C(u8 *, s32 *, s32, s32, s32, s16 **, u8 **);
+
+#define DEC_WORD(offset) (*(s32 *)(decoder + (offset)))
+#define SIDE(offset) (*(s32 *)((u8 *)((s32 *)decoder + granule + channel) + (offset)))
+#define CHANNEL(offset) (*(s32 *)((u8 *)((s32 *)decoder + channel) + (offset)))
+
+/* Decode the three MP3 big-value regions, then the remaining count1 groups.
+ * The side information uses the sum of granule and channel as its index. */
+s32 func_151F63C4(u8 *decoder, s32 granule, s32 channel) {
+    s32 start;
+    s32 pairEnd;
+    s32 ends[3];
+    s16 *longBands;
+    u8 *shortBands;
+    s32 decoded;
+    s16 *samples;
+    u8 *signs;
+    s32 region;
+    s32 table;
+    s32 linbits;
+    s32 limit;
+    s32 count;
+    s32 end;
+
+    start = DEC_WORD(0x2020);
+    if (DEC_WORD(0x3BA4)) {
+        func_151F4F38(decoder, granule, channel);
+    } else {
+        func_151F578C(decoder, granule, channel);
+    }
+    pairEnd = SIDE(0x3C80) * 2;
+    longBands = D_800AE840[DEC_WORD(0x3BA4)][DEC_WORD(0x3BB4)];
+    shortBands = D_800AE948[DEC_WORD(0x3BA4)][DEC_WORD(0x3BB4)];
+
+    /* Long blocks have two variable cutoffs. Switched blocks have one. */
+    if (!SIDE(0x3C98) && !SIDE(0x3CA0)) {
+        ends[0] = longBands[SIDE(0x3CE0)] + 1;
+        if (ends[0] > pairEnd) {
+            ends[0] = ends[1] = pairEnd;
+        } else {
+            ends[1] = longBands[SIDE(0x3CE0) + SIDE(0x3CE8) + 1] + 1;
+            if (ends[1] > pairEnd) ends[1] = pairEnd;
+        }
+    } else {
+        if (SIDE(0x3CA0) == 2 && !SIDE(0x3CA8)) {
+            ends[0] = shortBands[2] * 3 + 3;
+        } else {
+            ends[0] = longBands[7] + 1;
+        }
+        if (ends[0] > pairEnd) ends[0] = pairEnd;
+        ends[1] = pairEnd;
+    }
+    ends[2] = pairEnd;
+    decoded = 0;
+
+    /* Each channel reserves two extra positions for the final group. */
+    samples = (s16 *)((u8 *)((s16 (*)[578])decoder + channel) + 0x3F94);
+    signs = (u8 *)((u8 (*)[578])decoder + channel) + 0x4418;
+    for (region = 0; region < 3; region++) {
+        table = *(s32 *)((u8 *)((s32 (*)[3])decoder + granule + channel) + region * 4 + 0x3CB0);
+        linbits = D_800AE7B8[table];
+        limit = ends[region];
+        if (!D_800E0E20[table]) {
+            count = limit - decoded;
+            bzero(samples, count * 2);
+            samples += count;
+            signs += count;
+            decoded = limit;
+        } else {
+            decoded = func_151F8994(decoder + 28, &DEC_WORD(0x2020), table, decoded, linbits, limit, &samples, &signs);
+        }
+    }
+
+    table = SIDE(0x3D00) + 32;
+    end = SIDE(0x3C78) + start;
+    decoded = func_151F8B4C(decoder + 28, &DEC_WORD(0x2020), table, decoded, end, &samples, &signs);
+    /* Reset to the declared bit boundary even if the last group overshot. */
+    DEC_WORD(0x2020) = end;
+    if (decoded > 576) {
+        CHANNEL(0x465C) = 576;
+    } else {
+        CHANNEL(0x465C) = decoded;
+    }
+    if (decoded < 576) {
+        CHANNEL(0x4660) = 576 - decoded;
+        bzero(samples, CHANNEL(0x4660) * 2);
+    } else {
+        CHANNEL(0x4660) = 0;
+    }
+    return 1;
 }
+#undef CHANNEL
+#undef SIDE
+#undef DEC_WORD
+
 /* Reorder short-block spectral samples, or copy the long-block spectrum. */
 s32 func_151F6970(void *arg0, s32 arg1) {
     s16 *tbl;

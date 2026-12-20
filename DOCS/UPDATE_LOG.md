@@ -1,5 +1,9 @@
 # Update Log
 
+## MP3 spectral regions - 2026-12-19
+
+[Note 3431](WORKING_NOTES/3431-game-mp3-regions-match-20261219.md) records the direct C match of `func_151F63C4`. Production reached 5,383 / 5,513 (97.64%) with 130 Game differences remaining.
+
 ## Particle burst - 2026-12-19
 
 [Note 3430](WORKING_NOTES/3430-game-particle-burst-match-20261219.md) records the direct C match of `func_150E9890`. Production reached 5,382 / 5,513 (97.62%) with 131 Game differences remaining.
