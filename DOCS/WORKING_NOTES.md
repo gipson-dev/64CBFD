@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scene initialization - 2026-12-19
+
+[Note 3439](WORKING_NOTES/3439-game-scene-initialization-match-20261219.md) records the guarded C match of `func_15007B3C`. Production reached 5,391 / 5,513 (97.79%) with 122 Game differences remaining.
+
 ## Script effects - 2026-12-19
 
 [Note 3438](WORKING_NOTES/3438-game-script-effects-match-20261219.md) records the guarded C match of `func_1509D180`. Production reached 5,390 / 5,513 (97.77%) with 123 Game differences remaining.

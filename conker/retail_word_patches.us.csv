@@ -67440,3 +67440,55 @@ generated_C9EC0,func_1509D180,0x538,0x8E090010,0x8E0C0010,-,-,Match script dispa
 generated_C9EC0,func_1509D180,0x53C,0x44895000,0x448C5000,-,-,Match script dispatcher temporary allocation,,,false
 generated_C9EC0,func_1509D180,0x5CC,0x308A0FFF,0x308D0FFF,-,-,Match script dispatcher temporary allocation,,,false
 generated_C9EC0,func_1509D180,0x5D4,0x01402025,0x01A02025,-,-,Match script dispatcher temporary allocation,,,false
+game_34F20,func_15007B3C,0x3D0,0x00001825,0x00001025,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x3D8,0x00001025,0x00001825,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x3E8,0xAFA20018,0xAFA20034,-,-,Schedule independent scene setup instructions and match temporary registers,,,false
+game_34F20,func_15007B3C,0x3EC,0xAFA30034,0xAFA30018,-,-,Schedule independent scene setup instructions and match temporary registers,,,false
+game_34F20,func_15007B3C,0x3F4,0x00582021,0x00782021,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x3F8,0x8FA30034,0x8FA20034,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x404,0x8FA20018,0x8FA30018,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x408,0x24630001,0x24420001,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x40C,0x0323082A,0x0322082A,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x414,0x244209A0,0x246309A0,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x510,0x240B0001,0x240C0001,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x514,0x8FAA0030,0x8FAB0030,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x51C,0xA02A0000,0xA02B0000,R_MIPS_LO16:D_800BE3E0,R_MIPS_LO16:D_800BE3E0,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x524,0xA02B0000,0xA02C0000,R_MIPS_LO16:D_800D2E43,R_MIPS_LO16:D_800D2E43,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x540,0x8FA3002C,0x8FA2002C,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x548,0x10600003,0x10400003,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x554,0x2465FFFF,0x2445FFFF,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x560,0x3C0C0000,0x3C0D0000,R_MIPS_HI16:D_800E0B99,R_MIPS_HI16:D_800E0B99,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x564,0x918C0000,0x91AD0000,R_MIPS_LO16:D_800E0B99,R_MIPS_LO16:D_800E0B99,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x568,0x24030001,0x3C0E0000,-,R_MIPS_HI16:D_800DDE38,Schedule independent scene setup instructions and match temporary registers,,,false
+game_34F20,func_15007B3C,0x56C,0x3C0D0000,0x24030001,R_MIPS_HI16:D_800DDE38,-,Schedule independent scene setup instructions and match temporary registers,,,false
+game_34F20,func_15007B3C,0x570,0x15800005,0x15A00005,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x574,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800C35EA,R_MIPS_HI16:D_800C35EA,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x578,0x91AD0000,0x91CE0000,R_MIPS_LO16:D_800DDE38,R_MIPS_LO16:D_800DDE38,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x580,0x15A1001C,0x15C1001C,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x588,0x91CE0000,0x91EF0000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C35EA,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x58C,0x24020001,0x00601025,-,-,Copy the live constant one into the channel enable flag,,,false
+game_34F20,func_15007B3C,0x590,0x3C0F0000,0x3C180000,R_MIPS_HI16:D_800DDE38,R_MIPS_HI16:D_800DDE38,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x594,0x504E0005,0x506F0005,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x598,0x00001825,0x00001025,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x59C,0x91EF0000,0x93180000,R_MIPS_LO16:D_800DDE38,R_MIPS_LO16:D_800DDE38,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x5A0,0x144F0002,0x14780002,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x5A8,0x00001825,0x00001025,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x5AC,0x1060000F,0x1040000F,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x60C,0x8C980000,0x8C990000,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x610,0x13000008,0x13200008,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x618,0x90990127,0x90880127,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x620,0x13210004,0x11010004,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x62C,0xAFA4001C,0xAFA40018,-,-,Match actor cursor spill slot,,,false
+game_34F20,func_15007B3C,0x630,0x8FA4001C,0x8FA40018,-,-,Match actor cursor spill slot,,,false
+game_34F20,func_15007B3C,0x634,0x3C080000,0x3C090000,R_MIPS_HI16:D_800D121C,R_MIPS_HI16:D_800D121C,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x638,0x25080000,0x25290000,R_MIPS_LO16:D_800D121C,R_MIPS_LO16:D_800D121C,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x640,0x5488FFF3,0x5489FFF3,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x644,0x8C980000,0x8C990000,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x650,0x90490000,0x904A0000,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x654,0x3C0A0000,0x3C0B0000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x658,0x11200008,0x11400008,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x660,0x8D4A0000,0x8D6B0000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x66C,0x11410003,0x11610003,-,-,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x684,0x3C0B0000,0x3C0C0000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x688,0x8D6B0000,0x8D8C0000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Match scene initialization temporary registers,,,false
+game_34F20,func_15007B3C,0x694,0xAC2B0000,0xAC2C0000,R_MIPS_LO16:D_800BE9F4,R_MIPS_LO16:D_800BE9F4,Match scene initialization temporary registers,,,false
