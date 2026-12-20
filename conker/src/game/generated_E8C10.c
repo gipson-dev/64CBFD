@@ -13,11 +13,13 @@ typedef struct {
     u8 field58, retained59[3];
     u32 field5C;
     u8 field60, field61, field62, field63, field64, field65, field66, field67, field68;
-    u8 retained69, field6A, retained6B;
+    s8 field69;
+    u8 field6A, retained6B;
     void *owner;
     u8 field70, retained71;
     s16 field72, field74;
-    u8 retained76[6];
+    u8 retained76[2];
+    u32 field78;
 } ActorEmitterDescriptorE8C10;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
@@ -248,8 +250,154 @@ s32 func_150BCFB8(ReboundRecordE8C10 *record, f32 x, f32 y, f32 z,
     return 1;
 }
 
-s32 func_150BD070() {
-    return 0;
+typedef struct { s16 x, y, z; u8 pad[46]; } EffectSource;
+typedef union { u16 pair; u8 index[2]; } EffectSourcePair;
+typedef struct { f32 x, y, z; } EffectVector;
+typedef struct {
+    u32 flags, field04;
+    s16 kind, duration;
+    u32 field0C, field10;
+    u8 color[8], field1C, field1D;
+    s16 field1E, field20, lifetime;
+    f32 scale, width, height;
+    EffectVector position, rotation, velocity;
+    f32 drift;
+    u32 mode, field5C;
+    u8 field60, field61, field62;
+    s8 field63, field64;
+    u8 field65, field66, pad67;
+    s16 field68;
+    u8 pad6A[2];
+    f32 field6C;
+} SecondaryEmitter;
+extern EffectSourcePair D_8009FE90;
+extern EffectSource *D_800D3098;
+extern EffectVector D_800A5480;
+void func_1514470C(EffectSource *, void *);
+void func_15143794(s16, s16, f32, void *);
+void *func_1513264C(void *, s32, s32, void *, s32, u8, s32);
+u8 *func_15130280(void *, u8, void *, s32, u8, s32);
+void *memcpy(void *, const void *, size_t);
+void func_151D5334(EffectVector *, f32, f32, f32, s32, u8, s32);
+void func_151D5404(EffectVector *, f32, f32, f32, s32, s32, u8, s32);
+
+/* Scatter two batches across the source pair, then emit both point effects at the first source. */
+/* Command 51 emits two independent bursts from the same pair of sources.
+ * Read source zero again after the first closing effect. */
+void func_150BD070(u8 slot, s32 context) {
+    EffectSource *sources[2];
+    EffectSourcePair pair = D_8009FE90;
+    u32 heading;
+    ActorEmitterDescriptorE8C10 a;
+    u8 *child;
+    SecondaryEmitter b;
+    f32 extra;
+    u32 pitch;
+    EffectVector first, second;
+
+    sources[0] = &D_800D3098[pair.index[0]];
+    sources[1] = &D_800D3098[pair.index[1]];
+    {
+        s16 remaining = (u32)func_150ADA20() % 9 + 13;
+        a.field00 = 1.0f;
+        a.field04 = 1.0f;
+        a.scale[0] = 1.0f;
+        a.scale[1] = 1.0f;
+        a.scale[2] = 1.0f;
+        a.field44 = 0.0f;
+        a.flags = 0x12DE8;
+        a.resource = 1;
+        a.field58 = 0;
+        a.field5C = 0;
+        a.field60 = 255;
+        a.field61 = 8;
+        a.field62 = 0;
+        a.field63 = 0;
+        a.field64 = 0;
+        a.field65 = 0;
+        a.field66 = 0;
+        a.field67 = 0;
+        a.field68 = 2;
+        a.field69 = -1;
+        a.field6A = 2;
+        a.owner = NULL;
+        a.field70 = 0;
+        a.field72 = 12;
+        a.field74 = 21;
+        a.field78 = 0;
+        if (remaining > 0) do {
+            a.duration = (u32)func_150ADA20() % 26 + 40;
+            a.field08 = a.field0C = func_150ADA68() * 0.24700000882148743f + 0.203000009059906f;
+            a.rotation[0] = func_150ADA68() * 360.0f;
+            a.rotation[1] = func_150ADA68() * 360.0f;
+            a.rotation[2] = func_150ADA68() * 360.0f;
+            a.field40 = func_150ADA68() * 45.46600341796875f + -22.733001708984375f;
+            a.field48 = func_150ADA68() * 45.46600341796875f + -22.733001708984375f;
+            func_1514470C(sources[func_150ADA20() & 1], a.position);
+            heading = func_150ADA20();
+            pitch = func_150ADA20();
+            func_15143794(heading % 31 - 84, pitch % 26 - 45,
+                          func_150ADA68() * 21.80000114440918f + 30.200000762939453f, a.velocity);
+            a.field4C = func_150ADA68() * 1.1290000677108765f + -1.909000039100647f;
+            func_1513264C(&a, 3, 255, NULL, 0, slot, context);
+        } while (--remaining > 0);
+    }
+    {
+        s16 remaining = (u32)func_150ADA20() % 9 + 17;
+        b.flags = 0x200005;
+        b.field04 = 0;
+        b.kind = 0x5103;
+        b.field0C = 0;
+        b.field10 = 0;
+        b.color[0] = 212;
+        b.color[1] = 170;
+        b.color[2] = 8;
+        b.color[3] = 255;
+        b.color[4] = 21;
+        b.color[5] = 4;
+        b.color[6] = 0;
+        b.field1C = 255;
+        b.field1D = 108;
+        b.field1E = 35;
+        b.field20 = 7;
+        b.scale = 1.0125370025634766f;
+        b.rotation = D_800A5480;
+        heading = (func_150ADA20() & 1) ? 64 : 0;
+        pitch = (func_150ADA20() & 1) ? 128 : 0;
+        b.mode = pitch | 7 | heading | 0xCE00 | 0x20000 | 0x800000;
+        b.field5C = 0;
+        b.field60 = 8;
+        b.field61 = 6;
+        b.field62 = 16;
+        b.field63 = -1;
+        b.field64 = -1;
+        b.field65 = 0;
+        b.field66 = 255;
+        b.field68 = 0;
+        b.field6C = 0.0f;
+        extra = 0.917015016078949f;
+        if (remaining > 0) do {
+            b.lifetime = b.duration = (u32)func_150ADA20() % 31 + 30;
+            b.color[7] = (u32)func_150ADA20() % 101 + 155;
+            b.width = b.height = func_150ADA68() * 755.0f + 1262.0f;
+            func_1514470C(sources[func_150ADA20() & 1], &b.position);
+            heading = func_150ADA20();
+            pitch = func_150ADA20();
+            func_15143794(heading % 41 - 89, pitch % 51 - 64,
+                          func_150ADA68() * 45.60000228881836f + 18.80000114440918f, &b.velocity);
+            b.drift = func_150ADA68() * 0.5590000152587891f + -0.7770000100135803f;
+            child = func_15130280(&b, 1, NULL, 4, slot, context);
+            if (child) memcpy(child + 168, &extra, sizeof(extra));
+        } while (--remaining > 0);
+    }
+    first.x = sources[0]->x;
+    first.y = sources[0]->y;
+    first.z = sources[0]->z;
+    func_151D5334(&first, 0.0f, 1000.0f, 0.001f, 5, slot, context);
+    second.x = sources[0]->x;
+    second.y = sources[0]->y;
+    second.z = sources[0]->z;
+    func_151D5404(&second, 506.0f, 1013.0f, 0.0009871668880805373f, 15, 20, slot, context);
 }
 
 typedef struct { f32 axis[3]; } EdgeEffectPoint150BD740;

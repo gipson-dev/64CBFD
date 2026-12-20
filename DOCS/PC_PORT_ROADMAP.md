@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Paired emitters - 2026-12-19
+
+[Note 3448](WORKING_NOTES/3448-game-paired-emitters-match-20261219.md) records the guarded C match of `func_150BD070`. Production reached 5,400 / 5,513 (97.95%) with 113 Game differences remaining.
+
 ## Scatter command - 2026-12-19
 
 [Note 3447](WORKING_NOTES/3447-game-scatter-command-match-20261219.md) records the guarded C match of `func_150DECC0`. Production reached 5,399 / 5,513 (97.93%) with 114 Game differences remaining.

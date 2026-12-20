@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "structs.h"
+void func_150BD070(u8 slot, s32 context);
 void func_150DECC0(struct17 *point, u8 slot, s32 context);
 
 struct struct127;
