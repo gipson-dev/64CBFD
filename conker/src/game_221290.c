@@ -316,100 +316,78 @@ s32 func_151F42E8(void *arg0, s32 arg1, s32 arg2) {
     }
     return 1;
 }
-// NON-MATCHING: bitstream table fill lifted with raw decoder offsets
-s32 func_151F4F38(void *arg0, s32 arg1, s32 arg2) {
-    u8 *base;
-    s32 table_offset;
-    s32 sample_base;
-    s32 code;
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 bit_count;
-    s32 group;
-
-    base = arg0;
-    table_offset = (arg1 * 4) + (arg2 * 4);
-    sample_base = (arg1 * 0xF8) + (arg2 * 0xF8);
-    code = S32_AT(base, 0x3C90 + table_offset);
-
-    if ((S32_AT(base, 0x3C98 + table_offset) != 0) && (S32_AT(base, 0x3CA0 + table_offset) == 2)) {
-        if (S32_AT(base, 0x3CA8 + table_offset) != 0) {
-            for (i = 0; i < 8; i++) {
-                bit_count = D_800AEB5C[code];
-                if (bit_count != 0) {
-                    S32_AT(base, 0x3D08 + sample_base + (i * 4)) = func_151F8960(base + 0x1C, base + 0x2020, bit_count);
-                } else {
-                    S32_AT(base, 0x3D08 + sample_base + (i * 4)) = 0;
+/* Decode MPEG-1 scalefactors. A zero width consumes no input bits. */
+#define MPEG1_WORD(address) (*(s32 *)(address))
+#define MPEG1_SIDE_AT(off) MPEG1_WORD((u8 *)decoder + granule * 4 + channel * 4 + off)
+#define MPEG1_SCALE_AT(off) MPEG1_WORD((u8 *)decoder + granule * 248 + channel * 248 + off)
+#define MPEG1_LONG_BAND MPEG1_SCALE_AT(band * 4 + 0x3D08)
+#define MPEG1_SHORT_BAND MPEG1_SCALE_AT(window * 52 + band * 4 + 0x3D64)
+#define MPEG1_WIDTH(g) ((u8(*)[16])D_800AEB5C)[g][MPEG1_SIDE_AT(0x3C90)]
+#define MPEG1_READ_BITS(n) func_151F8960((u8 *)decoder + 28, (u8 *)decoder + 0x2020, n)
+s32 func_151F4F38(void *decoder, s32 granule, s32 channel) {
+    s32 group, band, window;
+    if (MPEG1_SIDE_AT(0x3C98) && MPEG1_SIDE_AT(0x3CA0) == 2) {
+        if (MPEG1_SIDE_AT(0x3CA8)) {
+            /* Mixed blocks use eight long bands before the short windows. */
+            for (band = 0; band < 8; band++) {
+                MPEG1_LONG_BAND = D_800AEB5C[MPEG1_SIDE_AT(0x3C90)]
+                                      ? MPEG1_READ_BITS(D_800AEB5C[MPEG1_SIDE_AT(0x3C90)])
+                                      : 0;
+            }
+            for (band = 3; band < 6; band++) {
+                for (window = 0; window < 3; window++) {
+                    MPEG1_SHORT_BAND = D_800AEB5C[MPEG1_SIDE_AT(0x3C90)]
+                                           ? MPEG1_READ_BITS(D_800AEB5C[MPEG1_SIDE_AT(0x3C90)])
+                                           : 0;
                 }
             }
-
-            for (i = 3; i < 6; i++) {
-                for (j = 0; j < 3; j++) {
-                    bit_count = D_800AEB5C[code];
-                    if (bit_count != 0) {
-                        S32_AT(base, 0x3D64 + sample_base + (j * 0x34) + (i * 4)) = func_151F8960(base + 0x1C, base + 0x2020, bit_count);
-                    } else {
-                        S32_AT(base, 0x3D64 + sample_base + (j * 0x34) + (i * 4)) = 0;
-                    }
-                }
-            }
-
-            for (i = 6; i < 0xC; i++) {
-                for (j = 0; j < 3; j++) {
-                    bit_count = D_800AEB6C[code];
-                    if (bit_count != 0) {
-                        S32_AT(base, 0x3D64 + sample_base + (j * 0x34) + (i * 4)) = func_151F8960(base + 0x1C, base + 0x2020, bit_count);
-                    } else {
-                        S32_AT(base, 0x3D64 + sample_base + (j * 0x34) + (i * 4)) = 0;
-                    }
+            for (band = 6; band < 12; band++) {
+                for (window = 0; window < 3; window++) {
+                    MPEG1_SHORT_BAND = D_800AEB6C[MPEG1_SIDE_AT(0x3C90)]
+                                           ? MPEG1_READ_BITS(D_800AEB6C[MPEG1_SIDE_AT(0x3C90)])
+                                           : 0;
                 }
             }
         } else {
-            for (k = 0; k < 2; k++) {
-                for (i = D_800AEB54[k + 5]; i < D_800AEB54[k + 6]; i++) {
-                    for (j = 0; j < 3; j++) {
-                        bit_count = D_800AEB5C[(k * 0x10) + code];
-                        if (bit_count != 0) {
-                            S32_AT(base, 0x3D64 + sample_base + (j * 0x34) + (i * 4)) = func_151F8960(base + 0x1C, base + 0x2020, bit_count);
-                        } else {
-                            S32_AT(base, 0x3D64 + sample_base + (j * 0x34) + (i * 4)) = 0;
-                        }
+            for (group = 0; group < 2; group++) {
+                for (band = D_800AEB54[group + 5]; band < D_800AEB54[group + 6]; band++) {
+                    for (window = 0; window < 3; window++) {
+                        MPEG1_SHORT_BAND = MPEG1_WIDTH(group) ? MPEG1_READ_BITS(MPEG1_WIDTH(group)) : 0;
                     }
                 }
             }
         }
-
-        for (j = 0; j < 3; j++) {
-            S32_AT(base, 0x3D94 + sample_base + (j * 0x34)) = 0;
+        for (window = 0; window < 3; window++) {
+            MPEG1_SCALE_AT(window * 52 + 0x3D94) = 0;
         }
     } else {
-        for (k = 0; k < 4; k++) {
-            if ((S32_AT(base, 0x3BF8 + (arg2 * 0x80) + (k * 4)) == 0) || (arg1 == 0)) {
-                for (i = D_800AEB54[k]; i < D_800AEB54[k + 1]; i++) {
-                    if (k < 2) {
-                        group = 0;
-                    } else {
-                        group = 1;
-                    }
-                    bit_count = D_800AEB5C[(group * 0x10) + code];
-                    if (bit_count != 0) {
-                        S32_AT(base, 0x3D08 + sample_base + (i * 4)) = func_151F8960(base + 0x1C, base + 0x2020, bit_count);
-                    } else {
-                        S32_AT(base, 0x3D08 + sample_base + (i * 4)) = 0;
-                    }
+        /* The second granule can reuse each long-band group independently. */
+        for (group = 0; group < 4; group++) {
+            if (!MPEG1_WORD((u8 *)decoder + channel * 128 + group * 4 + 0x3BF8) || granule == 0) {
+                for (band = D_800AEB54[group]; band < D_800AEB54[group + 1]; band++) {
+                    MPEG1_LONG_BAND = MPEG1_WIDTH(group < 2 ? 0 : 1)
+                                          ? MPEG1_READ_BITS(MPEG1_WIDTH(group < 2 ? 0 : 1))
+                                          : 0;
                 }
             } else {
-                for (i = D_800AEB54[k]; i < D_800AEB54[k + 1]; i++) {
-                    S32_AT(base, 0x3E00 + (arg2 * 0xF8) + (i * 4)) = S32_AT(base, 0x3D08 + (arg2 * 0xF8) + (i * 4));
+                for (band = D_800AEB54[group]; band < D_800AEB54[group + 1]; band++) {
+                    MPEG1_WORD((u8 *)decoder + channel * 248 + band * 4 + 0x3E00) =
+                        MPEG1_WORD((u8 *)decoder + channel * 248 + band * 4 + 0x3D08);
                 }
             }
         }
-        S32_AT(base, 0x3D60 + sample_base) = 0;
+        MPEG1_SCALE_AT(0x3D60) = 0;
     }
-
     return 1;
 }
+#undef MPEG1_WORD
+#undef MPEG1_SIDE_AT
+#undef MPEG1_SCALE_AT
+#undef MPEG1_LONG_BAND
+#undef MPEG1_SHORT_BAND
+#undef MPEG1_WIDTH
+#undef MPEG1_READ_BITS
+
 /* Decode MPEG-2 low-sampling-frequency scalefactors and intensity-stereo masks. */
 s32 func_151F578C(void *arg0, s32 arg1, s32 arg2) {
     SlenTab tbl;

@@ -1,5 +1,9 @@
 # Documentation
 
+## MPEG-1 scalefactors - 2026-12-20
+
+[Note 3460](WORKING_NOTES/3460-game-mpeg1-scalefactors-match-20261220.md) records the direct C match of `func_151F4F38`. Production reached 5,412 / 5,513 (98.17%) with 101 Game differences remaining.
+
 ## EEPROM page reader - 2026-12-20
 
 [Note 3459](WORKING_NOTES/3459-game-eeprom-reader-match-20261220.md) records the guarded match of `func_15006590`. Production reached 5,411 / 5,513 (98.15%) with 102 Game differences remaining.
