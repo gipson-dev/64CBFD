@@ -8,9 +8,26 @@ The signed selector at actor+0x169 can veto the draw before screen coordinates a
 
 With flag 0x10 set, the projected depth and decoded sample determine whether the view's visibility byte moves toward 255 or zero. A difference of 30 still brightens the quad and 31 dims it. The four vertices face the camera, keeping their template colors and texture coordinates. The final alpha also modulates the optional attachment.
 
-## Call alignment and boundary checks
+## Direction normalization and opacity
 
-Resume with `k0.c` in the ignored directory below. Taking the payload pointer before the optional callback and reading the signed selector twice preserve the two live pointers. Combining the camera offsets as `(view * 24 + frame) * 16` avoids carrying an extra view offset through the calls. Scalar direction and center components and shared exits keep the frame at 280 bytes and the slot at 576 words. All five direct calls now align at indices 42, 80, 88, 105 and 111. The raw output matches 105 words and has SHA-256 `2d3ad18907c86e7b92a2fad86ae2be02c48ad68fdf1b97cf9c6e561cfa8026b5`.
+Resume from the ignored local `s1.c`. Caching the actor coordinates during the direction and eye subtractions keeps the origin in registers. IDO now spills Y and Z differences at sp+124 and sp+128 and branches to word 172 when the direction is already normalized. The 280-byte frame, 576-word slot and five direct call positions are intact. The raw output matches 114 words, SHA-256 `7c64e1186c6a093cfc16bb258f426922f05fff5fd2d2e61fa2cb8b317b99f691`.
+
+The local `zTerm.py` derives 99 checked rows from the compact object's instruction fields and relocations. They adjust the opening register and stack assignments, independent instruction order, three commutative direction additions and the opacity registers and multiply order. The temporary Make build preserves all 15 neighbors. Words 0 through 171 and 541 through 575 agree with retail. In total 213 match and 363 differ. The isolated ELF matched the independent prediction at `6988908fc35fe8044b48b6f35e0da4631b3c9883b7a4d7e726e800bf5697a943`, preserving 5,922 other bodies and 189,088 protected bytes.
+
+Tools revision `650a31fe` adds 128 normalization cases with a nonzero origin, signed directions, vertical axes and a zero vector. The tests check the 500-unit length and the positive Z fallback. Both versions passed 768 cases with 512 draws and 256 rejections. Native GCC at -O0 and -O2 matched 146,116 trace bytes. Run from the repository root with the local candidates present.
+
+```sh
+python3 -B -m unittest tools.tests.test_game_billboard_151408a4
+d=conker/build/game-actor-151408A4-n2124-private
+python3 -B -m tools.tests.test_game_billboard_151408a4 "$d/s1.bin" --source "$d/s1.c" --build
+python3 -B -m tools.tests.test_game_billboard_151408a4 "$d/ends.bin" --source "$d/s1.c"
+```
+
+Next compare words 172 through 258. The draft moves the horizontal threshold address load to word 173 and keeps the dot product in a register. Retail spills it at sp+224 and reloads it around the clamp. A volatile weight alone moved the frame to 272 bytes and increased the length to 579 words. Keep the experiments outside production until the middle section matches.
+
+## Earlier call alignment and boundary checks
+
+In `k0.c`, taking the payload pointer before the optional callback and reading the signed selector twice preserve the two live pointers. Combining the camera offsets as `(view * 24 + frame) * 16` avoids carrying an extra view offset through the calls. Scalar direction and center components and shared exits keep the frame at 280 bytes and the slot at 576 words. All five direct calls align at indices 42, 80, 88, 105 and 111. The raw output matches 105 words and has SHA-256 `2d3ad18907c86e7b92a2fad86ae2be02c48ad68fdf1b97cf9c6e561cfa8026b5`.
 
 Tools revision `a72040e3` retains the original 512-case trace hash and adds 128 inputs across all view, buffer and allocation combinations. These check the horizontal component threshold on both axes, exact distance cutoff, and zero dot product with and without flag 0x10000. Changing either axis comparison or the fade comparison to accept equality fails cases 514, 512 and 516 respectively.
 

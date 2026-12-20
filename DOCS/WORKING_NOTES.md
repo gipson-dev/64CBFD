@@ -2,7 +2,7 @@
 
 ## Per-view billboard replay - 2026-12-20
 
-[Note 3572](WORKING_NOTES/3572-game-billboard-replay-20261220.md) records 640 replay cases for `func_151408A4`. All five direct calls align. The C draft matches 105 of 576 words and the private scheduling experiment matches 158, including the first 118. No production credit was added.
+[Note 3572](WORKING_NOTES/3572-game-billboard-replay-20261220.md) records 768 replay cases for `func_151408A4`. All five direct calls align. The C draft matches 114 of 576 words and the private scheduling experiment matches 213, including the first 172 and last 35. No production credit was added.
 
 ## HUD model updater - 2026-12-20
 
