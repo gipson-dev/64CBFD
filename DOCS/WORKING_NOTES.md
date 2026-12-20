@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension water and state priority - 2026-12-20
+
+[Note 3476](WORKING_NOTES/3476-game-dimension-water-priority-20261220.md) records 119 matching body words, 44 aligned branches and 64 additional priority checks for `func_1507C3E0`.
+
 ## Actor dimension radius doubling - 2026-12-20
 
 [Note 3475](WORKING_NOTES/3475-game-dimension-state-radius-20261220.md) records five recovered branch destinations and 128 additional camera and state checks for `func_1507C3E0`.
