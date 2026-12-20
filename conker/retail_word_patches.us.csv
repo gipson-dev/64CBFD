@@ -65857,7 +65857,7 @@ generated_142560,func_1511B07C,0x124,0x240C0002,0x240B0002,-,-,Normalize sliding
 generated_142560,func_1511B07C,0x128,0x000B7880,0x000A6880,-,-,Normalize sliding object register allocation and spill order,,,false
 generated_142560,func_1511B07C,0x12C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false
 generated_142560,func_1511B07C,0x130,0x002F0821,0x002D0821,-,-,Normalize sliding object register allocation and spill order,,,false
-generated_142560,func_1511B07C,0x134,0x8C2F0000,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false
+generated_142560,func_1511B07C,0x134,0x8C2F0104,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3198_game,Bind sliding object dispatch to eight retail cases,,,false
 generated_142560,func_1511B07C,0x138,0x01E00008,0x01A00008,-,-,Normalize sliding object register allocation and spill order,,,false
 generated_142560,func_1511B07C,0x144,0x146C0003,0x144B0003,-,-,Normalize sliding object register allocation and spill order,,,false
 generated_142560,func_1511B07C,0x14C,0x2418004E,0x240E004E,-,-,Normalize sliding object register allocation and spill order,,,false
@@ -65996,7 +65996,7 @@ generated_142560,func_1511E780,0x124,0x00026880,0x00036880,-,-,Normalize angle m
 generated_142560,func_1511E780,0x154,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x164,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x16C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
-generated_142560,func_1511E780,0x174,0x8C2D0028,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
+generated_142560,func_1511E780,0x174,0x8C2D012C,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
 generated_1A48C0,func_15177A94,0x034,0x3C030000,0x3C020000,R_MIPS_HI16:D_800DD418,R_MIPS_HI16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x038,0x90630000,0x90420000,R_MIPS_LO16:D_800DD418,R_MIPS_LO16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x03C,0x3C0E0000,0x0000F025,R_MIPS_HI16:D_800DD410,-,Normalize vertex job opening schedule,,,false
@@ -71606,6 +71606,208 @@ generated_142560,func_1511CB44,0x798,0x8FAA0058,0x8FAA0054,-,-,Normalize texture
 generated_142560,func_1511CB44,0x7B0,0x8FA90054,0x8FA90050,-,-,Normalize texture rotation local stack slots,,,false
 generated_142560,func_1511CB44,0x7DC,0xC7A8005C,0xC7A80058,-,-,Normalize texture rotation local stack slots,,,false
 generated_142560,func_1511CB44,0x3C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3200,Bind wave compression and boundary constants to retail storage,,,false
-generated_142560,func_1511CB44,0x3C8,0xC4360020,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3200,Bind wave compression and boundary constants to retail storage,,,false
+generated_142560,func_1511CB44,0x3C8,0xC4360124,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3200,Bind wave compression and boundary constants to retail storage,,,false
 generated_142560,func_1511CB44,0x3CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3204,Bind wave compression and boundary constants to retail storage,,,false
-generated_142560,func_1511CB44,0x3D0,0xC4340024,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3204,Bind wave compression and boundary constants to retail storage,,,false
+generated_142560,func_1511CB44,0x3D0,0xC4340128,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3204,Bind wave compression and boundary constants to retail storage,,,false
+generated_142560,func_15117F3C,0x020,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x028,0xC4320000,0xC4220000,R_MIPS_LO16:D_800A3000,R_MIPS_LO16:D_800A3000,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x04C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3004_game,Bind pivot lift dispatch to the 65 retail category entries,,,false
+generated_142560,func_15117F3C,0x054,0x8C2F0000,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3004_game,Bind pivot lift dispatch to the 65 retail category entries,,,false
+generated_142560,func_15117F3C,0x064,0x44816000,0x44817000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x06C,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x074,0x44818000,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x07C,0xC4320000,0xC4220000,R_MIPS_LO16:D_800A3108,R_MIPS_LO16:D_800A3108,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x080,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x084,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x08C,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x094,0x44816000,0x44817000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x09C,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0A4,0xC4300000,0xC4320000,R_MIPS_LO16:D_800A310C,R_MIPS_LO16:D_800A310C,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0B0,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0B4,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0BC,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0C4,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0CC,0x44806000,0x44807000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0D0,0x44818000,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0D4,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0D8,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0E0,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0E8,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0F0,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0F8,0x44806000,0x44807000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x0FC,0x44818000,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x104,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x108,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x110,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x118,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x120,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x128,0x44806000,0x44807000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x12C,0xC4300000,0xC4320000,R_MIPS_LO16:D_800A3110,R_MIPS_LO16:D_800A3110,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x130,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x134,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x13C,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x144,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x14C,0xC4320000,0xC4220000,R_MIPS_LO16:D_800A3114,R_MIPS_LO16:D_800A3114,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x154,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x15C,0x44806000,0x44807000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x160,0x44818000,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x168,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x16C,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x174,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x17C,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x184,0xC4320000,0xC4220000,R_MIPS_LO16:D_800A3118,R_MIPS_LO16:D_800A3118,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x18C,0x44816000,0x44817000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x194,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x19C,0xC4300000,0xC4320000,R_MIPS_LO16:D_800A311C,R_MIPS_LO16:D_800A311C,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1A4,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1A8,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1B0,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1B8,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1C8,0x44819000,0x44811000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1D4,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1DC,0x44806000,0x44807000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1E0,0x44818000,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1F0,0x44811000,0x44816000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x1F8,0x44817000,0x44818000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x200,0x44806000,0x44807000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x204,0x44818000,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x210,0xC4320000,0xC4220000,R_MIPS_LO16:D_800A3120,R_MIPS_LO16:D_800A3120,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x214,0xE7AE0064,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x218,0xE7AC0068,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x21C,0xE7B00060,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x22C,0x46046302,0x46047382,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x238,0x46067382,0x46068402,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x244,0x46008402,0x46009482,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x248,0x44056000,0x44057000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x250,0x44067000,0x44068000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x254,0x44078000,0x44079000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x258,0x46089482,0x46081082,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x26C,0xE6020000,0xE60C0000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x298,0xE7B20078,0xE7B20060,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x29C,0xE7B00060,0xE7B00064,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2A0,0xE7AE0064,0xE7AE0068,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2A4,0xE7AC0068,0xE7AC00A4,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2A8,0xE7A200A4,0xE7A20078,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2E0,0xC7B20078,0x11610086,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2E4,0x11610085,0xAFA00070,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2E8,0xAFA00070,0x24010001,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2EC,0x24010001,0x11610083,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2F0,0x11610082,0x3C040000,-,R_MIPS_HI16:D_8008FD8C,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2F4,0x3C040000,0x80840000,R_MIPS_HI16:D_8008FD8C,R_MIPS_LO16:D_8008FD8C,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2F8,0x80840000,0x3C030000,R_MIPS_LO16:D_8008FD8C,R_MIPS_HI16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x2FC,0x3C030000,0x3C014220,R_MIPS_HI16:D_800CC2D0,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x300,0x3C014220,0x5880007F,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x304,0x5880007E,0x8FAD0070,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x308,0x8FAD0070,0x44819000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x30C,0x44818000,0x24630000,-,R_MIPS_LO16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x310,0x24630000,0x906F0065,R_MIPS_LO16:D_800CC2D0,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x314,0x906F0065,0x0004C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x318,0x0004C080,0x0304C023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x31C,0x0304C023,0x11E0000B,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x320,0x11E0000B,0x0018C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x324,0x0018C080,0x0304C021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x328,0x0304C021,0x0018C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x32C,0x0018C080,0x0304C023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x330,0x0304C023,0x0018C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x334,0x0018C080,0x0304C023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x338,0x0304C023,0x3C190000,-,R_MIPS_HI16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x33C,0x3C190000,0x27390000,R_MIPS_HI16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x340,0x27390000,0x0018C080,R_MIPS_LO16:D_800CC2D0,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x344,0x0018C080,0x10000069,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x348,0x10000068,0x03191021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x34C,0x03191021,0x906D0104,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x350,0x906D0104,0x00047080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x354,0x00047080,0x01C47023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x358,0x01C47023,0x11A0000B,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x35C,0x11A0000B,0x000E7080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x360,0x000E7080,0x01C47021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x364,0x01C47021,0x000E7080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x368,0x000E7080,0x01C47023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x36C,0x01C47023,0x000E7080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x370,0x000E7080,0x01C47023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x374,0x01C47023,0x3C0F0000,-,R_MIPS_HI16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x378,0x3C0F0000,0x25EF0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x37C,0x25EF0000,0x000E7080,R_MIPS_LO16:D_800CC2D0,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x380,0x000E7080,0x1000005A,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x384,0x10000059,0x01CF1021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x388,0x01CF1021,0x8C62031C,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x38C,0x8C62031C,0x0004C880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x390,0x0004C880,0x0324C823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x394,0x0324C823,0x90580017,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x398,0x90580017,0x0019C880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x39C,0x0019C880,0x0324C821,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3A0,0x0324C821,0x13000009,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3A4,0x13000009,0x0019C880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3A8,0x0019C880,0x0324C823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3AC,0x0324C823,0x0019C880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3B0,0x0019C880,0x0324C823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3B4,0x0324C823,0x3C0D0000,-,R_MIPS_HI16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3B8,0x3C0D0000,0x25AD0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3BC,0x25AD0000,0x0019C880,R_MIPS_LO16:D_800CC2D0,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3C0,0x0019C880,0x1000004A,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3C4,0x10000049,0x032D1021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3C8,0x032D1021,0x904E0027,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3CC,0x904E0027,0x00047880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3D0,0x00047880,0x01E47823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3D4,0x01E47823,0x11C0000B,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3D8,0x11C0000B,0x000F7880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3DC,0x000F7880,0x01E47821,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3E0,0x01E47821,0x000F7880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3E4,0x000F7880,0x01E47823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3E8,0x01E47823,0x000F7880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3EC,0x000F7880,0x01E47823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3F0,0x01E47823,0x3C180000,-,R_MIPS_HI16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3F4,0x3C180000,0x27180000,R_MIPS_HI16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3F8,0x27180000,0x000F7880,R_MIPS_LO16:D_800CC2D0,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x3FC,0x000F7880,0x1000003B,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x400,0x1000003A,0x01F81021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x404,0x01F81021,0x9059006B,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x408,0x9059006B,0x00046880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x40C,0x00046880,0x01A46823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x410,0x01A46823,0x2B210004,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x414,0x2B210004,0x1420000B,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x418,0x1420000B,0x000D6880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x41C,0x000D6880,0x01A46821,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x420,0x01A46821,0x000D6880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x424,0x000D6880,0x01A46823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x428,0x01A46823,0x000D6880,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x42C,0x000D6880,0x01A46823,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x430,0x01A46823,0x3C0E0000,-,R_MIPS_HI16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x434,0x3C0E0000,0x25CE0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x438,0x25CE0000,0x000D6880,R_MIPS_LO16:D_800CC2D0,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x43C,0x000D6880,0x1000002B,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x440,0x1000002A,0x01AE1021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x444,0x01AE1021,0xC4700018,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x448,0xC46E0018,0xC7A80058,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x44C,0xC7A80058,0x0004C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x450,0x0004C080,0x46128180,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x454,0x46107180,0x0304C023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x458,0x0304C023,0x0018C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x45C,0x0018C080,0x0304C021,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x460,0x0304C021,0x4608303C,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x464,0x4608303C,0x0018C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x468,0x0018C080,0x0304C023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x46C,0x0304C023,0x0018C080,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x470,0x0018C080,0x4500001A,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x474,0x45000019,0x0304C023,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x478,0x0304C023,0x846F00E6,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x47C,0x846F00E6,0x448F5000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x480,0x448F5000,0x00000000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x484,0x00000000,0x46805120,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x488,0x46805120,0xC46A001C,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x48C,0xC46A001C,0x46048180,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x490,0x46047180,0xC7A4005C,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x494,0xC7A4005C,0x46083001,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x498,0x46083001,0xC7A80054,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x49C,0xC7A80054,0xC4660014,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4A0,0xC4660014,0x46045081,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4A4,0x46045081,0x46083301,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4A8,0x46083301,0x460C6282,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4AC,0x460C6282,0x00000000,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4B0,0x00000000,0x46000102,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4B4,0x46000102,0x46045180,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4B8,0x46045180,0x46021202,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4BC,0x46021202,0xC7AA0078,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4C0,0x46064280,0x46064380,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4C4,0x4612503C,0x460A703C,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false
+generated_142560,func_15117F3C,0x4F4,0x5420FF88,0x5420FF87,-,-,Normalize pivot lift FP allocation and delayed radius reload across the player scan,,,false

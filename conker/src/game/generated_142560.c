@@ -1082,9 +1082,261 @@ void func_15117DA4(TransformState15117DA4 *record, f32 x, f32 y, f32 z, f32 out[
 }
 
 
-s32 func_15117F3C() {
-    return 0;
+extern s8 D_8008FD8C;
+extern f32 D_800A3000, D_800A3108, D_800A310C, D_800A3110, D_800A3114;
+extern f32 D_800A3118, D_800A311C, D_800A3120, D_800A3124, D_800A3128;
+extern f32 D_800A312C, D_800A3130, D_800A3134;
+void func_15060A30(s32, struct127 *);
+
+typedef struct {
+    TransformState15117DA4 transform;
+    u8 pad58[0x1B], flags;
+    u16 sound;
+    u8 pad76[6];
+    s32 packed;
+    f32 acceleration, speed;
+} PivotLift;
+
+#define PIVOT_LINK(p) ((u8 *)(p)->unk31C)
+#define PIVOT_COORD(p, n) (*(s16 *)(PIVOT_LINK(p) + 0x6C + (n) * 2))
+#define PIVOT_SCALE(n) (*(f32 *)((u8 *)actor + 0x2C + (n) * 4))
+
+void func_15117F3C(PivotLift *actor) {
+    f32 limit;
+    s32 i;
+    f32 speed, acceleration;
+    f32 dx, dy, dz, distance;
+    struct127 *candidate;
+    s32 hold;
+    s32 sound = 1208;
+    f32 radiusSquared;
+    u8 *link;
+    struct127 *player;
+    s32 framePad6C;
+    f32 x, y, z;
+    f32 point[3];
+    s32 framePad50;
+    s32 mode = actor->flags & 3;
+    s32 active;
+    s32 alternate = actor->flags & 4;
+    s32 timer;
+    u8 framePad34[12];
+
+    limit = 40.0f;
+    radiusSquared = D_800A3000;
+    hold = actor->flags & 8;
+    /* Category selects the scaled attachment point, angle limit and capture radius. */
+    switch (D_800BE9F0) {
+        case 1:
+        case 41:
+            x = -13.0f;
+            y = 76.0f;
+            z = 354.0f;
+            radiusSquared = D_800A3108;
+            break;
+        case 11:
+            x = 70.0f;
+            y = 120.0f;
+            z = D_800A310C;
+            sound = 1210;
+            hold = 8;
+            break;
+        case 23:
+            x = 0.0f;
+            y = 125.0f;
+            z = 322.0f;
+            break;
+        case 40:
+            limit = 55.0f;
+            x = 0.0f;
+            y = 99.0f;
+            z = 168.0f;
+            hold = 8;
+            break;
+        case 53:
+            limit = 20.0f;
+            x = 0.0f;
+            y = -328.0f;
+            z = D_800A3110;
+            break;
+        case 47:
+            limit = 90.0f;
+            radiusSquared = D_800A3114;
+            x = 0.0f;
+            y = 61.0f;
+            z = 104.0f;
+            hold = 8;
+            break;
+        case 60:
+            limit = 30.0f;
+            radiusSquared = D_800A3118;
+            x = 22.0f;
+            y = 13.0f;
+            z = D_800A311C;
+            hold = 8;
+            break;
+        case 65:
+            limit = 45.0f;
+            if (alternate == 4) radiusSquared = -1.0f;
+            x = 0.0f;
+            y = 25.0f;
+            z = 336.0f;
+            hold = 8;
+            break;
+        case 64:
+            limit = 45.0f;
+            x = 0.0f;
+            y = 47.0f;
+            z = 72.0f;
+            hold = 8;
+            radiusSquared = D_800A3120;
+            break;
+        default:
+            return;
+    }
+    x *= PIVOT_SCALE(0);
+    y *= PIVOT_SCALE(1);
+    z *= PIVOT_SCALE(2);
+    radiusSquared *= PIVOT_SCALE(2) * PIVOT_SCALE(2);
+    if (!actor->packed) {
+        actor->packed = 2;
+        if (mode == 3) actor->transform.angleX = limit;
+    }
+    timer = (actor->packed >> 8) & 255;
+    active = actor->packed & 1;
+    acceleration = actor->acceleration;
+    speed = actor->speed;
+    func_15117DA4(&actor->transform, x, y, z, point);
+    player = NULL;
+    if (mode != 3 && mode != 1) {
+        for (i = 0; i < D_8008FD8C; i++) {
+            candidate = &D_800CC2D0[i];
+            if (((u8 *)candidate)[0x65]) continue;
+            if (((u8 *)candidate)[0x104]) continue;
+            if (PIVOT_LINK(candidate)[0x17]) continue;
+            if (PIVOT_LINK(candidate)[0x27]) continue;
+            if (PIVOT_LINK(candidate)[0x6B] >= 4) continue;
+            if (candidate->y_position + 40 < point[1]) {
+                dy = candidate->y_position + *(s16 *)((u8 *)candidate + 0xE6) - point[1];
+                dz = candidate->z_position - point[2];
+                dx = candidate->x_position - point[0];
+                distance = dz * dz + (dx * dx + dy * dy);
+                if (distance < radiusSquared) {
+                    player = candidate;
+                    break;
+                }
+            }
+        }
+    }
+    /* During motion an existing player link survives leaving the capture radius. */
+    if (!player && mode == 2) {
+        for (i = 0; i < D_8008FD8C; i++) {
+            if (PIVOT_LINK(&D_800CC2D0[i])[0x6B]) {
+                player = &D_800CC2D0[i];
+                break;
+            }
+        }
+    }
+    if (player || mode == 2) {
+        if (player && !active) func_15060A30(363, player);
+        if (!alternate) {
+            mode = 2;
+            if (!active) {
+                acceleration = 0.0f;
+                timer = 50;
+                active++;
+            }
+            if (player) {
+                if (timer) PIVOT_LINK(player)[0x6B] = 1;
+                else PIVOT_LINK(player)[0x6B] = 2;
+            }
+            if (timer) {
+                if (D_800BE9E4 < timer) timer -= D_800BE9E4;
+                else timer = 0;
+            } else {
+                speed += acceleration;
+                if (speed > 30) speed = 30;
+                acceleration += D_800A3124;
+                if (acceleration > D_800A3128 && !actor->sound) {
+                    func_15114D24((u8 *)actor, sound, 32000, 1500, 3500, 0);
+                }
+                actor->transform.angleX += speed;
+                if (actor->transform.angleX >= limit) {
+                    actor->transform.angleX = limit;
+                    mode = 3;
+                    active = 0;
+                    speed = 0.0f;
+                    acceleration = 0.0f;
+                    func_15114D24((u8 *)actor, 20, 32000, 1500, 3500, 4);
+                    if (player) PIVOT_LINK(player)[0x6B] = 0;
+                }
+            }
+            if (player) {
+                func_15117DA4(&actor->transform, x, y, z, point);
+                PIVOT_COORD(player, 0) = point[0];
+                PIVOT_COORD(player, 1) = point[1];
+                PIVOT_COORD(player, 2) = point[2];
+            }
+        } else if (player && (link = PIVOT_LINK(player)) != NULL) {
+            if (!active && !link[0x6B]) {
+                timer = 50;
+                active++;
+            }
+            if (timer) link[0x6B] = 3;
+            else if (link[0x6B] == 3) {
+                link[0x6B] = 4;
+                active = 0;
+            }
+            if (timer) {
+                if (D_800BE9E4 < timer) timer -= D_800BE9E4;
+                else timer = 0;
+            }
+        }
+        /* Retail publishes the point again after the normal path, and once for alternate lifts. */
+        if (player && PIVOT_LINK(player)) {
+            func_15117DA4(&actor->transform, x, y, z, point);
+            PIVOT_COORD(player, 0) = point[0];
+            PIVOT_COORD(player, 1) = point[1];
+            PIVOT_COORD(player, 2) = point[2];
+        }
+    } else if (!hold || mode == 1) {
+        if (actor->transform.angleX > 0.0f) {
+            if (!active) {
+                acceleration = D_800A312C;
+                active++;
+            }
+            mode = 1;
+            speed += D_800A3130;
+            if (speed > 30) speed = 30;
+            acceleration += D_800A3134;
+            actor->transform.angleX -= speed;
+            if (actor->transform.angleX <= 0.0f) {
+                actor->transform.angleX = 0.0f;
+                active = 0;
+                mode = 0;
+                acceleration = 0.0f;
+                speed = 0.0f;
+            }
+        }
+        if (player) PIVOT_LINK(player)[0x6B] = 0;
+    }
+    actor->flags &= ~3;
+    actor->flags |= mode;
+    /* Preserve bits 1 through 7. The next byte stores the remaining delay. */
+    actor->packed &= 0xFE;
+    actor->packed |= timer << 8;
+    actor->packed |= active;
+    actor->acceleration = acceleration;
+    actor->speed = speed;
+    ((u8 *)actor)[0x4F] &= ~0x60;
+    if (mode == 2 || (mode == 0 && timer)) ((u8 *)actor)[0x4F] |= 0x20;
+    else ((u8 *)actor)[0x4F] |= 0;
 }
+
+#undef PIVOT_SCALE
+#undef PIVOT_COORD
+#undef PIVOT_LINK
+
 
 void func_1511896C(register u8 *arg0) {
     func_151189AC(arg0, 0);

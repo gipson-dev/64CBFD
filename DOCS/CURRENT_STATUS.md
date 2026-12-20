@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Pivot lift callback - 2026-12-20
+
+[Note 3531](WORKING_NOTES/3531-game-pivot-lift-match-20261220.md) covers `func_15117F3C`. IDO matches 452 of 652 words directly. Register allocation and a delayed radius reload account for 200 guarded differences. Production matches 5,436 / 5,512 (98.62%) overall and 4,763 / 4,839 (98.43%) in Game. All 76 remaining differences are in Game.
+
 ## Wave surface callback - 2026-12-20
 
 [Note 3530](WORKING_NOTES/3530-game-wave-surface-match-20261220.md) covers `func_1511CB44`. After resolving constants, 524 of 532 words match directly. Eight stack offsets complete the match. Production matches 5,435 / 5,512 (98.60%) overall and 4,762 / 4,839 (98.41%) in Game. All 77 remaining differences are in Game.
