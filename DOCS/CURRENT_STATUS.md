@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Effect profile constructor - 2026-12-20
+
+[Note 3523](WORKING_NOTES/3523-game-effect-profile-guarded-match-20261220.md) records the guarded match of `func_150DBD70`. The raw 505-word body matches 416 words at the same offsets. Production reaches 5,429 / 5,512 (98.49%) overall and 4,756 / 4,839 (98.28%) in Game. All 83 remaining C differences are in Game.
+
 ## Ring trail renderer - 2026-12-20
 
 [Note 3522](WORKING_NOTES/3522-game-ring-trail-guarded-match-20261220.md) records the guarded match of `func_1515C6F4`. The raw C matches 324 of 554 words. Production reaches 5,428 / 5,512 (98.48%) overall and 4,755 / 4,839 (98.26%) in Game. All 84 remaining C differences are in Game.

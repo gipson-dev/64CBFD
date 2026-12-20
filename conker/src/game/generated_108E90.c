@@ -184,8 +184,312 @@ void func_150DBC60(struct260 *owner) {
     func_15152F70(&input, ((u8 *)owner)[0x0C]);
 }
 
-s32 func_150DBD70() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+    s16 lifetime;
+    u16 flags;
+    s32 type;
+    u8 reserved14, capacity, reserved16[6];
+} EffectRequestDBD70;
+
+typedef struct {
+    f32 value00;
+    u8 state04, pad05;
+    s16 step06;
+    f32 value08;
+    u8 state0C, pad0D;
+    s16 step0E;
+    f32 originX, originZ, value18, value1C, value20, height;
+    u8 red, green, pad2A[2];
+    f32 value2C, value30;
+    u8 state34, pad35;
+    s16 count;
+    f32 value38;
+    u8 mode, pad3D;
+    s16 layers;
+    u8 state40, kind, channel, pad43;
+    s32 options[7];
+    u8 variant, pad61[3];
+    f32 value64, value68, value6C;
+    s16 field70, field72;
+    f32 value74, value78;
+    s16 field7C, field7E;
+    f32 value80;
+    s16 field84, field86, field88, pad8A;
+    f32 value8C;
+    void *resource90;
+    s32 field94;
+    s8 field98;
+    u8 pad99[3];
+    f32 value9C, valueA0, valueA4;
+    s16 fieldA8, fieldAA;
+    f32 valueAC, valueB0, valueB4, valueB8, valueBC, valueC0;
+    s16 fieldC4, fieldC6, fieldC8;
+    u8 fieldCA, padCB;
+    f32 valueCC, valueD0, valueD4;
+    s16 fieldD8, fieldDA;
+    f32 valueDC, valueE0;
+    s16 fieldE4, fieldE6, fieldE8, fieldEA, fieldEC, fieldEE;
+    f32 valueF0;
+    void *resourceF4;
+    s32 fieldF8;
+    s8 fieldFC;
+    u8 padFD[3];
+    f32 value100, value104, value108, value10C, value110;
+    s16 pad114, field116, field118, pad11A;
+} EffectPayloadDBD70;
+
+extern u8 D_800903C8[], D_80090414[];
+u8 *func_15083E90(u8);
+u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Select the effect origin and both resource blocks before allocating the actor. */
+u8 *func_150DBD70(u8 selector) {
+    EffectRequestDBD70 request;
+    EffectPayloadDBD70 payload;
+    u8 *created;
+    u8 *resource;
+
+    /* Retail copies the full records, including untouched padding. */
+    payload.value20 = 0.0f;
+    payload.state40 = 0;
+    request.flags = 0;
+    payload.state34 = 0;
+    switch (selector) {
+    case 0:
+    case 5:
+        switch (selector) {
+        case 0:
+            request.x = 5.0f;
+            request.y = 115.0f;
+            request.z = -1938.0f;
+            payload.height = 40.4f;
+            break;
+        case 5:
+            request.x = -693.79346f;
+            request.y = 205.64001f;
+            request.z = -1944.8138f;
+            payload.height = 90.0f;
+            break;
+        }
+        request.capacity = 25;
+        request.lifetime = 133;
+        payload.field118 = 120;
+        payload.originX = request.x;
+        payload.originZ = request.z;
+        payload.value18 = -1.6f;
+        payload.value1C = 1.67f;
+        payload.red = 255;
+        payload.green = 255;
+        payload.value2C = 14.0f;
+        payload.value30 = 4.0f;
+        payload.count = 12;
+        payload.value38 = 0.0f;
+        payload.mode = 2;
+        payload.layers = 2;
+        payload.value00 = 6.0f;
+        payload.state04 = 0;
+        payload.step06 = 10;
+        payload.value08 = 3.6f;
+        payload.state0C = 0;
+        payload.step0E = 5;
+        request.flags = 1;
+        payload.kind = 24;
+        payload.channel = 81;
+        payload.options[0] = 8;
+        payload.options[1] = 0;
+        payload.options[2] = 0;
+        payload.options[3] = 0;
+        payload.options[4] = 0;
+        payload.options[5] = 5;
+        payload.options[6] = 0;
+        payload.variant = 1;
+        payload.value64 = 0.0f;
+        payload.value68 = 0.0f;
+        payload.value6C = 45.19f;
+        payload.field70 = 63;
+        payload.field72 = 0;
+        payload.value74 = 40.0f;
+        payload.value78 = 25.0f;
+        payload.field7C = 56;
+        payload.field7E = -128;
+        payload.value80 = -185.0f;
+        payload.field84 = 8;
+        payload.field86 = 10;
+        payload.field88 = 385;
+        payload.value8C = 385.0f;
+        payload.resource90 = D_800903C8;
+        payload.field94 = 0;
+        payload.field98 = -1;
+        payload.value9C = 0.225f;
+        payload.valueA0 = 0.0f;
+        payload.valueA4 = 25.0f;
+        payload.fieldA8 = -63;
+        payload.fieldAA = 43;
+        payload.valueAC = 5.95f;
+        payload.valueB0 = 5.63f;
+        payload.valueB4 = 5.0f;
+        payload.valueB8 = 6.0f;
+        payload.valueBC = 1.1f;
+        payload.valueC0 = 0.42f;
+        payload.fieldC4 = 86;
+        payload.fieldC6 = 3;
+        payload.fieldC8 = 3;
+        payload.fieldCA = 12;
+        payload.valueCC = 1.48f;
+        payload.valueD0 = 0.0f;
+        payload.valueD4 = 17.19f;
+        payload.fieldD8 = -62;
+        payload.fieldDA = 7;
+        payload.valueDC = 270.0f;
+        payload.valueE0 = 154.0f;
+        payload.fieldE4 = 56;
+        payload.fieldE6 = -57;
+        payload.fieldE8 = 21;
+        payload.fieldEA = 7;
+        payload.fieldEC = 3;
+        payload.fieldEE = 309;
+        payload.valueF0 = 173.0f;
+        payload.resourceF4 = D_800903C8;
+        payload.fieldF8 = 0;
+        payload.fieldFC = -1;
+        payload.value100 = 60.0f;
+        payload.value104 = 0.0f;
+        payload.value108 = 0.0f;
+        payload.value10C = 100.0f;
+        payload.value110 = 100.0f;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        /* The central group uses the resource state to select its height. */
+        resource = func_15083E90(6);
+        if (resource == NULL) {
+            return NULL;
+        }
+        if (*(u16 *)(resource + 0x84) == 6) {
+            payload.height = 498.0f;
+        } else {
+            payload.height = -37.0f;
+        }
+        request.y = 736.0f;
+        switch (selector) {
+        case 1:
+            request.x = 650.0f;
+            request.z = -650.0f;
+            break;
+        case 2:
+            request.x = -650.0f;
+            request.z = -650.0f;
+            break;
+        case 3:
+            request.z = 650.0f;
+            request.x = -650.0f;
+            break;
+        case 4:
+            request.x = 650.0f;
+            request.z = 650.0f;
+            break;
+        }
+        request.capacity = 30;
+        request.lifetime = 160;
+        payload.field118 = 110;
+        payload.originX = request.x;
+        payload.originZ = request.z;
+        payload.value18 = -2.0f;
+        payload.value1C = 1.26f;
+        payload.red = 255;
+        payload.green = 255;
+        payload.value2C = 132.0f;
+        payload.value30 = 17.6f;
+        payload.count = 12;
+        payload.value38 = -9.1f;
+        payload.mode = 1;
+        payload.layers = 3;
+        payload.value00 = 22.0f;
+        payload.state04 = 0;
+        payload.step06 = 6;
+        payload.value08 = 22.0f;
+        payload.state0C = 0;
+        payload.step0E = 6;
+        request.flags |= 1;
+        payload.kind = 25;
+        payload.channel = 81;
+        payload.options[0] = 8;
+        payload.options[1] = 0;
+        payload.options[2] = 6;
+        payload.options[3] = 0;
+        payload.options[4] = 0;
+        payload.options[5] = 0;
+        payload.options[6] = 0;
+        payload.variant = 2;
+        payload.value64 = 0.32f;
+        payload.value68 = 0.0f;
+        payload.value6C = 114.9f;
+        payload.field70 = 36;
+        payload.field72 = 26;
+        payload.value74 = 1039.0f;
+        payload.value78 = 769.0f;
+        payload.field7C = 600;
+        payload.field7E = -72;
+        payload.value80 = -51.0f;
+        payload.field84 = 6;
+        payload.field86 = 3;
+        payload.field88 = 1300;
+        payload.value8C = 500.0f;
+        payload.resource90 = D_80090414;
+        payload.field94 = 171;
+        payload.field98 = 12;
+        payload.value9C = 0.31f;
+        payload.valueA0 = 0.0f;
+        payload.valueA4 = 139.53f;
+        payload.fieldA8 = -58;
+        payload.fieldAA = 11;
+        payload.valueAC = 18.8f;
+        payload.valueB0 = 25.0f;
+        payload.valueB4 = 15.0f;
+        payload.valueB8 = 12.0f;
+        payload.valueBC = 2.75f;
+        payload.valueC0 = 1.19f;
+        payload.fieldC4 = 70;
+        payload.fieldC6 = 4;
+        payload.fieldC8 = 2;
+        payload.fieldCA = 9;
+        payload.valueCC = 0.72f;
+        payload.valueD0 = 0.0f;
+        payload.valueD4 = 131.0f;
+        payload.fieldD8 = -56;
+        payload.fieldDA = 10;
+        payload.valueDC = 2366.0f;
+        payload.valueE0 = 1231.0f;
+        payload.fieldE4 = 600;
+        payload.fieldE6 = -223;
+        payload.fieldE8 = 64;
+        payload.fieldEA = 6;
+        payload.fieldEC = 4;
+        payload.fieldEE = 1300;
+        payload.valueF0 = 500.0f;
+        payload.resourceF4 = D_80090414;
+        payload.fieldF8 = 171;
+        payload.fieldFC = 12;
+        payload.value100 = 3.0f;
+        payload.value104 = 0.078f;
+        payload.value108 = 0.0f;
+        payload.value10C = 100.0f;
+        payload.value110 = 100.0f;
+        break;
+    default:
+        return NULL;
+    }
+    request.type = 5;
+    payload.field116 = 440;
+    created = func_15147A80(&request, 288, 24, 4, 4, 4, 0, 0, NULL, 255, 1);
+    if (created != NULL) {
+        memcpy(*(void **)(created + 0x98), &payload, 284);
+    }
+    return created;
 }
 
 s32 func_150DC558() {
@@ -217,7 +521,7 @@ void func_150DDED0(u8 *owner) {
 }
 
 void func_150DDF88(u8 *arg0) {
-    func_150DBD70(*(u8 *)(arg0 + 0x28), arg0);
+    func_150DBD70(*(u8 *)(arg0 + 0x28));
 }
 
 /* Build and submit an effect for the selected actor position. */
