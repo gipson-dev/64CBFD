@@ -137,8 +137,107 @@ void func_15166204(u8 *arg0) {
     }
 }
 
-s32 func_15166268() {
-    return 0;
+typedef struct {
+    u8 pad[16];
+    Vtx v[2][4];
+    s8 dx, dz;
+    u8 life, total, mode, plane;
+    s16 step, x, y, z, radius;
+    u8 pitch, yaw;
+    u8 tail[6]; /* Both constructors allocate 0xA8 bytes. */
+} Quad193430;
+
+typedef struct { f32 x, y, z; } Point193430;
+extern u8 D_800BE9C0;
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+
+/* Emit a double-buffered quad in the horizontal, directed or rotated plane. */
+Gfx *func_15166268(Gfx *dl, Quad193430 *q, s16 unused) {
+    s32 life, x, y, z, r, alpha, half, fade, dx, dz, i;
+    Point193430 p[4];
+    f32 sx;
+    enum { SIN_YAW, COS_PITCH };
+    f32 trig[2];
+    f32 cy, temp, tz;
+
+    life = q->life;
+    if (life) {
+        /* Keep this load group together for IDO -g3 scheduling. */
+        x = q->x; y = q->y; r = q->radius; z = q->z;
+        half = q->total >> 1;
+        fade = q->total * 3 / 4;
+        if (life < half) {
+            q->step = q->step * 14 / 15;
+            if (q->step <= 0) q->step = 1;
+        }
+        life = q->life;
+        if (life < fade) alpha = life * 255 / fade;
+        else alpha = 255;
+
+        if (q->plane == 0) {
+            q->v[D_800BE9C0][0].v.ob[0] = x - r;
+            q->v[D_800BE9C0][0].v.ob[2] = z - r;
+            q->v[D_800BE9C0][1].v.ob[0] = x + r;
+            q->v[D_800BE9C0][1].v.ob[2] = z - r;
+            q->v[D_800BE9C0][2].v.ob[0] = x + r;
+            q->v[D_800BE9C0][2].v.ob[2] = z + r;
+            q->v[D_800BE9C0][3].v.ob[0] = x - r;
+            q->v[D_800BE9C0][3].v.ob[2] = z + r;
+        } else if (q->plane == 1) {
+            dx = q->dx * r / 127;
+            dz = q->dz * r / 127;
+            q->v[D_800BE9C0][0].v.ob[0] = x - dx;
+            q->v[D_800BE9C0][0].v.ob[1] = y + r;
+            q->v[D_800BE9C0][0].v.ob[2] = z - dz;
+            q->v[D_800BE9C0][1].v.ob[0] = x + dx;
+            q->v[D_800BE9C0][1].v.ob[1] = y + r;
+            q->v[D_800BE9C0][1].v.ob[2] = z + dz;
+            q->v[D_800BE9C0][2].v.ob[0] = x + dx;
+            q->v[D_800BE9C0][2].v.ob[1] = y - r;
+            q->v[D_800BE9C0][2].v.ob[2] = z + dz;
+            q->v[D_800BE9C0][3].v.ob[0] = x - dx;
+            q->v[D_800BE9C0][3].v.ob[1] = y - r;
+            q->v[D_800BE9C0][3].v.ob[2] = z - dz;
+        } else {
+            p[0].x = -r; p[0].y = r;  p[0].z = 0;
+            p[1].x = r;  p[1].y = r;  p[1].z = 0;
+            p[2].x = r;  p[2].y = -r; p[2].z = 0;
+            p[3].x = -r; p[3].y = -r; p[3].z = 0;
+            sx = func_15048A40(q->pitch);
+            /* Stage the next angle before spilling the preceding result.
+             * The scratch integer becomes the vertex index after the calls. */
+            temp = func_15048A40(q->yaw);
+            i = q->pitch;
+            trig[SIN_YAW] = temp;
+            tz = func_150489B0(i);
+            i = q->yaw;
+            trig[COS_PITCH] = tz;
+            cy = func_150489B0(i);
+            {
+                Point193430 *pt;
+                for (i = 0, pt = p; pt < p + 4; i++, pt++) {
+                    /* Carry the pitched depth into both yaw expressions. */
+                    temp = trig[COS_PITCH];
+                    tz = temp * pt->z + sx * pt->y;
+                    pt->y = temp * pt->y - sx * pt->z;
+                    temp = trig[SIN_YAW];
+                    pt->z = cy * tz + temp * pt->x;
+                    pt->x = cy * pt->x - temp * tz;
+                    /* Retail truncates to a word before storing the low half. */
+                    q->v[D_800BE9C0][i].v.ob[0] = (s16)(s32)(pt->x + x);
+                    q->v[D_800BE9C0][i].v.ob[1] = (s16)(s32)(pt->y + y);
+                    q->v[D_800BE9C0][i].v.ob[2] = (s16)(s32)(pt->z + z);
+                }
+            }
+        }
+        gDPPipeSync(dl++);
+        gDPSetPrimColor(dl++, 0, 0, 255, 255, 255, alpha);
+        gSPVertex(dl++, q->v[D_800BE9C0], 4, 0);
+        gSP1Triangle(dl++, 0, 1, 2, 0);
+        gSP1Triangle(dl++, 0, 2, 3, 0);
+    }
+    return dl;
 }
 
 /* Advance the signed ring offset and submit its display-list packet. */

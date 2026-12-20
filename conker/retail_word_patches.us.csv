@@ -70738,3 +70738,119 @@ generated_CDE80,func_150A3504,0x544,0x44983000,0x448F4000,-,-,Align inverse rota
 generated_CDE80,func_150A3504,0x54C,0x46803220,0x46804120,-,-,Align inverse rotation spills and output registers,,,false
 generated_CDE80,func_150A3504,0x550,0x46085100,0x46045180,-,-,Align inverse rotation spills and output registers,,,false
 generated_CDE80,func_150A3504,0x554,0xE4E40008,0xE4E60008,-,-,Align inverse rotation spills and output registers,,,false
+generated_193430,func_15166268,0x1AC,0x4486D000,0x44806000,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x320,0x4486D000,0x44806000,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x324,0x4480C000,0x00067023,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x328,0x00067023,0x448E2000,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x32C,0x4680D6A0,0x44863000,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x330,0x448EB000,0xE7AC008C,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x334,0xE7B8008C,0x46802020,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x338,0xE7B80098,0xE7AC0098,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x33C,0xE7B800A4,0xE7AC00A4,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x340,0x4680B020,0xE7AC00B0,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x344,0xE7BA0088,0x468030A0,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x348,0xE7BA0090,0xE7A00084,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x34C,0xE7BA0094,0xE7A000A0,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x350,0xE7BA009C,0xE7A000A8,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x354,0xE7B800B0,0xE7A000AC,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x358,0xE7A00084,0xE7A20088,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x35C,0xE7A000A0,0xE7A20090,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x360,0xE7A000A8,0xE7A20094,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x364,0xE7A000AC,0xE7A2009C,-,-,Schedule signed radius and zero corner setup,,,false
+generated_193430,func_15166268,0x36C,0xAFA700E0,0xAFAD00D0,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x378,0xAFAD00D0,0xAFA700E0,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3A0,0x8FA700E0,0x8FAC00D8,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3A4,0x8FAC00D8,0x8FAD00D0,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3A8,0x8FAD00D0,0x8FAF00D4,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3AC,0x8FAF00D4,0x448C7000,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3B0,0x448C4000,0x448D6000,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3B4,0x448D2000,0x448F5000,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3B8,0x448F5000,0x468075A0,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3BC,0x3C040000,0xC7B00078,R_MIPS_HI16:D_800BE9C0,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3C0,0x24840000,0xC7B2007C,R_MIPS_LO16:D_800BE9C0,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3C4,0x27A20084,0x3C040000,-,R_MIPS_HI16:D_800BE9C0,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3C8,0x00001825,0x8FA700E0,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3CC,0x27A500B4,0x46805620,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3D0,0x468045A0,0x27A20084,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3D4,0x468026A0,0x00001825,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3D8,0x46805620,0x24050040,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3DC,0x2442000C,0x24840000,-,R_MIPS_LO16:D_800BE9C0,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3E0,0x0045082B,0x468066A0,-,-,Schedule position spills and vertex buffer selector,,,false
+generated_193430,func_15166268,0x3E4,0xC7B2007C,0xC4440004,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x3E8,0x10200039,0xC44E0008,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x3EC,0xC450FFFC,0x24A5FFF0,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x3F0,0x46128382,0x46049282,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x3F4,0xC44CFFF8,0x00000000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x3F8,0xC44AFFF4,0x4604A202,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x3FC,0x4610A202,0x00000000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x400,0x2442000C,0x460E9302,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x404,0x0045082B,0x10650037,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x408,0x46126182,0x00000000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x40C,0x46083201,0x460EA182,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x410,0x460CA302,0x46086100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x414,0xE448FFEC,0xC4420000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x418,0x46005202,0x908E0000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x41C,0xC7A60078,0x2442000C,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x420,0x460A3282,0x46020382,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x424,0x460C7300,0x000E7980,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x428,0x460C0382,0x46065181,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x42C,0x00000000,0x46048302,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x430,0x460C3302,0x020FC021,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x434,0x460A7280,0x03037021,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x438,0x460C4301,0x46040102,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x43C,0xE44AFFF0,0xE446FFF8,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x440,0xE44CFFE8,0x46028082,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x444,0xC44CFFE8,0x460C7181,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x448,0x908E0000,0xE446FFF4,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x44C,0x46166300,0x46022080,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x450,0x000E7980,0xC444FFF4,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x454,0x020FC021,0x46162100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x458,0x03037021,0xE442FFFC,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x45C,0x4600630D,0x4600210D,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x460,0x44196000,0x44192000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x46C,0xC44CFFEC,0xC444FFF8,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x474,0x46186300,0x46182100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x484,0x4600630D,0x4600210D,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x488,0x44186000,0x44182000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x494,0xC44CFFF0,0xC444FFFC,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x49C,0x461A6300,0x461A2100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4AC,0x4600630D,0x4600210D,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4B4,0x440F6000,0x440F2000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4C0,0xC7B2007C,0xC4440004,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4C4,0xC450FFFC,0xC44E0008,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4C8,0x1420FFC9,0x46049282,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4D0,0x46128382,0x4604A202,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4D4,0xC44CFFF8,0x00000000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4D8,0xC44AFFF4,0x460E9302,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4DC,0x4610A202,0x1465FFCB,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4E4,0x46126182,0x460EA182,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4E8,0x46083201,0xC4420000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4EC,0x460CA302,0x46086100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4F0,0xE448FFF8,0x908E0000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4F4,0x46005202,0x46020382,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4F8,0xC7A60078,0x2442000C,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x4FC,0x460A3282,0x000E7980,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x500,0x460C7300,0x46048302,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x504,0x460C0382,0x020FC021,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x508,0x00000000,0x46065181,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x50C,0x460C3302,0x46040102,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x510,0x460A7280,0x03037021,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x514,0x460C4301,0x24A50010,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x518,0xE44AFFFC,0x46028082,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x51C,0xE44CFFF4,0xE446FFF8,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x520,0xC44CFFF4,0x460C7181,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x524,0x908E0000,0xE446FFF4,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x528,0x46166300,0x46022080,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x52C,0x000E7980,0xC444FFF4,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x530,0x020FC021,0x46162100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x534,0x03037021,0xE442FFFC,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x538,0x4600630D,0x4600210D,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x53C,0x44196000,0x44192000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x548,0xC44CFFF8,0xC444FFF8,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x550,0x46186300,0x46182100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x560,0x4600630D,0x4600210D,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x564,0x44186000,0x44182000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x570,0xC44CFFFC,0xC444FFFC,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x578,0x461A6300,0x461A2100,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x588,0x4600630D,0x4600210D,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
+generated_193430,func_15166268,0x590,0x440F6000,0x440F2000,-,-,Align four-corner loop induction and pitch yaw coefficient reuse,,,false
