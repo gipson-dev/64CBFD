@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Trail timer and child emission - 2026-12-20
+
+[Note 3504](WORKING_NOTES/3504-game-trail-update-guarded-match-20261220.md) records the guarded C match of `func_1519A9A4`. Production reached 5,421 / 5,512 (98.35%) overall and 4,748 / 4,839 (98.12%) in Game. All 91 remaining C differences are in Game.
+
 ## View-facing strip renderer - 2026-12-20
 
 [Note 3498](WORKING_NOTES/3498-game-view-strip-guarded-match-20261220.md) records the guarded C match of `func_1519B4B8`. Production reached 5,420 / 5,512 (98.33%) overall and 4,747 / 4,839 (98.10%) in Game. All 92 remaining C differences are in Game.
