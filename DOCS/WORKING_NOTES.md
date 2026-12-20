@@ -1,5 +1,9 @@
 # Working Notes
 
+## Rotated quad cosine delay slots - 2026-12-20
+
+[Note 3482](WORKING_NOTES/3482-game-quad-cosine-delay-slots-20261220.md) records the recovered angle loads and delay stores in `func_15166268`.
+
 ## Rotated quad load order - 2026-12-20
 
 [Note 3481](WORKING_NOTES/3481-game-rotated-quad-load-order-20261220.md) records 281 exact words and the full pitch and yaw comparison for `func_15166268`.
