@@ -6,7 +6,7 @@
 /* Generated placeholder declarations. */
 void func_1504A730(void);
 s32 func_1504B0FC();
-s32 func_1504C0E8();
+void func_1504C0E8(struct127 *, s32, f32);
 s32 func_1504CB98();
 void func_150511E8(struct127 *actor);
 void func_1510F820(void *, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -858,9 +858,129 @@ s32 func_1504C0B8(void) {
     return 27;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_1504C0E8.s. */
-s32 func_1504C0E8() {
-    return 0;
+extern f32 D_800991DC, D_800991E0, D_800991E4, D_800991E8, D_800991EC;
+extern f32 D_800991F0, D_800991F4, D_800991F8, D_800991FC, D_80099200;
+extern u8 D_800CC2B1;
+void func_15064A14(struct127 *);
+s32 func_15064B94(struct127 *, f32, f32, s32, f32);
+
+/* Smooth the turn value before selecting the actor's movement animation. */
+void func_1504C0E8(struct127 *actor, s32 special, f32 inputSpeed) {
+    f32 blend;
+    f32 start;
+    f32 speed;
+    f32 turnDelta;
+    f32 rate;
+    s32 animation;
+
+    if (D_800CC2B2 == 0 && actor->unk31C->unk12 >= -29 && actor->unk31C->unk12 < 30) {
+        actor->unk31C->unk12 = 0;
+    } else {
+        turnDelta = D_800CC2B2 - actor->unk31C->unk12;
+        turnDelta = (*D_800D1550 / D_800CC2B4) * turnDelta;
+        actor->unk31C->unk12 += (s16)turnDelta;
+    }
+    if (actor->unk31C->unk6B) {
+        return;
+    }
+    animation = 999;
+    if (actor->unk65 && !actor->stunned) {
+        func_15064A14(actor);
+        return;
+    }
+    if (!actor->unk81 && !actor->stunned && !actor->in_water) {
+        if (!actor->unk83 && actor->unk31C->unk11A != 3) {
+            actor->unk80 = 1;
+            actor->unk100 &= 0xF3;
+            D_800CC2BC |= 0x80;
+            rate = 1.0f;
+            start = 0.0f;
+            blend = 4.0f;
+            speed = actor->xz_velocity * D_800991DC + inputSpeed * D_800991E0;
+            if (*(s16 *)&actor->unk31C->pad45[1] > 0 || actor->unk31C->unk4E ||
+                actor->unk13C >= 100 || special || (*(u16 *)actor->unk31C->pad32 & 3) ||
+                actor->unk31C->unk78 || actor->unk31C->pad1A[0] ||
+                (s16)actor->unk31C->unk8 > 0 || actor->unk31C->pad17[0]) {
+                if (func_15064B94(actor, speed, speed, special, inputSpeed)) {
+                    return;
+                }
+            }
+
+            if (!(*(u16 *)D_800CC284 & 0x2000) || D_800CC2B1 || actor->unk31C->unk78 ||
+                (actor->unk31C->unk4E & 0xF) == 1) {
+                if (actor->xz_velocity > 4.0f) {
+                    actor->unk31C->pad37 = 0;
+                }
+                if ((actor->unk31C->unk4E == 1 || actor->unk31C->unk4E == 0x81) && speed > 1.0f) {
+                    inputSpeed = 10.0f;
+                    animation = 770;
+                    rate = actor->xz_velocity / 7.0f + D_800991E4;
+                    if (actor->xz_velocity > 23.0f) {
+                        animation = 771;
+                        rate = actor->xz_velocity / 23.0f + D_800991E8;
+                    }
+                } else if (actor->unk31C->chased > 0 && speed >= 5.0f) {
+                    animation = 43;
+                    rate = speed / 12.0f;
+                } else if (actor->unk31C->chasing > 0 && speed >= 5.0f) {
+                    animation = 223;
+                    rate = speed / 12.0f;
+                } else if (D_800991EC != actor->unk118 && actor->y_position < actor->unk118 &&
+                           actor->xz_velocity >= 1.0f && !actor->unk31C->unk4E) {
+                    animation = 139;
+                    rate = speed / 18.0f + D_800991F0;
+                    actor->unkAA = 75;
+                } else if (speed > 14.0f) {
+                    animation = D_800BE9F0 != 4 ? 2 : 434;
+                    rate = speed / 23.0f + D_800991F4;
+                } else if (speed > 6.0f || (inputSpeed < 1.0f && actor->xz_velocity > 1.0f)) {
+                    animation = 1;
+                    rate = speed * 0.125f + D_800991F8;
+                } else if (speed > 1.0f) {
+                    blend = 15.0f;
+                    animation = actor->id == 128 ? 1 : 0;
+                    rate = speed * 0.125f + D_800991FC;
+                } else {
+                    animation = func_1504C078();
+                }
+                if (actor->unk28 > 60.0f && !actor->unk31C->unk4E) {
+                    rate = 0.5f;
+                    animation = 56;
+                    actor->unk100 |= 0x10;
+                }
+                if (actor->xz_velocity > 18.0f && actor->unk31C->unk11A != 1 &&
+                    actor->unk31C->unk11A != 3 && inputSpeed == 0.0f &&
+                    actor->unk28 == 0.0f && !D_800CC27C) {
+                    rate = 0.5f;
+                    blend = 3.0f;
+                    actor->disable_run = 8;
+                    actor->unk83 = 17;
+                    animation = 33;
+                }
+            } else if (*(u16 *)D_800CC284 & 0x2000) {
+                if (actor->xz_velocity < 3.0f) {
+                    actor->unk31C->pad37 = 1;
+                }
+                if (actor->unk44 > D_80099200 && actor->unk31C->pad37) {
+                    *(s32 *)&actor->unk31C->pad0[4] = 1;
+                    actor->unkAA = 40;
+                    blend = 5.0f;
+                    rate = actor->unk44 / 15.0f + 0.5f;
+                    animation = func_1504C0B8();
+                } else {
+                    blend = 6.0f;
+                    rate = 1.5f;
+                    animation = 22;
+                }
+            }
+        }
+        if (animation != 999) {
+            func_1505E650(actor, animation, rate, blend, start, 0.0f, 0);
+        }
+    } else if (actor->unk84.uh == 33 && !D_800CC2B1 && actor->unk44 == 0.0f &&
+               (*(u16 *)D_800CC284 & 0x2000)) {
+        func_1505E650(actor, 22, 1.5f, 6.0f, 0.0f, 0.0f, 0);
+    }
 }
 
 void func_1504C854(struct127 *arg0) {

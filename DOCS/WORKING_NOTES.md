@@ -1,5 +1,9 @@
 # Working Notes
 
+## Movement animation selection - 2026-12-20
+
+[Note 3563](WORKING_NOTES/3563-game-movement-animation-selection-match-20261220.md) covers the C recovery of `func_1504C0E8`. Production matches 5,454 / 5,511 (98.97%) overall and 4,781 / 4,838 (98.82%) in Game. All 57 remaining differences are in Game.
+
 ## Billboard renderer restoration - 2026-12-20
 
 [Note 3562](WORKING_NOTES/3562-game-billboard-renderer-restoration-20261220.md) restores `func_150A6860` as handwritten assembly. Removing the placeholder from the C count leaves 5,453 / 5,511 exact (98.95%) overall and 4,780 / 4,838 (98.80%) in Game. All 58 remaining C differences are in Game.
