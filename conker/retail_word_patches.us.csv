@@ -72917,3 +72917,143 @@ generated_C1D70,func_1509629C,0x630,0x8FA80170,0x8FA90170,-,-,Restore column sta
 generated_C1D70,func_1509629C,0x634,0x8FA70118,0x8FA80148,-,-,Restore column state and copy incremented index at loop edge,,,false
 generated_C1D70,func_1509629C,0x63C,0x8FA30130,0x8FA40118,-,-,Restore column state and copy incremented index at loop edge,,,false
 generated_C1D70,func_1509629C,0x640,0x1467FF0F,0x00A01025,-,-,Restore column state and copy incremented index at loop edge,0x14A4FF10,,false
+game_77AD0,func_1504A730,0x000,0x27BDFF88,0x27BDFF90,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x084,0x3C030000,0x3C020000,R_MIPS_HI16:D_800CC2B8,R_MIPS_HI16:D_800CC2B8,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x088,0x24630000,0x24420000,R_MIPS_LO16:D_800CC2B8,R_MIPS_LO16:D_800CC2B8,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x08C,0x906F0000,0x904F0000,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x0A4,0xA0780000,0xA0580000,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x0D0,0x1000011E,0x1000011D,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x134,0x10000105,0x10000104,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x150,0x100000FE,0x100000FD,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x168,0x100000F8,0x100000F7,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x1AC,0x104000E7,0x104000E6,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x1C8,0x5020001F,0x5020001E,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x1E0,0x27A40064,0x27A4005C,-,-,Adjust actor pass frame and loop exits,,,false
+game_77AD0,func_1504A730,0x1E4,0x24050006,0x03197023,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x1E8,0x03197023,0xA04E0195,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x1EC,0xA04E0195,0x8E02031C,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x1F0,0x8E02031C,0x3C180000,-,R_MIPS_HI16:D_800BE728,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x1F4,0x3C180000,0x804F0195,R_MIPS_HI16:D_800BE728,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x1F8,0x804F0195,0x05E10003,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x1FC,0x05E10003,0x00000000,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x200,0x00000000,0xA0400195,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x204,0xA0400195,0x8E02031C,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x208,0x8E02031C,0x10200008,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x20C,0x10200008,0xA0400057,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x210,0xA0400057,0x8F180000,-,R_MIPS_LO16:D_800BE728,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x214,0x8F180000,0x0011C880,R_MIPS_LO16:D_800BE728,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x218,0x0011C880,0x3C010000,-,R_MIPS_HI16:D_800CC284,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x21C,0x3C010000,0x03197021,R_MIPS_HI16:D_800CC284,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x220,0x03197021,0x8DCF0000,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x224,0x8DCF0000,0x10000006,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x228,0x10000006,0xAC2F0000,-,R_MIPS_LO16:D_800CC284,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x22C,0xAC2F0000,0x0C000000,R_MIPS_LO16:D_800CC284,R_MIPS_26:bzero,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x230,0x0C000000,0x24050006,R_MIPS_26:bzero,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x234,0xAFA40044,0xAFA40044,-,-,Rematerialize fallback controller address after bzero,,,true
+game_77AD0,func_1504A730,0x238,0x8FB90044,0x27B8005C,-,-,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x240,0xAC390000,0xAC380000,R_MIPS_LO16:D_800CC284,R_MIPS_LO16:D_800CC284,Rematerialize fallback controller address after bzero,,,false
+game_77AD0,func_1504A730,0x28C,0x440F3000,0x440E3000,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x294,0xAC2F0000,0xAC2E0000,R_MIPS_LO16:D_800CC280,R_MIPS_LO16:D_800CC280,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2A8,0x44198000,0x44188000,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2B0,0xAC390000,0xAC380000,R_MIPS_LO16:D_800CC280,R_MIPS_LO16:D_800CC280,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2B8,0x920E0127,0x92190127,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2C0,0x51C10006,0x53210006,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2C4,0x8E0F00F8,0x8E0E00F8,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2D4,0x8E190184,0x8E180184,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2D8,0x8E0F00F8,0x8E0E00F8,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2DC,0x000FC240,0x000E7A40,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2E0,0x07030004,0x05E30004,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2E4,0x8E190184,0x8E180184,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x2F0,0x8E190184,0x8E180184,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x300,0x00197702,0x0018CF02,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x304,0x31CF0007,0x332E0007,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x318,0xA02F0000,0xA02E0000,R_MIPS_LO16:D_800CC27C,R_MIPS_LO16:D_800CC27C,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x31C,0x92980000,0x928F0000,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x324,0x3C190000,0x3C180000,R_MIPS_HI16:D_8008FDBC,R_MIPS_HI16:D_8008FDBC,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x328,0x53000009,0x51E00009,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x330,0x97390000,0x97180000,R_MIPS_LO16:D_8008FDBC,R_MIPS_LO16:D_8008FDBC,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x338,0x332E0100,0x33190100,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x33C,0x51C00004,0x53200004,-,-,Allocate camera and actor state temporaries,,,false
+game_77AD0,func_1504A730,0x350,0x3C0E0000,0x3C180000,R_MIPS_HI16:D_800B0DF0,R_MIPS_HI16:D_800CC27C,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x354,0x45020003,0x3C190000,-,R_MIPS_HI16:D_800B0DF0,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x358,0xC6080048,0x45020003,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x35C,0x4600A006,0xC6080048,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x360,0xC6080048,0x4600A006,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x364,0x3C010000,0xC6080048,R_MIPS_HI16:D_800D1550,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x368,0x3C020000,0x3C010000,R_MIPS_HI16:D_800CC27C,R_MIPS_HI16:D_800D1550,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x370,0x24420000,0xE42A0000,R_MIPS_LO16:D_800CC27C,R_MIPS_LO16:D_800D1550,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x374,0xE42A0000,0xC4300000,R_MIPS_LO16:D_800D1550,R_MIPS_LO16:D_800D1550,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x378,0xC4300000,0x3C0142C8,R_MIPS_LO16:D_800D1550,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x37C,0x3C0142C8,0x44819000,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x380,0x44819000,0x3C010000,-,R_MIPS_HI16:D_800CC264,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x384,0x3C010000,0x46128102,R_MIPS_HI16:D_800CC264,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x388,0x46128102,0x4600218D,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x38C,0x4600218D,0x440F3000,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x390,0x44183000,0x00000000,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x394,0x00000000,0xA42F0000,-,R_MIPS_LO16:D_800CC264,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x398,0xA4380000,0x93180000,R_MIPS_LO16:D_800CC264,R_MIPS_LO16:D_800CC27C,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x39C,0x90590000,0x2B010006,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x3A0,0x2B210006,0x14200002,-,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x3A4,0x14200002,0x3C010000,-,R_MIPS_HI16:D_800CC27C,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x3A8,0x3C190000,0xA0200000,R_MIPS_HI16:D_80086004,R_MIPS_LO16:D_800CC27C,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x3AC,0xA0400000,0x8F390000,-,R_MIPS_LO16:D_800B0DF0,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x3B0,0x8DCE0000,0x93220049,R_MIPS_LO16:D_800B0DF0,-,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x3B4,0x91C20049,0x3C190000,-,R_MIPS_HI16:D_80086004,Fold class address into byte accesses,,,false
+game_77AD0,func_1504A730,0x3BC,0x00027880,0x00027080,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3C0,0x032FC821,0x032EC821,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3D4,0x8E18025C,0x8E0F025C,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3D8,0x330E0200,0x31F80200,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3DC,0x55C0000B,0x5700000B,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3E0,0x8E180000,0x8E0F0000,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3E4,0x8E0F0000,0x8E0E0000,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3EC,0x000FC880,0x000EC880,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x3FC,0x8E180000,0x8E0F0000,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x408,0x8E180000,0x8E0F0000,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x40C,0x53000015,0x51E00015,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x42C,0x3C0E0000,0x3C180000,R_MIPS_HI16:D_8008FD8C,R_MIPS_HI16:D_8008FD8C,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x430,0x81CE0000,0x83180000,R_MIPS_LO16:D_8008FD8C,R_MIPS_LO16:D_8008FD8C,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x434,0x3C0F0000,0x3C0E0000,R_MIPS_HI16:D_800D18A8,R_MIPS_HI16:D_800D18A8,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x438,0x022E082A,0x0238082A,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x444,0x91EF0000,0x91CE0000,R_MIPS_LO16:D_800D18A8,R_MIPS_LO16:D_800D18A8,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x44C,0x55E00005,0x55C00005,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x470,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800CC2BA,R_MIPS_HI16:D_800CC2BA,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x474,0x970E0000,0x95F80000,R_MIPS_LO16:D_800CC2BA,R_MIPS_LO16:D_800CC2BA,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x480,0x448E4000,0x44984000,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x490,0xAEAE0000,0xAEB80000,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x4D8,0x240F0001,0x240E0001,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x4EC,0xA20F0300,0xA20E0300,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x504,0xA20F0300,0xA20E0300,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x520,0xA20F0300,0xA20E0300,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x534,0x0002C080,0x00027880,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x538,0x0338C821,0x032FC821,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x554,0x1641FED9,0x1641FEDA,-,-,Allocate dispatch and movement test temporaries,,,false
+game_77AD0,func_1504A730,0x578,0x3C0B0000,0x3C0A0000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x584,0x256B0000,0x254A0000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x590,0x240A00A0,0x240B00A0,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x594,0x8CAE0000,0x8CB80000,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x598,0x51C00028,0x53000028,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5AC,0x90AF0137,0x90AE0137,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5B0,0x0008C040,0x00087840,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5B4,0x01383021,0x012F3021,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5B8,0x51E0001A,0x51C0001A,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5CC,0x00EA0019,0x00EB0019,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5D0,0x8D6E0000,0x8D590000,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5D4,0x0000C812,0x0000C012,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5D8,0x032E1021,0x03381021,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5DC,0x904FFFAF,0x904EFFAF,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5E0,0x35F80084,0x35CF0084,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5E4,0xA058FFAF,0xA04FFFAF,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5E8,0x94CE0000,0x94D80000,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5F0,0x000E7880,0x00187080,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5F4,0x032F1821,0x032E1821,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5F8,0x8C78FFFC,0x8C6FFFFC,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x5FC,0x240E0001,0x24180001,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x600,0x010EC804,0x0118C804,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x604,0x03197825,0x01F97025,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x608,0xAC6FFFFC,0xAC6EFFFC,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x628,0x244EFFFF,0x2458FFFF,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x62C,0xA08E0056,0xA0980056,-,-,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x658,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x65C,0x27180000,0x25EF0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x664,0xAC380000,0xAC2F0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Allocate player record and visibility temporaries,,,false
+game_77AD0,func_1504A730,0x6A0,0x27BD0078,0x27BD0070,-,-,Allocate player record and visibility temporaries,,,false

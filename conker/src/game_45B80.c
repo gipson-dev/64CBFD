@@ -7,6 +7,7 @@ void func_15085ABC(s16);
 #include "variables.h"
 
 void func_150619A8(void);
+void func_1504A730(void);
 #undef D_800BE9D0
 extern Gfx *D_800BE9D0;
 

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Alternate actor update - 2026-12-20
+
+[Note 3560](WORKING_NOTES/3560-game-alternate-actor-update-match-20261220.md) covers the guarded match for `func_1504A730`. Production matches 5,452 / 5,512 (98.91%) overall and 4,779 / 4,839 (98.76%) in Game. The remaining 60 differences are all in Game.
+
 ## Tiled sprite renderer - 2026-12-20
 
 [Note 3559](WORKING_NOTES/3559-game-tiled-sprite-match-20261220.md) covers the guarded match for `func_1509629C`. Production matches 5,451 / 5,512 (98.89%) overall and 4,778 / 4,839 (98.74%) in Game. The remaining 61 differences are all in Game.
