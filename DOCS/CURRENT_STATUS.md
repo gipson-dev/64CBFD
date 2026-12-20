@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor texture and palette update - 2026-12-20
+
+[Note 3567](WORKING_NOTES/3567-game-actor-visuals-match-20261220.md) covers the guarded C match for `func_15061B4C`. Production matches 5,458 / 5,511 (99.04%) overall and 4,785 / 4,838 (98.90%) in Game. All 53 remaining differences are in Game.
+
 ## Swimming update - 2026-12-20
 
 [Note 3566](WORKING_NOTES/3566-game-swimming-match-20261220.md) covers the guarded C match for `func_1504B0FC`. Production matches 5,457 / 5,511 (99.02%) overall and 4,784 / 4,838 (98.88%) in Game. All 54 remaining differences are in Game.

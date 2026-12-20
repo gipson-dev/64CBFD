@@ -141,7 +141,7 @@ void func_150A11C4(struct127 *);
 void func_150A278C(struct127 *);
 void func_1507E73C(struct127 *);
 void func_1504AF10(struct127 *, s32, s32);
-s32 func_15061B4C(void);
+void func_15061B4C(void);
 void func_15080C64(void);
 
 /* Update the 25 actor slots, then refresh player record visibility. */

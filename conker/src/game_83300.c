@@ -50,7 +50,7 @@ void func_15060D54(struct127 *);
 void func_150611E8(struct127 *, s32);
 void func_150617BC(struct127 *);
 void func_150619A8(void);
-s32 func_15061B4C();
+void func_15061B4C(void);
 s32 func_150623F4(struct127 *);
 void func_150626EC(struct127 *, s32);
 s32 func_15062800();
@@ -2170,10 +2170,195 @@ void func_150619A8(void) {
         }
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15061B4C.s. */
-s32 func_15061B4C() {
-    return 0;
+/* The shared 24-byte block also holds two signed rotation counters at 0x12. */
+typedef struct {
+    f32 fastAngle, slowAngle;
+    s8 drift, offset, direction;
+    u8 phase[4];
+    u8 ticks, fade;
+#ifdef __GNUC__
+} __attribute__((__may_alias__)) ActorVisualState;
+#else
+} ActorVisualState;
+#endif
+
+typedef struct { u8 rate[4]; } PaletteRates;
+
+extern PaletteRates D_800860F0;
+extern s32 D_8009942C[];
+extern f32 D_80099690;
+extern u32 D_800C4020[];
+
+f32 func_150489B0(u8);
+void func_1501B660(struct127 *, f32 *, s32);
+void func_150F1CB0(u8 *);
+
+#define FX (*(ActorVisualState *)D_800CC298)
+#define FRAME ((u8 *)actor + 0x68)
+
+/* Scroll shared textures once per type, but animate individual visible actors. */
+void func_15061B4C(void) {
+    struct127 *actor;
+    s32 id;
+    s32 i;
+    s32 offset;
+    u8 updated[10];
+    f32 weights[4];
+    PaletteRates rates;
+
+    bzero(updated, sizeof(updated));
+    /* The linker symbol after the 25 regular slots is a separate object on hosts. */
+    actor = D_800CC2D0;
+    do {
+        if (!actor->interaction_state || !actor->unk2FA) {
+            continue;
+        }
+        id = actor->id;
+        if (id == 0x13 && !updated[0]) {
+            func_15062D10(id, 0x5E, 0, -1, 0, 0);
+            func_15062D10(id, 0x60, 0, -1, 0, 0);
+            func_15062D10(id, 0x62, 0, -1, 0, 0);
+            func_15062D10(id, 0x64, 0, -1, 0, 0);
+            updated[0] = 1;
+        } else if (id == 0x23 && !updated[1]) {
+            func_15062D10(id, 0x1E9, 0, -1, 0, 0);
+            func_15062D10(id, 0x1EB, 0, -1, 0, 0);
+            func_15062D10(id, 0x1ED, 0, -1, 0, 0);
+            func_15062D10(id, 0x1EF, 0, -1, 0, 0);
+            updated[1] = 1;
+        } else if (id == 0x24 && !updated[2]) {
+            if ((u32)func_150ADA20() % 1000U < 300U) {
+                FX.drift = (u32)func_150ADA20() % 5U - 2;
+            }
+            func_15062D10(id, 4, -4, FX.drift, 0, 0);
+            if (D_800C4020[id]) {
+                func_15062E24(id, ((s32 *)D_800C4020[id])[0], 55, 0, FX.slowAngle, 2, 1);
+                func_15062E24(id, ((s32 *)D_800C4020[id])[1], 39, 55, FX.fastAngle, 1, 0);
+            }
+            FX.fastAngle += -4.0f * D_800BE9E4;
+            if (FX.fastAngle <= 0.0f) {
+                FX.fastAngle += 360.0f;
+            }
+            FX.slowAngle += -0.5f * D_800BE9E4;
+            if (FX.slowAngle <= 0.0f) {
+                FX.slowAngle += 360.0f;
+            }
+            updated[2] = 1;
+        } else if (id == 0x2C && !updated[3]) {
+            offset = FX.offset;
+            if (offset >= 41) {
+                FX.direction = -1;
+            } else if (offset <= 0) {
+                FX.direction = 1;
+            }
+            FX.offset = offset + FX.direction;
+            func_15062D10(id, 170, FX.offset, 0, 0, 1);
+            updated[3] = 1;
+        } else if (id == 0x3A && !updated[4]) {
+
+            rates = D_800860F0;
+
+            if (actor->unk1D4) {
+                for (i = 0; i < 4; i++) {
+                    weights[i] = (func_150489B0(FX.phase[i]) + 1.0f) * 0.5f;
+                    FX.phase[i] += rates.rate[i];
+                }
+                func_1501B660(actor, weights, 1);
+                updated[4] = 1;
+            }
+        } else if (id == 0x3F && !updated[5]) {
+            func_15062D10(id, 4, 0, -4, 0, 0);
+            updated[5] = 1;
+        } else if (id == 0x4B) {
+            if (!updated[6]) {
+                updated[6] = 1;
+                func_15062D10(id, 0x173, -4, 0, 0, 0);
+                func_15062D10(id, 0x175, -2, 0, 0, 0);
+                func_15062D10(id, 0x177, -1, 0, 0, 0);
+            }
+            /* This timer advances per actor even when texture scrolling was shared. */
+            if (FX.ticks >= 4) {
+                FX.ticks = 0;
+                FRAME[1] = FRAME[1] == 5 ? 0 : FRAME[1] + 1;
+                if (FRAME[1] >= 3) {
+                    FRAME[0] = 5 - FRAME[1];
+                } else {
+                    FRAME[0] = FRAME[1];
+                }
+                FRAME[0] += 15;
+            } else {
+                FX.ticks += D_800BE9E4;
+            }
+        } else if (id == 0x45) {
+            s32 frame = FRAME[5];
+
+            if (frame >= 10) {
+                frame -= 10;
+            } else {
+                frame = frame * 2 + 6;
+            }
+            FRAME[0] = frame;
+        } else if (id == 0x5B) {
+            for (i = 0; i < 2; i++) {
+                s32 frame = FRAME[4 + i];
+
+                if (frame >= 10) {
+                    frame -= 10;
+                } else {
+                    frame = D_8009942C[frame];
+                }
+                FRAME[i] = frame;
+            }
+        } else if (id == 0x54) {
+            f32 weight;
+
+            if (actor->unk2EC) {
+                FX.fade = FX.fade < 235 ? FX.fade + 20 : 255;
+            } else {
+                FX.fade = FX.fade > 20 ? FX.fade - 20 : 0;
+            }
+            weight = (u32)FX.fade * D_80099690;
+            func_1501B660(actor, &weight, 0);
+        } else if (id == 0x8A) {
+            if (D_800BE9F0 != 0x30) {
+                if (actor->unk84.uh == 1) {
+                    func_15062D10(id, 0x253, 0, 16, 0, 0);
+                    func_15062D10(id, 0x255, 0, 8, 0, 0);
+                    func_15062D10(id, 0x257, 0, 4, 0, 0);
+                }
+            } else {
+                func_15062FC0(actor, 0, 0, 4096, 4096, 12, 0, actor->unk84.uh == 1 ? -D_800BE9E4 * 40 : 0);
+            }
+        } else if (id == 0x42) {
+            if (actor->unk84.uh == 2 || actor->unk84.uh == 1) {
+                if (FRAME[0] == 13) {
+                    FRAME[0] = 12;
+                }
+                if (((u32)func_150ADA20() & 3) == 0) {
+                    FRAME[0] = FRAME[0] == 21 ? 12 : 21;
+                }
+            } else {
+                FRAME[0] = 13;
+            }
+        } else if (id == 0x7B) {
+            func_150F1CB0((u8 *)actor);
+        } else if (id == 0x92 && !updated[9]) {
+            func_15062D10(id, 4, 0, -2, 0, 0);
+            func_15062D10(id, 0x13B, 0, -2, 0, 0);
+            func_15062D10(id, 0x20D, 0, -2, 0, 0);
+            updated[9] = 1;
+        } else if (id == 0x43) {
+            func_15062D10(id, 4, 20, 8, 0, 0);
+        }
+#if defined(__GNUC__)
+    } while (++actor != D_800CC2D0 + 25);
+#else
+    } while (++actor != (struct127 *)&D_800D121C);
+#endif
 }
+
+#undef FRAME
+#undef FX
 
 extern f32 D_800D9C10[][4][4];
 s32 func_150229E4(struct127 *);
