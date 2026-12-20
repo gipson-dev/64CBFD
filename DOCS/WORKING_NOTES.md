@@ -1,5 +1,9 @@
 # Working Notes
 
+## HUD model updater - 2026-12-20
+
+[Note 3571](WORKING_NOTES/3571-game-hud-model-match-20261220.md) records the guarded match for `func_1509093C`. Production matches 5,461 / 5,511 (99.09%) overall and 4,788 / 4,838 (98.97%) in Game. The remaining 50 differences are in Game.
+
 ## HUD model replay - 2026-12-20
 
 [Note 3570](WORKING_NOTES/3570-game-hud-model-replay-20261220.md) records the 452-case comparison for `func_1509093C`. The private one-based loader experiment matches the first 290 words and 381 of 558 overall. The raw draft is one word too long. Production remains unchanged.

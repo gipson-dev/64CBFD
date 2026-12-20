@@ -1,5 +1,9 @@
 # Documentation
 
+## HUD model updater - 2026-12-20
+
+[Note 3571](WORKING_NOTES/3571-game-hud-model-match-20261220.md) records the guarded match for `func_1509093C`. Production matches 5,461 / 5,511 (99.09%) overall and 4,788 / 4,838 (98.97%) in Game. The remaining 50 differences are in Game.
+
 ## Effect trail drawing - 2026-12-20
 
 [Note 3569](WORKING_NOTES/3569-game-trail-draw-match-20261220.md) covers the guarded match for `func_150DD640` and the native fallback for a stale retail alpha index. Production matches 5,460 / 5,511 (99.07%) overall and 4,787 / 4,838 (98.95%) in Game. All 51 remaining differences are in Game.

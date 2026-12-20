@@ -36,7 +36,7 @@ void func_1508F0D4(void);
 void func_1508F9F4(void);
 s32 func_150900F0(Gfx *, s32);
 Gfx *func_15090630(Gfx *);
-s32 func_1509093C();
+void func_1509093C(void);
 Gfx *func_150911F4(Gfx *);
 s32 func_15091534();
 s32 func_150916B4();
@@ -482,27 +482,231 @@ Gfx *func_15090630(Gfx *cursor) {
     return cursor;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_1509093C.s. */
-s32 func_1509093C() {
-    return 0;
-}
+typedef struct { s16 x, y, z; u8 r, g, b, a; } HudShape;
 
 typedef struct {
     Mtx matrix[2];
     Gfx *displayList;
-    void *buffers[2];
-    u8 pad8C[0x14];
+    Vtx *buffers[2];
+    HudShape *shape[2];
+    f32 morph, morphSpeed, target;
     f32 angleX;
-    f32 unkA4;
+    f32 speedX;
     f32 angleY;
-    f32 unkAC;
+    f32 speedY;
     u16 resources[4];
-    u8 padB8[2];
+    s16 delay;
     u8 alpha;
-    u8 padBB[5];
+    u8 vertexCount, padBC[4];
 } HudModelState;
 
 extern HudModelState D_800D24C8[];
+extern f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+extern u8 D_800CC2D0[];
+extern u16 D_800CC382, D_8009026E, D_8009025A, D_80090272, D_80090266, D_80090262;
+extern f32 D_8009DD28, D_8009DD2C, D_8009DD30, D_8009DD34, D_8009DD38, D_8009DD3C;
+extern void *D_800D2558[];
+s32 func_1502FE10(s32, u8 **, u8 *, u8 **, u8 **, u8 **, u32 *);
+u32 func_1502B7F0(void **, u32, ...);
+
+/* Native builds use the linked object. IDO rematerializes the US address
+ * across calls. The object pass restores symbolic HI16/LO16 pairs. */
+#ifdef __GNUC__
+#define HUD_MODEL_STATE D_800D24C8
+#else
+#define HUD_MODEL_STATE ((HudModelState *)0x800D24C8)
+#endif
+
+/* Animate the HUD model and write the selected frame's positions and colors. */
+void func_1509093C(void) {
+    HudModelState *state;
+    s32 r, g;
+    s32 i;
+    s32 b;
+    f32 bound;
+    s32 value;
+    s32 red, green, blue;
+    u8 *records;
+    u8 count;
+    Vtx *vertices;
+    u8 *transform, *extra;
+    u32 size;
+    HudShape *base, *target;
+    Vtx *out;
+    f32 blend;
+    /* Keeping the clamped weight in an array makes IDO hoist the accent tint. */
+    s32 tint[1];
+    s32 amount;
+    u16 resource;
+    s32 timer;
+    f32 dt;
+
+    if (D_800CC2D0[0xAD]) {
+        value = *(u16 *)(D_800CC2D0 + 0xB2);
+    } else {
+        value = 0;
+    }
+    state = HUD_MODEL_STATE;
+    if (value > 90) {
+        if (state->alpha == 0) {
+            state->alpha = 255;
+            state->morph = 0;
+            state->morphSpeed = D_8009DD28;
+            state->angleX = 0.0f;
+            state->speedX = D_8009DD2C;
+            state->angleY = 0.0f;
+            state->speedY = 0.0f;
+            state->delay = (func_150ADA20() & 63) + 60;
+        }
+        resource = D_800CC382;
+    } else {
+        state->alpha = 0;
+        return;
+    }
+    /* Preserve the single-precision store before clamping the target. */
+    ((volatile HudModelState *)state)->target = (u32)resource / 720.0f;
+    if (state->target > 1.0f) state->target = 1.0f;
+    if (value <= 1440) {
+        state->morph += state->morphSpeed * D_800BE9E4;
+        bound = state->target - D_8009DD30;
+        if (bound < 0.0f) bound = 0;
+        if (state->morph <= bound) {
+            state->morph = bound + bound - state->morph;
+            state->morphSpeed = -state->morphSpeed;
+        } else {
+            bound = state->target + D_8009DD34;
+            if (bound > 1.0f) bound = 1.0f;
+            if (state->morph >= bound) {
+                state->morph = bound + bound - state->morph;
+                state->morphSpeed = -state->morphSpeed;
+            }
+        }
+    }
+
+    /* Only the first load needs to preserve the source positions and colors. */
+    if (!state->displayList) {
+        func_1502FE10(185, &records, &count, (u8 **)&vertices, &transform, &extra, &size);
+        state->displayList = *(Gfx **)records;
+        state->vertexCount = (u32)(records - (u8 *)vertices) >> 4;
+        state->buffers[0] = vertices;
+        state->buffers[1] = (Vtx *)allocate_memory(state->vertexCount * sizeof(Vtx), 1, 2, 0);
+        bcopy(vertices, state->buffers[1], state->vertexCount * sizeof(Vtx));
+        state->shape[0] = base = (HudShape *)allocate_memory(state->vertexCount * sizeof(HudShape), 1, 0, 0);
+        for (i = 0; i < (HUD_MODEL_STATE)->vertexCount; i++) {
+            base[i].x = vertices[i].v.ob[0];
+            base[i].y = vertices[i].v.ob[1];
+            base[i].z = vertices[i].v.ob[2];
+            base[i].r = vertices[i].v.cn[0];
+            base[i].g = vertices[i].v.cn[1];
+            base[i].b = vertices[i].v.cn[2];
+            base[i].a = vertices[i].v.cn[3];
+        }
+        for (i = 1; i < 2; i++) {
+            func_1502B7F0(&D_800D2558[i - 1], 2, 24, i - 1);
+        }
+    }
+    out = state->buffers[D_800BE9C0];
+    base = state->shape[0];
+    target = state->shape[1];
+    blend = state->morph;
+    for (i = 0; i < (HUD_MODEL_STATE)->vertexCount; i++) {
+        out[i].v.ob[0] = base[i].x + ((f32)target[i].x - base[i].x) * blend;
+        out[i].v.ob[1] = base[i].y + ((f32)target[i].y - base[i].y) * blend;
+        out[i].v.ob[2] = base[i].z + ((f32)target[i].z - base[i].z) * blend;
+    }
+
+    /* Each texture is shared by a pair of display-list entries. */
+    if (value < 480) {
+        resource = D_8009026E;
+        state->resources[3] = resource;
+        state->resources[2] = resource;
+        resource = D_8009025A;
+        state->resources[1] = resource;
+        state->resources[0] = resource;
+    } else if (value < 960) {
+        resource = D_80090272;
+        state->resources[3] = resource;
+        state->resources[2] = resource;
+        resource = D_8009025A;
+        state->resources[1] = resource;
+        state->resources[0] = resource;
+    } else if (value < 1200) {
+        resource = D_80090272;
+        state->resources[3] = resource;
+        state->resources[2] = resource;
+        resource = D_80090266;
+        state->resources[1] = resource;
+        state->resources[0] = resource;
+    } else {
+        resource = D_80090272;
+        state->resources[3] = resource;
+        state->resources[2] = resource;
+        resource = D_80090262;
+        state->resources[1] = resource;
+        state->resources[0] = resource;
+    }
+    /* Scale the interval by 255 before taking the signed quotient. */
+    amount = ((value - 720) * 256 - (value - 720)) / 480;
+    if (amount < 0) amount = 0;
+    else if (amount > 255) amount = 255;
+    /* Vertices 208 through 219 use the second set of RGB values. */
+    tint[0] = amount;
+    red = 255 + ((-tint[0] * 151) >> 8);
+    green = 255 + ((-tint[0] * 164) >> 8);
+    blue = 255;
+    r = 255 + ((-tint[0] * 97) >> 8);
+    g = 255 + ((-tint[0] * 94) >> 8);
+    b = 255 + ((-tint[0] * 91) >> 8);
+    for (i = 0; i < (HUD_MODEL_STATE)->vertexCount; i++) {
+        if (i < 208) {
+            out[i].v.cn[0] = (base[i].r * red) >> 8;
+            out[i].v.cn[1] = (base[i].g * green) >> 8;
+            out[i].v.cn[2] = (base[i].b * blue) >> 8;
+        } else if (i > 219) {
+            out[i].v.cn[0] = red;
+            out[i].v.cn[1] = green;
+            out[i].v.cn[2] = blue;
+        } else {
+            out[i].v.cn[0] = r;
+            out[i].v.cn[1] = g;
+            out[i].v.cn[2] = b;
+        }
+    }
+    dt = D_800BE9E4;
+    if (value > 1440) {
+        state->speedY = 0.0f;
+    } else if (value > 1200) {
+        if (fabsf(state->speedY) < D_8009DD38) state->speedY = D_8009DD38;
+    } else if (state->delay) {
+        timer = state->delay - D_800BE9E4;
+        if (timer <= 0) {
+            timer = 0;
+            state->speedY = D_8009DD3C;
+            state->angleY = state->speedY * dt;
+        }
+        state->delay = timer;
+    }
+    state->angleY += state->speedY * dt;
+    if (state->angleY > 2.0f) {
+        state->angleY = 4.0f - state->angleY;
+        state->speedY = -state->speedY;
+    } else if (state->angleY < -2.0f) {
+        state->angleY = -4.0f - state->angleY;
+        state->speedY = -state->speedY;
+    } else if (!state->delay && value < 1200 && state->angleY >= 0.0f && state->angleY < state->speedY * dt) {
+        state->delay = (func_150ADA20() & 63) + 60;
+        state->angleY = 0.0f;
+        state->speedY = 0.0f;
+    }
+    if (value >= 1440 && state->angleX > -22.0f) {
+        state->speedX -= 0.25f * D_800BE9E4;
+        state->angleX += state->speedX;
+    }
+}
+
+#undef HUD_MODEL_STATE
+
 extern Gfx D_80084160[], D_80084190[], D_80083440[], D_800835C0[];
 extern f32 D_8009DD40, D_8009DD44, D_8009DD48;
 
