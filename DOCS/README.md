@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor shape blending - 2026-12-20
+
+[Note 3542](WORKING_NOTES/3542-game-actor-shape-blend-match-20261220.md) covers `func_1517AD00`. Its 512-word slot now matches retail after guarded compiler adjustments. Production matches 5,446 / 5,512 (98.80%) overall and 4,773 / 4,839 (98.64%) in Game. All 66 remaining differences are in Game.
+
 ## Moving effect update - 2026-12-20
 
 [Note 3541](WORKING_NOTES/3541-game-moving-effect-match-20261220.md) covers `func_15169C70`. Its 481 words match retail after guarded adjustments for a floating-point reload, branches and register allocation. Production matches 5,445 / 5,512 (98.78%) overall and 4,772 / 4,839 (98.62%) in Game. All 67 remaining differences are in Game.
