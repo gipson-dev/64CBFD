@@ -1171,7 +1171,7 @@ struct struct127 {
         f32 animationFrame; /* 0xB4: previous animation-event frame. */
     };
     f32 unkB8;  // used
-    u32 padBC;
+    f32 swimPitchDelta;
     /* 0xC0 */  f32 target_speed;
     f32 unkC4;
     u32 padC8;

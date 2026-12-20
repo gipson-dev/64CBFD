@@ -5,7 +5,7 @@
 
 /* Generated placeholder declarations. */
 void func_1504A730(void);
-s32 func_1504B0FC();
+f32 func_1504B0FC(struct127 *, f32);
 void func_1504C0E8(struct127 *, s32, f32);
 s32 func_1504CB98();
 void func_150511E8(struct127 *actor);
@@ -388,237 +388,202 @@ void func_1504AF10(struct127 *actor, s32 force, s32 release) {
     }
 }
 
-// Reverted to GLOBAL_ASM (2026-07-16): the C port is still over 650 real diffs
-// and oversized enough to drive most of the game-section address drift. Keep
-// the improved C body below as the next source-matching baseline.
-#if 0
-f32 func_1504B0FC(struct127 *arg0, f32 arg1) {
-    f32 sp70;
-    f32 sp68 = 0.0f;
-    s8 sp67;
-    f32 temp_f0;
-    f32 temp_f2;
-    f32 var_f0;
-    f32 var_f12;
-    f32 var_f14;
-    f32 var_f2;
-    s32 temp_v0_3;
-    s32 var_v0;
-    s8 var_a0 = 0;
-    struct126 *temp_v0_4;
-    u16 temp_t6;
-    u16 temp_v0;
-    u8 temp_a0;
-    u8 temp_v1;
+void func_15060A30(s32, struct127 *);
+s32 func_1507CD64(struct127 *, s32);
 
-    arg0->unk31C->unk68 = 0;
-    arg0->unk110 = 0;
-    if ((arg0->stunned == 0) && (arg0->health != 0) && (arg0->unk31C->unk198 == 0)) {
-        sp67 = ((s8 *) D_800CC284)[2];
-        var_a0 = ((s8 *) D_800CC284)[3];
-    } else {
-        sp67 = 0;
-    }
-    if (arg0->unk31C->pad20[2] >= 0x65) {
-        var_a0 = 0x50;
-    }
-    var_f12 = 2.0f * (arg0->y_position - ((arg0->unk118 - 60.0f) - 170.0f));
-    if ((arg0->unk31C->pad20[0] & 1) || (arg0->unk31C->pad20[1] != 0)) {
-        arg0->unkB2 = 0;
-        if (var_f12 < 400.0f) {
-            var_f0 = 8.0f * *D_800D1550;
-            if (var_a0 >= 0xB) {
-                var_a0 = 0xA;
-            }
-            if ((var_f12 + var_f0) > 400.0f) {
-                var_f0 = 400.0f - var_f12;
-            }
-            arg0->y_position += var_f0;
-        }
-    }
-    if (arg0->in_water == 1) {
-        temp_f0 = arg0->y_position;
-        temp_f2 = arg0->unk118;
-        arg0->unk1CC = temp_f0;
-        if (D_800991B4 == temp_f2) {
-            func_15052408(arg0);
-            return 0.0f;
-        }
-        if ((var_a0 != 0) || (((temp_f2 - 60.0f) - 175.0f) < temp_f0)) {
-            sp70 = (f32) var_a0 * 2.25f;
-        } else {
-            sp70 = arg0->unkB8;
-        }
-        if (arg0->unk31C->pad20[1] != 0) {
-            sp70 = 0.0f;
-        }
-        func_15059444(arg0);
-        if (((arg0->stunned != 0) && ((arg0->health != 0) || (arg0->y_velocity >= 60.0f))) || ((temp_v0 = arg0->unk84.uh), (temp_v0 == 0x262))) {
-            return 0.0f;
-        }
-        if ((var_f12 > 0.0f) && (temp_v0 != 0x22)) {
-            if (var_f12 > 300.0f) {
-                var_f12 = 300.0f;
-            }
-            arg0->y_position += var_f12 * arg1 * D_800991B8;
-        }
-    } else {
-        temp_f0 = arg0->gravity;
-        if (((temp_f0 < 0.0f) && (arg0->y_velocity > 0.0f)) || ((temp_f0 > 0.0f) && (arg0->y_velocity < 0.0f))) {
-            arg0->gravity = 0.0f;
-            arg0->y_velocity = 0.0f;
-        }
-    }
-    if ((arg0->in_water != 1) || (arg0->unk28 >= 10.0f) || (arg0->y_position < ((arg0->unk118 - 60.0f) + 20.0f))) {
-        if (arg0->in_water == 1) {
-            if ((((arg0->unk118 - 50.0f) < (f32) arg0->unk1A6) || (arg0->unk31C->pad20[0] & 1)) && (arg0->health != 0)) {
-                temp_v0_3 = arg0->unkB2;
-                if (temp_v0_3 >= 0x1F) {
-                    if (temp_v0_3 >= 0x5DD) {
-                        func_15060A30(0x1A7, arg0);
-                    } else if (temp_v0_3 >= 0x2D1) {
-                        func_15060A30(0x168, arg0);
-                    }
-                }
-                arg0->unkB2 = 0;
-            } else {
-                temp_t6 = arg0->unkB2 + D_800BE9E4;
-                temp_v0_3 = temp_t6 & 0xFFFF;
-                arg0->unkB2 = temp_t6;
-                if ((temp_v0_3 >= 0x619) || (((temp_a0 = arg0->health) == 0) && (arg0->unk31C->unk120 == 0))) {
-                    temp_v1 = arg0->health;
-                    arg0->unkB2 = temp_v0_3 - 0x3C;
-                    if (temp_v1 >= 2) {
-                        if (temp_v1 == 4) {
-                            func_15060A30(0x499, arg0);
-                        }
-                        arg0->health -= 1;
-                    } else {
-                        arg0->health = 0;
-                        if (arg0->stunned != 0) {
-                            arg0->gravity = 0.0f;
-                            func_1507CD64(arg0, 4);
-                        } else {
-                            func_1507CD64(arg0, 3);
-                        }
-                    }
-                } else if ((temp_v0_3 >= 0x5A1) && (temp_v0_3 < 0x5DC)) {
-                    arg0->unkB2 = temp_v0_3 + 0x78;
-                    if (temp_a0 < 4) {
-                        func_15060A30(0x499, arg0);
-                    }
-                }
-            }
-            temp_f0 = arg0->y_velocity;
-            if (((temp_f0 != 0.0f) || (arg0->gravity != 0.0f)) && (arg0->gravity < 0.0f) && (temp_f0 > 0.0f)) {
-                arg0->gravity = 0.0f;
-                arg0->y_velocity = 0.0f;
-            }
-            var_f14 = arg0->unk118 - 60.0f;
-            temp_v0_4 = arg0->unk31C;
-            if (((var_f14 - 175.0f) < arg0->y_position) && (arg0->unk84.uh != 0x28)) {
-                var_f2 = temp_v0_4->unk1C;
-                if (var_f2 < 2.5f) {
-                    temp_v0_4->unk1C = var_f2 + D_800991BC;
-                    var_f14 = arg0->unk118 - 60.0f;
-                } else {
-                    var_f2 = arg0->unk31C->unk1C;
-                }
-            } else {
-                temp_v0_4->unk1C = 0.0f;
-                var_f14 = arg0->unk118 - 60.0f;
-                var_f2 = arg0->unk31C->unk1C;
-            }
-            arg0->y_position += var_f2 * *D_800D1550;
-            temp_f0 = arg0->y_position;
-            var_f12 = temp_f0 - (var_f14 + 14.0f);
-            if (var_f12 > 0.0f) {
-                var_f12 *= D_800991C0;
-                arg0->y_position = temp_f0 - var_f12;
-                arg0->unk31C->unk1C = 0.0f;
-                var_f14 = arg0->unk118 - 60.0f;
-            }
-            if ((var_f14 - 75.0f) < arg0->y_position) {
-                sp70 -= 30.0f;
-            }
-        }
-        if ((arg0->unk84.uh == 0x22) && (sp70 < -20.0f)) {
-            sp70 = -20.0f;
-        }
-        if (arg0->unk28 < 40.0f) {
-            f32 sp58;
-            f32 sp54;
-            f32 sp50;
-            f32 sp4C;
-            f32 sp48;
+/* Update swimming input, buoyancy, air supply and pitch. Return the movement speed. */
+f32 func_1504B0FC(struct127 *actor, f32 scale) {
+    s32 value;
+    f32 targetPitch;
+    f32 heightDelta;
+    f32 speed = 0.0f;
+    s8 stickX;
+    f32 rise;
+    s8 stickY = 0;
 
-            func_1510F820((void *)arg0->pad188, &arg0->unk18C, &sp58, &sp54, &sp50, &sp4C, &sp48);
-            sp4C = func_1505210C(arg0, sp4C, sp48, &sp48, 180.0f);
-            temp_f2 = arg0->unkB8;
-            if (sp48 < temp_f2) {
-                arg0->unkB8 = temp_f2 + ((sp48 - temp_f2) * D_800991C4);
-            }
-        }
-        temp_f2 = sp70 - arg0->unkB8;
-        arg0->padBC = temp_f2;
-        if (fabsf(temp_f2) < (D_800991C8 * *D_800D1550)) {
-            arg0->unkB8 = sp70;
-        } else {
-            if (D_800991C8 < arg0->padBC) {
-                arg0->padBC = D_800991C8;
-            }
-            if (arg0->padBC < D_800991CC) {
-                arg0->padBC = D_800991CC;
-            }
-            arg0->unkB8 += arg0->padBC * *D_800D1550;
-        }
-        if (arg0->unkB8 < -90.0f) {
-            arg0->unkB8 = -90.0f;
-        }
-        if (arg0->unkB8 > 90.0f) {
-            arg0->unkB8 = 90.0f;
-        }
-        if (arg0->unk31C->pad20[1] == 0) {
-            temp_v0_3 = (sp67 + 8) / 18;
-            if (temp_v0_3 != 0) {
-                arg0->unk7E = 0x17;
-                arg0->unk76 -= (s16) ((temp_v0_3 * D_800CC264) << 8) / 100;
-            }
-            sp68 = arg0->target_speed;
-        }
-        arg0->unk80 = 1;
-    } else {
-        func_15052408(arg0);
-        if (arg0->xz_velocity > 16.0f) {
-            arg0->xz_velocity = 16.0f;
-        }
-        sp68 = arg0->xz_velocity;
-    }
-    if (arg0->unk31C->unk95 != 0) {
-        temp_f2 = arg0->unk118;
-        arg0->y_position = arg0->old_y_position;
-        var_v0 = 0;
-        if (D_800991D0 != temp_f2) {
-            var_v0 = 1;
-        }
-        if (var_v0 != 0) {
-            var_v0 = 0;
-            if (arg0->y_position < (temp_f2 - 60.0f)) {
-                var_v0 = 1;
-            }
-        }
-        if (var_v0 == 0) {
-            arg0->in_water = 0;
-        }
-    }
-    return sp68;
-}
+#ifdef __GNUC__
+    /* Retail only sets this for state 1. Keep the current pitch for other states on hosts. */
+    targetPitch = actor->unkB8;
 #endif
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_1504B0FC.s. */
-s32 func_1504B0FC() {
-    return 0;
-}
+    actor->unk31C->unk68 = 0;
+    actor->unk110 = 0;
+    if ((actor->stunned == 0) && (actor->health != 0) && (actor->unk31C->unk198 == 0)) {
+        stickX = ((s8 *) D_800CC284)[2];
+        stickY = ((s8 *) D_800CC284)[3];
+    } else {
+        stickX = 0;
+    }
+    if ((s8)actor->unk31C->pad20[2] >= 0x65) {
+        stickY = 0x50;
+    }
+    heightDelta = 2.0f * (actor->y_position - ((actor->unk118 - 60.0f) - 170.0f));
+    if ((actor->unk31C->pad20[0] & 1) || (actor->unk31C->pad20[1] != 0)) {
+        actor->unkB2 = 0;
+        if (heightDelta < 400.0f) {
+            rise = *D_800D1550 * 8.0f;
+            if (stickY >= 0xB) {
+                stickY = 0xA;
+            }
+            if ((heightDelta + rise) > 400.0f) {
+                rise = 400.0f - heightDelta;
+            }
+            actor->y_position += rise;
+        }
+    }
+    if (actor->in_water == 1) {
+        actor->unk1CC = actor->y_position;
+        if (D_800991B4 == actor->unk118) {
+            func_15052408(actor);
+            return 0.0f;
+        }
+        if ((stickY != 0) || (((actor->unk118 - 60.0f) - 175.0f) < actor->y_position)) {
+            targetPitch = (f32) stickY * 2.25f;
+        } else {
+            targetPitch = actor->unkB8;
+        }
+        if (actor->unk31C->pad20[1] != 0) {
+            targetPitch = 0.0f;
+        }
+        func_15059444(actor);
+        if (((actor->stunned != 0) && ((actor->health != 0) || (actor->y_velocity >= 60.0f))) || (actor->unk84.uh == 0x262)) {
+            return 0.0f;
+        }
+        if ((heightDelta > 0.0f) && (actor->unk84.uh != 0x22)) {
+            if (heightDelta > 300.0f) {
+                heightDelta = 300.0f;
+            }
+            actor->y_position += heightDelta * scale * D_800991B8;
+        }
+    } else {
+        if (((actor->gravity < 0.0f) && (actor->y_velocity > 0.0f)) || ((actor->gravity > 0.0f) && (actor->y_velocity < 0.0f))) {
+            actor->gravity = 0.0f;
+            actor->y_velocity = 0.0f;
+        }
+    }
+    if ((actor->in_water != 1) || (actor->unk28 >= 10.0f) || (actor->y_position < ((actor->unk118 - 60.0f) + 20.0f))) {
+        if (actor->in_water == 1) {
+            if ((((actor->unk118 - 50.0f) < (f32) actor->unk1A6) || (actor->unk31C->pad20[0] & 1)) && (actor->health != 0)) {
+                value = actor->unkB2;
+                if (value >= 0x1F) {
+                    if (value >= 0x5DD) {
+                        func_15060A30(0x1A7, actor);
+                    } else if (value >= 0x2D1) {
+                        func_15060A30(0x168, actor);
+                    }
+                }
+                actor->unkB2 = 0;
+            } else {
+                /* Advance the air timer and repeat damage at 60-tick intervals. */
+                actor->unkB2 += D_800BE9E4;
+                value = actor->unkB2;
+                if ((value >= 0x619) || ((actor->health == 0) && (actor->unk31C->unk120 == 0))) {
+                    actor->unkB2 = value - 60;
+                    if (actor->health >= 2) {
+                        if (actor->health == 4) {
+                            func_15060A30(0x499, actor);
+                        }
+                        actor->health -= 1;
+                    } else {
+                        actor->health = 0;
+                        if (actor->stunned != 0) {
+                            actor->gravity = 0.0f;
+                            func_1507CD64(actor, 4);
+                        } else {
+                            func_1507CD64(actor, 3);
+                        }
+                    }
+                } else if ((value >= 0x5A1) && (value < 0x5DC)) {
+                    actor->unkB2 = value + 0x78;
+                    if (actor->health < 4) {
+                        func_15060A30(0x499, actor);
+                    }
+                }
+            }
+            if (((actor->y_velocity != 0.0f) || (actor->gravity != 0.0f)) && (actor->gravity < 0.0f) && (actor->y_velocity > 0.0f)) {
+                actor->gravity = 0.0f;
+                actor->y_velocity = 0.0f;
+            }
+            if (actor->y_position > actor->unk118 - 60.0f - 175.0f && actor->unk84.uh != 0x28) {
+                if (actor->unk31C->unk1C < 2.5f) {
+                    actor->unk31C->unk1C += D_800991BC;
+                }
+            } else {
+                actor->unk31C->unk1C = 0.0f;
+            }
+            /* Apply the updated buoyancy on this frame. */
+            actor->y_position += actor->unk31C->unk1C * *D_800D1550;
+            heightDelta = actor->y_position - (actor->unk118 - 60.0f + 14.0f);
+            if (heightDelta > 0.0f) {
+                heightDelta *= D_800991C0;
+                actor->y_position -= heightDelta;
+                actor->unk31C->unk1C = 0.0f;
+            }
+            if (actor->unk118 - 60.0f - 75.0f < actor->y_position) {
+                targetPitch -= 30.0f;
+            }
+        }
+        if ((actor->unk84.uh == 0x22) && (targetPitch < -20.0f)) {
+            targetPitch = -20.0f;
+        }
+        if (actor->unk28 < 40.0f) {
+            f32 x;
+            f32 y;
+            f32 z;
+            f32 yaw;
+            f32 pitch;
 
+            func_1510F820((void *)actor->pad188, &actor->unk18C, &x, &y, &z, &yaw, &pitch);
+            yaw = func_1505210C(actor, yaw, pitch, &pitch, 180.0f);
+            if (pitch < actor->unkB8) {
+                actor->unkB8 = actor->unkB8 + ((pitch - actor->unkB8) * D_800991C4);
+            }
+        }
+        actor->swimPitchDelta = targetPitch - actor->unkB8;
+        if (fabsf(actor->swimPitchDelta) < (*D_800D1550 * D_800991C8)) {
+            actor->unkB8 = targetPitch;
+        } else {
+            if (D_800991C8 < actor->swimPitchDelta) {
+                actor->swimPitchDelta = D_800991C8;
+            }
+            if (actor->swimPitchDelta < D_800991CC) {
+                actor->swimPitchDelta = D_800991CC;
+            }
+            actor->unkB8 += actor->swimPitchDelta * *D_800D1550;
+        }
+        if (actor->unkB8 < -90.0f) {
+            actor->unkB8 = -90.0f;
+        }
+        if (actor->unkB8 > 90.0f) {
+            actor->unkB8 = 90.0f;
+        }
+        if (actor->unk31C->pad20[1] == 0) {
+            value = (stickX + 8) / 18;
+            if (value != 0) {
+                actor->unk76 -= (value * D_800CC264 * 256) / 100;
+                actor->unk7E = 0x17;
+            }
+            speed = actor->target_speed;
+        }
+        actor->unk80 = 1;
+    } else {
+        func_15052408(actor);
+        if (actor->xz_velocity > 16.0f) {
+            actor->xz_velocity = 16.0f;
+        }
+        speed = actor->xz_velocity;
+    }
+    if ((u8)actor->unk31C->unk95 != 0) {
+        actor->y_position = actor->old_y_position;
+        value = D_800991D0 != actor->unk118;
+        if (value) {
+            value = actor->y_position < actor->unk118 - 60.0f;
+        }
+        if (!value) {
+            actor->in_water = 0;
+        }
+    }
+    return speed;
+}
 // NON-MATCHING: ported from ects_proto (ECTS ROM build), not yet byte-verified for us
 // NON-MATCHING (logic verified): all 12 remaining diffs are pure register
 // renames - retail allocates temp_v1(ptr)->v1, temp_a1->a1, temp_v0->v0,

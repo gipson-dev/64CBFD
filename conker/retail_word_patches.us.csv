@@ -73617,3 +73617,79 @@ generated_6CEA0,func_1503FB40,0x7B4,0xAFB900D4,0x304800FF,-,-,Schedule task menu
 generated_6CEA0,func_1503FB40,0x7B8,0xAFA900D8,0x010E082A,-,-,Schedule task menu loop and assign temporaries,,,false
 generated_6CEA0,func_1503FB40,0x7BC,0x01001025,0x01001025,-,-,Omit dead line counter copy before loop branch,,,true
 generated_6CEA0,func_1503FB40,0x7C0,0x1420FF19,0x1420FF1A,-,-,Schedule task menu loop and assign temporaries,,,false
+game_77AD0,func_1504B0FC,0x020,0x00002825,0x00002025,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x068,0x80650003,0x80640003,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x084,0x24050050,0x24040050,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x0BC,0x46000380,0x46000300,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x0D4,0x3C010000,0x3C014100,R_MIPS_HI16:D_800D1550,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x0D8,0x4602703C,0x4602603C,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x0E8,0xC4260000,0x44813000,R_MIPS_LO16:D_800D1550,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x0EC,0x3C014100,0x3C010000,-,R_MIPS_HI16:D_800D1550,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x0F0,0x44814000,0xC4280000,-,R_MIPS_LO16:D_800D1550,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x0F4,0x28A1000B,0x2881000B,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x100,0x46007280,0x46006280,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x104,0x2405000A,0x2404000A,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x108,0x46007280,0x46006280,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x11C,0x460E1001,0x460C1001,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x150,0x02002025,0x46023032,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x154,0x46023032,0x00000000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x158,0x00000000,0x45000006,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x15C,0x45000006,0x00000000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x160,0x00000000,0x0C000000,-,R_MIPS_26:func_15052408,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x164,0x0C000000,0x02002025,R_MIPS_26:func_15052408,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x168,0x02002025,0x44800000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x16C,0x44800000,0x100001EF,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x170,0x100001EE,0x8FBF002C,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x174,0x8FBF002C,0x1480000A,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x178,0x14A0000A,0x3C014270,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x17C,0x3C014270,0x44814000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x180,0x44814000,0x3C01432F,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x184,0x3C01432F,0x44812000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x188,0x44812000,0x46081281,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x18C,0x46081281,0x46045481,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x190,0x46045481,0x4600903C,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x194,0x4600903C,0x00000000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x198,0x00000000,0x45020009,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x19C,0x45020009,0xC61200B8,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1A0,0xC61200B8,0x44843000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1A4,0x44853000,0x3C014010,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1A8,0x3C014010,0x44815000,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1AC,0x44815000,0x46803220,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1B0,0x46803220,0x460A4102,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1B4,0x460A4102,0x10000003,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1B8,0x10000003,0xE7A40070,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1BC,0xE7A40070,0xC61200B8,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1C0,0xC61200B8,0xE7B20070,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1C4,0xE7B20070,0x8E0D031C,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1C8,0x8E0D031C,0x02002025,-,-,Schedule water level check and pitch input,,,false
+game_77AD0,func_1504B0FC,0x1E0,0xE7AE006C,0xE7AC006C,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x1F4,0xC7AE006C,0xC7AC006C,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x230,0x460E803C,0x460C803C,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x23C,0x460E803C,0x460C803C,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x260,0x460E003C,0x460C003C,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x270,0x46000386,0x46000306,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x274,0x460A7102,0x460A6102,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x400,0x920301CA,0x920401CA,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x408,0x14600024,0x14800024,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x4AC,0x28610004,0x28810004,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x534,0x46065301,0x46065381,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x540,0x46046481,0x46047481,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x5A0,0x46122301,0x46122381,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x5C4,0x460A4301,0x460A4381,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x5E4,0x46086280,0x46087280,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x5F4,0x460A0381,0x460A0301,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x5F8,0x460E803C,0x460C803C,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x614,0x46067382,0x46066302,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x618,0x460E0101,0x460C0101,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x62C,0x46089301,0x46089381,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x640,0x460A6181,0x460A7181,-,-,Allocate swimming height and buoyancy registers,,,false
+game_77AD0,func_1504B0FC,0x734,0x46089081,0xC42C0000,-,R_MIPS_LO16:D_800991C8,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x738,0xE60200BC,0x46089081,-,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x73C,0xC42C0000,0x3C010000,R_MIPS_LO16:D_800991C8,R_MIPS_HI16:D_800D1550,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x740,0x3C010000,0xE60200BC,R_MIPS_HI16:D_800D1550,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x750,0x460C5182,0x460A6182,-,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x808,0x83A30067,0x83A20067,-,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x818,0x24630008,0x24420008,-,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x824,0x0061001A,0x0041001A,-,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x8D0,0x00001025,0x3C014270,-,-,Schedule pitch clamp and movement angle,,,false
+game_77AD0,func_1504B0FC,0x8D4,0x3C014270,0x00001025,-,-,Schedule pitch clamp and movement angle,,,false

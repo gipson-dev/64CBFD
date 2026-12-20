@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Swimming update - 2026-12-20
+
+[Note 3566](WORKING_NOTES/3566-game-swimming-match-20261220.md) covers the guarded C match for `func_1504B0FC`. Production matches 5,457 / 5,511 (99.02%) overall and 4,784 / 4,838 (98.88%) in Game. All 54 remaining differences are in Game.
+
 ## Task menu - 2026-12-20
 
 [Note 3565](WORKING_NOTES/3565-game-task-menu-match-20261220.md) covers the guarded C match for `func_1503FB40`. Production matches 5,456 / 5,511 (99.00%) overall and 4,783 / 4,838 (98.86%) in Game. All 55 remaining differences are in Game.
