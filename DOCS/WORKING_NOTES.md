@@ -1,5 +1,9 @@
 # Working Notes
 
+## Tiled sprite investigation - 2026-12-20
+
+[Note 3464](WORKING_NOTES/3464-game-tiled-sprite-investigation-20261220.md) documents partial tile handling and the retail packet test for `func_1509629C`. The production count is unchanged.
+
 ## Viewport bands - 2026-12-20
 
 [Note 3463](WORKING_NOTES/3463-game-viewport-bands-match-20261220.md) records the direct match of `func_15181EE0`. Production reached 5,415 / 5,513 (98.22%) with 98 Game differences remaining.
