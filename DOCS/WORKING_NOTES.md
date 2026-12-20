@@ -1,5 +1,9 @@
 # Working Notes
 
+## Quad rotation coefficient reuse - 2026-12-20
+
+[Note 3485](WORKING_NOTES/3485-game-quad-coefficient-reuse-20261220.md) records the reduction from eight to four coefficient loads in `func_15166268`.
+
 ## Native quad record stride - 2026-12-20
 
 [Note 3484](WORKING_NOTES/3484-game-quad-native-stride-20261220.md) records the corrected 168-byte stride and native comparisons for `func_15166268`.
