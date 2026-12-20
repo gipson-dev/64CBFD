@@ -6,7 +6,28 @@ The only direct call in the US image is at 0x1508F0BC (ROM 0xBC56C) in `func_150
 
 The active player's halfword at offset 0xB2 controls visibility above 90. On first use the routine loads model 185, keeps the original vertex array, copies it for the second frame buffer and stores a compact copy of the original positions and colors. Resource category 24 supplies the second shape. The current frame receives interpolated positions. Texture choices change at 480, 960 and 1200. A color ramp runs from 720 to 1200, with a separate tint for vertices 208 through 219. The vertical angle reflects at ?2. Horizontal movement begins at 1440.
 
-## Replay evidence
+## In-slot draft verified on 2026-12-20
+
+Use `bt4.c` and `bt4.bin` for the next experiment. The files named `current.*` below retain the earlier overflow case for regression testing. Both drafts remain in the ignored local build directory. Production still has the placeholder and gets no credit.
+
+The new draft keeps the base shape pointer while saving vertex attributes, reads the loop limit through the HUD state address and computes the three accent channels before the color loop. It uses the retail 160-byte frame, saves ra at sp+36 and no longer saves s0. The 558 words fill the slot without a trampoline or new guards. **36 words match in place and 522 differ.** Equal length and matching traces do not establish a retail match.
+
+Tools revision `a93ce87b` can rebuild the complete owner in isolation before replaying it. From the repository root run
+
+```sh
+d=conker/build/game-hud-model-1509093C-n2123-private
+python3 -B -m tools.tests.test_game_hud_model_1509093c --source "$d/bt4.c" --raw "$d/bt4.bin" --build
+```
+
+The build preserved all 17 neighboring payloads and relocations. The padded slot agreed with the supplied bytes and the independently linked draft. All 452 cases and 4,887,969 trace bytes agreed with the US routine at both native optimization levels. The check rejected the overflow draft and a stale binary paired with the new source.
+
+The isolated link agreed with the draft prediction, including 13 symbol metadata moves. All 5,922 other linked bodies and 189,088 protected bytes remained unchanged. The draft ELF SHA-256 is `5ced8d6ed8210c272acff2ddcfd7cb5a31b21fef732b41d3aa62f4e10e957d67`. Its slot SHA-256 is `d13522165272208df1abf854dd1fe55f724f0c27b0a7fe917356a3c94231e1b3`.
+
+The next differences start at the HUD address setup. The draft saves t1 at sp+56 and reloads it around calls. Retail rebuilds the address with LUI and ADDIU. Compare the zero-based JAL word positions before changing register allocation. The draft has 34, 127, 145, 153, 162, 215 and 523. Retail has 35, 128, 147, 156, 166, 217 and 518. The draft also stores the accent bytes on the stack where retail uses registers.
+
+## Initial overflow draft
+
+### Replay evidence
 
 Tools commit `c4b821b7` adds a US reference test and a comparison command. From the project root with Unicorn, the US image and 32-bit GCC available, run
 
@@ -18,8 +39,8 @@ python3 -B -m tools.tests.test_game_hud_model_1509093c --source "$d/current.c" -
 
 The second command requires the local draft and its relocated raw bytes. The comparison covers 452 inputs, including 176 initializations, both buffer choices, the color boundaries, timer expiry, angle reflections and zero crossings. The US code, raw IDO code and native builds at -O0 and -O2 agreed on 4,887,969 trace bytes. The fixtures control asset loading, allocation, copying and randomness. They compare calls, HUD state, both buffers and the saved base shape. No live display or PC port behavior was tested.
 
-## Remaining compiler work
+### Initial compiler differences
 
 The local draft is outside production. Its raw SHA-256 is `056e56e63acc578545f6ce1ed0cccf4b2390aac438d60d7e4e062e79830e3a29`. It emits 573 words in a 184-byte frame. Retail uses 558 words in a 160-byte frame. The isolated Make build preserves the payloads of 17 other functions including the caller and renderer, but the padder starts this slot with an overflow jump. A successful Make exit alone cannot qualify this function.
 
-Start by comparing the HUD state pointer across helper calls. The draft spills the pointer and keeps a second copy in s0 for loop bounds. Retail reloads the address into t1 and saves no s0. Also compare the color multipliers. Retail computes both tints before the loop, while the draft computes the accent tint inside it. The no-unroll trial alone did not resolve the size difference. Verify the final in-slot object, full image, production build and recount before assigning credit.
+The first investigation compared the HUD state pointer across helper calls. The draft spills the pointer and keeps a second copy in s0 for loop bounds. Retail reloads the address into t1 and saves no s0. Also compare the color multipliers. Retail computes both tints before the loop, while the draft computes the accent tint inside it. The no-unroll trial alone did not resolve the size difference. Verify the final in-slot object, full image, production build and recount before assigning credit.
