@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension radius transfers - 2026-12-20
+
+[Note 3479](WORKING_NOTES/3479-game-dimension-radius-transfers-20261220.md) records four recovered radius transfer sequences and 126 matching body words in `func_1507C3E0`.
+
 ## Actor dimension call sites - 2026-12-20
 
 [Note 3478](WORKING_NOTES/3478-game-dimension-call-sites-20261220.md) records 13 verified direct call sites and 27 complete height-caller scenarios per implementation.
