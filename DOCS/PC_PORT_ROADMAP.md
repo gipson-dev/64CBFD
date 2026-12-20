@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Three-axis travel and sound callback - 2026-12-20
+
+[Note 3528](WORKING_NOTES/3528-game-three-axis-travel-direct-match-20261220.md) records a direct 428-word IDO match for `func_1511575C`. Production matches 5,433 / 5,512 (98.57%) overall and 4,760 / 4,839 (98.37%) in Game. All 79 remaining differences are in Game.
+
 ## Mesh bending callback - 2026-12-20
 
 [Note 3527](WORKING_NOTES/3527-game-mesh-bend-direct-match-20261220.md) records a direct 418-word IDO match for `func_15119938`. Production matches 5,432 / 5,512 (98.55%) overall and 4,759 / 4,839 (98.35%) in Game. All 80 remaining differences are in Game.

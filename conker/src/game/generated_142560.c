@@ -270,8 +270,119 @@ s32 func_151155C0(HeightState151155C0 *record) {
     return candidate;
 }
 
-s32 func_1511575C() {
-    return 0;
+extern f32 D_800A2F98, D_800A2F9C;
+void func_100111C8(u16);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+u16 func_10010E78(u16, s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+
+typedef struct {
+    u8 pad00[16];
+    s16 x, y, z;
+    u8 pad16[0x26];
+    s32 travel;
+    u8 pad40[15], flags, pad50[10];
+    s16 dx, dy, dz;
+    u8 pad60[28];
+    s32 originXY, motion, sound;
+} Travel1575C;
+
+/* Move between the saved origin and a signed, 64-unit offset on each axis. */
+void func_1511575C(Travel1575C *r) {
+    u8 duration = r->travel >> 16;
+    s16 offsetX = (s8)r->travel * 64;
+    s16 offsetY = (s8)(r->travel >> 24) * 64;
+    s16 offsetZ = (s8)(r->travel >> 8) * 64;
+    s16 holdLength = 100;
+    s16 endX, endY, endZ;
+    s32 oldX, oldY, oldZ;
+    s16 x, y, z;
+    s16 soundNear = 200;
+    s16 hold;
+    u8 forward = 0;
+    f32 fraction;
+    s32 progress;
+    s16 soundFar = 1000;
+    u16 handle = r->sound >> 16;
+    u16 id = r->sound;
+
+    oldX = r->x;
+    oldY = r->y;
+    oldZ = r->z;
+    if ((r->flags & 4) == 4) {
+        forward = 1;
+    }
+    if (r->originXY == 0) {
+        r->originXY = ((u32)r->x << 16) | (u16)r->y;
+        r->motion = (u16)r->z;
+    }
+    /* Motion packs progress, signed hold time and the original Z coordinate. */
+    x = r->originXY >> 16;
+    y = r->originXY;
+    z = r->motion;
+    hold = (s8)(r->motion >> 16);
+    progress = (u8)(r->motion >> 24);
+    endX = x + offsetX;
+    endY = y + offsetY;
+    endZ = z + offsetZ;
+    if (hold == 0) {
+        if (x == r->x && y == r->y && z == r->z) {
+            if (forward) {
+                hold = holdLength;
+            }
+        } else {
+            progress -= (u8)(255.0f / duration);
+            if (progress <= 0) {
+                progress = 0;
+                hold = -holdLength;
+                if (handle) {
+                    func_100111C8(handle);
+                    handle = 0;
+                    func_10010F88(131, 20480, 0, 0, 0, r->x, r->y, r->z, soundNear, soundFar);
+                }
+            } else if (id && !handle) {
+                handle = func_10010E78(handle, id, 32767, 0, 0, 0, r->x, r->y, r->z, soundNear, soundFar);
+            }
+            fraction = progress * D_800A2F98;
+            r->x = x + (endX - x) * fraction;
+            r->y = y + (endY - y) * fraction;
+            r->z = z + (endZ - z) * fraction;
+        }
+    }
+    /* Reaching full travel starts the countdown on the following update. */
+    if (hold > 0) {
+        if (progress < 255) {
+            progress += (u8)(255.0f / duration);
+            hold = holdLength;
+            if (id && !handle) {
+                handle = func_10010E78(handle, id, 32767, 0, 0, 0, r->x, r->y, r->z, soundNear, soundFar);
+            }
+            if (progress > 255) {
+                progress = 255;
+            }
+        } else {
+            hold--;
+            progress = 255;
+            if (handle) {
+                func_100111C8(handle);
+                handle = 0;
+                func_10010F88(131, 20480, 0, 0, 0, r->x, r->y, r->z, soundNear, soundFar);
+            }
+        }
+        fraction = progress * D_800A2F9C;
+        r->x = x + (endX - x) * fraction;
+        r->y = y + (endY - y) * fraction;
+        r->z = z + (endZ - z) * fraction;
+    }
+    /* Returning to the origin consumes the first negative hold tick immediately. */
+    if (hold < 0) {
+        hold++;
+    }
+    r->motion &= 0xffff;
+    r->motion |= ((u8)hold << 16) | ((u32)(u8)progress << 24);
+    r->dx = r->x - oldX;
+    r->dy = r->y - oldY;
+    r->dz = r->z - oldZ;
+    r->sound = ((u32)handle << 16) | id;
 }
 
 extern f32 D_800A2FA0, D_800A2FA4;
