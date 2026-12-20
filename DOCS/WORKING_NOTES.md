@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trail renderer stack audit - 2026-12-20
+
+[Note 3526](WORKING_NOTES/3526-game-trail-renderer-inherited-index-20261220.md) traces the conditional alpha index in `func_150DD640` through 96 retail runs. No match credit.
+
 ## Trail impact and sound callback - 2026-12-20
 
 [Note 3525](WORKING_NOTES/3525-game-effect-impact-direct-match-20261220.md) records the direct 594-word IDO match for `func_150DC558`. Production matches 5,431 / 5,512 (98.53%) overall and 4,758 / 4,839 (98.33%) in Game. All 81 remaining differences are in Game.
