@@ -71917,3 +71917,65 @@ generated_13AE20,func_1510DA84,0x48C,0x460A2200,0x46062200,-,-,Restore floating 
 generated_13AE20,func_1510DA84,0x498,0x46083080,0x46085080,-,-,Restore floating register allocation and addition order,,,false
 generated_13AE20,func_1510DA84,0x4B4,0xC42A0020,0xC4260020,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Restore floating register allocation and addition order,,,false
 generated_13AE20,func_1510DA84,0x4BC,0x460A103C,0x4606103C,-,-,Restore floating register allocation and addition order,,,false
+generated_1AC2F0,func_151814FC,0x04C,0x04C001CC,0x04C001CF,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x058,0xC43A000C,0xC43A0014,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind overlay literals after preceding constants,,,false
+generated_1AC2F0,func_151814FC,0x060,0xC4380010,0xC4380018,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind overlay literals after preceding constants,,,false
+generated_1AC2F0,func_151814FC,0x0A0,0x11C0009F,0x11C000A0,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x10C,0x10000196,0x10000199,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x130,0x3C010000,0x240B0004,R_MIPS_HI16:D_800DDD74,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x134,0x240B0004,0x240D001E,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x13C,0x240D001E,0x02F27021,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x140,0x02F27021,0x3C010000,-,R_MIPS_HI16:D_800DDD74,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x144,0x00320821,0x4502018C,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x148,0x45020188,0x26520001,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x14C,0x26520001,0xE6000000,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x154,0xE6000000,0x00320821,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x168,0x1000017F,0x10000182,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x174,0x14410039,0x1441003A,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x184,0x02CD7021,0x3C0F0000,-,R_MIPS_HI16:D_800DDD74,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x18C,0x240F0005,0x240F0005,-,-,Defer state literal to the taken path,,,true
+generated_1AC2F0,func_151814FC,0x190,0x3C0F0000,0x02CD7021,R_MIPS_HI16:D_800DDD74,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x238,0x1000014B,0xE6080000,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x23C,0xE6080000,0x1000014F,-,-,Restore independent overlay scheduling and delay slots,0x26520001,-,false
+generated_1AC2F0,func_151814FC,0x240,0xC5C60000,0xC5C60000,-,-,Restore independent overlay scheduling and delay slots,0x240F0005,-,false
+generated_1AC2F0,func_151814FC,0x244,0x8C78031C,0x3C060000,-,R_MIPS_HI16:D_80082FA0,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x248,0x3C060000,0xE6060000,R_MIPS_HI16:D_80082FA0,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x24C,0xE6060000,0x8C78031C,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x254,0x10000144,0x10000146,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x270,0x1000013D,0x1000013F,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x288,0xC42A0014,0xC42A001C,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind overlay literals after preceding constants,,,false
+generated_1AC2F0,func_151814FC,0x2A8,0x45020130,0x45020132,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x2B0,0x8C6C031C,0xE6000000,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x2B4,0xE6000000,0x8C6C031C,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x2BC,0xA18B0120,0x240D001E,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x2C0,0x8C6E031C,0xA18B0120,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x2C4,0x240D001E,0x8C6E031C,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x2D4,0x10000124,0x10000126,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x2E0,0x54410122,0x54410124,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x2F0,0xC4260018,0xC4260020,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind overlay literals after preceding constants,,,false
+generated_1AC2F0,func_151814FC,0x2F8,0x240F0009,0x240F0009,-,-,Defer state literal to the taken path,,,true
+generated_1AC2F0,func_151814FC,0x300,0x4502011A,0x4502011D,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x308,0x8C78031C,0xE6160000,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x30C,0xE6160000,0x8C78031C,-,-,Restore independent overlay scheduling and delay slots,0x240F0009,-,false
+generated_1AC2F0,func_151814FC,0x318,0x10000113,0x10000115,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x32C,0x112000EB,0x112000ED,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x394,0x01CF8821,0x10400019,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x398,0x10400017,0x01CF8821,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x39C,0x00402025,0x8C780000,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x3A0,0x8C780000,0x24010001,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x3A4,0x24010001,0x00402025,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x3F0,0x10000007,0x8FA80074,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x3F4,0x8FA80074,0x10000008,-,-,Restore independent overlay scheduling and delay slots,0xC62E0000,-,false
+generated_1AC2F0,func_151814FC,0x3FC,0xC46A0018,0xE7A400CC,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x400,0xC466001C,0xC46A0018,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x404,0xE7A400CC,0xE7AA00C8,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x408,0xE7AA00C8,0xC466001C,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x470,0xC432001C,0xC4320024,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind overlay literals after preceding constants,,,false
+generated_1AC2F0,func_151814FC,0x574,0x45000056,0x45000057,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x588,0x10000051,0x10000052,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x594,0x14410034,0x14410035,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x5A8,0x10400029,0x1040002A,-,-,Restore overlay branch displacement,,,false
+generated_1AC2F0,func_151814FC,0x648,0x10000021,0xE60A0000,-,-,Restore independent overlay scheduling and delay slots,,,false
+generated_1AC2F0,func_151814FC,0x64C,0xE60A0000,0x10000021,-,-,Restore independent overlay scheduling and delay slots,0x00000000,-,false
+generated_1AC2F0,func_151814FC,0x6A8,0xC4280020,0xC4280028,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind overlay literals after preceding constants,,,false
+generated_1AC2F0,func_151814FC,0x778,0x1020FE46,0x1020FE43,-,-,Restore overlay branch displacement,,,false

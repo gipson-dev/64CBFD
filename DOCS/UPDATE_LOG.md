@@ -1,5 +1,9 @@
 # Update Log
 
+## Per-view overlay update - 2026-12-20
+
+[Note 3538](WORKING_NOTES/3538-game-overlay-update-match-20261220.md) covers `func_151814FC`. All 499 words match after 62 checked adjustments to the 496-word compiler output. Production matches 5,442 / 5,512 (98.73%) overall and 4,769 / 4,839 (98.55%) in Game. All 70 remaining differences are in Game.
+
 ## Color effect pool update - 2026-12-20
 
 [Note 3537](WORKING_NOTES/3537-game-color-pool-match-20261220.md) covers `func_151880C0`. All 466 instructions match directly from C and the two padding words match. Production matches 5,441 / 5,512 (98.71%) overall and 4,768 / 4,839 (98.53%) in Game. All 71 remaining differences are in Game.

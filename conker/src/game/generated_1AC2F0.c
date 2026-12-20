@@ -337,9 +337,161 @@ s32 func_15180580() {
     return 0;
 }
 
-s32 func_151814FC() {
-    return 0;
+extern u8 D_800DDD70[], D_800DDD74[], D_800BE9B4;
+extern u16 D_800DDD80[];
+extern f32 D_800A7260[], D_800A7270[];
+typedef struct {
+    s32 type;
+    u8 pad04[0x10];
+    f32 x, y, z;
+    u8 pad20[0x130];
+    f32 scale;
+    u8 pad154[0x80];
+    f32 (*matrix)[4][4];
+    u8 pad1D8[0x144];
+    u8 *effect;
+    u8 pad320[0xC];
+} OverlayActor151814FC;
+extern OverlayActor151814FC D_800CC2D0[];
+void func_150A7960(f32 matrix[4][4], f32, f32, f32, f32 *, f32 *, f32 *);
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+
+/* Retail reloads the effect pointer for each write to its state or timer. */
+#define OVERLAY_EFFECT(n) (*(u8 *volatile *)&D_800CC2D0[n].effect)
+
+/* Advance the view overlay, following the actor when projection is active. */
+void func_151814FC(void) {
+    s32 i;
+    f32 (*matrix)[4][4];
+    f32 wave;
+    f32 height;
+    f32 x, y, z;
+    f32 oldX, oldY;
+    f32 speed, diff;
+    f32 unused[4]; /* Keep the second amplitude in its retail spill slot. */
+    f32 wave2;
+
+    for (i = 0; i <= D_80082FA0; i++) {
+        if (D_800DDE20[i]) {
+            D_800DDDC8[i] += D_800DDDD8[i] * D_800BE9E4;
+            if (!D_800CC2D0[i].effect) {
+                D_800DDDC8[i] = 1.0f;
+            } else if (D_800CC2D0[i].effect[0x120] == 3) {
+                if (D_800DDDC8[i] >= D_800A7260[D_80082FA0]) {
+                    D_800DDDC8[i] = D_800A7260[D_80082FA0];
+                    OVERLAY_EFFECT(i)[0x120] = 4;
+                    D_800DDD70[i] = 30;
+                    D_800DDD74[i] = 0;
+                }
+            } else if (D_800CC2D0[i].effect[0x120] == 4) {
+                if (D_800DDD70[i]) {
+                    if (D_800DDD70[i] >= D_800BE9E4) D_800DDD70[i] -= D_800BE9E4;
+                    else D_800DDD70[i] = 0;
+                    D_800DDD74[i] += D_800BE9E4 * 20;
+                    wave = D_800DDD70[i] < 30 ? D_800DDD70[i] * 0.01f / 30.0f : 0.01f;
+                    D_800DDDC8[i] = D_800A7260[D_80082FA0] + func_15048A40(D_800DDD74[i]) * wave;
+                } else {
+                    D_800DDDC8[i] = D_800A7260[D_80082FA0];
+                    OVERLAY_EFFECT(i)[0x120] = 5;
+                }
+            } else if (D_800CC2D0[i].effect[0x120] == 5) {
+                D_800DDDC8[i] = D_800A7260[D_80082FA0];
+            } else if (D_800CC2D0[i].effect[0x120] == 6) {
+                D_800DDDD8[i] = 0.009f;
+                if (D_800DDDC8[i] >= D_800A7270[D_80082FA0]) {
+                    D_800DDDC8[i] = D_800A7270[D_80082FA0];
+                    OVERLAY_EFFECT(i)[0x120] = 7;
+                    *(u16 *)(OVERLAY_EFFECT(i) + 0x124) = 30;
+                    D_800DDDD8[i] = 0.0f;
+                }
+            } else if (D_800CC2D0[i].effect[0x120] == 8) {
+                D_800DDDD8[i] = 0.004f;
+                if (D_800DDDC8[i] >= 1.0f) {
+                    D_800DDDC8[i] = 1.0f;
+                    OVERLAY_EFFECT(i)[0x120] = 9;
+                }
+            }
+        } else if (D_800DDE3C[i]) {
+            D_800DDDC8[i] += D_800DDDD8[i] * D_800BE9E4;
+            matrix = D_800CC2D0[i].matrix;
+            if (matrix) {
+                if (D_800CC2D0[i].type == 1) matrix = D_800CC2D0[i].matrix + 12;
+                height = D_800CC2D0[i].scale * 40.0f;
+                func_150A7960(*matrix, 0.0f, height, 0.0f, &x, &y, &z);
+            } else {
+                x = D_800CC2D0[i].x;
+                y = D_800CC2D0[i].y;
+                z = D_800CC2D0[i].z;
+            }
+            /* Limit lag in screen space before interpolating the center. */
+            oldX = D_800DDDE8[i][0];
+            oldY = D_800DDDE8[i][1];
+            func_1517F814(0, x, y, z, i);
+            x = D_800DDDE8[i][0];
+            y = D_800DDDE8[i][1];
+            speed = D_800BE9B4 ? 1.0f : 0.05f;
+            diff = x - oldX;
+            if (fabsf(diff) > 15.0f) {
+                diff = (diff < 0 ? -1 : 1) * 15.0f;
+                oldX = x - diff;
+            }
+            diff *= speed;
+            oldX += diff;
+            diff = y - oldY;
+            if (fabsf(diff) > 11.25f) {
+                diff = (diff < 0 ? -1 : 1) * 11.25f;
+                oldY = y - diff;
+            }
+            diff *= speed;
+            oldY += diff;
+            D_800DDDE8[i][0] = oldX;
+            D_800DDDE8[i][1] = oldY;
+            if (D_800DDE3C[i] == 1) {
+                if (D_800DDDC8[i] <= 0.9f) {
+                    D_800DDD70[i] = 30;
+                    D_800DDDC8[i] = 0.9f;
+                    D_800DDDD8[i] = 0.0f;
+                    D_800DDE3C[i] = 2;
+                }
+            } else if (D_800DDE3C[i] == 2) {
+                if (D_800DDD70[i]) {
+                    if (D_800DDD70[i] >= D_800BE9E4) D_800DDD70[i] -= D_800BE9E4;
+                    else D_800DDD70[i] = 0;
+                    D_800DDD74[i] -= D_800BE9E4 * 20;
+                    wave2 = D_800DDD70[i] < 30 ? D_800DDD70[i] * 0.01f / 30.0f : 0.01f;
+                    D_800DDDC8[i] = 0.9f + func_15048A40(D_800DDD74[i]) * wave2;
+                } else {
+                    D_800DDDC8[i] = 0.9f;
+                    D_800DDE3C[i] = 3;
+                    D_800DDD80[i] = 60;
+                }
+            } else if (D_800DDE3C[i] == 3) {
+                if (D_800DDD80[i] > D_800BE9E4) {
+                    D_800DDD80[i] -= D_800BE9E4;
+                } else {
+                    D_800DDE3C[i] = 4;
+                    D_800DDDD8[i] = -0.009f;
+                }
+            } else if (D_800DDDC8[i] <= 0.0f) {
+                D_800DDE3C[i] = 0;
+                D_800DDDC8[i] = 0.0f;
+            }
+        } else if (D_800DDDD8[i] != 0.0f) {
+            if (D_800DDDD8[i] > 0.0f) {
+                if (D_800DDDC8[i] >= 1.0f) {
+                    D_800DDDD8[i] = 0.0f;
+                    D_800DDDC8[i] = 1.0f;
+                }
+            } else if (D_800DDDC8[i] <= 0.0f) {
+                D_800DDDD8[i] = 0.0f;
+                D_800DDDC8[i] = 0.0f;
+            }
+            D_800DDDC8[i] += D_800DDDD8[i] * D_800BE9E4;
+        }
+    }
 }
+#undef OVERLAY_EFFECT
 
 s32 func_15181CC8(s32 arg0) {
     if (0.0f == D_800DDDC8[arg0]) {
