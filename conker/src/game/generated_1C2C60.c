@@ -1996,8 +1996,10 @@ typedef struct {
 typedef struct {
     KinematicVector position;
     KinematicVector velocity;
-    f32 value18;
-    u8 retained1C[0x0C];
+    f32 width;
+    u8 retained1C[4];
+    u8 opacity, reserved21[3];
+    f32 textureU;
 } RingPoint15199A10;
 
 void func_1519BE1C(KinematicVector *, KinematicVector *, f32, f32);
@@ -2034,7 +2036,7 @@ s32 func_15199A10(u8 *state) {
             point = &points[cursor];
             func_1519BE1C(&point->position, &point->velocity,
                 *(f32 *)(descriptor + 0x20), D_800BE9A4);
-            point->value18 += *(f32 *)(descriptor + 0x30) * D_800BE9A4;
+            point->width += *(f32 *)(descriptor + 0x30) * D_800BE9A4;
             head = *(s8 *)(state + 0x2D);
         } while (cursor != head);
     }
@@ -2069,8 +2071,187 @@ s32 func_1519A9A4() {
     return 0;
 }
 
-s32 func_1519B4B8() {
-    return 0;
+extern u8 D_800BE616, *D_800BE628, D_800D9C10[], D_80091064[];
+extern f32 D_800A8AF4;
+extern u32 D_800A4AC8[];
+f32 *func_15144B34(s32);
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+s32 func_150A6360(void *, void *, f32, f32, f32, f32, f32, f32);
+
+/* Draw a view-facing strip through the active points, splitting texture wraps. */
+Gfx *func_1519B4B8(u8 *owner, Gfx *output, s16 view) {
+    u8 *profile;
+    KinematicVector position, previousPosition;
+    s32 index, previous;
+    RingPoint15199A10 *entries, *entry, *prior;
+    f32 *eye;
+    f32 dx, dy, dz, eyeX, eyeY, eyeZ;
+    f32 normalX, normalY, normalZ;
+    f32 lengthSquared;
+    u8 sync, alpha, previousAlpha;
+    f32 width, previousWidth;
+    f32 textureU, previousU;
+    Vtx *cursor;
+    f32 sideX;
+    f32 scale;
+
+    if (*(s8 *)(owner + 0x2C) < 2) return output;
+    profile = *(u8 **)(owner + 0x98);
+    entries = *(RingPoint15199A10 **)(owner + 0x94);
+    if ((profile[0x150] & 0x20) && !D_800BE616 && (profile[0x150] & 0x10)) return output;
+    if (profile[0x150] & 1) {
+        f32 dx, dy;
+        s32 last, first;
+        last = *(s8 *)(owner + 0x2E) - 1;
+        first = *(s8 *)(owner + 0x2D);
+        if (last < 0) last = owner[0x25] - 1;
+        entry = &entries[last];
+        prior = &entries[first];
+        dx = entry->position.x - prior->position.x;
+        dz = entry->position.z - prior->position.z;
+        dy = entry->position.y - prior->position.y;
+        width = *(f32 *)(profile + 0x2C);
+        if (!func_150A6360(D_800BE628 + view * 0x180, D_800D9C10 + view * 64,
+                (prior->position.x + entry->position.x) * 0.5f,
+                (prior->position.y + entry->position.y) * 0.5f,
+                (prior->position.z + entry->position.z) * 0.5f,
+                sqrtf(dx * dx + dz * dz), fabsf(dy) + (width + width), D_800A8AF4)) return output;
+    }
+    func_151D5D60(owner + 0x84, view, owner[0x25] * 32 + 160, &cursor, NULL);
+    if (cursor == NULL) return output;
+    eye = func_15144B34(view);
+    sync = 1;
+    output = func_15142E24(output, D_80091064, 0, 0, 0, 0, 107, 0, NULL, &sync, 3);
+    output = func_15142B7C(output, 0x200005, 0x1F0600);
+    output = func_1513F4E4(output, 76, &sync);
+    output = func_15142FBC(output, D_800D2C9C | 0x80000 | 0x2CA0, D_800A4AC8[6] | D_800A4AC8[7], &sync);
+    if (*(u16 *)(owner + 0x1E) & 2) {
+        index = *(s8 *)(owner + 0x2E) - 1;
+        if (index < 0) index = owner[0x25] - 1;
+        previousPosition = *(KinematicVector *)(owner + 0x10);
+        previousWidth = *(f32 *)(profile + 0x2C);
+        previousU = *(f32 *)(profile + 0x144);
+        previousAlpha = profile[0x3A];
+    } else {
+        previous = *(s8 *)(owner + 0x2E) - 1;
+        if (previous < 0) previous = owner[0x25] - 1;
+        index = previous - 1;
+        if (index < 0) index = owner[0x25] - 1;
+        prior = entries + previous;
+        previousPosition = prior->position;
+        previousWidth = prior->width;
+        previousU = prior->textureU;
+        previousAlpha = prior->opacity;
+    }
+    entry = entries + index;
+    position = entry->position;
+    width = entry->width;
+    textureU = entry->textureU;
+    alpha = entry->opacity;
+    eyeX = previousPosition.x - eye[0];
+    eyeY = previousPosition.y - eye[1];
+    eyeZ = previousPosition.z - eye[2];
+    dy = previousPosition.y - position.y;
+    dz = previousPosition.z - position.z;
+    dx = previousPosition.x - position.x;
+    normalX = dy * eyeZ - eyeY * dz;
+    normalY = dz * eyeX - eyeZ * dx;
+    normalZ = dx * eyeY - eyeX * dy;
+    lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
+    if (0.0f != lengthSquared) {
+        scale = previousWidth / sqrtf(lengthSquared);
+        sideX = normalX * scale;
+        normalY *= scale;
+        normalZ *= scale;
+    } else {
+        sideX = normalY = normalZ = 0.0f;
+    }
+    cursor->v.ob[0] = (s32)(previousPosition.x + sideX);
+    cursor->v.ob[1] = (s32)(previousPosition.y + normalY);
+    cursor->v.ob[2] = (s32)(previousPosition.z + normalZ);
+    cursor->v.tc[0] = (s32)previousU;
+    cursor->v.tc[1] = 0x47C0;
+    cursor->v.cn[0] = 255;
+    cursor->v.cn[1] = 255;
+    cursor->v.cn[2] = 255;
+    cursor->v.cn[3] = previousAlpha;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = (s32)(previousPosition.x - sideX);
+    cursor->v.ob[1] = (s32)(previousPosition.y - normalY);
+    cursor->v.ob[2] = (s32)(previousPosition.z - normalZ);
+    cursor->v.tc[0] = (s32)previousU;
+    cursor->v.tc[1] = 0x4000;
+    cursor->v.cn[0] = 255;
+    cursor->v.cn[1] = 255;
+    cursor->v.cn[2] = 255;
+    cursor->v.cn[3] = previousAlpha;
+    cursor->v.flag = 0;
+    cursor++;
+    do {
+        eyeX = position.x - eye[0];
+        eyeY = position.y - eye[1];
+        eyeZ = position.z - eye[2];
+        dy = previousPosition.y - position.y;
+        dz = previousPosition.z - position.z;
+        dx = previousPosition.x - position.x;
+        normalX = dy * eyeZ - eyeY * dz;
+        normalY = dz * eyeX - eyeZ * dx;
+        normalZ = dx * eyeY - eyeX * dy;
+        lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
+        if (0.0f != lengthSquared) {
+            scale = width / sqrtf(lengthSquared);
+            sideX = normalX * scale;
+            normalY *= scale;
+            normalZ *= scale;
+        } else {
+            sideX = normalY = normalZ = 0.0f;
+        }
+        cursor->v.ob[0] = (s32)(position.x + sideX);
+        cursor->v.ob[1] = (s32)(position.y + normalY);
+        cursor->v.ob[2] = (s32)(position.z + normalZ);
+        cursor->v.tc[0] = (s32)textureU;
+        cursor->v.tc[1] = 0x47C0;
+        cursor->v.cn[0] = 255;
+        cursor->v.cn[1] = 255;
+        cursor->v.cn[2] = 255;
+        cursor->v.cn[3] = alpha;
+        cursor->v.flag = 0;
+        cursor++;
+        cursor->v.ob[0] = (s32)(position.x - sideX);
+        cursor->v.ob[1] = (s32)(position.y - normalY);
+        cursor->v.ob[2] = (s32)(position.z - normalZ);
+        cursor->v.tc[0] = (s32)textureU;
+        cursor->v.tc[1] = 0x4000;
+        cursor->v.cn[0] = 255;
+        cursor->v.cn[1] = 255;
+        cursor->v.cn[2] = 255;
+        cursor->v.cn[3] = alpha;
+        cursor->v.flag = 0;
+        cursor++;
+        gSPVertex(output++, cursor - 4, 4, 0);
+        gSP1Triangle(output++, 0, 1, 2, 0);
+        gSP1Triangle(output++, 1, 3, 2, 0);
+        if (textureU < previousU) {
+            memcpy(cursor, cursor - 2, sizeof(Vtx) * 2);
+            cursor[-2].v.tc[0] -= 0x8000;
+            cursor++;
+            cursor[-2].v.tc[0] -= 0x8000;
+            cursor++;
+        }
+        previous = index--;
+        if (index < 0) index = owner[0x25] - 1;
+        prior = entries + previous;
+        entry = entries + index;
+        previousPosition = prior->position;
+        position = entry->position;
+        width = entry->width;
+        previousU = prior->textureU;
+        textureU = entry->textureU;
+        alpha = entry->opacity;
+    } while (previous != *(s8 *)(owner + 0x2D));
+    return output;
 }
 
 /* Advance position from saved velocity and apply vertical acceleration. */
