@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Horizontal attachment strip - 2026-12-20
+
+[Note 3495](WORKING_NOTES/3495-game-horizontal-strip-guarded-match-20261220.md) records the guarded C match of `func_1519D9F4`. Production reached 5,419 / 5,512 (98.31%) overall and 4,746 / 4,839 (98.08%) in Game. All 93 remaining C differences are in Game.
+
 ## Attachment strip renderer - 2026-12-20
 
 [Note 3494](WORKING_NOTES/3494-game-attachment-strip-guarded-match-20261220.md) records the guarded C match of `func_15197148`. Production reached 5,418 / 5,512 (98.29%) overall and 4,745 / 4,839 (98.06%) in Game. All 94 remaining C differences are in Game.

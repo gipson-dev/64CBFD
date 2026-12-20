@@ -21,7 +21,7 @@ typedef struct {
     u8 reserved26[2];
     f32 field28, field2C, field30, field34;
     s16 field38, field3A;
-    u8 color[4];
+    u8 fadeInCount, fadeInStep, fadeOutCount, fadeOutStep;
 } OwnerEffectPreset1519D030;
 
 typedef struct {
@@ -33,7 +33,7 @@ typedef struct {
     s16 field42, field44, field46, field48, field4A;
     u8 presetIndex, reserved4D[3];
     OwnerEffectPoint1519D030 ownerPosition;
-    u8 color[4];
+    u8 fadeInCount, fadeInStep, fadeOutCount, fadeOutStep;
 } OwnerEffectPayload1519D030;
 
 typedef struct {
@@ -165,10 +165,10 @@ u8 *func_1519D030(u8 *owner, s32 presetIndex, s16 duration,
     payload.field3C = preset->field34;
     payload.field48 = preset->field38;
     payload.field4A = preset->field3A;
-    payload.color[0] = preset->color[0];
-    payload.color[1] = preset->color[1];
-    payload.color[2] = preset->color[2];
-    payload.color[3] = preset->color[3];
+    payload.fadeInCount = preset->fadeInCount;
+    payload.fadeInStep = preset->fadeInStep;
+    payload.fadeOutCount = preset->fadeOutCount;
+    payload.fadeOutStep = preset->fadeOutStep;
     if (func_1519E304(&payload.binding, request.point.v,
                       0.0f, 0.0f, 0.0f, 1.0f) != 0) {
         payload.position = request.point;
@@ -384,8 +384,176 @@ s32 func_1519D454(u8 *effect) {
     return 1;
 }
 
-s32 func_1519D9F4() {
-    return 0;
+extern u8 D_80090CD4[];
+extern u32 D_800D2C9C;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+extern f32 D_800DD1E8[], D_800DD1D8[];
+
+/* Draw the attachment history as a strip with a horizontal, view-dependent width. */
+Gfx *func_1519D9F4(u8 *owner, Gfx *output, s16 view) {
+    Vtx *cursor;
+    OwnerEffectPayload1519D030 *profile;
+    AttachmentParticle1519D240 *entries;
+    OwnerEffectPoint1519D030 position, previousPosition;
+    s32 index, previous;
+    u8 phase, previousPhase;
+    s16 alpha, previousAlpha;
+    u8 sync, factor;
+    f32 widthZ, widthX, previousWidthZ, previousWidthX;
+    Gfx *packet;
+    s16 remaining;
+    AttachmentParticle1519D240 *entry;
+
+    if (*(s8 *)(owner + 0x2C) >= 2) {
+        func_151D5D60(owner + 0x84, view, owner[0x25] * 32 + 0xA0, &cursor, NULL);
+        if (cursor != NULL) {
+            profile = *(OwnerEffectPayload1519D030 **)(owner + 0x98);
+            entries = *(AttachmentParticle1519D240 **)(owner + 0x94);
+            sync = 1;
+            /* The four preset bytes are forward count/step and backward count/step.
+             * Apply the backward fade to the opacity already written by the forward pass. */
+            if (profile->binding.flags & 2) {
+                s32 forwardIndex;
+                factor = 0;
+                remaining = profile->fadeInCount;
+                forwardIndex = *(s8 *)(owner + 0x2D);
+                /* Retail enters once even when the fade count initially equals zero. */
+                do {
+                    entries[forwardIndex].opacity = factor;
+                    factor += profile->fadeInStep;
+                    forwardIndex++;
+                    if (forwardIndex == owner[0x25]) forwardIndex = 0;
+                    remaining = (s16)(remaining - 1);
+                } while (remaining != 0 && forwardIndex != *(s8 *)(owner + 0x2E));
+            }
+            if (profile->binding.flags & 4) {
+                previous = *(s8 *)(owner + 0x2E) - 1;
+                factor = 0;
+                remaining = profile->fadeOutCount;
+                if (previous < 0) previous = owner[0x25] - 1;
+                do {
+                    entries[previous].opacity = (entries[previous].opacity * factor) >> 8;
+                    factor += profile->fadeOutStep;
+                    previous--;
+                    if (previous < 0) previous = owner[0x25] - 1;
+                    remaining = (s16)(remaining - 1);
+                } while (remaining != 0 && previous != *(s8 *)(owner + 0x2E));
+            }
+            output = func_15142E24(output, D_80090CD4, 0, 0, 0, 0, 31, 0, NULL, &sync, 3);
+            output = func_15142C10(output, profile->field40, profile->field40, profile->field40, 255, &sync);
+            output = func_1513F4E4(output, 6, &sync);
+            output = func_15142B7C(output, 1, 0x160600);
+            output = func_15142FBC(output, D_800D2C9C | 0x80000 | 0x2CA0, 0x5049D8, &sync);
+            if (*(u16 *)(owner + 0x1E) & 2) {
+                index = *(s8 *)(owner + 0x2E) - 1;
+                if (index < 0) index = owner[0x25] - 1;
+                previousPosition = *(OwnerEffectPoint1519D030 *)(owner + 0x10);
+                entry = entries + index;
+                previousPhase = entry->phase;
+                previousWidthX = D_800DD1E8[view] * entry->scale;
+                previousWidthZ = D_800DD1D8[view] * entry->scale;
+                previousAlpha = (entry->opacity * entry->remaining) >> 8;
+            } else {
+                previous = *(s8 *)(owner + 0x2E) - 1;
+                if (previous < 0) previous = owner[0x25] - 1;
+                index = previous - 1;
+                if (index < 0) index = owner[0x25] - 1;
+                entry = entries + previous;
+                previousPosition = entry->position;
+                previousPhase = entry->phase;
+                previousWidthX = D_800DD1E8[view] * entry->scale;
+                previousWidthZ = D_800DD1D8[view] * entry->scale;
+                previousAlpha = (entry->opacity * entry->remaining) >> 8;
+            }
+            entry = entries + index;
+            position = entry->position;
+            alpha = (entry->opacity * entry->remaining) >> 8;
+            phase = entry->phase;
+            widthZ = D_800DD1D8[view] * entry->scale;
+            widthX = D_800DD1E8[view] * entry->scale;
+            cursor->v.ob[0] = (s32)(previousPosition.v[0] + previousWidthX);
+            cursor->v.ob[1] = (s32)(previousPosition.v[1]);
+            cursor->v.ob[2] = (s32)(previousPosition.v[2] - previousWidthZ);
+            cursor->v.tc[0] = previousPhase << 6;
+            cursor->v.tc[1] = 0x7C0;
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = previousAlpha;
+            cursor->v.flag = 0;
+            cursor++;
+            cursor->v.ob[0] = (s32)(previousPosition.v[0] - previousWidthX);
+            cursor->v.ob[1] = (s32)(previousPosition.v[1]);
+            cursor->v.ob[2] = (s32)(previousPosition.v[2] + previousWidthZ);
+            cursor->v.tc[0] = previousPhase << 6;
+            cursor->v.tc[1] = 0;
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = previousAlpha;
+            cursor->v.flag = 0;
+            cursor++;
+            do {
+                cursor->v.ob[0] = (s32)(position.v[0] + widthX);
+                cursor->v.ob[1] = (s32)(position.v[1]);
+                cursor->v.ob[2] = (s32)(position.v[2] - widthZ);
+                cursor->v.tc[0] = phase << 6;
+                cursor->v.tc[1] = 0x7C0;
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                cursor->v.ob[0] = (s32)(position.v[0] - widthX);
+                cursor->v.ob[1] = (s32)(position.v[1]);
+                cursor->v.ob[2] = (s32)(position.v[2] + widthZ);
+                cursor->v.tc[0] = phase << 6;
+                cursor->v.tc[1] = 0;
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                packet = output;
+                gSPVertex(packet, cursor - 4, 4, 0);
+                output++;
+                packet = output++;
+                gSP1Triangle(packet, 0, 1, 2, 0);
+                packet = output++;
+                gSP1Triangle(packet, 1, 3, 2, 0);
+                if (previousPhase < phase) {
+                    /* Preserve the unshifted pair for the next segment. */
+                    memcpy(cursor, cursor - 2, sizeof(Vtx) * 2);
+                    cursor[-2].v.tc[0] -= 0x4000;
+                    cursor++;
+                    cursor[-2].v.tc[0] -= 0x4000;
+                    cursor++;
+                }
+                previous = index--;
+                if (index < 0) index = owner[0x25] - 1;
+                if (previous != *(s8 *)(owner + 0x2D)) {
+                    /* Retail also reloads the outgoing position before the next pair. */
+                    previousPosition = entries[previous].position;
+                    entry = entries + index;
+                    position = entry->position;
+                    widthX = D_800DD1E8[view] * entry->scale;
+                    widthZ = D_800DD1D8[view] * entry->scale;
+                    previousPhase = phase;
+                    phase = entry->phase;
+                    alpha = (entry->opacity * entry->remaining) >> 8;
+                }
+            } while (previous != *(s8 *)(owner + 0x2D));
+        }
+    }
+    return output;
 }
 
 /* Route matching owner-link events or retarget the bound link. */
