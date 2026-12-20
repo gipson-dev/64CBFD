@@ -1,5 +1,9 @@
 # Working Notes
 
+## View-facing strip study - 2026-12-20
+
+[Note 3496](WORKING_NOTES/3496-game-view-strip-study-20261220.md) records 288 passing dispatcher comparisons for `func_1519B4B8`. The candidate remains four words short and receives no production credit.
+
 ## Horizontal attachment strip - 2026-12-20
 
 [Note 3495](WORKING_NOTES/3495-game-horizontal-strip-guarded-match-20261220.md) records the guarded C match of `func_1519D9F4`. Production reached 5,419 / 5,512 (98.31%) overall and 4,746 / 4,839 (98.08%) in Game. All 93 remaining C differences are in Game.
