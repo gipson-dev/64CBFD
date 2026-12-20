@@ -161,8 +161,17 @@ s32 func_150C8730(MatrixContext150C8730 *context,Actor150C8730 *actor) {
     return 0;
 }
 
+#include "structs.h"
 typedef struct {
-    u8 reserved0[0x14]; s32 count; s16 lifetime; u8 reserved1A[0x16];
+    struct17 point;
+    s8 active, finish;
+    f32 growth;
+    s32 count;
+    s16 lifetime, fadeStart;
+    f32 fadeIn;
+    s16 fadeEnd;
+    f32 fadeOut, emissionRate;
+    s8 emission, update;
 } RingDescriptor150C88D0;
 typedef struct {
     u8 reserved0[0x10]; RingDescriptor150C88D0 descriptor;
@@ -479,8 +488,172 @@ s32 func_150CA07C(u8 *record) {
     return 1;
 }
 
-s32 func_150CA150() {
-    return 0;
+typedef struct HeightResult71820 HeightResult71820;
+struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+};
+
+typedef struct {
+    s32 kind;
+    s16 flags;
+    u8 id, reserved;
+    s32 field08, field0C;
+    u8 color[8];
+    u32 mode;
+    u8 tail[12];
+} GroundTile;
+
+typedef struct {
+    s16 red, green, blue, alpha, pad;
+} GroundColor;
+
+extern f32 D_800A05A0, D_800A05A4, D_800A05A8;
+extern s32 D_800BE9E8;
+extern u16 D_800C3E7C;
+extern void func_15193CA0();
+extern void func_151942B0();
+void func_1504715C(HeightResult71820 *, struct127 *);
+void func_1512D748(RingPlayer150C8A68 *, s32, s32);
+s32 func_15046C80(struct17 *, u16, f32, HeightResult71820 *);
+void func_150CCD90(f32, f32 *, f32 *, f32 *);
+void func_151D5404(struct17 *, f32, f32, f32, s32, s32, s32, s32);
+struct210 *func_1513C5B0(void *, void *, u8, u8, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
+void func_150CA930(struct17 *);
+void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, void *, u8);
+
+/* Always emit the ring. Only place the four tiles when the surface probe succeeds. */
+void func_150CA150(struct127 *actor) {
+    struct17 point;
+    f32 red, green, blue;
+    u8 r, g, b;
+    HeightResult71820 surface;
+    u8 hit;
+    u32 *cursor;
+    u32 checksum;
+    f32 ringSpan;
+    u32 *end;
+    RingDescriptor150C88D0 ring;
+    f32 forwardZ;
+    s32 pad;
+    GroundTile tile;
+    f32 size, forwardX, distance;
+    u8 angle;
+    f32 cosine, sine;
+    f32 backZ, backX;
+    GroundColor colors[4];
+    s16 duration;
+    u8 tint[3];
+
+    hit = 0;
+    if (actor == NULL) return;
+    func_1504715C(&surface, actor);
+    func_1512D748(&D_800DBFF0[D_800BE9E8], 7, 1);
+    point.unk0 = actor->x_position;
+    point.unk4 = actor->y_position + 100.0f;
+    point.unk8 = actor->z_position;
+    if (func_15046C80(&point, 0, actor->y_position - 300.0f, &surface)) {
+        hit = 1;
+        point.unk4 = surface.height;
+    } else {
+        point.unk4 = actor->unk180;
+    }
+
+    /* Preserve the retail word check over the adjacent code range. */
+    end = (u32 *)func_151942B0;
+    checksum = 0;
+    for (cursor = (u32 *)func_15193CA0; (u32)cursor < (u32)end; cursor++) {
+        checksum ^= ~*cursor;
+    }
+    if (checksum != 0x79844C6B) D_800C3E7C = 0;
+    func_150CCD90(point.unk8, &red, &green, &blue);
+    r = red;
+    g = green;
+    b = blue;
+    func_151D5404(&point, 500.0f, 5000.0f, 0.0002f, 12, 15, 255, 0);
+    ringSpan = D_800A05A0;
+    ring.growth = D_800A05A4;
+    ring.point = point;
+    ring.active = 1;
+    ring.finish = -1;
+    ring.count = 13;
+    ring.lifetime = 101;
+    ring.fadeStart = 88;
+    ring.fadeIn = ringSpan / (ring.lifetime - ring.fadeStart);
+    ring.fadeEnd = 19;
+    ring.fadeOut = ringSpan / ring.fadeEnd;
+    ring.emissionRate = D_800A05A8;
+    ring.emission = 1;
+    ring.update = 0;
+    func_150C88D0(&ring, 0, 255, 1);
+    if (!hit) return;
+
+    angle = -64 - (actor->unk7A >> 8);
+    sine = func_151423D8(angle);
+    cosine = func_151423D8(angle - 64);
+    size = distance = (func_150ADA68() * 96.0f + 352.0f) * 0.5f;
+    tile.kind = 0x701;
+    func_150ADA20();
+    tile.flags = 0x408;
+    tile.field08 = 0;
+    tile.field0C = 0;
+    tile.color[0] = (u32)func_150ADA20() % 41 + 180;
+    tile.color[1] = 255;
+    tile.color[2] = 255;
+    tile.color[3] = 255;
+    tile.color[4] = 255;
+    tile.color[5] = 255;
+    tile.color[6] = 0;
+    tile.mode = 0x260001;
+    tile.color[7] = 6;
+    colors[0].red = r;
+    colors[0].green = g;
+    colors[0].blue = b;
+    colors[0].alpha = 255;
+    colors[0].pad = 0;
+    colors[1].red = r;
+    colors[1].green = g;
+    colors[1].blue = b;
+    colors[1].alpha = 255;
+    colors[1].pad = 0;
+    colors[2].red = r;
+    colors[2].green = g;
+    colors[2].blue = b;
+    colors[2].alpha = 255;
+    colors[2].pad = 0;
+    colors[3].red = r;
+    colors[3].green = g;
+    colors[3].blue = b;
+    colors[3].alpha = 255;
+    colors[3].pad = 0;
+    forwardX = distance * sine;
+    forwardZ = distance * cosine;
+    tile.id = 81;
+    func_1513C5B0(&tile, colors, 12, 0, (forwardX + point.unk0) - forwardZ, point.unk4 + 10.0f,
+                  forwardX + point.unk8 + forwardZ, size, size, angle, 0, 0, 255, 0);
+    tile.id = 82;
+    backZ = -1.0f * distance * cosine;
+    backX = -1.0f * distance * sine;
+    func_1513C5B0(&tile, colors, 12, 0, (forwardX + point.unk0) - backZ, point.unk4 + 10.0f,
+                  backX + point.unk8 + forwardZ, size, size, angle, 0, 0, 255, 0);
+    tile.id = 83;
+    func_1513C5B0(&tile, colors, 12, 0, (backX + point.unk0) - forwardZ, point.unk4 + 10.0f,
+                  forwardX + point.unk8 + backZ, size, size, angle, 0, 0, 255, 0);
+    tile.id = 84;
+    func_1513C5B0(&tile, colors, 12, 0, (backX + point.unk0) - backZ, point.unk4 + 10.0f,
+                  backX + point.unk8 + backZ, size, size, angle, 0, 0, 255, 0);
+    func_150CA930(&point);
+    duration = (u32)func_150ADA20() % 21 + 10;
+    tint[0] = r;
+    tint[1] = g;
+    tint[2] = b;
+    func_1514C678(point.unk0, point.unk4, point.unk8, func_150ADA68() * 81.0f + 150.0f,
+                  0, 255, duration, 20, 0, 0.0f, tint, 255);
 }
 
 #include "structs.h"

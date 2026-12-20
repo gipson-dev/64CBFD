@@ -67557,3 +67557,23 @@ generated_F9430,func_150CBF80,0x564,0xC4280000,0x3C010000,R_MIPS_LO16:D_800A06C8
 generated_F9430,func_150CBF80,0x568,0x44805000,0xC4280000,-,R_MIPS_LO16:D_800A06C8,Schedule independent ring copy and fade calculations,,,false
 generated_F9430,func_150CBF80,0x570,0xE7A80080,0x24080001,-,-,Schedule independent ring copy and fade calculations,,,false
 generated_F9430,func_150CBF80,0x574,0x24080001,0xE7A80080,-,-,Schedule independent ring copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x300,0x3C010000,0x27A400E4,R_MIPS_HI16:D_800A05A4,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x304,0xC4260000,0x27AE015C,R_MIPS_LO16:D_800A05A4,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x308,0x27AE015C,0x8DC10000,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x30C,0x27A400E4,0x240F000D,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x310,0xE7A600F4,0x448F4000,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x314,0x8DC10000,0xAC810000,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x318,0x240F000D,0x8DD90004,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x31C,0x448F4000,0x468042A0,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x320,0xAC810000,0x240A0001,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x324,0x8DD90004,0xAC990004,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x328,0x468042A0,0x8DC10008,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x32C,0x240A0001,0x24190013,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x330,0xAC990004,0x44992000,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x334,0x24190013,0xAC810008,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x338,0x44992000,0x3C010000,-,R_MIPS_HI16:D_800A05A4,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x33C,0x8DC10008,0xC4260000,-,R_MIPS_LO16:D_800A05A4,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x344,0x240BFFFF,0x3C010000,-,R_MIPS_HI16:D_800A05A8,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x348,0xAC810008,0xE7A600F4,-,-,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x34C,0x3C010000,0xC42A0000,R_MIPS_HI16:D_800A05A8,R_MIPS_LO16:D_800A05A8,Schedule independent ring position copy and fade calculations,,,false
+generated_F5800,func_150CA150,0x354,0xC42A0000,0x240BFFFF,R_MIPS_LO16:D_800A05A8,-,Schedule independent ring position copy and fade calculations,,,false

@@ -1797,6 +1797,8 @@ void func_1506FFE0(s32 arg0) {
     func_150CBF80((u8 *)D_800D154C, 2, 1, 0xFF);
 }
 
+void func_150CA150(struct127 *actor);
+
 void func_15070014(s32 arg0) {
     func_150CA150(D_800D154C);
 }

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Ground tiles - 2026-12-19
+
+[Note 3444](WORKING_NOTES/3444-game-ground-tiles-match-20261219.md) records the guarded C match of `func_150CA150`. Production reached 5,396 / 5,513 (97.88%) with 117 Game differences remaining.
+
 ## Joint surface effect - 2026-12-19
 
 [Note 3443](WORKING_NOTES/3443-game-joint-surface-effect-match-20261219.md) records the guarded C match of `func_150CBF80`. Production reached 5,395 / 5,513 (97.86%) with 118 Game differences remaining.
