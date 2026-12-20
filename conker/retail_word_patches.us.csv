@@ -65996,7 +65996,7 @@ generated_142560,func_1511E780,0x124,0x00026880,0x00036880,-,-,Normalize angle m
 generated_142560,func_1511E780,0x154,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x164,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x16C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
-generated_142560,func_1511E780,0x174,0x8C2D0020,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
+generated_142560,func_1511E780,0x174,0x8C2D0028,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
 generated_1A48C0,func_15177A94,0x034,0x3C030000,0x3C020000,R_MIPS_HI16:D_800DD418,R_MIPS_HI16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x038,0x90630000,0x90420000,R_MIPS_LO16:D_800DD418,R_MIPS_LO16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x03C,0x3C0E0000,0x0000F025,R_MIPS_HI16:D_800DD410,-,Normalize vertex job opening schedule,,,false
@@ -71597,3 +71597,15 @@ generated_142560,func_1511A838,0x6A4,0xAE790084,0xAE780084,-,-,Normalize ripple 
 generated_142560,func_1511A838,0x6A8,0x8FB800A0,0x8FB900A0,-,-,Normalize ripple state registers and response loop delay slot scheduling,,,false
 generated_142560,func_1511A838,0x6B0,0x27050020,0x27250020,-,-,Normalize ripple state registers and response loop delay slot scheduling,,,false
 generated_142560,func_1511A838,0x6B8,0x27060024,0x27260024,-,-,Normalize ripple state registers and response loop delay slot scheduling,,,false
+generated_142560,func_1511CB44,0x06C,0xAFB80058,0xAFB80054,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x070,0xAFB90054,0xAFB90050,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x07C,0xE7A0005C,0xE7A00058,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x0E4,0xC7B2005C,0xC7B20058,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x78C,0xC7AA005C,0xC7AA0058,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x798,0x8FAA0058,0x8FAA0054,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x7B0,0x8FA90054,0x8FA90050,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x7DC,0xC7A8005C,0xC7A80058,-,-,Normalize texture rotation local stack slots,,,false
+generated_142560,func_1511CB44,0x3C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3200,Bind wave compression and boundary constants to retail storage,,,false
+generated_142560,func_1511CB44,0x3C8,0xC4360020,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3200,Bind wave compression and boundary constants to retail storage,,,false
+generated_142560,func_1511CB44,0x3CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3204,Bind wave compression and boundary constants to retail storage,,,false
+generated_142560,func_1511CB44,0x3D0,0xC4340024,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3204,Bind wave compression and boundary constants to retail storage,,,false

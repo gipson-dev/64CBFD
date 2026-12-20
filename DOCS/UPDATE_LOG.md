@@ -1,5 +1,9 @@
 # Update Log
 
+## Wave surface callback - 2026-12-20
+
+[Note 3530](WORKING_NOTES/3530-game-wave-surface-match-20261220.md) covers `func_1511CB44`. After resolving constants, 524 of 532 words match directly. Eight stack offsets complete the match. Production matches 5,435 / 5,512 (98.60%) overall and 4,762 / 4,839 (98.41%) in Game. All 77 remaining differences are in Game.
+
 ## Mesh ripple callback - 2026-12-20
 
 [Note 3529](WORKING_NOTES/3529-game-mesh-ripple-match-20261220.md) covers `func_1511A838`. IDO matches 381 of 446 words directly and 65 guarded adjustments complete the match. Production matches 5,434 / 5,512 (98.58%) overall and 4,761 / 4,839 (98.39%) in Game. All 78 remaining differences are in Game.
