@@ -72277,3 +72277,195 @@ generated_20AE20,func_151DE8F0,0x7B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R
 generated_20AE20,func_151DE8F0,0x7B8,0x8C380018,0x8C380018,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
 generated_20AE20,func_151DE8F0,0x844,0xA0390000,0xA0280000,R_MIPS_LO16:D_8008FE40,R_MIPS_LO16:D_8008FE40,Reuse the shared mode constant for the roster flag,,,false
 generated_20AE20,func_151E2404,0x80,0x8C2D0058,0x8C2D0028,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Retain the later menu table after the two title switches,,,false
+generated_A9260,func_1507C3E0,0x004,0xAFA700AC,0xAFBF001C,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x008,0x00A03825,0xF7B40010,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x010,0x27A80038,0xAFA600A8,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x014,0x44802000,0xAFA700AC,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x018,0xAFA60020,0x44802000,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x01C,0x24020001,0x24080001,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x020,0xE504002C,0x2401002D,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x024,0x8C830000,0xE7A40064,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x028,0x2401002D,0x8C820000,-,-,Home dimension outputs and preserve ra and f20,,,false
+generated_A9260,func_1507C3E0,0x02C,0x14600008,0x14400008,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x038,0x44811000,0x4481A000,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x040,0x44817000,0x44811000,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x044,0xE5020060,0xE7B40098,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x04C,0xE50E0064,0xE7A2009C,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x050,0x54610008,0x54410008,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x058,0x8C830318,0x8C820318,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x05C,0xC4600960,0xC4520960,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x060,0xC462095C,0xC454095C,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x064,0xE5000064,0xE7B2009C,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x06C,0xE5020060,0xE7B40098,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x074,0x54610012,0x54410012,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x08C,0x448F9000,0x448F2000,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x09C,0x44813000,0x468021A0,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0A0,0x46809120,0x460A4482,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0A4,0x460A4002,0x44814000,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0AC,0x46062082,0x46083502,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0B0,0xE5000064,0xE7B2009C,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0B8,0xE5020060,0xE7B40098,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0C0,0x14610007,0x14410007,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0C8,0x44811000,0x4481A000,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0D0,0x44814000,0x44819000,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0D4,0xE5020060,0xE7B40098,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0DC,0xE5080064,0xE7B2009C,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0EC,0x90830004,0x90820004,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x0FC,0x44899000,0x44892000,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x100,0x46805320,0x46805020,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x104,0x468090A0,0x46802520,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x108,0x460C6000,0x46000480,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x10C,0xE5020060,0xE7B40098,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x114,0xE5000064,0xE7B2009C,-,-,Allocate early dimension results and fold the stack base,,,false
+generated_A9260,func_1507C3E0,0x118,0x90830004,0x90820004,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x11C,0x28610054,0x28410054,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x124,0x246AFF8B,0x244AFF8B,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x134,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
+generated_A9260,func_1507C3E0,0x13C,0x8C2A0000,0x8C2A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
+generated_A9260,func_1507C3E0,0x148,0x28610005,0x28410005,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x150,0x246BFFDB,0x244BFFDB,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x160,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
+generated_A9260,func_1507C3E0,0x168,0x8C2B0118,0x8C2B0118,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
+generated_A9260,func_1507C3E0,0x174,0x2C610005,0x2C410005,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x17C,0x00036080,0x00026080,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x180,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
+generated_A9260,func_1507C3E0,0x188,0x8C2C01D4,0x8C2C01D4,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
+generated_A9260,func_1507C3E0,0x194,0x8C85031C,0x8C83031C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x198,0x10A0000A,0x1060000A,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1A0,0x8CAD0004,0x8C6D0004,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1B0,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1B8,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1C0,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1C4,0x50A0000B,0x5060000B,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1CC,0x90AE0017,0x906E0017,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1DC,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1E4,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1EC,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x1FC,0x44816000,0x44810000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x204,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x20C,0x44812000,0x44813000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x210,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x218,0xE5040060,0xE7A60098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x21C,0x44816000,0x44810000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x224,0x44817000,0x44811000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x228,0xE50C0060,0xE7A00098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x22C,0x46006086,0x46000506,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x230,0x10A00019,0x10600019,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x234,0x46007006,0x46001486,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x238,0x8C830318,0x8C820318,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x240,0x50600005,0x50400005,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x244,0x90B90197,0x90790197,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x248,0x8478073C,0x8458073C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x250,0x460C6180,0x46000200,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x254,0x90B90197,0x90790197,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x25C,0x460C6180,0x46000200,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x260,0x90A901B3,0x906901B3,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x268,0x94AA01A6,0x946A01A6,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x26C,0x460C6180,0x46000200,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x270,0x460C6080,0x46000500,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x274,0xE7A60098,0xE7A80098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x278,0x94AA01A6,0x946A01A6,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x27C,0x448A4000,0x448A5000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x284,0x468042A0,0x46805120,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x288,0x44819000,0x44813000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x290,0x46125280,0x46062100,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x294,0x460A7000,0x46041480,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x298,0x50A00054,0x50600054,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x29C,0x9083013C,0x9082013C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2A0,0x90AB004E,0x906B004E,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2B0,0x9083013C,0x9082013C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2B4,0x90AD004F,0x906D004F,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2C0,0x9083013C,0x9082013C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2C4,0xC484003C,0xC488003C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2C8,0x44813000,0x44815000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2D0,0x4606203C,0x460A403C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2DC,0x9083013C,0x9082013C,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2E0,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2E8,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2F0,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x2F8,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x300,0x44814000,0x44813000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x304,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x30C,0xE5080060,0xE7A60098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x314,0xC4200000,0xC4320000,R_MIPS_LO16:D_8009B688,R_MIPS_LO16:D_8009B688,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x31C,0x44819000,0x44812000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x320,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x328,0xE5120060,0xE7A40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x330,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x338,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x33C,0x00001025,0x00004025,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x344,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x34C,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x354,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x358,0x00001025,0x00004025,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x360,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x368,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x370,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x374,0x00001025,0x00004025,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x37C,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x390,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x398,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3A0,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3A8,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3AC,0x44810000,0x44819000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3B4,0x44815000,0x44814000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3B8,0x44811000,0x4481A000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3C0,0xE50A0060,0xE7A80098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3CC,0x00001025,0x00004025,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3D0,0x448F2000,0x448F5000,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3D8,0x46802320,0x46805020,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3DC,0x468030A0,0x46803520,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3E0,0x460C6000,0x46000480,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3E4,0xE5020060,0xE7B40098,-,-,Allocate state pointer and dimension switch temporaries,,,false
+generated_A9260,func_1507C3E0,0x3E8,0x9083013C,0x9082013C,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x3F0,0x28610065,0x28410065,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x3F8,0x0003C880,0x0002C880,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x3FC,0x0323C823,0x0322C823,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x404,0x0323C821,0x0322C821,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x40C,0x0323C823,0x0322C823,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x414,0x0323C823,0x0322C823,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x430,0x44814000,0x44812000,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x434,0xC492014C,0xC488014C,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x43C,0x44812000,0x44813000,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x440,0x46124282,0x46082282,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x444,0xC4860150,0xC4840150,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x448,0x46062202,0x46043202,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x44C,0x460A1080,0x460AA500,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x450,0x46080000,0x46089480,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x454,0x1040000B,0x1100000B,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x458,0xE5000064,0xE7B2009C,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x45C,0xC48E0150,0xC48A0150,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x460,0xC48C014C,0xC480014C,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x464,0xC5100060,0xC7A60098,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x468,0x460E0482,0x460A9482,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x470,0x460C8282,0x46003102,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x474,0x00000000,0xE7B2009C,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x478,0x460C1082,0x4600A502,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x47C,0xE5120064,0x10000001,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x480,0xE50A0060,0xE7A40098,-,-,Schedule attachment scaling and publish the base radius,,,false
+generated_A9260,func_1507C3E0,0x484,0xAFA70010,0x8FAA00A4,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x488,0x8FAA0010,0x51400007,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x48C,0x51400008,0x8FAD00A8,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x490,0x8FAE0020,0xC7A8009C,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x494,0xC5040064,0x4600428D,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x498,0x8FAD0010,0x440C5000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x49C,0x4600218D,0x00000000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4A0,0x440C3000,0xA54C0000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4A4,0x00000000,0x8FAD00A8,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4A8,0xA5AC0000,0x51A00007,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4AC,0x8FAE0020,0x8FB800AC,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4B0,0x51C00008,0xC7A60098,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4B4,0x8FA900AC,0x4600310D,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4B8,0xC5080060,0x440F2000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4BC,0x8FB90020,0x00000000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4C0,0x4600448D,0xA5AF0000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4C4,0x44189000,0x8FB800AC,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4C8,0x00000000,0x53000006,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4CC,0xA7380000,0x8FBF001C,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4D0,0x8FA900AC,0x4600A20D,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4D4,0x11200005,0x44094000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4DC,0x4600128D,0xA7090000,-,-,Reuse nullable output loads and schedule likely delays,,,false
+generated_A9260,func_1507C3E0,0x4E0,0x440B5000,0x8FBF001C,-,-,Restore the saved dimension registers and frame,,,false
+generated_A9260,func_1507C3E0,0x4E4,0x00000000,0xD7B40010,-,-,Restore the saved dimension registers and frame,,,false
+generated_A9260,func_1507C3E0,0x4E8,0xA52B0000,0x27BD00A0,-,-,Restore the saved dimension registers and frame,,,false
+generated_A9260,func_1507C3E0,0x4F0,0x27BD00A0,0x00000000,-,-,Restore the saved dimension registers and frame,,,false

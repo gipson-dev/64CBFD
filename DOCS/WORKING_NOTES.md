@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension match - 2026-12-20
+
+[Note 3555](WORKING_NOTES/3555-game-actor-dimension-match-20261220.md) covers the guarded match for `func_1507C3E0`. Production matches 5,448 / 5,512 (98.84%) overall and 4,775 / 4,839 (98.68%) in Game. All 64 remaining differences are in Game.
+
 ## Actor dimension output stores - 2026-12-20
 
 [Note 3554](WORKING_NOTES/3554-game-dimension-stores-20261220.md) tracks the private `func_1507C3E0` draft that aligns all three stores in the retail frame. The production count remains unchanged.
