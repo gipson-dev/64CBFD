@@ -1,5 +1,9 @@
 # Working Notes
 
+## Controller repeat mask - 2026-12-20
+
+[Note 3551](WORKING_NOTES/3551-game-title-input-mask-20261220.md) records 396 of 563 matching words for the experimental `func_151DE8F0`, including 176 consecutive input words. Production remains at 5,446 / 5,512.
+
 ## Title demo and reset - 2026-12-20
 
 [Note 3550](WORKING_NOTES/3550-game-title-input-demo-20261220.md) records 367 of 563 matching words in the experimental `func_151DE8F0` and retail comparisons for all 256 demo flag values. Production remains at 5,446 / 5,512.
