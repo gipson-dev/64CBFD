@@ -91,8 +91,235 @@ s32 func_15184150(s32 actorIndex, f32 *x, f32 *y, f32 *z) {
 }
 
 
-s32 func_15184368() {
-    return 0;
+extern f32 D_800A7350;
+extern volatile f32 D_800DE02C;
+
+typedef struct {
+    f32 x, y, z;
+} ShadowVector;
+typedef struct ShadowLight {
+    struct ShadowLight *next;
+    u8 disabled, pad[4], hidden, pad2[4];
+    s16 x, y, z;
+} ShadowLight;
+typedef f32 ShadowMatrix[4][4];
+
+extern ShadowLight *D_800DCD78;
+extern s32 D_800DE034, D_800DE038, D_800DBFF4;
+extern ShadowVector D_800DE010, D_800DDFB0[];
+extern f32 D_800DE03C, D_800DF6F8, D_800DE028, D_800D3680, D_800D3684;
+extern u8 D_800DE040, D_800DF0E1, D_800BE9C0, D_800DE048[], *D_800DF088;
+extern s8 D_8008D3F8[8][3];
+extern ShadowMatrix D_800DF0F8[];
+extern Mtx D_800DF2F8[][2];
+extern u16 D_800DF0D0[];
+
+s32 func_150AD9A0(s32, s32, s32);
+void func_15048F90(ShadowVector *, ShadowVector *, ShadowVector *);
+f32 func_150AD930(ShadowVector *);
+void func_15047390(ShadowMatrix, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_150A7960(ShadowMatrix, f32, f32, f32, f32 *, f32 *, f32 *);
+f32 func_150484A0(f32, f32);
+void func_150A7A48(ShadowMatrix, ShadowMatrix, ShadowMatrix);
+void func_150A7CB0(ShadowMatrix, f32, f32, f32);
+f32 sqrtf(f32);
+/* Select the nearest eligible light beyond the previous pass, then build
+ * the view and projection for this shadow slot. Zero ends the pass loop. */
+f32 func_15184368(s32 index, s32 slot, f32 width, f32 height, f32 depth, f32 previous) {
+    ShadowVector delta;
+    ShadowVector center;
+    ShadowVector target;
+    f32 x, y, z, maxX, maxY, maxZ;
+    f32 best = D_800A7350, scale = 2.0f;
+    f32 distance;
+    ShadowMatrix projection, bias;
+    f32 ratio;
+    s32 ready = 0, found = 0;
+    ShadowLight *light;
+    f32 position[3];
+    f32 minimum;
+    u16 *norm;
+    s32 i;
+    f32 largest;
+    struct127 *actor = &D_800CC2D0[index];
+    f32(*matrix)[4];
+    center.x = actor->x_position;
+    center.y = actor->y_position;
+    center.z = actor->z_position;
+    if (D_800DE034 == 0) {
+        for (light = D_800DCD78; light; light = light->next) {
+            if (!light->disabled && !light->hidden) {
+                position[0] = light->x;
+                position[1] = light->y;
+                position[2] = light->z;
+                distance = func_150AD9A0(position[0] - center.x, position[1] - center.y,
+                                         position[2] - center.z);
+                if (distance < best && previous < distance) {
+                    best = distance;
+                    found++;
+                    target.x = position[0];
+                    target.y = position[1];
+                    target.z = position[2];
+                }
+            }
+        }
+    }
+    /* Only the initial pass may use the fallback light. */
+    if (!found) {
+        if (previous != 0) {
+            return 0;
+        }
+        if (D_800DE010.y <= 0) {
+            D_800DE010.x = 100;
+            D_800DE010.y = 600;
+            D_800DE010.z = -200;
+        }
+        best = 1;
+        target.x = D_800DE010.x * D_800DE03C + center.x;
+        target.y = D_800DE010.y * D_800DE03C + center.y;
+        target.z = D_800DE010.z * D_800DE03C + center.z;
+    }
+
+    if (D_800DBFF4 || D_800DE038 >= 2) {
+        D_800DDFB0[slot].x = target.x;
+        D_800DDFB0[slot].y = target.y;
+        D_800DDFB0[slot].z = target.z;
+    } else {
+        D_800DDFB0[slot].x += (target.x - D_800DDFB0[slot].x) * 0.3f;
+        D_800DDFB0[slot].y += (target.y - D_800DDFB0[slot].y) * 0.3f;
+        D_800DDFB0[slot].z += (target.z - D_800DDFB0[slot].z) * 0.3f;
+    }
+    func_15048F90(&center, &D_800DDFB0[slot], &delta);
+    D_800DF6F8 = func_150AD930(&delta);
+    /* Push close lights out to the minimum projection distance. */
+    if (D_800DF6F8 < 200.0f) {
+        ratio = 200.0f / D_800DF6F8;
+        D_800DF6F8 = 200.0f;
+        distance = delta.x * ratio;
+        D_800DDFB0[slot].x += distance - delta.x;
+        delta.x = distance;
+        D_800DDFB0[slot].y += delta.y * ratio - delta.y;
+        delta.y *= ratio;
+        D_800DDFB0[slot].z += delta.z * ratio - delta.z;
+        delta.z *= ratio;
+    }
+    if (D_800DE040) {
+        minimum = sqrtf(delta.x * delta.x + delta.z * delta.z) * 0.57735002f;
+        if (minimum < 10.0f) {
+            minimum = 10.0f;
+        }
+    } else {
+        minimum = 10.0f;
+    }
+    if (delta.y < minimum) {
+        D_800DDFB0[slot].y += minimum - delta.y;
+        delta.y = minimum;
+        distance = func_150AD9A0(delta.x, delta.y, delta.z);
+        ratio = D_800DF6F8 / distance;
+        D_800DF6F8 = distance;
+        D_800DDFB0[slot].x += delta.x * ratio - delta.x;
+        D_800DDFB0[slot].y += delta.y * ratio - delta.y;
+        D_800DDFB0[slot].z += delta.z * ratio - delta.z;
+    }
+    if (5000.0f * D_800DE03C < D_800DF6F8) {
+        D_800D368C = D_800D3688 = 0;
+        return 0;
+    }
+    if (D_800DF0E1) {
+        height *= 0.25f;
+        D_800D3688 = -(D_800DE028 * D_800DE03C * 0.5f) - D_800DF6F8;
+    } else {
+        D_800D3688 = -D_800DE028 * D_800DE03C - D_800DF6F8;
+    }
+    matrix = D_800DF0F8[slot];
+    func_15047390(matrix, D_800DDFB0[slot].x, D_800DDFB0[slot].y, D_800DDFB0[slot].z, center.x, center.y,
+                  center.z, 0, 1, 0);
+    maxY = 0;
+    maxX = 0;
+    maxZ = -1000000.0f;
+    /* Fit the projection to the eight transformed bounding-box corners. */
+    for (i = 0; i < 8; i++) {
+        func_150A7960(matrix, D_8008D3F8[i][0] * width + center.x, D_8008D3F8[i][1] * height + center.y,
+                      D_8008D3F8[i][2] * depth + center.z, &x, &y, &z);
+        if (z == 0) {
+            z = 0.0001f;
+        }
+        x /= z;
+        y /= z;
+        if (x < 0) {
+            x = -x;
+        }
+        if (maxX < x) {
+            maxX = x;
+        }
+        if (y < 0) {
+            y = -y;
+        }
+        if (maxY < y) {
+            maxY = y;
+        }
+        if (maxZ < z) {
+            maxZ = z;
+        }
+    }
+    if (maxX < 0.01f || maxY < 0.01f) {
+        D_800D368C = D_800D3688 = 0;
+        return 0;
+    }
+    D_800D3680 = 1 / maxX;
+    D_800D3684 = 1 / maxY;
+    if (D_800D3680 < 1) {
+        D_800D3680 = 1;
+    }
+    if (D_800D3684 < 1) {
+        D_800D3684 = 1;
+    }
+    if (maxZ < -1.0f) {
+        D_800D368C = maxZ;
+        norm = &D_800DF0D0[slot];
+        /* Reduce scale until conversion to the fixed-point matrix is safe. */
+        do {
+            largest = 1;
+            guPerspectiveF(projection, norm, func_150484A0(1, D_800D3684) * 57.295776f,
+                          func_150484A0(1, D_800D3680) * 57.295776f, -D_800D368C, -D_800D3688, scale);
+            func_150A7A48(matrix, projection, projection);
+            for (i = 0; i < 16; i++) {
+                distance = ((f32 *)projection)[i];
+                if (distance < 0) {
+                    distance = -distance;
+                }
+                if (distance > largest) {
+                    largest = distance;
+                }
+            }
+            if (largest < 32767.0f) {
+                ready = 1;
+            } else {
+                scale *= 0.5f;
+            }
+        } while (!ready);
+        func_150A7CB0(bias, 0.5f, 0.5f, 1);
+        func_150A7A48(projection, bias, projection);
+        guMtxF2L(projection, &D_800DF2F8[slot][D_800BE9C0]);
+    } else {
+        D_800D368C = D_800D3688 = 0;
+        return 0;
+    }
+    D_800DF088 = (u8 *)(((u32)D_800DE048 + 63) & ~63);
+    /* Cap shadow opacity and fade it below the reference height. */
+    D_800DE02C = 255 - (((u8 *)actor)[0x1DD] >> 1);
+    if (D_800DE02C > 185.0f) {
+        D_800DE02C = 185.0f;
+    }
+    ratio = actor->unkCC;
+    if (ratio < -10.0f) {
+        distance = D_800DE02C;
+        D_800DE02C = (ratio + 10.0f) * distance * 0.02f + distance;
+        if (D_800DE02C <= 5) {
+            return 0;
+        }
+    }
+    return best;
 }
 
 extern struct127 D_800CC2D0[26];
@@ -386,7 +613,7 @@ typedef union {
     } source;
 } ClipInput;
 
-extern f32 D_800DE02C;
+
 
 /* Clip against six planes, optionally partition into four runs, then project.
  * The caller passes 26 in the third slot. Retail reuses it as a plane index
@@ -454,7 +681,8 @@ s32 func_15185F24(ClipInput *input, s32 count, s32 plane, Vtx *out,
         out[i].v.cn[0] = 0;
         out[i].v.cn[1] = 0;
         out[i].v.cn[2] = 0;
-        out[i].v.cn[3] = D_800DE02C - ((vertex->z - D_800D368C) / (D_800D3688 - D_800D368C)) * D_800DE02C;
+        factor = D_800DE02C;
+        out[i].v.cn[3] = factor - ((vertex->z - D_800D368C) / (D_800D3688 - D_800D368C)) * factor;
         out[i].v.flag = 0;
         vertex++;
     }

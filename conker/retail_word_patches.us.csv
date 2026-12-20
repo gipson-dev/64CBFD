@@ -67726,3 +67726,37 @@ generated_E8C10,func_150BD070,0x684,0xAFA80014,0xAFAE0014,-,-,Normalize paired e
 generated_E8C10,func_150BD070,0x688,0xAFAB0010,0xAFAC0010,-,-,Normalize paired emitter temporary register allocation,,,false
 generated_E8C10,func_150BBB5C,0x784,0x461C0482,0x461C0202,-,-,Restore speed and actor scale registers before their shared multiply,,,false
 generated_E8C10,func_150BBB5C,0x788,0xC6680150,0xC6720150,-,-,Restore speed and actor scale registers before their shared multiply,,,false
+generated_1B1600,func_15184368,0x360,0x3C0E0000,0xC7B40164,R_MIPS_HI16:D_800DE040,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x364,0x3C014120,0x3C0E0000,-,R_MIPS_HI16:D_800DE040,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x36C,0x00000000,0x3C014120,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x378,0x46109083,0x46109003,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x37C,0xC7B40164,0xC7AA0168,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x380,0xC7AA0168,0xC6040000,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x384,0xC6040000,0xE6320000,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x388,0xE6320000,0x4600A082,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x38C,0x4602A002,0x46141181,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x390,0x46140181,0x46005302,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x394,0x46025302,0x46001506,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x398,0xE7A00164,0x46062200,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x39C,0x46062200,0xC6040004,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3A0,0xC6040004,0xE7AC0168,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3A4,0xE7AC0168,0x460A6181,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3A8,0x460A6181,0xC7AA016C,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3AC,0xC7AA016C,0xE6080000,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3B0,0xE6080000,0x46005382,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3B4,0x46025382,0x46062200,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3B8,0x46062200,0xC6040008,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3BC,0xC6040008,0xE6080004,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3C0,0xE6080004,0x460A7181,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3C4,0x460A7181,0xE7AE016C,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3C8,0xE7AE016C,0x46062200,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3CC,0x46062200,0xE6080008,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x3D0,0xE6080008,0xE7B40164,-,-,Schedule the X delta load before the range check and preserve the scaled value in f20,,,false
+generated_1B1600,func_15184368,0x77C,0x3C020000,0x3C020000,R_MIPS_HI16:D_800D3684,R_MIPS_HI16:D_800D3680,Bind vertical scale to the second word of the retail scale pair,,,false
+generated_1B1600,func_15184368,0x784,0x24420000,0x24420004,R_MIPS_LO16:D_800D3684,R_MIPS_LO16:D_800D3680,Bind vertical scale to the second word of the retail scale pair,,,false
+generated_1B1600,func_15184368,0x7FC,0x3C020000,0x3C020000,R_MIPS_HI16:D_800D3684,R_MIPS_HI16:D_800D3680,Bind vertical scale to the second word of the retail scale pair,,,false
+generated_1B1600,func_15184368,0x800,0x24420000,0x24420004,R_MIPS_LO16:D_800D3684,R_MIPS_LO16:D_800D3680,Bind vertical scale to the second word of the retail scale pair,,,false
+generated_1B1600,func_15184368,0x808,0xC44E0000,0x4600C306,-,-,Schedule the two perspective arguments across the call delay slot,,,false
+generated_1B1600,func_15184368,0x810,0x4600C306,0xC44E0000,-,-,Schedule the two perspective arguments across the call delay slot,,,false
+generated_1B1600,func_15184368,0xA2C,0x46004102,0x46080102,-,-,Preserve commutative opacity operand order,,,false
+generated_1B1600,func_15184368,0xA3C,0x46003200,0x46060200,-,-,Preserve commutative opacity operand order,,,false

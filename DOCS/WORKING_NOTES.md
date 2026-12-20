@@ -1,5 +1,9 @@
 # Working Notes
 
+## Shadow projection - 2026-12-20
+
+[Note 3452](WORKING_NOTES/3452-game-shadow-projection-match-20261220.md) records the guarded C match of `func_15184368`. Production reached 5,404 / 5,513 (98.02%) with 109 Game differences remaining.
+
 ## Polygon clipping and projection - 2026-12-20
 
 [Note 3451](WORKING_NOTES/3451-game-clip-projection-match-20261220.md) records the direct C match of `func_15185F24`. Production reached 5,403 / 5,513 (98.00%) with 110 Game differences remaining.
