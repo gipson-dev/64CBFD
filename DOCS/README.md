@@ -1,5 +1,9 @@
 # Documentation
 
+## Title input and menu dispatch - 2026-12-20
+
+[Note 3553](WORKING_NOTES/3553-game-title-input-match-20261220.md) covers `func_151DE8F0`. The 563-word callback now matches retail after guarded compiler adjustments. Production matches 5,447 / 5,512 (98.82%) overall and 4,774 / 4,839 (98.66%) in Game. All 65 remaining differences are in Game.
+
 ## Actor shape blending - 2026-12-20
 
 [Note 3542](WORKING_NOTES/3542-game-actor-shape-blend-match-20261220.md) covers `func_1517AD00`. Its 512-word slot now matches retail after guarded compiler adjustments. Production matches 5,446 / 5,512 (98.80%) overall and 4,773 / 4,839 (98.64%) in Game. All 66 remaining differences are in Game.

@@ -31038,7 +31038,7 @@ generated_20AE20,func_151E22BC,0xA8,0x808C0004,0x904D0004,-,-,Normalize selected
 generated_20AE20,func_151E22BC,0xB0,0xA04C0011,0xA06D0011,-,-,Normalize selected record load scheduling and register roles,,,false
 generated_20AE20,func_151E22BC,0xB4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AB994,Normalize selected record load scheduling and register roles,,,false
 generated_20AE20,func_151E22BC,0xB8,0x002D0821,0x002E0821,-,-,Normalize selected record load scheduling and register roles,,,false
-generated_20AE20,func_151E22BC,0xBC,0x8C2D0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB994,Normalize selected record load scheduling and register roles,,,false
+generated_20AE20,func_151E22BC,0xBC,0x8C2D0030,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB994,Normalize selected record load scheduling and register roles,,,false
 generated_20AE20,func_151E22BC,0xC0,0x01A00008,0x01C00008,-,-,Normalize selected record load scheduling and register roles,,,false
 generated_20AE20,func_151E22BC,0xC8,0x808E0005,0x904F0005,-,-,Normalize selected record load scheduling and register roles,,,false
 generated_20AE20,func_151E22BC,0xD0,0xA04E0004,0xA06F0004,-,-,Normalize selected record load scheduling and register roles,,,false
@@ -72105,3 +72105,175 @@ generated_1A8060,func_1517AD00,0x71C,0x848FFFFE,0x846FFFFE,-,-,Normalize previou
 generated_1A8060,func_1517AD00,0x720,0x846CFFFE,0x848CFFFE,-,-,Normalize previous and current point registers,,,false
 generated_1A8060,func_1517AD00,0x740,0x46066480,0x460C3480,-,-,Preserve retail floating interpolation addend order,,,false
 generated_1A8060,func_1517AD00,0x760,0x846F0000,0x848F0000,-,-,Normalize previous and current point registers,,,false
+generated_20AE20,func_151DE8F0,0x0AC,0x3C0E0008,0x1320000E,-,-,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0B4,0x17200004,0x8DEF0000,-,R_MIPS_LO16:D_800DBFF0,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0B8,0x3C040000,0x3C0E0008,R_MIPS_HI16:D_800BE9F0,-,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0BC,0x3C090000,0x3C040000,R_MIPS_HI16:D_8008FDA4,R_MIPS_HI16:D_800BE9F0,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0C0,0x1000000C,0xADEE002C,-,-,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0C4,0x91290000,0xAFA00010,R_MIPS_LO16:D_8008FDA4,-,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0C8,0x8DEF0000,0x8C840000,R_MIPS_LO16:D_800DBFF0,R_MIPS_LO16:D_800BE9F0,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0D4,0xADEE002C,0x0C000000,-,R_MIPS_26:func_1501D348,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0D8,0xAFA00010,0x00003825,-,-,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0DC,0x8C840000,0x3C010000,R_MIPS_LO16:D_800BE9F0,R_MIPS_HI16:D_8008FD80,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0E0,0x0C000000,0x100001F6,R_MIPS_26:func_1501D348,-,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0E4,0x00003825,0xA0200000,-,R_MIPS_LO16:D_8008FD80,Invert title transition branch and schedule argument setup,,,false
+generated_20AE20,func_151DE8F0,0x0E8,0x3C010000,0x3C0A0000,R_MIPS_HI16:D_8008FD80,R_MIPS_HI16:D_8008FD70,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x0EC,0x100001F3,0x254A0000,-,R_MIPS_LO16:D_8008FD70,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x0F0,0xA0200000,0x81450000,R_MIPS_LO16:D_8008FD80,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x0F4,0x3C0A0000,0x3C090000,R_MIPS_HI16:D_8008FD70,R_MIPS_HI16:D_8008FDA4,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x0F8,0x254A0000,0x91290000,R_MIPS_LO16:D_8008FD70,R_MIPS_LO16:D_8008FDA4,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x0FC,0x81430000,0x10A0001B,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x104,0x1060001A,0x03054023,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x108,0x03034023,0x00A8082A,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x10C,0x0068082A,0x10200016,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x110,0x10200016,0x00A51821,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x114,0x00632021,0x3C190000,-,R_MIPS_HI16:D_8008FE44,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x120,0x3C190000,0x27390000,R_MIPS_HI16:D_8008FE44,R_MIPS_LO16:D_8008FE44,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x124,0x27390000,0x00B92021,R_MIPS_LO16:D_8008FE44,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x128,0x3C060000,0x00AE1021,R_MIPS_HI16:D_800E0C00,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x12C,0x24C60000,0x3C050000,R_MIPS_LO16:D_800E0C00,R_MIPS_HI16:D_800E0C00,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x130,0x00792821,0x24A50000,-,R_MIPS_LO16:D_800E0C00,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x134,0x006E1021,0x010E3821,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x138,0x010E3821,0x3C0F0000,-,R_MIPS_HI16:D_8008FE44,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x13C,0x3C0F0000,0x01E37821,R_MIPS_HI16:D_8008FE44,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x140,0x01E47821,0x00A3C021,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x144,0x00C4C021,0x81EF0000,-,R_MIPS_LO16:D_8008FE44,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x148,0x81EF0000,0x83190000,R_MIPS_LO16:D_8008FE44,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x14C,0x83190000,0x24420001,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x150,0x24420001,0x0047082B,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x154,0x0047082B,0x24630001,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x15C,0x24A50001,0xA08FFFFF,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x160,0xA0AFFFFF,0x1420FFF5,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x164,0x1420FFF5,0xA059FFFF,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x168,0xA059FFFF,0xA1400000,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x16C,0xA1400000,0x29210005,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x170,0x29210005,0x14200003,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x174,0x14200003,0x00000000,-,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x178,0x00000000,0x0C000000,-,R_MIPS_26:func_151E530C,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x17C,0x0C000000,0x00000000,R_MIPS_26:func_151E530C,-,Allocate paired roster cursors and schedule the shift loop,,,false
+generated_20AE20,func_151DE8F0,0x180,0x00000000,0x3C040000,-,R_MIPS_HI16:D_8008FDD4,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x184,0x3C040000,0x3C1F0000,R_MIPS_HI16:D_8008FDD4,R_MIPS_HI16:D_800E0B96,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x188,0x3C1F0000,0x3C0D0000,R_MIPS_HI16:D_800E0B96,R_MIPS_HI16:D_800BE9E4,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x18C,0x3C0D0000,0x3C0B0000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_8008FDDC,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x190,0x3C0B0000,0x3C0A0000,R_MIPS_HI16:D_8008FDDC,R_MIPS_HI16:D_8008FDD4,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x194,0x3C0A0000,0x254A0000,R_MIPS_HI16:D_8008FDD4,R_MIPS_LO16:D_8008FDD4,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x198,0x254A0000,0x256B0000,R_MIPS_LO16:D_8008FDD4,R_MIPS_LO16:D_8008FDDC,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x19C,0x256B0000,0x25AD0000,R_MIPS_LO16:D_8008FDDC,R_MIPS_LO16:D_800BE9E4,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1A0,0x25AD0000,0x27FF0000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800E0B96,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1A4,0x27FF0000,0x8C840000,R_MIPS_LO16:D_800E0B96,R_MIPS_LO16:D_8008FDD4,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1A8,0x8C840000,0x00003025,R_MIPS_LO16:D_8008FDD4,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1AC,0x00003025,0x00003825,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1B0,0x00003825,0x240C0028,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1B4,0x240C0028,0x00877021,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1B8,0x00877021,0xA5C00022,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1BC,0xA5C00022,0x93EF0000,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1C0,0x93EF0000,0x55E00074,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1C4,0x0006C080,0x8D580000,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1C8,0x0306C023,0x8D440000,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1CC,0x15E00070,0x0006C080,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1D0,0x0018C040,0x0306C023,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1D4,0x8D440000,0x00861821,-,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1D8,0x3C190000,0x80650032,R_MIPS_HI16:D_800BE918,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1DC,0x3C0E0000,0x3C190000,R_MIPS_HI16:D_800BE930,R_MIPS_HI16:D_800BE918,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1E0,0x00861821,0x3C0E0000,-,R_MIPS_HI16:D_800BE930,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1E4,0x80650032,0x25CE0000,-,R_MIPS_LO16:D_800BE930,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1E8,0x25CE0000,0x27390000,R_MIPS_LO16:D_800BE930,R_MIPS_LO16:D_800BE918,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x1EC,0x27390000,0x0018C040,R_MIPS_LO16:D_800BE918,-,Move locked menu reload into the likely delay slot and schedule pad stride,,,false
+generated_20AE20,func_151DE8F0,0x4B0,0x14C1FF41,0x14C1FF40,-,-,Retarget controller loop back edge,,,false
+generated_20AE20,func_151DE8F0,0x4BC,0x3C020000,0x3C0F0000,R_MIPS_HI16:D_800C35EA,R_MIPS_HI16:D_800C35EA,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4C0,0x24010001,0x24080001,-,-,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4C8,0x90420000,0x91EF0000,R_MIPS_LO16:D_800C35EA,R_MIPS_LO16:D_800C35EA,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4CC,0x3C0F0000,0x150F000D,R_MIPS_HI16:D_800E0A90,-,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4D0,0x1441000D,0x3C180000,-,R_MIPS_HI16:D_800E0A90,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4D4,0x00000000,0x8F180000,-,R_MIPS_LO16:D_800E0A90,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4D8,0x8DEF0000,0x3C010000,R_MIPS_LO16:D_800E0A90,R_MIPS_HI16:D_8008FE24,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4DC,0x3C010000,0xAC200000,R_MIPS_HI16:D_8008FE24,R_MIPS_LO16:D_8008FE24,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4E0,0xAC200000,0x2B010546,R_MIPS_LO16:D_8008FE24,-,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4E4,0x29E10546,0x102000F5,-,-,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4E8,0x102000F4,0x3C0E0000,-,R_MIPS_HI16:D_800BE930,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4EC,0x3C180000,0x95CE0000,R_MIPS_HI16:D_800BE930,R_MIPS_LO16:D_800BE930,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4F0,0x97180000,0x3C010000,R_MIPS_LO16:D_800BE930,R_MIPS_HI16:D_8008FD84,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4F4,0x3C010000,0x51C000F2,R_MIPS_HI16:D_8008FD84,-,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4F8,0x530000F1,0x8FBF001C,-,-,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x4FC,0x8FBF001C,0x100000EF,-,-,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x500,0x100000EE,0xA0280000,-,R_MIPS_LO16:D_8008FD84,Keep demo constant one for the exit request and move the tick address,,,false
+generated_20AE20,func_151DE8F0,0x504,0xA0220000,0x3C040000,R_MIPS_LO16:D_8008FD84,R_MIPS_HI16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x508,0x3C040000,0x84840000,R_MIPS_HI16:D_8008FEFC,R_MIPS_LO16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x50C,0x24840000,0x1880003E,R_MIPS_LO16:D_8008FEFC,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x510,0x84820000,0x00000000,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x514,0x1840003C,0x8DB90000,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x518,0x00000000,0x3C010000,-,R_MIPS_HI16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x51C,0x8DAE0000,0x24050032,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x520,0x24050032,0x00992023,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x524,0x24060032,0x00047C00,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x528,0x004E1023,0x000F2403,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x52C,0x0002CC00,0xA4240000,-,R_MIPS_LO16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x530,0x00197C03,0x2881003D,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x534,0x29E1003D,0x14200034,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x538,0x01E01025,0x24060032,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x53C,0x14200032,0x288100B5,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x540,0xA48F0000,0x1420000A,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x544,0x29E100B5,0x2482FFC4,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x548,0x5420000B,0x248EFF4C,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x54C,0x84830000,0x000EC8C0,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x550,0x84980000,0x240F00FF,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x554,0x240F00FF,0x01F91823,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x558,0x270EFF4C,0x3C010000,-,R_MIPS_HI16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x55C,0x000EC8C0,0x0461001B,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x560,0x01F91823,0xA4240000,-,R_MIPS_LO16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x564,0x0463001A,0x10000019,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x568,0x0003C083,0x00001825,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x56C,0x10000017,0x000218C0,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x570,0x00001825,0x28610100,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x574,0x84830000,0x14200002,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x578,0x2463FFC4,0x00000000,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x57C,0x0003C400,0x240300FF,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x580,0x00187403,0x3C010000,-,R_MIPS_HI16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x584,0x000E18C0,0xA4240000,-,R_MIPS_LO16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x588,0x28610100,0x240100FF,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x58C,0x54200003,0x14610007,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x590,0x240100FF,0x3C010000,-,R_MIPS_HI16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x594,0x240300FF,0xA4240000,-,R_MIPS_LO16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x598,0x240100FF,0x28810079,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x59C,0x14610004,0x14200003,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5A0,0x28410079,0x2404008C,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5A4,0x14200002,0x3C010000,-,R_MIPS_HI16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5A8,0x2419008C,0xA4240000,-,R_MIPS_LO16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5AC,0xA4990000,0x8D4E0000,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5B0,0x8D580000,0x24040078,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5B4,0x24190078,0x3C010000,-,R_MIPS_HI16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5B8,0x970E0020,0x95CF0020,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5BC,0x31CF0010,0x31F90010,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5C0,0x51E00003,0x53200003,-,-,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x5C8,0xA4990000,0xA4240000,-,R_MIPS_LO16:D_8008FEFC,Use direct signed timer accesses and schedule fade writebacks,,,false
+generated_20AE20,func_151DE8F0,0x634,0x3C0F0000,0x24080001,R_MIPS_HI16:D_8008FDA4,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x638,0x508000A1,0x3C0F0000,-,R_MIPS_HI16:D_8008FDA4,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x63C,0x8FBF001C,0x508000A0,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x640,0x91EF0000,0x8FBF001C,R_MIPS_LO16:D_8008FDA4,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x644,0x29E10005,0x91EF0000,-,R_MIPS_LO16:D_8008FDA4,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x648,0x5420009D,0x29E10005,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x64C,0x8FBF001C,0x5420009C,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x650,0x8099003F,0x8FBF001C,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x654,0x3C01BF00,0x8099003F,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x658,0x44813000,0x2405FFFF,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x65C,0xA0990040,0x240E00FF,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x660,0x8D440000,0xA0990040,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x664,0x3C014400,0x8D440000,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x668,0x44815000,0x3C013F00,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x66C,0xC4840008,0x44813000,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x670,0x3C030000,0xC4840008,R_MIPS_HI16:D_8008FE44,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x674,0x2405FFFF,0x3C014400,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x678,0x46062200,0x44815000,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x67C,0x240E00FF,0x46062201,-,-,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x680,0x24190001,0x3C030000,-,R_MIPS_HI16:D_8008FE44,Hoist mode one and subtract positive half for title opacity,,,false
+generated_20AE20,func_151DE8F0,0x6E8,0x24010001,0x00000000,-,-,Reuse mode one and schedule the page test delay slot,,,false
+generated_20AE20,func_151DE8F0,0x71C,0x1041001E,0x1048001E,-,-,Reuse mode one and schedule the page test delay slot,,,false
+generated_20AE20,func_151DE8F0,0x730,0x24010001,0x3C010000,-,R_MIPS_HI16:D_8008FEF8,Reuse mode one and schedule the page test delay slot,,,false
+generated_20AE20,func_151DE8F0,0x734,0x10410003,0x51020004,-,-,Reuse mode one and schedule the page test delay slot,,,false
+generated_20AE20,func_151DE8F0,0x738,0x3C010000,0x2459FFFF,R_MIPS_HI16:D_8008FEF8,-,Reuse mode one and schedule the page test delay slot,,,false
+generated_20AE20,func_151DE8F0,0x754,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
+generated_20AE20,func_151DE8F0,0x75C,0x8C390000,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
+generated_20AE20,func_151DE8F0,0x7B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
+generated_20AE20,func_151DE8F0,0x7B8,0x8C380018,0x8C380018,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB960_game,Bind menu jump table to retail pool,,,false
+generated_20AE20,func_151DE8F0,0x844,0xA0390000,0xA0280000,R_MIPS_LO16:D_8008FE40,R_MIPS_LO16:D_8008FE40,Reuse the shared mode constant for the roster flag,,,false
+generated_20AE20,func_151E2404,0x80,0x8C2D0058,0x8C2D0028,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Retain the later menu table after the two title switches,,,false

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Title input and menu dispatch - 2026-12-20
+
+[Note 3553](WORKING_NOTES/3553-game-title-input-match-20261220.md) covers `func_151DE8F0`. The 563-word callback now matches retail after guarded compiler adjustments. Production matches 5,447 / 5,512 (98.82%) overall and 4,774 / 4,839 (98.66%) in Game. All 65 remaining differences are in Game.
+
 ## Title input lock - 2026-12-20
 
 [Note 3552](WORKING_NOTES/3552-game-title-input-lock-20261220.md) records the four-port read order for all 256 lock values and a mutation invisible to output comparisons. The experimental callback remains at 396 of 563 matching words.
