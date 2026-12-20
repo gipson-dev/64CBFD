@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trail clipping and opacity - 2026-12-20
+
+[Note 3501](WORKING_NOTES/3501-game-trail-clipping-and-opacity-20261220.md) records 313 direct word matches for `func_1519A9A4` and checks the clipping exits, unsigned conversion and call positions. Production is unchanged.
+
 ## Trail constructor and native validation - 2026-12-20
 
 [Note 3500](WORKING_NOTES/3500-game-trail-constructor-and-native-validation-20261220.md) records four retail constructor inputs, 512 paired MIPS cases and 32-bit GCC checks for `func_1519A9A4`. Production is unchanged.
