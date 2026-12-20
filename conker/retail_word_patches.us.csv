@@ -73570,3 +73570,50 @@ generated_13D350,func_15110CFC,0x9B8,0xAFB800E8,0xAFAE00EC,-,-,Schedule sky quad
 generated_13D350,func_15110CFC,0x9D0,0x8FB801B0,0x8FAE01B0,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x9D4,0x8FAE00D4,0x8FB800D8,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
 generated_13D350,func_15110CFC,0x9D8,0xAF0E0000,0xADD80000,-,-,Schedule sky quad coordinates and coalesce vertex pointer across seam checks,,,false
+generated_6CEA0,func_1503FB40,0x054,0x96310000,0x0000A825,R_MIPS_LO16:D_800BE710,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x058,0x0000A825,0x96310000,-,R_MIPS_LO16:D_800BE710,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x180,0x10000193,0x10000192,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x19C,0x1000018B,0x1000018A,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x424,0xAFA50084,0xAFA50088,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x4B8,0x164D0011,0x15B20011,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x4EC,0x27A600B4,0x27A600A8,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x584,0x27A500A8,0x27A500A0,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x588,0x27A600A4,0x27A6009C,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x59C,0x8FAE00A8,0x8FAE00A0,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x5D4,0xE7B0009C,0xE7B00094,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x5DC,0xE7A600A0,0xE7A60098,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x60C,0x8FA500A0,0x8FA50098,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x610,0x8FA6009C,0x8FA60094,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x620,0x8FA900A4,0x8FA9009C,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x640,0x8FAB0084,0x8FAB0088,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x6A8,0x16590004,0x17320004,-,-,Allocate task menu stack slots and order comparisons,,,false
+generated_6CEA0,func_1503FB40,0x74C,0x326B00FF,0x326A00FF,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x750,0x8FAF00C4,0x8FAC00C4,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x754,0x01609825,0x01409825,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x758,0x93A200DE,0x8FAB00D8,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x75C,0x016F001A,0x014C001A,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x760,0x15E00002,0x8FAF00CC,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x764,0x00000000,0x8FB800D4,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x768,0x0007000D,0x93A200DE,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x76C,0x2401FFFF,0x016F6821,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x770,0x15E10004,0x27190001,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x774,0x3C018000,0xAFAD00D8,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x778,0x16610002,0xAFB900D4,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x77C,0x00000000,0x15800002,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x780,0x0006000D,0x00000000,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x784,0x8FB800D4,0x0007000D,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x788,0x8FAA00D8,0x2401FFFF,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x78C,0x8FAC00CC,0x15810004,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x790,0x8FAE0084,0x3C018000,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x794,0x24420001,0x16610002,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x798,0x00009810,0x00000000,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x79C,0x304800FF,0x0006000D,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7A0,0x326D00FF,0x00009810,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7A4,0x27190001,0x326900FF,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7A8,0x014C4821,0x01209825,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7AC,0x010E082A,0x8FAE0088,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7B0,0x01A09825,0x24420001,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7B4,0xAFB900D4,0x304800FF,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7B8,0xAFA900D8,0x010E082A,-,-,Schedule task menu loop and assign temporaries,,,false
+generated_6CEA0,func_1503FB40,0x7BC,0x01001025,0x01001025,-,-,Omit dead line counter copy before loop branch,,,true
+generated_6CEA0,func_1503FB40,0x7C0,0x1420FF19,0x1420FF1A,-,-,Schedule task menu loop and assign temporaries,,,false

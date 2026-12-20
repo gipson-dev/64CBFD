@@ -170,7 +170,9 @@ LDFLAGS = -T $(BUILD_DIR)/$(LD_SCRIPT) -Map $(TARGET).map -T undefined_syms.$(VE
 # Generated game slices whose retail objects were built without -g3
 # (delay slots filled; -O2 scheduling order).
 # Preserve immediate countdown addresses in the controller sampler.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: CFLAGS += -Wo,-no_const_in_reg
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PRIMARY_FLAGS := -Wo,-no_const_in_reg
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PAIRED_FUNCTION := func_1503FB40
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PAIR_FLAGS :=
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21D420.c.o: OPT_FLAGS := -O2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21C4F0.c.o: OPT_FLAGS := -O2
 # Retail object for this slice was built without loop unrolling.
@@ -645,7 +647,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIR_FLAGS := -Wo,-reg
 
 $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(if $(RETAIL_PAIRED_FUNCTION),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(RETAIL_PAIR_FLAGS) $(MIPSBIT) -o $@.paired.compact $<)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact)
