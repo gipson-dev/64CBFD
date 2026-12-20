@@ -67638,3 +67638,36 @@ generated_DFBF0,func_150B2740,0x648,0xAE480004,0xAE680004,-,-,Normalize particle
 generated_DFBF0,func_150B2740,0x650,0xAE410008,0xAE610008,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
 generated_DFBF0,func_150B2740,0x670,0x02507021,0x02707021,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
 generated_DFBF0,func_150B2740,0x678,0x02602025,0x02402025,-,-,Normalize particle fields and paired ID copies with s2/s3 exchange,,,false
+generated_10C170,func_150DECC0,0x098,0x3C010000,0x3C0B0000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5480,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x09C,0xC4320004,0x3C010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0A0,0x3C0B0000,0x256B0000,R_MIPS_HI16:D_800A5480,R_MIPS_LO16:D_800A5480,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0A4,0xE7A0010C,0x27AA0114,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0A8,0xE7A00110,0x240E29E9,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0AC,0x256B0000,0x241800FF,R_MIPS_LO16:D_800A5480,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0B4,0xE7B00104,0x2419000D,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0B8,0xE7B20108,0x2408000A,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0BC,0x27AA0114,0x240D0002,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0C4,0x240E29E9,0x240C0023,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0C8,0x241800FF,0x3C130000,-,R_MIPS_HI16:D_800A0EC8,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0D0,0x8D610000,0xC4320004,-,R_MIPS_LO16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0D4,0x8D6F0004,0xE7B00104,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0D8,0x2419000D,0xE7A00110,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0DC,0xAD410000,0xE7A0010C,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0E0,0x8D610008,0xE7B20108,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0E4,0xAD4F0004,0x8D610000,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0E8,0x2408000A,0x8D6F0004,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0EC,0xAD410008,0x24090002,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0F0,0x3C010000,0xAD410000,R_MIPS_HI16:.rodata,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0F4,0xC4380008,0x8D610008,R_MIPS_LO16:.rodata,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0F8,0x3C010000,0xAD4F0004,R_MIPS_HI16:.rodata,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x0FC,0xC436000C,0x3C100000,R_MIPS_LO16:.rodata,R_MIPS_HI16:D_800A0D60,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x100,0x24090002,0xAD410008,-,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x104,0x240D0002,0x3C010000,-,R_MIPS_HI16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x108,0x240C0023,0xC4380008,-,R_MIPS_LO16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x10C,0x240A0007,0x3C010000,-,R_MIPS_HI16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x110,0x3C010000,0xC436000C,R_MIPS_HI16:.rodata,R_MIPS_LO16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x114,0x3C130000,0x240A0007,R_MIPS_HI16:D_800A0EC8,-,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x118,0x3C100000,0x3C010000,R_MIPS_HI16:D_800A0D60,R_MIPS_HI16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x1A4,0x26100000,0xC4340010,R_MIPS_LO16:D_800A0D60,R_MIPS_LO16:.rodata,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x1A8,0x26730000,0x26100000,R_MIPS_LO16:D_800A0EC8,R_MIPS_LO16:D_800A0D60,Schedule independent scatter setup loads and packet stores,,,false
+generated_10C170,func_150DECC0,0x1AC,0xC4340010,0x26730000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0EC8,Schedule independent scatter setup loads and packet stores,,,false

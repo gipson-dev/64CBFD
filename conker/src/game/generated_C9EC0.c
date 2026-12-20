@@ -1,4 +1,6 @@
 #include <ultra64.h>
+#include "structs.h"
+void func_150DECC0(struct17 *point, u8 slot, s32 context);
 
 struct struct127;
 extern u8 D_800D9920;
@@ -466,14 +468,14 @@ s32 func_1509D180(s32 command, s32 *record) {
         break;
     case 7: /* Selector 999 supplies explicit coordinates. */ {
         s32 key;
-        float point[3];
+        struct17 point;
         s32 unused; /* Preserve the retail stack slot below the position vector. */
         key = record[1];
         if (key == 999) {
-            point[0] = record[2];
-            point[1] = record[3];
-            point[2] = record[4];
-            func_150DECC0(point, 255, 1);
+            point.unk0 = record[2];
+            point.unk4 = record[3];
+            point.unk8 = record[4];
+            func_150DECC0(&point, 255, 1);
         } else
             func_150E81A8((u8)key, 255, 1);
         break;

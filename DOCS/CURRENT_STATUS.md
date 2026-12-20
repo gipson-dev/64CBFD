@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Scatter command - 2026-12-19
+
+[Note 3447](WORKING_NOTES/3447-game-scatter-command-match-20261219.md) records the guarded C match of `func_150DECC0`. Production reached 5,399 / 5,513 (97.93%) with 114 Game differences remaining.
+
 ## Transition effects - 2026-12-19
 
 [Note 3446](WORKING_NOTES/3446-game-transition-effects-match-20261219.md) records the guarded C match of `func_150B2740`. Production reached 5,398 / 5,513 (97.91%) with 115 Game differences remaining.
