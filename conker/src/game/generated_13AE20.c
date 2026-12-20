@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Recovered functions and remaining placeholders for asm/13AE20.s. */
+/* Recovered functions for asm/13AE20.s. */
 
 void *func_15167A68(s32, s32, s32, s32, u8, u8);
 /* Allocate two quad-coordinate banks and optional signed-halfword state. */
@@ -42,9 +42,135 @@ void *func_1510D970(s32 kind, void *owner, s32 mode, s32 flags, s32 variant) {
     return record;
 }
 
-s32 func_1510DA84() {
-    return 0;
+extern u8 D_800BE9C0;
+extern s32 D_800BE9E4;
+s32 func_150A3FC4(f32, f32, void *, s16 *, f32 *);
+void func_1510E7A4(void *, s16 *, f32 *, void *, void *, void *, f32, f32, f32, f32, s32, s32, f32, f32);
+s32 func_1510E388(void *, void *, f32 *, f32 *);
+f32 func_15048A40(u8);
+f32 func_150489B0(u8);
+f32 sqrtf(f32);
+
+#define QUAD_FIELD(type, base, offset) (*(type *)((u8 *)(base) + (offset)))
+#define QUAD_VERTEX(n) (((Vtx *)(record + (D_800BE9C0 << 6) + 0x90))[n])
+
+/* Kind 0 uses the actor contact. Kind 1 queries the support under a record.
+ * Keep the quad hidden until both opposing vertex pairs are written. */
+void func_1510DA84(u8 *record) {
+    /* Preserve the retail stack offsets for the coordinate arrays. */
+    f32 pad[7];
+    f32 axis[2][3];
+    f32 length0, length1, scale;
+    f32 slopeZ, slopeX;
+    f32 original;
+    f32 unused[3];
+    f32 x, y, z, ground;
+    f32 radius;
+    void *triangle;
+    s16 *vertices;
+    u8 angle;
+    f32 sine, cosine;
+
+    s32 i;
+    u8 *owner;
+    s32 opacity;
+
+    record[0x123] = 0;
+    switch (record[0x120]) {
+    case 0:
+        owner = QUAD_FIELD(u8 *, record, 0x110);
+        x = QUAD_FIELD(f32, owner, 0x14);
+        y = QUAD_FIELD(f32, owner, 0x18);
+        z = QUAD_FIELD(f32, owner, 0x1C);
+        ground = QUAD_FIELD(f32, owner, 0x180);
+        if (owner[4] == 0x25) y = ground;
+        triangle = QUAD_FIELD(void *, owner, 0x188);
+        vertices = (s16 *)(owner + 0x18C);
+        radius = QUAD_FIELD(f32, owner, 0x14C) * QUAD_FIELD(u16, owner, 0x160);
+        angle = (QUAD_FIELD(u16, owner, 0x7A) >> 8) + 32;
+        break;
+    case 1:
+        owner = QUAD_FIELD(u8 *, record, 0x110);
+        if (owner[0x6E] == 1) return;
+        vertices = (s16 *)(QUAD_FIELD(u8 *, owner, 0x94) + 0x128);
+        if (!func_150A3FC4(QUAD_FIELD(s16, owner, 0x10), QUAD_FIELD(s16, owner, 0x14), NULL, vertices, &ground)) {
+            func_1510E7A4(NULL, vertices, &ground, NULL, NULL, NULL,
+                          QUAD_FIELD(s16, owner, 0x10), QUAD_FIELD(s16, owner, 0x12),
+                          QUAD_FIELD(s16, owner, 0x14), QUAD_FIELD(s16, owner, 0x12),
+                          owner[0x71] + 1, 0, -10000.0f, QUAD_FIELD(s16, owner, 0x12));
+        }
+        triangle = NULL;
+        x = QUAD_FIELD(s16, owner, 0x10);
+        y = QUAD_FIELD(s16, owner, 0x12);
+        z = QUAD_FIELD(s16, owner, 0x14);
+        radius = QUAD_FIELD(f32, owner, 0x2C) * (owner[0x4D] * 4);
+        angle = 0;
+        break;
+    }
+    QUAD_FIELD(f32, record, 0x114) = x;
+    QUAD_FIELD(f32, record, 0x118) = z;
+    QUAD_FIELD(f32, record, 0x11C) = ground;
+    if (y < ground) return;
+    if (!func_1510E388(triangle, vertices, &slopeX, &slopeZ)) return;
+    i = angle;
+    if (radius == 0) radius = 1.0f;
+    length1 = (y - ground) + 200.0f;
+    if (length1 == 0) length1 = 0.0001f;
+    if (length1 > 800.0f) length1 = 800.0f;
+    scale = radius / length1;
+
+    if (record[0x124] & 1) {
+        opacity = record[0x122];
+        if (opacity != 255) {
+            opacity += D_800BE9E4 * 5;
+            if (opacity > 255) opacity = 255;
+        }
+    } else {
+        opacity = 32000.0f / length1;
+        if (opacity > 160) opacity = 160;
+    }
+    record[0x122] = opacity;
+
+    axis[0][0] = 0.0f;
+    axis[0][2] = -100.0f;
+    if (i) {
+        original = axis[0][0];
+        sine = func_15048A40(angle);
+        cosine = func_150489B0(angle);
+        axis[0][0] = axis[0][2] * sine + axis[0][0] * cosine;
+        axis[0][2] = axis[0][2] * cosine - original * sine;
+    }
+    axis[0][1] = slopeX * axis[0][0] + axis[0][2] * slopeZ;
+    axis[1][0] = -100.0f;
+    axis[1][2] = 0.0f;
+    if (i) {
+        original = axis[1][0];
+        axis[1][0] = axis[1][2] * sine + axis[1][0] * cosine;
+        axis[1][2] = axis[1][2] * cosine - original * sine;
+    }
+    axis[1][1] = slopeX * axis[1][0] + axis[1][2] * slopeZ;
+
+    /* Limit stretching on steep surfaces before scaling the two axes. */
+    length0 = axis[0][0] * axis[0][0] + axis[0][1] * axis[0][1] + axis[0][2] * axis[0][2];
+    if (length0 > 100000000.0f) length0 = 100000000.0f;
+    if (length0 < 10000.0f) length0 = 10000.0f;
+    length0 = sqrtf(length0);
+    length1 = axis[1][0] * axis[1][0] + axis[1][1] * axis[1][1] + axis[1][2] * axis[1][2];
+    if (length1 > 100000000.0f) length1 = 100000000.0f;
+    if (length1 < 10000.0f) length1 = 10000.0f;
+    length1 = sqrtf(length1);
+    for (i = 0; i < 3; i++) {
+        axis[0][i] = axis[0][i] * 100.0f * scale / length0;
+        axis[1][i] = axis[1][i] * 100.0f * scale / length1;
+        QUAD_VERTEX(0).v.ob[i] = axis[0][i];
+        QUAD_VERTEX(1).v.ob[i] = axis[1][i];
+        QUAD_VERTEX(2).v.ob[i] = -axis[0][i];
+        QUAD_VERTEX(3).v.ob[i] = -axis[1][i];
+    }
+    record[0x123] = 1;
 }
+#undef QUAD_VERTEX
+#undef QUAD_FIELD
 
 extern u8 D_800BE9C0;
 extern s32 D_800DD1B4;

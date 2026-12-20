@@ -1,5 +1,9 @@
 # Documentation
 
+## Ground quad update - 2026-12-20
+
+[Note 3536](WORKING_NOTES/3536-game-ground-quad-match-20261220.md) covers `func_1510DA84`. The C compiler produces 353 of 423 matching words directly. All 423 match with 70 checked adjustments. Production matches 5,440 / 5,512 (98.69%) overall and 4,767 / 4,839 (98.51%) in Game. All 72 remaining differences are in Game.
+
 ## Vertex deformation job setup - 2026-12-20
 
 [Note 3535](WORKING_NOTES/3535-game-vertex-job-match-20261220.md) covers `func_15177410`. All 417 words match directly from C without word guards. Production matches 5,439 / 5,512 (98.68%) overall and 4,766 / 4,839 (98.49%) in Game. All 73 remaining differences are in Game.
