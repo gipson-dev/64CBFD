@@ -45,8 +45,128 @@ s32 func_150CB1E0(s32 arg0, s32 arg1) {
     return 0xB;
 }
 
-s32 func_150CB1F4() {
-    return 0;
+struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+};
+
+typedef struct {
+    u8 kind;
+    s16 flags, lifetime;
+    s32 field08, field0C;
+    u8 rgba[4];
+    f32 scaleX, scaleY;
+    f32 x, y, z;
+    f32 dx, dy, dz;
+    f32 scaleDX, scaleDY, scaleDZ;
+    u32 mode;
+    u8 field44, field45, field46, field47;
+    u8 tail[16];
+} SurfaceFlash;
+
+typedef struct {
+    s16 red, green, blue, alpha, pad;
+} SurfaceColor;
+
+typedef struct { s16 threshold; f32 rate; } FlashMotionF8590;
+extern f32 D_800A05F8, D_800A05FC, D_800A0600;
+void func_1512D748(struct108 *, s32, s32);
+void func_151D5404(f32 *, f32, f32, f32, s32, s32, s32, s32);
+s32 func_1518ABD0(u8 *, s32, u8);
+void func_1516972C(struct102 *);
+void func_150CCD90(f32, f32 *, f32 *, f32 *);
+void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, void *, u8);
+u8 *func_1513D668(void *, s32, u8, u8, u8, u8, s16, f32, f32, s32, void *, u8, s32, u8, s32);
+void *memcpy(void *, const void *, unsigned int);
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+
+/* Emit a tinted surface flash and two particles at the selected actor offset. */
+void func_150CB1F4(u8 *actor, s32 side, s32 unused) {
+    f32 position[3];
+    HeightResult71820 surface;
+    f32 red, green, blue;
+    u8 r, g, b;
+    s32 turn;
+    FlashMotionF8590 motion;
+    SurfaceFlash flash;
+    u8 *created;
+    SurfaceColor colors[4];
+    s16 duration, tintDuration;
+    u8 tint[3];
+
+    if (*(void **)(actor + 0x1D4) == NULL) return;
+    if (!func_150CB0E0(position, actor, &surface, side)) return;
+    func_1512D748(&D_800DBFF0[D_800BE9E8], 7, 1);
+    func_151D5404(position, 1502.0f, 3000.0f, 1.0f / 3000.0f, 12, 15, 255, 0);
+    func_150CCD90(position[2], &red, &green, &blue);
+    r = (u8)(u32)red;
+    g = (u8)(u32)green;
+    b = (u8)(u32)blue;
+    colors[0].red = r;
+    colors[0].green = g;
+    colors[0].blue = b;
+    colors[0].alpha = 255;
+    colors[0].pad = 0;
+    colors[1].red = r;
+    colors[1].green = g;
+    colors[1].blue = b;
+    colors[1].alpha = 255;
+    colors[1].pad = 0;
+    colors[2].red = r;
+    colors[2].green = g;
+    colors[2].blue = b;
+    colors[2].alpha = 255;
+    colors[2].pad = 0;
+    colors[3].red = r;
+    colors[3].green = g;
+    colors[3].blue = b;
+    colors[3].alpha = 255;
+    colors[3].pad = 0;
+    flash.kind = side == 1 ? 76 : 75;
+    flash.flags = 0x2603;
+    flash.lifetime = 2;
+    flash.field08 = 0;
+    flash.field0C = 0;
+    flash.rgba[0] = 255;
+    flash.rgba[1] = 255;
+    flash.rgba[2] = 255;
+    flash.rgba[3] = 255;
+    flash.scaleX = flash.scaleY = (func_150ADA68() * 50.0f + D_800A05F8) * D_800A05FC;
+    flash.mode = 0x401C0000;
+    flash.scaleDZ = flash.scaleDY = flash.scaleDX = 1.0f;
+    flash.x = position[0];
+    flash.y = surface.height + 10.0f;
+    flash.z = position[2];
+    flash.dz = flash.dy = flash.dx = 0.0f;
+    flash.field44 = (u32)func_150ADA20() % 51 + 160;
+    flash.field45 = 255;
+    motion.threshold = (func_150ADA20() & 3) + 7;
+    motion.rate = (func_150ADA68() * 30.0f + 30.0f) * flash.scaleX * D_800A0600;
+    flash.field46 = 0;
+    flash.field47 = 6;
+    if (side == 1) turn = -8; else turn = 8;
+    created = func_1513D668(&flash, (s32)colors, 0, 23, 0, 0,
+                           (*(u16 *)(actor + 0x7A) >> 8) - turn,
+                           500.0f, 500.0f, 0, surface.vertices, 1, 8, 255, 0);
+    if (created != NULL) {
+        memcpy(created + 0x128, &motion, sizeof(motion));
+        if (!func_1518ABD0((u8 *)D_800D98E0, (s32)created, 2)) func_1516972C((struct102 *)created);
+    }
+    duration = (func_150ADA20() & 15) + 10;
+    func_1514C678(position[0], position[1], position[2], func_150ADA68() * 59.0f + 80.0f,
+                  0, 255, duration, 14, 0, 0.0f, NULL, 255);
+    tintDuration = (func_150ADA20() & 15) + 5;
+    tint[0] = r;
+    tint[1] = g;
+    tint[2] = b;
+    func_1514C678(position[0], position[1], position[2], func_150ADA68() * 59.0f + 70.0f,
+                  0, 255, tintDuration, 15, 0, 0.0f, tint, 255);
 }
 
 s32 func_150CB7CC(u8 *arg0) {

@@ -67498,3 +67498,8 @@ game_A28B0,func_15078A60,0x208,0x3C014F00,0x93A5001B,-,-,Schedule independent ac
 game_A28B0,func_15078A60,0x210,0x93A5001B,0x3C014F00,-,-,Schedule independent actor heading and comparison loads,,,false
 game_A28B0,func_15078A60,0x504,0x3C030000,0x8FBF0014,R_MIPS_HI16:D_800D1893,-,Schedule independent actor heading and comparison loads,,,false
 game_A28B0,func_15078A60,0x50C,0x8FBF0014,0x3C030000,-,R_MIPS_HI16:D_800D1893,Schedule independent actor heading and comparison loads,,,false
+generated_F8590,func_150CB1F4,0x26C,0x8FA90134,0x44CEF800,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
+generated_F8590,func_150CB1F4,0x270,0x30E400FF,0xA3A700F1,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
+generated_F8590,func_150CB1F4,0x274,0x44CEF800,0x30E400FF,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
+generated_F8590,func_150CB1F4,0x278,0x24010001,0x8FA90134,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false
+generated_F8590,func_150CB1F4,0x27C,0xA3A700F1,0x24010001,-,-,Schedule FCSR restore and blue channel extraction before side test,,,false

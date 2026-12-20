@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Tinted surface flash - 2026-12-19
+
+[Note 3442](WORKING_NOTES/3442-game-tinted-surface-flash-match-20261219.md) records the guarded C match of `func_150CB1F4`. Production reached 5,394 / 5,513 (97.84%) with 119 Game differences remaining.
+
 ## Actor field comparison - 2026-12-19
 
 [Note 3441](WORKING_NOTES/3441-game-actor-field-comparison-match-20261219.md) records the guarded C match of `func_15078A60`. Production reached 5,393 / 5,513 (97.82%) with 120 Game differences remaining.
