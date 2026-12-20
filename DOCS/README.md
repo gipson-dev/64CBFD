@@ -1,5 +1,9 @@
 # Documentation
 
+## Polygon clipping and projection - 2026-12-20
+
+[Note 3451](WORKING_NOTES/3451-game-clip-projection-match-20261220.md) records the direct C match of `func_15185F24`. Production reached 5,403 / 5,513 (98.00%) with 110 Game differences remaining.
+
 ## Marked actor burst - 2026-12-20
 
 [Note 3450](WORKING_NOTES/3450-game-marked-burst-match-20261220.md) records the guarded C match of `func_150BBB5C`. Production reached 5,402 / 5,513 (97.99%) with 111 Game differences remaining.

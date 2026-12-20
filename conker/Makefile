@@ -195,7 +195,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E0560.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009FD00_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_15BD90.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A376C
 # Preserve the twelve-record effect loop without unrolling; all other owner bodies remain fixed.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_PAIRED_FUNCTION := func_15187978
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_PAIR_FLAGS := -Wo,-loopunroll,0
 # Owner-mode dispatch uses its preserved ten-entry retail switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A5E20
 # The attachment callback uses the original secondary effect scale.

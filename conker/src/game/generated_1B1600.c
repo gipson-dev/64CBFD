@@ -375,8 +375,90 @@ ClipVertex *func_15185DD4(ClipVertex *vertices, s32 count, u32 plane, ClipVertex
     return out;
 }
 
-s32 func_15185F24() {
-    return 0;
+/* The incoming record holds a position pointer where the working copy
+ * stores the three signed coordinates. Preserve the trailing two bytes. */
+typedef union {
+    ClipVertex vertex;
+    struct {
+        f32 x, y, z;
+        s16 *position;
+        u8 trailing[4];
+    } source;
+} ClipInput;
+
+extern f32 D_800DE02C;
+
+/* Clip against six planes, optionally partition into four runs, then project.
+ * The caller passes 26 in the third slot. Retail reuses it as a plane index
+ * without checking capacity. Offsets are cumulative vertex counts. */
+s32 func_15185F24(ClipInput *input, s32 count, s32 plane, Vtx *out,
+                  s32 *offsets, s32 split) {
+    ClipVertex buffers[2][26];
+    s32 i, j;
+    ClipVertex *vertex, *dst;
+    ClipInput *src;
+    f32 factor;
+    s32 ranges[3];
+    s16 *position;
+
+    src = input;
+    dst = buffers[0];
+    for (i = 0; i < count; i++) {
+        position = input[i].source.position;
+        *dst = src->vertex;
+        dst->first = position[0];
+        dst->second = position[1];
+        dst->third = position[2];
+        dst++;
+        src++;
+    }
+    for (i = 0; i < 6; i++) {
+        vertex = func_15185DD4(buffers[i & 1], count, i, buffers[(i & 1) ^ 1]);
+        count = ((u32)vertex - (u32)buffers[(i & 1) ^ 1]) / sizeof(ClipVertex);
+    }
+    offsets[0] = ranges[0] = 0;
+    if (split) {
+        for (j = 0; j < 2; j++) {
+            vertex = func_15185DD4(buffers[i & 1], count, j + 6, &buffers[(i & 1) ^ 1][ranges[j]]);
+            ranges[j + 1] = ((u32)vertex - (u32)buffers[(i & 1) ^ 1]) / sizeof(ClipVertex);
+        }
+        i++;
+        /* Process both halves for plane 8, then both for plane 9. */
+        for (j = 0; j < 4; ) {
+            plane = (j >> 1) + 8;
+            count = ranges[1] - ranges[0];
+            vertex = func_15185DD4(&buffers[i & 1][ranges[0]], count, plane,
+                                 &buffers[(i & 1) ^ 1][offsets[j++]]);
+            offsets[j] = ((u32)vertex - (u32)buffers[(i & 1) ^ 1]) / sizeof(ClipVertex);
+            plane = (j >> 1) + 8;
+            count = ranges[2] - ranges[1];
+            vertex = func_15185DD4(&buffers[i & 1][ranges[1]], count, plane,
+                                 &buffers[(i & 1) ^ 1][offsets[j++]]);
+            offsets[j] = ((u32)vertex - (u32)buffers[(i & 1) ^ 1]) / sizeof(ClipVertex);
+        }
+        count = offsets[j];
+        i++;
+    } else {
+        offsets[1] = offsets[2] = offsets[3] = offsets[4] = count;
+    }
+    vertex = buffers[i & 1];
+    for (i = 0; i < count; i++) {
+        out[i].v.ob[0] = vertex->first;
+        out[i].v.ob[1] = vertex->second;
+        out[i].v.ob[2] = vertex->third;
+        factor = 1020.0f / vertex->z;
+        vertex->x *= factor;
+        vertex->y *= factor;
+        out[i].v.tc[0] = 1024.0f - vertex->x;
+        out[i].v.tc[1] = vertex->y + 1024.0f;
+        out[i].v.cn[0] = 0;
+        out[i].v.cn[1] = 0;
+        out[i].v.cn[2] = 0;
+        out[i].v.cn[3] = D_800DE02C - ((vertex->z - D_800D368C) / (D_800D3688 - D_800D368C)) * D_800DE02C;
+        out[i].v.flag = 0;
+        vertex++;
+    }
+    return count;
 }
 
 extern u8 D_800DE041;
