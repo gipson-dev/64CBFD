@@ -1,5 +1,9 @@
 # Working Notes
 
+## Title repeat mask - 2026-12-20
+
+[Note 3547](WORKING_NOTES/3547-game-title-input-repeat-20261220.md) records 342 of 563 matching words and 2,536 guest comparisons for the experimental `func_151DE8F0`. Production remains at 5,446 / 5,512.
+
 ## Title input timer - 2026-12-20
 
 [Note 3546](WORKING_NOTES/3546-game-title-input-timer-20261220.md) records 318 of 563 matching words and 19 of 21 call sites at retail offsets in the experimental `func_151DE8F0`. Production remains at 5,446 / 5,512.
