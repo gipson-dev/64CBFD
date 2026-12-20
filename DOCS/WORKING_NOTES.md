@@ -1,5 +1,9 @@
 # Working Notes
 
+## Rotated quad load order - 2026-12-20
+
+[Note 3481](WORKING_NOTES/3481-game-rotated-quad-load-order-20261220.md) records 281 exact words and the full pitch and yaw comparison for `func_15166268`.
+
 ## Actor dimension doubling - 2026-12-20
 
 [Note 3480](WORKING_NOTES/3480-game-dimension-double-radius-20261220.md) records the recovered double addition and base store in `func_1507C3E0`.
