@@ -1,5 +1,9 @@
 # Working Notes
 
+## Oriented strip compiler context - 2026-12-20
+
+[Note 3470](WORKING_NOTES/3470-game-strip-owner-context-20261220.md) records the compiler context needed for cursor trials and the revised flag write. The study matches 121 of 336 words.
+
 ## Oriented strip cursor lifetime - 2026-12-20
 
 [Note 3469](WORKING_NOTES/3469-game-strip-cursor-lifetime-20261220.md) documents the stale cursor found in two variants and the nine frame words now checked against the model.
