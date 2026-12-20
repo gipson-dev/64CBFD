@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trail factory returns and trace rounding - 2026-12-20
+
+[Note 3503](WORKING_NOTES/3503-game-trail-trace-rounding-20261220.md) shows how clipping can miss the interpolation target with the fourth retail fraction and synthetic geometry.
+
 ## Trail child stack and interpolation miss - 2026-12-20
 
 [Note 3502](WORKING_NOTES/3502-game-trail-child-stack-20261220.md) covers the child request, argument stores and an out-of-range negative test for `func_1519A9A4`.
