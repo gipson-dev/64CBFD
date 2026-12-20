@@ -1,5 +1,9 @@
 # Update Log
 
+## Vertex deformation job setup - 2026-12-20
+
+[Note 3535](WORKING_NOTES/3535-game-vertex-job-match-20261220.md) covers `func_15177410`. All 417 words match directly from C without word guards. Production matches 5,439 / 5,512 (98.68%) overall and 4,766 / 4,839 (98.49%) in Game. All 73 remaining differences are in Game.
+
 ## Camera view matrix - 2026-12-20
 
 [Note 3533](WORKING_NOTES/3533-game-view-matrix-match-20261220.md) covers `func_1512C490`. IDO matches 743 of 760 words directly. The other 17 words set up the look-at call in a different order. Production matches 5,438 / 5,512 (98.66%) overall and 4,765 / 4,839 (98.47%) in Game. All 74 remaining differences are in Game.

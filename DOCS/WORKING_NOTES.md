@@ -1,5 +1,9 @@
 # Working Notes
 
+## Vertex deformation job setup - 2026-12-20
+
+[Note 3535](WORKING_NOTES/3535-game-vertex-job-match-20261220.md) covers `func_15177410`. All 417 words match directly from C without word guards. Production matches 5,439 / 5,512 (98.68%) overall and 4,766 / 4,839 (98.49%) in Game. All 73 remaining differences are in Game.
+
 ## Actor dimension output branches - 2026-12-20
 
 [Note 3534](WORKING_NOTES/3534-game-dimension-output-branches-20261220.md) records a private layout for `func_1507C3E0` that aligns 47 of 49 retail branches. The earlier draft retains more direct word matches. Production counts are unchanged.

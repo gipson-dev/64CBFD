@@ -1138,7 +1138,7 @@ void func_15169260(void *, s32, s32, u8);
 void func_1516944C(s32, s32, u8);
 void func_15169850(s32, u8, s32, s32, s32);
 void func_15174690(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_15177410(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, s32 arg6, f32 arg7, s32 arg8, s32 arg9, s32 argA, s32 argB, s32 argC, s32 argD, s32 argE, s32 argF);
+void func_15177410(u8 flags, u8 id, s16 x, s16 y, s16 z, f32 angle, u16 range, f32 amplitude, s8 speed, s8 frequency, u8 r0, u8 g0, u8 b0, u8 r1, u8 g1, u8 b1);
 s32  func_1517EFAC(s32 arg0);
 void func_15178E14(u8, s32);
 s32  func_15187EC0(s32 mode, f32 rate, u8 startRed, u8 startGreen,
