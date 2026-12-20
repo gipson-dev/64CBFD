@@ -1,5 +1,9 @@
 # Working Notes
 
+## Tiled sprite trace - 2026-12-20
+
+[Note 3465](WORKING_NOTES/3465-game-tiled-sprite-trace-20261220.md) records the 422-word candidates and the retail packet comparison. No match credit.
+
 ## Tiled sprite investigation - 2026-12-20
 
 [Note 3464](WORKING_NOTES/3464-game-tiled-sprite-investigation-20261220.md) documents partial tile handling and the retail packet test for `func_1509629C`. The production count is unchanged.
