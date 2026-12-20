@@ -1394,8 +1394,125 @@ void func_151196D4(u8 *mesh) {
     }
 }
 
-s32 func_15119938() {
-    return 0;
+extern f32 D_800A3160, D_800A3164, D_800A3168, D_800A316C, D_800BE9A4;
+s32 func_151EF610(void);
+u8 *func_1505EFD0(s32);
+
+typedef struct {
+    f32 sine, cosine;
+} MeshBendPair;
+
+typedef struct {
+    u8 pad00[4];
+    f32 rotation;
+    u8 pad08[8];
+    s16 x, y, z;
+    u16 count;
+    u8 pad18[8];
+    Vtx *buffers[2], *base;
+    f32 scaleX, scaleY, scaleZ;
+    u8 pad38[0x44];
+    s32 state;
+    f32 phase;
+    s32 initialized;
+} MeshBend19938;
+
+/* Bend each group in Y/Z, then undo the per-group X/Z rotation into the active buffer. */
+void func_15119938(MeshBend19938 *mesh) {
+    Vtx *dst = mesh->buffers[D_800BE9C0];
+    Vtx *src = mesh->base;
+    s32 rotation, i;
+    u8 angle;
+    u8 *player;
+    MeshBendPair *group;
+    f32 px, py, pz, sx, sy, sz;
+    f32 x, y, z, sine;
+    MeshBendPair bend[4];
+    f32 cosine;
+    f32 groupSin, groupCos;
+
+    px = mesh->x;
+    py = mesh->y;
+    pz = mesh->z;
+    sx = mesh->scaleX;
+    sy = mesh->scaleY;
+    sz = mesh->scaleZ;
+    rotation = mesh->rotation * D_800A3160;
+    if (!mesh->initialized) {
+        func_151196D4((u8 *)mesh);
+    }
+    /* States above 1024 relax toward a target bend. 1056 holds its target. */
+    if (mesh->state >= 1024) {
+        mesh->phase += (mesh->state - 1024 - mesh->phase) * D_800A3164 * D_800BE9A4;
+        if (mesh->state != 1056 && --mesh->state == 1024) {
+            mesh->state = 0;
+            mesh->phase = 0.0f;
+        }
+    } else {
+        mesh->phase += (0.01953125f + 0.00390625f * (func_151EF610() % 6)) * D_800BE9A4;
+        mesh->state -= func_151EF610() % 3;
+        if (mesh->state < 20) {
+            mesh->state = 236;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (mesh->state >= 1024) {
+            bend[i].sine = func_15048A40(mesh->phase);
+            bend[i].cosine = func_150489B0(mesh->phase);
+        } else {
+            y = mesh->phase * D_800A3168 - D_800A316C * i;
+            if (y <= 0.0f) {
+                y = 5.0f;
+            } else {
+                sine = func_15048A40(mesh->state >> 1);
+                y = sinf(y) * (sine + sine) + 5.0f;
+            }
+            angle = y;
+            bend[i].sine = func_15048A40(angle);
+            bend[i].cosine = func_150489B0(angle);
+        }
+    }
+    /* Proximity changes the next frame. This frame already has its four angle pairs. */
+    if (mesh->state != 1056) {
+        player = func_1505EFD0(0);
+        if (player != NULL) {
+            x = *(f32 *)(player + 20) - mesh->x;
+            y = *(f32 *)(player + 24) - mesh->y;
+            z = *(f32 *)(player + 28) - mesh->z;
+            if (x * x + y * y + z * z < 3072.0f) {
+                if ((*(u8 **)(player + 796))[87] == 1) {
+                    mesh->state = 1056;
+                } else {
+                    mesh->state = 1055;
+                }
+            }
+        }
+    }
+    for (i = 0; i < mesh->count; i++, dst++, src++) {
+        if (src->v.flag != 0) {
+            sine = func_15048A40(src->v.flag + rotation);
+            cosine = func_150489B0(src->v.flag + rotation);
+            /* The initializer packs the group above the original angle byte. */
+            group = &bend[src->v.flag >> 8];
+            groupSin = group->sine;
+            groupCos = group->cosine;
+            z = src->v.ob[2] * groupCos + src->v.ob[1] * groupSin;
+            y = src->v.ob[1] * groupCos - src->v.ob[2] * groupSin;
+            if (y < 1.0f) {
+                z -= y;
+                y = 1.0f;
+            }
+            x = src->v.ob[0] * cosine + z * sine;
+            z = z * cosine - src->v.ob[0] * sine;
+        } else {
+            x = src->v.ob[0];
+            y = src->v.ob[1];
+            z = src->v.ob[2];
+        }
+        dst->v.ob[0] = x * sx + px;
+        dst->v.ob[1] = y * sy + py;
+        dst->v.ob[2] = z * sz + pz;
+    }
 }
 
 extern f32 D_800A3170, D_800A3174, D_800A3178, D_800A317C, D_800BE9A4;

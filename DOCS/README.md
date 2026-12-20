@@ -1,5 +1,9 @@
 # Documentation
 
+## Mesh bending callback - 2026-12-20
+
+[Note 3527](WORKING_NOTES/3527-game-mesh-bend-direct-match-20261220.md) records a direct 418-word IDO match for `func_15119938`. Production matches 5,432 / 5,512 (98.55%) overall and 4,759 / 4,839 (98.35%) in Game. All 80 remaining differences are in Game.
+
 ## Trail impact and sound callback - 2026-12-20
 
 [Note 3525](WORKING_NOTES/3525-game-effect-impact-direct-match-20261220.md) records the direct 594-word IDO match for `func_150DC558`. Production matches 5,431 / 5,512 (98.53%) overall and 4,758 / 4,839 (98.33%) in Game. All 81 remaining differences are in Game.
