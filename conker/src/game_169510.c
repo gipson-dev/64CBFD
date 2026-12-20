@@ -24,7 +24,7 @@ Vtx *func_1513EE14(u8 *actor, s16 view);
 Vtx *func_1513F114(u8 *actor, s16 view);
 Gfx *func_1513F4E4(Gfx *cursor, u8 index, u8 *dirty);
 s32 func_1513F728(u8 *actor);
-s32 func_1513FAB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+Vtx *func_1513FAB4(u8 *actor, u8 alternateOrder, f32 *scale, s16 view);
 void func_1513FFF4(u8 *out, u8 index, u8 variant);
 void func_151400D0(u8 *out, u8 *input);
 Vtx *func_15140190(u8 *actor, s16 view);
@@ -1181,24 +1181,123 @@ s32 func_1513F728(u8 *actor) {
     *(f32 *)(actor + 0x48) += motion->angular.z * D_800BE9A4;
     return 1;
 }
-void func_1513FA2C(struct210 *arg0, s16 arg1) {
-    f32 tmp[2];
+Vtx *func_1513FA2C(struct210 *actor, s16 view) {
+    f32 scale[2];
 
-    tmp[0] = 1.0f;
-    tmp[1] = 1.0f;
-    func_1513FAB4(arg0, 0, tmp, arg1);
+    scale[0] = 1.0f;
+    scale[1] = 1.0f;
+    return func_1513FAB4((u8 *)actor, 0, scale, view);
 }
 
-void func_1513FA70(struct210 *arg0, s16 arg1) {
-    f32 tmp[2];
+Vtx *func_1513FA70(struct210 *actor, s16 view) {
+    f32 scale[2];
 
-    tmp[0] = 1.0f;
-    tmp[1] = 1.0f;
-    func_1513FAB4(arg0, 1, tmp, arg1);
+    scale[0] = 1.0f;
+    scale[1] = 1.0f;
+    return func_1513FAB4((u8 *)actor, 1, scale, view);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_169510/func_1513FAB4.s. */
-s32 func_1513FAB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return 0;
+/* Build the view-facing strip between the scaled endpoints. */
+Vtx *func_1513FAB4(u8 *actor, u8 alternateOrder, f32 *scale, s16 view) {
+    extern f32 sqrtf(f32);
+    extern f32 *func_15144B34(s32);
+    extern void func_150AD8B0(f32 *, f32 *, f32 *);
+    Vtx *cursor, *first;
+    f32 *eye;
+    struct { f32 x, y, z; } delta, end, midpoint, ray, side;
+    f32 length, factor, width;
+    u8 fresh;
+    Vtx *vertex;
+
+    func_151D5D60(((Vtx **)(actor + 0x100)), view, 64, &cursor, &fresh);
+    first = cursor;
+    if (first) {
+        if (fresh) {
+            memcpy(((Vtx **)(actor + 0x100))[view], actor + 0xC0, 64);
+            memcpy(((Vtx **)(actor + 0x100))[view] + 4, actor + 0xC0, 64);
+        }
+    } else {
+        return NULL;
+    }
+
+    eye = func_15144B34(view);
+    width = scale[0] * *(f32 *)(actor + 0x2C);
+    factor = scale[1] * *(f32 *)(actor + 0x30);
+    delta.x = (*(f32 *)(actor + 64)) - (*(f32 *)(actor + 52));
+    delta.y = (*(f32 *)(actor + 68)) - (*(f32 *)(actor + 56));
+    delta.z = (*(f32 *)(actor + 72)) - (*(f32 *)(actor + 60));
+    delta.x *= factor;
+    delta.z *= factor;
+    delta.y *= factor;
+    end.z = (*(f32 *)(actor + 60)) + delta.z;
+    end.x = (*(f32 *)(actor + 52)) + delta.x;
+    end.y = (*(f32 *)(actor + 56)) + delta.y;
+    midpoint.z = (*(f32 *)(actor + 60)) + delta.z * 0.5f;
+    midpoint.y = (*(f32 *)(actor + 56)) + delta.y * 0.5f;
+    midpoint.x = (*(f32 *)(actor + 52)) + delta.x * 0.5f;
+    ray.x = midpoint.x - eye[0];
+    ray.y = midpoint.y - eye[1];
+    ray.z = midpoint.z - eye[2];
+    func_150AD8B0(&delta.x, &ray.x, &side.x);
+    length = side.x * side.x + side.y * side.y + side.z * side.z;
+    if (length != 0.0f) {
+        factor = width / sqrtf(length);
+        side.x *= factor;
+        side.y *= factor;
+        side.z *= factor;
+    } else {
+        side.x = 0;
+        side.y = 0;
+        side.z = 0;
+    }
+    /* Reuse the midpoint storage for side components shared across vertices. */
+    if (alternateOrder) {
+        cursor->v.ob[0] = (s32)((*(f32 *)(actor + 52)) + side.x);
+        cursor->v.ob[1] = (s32)((*(f32 *)(actor + 56)) + side.y);
+        cursor->v.ob[2] = (s32)((*(f32 *)(actor + 60)) + side.z);
+        cursor->v.flag = 0;
+        vertex = cursor + 1;
+        cursor = vertex;
+        midpoint.x = side.x;
+        midpoint.y = side.y;
+        midpoint.z = side.z;
+        vertex->v.ob[0] = (s32)((*(f32 *)(actor + 52)) - midpoint.x);
+        vertex->v.flag = 0;
+        vertex->v.ob[1] = (s32)((*(f32 *)(actor + 56)) - midpoint.y);
+        vertex->v.ob[2] = (s32)((*(f32 *)(actor + 60)) - midpoint.z);
+        vertex = cursor + 1;
+        cursor = vertex;
+        vertex->v.flag = 0;
+        vertex->v.ob[1] = (s32)(end.y - midpoint.y);
+        vertex->v.ob[0] = (s32)(end.x - midpoint.x);
+        vertex->v.ob[2] = (s32)(end.z - midpoint.z);
+        vertex = cursor + 1;
+        cursor = vertex;
+        vertex->v.flag = 0;
+        vertex->v.ob[0] = (s32)(end.x + midpoint.x);
+        vertex->v.ob[1] = (s32)(end.y + midpoint.y);
+        vertex->v.ob[2] = (s32)(end.z + midpoint.z);
+    } else {
+        cursor->v.ob[0] = (s32)((*(f32 *)(actor + 52)) - side.x);
+        cursor->v.ob[1] = (s32)((*(f32 *)(actor + 56)) - side.y);
+        cursor->v.ob[2] = (s32)((*(f32 *)(actor + 60)) - side.z);
+        cursor->v.flag = 0;
+        cursor++;
+        cursor->v.ob[0] = (s32)(end.x - side.x);
+        cursor->v.ob[1] = (s32)(end.y - side.y);
+        cursor->v.ob[2] = (s32)(end.z - side.z);
+        cursor->v.flag = 0;
+        cursor++;
+        cursor->v.ob[0] = (s32)(end.x + side.x);
+        cursor->v.ob[1] = (s32)(end.y + side.y);
+        cursor->v.ob[2] = (s32)(end.z + side.z);
+        cursor->v.flag = 0;
+        cursor++;
+        cursor->v.ob[0] = (s32)((*(f32 *)(actor + 52)) + side.x);
+        cursor->v.ob[1] = (s32)((*(f32 *)(actor + 56)) + side.y);
+        cursor->v.ob[2] = (s32)((*(f32 *)(actor + 60)) + side.z);
+        cursor->v.flag = 0;
+    }
+    return first;
 }
 
 void func_1513FFF4(u8 *out, u8 index, u8 variant) {

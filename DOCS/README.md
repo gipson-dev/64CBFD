@@ -1,5 +1,9 @@
 # Documentation
 
+## View-facing strip renderer - 2026-12-20
+
+[Note 3512](WORKING_NOTES/3512-game-strip-guarded-match-20261220.md) records the guarded match of `func_1513FAB4`. Of 336 words, 116 match directly and 220 require guards. Production reached 5,426 / 5,512 (98.44%) overall and 4,753 / 4,839 (98.22%) in Game. All 86 remaining C differences are in Game.
+
 ## Type-4 quad renderer - 2026-12-20
 
 [Note 3510](WORKING_NOTES/3510-game-quad-guarded-match-20261220.md) records the guarded 404-word match of `func_15166268` with 288 directly matching words. Production reached 5,425 / 5,512 (98.42%) overall and 4,752 / 4,839 (98.20%) in Game. All 87 remaining C differences are in Game.

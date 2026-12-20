@@ -1,4 +1,7 @@
 #include <ultra64.h>
+#include "structs.h"
+
+extern Vtx *func_1513FA70(struct210 *actor, s16 view);
 
 /* Non-matching placeholders for the text-only asm slice asm/1E58B0.s. */
 
@@ -6,8 +9,9 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E58B0/func_151B85AC.s")
 
-s32 func_151B863C(s32 arg0, s16 arg1) {
-    func_1513FA70(arg0, arg1);
+/* Forward the alternate strip and preserve the first vertex for the caller. */
+Vtx *func_151B863C(struct210 *actor, s16 view) {
+    return func_1513FA70(actor, view);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E58B0/func_151B8668.s")
