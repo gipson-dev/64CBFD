@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment strip vector loads - 2026-12-20
+
+[Note 3492](WORKING_NOTES/3492-game-attachment-strip-vector-loads-20261220.md) records 151 direct words and the vector scheduling trials for `func_15197148`. The routine remains unmatched.
+
 ## Attachment strip stack layout - 2026-12-20
 
 [Note 3491](WORKING_NOTES/3491-game-attachment-strip-stack-layout-20261220.md) records 143 direct words and the stricter dispatcher checks for `func_15197148`. The routine remains unmatched.
