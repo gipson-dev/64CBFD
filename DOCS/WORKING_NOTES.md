@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scene node update study - 2026-12-20
+
+[Note 3556](WORKING_NOTES/3556-game-scene-node-update-study-20261220.md) records a private two-pass update for `func_15030468`, paired guest comparisons and the isolated link. The production stub remains unchanged.
+
 ## Actor dimension match - 2026-12-20
 
 [Note 3555](WORKING_NOTES/3555-game-actor-dimension-match-20261220.md) covers the guarded match for `func_1507C3E0`. Production matches 5,448 / 5,512 (98.84%) overall and 4,775 / 4,839 (98.68%) in Game. All 64 remaining differences are in Game.
