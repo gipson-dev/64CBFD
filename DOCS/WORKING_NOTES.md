@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension output lifetimes - 2026-12-20
+
+[Note 3473](WORKING_NOTES/3473-game-dimension-early-output-lifetimes-20261220.md) records 89 matching body words for `func_1507C3E0` with all 122 switch entries preserved.
+
 ## Actor dimension switch - 2026-12-20
 
 [Note 3472](WORKING_NOTES/3472-game-actor-dimension-retail-tables-20261220.md) records a 317-word private draft of `func_1507C3E0` with all 122 retail table destinations and 8,192 successful guest comparisons. The body still differs in 249 words.
