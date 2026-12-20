@@ -66,10 +66,6 @@ f32 func_1504A400(f32, f32);
 
 
 
-/* Generated placeholder declarations. */
-s32 func_151F78B4();
-/* End generated placeholder declarations. */
-
 typedef s32 (*func_151F6FD0_ReadFunc)(s32, void *, s32, s32);
 
 s32 func_151F8960(void *arg0, void *arg1, s32 arg2);
@@ -889,10 +885,124 @@ s32 func_151F6FD0(void *arg0) {
     return 1;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_221290/func_151F78B4.s. */
-s32 func_151F78B4() {
-    return 0;
+void func_151F9BF0(f32 *, s32, f32 *, f32 *);
+void func_151F8CF0(f32 *, s32, f32 *, f32 *, f32 *);
+
+#define FRAME_WORD(offset) (*(s32 *)((u8 *)decoder + (offset)))
+#define GRANULE_WORD(offset) (*(s32 *)((u8 *)((s32 *)decoder + granule) + (offset)))
+#define BLOCK_WORD(offset) (*(s32 *)((u8 *)((s32 *)decoder + granule + channel) + (offset)))
+#define BAND_DATA(offset) ((f32 *)((u8 *)((f32 (*)[32][18])decoder)[channel][band] + (offset)))
+
+/* Decode a granule into the selected 580-halfword output slot. */
+s32 func_151F78B4(void *decoder) {
+    s32 bytes;
+    s32 granule;
+    s32 channel;
+    s32 bands;
+    s32 active;
+    s32 window;
+    s32 band;
+    s32 sample;
+    s16 *out;
+    f32 block[32][18];
+    f32 unit;
+    f32 multiplier;
+    f32 gain;
+    s32 value;
+    s32 header;
+
+    granule = 0;
+    out = (s16 *)((u8 *)((s16 (*)[580])decoder)[FRAME_WORD(0x3BA0)] + 0x2070);
+    bytes = func_151F7F60(decoder);
+    if (!bytes) {
+        return 0;
+    }
+    FRAME_WORD(0x2020) = (bytes - FRAME_WORD(0x3BF4)) * 8;
+    if (FRAME_WORD(0x2020) < 0) {
+        /* The bit reservoir does not yet cover this frame. */
+        return 1;
+    }
+
+    for (channel = 0; channel < FRAME_WORD(0x3F8C); channel++) {
+        func_151F63C4(decoder, granule, channel);
+        func_151F42E8(decoder, granule, channel);
+    }
+    func_151F6970(decoder, granule);
+    if (GRANULE_WORD(0x3C98) && GRANULE_WORD(0x3CA0) == 2) {
+        bands = 32;
+    } else {
+        active = (FRAME_WORD(0x465C) - 1) / 18 + 1;
+        bands = active;
+    }
+    for (channel = 0; channel < FRAME_WORD(0x3F8C); channel++) {
+        func_151F6B28(decoder, granule, channel);
+        /* Mixed blocks use long windows only for the first two bands. */
+        if (BLOCK_WORD(0x3C98) && BLOCK_WORD(0x3CA0) == 2 && BLOCK_WORD(0x3CA8)) {
+            window = 0;
+        } else if (!BLOCK_WORD(0x3C98)) {
+            window = 0;
+        } else {
+            window = BLOCK_WORD(0x3CA0);
+        }
+        if (window == 2) {
+            for (band = 0; band < 2; band++) {
+                func_151F9BF0(BAND_DATA(0x4F64), band, block[band], BAND_DATA(0x6A64));
+            }
+        } else {
+            for (band = 0; band < 2; band++) {
+                func_151F8CF0(BAND_DATA(0x4F64), band, block[band], BAND_DATA(0x6A64),
+                              ((f32 (*)[36])D_800E0E38)[window]);
+            }
+        }
+        if (BLOCK_WORD(0x3C98) && BLOCK_WORD(0x3CA0) == 2 && BLOCK_WORD(0x3CA8)) {
+            window = 2;
+        }
+        if (window == 2) {
+            for (band = 2; band < bands; band++) {
+                func_151F9BF0(BAND_DATA(0x4F64), band, block[band], BAND_DATA(0x6A64));
+            }
+        } else {
+            for (band = 2; band < bands; band++) {
+                func_151F8CF0(BAND_DATA(0x4F64), band, block[band], BAND_DATA(0x6A64),
+                              ((f32 (*)[36])D_800E0E38)[window]);
+            }
+        }
+        /* Inactive bands still contribute the previous overlap once. */
+        while (band < 32) {
+            bcopy(BAND_DATA(0x6A64), block[band], 72);
+            bzero(BAND_DATA(0x6A64), 72);
+            band++;
+        }
+
+        /* Write signed gain limits, then interleave bands in sample order. */
+        unit = 65536.0f;
+        gain = 1.0f;
+        header = unit * gain * 16.0f;
+        *out = header >> 16;
+        out++;
+        *out = header & 0xFFFF;
+        out++;
+        header = -header;
+        *out = header >> 16;
+        out++;
+        *out = header & 0xFFFF;
+        out++;
+
+        multiplier = 2048.0f / gain;
+        for (sample = 0; sample < 18; sample++) {
+            for (band = 0; band < 32; band++) {
+                value = block[band][sample] * multiplier;
+                *out = value;
+                out++;
+            }
+        }
+    }
+    return 1;
 }
+#undef BAND_DATA
+#undef BLOCK_WORD
+#undef GRANULE_WORD
+#undef FRAME_WORD
 /* Refill the codec input window, compacting bytes and padding a short read. */
 s32 func_151F7F60(void *decoder) {
     s32 shiftBytes = 0x1000;

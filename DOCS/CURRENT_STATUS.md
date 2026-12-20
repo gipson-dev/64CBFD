@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## MP3 granule dispatch - 2026-12-19
+
+[Note 3432](WORKING_NOTES/3432-game-mp3-granule-match-20261219.md) records the direct C match of `func_151F78B4`. Production reached 5,384 / 5,513 (97.66%) with 129 Game differences remaining.
+
 ## MP3 spectral regions - 2026-12-19
 
 [Note 3431](WORKING_NOTES/3431-game-mp3-regions-match-20261219.md) records the direct C match of `func_151F63C4`. Production reached 5,383 / 5,513 (97.64%) with 130 Game differences remaining.
