@@ -1,5 +1,9 @@
 # Working Notes
 
+## Selector 12 path comparison - 2026-12-20
+
+[Note 3497](WORKING_NOTES/3497-game-view-strip-path-comparison-20261220.md) records 125 setup paths, 16 loop paths and 16 rejected mutations for `func_1519B4B8`. Production is unchanged.
+
 ## View-facing strip study - 2026-12-20
 
 [Note 3496](WORKING_NOTES/3496-game-view-strip-study-20261220.md) records 288 passing dispatcher comparisons for `func_1519B4B8`. The candidate remains four words short and receives no production credit.
