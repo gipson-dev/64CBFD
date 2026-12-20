@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Script effects - 2026-12-19
+
+[Note 3438](WORKING_NOTES/3438-game-script-effects-match-20261219.md) records the guarded C match of `func_1509D180`. Production reached 5,390 / 5,513 (97.77%) with 123 Game differences remaining.
+
 ## Multiplayer results - 2026-12-19
 
 [Note 3437](WORKING_NOTES/3437-game-multiplayer-results-match-20261219.md) records the guarded C match of `func_151E43DC`. Production reached 5,389 / 5,513 (97.75%) with 124 Game differences remaining.

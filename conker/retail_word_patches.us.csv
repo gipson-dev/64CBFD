@@ -67385,3 +67385,58 @@ generated_20AE20,func_151E43DC,0x7D0,0xA02C0000,0xA02E0000,R_MIPS_LO16:D_8008FD8
 generated_20AE20,func_151E43DC,0x7D4,0x944D0020,0x944F0020,-,-,Match results menu register assignment,,,false
 generated_20AE20,func_151E43DC,0x7D8,0x31AEFFDF,0x31F8FFDF,-,-,Match results menu register assignment,,,false
 generated_20AE20,func_151E43DC,0x7DC,0xA44E0020,0xA4580020,-,-,Match results menu register assignment,,,false
+generated_C9EC0,func_1509D180,0x180,0xAFA000A8,0xE7A00090,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x184,0xA3A000AC,0xAFA000A8,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x188,0xA3A000AD,0xA3A000AC,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x18C,0xAFA000B0,0xA3A000AD,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x190,0xE7A00090,0xAFA000B0,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x1F8,0xAFAE0014,0xE7A00078,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x1FC,0xAFAD0010,0xE7A00080,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x200,0x27A40094,0xAFAE0014,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x204,0x27A50084,0xAFAD0010,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x208,0x27A60078,0x27A40094,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x20C,0x24070001,0x27A50084,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x210,0xE7A00078,0x27A60078,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x214,0xE7A00080,0x24070001,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x310,0xAFB80024,0x00402025,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x314,0xAFAF0020,0xAFB80024,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x318,0xAFAE0014,0xAFAF0020,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x31C,0xAFA0001C,0xAFAE0014,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x320,0xAFA00018,0xAFA0001C,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x324,0xAFAD0010,0xAFA00018,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x328,0x00402025,0xAFAD0010,-,-,Schedule independent script dispatcher stores and call arguments,,,false
+generated_C9EC0,func_1509D180,0x420,0x00026980,0x00027180,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x424,0x35AEE004,0x35CFE004,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x42C,0xAFAE00C4,0xAFAF00C4,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x434,0x308F0FFF,0x30980FFF,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x43C,0x01E02025,0x03002025,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x448,0x8E180014,0x8E190014,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x458,0xAFB80010,0xAFB90010,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x45C,0x8E19001C,0x8E08001C,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x460,0x44993000,0x44883000,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x474,0x10400004,0x1040005C,-,-,Route zero handle directly to the identical result reload at the common epilogue,,,false
+generated_C9EC0,func_1509D180,0x47C,0x00024180,0x00025180,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x480,0x3509E004,0x354BE004,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x484,0xAFA900C4,0xAFAB00C4,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x490,0x8E0A0014,0x8E0C0014,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4A4,0xAFAA0010,0xAFAC0010,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4A8,0x8E0B0018,0x8E0D0018,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4AC,0x3C0C0000,0x3C0E0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4B0,0x258C0000,0x25CE0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4B4,0xAFAC0018,0xAFAE0018,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4B8,0xAFAB0014,0xAFAD0014,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4BC,0x8E0D001C,0x8E0F001C,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4C0,0xAFAD001C,0xAFAF001C,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4C4,0x8E0E0020,0x8E180020,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4C8,0x448E5000,0x44985000,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4E4,0x00027980,0x00024180,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4E8,0x35F8E004,0x3509E004,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x4F0,0xAFB800C4,0xAFA900C4,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x508,0x8E190008,0x8E0A0008,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x514,0x44999000,0x448A9000,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x524,0x8E08000C,0x8E0B000C,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x528,0x44883000,0x448B3000,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x538,0x8E090010,0x8E0C0010,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x53C,0x44895000,0x448C5000,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x5CC,0x308A0FFF,0x308D0FFF,-,-,Match script dispatcher temporary allocation,,,false
+generated_C9EC0,func_1509D180,0x5D4,0x01402025,0x01A02025,-,-,Match script dispatcher temporary allocation,,,false

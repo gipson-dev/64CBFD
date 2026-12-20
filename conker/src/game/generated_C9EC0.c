@@ -303,8 +303,200 @@ s32 func_1509D08C(s32 arg0, s32 index, s32 *first, s32 *second) {
     return 1;
 }
 
-s32 func_1509D180() {
-    return 0;
+u8 *func_15083E90(u8 selector);
+void *func_150F6DE4(u8 *owner);
+s32 func_1514EC1C(s32 object, s32 ownerAddress, s16 key);
+void *func_1518F51C(void *object, u8 variant, s16 mode, s8 first, s8 second, s8 third, u8 value,
+                    s32 extraBytes, u8 channel, s32 context);
+extern u8 D_800CC2D0[];
+
+void func_151557FC(s32, s32, float);
+extern u8 D_8009F0D0;
+typedef struct HeightResult71820 {
+    float height;
+    s16 vertices[9];
+    s16 pad16;
+    unsigned metadata;
+    u8 flags, state;
+    unsigned short pad1E;
+    s32 value;
+} HeightResult71820;
+s32 func_15046C80(float *, unsigned short, float, HeightResult71820 *);
+s32 func_150E32D0(s32, s32, s32, s32, s32, float);
+s32 func_150E3414(s32, s32, s32, s32, s32, s32, u8 *, s32, float);
+/* Dispatch script commands. Cases 4 through 6 encode nonzero effect handles. */
+s32 func_1509D180(s32 command, s32 *record) {
+    s32 result = 0;
+    struct struct127 *actor;
+    struct struct127 *actor47, *actor46, *actor42;
+    HeightResult71820 hit;
+    float position[3];
+    float direction[3];
+    struct struct127 *target;
+    struct struct127 *owner;
+    float above[3];
+
+    switch (command) {
+    case 51:
+        func_150BD070(255, 1);
+        break;
+    case 49:
+        func_150FAD28();
+        break;
+    case 48:
+        func_150FAA40(255, 1);
+        break;
+    case 47:
+        actor47 = func_1505EEF4(record[1] & 4095);
+        if (actor47)
+            func_15108120(actor47, 255, 1);
+        break;
+    case 46:
+        actor46 = func_1505EEF4(record[1] & 4095);
+        if (actor46)
+            func_150ECC00(actor46, 255, 1);
+        break;
+    case 44:
+        func_150FAD78();
+        break;
+    case 42:
+        actor42 = func_1505EEF4(record[1] & 4095);
+        if (actor42)
+            func_150FCFD4(actor42, 255, 1);
+        break;
+    case 43:
+        func_150E0300();
+        break;
+    case 37:
+        func_151557FC(record[1] & 4095, 120, (float)record[2]);
+        break;
+    case 36:
+        owner = func_1505EEF4(record[1] & 4095);
+        if (owner)
+            func_1514EC1C((s32)func_150F6DE4((u8 *)owner), (s32)owner, 27);
+        break;
+    case 34: /* Cast down at the script X/Z coordinates and pass the hit triangle. */
+        hit.height = -10000.f;
+        hit.metadata = 0;
+        hit.flags = 0;
+        hit.state = 0;
+        hit.value = 0;
+        position[0] = record[1];
+        position[1] = 20000.f;
+        position[2] = record[2];
+        if (func_15046C80(position, 0, hit.height, &hit)) {
+            position[1] = hit.height;
+            direction[0] = 0;
+            direction[1] = -1;
+            direction[2] = 0;
+            func_151BFE84(hit.vertices, position, direction, 1, 255, 1);
+        }
+        break;
+    case 35:
+        actor = func_1505EEF4(record[1] & 4095);
+        func_15136C3C(actor, 1, 1, 1, 1, 0, 255, 1);
+        break;
+    case 33:
+        target = func_1505EEF4(record[1] & 4095);
+        if (target) {
+            above[0] = *(f32 *)((u8 *)target + 20);
+            above[1] = *(f32 *)((u8 *)target + 24) + 50.f;
+            above[2] = *(f32 *)((u8 *)target + 28);
+            func_151C0098(above, target, 1, 255, 1);
+        }
+        break;
+    case 27:
+        func_150FCA30();
+        break;
+    case 24: {
+        u8 *source;
+        u8 types[1]; /* Retail initializes one variant. The script supplies the index. */
+        types[0] = D_8009F0D0;
+        source = func_15083E90((u8)record[1]);
+        func_1518F51C(source, types[record[2]], (s16)record[3], -1, -1, -1, 0, 0, 255, 1);
+        break;
+    }
+    case 20:
+        func_150E1060((u8)record[1], 255, 1);
+        break;
+    case 18:
+        func_151CD35C(record[1]);
+        break;
+    case 16:
+        func_1000E7A0(16, 0);
+        func_151616D0(22, 31, 0);
+        break;
+    case 0: {
+        struct struct127 *recipient = func_1505EEF4(record[1] & 4095);
+        func_150B53D0(recipient, (s16)record[2], 255, 1);
+        break;
+    }
+    case 1:
+        func_150BEF7C(record[1]);
+        return 1;
+    case 2:
+        D_800D9920 = 1;
+        break;
+    case 3:
+        func_15178EFC(record[1]);
+        break;
+    case 4:
+        result = func_150E3208(record[1], record[2], record[3], record[4], record[5], record[6], record[7],
+                               record[8]);
+        if (result)
+            result = ((u32)result << 6) | 0xe004;
+        break;
+    case 5: {
+        struct struct127 *attachedActor;
+        attachedActor = func_1505EEF4(record[4] & 4095);
+        if (attachedActor) {
+            result = func_150E32D0(record[1], record[2], record[3], (s32)attachedActor, record[5],
+                                   (float)record[7]);
+            if (result)
+                result = ((u32)result << 6) | 0xe004;
+            return result;
+        }
+        break;
+    }
+    case 6:
+        result = func_150E3414(record[1], record[2], record[3], record[4], record[5], record[6], D_800CC2D0,
+                               record[7], (float)record[8]);
+        if (result)
+            result = ((u32)result << 6) | 0xe004;
+        break;
+    case 7: /* Selector 999 supplies explicit coordinates. */ {
+        s32 key;
+        float point[3];
+        s32 unused; /* Preserve the retail stack slot below the position vector. */
+        key = record[1];
+        if (key == 999) {
+            point[0] = record[2];
+            point[1] = record[3];
+            point[2] = record[4];
+            func_150DECC0(point, 255, 1);
+        } else
+            func_150E81A8((u8)key, 255, 1);
+        break;
+    }
+    case 15:
+        func_150E8930();
+        break;
+    case 19:
+        func_151D26C0((s16)record[1]);
+        break;
+    case 22:
+        func_151616D0(35, 39, 0);
+        func_151616D0(36, 39, 0);
+        break;
+    case 23:
+        func_15163A60((u8)record[1], 255, 1);
+        break;
+    case 32: {
+        func_150D5A6C(func_1505EEF4(record[1] & 4095), 255, 1);
+        break;
+    }
+    }
+    return result;
 }
 
 /* Dispatch script actions; only the null-actor return explicitly defines a C result. */
