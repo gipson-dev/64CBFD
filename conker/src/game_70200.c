@@ -1,11 +1,12 @@
 #include <ultra64.h>
+#include <string.h>
 #include "stdarg.h"
 
 #include "functions.h"
 #include "variables.h"
 
 /* Generated placeholder declarations. */
-s32 func_15043384(s32 arg0);
+Gfx *func_15043384(Gfx *commands);
 s32 func_15043A20(u8 *ring, s32 capacity, s32 cursor, u8 *linear, s32 count);
 s32 func_15043AC8(u8 *ring, s32 capacity, s32 cursor, u8 *linear, s32 count);
 s32 func_15043CA4(struct105 *queue, u8 *output, s32 capacity);
@@ -220,9 +221,169 @@ void func_1504332C(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     D_800CBD63 = arg3;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_70200/func_15043384.s. */
-s32 func_15043384(s32 arg0) {
-    return 0;
+typedef struct {
+    u8 pad[0x14];
+    f32 x, y, z;
+} TextAnchor;
+
+typedef struct {
+    u8 columns, rows;
+    u8 scale, flags;
+    s32 resource;
+} TextIcon;
+
+typedef struct {
+    s32 resource;
+    u8 pad[2];
+    s16 width, height;
+} TextImage;
+
+extern s32 D_80085CD0;
+extern Gfx D_800859A0;
+extern TextIcon D_800859E0[];
+extern TextImage D_80090060;
+extern f32 D_8008FE1C, D_8008FE20, D_80098C64;
+extern s32 D_800BE9AC;
+s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
+void func_150428D4(u8 *, s32 *, s32 *, s32 *);
+Gfx *func_150417AC(Gfx *, f32, f32, char *, s32, s32, s32, s32, f32, f32, s32);
+Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
+
+/* Drain the text and icon queue and restore the default drawing state.
+ * Initialization also enters here with an empty queue and a null cursor. */
+Gfx *func_15043384(Gfx *commands) {
+    s32 width, height, baseline;
+    TextLine *entry;
+    TextLine *next;
+    TextIcon *icon;
+    u32 visible;
+    s32 shadowOrResource;
+    s32 index;
+    TextAnchor *actor;
+    f32 screenX, screenY, depth, distance;
+    s32 pulse;
+    f32 scale;
+
+    D_80085CD0 = (s32)((u32)D_80085CD0 + 1);
+    entry = (TextLine *)D_800CBD64;
+    if (entry) {
+        gSPDisplayList(commands++, &D_800859A0);
+        gDPSetOtherMode(commands++, 0x002C3F, 0x00504240);
+        while (entry) {
+            if (!entry->highlight) {
+                visible = 1;
+                if (entry->flags & 0x40) {
+                    entry->flags &= ~0x40;
+                } else {
+                    entry->x *= D_8008FE1C;
+                    entry->y *= D_8008FE20;
+                }
+                if (entry->flags & 0x80) {
+                    shadowOrResource = 1;
+                    entry->flags &= ~0x80;
+                } else {
+                    shadowOrResource = 0;
+                }
+                if (entry->anchor) {
+                    actor = (TextAnchor *)entry->anchor;
+                    D_80082FA4 = 0;
+                    visible = func_1509563C(actor->x, actor->y + entry->y,
+                                            actor->z, &screenX, &screenY, &depth,
+                                            &distance, D_80098C64);
+                    if (visible) {
+                        entry->x = screenX;
+                        entry->y = screenY;
+                    }
+                }
+                /* The secondary alpha also requests measurement. */
+                if (entry->flags == 1 || entry->alpha2) {
+                    func_150428D4(entry->text, &width, &height, &baseline);
+                    width *= entry->scale;
+                }
+                if (entry->flags == 1) {
+                    entry->x -= width >> 1;
+                }
+                if (visible) {
+                    scale = entry->scale * 4096.0f;
+                    if (shadowOrResource) {
+                        commands = func_150417AC(commands, entry->x + 1, entry->y + 1,
+                                                 (char *)entry->text, 0, 0, 0, entry->alpha,
+                                                 scale, scale, strlen((char *)entry->text));
+                    }
+                    commands = func_150417AC(commands, entry->x, entry->y, (char *)entry->text,
+                                             entry->red, entry->green, entry->blue, entry->alpha,
+                                             scale, scale, strlen((char *)entry->text));
+                }
+                gDPPipeSync(commands++);
+            } else {
+                index = entry->highlight - 1;
+                icon = &D_800859E0[index];
+                scale = (u32)icon->scale * (1.0f / 128.0f);
+                gDPSetCombine(commands++, 0x12D225, 0xFFA7FFFF);
+                if (icon->flags & 2) {
+                    D_80090060.width = 16;
+                    D_80090060.height = 16;
+                }
+                if (icon->flags & 1) {
+                    gDPPipeSync(commands++);
+                    gDPSetEnvColor(commands++, entry->red, entry->green, entry->blue, entry->alpha);
+                    shadowOrResource = icon[-1].resource;
+                    D_80090060.resource = shadowOrResource;
+                    commands = func_151ED430(commands, (u8 *)&D_80090060, entry->x, entry->y,
+                                             icon[-1].columns, icon[-1].rows, scale, 0);
+                    pulse = ((u32)D_800BE9AC << 1) & 127;
+                    if (pulse >= 64) {
+                        pulse = 127 - pulse;
+                    }
+                    pulse = (entry->alpha * (pulse + pulse + pulse + 63)) >> 8;
+                    if (pulse > 255) {
+                        pulse = 255;
+                    }
+                    entry->alpha = pulse;
+                }
+                gDPPipeSync(commands++);
+                gDPSetEnvColor(commands++, entry->red, entry->green, entry->blue, entry->alpha);
+                shadowOrResource = icon->resource;
+                D_80090060.resource = shadowOrResource;
+                /* D_80085AA8 is the animated icon at byte offset 200. */
+                if (index == 25) {
+                    pulse = (D_80085CD0 >> 1) % 10;
+                    if (pulse >= 6) {
+                        pulse = 10 - pulse;
+                    }
+                    D_80090060.resource = shadowOrResource + pulse;
+                }
+                commands = func_151ED430(commands, (u8 *)&D_80090060, entry->x, entry->y,
+                                         icon->columns, icon->rows, scale, 0);
+                gSPDisplayList(commands++, &D_800859A0);
+                gDPSetOtherMode(commands++, 0x002C3F, 0x00504240);
+                if (icon->flags & 2) {
+                    D_80090060.width = 32;
+                    D_80090060.height = 32;
+                }
+            }
+            next = entry->next;
+            func_10004074(entry);
+            entry = next;
+        }
+        gDPPipeSync(commands++);
+    }
+    D_800CBD60 = 255;
+    D_800CBD61 = 255;
+    D_800CBD62 = 255;
+    D_800CBD63 = 255;
+    D_800CBD6C = 0;
+    D_800CBD6D = 0;
+    D_800CBD6E = 0;
+    D_800CBD6F = 128;
+    D_800CBD70 = 10;
+    D_800CBD72 = 10;
+    D_800CBD80 = 1.0f;
+    D_800CBD74 = 0;
+    D_800CBD64 = 0;
+    D_800CBD68 = 0;
+    D_800CBD78 = 0;
+    return commands;
 }
 
 void func_15043A00(struct105 *arg0, s32 arg1, s32 arg2) {

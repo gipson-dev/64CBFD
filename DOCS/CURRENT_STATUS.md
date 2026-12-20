@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Queued text and icon renderer - 2026-12-20
+
+[Note 3558](WORKING_NOTES/3558-game-text-queue-match-20261220.md) covers the guarded match for `func_15043384`. Production matches 5,450 / 5,512 (98.88%) overall and 4,777 / 4,839 (98.72%) in Game. All 62 remaining differences are in Game.
+
 ## Scene node update match - 2026-12-20
 
 [Note 3557](WORKING_NOTES/3557-game-scene-node-update-match-20261220.md) covers the guarded match for `func_15030468` and the typed caller in `func_1502BEE4`. Production matches 5,449 / 5,512 (98.86%) overall and 4,776 / 4,839 (98.70%) in Game. All 63 remaining differences are in Game.

@@ -72617,3 +72617,104 @@ generated_5D2C0,func_15030468,0x634,0x24010002,0x270C0001,-,-,Test the signed pa
 generated_5D2C0,func_15030468,0x638,0x256D0001,0x29810002,-,-,Test the signed pass limit and spill cached pointers,0x1420FE8A,-,false
 generated_5D2C0,func_15030468,0x63C,0x15A1FE8A,0xAFAC01A4,-,-,Test the signed pass limit and spill cached pointers,,,false
 generated_5D2C0,func_15030468,0x640,0xAFAD01A8,0xAFB501EC,-,-,Test the signed pass limit and spill cached pointers,0xAFB401F0,-,false
+game_70200,func_15043384,0x008,0x3C050000,0x00809025,R_MIPS_HI16:D_80085CD0,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x00C,0x24A50000,0xAFBF0064,R_MIPS_LO16:D_80085CD0,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x010,0x00809025,0xAFBE0060,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x014,0xAFBF0064,0xAFB7005C,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x018,0xAFBE0060,0xAFB60058,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x01C,0xAFB7005C,0xAFB50054,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x020,0xAFB60058,0xAFB40050,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x024,0xAFB50054,0xAFB3004C,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x028,0xAFB40050,0xAFB10044,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x02C,0xAFB3004C,0xAFB00040,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x030,0xAFB10044,0xF7B40038,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x034,0xAFB00040,0x3C0E0000,-,R_MIPS_HI16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x038,0xF7B40038,0x8DCE0000,-,R_MIPS_LO16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x03C,0x8CAE0000,0x3C100000,-,R_MIPS_HI16:D_800CBD64,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x040,0x3C100000,0x8E100000,R_MIPS_HI16:D_800CBD64,R_MIPS_LO16:D_800CBD64,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x044,0x3C040000,0x3C010000,R_MIPS_HI16:D_800859A0,R_MIPS_HI16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x04C,0xACAF0000,0x1200015A,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x050,0x8E100000,0xAC2F0000,R_MIPS_LO16:D_800CBD64,R_MIPS_LO16:D_80085CD0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x054,0x24840000,0x02401025,R_MIPS_LO16:D_800859A0,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x058,0x02401025,0x3C040000,-,R_MIPS_HI16:D_800859A0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x05C,0x12000156,0x24840000,-,R_MIPS_LO16:D_800859A0,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x064,0x26520008,0xAC580000,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x068,0xAC580000,0xAC440004,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x06C,0xAC440004,0x26520008,-,-,Schedule queue tick and empty-list delay slot,,,false
+game_70200,func_15043384,0x098,0x3C140000,0x3C130000,R_MIPS_HI16:D_80090060,R_MIPS_HI16:D_80090060,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x09C,0x26940000,0x26730000,R_MIPS_LO16:D_80090060,R_MIPS_LO16:D_80090060,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x0CC,0x00009825,0x0000A025,-,-,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x150,0x02C09825,0x02C0A025,-,-,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x260,0x1260001A,0x1280001A,-,-,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x3B0,0xA6970006,0xA6770006,-,-,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x3B4,0xA6970008,0xA6770008,-,-,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x3BC,0x02802825,0x02602825,-,-,Allocate text shadow and image descriptor registers,,,false
+game_70200,func_15043384,0x404,0x8E33FFFC,0x8E2FFFFC,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x408,0x922FFFF8,0x9228FFF8,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x40C,0x9228FFF9,0x922AFFF9,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x410,0xAE930000,0xAE6F0000,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x428,0xAFAF0010,0xAFA80010,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x430,0xAFA80014,0xAFAA0014,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x440,0x2409007F,0x240B007F,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x444,0x00035040,0x00036040,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x448,0x314C007F,0x3189007F,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x44C,0x29810040,0x29210040,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x454,0x01801825,0x01201825,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x458,0x012C1823,0x01691823,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x45C,0x920B0011,0x920E0011,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x460,0x00637021,0x00636821,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x464,0x01C36821,0x01A3C021,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x468,0x25B8003F,0x2719003F,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x46C,0x01780019,0x01D90019,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x474,0x0003CA03,0x00037A03,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x478,0x2B210100,0x29E10100,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x480,0x03201825,0x01E01825,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4A4,0x9209000F,0x920B000F,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4A8,0x9208000E,0x920A000E,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4AC,0x92180010,0x92190010,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4B0,0x920C0011,0x92090011,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4B4,0x00097400,0x000B6C00,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4B8,0x00085600,0x000A6600,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4BC,0x014E6825,0x018DC025,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4C0,0x0018CA00,0x00197A00,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4C4,0x01B97825,0x030F4025,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4C8,0x01EC4825,0x01095825,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4CC,0xAC690004,0xAC6B0004,-,-,Allocate previous icon resource and alpha pulse temporaries,,,false
+game_70200,func_15043384,0x4D4,0x8E330004,0x8E240004,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4D8,0x3C0A0000,0x3C0C0000,R_MIPS_HI16:D_800859E0,R_MIPS_HI16:D_800859E0,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4DC,0x254A00C8,0x258C00C8,R_MIPS_LO16:D_800859E0,R_MIPS_LO16:D_800859E0,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4E0,0x162A000E,0x162C000E,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4E4,0xAE930000,0xAE640000,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4E8,0x3C030000,0x3C020000,R_MIPS_HI16:D_80085CD0,R_MIPS_HI16:D_80085CD0,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4EC,0x8C630000,0x8C420000,R_MIPS_LO16:D_80085CD0,R_MIPS_LO16:D_80085CD0,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4F4,0x2418000A,0x2419000A,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4F8,0x00037043,0x00026843,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x4FC,0x01C1001A,0x01A1001A,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x500,0x00005810,0x00007010,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x504,0x29610006,0x29C10006,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x50C,0x01601825,0x01C01825,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x510,0x030B1823,0x032E1823,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x514,0x02636821,0x0083C021,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x518,0xAE8D0000,0xAE780000,-,-,Keep animated icon resource live during tick lookup,,,false
+game_70200,func_15043384,0x524,0x92390000,0x922F0000,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x528,0x92280001,0x922A0001,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x538,0x02802825,0x02602825,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x53C,0xAFB90010,0xAFAF0010,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x544,0xAFA80014,0xAFAA0014,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x548,0x3C0FDE00,0x3C08DE00,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x54C,0xAC4F0000,0xAC480000,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x550,0x8FAC0074,0x8FA90074,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x558,0x3C09EF00,0x3C0BEF00,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x55C,0xAC4C0004,0xAC490004,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x560,0x3C0A0050,0x3C0C0050,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x564,0x354A4240,0x358C4240,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x568,0x35292C3F,0x356B2C3F,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x56C,0xAC490008,0xAC4B0008,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x570,0xAC4A000C,0xAC4C000C,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x574,0x922E0003,0x922D0003,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x57C,0x31CB0002,0x31AE0002,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x580,0x51600004,0x51C00004,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x588,0xA6820006,0xA6620006,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x58C,0xA6820008,0xA6620008,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x5F8,0x24180080,0x24190080,-,-,Allocate grid dimensions and drawing state temporaries,,,false
+game_70200,func_15043384,0x5FC,0xA0380000,0xA0390000,R_MIPS_LO16:D_800CBD6F,R_MIPS_LO16:D_800CBD6F,Allocate grid dimensions and drawing state temporaries,,,false

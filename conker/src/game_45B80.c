@@ -79,7 +79,8 @@ void func_15019414(void);
 s32 func_15019BB8(Gfx *, s32);
 s32 func_15019E60(Gfx *);
 Gfx *func_151E84B0(Gfx *);
-s32 func_15043384(s32);
+Gfx *func_151E8620(Gfx *);
+Gfx *func_15043384(Gfx *);
 void func_150347E8(void);
 void func_1502E474(void);
 void func_15189118(s32);
@@ -251,7 +252,7 @@ s32 func_1501878C(void) {
                 }
             }
             D_800BE9D0 = func_151E84B0(D_800BE9D0);
-            D_800BE9D0 = (Gfx *)func_15043384((s32)D_800BE9D0);
+            D_800BE9D0 = func_15043384(D_800BE9D0);
             func_150347E8();
             func_1502E474();
             func_15189118(0);
@@ -608,7 +609,7 @@ s32 func_15019E60(Gfx *arg0) {
     } else {
         gSPViewport(arg0++, D_800BE628 + 64);
     }
-    return func_15043384(func_151E8620(func_1501A490(arg0, 0xFF, 0, 0, 0, 0)));
+    return (s32)func_15043384(func_151E8620((Gfx *)func_1501A490((s32)arg0, 0xFF, 0, 0, 0, 0)));
 }
 
 /* Update frame steps, alternating phase and the ten-sample timing mean. */
