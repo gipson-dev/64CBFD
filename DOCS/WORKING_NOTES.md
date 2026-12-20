@@ -1,5 +1,9 @@
 # Working Notes
 
+## Particle ribbon frame - 2026-12-20
+
+[Note 3488](WORKING_NOTES/3488-game-particle-ribbon-frame-20261220.md) records the 596-word layout and 220 direct matches for `func_150B4710`. The routine remains unmatched.
+
 ## Particle ribbon recovery - 2026-12-20
 
 [Note 3487](WORKING_NOTES/3487-game-particle-ribbon-recovery-20261220.md) records the typed candidate and 256 dispatcher cases for `func_150B4710`. The routine remains unmatched.
