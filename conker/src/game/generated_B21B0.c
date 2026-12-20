@@ -17,7 +17,7 @@ s32 func_1505D6F0(s32, s32);
 void func_15005818(struct108 *, struct127 *, PlayerSetupVector *);
 void func_15169040(s32, u8);
 
-/* Non-matching placeholders for the text-only asm slice asm/B21B0.s. */
+/* Actor placement and linked-state accessors from asm/B21B0.s. */
 
 typedef struct {
     u8 pad[0x11B];
@@ -48,12 +48,143 @@ s32 func_15084D00(u8 *arg0) {
     return value;
 }
 
-/* The original 11-word placement boundary is qualified; its unfinished
- * provider body remains unchanged. Explicit SDK word/pointer casts at its
- * call preserve the promoted parameter types of this legacy declaration. */
-s32 func_15084D70() {
-    return 0;
+extern f32 D_8009D960, D_8009D964;
+typedef struct {
+    s16 x, y, z;
+    u8 heading, angle;
+    f32 viewX, viewY, viewZ;
+    u8 kind;
+    s8 state, alternate;
+} PlacementPoint;
+extern PlacementPoint *D_800D212C;
+extern s32 D_800BE9F0, D_800D2120, D_800D2124, D_800D2128;
+extern u8 D_800BE616, D_800DDE38;
+extern s8 D_8008FD8C, D_800E0BE3, *D_8008FDD4;
+f32 func_150ADA68(void);
+f32 sinf(f32);
+f32 cosf(f32);
+#define PLACEMENT_TEAM(a) (((u8 *)(a))[0x128])
+#define PLACEMENT_SAVED(a) (((u8 *)(a)->unk31C)[0x11B])
+#define PLACEMENT_PREVIOUS(a) (((s8 *)(a)->unk31C)[0x1B0])
+/* Restore the saved spawn or choose an eligible team point. Retail keeps the
+ * primary selection even when an alternate supplies the output coordinates. */
+s32 func_15084D70(s32 slot, s32 selection, s32 useAlternate, s16 *pos, f32 *view, u8 *heading, u8 *angle,
+                  s32 *kind, s32 *state, s32 flag, s32 *special) {
+    s32 save = 1;
+    s32 index, mask;
+    s32 team, best, i;
+    f32 nearest, score, dx, dz;
+    s32 count, previous;
+    s32 j;
+    u8 candidates[32];
+    f32 radians, shift;
+    if (D_800BE9F0 == 43) {
+        save = D_800D18A8 = 0;
+    }
+    if (D_800BE616 && !D_8008FDD4[66] && D_800E0BE3) {
+        save = 0;
+    }
+    if (slot != 255) {
+        if (selection == -1) {
+            selection = PLACEMENT_SAVED(&D_800CC2D0[slot]);
+        }
+        if (save) {
+            PLACEMENT_SAVED(&D_800CC2D0[slot]) = 0;
+        }
+    }
+    selection &= 0xfff;
+    if (selection >= D_800D2128 || selection < 0) {
+        selection = 0;
+    }
+    if (D_800D212C != 0) {
+        if (D_800BE616 && D_800D18A8) {
+
+            team = PLACEMENT_TEAM(&D_800CC2D0[slot]);
+            count = best = 0;
+            mask = team == 0 ? D_800D2120 : D_800D2124;
+            for (index = 0; index < D_800D2128; index++) {
+                if ((1U << index) & mask) {
+                    candidates[count++] = index;
+                }
+            }
+            /* Maximize distance to the nearest opponent with a randomized bonus. */
+            score = 0.0f;
+            previous = PLACEMENT_PREVIOUS(&D_800CC2D0[slot]);
+            for (i = 0; i < count; i++) {
+
+                if (previous != candidates[i]) {
+                    nearest = D_8009D960;
+                    for (j = 0; j < D_8008FD8C; j++) {
+                        if (team != PLACEMENT_TEAM(&D_800CC2D0[j])) {
+                            dx = D_800CC2D0[j].x_position - D_800D212C[candidates[i]].x;
+                            dz = D_800CC2D0[j].z_position - D_800D212C[candidates[i]].z;
+                            dx = dx * dx + dz * dz;
+                            if (dx < nearest) {
+                                nearest = dx;
+                            }
+                        }
+                    }
+                    dx = func_150ADA68() * 500.0f;
+                    nearest += dx * dx;
+                    if (score < nearest) {
+                        best = i;
+                        score = nearest;
+                    }
+                }
+            }
+            if (D_8008FDD4[66] || !D_800E0BE3) {
+                selection = candidates[best];
+            }
+            useAlternate = 0;
+            PLACEMENT_PREVIOUS(&D_800CC2D0[slot]) = selection;
+        }
+        index = selection;
+        if (useAlternate != 0 && D_800D212C[selection].alternate != 0) {
+            index = D_800D212C[selection].alternate;
+            if (index == -1 || index >= D_800D2128) {
+                index = selection;
+            }
+            if (special) {
+                if (D_800D212C[index].state >= 0) {
+                    *special = 0;
+                } else if (D_800D212C[index].state == -1) {
+                    *special = 0;
+                } else {
+                    *special = 1;
+                }
+            }
+        } else if (useAlternate && !D_800D212C[selection].alternate) {
+            D_800DDE38 = 2;
+        }
+        view[0] = D_800D212C[index].viewX;
+        view[1] = D_800D212C[index].viewY;
+        view[2] = D_800D212C[index].viewZ;
+        pos[0] = D_800D212C[index].x;
+        pos[1] = D_800D212C[index].y;
+        pos[2] = D_800D212C[index].z;
+        *heading = D_800D212C[index].heading;
+        *angle = D_800D212C[index].angle;
+        *kind = D_800D212C[index].kind;
+        *state = D_800D212C[index].state;
+        if (D_800BE616 && !D_800D18A8) {
+            /* Spread players laterally across the spawn heading. */
+            radians = (u32)*angle * D_8009D964 / 128.0f;
+            shift = func_150ADA68() * 80.0f - 40.0f;
+            pos[0] += sinf(radians) * shift;
+            pos[2] += cosf(radians) * shift;
+        }
+        if (slot != 255 && save) {
+            PLACEMENT_SAVED(&D_800CC2D0[slot]) = selection;
+        }
+        return 0;
+    }
+    return 1;
 }
+
+#undef PLACEMENT_TEAM
+#undef PLACEMENT_SAVED
+#undef PLACEMENT_PREVIOUS
+
 
 void func_15085410(GeneratedB21B0Owner *arg0, s32 arg1) {
     arg0->target->value = arg1;

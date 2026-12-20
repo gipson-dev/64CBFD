@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor placement - 2026-12-20
+
+[Note 3458](WORKING_NOTES/3458-game-actor-placement-match-20261220.md) records the guarded match of `func_15084D70`. Production reached 5,410 / 5,513 (98.13%) with 103 Game differences remaining.
+
 ## Particle update - 2026-12-20
 
 [Note 3457](WORKING_NOTES/3457-game-particle-tick-match-20261220.md) records the direct C match of `func_151303EC`. Production reached 5,409 / 5,513 (98.11%) with 104 Game differences remaining.
