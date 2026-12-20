@@ -123,7 +123,7 @@ typedef struct {
     u8 color, pad25;
     s16 alpha;
     f32 extentRate, initialExtent;
-    u8 angleStep, angleRange, pad32[4];
+    u8 angleStep, angleRange, fadeInCount, fadeInStep, fadeOutCount, fadeOutStep;
     s16 lifetime;
     u8 preset, pad39[3];
     f32 burstRate, speed, pending;
@@ -136,7 +136,9 @@ typedef struct {
 typedef struct {
     u8 pad00, context, pad02[10], channel, pad0D[3];
     ParticlePosition150B3F5C position;
-    u8 pad1C[9];
+    u8 pad1C[2];
+    u16 ribbonFlags;
+    u8 pad20[5];
     u8 capacity;
     u8 retained26[6];
     s8 count, tail, head;
@@ -257,8 +259,204 @@ s32 func_150B4294(u8 *actor) {
     return 1;
 }
 
-s32 func_150B4710() {
-    return 0;
+#include <math.h>
+
+extern u8 *D_800DBFF0;
+extern u8 D_80091238[];
+extern u32 D_800D2C9C;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+Gfx *func_15142E24(Gfx *, void *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Build a camera-facing ribbon from the live ring, preserving texture seams. */
+Gfx *func_150B4710(ParticleRingOwner150B40E8 *owner, Gfx *output, s16 view) {
+    Vtx *cursor;
+    s16 remaining;
+    ParticlePosition150B3F5C position, previousPosition;
+    s32 index, previous;
+    ParticleRingAux150B40E8 *profile;
+    f32 dx, dy, dz;
+    ParticleRingRecord150B40E8 *entry;
+    f32 normalX, normalY, normalZ;
+    f32 eyeX, eyeY, eyeZ;
+    ParticlePosition150B3F5C *eye;
+    u8 phase, previousPhase;
+    s16 alpha, previousAlpha;
+    u8 sync, factor;
+    f32 lengthSquared, scale;
+    ParticleRingRecord150B40E8 *entries;
+    s16 textureBase;
+
+    if (owner->count >= 2) {
+        func_151D5D60((u8 *)owner + 0x84, view, (owner->capacity << 5) + 0xA0, &cursor, NULL);
+        if (cursor != NULL) {
+            eye = (ParticlePosition150B3F5C *)(D_800DBFF0 + view * 0x9A0 + 0x2F8);
+            profile = owner->aux;
+            entries = owner->records;
+            sync = 1;
+            factor = 0;
+            if (profile->flags & 2) {
+                s32 forwardIndex;
+                remaining = profile->fadeInCount;
+                forwardIndex = owner->tail;
+                /* Retail enters once even when the fade count initially equals zero. */
+                do {
+                    entries[forwardIndex].opacity = factor;
+                    factor += profile->fadeInStep;
+                    forwardIndex++;
+                    if (forwardIndex == owner->capacity) forwardIndex = 0;
+                    remaining = (s16)(remaining - 1);
+                } while (remaining != 0 && forwardIndex != owner->head);
+            }
+            /* The backward fade overwrites marks where the two passes overlap. */
+            if (profile->flags & 4) {
+                index = owner->head - 1;
+                remaining = profile->fadeOutCount;
+                factor = 0;
+                if (index < 0) index = owner->capacity - 1;
+                do {
+                    entries[index].opacity = factor;
+                    factor += profile->fadeOutStep;
+                    index--;
+                    if (index < 0) index = owner->capacity - 1;
+                    remaining = (s16)(remaining - 1);
+                } while (remaining != 0 && index != owner->head);
+            }
+            output = func_15142E24(output, D_80091238, 0, 0, 0, 0, 146, 0, NULL, &sync, 3);
+            output = func_15142B7C(output, 1, 0x160600);
+            output = func_1513F4E4(output, 77, &sync);
+            output = func_15142C10(output, profile->color, profile->color, profile->color, 255, &sync);
+            output = func_15142FBC(output, D_800D2C9C | 0x80000 | 0x2CA0, 0x5049D8, &sync);
+            if (owner->ribbonFlags & 2) {
+                index = owner->head - 1;
+                if (index < 0) index = owner->capacity - 1;
+                entry = &entries[index];
+                previousPosition = owner->position;
+                previousAlpha = (entry->opacity * profile->alpha) >> 8;
+                previousPhase = entry->angle;
+            } else {
+                previous = owner->head - 1;
+                if (previous < 0) previous = owner->capacity - 1;
+                index = previous - 1;
+                if (index < 0) index = owner->capacity - 1;
+                entry = &entries[previous];
+                previousPosition = entry->position;
+                previousAlpha = (entry->opacity * profile->alpha) >> 8;
+                previousPhase = entry->angle;
+            }
+            entry = &entries[index];
+            position = entry->position;
+            alpha = (entry->opacity * profile->alpha) >> 8;
+            phase = entry->angle;
+            dx = previousPosition.x - position.x;
+            dy = previousPosition.y - position.y;
+            dz = previousPosition.z - position.z;
+            eyeX = previousPosition.x - eye->x;
+            eyeY = previousPosition.y - eye->y;
+            eyeZ = previousPosition.z - eye->z;
+            normalX = dy * eyeZ - eyeY * dz;
+            normalY = dz * eyeX - eyeZ * dx;
+            normalZ = dx * eyeY - eyeX * dy;
+            lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
+            if (lengthSquared == 0.0f) normalX = normalY = normalZ = 0.0f;
+            else {
+                scale = entry->extent / sqrtf(lengthSquared);
+                normalX = normalX * scale;
+                normalY = normalY * scale;
+                normalZ = normalZ * scale;
+            }
+            textureBase = 0x4000;
+            cursor->v.ob[0] = (s32)(previousPosition.x + normalX);
+            cursor->v.ob[1] = (s32)(previousPosition.y + normalY);
+            cursor->v.ob[2] = (s32)(previousPosition.z + normalZ);
+            /* The first pair also takes its U from the current sample. */
+            cursor->v.tc[0] = entry->angle << 6;
+            cursor->v.tc[1] = textureBase + 0x3C0;
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = previousAlpha;
+            cursor->v.flag = 0;
+            cursor++;
+            cursor->v.ob[0] = (s32)(previousPosition.x - normalX);
+            cursor->v.ob[1] = (s32)(previousPosition.y - normalY);
+            cursor->v.ob[2] = (s32)(previousPosition.z - normalZ);
+            cursor->v.tc[0] = entry->angle << 6;
+            cursor->v.tc[1] = textureBase;
+            cursor->v.cn[0] = 255;
+            cursor->v.cn[1] = 255;
+            cursor->v.cn[2] = 255;
+            cursor->v.cn[3] = previousAlpha;
+            cursor->v.flag = 0;
+            cursor++;
+            do {
+                dx = previousPosition.x - position.x;
+                dz = previousPosition.z - position.z;
+                dy = previousPosition.y - position.y;
+                eyeX = position.x - eye->x;
+                eyeY = position.y - eye->y;
+                eyeZ = position.z - eye->z;
+                normalX = dy * eyeZ - eyeY * dz;
+                normalY = dz * eyeX - eyeZ * dx;
+                normalZ = dx * eyeY - eyeX * dy;
+                lengthSquared = normalX * normalX + normalY * normalY + normalZ * normalZ;
+                if (lengthSquared == 0.0f) normalX = normalY = normalZ = 0.0f;
+                else {
+                    scale = entry->extent / sqrtf(lengthSquared);
+                    normalX = normalX * scale;
+                    normalY = normalY * scale;
+                    normalZ = normalZ * scale;
+                }
+                cursor->v.ob[0] = (s32)(position.x + normalX);
+                cursor->v.ob[1] = (s32)(position.y + normalY);
+                cursor->v.ob[2] = (s32)(position.z + normalZ);
+                cursor->v.tc[0] = entry->angle << 6;
+                cursor->v.tc[1] = textureBase + 0x3C0;
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                cursor->v.ob[0] = (s32)(position.x - normalX);
+                cursor->v.ob[1] = (s32)(position.y - normalY);
+                cursor->v.ob[2] = (s32)(position.z - normalZ);
+                cursor->v.tc[0] = entry->angle << 6;
+                cursor->v.tc[1] = textureBase;
+                cursor->v.cn[0] = 255;
+                cursor->v.cn[1] = 255;
+                cursor->v.cn[2] = 255;
+                cursor->v.cn[3] = alpha;
+                cursor->v.flag = 0;
+                cursor++;
+                gSPVertex(output++, cursor - 4, 4, 0);
+                gSP1Triangle(output++, 0, 1, 2, 0);
+                gSP1Triangle(output++, 1, 3, 2, 0);
+                if (previousPhase < phase) {
+                    /* Preserve the next segment before shifting both emitted seam vertices. */
+                    memcpy(cursor, cursor - 2, sizeof(Vtx) * 2);
+                    cursor[-2].v.tc[0] -= 0x4000;
+                    cursor++;
+                    cursor[-2].v.tc[0] -= 0x4000;
+                    cursor++;
+                }
+                previous = index--;
+                if (index < 0) {
+                    index = owner->capacity - 1;
+                }
+                entry = &entries[index];
+                previousPosition = entries[previous].position;
+                position = entry->position;
+                alpha = (entry->opacity * profile->alpha) >> 8;
+                previousPhase = phase;
+                phase = entry->angle;
+            } while (previous != owner->tail);
+        }
+    }
+    return output;
 }
 
 void func_150B5060(u8 *arg0) {

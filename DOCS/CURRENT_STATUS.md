@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Particle ribbon renderer - 2026-12-20
+
+[Note 3489](WORKING_NOTES/3489-game-particle-ribbon-guarded-match-20261220.md) records the guarded C match of `func_150B4710`. Production reached 5,417 / 5,512 (98.28%) overall and 4,744 / 4,839 (98.04%) in Game. All 95 remaining C differences are in Game.
+
 ## History trail renderer - 2026-12-20
 
 [Note 3486](WORKING_NOTES/3486-game-history-trail-renderer-match-20261220.md) records the guarded C match of `func_151B7C38`. Production reached 5,416 / 5,512 (98.26%) overall and 4,743 / 4,839 (98.02%) in Game. All 96 remaining C differences are in Game.

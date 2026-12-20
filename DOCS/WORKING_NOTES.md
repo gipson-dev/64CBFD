@@ -1,5 +1,9 @@
 # Working Notes
 
+## Particle ribbon renderer - 2026-12-20
+
+[Note 3489](WORKING_NOTES/3489-game-particle-ribbon-guarded-match-20261220.md) records the guarded C match of `func_150B4710`. Production reached 5,417 / 5,512 (98.28%) overall and 4,744 / 4,839 (98.04%) in Game. All 95 remaining C differences are in Game.
+
 ## Particle ribbon frame - 2026-12-20
 
 [Note 3488](WORKING_NOTES/3488-game-particle-ribbon-frame-20261220.md) records the 596-word layout and 220 direct matches for `func_150B4710`. The routine remains unmatched.
