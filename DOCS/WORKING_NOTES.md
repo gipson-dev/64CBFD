@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor dimension list caller - 2026-12-20
+
+[Note 3477](WORKING_NOTES/3477-game-dimension-list-caller-20261220.md) records the original signature, 122 matching body words and 96 list scenarios per implementation of `func_1507C3E0`.
+
 ## Actor dimension water and state priority - 2026-12-20
 
 [Note 3476](WORKING_NOTES/3476-game-dimension-water-priority-20261220.md) records 119 matching body words, 44 aligned branches and 64 additional priority checks for `func_1507C3E0`.
