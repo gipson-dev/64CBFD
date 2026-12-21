@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor-view camera transition - 2026-12-21
+
+[Note 3615](WORKING_NOTES/3615-game-actor-view-camera-match-20261221.md) covers `func_15120158`. The guarded build matches all 1,230 words. Overall, 5,500 / 5,510 functions match (99.82%), including 4,827 / 4,837 in Game (99.79%). All 10 remaining differences are in Game.
+
 ## Actor chain update - 2026-12-21
 
 [Note 3614](WORKING_NOTES/3614-game-actor-chain-update-match-20261221.md) covers `func_1503B9BC`. IDO matches 491 words directly and the guarded build matches all 1,143. Overall, 5,499 / 5,510 functions match (99.80%), including 4,826 / 4,837 in Game (99.77%). All 11 remaining differences are in Game.

@@ -81746,3 +81746,210 @@ generated_68C70,func_1503B9BC,0x1198,0x46045202,0x46083282,-,-,Schedule segment 
 generated_68C70,func_1503B9BC,0x119C,0x46083280,0x46045180,-,-,Schedule segment normalization and relocate angle call spills,,,false
 generated_68C70,func_1503B9BC,0x11A0,0x1501FEF3,0x14E1FEF2,-,-,Schedule segment normalization and relocate angle call spills,,,false
 generated_68C70,func_1503B9BC,0x11A4,0xE44A0008,0xE446FFFC,-,-,Schedule segment normalization and relocate angle call spills,,,false
+generated_14D110,func_15120158,0x218,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x21C,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x23C,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x254,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x2BC,0x10000417,0x10000419,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x2D4,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x2E8,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x31C,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x3D0,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x3E0,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x40C,0x10000338,0x10000339,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x470,0x920A0600,0x920B0600,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x474,0x9119004C,0x910A004C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x478,0x1320031D,0x1140031E,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x480,0x920A0600,0x920B0600,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x48C,0x1140000E,0x1160000E,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x4AC,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x4C4,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x4DC,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x4E8,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x504,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x54C,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x558,0x100002E5,0x100002E6,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x560,0x1441027B,0x1441027C,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x580,0x920B023C,0x920C023C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x584,0x51600019,0x51800019,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x590,0x8E0D03D0,0x8E0E03D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x594,0x8E0C03D0,0x8E0D03D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x598,0xC5860040,0xC5A60040,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x5A4,0x8E0D03D0,0x8E0E03D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x5B0,0xC5AA0040,0xC5CA0040,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x628,0x9218084C,0x9219084C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x62C,0x920E084C,0x920F084C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x634,0x55C00016,0x55E00016,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x63C,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x644,0xE7A00084,0xE7A00080,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x648,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x64C,0xC7A00084,0xC7A00080,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x650,0x240F0001,0x24180001,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x654,0xA20F084C,0xA218084C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x660,0x9218084C,0x9219084C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x668,0x53000009,0x53200009,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x670,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x678,0xE7A00084,0xE7A00080,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x67C,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x680,0xC7A00084,0xC7A00080,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x698,0x910A004D,0x910B004D,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x6A4,0x15400031,0x15600031,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x6A8,0x2D390001,0x2D2A0001,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x6AC,0x57200004,0x55400004,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x6C8,0x8E0B036C,0x8E0C036C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x6CC,0x81620002,0x81820002,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x6F8,0x00696025,0x00696825,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x6FC,0xAD0C0064,0xAD0D0064,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x704,0x8E0E0308,0x8E0F0308,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x710,0xAE0E02FC,0xAE0F02FC,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x71C,0x306F0001,0x30780001,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x720,0x11E00009,0x13000009,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x724,0x30780002,0x30790002,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x748,0x53000009,0x53200009,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x7AC,0x8FAF009C,0x8FB8009C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7B0,0x8E1903D0,0x8E0A03D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7B4,0x8E0B03D4,0x8E0C03D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7BC,0x972A007A,0x954B007A,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7C0,0x856C0012,0x858D0012,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7C4,0x014C6823,0x016D7023,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7C8,0x01A17021,0x01C17821,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7CC,0x448E3000,0x448F3000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7E8,0x11E00005,0x13000005,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x7F0,0x8E1803D0,0x8E1903D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x7F4,0xC7080040,0xC7280040,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x808,0x8E1905F0,0x8E0A05F0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x810,0x3C0C0000,0x3C0D0000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x814,0x332B0002,0x314C0002,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x818,0x1160001B,0x1180001B,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x820,0x8E0A03D4,0x8E0B03D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x824,0x8E0D03D0,0x8E0E03D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x82C,0x854C0012,0x856D0012,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x830,0x95AE007A,0x95CF007A,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x838,0x448C3000,0x448D3000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x83C,0x448E4000,0x448F4000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x850,0x05C30005,0x05E30005,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x88C,0x3C190000,0x3C0A0000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x890,0x8E0F036C,0x8E18036C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x894,0x8F390000,0x8D4A0000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x898,0x81F80002,0x83190002,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x89C,0x44993000,0x448A3000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x8A0,0x44989000,0x44999000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x8C0,0x8E0B036C,0x8E0C036C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x8C4,0x8D8C0000,0x8DAD0000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x8C8,0x816A0002,0x818B0002,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x8CC,0x448C9000,0x448D9000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x8D0,0x448A5000,0x448B5000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x900,0x8FAD009C,0x8FAE009C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x904,0x15A0000F,0x15C0000F,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x910,0x3C180000,0x3C190000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x914,0x8E0E036C,0x8E0F036C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x918,0x8F180000,0x8F390000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x91C,0x81CF0003,0x81F80003,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x920,0x44985000,0x44995000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x924,0x448F4000,0x44984000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x950,0x8E19036C,0x8E0A036C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x954,0x972B0000,0x954C0000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x958,0x316A2000,0x318B2000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x95C,0x5140000F,0x5160000F,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x960,0x44801000,0x44800000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x964,0x8E0C03D0,0x8E0D03D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x970,0x8D8D031C,0x8DAE031C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x978,0x95AE01A2,0x95CF01A2,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x97C,0x000E7A03,0x000FC203,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x980,0x448F2000,0x44982000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x994,0x46085081,0x46085001,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x998,0x44801000,0x44800000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9A8,0x46022480,0x46002480,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9B0,0x8E1803D0,0x8E1903D0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9B8,0x8F19031C,0x8F2A031C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9BC,0x972B01A2,0x954C01A2,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9C0,0x000B5203,0x000C5A03,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9C4,0x448A3000,0x448B3000,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9DC,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9E8,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x9F0,0x3C0C0000,0x3C0D0000,R_MIPS_HI16:D_800BE616,R_MIPS_HI16:D_800BE616,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xB60,0x918C0000,0x91AD0000,R_MIPS_LO16:D_800BE616,R_MIPS_LO16:D_800BE616,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xB68,0x5580001B,0x55A0001B,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0xB6C,0x920D023C,0x920E023C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xBD4,0x920D023C,0x920E023C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xBD8,0x11A0000A,0x11C0000A,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0xC08,0x8FAE009C,0x8FAF009C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xC0C,0x11C00031,0x11E00031,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0xC2C,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xC44,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xCD0,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xCEC,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD00,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD30,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD38,0x8E0F03D4,0x8E1803D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD44,0xE5E6016C,0xE706016C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD48,0x8E1803D4,0x8E1903D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD50,0xE70A0170,0xE72A0170,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD54,0x8E1903D4,0x8E0A03D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD5C,0xAF210148,0xAD410148,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD60,0x8E0A02C0,0x8E0B02C0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD64,0xAF2A014C,0xAD4B014C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD6C,0xAF210150,0xAD410150,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD70,0x8E0C03D4,0x8E0D03D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD78,0xAD81013C,0xADA1013C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD7C,0x8E0E02FC,0x8E0F02FC,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD80,0xAD8E0140,0xADAF0140,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xD88,0xAD810144,0xADA10144,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xE1C,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xE30,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xE40,0xE7A8008C,0xE7A80088,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xE54,0xC7A6008C,0xC7A60088,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xE90,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xEC8,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xEFC,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF44,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF48,0x10000069,0x8FA80054,-,-,Reload camera state before the unconditional branch,,,false
+generated_14D110,func_15120158,0xF4C,0x8FA80050,0x10000069,-,-,Restore idle delay slot,0x00000000,-,false
+generated_14D110,func_15120158,0xF68,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF70,0x8E0F013C,0x8E18013C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF74,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF80,0xAE0F0134,0xAE180134,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF84,0x3C180000,0x3C190000,R_MIPS_HI16:D_800BE9E4,R_MIPS_HI16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF88,0x8F180000,0x8F390000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF8C,0x00585823,0x00596023,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF90,0xA60B084A,0xA60C084A,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF94,0x8619084A,0x860A084A,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xF98,0x5F200006,0x5D400006,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0xF9C,0x8E0D0084,0x8E0E0084,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xFA0,0x8E0A03D4,0x8E0B03D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xFA4,0xA1400198,0xA1600198,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xFA8,0x100000DC,0x100000DD,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0xFB0,0x8E0D0084,0x8E0E0084,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xFB4,0x000D6280,0x000E6A80,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0xFB8,0x05820014,0x05A20014,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x1038,0x8E0E05F0,0x8E0F05F0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1044,0x31CF0040,0x31F80040,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1048,0x15E00007,0x17000007,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x10BC,0x8E1803D4,0x8E1903D4,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x10C0,0xA3000198,0xA3200198,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x10E0,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x10EC,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x112C,0x14410045,0x14410046,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x1134,0x50410044,0x50410045,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x113C,0x8E0B05F0,0x8E0C05F0,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1144,0x31790002,0x318A0002,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1148,0x53200008,0x51400008,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x117C,0xE7A2006C,0xE7A20064,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1180,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x118C,0xC7A2006C,0xC7A20064,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x11A8,0xE7AE0070,0xE7AE0068,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x11AC,0xC7A2006C,0xC7A20064,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x11B0,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x11B4,0x920A023C,0x920B023C,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x11BC,0xC7AE0070,0xC7AE0068,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x11CC,0x11400006,0x11600006,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x11E0,0x1000002F,0x10000030,-,-,Restore camera branch registers and displacement,,,false
+generated_14D110,func_15120158,0x11FC,0xE7B00068,0xE7B00070,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1200,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1214,0xC7B00068,0xC7B00070,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1218,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x123C,0x10000018,0x8FA80054,-,-,Reload camera state before the unconditional branch,,,false
+generated_14D110,func_15120158,0x1240,0x8FA80050,0x10000019,-,-,Preload the view in the branch delay slot and skip the shared load,0x8E0203D4,-,false
+generated_14D110,func_15120158,0x125C,0xAFA80050,0xAFA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x1278,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
+generated_14D110,func_15120158,0x129C,0x8FA80050,0x8FA80054,-,-,Restore camera register allocation and spill slots,,,false
