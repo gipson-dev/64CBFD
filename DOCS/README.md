@@ -1,5 +1,9 @@
 # Documentation
 
+## Player aiming camera - 2026-12-21
+
+[Note 3609](WORKING_NOTES/3609-game-aim-camera-match-20261221.md) covers `func_15126378`. The production build matches all 1,130 words with 294 checked ledger rows. Overall, 5,494 / 5,510 functions match (99.71%), including 4,821 / 4,837 in Game (99.67%). All 16 remaining differences are in Game.
+
 ## Settings menu - 2026-12-21
 
 [Note 3608](WORKING_NOTES/3608-game-settings-menu-match-20261221.md) covers `func_151E3344`. IDO emits all 968 words after jump table relocation. Production has 5,493 / 5,510 matches (99.69%) overall and 4,820 / 4,837 (99.65%) in Game. All 17 remaining differences are in Game.

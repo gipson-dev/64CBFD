@@ -161,7 +161,7 @@ void func_15125A6C(struct108 *camera);
 void func_15125C40(struct108 *camera);
 void func_15125DB4(struct108 *camera);
 void func_1512623C(struct127 *, ActorPositionMetadata14FF90 *, s32, f32 *, f32 *, f32 *, s32);
-s32 func_15126378();
+s32 func_15126378(struct108 *camera);
 s32 func_15127520(CameraSoundRecord14FF90 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
 s32 func_151277B0(CameraSoundRecord14FF90 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
 s32 func_151279A0();
@@ -1554,10 +1554,259 @@ void func_1512623C(struct127 *actor, ActorPositionMetadata14FF90 *metadata, s32 
     }
 }
 // ooh mama
-/* Non-matching C placeholders for asm/nonmatchings/game_14FF90/func_15126378.s. */
-s32 func_15126378() {
-    return 0;
+void func_151C9BA0(struct108 *, s32);
+typedef struct
+#ifdef __GNUC__
+    __attribute__((__may_alias__))
+#endif
+{
+    f32 x, y, z;
+} AimVector14FF90;
+typedef struct
+#ifdef __GNUC__
+    __attribute__((__may_alias__))
+#endif
+{
+    u8 pad00[0x11A];
+    u8 enabled, pad11B[0x15];
+    AimVector14FF90 direction, origin, point;
+    u8 pad154[12];
+    AimVector14FF90 initial;
+    f32 yaw, pitch, desiredYaw, desiredPitch, yawRate, pitchRate, zoomX, zoomY, oldHeading;
+    s32 lastMode;
+    u8 reset, pad195[2], status, other, pad199[0x13], cancel;
+} AimState14FF90;
+typedef struct
+#ifdef __GNUC__
+    __attribute__((__may_alias__))
+#endif
+{
+    u8 pad00[0x6C];
+    f32 width, height;
+    u8 pad74[16];
+    f32 factor;
+    u8 pad88[0xF8];
+} AimView14FF90;
+
+#define AIM_VIEW (((AimView14FF90 *)D_800BE628)[camera->unk23D])
+#define AIM_LIMIT(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+/* Enter or update the player aiming camera. The actor slot is one-based.
+ * The state byte also carries non-aim modes which pass back to the caller. */
+s32 func_15126378(struct108 *camera) {
+    AimState14FF90 *state;
+    struct127 *target;
+    f32 zoom;
+    f32 ratio, offset, scale;
+    s32 mode;
+    AimView14FF90 *view;
+    f32 heading, weight, angle;
+    s32 allow;
+    f32 sound;
+    s32 buttons;
+    AimVector14FF90 direction;
+    f32 temp;
+    f32 minStick, maxStick, inv, dx, dy;
+    s32 slow;
+    s32 special;
+    AimVector14FF90 *pos;
+    AimVector14FF90 *origin;
+
+    state = (AimState14FF90 *)camera->unk3D4;
+    view = &AIM_VIEW;
+    ratio = view->height / view->width;
+    offset = -(view->width - 5.0f);
+    scale = view->width * 0.02f;
+    mode = camera->unk23E;
+    if ((mode == 0xC && camera->unk3D0->unk84.uh != 0x76) || mode == 0x1B) {
+        camera->unk36A |= 0x10;
+        *camera->unk36C |= 0x10;
+    }
+
+    if (!state->status && (((s8 *)camera->unk36C)[2] || ((s8 *)camera->unk36C)[3])) {
+        state->reset = 1;
+    }
+    target = camera->unk3D0->unk65 ? &D_800CC2D0[camera->unk3D0->unk65 - 1] : camera->unk3D0;
+    allow = state->enabled == 2 || mode == 0x1B || mode == 0x1F || mode == 0x29;
+    if ((mode == 0x23 || mode == 0x24 || mode == 0x16 || mode == 0x18 || mode == 0x41 || mode == 0xC ||
+         mode == 0x14 || mode == 0x3F || mode == 0x1B || mode == 0x1F || mode == 0x29) &&
+        (*camera->unk36C & 0x10) && allow && ((s32)camera->unk3D0->unk28 == 0 || (s32)target->unk28 == 0) &&
+        !camera->unk3D0->stunned && !state->status) {
+        camera->unk3D4->unk198 = 0;
+        camera->unk73C = 0;
+        special = mode == 0x1F;
+        if ((special || mode == 0x29) && !(camera->unk5F0 & 4)) {
+            angle = *(CameraFlagShort14FF90 *)&target->unk2E4 * 0.02f;
+            heading = target->unk40 - 90.0f - angle;
+            state->reset = 1;
+        } else {
+            heading = camera->unk3D0->unk40 - 90.0f;
+        }
+        func_15048758(&heading);
+        angle = heading * 0.017453292f;
+        func_151239CC(camera, 1);
+        state->status = 2;
+        func_151C9BA0(camera, mode);
+        pos = (AimVector14FF90 *)&camera->unk2F8;
+        func_1512623C(target, (ActorPositionMetadata14FF90 *)camera->unk3D4, mode, &pos->x, &pos->y,
+                      &pos->z, camera->unk5F0 & 0x10);
+        camera->unk2BC = sinf(angle) * 100.0f + camera->unk2F8;
+        camera->unk2C0 =
+            camera->unk3D0->y_position + ((ActorPositionMetadata14FF90 *)camera->unk3D4)->height * 0.75f;
+        camera->unk2C4 = cosf(angle) * 100.0f + camera->unk300;
+        state->origin = *pos;
+        state->oldHeading = camera->unk37C;
+        state->initial = *pos;
+        if (mode != state->lastMode) {
+            if (mode == 0x1B)
+                weight = 1.0f;
+            else if (mode == 0x16)
+                weight = 0.75f;
+            else
+                weight = 0.5f;
+            if (mode == 0x18 || mode == 0x41 || mode == 0x3F || mode == 0x14 || mode == 0x12) {
+                weight = AIM_LIMIT(weight, 0.0f, 0.6f);
+            }
+            state->zoomX = (0.0f - offset) * weight + offset;
+            state->reset = 1;
+            state->lastMode = mode;
+        }
+        if (state->reset) {
+            state->desiredYaw = heading;
+            state->desiredPitch = 0.0f;
+            state->pitch = 0.0f;
+            state->yawRate = 0.0f;
+            state->pitchRate = 0.0f;
+            state->reset = 0;
+            state->yaw = state->desiredYaw;
+        }
+        state->zoomY = state->zoomX * ratio;
+        camera->unk19C = state->zoomX;
+        camera->unk1A0 = state->zoomY;
+        camera->unk1A4 = state->zoomX;
+        camera->unk1A8 = state->zoomY;
+        func_1510B32C(camera->unk23D, camera->unk19C, camera->unk1A0, 1.0f);
+        AIM_VIEW.factor = 1.0f;
+        func_150627D4(camera->unk3D0);
+        D_800DBFF4.bytes[camera->unk23D] = 2;
+        if (mode == 0x24 || mode == 0x23) {
+            func_1000FA64(0x605, 0, 0, 0, 0x6590, 300, 299, (s32)func_15127520, camera,
+                          (u32)(-camera->unk1A4 * 10000.0f), 0, 0);
+        } else if (mode == 0x1B || special || mode == 0x29) {
+            sound = state->desiredYaw * state->desiredPitch;
+            func_1000FA64(0x622, 0, 0, 0, 0x6590, 300, 299, (s32)func_15127520, camera,
+                          (u32)(-camera->unk1A4 * 10000.0f) | 0x80000000, 0x100, 0);
+            func_1000FA64(0x622, 0, 0, 0, 0x3E80, 300, 299, (s32)func_151277B0, camera, *(s32 *)&sound,
+                          0x100, 0);
+        }
+        ((u8 *)target)[0x2FC] |= 1 << camera->unk23D;
+        ((u8 *)target)[0x74] |= 1 << camera->unk23D;
+    }
+    if (!state->status)
+        return 0;
+    if (state->status != 2)
+        return state->status;
+    buttons = *camera->unk36C;
+    pos = (AimVector14FF90 *)&camera->unk2F8;
+    func_1512623C(target, (ActorPositionMetadata14FF90 *)camera->unk3D4, mode, &pos->x, &pos->y, &pos->z,
+                  camera->unk5F0 & 0x10);
+    zoom = camera->unk19C / offset;
+    zoom = AIM_LIMIT(zoom, 0.0f, 1.0f);
+    if (!(buttons & 0x10) || !mode || state->cancel || (!((u8 *)camera->unk3D0)[0x1CA] && mode != 0x29) ||
+        (camera->unk3D0->stunned && !camera->unk3D0->unk65 && (s32)camera->unk3D0->unk28 && mode != 0x1F &&
+         mode != 0x29)) {
+        func_15127EB8(camera);
+        return 0;
+    }
+    origin = &state->origin;
+    slow = mode == 0x1B;
+    special = mode == 0x1F;
+    if (slow) {
+        minStick = 19.0f;
+        maxStick = 31.0f;
+    } else {
+        minStick = 25.0f;
+        maxStick = 90.0f;
+    }
+    /* Preserve the stick sign after squaring its scaled magnitude. */
+    inv = 1.0f / ((maxStick - minStick) * zoom + minStick);
+    inv *= inv;
+    dx = ((s8 *)camera->unk36C)[2];
+    dy = ((s8 *)camera->unk36C)[3];
+    dx = (((s8 *)camera->unk36C)[2] < 0 ? -1 : 1) * (dx * dx * inv);
+    dy = (((s8 *)camera->unk36C)[3] < 0 ? -1 : 1) * (dy * dy * inv);
+    if (slow) {
+        dx *= 0.25f;
+        dy *= 0.5f;
+        dx = AIM_LIMIT(dx, -3.0f, 3.0f);
+        dy = AIM_LIMIT(dy, -3.0f, 3.0f);
+    } else if (mode == 12) {
+        dx *= 1.5f;
+        dy *= 1.5f;
+    }
+    state->desiredYaw -= dx;
+    state->desiredPitch += dy;
+    func_15048758(&state->desiredYaw);
+    if (special || mode == 0x29) {
+        state->desiredPitch = AIM_LIMIT(state->desiredPitch, -80.0f, 30.0f);
+    } else if (slow) {
+        state->desiredPitch = AIM_LIMIT(state->desiredPitch, -60.0f, 50.0f);
+    } else {
+        state->desiredPitch = AIM_LIMIT(state->desiredPitch, -80.0f, 80.0f);
+    }
+    func_15049688(&state->yaw, state->desiredYaw, &state->yawRate, 6.0f, 8.0f, camera->unk7B4);
+    func_15049688(&state->pitch, state->desiredPitch, &state->pitchRate, 6.0f, 8.0f, camera->unk7B4);
+    /* Retail checks for 0x29 and 0x1F together before consulting the override.
+     * Keep both comparisons even though no single mode can satisfy both. */
+    if (mode != 0x16 && mode != 12 && (mode != 0x29 || mode != 0x1F || D_800BE616) &&
+        (buttons & 12) != 12) {
+        if ((buttons & 8) && camera->unk1A4 > offset && mode != 12) {
+            camera->unk1A4 -= scale;
+            camera->unk1A8 -= scale * ratio;
+        } else if ((buttons & 4) && camera->unk1A4 < 0.0f) {
+            camera->unk1A4 += scale;
+            camera->unk1A8 += scale * ratio;
+        }
+    }
+    if (mode == 0x24) {
+        camera->unk1A4 = AIM_LIMIT(camera->unk1A4, offset, 0.0f);
+        camera->unk1A8 = AIM_LIMIT(camera->unk1A8, offset * ratio, 0.0f);
+    } else if (slow) {
+        camera->unk1A4 = AIM_LIMIT(camera->unk1A4, offset * 0.5f, 0.0f);
+        camera->unk1A8 = AIM_LIMIT(camera->unk1A8, offset * 0.5f * ratio, 0.0f);
+    } else {
+        camera->unk1A4 = AIM_LIMIT(camera->unk1A4, offset * 0.75f, 0.0f);
+        camera->unk1A8 = AIM_LIMIT(camera->unk1A8, offset * 0.75f * ratio, 0.0f);
+    }
+    camera->unk19C = camera->unk1A4;
+    camera->unk1A0 = camera->unk1A8;
+    state->zoomX = camera->unk1A4;
+    state->zoomY = camera->unk1A8;
+    /* Rotate a unit direction by pitch before applying yaw. */
+    direction.x = 1.0f;
+    temp = cosf(state->pitch * -0.017453292f) * direction.x;
+    direction.y = sinf(state->pitch * -0.017453292f) * direction.x;
+    direction.x = temp;
+    temp = cosf(state->yaw * -0.017453292f) * direction.x;
+    direction.z = sinf(state->yaw * -0.017453292f) * direction.x;
+    direction.x = temp;
+    camera->unk2BC = camera->unk2F8 + direction.x;
+    camera->unk2C0 = camera->unk2FC + direction.y;
+    camera->unk2C4 = camera->unk300 + direction.z;
+    camera->unk2A4 = camera->unk3D0->x_position;
+    camera->unk2A8 = camera->unk3D0->y_position;
+    *(CameraFlagFloat14FF90 *)&camera->unk2AC = camera->unk3D0->z_position;
+    state->point = *(AimVector14FF90 *)&camera->unk2BC;
+    *origin = *pos;
+    state->direction = direction;
+    func_15048F90(origin, &state->point, &state->direction);
+    AIM_VIEW.factor = -0.94f * zoom + 1.0f;
+    func_1510B128(camera->unk23D, camera->unk19C, camera->unk1A0, AIM_VIEW.factor, 71.0f * zoom + 54.0f);
+    return 1;
 }
+#undef AIM_LIMIT
+#undef AIM_VIEW
+
+
 /* Select camera sound transitions from its packed history and mode table. */
 s32 func_15127520(CameraSoundRecord14FF90 *slot, s32 *unusedCallbackValue, s32 *unusedVolume, s32 *unusedPan, s32 *unusedCents, s32 *unusedFx, u16 *pendingSoundId) {
     struct108 *camera;
@@ -1874,7 +2123,7 @@ s32 func_15128540(s32 address) {
         func_151236D0((struct108 *)address);
         func_151284C4((struct108 *)address);
         return 1;
-    } else if (func_15126378(address)) {
+    } else if (func_15126378((struct108 *)address)) {
         func_151284C4((struct108 *)address);
         return 1;
     }
