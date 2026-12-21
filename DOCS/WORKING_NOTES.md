@@ -1,5 +1,9 @@
 # Working Notes
 
+## Final sequence event handler - 2026-12-21
+
+[Note 3603](WORKING_NOTES/3603-game-sequence-handler-match-20261221.md) covers `func_15029BB8`. IDO matches 739 of 826 words directly. The linked function matches all 826 after 87 guarded adjustments. Production matches 5,488 / 5,510 (99.60%) overall and 4,815 / 4,837 (99.55%) in Game. All 22 remaining differences are in Game.
+
 ## Camera orbit and collision - 2026-12-21
 
 [Note 3602](WORKING_NOTES/3602-game-orbit-camera-match-20261221.md) covers `func_15123A54`. IDO matches 815 of 839 words directly. The linked function matches all 839 after 24 guarded adjustments. Production matches 5,487 / 5,510 (99.58%) overall and 4,814 / 4,837 (99.52%) in Game. All 23 remaining differences are in Game.

@@ -441,9 +441,277 @@ s32 func_150265CC() {
     return 0;
 }
 
-s32 func_15029BB8() {
-    return 0;
+extern u8 D_80084110[][3], D_800C3C8A, D_800C3E78;
+extern u16 D_800C3C8E;
+void *allocate_memory(s32, s32, s32, s32);
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+s32 func_1000E134(s32);
+void func_1000D96C(s32, s32, s32);
+s32 func_1000E588(s32, s32, s32);
+s32 func_1000E46C(s32, s32, s32, s32);
+void func_1000DF68(s32, s32, s32);
+s32 func_1000E654(s32, s32, s32, s32);
+void func_1000DE1C(s32, s32);
+void func_1505E650(u8 *, u16, f32, f32, f32, f32, s32);
+void func_1517EE40(s32, s32, s32, s32, s8, s32);
+void func_1503DE70(u8 *, s32, s32);
+void func_15060F28(u8 *, s32);
+void *func_150F5420(u32, u32, u32, s32);
+void func_15178EFC(s32);
+void func_151D66F0(s32, s32);
+void func_1518894C(s32, s32, s32);
+void func_15188810(u8 *, s32, s32);
+void func_15188AD0(s32);
+void func_151557FC(s32, s32, f32);
+void func_15155F90(void);
+
+#define NEXT_EVENT(out, match, key, check4, arg4, check5, arg5)                                            \
+    func_15023BB0((u8 *)SEQ_EVENT, SEQ_EVENT->tag, channel, &(out), match, key, check4, arg4, check5,      \
+                  arg5, group)
+#define SEQ_EVENT ((SequenceSearchRecord50D80 *)value)
+/* IDO uses SLLV, which only consumes the low five shift bits. */
+#if defined(__sgi)
+#define MUSIC_MASK (1U << (SEQ_EVENT->filter5 + 31))
+#else
+#define MUSIC_MASK (1U << ((SEQ_EVENT->filter5 + 31) & 31))
+#endif
+
+/* Final sequence handler. The router sets seek when restoring state at a later time. */
+s32 func_15029BB8(s32 value, s32 channel, s32 parameter, s32 time, s32 group, u8 *primary, u8 *secondary,
+                  u8 *record, s32 flags, s32 seek) {
+    s32 volume, duration;
+    SequenceSoundState50D80 *sound;
+    s32 marker;
+    SequenceEvent49D30 *nextSound;
+    s32 range, fadeOut, fadeIn, soundFlags;
+    s32 ticks, colorMode;
+    SequenceEvent49D30 *music;
+    f32 rate, blend, interval;
+    SequenceEvent49D30 *motion;
+    s32 loop, animation;
+    SequenceSearchRecord50D80 *after;
+    s32 colorTicks;
+    SequenceSearchRecord50D80 *before;
+    s32 afterTime;
+    s32 entry;
+    SequenceEvent49D30 *effect;
+    s32 start, end, finish;
+    s32 action, mode;
+    SequenceEvent49D30 *nextAction;
+    s32 remaining;
+    SequenceEvent49D30 *timer;
+
+    if (6 == SEQ_EVENT->tag || SEQ_EVENT->tag == 10) {
+        nextSound = NULL;
+        soundFlags = 0;
+        if (SEQ_EVENT->filter4 == 0 || SEQ_EVENT->tag == 6) {
+            if (SEQ_EVENT->mode == 0)
+                volume = 255;
+            else {
+                volume = SEQ_EVENT->mode & 255;
+                volume = volume < 0 ? 0 : (volume > 255 ? 255 : volume);
+            }
+            duration = NEXT_EVENT(nextSound, 1, SEQ_EVENT->value, 1, 1, 0, 0) - time;
+            if (SEQ_EVENT->tag == 6)
+                duration = 0xFFFF;
+            else if (!nextSound)
+                duration = 0xFFFF;
+            if (seek && (SEQ_EVENT->tag != 10 || nextSound))
+                return 1;
+            /* Sound tags 6 and 10 share the callback but use different lifetimes. */
+            range = SEQ_EVENT->filter5 * 50;
+            fadeOut = 0;
+            fadeIn = 0;
+            if (SEQ_EVENT->tag == 10) {
+                marker = NEXT_EVENT(nextSound, 1, SEQ_EVENT->value, 1, 2, 0, 0);
+                if (nextSound && marker - time < duration)
+                    fadeIn = marker - time;
+                marker = NEXT_EVENT(nextSound, 1, SEQ_EVENT->value, 1, 3, 0, 0);
+                if (nextSound) {
+                    marker -= time;
+                    if (marker < duration)
+                        fadeOut = duration - marker;
+                }
+            } else if (SEQ_EVENT->filter4 == 2)
+                soundFlags = 0x800;
+            else
+                soundFlags = 0x400;
+            sound = allocate_memory(sizeof(*sound), 1, 0, 0);
+            if (sound) {
+                sound->sequenceId = D_800C35E8[group];
+                sound->group = group;
+                sound->remaining = duration;
+                sound->duration = duration;
+                sound->channel = channel;
+                sound->fadeIn = fadeIn;
+                sound->fadeOut = fadeOut;
+                sound->volume = volume * 0x7FFF >> 8;
+                sound->stopAtSequenceEnd = SEQ_EVENT->tag == 10;
+                func_1000FA64((u16)SEQ_EVENT->value, (s16)(s32)((SequenceSoundValues50D80 *)record)->x,
+                              (s16)(s32)((SequenceSoundValues50D80 *)record)->y,
+                              (s16)(s32)((SequenceSoundValues50D80 *)record)->z, sound->volume, 32000,
+                              31000, (s32)func_150238D8, sound, 0, soundFlags, range);
+            }
+        }
+    } else if (8 == SEQ_EVENT->tag) {
+        if (SEQ_EVENT->filter4 == 0) {
+            if (seek && func_1000E134(SEQ_EVENT->value))
+                return 1;
+            func_1000D96C(SEQ_EVENT->value, 0, 0);
+            /* Retail still checks the mode after starting playback. */
+            if (SEQ_EVENT->mode != 0)
+                return 1;
+        } else if (SEQ_EVENT->filter4 == 1) {
+            func_1000E588(SEQ_EVENT->value, SEQ_EVENT->mode * 100, MUSIC_MASK);
+        } else if (SEQ_EVENT->filter4 == 2) {
+            func_1000DF68(SEQ_EVENT->value, SEQ_EVENT->mode * 328, 1);
+        } else if (SEQ_EVENT->filter4 == 3) {
+            /* No operation for this marker. */
+        } else if (SEQ_EVENT->filter4 == 4) {
+            ticks = NEXT_EVENT(music, 1, SEQ_EVENT->value, 1, 5, 1, SEQ_EVENT->filter5) - time;
+            if (seek)
+                func_1000E588(SEQ_EVENT->value, SEQ_EVENT->mode, MUSIC_MASK);
+            else
+                func_1000E46C(SEQ_EVENT->value, SEQ_EVENT->mode, MUSIC_MASK, ticks);
+        } else if (SEQ_EVENT->filter4 == 6) {
+            ticks = NEXT_EVENT(music, 1, SEQ_EVENT->value, 1, 7, 0, 0) - time;
+            if (ticks < 2)
+                ticks = 1;
+            func_1000DF68(SEQ_EVENT->value, SEQ_EVENT->mode * 328, ticks);
+        } else if (SEQ_EVENT->filter4 == 8)
+            func_1000E654(SEQ_EVENT->value, SEQ_EVENT->mode + 1, 0, -1);
+        else if (SEQ_EVENT->filter4 == 9)
+            func_1000DE1C(SEQ_EVENT->value, 0);
+    } else if (SEQ_EVENT->tag == 2) {
+        if (!primary)
+            return 1;
+        interval = NEXT_EVENT(motion, 0, 0, 0, 0, 0, 0) - time;
+        if (!SEQ_EVENT->filter4) {
+            if (!*(u8 **)(primary + 0x2D0))
+                return 1;
+            blend = 5.0f;
+            animation = SEQ_EVENT->value;
+            if (SEQ_EVENT->mode > 0)
+                blend = SEQ_EVENT->mode - 1;
+            if (time == D_800C3C8E)
+                blend = 0;
+            if (seek)
+                blend = 0;
+            if (motion) {
+                loop = ((SequenceSearchRecord50D80 *)motion)->filter4 == 0;
+                if (1 == ((SequenceSearchRecord50D80 *)motion)->filter4) {
+                    if (1 == motion->colorIndex)
+                        loop = 1;
+                }
+            } else
+                loop = 1;
+            if (animation != *(u16 *)(primary + 0x84))
+                func_1505E650(primary, animation, 1.0f, blend, 0, 0, loop);
+            /* Starting the animation can replace the active clip. */
+            rate = interval > 0 ? 2.0f * (*(f32 *)(*(u8 **)(primary + 0x2D0) + 0x18) / interval) : 0;
+            if (SEQ_EVENT->filter5)
+                rate = 0;
+            func_1505E650(primary, animation, rate, blend, 0, 0, loop);
+        }
+    } else if (SEQ_EVENT->tag == 5) {
+        if (SEQ_EVENT->value == 1) {
+            if (!SEQ_EVENT->filter4) {
+                colorTicks =
+                    func_15023BB0((u8 *)SEQ_EVENT, SEQ_EVENT->tag, channel, (SequenceEvent49D30 **)&after,
+                                  1, SEQ_EVENT->value, 0, 0, 0, 0, group) -
+                    time;
+                if (seek)
+                    colorTicks = 0;
+                colorMode = SEQ_EVENT->mode;
+                func_1517EE40(D_80084110[SEQ_EVENT->filter5][0], D_80084110[SEQ_EVENT->filter5][1],
+                              D_80084110[SEQ_EVENT->filter5][2], colorTicks, colorMode == 0, 0);
+                colorMode = SEQ_EVENT->mode;
+                D_800C3C8A = colorMode == 0;
+            } else if (seek) {
+                func_15023DE0(&before, &after, NULL, &afterTime, channel, SEQ_EVENT->tag, 1,
+                              SEQ_EVENT->value, 1, 0, D_800C35B0[group], group);
+                if (before) {
+                    colorMode = before->mode;
+                    func_1517EE40(D_80084110[before->filter5][0], D_80084110[before->filter5][1],
+                                  D_80084110[before->filter5][2], 0, colorMode == 0, 0);
+                    colorMode = before->mode;
+                    D_800C3C8A = colorMode == 0;
+                    return 1;
+                }
+            }
+        } else if (SEQ_EVENT->value == 4) {
+            if (primary) {
+                if (!seek) {
+                    if (primary[4] == 0x4B)
+                        action = 2;
+                    else
+                        action = -1;
+                    if (action != -1) {
+                        entry = SEQ_EVENT->filter4 == 0 ? -1 : SEQ_EVENT->filter4 - 1;
+                        func_1503DE70(primary, action, entry);
+                    }
+                } else
+                    func_15060F28(primary, 1);
+            }
+        } else if (SEQ_EVENT->value == 0x5C) {
+            if (!SEQ_EVENT->filter4 && !seek) {
+                finish = NEXT_EVENT(effect, 1, SEQ_EVENT->value, 1, 1, 1, SEQ_EVENT->filter5);
+                start = NEXT_EVENT(effect, 1, SEQ_EVENT->value, 1, 2, 1, SEQ_EVENT->filter5) - time;
+                if (!effect)
+                    start = 0;
+                end = finish - NEXT_EVENT(effect, 1, SEQ_EVENT->value, 1, 3, 1, SEQ_EVENT->filter5);
+                if (!effect)
+                    end = 0;
+                func_150F5420(start, finish - time - end - start, end, SEQ_EVENT->filter5);
+            }
+        } else if (SEQ_EVENT->value == 0x56) {
+            if (!SEQ_EVENT->filter4) {
+                if (!seek)
+                    func_15178EFC(3);
+            } else if (seek)
+                func_15178EFC(2);
+            else if (!SEQ_EVENT->filter5)
+                func_15178EFC(0);
+            else
+                func_15178EFC(1);
+        } else if (SEQ_EVENT->value == 0x76) {
+            if (SEQ_EVENT->filter4 == 1)
+                mode = 0;
+            else if (SEQ_EVENT->filter5 == 1)
+                mode = 2;
+            else
+                mode = 1;
+            func_151D66F0(SEQ_EVENT->mode, mode);
+        } else if (SEQ_EVENT->value == 0x2D) {
+            remaining = NEXT_EVENT(nextAction, 1, SEQ_EVENT->value, 0, 0, 0, 0) - time;
+            if (secondary) {
+                if (!SEQ_EVENT->filter4)
+                    func_1518894C((s32)secondary, remaining, SEQ_EVENT->filter5);
+                else if (seek)
+                    return 1;
+            } else if (primary) {
+                if (!SEQ_EVENT->filter4)
+                    func_15188810(primary, remaining, SEQ_EVENT->filter5);
+                else if (seek)
+                    func_15188AD0((s32)primary);
+            }
+        } else if (SEQ_EVENT->value == 0x57) {
+            if (!SEQ_EVENT->filter4)
+                func_151557FC(0, NEXT_EVENT(timer, 1, SEQ_EVENT->value, 0, 0, 0, 0) - time, (f32)0);
+            else if (seek) {
+                D_800C3E78 = 0;
+                func_15155F90();
+            }
+        }
+    } else
+        return 0;
+    return 1;
 }
+#undef MUSIC_MASK
+#undef SEQ_EVENT
+#undef NEXT_EVENT
+
+
 
 typedef struct {
     u16 kind;
