@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor orientation and matrix blending - 2026-12-21
+
+[Note 3617](WORKING_NOTES/3617-game-actor-orientation-match-20261221.md) covers `func_15038620`. The guarded build matches all 1,293 words. Overall, 5,502 / 5,510 functions match (99.85%), including 4,829 / 4,837 in Game (99.83%). All eight remaining differences are in Game.
+
 ## Position records and billboard vertices - 2026-12-21
 
 [Note 3616](WORKING_NOTES/3616-game-billboard-match-20261221.md) covers `func_1517BBAC`. The guarded build matches all 1,286 words. Overall, 5,501 / 5,510 functions match (99.84%), including 4,828 / 4,837 in Game (99.81%). All nine remaining differences are in Game.

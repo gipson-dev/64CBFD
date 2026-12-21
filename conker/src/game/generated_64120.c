@@ -53,10 +53,10 @@ extern f32 D_80098354, D_80098358, D_8009835C;
 
 /* Retain both call views to preserve the phase caller's indirect call schedule. */
 typedef void (*OrientationPhaseQuery15036CE8)(f32 *, s32, s32, s32, f32, s32, s32);
-typedef s32 (*OrientationPhaseApply15036CE8)(s32, s32, f32 *, s32, s32, s32,
+typedef void (*OrientationPhaseApply15036CE8)(s32, s32, f32 *, s32, s32, s32,
                                            s32, s32, s32, s32, s32, s32, s32);
 void func_150379DC(f32 *, s32, s32, s32, f32, s32, s32);
-s32 func_15038620();
+void func_15038620(s32,s32,f32 *,s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 
 /* Advance the current actor's orientation-query phase. */
 void func_15036CE8(void) {
@@ -870,19 +870,387 @@ void func_15038468(f32 *firstAngle, f32 *secondAngle,
     }
 }
 
-s32 func_15038620() {
-    return 0;
-}
-
-u8 *func_15039A54(s32 arg0, s32 arg1) {
-    return D_80098068 + (arg1 * 0x18);
-}
-
 typedef struct {
     u8 *object;
     u8 retained04[0x328];
 } CoordinateBoundsActorSlot;
 extern CoordinateBoundsActorSlot D_800CC5E8[];
+f32 fabsf(f32);
+#pragma intrinsic(fabsf)
+extern u8 D_800BEAC0, D_800BEA0C, D_800BE9B4, D_800C3FDC;
+extern f32 D_800C3FE0, D_800C3FE4;
+extern s32 D_800BE9E4;
+extern f32 D_8009864C, D_80098650, D_80098654, D_80098658, D_8009865C;
+extern f32 D_800981A0[][4];
+s32 func_15021DB8(f32 *, f32 *, f32 *, f32 *, s32, s32);
+f32 *func_15039ED0(s32, f32 *, f32 *, f32 *, f32 *, f32, f32, s32, s32);
+void func_150A8050(f32[4][4], f32, f32, f32);
+void func_15049CB8(f32[4][4], f32 *);
+void func_15049C40(f32 *, f32 *);
+void func_15049EDC(f32 *, f32 *, f32, f32 *);
+void func_1504A140(f32 *, f32 *);
+typedef struct {
+    f32 yaw[3], pitch[3], yawStep[3], pitchStep[3];
+    u8 hold[3], fade[3], blocked[3], pad;
+    s16 yawOffset[3], pitchOffset[3];
+} OrientationState;
+typedef f32 OrientationMatrix[4][4];
+#define DOT(n) (vec[0] * basis[n][0] + vec[1] * basis[n][1] + vec[2] * basis[n][2])
+#define ANGLES()                                                                                             \
+    yawDelta = DOT(0);                                                                                       \
+    pitchDelta = DOT(1);                                                                                     \
+    length = DOT(2);                                                                                         \
+    func_15038468(&yaw, &pitch, yawDelta, pitchDelta, length, axis)
+#define LIMIT(a, b) func_15039ED0(profile, &yaw, &pitch, a, b, baseYaw, basePitch, actorIndex, slot)
+#define RESET()                                                                                              \
+    state->yawStep[slot] = 0;                                                                                \
+    state->pitchStep[slot] = 0;                                                                              \
+    state->yaw[slot] = pitchGain;                                                                            \
+    state->pitch[slot] = pitchGain;                                                                          \
+    state->yawOffset[slot] = 0;                                                                              \
+    state->pitchOffset[slot] = 0
+#define SMOOTH(step, delta, limit)                                                                           \
+    if (fabsf(delta) < fabsf(step) + limit)                                                                  \
+        step = delta;                                                                                        \
+    else                                                                                                     \
+        step += limit * (delta < 0.0f ? -1 : 1)
+#define RESTORE(col)                                                                                         \
+    if (scale[col] != 1.0f) {                                                                                \
+        source[0][col] *= scale[col];                                                                        \
+        source[1][col] *= scale[col];                                                                        \
+        source[2][col] *= scale[col];                                                                        \
+    }
+#define DECAY(x)                                                                                             \
+    if (column < ((x) < 0 ? -(x) : (x)))                                                                     \
+        (x) -= column * ((x) < 0 ? -1 : 1);                                                                  \
+    else                                                                                                     \
+        (x) = 0
+/* Aim the selected actor matrix at a focus point. Each of the three slots
+ * retains its own angles, velocity limits, hold time and transition state. */
+void func_15038620(s32 first, s32 second, f32 *focus, s32 actorIndex, s32 profile, s32 mode, s32 slot,
+                   s32 mask, s32 fixed, s32 relative, s32 bias, s32 unusedFollowing, s32 axis) {
+    f32(*source)[4], (*basis)[4];
+    OrientationMatrix result;
+    f32 scale[3], vec[3];
+    s32 reservedFrame[3]; /* Preserve the IDO stack layout. */
+    f32 yaw, pitch, roll;
+    OrientationMatrix rotation, from, to;
+    f32 direction[3];
+    f32 baseYaw, basePitch, outYaw, outPitch;
+    f32 reserved;
+    s32 reservedWord, override, expired;
+    s32 blend;
+    f32 weight, limitY, limitP, pitchDelta, yawDelta;
+    s32 missing, blocked;
+    f32 forcedPitch, forcedYaw;
+    f32 adjustedPitch, adjustedYaw;
+    OrientationState *state;
+    s32 column, row;
+    f32 quatTo[4], quatFrom[4], quat[4];
+    f32 yawGain, pitchGain, length, inverseLength;
+
+    u8 *object;
+
+#define AIM_ACTOR (D_800CC2D0 + actorIndex * 0x32C)
+    state = *(OrientationState **)(AIM_ACTOR + 0x324);
+    if (!state)
+        return;
+    yaw = 0;
+    pitch = 0;
+    roll = 0;
+    if (!D_800C3FFA)
+        AIM_ACTOR[0x2CA] = 0;
+    override = func_15021DB8(&yaw, &pitch, &roll, focus, actorIndex, 0);
+    if (override) {
+        forcedYaw = yaw;
+        forcedPitch = pitch;
+    }
+    blend = 0;
+    outPitch = 0.0f;
+    outYaw = 0.0f;
+    D_800C3FDC = 0;
+    /* The pitch gain temporary holds the missing-focus sentinel until smoothing. */
+    pitchGain = D_8009864C;
+    if (focus[0] == pitchGain && focus[1] == pitchGain && focus[2] == pitchGain)
+        missing = 1;
+    else
+        missing = 0;
+    if (missing) {
+        if (!override && !state->hold[slot]) {
+            state->yawStep[slot] = 0;
+            state->pitchStep[slot] = 0;
+            state->fade[slot] = 10;
+            state->yaw[slot] = pitchGain;
+            state->pitch[slot] = pitchGain;
+            state->yawOffset[slot] = 0;
+            state->pitchOffset[slot] = 0;
+            return;
+        }
+    }
+    blocked = AIM_ACTOR[0x2FB] & 4;
+    if (!override && blocked) {
+        if (!state->blocked[slot])
+            state->fade[slot] = 10;
+        if (!state->fade[slot]) {
+            RESET();
+            return;
+        }
+    }
+    expired = 0;
+    state->blocked[slot] = blocked;
+    if (state->fade[slot] < 2) {
+        if ((s32)state->hold[slot] > 0) {
+            if (!D_800BEAC0 && !D_800BEA0C)
+                state->hold[slot]--;
+            if (state->hold[slot] == 0)
+                expired = 1;
+        }
+    }
+    if (!missing && state->hold[slot] && state->hold[slot] < 10) {
+        state->fade[slot] = (-state->hold[slot] * 10 + 100) / 10.0f;
+        state->hold[slot] = 0;
+    }
+    direction[1] = 0;
+    switch (axis) {
+    case 0:
+        direction[0] = 0;
+        direction[2] = 1.0f;
+        break;
+    case 1:
+        direction[2] = 0;
+        direction[0] = 1.0f;
+        break;
+    case 2:
+        direction[2] = 0;
+        direction[0] = -1;
+        break;
+    case 3:
+        direction[0] = direction[2] = 0;
+        direction[1] = -1;
+        break;
+    }
+#define AIM_MATRICES (*(OrientationMatrix **)(AIM_ACTOR + 0x1D4))
+    basis = AIM_MATRICES[second];
+    source = AIM_MATRICES[first];
+    basis[0][3] = basis[1][3] = basis[2][3] = 0;
+    source[0][3] = source[1][3] = source[2][3] = 0;
+    basis[3][3] = source[3][3] = 1;
+    if (!override) {
+#define PROJECT(n) direction[0] * source[0][n] + direction[1] * source[1][n] + direction[2] * source[2][n]
+        vec[0] = PROJECT(0);
+        vec[1] = PROJECT(1);
+        vec[2] = PROJECT(2);
+        ANGLES();
+        pitchGain = D_80098650;
+    }
+    if (yaw > 180.0f)
+        yaw -= 360;
+    if (pitch > 180.0f)
+        pitch -= 360;
+    if (state->yaw[slot] == pitchGain) {
+        state->yaw[slot] = yaw;
+        state->pitch[slot] = pitch;
+        state->yawStep[slot] = 0;
+        state->pitchStep[slot] = 0;
+    }
+    if (!D_800C3FFA)
+        AIM_ACTOR[0x2CA] = (s32)(yaw * D_80098654);
+    baseYaw = yaw;
+    basePitch = pitch;
+    if ((expired && !override) || D_800BE9B4) {
+        LIMIT(&outYaw, &outPitch);
+        state->yawStep[slot] = 0;
+        state->pitchStep[slot] = 0;
+        state->yaw[slot] = yaw;
+        state->fade[slot] = 10;
+        state->yaw[slot] = state->pitch[slot] = D_80098658;
+        return;
+    }
+    vec[0] = focus[0] - source[3][0];
+    vec[1] = focus[1] - source[3][1];
+    vec[2] = focus[2] - source[3][2];
+    /* The object-type exception mirrors the vector about a point ten units up. */
+    if (!missing || override) {
+        if (!override) {
+            ANGLES();
+            if (yaw > 0)
+                yaw -= bias;
+            else if (yaw < 0)
+                yaw += bias;
+        } else {
+            D_800C3FDC = 1;
+            D_800C3FE0 = yaw;
+            D_800C3FE4 = pitch;
+        }
+        object = D_800CC5E8[(u32)D_800C3E78].object;
+        if (object && *(s32 *)(object + 0x2C) == 0x100 && (yaw > 100 || yaw < -100)) {
+            vec[0] = -vec[0];
+            vec[1] = 20.0f - vec[1];
+            vec[2] = -vec[2];
+            ANGLES();
+        }
+        D_800C3FD0[0] = vec[0] * 100.0f + source[3][0];
+        D_800C3FD0[1] = vec[1] * 100.0f + source[3][1];
+        D_800C3FD0[2] = vec[2] * 100.0f + source[3][2];
+        if (!fixed)
+            LIMIT(&outYaw, &outPitch);
+    } else {
+        yaw = baseYaw;
+        pitch = basePitch;
+    }
+    /* Freeze both angles while either global pause flag is set. */
+    if (!D_800BEAC0 && !D_800BEA0C) {
+        yawGain = D_800981A0[mode][0];
+        pitchGain = D_800981A0[mode][1];
+        limitY = D_800981A0[mode][2];
+        limitP = D_800981A0[mode][3];
+        if (D_800C35EA[0] == 1) {
+            yawGain = pitchGain = 1.0f;
+            limitY = limitP = 5.0f;
+        }
+        if (state->fade[slot] > 0) {
+            blend = 2;
+            weight = 10 - state->fade[slot];
+            weight /= 10;
+            if (!blocked)
+                weight = 1.0f - weight;
+        } else if (state->hold[slot] && state->hold[slot] < 10) {
+            blend = 1;
+            weight = 10 - state->hold[slot];
+            weight /= 10;
+        }
+        if (blend == 1) {
+            yawGain += (1.0f - yawGain) * weight;
+            pitchGain += (1.0f - pitchGain) * weight;
+        }
+        if (fixed) {
+            if (yaw > 90 && state->yaw[slot] < -90)
+                state->yaw[slot] += 360;
+            else if (yaw < -90 && state->yaw[slot] > 90)
+                state->yaw[slot] -= 360;
+        }
+        yawDelta = (yaw - state->yaw[slot]) * yawGain;
+        pitchDelta = (pitch - state->pitch[slot]) * pitchGain;
+        if (blend) {
+            yaw = state->yaw[slot] + yawDelta;
+            pitch = state->pitch[slot] + pitchDelta;
+        } else {
+            SMOOTH(state->yawStep[slot], yawDelta, limitY);
+            SMOOTH(state->pitchStep[slot], pitchDelta, limitP);
+            yaw = state->yawStep[slot] + state->yaw[slot];
+            pitch = state->pitchStep[slot] + state->pitch[slot];
+        }
+        if (!fixed)
+            LIMIT(NULL, NULL);
+    } else {
+        yaw = state->yaw[slot];
+        pitch = state->pitch[slot];
+    }
+    if (!(mask & 1))
+        yaw = baseYaw;
+    if (!(mask & 2))
+        pitch = basePitch;
+    if (override) {
+        blend = 0;
+        yaw = forcedYaw;
+        pitch = forcedPitch;
+    }
+    if (!D_800C3FFA)
+        AIM_ACTOR[0x2CA] = (s32)(yaw * D_8009865C);
+    adjustedYaw = state->yawOffset[slot] + yaw;
+    adjustedPitch = state->pitchOffset[slot] + pitch;
+    switch (axis) {
+    case 0:
+        func_150A8050(from, 0, 0, roll);
+        func_150A8050(to, -adjustedPitch, adjustedYaw, 0);
+        break;
+    case 2:
+        func_150A8050(from, 0, 0, -adjustedPitch);
+        func_150A8050(to, roll, adjustedYaw, 0);
+        break;
+    case 1:
+        func_150A8050(from, 0, 0, adjustedPitch);
+        func_150A8050(to, roll, adjustedYaw, 0);
+        break;
+    case 3:
+        func_150A8050(from, 0, 0, -adjustedPitch);
+        func_150A8050(to, -adjustedYaw, roll, 0);
+        break;
+    }
+    func_150A7A48(from, to, rotation);
+    func_150A7A48(rotation, basis, result);
+    result[3][0] = source[3][0];
+    result[3][1] = source[3][1];
+    result[3][2] = source[3][2];
+    if (blend) {
+        /* Retail measures rows but normalizes columns before quaternion interpolation. */
+        bcopy(source, from, 64);
+        bcopy(result, to, 64);
+#define LENGTH(m)                                                                                            \
+    sqrtf(m[column][0] * m[column][0] + m[column][1] * m[column][1] + m[column][2] * m[column][2])
+        for (column = 0; column < 3; column++) {
+            length = LENGTH(source);
+            scale[column] = length;
+            inverseLength = 1.0f / length;
+            for (row = 0; row < 3; row++)
+                from[row][column] = source[row][column] * inverseLength;
+            length = LENGTH(result);
+            inverseLength = 1.0f / length;
+            for (row = 0; row < 3; row++)
+                to[row][column] = result[row][column] * inverseLength;
+        }
+        func_15049CB8(to, quatTo);
+        func_15049CB8(from, quatFrom);
+        func_15049C40(quatTo, quatFrom);
+        func_15049EDC(quatTo, quatFrom, weight, quat);
+        func_1504A140(quat, &result[0][0]);
+    } else {
+        scale[0] = 1;
+        scale[1] = 1;
+        scale[2] = 1;
+    }
+    /* Relative mode composes the rotation directly with the original matrix. */
+    if (relative) {
+        func_150A7A48(rotation, source, from);
+        bcopy(from, source, 64);
+    } else {
+        bcopy(result, source, 64);
+        if (blend) {
+            RESTORE(0);
+            RESTORE(1);
+            RESTORE(2);
+        }
+    }
+    state->yaw[slot] = yaw;
+    state->pitch[slot] = pitch;
+    if (!D_800BEAC0 && !D_800BEA0C && state->fade[slot] > 0)
+        state->fade[slot]--;
+    if (!missing)
+        state->hold[slot] = 40;
+    /* Reuse the loop counter for the per-tick offset decay. */
+    column = D_800BE9E4 * 10;
+    DECAY(state->yawOffset[slot]);
+    DECAY(state->pitchOffset[slot]);
+}
+#undef DOT
+#undef ANGLES
+#undef LIMIT
+#undef RESET
+#undef SMOOTH
+#undef RESTORE
+#undef DECAY
+#undef PROJECT
+#undef LENGTH
+#undef AIM_ACTOR
+#undef AIM_MATRICES
+
+
+
+u8 *func_15039A54(s32 arg0, s32 arg1) {
+    return D_80098068 + (arg1 * 0x18);
+}
+
+
 
 /* Apply ordinary actor bounds, retaining the resolved six-float record. */
 f32 *func_15039A78(f32 *first, f32 *second,

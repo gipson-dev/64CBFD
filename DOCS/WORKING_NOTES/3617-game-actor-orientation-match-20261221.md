@@ -1,0 +1,12 @@
+# 3617. Actor orientation and matrix blending, 2026-12-21
+
+The two callers in `generated_64120.c` pass 13 arguments to `func_15038620` and ignore the return value. The function and the phase wrapper's pointer type now return void. The routine resolves a focus or an angle override, tracks yaw and pitch in three independent slots and applies the selected basis rotation. A transition measures row lengths, normalizes columns and interpolates quaternions. Relative mode composes the rotation with the original matrix.
+
+## Verification
+
+- The US slot begins at ROM offset `0x65AD0`. IDO generated a 616-byte frame and 1,297 words. Of these, 267 matched at the same positions before scheduling. The 863 checked rows include four omissions. The derivation forwards the missing-angle constant, removes redundant spill traffic, reorders the normalization loop and preloads relative mode in a delay slot. It checks the compact payload and relocation fingerprints without reading the retail image.
+- The resulting 1,293 words match all 5,172 retail bytes. All 18 neighboring functions retained their payloads and relocations, including the 588-byte phase caller `func_15036CE8` and the 1,892-byte caller `func_15036F34`.
+- Tools commit `c1e0c2c9` contains the schedule and two replay checks. The unguarded MIPS candidate passed 8,192 comparisons covering all 27 call sites. The harness uses the game angle, matrix and quaternion code, controls the override and bounds responses and models the 64-byte copies. The 32-bit native UBSan runs at -O0 and -O2 each consumed a 3,382,664-byte trace of 2,048 cases, checking helper arguments and final state.
+- GCC warns that direction components and blend weight may be uninitialized. The native fixture checks that the axis is 0 through 3, as supplied by both callers. Both nonzero blend paths assign weight before use. The tests do not establish behavior for invalid indices or live gameplay.
+- The independently predicted ELF, isolated Make and production agree on SHA-256 `214b829d039c8fb714996f2f97273350042f70614382284cab8d98a7c74512bc`. The comparison accounts for 15 symbol-table permutations. All 5,914 other functions kept their addresses and bytes. The audit covered 1,455 objects and 189,088 protected bytes across 720 owners. Only the edited source rebuilt after verifying the ledger append and restoring its prior timestamp.
+- The production recount gives 5,502 / 5,510 overall and 4,829 / 4,837 Game. Eight differences remain, all in Game. No host-port files changed.
