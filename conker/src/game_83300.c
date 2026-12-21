@@ -27,7 +27,7 @@ void func_15094AB8(Vtx *, s16 *, s32, f32, s32, s32);
 s32 func_15055E50(s32 arg0, s32 arg1);
 s32 func_150562FC();
 void func_15056A00(void *, u8, u8);
-s32 func_15056B08(s32 arg0);
+void func_15056B08(struct127 *actor);
 void func_150597FC(struct127 *);
 void func_15059C84(struct127 *);
 void func_1505A770(struct127 *);
@@ -398,10 +398,515 @@ void func_15056A00(void *inputActor, u8 magnitude, u8 row) {
         actor->unk244 = animation;
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15056B08.s. */
-s32 func_15056B08(s32 arg0) {
-    return 0;
+extern f32 D_80099450, D_80099454, D_80099458, D_8009945C, D_80099460, D_80099464;
+s32 func_1507BB28(s32, s32);
+s32 func_150229E4(struct127 *);
+void func_1507BC14(struct127 *);
+void func_15047390(f32[4][4], f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_1504C9E4(struct127 *, s8, u8);
+u8 func_15059B54(struct127 *, u16);
+f32 sqrtf(f32);
+typedef struct {
+    s16 x, y, z;
+    u16 radius;
+} MotionPoint;
+#define MOTION_PATH(i) ((MotionPoint *)D_800D2104[i])
+extern f32 D_800CC2E4;
+extern f32 D_800CC2EC;
+
+/* Update scripted movement, select nearby targets and steer toward a
+ * tracked actor or a waypoint. Path entry zero holds the bounds. */
+void func_15056B08(struct127 *actor) {
+    f32 goalX, goalZ, goalY;
+    MotionPoint *point;
+    f32 rangeSquared, distance;
+    u8 targetIndex;
+    f32 acceleration, deceleration;
+    u8 turnAmount;
+    f32 speed;
+    u16 turnLimit;
+    u8 headTurnRate;
+    u8 mode;
+    f32 travel;
+    f32 horizontalSquared;
+    f32 arrivalRadius;
+    u8 checkPath;
+    struct124 *settings;
+    f32 deltaX[1], deltaZ, triggerRadius;
+    f32 leadX, leadZ, leadY;
+    s32 canTrigger;
+    u16 bearing, cooldown;
+    u16 flags;
+    s32 useFallback;
+    s32 i, nearestSlot;
+    f32 bestDistance;
+    struct127 *target;
+    f32 playerDistanceSquared;
+    f32 scanDistance;
+    s32 scanWidth;
+    struct127 *candidate;
+    u8 playerSlot;
+    f32 dx, dz;
+    s32 heightUnits;
+    f32 view[4][4];
+    f32 eyeX, eyeZ, eyeY;
+    s32 fieldWidth;
+    f32 offsetX, offsetZ, offsetY;
+    u16 oldHeading, lookHeading;
+    u8 row, animation;
+    u8 pathLength;
+    f32 aimOffset;
+    f32 velocityX, velocityZ, velocityY;
+    f32 pitchLimit, rate, pitch, pitchStep;
+    checkPath = 1;
+    if (actor->unk23A) {
+        actor->unk218 = (struct216 *)func_1507BB28(4, actor->unk23A);
+        actor->unk21C = 0;
+        actor->unk23A = 0;
+    }
+    if (D_800C3638 && func_150229E4(actor))
+        return;
+    if ((actor->unkF4 & 0x1000) && actor->unk28 < D_80099450)
+        actor->unk21C = 0;
+    func_1507BC14(actor);
+    mode = actor->unk223;
+    /* These script variants share steering with chase and patrol. */
+    if (mode == 14 || mode == 15 || mode == 16)
+        mode = 1;
+    if (mode == 17)
+        mode = 0;
+    if (actor->stunned)
+        return;
+    turnLimit = (u16)((s32)(((actor->unk1E5 << 8) + actor->unk1E7) * D_800CC264) / 100);
+    headTurnRate = actor->unk1E6;
+    if (D_800D2108[actor->unk13F] == 0) {
+        actor->xz_velocity = 0.0f;
+        func_1505841C(actor, 0.0f);
+        return;
+    }
+
+    settings = D_800D1C90[actor->id];
+    if (actor->unk23D == 0xFF) {
+        rangeSquared = D_80099454;
+    } else {
+        rangeSquared = (f32)(actor->unk23D * 8);
+        rangeSquared = rangeSquared * rangeSquared;
+    }
+    point = MOTION_PATH(actor->unk13F);
+    if (point->radius != 0) {
+        goalX = (f32)point->x - actor->x_position;
+        goalZ = (f32)point->z - actor->z_position;
+    }
+    if ((actor->unk25C & 4) && !(actor->unk25C & 1) && ((mode == 1) || (mode == 3))) {
+        actor->unk21C = 0;
+    }
+    if ((actor->unk25C & 1) && ((mode == 0) || (mode == 5))) {
+        if (func_1505693C(actor, (s32)actor->pad259[2]) != 0) {
+            actor->unk218 = (struct216 *)func_1507BB28(1, (s32)actor->unk233);
+            actor->unk21C = 0;
+            actor->unkA8 = actor->pad259[2] | 0x80;
+            actor->unk222 = actor->pad259[2];
+        }
+    }
+    if (actor->pad259[1])
+        actor->unk44 = (u32)actor->pad259[1];
+    if ((mode == 1) || (mode == 0xC) || (mode == 2) || (mode == 3) || (mode == 9) || (mode == 0xA) ||
+        ((mode == 6) && !(actor->unk22C & 1))) {
+        targetIndex = actor->unk222;
+        target = &D_800CC2D0[targetIndex];
+        goalX = target->x_position;
+        goalZ = target->z_position;
+        goalY = target->y_position;
+        /* Lead a moving target using its current heading. */
+        if (actor->unk223 == 0x10) {
+            leadZ = func_1505A72C(target, actor);
+            leadX = target->xz_velocity * (leadZ / (f32)(u32)actor->unk231);
+            func_1505A184(target->unk76, leadX, 0.0f, &leadX, &leadZ, &leadY);
+            goalX += leadX;
+            goalZ += leadZ;
+        }
+        deltaX[0] = goalX - actor->x_position;
+        deltaZ = goalZ - actor->z_position;
+        distance = sqrtf((deltaX[0] * deltaX[0]) + (deltaZ * deltaZ));
+        if ((mode == 1) && (actor->unk44 > 1.0f) && (sqrtf(rangeSquared) < (distance * D_80099458))) {
+            actor->unk21C = 0;
+        }
+        if (actor->id != 0x16) {
+            if ((mode == 1) && (actor->unk234 != 0) && ((distance < 370.0f) || (actor->id == 0x21)) &&
+                ((s32)targetIndex < 4) && ((actor->xz_velocity > 15.0f) || (actor->id == 0x53))) {
+                if (target->unk31C != NULL) {
+                    target->unk31C->chased = 0xA;
+                }
+            }
+            if ((mode == 2) && (distance < 470.0f) && ((s32)targetIndex < 4) &&
+                (((actor->unk76 - target->unk76) - 0x4000) & 0x8000)) {
+                if (target->unk31C != NULL) {
+                    target->unk31C->chasing = 6;
+                }
+            }
+        }
+        if (mode != 9) {
+            flags = actor->unk22C;
+            if (mode != 10 && mode != 12)
+                checkPath = 0;
+            if ((flags & 0x80) &&
+                (fabsf((actor->y_position - actor->unk28) - (target->y_position - target->unk28)) > 30.0f)) {
+                actor->unk21C = 0;
+            }
+            if (actor->unk223 != 0xF) {
+                if (func_1505693C(actor, (s32)actor->unk222) == 0) {
+                    actor->unk21C = 0;
+                }
+            }
+            if ((u16)actor->unk22E != 0) {
+                triggerRadius = 0.0f;
+            } else {
+                if (actor->unk236 == 0) {
+                    triggerRadius = (f32)(actor->pad23C * 8);
+                } else if (actor->unk236 == 0xFF) {
+                    triggerRadius = D_8009945C;
+                } else {
+                    triggerRadius = (f32)(actor->unk236 * 8);
+                }
+            }
+            if (((mode == 1) || (mode == 6) || (mode == 0xA)) && (actor->unk234 != 0) &&
+                (distance < triggerRadius)) {
+                canTrigger = 1;
+                if ((actor->id == 8) && (triggerRadius < fabsf(actor->y_position - target->y_position))) {
+                    canTrigger = 0;
+                }
+                if (actor->pad22A != 0) {
+                    triggerRadius = ((f32)(u32)actor->pad22A * 8.0f);
+                    if ((D_800C3E78 != 0) &&
+                        (fabsf(actor->y_position - *D_800CC2E8) < triggerRadius)) {
+                        canTrigger = 0;
+                    }
+                }
+                if (canTrigger != 0) {
+                    bearing = func_1505A630(deltaX[0], -deltaZ, 0);
+                    if ((actor->unk237 != 0) &&
+                        (((((s32)(actor->unk76 - bearing) >> 8) + ((s32)actor->unk237 / 2)) & 0xFF) <
+                         (s32)actor->unk237)) {
+                        actor->unk218 = (struct216 *)func_1507BB28(2, (s32)actor->unk234);
+                        actor->unk21C = 0;
+                    }
+                }
+            }
+        }
+    }
+    if (checkPath != 0) {
+        cooldown = (u16)actor->unk22E;
+        if (actor->unk235 != 0) {
+            useFallback = 0;
+        } else {
+            useFallback = 1;
+        }
+        if (cooldown != 0) {
+            if ((s32)D_800BE9A0 >= (s32)cooldown) {
+                actor->unk22E = 0;
+            } else {
+                actor->unk22E = cooldown - D_800BE9A0;
+            }
+        }
+        if (actor->unk241 != 0) {
+            /* Keep a one-based slot so zero can mean no candidate. */
+            nearestSlot = 0;
+            candidate = D_800CC2D0;
+            i = 0;
+            bestDistance = (f32)(actor->unk23F * 8);
+            do {
+                if ((candidate->interaction_state != 0) && (actor->unk240 == candidate->id) &&
+                    (candidate->unk2FA != 0)) {
+                    dx = candidate->x_position - actor->x_position;
+                    dz = actor->z_position - candidate->z_position;
+                    scanDistance = sqrtf((dx * dx) + (dz * dz));
+                    if (scanDistance < bestDistance) {
+                        scanWidth = (s32)(settings->unk17 * 3) / 2;
+                        bearing = func_1505A630(dx, dz, 0) >> 8;
+                        if ((((((s32)actor->unk7A >> 8) - bearing) +
+                              (scanWidth / 2)) &
+                             0xFF) < scanWidth) {
+                            nearestSlot = i + 1;
+                            bestDistance = scanDistance;
+                        }
+                    }
+                }
+                i += 1;
+                candidate++;
+            } while (i != 0x19);
+            if (nearestSlot != 0) {
+                actor->unk218 = (struct216 *)func_1507BB28(0, (s32)actor->unk241);
+                actor->unk21C = 0;
+                actor->unk222 = nearestSlot - 1;
+                actor->unkA8 = nearestSlot + 0x7F;
+                actor->unk22E = 5;
+                if (actor->unk242 != 0) {
+                    target = &D_800CC2D0[nearestSlot];
+                    /* nearestSlot is one-based. Resolve the paired script with the
+                     * selected actor as the current resource owner. */
+                    D_800D154C = target - 1;
+                    target[-1].unk218 = (struct216 *)func_1507BB28(0, (s32)actor->unk242);
+                    target[-1].unk21C = 0;
+                    target[-1].unk222 = (u8)D_800C3E78;
+                    D_800D154C = actor;
+                }
+            }
+        }
+        if (((u16)actor->unk22E == 0) && (mode != 4) && (mode != 7) &&
+            (((useFallback == 0) && (actor->unk235 != 0)) ||
+             ((useFallback == 1) && (actor->unk233 != 0) && !(actor->unk25C & 4)))) {
+            if ((f32)(u32)((u8 *)settings)[0x18] <= actor->xz_velocity) {
+                if (func_1505693C(actor, 0) != 0) {
+                    playerSlot = 0;
+                    dx = D_800CC2E4 - (f32)(s16)actor->pad1A4;
+                    dz = (f32) * (s16 *)&actor->pad1A8 - D_800CC2EC;
+                    if ((actor->id == 0x9E) && (actor->unk2E4 == 0)) {
+                        rangeSquared = D_80099460;
+                    }
+                    playerDistanceSquared = (dx * dx) + (dz * dz);
+                    if ((playerDistanceSquared < rangeSquared) && (playerDistanceSquared < D_80099464)) {
+                        if (func_1505693C(actor, 0) != 0) {
+                            heightUnits = actor->unk229;
+                            if (heightUnits == 0xFF) {
+                                scanDistance = sqrtf(rangeSquared);
+                            } else {
+                                scanDistance = (f32)(u32)heightUnits * 8.0f;
+                            }
+                            if ((D_800C3E78 != 0) &&
+                                ((heightUnits == 0) ||
+                                 (fabsf(actor->y_position - *D_800CC2E8) < scanDistance))) {
+                                /* This actor uses a projected view instead of a heading test. */
+                                if (actor->id == 0x9E) {
+                                    func_1505A184(actor->unk7A, 9000.0f, actor->unkB8, &eyeX, &eyeZ, &eyeY);
+                                    aimOffset = eyeX + actor->x_position;
+                                    eyeX = aimOffset;
+                                    distance = eyeZ + actor->z_position;
+                                    eyeZ = distance;
+                                    deltaZ = eyeY + actor->y_position;
+                                    eyeY = deltaZ;
+                                    func_15047390(view, actor->x_position, actor->y_position,
+                                                  actor->z_position, aimOffset, deltaZ, distance, 0.0f, 1.0f,
+                                                  0.0f);
+                                    if (func_15049440(view, D_800CC2E4, *D_800CC2E8, D_800CC2EC, 80.0f, 80.0f,
+                                                      0.0f, 4000.0f, 320.0f, 320.0f) != 0) {
+                                        playerSlot = 1;
+                                    }
+                                } else {
+                                    fieldWidth = settings->unk17;
+                                    if (useFallback == 0) {
+                                        /* The widened cone can exceed one byte. */
+                                        fieldWidth *= 3;
+                                    }
+                                    bearing = func_1505A630(dx, dz, 0) >> 8;
+                                    if (((((((s32)actor->unk7A >> 8) + actor->unk2CA) -
+                                           bearing) +
+                                          ((s32)fieldWidth / 2)) &
+                                         0xFF) < (s32)fieldWidth) {
+                                        playerSlot = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    /* Read the stack byte again after selecting the script. */
+                    if (*(u8 *)&playerSlot != 0) {
+                        if (useFallback == 0) {
+                            actor->unk218 = (struct216 *)func_1507BB28(3, (s32)actor->unk235);
+                        } else {
+                            actor->unk218 = (struct216 *)func_1507BB28(1, (s32)actor->unk233);
+                        }
+
+                        actor->unk21C = 0;
+                        i = playerSlot;
+                        actor->unk222 = i - 1;
+                        actor->unkA8 = i + 0x7F;
+                    }
+                }
+            }
+        }
+        if (mode != 9) {
+            if ((mode == 6) || (mode == 0xC)) {
+                target = &D_800CC2D0[actor->unk222];
+                goalX = target->x_position;
+                goalZ = target->z_position;
+                goalY = target->y_position;
+            } else {
+                point = MOTION_PATH(actor->unk13F) + actor->unk21E;
+                goalX = (f32)point[1].x;
+                goalZ = (f32)point[1].z;
+                goalY = (f32)point[1].y;
+            }
+            if ((mode == 5) || (mode == 6)) {
+                if ((mode == 6) && (actor->unk22C & 1)) {
+                    actor->unk86 = (u8)((s32)D_800CC2D0[actor->unk222].unk7A >> 8);
+                }
+                actor->unk86 += actor->unk257;
+                offsetX = (f32)(u32)actor->unk258 * 16.0f;
+                func_1505A184((actor->unk86 << 8) & 0xFFFF, offsetX, 0.0f, &offsetX, &offsetZ, &offsetY);
+                goalX += offsetX;
+                goalZ += offsetZ;
+            }
+        }
+    }
+    speed = actor->unk44;
+    if ((mode != 7) && (mode != 8)) {
+        goalX = goalX - actor->x_position;
+        goalZ = actor->z_position - goalZ;
+        goalY = actor->y_position - goalY;
+        if ((mode == 6) && (actor->unk22C & 1) && ((fabsf(goalZ) + fabsf(goalX)) < 100.0f)) {
+            speed = 0.0f;
+            target = &D_800CC2D0[actor->unk222];
+            goalX = target->x_position - actor->x_position;
+            goalZ = actor->z_position - target->z_position;
+            actor->unk78 = func_1505A630(goalX, goalZ, 0);
+        } else if (speed >= 0.5f && !(actor->unkF4 & 0x40)) {
+            actor->unk78 = func_1505A630(goalX, goalZ, 0);
+        }
+    }
+    acceleration = (f32)(u32)actor->unk247 / 10.0f;
+    horizontalSquared = (goalX * goalX) + (goalZ * goalZ);
+    travel = horizontalSquared;
+    if (actor->unk22C & 8) {
+        travel = horizontalSquared + (goalY * goalY);
+    }
+    /* Convert the squared separation to distance for the arrival tests. */
+    travel = sqrtf(travel);
+    if ((mode != 4) && (mode != 7) && (mode != 8)) {
+        oldHeading = actor->unk76;
+        if (mode == 2) {
+            actor->unk78 = actor->unk78 ^ 0x8000;
+            if (!(actor->unkF4 & 0x4000)) {
+                actor->unk78 = actor->unk78 + ((u32)((((s32)actor->unk21C / 100) & 0x20) - 0x10) << 8);
+            }
+        }
+        if (actor->unk223 == 0x11) {
+            actor->unk78 += (u32)((((s32)actor->unk21C / 100) & 0x10) - 8) << 9;
+        }
+        if ((actor->unkF4 & 0x200) && (*(f32 *)&actor->unk1F4 < 3.0f)) {
+            turnLimit = 0;
+            headTurnRate = 0;
+        }
+        arrivalRadius = (f32)(actor->unk23E * 8);
+        turnAmount = func_15059B54(actor, turnLimit);
+        if (mode != 0xD) {
+            animation = (u8)actor->unk24F;
+            if ((animation != 0) && ((mode != 0) || (arrivalRadius < travel))) {
+                row = animation - 1;
+                if ((s32)((u8 *)D_80099A3C)[row * 10] < (turnAmount & 0xFF)) {
+                    actor->unk76 = oldHeading;
+                    func_15056A00(actor, turnAmount, row);
+                }
+            }
+        }
+        if (mode == 0xD) {
+            turnLimit = 0;
+            headTurnRate = 0;
+        }
+        if (((s32)((u8 *)settings)[0x19] < (s32)turnAmount) && (mode != 2)) {
+            speed = 0.0f;
+            if ((actor->unk24A != 0) && (actor->xz_velocity > 15.0f)) {
+                actor->unk218 = (struct216 *)func_1507BB28(6, actor->unk24A & 0xFF);
+                actor->unk21C = 0;
+                actor->unk222 = 0;
+            }
+        }
+        if (((mode == 0) || (mode == 0xA)) && (travel < arrivalRadius)) {
+            pathLength = D_800D2108[actor->unk13F] - 1;
+            if (actor->unk21F != 0) {
+                pathLength = actor->unk21F;
+            }
+            if (actor->unk22C & 4) {
+                i = actor->unk21E & 0xFF;
+                actor->x_position = (f32)MOTION_PATH(actor->unk13F)[i + 1].x;
+                actor->unk1FC |= 8;
+                actor->z_position = (f32)MOTION_PATH(actor->unk13F)[i + 1].z;
+                if (actor->unk22C & 8) {
+                    actor->y_position = (f32)MOTION_PATH(actor->unk13F)[i + 1].y;
+                }
+            }
+            if (!(actor->unkF4 & 0x10)) {
+                actor->unk21C = 0;
+            }
+            /* The cursor wraps as a byte before the path-length remainder. */
+            actor->unk21E += actor->unk221;
+            actor->unk21E += pathLength;
+            actor->unk21E %= pathLength;
+            if (actor->unk21E < actor->unk220)
+                actor->unk21E = actor->unk220;
+        }
+        lookHeading = actor->unk78;
+        if (actor->unkF4 & 0x20000) {
+            target = &D_800CC2D0[actor->unk222];
+            lookHeading = func_1505A630(target->x_position - actor->x_position,
+                                        actor->z_position - target->z_position, 0);
+        }
+        turnAmount = func_150599C8(actor, headTurnRate, lookHeading);
+        deceleration = (f32)(u32)actor->unk248 / 10.0f;
+        if ((actor->unk3A != 0) && (actor->unk28 == 0.0f) && !(actor->unk3A & 3 & D_800D1548)) {
+            actor->unk84.uh = 0xFF;
+            actor->y_velocity = (f32)actor->unk3A;
+        }
+        if (actor->unkF4 & 1) {
+            speed = 0.0f;
+        }
+        if ((actor->unk22C & 0x10) && (actor->unk28 == 0.0f)) {
+            speed = 0.0f;
+            acceleration = 1.0f;
+        }
+        if (actor->interaction_state == 1) {
+            actor->unk44 = speed;
+            return;
+        }
+        if (actor->unkF4 & 0x80000) {
+            aimOffset = goalY + 70.0f;
+            if (D_800BE9F0 == 0x26) {
+                aimOffset = aimOffset - (45.0f * actor->y_scale);
+            }
+            func_1504C9E4(actor, (s8)((s16)func_1505A630(sqrtf(horizontalSquared), aimOffset, 0) / 200), 0U);
+        } else if (actor->unk1D1 != 0) {
+            func_1504C9E4(actor, 0, 0U);
+        }
+        if (actor->unkF8 & 0x40000) {
+            speed = actor->unk44;
+            func_1505A184(actor->unk78, speed, 0.0f, &velocityX, &velocityZ, &velocityY);
+            if (speed < 1.0f || (((oldHeading - actor->unk78) + 0x4000) & 0x8000))
+                rate = deceleration;
+            else
+                rate = acceleration;
+            func_1505A250(velocityX, velocityZ, rate, (f32 *)&actor->pad174, (f32 *)&actor->pad178);
+            actor->unk76 = func_1505A630(*(f32 *)&actor->pad174, -*(f32 *)&actor->pad178, 0);
+            dx = *(f32 *)&actor->pad174;
+            dz = *(f32 *)&actor->pad178;
+            actor->xz_velocity = 2.0f * sqrtf((dx * dx) + (dz * dz));
+        } else {
+            func_1505A3A8(speed, actor, acceleration, deceleration, (u8)(s32)turnAmount);
+        }
+
+    } else {
+        func_150599C8(actor, actor->unk1E6, actor->unk78);
+        actor->unk76 = actor->unk78;
+        actor->xz_velocity = speed;
+    }
+    func_1505841C(actor, acceleration);
+    if ((actor->unk22C & 8) && !(actor->unk1FC & 8)) {
+        pitch = (f32)(u32)func_1505A630(sqrtf(horizontalSquared), goalY, 0) * 0.0054931640625f;
+        if (pitch > 180.0f) {
+            pitch = pitch - 360.0f;
+        }
+        pitchStep = (pitch - actor->unkB8) * 0.25f;
+        pitchLimit = (f32)(u32)turnLimit * 0.0054931640625f;
+
+        if (pitchLimit < pitchStep) {
+            pitchStep = pitchLimit;
+        }
+        if (pitchStep < -pitchLimit) {
+            pitchStep = -pitchLimit;
+        }
+        actor->unkB8 = actor->unkB8 + pitchStep;
+    }
 }
+#undef MOTION_PATH
+
 // Matched with guarded floating-point and global-load register normalization.
 void func_1505841C(struct127 *arg0, f32 arg1) {
     struct197 *temp_v0_2;

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor steering - 2026-12-21
+
+[Note 3619](WORKING_NOTES/3619-game-actor-steering-match-20261221.md) covers the guarded 1,605-word match for `func_15056B08`. Overall, 5,504 / 5,510 functions match (99.89%), including 4,831 / 4,837 in Game (99.88%). Six Game differences remain.
+
 ## Actor script queries - 2026-12-21
 
 [Note 3618](WORKING_NOTES/3618-game-actor-script-query-match-20261221.md) covers `func_15099C14` and both dispatch tables. The full 1,571-word slot matches. Overall, 5,503 / 5,510 functions match (99.87%), including 4,830 / 4,837 in Game (99.86%). Seven Game differences remain.
