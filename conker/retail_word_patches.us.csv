@@ -78180,3 +78180,42 @@ generated_F5800,func_150C8DB8,0xB8C,0x8FB20084,0x8FB20094,-,-,Bind ring projecti
 generated_F5800,func_150C8DB8,0xB90,0x8D4C0024,0x8D8E0024,-,-,Bind ring projection literals and normalize strip scheduling and temporary registers,,,false
 generated_F5800,func_150C8DB8,0xB94,0x024C082A,0x024E082A,-,-,Bind ring projection literals and normalize strip scheduling and temporary registers,,,false
 generated_F5800,func_150C8DB8,0xB98,0x5420FEE2,0x5420FEE1,-,-,Bind ring projection literals and normalize strip scheduling and temporary registers,,,false
+generated_197C20,func_1516AA70,0x50,0x100002F9,0x100002FA,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x78,0x50410276,0x50410277,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x80,0x100002EA,0x100002EB,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xA0,0x100002E2,0x100002E3,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAC,0x102002DF,0x102002E0,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A6CD8,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xBC,0x8C390004,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A6CD8,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x16C,0x100002AF,0x100002B0,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x328,0x10000240,0x10000241,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x460,0x156001F2,0x156001F3,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x468,0x100001F0,0x100001F1,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x558,0x15A001B4,0x15A001B5,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x588,0x100001A8,0x100001A9,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x590,0x100001A6,0x100001A7,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x740,0x1100013A,0x1100013B,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0x89C,0x110000E3,0x110000E4,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xA30,0x1560007E,0x1560007F,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xA38,0x1100007C,0x1100007D,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xA48,0x10000078,0xA20D0015,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xA4C,0xA20D0015,0x10000078,-,-,Bind text state table and normalize advance delay and closing alpha temporary,0x00000000,-,false
+generated_197C20,func_1516AA70,0xAB0,0x24020001,0x240C0001,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAC4,0x44C2F800,0x44CCF800,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAD0,0x4442F800,0x444CF800,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAD8,0x30420078,0x318C0078,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xADC,0x50400013,0x51800013,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAE0,0x44024000,0x440C4000,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAE8,0x24020001,0x240C0001,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAF0,0x44C2F800,0x44CCF800,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xAFC,0x4442F800,0x444CF800,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB04,0x30420078,0x318C0078,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB08,0x14400005,0x15800005,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB10,0x44024000,0x440C4000,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB1C,0x00411025,0x01816025,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB24,0x2402FFFF,0x240CFFFF,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB28,0x44024000,0x440C4000,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB30,0x0440FFFB,0x0580FFFB,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB3C,0xA202001B,0xA20C001B,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB40,0xA202001C,0xA20C001C,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false
+generated_197C20,func_1516AA70,0xB48,0xA202001D,0xA20C001D,-,-,Bind text state table and normalize advance delay and closing alpha temporary,,,false

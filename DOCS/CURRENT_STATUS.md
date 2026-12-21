@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Text window update - 2026-12-21
+
+[Note 3599](WORKING_NOTES/3599-game-text-window-tick-match-20261221.md) covers `func_1516AA70`. IDO matches 642 words at their original positions. The linked callback matches all 787 words after 39 guarded adjustments including one insertion. Production matches 5,484 / 5,510 (99.53%) overall and 4,811 / 4,837 (99.46%) in Game. All 26 remaining differences are in Game.
+
 ## Ring renderer - 2026-12-21
 
 [Note 3598](WORKING_NOTES/3598-game-ring-renderer-match-20261221.md) covers `func_150C8DB8`. The 763-word compiler output matches 276 words at their original positions. The linked renderer matches all 767 words after 358 guarded adjustments including four insertions. Production matches 5,483 / 5,510 (99.51%) overall and 4,810 / 4,837 (99.44%) in Game. All 27 remaining differences are in Game.
