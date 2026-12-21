@@ -2322,7 +2322,7 @@ s32 func_15085DA8(f32);
 void func_1508EC5C(s32, s32);
 s32 func_1508DAEC(s32, s32);
 void func_1508EBF8(s32, s32);
-s32 func_1508CAD8();
+s32 func_1508CAD8(s32, s32, s32, s32, s32, s32);
 f32 func_150ADA68(void);
 void func_1508B3F8(void);
 void func_1504332C(s32, s32, s32, s32);
@@ -3347,9 +3347,273 @@ s32 func_1508CA88() {
     return value;
 }
 
-s32 func_1508CAD8() {
-    return 0;
+extern s8 D_800872D8[];
+extern s32 D_800BE9AC;
+extern f32 D_8009DA6C, D_8009DA70, D_8009DA74, D_8009DA78;
+extern f32 D_8009DA7C, D_8009DA80, D_8009DA84, D_8009DA88;
+u16 func_1505A630(f32, f32, s32);
+f32 func_15144BC8(f32);
+void func_15048758(f32 *);
+void func_150DA5EC(u8 *, f32);
+#define AIM(t, p, o) (*(t *)((u8 *)(p) + (o)))
+#define PLAYER AIM(u8 *, actor, 0x31C)
+#define PAD AIM(u8 *, camera, 0x36C)
+#define TRACK(t, o) AIM(t, D_800D23B0, (o) + slot * 4)
+#define TO_DEGREES 0.0054931640625f
+#if defined(__sgi)
+#define TARGET_BITS (0x10001U << key)
+#else
+#define TARGET_BITS (0x10001U << (key & 31))
+#endif
+
+/* Lead moving targets and steer the actor or its camera toward the filtered position. */
+s32 func_1508CAD8(s32 slot, s32 key, s32 started, s32 expired, s32 lateral, s32 vertical) {
+    u8 *target;
+    f32 dy, dx, dz;
+    f32 lead, weight;
+    f32 heading, current, turn, pitch;
+    f32 demand, distance, offset;
+    f32 stickX;
+    f32 *drive;
+    f32 aspect, height;
+    s32 held, direct, mode;
+    f32 stickY, magnitude;
+    s32 type, useCamera, reset;
+    u8 *camera;
+    f32 charge;
+
+    u8 *actor;
+
+    direct = 1;
+    reset = 0;
+    actor = D_800CC2D0 + slot * 0x32C;
+    aspect = AIM(f32, D_800BE628, 0x70) / AIM(f32, D_800BE628, 0x6C);
+    if (key != -1) {
+        camera = AIM(u8 *, actor, 0x318);
+        useCamera = camera != NULL ? 1 : 0;
+        type = AIM(u8, PLAYER, 0x78);
+        if (type == 9 || type == 0x38 || type == 0x15)
+            useCamera = 0;
+        target = func_1505EEF4(key & 0xFFFF0FFF);
+        if (!target)
+            return 1;
+        held = 0;
+        mode = 0;
+        if (type == 0x24 || type == 0x18 || type == 0x23 || type == 0x41)
+            held = 1;
+        else if (type == 9)
+            mode = 1;
+        else if (type == 0x15 || type == 0x1B || type == 3) {
+            mode = 1;
+            if (type != 0x1B)
+                mode = 3;
+            direct = 0;
+        } else if (type == 0x38)
+            mode = 2;
+        if (type == 3)
+            expired = 0;
+        height = 40.0f;
+        if (AIM(s32, target, 0) == 0x1F) {
+            expired = 0;
+            height = 80.0f;
+        }
+        dx = 0;
+        dz = 0;
+        if (AIM(s16, D_800D23B0, 0x16BC) == 0xB9 || D_800E0BD0 >= 3) {
+            switch (AIM(u8, PLAYER, 0x78)) {
+            default:
+                lead = 0;
+                break;
+            case 0x18:
+            case 0x41:
+                lead = D_8009DA6C;
+                break;
+            case 0x14:
+            case 0x3F:
+                lead = D_8009DA70;
+                break;
+            case 0x1B:
+                lead = D_8009DA74;
+                break;
+            case 0x16:
+                lead = D_8009DA78;
+                break;
+            }
+            if (lead != 0) {
+                dx = AIM(f32, target, 0x14) - AIM(f32, actor, 0x14);
+                dz = AIM(f32, target, 0x1C) - AIM(f32, actor, 0x1C);
+                offset = AIM(f32, target, 0x18) - AIM(f32, actor, 0x18);
+                lead = sqrtf(dx * dx + offset * offset + dz * dz) * lead / AIM(f32, D_800D23B0, 0x16B4);
+                dx = (AIM(f32, target, 0x14) - AIM(f32, target, 0x2C)) * lead;
+                dz = (AIM(f32, target, 0x1C) - AIM(f32, target, 0x34)) * lead;
+            }
+        }
+        if (!expired) {
+            dx = AIM(f32, target, 0x14) + dx - TRACK(f32, 0x17A8);
+            dz = AIM(f32, target, 0x1C) + dz - TRACK(f32, 0x1828);
+        } else {
+            dx = AIM(s16, target, 0x1A4) + dx - TRACK(f32, 0x17A8);
+            dz = AIM(s16, target, 0x1A8) + dz - TRACK(f32, 0x1828);
+        }
+        weight = TRACK(f32, 0x1868) * D_800BE9E4;
+        if (type == 3) {
+            weight = 1;
+            vertical = 0;
+            lateral = 0;
+        }
+        if (weight > 1)
+            weight = 1;
+        TRACK(f32, 0x17A8) += dx * weight;
+        TRACK(f32, 0x1828) += dz * weight;
+        dx = TRACK(f32, 0x17A8) - AIM(f32, actor, 0x14);
+        dz = TRACK(f32, 0x1828) - AIM(f32, actor, 0x1C);
+        distance = sqrtf(dx * dx + dz * dz);
+        if (distance < 1)
+            distance = 1;
+        else {
+            if ((distance < 100 || type == 3) && vertical) {
+                vertical = 0;
+                if (!lateral)
+                    lateral = 50;
+            }
+            pitch = lateral;
+            if (type == 9)
+                pitch *= 1.25f;
+            pitch /= distance;
+            heading = dx;
+            dx -= dz * pitch;
+            dz += heading * pitch;
+        }
+        heading = func_1505A630(dx, -dz, 0) * TO_DEGREES;
+        if (type != 3)
+            current = AIM(f32, PLAYER, 0x16C);
+        else
+            current = AIM(f32, actor, 0x40) - 90.0f;
+        heading = func_15144BC8(heading);
+        turn = func_15144BC8(func_15144BC8(current) - heading);
+        if (turn > 180)
+            turn = -360.0f + turn;
+        if (turn > 45 || turn < -45)
+            reset = 1;
+        if (!expired)
+            dy = AIM(f32, target, 0x18) + height - vertical - TRACK(f32, 0x17E8);
+        else
+            dy = AIM(s16, target, 0x1A6) - (f32)vertical - TRACK(f32, 0x17E8);
+        TRACK(f32, 0x17E8) += dy * weight;
+        heading = func_1505A630(distance, AIM(f32, PLAYER, 0x140) - TRACK(f32, 0x17E8), 0) * TO_DEGREES;
+        current = AIM(f32, PLAYER, 0x170);
+        while (heading > 180)
+            heading -= 360;
+        while (current > 180)
+            current -= 360;
+        pitch = func_15144BC8(current - heading);
+        while (pitch > 180)
+            pitch -= 360;
+        stickX = turn * 8;
+        stickY = pitch * 8;
+        if (stickX < -90)
+            stickX = -90;
+        if (stickX > 90)
+            stickX = 90;
+        if (stickY < -30)
+            stickY = -30;
+        if (stickY > 30)
+            stickY = 30;
+        magnitude = sqrtf(stickX * stickX + stickY * stickY) * 1.5f;
+        demand = magnitude - 20;
+        if (magnitude < 20)
+            demand = 0;
+        demand = -80.0f + demand;
+        if (type == 3) {
+            demand = 35;
+            stickY = 0;
+        }
+        if (direct) {
+            drive = &AIM(f32, PLAYER, 0x90);
+            AIM(f32, PLAYER, 0x16C) -= turn;
+            AIM(f32, PLAYER, 0x170) = heading;
+            func_15048758(&AIM(f32, PLAYER, 0x16C));
+            AIM(f32, PLAYER, 0x174) = AIM(f32, PLAYER, 0x16C);
+            AIM(f32, PLAYER, 0x178) = AIM(f32, PLAYER, 0x170);
+            PLAYER[0x85] = 0;
+            PLAYER[0x86] = 0;
+        } else if (useCamera) {
+            drive = &AIM(f32, camera, 0x1A4);
+            PAD[2] = (s8)(s32)stickX;
+            PAD[3] = (s8)(s32)-stickY;
+        } else {
+            drive = &AIM(f32, PLAYER, 0x90);
+            PLAYER[0x85] = (s8)(s32)stickX;
+            PLAYER[0x86] = (s8)(s32)-stickY;
+        }
+        if (mode) {
+            if (type == 0x1B) {
+                if (demand < -50 && (TRACK(u32, 0x16C0) & TARGET_BITS)) {
+                    AIM(u16, PLAYER, 0x8A) |= 0x2000;
+                    PLAYER[0x8E] = 2U;
+                }
+            } else if (type == 3) {
+                charge = (distance - 136.0f) / 664.0f;
+                if (charge < 0)
+                    charge = 0;
+                charge = sinf((D_800BE9AC & 63) * D_8009DA7C) * D_8009DA80 + charge;
+                if (charge > 1)
+                    charge = 1;
+                charge = charge * D_8009DA84 + D_8009DA88;
+                PLAYER[0x86] = 0;
+                PLAYER[0x85] = 0;
+                AIM(u16, actor, 0x76) -= (s32)(stickX * 16);
+                AIM(u16, actor, 0x7A) = AIM(u16, actor, 0x76);
+                AIM(f32, actor, 0x40) = (s16)(AIM(u16, actor, 0x7A) + 0x4000) * TO_DEGREES;
+                func_150DA5EC(actor, charge);
+            } else if (TRACK(s32, 0x29C) >= 0) {
+                AIM(u16, PLAYER, 0x8A) = 0x2000;
+                if (mode == 1) {
+                    PLAYER[0x8E] = 2U;
+                    if (D_800872D8[D_800E0BD0] < TRACK(s32, 0x29C)) {
+                        AIM(u16, PLAYER, 0x8A) &= 0xDFFF;
+                        PLAYER[0x8E] = 0;
+                    }
+                } else if (mode == 2U) {
+                    if (started)
+                        PLAYER[0x8E] = 10;
+                    else
+                        AIM(u16, PLAYER, 0x8A) &= 0xDFFF;
+                } else
+                    PLAYER[0x8E] = 2U;
+            }
+        } else if (started) {
+            if (held) {
+                AIM(u16, PLAYER, 0x8C) = 0;
+                AIM(u16, PLAYER, 0x8A) = 0;
+            } else {
+                AIM(u16, PLAYER, 0x8C) = 0x2000;
+                PLAYER[0x8F] = 1;
+            }
+        } else if (held) {
+            if (camera)
+                AIM(u16, PAD, 0) |= 0x2000;
+            AIM(u16, PLAYER, 0x8A) = 0x2000;
+            PLAYER[0x8E] = 2U;
+        }
+        AIM(u16, PLAYER, 0x8A) |= 0x10;
+        PLAYER[0x8E] = 1;
+        *drive += (demand - *drive) * 0.125f;
+        if (useCamera)
+            AIM(f32, camera, 0x1A8) = AIM(f32, camera, 0x1A4) * aspect;
+        if (camera)
+            AIM(u16, PAD, 0) |= 0x10;
+    }
+    return reset;
 }
+#undef TARGET_BITS
+#undef TO_DEGREES
+#undef TRACK
+#undef PAD
+#undef PLAYER
+#undef AIM
+
+
 
 extern s32 D_800D23B0;
 extern u8 D_800CC2D0[];

@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Target tracking and steering - 2026-12-21
+
+[Note 3604](WORKING_NOTES/3604-game-target-tracking-match-20261221.md) covers `func_1508CAD8`. The linked routine matches all 862 retail words after 152 guarded adjustments. Production matches 5,489 / 5,510 (99.62%) overall and 4,816 / 4,837 (99.57%) in Game. The 21 remaining differences are in Game.
+
 ## Final sequence event handler - 2026-12-21
 
 [Note 3603](WORKING_NOTES/3603-game-sequence-handler-match-20261221.md) covers `func_15029BB8`. IDO matches 739 of 826 words directly. The linked function matches all 826 after 87 guarded adjustments. Production matches 5,488 / 5,510 (99.60%) overall and 4,815 / 4,837 (99.55%) in Game. All 22 remaining differences are in Game.
