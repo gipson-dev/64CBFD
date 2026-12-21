@@ -31,7 +31,13 @@ s32 func_15056B08(s32 arg0);
 void func_150597FC(struct127 *);
 void func_15059C84(struct127 *);
 void func_1505A770(struct127 *);
-s32 func_1505A9AC();
+void func_1505A9AC(struct127 *, f32);
+void func_15055C88(struct127 *);
+s32 func_1507CD64(struct127 *, s32);
+void func_1513783C(u8 *, u8, s32);
+void func_15060A9C(s32, struct127 *);
+extern f32 D_800994E8, D_800994EC, D_800994F0, D_800994F4, D_800994F8;
+extern f32 D_800994FC, D_80099500, D_80099504, D_80099508;
 s32 func_1505C7D8(void *arg0, s32 arg1);
 s32 func_1505D408();
 s32 func_1505D5D0();
@@ -1071,11 +1077,344 @@ void func_1505A770(struct127 *actor) {
         }
     }
 }
-// a big one, but could be ok
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505A9AC.s. */
-s32 func_1505A9AC() {
-    return 0;
+
+/* Resolve floor contact, fall damage and vertical rebound.
+ * func_1504CB98 passes the floor height from actor offset 0x180. */
+void func_1505A9AC(struct127 *actor, f32 floorY) {
+    f32 clearance;
+    f32 fallLimit;
+    u8 bounceFlags;
+    u8 normalLanding;
+    s32 headingDelta;
+    f32 surfaceDistance;
+    u8 runDelay;
+    s32 fatalEffect;
+    s32 fallAnimation;
+    s32 specialFlags;
+    f32 animationRate;
+    s32 tookDamage;
+    u8 linkedResponse;
+    struct127 *linked;
+    f32 fatalDrop;
+
+    bounceFlags = 0;
+    normalLanding = 1;
+    clearance = actor->y_position - floorY;
+    if (actor->unk31C->pad4F[0] != 0) {
+        if (clearance < 0.0f) {
+            actor->unk1CC = floorY;
+            clearance = 0.0f;
+        }
+        actor->unk28 = clearance;
+        surfaceDistance = (actor->y_position - (actor->unk118 - 34.0f));
+        if (surfaceDistance < 70.0f) {
+            if (actor->y_velocity < 18.0f) {
+                if (actor->y_velocity > -25.0f) {
+                    actor->unk31C->pad4F[0] = 2;
+                }
+                if (surfaceDistance < 0.0f) {
+                    if (actor->y_velocity < -12.0f) {
+                        actor->unk81 = 0;
+                        if (actor->y_velocity < -25.0f) {
+                            actor->xz_velocity *= D_800994E8;
+                            actor->y_velocity = -30.0f;
+                        }
+                        actor->y_velocity *= D_800994EC;
+                    }
+                    actor->gravity = D_800994F0;
+                    return;
+                }
+                if ((actor->y_velocity > 10.0f) && (actor->y_velocity < 25.0f)) {
+                    actor->y_velocity = 10.0f;
+                }
+                actor->gravity = D_800994F4;
+            }
+        }
+    } else {
+        if (actor->unk65 != 0) {
+            if (clearance < 0.0f) {
+                actor->unk1CC = floorY;
+                clearance = 0.0f;
+                actor->y_position = floorY;
+            }
+            actor->unk28 = clearance;
+            return;
+        }
+        if (clearance < 0.0f) {
+            runDelay = 0;
+            if (actor->in_water == 0) {
+                actor->unk137 = 0;
+                actor->gravity = 5.0f;
+            }
+            if (actor->in_water == 0) {
+                actor->unk31C->unk55 = 4;
+            }
+            if (actor->unk28 > 0.0f) {
+                actor->unk31C->pad4F[2] = 1;
+                actor->unk31C->unk31 = 0;
+            }
+            actor->unk100 &= 0xFD;
+            if ((((u32) actor->unk184 >> 0xC) & 0xF) == 1) {
+                if (D_800BE9F0 == 0x14) {
+                    func_1513783C((u8 *) actor, 0xFFU, 1);
+                    func_1507CD64(actor, 8);
+                    return;
+                }
+                func_15055C88(actor);
+                return;
+            }
+            /* Large drops use a separate landing animation and damage path. */
+            fallLimit = 600.0f;
+            if (D_800BE9F0 == 0x43) {
+                fatalDrop = 1000.0f;
+            } else {
+                fatalDrop = fallLimit * 3.0f;
+            }
+            if ((actor->unk1CC - actor->y_position) > fallLimit) {
+                if ((actor->unk31C->unk120 == 0) && (actor->unk31C->unk78 != 1)) {
+                    animationRate = D_800994F8;
+                    actor->unk31C->unk95 = 0;
+                    fatalEffect = 0;
+                    actor->unk31C->pad4F[2] = 2;
+                    specialFlags = 0;
+                    tookDamage = 0;
+                    fallAnimation = 0x30;
+                    if (D_800BE9F0 != 0x29) {
+                        /* Retail masks the equality result, so upper surface bits matter. */
+                        if (((((u32) actor->unk184 >> 0xC) & 0xF) == 2) || ((actor->unk184 == 0x13) & 0x1F)) {
+                            fallAnimation = 0xC8;
+                            func_15060B70(0x1B8, actor);
+                            animationRate = 1.0f;
+
+                        } else {
+                            if (actor->health != 0) {
+                                if (actor->unk31C->unk78 == 0x21) {
+                                    specialFlags = 1;
+                                }
+                                if (actor->id == 0x75) {
+                                    specialFlags |= 2;
+                                }
+                            }
+                            if ((actor->unk1CC < D_800994FC) && (fatalDrop < (actor->unk1CC - actor->y_position))) {
+                                if (!(specialFlags & 2)) {
+                                    actor->health = 0;
+                                    if ((actor->unk184 & 0x1F) != 0xE) {
+                                        func_1513783C((u8 *) actor, 0xFFU, 1);
+                                        fatalEffect = 1;
+                                    }
+                                } else {
+                                    tookDamage = 1;
+                                    if (actor->health != 0) {
+                                        actor->health = actor->health - 1;
+                                    }
+                                }
+                            }
+                            if (specialFlags == 0) {
+                                actor->stunned = 8;
+                                if (actor->health != 0) {
+                                    actor->health = actor->health - 1;
+                                }
+                            }
+                            if (specialFlags & 1) {
+                                animationRate = 1.0f;
+                                fallAnimation = 0x19D;
+                            } else if (specialFlags & 2) {
+                                if (tookDamage != 0) {
+                                    fallAnimation = 0x27;
+                                } else {
+                                    fallAnimation = 9;
+                                }
+                            } else if (actor->health != 0) {
+                                fallAnimation = 0x27;
+                            }
+                            if ((fallAnimation == 0x27) && (actor->unk31C->unk78 == 0x25)) {
+                                fallAnimation = 0x1AA;
+                            }
+                        }
+                    }
+                    if (fatalEffect == 0) {
+                        func_1505E650(actor, fallAnimation, animationRate, 2.0f, 6.0f, 0.0f, 0);
+                    }
+                    actor->stunned = 0;
+                    actor->unk83 = 0xFF;
+                    actor->disable_run = 0xFE;
+                    if (specialFlags != 0) {
+                        actor->unk228 = 0xA;
+                    } else {
+                        actor->unk228 = 0x1E;
+                    }
+                    actor->unk28 = 0.0f;
+                    actor->unk76 = actor->unk7A;
+                    actor->unk100 &= 0x8B;
+                    actor->y_position = floorY;
+                    actor->unkA9 = 0;
+                    actor->y_velocity = -4.0f;
+                    actor->unk1CC = floorY;
+                    if (fatalEffect == 0) {
+                        func_15174690((s32) D_800C3E78, 0, 0x1F, 0, 0x199, 4, 0xAA, 0xFF, 0);
+                        return;
+                    }
+                    func_1507CD64(actor, 8);
+                    return;
+                }
+            }
+            actor->unk1CC = floorY;
+            if (actor->in_water != 0) {
+                actor->y_position = floorY;
+                actor->unk28 = 0.0f;
+                return;
+            }
+            if (actor->stunned == 0) {
+                if ((actor->unk7F == 0) && (actor->xz_velocity < 9.0f)) {
+                    actor->unk76 = actor->unk7A;
+                }
+                headingDelta = ((s32)(actor->unk76 - actor->unk7A) >> 8) & 0xFF;
+                if (headingDelta >= 0x81) {
+                    headingDelta = -headingDelta & 0xFF;
+                }
+                if ((actor->unk7F == 0) && (headingDelta < 0x50)) {
+                    actor->unk7F = 0xA;
+                }
+                if (actor->unkA9 == 2) {
+                    linkedResponse = 0;
+                    if (actor->unk274 != 0) {
+                        /* Linked actors use a one-based slot number. */
+                        linked = &D_800CC2D0[actor->unk274 - 1];
+                        if (linked->unk24C != 0) {
+                            linkedResponse = 1;
+                            linked->unk218 = 0;
+                            linked->unk232 = linked->unk24C;
+                        }
+                    }
+                    actor->xz_velocity = 0.0f;
+                    actor->unk83 = 0xFF;
+                    runDelay = 0xFF;
+                    func_1505E650(actor, 0x4BU, 1.0f, 2.0f, 0.0f, 0.0f, 0);
+                    if ((s32) D_800C3E78 < 4) {
+                        actor->unk31C->unk57 = 1;
+                    }
+                    if (linkedResponse == 0) {
+                        func_15060A9C(0x19, actor);
+                    }
+                } else {
+                    s32 landingAnimation;
+                    landingAnimation = 0;
+                    if ((s32) actor->unk28 > 0) {
+                        if ((actor->unk31C->unk11A != 1) && (actor->unk31C->unk11A != 3) &&
+                            (actor->unk31C->unk4E == 0) &&
+                            ((actor->unk100 & 0x10) || (!(actor->unk100 & 8) &&
+                             (((actor->unk44 == 0.0f) && (actor->unkA8 == 0)) || (actor->unk100 & 4))))) {
+                            if ((actor->unk100 & 0x10) != 0) {
+                                actor->unk83 = 8;
+                                if (!(actor->unk100 & 0x40)) {
+                                    actor->xz_velocity = 0.0f;
+                                    actor->unk83 = 0xD;
+                                    runDelay = 5;
+                                }
+                            } else if (actor->unk100 & 4) {
+                                actor->xz_velocity *= D_80099500;
+                                actor->unk83 = 0x14;
+                            } else {
+                                actor->xz_velocity = 0.0f;
+                                actor->unk83 = 0x10;
+                            }
+                            if ((actor->unk31C->unk78) == 0x21) {
+                                landingAnimation = 0x19D;
+                            } else if ((actor->unk31C->unk78) == 0x25) {
+                                landingAnimation = 0xD8;
+                            } else {
+                                landingAnimation = 0x36;
+                            }
+                        }
+                    }
+                    if (((actor->unk84.uh) == 0x3B) || ((actor->unk84.uh) == 0x3C)) {
+                        u32 surface = actor->unk184 & 0x1F;
+                        runDelay = 0xFE;
+                        normalLanding = 0;
+                        actor->unk83 = 0xFF;
+                        if ((surface == 0xA) || (surface == 0xB) || (surface == 0xC) || (surface == 0xF) || (surface == 0x13)) {
+                            landingAnimation = 0xC8;
+                            func_15060B70(0x1B8, actor);
+                        } else if ((surface == 1) || (surface == 2) || (surface == 7) || (surface == 0x11)) {
+                            landingAnimation = 0xC8;
+                            func_15060B70(0xA7, actor);
+                        } else {
+                            landingAnimation = 0x27;
+                            func_15060B70(0xA7, actor);
+                        }
+                    }
+                    if ((landingAnimation != 0) && !(actor->unk100 & 0x20)) {
+                        func_1505E650(actor, landingAnimation, 1.0f, 2.0f, 0.0f, 0.0f, 0);
+                    }
+                    if (!(actor->unk100 & 0x80)) {
+                        actor->unk100 = 1;
+                    }
+                    if (normalLanding == 0) {
+                        actor->unk100 = 0x90;
+                    }
+                }
+                if ((actor->unk28 > 0.0f) && !(actor->unk100 & 8)) {
+                    if (D_800CC27C != 0) {
+                        if (actor->xz_velocity > 20.0f) {
+                            actor->xz_velocity = 20.0f;
+                        }
+                    } else if (actor->unk110 == 0) {
+                        actor->unk164 = 0.0f;
+                        actor->unk168 = 0.0f;
+                    }
+                    actor->disable_run = runDelay;
+                    if ((actor->unk31C->unk4E == 1) && (actor->y_velocity < -10.0f)) {
+                        bounceFlags = 2;
+                    }
+                }
+                actor->unkA9 = 0;
+            }
+            if (!(actor->unk100 & 8)) {
+                clearance = 0.0f;
+            } else {
+                clearance = D_80099504;
+            }
+            actor->y_position = floorY;
+            if ((actor->stunned == 0) && !(bounceFlags & 2)) {
+                actor->y_velocity = -4.0f;
+            } else {
+                if (actor->unkF4 & 0x80) {
+                    actor->y_velocity = -20.0f;
+                } else {
+                    if (actor->y_velocity > -10.0f) {
+                        actor->y_velocity = 0.0f;
+                    } else {
+                        actor->y_velocity = (actor->y_velocity) * -0.5f;
+                        if (actor->y_velocity > 28.0f) {
+                            actor->y_velocity = 28.0f;
+                        }
+                    }
+                }
+                if (actor->unk109 != 0) {
+                    actor->xz_velocity *= D_80099508;
+                }
+            }
+            actor->unk81 = 0;
+            if ((s32) actor->unk7F < 0xFA) {
+                actor->unk7F = actor->unk7F + 1;
+            }
+            actor->unk100 &= 0x9F;
+        } else {
+            if ((clearance < 1.0f) && (actor->unk28 > 0.0f)) {
+                clearance = 1.0f;
+            }
+        }
+        if (clearance > 20.0f) {
+            actor->unk7F = 0;
+        }
+        if (actor->in_water != 0) {
+            actor->unk1CC = actor->y_position;
+        }
+        actor->unk28 = clearance;
+    }
 }
+
+
 /* Original floor contact preserves the previous actor height for landing response. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505B5F8.s")
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505B9C4.s. */

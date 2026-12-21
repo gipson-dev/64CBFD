@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor landing and fall damage - 2026-12-21
+
+[Note 3600](WORKING_NOTES/3600-game-actor-landing-match-20261221.md) covers `func_1505A9AC`. The linked function matches all 787 words after 38 guarded adjustments. Production matches 5,485 / 5,510 (99.55%) overall and 4,812 / 4,837 (99.48%) in Game. All 25 remaining differences are in Game.
+
 ## Text window update - 2026-12-21
 
 [Note 3599](WORKING_NOTES/3599-game-text-window-tick-match-20261221.md) covers `func_1516AA70`. IDO matches 642 words at their original positions. The linked callback matches all 787 words after 39 guarded adjustments including one insertion. Production matches 5,484 / 5,510 (99.53%) overall and 4,811 / 4,837 (99.46%) in Game. All 26 remaining differences are in Game.
