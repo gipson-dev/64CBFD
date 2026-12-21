@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Multiplayer HUD - 2026-12-21
+
+[Note 3620](WORKING_NOTES/3620-game-multiplayer-hud-match-20261221.md) covers the guarded 1,995-word match for `func_150918EC`. Overall, 5,505 / 5,510 functions match (99.91%), including 4,832 / 4,837 in Game (99.90%). Five Game differences remain.
+
 ## Actor steering - 2026-12-21
 
 [Note 3619](WORKING_NOTES/3619-game-actor-steering-match-20261221.md) covers the guarded 1,605-word match for `func_15056B08`. Overall, 5,504 / 5,510 functions match (99.89%), including 4,831 / 4,837 in Game (99.88%). Six Game differences remain.

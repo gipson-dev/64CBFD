@@ -84425,3 +84425,1084 @@ game_83300,func_15056B08,0x18BC,0x46105082,0x460E4082,-,-,Restore actor steering
 game_83300,func_15056B08,0x18E0,0x46006180,0x46006100,-,-,Restore actor steering register allocation and delay slots,,,false
 game_83300,func_15056B08,0x18E8,0x46006180,0x46006100,-,-,Restore actor steering register allocation and delay slots,,,false
 game_83300,func_15056B08,0x18EC,0xE60600B8,0xE60400B8,-,-,Restore actor steering register allocation and delay slots,,,false
+game_BC510,func_150918EC,0xb8,0x24110001,0x24180400,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbc,0x27A201CE,0x24110001,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc0,0x24030021,0x27A201CE,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc8,0x24180400,0x24030021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x224,0x26380001,0xA4510000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x228,0x26390002,0x26380001,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x22c,0x262E0003,0x26390002,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x230,0xA4510000,0x262E0003,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x28c,0x3C14FD18,0x3C15FD18,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x2e8,0x44159000,0x44149000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x2f8,0x24190001,0x02202025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x2fc,0xA3B90216,0x24190001,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x300,0x02202025,0xA3B90216,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x324,0xAC740000,0xAC750000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x3f4,0x02001025,0x02001825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x3fc,0xAC4F0000,0xAC6F0000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x400,0xAC400004,0xAC600004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x408,0x02001025,0x02002025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x40c,0x2419FF80,0x3C18FB00,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x410,0x3C18FB00,0x2419FF80,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x414,0xAC580000,0xAC990004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x418,0xAC590004,0xAC980000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x44c,0x3C0B0000,0x3C090000,R_MIPS_HI16:D_800873C8,R_MIPS_HI16:D_800873C8,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x450,0x01585021,0x012E4821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x454,0x016E5821,0x01585021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x45c,0x916B0000,0x91290000,R_MIPS_LO16:D_800873C8,R_MIPS_LO16:D_800873C8,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x468,0x000B7940,0x00097940,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x470,0x03205025,0x01E04825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x478,0x01E05825,0x03205025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x49c,0x01D96025,0x01D95825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x4b8,0x02603825,0x02602825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x4bc,0x00153080,0x00143080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x4c0,0x01F5C021,0x01F4C021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x4f0,0x0007CC80,0x0005CC80,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x4f8,0x03003825,0x03002825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x510,0x00062C00,0x00063C00,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x514,0x00057403,0x00077403,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x51c,0x01C02825,0x01C03825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x540,0x02004825,0x02006025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x548,0xAD390000,0xAD990000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x54c,0x04E10019,0x04A10019,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x560,0x00E30019,0x00A30019,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x588,0x00E30019,0x00A30019,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x5cc,0x00A30019,0x00E30019,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x5f8,0x00A30019,0x00E30019,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x624,0x01637823,0x01237823,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x638,0xAD2E0004,0xAD8E0004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x648,0xAC4C0004,0xAC4B0004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x65c,0x02A02825,0x02802825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x73c,0x02A02825,0x02802825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x7a8,0x24140003,0x24150003,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x7e8,0x46009100,0x46120100,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x80c,0x46009100,0x46120100,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x834,0x44153000,0x44143000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x848,0x032E2821,0x032EF821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x84c,0x8CA4031C,0x8FE5031C,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x850,0x8CAF0000,0x8FEF0000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x858,0x90820075,0x90A20075,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x8a8,0x02809025,0x02A09025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x8ec,0x90AE01CA,0x93EE01CA,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x8fc,0x90B8013C,0x93F8013C,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x910,0x808801AE,0x80A801AE,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x950,0x90B8013C,0x93F8013C,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x968,0x306F0010,0x30780010,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x9b0,0x0254001A,0x0255001A,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x9c0,0x016E3823,0x016E9823,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x9c8,0x0007C080,0x0013C080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x9d0,0x03003825,0x03009825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x9e0,0x16800002,0x16A00002,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0x9f0,0x16810004,0x16A10004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa04,0x03B85021,0x03B83821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa08,0x854A01CC,0x84E701CC,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa18,0x000A7880,0x00077880,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa20,0x01E05025,0x01E03825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa2c,0x25EAFFF8,0x25E7FFF8,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa44,0x254AFFFC,0x24E7FFFC,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa60,0x03277021,0x03337021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa6c,0x00153080,0x00143080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa70,0x00CA7021,0x00C77021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xa8c,0x30F80FFF,0x32780FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xaa4,0x0254001A,0x0255001A,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xae4,0x16800002,0x16A00002,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xaf4,0x16810004,0x16A10004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb24,0x01D9C025,0x01D95825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb28,0xAC980004,0xAC8B0004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb34,0x24E7FFB8,0x2673FFB8,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb40,0x306F0010,0x30780010,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb44,0x11E00073,0x13000073,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb48,0x93B90216,0x93AF0216,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb4c,0x17200007,0x15E00007,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb70,0x00047403,0x0004CC03,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb74,0x01C02025,0x03202025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb88,0x00087843,0x0008C043,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb8c,0x87B801F8,0x87AE01F8,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb90,0x000FC880,0x00187880,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xb98,0x032F4021,0x01F84021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xba8,0x03169821,0x01D69821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbac,0x93AE0217,0x93B90217,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbb0,0x87B801D4,0x87AE01D4,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbb4,0x11C00026,0x13200026,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbb8,0x00187880,0x000EC080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbbc,0x00153080,0x00143080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbc0,0x01E6C821,0x03067821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbc4,0x332E0FFF,0x31F90FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbc8,0x00137880,0x0013C080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbcc,0x31F90FFF,0x330F0FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbd0,0x01DEC025,0x033E7025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbd4,0x00197300,0x000FCB00,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbd8,0x030E7825,0x01D9C025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbdc,0x0008C840,0x00087840,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbe4,0xAC6F0000,0xAC780000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbe8,0x03B9C021,0x03AF7021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbec,0x871801CC,0x85CE01CC,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbf8,0x02787023,0x026EC823,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xbfc,0x000E7880,0x0019C080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc00,0x31F90FFF,0x330F0FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc04,0x0019C300,0x000F7300,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc08,0x30CE0FFF,0x30D90FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc0c,0x030E7825,0x01D9C025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc10,0xAC6F0004,0xAC780004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc14,0x3C180620,0x3C0E0620,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc18,0x371800A0,0x35CE00A0,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc1c,0x3C19E100,0x3C0FE100,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc20,0xAC990000,0xAC8F0000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc24,0xAC980004,0xAC8E0004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc30,0x3C0EF100,0x3C19F100,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc34,0xACEE0000,0xACF90000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc40,0x30AFFFFF,0x30B8FFFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc44,0x000FCC00,0x00187C00,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc48,0x032FC025,0x01F87025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc4c,0xACF80004,0xACEE0004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc54,0x00087080,0x0008C880,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc58,0x01C87021,0x0328C821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc5c,0x11C0002D,0x1320002D,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc60,0x01C04025,0x03204025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc64,0x93AF0217,0x93B80217,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc68,0x87B901DE,0x87AF01DE,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc6c,0x11E00029,0x13000029,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc70,0x0019C080,0x000F7080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc74,0x00153080,0x00143080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc78,0x03067021,0x01C6C821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc7c,0x31CF0FFF,0x33380FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc80,0x0013C080,0x00137080,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc84,0x330E0FFF,0x31D90FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc88,0x01FEC825,0x031E7825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc8c,0x000E7B00,0x0019C300,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc90,0x032FC025,0x01F87025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc98,0xAC780000,0xAC6E0000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xc9c,0x87AE01D6,0x87B901D6,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xca8,0x000EC880,0x00197880,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcac,0x03267821,0x01E6C021,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcb0,0x00087040,0x0008C840,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcb4,0x03AEC821,0x03B97821,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcb8,0x873901CC,0x85EF01CC,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcbc,0x31F80FFF,0x330E0FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcc4,0x02797823,0x026FC023,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcc8,0x000F7080,0x0018C880,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xccc,0x31D90FFF,0x332F0FFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcd0,0x00197B00,0x000FC300,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcd4,0x030F7025,0x01D8C825,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcd8,0xAC6E0004,0xAC790004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcdc,0x3C180620,0x3C0E0620,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xce0,0x371800A0,0x35CE00A0,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xce4,0x3C19E100,0x3C0FE100,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xce8,0xAC990000,0xAC8F0000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcec,0xAC980004,0xAC8E0004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcf4,0x3C0FF100,0x3C18F100,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xcf8,0xACEF0000,0xACF80000,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd04,0x30AEFFFF,0x30B9FFFF,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd08,0x000ECC00,0x00197C00,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd0c,0x032EC025,0x01F97025,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd10,0xACF80004,0xACEE0004,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd14,0x3C0F0000,0x3C180000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd18,0x8DEF0000,0x8F180000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd24,0x01F7082A,0x0317082A,-,-,Normalize HUD coordinate and icon command scheduling and register allocation,,,false
+game_BC510,func_150918EC,0xd38,0x306E0004,0x30790004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd40,0x11C000DA,0x132000DA,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd44,0x24140003,0x24150003,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd48,0x3C190000,0x3C060000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd4c,0x8F390000,0x8CC60000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd58,0x072000D4,0x04C000D4,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd70,0x27A80210,0x8FB6021C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd74,0x81B80000,0x81AF0000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd7c,0x3C0F0000,0x3C0E0000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd80,0x130100C3,0x11E100C5,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd84,0x00177080,0x0017C080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd88,0x8DEF0000,0x8DCE0000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd8c,0x01D77023,0x0317C023,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd90,0x000E71C0,0x0018C1C0,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd94,0x01EE1021,0x01D81021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xd98,0x00177880,0x00177080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xda4,0x01F77823,0x01D77023,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xda8,0x000F7880,0x000E7080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdac,0x01F77821,0x01D77021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdb4,0x000F7880,0x000E7080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdb8,0x01F77823,0x01D77023,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdc0,0x000F7880,0x000E7080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdc4,0x01F77823,0x01D77023,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdc8,0x3C0E0000,0x3C180000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdd0,0x25CE0000,0x27180000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdd4,0x000F7880,0x000E7080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xddc,0x01EE2821,0x01D8F821,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xde0,0x8CB90000,0x8FF90000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xde4,0x440A8000,0x440B8000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xde8,0x44113000,0x44143000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdf0,0x24070001,0x24080001,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdf4,0x2416FFFF,0x2412FFFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdf8,0x1721002A,0x17210029,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xdfc,0x00009825,0x00001825,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe00,0x8CA4031C,0x8FE5031C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe04,0x24120004,0x90B10128,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe08,0x90830128,0x322F0001,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe0c,0x30780001,0x51E00005,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe10,0x13000003,0x322E0002,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe14,0x00601025,0x24120006,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe1c,0x24160006,0x24160004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe20,0x304F0002,0x322E0002,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe24,0x11E00003,0x11C00003,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe28,0x304E0080,0x32380080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe30,0x0280B025,0x02A09025,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe34,0x51C00005,0x53000005,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe38,0x30590010,0x32390010,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe3c,0x0000B025,0x00009025,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe44,0x24120006,0x24160006,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe48,0x30590010,0x32390010,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe54,0x24160009,0x24120009,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe58,0x2412FFFD,0x2416FFFD,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe5c,0x06C0002E,0x0640002D,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe64,0x12D4002C,0x1255002B,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe68,0x00000000,0x27AF0210,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe6c,0x24180001,0x240E0001,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe70,0x1A400006,0xA3AE0215,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe74,0xA3B80215,0x1AC00005,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe78,0x948F012C,0x02EF2021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe7c,0x0117C821,0x94B8012C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe80,0x024F7007,0x02D8C807,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe84,0x10000024,0x10000023,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe88,0xA32E0000,0xA0990000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe8c,0x9498012C,0x94AF012C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe90,0x00127823,0x00167023,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe94,0x0117C821,0x01CFC004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe98,0x01F87004,0x1000001E,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xe9c,0x1000001E,0xA0980000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xea0,0xA32E0000,0x8FE5031C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xea4,0x8CA2031C,0x02A01825,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xea8,0x90550075,0x90B90075,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xeac,0x32B8007F,0x332F007F,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xeb0,0x270FFFD0,0x25EEFFD0,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xeb4,0x2DE1000F,0x2DC1000F,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xebc,0x0300A825,0x00000000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xec0,0x000F7880,0x000E7080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xec8,0x002F0821,0x002E0821,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xecc,0x8C2F00E4,0x8C2E00E4,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xed0,0x01E00008,0x01C00008,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xedc,0x24160007,0x24120007,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xee4,0x24160004,0x24120004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xeec,0x2416000A,0x2412000A,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xef0,0x804701AE,0x80A801AE,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xef8,0x24160006,0x24120006,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xefc,0x944E012C,0x94B8012C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf00,0x0117C021,0x03B77821,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf04,0x240F0002,0x240E0002,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf08,0x000EC903,0x0018C903,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf0c,0xA3190000,0xA1F90210,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf10,0xA3AF0215,0xA3AE0215,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf14,0x02809825,0x06400060,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf18,0x06C0005D,0x93B80216,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf1c,0x93AE0216,0x17000012,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf20,0x15C00011,0x00000000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf24,0x00000000,0x24190001,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf28,0x24190001,0xA3B90216,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf2c,0xA3B90216,0x02002025,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf30,0x02002025,0x24050001,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf34,0x24050001,0x27A60217,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf38,0x27A60217,0xAFA30168,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf3c,0xAFA70198,0xAFA80254,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf40,0xAFAA01B0,0xAFAB023C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf54,0x8FA70198,0x8FA30168,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf58,0x27A80210,0x8FA80254,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf5c,0x8FAA01B0,0x8FAB023C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf68,0x02D4001A,0x0255001A,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf6c,0x00004810,0x3C180000,-,R_MIPS_HI16:D_800873B4,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf70,0x0009C080,0x00005010,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf74,0x16800002,0x87AF01FE,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf78,0x00000000,0x000A7080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf7c,0x0007000D,0x01CA7023,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf80,0x2401FFFF,0x000E70C0,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf84,0x16810004,0x01CA7021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf88,0x3C018000,0x016F9823,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf8c,0x16C10002,0x16A00002,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf94,0x0006000D,0x0007000D,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf98,0x0309C023,0x2401FFFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xf9c,0x0000B012,0x16A10004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfa0,0x3C0E0000,0x3C018000,R_MIPS_HI16:D_800873B4,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfa4,0x0018C0C0,0x16410002,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfa8,0x01D67021,0x00000000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfac,0x91CE0000,0x0006000D,R_MIPS_LO16:D_800873B4,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfb0,0x0309C021,0x00009012,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfb4,0x00187940,0x0312C021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfb8,0x87B801FE,0x93180000,-,R_MIPS_LO16:D_800873B4,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfbc,0x01D35821,0x000EC940,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfc0,0x000BC940,0x03205025,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfc4,0x01E04825,0x03034821,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfc8,0x03205825,0x00097940,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfcc,0x01583023,0x01E04825,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfd0,0x93AF0217,0x93AE0217,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfd4,0x24E7FFFF,0x0192C021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfd8,0x01967021,0x2508FFFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfdc,0x11E0002A,0x11C0002A,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xfe4,0x91D90000,0x93190000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xff0,0x0019C040,0x00197840,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xff4,0x03B87821,0x03AF7021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0xff8,0x85EF01CC,0x85CE01CC,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1004,0x01F17021,0x01D4C021,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1008,0x000EC880,0x0018C880,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x100c,0x87AE01F8,0x87B801F8,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1010,0x33380FFF,0x332F0FFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1014,0x031E7825,0x01FE7025,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1018,0x00CEC821,0x0278C821,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x101c,0x0019C080,0x00197880,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1020,0x330E0FFF,0x31F80FFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1024,0x000ECB00,0x0018CB00,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1028,0x01F9C025,0x01D97825,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x102c,0x00067080,0x0013C080,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1030,0x31CF0FFF,0x330E0FFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1034,0xAC580000,0xAC4F0000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1038,0x0011C080,0x00147880,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x103c,0x330E0FFF,0x31F80FFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1040,0x000FCB00,0x000ECB00,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1044,0x032E7825,0x03387025,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1048,0xAC4F0004,0xAC4E0004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x104c,0x3C18E100,0x3C0FE100,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1050,0xAC780000,0xAC6F0000,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1054,0x00097400,0x000AC400,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1058,0x316FFFFF,0x312EFFFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x105c,0x01CFC025,0x030E7825,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1060,0xAC780004,0xAC6F0004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1078,0x30AEFFFF,0x30B8FFFF,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x107c,0x000E7C00,0x00187400,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1080,0x01EEC025,0x01D87825,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1084,0xAC980004,0xAC8F0004,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1088,0x1CE0FFD1,0x1D00FFD1,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x108c,0x24C6FFEE,0x2673FFEE,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1090,0x3C190000,0x3C060000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x1094,0x8F390000,0x8CC60000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x109c,0x25AD0001,0x00D7082A,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x10a0,0x0337082A,0x1020FF34,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x10a4,0x5020FF34,0x25AD0001,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x10a8,0x81B80000,0xAFB6021C,-,-,Restore status bar register allocation and switch and division scheduling,,,false
+game_BC510,func_150918EC,0x10ac,0x93A30215,0x93B90215,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10b0,0x0000B825,0x02001025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10b4,0x02001025,0x3C18E700,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10b8,0x10600050,0x13200050,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10bc,0x3C0EE700,0x3C0EEF00,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10c4,0xAC4E0000,0xAC580000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10cc,0x02001025,0x02001825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10d0,0x3C0FEF00,0x3C0F0F0A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10d4,0x3C180F0A,0x35EF4004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10d8,0x37184004,0x35CE2C3F,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10dc,0x35EF2C3F,0xAC6E0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10e0,0xAC4F0000,0xAC6F0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10e4,0xAC580004,0x26100008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10e8,0x26100008,0x02002025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10ec,0x02001025,0x3C19FCFF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10f0,0x3C0EFFFD,0x3C18FFFD,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10f4,0x3C19FCFF,0x3718F6FB,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x10fc,0x35CEF6FB,0xAC990000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1100,0xAC4E0004,0xAC980004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1104,0xAC590000,0x26100008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1108,0x26100008,0x02002825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x110c,0x02001025,0x3C0FFF00,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1110,0x3C18FF00,0x35EF00FF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1114,0x371800FF,0x3C0EFA00,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1118,0x3C0FFA00,0xACAE0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x111c,0x24010002,0xACAF0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1120,0xAC4F0000,0x26100008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1124,0xAC580004,0x93B90215,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1128,0x14610003,0x24010002,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x112c,0x26100008,0x0000B825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1130,0x10000002,0x17210003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1134,0x2408000F,0x3C060000,-,R_MIPS_HI16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1138,0x2408001E,0x10000002,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x113c,0x3C050000,0x2411000F,R_MIPS_HI16:D_80082FA0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1140,0x8CA50000,0x2411001E,R_MIPS_LO16:D_80082FA0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1144,0x27B90210,0x8CC60000,-,R_MIPS_LO16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1148,0x02F92021,0x3C080000,-,R_MIPS_HI16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x114c,0x04A0002B,0x25080000,-,R_MIPS_LO16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1150,0x3C090000,0x04C0002A,R_MIPS_HI16:D_800BE628,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1154,0x25290000,0x27A40210,R_MIPS_LO16:D_800BE628,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x115c,0x3C06F600,0x3C05F600,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1160,0x908E0000,0x90980000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1168,0x51C00021,0x53000021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1174,0x8D2F0000,0x8D0E0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1178,0x3C050000,0x3C060000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x117c,0x0000C012,0x00007812,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1180,0x01F81021,0x01CF1021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1194,0x440E5000,0x44185000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1198,0x44119000,0x44159000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x119c,0x01C85023,0x03119823,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11a0,0x315803FF,0x326F03FF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11a4,0x2631000A,0x26B5000A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11a8,0x0018CB80,0x000FCB80,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11ac,0x262F0004,0x26AE0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11b0,0x31F803FF,0x31CF03FF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11b4,0x03267025,0x0325C025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11b8,0x0018C880,0x000FC880,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11bc,0x01D97825,0x03197025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11c0,0xAC6F0000,0xAC6E0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11c4,0x90980000,0x908F0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11cc,0x01587023,0x026FC023,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11d0,0x31D903FF,0x331903FF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11d4,0x323803FF,0x32AF03FF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11d8,0x00187080,0x000FC080,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11dc,0x00197B80,0x00197380,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11e0,0x01EEC825,0x01D8C825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11e8,0x8CA50000,0x8CC60000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11f0,0x00B7082A,0x00D7082A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x11fc,0x83B8020F,0x83AF020F,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1204,0x0000B825,0x24840000,-,R_MIPS_LO16:D_D13,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1208,0x130000F1,0x11E000F2,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x120c,0x24840000,0x00002825,R_MIPS_LO16:D_D13,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1210,0x00002825,0x24060003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1214,0x24060003,0x00003825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x121c,0x00003825,0x0000B825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1228,0x3C0FFD10,0x3C0EFD10,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x122c,0xAC6F0000,0xAC6E0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1244,0x3C0EF510,0x3C18F510,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1248,0xAC8E0000,0xAC980000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1258,0x3C18E600,0x3C0FE600,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x125c,0xACB80000,0xACAF0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x126c,0x3C0E073F,0x3C18073F,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1270,0x35CEF000,0x3718F000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1274,0x3C0FF300,0x3C0EF300,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1278,0xACCF0000,0xACCE0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x127c,0xACCE0004,0xACD80004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x129c,0x3C180009,0x3C0F0009,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12a0,0x37184250,0x35EF4250,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12ac,0xAC580004,0xAC4F0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12b8,0x3C0E0007,0x3C180007,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12bc,0x35CEC07C,0x3718C07C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12c0,0x3C0FF200,0x3C0EF200,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12c4,0xAC6F0000,0xAC6E0000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12c8,0xAC6E0004,0xAC780004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12d0,0x02001025,0x02002025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12d4,0xAC480000,0xAC880000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12d8,0xAC400004,0xAC800004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12e0,0x02001025,0x02002825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12e8,0x3C180050,0x3C0F0050,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12ec,0x37184244,0x35EF4244,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12f4,0xAC590000,0xACB90000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12f8,0xAC580004,0xACAF0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x12fc,0x3C050000,0x26100008,R_MIPS_HI16:D_80082FA0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1300,0x8CA50000,0x3C060000,R_MIPS_LO16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1304,0x3C140000,0x8CC60000,R_MIPS_HI16:D_800CC2D0,R_MIPS_LO16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1308,0x26100008,0x3C1F0000,-,R_MIPS_HI16:D_800CC2D0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x130c,0x04A000B0,0x27FF0000,-,R_MIPS_LO16:D_800CC2D0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1310,0x26940000,0x04C000B0,R_MIPS_LO16:D_800CC2D0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1314,0x24160026,0x2416003F,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1318,0x8E84031C,0x2414003A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x131c,0x2401003A,0x24120026,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1320,0x3C0E0000,0x8FE5031C,R_MIPS_HI16:D_800BE628,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1324,0x90950075,0x3C180000,-,R_MIPS_HI16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x132c,0x32AF007F,0x90B10075,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1330,0x11F60003,0x322E007F,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1334,0x00000000,0x11D20003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1338,0x55E100A2,0x00000000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x133c,0x26F70001,0x55D400A2,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1340,0x8DCE0000,0x26F70001,R_MIPS_LO16:D_800BE628,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1344,0x0337C823,0x8F180000,-,R_MIPS_LO16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1348,0x0019C9C0,0x0337C823,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x134c,0x01D91021,0x0019C9C0,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1350,0xC4480030,0x03191021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1354,0xC4440024,0xC4440030,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1358,0x3C030000,0xC4480024,R_MIPS_HI16:D_800BE9F0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x135c,0x4600428D,0x3C030000,-,R_MIPS_HI16:D_800BE9F0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1360,0x8C630000,0x4600218D,R_MIPS_LO16:D_800BE9F0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1364,0x2401001A,0x8C630000,-,R_MIPS_LO16:D_800BE9F0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1368,0x4600218D,0x2401001A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x136c,0x44095000,0x4600428D,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1370,0x00009025,0x44133000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1378,0x44133000,0x240A0200,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x137c,0x00097080,0x44155000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1380,0x25C9FFC4,0x2673FFF1,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1384,0x10610003,0x00137080,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1388,0x26730005,0x26B50005,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x138c,0x2401003F,0x0015C880,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1390,0x14610004,0x01C09825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1394,0x240B0200,0x10610002,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1398,0x2403000E,0x0320A825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x139c,0x10000018,0x14760003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13a0,0x241101E0,0x2403000E,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13a4,0x92820004,0x10000017,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13a8,0x24010075,0x240901E0,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13ac,0x240B00C0,0x93E20004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13b0,0x10410004,0x24010075,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13b4,0x00401825,0x24030014,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13b8,0x240100B1,0x10410004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13bc,0x54410006,0x240A00C0,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13c0,0x2401003B,0x240100B1,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13c4,0x24030014,0x54410005,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13c8,0x24020005,0x2401003B,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13cc,0x1000000C,0x24020005,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13d0,0x24110100,0x1000000C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13d4,0x2401003B,0x24090100,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13d8,0x14610006,0x2401003B,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13dc,0x24020008,0x14410006,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13e0,0x2402000B,0x24030009,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13e4,0x2403000E,0x2402000B,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13e8,0x240B0200,0x2403000E,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13ec,0x10000004,0x240A0200,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13f0,0x241101E0,0x10000004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13f4,0x24030009,0x240901E0,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13f8,0x240B0240,0x24020008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x13fc,0x24110060,0x240A0240,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1400,0x9099019A,0x24090060,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1404,0x00135080,0x90AF019A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1408,0x000A3C00,0x00008825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x140c,0x1B20006C,0x00027040,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1410,0x0007C403,0x19E0006C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1414,0x8FBF0218,0x27B801CC,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1418,0x03003825,0x8FAD0218,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x141c,0x27AE01CC,0x01D85821,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1420,0x00027840,0x00153C00,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1424,0x0003C840,0x00077C03,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1428,0x3C010400,0x0003C840,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x142c,0x33F8FFFF,0x3C010400,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1430,0x0301F825,0x31AEFFFF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1434,0x032E6821,0x01C16825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1438,0x01EE6021,0x03386021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x143c,0x85990000,0x01E03825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1440,0x02002825,0x85780000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1444,0x26100008,0x02002825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1448,0x00197080,0x26100008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x144c,0x01C91021,0x00187880,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1450,0x0002C400,0x01F31021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1454,0x00187C03,0x00027400,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1458,0x19E00003,0x000ECC03,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x145c,0x02003025,0x1B200003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1460,0x10000002,0x02003025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1464,0x01E02025,0x10000002,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1468,0x00002025,0x03202025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x146c,0x85B90000,0x00002025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1470,0x26100008,0x85980000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1474,0x00001825,0x26100008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1478,0x00197080,0x00001825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x147c,0x01CA1021,0x00187880,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1480,0x0002C400,0x01F51021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1484,0x00187C03,0x00027400,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1488,0x19E00003,0x000ECC03,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x148c,0x30980FFF,0x1B200003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1490,0x10000001,0x308E0FFF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1494,0x01E01825,0x10000001,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1498,0x30790FFF,0x03201825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x149c,0x00187B00,0x30780FFF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14a0,0x033E7025,0x000ECB00,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14a4,0x00091400,0x031E7825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14a8,0x0002C403,0x00131400,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14ac,0x01CFC825,0x00027403,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14b0,0xACB90000,0x01F9C025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14b4,0x1B000003,0xACB80000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14b8,0x03001025,0x19C00003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14bc,0x10000002,0x01C01025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14c0,0x03002025,0x10000002,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14c4,0x00002025,0x01C02025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14c8,0x18E00003,0x00002025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14cc,0x308F0FFF,0x18E00003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14d0,0x10000002,0x30990FFF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14d4,0x00E01825,0x10000002,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14d8,0x00001825,0x00E01825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14dc,0x306E0FFF,0x00001825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14e0,0x000FCB00,0x306F0FFF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14e4,0x01D9C025,0x0019C300,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14e8,0xACB80004,0x01F87025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14ec,0x3C0FE100,0xACAE0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14f0,0x04410009,0x3C19E100,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14f4,0xACCF0000,0x04410009,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14f8,0x00021A80,0xACD90000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x14fc,0x000371C3,0x00021A80,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1500,0x05C10003,0x000379C3,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1504,0x00001025,0x05E10003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1508,0x10000004,0x00001025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x150c,0x01C04025,0x10000004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1510,0x10000002,0x01E04025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1514,0x00404025,0x10000002,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1518,0x00004025,0x00404025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x151c,0x05410014,0x00004025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1520,0x00001825,0x06A10014,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1524,0x87A3021A,0x00001825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1528,0x00E30019,0x87A3021A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x152c,0x00001012,0x00E30019,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1530,0x0002C9C3,0x00001012,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1534,0x04610007,0x0002C1C3,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1538,0x03201025,0x04610007,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x153c,0x1B200003,0x03001025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1540,0x00002825,0x1B000003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1544,0x1000000A,0x00002825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1548,0x03201825,0x1000000A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x154c,0x10000008,0x03001825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1550,0x00A01825,0x10000008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1554,0x04410003,0x00A01825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1558,0x00001825,0x04410003,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x155c,0x10000001,0x00001825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1560,0x00401825,0x10000001,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1564,0x00602025,0x00401825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1568,0x10000001,0x00602025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x156c,0x00801825,0x10000001,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1570,0x0223C023,0x00801825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1574,0x330FFFFF,0x01237023,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1578,0x0168C823,0x31D9FFFF,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x157c,0x0019C400,0x0148C023,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1580,0x01F87025,0x00187400,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1584,0xACCE0004,0x032E7825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1588,0x02001025,0xACCF0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x158c,0x3C19F100,0x02001025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1590,0xAC590000,0x3C18F100,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1594,0xAC5F0004,0xAC580000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1598,0x26100008,0xAC4D0004,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x159c,0x8E8F031C,0x26100008,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15a0,0x26520001,0x8FF9031C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15a4,0x2529FFD4,0x26310001,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15a8,0x91F8019A,0x2673FFD4,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15ac,0x0258082A,0x932E019A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15b0,0x5420FFA3,0x022E082A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15b4,0x85990000,0x5420FFA3,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15b8,0x3C050000,0x85780000,R_MIPS_HI16:D_80082FA0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15bc,0x8CA50000,0x3C060000,R_MIPS_LO16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15c0,0x26F70001,0x8CC60000,-,R_MIPS_LO16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15c4,0x00B7082A,0x26F70001,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15c8,0x1020FF53,0x00D7082A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15cc,0x2694032C,0x1020FF54,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15d0,0x3C0E0000,0x27FF032C,R_MIPS_HI16:D_8008FDC0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15d4,0x95CE0000,0x3C0F0000,R_MIPS_LO16:D_8008FDC0,R_MIPS_HI16:D_8008FDC0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15d8,0x3C0F0000,0x95EF0000,R_MIPS_HI16:D_800872A0,R_MIPS_LO16:D_8008FDC0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15dc,0x31D90080,0x3C190000,-,R_MIPS_HI16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15e0,0x13200070,0x31F80080,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15e4,0x00000000,0x1300006E,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15e8,0x8DEF0000,0x00000000,R_MIPS_LO16:D_800872A0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15ec,0x3C180000,0x8F390000,R_MIPS_HI16:D_80082FA0,R_MIPS_LO16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15f0,0x11E0006C,0x3C0E0000,-,R_MIPS_HI16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15f4,0x00000000,0x1320006A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15f8,0x8F180000,0x00000000,R_MIPS_LO16:D_80082FA0,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x15fc,0x3C160000,0x8DCE0000,R_MIPS_HI16:D_800E0BE7,R_MIPS_LO16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1600,0x82D60000,0x3C160000,R_MIPS_LO16:D_800E0BE7,R_MIPS_HI16:D_800E0BE7,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1604,0x07000067,0x82D60000,-,R_MIPS_LO16:D_800E0BE7,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1608,0x0000B825,0x05C00065,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x160c,0x8FAE0244,0x0000B825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1610,0x00009025,0x8FAF0244,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1614,0xAFA00064,0x00008825,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1618,0x000EC843,0x0000A025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x161c,0xAFB90068,0x000FC043,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1620,0x0000A025,0xAFB80068,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1624,0x3C110000,0x3C120000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1628,0x26310000,0x26520000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x162c,0x8E2F0000,0x8E590000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1638,0x01F2C021,0x03317021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x163c,0xC7100024,0xC5D00024,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1658,0x3C190000,0x3C180000,R_MIPS_HI16:D_800872A0,R_MIPS_HI16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x165c,0x8F390000,0x8F180000,R_MIPS_LO16:D_800872A0,R_MIPS_LO16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1660,0x02991021,0x03141021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1670,0x8E2F0000,0x8E590000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x167c,0x01F2C021,0x03317021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1680,0xC704002C,0xC5C4002C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1688,0x44043000,0x44133000,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1690,0x24840017,0x26640017,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1694,0x3C190000,0x3C180000,R_MIPS_HI16:D_800872A0,R_MIPS_HI16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1698,0x8F390000,0x8F180000,R_MIPS_LO16:D_800872A0,R_MIPS_LO16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x169c,0x02991021,0x03141021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16a0,0x3C0E0000,0x3C190000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16a4,0x8DCE0000,0x8F390000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16a8,0x80530027,0x80520027,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16b0,0x01D2C821,0x03317021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16b4,0xC728002C,0xC5C8002C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16b8,0x26730001,0x26520001,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16bc,0x00137E00,0x00127600,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16c4,0x8FAE0068,0x8FB90068,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16c8,0x000F9E03,0x000E9603,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16cc,0x02D3082A,0x02D2082A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16dc,0x030E8821,0x03199821,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16e0,0x3C0F0000,0x3C190000,R_MIPS_HI16:D_800E0AC0,R_MIPS_HI16:D_800E0AC0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16e4,0x01F77821,0x0337C821,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16e8,0x81EF0000,0x83390000,R_MIPS_LO16:D_800E0AC0,R_MIPS_LO16:D_800E0AC0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16ec,0x3C190000,0x3C180000,R_MIPS_HI16:D_800E0BD8,R_MIPS_HI16:D_800E0BD8,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16f0,0x8F390000,0x8F180000,R_MIPS_LO16:D_800E0BD8,R_MIPS_LO16:D_800E0BD8,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16f4,0x000FC080,0x00197080,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x16fc,0x03387021,0x030E7821,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1700,0x8DCF0020,0x8DF90020,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1708,0x02202025,0x02602025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1710,0xAFAF0010,0xAFB90010,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1714,0x3C190000,0x3C180000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1718,0x8F390000,0x8F180000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1724,0x0332C021,0x03117021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1728,0xC710002C,0xC5D0002C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1730,0xAFB30010,0xAFB20010,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x174c,0x3C0F0000,0x3C190000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1750,0x8DEF0000,0x8F390000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1754,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800872A0,R_MIPS_HI16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1758,0x8DCE0000,0x8DEF0000,R_MIPS_LO16:D_800872A0,R_MIPS_LO16:D_800872A0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x175c,0x01F2C821,0x0331C021,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1760,0xC7240028,0xC7040028,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1764,0x028E7821,0x01F4C821,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1768,0x8DE6001C,0x8F26001C,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1770,0x02202025,0x02602025,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1784,0x3C190000,0x3C180000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1788,0x8F390000,0x8F180000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1790,0x26520180,0x26310180,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x1794,0x0337082A,0x0317082A,-,-,Restore bar display pointers and grenade and score loop allocation,,,false
+game_BC510,func_150918EC,0x17a0,0xAFB40064,0x3C020000,-,R_MIPS_HI16:D_800BEAC1,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17a4,0x3C180000,0x90420000,R_MIPS_HI16:D_800BEAC1,R_MIPS_LO16:D_800BEAC1,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17a8,0x93180000,0x3C0E0000,R_MIPS_LO16:D_800BEAC1,R_MIPS_HI16:D_8008FDC0,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17ac,0x3C0E0000,0x144001C5,R_MIPS_HI16:D_8008FDC0,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17b0,0x170001C1,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17b4,0x00000000,0x95CE0000,-,R_MIPS_LO16:D_8008FDC0,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17b8,0x95CE0000,0x3C010000,R_MIPS_LO16:D_8008FDC0,R_MIPS_HI16:.rodata,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17bc,0x3C010000,0x3C190000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800BE628,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17c0,0x3C190000,0x31CF1000,R_MIPS_HI16:D_800BE628,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17c4,0x31CF1000,0x11E001BF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17c8,0x11E001BB,0x00002825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17cc,0x00002825,0xC4200120,-,R_MIPS_LO16:.rodata,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17d4,0xC4200120,0x3C013F80,R_MIPS_LO16:.rodata,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17d8,0x3C013F80,0x44818000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17e0,0x44818000,0x3C010000,-,R_MIPS_HI16:D_8008FE1C,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17e4,0x3C010000,0xC4320000,R_MIPS_HI16:D_8008FE1C,R_MIPS_LO16:D_8008FE1C,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17ec,0xC4320000,0x87AF020C,R_MIPS_LO16:D_8008FE1C,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17f0,0x87AF020C,0x46000506,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17f4,0x0000B825,0x46128032,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x17fc,0x46128032,0x0000B825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1800,0x46000506,0x24060003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1804,0x01CFB023,0x01CF9823,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1808,0x0016C880,0x0013C880,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1810,0x0320B025,0x03209825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1820,0x24130006,0x24140006,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x182c,0xAFB80250,0xAFB800F8,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1834,0x24130004,0x24140004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1838,0xAFAE0250,0xAFAE00F8,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1844,0x3C040000,0x00003825,R_MIPS_HI16:D_CF1,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1848,0x24840000,0x31F90040,R_MIPS_LO16:D_CF1,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x184c,0x31F90040,0x13200003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1850,0x13200004,0x3C110000,-,R_MIPS_HI16:D_CF2,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1854,0x24060003,0x10000003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1858,0x3C040000,0x26310000,R_MIPS_HI16:D_CF2,R_MIPS_LO16:D_CF2,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x185c,0x10000001,0x3C110000,-,R_MIPS_HI16:D_CF1,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1860,0x24840000,0x26310000,R_MIPS_LO16:D_CF2,R_MIPS_LO16:D_CF1,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1868,0x00003825,0x02202025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x191c,0x02001025,0x02002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1930,0xAC590000,0xAC990000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1934,0xAC580004,0xAC980004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1938,0x3C0E0000,0x26100008,R_MIPS_HI16:D_8008FD90,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x193c,0x81CE0000,0x3C0E0000,R_MIPS_LO16:D_8008FD90,R_MIPS_HI16:D_8008FD90,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1940,0x3C140000,0x81CE0000,R_MIPS_HI16:D_8008FD8C,R_MIPS_LO16:D_8008FD90,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1944,0x26100008,0x3C160000,-,R_MIPS_HI16:D_8008FD8C,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1948,0x19C0015B,0x26D60000,-,R_MIPS_LO16:D_8008FD8C,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x194c,0x26940000,0x19C0015B,R_MIPS_LO16:D_8008FD8C,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1964,0x1840014E,0x1840014F,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1968,0x87B901F6,0x3C190000,-,R_MIPS_HI16:D_800BE628,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x196c,0x87B801FC,0x8F390000,-,R_MIPS_LO16:D_800BE628,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1970,0x3C0F0000,0x0017C080,R_MIPS_HI16:D_800BE628,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1974,0x8DEF0000,0x0317C023,R_MIPS_LO16:D_800BE628,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1978,0x03387021,0x0018C1C0,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x197c,0x0017C880,0x03387021,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1980,0x0337C823,0xC5C60024,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1984,0x0019C9C0,0x87B801FC,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1988,0x01F9C021,0x87AF01F6,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x198c,0xC7060024,0x4600320D,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1994,0x3C0FE700,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1998,0x4600320D,0x02001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x199c,0x26100008,0x44194000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19a0,0xAC4F0000,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19a4,0xAC400004,0x02002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19a8,0x44194000,0x03197021,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19ac,0x02001025,0x01CFA821,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19b0,0x26100008,0x0015C080,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19b4,0x01D9A821,0x0300A825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19b8,0x0015C080,0x3C19E700,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19bc,0x240EFF80,0xAC590000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19c0,0x3C19FB00,0xAC400004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19c4,0x0300A825,0x3C0EFB00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19c8,0xAC4E0004,0x240FFF80,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19cc,0xAC590000,0xAC6F0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19d0,0x02001025,0xAC6E0000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19d8,0x3C0FFF37,0x3C19FF37,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19dc,0x37189A25,0x3739FFFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19e0,0x35EFFFFF,0x37189A25,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19e4,0xAC580000,0xAC980000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19e8,0xAC4F0004,0xAC990004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19ec,0x87AE020C,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19f0,0x26100008,0x87A6020C,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19f4,0x02004025,0x8FA700F8,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19f8,0x01C05825,0x8FA50218,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x19fc,0x8FA50218,0x00067080,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a00,0x8FA30250,0x026E4023,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a04,0x26100008,0x02AE4823,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a08,0x30B9FFFF,0x01005025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a0c,0x0019C400,0x01206825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a10,0x03196025,0x00077880,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a14,0x000E2880,0x30B8FFFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a18,0x02C5C823,0x0018CC00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a1c,0x00037880,0x01E03825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a20,0x032F3021,0x01EA7021,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a24,0x0006C400,0x000E7C00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a28,0x01E01825,0x03385825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a2c,0x00187C03,0x000FC403,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a30,0x19E00003,0x02006025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a34,0x00008825,0x1B000005,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a38,0x10000002,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a3c,0x01E02025,0x00E82021,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a40,0x00002025,0x0004CC00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a44,0x02A57023,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a48,0x01C33021,0x00192403,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a4c,0x0006CC00,0x00002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a50,0x0019C403,0x00E91021,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a54,0x1B000003,0x00027C00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a58,0x30990FFF,0x000FC403,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a5c,0x10000002,0x1B000003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a60,0x03001825,0x308F0FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a64,0x00001825,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a68,0x306F0FFF,0x03001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a6c,0x0019C300,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a70,0x000B1080,0x30790FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a74,0x02C22823,0x000FC300,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a78,0x01FE7025,0x033E7025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a7c,0x01D87825,0x000A2C00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a80,0x0005CC00,0x00057C03,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a84,0x00197403,0x01D8C825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a88,0x01C02825,0xAD990000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a8c,0x19C00003,0x19E00003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a90,0xAD0F0000,0x01E02825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1a98,0x01C02025,0x01E02025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1aa0,0x02A23823,0x000D3400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1aa4,0x00073400,0x00067403,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1aa8,0x0006C403,0x19C00003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1aac,0x1B000003,0x01C03025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ab0,0x03003025,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ab4,0x10000002,0x01C01825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ab8,0x03001825,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1abc,0x00001825,0x30990FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ac0,0x30990FFF,0x00197B00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ac4,0x00197300,0x30780FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ac8,0x306F0FFF,0x030F7025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1acc,0x01EEC025,0xAD8E0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ad0,0xAD180004,0x02003825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ad4,0x02004825,0x3C19E100,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ad8,0x3C19E100,0xACF90000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1adc,0xAD390000,0x04A10019,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ae0,0x04A10019,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ae4,0x26100008,0x87A3021A,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ae8,0x87A3021A,0x0461000B,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1aec,0x0461000B,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1af0,0x00000000,0x00A30019,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1af4,0x00A30019,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1af8,0x00001825,0x00001012,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1afc,0x00001012,0x0002C1C3,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b00,0x000279C3,0x1B000003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b04,0x19E00003,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b08,0x00000000,0x1000000F,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b0c,0x1000000F,0x03004025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b10,0x01E04025,0x1000000D,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b14,0x1000000D,0x00604025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b18,0x00604025,0x00A30019,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b1c,0x00A30019,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b20,0x00001825,0x00001012,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b24,0x00001012,0x000279C3,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b28,0x000271C3,0x05E10003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b2c,0x05C10003,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b30,0x00000000,0x10000001,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b34,0x10000001,0x01E01825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b38,0x01C01825,0x00601025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b3c,0x00601025,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b40,0x10000002,0x00404025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b44,0x00404025,0x00004025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b48,0x00004025,0x05A10019,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b4c,0x04E10019,0x00008825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b50,0x3C120000,0x87A3021A,R_MIPS_HI16:D_800CC2D0,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b54,0x87A3021A,0x0461000B,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b58,0x0461000B,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b5c,0x00000000,0x00C30019,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b60,0x00C30019,0x00002825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b64,0x00002825,0x00001012,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b68,0x00001012,0x000271C3,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b6c,0x0002C1C3,0x19C00003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b70,0x1B000003,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b74,0x00000000,0x1000000F,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b78,0x1000000F,0x01C01825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b7c,0x03001825,0x1000000D,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b80,0x1000000D,0x00A01825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b84,0x00A01825,0x00C30019,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b88,0x00C30019,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b8c,0x00001825,0x00001012,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b90,0x00001012,0x0002C9C3,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b94,0x0002C9C3,0x07210003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b98,0x07210003,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1b9c,0x00000000,0x10000001,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ba0,0x10000001,0x03201825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ba4,0x03201825,0x00602025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ba8,0x00602025,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bac,0x10000002,0x00801825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bb0,0x00801825,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bb4,0x00001825,0x0003C023,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bb8,0x00037823,0x330FFFFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bbc,0x31EEFFFF,0x0008C823,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bc0,0x0008C823,0x0019C400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bc4,0x00197C00,0x01F87025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bc8,0x01CFC025,0xACEE0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bcc,0xAD380004,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bd0,0x02002025,0x3C19F100,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bd4,0x3C19F100,0xAC590000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bd8,0xAC990000,0xAC4B0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bdc,0xAC8C0004,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1be0,0x26100008,0x02002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1be4,0x02001025,0x3C0FE700,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1be8,0x3C0EE700,0xAC8F0000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bec,0x26100008,0xAC800004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bf0,0xAC4E0000,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bf4,0xAC400004,0x02002825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bf8,0x02001025,0x3C18FC62,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1bfc,0x3C18FC62,0x3718FEC5,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c00,0x240FFBFD,0x240EFBFD,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c04,0x3718FEC5,0xACAE0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c08,0x26100008,0xACB80000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c0c,0xAC4F0004,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c10,0xAC580000,0x3C120000,-,R_MIPS_HI16:D_800CC2D0,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c18,0x5237000F,0x5237000E,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c1c,0x44955000,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c20,0x82990000,0x82D90000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c28,0x00047403,0x00047C03,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c34,0x01C02025,0x01E02025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c40,0x5C400005,0x5C400004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c44,0x44955000,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c48,0x824F0328,0x82580328,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c4c,0x51E00091,0x13000091,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c50,0x26310001,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c54,0x44955000,0x3C0EE700,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c58,0x44962000,0xAC4E0000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c5c,0x02001025,0xAC400004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c60,0x3C18E700,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c64,0x46805420,0x44955000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c68,0xAC580000,0x44932000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c6c,0xAC400004,0x3C010000,-,R_MIPS_HI16:.rodata,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c70,0x3C010000,0x46805420,R_MIPS_HI16:.rodata,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c78,0x468021A0,0x3C010000,-,R_MIPS_HI16:.rodata,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c7c,0x3C010000,0xC428012C,R_MIPS_HI16:.rodata,R_MIPS_LO16:.rodata,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c80,0xC428012C,0x3C0F00FF,R_MIPS_LO16:.rodata,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c84,0x26100008,0x468021A0,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c88,0x02001025,0x35EF00FF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c8c,0x46128000,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c90,0x16370008,0x3C19FB00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c94,0x46083080,0x00002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c98,0x3C0E00FF,0x46128300,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1c9c,0x3C19FB00,0x16370006,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ca0,0x35CE00FF,0x46083380,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cac,0x10000012,0xAC4F0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cb0,0xAC4E0004,0x10000014,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cb4,0x828F0000,0xC64A0014,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cb8,0x02001025,0x82D80000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cbc,0x3C0EFB00,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cc0,0x022F082A,0x3C0FFB00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cc4,0x10200009,0x0238082A,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cc8,0x240FFFFF,0x1020000A,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ccc,0x02001025,0x2418FFFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cd0,0x3C19FF00,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cd4,0x3C18FB00,0x3C19FF00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cdc,0x26100008,0x3C0EFB00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ce0,0xAC580000,0xAC4E0000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ce4,0x10000004,0xAC590004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ce8,0xAC590004,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cec,0x26100008,0x10000005,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cf0,0xAC4E0000,0xC64A0014,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cf4,0xAC4F0004,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cf8,0xC64A0014,0xAC4F0000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1cfc,0x02002825,0xAC580004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d00,0x00002025,0xC64A0014,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d04,0x46145402,0xC650001C,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d0c,0x4600848D,0x46145002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d10,0xC650001C,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d14,0x44199000,0x46148082,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d18,0x46148482,0x00000000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d1c,0x44992000,0x4600048D,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d20,0x00000000,0x02003825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d24,0x468021A0,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d28,0x4600910D,0x4600140D,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d2c,0x46023200,0x44199000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d30,0x44182000,0x02004025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d34,0x00000000,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d38,0x44983000,0x44992000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d3c,0x4600428D,0x440F8000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d40,0x46803220,0x468021A0,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d44,0x440A5000,0x448F9000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d4c,0x01531021,0x46809120,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d50,0x00027400,0x46067200,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d54,0x46004280,0x46046180,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d58,0x000E7C03,0x4600428D,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d5c,0x4600540D,0x4600320D,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d60,0x44088000,0x44065000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d68,0x19E00003,0x00D41021,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d6c,0x26100008,0x44054000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d70,0x10000001,0x0002C400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d74,0x01E02025,0x00187403,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d78,0x01131021,0x19C00003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d7c,0x0002C400,0x00B41021,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d80,0x0018CC03,0x10000001,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d84,0x1B200003,0x01C02025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d88,0x30980FFF,0x00027400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d8c,0x10000001,0x000ECC03,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d90,0x03201825,0x1B200003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d94,0x306E0FFF,0x308E0FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d98,0x0018CB00,0x10000001,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1d9c,0x01DE7825,0x03201825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1da0,0x01531023,0x306F0FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1da4,0x0002C400,0x000ECB00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1da8,0x01F97025,0x01FEC025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dac,0x00187C03,0x00D41023,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1db0,0x01E01025,0x00027400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1db4,0x19E00003,0x03197825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1db8,0xACAE0000,0x000EC403,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dbc,0x10000002,0x03001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dc0,0x01E02025,0x1B000003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dc4,0x00002025,0xACEF0000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dc8,0x01133823,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dcc,0x00073400,0x03002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dd0,0x0006CC03,0x00002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dd4,0x1B200003,0x00B44823,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dd8,0x03203025,0x00093400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ddc,0x10000002,0x0006CC03,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1de0,0x03201825,0x1B200003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1de4,0x00001825,0x03203025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1de8,0x30980FFF,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dec,0x00187B00,0x03201825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1df0,0x306E0FFF,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1df4,0x01CFC825,0x308E0FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1df8,0xACB90004,0x000EC300,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1dfc,0x02004025,0x306F0FFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e00,0x3C18E100,0x01F8C825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e04,0xAD180000,0xACF90004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e08,0x04410009,0x3C0EE100,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e0c,0x26100008,0x04410009,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e10,0x00022280,0xAD0E0000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e14,0x000471C3,0x00022280,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e18,0x05C10003,0x000479C3,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e1c,0x00001825,0x05E10003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e20,0x10000004,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e24,0x01C02825,0x10000004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e28,0x10000002,0x01E02825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e2c,0x00602825,0x10000002,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e30,0x00002825,0x00602825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e34,0x04E10009,0x00002825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e38,0x00001825,0x05210009,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e3c,0x00061280,0x00001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e40,0x000279C3,0x00061280,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e44,0x05E10003,0x0002C1C3,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e48,0x00002025,0x07010003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e4c,0x10000003,0x00002025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e50,0x01E01825,0x10000003,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e54,0x10000001,0x03001825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e58,0x00801825,0x10000001,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e5c,0x0003C823,0x00801825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e60,0x3338FFFF,0x0003C823,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e64,0x00057823,0x332EFFFF,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e68,0x000FCC00,0x0005C023,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e6c,0x03197025,0x0018CC00,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e70,0xAD0E0004,0x01D97825,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e74,0x02001025,0xAD0F0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e78,0x3C180400,0x02001025,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e7c,0x37180400,0x3C0E0400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e80,0x3C0FF100,0x35CE0400,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e84,0xAC4F0000,0x3C18F100,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e88,0xAC580004,0xAC580000,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e8c,0x26100008,0xAC4E0004,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e90,0x26310001,0x26100008,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e94,0x24010019,0x26310001,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e98,0x1621FF5F,0x24010019,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1e9c,0x2652032C,0x1621FF5E,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ea0,0x3C190000,0x2652032C,R_MIPS_HI16:D_8008FD90,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ea4,0x83390000,0x3C190000,R_MIPS_LO16:D_8008FD90,R_MIPS_HI16:D_8008FD90,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ea8,0x26F70001,0x83390000,-,R_MIPS_LO16:D_8008FD90,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1eac,0x02F9082A,0x26F70001,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1eb0,0x5420FEA8,0x02F9082A,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1eb4,0x00172400,0x5420FEA7,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1eb8,0x3C0E0000,0x00172400,R_MIPS_HI16:D_800BEAC1,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ebc,0x91CE0000,0x3C020000,R_MIPS_LO16:D_800BEAC1,R_MIPS_HI16:D_800BEAC1,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ec0,0x3C0F0000,0x90420000,R_MIPS_HI16:D_8008FDC0,R_MIPS_LO16:D_800BEAC1,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ec4,0x55C0000C,0x1440000B,-,-,Restore radar command scheduling and marker register allocation,,,false
+game_BC510,func_150918EC,0x1ec8,0x02001025,0x3C0F0000,-,R_MIPS_HI16:D_8008FDC0,Restore radar command scheduling and marker register allocation,,,false

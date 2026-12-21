@@ -520,6 +520,7 @@ $(UNPADDED_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c include/variables.h incl
 ifeq ($(VERSION),us)
 # Keep the HUD growth loop rolled without changing its neighbors.
 $(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: private HUD_UPDATE := -Wo,-loopunroll,0
+$(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009DD4C_game
 $(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: Makefile
 $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv include/variables.h include/structs.h include/functions.h
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<

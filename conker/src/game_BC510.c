@@ -38,9 +38,9 @@ s32 func_150900F0(Gfx *, s32);
 Gfx *func_15090630(Gfx *);
 void func_1509093C(void);
 Gfx *func_150911F4(Gfx *);
-s32 func_15091534();
-s32 func_150916B4();
-s32 func_150918EC();
+Gfx *func_15091534(Gfx *, s32, u8 *);
+void func_150916B4(s32, s32, s32, u8);
+Gfx *func_150918EC(Gfx *);
 Gfx *func_15093B58(Gfx *, s32, s16 *, u32, u8);
 /* End generated placeholder declarations. */
 
@@ -220,7 +220,7 @@ Gfx *func_1508FD38(Gfx *cursor) {
     gSPPerspNormalize(cursor++, D_800D2454);
     gSPMatrix(cursor++, &D_800D23D0, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     if (D_800BE616 != 0) {
-        cursor = (Gfx *)func_150918EC(cursor);
+        cursor = func_150918EC(cursor);
         if ((cursor - D_800BE9C8[D_800BE9C0] > D_800BEBA4) ? 1 : 0) {
             return start;
         }
@@ -809,10 +809,623 @@ Gfx *func_150911F4(Gfx *cursor) {
 
 /* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_150916B4.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_150916B4.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_150918EC.s. */
-s32 func_150918EC() {
-    return 0;
+#define HUD_EMIT(hi,lo) do { cmd = dl++; cmd->words.w0 = (hi); cmd->words.w1 = (lo); } while (0)
+void func_15042D94(s32, s32, u8, u8 *, ...);
+void func_1504332C(u8, u8, u8, u8);
+s32 func_150859AC(s16, s16);
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+extern u8 D_8009DCE8[], D_8009DCEC[], D_8009DCF4[], D_8009DCF8[];
+
+extern s8 D_80087270[], D_800E0AC0[];
+extern u8 D_800873B4[], D_800873BC[], D_800873C4[], D_800873C8[];
+extern Gfx D_80087390[];
+typedef struct { u8 reserved[0x24]; f32 top, bottom, left, right; u8 tail[0x14C]; } OverlayView;
+extern u8 *D_800BE628;
+typedef struct { u8 reserved[0x1C]; s32 value, score; u8 pad[3]; s8 rank; u8 tail[0x5C]; } ScoreRow;
+extern s32 D_80082FA0;
+extern ScoreRow *D_800872A0;
+extern s32 D_800873B0;
+extern s8 D_8008FD8C;
+extern s8 D_8008FD90;
+extern u16 D_8008FDBC;
+extern u16 D_8008FDC0;
+extern s16 *D_8008FDD4;
+extern f32 D_8008FE1C;
+extern u8 D_800BEAC1;
+extern s32 *D_800E0BD8;
+extern s8 D_800E0BE7;
+extern u8 D_CF1;
+extern u8 D_CF2[];
+extern u8 D_D13;
+extern u8 D_D14;
+
+/* Append per-view HUD commands and return the first unused display-list slot.
+ * The icon passes share textures across visible views. Draw their rectangles
+ * only after the loader reports success. */
+Gfx *func_150918EC(Gfx *dl) {
+    /* Each union holds locals used by separate HUD passes. A pass writes
+     * its own member before use. No pass reads another member's bits. */
+    union { s32 itemTop; s32 statusX; s32 score; } pass4;
+    s32 itemRow;
+    s32 origin;
+    union { s32 top; s32 grenadeType; } activeView;
+    union { s32 left; s32 radarCenterX; s32 statusIcon; } pass6;
+    s32 iconT;
+    union { s32 barRight; s32 spriteOffset; } pass0;
+    union { s32 secondSegment; s32 grenadeWidth; } pass11;
+    union { s32 markerY; s32 itemCount; } pass7;
+    s32 radarSize;
+    union { s32 radarCenterY; s32 panelValue; } pass8;
+    s32 counterOrigin;
+    s32 viewWidth;
+    s32 markerRadius;
+    union { s32 radarInset; s32 itemRight; } pass15;
+    s32 radarExtent;
+    s32 player;
+
+    s32 index;
+    s32 rowDelta;
+    s32 rectStart;
+    s32 radarTop;
+    union { s32 grenadeX; s32 atlasOffset; } pass3;
+    s32 firstSegment;
+    s32 textureStep;
+    u8 textureReady;
+    u8 textureRequested;
+    u8 barMode;
+    union {s32 word; u8 player[4];} status;
+    s8 drawGrenades;
+    s16 coords[33];
+    u8 *radarResource;
+    Gfx *cmd;
+
+    OverlayView *view;
+    f32 inset;
+    f32 radarX, radarY;
+    union { s32 scoreOrigin; s32 statusRight; } pass10;
+    s32 segmentCount;
+    s32 reserved0;
+    s32 barInset;
+    union { s32 grenadeIndex; s32 itemIcon; s32 barShift; } pass1;
+    f32 radarScale;
+    union { s32 itemX; s32 statusCount; s32 iconIndex; } pass5;
+    union { s32 grenadeT; s32 panelOffset; } pass2;
+    s32 textureOffset;
+    s32 reserved1;
+    s32 itemType;
+    s32 statusRowOffset;
+    s32 grenadeHeight;
+    u8 *barWidth;
+    s8 rank;
+    s8 rankLimit;
+    union { struct126 *weaponState; struct126 *itemState; } pass14;
+    struct126 *statusState;
+    struct126 *grenadeState;
+    struct127 *itemActor;
+    union { struct127 *statusActor; struct127 *radarActor; } pass12;
+    struct127 *grenadeActor;
+    u32 grenadeTexture;
+    u32 radarTexture;
+    u32 iconTexture;
+    u8 weaponFlags;
+    u8 actorId;
+    ScoreRow *scoreRow;
+
+    /* Preserve the original stack frame in IDO. */
+    (void)sizeof(reserved0);
+    (void)sizeof(reserved1);
+    barMode = 0;
+    drawGrenades = 0;
+    status.word = D_800873B0;
+    viewWidth = (s32) (((OverlayView *)D_800BE628)->right - ((OverlayView *)D_800BE628)->left);
+    gSPDisplayList(dl++, D_80087390);
+    func_1504332C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+
+    /* Scale screen offsets once. Texture steps use the inverse scale with 10 fractional bits. */
+    textureStep = 0x400;
+    if (D_8008FE1C != 1.0f) {
+        textureStep = (s32)((f32)textureStep / D_8008FE1C);
+        for (index = 0; index < 33; index++)
+            coords[index] = (s16)(s32)((f32)index * D_8008FE1C);
+    } else {
+        for (index = 0; index < 33; index++)
+            coords[index] = index;
+    }
+
+    /* Each view may show the icon and either counter independently. */
+    if (D_8008FDC0 & 0xC02) {
+        textureRequested = 0;
+        textureReady = 0;
+        player = 0;
+        if (D_80082FA0 >= 0) {
+            do {
+                if (D_80087270[player] != 0xA) {
+                    view = &((OverlayView *)D_800BE628)[player];
+                    pass6.left = (s32) view->left;
+                    activeView.top = (s32) ((f32) coords[6] + view->top);
+                    if (D_8008FDC0 & 2) {
+                        if (textureRequested == 0) {
+                            textureRequested = 1;
+                            iconTexture = func_1510D0EC((s32) &D_D14, NULL, 3, 0);
+                            if (iconTexture != 0x80000000) {
+                                gDPLoadTextureBlockS(dl++, iconTexture, G_IM_FMT_RGBA, G_IM_SIZ_32b, 32, 32,
+                                    0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, 0, 0);
+                                textureReady = 1;
+                            }
+                            HUD_EMIT(0xEF002C3F, 0x504244);
+                            HUD_EMIT(0xE7000000, 0);
+                            HUD_EMIT(0xFB000000, -0x80U);
+                        }
+                        origin = coords[5] + pass6.left;
+                        pass5.iconIndex = func_150859AC(player, 3);
+                        pass0.spriteOffset = D_800873C4[pass5.iconIndex & 3] << 5;
+                        iconT = D_800873C8[pass5.iconIndex >> 2] << 5;
+                        if (textureReady != 0) {
+                            gSPScisTextureRectangle(dl++,
+                                origin * 4, activeView.top * 4, (origin + coords[5]) * 4, (activeView.top + coords[7]) * 4,
+                                0, pass0.spriteOffset, iconT, textureStep, textureStep);
+                        }
+                    }
+                    if (D_8008FDC0 & 0x400) {
+                        counterOrigin = ((viewWidth >> 1) + pass6.left) - 8;
+                        origin = counterOrigin;
+                        if (D_8008FE1C != 1.0f) {
+                            origin = counterOrigin - 8;
+                        }
+                        func_15042D94(origin, activeView.top, 0x41U, D_8009DCE8, (s32) D_8008FDD4[35 + player]);
+                    }
+                    if (D_8008FDC0 & 0x800) {
+                        pass10.scoreOrigin = (viewWidth >> 1) + pass6.left + 0x10;
+                        origin = pass10.scoreOrigin;
+                        if (D_8008FE1C != 1.0f) {
+                            origin = pass10.scoreOrigin + 0x10;
+                        }
+                        func_15042D94(origin, activeView.top, 0x41U, D_8009DCEC, D_800E0BD8[8 + D_800E0AC0[player]]);
+                    }
+                }
+                player += 1;
+            } while (D_80082FA0 >= player);
+        }
+    }
+
+    /* Select the item sprite and the optional two-part meter. */
+    if (D_8008FDC0 & 0x14) {
+        textureRequested = 0;
+        textureReady = 0;
+        player = 0;
+        if (D_80082FA0 >= 0) {
+            do {
+                if (D_80087270[player] != 0xA) {
+                    inset = (f32) coords[5];
+                    view = &((OverlayView *)D_800BE628)[player];
+                    pass6.left = (s32) (view->left + inset);
+                    pass15.itemRight = (s32) (view->right - inset);
+                    activeView.top = (s32) (view->top + inset);
+                    if (D_8008FDC0 & 4) {
+                        itemActor = &((struct127 *)D_800CC2D0)[player];
+                        pass14.itemState = itemActor->unk31C;
+                        pass7.itemCount = 1;
+                        itemType = pass14.itemState->unk75 & 0x7F;
+                        if (itemActor->interaction_state == 0x1F) {
+                            itemType = 0;
+                        }
+                        switch (itemType) {
+                        case 0x9:
+                            pass1.itemIcon = 0;
+                            break;
+                        case 0x16:
+                            pass1.itemIcon = 1;
+                            break;
+                        case 0x14:
+                        case 0x3F:
+                            pass1.itemIcon = 3;
+                            break;
+                        case 0x20:
+                            pass1.itemIcon = 5;
+                            break;
+                        case 0x18:
+                        case 0x41:
+                            pass1.itemIcon = 6;
+                            break;
+                        case 0x15:
+                            pass1.itemIcon = 7;
+                            break;
+                        case 0x22:
+                            pass1.itemIcon = 9;
+                            break;
+                        case 0x23:
+                            pass1.itemIcon = 0xA;
+                            break;
+                        case 0x21:
+                            pass1.itemIcon = 0xC;
+                            break;
+                        case 0x24:
+                            pass1.itemIcon = 0xD;
+                            break;
+                        case 0x25:
+                            pass1.itemIcon = 0xE;
+                            break;
+                        case 0x26:
+                        case 0x3A:
+                            pass1.itemIcon = -1;
+                            if (itemActor->health != 0) {
+                                drawGrenades = 1;
+                            }
+                            break;
+                        case 0x38:
+                            pass1.itemIcon = -1;
+                            break;
+                        case 0x32:
+                        case 0x33:
+                            pass7.itemCount = ((s8 *)pass14.itemState)[0x1AE];
+                            pass1.itemIcon = 0xB;
+                            break;
+                        case 0x40:
+                            pass1.itemIcon = 4;
+                            rowDelta = -3;
+                            break;
+                        default:
+                            if (D_800BE9F0 == 0x1A) {
+                                pass1.itemIcon = 4;
+                                rowDelta = 4;
+                            } else {
+                                pass1.itemIcon = -1;
+                            }
+                            break;
+                        }
+                        if (itemActor->unk13C != 0) {
+                            pass1.itemIcon = -1;
+                        }
+                        if (pass1.itemIcon >= 0) {
+                            index = 0;
+                            if (textureRequested == 0) {
+                                textureRequested = 1;
+                                dl = func_15091534(dl, 0, &textureReady);
+                            }
+                            itemRow = pass1.itemIcon / 3;
+                            pass5.itemX = (pass15.itemRight - coords[25]) * 4;
+                            pass3.atlasOffset = D_800873B4[itemRow] << 5;
+                            pass0.spriteOffset = coords[D_800873BC[itemRow]] * 4;
+                            if (pass1.itemIcon == 4) {
+                                index = 4;
+                                pass0.spriteOffset -= 8;
+                                pass3.atlasOffset += rowDelta * 32;
+                            }
+                            if (pass1.itemIcon == 1) {
+                                pass0.spriteOffset -= 4;
+                            }
+                            do {
+                                if (textureReady != 0) {
+                                    pass4.itemTop = activeView.top * 4;
+                                    gSPTextureRectangle(dl++,
+                                        pass5.itemX, pass4.itemTop + index, coords[22] * 4 + pass5.itemX, pass4.itemTop + pass0.spriteOffset + index,
+                                        0, (pass1.itemIcon % 3) * 25 << 5, pass3.atlasOffset, textureStep, textureStep);
+                                }
+                                pass7.itemCount -= 1;
+                                pass5.itemX -= 0x48;
+                            } while (pass7.itemCount > 0);
+                        }
+                    }
+                    if (D_8008FDC0 & 0x10) {
+                        if (textureRequested == 0) {
+                            dl = func_15091534(dl, 0, &textureReady);
+                        }
+                        segmentCount = func_150859AC(player, 4);
+                        firstSegment = (s32) (segmentCount + 1) >> 1;
+                        origin = coords[22] + pass6.left;
+                        if (((firstSegment * 5) != 0) && (textureReady != 0)) {
+                            pass2.panelOffset = activeView.top * 4;
+                            gSPTextureRectangle(dl++,
+                                (origin - coords[firstSegment * 5]) * 4, pass2.panelOffset, origin * 4, coords[4] * 4 + pass2.panelOffset,
+                                0, 0x620, 0xA0, textureStep, textureStep);
+                        }
+                        pass11.secondSegment = segmentCount >> 1;
+                        if (((pass11.secondSegment * 5) != 0) && (textureReady != 0)) {
+                            pass8.panelValue = activeView.top * 4;
+                            gSPTextureRectangle(dl++,
+                                (origin - coords[pass11.secondSegment * 5]) * 4, coords[5] * 4 + pass8.panelValue, origin * 4, coords[9] * 4 + pass8.panelValue,
+                                0, 0x620, 0xA0, textureStep, textureStep);
+                        }
+                    }
+                }
+                player += 1;
+            } while (D_80082FA0 >= player);
+        }
+    }
+
+    /* The second atlas uses the same three-column layout. */
+    if (D_8008FDC0 & 4) {
+        textureRequested = 0;
+        textureReady = 0;
+        player = 0;
+        if (D_80082FA0 >= 0) {
+            do {
+                if (D_80087270[player] != 0xA) {
+                    view = &((OverlayView *)D_800BE628)[player];
+                    pass12.statusActor = &((struct127 *)D_800CC2D0)[player];
+                    pass10.statusRight = (s32) (view->right - 5.0f);
+                    pass2.panelOffset = (s32) (view->top + 5.0f);
+                    pass5.statusCount = 1;
+                    pass6.statusIcon = -1;
+                    statusRowOffset = 0;
+                    if (pass12.statusActor->interaction_state == 0x1E) {
+                        pass14.weaponState = pass12.statusActor->unk31C;
+                        weaponFlags = pass14.weaponState->unk128;
+                        pass1.barShift = 4;
+                        if (weaponFlags & 1) {
+                            pass6.statusIcon = 6;
+                        } else if (weaponFlags & 2) {
+                            pass6.statusIcon = 3;
+                        } else if (weaponFlags & 0x80) {
+                            pass6.statusIcon = 0;
+                            pass1.barShift = 6;
+                        } else if (weaponFlags & 0x10) {
+                            pass6.statusIcon = 9;
+                            pass1.barShift = -3;
+                        }
+                        if ((pass6.statusIcon >= 0) && (pass6.statusIcon != 3)) {
+                            barMode = 1;
+                            barWidth = player + status.player;
+                            if (pass1.barShift > 0) {
+                                *barWidth = (u8) ((s32) (*(u16 *)((u8 *)pass14.weaponState + 0x12C)) >> pass1.barShift);
+                            } else {
+                                *barWidth = (*(u16 *)((u8 *)pass14.weaponState + 0x12C)) << -pass1.barShift;
+                            }
+                        }
+                    } else {
+                        statusState = pass12.statusActor->unk31C;
+                        pass8.panelValue = statusState->unk75 & 0x7F;
+                        switch (pass8.panelValue) {
+                        case 0x37:
+                            pass6.statusIcon = 7;
+                            break;
+                        case 0x38:
+                            pass6.statusIcon = 4;
+                            break;
+                        case 0x39:
+                            pass6.statusIcon = 0xA;
+                            break;
+                        case 0x30:
+                        case 0x31:
+                            pass5.statusCount = ((s8 *)statusState)[0x1AE];
+                            pass6.statusIcon = 6;
+                            break;
+                        case 0x3E:
+                            status.player[player] = (u8) ((s32) (*(u16 *)((u8 *)statusState + 0x12C)) >> 4);
+                            barMode = 2;
+                            break;
+                        }
+                        statusRowOffset = 3;
+                    }
+                    if (pass6.statusIcon >= 0) {
+                        if (textureRequested == 0) {
+                            textureRequested = 1;
+                            dl = func_15091534(dl, 1, &textureReady);
+                        }
+                        pass3.atlasOffset = (pass6.statusIcon % 3) * 25 << 5;
+                        pass6.statusIcon /= 3; /* The table below is indexed by row. */
+                        textureOffset = (D_800873B4[pass6.statusIcon] + statusRowOffset) * 32;
+                        pass4.statusX = pass10.statusRight - coords[25];
+                        do {
+                            pass5.statusCount -= 1;
+                            if (textureReady != 0) {
+                                gSPTextureRectangle(dl++,
+                                    pass4.statusX * 4, pass2.panelOffset * 4, (pass4.statusX + coords[22]) * 4, (coords[D_800873BC[pass6.statusIcon]] + pass2.panelOffset) * 4,
+                                    0, pass3.atlasOffset, textureOffset, textureStep, textureStep);
+                            }
+                            pass4.statusX -= 0x12;
+                        } while (pass5.statusCount > 0);
+                    }
+                }
+                player += 1;
+            } while (D_80082FA0 >= player);
+        }
+    }
+
+    /* Draw the player bars after the icon pass has collected the widths. */
+    if (barMode != 0) {
+        HUD_EMIT(0xE7000000, 0);
+        HUD_EMIT(0xEF002C3F, 0x0F0A4004);
+        HUD_EMIT(0xFCFFFFFF, 0xFFFDF6FB);
+        HUD_EMIT(0xFA000000, 0xFF0000FF);
+        player = 0;
+        if (barMode == 2) {
+            barInset = 0xF;
+        } else {
+            barInset = 0x1E;
+        }
+
+        if (D_80082FA0 >= 0) {
+            do {
+                if (status.player[player] != 0) {
+                    view = &((OverlayView *)D_800BE628)[player];
+                    pass0.barRight = (s32) view->right - barInset;
+                    pass2.panelOffset = (s32) view->top + 0xA;
+                    gDPFillRectangle(dl++, pass0.barRight - status.player[player], pass2.panelOffset, pass0.barRight, pass2.panelOffset + 4);
+                }
+                player += 1;
+            } while (D_80082FA0 >= player);
+        }
+    }
+
+    /* Draw one grenade per count, moving left from the edge of the view. */
+    if (drawGrenades != 0) {
+        player = 0;
+        grenadeTexture = func_1510D0EC((s32) &D_D13, NULL, 3, 0);
+        gDPLoadTextureBlockS(dl++, grenadeTexture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32,
+            0, G_TX_CLAMP, G_TX_CLAMP, 5, 5, 0, 0);
+        HUD_EMIT(0xE7000000, 0);
+        HUD_EMIT(0xEF002C3F, 0x504244);
+        grenadeActor = ((struct127 *)D_800CC2D0);
+        if (D_80082FA0 >= 0) {
+            do {
+                grenadeState = grenadeActor->unk31C;
+                activeView.grenadeType = grenadeState->unk75 & 0x7F;
+                if ((activeView.grenadeType == 0x26) || (activeView.grenadeType == 0x3A)) {
+                    view = &((OverlayView *)D_800BE628)[player];
+                    origin = (s32) view->top + 5;
+                    rectStart = origin * 4;
+                    pass3.grenadeX = ((s32) view->right - 0xF) * 4;
+                    if ((D_800BE9F0 == 0x1A) || (D_800BE9F0 == 0x3F)) {
+                        pass11.grenadeWidth = 0xB;
+                        textureOffset = 0x200;
+                        grenadeHeight = 0xE;
+                        pass2.grenadeT = 0x1E0;
+                    } else {
+                        actorId = grenadeActor->id;
+                        if ((actorId == 0x75) || (actorId == 0xB1)) {
+                            grenadeHeight = 0x14;
+                            textureOffset = 0xC0;
+                            pass11.grenadeWidth = 5;
+                            pass2.grenadeT = 0x100;
+                        } else {
+                            if (actorId == 0x3B) {
+                                pass11.grenadeWidth = 0xB;
+                                grenadeHeight = 0xE;
+                                textureOffset = 0x200;
+                                pass2.grenadeT = 0x1E0;
+                            } else {
+                                grenadeHeight = 9;
+                                pass11.grenadeWidth = 8;
+                                textureOffset = 0x240;
+                                pass2.grenadeT = 0x60;
+                            }
+                        }
+                    }
+                    pass1.grenadeIndex = 0;
+                    if ((s32) grenadeState->grenade_count > 0) {
+                        do {
+                            gSPScisTextureRectangle(dl++,
+                                pass3.grenadeX, rectStart, pass3.grenadeX + coords[pass11.grenadeWidth] * 4, rectStart + coords[grenadeHeight] * 4,
+                                0, textureOffset, pass2.grenadeT, 1024, textureStep);
+                            pass1.grenadeIndex += 1;
+                            pass3.grenadeX -= 0x2C;
+                        } while (pass1.grenadeIndex < (s32) grenadeActor->unk31C->grenade_count);
+                    }
+                }
+                player += 1;
+                grenadeActor ++;
+            } while (D_80082FA0 >= player);
+        }
+    }
+
+    /* Draw the score panel only when the score rows are available. */
+    if ((D_8008FDC0 & 0x80) && (D_800872A0 != 0)) {
+        rankLimit = D_800E0BE7;
+        player = 0;
+        if (D_80082FA0 >= 0) {
+            do {
+                pass8.panelValue = (s32) ((OverlayView *)D_800BE628)[player].top + 5;
+                func_1504332C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+                scoreRow = D_800872A0 + player;
+                pass4.score = scoreRow->score;
+                if (pass4.score > 0) {
+                    func_150916B4((s32) ((OverlayView *)D_800BE628)[player].left + 0x17, pass8.panelValue + 0x19, pass4.score, 0xC0);
+                    scoreRow = D_800872A0 + player;
+                }
+                rank = scoreRow->rank + 1;
+                pass2.panelOffset = (s32) ((OverlayView *)D_800BE628)[player].left + (viewWidth >> 1);
+                if (rankLimit >= rank) {
+                    func_15042D94(pass2.panelOffset, pass8.panelValue, 0xC1U, D_8009DCF4, D_800E0BD8[8 + D_800E0AC0[player]]);
+                    func_15042D94((s32) ((OverlayView *)D_800BE628)[player].left + 0x1D, pass8.panelValue + 0xE, 0xC1U, D_8009DCF8, (s32) rank, (s32) rankLimit);
+                    func_150916B4(pass2.panelOffset, (s32) ((OverlayView *)D_800BE628)[player].bottom - 0xC, (D_800872A0 + player)->value, 0xC0);
+                }
+                player += 1;
+            } while (D_80082FA0 >= player);
+        }
+    }
+
+    /* Project actor X and Z into the radar for each active viewport. */
+    if ((D_800BEAC1 == 0) && (D_8008FDC0 & 0x1000)) {
+        radarScale = 0.013f;
+        player = 0;
+        pass6.radarCenterX = ((s32) ((OverlayView *)D_800BE628)->right - coords[32]) * 4;
+        if (D_8008FE1C != 1.0f) {
+            markerRadius = 6;
+            radarScale *= 1.56f;
+            radarSize = 0x63;
+        } else {
+            markerRadius = 4;
+            radarSize = 0x40;
+        }
+        if (D_8008FDBC & 0x40) {
+            radarResource = D_CF2;
+        } else {
+            radarResource = &D_CF1;
+        }
+        radarTexture = func_1510D0EC((s32) radarResource, NULL, 3, 0);
+        gDPLoadTextureBlockS(dl++, radarTexture, G_IM_FMT_IA, G_IM_SIZ_8b, 64, 64,
+            0, G_TX_CLAMP, G_TX_CLAMP, 6, 6, 0, 0);
+        HUD_EMIT(0xEF002C3F, 0x504244);
+        if (D_8008FD90 > 0) {
+            do {
+                if (func_150859AC(player, 3) > 0) {
+                    pass8.radarCenterY = (coords[24] + (s32) ((OverlayView *)D_800BE628)[player].top + coords[21]) * 4;
+                    cmd = dl++;
+                    cmd->words.w0 = 0xE7000000;
+                    cmd->words.w1 = 0;
+                    cmd = dl++;
+                    cmd->words.w1 = -0x80U;
+                    cmd->words.w0 = 0xFB000000;
+                    cmd = dl++;
+                    cmd->words.w0 = 0xFC129A25;
+                    cmd->words.w1 = 0xFF37FFFF;
+                    pass15.radarInset = coords[32];
+                    rectStart = pass6.radarCenterX - pass15.radarInset * 4;
+                    radarTop = pass8.radarCenterY - pass15.radarInset * 4;
+                    radarExtent = radarSize * 4;
+                    gSPScisTextureRectangle(dl++,
+                        rectStart, radarTop, rectStart + radarExtent, radarTop + radarExtent,
+                        0, 0, 0, textureStep, textureStep);
+                    cmd = dl++;
+                    cmd->words.w0 = 0xE7000000;
+                    cmd->words.w1 = 0;
+                    cmd = dl++;
+                    cmd->words.w1 = -0x403U;
+                    cmd->words.w0 = 0xFC62FEC5;
+                    index = 0;
+                    pass12.radarActor = ((struct127 *)D_800CC2D0);
+                    do {
+                        if ((index == player) || ((index < D_8008FD8C) && (func_150859AC(index, 3) > 0)) || ((s8) pass12.radarActor->pad328[0] != 0)) {
+                            cmd = dl++;
+                            cmd->words.w0 = 0xE7000000;
+                            cmd->words.w1 = 0;
+                            radarY = (f32)pass8.radarCenterY + 3.4f;
+                            radarX = (f32)pass6.radarCenterX + 3.6f;
+                            if (index == player) {
+                                cmd = dl++;
+                                cmd->words.w0 = 0xFB000000;
+                                cmd->words.w1 = 0xFF00FF;
+                            } else if (index < D_8008FD8C) {
+                                cmd = dl++;
+                                cmd->words.w0 = 0xFB000000;
+                                cmd->words.w1 = 0xFF0000FF;
+                            } else {
+                                cmd = dl++;
+                                cmd->words.w0 = 0xFB000000;
+                                cmd->words.w1 = -1U;
+                            }
+                            pass0.spriteOffset = (s32) (radarX + (f32) (s32) (pass12.radarActor->x_position * radarScale));
+                            pass7.markerY = (s32) (radarY + (f32) (s32) (pass12.radarActor->z_position * radarScale));
+                            gSPScisTextureRectangle(dl++,
+                                pass0.spriteOffset - markerRadius, pass7.markerY - markerRadius, pass0.spriteOffset + markerRadius, pass7.markerY + markerRadius,
+                                0, 0, 0, 1024, 1024);
+                        }
+                        index += 1;
+                        pass12.radarActor ++;
+                    } while (index != 0x19);
+                }
+                player += 1;
+            } while (player < D_8008FD90);
+        }
+    }
+    if ((D_800BEAC1 == 0) && (D_8008FDC0 & 0x20)) {
+        dl = func_15093B58(dl, textureStep, coords, 0x2C30U, 0U);
+    }
+    return dl;
 }
+
+#undef HUD_EMIT
 
 void func_15093818(s32 arg0) {
     if ((arg0 != 0) && (D_800D2458 == 0)) {
