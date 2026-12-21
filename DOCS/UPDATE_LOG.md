@@ -1,8 +1,12 @@
 # Update Log
 
+## Menu camera paths and page changes - 2026-12-21
+
+[Note 3613](WORKING_NOTES/3613-game-menu-camera-match-20261221.md) covers `func_151E6C1C`. The production build matches all 1,129 words with 111 checked ledger rows. Overall, 5,498 / 5,510 functions match (99.78%), including 4,825 / 4,837 in Game (99.75%). All 12 remaining differences are in Game.
+
 ## Player jump and swim input - 2026-12-21
 
-[Note 3612](WORKING_NOTES/3612-game-player-jump-input-match-20261221.md) covers `func_1505F298`. The production build matches all 1,137 words with 201 checked ledger rows. Overall, 5,496 / 5,510 functions match (99.75%), including 4,823 / 4,837 in Game (99.71%). All 13 remaining differences are in Game.
+[Note 3612](WORKING_NOTES/3612-game-player-jump-input-match-20261221.md) covers `func_1505F298`. The production build matches all 1,137 words with 201 checked ledger rows. Overall, 5,497 / 5,510 functions match (99.76%), including 4,824 / 4,837 in Game (99.73%). All 13 remaining differences are in Game.
 
 ## Dialogue window renderer - 2026-12-21
 

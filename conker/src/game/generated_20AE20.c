@@ -3407,9 +3407,362 @@ void func_151E6BFC(void) {
     D_8008FDD8 = 0;
 }
 
-s32 func_151E6C1C() {
-    return 0;
+typedef struct {
+    f32 turn, turnSpeed, zoom, zoomSpeed, blend, dx, dy, dz;
+    u16 buttons;
+    u8 pad22[8];
+    s8 reverse, index, choice, rawChoice;
+    u8 pad2E[16];
+    s8 page, pad3F[4], advance, queued;
+} MenuOrbitState;
+typedef struct {
+    f32 x, y, z;
+} MenuOrbitPoint;
+typedef struct {
+    u8 pad0[0x19c];
+    f32 width, height, width2, height2;
+    u8 pad1ac[0xf8];
+    MenuOrbitPoint eye;
+    u8 pad2b0[12];
+    MenuOrbitPoint copy;
+    u8 pad2c8[48];
+    MenuOrbitPoint focus;
+    u8 pad304[0x8c];
+    f32 roll;
+    u8 pad394[60];
+    u8 *actor;
+    u8 pad3d4[0x5cc];
+} MenuOrbitCamera;
+typedef struct {
+    u16 enter, leave;
+} MenuOrbitSounds;
+typedef struct {
+    u8 pad[9], links[5], tail[2];
+} MenuOrbitNode;
+
+extern MenuOrbitNode *D_800D2350;
+extern MenuOrbitSounds D_800AB908[], D_800AB920[];
+extern u8 D_8008FF40[], D_8008FF88[], D_8008FFB0[][6], D_800E0A97;
+extern f32 D_8008FF48[], D_8008FF90[], D_8008FF60[], D_8008FDD0;
+extern s8 D_8008FF78[], D_8008FF80[];
+extern f32 D_800ABA64, D_800ABA68, D_800ABA6C, D_800ABA70, D_800ABA74, D_800ABA78, D_800ABA7C, D_800ABA80,
+    D_800ABA84, D_800ABA88;
+s32 func_15086CBC(s32, f32 *, f32 *, f32 *);
+s32 func_15086D48(s32);
+void func_1000D96C(s32, s32, s32);
+u8 *func_151149AC(u8);
+
+#define ORBIT ((MenuOrbitState *)D_8008FDD4)
+/* Follow the selected menu route and blend the camera across page changes. */
+void func_151E6C1C(s32 player) {
+    s32 pad[2]; /* Retail frame spacing. */
+    s32 j, n, base, count;
+    f32 *rates;
+    f32 turnT, zoomT;
+    MenuOrbitCamera *camera;
+    f32 turn, zoom;
+    f32 x[16], y[16], z[16];
+    s8 path[16];
+    u8 *keys;
+    MenuOrbitSounds *sounds;
+    u8 *actor, *other;
+    MenuOrbitNode *node, *next;
+    s32 segment;
+    f32 ax, ay, az;
+    f32 nx, ny, nz, ox, oy, oz, bx, by, bz;
+    s32 k, change;
+    s32 i;
+    u8 key;
+    camera = &((MenuOrbitCamera *)D_800DBFF0)[player];
+    if (!ORBIT->page) {
+        base = 0;
+        count = 6;
+        keys = D_8008FF40;
+        rates = D_8008FF48;
+        sounds = D_800AB908;
+    } else {
+        base = 16;
+        count = 8;
+        keys = D_8008FF88;
+        rates = D_8008FF90;
+        sounds = D_800AB920;
+    }
+    func_15086CBC(func_15086D48(base), &camera->focus.x, &camera->focus.y, &camera->focus.z);
+    if (ORBIT->turnSpeed != 0.0f) {
+        ORBIT->turn += ORBIT->turnSpeed * D_800BE9E4;
+        if (ORBIT->turn <= 0.0f) {
+            ORBIT->turn = 0.0f;
+            ORBIT->turnSpeed = 0.0f;
+        }
+        if (ORBIT->turn >= 1.0f) {
+            ORBIT->turn = 0.0f;
+            ORBIT->turnSpeed = 0.0f;
+            ORBIT->index++;
+            if (ORBIT->index >= count)
+                ORBIT->index -= count;
+        }
+    } else if (ORBIT->zoomSpeed != 0.0f || ORBIT->zoom != 0.0f) {
+        if ((ORBIT->buttons & 0x20) && (!ORBIT->page || ORBIT->index)) {
+            ORBIT->zoomSpeed = -rates[ORBIT->index];
+            func_1000D96C(sounds[ORBIT->index].leave, D_800E0A97, 0);
+            D_800E0A97 = sounds[ORBIT->index].leave;
+        }
+        if (ORBIT->reverse && ORBIT->page == 1 && !ORBIT->index) {
+            if (ORBIT->buttons & 0x20)
+                ORBIT->zoomSpeed = rates[ORBIT->index];
+        } else if (ORBIT->buttons & 0x10)
+            ORBIT->zoomSpeed = rates[ORBIT->index];
+        ORBIT->zoom += ORBIT->zoomSpeed * D_800BE9E4;
+        if (ORBIT->zoom >= 1.0f) {
+            ORBIT->zoom = 1.0f;
+            ORBIT->zoomSpeed = 0.0f;
+        } else if (ORBIT->zoom < 0.0f) {
+            ORBIT->zoom = 0.0f;
+            ORBIT->zoomSpeed = 0.0f;
+            if (!ORBIT->choice && ORBIT->page == 1 && ORBIT->queued) {
+                ORBIT->advance = 1;
+                ORBIT->queued = 0;
+            }
+        }
+    } else if (ORBIT->buttons & 0x10) {
+        ORBIT->zoomSpeed = rates[ORBIT->index];
+        func_1000D96C(sounds[ORBIT->index].enter, D_800E0A97, 0);
+        D_800E0A97 = sounds[ORBIT->index].enter;
+    } else {
+        if (ORBIT->buttons & 4) {
+            ORBIT->index--;
+            ORBIT->turn = 1.0f;
+            ORBIT->turnSpeed = D_800ABA64;
+            if (ORBIT->index < 0)
+                ORBIT->index += count;
+        }
+        if ((ORBIT->buttons & 8) || ORBIT->advance)
+            ORBIT->turnSpeed = D_800ABA68;
+        ORBIT->advance = 0;
+        if (ORBIT->index < 0)
+            ORBIT->index += count;
+        if (ORBIT->index >= count)
+            ORBIT->index -= count;
+    }
+    zoom = ORBIT->zoom;
+    turn = ORBIT->turn;
+    if (!ORBIT->page)
+        zoom *= 1.0f - D_8008FF60[ORBIT->choice] * D_8008FDD0;
+    else if (ORBIT->choice)
+        zoom *= D_800ABA6C;
+    turnT = sinf(turn * D_800ABA70 - D_800ABA74) * 0.5f + 0.5f;
+    zoomT = sinf(zoom * D_800ABA78 - D_800ABA7C) * 0.5f + 0.5f;
+    if (!ORBIT->page) {
+        for (k = 0; k < 2; k++) {
+            key = D_8008FFB0[k][ORBIT->choice];
+            if (key != 255) {
+                actor = func_151149AC(key);
+                if (actor) {
+                    if (ORBIT->zoomSpeed > 0.0f || D_8008FDD0 < 1.0f) {
+                        if (D_8008FF78[ORBIT->choice] < (s32)(zoom * 100.0f))
+                            *(s32 *)(actor + 0x80) = 1;
+                    } else if (ORBIT->zoomSpeed < 0.0f) {
+                        if (D_8008FF80[ORBIT->choice] >= (s32)(zoom * 100.0f))
+                            *(s32 *)(actor + 0x80) = 0;
+                    }
+                }
+            }
+        }
+    }
+    *(s32 *)(camera->actor + 0x25c) |= 0x200;
+    *(f32 *)(camera->actor + 0x18) = 1000.0f;
+    /* The route tables supply an acyclic chain with room for two endpoint samples. */
+    if (zoom > 0.0f) {
+        path[0] = func_15086D48(base);
+        path[1] = func_15086D48(keys[ORBIT->index]);
+        next = &D_800D2350[path[1]];
+        n = 1;
+        /* Follow the first valid link that does not lead back to the previous node. */
+        while (next) {
+            node = next;
+            next = 0;
+            for (i = 0; i < 5; i++) {
+                if (node->links[i] != 255 && node->links[i] != path[n - 1]) {
+                    n++;
+                    path[n] = node->links[i];
+                    next = &D_800D2350[node->links[i]];
+                    i = 5;
+                }
+            }
+        }
+        n++;
+        if (n >= 4) {
+            zoomT *= n - 2.0f;
+            segment = (s32)zoomT;
+            turnT = zoomT - segment;
+            if (segment >= n - 2) {
+                segment--;
+                turnT = 1.0f;
+            }
+            for (i = 1; i <= n; i++)
+                func_15086CBC(path[i - 1], &x[i], &y[i], &z[i]);
+            x[0] = x[1] - (x[2] - x[1]);
+            y[0] = y[1] - (y[2] - y[1]);
+            z[0] = z[1] - (z[2] - z[1]);
+            /* Preserve the original subtraction and addition at the far end. */
+            x[n + 1] = x[n] + (x[n - 1] - x[n]);
+            y[n + 1] = y[n] + (y[n - 1] - y[n]);
+            z[n + 1] = z[n] + (z[n - 1] - z[n]);
+            camera->focus.x = func_150497E0(x, segment, turnT);
+            camera->focus.y = func_150497E0(y, segment, turnT);
+            camera->focus.z = func_150497E0(z, segment, turnT);
+            camera->eye.x = func_150497E0(x, segment + 1, turnT);
+            camera->eye.y = func_150497E0(y, segment + 1, turnT);
+            camera->eye.z = func_150497E0(z, segment + 1, turnT);
+        } else {
+            func_15086CBC(path[0], &x[0], &y[0], &z[0]);
+            func_15086CBC(path[1], &x[1], &y[1], &z[1]);
+            if (n == 3)
+                func_15086CBC(path[2], &x[2], &y[2], &z[2]);
+            else {
+                x[2] = x[1] + (x[1] - x[0]);
+                y[2] = y[1] + (y[1] - y[0]);
+                z[2] = z[1] + (z[1] - z[0]);
+            }
+            camera->focus.x = x[0] + (x[1] - x[0]) * zoomT;
+            camera->focus.y = y[0] + (y[1] - y[0]) * zoomT;
+            camera->focus.z = z[0] + (z[1] - z[0]) * zoomT;
+            camera->eye.x = x[1] + (x[2] - x[1]) * zoomT;
+            camera->eye.y = y[1] + (y[2] - y[1]) * zoomT;
+            camera->eye.z = z[1] + (z[2] - z[1]) * zoomT;
+        }
+    } else {
+        j = ORBIT->index - 1;
+        if (j < 0)
+            j += count;
+        for (i = 0; i < 4; i++) {
+            func_15086CBC(func_15086D48(keys[j]), &x[i], &y[i], &z[i]);
+            j++;
+            if (j >= count)
+                j -= count;
+        }
+        camera->eye.x = func_150497E0(x, 0, turnT);
+        camera->eye.y = func_150497E0(y, 0, turnT);
+        camera->eye.z = func_150497E0(z, 0, turnT);
+    }
+    if (ORBIT->reverse) {
+        ax = camera->focus.x - camera->eye.x;
+        ay = camera->focus.y - camera->eye.y;
+        az = camera->focus.z - camera->eye.z;
+        camera->eye.x = camera->focus.x + ax;
+        camera->eye.y = camera->focus.y + ay;
+        camera->eye.z = camera->focus.z + az;
+    }
+    camera->eye.x += ORBIT->blend * ORBIT->dx;
+    camera->eye.y += ORBIT->blend * ORBIT->dy;
+    camera->eye.z += ORBIT->blend * ORBIT->dz;
+    if (ORBIT->reverse != 3)
+        ORBIT->blend *= D_800ABA80;
+    else
+        ORBIT->blend = -((0.25f - ORBIT->zoom) * 4.0f);
+    if (ORBIT->page == 1) {
+        change = 0;
+        func_15086CBC(func_15086D48(base), &bx, &by, &bz);
+        j = ORBIT->index;
+        if (j >= count)
+            j = 0;
+        func_15086CBC(func_15086D48(keys[j]), &ox, &oy, &oz);
+        ox -= bx;
+        oy -= by;
+        oz -= bz;
+        if (ORBIT->reverse) {
+            ox = -ox;
+            oy = -oy;
+            oz = -oz;
+        }
+        if (ORBIT->zoom == 0.0f && (ORBIT->buttons & 0x20) && ORBIT->blend < D_800ABA84 &&
+            ORBIT->turnSpeed == 0.0f) {
+            ORBIT->index = 0;
+            if (ORBIT->rawChoice >= 2 && ORBIT->rawChoice < 7)
+                ORBIT->reverse = 2;
+            ORBIT->zoomSpeed = rates[ORBIT->index];
+            change = 1;
+            func_1000D96C(sounds[ORBIT->index].enter, D_800E0A97, 0);
+            D_800E0A97 = sounds[ORBIT->index].enter;
+        }
+        if (ORBIT->zoom < 0.25f && ORBIT->reverse == 1) {
+            ORBIT->index = 4;
+            ORBIT->reverse = 0;
+            change = 2;
+        }
+        if (ORBIT->zoom == 0.0f && ORBIT->reverse == 3) {
+            ORBIT->index = 4;
+            ORBIT->reverse = 0;
+            ORBIT->blend = 0.0f;
+        }
+        if (change) {
+            func_15086CBC(func_15086D48(keys[ORBIT->index]), &nx, &ny, &nz);
+            nx -= bx;
+            ny -= by;
+            nz -= bz;
+            if (ORBIT->reverse) {
+                nx = -nx;
+                ny = -ny;
+                nz = -nz;
+            }
+            ORBIT->blend = 1.0f;
+            ORBIT->dx = ox - nx;
+            ORBIT->dy = oy - ny;
+            ORBIT->dz = oz - nz;
+        }
+        if (change == 2) {
+            ORBIT->blend = 0.0f;
+            ORBIT->index = 0;
+            ORBIT->reverse = 3;
+        }
+    }
+    if (ORBIT->zoom >= 1.0f && !ORBIT->index) {
+        ORBIT->page = 1 - ORBIT->page;
+        ORBIT->zoom = D_800ABA88;
+        if (ORBIT->page)
+            ORBIT->zoomSpeed = -D_8008FF90[0];
+        else
+            ORBIT->zoomSpeed = -D_8008FF48[0];
+        if (ORBIT->page)
+            ORBIT->reverse = 1;
+        else
+            ORBIT->reverse = 0;
+    }
+    ORBIT->choice = ORBIT->index;
+    if (ORBIT->turn > 0.5f)
+        ORBIT->choice++;
+    if (ORBIT->choice < 0)
+        ORBIT->choice += count;
+    if (ORBIT->choice >= count)
+        ORBIT->choice -= count;
+    ORBIT->rawChoice = ORBIT->choice;
+    if (ORBIT->page == 1)
+        ORBIT->choice = D_800AB570[ORBIT->choice];
+    camera->copy.x = camera->eye.x;
+    camera->copy.y = camera->eye.y;
+    camera->copy.z = camera->eye.z;
+    camera->eye = camera->copy;
+    camera->roll = 0.0f;
+    camera->width = camera->width2 = 20.0f;
+    camera->height = camera->height2 = 15.0f;
+    other = func_151149AC(0xf8);
+    if (other)
+        other[0x6e] = 1;
+    actor = func_151149AC(0xf6);
+    other = func_151149AC(0xf7);
+    if (actor && other) {
+        if (!ORBIT->page) {
+            actor[0x6e] = 0;
+            other[0x6e] = 1;
+        } else {
+            actor[0x6e] = 1;
+            other[0x6e] = 0;
+        }
+    }
 }
+#undef ORBIT
+
+
 
 extern u8 D_8008FFB0[][6];
 extern f32 D_800ABA8C;
