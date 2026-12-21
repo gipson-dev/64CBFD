@@ -1,5 +1,9 @@
 # Working Notes
 
+## Dialogue window renderer - 2026-12-21
+
+[Note 3611](WORKING_NOTES/3611-game-dialogue-window-match-20261221.md) covers `func_1516B6BC`. The production build matches all 1,135 words with 461 checked ledger rows. Overall, 5,496 / 5,510 functions match (99.75%), including 4,823 / 4,837 in Game (99.71%). All 14 remaining differences are in Game.
+
 ## Text and inline icon renderer - 2026-12-21
 
 [Note 3610](WORKING_NOTES/3610-game-text-icon-replay-20261221.md) covers `func_150417AC`. The production build matches all 1,098 words using 819 checked ledger rows. Overall, 5,495 / 5,510 functions match (99.73%), including 4,822 / 4,837 in Game (99.69%). All 15 remaining differences are in Game.

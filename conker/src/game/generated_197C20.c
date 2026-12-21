@@ -32,18 +32,22 @@ typedef struct {
     TextSegmentSource source;
     u8 count, player, mode, pad0B[0x1B];
     u16 duration;
-    u32 reserved28, value;
+    u8 rgb[3], reserved2B;
+    u32 value;
 } TextRequest;
 typedef struct {
-    u8 pad00[0xD], bank, state, flags;
+    u8 pad00[0xD], bank, initialized, flags;
     TextRequest *request;
-    u8 direct, active;
+    u8 direct, state;
     u16 duration, elapsed;
-    u8 phase, pad1[4], step, done, pad2[3];
+    u8 textAlpha, panelAlpha, pointerAlpha, tipAlpha, reserved1E, step, done, pad2[3];
     u8 *text;
     f32 scale;
     u8 pad2C[0xC];
     f32 width, height;
+    f32 originX, originY, panelX, panelY;
+    f32 drawX, drawY, angle, x, y;
+    f32 projectedX, projectedY, relativeAngle, pointerX;
 } TextWindow;
 extern void *func_15167A68(s32, s32, s32, s32, u8, u8);
 extern void func_150428D4(u8 *, s32 *, s32 *, s32 *);
@@ -77,7 +81,7 @@ selected:
         r->value = value;
         w->flags = r->source.flags & 15;
         w->request = r;
-        w->active = 1;
+        w->state = 1;
         w->step = 0;
         if (direct) {
             w->direct = 1;
@@ -87,7 +91,7 @@ selected:
             w->duration = r->duration >> 1;
         }
         w->elapsed = 0;
-        w->phase = 0;
+        w->textAlpha = 0;
         w->scale = 0;
         w->width = 0;
         w->height = 0;
@@ -104,14 +108,204 @@ selected:
         w->done = 0;
         r->source.flags &= ~0x7000;
         D_800CC4B3[r->player * 0x32C] = 1;
-        w->state = 0;
+        w->initialized = 0;
     }
     return w;
 }
 
-s32 func_1516B6BC() {
-    return 0;
+typedef struct {
+    u8 pad00[0x10];
+    TextRequest *request;
+    u8 pad14[0x10];
+    u8 *text;
+    u8 pad28[8];
+    f32 halfWidth, halfHeight;
+    u8 pad38[0x18];
+    f32 x, y;
+} TextDrawWindow;
+
+extern Gfx D_800859A0[];
+extern Gfx *D_800BE9C8[];
+extern u8 D_800BE9C0;
+extern s32 D_800BEBA4;
+typedef struct { u8 pad[6]; u16 width, height; } TextMetrics;
+extern TextMetrics D_8009055C, D_8009057C;
+extern u16 D_80090562, D_80090582;
+typedef struct {
+    s16 coordinates[3], extentX, extentY;
+    u8 alpha, animationStep, animationFrame, flipFlags;
+    u8 paddingE[2];
+    void *descriptor;
+} WindowSprite;
+extern u8 D_800E0BDC, D_800D2DAA, D_800D2DA9, D_800D2DA8;
+extern TextMetrics D_8009056C, D_8009058C, D_8009059C;
+extern u32 D_800A4AC8[], D_800A4B90, D_800A4B94;
+extern u16 D_80090564;
+extern f32 D_800A6D5C, D_800A6D60, D_800A6D64, D_800A6D68, D_800A6D6C, D_800A6D70;
+extern f32 D_800A6D74, D_800A6D78, D_800A6D7C, D_800A6D80, D_800A6D84, D_800A6D88;
+extern f32 D_800A6D8C, D_800A6D90, D_800A6D94, D_800A6D98, D_800A6D9C, D_800A6DA0;
+extern f32 D_800A6DA4, D_800A6DA8, D_800A6DAC, D_800A6DB0, D_800A6DB4, D_800A6DB8;
+f32 sinf(f32);
+f32 cosf(f32);
+s32 func_15094F70(s32, void *, s32, u8 *, s32, s32, s32, s32, s32);
+Gfx *func_15095A48(Gfx *, WindowSprite *, f32, f32);
+Gfx *func_1516C934(Gfx *, TextDrawWindow *, u8, u8, u8, u8);
+#define WINDOW_SETUP(icon) list = (Gfx *)func_15094F70((s32)list, &icon, 0, (u8 *)&sprite, 0, 0, 0, 2, 3)
+#define WINDOW_DRAW(x, y) list = func_15095A48(list, &sprite, x, y)
+#define WINDOW_FADE(a) (sprite.alpha = (a), sprite.alpha = (sprite.alpha * opacity) >> 8)
+#define WINDOW_COMBINE PRIMITIVE, 0, TEXEL0, 0, PRIMITIVE, 0, TEXEL0, 0
+
+/* Draw the shadow and foreground of the dialogue window before its lines.
+ * Descriptor 0x51 passes the view through the shared draw ABI.
+ * Capacity checks rewind the cursor without undoing the stores. */
+Gfx *func_1516B6BC(Gfx *list, void *node, s16 view) {
+    WindowSprite sprite;
+    TextMetrics *panel;
+    f32 dx, dy;
+    s32 dark;
+    s32 opacity;
+    s32 overflow;
+    Gfx *start = list;
+    TextWindow *w = node;
+
+    dark = (w->request->source.flags & 4) ? 1 : 0;
+    if (!w->initialized) return list;
+    if (!D_800E0BDC) return list;
+    panel = &D_8009055C;
+    D_800D2DA8 = D_800D2DA9 = D_800D2DAA = 0;
+    opacity = D_800E0BDC + 1;
+    sprite.flipFlags = 0;
+    sprite.alpha = (opacity * 64) >> 8;
+    sprite.extentX = (w->width + w->width + 1.0f) / panel->width * D_800A6D5C * w->scale;
+    sprite.extentY = (w->height + 1.0f) / panel->height * D_800A6D60 * w->scale;
+    dx = w->width / panel->width * D_8009057C.width * 0.25f * w->scale;
+    dy = w->height / panel->height * D_8009057C.height * 0.5f * w->scale;
+    w->panelX = cosf(w->angle + D_800A6D64) * (w->width * 0.5f) * D_800A6D68 * w->scale + w->originX - dx;
+    w->panelY = sinf(w->angle + D_800A6D6C) * (w->height * 0.5f) * D_800A6D70 * w->scale + w->originY - dy;
+
+    gDPPipeSync(list++);
+    gDPSetCombineMode(list++, WINDOW_COMBINE, WINDOW_COMBINE);
+    gDPSetOtherMode(list++, G_TF_BILERP | G_TC_FILT | 0xF, D_800A4AC8[51] | D_800A4AC8[50] | 4);
+    if (w->request->source.flags & 2) {
+        WINDOW_FADE(w->panelAlpha * 64.0f / 255.0f);
+        WINDOW_SETUP(D_8009056C);
+    } else {
+        WINDOW_SETUP(D_8009055C);
+    }
+    if (!dark) {
+        WINDOW_DRAW(w->panelX + 5.0f, w->panelY + -5.0f);
+    }
+    if (w->angle > 0.0f && w->angle < D_800A6D74) sprite.flipFlags &= ~2;
+    else sprite.flipFlags |= 2;
+    if (w->angle > D_800A6D78 && w->angle < D_800A6D7C) sprite.flipFlags |= 1;
+    else sprite.flipFlags &= ~1;
+    overflow = list - D_800BE9C8[D_800BE9C0] > D_800BEBA4 ? 1 : 0;
+    if (overflow) return start;
+
+    if (w->request->source.flags & 2) {
+        if (w->state == 1) w->pointerX = w->x;
+        WINDOW_SETUP(D_8009058C);
+        WINDOW_FADE(w->pointerAlpha * 64.0f / 255.0f);
+        if (w->angle > D_800A6D80) {
+            w->pointerX += (w->originX + dx - w->pointerX) * D_800A6D84;
+            WINDOW_DRAW(w->pointerX, w->originY - dy);
+        } else {
+            w->pointerX += (w->originX - dx - w->pointerX) * D_800A6D88;
+            WINDOW_DRAW(w->pointerX, w->originY - dy);
+        }
+        sprite.extentX /= 2;
+        sprite.extentY /= 2;
+        WINDOW_FADE(w->tipAlpha * 64.0f / 255.0f);
+        WINDOW_SETUP(D_8009058C);
+        if (w->angle > D_800A6D8C) {
+            WINDOW_DRAW(w->originX - 2.5f, w->originY + -2.5f);
+        } else {
+            WINDOW_DRAW(w->originX + 2.5f, w->originY + -2.5f);
+        }
+    } else {
+        WINDOW_SETUP(D_8009057C);
+        if (!dark) {
+            if (w->angle > D_800A6D90) {
+                WINDOW_DRAW(w->originX + dx - 2.5f, w->originY - dy + -2.5f);
+            } else {
+                WINDOW_DRAW(w->originX - dx + 2.5f, w->originY - dy + -2.5f);
+            }
+        }
+    }
+    overflow = list - D_800BE9C8[D_800BE9C0] > D_800BEBA4 ? 1 : 0;
+    if (overflow) return start;
+
+    /* The foreground uses the request tint unless the window is dark. */
+    if (dark) {
+        D_800D2DA8 = D_800D2DA9 = D_800D2DAA = 0;
+    } else {
+        D_800D2DA8 = w->request->rgb[0];
+        D_800D2DA9 = w->request->rgb[1];
+        D_800D2DAA = w->request->rgb[2];
+    }
+    sprite.flipFlags = 0;
+    WINDOW_FADE(dark ? 85 : 255);
+
+    gDPPipeSync(list++);
+    gDPSetCombineMode(list++, WINDOW_COMBINE, WINDOW_COMBINE);
+    gDPSetOtherMode(list++, G_TF_BILERP | G_TC_FILT | 0xF, D_800A4B94 | D_800A4B90 | 4);
+    if (w->angle > 0.0f && w->angle < D_800A6D94) sprite.flipFlags &= ~2;
+    else sprite.flipFlags |= 2;
+    if (w->angle > D_800A6D98 && w->angle < D_800A6D9C) sprite.flipFlags |= 1;
+    else sprite.flipFlags &= ~1;
+    sprite.extentX = w->width / D_8009055C.width * D_800A6DA0 * w->scale;
+    sprite.extentY = w->height / D_8009055C.height * D_800A6DA4 * w->scale;
+    if (w->request->source.flags & 2) {
+        WINDOW_SETUP(D_8009058C);
+        WINDOW_FADE(w->pointerAlpha);
+        WINDOW_DRAW(w->pointerX, w->originY - dy);
+        sprite.extentX /= 2;
+        sprite.extentY /= 2;
+        WINDOW_SETUP(D_8009058C);
+        WINDOW_FADE(w->tipAlpha);
+        /* Retail keeps separate call sites for both pointer directions. */
+        if (w->angle > D_800A6DA8) {
+            WINDOW_DRAW(w->originX, w->originY);
+        } else {
+            WINDOW_DRAW(w->originX, w->originY);
+        }
+    } else if ((w->request->source.flags >> 3) & 1) {
+        WINDOW_SETUP(D_8009059C);
+        if (w->angle > D_800A6DAC) {
+            WINDOW_DRAW(w->originX + dx, w->originY - dy);
+        } else {
+            WINDOW_DRAW(w->originX - dx, w->originY - dy);
+        }
+    } else {
+        WINDOW_SETUP(D_8009057C);
+        if (w->angle > D_800A6DB0) {
+            WINDOW_DRAW(w->originX + dx, w->originY - dy);
+        } else {
+            WINDOW_DRAW(w->originX - dx, w->originY - dy);
+        }
+    }
+
+    /* Snap only the foreground panel to whole pixels. */
+    sprite.extentX = (w->width + w->width) / D_80090562 * D_800A6DB4 * w->scale;
+    sprite.extentY = w->height / D_80090564 * D_800A6DB8 * w->scale;
+    if (w->request->source.flags & 2) {
+        WINDOW_FADE(w->panelAlpha);
+        WINDOW_SETUP(D_8009056C);
+    } else {
+        WINDOW_SETUP(D_8009055C);
+    }
+    WINDOW_DRAW((s32)w->panelX, (s32)w->panelY);
+    overflow = list - D_800BE9C8[D_800BE9C0] > D_800BEBA4 ? 1 : 0;
+    if (overflow) return start;
+
+    return func_1516C934(list, (TextDrawWindow *)w, 0, 0, 0, (w->textAlpha * opacity) >> 8);
 }
+#undef WINDOW_SETUP
+#undef WINDOW_DRAW
+#undef WINDOW_FADE
+#undef WINDOW_COMBINE
+
+
 
 /* Select bank 0/1 or direct text (2), then advance across zero-separated text runs. */
 u8 *func_1516C878(TextSegmentSource *source, s32 segment, s16 bank) {
@@ -140,21 +334,6 @@ u8 *func_1516C878(TextSegmentSource *source, s32 segment, s16 bank) {
     return text;
 }
 
-typedef struct {
-    u8 pad00[0x10];
-    TextRequest *request;
-    u8 pad14[0x10];
-    u8 *text;
-    u8 pad28[8];
-    f32 halfWidth, halfHeight;
-    u8 pad38[0x18];
-    f32 x, y;
-} TextDrawWindow;
-
-extern Gfx D_800859A0[];
-extern Gfx *D_800BE9C8[];
-extern u8 D_800BE9C0;
-extern s32 D_800BEBA4;
 extern Gfx *func_150417AC(Gfx *, f32, f32, u8 *, u8, u8, u8, u8, f32, f32, s32);
 
 /* Skip leading newlines, then measure and draw each line, including empty ones.
@@ -236,17 +415,14 @@ typedef struct {
     u8 reserved00[0x24];
     f32 top, bottom, left, right;
 } TextClampBounds;
-extern u16 D_80090562, D_80090582;
 extern f32 D_800A6DE4, D_800A6DE8;
 /* The SDK stores the viewport base as a 32-bit address word. */
 extern s32 D_800BE628;
 #define TEXT_CLAMP_BOUNDS ((TextClampBounds *)(u32)D_800BE628)
 f32 cosf(f32);
 
-typedef struct { u8 pad[6]; u16 width, height; } TextMetrics;
 typedef struct { u8 pad[4]; f32 width, height; } TextViewport;
 typedef struct { f32 angle; u8 pad[0x328]; } TextDirection;
-extern TextMetrics D_8009055C, D_8009057C;
 extern TextDirection D_800CC310[];
 extern struct108 *D_800DBFF0;
 extern f32 D_800A6DC0, D_800A6DD0, D_800A6DD4, D_800A6DD8, D_800A6DDC, D_800A6DE0;
