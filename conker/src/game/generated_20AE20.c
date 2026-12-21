@@ -2229,9 +2229,215 @@ s32 func_151E5FAC(void) {
     return D_8008FD90;
 }
 
-s32 func_151E5FF4() {
-    return 0;
+s32 func_1000F568(s32, u32);
+void func_10010558(u16, struct127 *, s32, s16, u16, s32);
+void func_10010630(u16, struct127 *, s32, s16, u16);
+
+#define HIT_STAT(i, offset) (*(s16 *)(D_8008FDD4 + (offset) + (i) * 12))
+
+/* Credit a hit to the player or the owner of a projectile, then choose a voice line. */
+void func_151E5FF4(struct127 *source, struct127 *target, s32 event) {
+    struct127 *player = source;
+    s32 slot;
+    s32 attacker;
+    s32 weapon;
+    s32 sound;
+    s32 delay;
+    s32 variants;
+    s32 choice; /* Projectile subtype for 0x80, random voice index for 0x3B. */
+    s32 pad[2];
+    s32 victim;
+    s32 unused;
+
+    slot = source - D_800CC2D0;
+    attacker = slot;
+    if (slot >= D_8008FD8C) {
+        attacker = source->unk124 - 1;
+        if (attacker >= 0) {
+            player = &D_800CC2D0[attacker];
+        }
+    }
+    if (attacker < 0 || attacker >= D_8008FD8C) {
+        return;
+    }
+    /* Retail checks the resolved slot again before indexing the round tables. */
+    if (attacker < D_8008FD8C) {
+        victim = target - D_800CC2D0;
+        D_800E0BB8[victim] = attacker | 0x80;
+        if (attacker < D_8008FD90) {
+            if (D_800E0C00[attacker] != D_800E0C00[victim]) {
+                HIT_STAT(attacker, 0x66)++;
+                if (event == 0x2E) {
+                    HIT_STAT(attacker, 0x6A)++;
+                }
+            }
+            if (target->health <= 0 && D_800E0C00[attacker] == D_800E0C00[victim] && event != 0x2D) {
+                HIT_STAT(attacker, 0x70)++;
+            }
+        }
+        if (target->health <= 0 && *(s16 *)(D_8008FDD4 + 0x46 + attacker * 2) < 9999 &&
+            D_800E0C00[attacker] != D_800E0C00[victim]) {
+            (*(s16 *)(D_8008FDD4 + 0x46 + attacker * 2))++;
+            if (D_8008FDBC & 0x200) {
+                func_15085710(D_800E0C00[attacker] != 0, 10, 1);
+            }
+        }
+        if (victim < D_8008FD90) {
+            HIT_STAT(victim, 0x6E)++;
+        }
+        if (player != target && target->unk31C != NULL && player->health != 0) {
+            sound = 0;
+            player->unk31C->pad98[0xAF - 0x98] = 0;
+            delay = 0;
+            variants = 0;
+            if (event == 0x33) {
+                if (target->unk31C->unk78 == 0x21 || target->unk31C->unk78 == 0x22) {
+                    func_10010630(0x510, target, 25000, 300, 400);
+                }
+            } else if (player->id == 0x75 && target->health <= 0) {
+                if (player->id == target->id) {
+                    if (victim < D_8008FD90 && HIT_STAT(victim, 0x70) >= 4) {
+                        sound = 0x665;
+                        variants = 4;
+                    }
+                } else if (event == 0x34) {
+                    if ((func_150ADA20() & 3) == 3) {
+                        sound = 0x52A;
+                    }
+                } else {
+                    sound = 0x4D1;
+                    variants = 3;
+                }
+                if (sound) {
+                    if (variants) {
+                        sound = func_1000F568(sound, variants);
+                    }
+                    func_10010558(sound, player, 28000, 800, 3000, 0);
+                }
+            } else if (player->id == 0x80) {
+                choice = -1;
+                if (source != player && source->interaction_state == 4) {
+                    choice = (u16)source->unk278;
+                }
+                if (player->id == target->id) {
+                    if (victim < D_8008FD90 && HIT_STAT(victim, 0x70) >= 4) {
+                        variants = 8;
+                        sound = 0x65A;
+                    }
+                } else if (choice == 2) {
+                    if (target->health <= 0 || (func_150ADA20() & 7) == 0) {
+                        variants = 3;
+                        sound = 0x571;
+                    }
+                } else if (((u8 *)target->unk31C)[0x1AC]) { /* Byte following the known control fields. */
+                    if (event != 0x21 && (target->health <= 0 || (func_150ADA20() & 3) == 3)) {
+                        variants = 4;
+                        sound = 0x582;
+                        delay = 30;
+                    }
+                } else if (event == 0x2E) {
+                    delay = 30;
+                    if (player->unk31C->unk78 == 0x23 && (func_150ADA20() & 3) == 0) {
+                        sound = 0x587;
+                    } else {
+                        sound = 0x579;
+                        variants = 3;
+                    }
+                } else if (event == 0x2F) {
+                    if (func_150ADA20() & 1) {
+                        sound = 0x588;
+                        delay = 30;
+                    }
+                } else if (event == 0x2C) {
+                    sound = 0x56D;
+                    variants = 7;
+                    delay = 60;
+                } else if (event == 0x21 || event == 0x20 || event == 0x31) {
+                    if (target->health <= 0 || (func_150ADA20() & 7) == 3) {
+                        sound = 0x571;
+                        variants = 3;
+                        delay = 30;
+                    }
+                }
+                if (sound) {
+                    if (variants) {
+                        sound = func_1000F568(sound, variants);
+                    }
+                    func_10010558(sound, player, 32000, 600, 2000, delay);
+                }
+            } else if (player->id == 0x3B) {
+                weapon = -1;
+                if (source != player && source->interaction_state == 4) {
+                    weapon = (u16)source->unk278;
+                }
+                if (weapon == 2) {
+                    if (target->health <= 0 || (func_150ADA20() & 7) == 7) {
+                        sound = 0x538;
+                        variants = 3;
+                    }
+                } else if (event == 0x2E) {
+                    sound = 0x52F;
+                    variants = 3;
+                    delay = 30;
+                } else if (event == 0x2C || event == 0x2F) {
+                    sound = 0x540;
+                    variants = 2;
+                    delay = 60;
+                } else if (event == 0x25 || event == 0x26) {
+                    if (attacker & 1) {
+                        if (target->health >= 2) {
+                            sound = 0x55F - target->health;
+                            delay = 30;
+                        }
+                    } else {
+                        sound = 0x565 - target->health;
+                        delay = 30;
+                    }
+                } else if (event == 0x21) {
+                    if ((func_150ADA20() & 3) == 3) {
+                        sound = 0x52C;
+                        delay = 30;
+                    }
+                } else if (event == 0x20) {
+                    choice = func_150ADA20() & 15;
+                    if (choice) {
+                        choice++;
+                    }
+                    if (choice < 4) {
+                        sound = choice + 0x52B;
+                        delay = 30;
+                    }
+                }
+                if (sound) {
+                    if (variants) {
+                        sound = func_1000F568(sound, variants);
+                    }
+                    func_10010558(sound, player, 32000, 600, 2000, delay);
+                }
+            } else if (player->id == 0x88 && target->health <= 0) {
+                if (event == 0x34) {
+                    if ((func_150ADA20() & 3) == 3) {
+                        sound = 0x52A;
+                    }
+                } else if (event == 0x21) {
+                    sound = 0x41A;
+                } else {
+                    sound = 0x415;
+                    delay = 30;
+                    variants = 5;
+                }
+                if (sound) {
+                    if (variants) {
+                        sound = func_1000F568(sound, variants);
+                    }
+                    func_10010558(sound, player, 28000, 800, 3000, delay);
+                }
+            }
+        }
+    }
 }
+
+#undef HIT_STAT
 
 extern u8 D_800BEAAB;
 extern s8 D_800E0BEA;

@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Multiplayer hit scoring and voice selection - 2026-12-20
+
+[Note 3581](WORKING_NOTES/3581-game-multiplayer-hit-scoring-20261220.md) recovers `func_151E5FF4` directly from C. All 604 words match without guards. Production matches 5,468 / 5,510 (99.24%) overall and 4,795 / 4,837 (99.13%) in Game. All 42 remaining differences are in Game.
+
 ## Handwritten ray query - 2026-12-20
 
 [Note 3580](WORKING_NOTES/3580-game-handwritten-ray-query-restoration-20261220.md) restores all 617 words of `func_150AC9C0` and folds eight internal labels into its frame. This removes one false C placeholder from the converted count with no new C credit. Production matches 5,467 / 5,510 (99.22%) overall and 4,794 / 4,837 (99.11%) in Game. All 43 remaining differences are in Game.
