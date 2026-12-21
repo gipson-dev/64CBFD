@@ -171,8 +171,195 @@ void func_151DDBA0(void) {
     D_8008FD90 = 1;
 }
 
-s32 func_151DDC20() {
-    return 0;
+extern s32 D_800BE9F0, D_80082FA0, D_800D2E48, D_800BE3E8, D_8008FD78, D_800BEA08;
+extern u8 D_8008FDB8, D_800C35E8, D_800C3683, D_800BEAC3, D_800E0A98, D_8008FDCD;
+extern u8 D_800BEAC0;
+extern s8 D_8008FEEC, D_8008FE2C, D_8008FEF4, D_800E0A99, D_800E0BE3;
+extern s8 D_8008FEF0, D_800E0A85, D_8008FD98, D_8008FD9C, D_8008FDA8;
+extern u16 D_800BE930[], D_800D18A0;
+extern OSContPad D_800BE918[];
+extern OSIoMesg D_800388E0;
+extern OSMesgQueue gMessageQueue[];
+extern u8 D_800AB7D4[], D_800AB7DC[], D_800AB7E0[], D_800AB7E4[], D_800AB7F8[], D_800AB7FC[];
+extern char D_800AB7E8[], D_800AB7EC[], D_800AB7F0[], D_800AB7F4[];
+s32 func_1517EFDC(void);
+void func_1504332C(u8, u8, u8, u8);
+void func_15042D94(s32, s32, u8, u8 *, ...);
+void func_150432FC(s16, s16);
+void func_15042E3C(char *, ...);
+void func_151E2834(void);
+void func_15007718(s32);
+s32 func_150ADA20(void);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+
+/* Poll for a pause request, then handle the active player's pause menu. */
+void func_151DDC20(void) {
+    s16 pad96;
+    u8 blocked;
+    u8 resumeOnly;
+    s32 i;
+    s32 y;
+    s32 count;
+    s32 sound = 0;
+    s32 pad80;
+    s8 stickX, stickY;
+    s32 seconds;
+    s32 timerY;
+
+    D_800E0B96 = 0;
+    resumeOnly = D_8008FDB8;
+    blocked = 0;
+    if (D_800BE9F0 == 34) resumeOnly = 1;
+    if (!(D_800C35EA == 1 && D_800BE9F0 == 24 && D_800C35E8 == 1)) {
+        if (func_1517EFDC()) blocked = 1;
+    }
+    if (D_800C35EA == 1 && D_800C3683) blocked = 1;
+    if (D_8008FEEC > 0) D_8008FEEC--;
+    if (!D_800BEAC0 && !D_800BEAC1 && !blocked && !D_8008FEEC) {
+        for (i = 0; i <= D_80082FA0 && !D_800BEAC1; i++) {
+            if ((D_800BE930[i] & START_BUTTON) && !(D_800D18A0 & (1 << i))) {
+                D_800BEAC1 = 1;
+                D_800BEAC3 = 1;
+                D_800E0A98 = i;
+                D_8008FE2C = 0;
+                /* Retail seeds the horizontal latch from the vertical axis. */
+                D_8008FEF4 = D_800BE918[i].stick_y;
+                D_8008FEEC = 10;
+            }
+        }
+    }
+    if (!D_800BEAC0 && D_800D2E48 != 199) {
+        D_800E0A99 += D_800BE9E4;
+        if (D_800E0A99 >= 60) {
+            D_800E0A99 -= 60;
+            D_800BE3E8++;
+        }
+    }
+    if (D_800BE616 && !D_800BEAC1 && D_800E0BE3 >= 3) {
+        timerY = 198;
+        if (D_80082FA0 > 0) timerY = 100;
+        if (D_8008FD78 > 0) D_8008FD78 -= D_800BEA08;
+        else D_8008FD78 = 0;
+        seconds = D_8008FD78 / 60;
+        func_1504332C(255, 255, 255, 255);
+        func_15042D94(135, timerY, 128, D_800AB7D4, seconds / 60, seconds % 60);
+    }
+    if (D_8008FEF0 > 0) {
+        D_8008FEF0--;
+        if (D_8008FEF0 < 2) D_800BEAC1 = 0;
+        return;
+    }
+    if (!D_800BEAC0) return;
+    if (D_800BE616) {
+        y = -36;
+        count = 3;
+    } else {
+        y = 5;
+        count = 2;
+    }
+    D_800E0B9A = D_800BE930[D_800E0A98];
+    if (D_8008FEEC) D_800E0B9A = 0;
+    stickX = D_800BE918[D_800E0A98].stick_x;
+    stickY = D_800BE918[D_800E0A98].stick_y;
+    if (D_8008FE2C < count) {
+        if ((D_8008FEF4 <= 30 && stickX > 30) || (D_8008FEF4 >= -30 && stickX < -30)) {
+            if (D_8008FE2C == 2) D_8008FE2C = 0;
+            else D_8008FE2C = 1 - D_8008FE2C;
+            sound = 0x62D;
+        }
+        if (D_8008FE2C && count == 3) {
+            if ((D_800E0A85 >= -30 && stickY < -30) || (D_800E0A85 <= 30 && stickY > 30)) {
+                sound = 0x62D;
+                if (D_8008FE2C == 2) D_8008FE2C = 1;
+                else D_8008FE2C = 2;
+            }
+        }
+    } else if ((D_8008FEF4 >= -30 && stickX < -30) || (D_8008FEF4 <= 30 && stickX > 30)) {
+        D_8008FD98 = 1 - D_8008FD98;
+        sound = 0x62D;
+    }
+    D_8008FEF4 = stickX;
+    D_800E0A85 = stickY;
+    func_1504332C(255, 255, 255, D_8008FDCD);
+    if (resumeOnly) {
+        D_8008FE2C = 0;
+        func_15042D94(148, y + 115, 1, D_800AB7DC, 13);
+    } else {
+        func_15042D94(148, y + 115, 1, D_800AB7E0, 26);
+        if (D_8008FE2C < count) func_15042D94(213, y + 115, 1, D_800AB7E4, 12 + (D_8008FE2C == 0));
+        func_150432FC(148, y + 85);
+        if (D_8008FE2C == count) func_15042E3C(D_800AB7E8, 50);
+        else if (D_8008FE2C > count) func_15042E3C(D_800AB7EC, 51);
+    }
+    func_150432FC(83, y + 115);
+    if (D_8008FE2C < count) {
+        if (!resumeOnly) {
+            i = 1;
+            if (count == 3) {
+                func_150432FC(83, y + 99);
+                func_15042E3C(D_800AB7F0, 33 + (D_8008FE2C == 1));
+                i++;
+                func_150432FC(83, y + 130);
+            }
+            func_15042E3C(D_800AB7F4, 14 + (i == D_8008FE2C));
+        }
+        if (D_800E0B9A & START_BUTTON) {
+            D_8008FEF0 = 5;
+            D_8008FEEC = 10;
+        } else if (!D_8008FE2C || (D_800E0B9A & B_BUTTON)) {
+            if (D_800E0B9A & (A_BUTTON | B_BUTTON)) {
+                D_8008FEF0 = 5;
+                D_8008FEEC = 10;
+            }
+        } else if (D_800E0B9A & A_BUTTON) {
+            D_8008FD98 = 0;
+            D_8008FE2C += count - 1;
+            if (count == 2) D_8008FE2C++;
+            sound = 0x500;
+        }
+    } else {
+        func_15042D94(108, y + 115, 1, D_800AB7F8, 31 + D_8008FD98);
+        func_15042D94(188, y + 115, 1, D_800AB7FC, 30 - D_8008FD98);
+        if (D_800E0B9A & A_BUTTON) {
+            if (D_8008FD98) {
+                D_800E0B94 = 7;
+                D_800E0A88 = (s32)func_151DDBA0;
+                D_8008FD74 = 8;
+                if (D_800BE616) {
+                    D_8008FDD4[0x3F] = 4;
+                    if (count == D_8008FE2C) {
+                        D_8008FD9C = 1;
+                        D_800E0A88 = (s32)func_151E2834;
+                    }
+                } else if (D_8008FDA8 >= 0) func_15007718(D_8008FDA8);
+                D_8008FE2C = 0;
+                D_80087270[0] = 0;
+            } else {
+                /* The cartridge check uses a 16-byte aligned DMA destination. */
+                u32 buffer[8];
+                u32 address;
+                u32 pad4C;
+                u32 *data = buffer;
+                while ((u32)data & 15) data++;
+                address = func_151DDB94(~0xF80);
+                osWritebackDCache(data, 16);
+                osPiStartDma(&D_800388E0, 0, OS_READ, address, data, 16, gMessageQueue);
+                osRecvMesg(gMessageQueue, NULL, OS_MESG_BLOCK);
+                osInvalDCache(data, 16);
+                data[0] -= 0x3E0EF0F0;
+                data[1] -= 0x3E0EF0F0;
+                if (data[0] != 0x3050A14A || data[1] != 0xBCFCF506) {
+                    u32 source = func_150ADA20();
+                    osPiStartDma(&D_800388E0, 0, OS_READ, source & 0xFFFF,
+                                 (void *)(0x80300000 + (func_150ADA20() & 0xFFFFE)), 256, gMessageQueue);
+                    osRecvMesg(gMessageQueue, NULL, OS_MESG_BLOCK);
+                }
+                D_8008FE2C -= 2;
+            }
+            sound = 0x500;
+        } else if (D_800E0B9A & B_BUTTON) D_8008FE2C -= 2;
+    }
+    if (sound) func_10010F30(sound, 24000, 64, 0, 0);
 }
 
 /* Advance the boot-logo phase and request the opening scene. */
@@ -1402,7 +1589,7 @@ extern s8 D_8008FE48[]; /* Roster slots 4 through 15. */
 extern s8 D_8008FF37[];
 extern s16 D_800AB77C[];
 extern s16 D_800AB790[];
-extern s8 D_800BEAC0;
+extern u8 D_800BEAC0;
 extern s8 D_800D2130;
 extern s16 D_800D2132;
 extern s16 D_800E0AA0[];

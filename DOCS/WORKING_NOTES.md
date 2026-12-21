@@ -1,5 +1,9 @@
 # Working Notes
 
+## Pause menu callback - 2026-12-20
+
+[Note 3588](WORKING_NOTES/3588-game-pause-menu-match-20261220.md) covers the recovery of `func_151DDC20`. All 685 words match after 258 guarded adjustments. Production matches 5,473 / 5,510 (99.33%) overall and 4,800 / 4,837 (99.24%) in Game. All 37 remaining differences are in Game.
+
 ## Cheat keyboard - 2026-12-20
 
 [Note 3587](WORKING_NOTES/3587-game-cheat-keyboard-match-20261220.md) records the recovery of `func_151EE184`. The keyboard now matches all 665 words with 23 guarded adjustments. Production matches 5,472 / 5,510 (99.31%) overall and 4,799 / 4,837 (99.21%) in Game. All 38 remaining differences are in Game.
