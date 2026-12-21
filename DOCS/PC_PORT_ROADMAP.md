@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Linked trace segment constructor - 2026-12-20
+
+[Note 3578](WORKING_NOTES/3578-game-trace-segment-match-20261220.md) records the guarded match for `func_151C756C`. Production matches 5,466 / 5,511 (99.18%) overall and 4,793 / 4,838 (99.07%) in Game. All 45 remaining differences are in Game.
+
 ## Multiplayer round rankings - 2026-12-20
 
 [Note 3577](WORKING_NOTES/3577-game-round-ranking-match-20261220.md) records the guarded match for `func_151E565C`. Production matches 5,465 / 5,511 (99.17%) overall and 4,792 / 4,838 (99.05%) in Game. All 46 remaining differences are in Game.

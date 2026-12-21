@@ -66,13 +66,189 @@ void func_150A7960(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, void *,
                   f32 *, f32 *, f32 *, f32 *, s32 *, s32, f32);
 
-/* The consumer remains a placeholder. Its two scale arguments are single precision. */
-s32 func_151C756C(struct17 *start, void *first, struct17 *end, void *second,
+typedef struct {
+    u8 model, mode;
+    s16 parameter, lifetime;
+    u8 reserved06[2];
+    s32 zero08, zero0C;
+    u8 color[4];
+    f32 zero14, zero18;
+    struct17 position, endpoint;
+    struct17 delta;
+    u32 flags;
+    u8 channel0, channel1, zero46, kind;
+    s32 leaf;
+    u8 reserved4C[12];
+} TraceSegmentDescriptor;
+
+typedef struct {
+    s16 v[9];
+} TraceTriangle;
+
+typedef struct {
+    f32 phase0, phase1, initial0, initial1;
+    f32 speed0, speed1, angle0, angle1, rate0, rate1;
+    TracePairSource *owner;
+    struct225 *light;
+    u8 reserved30[4];
+    u8 *children[2];
+    u8 *surfaces[6];
+    f32 elapsed;
+    u8 status;
+    TraceTriangle hits[2];
+    s16 timing0, timing1, timing2, period;
+    u8 flags;
+    TracePairSource *source;
+    u8 *leaf[2];
+    u8 variant;
+    f32 scaleX, scaleY;
+} TraceSegmentState;
+
+extern f32 D_800AAC40, D_800AAC44, D_800AAC48, D_800AAC4C;
+extern s32 D_800A4AA0, D_800BE9F0;
+void func_1510F800(s32);
+u8 *func_1510FD20(s32, s32);
+f32 func_150ADA68(void);
+u32 func_150ADA20(void);
+void func_151C9198(u8 **, struct17 *, s16 *, struct17 *, void *, u8, u8, u8, s32);
+struct225 *func_1516284C(Header *, s32, s32, s32, s32, u8, u8, s32, u8, u8, s32);
+void *func_1513D4B8(void *, s32, u8, u8, u8, u8, u8, s32, u8, s32);
+u8 *func_151C8FCC(u8 *, struct17 *, struct17 *, u8, u8, u8, s32, u8, u8, s32);
+s32 func_151C87AC(u8 *, u8, u8, u8, s32, s32, u16 *);
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+
+/* Build a linked segment from two surface hits, with optional light and end pieces. */
+u8 *func_151C756C(struct17 *start, void *first, struct17 *end, void *second,
                   TracePairSource *source, TracePairSource *owner,
                   u8 r, u8 g, u8 b, u8 flag24, s16 a, s16 c, s16 d,
                   u8 flag25, u8 flag26, u8 flag27, u8 flag29, u8 flag30,
                   u8 flag28, f32 scaleX, f32 scaleY, u8 flag31, u8 alpha, s32 count) {
-    return 0;
+    u8 *actor;
+    TraceSegmentDescriptor descriptor;
+    TraceSegmentState state;
+    Header2 middle;
+    struct17 reverse;
+    Header header;
+    TraceSegmentState *live;
+    struct17 direction;
+    f32 length, inverse;
+    struct17 near0, far0, near1, far1;
+
+    func_1510F800(0);
+    state.leaf[0] = func_1510FD20(start->unk0, start->unk8);
+    state.leaf[1] = func_1510FD20(end->unk0, end->unk8);
+    if (!state.leaf[0] || !state.leaf[1]) return NULL;
+
+    state.source = source;
+    state.flags = (flag25 ? 1 : 0) | (flag26 ? 0 : 2) | (flag27 ? 4 : 0)
+                | (flag28 ? 8 : 0) | (flag31 ? 16 : 0);
+    if (!flag31) source->mode = 1;
+    state.scaleX = scaleX;
+    state.scaleY = scaleY;
+    state.variant = flag30;
+    state.hits[0] = *(TraceTriangle *)first;
+    state.hits[1] = *(TraceTriangle *)second;
+    state.timing0 = a;
+    state.timing1 = c;
+    state.timing2 = d;
+    state.period = a + c;
+    state.phase0 = state.initial0 = func_150ADA68() * 1024.0f + -2560.0f + 2048.0f;
+    state.phase1 = state.initial1 = func_150ADA68() * 1024.0f + 1536.0f + 2048.0f;
+    state.speed0 = func_150ADA68() * 768.0f + 768.0f;
+    state.speed1 = func_150ADA68() * 768.0f + 768.0f;
+    state.angle0 = func_150ADA68() * D_800AAC40;
+    state.angle1 = func_150ADA68() * D_800AAC44;
+    state.rate0 = (func_150ADA68() * 80.0f + 50.0f) * D_800AAC48;
+    state.rate1 = (func_150ADA68() * 80.0f + 50.0f) * D_800AAC4C;
+
+    descriptor.delta.unk0 = end->unk0 - start->unk0;
+    descriptor.delta.unk4 = end->unk4 - start->unk4;
+    descriptor.delta.unk8 = end->unk8 - start->unk8;
+    reverse.unk0 = -descriptor.delta.unk0;
+    reverse.unk4 = -descriptor.delta.unk4;
+    reverse.unk8 = -descriptor.delta.unk8;
+    func_151C9198(state.surfaces, start, first, &reverse, state.leaf[0], r < b, flag27, alpha, 0);
+    func_151C9198(state.surfaces + 3, end, second, &descriptor.delta,
+                  state.leaf[1], r < b, flag27, alpha, 0);
+    /* Each surface helper constructs a trio. Release any partial result. */
+    if (!state.surfaces[0] || !state.surfaces[1] || !state.surfaces[2] ||
+        !state.surfaces[3] || !state.surfaces[4] || !state.surfaces[5]) {
+        if (state.surfaces[0]) func_1516972C(state.surfaces[0]);
+        if (state.surfaces[1]) func_1516972C(state.surfaces[1]);
+        if (state.surfaces[2]) func_1516972C(state.surfaces[2]);
+        if (state.surfaces[3]) func_1516972C(state.surfaces[3]);
+        if (state.surfaces[4]) func_1516972C(state.surfaces[4]);
+        if (state.surfaces[5]) func_1516972C(state.surfaces[5]);
+        return NULL;
+    }
+
+    state.status = 0;
+    state.elapsed = 0.0f;
+    state.owner = owner;
+    if (flag24) {
+        middle.unk0 = start->unk0 + descriptor.delta.unk0 * 0.5f;
+        middle.unk4 = start->unk4 + descriptor.delta.unk4 * 0.5f;
+        middle.unk8 = start->unk8 + descriptor.delta.unk8 * 0.5f;
+        header.unk0 = 2;
+        header.unk1 = 2;
+        header.unk2 = 300;
+        header.unk4 = 0;
+        state.light = func_1516284C(&header, (s32)&middle, r, g, b, 255, 0, 0, 16, alpha, count);
+    } else {
+        state.light = NULL;
+    }
+    descriptor.model = 89;
+    descriptor.mode = 6;
+    descriptor.parameter = 0x5A03;
+    descriptor.lifetime = 300;
+    descriptor.zero08 = 0;
+    descriptor.zero0C = 0;
+    descriptor.color[0] = r;
+    descriptor.color[1] = g;
+    descriptor.color[2] = b;
+    descriptor.color[3] = 255;
+    descriptor.zero14 = 0.0f;
+    descriptor.zero18 = 20.0f;
+    descriptor.position = *start;
+    descriptor.endpoint = *end;
+    descriptor.flags = (D_800BE9F0 == 0x36 ? 0 : 0x02000000) | 0x006C0000 | 0x40000000;
+    descriptor.channel0 = 255;
+    descriptor.channel1 = 255;
+    descriptor.zero46 = 0;
+    descriptor.kind = 6;
+    actor = func_1513D4B8(&descriptor, (s32)&D_800A4AA0, 26, 0, 0, 24, 0, sizeof(state), alpha, count);
+    /* Retail transfers the state only when the parent allocation succeeds. */
+    if (actor) {
+        live = (TraceSegmentState *)(actor + 0x110);
+        memcpy(live, &state, sizeof(state));
+        direction = descriptor.delta;
+        if (func_15145128(&direction, &direction, &length, &inverse) && flag29) {
+            near0.unk0 = start->unk0 + direction.unk0 * 20.0f;
+            near0.unk4 = start->unk4 + direction.unk4 * 20.0f;
+            near0.unk8 = start->unk8 + direction.unk8 * 20.0f;
+            far0.unk0 = direction.unk0 * 500.0f + near0.unk0;
+            far0.unk4 = direction.unk4 * 500.0f + near0.unk4;
+            far0.unk8 = direction.unk8 * 500.0f + near0.unk8;
+            near1.unk0 = end->unk0 - direction.unk0 * 20.0f;
+            near1.unk4 = end->unk4 - direction.unk4 * 20.0f;
+            near1.unk8 = end->unk8 - direction.unk8 * 20.0f;
+            far1.unk0 = near1.unk0 - direction.unk0 * 500.0f;
+            far1.unk4 = near1.unk4 - direction.unk4 * 500.0f;
+            far1.unk8 = near1.unk8 - direction.unk8 * 500.0f;
+            live->children[0] = func_151C8FCC(actor, &near0, &far0, r, g, b,
+                                             (s32)state.leaf[0], flag27, alpha, count);
+            live->children[1] = func_151C8FCC(actor, &near1, &far1, r, g, b,
+                                             (s32)state.leaf[1], flag27, alpha, count);
+        } else {
+            live->children[0] = NULL;
+            live->children[1] = NULL;
+        }
+        if (live->light) {
+            func_1000FA64(0x4D0, middle.unk0, middle.unk4, middle.unk8, 8000, 250, 100,
+                          (s32)func_151C87AC, live, 0, 8, func_150ADA20() & 255);
+        }
+    }
+    return actor;
 }
 
 /* Trace in both directions from the midpoint of the rotated segment. */

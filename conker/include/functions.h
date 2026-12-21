@@ -768,7 +768,7 @@ void func_1513CAA0(struct210 *arg0);
 void func_1513CAD4(struct210 *arg0);
 void func_1513CB58(struct210 *arg0);
 void func_1513CBA4(struct210 *arg0);
-void func_1513D4B8(s32 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7, u8 arg8, s32 arg9);
+void *func_1513D4B8(void *descriptor, s32 table, u8 kind, u8 mode, u8 first, u8 setup, u8 variant, s32 size, u8 channel, s32 context);
 void *func_1513D524(void *descriptor, u8 kind, u8 mode, u8 first, u8 setup,
                   u8 variant, s32 size, u8 channel, s32 context);
 s32  func_1513D594(s32 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, s16 arg6, f32 arg7, f32 arg8, s32 arg9, s32 argA, s32 argB, s32 argC, u8 argD, s32 argE, u8 argF, s32 arg10);

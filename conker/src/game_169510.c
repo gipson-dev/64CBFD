@@ -528,8 +528,8 @@ void *func_1513D2F0(void *descriptor, s32 table, u8 kind, u8 mode, u8 first,
     }
     return result;
 }
-void func_1513D4B8(s32 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7, u8 arg8, s32 arg9) {
-    func_1513D2F0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 0, 0, arg7, arg8, arg9);
+void *func_1513D4B8(void *descriptor, s32 table, u8 kind, u8 mode, u8 first, u8 setup, u8 variant, s32 size, u8 channel, s32 context) {
+    return func_1513D2F0(descriptor, table, kind, mode, first, setup, variant, 0, 0, size, channel, context);
 }
 
 void *func_1513D524(void *descriptor, u8 kind, u8 mode, u8 first, u8 setup,
