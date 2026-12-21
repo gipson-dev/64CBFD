@@ -24,4 +24,12 @@ Tools commit `7a237432` supersedes the initial draft. From the checkout root run
 
 Caching the rival count and remaining player count, expressing the weighted score as (4x − x) × 2, and selecting the mode 9 metric with a conditional expression aligned all four calls. A byte mask tracks the four teams. The 578-word draft has a 192-byte frame. Its 11 rebased dispatch entries match all 44 retail bytes. The isolated padder checks the compact relocations at words 334 and 336, binds them to `jtbl_800ABA38`, and removes the load's compact addend. All 59 neighbors retain their positions, bytes and relocations. The padded replay passed all 1,024 frames including native -O0 and -O2.
 
-Only 133 of 578 bound words agree. IDO keeps the player-count address in s5 and spills the finish flag early. Retail uses s5 for −1 and holds the flag in a3 until the ranking paths. The team tie comparison also reuses different score pointers. Investigate those differences before production adoption. The experiment does not link a whole image or change the match count.
+This version matched 133 of 578 bound words. IDO kept the player-count address in s5 and spilled the finish flag early.
+
+## Player count and finish flag
+
+Tools commit `183432d5` raises the isolated match to 237 of 578 words. The alternate placement loop uses the rival index. Expanding the four team checks with an explicit index lets IDO use s5 for −1 and s2 for the player count at words 34–35 and 443–444. The finish flag starts in a3 and spills to sp+0x9C at word 267 on the team path. The score calculation again uses a direct sixfold multiplier with the field 4 call sequenced before field 3.
+
+The same owner check passed with all 59 neighbors unchanged, all four call positions aligned, the original 11 table entries and 1,024 matching replay frames. The updated check verifies those register assignments and the two additional player-count relocations at words 265 and 316.
+
+There are 341 remaining word differences. Start with the end condition and race placement paths around words 79–151. At words 265 and 316 the count loads now address the right global directly but use t7 where retail uses t8. The team tie comparison at words 410–427 still reuses different score pointers. No production source or full image was changed.
