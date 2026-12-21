@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Sequence channel evaluator - 2026-12-20
+
+[Note 3590](WORKING_NOTES/3590-game-sequence-evaluator-match-20261220.md) covers the recovery of `func_1501EC38`. All 701 words match after 86 guarded adjustments. Production matches 5,475 / 5,510 (99.36%) overall and 4,802 / 4,837 (99.28%) in Game. All 35 remaining differences are in Game.
+
 ## Actor colored effect constructor - 2026-12-20
 
 [Note 3589](WORKING_NOTES/3589-game-colored-effect-match-20261220.md) covers the recovery of `func_15100600`. All 676 words match after 211 guarded adjustments. Production matches 5,474 / 5,510 (99.35%) overall and 4,801 / 4,837 (99.26%) in Game. All 36 remaining differences are in Game.

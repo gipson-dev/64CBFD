@@ -140,7 +140,7 @@ void func_15022234(s32);
 void func_15022248(s32);
 void func_1501E81C(s32, s32);
 void func_150242F8(s32, s32);
-s32 func_1501EC38();
+void func_1501EC38(s32);
 void func_15022848(s32 index);
 void func_15022754(s32);
 void func_15022528(s32);
@@ -633,7 +633,7 @@ extern s32 D_800C3640[], D_800C35B0[], D_800BEA08;
 extern struct127 D_800CC2D0[];
 extern u8 D_800C3E78;
 void func_150242F8(s32, s32);
-s32 func_1501EC38();
+void func_1501EC38(s32);
 void func_15020EC4(s32);
 s32 func_150229E4(struct127 *actor);
 void func_1502178C(void *, s32, s32);
@@ -988,9 +988,7 @@ void func_1501EA18(s32 group) {
     }
 }
 
-s32 func_1501EC38() {
-    return 0;
-}
+
 
 /* Locate a sequence key and produce the two interpolation sample points. */
 s32 func_1501F72C(s32 index, f32 time, f32 (*points)[3], s32 group, s32 *frame) {
@@ -2460,3 +2458,205 @@ void func_1502378C(void) {
         func_15061B4C();
     }
 }
+
+typedef struct {
+    f32 value;
+    u8 linear, channel;
+    s16 frame;
+} SequenceKey49D30;
+
+f32 func_150497E0(f32 *, s32, f32);
+void func_1501FC8C(s32, f32, f32 *, f32 *, f32 *, s32);
+void func_1501FE68(s32, f32, f32 *, s32);
+
+#define TRACK ((f32 (*)[17])D_800C3958[group])[i]
+#define KEYS ((SequenceKey49D30 *)D_800C3778[group][i])
+#define SEQUENCE_KEY(n) (*(SequenceKey49D30 *)(D_800C3778[group][i] + ((n) << 3)))
+#define KIND (*(u16 *)(D_800C35F0[group] + i * 8))
+#define UNSET -9999.0f
+
+/* Sample the active sequence's keyed channels, then apply its path and heading. */
+void func_1501EC38(s32 group) {
+    s32 previous[15], next[15], pivot[15], linear[15];
+    f32 first[15], last[15];
+    s32 count[15];
+    f32 value[15];
+    s32 j, k, i, ch, prior, scan;
+    SequenceKey49D30 *key;
+    f32 points[4];
+    s32 flags, need, skip, left, seen, right, dst;
+    f32 fraction;
+
+    if (1 != D_800C35EA[group]) return;
+    D_800C3638 = 0;
+    for (i = 0; i < D_800C363A[group]; i++) {
+        if (D_800C35C8[group][i]) {
+            TRACK[0] = ((s16 *)D_800C3868[group][i])[0];
+            TRACK[1] = ((s16 *)D_800C3868[group][i])[1];
+            TRACK[2] = ((s16 *)D_800C3868[group][i])[2];
+        } else {
+            TRACK[0] = 0.0f;
+            TRACK[1] = 0.0f;
+            TRACK[2] = 0.0f;
+        }
+        if (KIND == 4) {
+            TRACK[3] = 64.0f;
+            TRACK[4] = 0.0f;
+            TRACK[5] = 20.0f;
+            TRACK[6] = 255.0f;
+            TRACK[7] = 62.5f;
+            TRACK[8] = 50.0f;
+            TRACK[9] = 0.0f;
+            TRACK[10] = 0.0f;
+            TRACK[11] = 0.0f;
+            TRACK[13] = 0.0f;
+        } else {
+            TRACK[3] = 0.0f;
+            TRACK[4] = D_800C35A4;
+            TRACK[5] = 0.0f;
+            TRACK[6] = UNSET;
+            TRACK[7] = UNSET;
+            TRACK[8] = UNSET;
+            TRACK[9] = 0.0f;
+            TRACK[10] = 0.0f;
+            TRACK[11] = 0.0f;
+            TRACK[15] = UNSET;
+            TRACK[16] = UNSET;
+            TRACK[12] = UNSET;
+        }
+        TRACK[14] = 0.0f;
+        if (KIND == 1) {
+            TRACK[13] = UNSET;
+        } else if (KIND == 2) {
+            TRACK[13] = 255.0f;
+        } else if (KIND == 5) {
+            TRACK[6] = 32.0f;
+            TRACK[7] = 32.0f;
+            TRACK[13] = 1.0f;
+        } else if (KIND == 3) {
+            TRACK[6] = UNSET;
+            TRACK[7] = UNSET;
+            TRACK[8] = UNSET;
+            TRACK[13] = 255.0f;
+        }
+        if (KEYS) {
+            for (j = 0; j < 15; j++) {
+                next[j] = -9999;
+                previous[j] = -9999;
+                pivot[j] = -9999;
+                linear[j] = 1;
+                count[j] = 0;
+                first[j] = UNSET;
+                last[j] = UNSET;
+            }
+            /* Keys are interleaved. Locate the first key at or after this frame. */
+            for (j = 0; j < D_800C35D0[group][i]; j++) {
+                key = (SequenceKey49D30 *)(D_800C3778[group][i] + (j << 3));
+                ch = key->channel;
+                if (pivot[ch] == -9999) {
+                    if (key->frame >= D_800C35B0[group]) {
+                        pivot[ch] = count[ch];
+                        next[ch] = key->frame;
+                    } else {
+                        linear[ch] = key->linear;
+                        previous[ch] = key->frame;
+                    }
+                }
+                last[ch] = key->value;
+                if (first[ch] == UNSET) first[ch] = key->value;
+                count[ch]++;
+            }
+            for (j = 0; j < 15; j++) {
+                value[j] = UNSET;
+                if (previous[j] == -9999 && next[j] == -9999) continue;
+                if (previous[j] == -9999) {
+                    value[j] = first[j];
+                } else if (next[j] == -9999) {
+                    value[j] = last[j];
+                } else {
+                    fraction = (f32)(D_800C35B0[group] - previous[j]) / (next[j] - previous[j]);
+                    flags = 6;
+                    left = -1;
+                    if (linear[j] == 0) {
+                        /* Clamp missing outer spline samples to the nearest key. */
+                        if (pivot[j] - 2 >= 0) {
+                            flags |= 1;
+                            skip = pivot[j] - 2;
+                            need = 3;
+                            dst = 0;
+                        } else {
+                            skip = pivot[j] - 1;
+                            need = 2;
+                            dst = 1;
+                        }
+                        if (pivot[j] + 1 < count[j]) {
+                            flags |= 8;
+                            need++;
+                        }
+                        seen = 0;
+                        for (k = 0; k < D_800C35D0[group][i]; k++) {
+                            if (!need) break;
+                            if (SEQUENCE_KEY(k).channel == j) {
+                                if (seen == skip) {
+                                    points[dst++] = SEQUENCE_KEY(k).value;
+                                    need--;
+                                } else seen++;
+                            }
+                        }
+                        if (!(flags & 1)) points[0] = points[1];
+                        if (!(flags & 8)) points[3] = points[2];
+                        value[j] = func_150497E0(points, 0, fraction);
+                    } else {
+                        /* Both bracketing keys were found in the first scan. */
+#ifdef __GNUC__
+                        /* GCC cannot infer the upper key from the earlier pivot scan. */
+                        right = 0;
+#endif
+                        prior = 0;
+                        for (scan = 0; scan < D_800C35D0[group][i]; scan++) {
+                            if (SEQUENCE_KEY(scan).channel == j) {
+                                if (left == -1) {
+                                    if (1 + prior == pivot[j]) left = scan;
+                                    else prior++;
+                                } else {
+                                    right = scan;
+                                    break;
+                                }
+                            }
+                        }
+                        value[j] = KEYS[right].value - KEYS[left].value;
+                        value[j] *= fraction;
+                        value[j] += KEYS[left].value;
+                    }
+                }
+            }
+            if (value[10] == UNSET) value[10] = 0.0f;
+            if (*D_800C3960[group][i] != 255) {
+                func_1501FE68(i, value[10], &TRACK[4], group);
+            } else if (value[7] != UNSET) {
+                TRACK[4] = value[7];
+            }
+            if (value[8] != UNSET) TRACK[3] = value[8];
+            if (value[6] != UNSET) TRACK[5] = value[6];
+            if (value[5] != UNSET) TRACK[6] = value[5];
+            if (value[4] != UNSET) TRACK[7] = value[4];
+            if (value[3] != UNSET) TRACK[8] = value[3];
+            if (value[1] != UNSET) TRACK[9] = value[1];
+            if (value[2] != UNSET) TRACK[10] = value[2];
+            if (value[0] != UNSET) TRACK[11] = value[0];
+            if (value[14] != UNSET) TRACK[12] = value[14];
+            if (value[9] != UNSET) TRACK[13] = value[9];
+            if (value[11] != UNSET) TRACK[14] = value[11];
+            if (value[13] != UNSET) TRACK[15] = value[13];
+            if (value[12] != UNSET) TRACK[16] = value[12];
+            func_1501FC8C(i, value[10], &TRACK[0], &TRACK[1], &TRACK[2], group);
+        }
+    }
+    D_800C3638 = 1;
+}
+
+#undef TRACK
+#undef KEYS
+#undef SEQUENCE_KEY
+#undef KIND
+#undef UNSET

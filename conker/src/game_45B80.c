@@ -26,7 +26,7 @@ void func_15113E54(s32);
 void func_15114188(void);
 void func_15044A28(void);
 s32 func_150242F8(s32, s32);
-s32 func_1501EC38(s32);
+void func_1501EC38(s32);
 void func_15020EC4(s32);
 void func_1501E2F8(s32);
 void func_15087CC0(void);
