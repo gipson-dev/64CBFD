@@ -36,7 +36,7 @@ The queue now uses the same unsigned character pointer and four byte color argum
 
 ## Frame, calls and dispatch checkpoint
 
-Use `layout.c` and `layout.o` for the next compiler pass. The older `candidate.c` remains the baseline for the results above. The new translation unit has SHA-256 `d3cd9ae4017d2e18356d70a142c57fe8bf6540bebd3c2672acb206264c9453f7`. The local n751 script AZlayout.py rebuilds it from search21.json entry 47.
+The first frame-matched draft is preserved as `layout.c` and `layout.o`. The older `candidate.c` remains the baseline for the results above. The new translation unit has SHA-256 `d3cd9ae4017d2e18356d70a142c57fe8bf6540bebd3c2672acb206264c9453f7`. The local n751 script AZlayout.py rebuilds it from search21.json entry 47.
 
 The rectangular glyph path now names the scaled spans, lower bounds and texture steps. A single unsigned byte load feeds the repeat test and the character mapper. Masking the wave phase to eight bits before float conversion reproduces the retail call position. The generated function has 1,098 words, a 440-byte stack frame and the same six call destinations at word indices 247, 267, 336, 488, 590 and 608. After relocation all 116 pool bytes agree, covering both floating constants and every one of the 27 jump targets.
 
@@ -50,8 +50,22 @@ python3 -m tools.experiments.game_text_150417ac_native "$d/layout.c"
 
 The revised candidate passed 2,083 guest cases. Native -O0 and -O2 each matched 17,301,160 bytes over the same inputs. The callback and cosine limitations above still apply.
 
+## Texture offset and isolated link
+
+Continue from `texture.c` in the same private directory. Its SHA-256 is `4eef49afdd9b861fb2dd518ed4f36eb5db53cd7acc0829959f0b926e72a723c8`. The n751 script AZtexture.py builds this trial from search24.json entry 100. Calculating the 224-byte glyph offset before tile setup and moving the texture step divisions into the rectangle macro brought the direct count to 286 / 1,098 while preserving the stack frame, calls and dispatch table.
+
+Tools commit `feb74188` compiles the source in a temporary mirror, checks the compact object and runs the repository Make rule including the separate measurement profile. The second command runs the native replay.
+
+```sh
+d=conker/build/game-150417AC-n2159-private
+python3 -m tools.experiments.game_text_150417ac_object "$d/texture.c"
+python3 -m tools.experiments.game_text_150417ac_native "$d/texture.c"
+```
+
+All 2,083 guest cases passed. Both native builds matched 17,301,160 bytes each. The temporary ledger uses 22 checked binding rows. It maps blue and pulse to D_800CBD58 plus 1 and 3, and binds the two cosine constants and jump table to D_80098B10, jtbl_80098B14_game and D_80098B80. These bindings preserve the resolved instructions. The 6,800-byte padded object has 168 renderer relocations and unchanged code, symbols and relocations for all seven neighbors. Flipping one bit in the first neighboring routine passed renderer replay but failed the neighbor check.
+
+The private AZlink.py test linked the candidate against the existing object set. The slot exactly matched the independently bound texture.bin. No loaded bytes outside the slot changed. All 116 retail pool bytes were intact. The 739 other differing file bytes were in ELF symbol and string metadata. Comparing symbol records by name and attributes showed only the renderer size change from 12 to 4,392. The control relink reproduced the production ELF byte for byte. See texture-link.json in the private directory.
+
 ## Remaining work
 
-The ROM slice [0x6EC5C, 0x6FD84) matches 254 words directly after binding, up from 153 in the first slot-sized draft. Of 844 remaining differences, the opening 247 words contain 234 and words 634 through 813 contain 179. Check register lifetimes during scale and color initialization, then the texture base calculation and rectangle scheduling. Keep the separate measurement profile on func_150428D4.
-
-The IDO trial addresses blue and the pulse flag separately. Guest replay binds D_800CBD59 and D_800CBD5B to D_800CBD58 plus 1 and 3 after checking the production base. The corresponding retail stores are at ROM 0x6ED90 and 0x6EDA4. The native path uses the shared array directly. Production still needs verified relocation handling for these aliases. No renderer source or ledger rows have been installed. Object padding, strict image verification, production rebuild and recount remain open. The last adopted count remains 5,494 / 5,510.
+812 words still differ from retail. Concentrate on the initial scale and color setup, glyph table reloads and rectangle scheduling. Keep the measurement profile and the 22 binding checks separate from any later instruction changes. The trial establishes link isolation for this draft. Repeat the checks on the final source and verify the complete predicted image before installation. Production source, ledger and count remain unchanged at 5,494 / 5,510.
