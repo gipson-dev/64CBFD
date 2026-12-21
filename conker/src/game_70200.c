@@ -246,7 +246,7 @@ extern f32 D_8008FE1C, D_8008FE20, D_80098C64;
 extern s32 D_800BE9AC;
 s32 func_1509563C(f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32);
 void func_150428D4(u8 *, s32 *, s32 *, s32 *);
-Gfx *func_150417AC(Gfx *, f32, f32, char *, s32, s32, s32, s32, f32, f32, s32);
+Gfx *func_150417AC(Gfx *, f32, f32, u8 *, u8, u8, u8, u8, f32, f32, s32);
 Gfx *func_151ED430(Gfx *, u8 *, s32, s32, s32, s32, f32, s32);
 
 /* Drain the text and icon queue and restore the default drawing state.
@@ -307,10 +307,10 @@ Gfx *func_15043384(Gfx *commands) {
                     scale = entry->scale * 4096.0f;
                     if (shadowOrResource) {
                         commands = func_150417AC(commands, entry->x + 1, entry->y + 1,
-                                                 (char *)entry->text, 0, 0, 0, entry->alpha,
+                                                 entry->text, 0, 0, 0, entry->alpha,
                                                  scale, scale, strlen((char *)entry->text));
                     }
-                    commands = func_150417AC(commands, entry->x, entry->y, (char *)entry->text,
+                    commands = func_150417AC(commands, entry->x, entry->y, entry->text,
                                              entry->red, entry->green, entry->blue, entry->alpha,
                                              scale, scale, strlen((char *)entry->text));
                 }

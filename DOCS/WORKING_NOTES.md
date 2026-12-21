@@ -2,7 +2,7 @@
 
 ## Text and inline icon renderer replay - 2026-12-21
 
-[Note 3610](WORKING_NOTES/3610-game-text-icon-replay-20261221.md) records 2,083 passing guest cases for the private `func_150417AC` candidate. The stack frame and instruction layout still differ. All 16 remaining Game functions are still open.
+[Note 3610](WORKING_NOTES/3610-game-text-icon-replay-20261221.md) records 2,083 passing guest and x86 cases plus the eight direct calls for the private `func_150417AC` candidate. The stack frame and instruction layout still differ. All 16 remaining Game functions are still open.
 
 ## Player aiming camera - 2026-12-21
 
