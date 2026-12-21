@@ -101,9 +101,243 @@ void func_150E1AB0(s32 unused0, f32 x, f32 y, f32 z,
     created->phaseDB = 0;
 }
 
-s32 func_150E1D14() {
-    return 0;
+typedef struct {
+    s16 heading;
+    s8 elevation;
+    u8 chance;
+    vertex target;
+    struct17 normal;
+} QuadAimE1D14;
+extern QuadAimE1D14 D_800D9960[];
+extern struct127 D_800CC2D0[];
+extern u8 D_800BE616;
+extern s32 D_800BE9E4, D_800DBE4C;
+extern u8 *D_800DBE3C;
+extern u32 *D_800DBE5C;
+void func_1516972C(struct102 *);
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+s32 func_151EF610(void);
+f32 func_150AD900(f32 *, f32 *);
+void func_15049148(struct17 *, f32, struct17 *);
+void func_15048F58(struct17 *, struct17 *, struct17 *);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, u8 **, void *, f32 *, f32 *, f32 *, f32 *, s32 *,
+                  s32, f32);
+u32 func_1510F8CC(u32);
+f32 func_150AD78C(f32);
+f32 func_150AD780(f32);
+s32 func_150E1570(struct127 *, f32, f32, f32, f32, f32, f32, s32, s32);
+void func_150E4550(f32, f32, f32, s32, u32, u8 *, s32);
+
+/* Refresh a linked beam or advance an independent quad along its heading. */
+void func_150E1D14(QuadFactoryRecordE1AB0 *q) {
+    f32 dx, dy, dz;
+    /* Preserve the zero X component across the two rotations in IDO. */
+    volatile f32 px;
+    f32 py, pz;
+    f32 sine, cosine;
+    f32 stop;
+    f32 distance = 0.0f;
+    f32 speed;
+    f32 *matrix;
+    s32 player;
+    s32 texture = 35;
+    s32 emit;
+    s32 impact;
+    s32 heading;
+    struct17 delta, reflected;
+    s16 vertical;
+    f32 magnitude;
+    f32 x, y, z;
+    f32 scale;
+    u8 *surface;
+    s32 index, count;
+
+    q->lifetime -= D_800BE9E4;
+    if (q->lifetime < 0 ||
+        (q->owner && q->countE0 != -1 && ((struct127 *)q->owner)->unk84.uh != q->countE0)) {
+        func_1516972C((struct102 *)q);
+        return;
+    }
+    if (q->mode) {
+        /* Refresh player endpoints every fourth tick, independently of firing. */
+        if (!q->zeroE3) {
+            if (q->owner && ((struct127 *)q->owner)->unk1D4 &&
+                ((struct127 *)q->owner)->unique_id == q->styleDA &&
+                (player = ((struct127 *)q->owner)->unk127) != 255) {
+                matrix = (f32 *)((u8 *)((struct127 *)q->owner)->unk1D4 + q->styleE2 * 64);
+                func_150A7960(matrix, q->valuesE4[0], q->valuesE4[1], q->valuesE4[2], &q->x, &q->y,
+                              &q->z);
+                func_150A7960(matrix, q->valuesE4[3], q->valuesE4[4], q->valuesE4[5], &q->targetX,
+                              &q->targetY, &q->targetZ);
+                q->zeroE3 = 3;
+            }
+        } else
+            q->zeroE3--;
+        q->countD6 -= D_800BE9E4;
+        if ((count = q->countD6) < -q->countD4) {
+            q->countD6 = q->countD2;
+            if (q->owner && ((struct127 *)q->owner)->unk1D4 &&
+                ((struct127 *)q->owner)->unique_id == q->styleDA) {
+                matrix = (f32 *)((u8 *)((struct127 *)q->owner)->unk1D4 + q->styleE2 * 64);
+                func_150A7960(matrix, q->valuesE4[0], q->valuesE4[1], q->valuesE4[2], &q->x, &q->y,
+                              &q->z);
+                player = ((struct127 *)q->owner)->unk127;
+                func_150A7960(matrix, q->valuesE4[3], q->valuesE4[4], q->valuesE4[5], &q->targetX,
+                              &q->targetY, &q->targetZ);
+                stop = 0.0f;
+                /* The byte counter emits on the first cycle and every third cycle thereafter. */
+                if (!q->zeroFD--) {
+                    q->zeroFD = 2;
+                    emit = 1;
+                } else
+                    emit = 0;
+                speed = q->parameterA8 == 0.0f ? func_151EF610() % 70 + 40.0f : q->parameterA8;
+                impact = 0;
+                if (player != 255) {
+                    heading =
+                        ((struct127 *)q->owner)->unk76 - ((struct127 *)q->owner)->unk31C->unk12;
+                    if (heading == D_800D9960[player].heading &&
+                        ((struct127 *)q->owner)->unk1D1 == D_800D9960[player].elevation) {
+                        q->targetX = D_800D9960[player].target.x;
+                        q->targetY = D_800D9960[player].target.y;
+                        q->targetZ = D_800D9960[player].target.z;
+                        if (!D_800BE616 && func_151EF610() % 100 < D_800D9960[player].chance) {
+                            /* Reflect the incoming vector around the cached surface normal. */
+                            delta.unk0 = q->targetX - q->x;
+                            delta.unk4 = q->targetY - q->y;
+                            delta.unk8 = q->targetZ - q->z;
+                            func_15049148(
+                                &D_800D9960[player].normal,
+                                2.0f * func_150AD900(&D_800D9960[player].normal.unk0, &delta.unk0),
+                                &reflected);
+                            func_15048F58(&delta, &reflected, &reflected);
+                            reflected.unk0 += q->targetX;
+                            reflected.unk4 += q->targetY;
+                            reflected.unk8 += q->targetZ;
+                            func_150E1AB0(0, q->targetX, q->targetY, q->targetZ, reflected.unk0,
+                                          reflected.unk4, reflected.unk8,
+                                          func_151EF610() % 35 + 20.0f, 0.0f, 8, 320, 30, 35, 0, 0,
+                                          0, NULL, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                                          0.0f);
+                            func_10010F88(func_151EF610() % 6 + 43, 10000, 0, 0, player,
+                                          (s32)q->targetX, (s32)q->targetY, (s32)q->targetZ, 500,
+                                          2000);
+                        }
+                        stop = 1.0f;
+                    } else {
+                        vertical = ((struct127 *)q->owner)->unk1D1 * 200;
+                        func_1505A184(heading, 2000.0f, vertical * 0.0054931640625f, &q->targetX,
+                                      &q->targetZ, &q->targetY);
+                        q->targetX += q->x;
+                        q->targetY += q->y;
+                        q->targetZ += q->z;
+                    }
+                    q->radiusC0 = (func_151EF610() % 3) * 80.0f + 80.0f;
+                } else {
+                    if (emit) {
+                        /* Non-player beams trace the displacement over the child lifetime. */
+                        x = q->targetX - q->x;
+                        y = q->targetY - q->y;
+                        z = q->targetZ - q->z;
+                        magnitude = sqrtf(x * x + y * y + z * z);
+                        scale = 75.0f * speed / magnitude;
+                        if (func_150AC9C0(q->x, q->y, q->z, x * scale, y * scale, z * scale,
+                                          &surface, NULL, &x, &y, &z, NULL, NULL, 0, 0.0f)) {
+                            q->targetX = x;
+                            q->targetY = y;
+                            q->targetZ = z;
+                            stop = 1.0f;
+                            index = ((u32)surface - (u32)D_800DBE3C) / 12;
+                            if (index >= 0 && index < D_800DBE4C && D_800DBE5C)
+                                impact = func_1510F8CC(D_800DBE5C[index]);
+                        }
+                    }
+                    texture = 67;
+                }
+                q->yaw = func_150484A0(-(q->targetX - q->x), -(q->targetZ - q->z));
+                q->pitch = func_150484A0(q->targetY - q->y,
+                                         sqrtf((q->targetX - q->x) * (q->targetX - q->x) +
+                                               (q->targetZ - q->z) * (q->targetZ - q->z)));
+                q->zeroC4 = 0.0f;
+                q->zeroC8 = 0.0f;
+                q->zeroCC = 0.0f;
+                if (emit)
+                    func_150E1AB0(0, q->x, q->y, q->z, q->targetX, q->targetY, q->targetZ, speed,
+                                  stop, 15, 820, 75, texture, 0, 0, 0, q->owner, 0, 0, 0, impact,
+                                  q->flagFE, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+            } else {
+                func_1516972C((struct102 *)q);
+                return;
+            }
+        }
+    }
+    if ((count = q->countD6) > 0) {
+        sine = func_150AD78C(q->pitch);
+        cosine = func_150AD780(q->pitch);
+        px = 0.0f;
+        py = 0.0f - sine * -1.0f;
+        pz = px + cosine * -1.0f;
+        sine = func_150AD78C(q->yaw);
+        cosine = func_150AD780(q->yaw);
+        scale = px;
+        dx = cosine * scale + sine * pz;
+
+        dz = -sine * scale + cosine * pz;
+        if (q->parameterAC != 0.0f) {
+            distance = sqrtf((q->targetX - q->x) * (q->targetX - q->x) +
+                             (q->targetY - q->y) * (q->targetY - q->y) +
+                             (q->targetZ - q->z) * (q->targetZ - q->z));
+        }
+        /* The initial phase uses half the usual displacement. */
+        if (!q->phaseDB) {
+            dx *= 0.5f;
+            py *= 0.5f;
+            dz *= 0.5f;
+        }
+        dy = py;
+        q->zeroC4 = dx;
+        q->zeroC8 = dy;
+        q->zeroCC = dz;
+        scale = q->parameterA8 * D_800BE9E4;
+        if (distance < scale && q->parameterAC != 0.0f) {
+            q->radiusC0 = distance;
+            dx *= distance;
+            dy *= distance;
+            dz *= distance;
+        } else {
+            dx *= scale;
+            dy *= scale;
+            dz *= scale;
+        }
+        if (q->flagFE == 1) {
+            if (q->owner)
+                index = (struct127 *)q->owner - D_800CC2D0;
+            else
+                index = 0;
+            func_150E1570(q->owner, q->x, q->y, q->z, q->x + dx, q->y + dy, q->z + dz, index, 0);
+        }
+        q->x += dx;
+        q->y += dy;
+        q->z += dz;
+        if (q->parameterAC != 0.0f) {
+            magnitude = sqrtf((q->targetX - q->x) * (q->targetX - q->x) +
+                              (q->targetY - q->y) * (q->targetY - q->y) +
+                              (q->targetZ - q->z) * (q->targetZ - q->z));
+            if (magnitude < q->parameterAC || distance < magnitude) {
+                if (q->flagFC)
+                    func_150E4550(q->targetX, q->targetY, q->targetZ, 1, q->flagFC, NULL, 255);
+                func_1516972C((struct102 *)q);
+                return;
+            }
+            if (magnitude < q->radiusC0)
+                q->radiusC0 = magnitude;
+        }
+    }
 }
+
+
 
 typedef struct { u8 pad[0x2F8]; vertex eye; u8 rest[0x9A0 - 0x304]; } ViewE28DC;
 extern ViewE28DC *D_800DBFF0;

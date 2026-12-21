@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked quad update - 2026-12-21
+
+[Note 3596](WORKING_NOTES/3596-game-linked-quad-update-match-20261221.md) covers `func_150E1D14`. IDO matches 666 of 754 words directly. The linked callback matches all 754 after 88 guarded adjustments. Production matches 5,481 / 5,510 (99.47%) overall and 4,808 / 4,837 (99.40%) in Game. The remaining 29 differences are in Game.
+
 ## Attachment emitter - 2026-12-21
 
 [Note 3595](WORKING_NOTES/3595-game-attachment-emitter-match-20261221.md) covers `func_1518D6E0`. IDO matches 267 of 750 words directly. The linked callback matches all 750 after 483 guarded adjustments. Production matches 5,480 / 5,510 (99.46%) overall and 4,807 / 4,837 (99.38%) in Game. The remaining 30 differences are in Game.
