@@ -30819,9 +30819,6 @@ generated_EBD00,func_150BE850,0x104,0xE6020374,0xE6060374,,,Normalize closed flo
 generated_EBD00,func_150BE850,0x10c,0xE6060190,0xE6080190,,,Normalize closed floating-register allocation cycle,,,false
 generated_EBD00,func_150BE850,0x130,0x44804000,0x44805000,,,Normalize closed floating-register allocation cycle,,,false
 generated_EBD00,func_150BE850,0x144,0xE6080674,0xE60A0674,,,Normalize closed floating-register allocation cycle,,,false
-generated_C4DC0,func_15099C14,0x0,0xafa40000,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_C4DC0,func_15099C14,0x4,0xafa50004,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
-generated_C4DC0,func_15099C14,0x8,0xafa60008,0x00000000,-,-,Omit unused placeholder argument-home store,,,true
 generated_C9EC0,func_1509DBBC,0x40,0x14c10042,0x14c1003f,-,-,Restore retail list traversal and branch scheduling,,,false
 generated_C9EC0,func_1509DBBC,0x48,0x15c20040,0x15c2003d,-,-,Restore retail list traversal and branch scheduling,,,false
 generated_C9EC0,func_1509DBBC,0xbc,0x0,0x601025,-,-,Restore retail list traversal and branch scheduling,,,false
@@ -83809,3 +83806,83 @@ generated_64120,func_15038620,0x1348,0xE56A000C,0xE566000C,-,-,Restore orientati
 generated_64120,func_15038620,0x1354,0x8FB900E8,0x8FB900E4,-,-,Restore orientation registers and spill slots,,,false
 generated_64120,func_15038620,0x1364,0x8FB900E8,0x8FB900E4,-,-,Restore orientation registers and spill slots,,,false
 generated_64120,func_15038620,0x1378,0x8FB900E8,0x8FB900E4,-,-,Restore orientation registers and spill slots,,,false
+generated_C4DC0,func_15099C14,0x200,0x460A4001,0x460A4081,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x20C,0x46062081,0x46062301,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x210,0x46000202,0x46021202,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x218,0x46021282,0x460C6282,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x3FC,0x8D650010,0x8D630010,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x40C,0x03191823,0x03192023,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x410,0x00630019,0x00840019,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x41C,0x01AE2023,0x01AE2823,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x42C,0x00840019,0x00A50019,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x43C,0x00A50019,0x00630019,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x700,0x032E2821,0x032E1821,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x704,0x84A30000,0x84640000,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x708,0x84A40004,0x84650004,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x70C,0x00036C00,0x00046C00,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x710,0x308FFFFF,0x30AFFFFF,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x950,0x2408FFFF,0x2403FFFF,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x9C4,0x01AC4021,0x01AC1821,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x9CC,0xAFA80178,0xAFA30178,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x9D4,0x8FA80178,0x8FA30178,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xA28,0x44035000,0x44025000,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xA30,0x0103082A,0x0062082A,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xA3C,0x1000038C,0x1000038D,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xA40,0x00601025,0x8FBF004C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xA48,0x01001025,0x00601025,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xC74,0x00401825,0x00402025,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xC8C,0x006D1023,0x008D1823,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0xC90,0x0041001A,0x0061001A,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x139C,0xAFAA00C4,0xAFAA00CC,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13AC,0xAFA500CC,0xAFA500D4,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13B8,0x3C030000,0x3C040000,R_MIPS_HI16:D_800D3840,R_MIPS_HI16:D_800D3840,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13C0,0x8C630000,0x8C840000,R_MIPS_LO16:D_800D3840,R_MIPS_LO16:D_800D3840,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13D0,0x28610004,0x28810004,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13D4,0x8FA500CC,0x8FA500D4,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13DC,0x8FAA00C4,0x8FAA00CC,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13F0,0x8D62000C,0x8D63000C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13F4,0x28610005,0x28810005,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x13F8,0x00420019,0x00630019,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1408,0x8D620010,0x8D630010,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x140C,0x00420019,0x00630019,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x15E0,0x02002025,0x8D650008,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x15E4,0x8D650008,0x8D66000C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x15EC,0x8D66000C,0x02002025,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1634,0xE7A60088,0xE7A60080,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1640,0xE7A40084,0xE7A4007C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1654,0xC7A60084,0xC7A6007C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1658,0xE7AA008C,0xE7AA0084,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x165C,0xC7A8008C,0xC7A80084,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1674,0xE7A80080,0xE7A80078,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1678,0xC7A00080,0xC7A00078,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x16B8,0xC7AE0084,0xC7AE007C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x16BC,0xC7B0008C,0xC7B00084,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1738,0x27AC0070,0x27AC0068,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x173C,0x27AD0074,0x27AD006C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1758,0x27A70078,0x27A70070,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1764,0xC7A60078,0xC7A60070,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1790,0xC7AA0070,0xC7AA0068,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1798,0x44193000,0x440F3000,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17A0,0x00197400,0x000FC400,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17A4,0x000E7C03,0x00186403,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17A8,0x448F4000,0x448C4000,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17B4,0x00036400,0x00037C00,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17C0,0x44044000,0x440E4000,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17C8,0x308DFFFF,0x31D8FFFF,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17D0,0x018D1025,0x01F81025,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17DC,0x92190128,0x920C0128,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17E4,0x00591021,0x004C1021,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17F4,0x304E000F,0x304D000F,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x17F8,0x39CF000F,0x39B9000F,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1800,0x2DE20001,0x2F220001,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1804,0x9058013C,0x904E013C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1808,0x1300000C,0x11C0000C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1810,0x920C013C,0x920F013C,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x181C,0x01870019,0x01E70019,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1824,0x00006812,0x0000C012,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1828,0x010DC821,0x01186021,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x182C,0x9322013F,0x9182013F,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1830,0x344E2000,0x344D2000,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1838,0x01C01025,0x01A01025,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x1844,0x904F00A9,0x905900A9,-,-,Restore actor query register allocation and scheduling,,,false
+generated_C4DC0,func_15099C14,0x184C,0x15E10003,0x17210003,-,-,Restore actor query register allocation and scheduling,,,false

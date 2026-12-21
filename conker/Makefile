@@ -186,6 +186,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_40490.c.o: RETAIL_RODATA_SYMBOL := jtbl_800965E4_ga
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: RETAIL_RODATA_SYMBOL := jtbl_80099D54_game
 # Transition particle step, the sole compact float in this slice.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_C4DC0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009E1B4_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DFBF0.c.o: RETAIL_RODATA_SYMBOL := D_8009FB5C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_3C740.c.o: RETAIL_RODATA_SYMBOL := D_80096250
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o: RETAIL_RODATA_SYMBOL := D_800A6DBC

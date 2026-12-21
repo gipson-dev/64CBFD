@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor script queries - 2026-12-21
+
+[Note 3618](WORKING_NOTES/3618-game-actor-script-query-match-20261221.md) covers `func_15099C14` and both dispatch tables. The full 1,571-word slot matches. Overall, 5,503 / 5,510 functions match (99.87%), including 4,830 / 4,837 in Game (99.86%). Seven Game differences remain.
+
 ## Actor orientation and matrix blending - 2026-12-21
 
 [Note 3617](WORKING_NOTES/3617-game-actor-orientation-match-20261221.md) covers `func_15038620`. The guarded build matches all 1,293 words. Overall, 5,502 / 5,510 functions match (99.85%), including 4,829 / 4,837 in Game (99.83%). All eight remaining differences are in Game.
