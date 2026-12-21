@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Per-view billboard callback - 2026-12-20
+
+[Note 3573](WORKING_NOTES/3573-game-billboard-match-20261220.md) records the guarded match for `func_151408A4`. Production matches 5,462 / 5,511 (99.11%) overall and 4,789 / 4,838 (98.99%) in Game. All 49 remaining differences are in Game.
+
 ## HUD model updater - 2026-12-20
 
 [Note 3571](WORKING_NOTES/3571-game-hud-model-match-20261220.md) records the guarded match for `func_1509093C`. Production matches 5,461 / 5,511 (99.09%) overall and 4,788 / 4,838 (98.97%) in Game. The remaining 50 differences are in Game.

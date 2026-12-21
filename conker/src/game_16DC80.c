@@ -9,7 +9,7 @@ void func_1517E134(void *record, void *unusedActor);
 /* Generated placeholder declarations. */
 u8 *func_151407D0(void *source, s32 size, u8 *descriptor, u8 kind, u8 mode,
                  u8 first, u8 variant, s8 selector, u8 channel, s32 context);
-s32 func_151408A4();
+Vtx *func_151408A4(u8 *actor, s16 view);
 void func_151412BC(void);
 s32 func_15141478(u8 *actor);
 s32 func_151415D4(u8 *actor);
@@ -49,9 +49,171 @@ finalize:
     return result;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_16DC80/func_151408A4.s. */
-s32 func_151408A4() {
-    return 0;
+typedef struct {
+    f32 width, height, farWidth, farHeight;
+    f32 offset, farOffset, alpha, farAlpha, falloff;
+    s32 screenX[4], screenY[4];
+    u8 *attachment;
+    f32 scale;
+    u16 depth[4];
+    u8 visibility[4], subtype;
+    s8 selector;
+} BillboardData;
+
+typedef struct { u32 shift, base; } BillboardDepth;
+typedef s32 (*BillboardGate)(u8 *, s16);
+extern BillboardGate D_80089F90[];
+extern const BillboardDepth D_80089630[];
+extern f32 D_800A51F8, D_800A51FC;
+extern f32 sqrtf(f32);
+#pragma intrinsic (sqrtf)
+f32 *func_15144B34(s32);
+s32 func_15144CEC(struct17 *, f32 *, f32 *, f32 *, f32 *, u8);
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+
+/* Build a view-facing quad, fading it according to alignment, range and depth. */
+Vtx *func_151408A4(u8 *actor, s16 view) {
+    Vtx *cursor, *first;
+    f32 factor;
+    f32 delta[3], axisZ[1], axisY, axisX, centerX, centerY[1], centerZ;
+    f32 *eye;
+    f32 weight, distance, width, height, offset, fade, inverse;
+    f32 dx2, dz2, widthFactor, heightFactor, upX, upY, upZ, sideX, sideZ;
+    f32 horizontal, projected[2], clipZ, clipW, reciprocal;
+    s32 visible;
+    u8 fresh;
+    f32 directionZ, directionY, directionX, length;
+    s32 clear, depth;
+    u16 sample;
+    s16 projectedDepth[1];
+    BillboardData *data;
+    u8 *camera;
+    const BillboardDepth *range;
+    s32 top, bottom;
+    s16 opacity;
+
+    data = (BillboardData *)(actor + 0x110);
+    if (*(volatile s8 *)(actor + 0x169) != -1 &&
+        !D_80089F90[*(volatile s8 *)(actor + 0x169)](actor, view)) return NULL;
+    data->screenX[view] = data->screenY[view] = -1;
+    if (!(*(u32 *)(actor + 0x58) & 2)) goto inactive;
+
+    visible = func_15144CEC((struct17 *)(actor + 0x34), projected, &clipZ, &clipW, &reciprocal, view);
+    if (!visible) goto reject;
+    camera = (u8 *)D_800BE628 + (view * 3 << 7);
+    if (projected[0] < *(f32 *)(camera + 0x2C) || projected[0] > *(f32 *)(camera + 0x30) ||
+        projected[1] < *(f32 *)(camera + 0x24) || projected[1] > *(f32 *)(camera + 0x28)) {
+reject:
+        return NULL;
+    }
+
+    eye = func_15144B34(view);
+    func_151D5D60(actor + 0x100, view, 64, &cursor, &fresh);
+    first = cursor;
+    if (cursor) {
+        if (fresh) {
+            memcpy(((Vtx **)(actor + 0x100))[view], actor + 0xC0, 64);
+            memcpy(((Vtx **)(actor + 0x100))[view] + 4, actor + 0xC0, 64);
+        }
+    } else return NULL;
+#define POS(i) (((f32 *)(actor + 0x34))[i])
+#define END(i) (((f32 *)(actor + 0x40))[i])
+    /* Reuse the up-vector temporaries for the origin until the quad is built. */
+    if (!(*(u32 *)(actor + 0x58) & 4)) {
+        directionX = END(0) - (upX = POS(0));
+        directionY = END(1) - (upY = POS(1));
+        directionZ = END(2) - (upZ = POS(2));
+        length = directionX*directionX + directionY*directionY + directionZ*directionZ;
+        if (length == 0.0f) END(2) = upZ + 500.0f;
+        else {
+            factor = 500.0f / sqrtf(length);
+            END(0) = upX + directionX*factor;
+            END(1) = upY + directionY*factor;
+            END(2) = upZ + directionZ*factor;
+        }
+        *(u32 *)(actor + 0x58) |= 4;
+    }
+    delta[0] = eye[0] - (upX = POS(0));
+    delta[1] = eye[1] - (upY = POS(1));
+    delta[2] = eye[2] - (upZ = POS(2));
+    axisX = END(0) - upX;
+    axisY = END(1) - upY;
+    axisZ[0] = END(2) - upZ;
+    weight = axisX*delta[0] + axisY*delta[1] + axisZ[0]*delta[2];
+    if (weight < 0) weight = 0.0f;
+    if (weight == 0 && !(*(u32 *)(actor + 0x58) & 0x10000)) return NULL;
+    if (!(fabsf(delta[0]) > D_800A51F8 || fabsf(delta[2]) > D_800A51F8)) goto inactive;
+    dx2 = delta[0]*delta[0];
+    dz2 = delta[2]*delta[2];
+    distance = sqrtf(dx2 + delta[1]*delta[1] + dz2);
+    fade = 1.0f - data->falloff*distance;
+    if (!(fade > 0.0f)) goto inactive;
+
+    /* Decode the sampled depth before applying the per-view visibility ramp. */
+    clear = 1;
+    sample = data->depth[view];
+    range = &D_80089630[sample >> 13];
+    depth = (range->base + (((sample >> 2) & 0x7FF) << range->shift)) >> 3;
+    if (*(u32 *)(actor + 0x58) & 0x10) {
+        if (visible) {
+            data->screenX[view] = projected[0];
+            data->screenY[view] = projected[1];
+            camera = (u8 *)D_800BE628 + view * 384 + D_800BE9C0 * 16;
+            projectedDepth[0] = (*(s16 *)(camera + 0x4C) + clipZ*reciprocal * *(s16 *)(camera + 0x44)) * 32.0f;
+        } else {
+            data->screenX[view] = data->screenY[view] = -1;
+            clear = 0;
+            projectedDepth[0] = 0;
+        }
+        if (projectedDepth[0] - depth >= 31) clear = 0;
+        if (clear) data->visibility[view] += (255 - data->visibility[view]) >> 3;
+        else data->visibility[view] -= data->visibility[view] >> 3;
+    } else data->visibility[view] = 255;
+    inverse = 1.0f / distance;
+    horizontal = sqrtf(dx2 + dz2);
+    weight *= fade * inverse * D_800A51FC;
+    offset = data->farOffset + (data->offset - data->farOffset) * weight;
+    centerX = POS(0) + offset * delta[0];
+    centerY[0] = POS(1) + offset * delta[1];
+    centerZ = POS(2) + offset * delta[2];
+    width = (data->farWidth + (data->width - data->farWidth)*weight) * data->scale;
+    height = (data->farHeight + (data->height - data->farHeight)*weight) * data->scale;
+    /* Scale the two axes separately and keep the original corner winding. */
+    factor = 1.0f / horizontal;
+    widthFactor = width * factor;
+    heightFactor = height * (factor * inverse);
+    upX = -delta[0] * delta[1] * heightFactor;
+    upZ = -delta[2] * delta[1] * heightFactor;
+    upY = height * horizontal * inverse;
+    sideX = -delta[2] * widthFactor;
+    sideZ = -delta[0] * widthFactor;
+    cursor->v.ob[0] = upX + sideX + centerX;
+    cursor->v.ob[1] = top = upY + centerY[0];
+    cursor->v.ob[2] = upZ - sideZ + centerZ;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = upX - sideX + centerX;
+    cursor->v.ob[1] = top;
+    cursor->v.ob[2] = upZ + sideZ + centerZ;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = -upX - sideX + centerX;
+    cursor->v.ob[1] = bottom = centerY[0] - upY;
+    cursor->v.ob[2] = -upZ + sideZ + centerZ;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = -upX + sideX + centerX;
+    cursor->v.ob[1] = bottom;
+    cursor->v.ob[2] = -upZ - sideZ + centerZ;
+    cursor->v.flag = 0;
+    opacity = (data->farAlpha + (data->alpha - data->farAlpha)*weight)*255.0f;
+    actor[0x5C] = (data->visibility[view]*opacity) >> 8;
+    if (data->attachment) data->attachment[0x30] = (actor[0x5C]*actor[0x2B]) >> 8;
+    return first;
+inactive:
+    return NULL;
+#undef POS
+#undef END
 }
 
 void func_151411A4(struct210 *arg0) {

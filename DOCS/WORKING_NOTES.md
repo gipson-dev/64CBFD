@@ -1,5 +1,9 @@
 # Working Notes
 
+## Per-view billboard callback - 2026-12-20
+
+[Note 3573](WORKING_NOTES/3573-game-billboard-match-20261220.md) records the guarded match for `func_151408A4`. Production matches 5,462 / 5,511 (99.11%) overall and 4,789 / 4,838 (98.99%) in Game. All 49 remaining differences are in Game.
+
 ## Per-view billboard replay - 2026-12-20
 
 [Note 3572](WORKING_NOTES/3572-game-billboard-replay-20261220.md) records 768 replay cases for `func_151408A4`. All five direct calls align. The C draft matches 114 of 576 words and the private scheduling experiment matches 213, including the first 172 and last 35. No production credit was added.
