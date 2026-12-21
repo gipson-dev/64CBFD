@@ -1,5 +1,9 @@
 # Working Notes
 
+## Cheat keyboard - 2026-12-20
+
+[Note 3587](WORKING_NOTES/3587-game-cheat-keyboard-match-20261220.md) records the recovery of `func_151EE184`. The keyboard now matches all 665 words with 23 guarded adjustments. Production matches 5,472 / 5,510 (99.31%) overall and 4,799 / 4,837 (99.21%) in Game. All 38 remaining differences are in Game.
+
 ## Viewport mask and sight - 2026-12-20
 
 [Note 3586](WORKING_NOTES/3586-game-viewport-mask-match-20261220.md) documents the 991-word match for `func_15180580`, including 145 guarded compiler adjustments. Production matches 5,471 / 5,510 (99.29%) overall and 4,798 / 4,837 (99.19%) in Game. All 39 remaining differences are in Game.

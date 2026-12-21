@@ -1909,11 +1909,11 @@ typedef struct {
 } MenuResource151EDF4C;
 extern MenuResource151EDF4C *D_80090138;
 extern u8 *D_800E0C7C;
-extern u8 D_800E0C80;
-extern u8 D_800E0C81;
-extern u8 D_800E0C82;
-extern u8 D_800E0C83;
-extern u8 D_800E0C84;
+extern s8 D_800E0C80;
+extern s8 D_800E0C81;
+extern s8 D_800E0C82;
+extern s8 D_800E0C83;
+extern s8 D_800E0C84;
 void *func_1502B6BC(s32 *, s32, s32 *, s32, ...);
 s32 func_1510CE60(void *, s32, s32, s32, s32 *);
 
@@ -1979,8 +1979,185 @@ void func_151EDF4C(void) {
     }
 }
 
+extern f32 D_800ABB04, D_800ABB08;
+extern u8 D_800ABAD4[];
+u16 func_10010F30(s32, u16, u8, s16, u8);
+void func_1001263C(s32, s32, s32);
+struct127 *func_15083E90(s32);
+s32 func_1507BB28(s32, s32);
+void func_15043E68(Mtx *, f32, f32, f32, f32, f32, f32);
+void func_150A7D00(volatile s16 *, f32, f32, f32);
+void func_150428D4(u8 *, s32 *, s32 *, s32 *);
+
+/* Handle the cheat keyboard and draw its thirty key models. */
 Gfx *func_151EE184(Gfx *commands) {
-    return 0;
+    s32 i, j, changed, columns;
+    s32 selected;
+    u32 candidates;
+    Mtx *matrices;
+    u32 flag;
+    u8 *word;
+    u16 norm;
+    s32 sound = 0, animation;
+    struct127 *actor;
+    s32 width, height, offset;
+    u8 ch, *input;
+
+    if (D_80090138 == NULL) return commands;
+    changed = 0;
+    if (*(u16 *)(D_8008FDD4 + 0x20) & 1) {
+        D_800E0C81--;
+        changed = 1;
+    }
+    if (*(u16 *)(D_8008FDD4 + 0x20) & 2) {
+        D_800E0C81++;
+        changed = 1;
+        if (D_800E0C81 == 4 && D_800E0C80 >= 5) D_800E0C80 = 4;
+    }
+    if (D_800E0C81 < 0) D_800E0C81 = 5;
+    if (D_800E0C81 >= 6) D_800E0C81 = 0;
+    if (*(u16 *)(D_8008FDD4 + 0x20) & 8) {
+        D_800E0C80++;
+        changed = 1;
+    }
+    if (*(u16 *)(D_8008FDD4 + 0x20) & 4) {
+        D_800E0C80--;
+        changed = 1;
+    }
+    if (D_800E0C81 == 4) columns = 5;
+    else if (D_800E0C81 == 5) columns = 1;
+    else columns = 6;
+    if (D_800E0C80 < 0) D_800E0C80 = columns - 1;
+    if (D_800E0C80 >= columns) D_800E0C80 = 0;
+    if (changed) func_10010F30(0x62D, 18000, 64, 0, 0);
+    selected = D_800E0C81 * 6 + D_800E0C80;
+    if (D_800E0C81 == 5) selected--;
+    matrices = allocate_memory(128, 4, 2, 0);
+    if (D_800BE748[0] & 0x8000) D_800E0C82 += 8;
+    else D_800E0C82 -= 8;
+    if (D_800E0C82 < 0) D_800E0C82 = 0;
+    if (D_800E0C82 > 12) D_800E0C82 = 12;
+    /* The last two rows contain delete, period, Y, Z, submit and space. */
+    i = selected + 'A';
+    if (*(u16 *)(D_8008FDD4 + 0x20) & 16) {
+        func_10010F30(0x500, 32000, 64, 0, 0);
+        if (D_800E0C81 == 5) i = ' ';
+        else if (D_800E0C81 == 4) {
+            if (D_800E0C80 == 0) {
+                if (D_800E0C83 > 0) D_800E0C83--;
+                D_800E0C7C[D_800E0C83] = 0;
+                i = 0;
+            } else if (D_800E0C80 == 1) i = '.';
+            else if (D_800E0C80 == 4) {
+                /* Each column in the nineteen character rows represents one code. */
+                candidates = 0xFFC3FFFE;
+                for (i = 144; i < 163; i++) {
+                    input = D_800E0BD8[i];
+                    j = i - 144;
+                    ch = j < D_800E0C83 ? D_800E0C7C[j] : ' ';
+                    for (j = 0; j < 32; j++) {
+                        if (input[j] != ch) candidates &= ~(1U << j);
+                    }
+                }
+                j = -1;
+                for (i = 0; i < 33; i++) {
+                    if (candidates & 1) j = i;
+                    candidates >>= 1;
+                }
+                if (j >= 0) {
+                    flag = 1U << j;
+                    D_800E9D00 |= flag;
+                    if (flag == 0x400) D_800E9D00 &= ~0x800;
+                    else if (flag == 0x800) D_800E9D00 &= ~0x400;
+                    animation = 16;
+                    sound = (func_150ADA20() & 1) + 195;
+                } else {
+                    animation = 17;
+                    /* Look for a complete word before checking the previous entry. */
+                    for (i = 163; i < 200 && !sound; i++) {
+                        input = D_800E0C7C;
+                        while (input && (word = D_800E0BD8[i])) {
+                            j = 0;
+                            while (word[j] == *input && *input && word[j]) {
+                                input++;
+                                j++;
+                            }
+                            if (!word[j] && (*input == ' ' || !*input)) {
+                                sound = (func_150ADA20() & 1) + 193;
+                                input = NULL;
+                            } else if (*input == ' ') input++;
+                            else {
+                                while (*input && *input != ' ') input++;
+                                if (!*input) input = NULL;
+                            }
+                        }
+                    }
+                    if (!sound) {
+                        sound = (func_150ADA20() & 1) + 197;
+                        for (i = 0; D_800E0C7C[i+32] && D_800E0C7C[i] &&
+                             D_800E0C7C[i+32] == D_800E0C7C[i]; i++) {}
+                        if (!D_800E0C7C[i+32] && !D_800E0C7C[i]) {
+                            D_800E0C84++;
+                            if (D_800E0C84 == 1) sound = 199;
+                        } else {
+                            D_800E0C84 = 0;
+                        }
+                    } else D_800E0C84 = 0;
+                }
+                for (i = 0; D_800E0C7C[i]; i++) D_800E0C7C[i+32] = D_800E0C7C[i];
+                D_800E0C7C[i+32] = 0;
+                if (sound) func_1001263C(sound, 32000, 64);
+                actor = func_15083E90(9);
+                if (actor) {
+                    actor->unk232 = animation;
+                    D_800D154C = actor;
+                    D_800C3E78 = D_800D154C - D_800CC2D0;
+                    actor->unk218 = (struct216 *)func_1507BB28(0, actor->unk232);
+                    actor->unk21C = 0;
+                }
+                D_800E0C83 = 0;
+                D_800E0C7C[D_800E0C83] = 0;
+                i = 0;
+            } else i -= 2;
+        }
+        if (i > 0) {
+            D_800E0C7C[D_800E0C83] = i;
+            if (D_800E0C83 < 19) D_800E0C83++;
+            D_800E0C7C[D_800E0C83] = 0;
+        }
+    }
+    func_15043E68(matrices, -30.0f, -10.0f, 0.0f, -115.0f, 10.0f, D_800ABB04);
+    func_150A7D00((volatile s16 *)&matrices[1], 0.0f, 0.0f, -(f32)D_800E0C82);
+    guPerspective(&D_800E0C38, &norm, 50.0f, 60.6f, 53.0f, D_800ABB08, 1.0f);
+    gSPPerspNormalize(commands++, norm);
+    gSPMatrix(commands++, &D_800E0C38, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPClearGeometryMode(commands++, 0xFFFFFF);
+    gSPSetGeometryMode(commands++, 0x200404);
+    gSPMatrix(commands++, matrices, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    for (i = 0; i < 30; i++) {
+        gDPPipeSync(commands++);
+        if (i == selected) {
+            gDPSetEnvColor(commands++, 255, 0, 255, D_800E0A95);
+            gSPMatrix(commands++, &matrices[1], G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_NOPUSH);
+        } else {
+            gDPSetEnvColor(commands++, 255, 255, 255, D_800E0A95);
+        }
+        gSPDisplayList(commands++, D_80090138[i].commands);
+        if (i == selected) {
+            gSPMatrix(commands++, matrices, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+        }
+    }
+    func_1504332C(255, 177, 30, D_800E0A95);
+    func_150428D4(D_800E0C7C, &width, &height, &offset);
+    i = 75 - (width >> 1);
+    if (i < 10) i = 10;
+    func_15042D94(i, 180, 128, D_800E0C7C);
+    if ((D_800BE9AC & 31) >= 10) {
+        width = i + width + 2;
+        func_1504332C(255, 255, 255, 255);
+        func_15042D94(width, 180, 128, D_800ABAD4);
+    }
+    return commands;
 }
 
 extern u8 D_800E0A94;

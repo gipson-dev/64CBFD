@@ -48591,7 +48591,6 @@ generated_215960,func_151EC3E8,0x18c,0x26100008,0xAC6F0000,-,-,"Normalize proved
 generated_215960,func_151EC3E8,0x210,0x8083002C,0x8085002C,-,-,"Normalize proved record-HUD address expansion, temporary roles and schedule",,,false
 generated_215960,func_151EC3E8,0x21c,0x28610003,0x28A10003,-,-,"Normalize proved record-HUD address expansion, temporary roles and schedule",,,false
 generated_215960,func_151EC3E8,0x224,0x00035900,0x00055900,-,-,"Normalize proved record-HUD address expansion, temporary roles and schedule",,,false
-generated_215960,func_151EE184,0x0,0xAFA40000,0xAFA40000,-,-,Omit unused incoming argument home from typed unrecovered HUD service placeholder,,,true
 generated_215960,func_151ED90C,0xb4,0x8EAC0024,0x8EAA0024,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0xc0,0xAD9003E0,0xAD5003E0,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
 generated_215960,func_151ED90C,0xc4,0x8EAD0024,0x8EAB0024,-,-,Normalize proved display-list resource temporary roles and equal opcode byte,,,false
@@ -75583,3 +75582,26 @@ generated_1AC2F0,func_15180580,0x8E4,0x03103821,0xAFB90010,-,-,Normalize viewpor
 generated_1AC2F0,func_15180580,0x8E8,0x01F02823,0x03103821,-,-,Normalize viewport mask spills and instruction schedule,,,false
 generated_1AC2F0,func_15180580,0x8EC,0xAFB90010,0x01F02823,-,-,Normalize viewport mask spills and instruction schedule,,,false
 generated_1AC2F0,func_15180580,0xF70,0x27BD0138,0x27BD0130,-,-,Normalize viewport mask spills and instruction schedule,,,false
+generated_215960,func_151EE184,0x30,0x0000B025,0x3C100000,-,R_MIPS_HI16:D_8008FDD4,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x34,0x3C050000,0x0000B025,R_MIPS_HI16:D_8008FDD4,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x3C,0x00000000,0x26100000,-,R_MIPS_LO16:D_8008FDD4,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x48,0x8CA50000,0x8E050000,R_MIPS_LO16:D_8008FDD4,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0xA0,0x24060001,0x26520000,-,R_MIPS_LO16:D_800E0C80,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0xA4,0x26520000,0x24060001,R_MIPS_LO16:D_800E0C80,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0xA8,0x56790007,0x16790006,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0xAC,0x82240000,0x00000000,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0xB8,0x54200003,0x14200002,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0xBC,0x82240000,0x00000000,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x21C,0x3C0E0000,0x24040500,R_MIPS_HI16:D_8008FDD4,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x224,0x24040500,0x24057D00,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x238,0x24057D00,0x24060040,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x240,0x8DCE0000,0x8E0E0000,R_MIPS_LO16:D_8008FDD4,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x248,0x24060040,0x00003825,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x25C,0x13000140,0x53000141,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x260,0x00003825,0x3C01C2E6,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x400,0x3C050000,0x26D600C3,R_MIPS_HI16:D_800E0C7C,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x404,0x8CA50000,0x3C050000,R_MIPS_LO16:D_800E0C7C,R_MIPS_HI16:D_800E0C7C,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x408,0x26D600C3,0x8CA50000,-,R_MIPS_LO16:D_800E0C7C,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x468,0x50800011,0x50A00011,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x49C,0x50800004,0x50A00004,-,-,Normalize keyboard menu address and branch scheduling,,,false
+generated_215960,func_151EE184,0x4C4,0x14800006,0x14A00006,-,-,Normalize keyboard menu address and branch scheduling,,,false
