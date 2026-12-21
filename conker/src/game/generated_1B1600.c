@@ -756,9 +756,199 @@ empty:
     return 0;
 }
 
-s32 func_15186794() {
-    return 0;
+extern s32 D_8008D3E0, D_800DE01C, D_800DE020, D_800DE024, D_800DE030;
+extern u16 *D_800B0DF0;
+extern s32 D_80082FA4;
+extern u8 *D_800BE628;
+extern Vp D_800DF090[];
+extern u8 D_800DF0E0;
+extern void *D_800C48F0[];
+extern Gfx D_8008D410[], *D_800BE9C8[];
+extern s32 D_800BEBA4;
+s32 allocate_memory(s32, s32, s32, s32);
+void *memcpy(void *, const void *, u32);
+s32 func_150849CC(u8 *, s32 *);
+s32 func_1503DA9C(u8 *, s32, s32, s32);
+s32 func_151873E4(s32, s32, s32, ClipVertex *, f32 [4][4], ClipVertex *, s32);
+
+#define SHADOW_VIEWPORT (D_800BE628 + D_80082FA4 * 0x180 + D_800BE9C0 * 16 + 0x40)
+
+/* Project visible actors onto nearby terrain and entities in the primary view. */
+Gfx *func_15186794(Gfx *dl, s32 view) {
+    ClipVertex *geometry;
+    u32 count;
+    Vtx *vertices;
+    s32 vertex;
+    u32 total;
+    s32 split;
+    u32 pass;
+    s32 run, base, last;
+    s32 offsets[5];
+    s32 index;
+    s32 slot;
+    Gfx *batch;
+    struct127 *actor;
+    Gfx *saved;
+    s32 identity;
+    s32 channel;
+    s32 size;
+    f32 width, height, depth;
+    f32 previous;
+    Gfx *original;
+
+    s32 pending;
+
+    Gfx *packet;
+    Vp *viewport;
+    s32 first;
+
+    slot = 0;
+    original = dl;
+    if (view != 0) return dl;
+    if (D_8008D3E0 > D_800DE01C) {
+        D_8008D3E0 = D_800DE01C;
+        D_800DE028 *= 0.8f;
+    } else {
+        if (!D_800B0DF0[15]) D_800B0DF0[15] = 400;
+        if (D_8008D3E0 < D_800DE020)
+            D_800DE028 += (D_800B0DF0[15] - D_800DE028) * 0.95f;
+        if (D_8008D3E0 < D_800DE024) D_8008D3E0 = D_800DE024;
+    }
+    vertices = (Vtx *)allocate_memory((D_8008D3E0 + 28) * sizeof(Vtx), 3, 1, 1);
+    if (!vertices) return dl;
+    geometry = (ClipVertex *)allocate_memory(D_8008D3E0 * sizeof(ClipVertex), 2, 1, 1);
+    if (!geometry) {
+        func_10004074(vertices);
+        return dl;
+    }
+    viewport = &D_800DF090[view];
+    memcpy(viewport, SHADOW_VIEWPORT, sizeof(Vp));
+    viewport->vp.vtrans[2] = (viewport->vp.vtrans[2] * D_800DE030) >> 10;
+    saved = dl;
+    total = 0;
+    for (index = 0; index < 25; index++) {
+        actor = &D_800CC2D0[index];
+        if (!actor->interaction_state || !actor->unk1D4 ||
+            (actor->unk74 & (1 << view)) || actor->unk5 ||
+            (actor->pad66 & 0x10) != 0x10 ||
+            (actor->unk74 & (1 << view)) == (1 << view) ||
+            actor->unk84.uh == 0x2D8) continue;
+        if ((actor->unk31C && (((u8 *)actor->unk31C)[0x95] ||
+                                         ((u8 *)actor->unk31C)[0x98])) ||
+            (D_800DF0E0 & (1 << index))) continue;
+        if (actor->unk65 && actor->id != 0x62) continue;
+        if (actor->pad288[0x40]) {
+            identity = func_150849CC((u8 *)actor, &channel);
+            func_1503DA9C((u8 *)actor, identity, channel, 0);
+        } else {
+            identity = actor->id;
+            channel = 0;
+        }
+        if (!D_800C48F0[identity]) continue;
+        if (!func_15184DF0(index, view, &width, &height, &depth)) continue;
+        previous = 0.0f;
+        for (pass = 0; pass < (u32)D_800DE038 && slot < 8 && total < (u32)D_8008D3E0; pass++) {
+            previous = func_15184368(index, slot, width, height, depth, previous);
+            if (previous != 0.0f) {
+                count = func_1518652C(actor->x_position, actor->z_position,
+                                      230, geometry, D_800DF0F8[slot], geometry + D_8008D3E0 - 2);
+                count = func_151873E4(actor->x_position, actor->z_position,
+                                      230, geometry, D_800DF0F8[slot], geometry + D_8008D3E0 - 2, count);
+                if (!count) continue;
+                dl = func_15184FA4(dl, index, slot, view);
+                if (actor->unk127 != 255 && actor->pad1C8 < 2) {
+                    split = 1;
+                } else if (D_800CC2D0[actor->unk124].unk65 == index + 1 &&
+                           D_800CC2D0[actor->unk124].unk127 != 255 &&
+                           actor->id == 0x53) {
+                    split = 1;
+                } else {
+                    split = 0;
+                }
+                gSPDisplayList(dl++, D_8008D410);
+                gSPViewport(dl++, &D_800DF090[view]);
+                gDPSetOtherMode(dl++, 0x082C3F, 0x5049D8);
+                gDPLoadTextureBlock(dl++, D_800DF088, G_IM_FMT_I, G_IM_SIZ_8b, 64, 64, 0,
+                                    G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
+                pending = 0;
+                batch = dl++;
+                for (vertex = 0; (u32)vertex < count && total < (u32)D_8008D3E0; vertex++) {
+                    if (vertex % 3 == 2) {
+                        func_15185F24((ClipInput *)(geometry + vertex - 2), 3, 26, vertices, offsets, split);
+                        for (run = 0; run < 4; run++) {
+                            size = offsets[run + 1] - offsets[run];
+                            pending += size;
+                            vertices += size;
+                            total += size;
+
+                            base = pending - size;
+                            first = base;
+                            if (pending > 16) {
+                                gSPVertex(batch, vertices + (-pending), first, 0);
+                                batch = dl++;
+                                base = 0;
+                                pending = size;
+                            }
+
+                            size -= 2;
+                            last = base + size;
+                            while (size > 0) {
+                                if (size >= 4) {
+                                    /* Rare packs four fan triangles into a single 64-bit command. */
+                                    packet = dl++;
+                                    packet->words.w0 = 0x10000000 | _SHIFTL(base, 23, 5) |
+                                        _SHIFTL(last - 3, 18, 5) | _SHIFTL((last - 2) >> 2, 15, 3) |
+                                        _SHIFTL(base, 10, 5) | _SHIFTL(last - 2, 5, 5) | _SHIFTL(last - 1, 0, 5);
+                                    packet->words.w1 = _SHIFTL(last - 2, 30, 2) | _SHIFTL(base, 25, 5) |
+                                        _SHIFTL(last, 20, 5) | _SHIFTL(last + 1, 15, 5) |
+                                        _SHIFTL(base, 10, 5) | _SHIFTL(last - 1, 5, 5) | _SHIFTL(last, 0, 5);
+                                    size -= 4;
+                                    last -= 4;
+                                } else if (size >= 2) {
+                                    gSP2Triangles(dl++, base, last, last + 1, 0, base, last - 1, last, 0);
+                                    size -= 2;
+                                    last -= 2;
+                                } else {
+                                    gSP1Triangle(dl++, base, last, last + 1, 0);
+                                    size--;
+                                    last--;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (pending) {
+                    gSPVertex(batch, vertices + (-pending), pending, 0);
+                } else {
+                    dl = batch;
+                }
+                gDPPipeSync(dl++);
+                slot++;
+            } else {
+                goto nextActor;
+            }
+        }
+    nextActor: ;
+    }
+    if (slot == 0) {
+        dl = saved;
+    } else {
+        dl = func_1510B7B4(dl, view);
+        gSPViewport(dl++, SHADOW_VIEWPORT);
+    }
+    if (total >= (u32)D_8008D3E0) D_8008D3E0 = total + 48;
+    else D_8008D3E0 = total;
+    D_800DF0E0 = 0;
+    D_800DF0E1 = 0;
+    func_10004074(geometry);
+    if ((dl - D_800BE9C8[D_800BE9C0] > D_800BEBA4) ? 1 : 0) return original;
+    return dl;
 }
+
+#undef SHADOW_VIEWPORT
+
+
+
 
 extern s32 D_800DE01C,D_800DE020,D_800DE024,D_800DE030,D_800DE034,D_800DE038;
 extern f32 D_800DE03C;

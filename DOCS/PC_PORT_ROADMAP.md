@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor shadow pass - 2026-12-20
+
+[Note 3591](WORKING_NOTES/3591-game-actor-shadow-pass-match-20261220.md) covers `func_15186794`. The linked pass matches all 711 words with 497 guarded ledger entries. Production now matches 5,476 / 5,510 (99.38%) overall and 4,803 / 4,837 (99.30%) in Game. All 34 remaining differences are in Game.
+
 ## Sequence channel evaluator - 2026-12-20
 
 [Note 3590](WORKING_NOTES/3590-game-sequence-evaluator-match-20261220.md) covers the recovery of `func_1501EC38`. All 701 words match after 86 guarded adjustments. Production matches 5,475 / 5,510 (99.36%) overall and 4,802 / 4,837 (99.28%) in Game. All 35 remaining differences are in Game.

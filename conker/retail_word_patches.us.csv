@@ -76160,3 +76160,500 @@ generated_49D30,func_1501EC38,0xA88,0x25F80008,0x27380008,-,-,Normalize sequence
 generated_49D30,func_1501EC38,0xA94,0x932F0000,0x91F90000,-,-,Normalize sequence key registers and spline exit scheduling,,,false
 generated_49D30,func_1501EC38,0xA9C,0x01CF082A,0x01D9082A,-,-,Normalize sequence key registers and spline exit scheduling,,,false
 generated_49D30,func_1501EC38,0xAA0,0x5420FD99,0x5420FD98,-,-,Normalize sequence key registers and spline exit scheduling,,,false
+generated_1B1600,func_15186794,0x80,0xC4260024,0xC4260028,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Normalize shadow viewport literal pool register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x108,0xC4260028,0xC426002C,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Normalize shadow viewport literal pool register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x190,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_80082FA4,R_MIPS_HI16:D_80082FA4,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x194,0x8DCE0000,0x8DEF0000,R_MIPS_LO16:D_80082FA4,R_MIPS_LO16:D_80082FA4,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1A8,0x000E7880,0x000FC080,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1AC,0x3C180000,0x3C0E0000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1B0,0x01EE7823,0x030FC023,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1B4,0x8F180000,0x8DCE0000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1B8,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1BC,0x91CE0000,0x91EF0000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1C0,0x000F79C0,0x0018C1C0,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1C4,0x01F8C821,0x01D8C821,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1C8,0x000E7900,0x000F7100,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1CC,0x032F2821,0x032E2821,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1E0,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800DE030,R_MIPS_HI16:D_800DE030,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1E4,0x8DCE0000,0x8DEF0000,R_MIPS_LO16:D_800DE030,R_MIPS_LO16:D_800DE030,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1EC,0x3C040000,0xAFB3013C,R_MIPS_HI16:D_800CC2D0,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1F4,0x030E0019,0x030F0019,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1F8,0x0000B825,0x3C180000,-,R_MIPS_HI16:D_800CC2D0,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x1FC,0x24840000,0x27180000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x200,0x3C140500,0xAFB000E8,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x204,0x3C121000,0x0000B825,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x208,0x0000C812,0xAFB80074,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x20C,0x00197A83,0x8FA5013C,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x210,0xA62F000C,0x3C130600,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x214,0xAFB3013C,0xAFA000F8,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x218,0xAFB000E8,0x3C140500,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x21C,0x3C130600,0x0000C812,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x220,0xAFA000F8,0x00197283,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x224,0x8C980000,0xA62E000C,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x228,0x8FA500F8,0x3C121000,-,-,Normalize shadow viewport setup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x22C,0x13000019,0x8FAF0074,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x230,0x00000000,0x8DF90000,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x234,0x8C8E01D4,0x5320002B,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x238,0x8FB9013C,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x23C,0x11C00015,0x8DEE01D4,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x240,0x00000000,0x51C00028,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x244,0x90980074,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x248,0x240F0001,0x91E40074,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x24C,0x032F1004,0x24180001,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x250,0x03021824,0x00B81804,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x254,0x1460000F,0x0083C824,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x258,0x00000000,0x57200022,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x25C,0x908E0005,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x260,0x15C0000C,0x91EE0005,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x264,0x00000000,0x55C0001F,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x268,0x908F0066,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x26C,0x24010010,0x91F80066,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x270,0x31F90010,0x24010010,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x274,0x17210007,0x00837024,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x278,0x00000000,0x33190010,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x27C,0x10430005,0x57210019,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x280,0x00000000,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x284,0x94980084,0x506E0017,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x288,0x240102D8,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x28C,0x57010004,0x95F80084,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x290,0x8C82031C,0x240102D8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x294,0x100001CE,0x53010013,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x298,0x24A20001,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x29C,0x8C82031C,0x8DE2031C,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2A0,0x3C190000,0x01E02025,R_MIPS_HI16:D_800DF0E0,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2A4,0x10400007,0x8FA300F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2A8,0x00000000,0x10400007,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2AC,0x904E0095,0x3C180000,-,R_MIPS_HI16:D_800DF0E0,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2B0,0x15C0000A,0x90590095,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2B4,0x00000000,0x5720000B,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2B8,0x904F0098,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2BC,0x15E00007,0x904E0098,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2C0,0x00000000,0x55C00008,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2C4,0x93390000,0x8FA200F8,R_MIPS_LO16:D_800DF0E0,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2C8,0x24180001,0x93180000,-,R_MIPS_LO16:D_800DF0E0,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2CC,0x00B87004,0x240F0001,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2D0,0x032E7824,0x006FC804,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2D4,0x51E00004,0x03197024,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2D8,0x90980065,0x51C00005,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2DC,0x100001BC,0x908F0065,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2E0,0x24A20001,0x8FA200F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2E4,0x90980065,0x100001B9,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2E8,0x53000008,0x24420001,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2EC,0x908E02C8,0x908F0065,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2F0,0x90990004,0x51E00008,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2F4,0x24010062,0x909902C8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2F8,0x53210004,0x90980004,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x2FC,0x908E02C8,0x24010062,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x300,0x100001B3,0x53010004,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x304,0x24A20001,0x909902C8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x308,0x908E02C8,0x100001B0,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x30C,0x51C0000E,0x24620001,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x310,0x90910004,0x909902C8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x314,0xAFA500F8,0x5320000C,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x318,0xAFA4006C,0x90910004,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x328,0x8FA4006C,0x8FA40074,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x33C,0x10000006,0x10000003,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x340,0x00117880,0x8FA300F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x348,0xAFA500F8,0xAFA000E0,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x34C,0xAFA4006C,0x00117080,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x350,0xAFA000E0,0x3C0F0000,-,R_MIPS_HI16:D_800C48F0,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x354,0x00117880,0x01EE7821,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x358,0x3C180000,0x8DEF0000,R_MIPS_HI16:D_800C48F0,R_MIPS_LO16:D_800C48F0,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x35C,0x030FC021,0x24620001,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x360,0x8F180000,0x55E00004,R_MIPS_LO16:D_800C48F0,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x368,0x8FA5013C,0x10000198,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x36C,0x17000005,0x8FA5013C,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x370,0x02202025,0x8FB100F8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x374,0x8FA200F8,0x27B800D0,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x378,0x8FA4006C,0xAFB80010,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x37C,0x10000194,0x8FA5013C,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x380,0x24420001,0x27A600D8,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x384,0x27B900D0,0x27A700D4,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x388,0xAFB90010,0x0C000000,-,R_MIPS_26:func_15184DF0,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x38C,0x27A600D8,0x02202025,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x390,0x0C000000,0x14400003,R_MIPS_26:func_15184DF0,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x394,0x27A700D4,0x26220001,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x398,0x14400004,0x1000018C,-,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x39C,0x3C0E0000,0x8FA5013C,R_MIPS_HI16:D_800DE038,-,Normalize shadow actor visibility and model lookup register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3A0,0x26220001,0x3C190000,-,R_MIPS_HI16:D_800DE038,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3A4,0x1000018A,0x8F390000,-,R_MIPS_LO16:D_800DE038,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3A8,0x8FA4006C,0x4600B506,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3AC,0x8DCE0000,0xAFA0011C,R_MIPS_LO16:D_800DE038,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3B0,0x4600B506,0x13200181,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3B4,0xAFA0011C,0x8FB500F4,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3B8,0x11C00182,0x2AA10008,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3BC,0x8FB500F4,0x1020017E,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3C0,0x2AA10008,0x3C1E0000,-,R_MIPS_HI16:D_8008D3E0,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3C4,0x1020017F,0x27DE0000,-,R_MIPS_LO16:D_8008D3E0,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3C8,0x3C0F0000,0x8FCE0000,R_MIPS_HI16:D_8008D3E0,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3CC,0x8DEF0000,0x02EE082B,R_MIPS_LO16:D_8008D3E0,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3D0,0x02EF082B,0x5020017A,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3D4,0x5020017C,0x8FB100F8,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3D8,0x8FB100F8,0xC7B200D0,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3DC,0x8FB100F8,0x3C1E0000,-,R_MIPS_HI16:D_8008D3E0,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3E0,0xC7B200D0,0x27DE0000,-,R_MIPS_LO16:D_8008D3E0,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3E4,0x8FA500F4,0x8FA400F8,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3E8,0x8FA600D8,0x8FA500F4,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3EC,0x8FA700D4,0x8FA600D8,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3F0,0xE7B40014,0x8FA700D4,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x3F4,0x02202025,0xE7B40014,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x408,0x8FA2006C,0x8FA20074,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x40C,0x8FA70134,0x8FB50134,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x410,0x4501015A,0x45010169,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x418,0x8FAE00F4,0x8FB900F4,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x41C,0x3C190000,0xC4500014,R_MIPS_HI16:D_8008D3E0,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x420,0x8F390000,0xC446001C,R_MIPS_LO16:D_8008D3E0,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x424,0xC4500014,0x8FD80000,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x428,0xC446001C,0x00197180,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x42C,0x000E7980,0x4600810D,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x430,0x4600810D,0x3C0F0000,-,R_MIPS_HI16:D_800DF0F8,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x434,0x3C180000,0x0018C880,R_MIPS_HI16:D_800DF0F8,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x438,0x00197080,0x4600320D,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x43C,0x4600320D,0x25EF0000,-,R_MIPS_LO16:D_800DF0F8,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x440,0x27180000,0x0338C821,R_MIPS_LO16:D_800DF0F8,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x444,0x01D97021,0x0019C880,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x448,0x000E7080,0x01CF8821,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x44C,0x01F88821,0x03357021,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x450,0x01C77821,0x25CFFFD8,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x454,0x25F8FFD8,0x44054000,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x458,0x44054000,0x44042000,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x45C,0x44042000,0xAFAF0014,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x460,0xAFB80014,0xAFB10010,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x468,0xAFB10010,0x02A03825,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x46C,0x8FA3006C,0x8FBE0074,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x470,0x3C0F0000,0x3C0E0000,R_MIPS_HI16:D_8008D3E0,R_MIPS_HI16:D_8008D3E0,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x474,0x8DEF0000,0x8DCE0000,R_MIPS_LO16:D_8008D3E0,R_MIPS_LO16:D_8008D3E0,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x478,0xC46A0014,0xC7CA0014,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x47C,0xC470001C,0xC7D0001C,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x480,0x8FA70134,0x000E7880,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x488,0x000FC080,0x01EE7821,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x48C,0x030FC021,0x000F7880,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x494,0x0018C080,0x01F5C021,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x498,0x0307C821,0x2719FFD8,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x49C,0x272EFFD8,0x44049000,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4A4,0x44049000,0xAFB90014,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4A8,0xAFAE0014,0x240600E6,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4AC,0xAFA20018,0x02A03825,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4B8,0x240600E6,0xAFA20018,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4BC,0x10400131,0x1040012E,-,-,Normalize shadow projection loop and geometry calls register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4C0,0x8FA7013C,0xAFA20130,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4C4,0x3C180000,0x8FA7013C,R_MIPS_HI16:D_800DF090,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4C8,0x27180000,0x3C0F0000,R_MIPS_LO16:D_800DF090,R_MIPS_HI16:D_800DF090,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4CC,0x00077900,0x25EF0000,-,R_MIPS_LO16:D_800DF090,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4D0,0x01F8C821,0x00077100,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4D4,0x3C150000,0x01CFC021,R_MIPS_HI16:D_8008D410,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4D8,0x26B50000,0x3C150000,R_MIPS_LO16:D_8008D410,R_MIPS_HI16:D_8008D410,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4DC,0xAFB90068,0x26B50000,-,R_MIPS_LO16:D_8008D410,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4E0,0x02002025,0xAFB8006C,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4E4,0x8FA500F8,0x02002025,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4E8,0x8FA600F4,0x8FA500F8,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4EC,0x00008825,0x8FA600F4,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4F8,0xAFA20130,0x00008825,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x4FC,0x8FA3006C,0x8FA40074,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x504,0x24500008,0x3C0D0100,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x508,0x906E0127,0x90990127,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x50C,0x3C0C0100,0x8FAF00F8,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x510,0x8FBF0130,0x24500008,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x514,0x11C10008,0x53210009,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x518,0x02002025,0x90980124,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x51C,0x906F01C8,0x908E01C8,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x520,0x24180001,0x29C10002,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x524,0x29E10002,0x50200005,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x528,0x50200004,0x90980124,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x52C,0x8FB9006C,0x240F0001,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x530,0x10000020,0x1000001F,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x534,0xAFB80120,0xAFAF0120,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x538,0x8FB9006C,0x90980124,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x53C,0x3C180000,0x3C0E0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x540,0x27180000,0x25CE0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x544,0x932E0124,0x0018C880,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x548,0x000E7880,0x0338C823,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x54C,0x01EE7823,0x0019C880,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x550,0x000F7880,0x0338C821,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x554,0x01EE7821,0x0019C880,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x558,0x000F7880,0x0338C823,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x55C,0x01EE7823,0x0019C880,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x560,0x000F7880,0x0338C823,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x564,0x01EE7823,0x0019C880,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x568,0x000F7880,0x032E1821,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x56C,0x8FAE00F8,0x90790065,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x570,0x01F81821,0x25F80001,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x574,0x90780065,0x5719000E,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x578,0x25CF0001,0xAFA00120,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x57C,0x55F8000D,0x906E0127,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x580,0xAFA00120,0x240100FF,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x584,0x906E0127,0x8FAF0074,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x588,0x240100FF,0x51C10009,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x58C,0x51C10009,0xAFA00120,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x590,0xAFA00120,0x91F80004,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x594,0x932F0004,0x24010053,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x598,0x24010053,0x24190001,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x59C,0x24180001,0x57010004,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5A0,0x55E10004,0xAFA00120,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5A4,0xAFA00120,0x10000002,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5A8,0x10000002,0xAFB90120,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5AC,0xAFB80120,0xAFA00120,-,-,Normalize shadow linked actor split register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5B0,0xAFA00120,0x3C0EDE00,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5B4,0x3C0EDE00,0xAC4E0000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5B8,0xAC4E0000,0xAC550004,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5BC,0xAC550004,0x3C0FDC08,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5C0,0x3C19DC08,0x35EF0008,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5C4,0x37390008,0x02002025,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5C8,0xAC990000,0xAC8F0000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5CC,0x8FAF0068,0x8FB8006C,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5D8,0xAC8F0004,0xAC980004,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5DC,0x3C18EF08,0x3C19EF08,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5E8,0x37182C3F,0x37392C3F,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5EC,0xACB80000,0xACB90000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x5FC,0x3C19FD90,0x3C0FFD90,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x600,0xACD90000,0xACCF0000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x604,0x3C0F0000,0x3C180000,R_MIPS_HI16:D_800DF088,R_MIPS_HI16:D_800DF088,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x608,0x8DEF0000,0x8F180000,R_MIPS_LO16:D_800DF088,R_MIPS_LO16:D_800DF088,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x614,0xACCF0004,0xACD80004,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x620,0x3C18F590,0x3C19F590,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x624,0xACF80000,0xACF90000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x634,0x3C19E600,0x3C0FE600,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x638,0xAC590000,0xAC4F0000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x648,0x3C18077F,0x3C19077F,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x64C,0x3718F100,0x3739F100,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x650,0x3C0FF300,0x3C18F300,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x654,0xAC6F0000,0xAC780000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x658,0xAC780004,0xAC790004,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x678,0x3C19F588,0x3C0FF588,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x67C,0x3C0F0008,0x3C180008,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x680,0x35EF0200,0x37180200,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x684,0x37391000,0x35EF1000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x688,0xACB90000,0xACAF0000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x68C,0xACAF0004,0xACB80004,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6A0,0x3C18F200,0x3C19F200,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6A4,0xACD80000,0xACD90000,-,-,Normalize shadow texture commands register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6B0,0x0200A825,0x8FAF0130,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6B4,0x13E00099,0x0200A825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6BC,0x3C190000,0x11E00097,R_MIPS_HI16:D_8008D3E0,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6C0,0x8F390000,0x3C180000,R_MIPS_LO16:D_8008D3E0,R_MIPS_HI16:D_8008D3E0,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6C4,0x02F9082B,0x8F180000,-,R_MIPS_LO16:D_8008D3E0,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6C8,0x10200094,0x02F8082B,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6CC,0x24010003,0x10200093,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6D0,0x03C1001A,0x24010003,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6D4,0x00007810,0x03C1001A,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6D8,0x24010002,0x0000C810,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6DC,0x15E10087,0x24010002,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6E0,0x001EC080,0x17210084,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6E4,0x8FAE0134,0x001E7080,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6E8,0x031EC021,0x8FAF0134,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6EC,0x8FAF0120,0x01DE7021,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6F0,0x0018C080,0x8FB90120,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6F4,0x27B900FC,0x000E7080,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6F8,0xAFBF0130,0x27B800FC,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x6FC,0x030E2021,0x01CF2021,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x704,0xAFB90010,0xAFB80010,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x718,0xAFAF0014,0xAFB90014,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x71C,0x3C0C0100,0x3C0D0100,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x720,0x27AD010C,0x27BF010C,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x724,0x8FBF0130,0x27AC00FC,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x728,0x27AB00FC,0x8D8E0004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x72C,0x8D780004,0x8D8F0000,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x730,0x8D6E0000,0x258C0004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x734,0x256B0004,0x01CF5023,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x738,0x030E4823,0x022A8821,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x73C,0x02298821,0x000AC100,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x740,0x0009C900,0x2A210011,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x744,0x02291023,0x02D8B021,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x748,0x2A210011,0x14200010,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x74C,0x02D9B021,0x02EAB821,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x750,0x02E9B821,0x022A1023,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x754,0x14200010,0x305900FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x758,0x00405025,0x00197300,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x75C,0x304F00FF,0x3058007F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x760,0x000FC300,0x0018C840,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x764,0x3059007F,0x01CD7825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x768,0x00197840,0x01F97025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x76C,0x030C7025,0x0011C023,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x770,0x01CFC025,0x00187900,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x774,0x0011C823,0x01F6C821,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x778,0x00197100,0xAEB90004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x77C,0x01D67821,0xAEAE0000,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x780,0xAEAF0004,0x0200A825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x784,0xAEB80000,0x26100008,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x788,0x0200A825,0x01408825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x78C,0x26100008,0x022A5823,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x790,0x00005025,0x254AFFFE,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x794,0x01208825,0x19400055,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x798,0x2529FFFE,0x016A1821,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x79C,0x19200055,0x29410004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7A0,0x01491821,0x1420002B,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7A4,0x29210004,0x000B3840,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7A8,0x1420002B,0x2468FFFF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7AC,0x000A3840,0x310E001F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7B0,0x2467FFFF,0x3162001F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7B4,0x30F8001F,0x0002C5C0,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7B8,0x3142001F,0x01C04025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7BC,0x0002CDC0,0x2479FFFD,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7C0,0x03003825,0x332E001F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7C4,0x246FFFFD,0x03127825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7C8,0x31F8001F,0x000EC480,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7CC,0x03327025,0x2465FFFE,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7D0,0x0018CC80,0x00057083,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7D4,0x2464FFFE,0x01F8C825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7D8,0x0004C083,0x31CF0007,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7DC,0x01D97825,0x000FC3C0,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7E0,0x330E0007,0x03387025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7E4,0x000ECBC0,0x30B9001F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7E8,0x01F9C025,0x00023280,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7EC,0x308F001F,0x01C67825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7F0,0x00023280,0x0019C140,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7F4,0x03067025,0x01F87025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7F8,0x000FC940,0x01C8C825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x7FC,0x01D9C025,0x02002025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x800,0x03077825,0xAC990000,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x804,0x02002825,0x00027640,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x808,0xACAF0000,0x0005C780,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x80C,0x0002C640,0x030EC825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x810,0x0004CF80,0x3069001F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x814,0x03387825,0x00097D00,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x818,0x3068001F,0x032FC025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x81C,0x00087500,0x246E0001,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x820,0x01EEC825,0x31D9001F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x824,0x24780001,0x00197BC0,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x828,0x330F001F,0x030F7025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x82C,0x000F73C0,0x01C6C825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x830,0x032EC025,0x0008C140,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x834,0x03067825,0x03387825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x838,0x0007C940,0x01E97025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x83C,0x01F97025,0xAC8E0004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x840,0x01C8C025,0x26100008,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x844,0x26100008,0x254AFFFC,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x848,0xACB80004,0x10000026,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x84C,0x2529FFFC,0x2463FFFC,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x850,0x10000026,0x30F900FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x854,0x2463FFFC,0x0019C400,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x858,0x30EF00FF,0x00031040,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x85C,0x000FCC00,0x29410002,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x860,0x00031040,0x24440002,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x864,0x29210002,0x14200013,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x868,0x24440002,0x03003825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x86C,0x14200013,0x304600FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x870,0x03203825,0x00067A00,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x874,0x304600FF,0x030F7025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x878,0x00067200,0x309900FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x87C,0x032EC025,0x01D9C025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x880,0x308F00FF,0x03137825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x884,0x030FC825,0x244EFFFE,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x888,0x03337025,0x31D900FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x88C,0x2458FFFE,0x02002825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x890,0x330F00FF,0xACAF0000,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x894,0x02002825,0x0019C200,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x898,0xACAE0000,0x00F87825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x89C,0x000FCA00,0x01E67025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8A0,0x00F97025,0xACAE0004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8A4,0x01C6C025,0x26100008,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8A8,0xACB80004,0x254AFFFE,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8AC,0x26100008,0x1000000D,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8B0,0x2529FFFE,0x2463FFFE,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8B4,0x1000000D,0x305900FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8B8,0x2463FFFE,0x0019C200,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8BC,0x304F00FF,0x00F87825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8C0,0x000FCA00,0x02002825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8C4,0x00F97025,0x308E00FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8C8,0x02002825,0x01EEC825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8CC,0x309800FF,0x0334C025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8D0,0x01D87825,0xACB80000,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8D4,0x01F4C825,0xACA00004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8D8,0xACB90000,0x26100008,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8DC,0xACA00004,0x254AFFFF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8E0,0x26100008,0x2463FFFF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8E4,0x2529FFFF,0x5D40FFAE,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8E8,0x2463FFFF,0x29410004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8EC,0x5D20FFAE,0x559FFF8F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8F0,0x29210004,0x8D8E0004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8F4,0x556DFF8E,0x8FAF0130,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8F8,0x8D780004,0x27DE0001,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x8FC,0x27DE0001,0x3C0E0000,-,R_MIPS_HI16:D_8008D3E0,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x900,0x03DF082B,0x03CF082B,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x908,0x3C0E0000,0x00000000,R_MIPS_HI16:D_8008D3E0,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x914,0x5420FF6E,0x5420FF6F,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x920,0x323800FF,0x323900FF,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x924,0x00187B00,0x0019C300,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x92C,0x000EC040,0x000EC840,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x930,0x01ECC825,0x030D7825,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x934,0x03387825,0x01F9C025,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x93C,0x000EC900,0x000E7900,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x940,0x0336C021,0x01F6C821,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x944,0xAEB80004,0xAEB90004,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x948,0xAEAF0000,0xAEB80000,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x95C,0x3C0FE700,0x3C18E700,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x960,0xAC4F0000,0xAC580000,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x970,0x25D90001,0x25CF0001,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x974,0x10000003,0xAFAF00F4,-,-,Normalize shadow clip and fan loop register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x978,0xAFB900F4,0x8FA2011C,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x97C,0x10000013,0x3C190000,-,R_MIPS_HI16:D_800DE038,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x980,0x26220001,0x8F390000,-,R_MIPS_LO16:D_800DE038,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x984,0x8FA2011C,0x24420001,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x988,0x3C180000,0x8FB800F4,R_MIPS_HI16:D_800DE038,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x98C,0x8F180000,0x0059082B,R_MIPS_LO16:D_800DE038,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x990,0x24420001,0x10200009,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x994,0x8FAF00F4,0x3C0E0000,-,R_MIPS_HI16:D_8008D3E0,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x998,0x0058082B,0x2B010008,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x99C,0x10200009,0x50200007,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9A0,0x3C0E0000,0x8FB100F8,R_MIPS_HI16:D_8008D3E0,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9A4,0x29E10008,0x8DCE0000,-,R_MIPS_LO16:D_8008D3E0,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9A8,0x50200007,0xAFA2011C,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9AC,0x8FB100F8,0x02EE082B,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9B0,0x8DCE0000,0x5420FE8A,R_MIPS_LO16:D_8008D3E0,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9B4,0xAFA2011C,0xC7B200D0,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9B8,0x02EE082B,0x8FB100F8,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9BC,0x5420FE88,0x3C1E0000,-,R_MIPS_HI16:D_8008D3E0,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9C0,0x8FB100F8,0x8FA5013C,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9C4,0x8FB100F8,0x27DE0000,-,R_MIPS_LO16:D_8008D3E0,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9CC,0x8FA4006C,0x8FAF0074,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9D4,0x2484032C,0xAFA200F8,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9D8,0x1441FE12,0x25F9032C,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9DC,0xAFA200F8,0x1441FE13,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9E0,0x8FB900F4,0xAFB90074,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9E4,0x3C030000,0x8FB800F4,R_MIPS_HI16:D_8008D3E0,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9E8,0x02002025,0x13000018,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9EC,0x17200004,0x00000000,-,-,Normalize shadow pass and actor back edges register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9F0,0x00000000,0x0C000000,-,R_MIPS_26:func_1510B7B4,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9F4,0x8FB000E8,0x02002025,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9F8,0x10000017,0x3C0EDC08,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0x9FC,0x8C630000,0x35CE0008,R_MIPS_LO16:D_8008D3E0,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA00,0x0C000000,0xAC4E0000,R_MIPS_26:func_1510B7B4,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA04,0x8FA5013C,0x3C190000,-,R_MIPS_HI16:D_80082FA4,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA08,0x3C18DC08,0x8F390000,-,R_MIPS_LO16:D_80082FA4,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA0C,0x37180008,0x3C0F0000,-,R_MIPS_HI16:D_800BE628,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA10,0xAC580000,0x8DEF0000,-,R_MIPS_LO16:D_800BE628,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA14,0x3C0F0000,0x0019C080,R_MIPS_HI16:D_80082FA4,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA18,0x8DEF0000,0x0319C023,R_MIPS_LO16:D_80082FA4,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA1C,0x3C190000,0x3C190000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE9C0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA20,0x8F390000,0x93390000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE9C0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA24,0x000F7080,0x0018C1C0,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA28,0x01CF7023,0x01F87021,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA2C,0x3C0F0000,0x00197900,R_MIPS_HI16:D_800BE9C0,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA30,0x91EF0000,0x01CFC021,R_MIPS_LO16:D_800BE9C0,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA34,0x000E71C0,0x27190040,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA38,0x01D9C021,0xAC590004,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA3C,0x000F7100,0x24500008,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA40,0x030EC821,0x3C030000,-,R_MIPS_HI16:D_8008D3E0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA44,0x272F0040,0x10000004,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA48,0xAC4F0004,0x8C630000,-,R_MIPS_LO16:D_8008D3E0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA4C,0x24500008,0x3C030000,-,R_MIPS_HI16:D_8008D3E0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA50,0x3C030000,0x8C630000,R_MIPS_HI16:D_8008D3E0,R_MIPS_LO16:D_8008D3E0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA54,0x8C630000,0x8FB000E8,R_MIPS_LO16:D_8008D3E0,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA60,0x26F80030,0x26EE0030,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA6C,0xAC380000,0xAC2E0000,R_MIPS_LO16:D_8008D3E0,R_MIPS_LO16:D_8008D3E0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA90,0x3C190000,0x3C180000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA94,0x93390000,0x93180000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA98,0x3C180000,0x3C0E0000,R_MIPS_HI16:D_800BE9C8,R_MIPS_HI16:D_800BE9C8,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xA9C,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800BEBA4,R_MIPS_HI16:D_800BEBA4,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAA0,0x00197880,0x0018C880,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAA4,0x030FC021,0x01D97021,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAA8,0x8F180000,0x8DCE0000,R_MIPS_LO16:D_800BE9C8,R_MIPS_LO16:D_800BE9C8,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAAC,0x8DCE0000,0x8DEF0000,R_MIPS_LO16:D_800BEBA4,R_MIPS_LO16:D_800BEBA4,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAB0,0x00001025,0x020EC023,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAB4,0x0218C823,0x0018C8C3,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAB8,0x001978C3,0x01F9082A,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xABC,0x01CF082A,0x50200004,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAC0,0x10200003,0x00001025,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAC4,0x00000000,0x10000002,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xAC8,0x10000001,0x24020001,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
+generated_1B1600,func_15186794,0xACC,0x24020001,0x00001025,-,-,Normalize shadow viewport restore and display limit register allocation and scheduling,,,false
