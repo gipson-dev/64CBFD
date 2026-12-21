@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Position records and billboard vertices - 2026-12-21
+
+[Note 3616](WORKING_NOTES/3616-game-billboard-match-20261221.md) covers `func_1517BBAC`. The guarded build matches all 1,286 words. Overall, 5,501 / 5,510 functions match (99.84%), including 4,828 / 4,837 in Game (99.81%). All nine remaining differences are in Game.
+
 ## Actor-view camera transition - 2026-12-21
 
 [Note 3615](WORKING_NOTES/3615-game-actor-view-camera-match-20261221.md) covers `func_15120158`. The guarded build matches all 1,230 words. Overall, 5,500 / 5,510 functions match (99.82%), including 4,827 / 4,837 in Game (99.79%). All 10 remaining differences are in Game.

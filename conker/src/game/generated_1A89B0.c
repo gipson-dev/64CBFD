@@ -26,10 +26,10 @@ extern u8 D_800DDD1C;
 
 typedef struct {
     s16 position[3];
-    u8 pad6[2];
+    u8 channelFlags, phaseIndex;
     u8 tableIndex;
-    u8 pad9[4];
-    s8 unkD;
+    u8 pad9, selector, effect;
+    s8 width, unkD;
 } PositionRecord1A89B0;
 
 extern u8 D_80095CE1[];
@@ -172,20 +172,337 @@ void func_1517B89C(s32 first, s32 last) {
     }
 }
 
-s32 func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 viewY, s32 viewZ) {
-    return 0;
-}
-
 /* Consume pending pointers from the shared resource-slot table. */
 /* Destinations are the first word in fifteen records at a 0x68-byte stride. */
-typedef struct {
+typedef union {
     void *destination;
-    u8 retained[100];
+    u8 *frames[26];
 } ResourceDestination1A89B0;
 extern ResourceDestination1A89B0 D_800DD478[15];
 extern u32 D_8003809C;
 s32 func_10006240(void *, void *, u32);
 void func_10004074(void *);
+
+extern s32 D_800DDD20;
+extern u32 D_800DDD0C;
+extern Vtx *D_800DDD10[];
+extern u8 D_800BE9C0, D_800BEAC0;
+extern s32 D_800BE9E4;
+extern f32 D_800A7240, D_800A7244;
+extern u32 D_800DDC40[];
+extern u8 D_800DDBC0[], D_800DDBD0[], D_800DDBE0[], D_800DDBF0[], D_800DDC80[], D_800DDC10[];
+extern u32 D_800DDC04, D_800DDC08;
+extern s16 D_800DDC90[];
+extern s16 D_800DD472, D_800DD474;
+extern u8 D_800DDB80[];
+extern u16 D_80095CE2[];
+typedef struct {
+    u8 mode, frames;
+    u16 size;
+    u8 rest[6];
+} PositionTexture;
+extern PositionTexture D_80095CE0[];
+typedef struct {
+    s16 callback, parameter;
+} PositionRule;
+extern PositionRule D_8008CF00[][8];
+typedef s32 (*PositionUpdate)(PositionRecord1A89B0 *, s16 *, s32 *, u8 *);
+typedef struct {
+    PositionUpdate update;
+    u32 rest[2];
+} PositionHandler;
+extern PositionHandler D_8008CEBC[];
+s32 allocate_memory(s32, s32, s32, s32);
+s32 func_10003C6C(s32, s32, s32, s32, s32);
+void func_100043B4(s32 *, u32);
+s32 func_10004514(s32, void *, u32, s32);
+s32 func_150AD9A0(s32, s32, s32);
+void func_15170500(s16, s32, s16, s32, s32, u8, s32);
+f32 cosf(f32);
+f32 sinf(f32);
+#define REC D_800DDD18[i]
+/* Retail indexes the same 26 pointers both as a base and as frame addresses. */
+#define CHANNEL_BASE(ch) (((void **)&D_800DD478)[(ch) * 26])
+#define CHANNEL_FRAMES(ch) (&((u8 **)&D_800DD478)[(ch) * 26])
+
+#define V(n) D_800DDD10[D_800BE9C0][(n)].v
+#define SCAN(bound, component)                                                                               \
+    if ((bound) < D_800DDD18[firstRecord].position[component])                                               \
+        last = firstRecord - 1;                                                                              \
+    else if (D_800DDD18[firstRecord].position[component] < (bound))                                          \
+        first = firstRecord + 1;                                                                             \
+    else if ((bound) == D_800DDD18[firstRecord].position[component])                                         \
+    break
+#define WITHIN                                                                                               \
+    ((!sortZ && ((step == 1 && i < D_800DDD20 && REC.position[0] < maxX) ||                                  \
+                 (step == -1 && i >= 0 && REC.position[0] > minX))) ||                                       \
+     (sortZ && ((step == 1 && i < D_800DDD20 && REC.position[2] < maxZ) ||                                   \
+                (step == -1 && i >= 0 && REC.position[2] > minZ))))
+#define EMIT() func_15170500(REC.position[0], REC.position[1] + 68, REC.position[2], 0, 0, 255, 0)
+
+/* Traverse position records in view order and expand accepted centers into billboards. */
+void func_1517BBAC(s32 x, s32 y, s32 z, s32 radius, f32 angle, s32 viewX, s32 viewY, s32 viewZ) {
+    register s32 i;
+
+    s32 last, first;
+    register s32 count;
+    s32 distance, viewDistanceOrIndex;
+    s32 frame;
+    s32 step, sortZ;
+    s32 firstRecord;
+    s16 maxX, minX, maxZ, minZ;
+    s32 channel;
+    s32 speed;
+    s16 cosine, sine;
+    s32 dz, dx;
+    s32 frameSpan;
+    Vtx *quad;
+    PositionUpdate update;
+
+    D_800DDD58 = 0;
+    step = 1;
+    sortZ = 1;
+    maxX = x + radius;
+    minX = x - radius;
+    maxZ = z + radius;
+    minZ = z - radius;
+    last = D_800DDD20 - 1;
+    first = 0;
+    firstRecord = 0;
+    if ((angle > 45.0f && angle < 135.0f) || (angle > 225.0f && angle < D_800A7240)) {
+        sortZ = 0;
+        if (angle > 180.0f)
+            step = -1;
+    } else if (angle > 90.0f && angle < 270.0f)
+        step = -1;
+    if (sortZ != D_8008CEB4) {
+        D_8008CEB4 = sortZ;
+        func_1517B89C(0, D_800DDD20 - 1);
+    }
+    /* Start at the last midpoint probed, including when no exact bound exists. */
+    while (first <= last) {
+        firstRecord = (first + last) / 2;
+        if (!sortZ) {
+            if (step == 1) {
+                SCAN(minX, 0);
+            } else {
+                SCAN(maxX, 0);
+            }
+        } else {
+            if (step == 1) {
+                SCAN(minZ, 2);
+            } else {
+                SCAN(maxZ, 2);
+            }
+        }
+    }
+    {
+        u32 *p;
+        for (p = D_800DDC40; p < D_800DDC40 + 15; p++)
+            *p = 32767;
+    }
+    i = firstRecord;
+    if (((!sortZ && ((step == 1 && firstRecord < D_800DDD20 && D_800DDD18[firstRecord].position[0] < maxX) ||
+                     (step == -1 && firstRecord >= 0 && D_800DDD18[firstRecord].position[0] > minX))) ||
+         (sortZ && ((step == 1 && firstRecord < D_800DDD20 && D_800DDD18[firstRecord].position[2] < maxZ) ||
+                    (step == -1 && firstRecord >= 0 && D_800DDD18[firstRecord].position[2] > minZ))))) {
+        count = (u32)D_800DDD20 < D_800DDD0C ? (u32)D_800DDD20 : D_800DDD0C;
+        D_800DDD10[D_800BE9C0] = (Vtx *)allocate_memory(count * 4 * sizeof(Vtx), 4, 2, 0);
+        if (D_800DDD10[D_800BE9C0] == NULL)
+            return;
+    } else {
+        D_800DDD10[D_800BE9C0] = NULL;
+        return;
+    }
+    for (count = 0; count < D_800DDD0C && WITHIN; i += step) {
+        distance = func_150AD9A0(REC.position[0] - x, REC.position[1] - y, REC.position[2] - z);
+        if (distance < radius) {
+            channel = REC.channelFlags & 15;
+            if ((u32)distance < D_800DDC40[(u32)channel])
+                D_800DDC40[(u32)channel] = distance;
+            viewDistanceOrIndex =
+                func_150AD9A0(REC.position[0] - viewX, REC.position[1] - viewY, REC.position[2] - viewZ);
+            if (viewDistanceOrIndex > 140) {
+                /* Fade from the near exclusion zone to the normal radial falloff. */
+                if (viewDistanceOrIndex < 240)
+                    distance = radius - (radius - distance) * (viewDistanceOrIndex - 140) / 100;
+                if (!CHANNEL_BASE(channel)) {
+                    if (D_800DDA90[channel].address) {
+                        frameSpan =
+                            D_80095CE0[D_800DDBC0[channel]].frames * D_80095CE0[D_800DDBC0[channel]].size;
+                        D_800DDA90[channel].pending =
+                            (void *)func_10003C6C(D_800DDA90[channel].alignedSize, 1, 2, 1, 0);
+                        if (D_800DDA90[channel].pending) {
+                            CHANNEL_BASE(channel) = (void *)func_10003C6C(frameSpan, 4, 1, 0, 0);
+                            if (CHANNEL_BASE(channel)) {
+                                func_10004514(D_800DDA90[channel].address, D_800DDA90[channel].pending,
+                                              D_800DDA90[channel].alignedSize, 1);
+                                D_800DDA90[channel].state = 1;
+                                frameSpan = D_80095CE2[D_800DDBC0[channel] * 5];
+                                for (viewDistanceOrIndex = 1; viewDistanceOrIndex != 26;
+                                     viewDistanceOrIndex++)
+                                    CHANNEL_FRAMES(channel)
+                                    [viewDistanceOrIndex] =
+                                        (u8 *)((u32)CHANNEL_FRAMES(channel)[viewDistanceOrIndex - 1] +
+                                               frameSpan);
+                            } else
+                                func_10004074(D_800DDA90[channel].pending);
+                        }
+                    }
+                } else if (!D_800DDA90[channel].state) {
+                    D_800DDA90[channel].state = 1;
+                    func_100043B4((s32 *)CHANNEL_BASE(channel), 4);
+                }
+                quad = &D_800DDD10[D_800BE9C0][(u32)(count << 2)];
+                frame = D_800DDC90[REC.phaseIndex];
+                if (frame < 0)
+                    frame = 0;
+                if (D_800DD470[0] &&
+                    func_150AD9A0(REC.position[0] - D_800DD470[0], REC.position[1] - D_800DD472,
+                                  REC.position[2] - D_800DD474) < 80 &&
+                    D_800DDBC0[channel] == 0 && REC.effect != 33) {
+                    REC.effect = 33;
+                    EMIT();
+                }
+                if (REC.effect >= 33) {
+                    if (REC.effect > 33)
+                        REC.effect--;
+                    quad[3].v.flag = REC.unkD;
+                } else {
+                    if (distance < 48 && D_800DDBC0[channel] == 0) {
+                        REC.effect = 34;
+                        EMIT();
+                    }
+                    quad[3].v.flag = REC.unkD;
+                }
+                quad[2].v.flag = REC.width;
+                distance = (u32)(radius - distance) >> 1;
+                if (distance > 255)
+                    distance = 255;
+                quad[0].v.cn[3] = distance;
+                update = D_8008CEBC[D_8008CF00[D_800DDC80[channel]][REC.selector].callback].update;
+                /* Rejected records leave this vertex slot available for the next center. */
+                if (update) {
+                    if (update(&REC, quad->v.ob, &frame, &quad->v.cn[3]))
+                        continue;
+                } else {
+                    quad->v.ob[0] = REC.position[0];
+                    quad->v.ob[1] = REC.position[1];
+                    quad->v.ob[2] = REC.position[2];
+                }
+                quad[3].v.cn[0] = quad[3].v.cn[1] = quad[3].v.cn[2] = quad[2].v.cn[0] = quad[2].v.cn[1] =
+                    quad[2].v.cn[2] = quad[1].v.cn[0] = quad[1].v.cn[1] = quad[1].v.cn[2] = quad[0].v.cn[0] =
+                        quad[0].v.cn[1] = quad[0].v.cn[2] = REC.channelFlags | 0x9F;
+                quad[1].v.cn[3] = quad[2].v.cn[3] = quad[3].v.cn[3] = quad[0].v.cn[3];
+                if (REC.effect >= 33)
+                    quad[0].v.flag = channel * 26 + D_800DDBE0[channel];
+                else
+                    quad[0].v.flag = channel * 26 + (frame >> 8);
+                quad++;
+                quad->v.flag = D_800DDBF0[channel];
+                V(((u32)count << 2) + 1).tc[0] = V(((u32)count << 2) + 2).tc[0] =
+                    ((s16(*)[2])D_800DDB80)[(s32)channel][0];
+                V(((u32)count << 2) + 2).tc[1] = V(((u32)count << 2) + 3).tc[1] =
+                    ((s16(*)[2])D_800DDB80)[(s32)channel][1];
+                count++;
+            }
+        }
+    }
+    D_800DDD58 = count;
+
+    /* Update four phase counters per channel, bouncing or wrapping at the limit. */
+    if (!D_800BEAC0) {
+        for (i = 0; i < 15; i++) {
+            frameSpan = (D_800DDBD0[i] << 8) - 1;
+            if (frameSpan > 256) {
+                if (D_800DDC04 & (1 << i)) {
+                    if (D_800DDC08 & (1 << i)) {
+                        speed = func_151EF610() % 10;
+                        if (speed == 0)
+                            D_800DDC10[i] |= func_151EF610() % 16;
+                        else if (speed == 1)
+                            D_800DDC10[i] &= func_151EF610() % 16;
+                        else
+                            speed = D_800BE9E4 * 32;
+                    } else
+                        speed = D_800BE9E4 * 64;
+                    viewDistanceOrIndex = (u32)i << 2;
+                    for (count = 0; count < 4; count++) {
+                        if (D_800DDC10[i] & (1 << count)) {
+                            D_800DDC90[viewDistanceOrIndex] -= speed;
+                            if (D_800DDC90[viewDistanceOrIndex] <= 0) {
+                                D_800DDC90[viewDistanceOrIndex] = -D_800DDC90[viewDistanceOrIndex];
+                                D_800DDC10[i] ^= 1 << count;
+                            }
+                        } else {
+                            D_800DDC90[viewDistanceOrIndex] += speed;
+                            if (D_800DDC90[viewDistanceOrIndex] >= frameSpan) {
+                                D_800DDC90[viewDistanceOrIndex] =
+                                    frameSpan * 2 - D_800DDC90[viewDistanceOrIndex];
+                                D_800DDC10[i] ^= 1 << count;
+                            }
+                        }
+                        viewDistanceOrIndex++;
+                    }
+                } else {
+                    speed = D_800BE9E4 * 48;
+                    viewDistanceOrIndex = (u32)i << 2;
+                    count = 0;
+                    do {
+                        D_800DDC90[viewDistanceOrIndex] += speed;
+                        if (D_800DDC90[viewDistanceOrIndex] >= frameSpan)
+                            D_800DDC90[viewDistanceOrIndex] -= frameSpan;
+                        viewDistanceOrIndex++;
+                        count++;
+                    } while (count != 4);
+                }
+            }
+        }
+    }
+    i = func_151EF610() % D_800DDD0C;
+    if ((u32)i < D_800DDD58) {
+        i *= 4;
+        firstRecord = V(i).flag;
+        if (firstRecord % 26 == 0 && !D_800DDBC0[firstRecord / 26])
+            func_15170500(V(i).ob[0], V(i).ob[1] + 68, V(i).ob[2], 0, 1, 255, 0);
+    }
+
+#define Q(n) (((Vtx *)((u8 *)D_800DDD10[D_800BE9C0] + (i << 6)))[n].v)
+    /* Expand each stored center using the horizontal rotation and signed half-width. */
+    angle *= D_800A7244;
+    cosine = cosf(angle) * 128.0f;
+    sine = sinf(angle) * 128.0f;
+    for (i = 0; (u32)i < D_800DDD58; i++) {
+        quad = ((Vtx *)((u8 *)D_800DDD10[D_800BE9C0] + (i << 6)));
+        x = quad[0].v.ob[0];
+        y = quad[0].v.ob[1];
+        z = quad[0].v.ob[2];
+        dz = (s16)quad[2].v.flag;
+        dx = (dz * cosine) >> 5;
+        dz = (dz * sine) >> 5;
+
+        viewDistanceOrIndex = quad[3].v.flag << 2;
+        Q(0).ob[0] = Q(3).ob[0] = dx + x;
+        Q(0).ob[1] = Q(1).ob[1] = y;
+        Q(0).ob[2] = Q(3).ob[2] = z - dz;
+        Q(1).ob[0] = Q(2).ob[0] = x - dx;
+        Q(2).ob[1] = Q(3).ob[1] = viewDistanceOrIndex + y;
+        Q(1).ob[2] = Q(2).ob[2] = dz + z;
+        Q(0).tc[0] = Q(0).tc[1] = 0;
+        Q(1).tc[1] = Q(3).tc[0] = 0;
+    }
+    D_800DD470[0] = 0;
+}
+#undef REC
+#undef CHANNEL_BASE
+#undef CHANNEL_FRAMES
+#undef V
+#undef SCAN
+#undef WITHIN
+#undef EMIT
+#undef Q
+
+
 
 /* Process present destinations, then consume each nonempty pending slot. */
 void func_1517CFC4(void) {
@@ -209,7 +526,7 @@ void func_1517CFC4(void) {
 
 extern Vtx *D_800DDD10[];
 extern u8 D_800BE9C0;
-extern s32 D_800DDD0C;
+extern u32 D_800DDD0C;
 extern Gfx D_8008CFA0[];
 extern f32 D_800A7248;
 f32 cosf(f32);

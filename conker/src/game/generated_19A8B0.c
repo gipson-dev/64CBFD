@@ -1158,7 +1158,7 @@ void func_151700D8(f32 *vertices, f32 originX, f32 originZ, s32 preset,
 
 /* Emit a directional burst using the compact or extended record factory.
  * Guards retain the checked value graph and omit a duplicate zero transfer. */
-void func_15170500(s16 x, s16 y, s16 z, s32 angle, s32 compact,
+void func_15170500(s16 x, s32 y, s16 z, s32 angle, s32 compact,
                   u8 flags, s32 context) {
     f32 yawCosine;
     f32 vx;
