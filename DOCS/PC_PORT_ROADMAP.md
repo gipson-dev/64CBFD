@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Multiplayer round rankings - 2026-12-20
+
+[Note 3577](WORKING_NOTES/3577-game-round-ranking-match-20261220.md) records the guarded match for `func_151E565C`. Production matches 5,465 / 5,511 (99.17%) overall and 4,792 / 4,838 (99.05%) in Game. All 46 remaining differences are in Game.
+
 ## MP3 side information - 2026-12-20
 
 [Note 3575](WORKING_NOTES/3575-game-mp3-side-information-match-20261220.md) records the direct C match for `func_151F6FD0`. Production matches 5,464 / 5,511 (99.15%) overall and 4,791 / 4,838 (99.03%) in Game. All 47 remaining differences are in Game.

@@ -48,9 +48,9 @@ Snapshot verified on 2026-12-20. "Converted" means a function has C source;
 
 | Section | Byte-exact | Address drift | Still different |
 | --- | ---: | ---: | ---: |
-| Total | `[#####################---]` 5,464 / 5,511 (99.15%) | 0 | 47 |
+| Total | `[#####################---]` 5,465 / 5,511 (99.17%) | 0 | 46 |
 | Init | `[########################]` 492 / 492 (100.00%) | 0 | 0 |
-| Game | `[#####################---]` 4,791 / 4,838 (99.03%) | 0 | 47 |
+| Game | `[#####################---]` 4,792 / 4,838 (99.05%) | 0 | 46 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
 
 Function-by-function recovery updates and their supporting working-note links

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Multiplayer round rankings - 2026-12-20
+
+[Note 3577](WORKING_NOTES/3577-game-round-ranking-match-20261220.md) records the guarded match for `func_151E565C`. Production matches 5,465 / 5,511 (99.17%) overall and 4,792 / 4,838 (99.05%) in Game. All 46 remaining differences are in Game.
+
 ## Multiplayer round standings replay - 2026-12-20
 
 [Note 3576](WORKING_NOTES/3576-game-round-rank-replay-20261220.md) records the 1,024-frame replay for `func_151E565C`. The isolated build matches 237 of 578 words, all 11 switch entries and all four call positions. The draft stays in the tools fixtures with 341 word differences. Production totals are unchanged.
