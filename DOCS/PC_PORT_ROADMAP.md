@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Particle emitter - 2026-12-21
+
+[Note 3597](WORKING_NOTES/3597-game-particle-emitter-match-20261221.md) covers `func_1516DB90`. IDO matches 729 of 762 words directly. Two delay-slot scheduling changes cover 33 guarded words. Production matches 5,482 / 5,510 (99.49%) overall and 4,809 / 4,837 (99.42%) in Game. All 28 remaining differences are in Game.
+
 ## Linked quad update - 2026-12-21
 
 [Note 3596](WORKING_NOTES/3596-game-linked-quad-update-match-20261221.md) covers `func_150E1D14`. IDO matches 666 of 754 words directly. The linked callback matches all 754 after 88 guarded adjustments. Production matches 5,481 / 5,510 (99.47%) overall and 4,808 / 4,837 (99.40%) in Game. The remaining 29 differences are in Game.

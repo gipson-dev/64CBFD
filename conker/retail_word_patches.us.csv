@@ -77789,3 +77789,36 @@ generated_10EF60,func_150E1D14,0x9FC,0x460A6402,0x460A8402,-,-,Normalize quad up
 generated_10EF60,func_150E1D14,0xA10,0x46027382,0x46007382,-,-,Normalize quad update spills and floating-point scheduling,,,false
 generated_10EF60,func_150E1D14,0xA18,0x46026402,0x46008402,-,-,Normalize quad update spills and floating-point scheduling,,,false
 generated_10EF60,func_150E1D14,0xA20,0x46029482,0x46009482,-,-,Normalize quad update spills and floating-point scheduling,,,false
+generated_19A8B0,func_1516DB90,0x1A8,0x27B10170,0x000E7C00,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1AC,0x000E7C00,0x032F1025,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1B0,0x032F1025,0x84580002,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1B4,0x84580002,0x860E0012,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1B8,0x860E0012,0x84540000,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1BC,0x84540000,0x84560004,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1C0,0x84560004,0x030EA821,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1C4,0x030EA821,0x0015CC00,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1C8,0x0015CC00,0x0019AC03,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1D0,0x0019AC03,0x27B10170,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1E8,0x27B10170,0x00197C00,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1EC,0x00197C00,0x01CF1025,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1F0,0x01CF1025,0x860F0012,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1F4,0x860F0012,0xC4440000,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1F8,0xC4440000,0xC4480004,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x1FC,0xC4480004,0x448F5000,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x200,0x448F5000,0x4600218D,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x204,0x4600218D,0x46805420,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x208,0x46805420,0x44143000,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x20C,0x44143000,0xC4460008,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x210,0xC4460008,0x0014CC00,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x214,0x0014CC00,0x4600328D,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x218,0x4600328D,0x0019A403,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x21C,0x0019A403,0x46104480,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x220,0x46104480,0x44165000,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x224,0x44165000,0x4600910D,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x228,0x4600910D,0x0016C400,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x22C,0x0016C400,0x0018B403,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x230,0x0018B403,0x44152000,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x234,0x44152000,0x00000000,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x238,0x00000000,0x0015CC00,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x23C,0x0015CC00,0x0019AC03,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false
+generated_19A8B0,func_1516DB90,0x244,0x0019AC03,0x27B10170,-,-,Schedule packed velocity address in emitter position branch delay slot,,,false

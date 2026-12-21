@@ -305,9 +305,244 @@ void func_1516D99C(
     }
 }
 
-s32 func_1516DB90() {
-    return 0;
+/* Kind 0x11/0x66 emitter allocated by func_1516D99C. The two position
+ * halfwords can also hold a split pointer or an actor anchor index. */
+typedef struct {
+    u8 kind, context, pad02[10], priority, pad0D;
+    s16 x, y, z, width, height, widthRange, heightRange, velocityY;
+    u16 velocityRange, lifetime, flags;
+    u8 params[10], motion[4], extra[6], spread[4];
+    u8 initialLife, radius, verticalRadius, actor, style, period, timer, chance;
+    u8 count, speed, offset, bone, resource, pad49[3];
+} ParticleEmitter1516;
+typedef struct {
+    s16 x, y, z, endX, endY, endZ, mask;
+} ParticleAnchor1516;
+extern ParticleAnchor1516 D_800A6E30[];
+extern struct127 D_800CC2D0[26];
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+void func_15170034(s32, f32 *, f32 *, f32 *);
+
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#define EMITTER_HI 1
+#define EMITTER_LO 0
+#else
+#define EMITTER_HI 2
+#define EMITTER_LO 3
+#endif
+
+/* Catch up missed bursts, then age once per tick. Two scheduled stack
+ * address calculations account for the 33 guarded instruction positions. */
+void func_1516DB90(ParticleEmitter1516 *self) {
+    ParticleEmitter1516 *owner = self;
+    s32 i, life, velocityY, delta;
+    s32 packed;
+    s32 xHi, xLo, zHi, zLo;
+    s16 x, y, z, width, height;
+    f32 radius, sine, cosine;
+    u8 extra0, extra1, extra2, extra3, param6, param7, param8, param2;
+    f32 ax, ay, az, bx, by, bz;
+    f32 vx, vy, vz;
+    s16 *pos;
+    f32 *point;
+    s32 param3, param4;
+    u8 angle, yaw;
+    u8 roll;
+    s32 chance;
+    u8 *bytes;
+    s32 alternate;
+    s32 timer;
+    u8 pitch;
+
+#if !defined(__sgi) || defined(__GNUC__)
+    /* Give malformed unattached 0x80 records a defined native fallback.
+     * Retail callers supply attachment or directional motion in that mode. */
+    xHi = xLo = zHi = zLo = velocityY = 0;
+    roll = chance = 0;
+#endif
+    if (self->kind == 0x11)
+        alternate = 0;
+    else
+        alternate = 1;
+    timer = self->timer;
+    timer -= D_800BE9E4;
+    while (timer < 0) {
+        if (self->period)
+            timer += self->period;
+        else
+            timer = 0;
+        for (i = 0; i < owner->count; i++) {
+            if (self->chance) {
+                roll = func_150ADA20() & 0xff;
+                if (self->flags & 4) {
+                    chance = self->chance;
+                    chance = self->lifetime * chance / self->initialLife;
+                } else
+                    chance = self->chance;
+            }
+            if (!self->chance || roll < chance) {
+                if (self->actor == 255) {
+                    if (self->flags & 0x10) {
+                        pos = (s16 *)((u16)self->y | ((u32)self->x << 16));
+                        x = pos[0];
+                        y = pos[1] + self->z;
+                        z = pos[2];
+                    } else if (self->flags & 0x20) {
+                        point = (f32 *)((u16)self->y | ((u32)self->x << 16));
+                        x = (s32)point[0];
+                        y = (s32)(point[1] + self->z);
+                        z = (s32)point[2];
+                    } else {
+                        x = self->x;
+                        y = self->y;
+                        z = self->z;
+                    }
+                } else {
+                    /* A missing bone palette skips this attempt. */
+                    if (!D_800CC2D0[self->actor].unk1D4)
+                        continue;
+                    ax = D_800A6E30[self->x].x;
+                    ay = D_800A6E30[self->x].y;
+                    az = D_800A6E30[self->x].z;
+                    bx = D_800A6E30[self->x].endX;
+                    by = D_800A6E30[self->x].endY;
+                    bz = D_800A6E30[self->x].endZ;
+                    if (D_800A6E30[self->x].mask)
+                        bz += (u32)func_150ADA20() & D_800A6E30[self->x].mask;
+                    func_150A7960((f32 *)((u8 *)D_800CC2D0[self->actor].unk1D4 + self->bone * 64),
+                                  ax, ay, az, &ax, &ay, &az);
+                    func_150A7960((f32 *)((u8 *)D_800CC2D0[self->actor].unk1D4 + self->bone * 64),
+                                  bx, by, bz, &bx, &by, &bz);
+                    vx = (bx - ax) * 8.0f;
+                    vy = (by - ay) * 8.0f;
+                    vz = (bz - az) * 8.0f;
+                    velocityY = vy;
+                    yaw = 64 - D_800CC2D0[self->actor].unk76;
+                    vx -= D_800CC2D0[self->actor].xz_velocity * func_15048A40(yaw) * 64.0f;
+                    vz -= D_800CC2D0[self->actor].xz_velocity * func_150489B0(yaw) * 64.0f;
+                    bytes = (u8 *)&packed;
+                    packed = vx;
+                    xHi = bytes[EMITTER_HI];
+                    xLo = bytes[EMITTER_LO];
+                    packed = vz;
+                    zHi = bytes[EMITTER_HI];
+                    zLo = bytes[EMITTER_LO];
+                    x = (s32)ax;
+                    y = (s32)ay;
+                    z = (s32)az;
+                }
+                if (self->flags & 8) {
+                    func_15170034(self->flags, &vx, &vy, &vz);
+                    radius = self->speed << 4;
+                    sine = (u32)self->offset;
+                    y = (s32)(y + sine * vy);
+                    vy = radius * vy;
+                    velocityY = vy;
+                    func_150ADA20(); /* Keep the next particle's random stream aligned. */
+                    x = (s32)(x + vx * sine);
+                    z = (s32)(z + vz * sine);
+                    vx *= radius;
+                    vz *= radius;
+                    bytes = (u8 *)&packed;
+                    packed = vx;
+                    xHi = bytes[EMITTER_HI];
+                    xLo = bytes[EMITTER_LO];
+                    packed = vz;
+                    zHi = bytes[EMITTER_HI];
+                    zLo = bytes[EMITTER_LO];
+                }
+                if (self->radius) {
+                    angle = func_150ADA20();
+                    sine = func_15048A40(angle);
+                    cosine = func_150489B0(angle);
+                    radius = ((func_150ADA20() & 0xFFFFU) * self->radius) * (1.0f / 65536.0f);
+                    x = (s32)(x + radius * sine);
+                    z = (s32)(z + radius * cosine);
+                }
+                if (self->verticalRadius) {
+                    pitch = func_150ADA20() & 255;
+                    sine = func_15048A40(pitch);
+                    radius =
+                        ((func_150ADA20() & 0xFFFFU) * self->verticalRadius) * (1.0f / 65536.0f);
+                    y += (s32)(radius * sine);
+                }
+                width = self->width;
+                height = self->height;
+
+                if (self->widthRange)
+                    delta = (u32)func_150ADA20() % self->widthRange;
+                else
+                    delta = 0;
+                if (self->flags & 1) {
+                    width += delta;
+                    height += delta;
+                } else {
+                    width += delta;
+                    if (self->heightRange)
+                        height += (u32)func_150ADA20() % self->heightRange;
+                }
+                /* Flag 0x80 preserves the velocity from the actor attachment. */
+                if (!(self->flags & 8) && !(self->flags & 128)) {
+                    velocityY = self->velocityY;
+                    if (self->velocityRange)
+                        velocityY += (u32)func_150ADA20() % self->velocityRange;
+                    xHi = self->motion[0];
+                    if (self->spread[0]) {
+                        xHi += (u32)func_150ADA20() % self->spread[0];
+                        if (xHi > 255)
+                            xHi = 255;
+                    }
+                    xLo = self->motion[1];
+                    if (self->spread[1]) {
+                        xLo += (u32)func_150ADA20() % self->spread[1];
+                        if (xLo > 255)
+                            xLo = 255;
+                    }
+                    zHi = self->motion[2];
+                    if (self->spread[2]) {
+                        zHi += (u32)func_150ADA20() % self->spread[2];
+                        if (zHi > 255)
+                            zHi = 255;
+                    }
+                    zLo = self->motion[3];
+                    if (self->spread[3]) {
+                        zLo += (u32)func_150ADA20() % self->spread[3];
+                        if (zLo > 255)
+                            zLo = 255;
+                    }
+                }
+                extra0 = self->extra[0];
+                extra1 = self->extra[1];
+                extra2 = self->extra[2];
+                extra3 = self->extra[3];
+                param6 = self->params[6];
+                param7 = self->params[7];
+                param8 = self->params[8];
+                param2 = self->params[2];
+                param3 = self->params[3];
+                param4 = self->params[4];
+                func_1516D4E8(x, y, z, self->params[0], self->params[1], param2, param3, param4,
+                              self->params[5], param6, param7, param8, self->params[9], xHi, xLo,
+                              zHi, zLo, extra0, extra1, extra2, extra3, self->extra[4],
+                              self->extra[5], width, height, self->style, velocityY, alternate,
+                              self->resource, self->priority, self->context);
+            }
+        }
+    }
+    self->timer = timer;
+    life = self->lifetime;
+    if (life != 65535) {
+        life -= D_800BE9E4;
+        if (life > 0)
+            self->lifetime = life;
+        else
+            func_1516972C((struct102 *)self);
+    }
 }
+#undef EMITTER_HI
+#undef EMITTER_LO
+
+
 
 /* Split packed signed coordinates; forward arg1/arg4 as words and two low bytes. */
 void func_1516E778(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
