@@ -1,5 +1,9 @@
 # Working Notes
 
+## Reflected overlay candidate - 2026-12-20
+
+[Note 3582](WORKING_NOTES/3582-game-reflected-overlay-candidate-20261220.md) records the 1,024-case display-list test for `func_1517FB9C`. The candidate remains in tools while instruction matching continues. No change to production totals.
+
 ## Multiplayer hit scoring and voice selection - 2026-12-20
 
 [Note 3581](WORKING_NOTES/3581-game-multiplayer-hit-scoring-20261220.md) recovers `func_151E5FF4` directly from C. All 604 words match without guards. Production matches 5,468 / 5,510 (99.24%) overall and 4,795 / 4,837 (99.13%) in Game. All 42 remaining differences are in Game.
