@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## HUD status renderer - 2026-12-21
+
+[Note 3601](WORKING_NOTES/3601-game-hud-status-match-20261221.md) covers `func_151E89A0`. IDO matches 560 of 819 words directly. The linked renderer matches all 819 after 259 guarded adjustments. Production matches 5,486 / 5,510 (99.56%) overall and 4,813 / 4,837 (99.50%) in Game. All 24 remaining differences are in Game.
+
 ## Actor landing and fall damage - 2026-12-21
 
 [Note 3600](WORKING_NOTES/3600-game-actor-landing-match-20261221.md) covers `func_1505A9AC`. The linked function matches all 787 words after 38 guarded adjustments. Production matches 5,485 / 5,510 (99.55%) overall and 4,812 / 4,837 (99.48%) in Game. All 25 remaining differences are in Game.
