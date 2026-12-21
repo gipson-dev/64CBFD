@@ -1,5 +1,9 @@
 # Working Notes
 
+## Chapter selector - 2026-12-20
+
+[Note 3584](WORKING_NOTES/3584-game-chapter-selector-match-20261220.md) completes `func_151DF574` from Note 3583. All 625 words match after binding four local statics and exchanging two saved registers. Production matches 5,469 / 5,510 (99.26%) overall and 4,796 / 4,837 (99.15%) in Game. All 41 remaining differences are in Game.
+
 ## Chapter selector candidate - 2026-12-20
 
 [Note 3583](WORKING_NOTES/3583-game-chapter-selector-candidate-20261220.md) records the 1,024-case chapter selector comparison for `func_151DF574`. The candidate passes the behavior checks and remains 14 words short.

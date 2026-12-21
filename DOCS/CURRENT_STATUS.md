@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Chapter selector - 2026-12-20
+
+[Note 3584](WORKING_NOTES/3584-game-chapter-selector-match-20261220.md) completes `func_151DF574` from Note 3583. All 625 words match after binding four local statics and exchanging two saved registers. Production matches 5,469 / 5,510 (99.26%) overall and 4,796 / 4,837 (99.15%) in Game. All 41 remaining differences are in Game.
+
 ## Multiplayer hit scoring and voice selection - 2026-12-20
 
 [Note 3581](WORKING_NOTES/3581-game-multiplayer-hit-scoring-20261220.md) recovers `func_151E5FF4` directly from C. All 604 words match without guards. Production matches 5,468 / 5,510 (99.24%) overall and 4,795 / 4,837 (99.13%) in Game. All 42 remaining differences are in Game.
