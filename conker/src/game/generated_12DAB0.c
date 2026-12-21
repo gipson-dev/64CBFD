@@ -25,15 +25,344 @@ typedef struct {
     u16 handle1A0;
 } ActorResourceOwner101090;
 
-/* Non-matching placeholders for the text-only asm slice asm/12DAB0.s. */
+extern struct127 D_800CC2D0[];
+extern s32 D_800A4AA0;
+extern f32 D_800A2250, D_800A2254, D_800A2258, D_800A225C, D_800A2260;
+extern f32 D_800A2264, D_800A2268, D_800A226C, D_800A2270, D_800A2274;
+extern f32 D_800A2278, D_800A227C, D_800A2280, D_800A2284;
+void *memcpy(void *, const void *, u32);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+void *func_1513D4B8(void *, s32, u8, u8, u8, u8, u8, s32, u8, s32);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+void *func_15130374(void *, u8, s32, u8, s32);
+u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
+f32 func_150ADA68(void);
+s32 func_150ADA20(void);
 
-#ifdef CBFD_COLORED_PRIMARY
-s32 func_15100600() { return 0; }
-#else
-s32 func_15100600(struct127 *a, f32 *b, f32 *c, u8 d, s16 e, u8 f, u8 g, u8 h, f32 i, f32 j, f32 k, f32 l, u8 m, u8 n, s32 o) {
-    return 0;
+typedef struct {
+    u8 model, mode;
+    u16 parameter;
+    s16 lifetime;
+    u16 pad06;
+    s32 zero08, zero0C;
+    u8 color[4];
+    f32 width, height;
+    struct17 position, endpoint, scale;
+    u32 flags;
+    u8 channels[4], pad48[16];
+} ColoredDescriptor;
+
+typedef struct {
+    struct127 *owner;
+    u8 uniqueId, pad05[3];
+    struct17 start, end;
+    u8 variant, slot, camera, mode;
+    void *particle, *child, *light, *source, *glow;
+    f32 scale, targetScale, scaleStep;
+    f32 pad44, initial, step;
+    f32 phase, phaseStep;
+    f32 angle, rate, targetRate, rateLimit, rateTimer, ratePeriod, rateStep;
+    f32 level, targetLevel, baseLevel, levelRange, levelTimer, levelPeriod, levelStep;
+    u16 handle, pad92;
+} ColoredState;
+
+typedef struct {
+    u32 flags, field04;
+    s16 mode, lifetime;
+    s32 field0C, field10;
+    u8 color[9], style;
+    s16 field1E, field20, field22;
+    f32 scale, width, height;
+    struct17 position, velocity, acceleration;
+    f32 field54;
+    u32 renderFlags, field5C;
+    s8 callbacks[6];
+    u8 reserved66[10];
+} ColoredParticle;
+
+typedef struct {
+    f32 values[9];
+    u8 pad24[0x24];
+    f32 scale;
+    u8 pad4C[8], flags[5], pad59[3];
+} ColoredSource;
+
+/* Build the actor's colored effect and attach each available child independently. */
+s32 func_15100600(struct127 *owner, f32 *start, f32 *end, u8 variant, s16 lifetime,
+                  u8 red, u8 green, u8 blue, f32 scale, f32 initial, f32 step,
+                  f32 phaseStep, u8 alternate, u8 channel, s32 context) {
+    u8 *parent;
+    ColoredDescriptor main;
+    ColoredState state;
+    u8 timed;
+    ColoredState *live;
+
+    ColoredDescriptor child;
+    struct { u8 active, pad[19]; u8 *parent; } childState;
+    Header light;
+    Header2 point;
+    u8 *lightParent;
+    ColoredParticle particle;
+    struct { f32 values[10]; u8 *parent; u8 active; } drift;
+    ColoredSource source;
+    ColoredDescriptor emitter;
+    struct { u8 *parent; u8 active; } sourceState;
+    ColoredParticle glow;
+    struct { u8 *parent; u8 active; } glowState;
+    s32 flip;
+
+    if (lifetime == -1) {
+        timed = 0;
+        lifetime = 300;
+    } else timed = 1;
+    state.slot = owner - D_800CC2D0;
+    if (owner->camera) state.camera = owner->camera->unk23D;
+    else state.camera = 255;
+    state.owner = owner;
+    state.uniqueId = owner->unique_id;
+    state.variant = variant;
+    state.mode = (alternate ? 2 : 0) | 0;
+    state.start = *(struct17 *)start;
+    state.end = *(struct17 *)end;
+    state.scale = 0.0f;
+    state.targetScale = scale;
+    state.scaleStep = D_800A2250;
+    state.initial = initial;
+    state.step = step;
+    state.phase = 0.0f;
+    state.phaseStep = phaseStep;
+    state.angle = -32768.0f;
+    state.rate = 0.0f;
+    state.targetRate = 0.0f;
+    state.rateLimit = 250.0f;
+    state.rateTimer = 0.0f;
+    state.ratePeriod = 25.0f;
+    state.rateStep = D_800A2254;
+    state.level = 255.0f;
+    state.targetLevel = 0.0f;
+    state.baseLevel = 128.0f;
+    state.levelRange = 127.0f;
+    state.levelTimer = 0.0f;
+    state.levelPeriod = 20.0f;
+    state.levelStep = D_800A2258;
+    if (owner->camera) state.handle = func_10010F30(0x4D0, 2000, 64, 0, 0);
+    else state.handle = 0;
+
+    main.model = 89;
+    main.mode = 1;
+    main.parameter = 0x3103;
+    main.lifetime = lifetime;
+    main.zero08 = 0;
+    main.zero0C = 0;
+    main.color[0] = red;
+    main.color[1] = green;
+    main.color[2] = blue;
+    main.color[3] = 255;
+    main.width = 100.0f;
+    main.height = 100.0f;
+    main.position.unk0 = 0.0f;
+    main.position.unk4 = 0.0f;
+    main.position.unk8 = 0.0f;
+    main.endpoint.unk0 = 0.0f;
+    main.endpoint.unk4 = 0.0f;
+    main.endpoint.unk8 = 0.0f;
+    main.scale.unk0 = 1.0f;
+    main.scale.unk4 = 1.0f;
+    main.scale.unk8 = 1.0f;
+    main.flags = (timed ? 1 : 0) | 0x40000 | 0x80000 | 0x200000 | 0x400000 | 0x80000000;
+    main.channels[0] = 255;
+    main.channels[1] = 255;
+    main.channels[2] = 0;
+    main.channels[3] = 6;
+    parent = func_1513D4B8(&main, (s32)&D_800A4AA0, 21, 31, 0, 18, 0, sizeof(state), channel, context);
+    if (parent) {
+        live = (ColoredState *)(parent + 0x110);
+        memcpy(live, &state, sizeof(state));
+
+        childState.parent = parent;
+        childState.active = 0;
+        child.model = 3;
+        child.mode = 2;
+        child.parameter = 0x3201;
+        child.lifetime = lifetime;
+        child.zero08 = 0;
+        child.zero0C = 0;
+        child.color[0] = red;
+        child.color[1] = green;
+        child.color[2] = blue;
+        child.color[3] = 255;
+        child.width = 0.0f;
+        child.height = 0.0f;
+        child.position.unk0 = 0.0f;
+        child.position.unk4 = 0.0f;
+        child.position.unk8 = 0.0f;
+        child.endpoint.unk0 = 0.0f;
+        child.endpoint.unk4 = 0.0f;
+        child.endpoint.unk8 = 0.0f;
+        child.scale.unk0 = 1.0f;
+        child.scale.unk4 = 1.0f;
+        child.scale.unk8 = 1.0f;
+        child.flags = (timed ? 1 : 0) | 0x40000 | 0x80000 | 0x400000;
+        child.channels[0] = 255;
+        child.channels[1] = 255;
+        child.channels[2] = 0;
+        child.channels[3] = 6;
+        if ((live->child = func_1513D4B8(&child, (s32)&D_800A4AA0, 0, 0, 0, 19, 0, sizeof(childState), channel, context)) != NULL) memcpy((u8 *)live->child + 0x110, &childState, sizeof(childState));
+
+        lightParent = parent;
+        point.unk0 = 0.0f;
+        point.unk4 = 0.0f;
+        point.unk8 = 0.0f;
+        light.unk0 = (timed ? 1 : 0) | 2;
+        light.unk1 = -1;
+        light.unk2 = lifetime;
+        light.unk4 = 7;
+        live->light = func_151602C0(&light, &point, 5, red, green, blue, 255, 0, 4, channel, context);
+        if (live->light) memcpy((u8 *)live->light + 0x18, &lightParent, sizeof(lightParent));
+
+        drift.parent = parent;
+        drift.active = 0;
+        drift.values[0] = 0.0f;
+        drift.values[1] = 0.0f;
+        drift.values[3] = drift.values[2] = D_800A225C;
+        drift.values[5] = drift.values[4] = D_800A2260;
+        drift.values[6] = func_150ADA68() * D_800A2264;
+        drift.values[7] = func_150ADA68() * D_800A2268;
+        drift.values[8] = func_150ADA68() * D_800A226C + D_800A2270;
+        drift.values[9] = func_150ADA68() * D_800A2274 + D_800A2278;
+        particle.style = 43;
+        particle.mode = 0x3303;
+        particle.flags = 0x200005;
+        particle.lifetime = lifetime;
+        particle.field04 = 0;
+        particle.field0C = 0;
+        particle.field10 = 0;
+        particle.color[0] = 255;
+        particle.color[1] = 255;
+        particle.color[2] = 255;
+        particle.color[3] = 255;
+        particle.color[4] = red;
+        particle.color[5] = green;
+        particle.color[6] = blue;
+        particle.color[7] = 255;
+        particle.color[8] = 255;
+        particle.scale = 1.0f;
+        particle.width = particle.height = 0.0f;
+        particle.position.unk0 = 0.0f;
+        particle.position.unk4 = 0.0f;
+        particle.position.unk8 = 0.0f;
+        particle.velocity.unk0 = 0.0f;
+        particle.velocity.unk4 = 0.0f;
+        particle.velocity.unk8 = 0.0f;
+        particle.acceleration.unk0 = 0.0f;
+        particle.acceleration.unk4 = 0.0f;
+        particle.acceleration.unk8 = 0.0f;
+        particle.field54 = 0.0f;
+        particle.field1E = 1;
+        particle.field20 = 255;
+        particle.field22 = 1;
+        /* Evaluate the two random flip bits in retail order. */
+        flip = ((func_150ADA20() & 1) ? 0x40 : 0);
+        particle.renderFlags = (timed ? 1 : 0) | flip | ((func_150ADA20() & 1) ? 0x80 : 0) | 0xC000;
+        particle.callbacks[0] = 6;
+        particle.callbacks[1] = 6;
+        particle.callbacks[2] = 11;
+        particle.callbacks[3] = -1;
+        particle.callbacks[4] = 0;
+        particle.callbacks[5] = 1;
+        live->particle = func_15130374(&particle, 1, sizeof(drift), channel, context);
+        if (live->particle) memcpy((u8 *)live->particle + 0xA8, &drift, sizeof(drift));
+
+        sourceState.parent = parent;
+        sourceState.active = 0;
+        emitter.model = 3;
+        emitter.mode = 3;
+        emitter.parameter = 0x3403;
+        emitter.lifetime = lifetime;
+        emitter.zero08 = 0;
+        emitter.zero0C = 0;
+        emitter.color[0] = red;
+        emitter.color[1] = green;
+        emitter.color[2] = blue;
+        emitter.color[3] = 255;
+        emitter.width = 100.0f;
+        emitter.height = 100.0f;
+        emitter.position.unk0 = 0.0f;
+        emitter.position.unk4 = 0.0f;
+        emitter.position.unk8 = 0.0f;
+        emitter.endpoint.unk0 = 0.0f;
+        emitter.endpoint.unk4 = 0.0f;
+        emitter.endpoint.unk8 = 500.0f;
+        emitter.scale.unk0 = 1.0f;
+        emitter.scale.unk4 = 1.0f;
+        emitter.scale.unk8 = 1.0f;
+        emitter.flags = (timed ? 1 : 0) | 0x2012 | 0x20000 | 0x40000 | 0x80000 | 0x400000;
+        emitter.channels[1] = 255;
+        emitter.channels[0] = 255;
+        emitter.channels[2] = 0;
+        emitter.channels[3] = 6;
+        source.values[1] = source.values[0] = D_800A227C;
+        source.values[3] = source.values[2] = 0.0f;
+        source.values[4] = source.values[5] = 0.5f;
+        source.values[6] = D_800A2280;
+        source.values[7] = 0.0f;
+        source.values[8] = D_800A2284;
+        source.flags[0] = 0;
+        source.flags[1] = 0;
+        source.flags[2] = 0;
+        source.flags[3] = 0;
+        source.scale = 1.0f;
+        source.flags[4] = 1;
+        live->source = func_151407D0(&source, 104, (u8 *)&emitter, 0, 0, 0, 0, 0, channel, context);
+        if (live->source) memcpy((u8 *)live->source + 0x170, &sourceState, sizeof(sourceState));
+
+        glowState.parent = parent;
+        glowState.active = 0;
+        glow.style = 21;
+        glow.mode = 0x3203;
+        glow.lifetime = lifetime;
+        glow.flags = 0x200005;
+        glow.field04 = 0;
+        glow.field0C = 0;
+        glow.field10 = 0;
+        glow.color[0] = 255;
+        glow.color[1] = 255;
+        glow.color[2] = 255;
+        glow.color[3] = 255;
+        glow.color[4] = red;
+        glow.color[5] = green;
+        glow.color[6] = blue;
+        glow.color[7] = 255;
+        glow.color[8] = 255;
+        glow.scale = 1.0f;
+        glow.height = 125.0f;
+        glow.width = 125.0f;
+        glow.position.unk0 = 0.0f;
+        glow.position.unk4 = 0.0f;
+        glow.position.unk8 = 0.0f;
+        glow.velocity.unk0 = 0.0f;
+        glow.velocity.unk4 = 0.0f;
+        glow.velocity.unk8 = 0.0f;
+        glow.acceleration.unk0 = 0.0f;
+        glow.acceleration.unk4 = 0.0f;
+        glow.acceleration.unk8 = 0.0f;
+        glow.field54 = 0.0f;
+        glow.field1E = 1;
+        glow.field20 = 255;
+        glow.field22 = 1;
+        flip = ((func_150ADA20() & 1) ? 0x40 : 0);
+        glow.renderFlags = (timed ? 1 : 0) | flip | ((func_150ADA20() & 1) ? 0x80 : 0) | 0xC000;
+        glow.callbacks[0] = 6;
+        glow.callbacks[1] = 6;
+        glow.callbacks[2] = -1;
+        glow.callbacks[3] = -1;
+        glow.callbacks[4] = 1;
+        glow.callbacks[5] = 5;
+        live->glow = func_15130374(&glow, 1, sizeof(glowState), channel, context);
+        if (live->glow) memcpy((u8 *)live->glow + 0xA8, &glowState, sizeof(glowState));
+    }
+    return (s32)parent;
 }
-#endif
 
 /* Stop the unsigned handle, retire each owned object, then retire the actor. */
 void func_15101090(ActorResourceOwner101090 *volatile actor) {

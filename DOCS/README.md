@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor colored effect constructor - 2026-12-20
+
+[Note 3589](WORKING_NOTES/3589-game-colored-effect-match-20261220.md) covers the recovery of `func_15100600`. All 676 words match after 211 guarded adjustments. Production matches 5,474 / 5,510 (99.35%) overall and 4,801 / 4,837 (99.26%) in Game. All 36 remaining differences are in Game.
+
 ## Pause menu callback - 2026-12-20
 
 [Note 3588](WORKING_NOTES/3588-game-pause-menu-match-20261220.md) covers the recovery of `func_151DDC20`. All 685 words match after 258 guarded adjustments. Production matches 5,473 / 5,510 (99.33%) overall and 4,800 / 4,837 (99.24%) in Game. All 37 remaining differences are in Game.
