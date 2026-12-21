@@ -1,5 +1,9 @@
 # Working Notes
 
+## Chapter selector candidate - 2026-12-20
+
+[Note 3583](WORKING_NOTES/3583-game-chapter-selector-candidate-20261220.md) records the 1,024-case chapter selector comparison for `func_151DF574`. The candidate passes the behavior checks and remains 14 words short.
+
 ## Reflected overlay candidate - 2026-12-20
 
 [Note 3582](WORKING_NOTES/3582-game-reflected-overlay-candidate-20261220.md) records the 1,024-case display-list test for `func_1517FB9C`. The candidate remains in tools while instruction matching continues. No change to production totals.
