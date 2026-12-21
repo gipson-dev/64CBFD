@@ -69,7 +69,7 @@ f32 func_1504A400(f32, f32);
 typedef s32 (*func_151F6FD0_ReadFunc)(s32, void *, s32, s32);
 
 s32 func_151F8960(void *arg0, void *arg1, s32 arg2);
-s32 func_151F6FD0();
+s32 func_151F6FD0(void *decoder);
 
 extern s32 D_800B06BC[];
 extern s32 D_800B0734[];
@@ -735,133 +735,117 @@ s32 func_151F6B28(void *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-// NON-MATCHING: opaque asset-loader struct, offset overlay for first C pass
-s32 func_151F6FD0(void *arg0) {
-    u8 *base;
-    void *read_base;
-    void *read_state;
-    func_151F6FD0_ReadFunc read_func;
-    s32 count;
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 field_size;
-    s32 table_offset;
-    s32 table_stride;
+typedef struct {
+    u8 reserved[0x2024];
+    u8 header[64];
+} Mp3HeaderBuffer;
 
-    base = arg0;
-    if (S32_AT(base, 0x3BA4) != 0) {
-        if (S32_AT(base, 0x3BC0) == 3) {
-            S32_AT(base, 0x206C) = 0x11;
-        } else {
-            S32_AT(base, 0x206C) = 0x20;
-        }
-    } else if (S32_AT(base, 0x3BC0) == 3) {
-        S32_AT(base, 0x206C) = 9;
+#define SIDE_WORD(offset) (*(s32 *)((u8 *)decoder + (offset)))
+#define SIDE_BITS(n) func_151F8960((u8 *)decoder + 0x2024, (u8 *)decoder + 0x2064, (n))
+#define SIDE_FIELD(offset) (*(s32 *)((u8 *)((s32 *)decoder + granule + channel) + (offset)))
+#define SIDE_TRIPLE(offset, index) (*(s32 *)((u8 *)((s32 (*)[3])decoder + granule + channel) + (offset) + (index) * 4))
+
+/* Read MPEG Layer III side information and compute the remaining frame payload. */
+s32 func_151F6FD0(void *decoder) {
+    s32 count;
+    s32 channel;
+    s32 group;
+    s32 scaleBits;
+    s32 granule;
+    s32 region;
+    s32 window;
+
+    if (SIDE_WORD(0x3BA4) != 0) {
+        SIDE_WORD(0x206C) = SIDE_WORD(0x3BC0) == 3 ? 0x11 : 0x20;
     } else {
-        S32_AT(base, 0x206C) = 0x11;
+        SIDE_WORD(0x206C) = SIDE_WORD(0x3BC0) == 3 ? 9 : 0x11;
     }
 
-    read_func = (func_151F6FD0_ReadFunc)S32_AT(base, 4);
-    count = read_func(S32_AT(base, 0), base + S32_AT(base, 0x2068) + 0x2024, S32_AT(base, 0x206C), -1);
-    if (S32_AT(base, 0x206C) != count) {
+    count = ((func_151F6FD0_ReadFunc)SIDE_WORD(4))(
+        SIDE_WORD(0), &((Mp3HeaderBuffer *)decoder)->header[SIDE_WORD(0x2068)], SIDE_WORD(0x206C), -1);
+    if (SIDE_WORD(0x206C) != count) {
         return 0;
     }
-    S32_AT(base, 0x18) += S32_AT(base, 0x206C);
+    SIDE_WORD(0x18) += SIDE_WORD(0x206C);
 
-    if (S32_AT(base, 0x3BC0) == 3) {
-        S32_AT(base, 0x3F8C) = 1;
-    } else {
-        S32_AT(base, 0x3F8C) = 2;
-    }
-    if (S32_AT(base, 0x3BA4) != 0) {
-        S32_AT(base, 0x3F90) = 2;
-    } else {
-        S32_AT(base, 0x3F90) = 1;
-    }
+    SIDE_WORD(0x3F8C) = SIDE_WORD(0x3BC0) == 3 ? 1 : 2;
+    SIDE_WORD(0x3F90) = SIDE_WORD(0x3BA4) != 0 ? 2 : 1;
 
-    read_base = base + 0x2024;
-    read_state = base + 0x2064;
-    if (S32_AT(base, 0x3BA4) != 0) {
-        S32_AT(base, 0x3BF4) = func_151F8960(read_base, read_state, 9);
-        if (S32_AT(base, 0x3F8C) == 1) {
-            func_151F8960(read_base, read_state, 5);
-        } else {
-            func_151F8960(read_base, read_state, 3);
-        }
+    /* Read main_data_begin, then skip the mode-dependent private bits. */
+    if (SIDE_WORD(0x3BA4) != 0) {
+        SIDE_WORD(0x3BF4) = SIDE_BITS(9);
+        SIDE_WORD(0x3F8C) == 1 ? SIDE_BITS(5) : SIDE_BITS(3);
     } else {
-        S32_AT(base, 0x3BF4) = func_151F8960(read_base, read_state, 8);
-        if (S32_AT(base, 0x3F8C) == 1) {
-            func_151F8960(read_base, read_state, 1);
-        } else {
-            func_151F8960(read_base, read_state, 2);
-        }
+        SIDE_WORD(0x3BF4) = SIDE_BITS(8);
+        SIDE_WORD(0x3F8C) == 1 ? SIDE_BITS(1) : SIDE_BITS(2);
     }
 
-    if (S32_AT(base, 0x3BA4) != 0) {
-        for (i = 0; i < S32_AT(base, 0x3F8C); i++) {
-            for (j = 0; j < 4; j++) {
-                S32_AT(base, 0x3BF8 + (i * 0x80) + (j * 4)) = func_151F8960(read_base, read_state, 1);
+    /* Only MPEG-1 carries scale factor reuse flags for the second granule. */
+    if (SIDE_WORD(0x3BA4) != 0) {
+        for (channel = 0; channel < SIDE_WORD(0x3F8C); channel++) {
+            for (group = 0; group < 4; group++) {
+                ((s32 (*)[32])((u8 *)decoder + 0x3BF8))[channel][group] = SIDE_BITS(1);
             }
         }
     }
 
-    if (S32_AT(base, 0x3BA4) != 0) {
-        field_size = 4;
+    if (SIDE_WORD(0x3BA4) != 0) {
+        scaleBits = 4;
     } else {
-        field_size = 9;
+        scaleBits = 9;
     }
 
-    for (i = 0; i < S32_AT(base, 0x3F90); i++) {
-        for (j = 0; j < S32_AT(base, 0x3F8C); j++) {
-            table_offset = (i * 4) + (j * 4);
-            S32_AT(base, 0x3C78 + table_offset) = func_151F8960(read_base, read_state, 0xC);
-            S32_AT(base, 0x3C80 + table_offset) = func_151F8960(read_base, read_state, 9);
-            S32_AT(base, 0x3C88 + table_offset) = func_151F8960(read_base, read_state, 8);
-            if (field_size != 0) {
-                S32_AT(base, 0x3C90 + table_offset) = func_151F8960(read_base, read_state, field_size);
-            } else {
-                S32_AT(base, 0x3C90 + table_offset) = 0;
-            }
-            S32_AT(base, 0x3C98 + table_offset) = func_151F8960(read_base, read_state, 1);
-            table_stride = (i * 0xC) + (j * 0xC);
-            if (S32_AT(base, 0x3C98 + table_offset) != 0) {
-                S32_AT(base, 0x3CA0 + table_offset) = func_151F8960(read_base, read_state, 2);
-                S32_AT(base, 0x3CA8 + table_offset) = func_151F8960(read_base, read_state, 1);
-                for (k = 0; k < 2; k++) {
-                    S32_AT(base, 0x3CB0 + table_stride + (k * 4)) = func_151F8960(read_base, read_state, 5);
+    /* The decoder indexes overlapping fields by granule + channel. */
+    for (granule = 0; granule < SIDE_WORD(0x3F90); granule++) {
+        for (channel = 0; channel < SIDE_WORD(0x3F8C); channel++) {
+            SIDE_FIELD(0x3C78) = SIDE_BITS(12);
+            SIDE_FIELD(0x3C80) = SIDE_BITS(9);
+            SIDE_FIELD(0x3C88) = SIDE_BITS(8);
+            scaleBits ? (SIDE_FIELD(0x3C90) = SIDE_BITS(scaleBits)) : (SIDE_FIELD(0x3C90) = 0);
+            SIDE_FIELD(0x3C98) = SIDE_BITS(1);
+            if (SIDE_FIELD(0x3C98) != 0) {
+                SIDE_FIELD(0x3CA0) = SIDE_BITS(2);
+                SIDE_FIELD(0x3CA8) = SIDE_BITS(1);
+                for (region = 0; region < 2; region++) {
+                    SIDE_TRIPLE(0x3CB0, region) = SIDE_BITS(5);
                 }
-                S32_AT(base, 0x3CB8 + table_stride) = 0;
-                for (k = 0; k < 3; k++) {
-                    S32_AT(base, 0x3CC8 + table_stride + (k * 4)) = func_151F8960(read_base, read_state, 3);
+                SIDE_TRIPLE(0x3CB0, 2) = 0;
+                for (window = 0; window < 3; window++) {
+                    SIDE_TRIPLE(0x3CC8, window) = SIDE_BITS(3);
                 }
             } else {
-                S32_AT(base, 0x3CA0 + table_offset) = 0;
-                S32_AT(base, 0x3CA8 + table_offset) = 0;
-                for (k = 0; k < 3; k++) {
-                    S32_AT(base, 0x3CB0 + table_stride + (k * 4)) = func_151F8960(read_base, read_state, 5);
+                SIDE_FIELD(0x3CA0) = 0;
+                SIDE_FIELD(0x3CA8) = 0;
+                for (region = 0; region < 3; region++) {
+                    SIDE_TRIPLE(0x3CB0, region) = SIDE_BITS(5);
                 }
-                S32_AT(base, 0x3CE0 + table_offset) = func_151F8960(read_base, read_state, 4);
-                S32_AT(base, 0x3CE8 + table_offset) = func_151F8960(read_base, read_state, 3);
+                SIDE_FIELD(0x3CE0) = SIDE_BITS(4);
+                SIDE_FIELD(0x3CE8) = SIDE_BITS(3);
             }
-            if (S32_AT(base, 0x3BA4) != 0) {
-                S32_AT(base, 0x3CF0 + table_offset) = func_151F8960(read_base, read_state, 1);
+            if (SIDE_WORD(0x3BA4) != 0) {
+                SIDE_FIELD(0x3CF0) = SIDE_BITS(1);
             }
-            S32_AT(base, 0x3CF8 + table_offset) = func_151F8960(read_base, read_state, 1);
-            S32_AT(base, 0x3D00 + table_offset) = func_151F8960(read_base, read_state, 1);
+            SIDE_FIELD(0x3CF8) = SIDE_BITS(1);
+            SIDE_FIELD(0x3D00) = SIDE_BITS(1);
         }
     }
 
-    S32_AT(base, 0x3F7C) = D_800B06BC[(S32_AT(base, 0x3BA4) * 15) + S32_AT(base, 0x3BB0)];
-    S32_AT(base, 0x3F80) = D_800B0734[(S32_AT(base, 0x3BA4) * 4) + S32_AT(base, 0x3BB4)];
-    if (S32_AT(base, 0x3BA4) != 0) {
-        S32_AT(base, 0x3F84) = (S32_AT(base, 0x3F7C) * 0x90) / S32_AT(base, 0x3F80);
+    /* Use the version-specific bit rate and sample rate to size the frame. */
+    SIDE_WORD(0x3F7C) = ((s32 (*)[15])D_800B06BC)[SIDE_WORD(0x3BA4)][SIDE_WORD(0x3BB0)];
+    SIDE_WORD(0x3F80) = ((s32 (*)[4])D_800B0734)[SIDE_WORD(0x3BA4)][SIDE_WORD(0x3BB4)];
+    if (SIDE_WORD(0x3BA4) != 0) {
+        SIDE_WORD(0x3F84) = (SIDE_WORD(0x3F7C) * 144) / SIDE_WORD(0x3F80);
     } else {
-        S32_AT(base, 0x3F84) = (S32_AT(base, 0x3F7C) * 0x48) / S32_AT(base, 0x3F80);
+        SIDE_WORD(0x3F84) = (SIDE_WORD(0x3F7C) * 72) / SIDE_WORD(0x3F80);
     }
-    S32_AT(base, 0x3F88) = (S32_AT(base, 0x3F84) + S32_AT(base, 0x3BB8)) - (S32_AT(base, 0x2068) + S32_AT(base, 0x206C));
+    SIDE_WORD(0x3F88) = (SIDE_WORD(0x3F84) + SIDE_WORD(0x3BB8)) - (SIDE_WORD(0x206C) + SIDE_WORD(0x2068));
     return 1;
 }
+
+#undef SIDE_WORD
+#undef SIDE_BITS
+#undef SIDE_FIELD
+#undef SIDE_TRIPLE
 
 void func_151F9BF0(f32 *, s32, f32 *, f32 *);
 void func_151F8CF0(f32 *, s32, f32 *, f32 *, f32 *);

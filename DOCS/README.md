@@ -1,5 +1,9 @@
 # Documentation
 
+## MP3 side information - 2026-12-20
+
+[Note 3575](WORKING_NOTES/3575-game-mp3-side-information-match-20261220.md) records the direct C match for `func_151F6FD0`. Production matches 5,464 / 5,511 (99.15%) overall and 4,791 / 4,838 (99.03%) in Game. All 47 remaining differences are in Game.
+
 ## Type 0x27 slot effect update - 2026-12-20
 
 [Note 3574](WORKING_NOTES/3574-game-slot-effect-update-match-20261220.md) records the guarded match for `func_150E3738`. Production matches 5,463 / 5,511 (99.13%) overall and 4,790 / 4,838 (99.01%) in Game. All 48 remaining differences are in Game.
