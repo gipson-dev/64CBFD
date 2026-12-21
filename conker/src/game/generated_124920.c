@@ -422,12 +422,16 @@ void func_150F884C(u8 arg0, s32 arg1) {
 
 typedef struct {
     s32 reference;
-    u8 tag, reserved05[3];
+    u8 tag, flags;
+    s16 timer;
     u8 selected, reserved09[3];
     u8 *records[8];
+    f32 sprites, particles, bursts, points;
+    s16 pulseTimer, reserved3E;
+    f32 x, z, radius;
 } LinkedRecordGroup124920;
 
-s32 func_150F892C();
+void func_150F892C(struct260 *owner);
 
 /* Select the final linked record or forward a matching reference event. */
 void func_150F887C(struct260 *owner, s32 packetAddress, u8 command) {
@@ -450,9 +454,254 @@ void func_150F887C(struct260 *owner, s32 packetAddress, u8 command) {
     }
 }
 
-s32 func_150F892C() {
-    return 0;
+extern u8 D_800CC2D0[];
+extern s32 D_800BE9E4;
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_15164F0C(u8, u8, s32, u8, s32);
+s32 func_151D8868(void *, s32, s32, s32);
+void func_15143874(s16, f32, f32 *, f32 *);
+void func_15143794(s16, s16, f32, f32 *);
+void func_151C329C(f32 *, s32, s32);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+void *func_151DB5D0(u8, const struct17 *, const struct17 *, f32, f32, f32, f32, s16, u8, s16, s16, u8, u8,
+                    s32);
+
+typedef struct {
+    u8 kind, pad;
+    s16 duration;
+    u8 strength, enabled;
+    s8 channel, pad7;
+} LinkedPulse124920;
+typedef struct {
+    u32 format, render;
+    u16 texture, life;
+    u32 zeroC, zero10;
+    u8 tint[8], pad1C, resource;
+    u16 mode, mask, enabled;
+    f32 scale, width, height;
+    f32 position[3];
+    OwnerEffectVector150F802C reference;
+    f32 velocity[3], rate;
+    u32 flags, zero5C;
+    u8 blend, layer;
+    s8 r, g, b;
+    u8 zero65, alpha, pad67;
+    u16 zero68, pad6A;
+    f32 zero6C;
+} LinkedParticle124920;
+#define RND() ((u32)func_150ADA20())
+#define FRAND() func_150ADA68()
+#define RECORD_COORD(n) (*(s16 *)(group->records[group->selected] + (n)))
+#define SIDE ((group->flags & 1) ? -1 : 1)
+/* A matching reference advances the linked records and emits four independent effects. */
+void func_150F892C(struct260 *owner) {
+    s32 count = 0;
+    u32 indexOrHeading;
+    LinkedRecordGroup124920 *group;
+    s32 pointSide;
+    LinkedPulse124920 advance, pulse;
+    s32 burstSide;
+    f32 point[3];
+    s32 particleSide;
+    OwnerEffectDescriptor150F802C effect;
+    s32 spriteSide;
+    s32 remaining;
+    LinkedParticle124920 particle;
+    f32 origin[3], velocity[3];
+    s16 amount, angle;
+    s16 particleAngle, spriteAngle;
+
+    u8 *actor;
+    u32 pitchRoll;
+    f32 sizeRoll, rateRoll;
+    for (indexOrHeading = 0, actor = D_800CC2D0; indexOrHeading < 25; indexOrHeading++, actor += 0x32C) {
+        if (actor[4] == 0x98 && *(u16 *)(actor + 0x84) == 0x1EB && !actor[0x222])
+            count++;
+    }
+
+    group = (LinkedRecordGroup124920 *)((u8 *)owner + 0x28);
+    if (count) {
+        if (group->selected < 7) {
+            group->timer -= D_800BE9E4 * count;
+            if (group->timer < 0) {
+                func_10010F88(RND() % 3 + 0x2B3, 24000, 0, 0, -1, RECORD_COORD(16), RECORD_COORD(18),
+                              RECORD_COORD(20), 500, 1000);
+                group->records[group->selected][0x6E] = 1;
+                group->selected++;
+                group->records[group->selected][0x6E] = 0;
+                func_15164F0C(7, 0, 0, ((u8 *)owner)[12], ((u8 *)owner)[1]);
+                advance.kind = 1;
+                advance.duration = 25;
+                advance.enabled = 1;
+                advance.strength = 8;
+                advance.channel = -1;
+                func_151D8868(&advance, 0, ((u8 *)owner)[12], ((u8 *)owner)[1]);
+                group->timer = RND() % 31 + 70;
+            }
+        }
+        group->pulseTimer -= D_800BE9E4 * count;
+        if (group->pulseTimer < 0) {
+            pulse.kind = 1;
+            pulse.duration = RND() % 21 + 10;
+            pulse.enabled = 1;
+            pulse.strength = (RND() & 3) + 1;
+            pulse.channel = -1;
+            func_151D8868(&pulse, 0, ((u8 *)owner)[12], ((u8 *)owner)[1]);
+            func_10010F88((RND() & 3) + 0x6D6, 24000, 0, 0, -1, RECORD_COORD(16), RECORD_COORD(18),
+                          RECORD_COORD(20), 500, 1000);
+            group->pulseTimer = RND() % 151 + 150;
+        }
+        group->points += (0.0200000014f + FRAND() * 0.0250000004f) * (D_800BE9A4 * count);
+        if (group->points > 1) {
+            pointSide = SIDE;
+            do {
+                func_15143874((RND() % 126 - 220) * pointSide, group->radius, &point[0], &point[2]);
+                point[1] = FRAND() * 150 + 30;
+                point[0] += group->x;
+                point[2] += group->z;
+                func_151C329C(point, ((u8 *)owner)[12], ((u8 *)owner)[1]);
+                group->points -= 1;
+            } while (group->points > 1);
+        }
+        group->bursts += (0.0200000014f + FRAND() * 0.0600000024f) * (D_800BE9A4 * count);
+        if (group->bursts > 1) {
+            burstSide = SIDE;
+            effect.scale[0] = 1;
+            effect.scale[1] = 1;
+            effect.unitScale[0] = 1;
+            effect.unitScale[1] = 1;
+            effect.unitScale[2] = 1;
+            effect.flags = 0x39E8;
+            effect.resourceId = 0x86;
+            effect.zero58 = 0;
+            effect.zero5C = 0;
+            effect.value60 = 255;
+            effect.value61 = 8;
+            effect.zero62 = 0;
+            effect.zero63 = 0;
+            effect.zero64 = 0;
+            effect.zero65 = 0;
+            effect.zero66 = 0;
+            effect.zero67 = 0;
+            effect.zero68 = 0;
+            effect.zero6A = 2;
+            effect.zero6C = 0;
+            effect.zero70 = 0;
+            effect.value72 = 12;
+            effect.value74 = 21;
+            effect.zero78 = 0;
+            effect.reference.y = 0;
+            do {
+                amount = RND() % 7 + 5;
+                angle = (RND() % 126 - 220) * burstSide;
+                func_15143874(angle, group->radius, &effect.position[0], &effect.position[2]);
+                effect.position[1] = FRAND() * 150 + 30;
+                effect.position[0] += group->x;
+                effect.position[2] += group->z;
+                for (; amount > 0; amount--) {
+                    effect.parameter = (RND() & 15) + 35;
+                    effect.extent[0] = effect.extent[1] = FRAND() * 0.0120000001f + 0.00499999989f;
+                    effect.direction[0] = FRAND() * 360;
+                    effect.direction[1] = FRAND() * 360;
+                    effect.direction[2] = FRAND() * 360;
+                    indexOrHeading = RND();
+                    pitchRoll = RND();
+                    func_15143794((indexOrHeading & 15) + (angle - 7), pitchRoll % 37 - 63,
+                                  FRAND() * 8 + 10, effect.zeroVelocity);
+                    effect.reference.x = FRAND() * 32.4099998f + -16.2049999f;
+                    effect.reference.z = FRAND() * 32.4099998f + -16.2049999f;
+                    effect.zero4C = FRAND() * 0.337000012f + -1.17700005f;
+                    func_1513264C((u8 *)&effect, 3, 1, 0, 0, 255, 1);
+                }
+                group->bursts -= 1;
+            } while (group->bursts > 1);
+        }
+        group->particles += (0.0550000034f + FRAND() * 0.0500000007f) * (D_800BE9A4 * count);
+        if (group->particles > 1) {
+            particleSide = 1;
+            if (group->flags & 1)
+                particleSide = -1;
+            particle.resource = 0x86;
+            particle.format = 0x200005;
+            particle.texture = 0x4404;
+            particle.render = 0x9F0600;
+            particle.zeroC = 0;
+            particle.zero10 = 0;
+            particle.tint[0] = 255;
+            particle.tint[1] = 255;
+            particle.tint[2] = 255;
+            particle.tint[3] = 255;
+            particle.tint[4] = 255;
+            particle.tint[5] = 255;
+            particle.tint[6] = 255;
+            particle.reference = D_800A5480;
+            particle.mode = 8;
+            particle.mask = 31;
+            particle.enabled = 1;
+            particle.flags = 0x1C207;
+            particle.blend = 6;
+            particle.layer = 5;
+            particle.r = -1;
+            particle.g = -1;
+            particle.b = -1;
+            particle.zero65 = 0;
+            particle.zero5C = 0;
+            particle.alpha = 255;
+            particle.zero68 = 0;
+            particle.zero6C = 0;
+            particle.scale = 1;
+            do {
+                remaining = RND() % 13 + 7;
+                particleAngle = (RND() % 126 - 220) * particleSide;
+                func_15143874(particleAngle, group->radius, &particle.position[0], &particle.position[2]);
+                particle.position[1] = FRAND() * 150 + 30;
+                particle.position[0] += group->x;
+                particle.position[2] += group->z;
+                for (; remaining > 0; remaining--) {
+                    particle.life = RND() % 21 + 30;
+                    particle.tint[7] = RND() % 156 + 100;
+                    particle.width = particle.height = FRAND() * 110 + 70;
+                    particle.flags &= ~0xC0;
+                    pitchRoll = (RND() & 1) ? 0x80 : 0;
+                    particle.flags |= ((RND() & 1) ? 0x40 : 0) | pitchRoll;
+                    indexOrHeading = RND();
+                    pitchRoll = RND();
+                    func_15143794(indexOrHeading % 9 + (particleAngle - 4), (pitchRoll & 7) - 16,
+                                  FRAND() * 10 + 6, particle.velocity);
+                    particle.rate = FRAND() * 0.268000007f + -0.387000024f;
+                    func_15130280(&particle, 1, 0, 0, 255, 1);
+                }
+                group->particles -= 1;
+            } while (group->particles > 1);
+        }
+        group->sprites += (0.336000025f + FRAND() * 0.126000002f) * (D_800BE9A4 * count);
+        if (group->sprites > 1) {
+            spriteSide = SIDE;
+            do {
+                spriteAngle = (RND() % 126 - 220) * spriteSide;
+                func_15143874(spriteAngle, group->radius, &origin[0], &origin[2]);
+                origin[1] = FRAND() * 150 + 30;
+                origin[0] += group->x;
+                origin[2] += group->z;
+                indexOrHeading = RND();
+                pitchRoll = RND();
+                func_15143794(indexOrHeading % 9 + spriteAngle - 4, (pitchRoll & 7) - 16, FRAND() * 6 + 4,
+                              velocity);
+                sizeRoll = FRAND();
+                rateRoll = FRAND();
+                indexOrHeading = RND();
+                func_151DB5D0(8, (struct17 *)origin, (struct17 *)velocity, sizeRoll * 200 + 200,
+                              1.02543902f, 0.938816011f, rateRoll * 0.207000017f + -0.169000015f,
+                              indexOrHeading % 21 + 35, RND() % 121 + 100, 50, 5, 0, 255, 1);
+                group->sprites -= 1;
+            } while (group->sprites > 1);
+        }
+    }
 }
+#undef RND
+#undef FRAND
+#undef SIDE
+#undef RECORD_COORD
 
 void func_150F9720(u8 arg0) {
     s64 value;

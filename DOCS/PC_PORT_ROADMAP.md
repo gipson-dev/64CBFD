@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Linked record effects - 2026-12-21
+
+[Note 3605](WORKING_NOTES/3605-game-linked-record-effects-match-20261221.md) covers `func_150F892C`. The linked function matches all 893 words after 96 guarded adjustments. Production matches 5,490 / 5,510 (99.64%) overall and 4,817 / 4,837 (99.59%) in Game. The 20 remaining differences are in Game.
+
 ## Target tracking and steering - 2026-12-21
 
 [Note 3604](WORKING_NOTES/3604-game-target-tracking-match-20261221.md) covers `func_1508CAD8`. The linked routine matches all 862 retail words after 152 guarded adjustments. Production matches 5,489 / 5,510 (99.62%) overall and 4,816 / 4,837 (99.57%) in Game. The 21 remaining differences are in Game.

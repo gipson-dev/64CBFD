@@ -66784,15 +66784,15 @@ generated_12DAB0,func_151019C4,0x3BC,0xA5F90000,0xC7A60070,-,-,Schedule vertex c
 generated_12DAB0,func_151019C4,0x3C0,0xC7A60070,0x8FA900C8,-,-,Schedule vertex conversion before the texture wrap loop and retain branch targets,,,false
 generated_12DAB0,func_151019C4,0x3C4,0x8FA900C8,0x240207C0,-,-,Schedule vertex conversion before the texture wrap loop and retain branch targets,,,false
 generated_124920,func_150F78B4,0x260,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BC4,Bind verified moving trail literal,,,false
-generated_124920,func_150F78B4,0x280,0xC4260018,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BC4,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x280,0xC4260064,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BC4,Bind verified moving trail literal,,,false
 generated_124920,func_150F78B4,0x284,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BC8,Bind verified moving trail literal,,,false
-generated_124920,func_150F78B4,0x29C,0xC420001C,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BC8,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x29C,0xC4200068,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BC8,Bind verified moving trail literal,,,false
 generated_124920,func_150F78B4,0x300,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BCC,Bind verified moving trail literal,,,false
-generated_124920,func_150F78B4,0x304,0xC4300020,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BCC,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x304,0xC430006C,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BCC,Bind verified moving trail literal,,,false
 generated_124920,func_150F78B4,0x374,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BD0,Bind verified moving trail literal,,,false
-generated_124920,func_150F78B4,0x378,0xC43C0024,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BD0,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x378,0xC43C0070,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BD0,Bind verified moving trail literal,,,false
 generated_124920,func_150F78B4,0x388,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1BD4,Bind verified moving trail literal,,,false
-generated_124920,func_150F78B4,0x3B4,0xC4380028,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BD4,Bind verified moving trail literal,,,false
+generated_124920,func_150F78B4,0x3B4,0xC4380074,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1BD4,Bind verified moving trail literal,,,false
 game_39750,func_1500D8C8,0x094,0x45000139,0x4500013A,-,-,Adjust region loop branch for clock delay slot,,,false
 game_39750,func_1500D8C8,0x1D8,0x46081001,0xE7A200EC,-,-,Schedule region height and nearest bound selection,,,false
 game_39750,func_1500D8C8,0x1DC,0xE7A200E0,0x46081001,-,-,Schedule region height and nearest bound selection,,,false
@@ -78779,3 +78779,99 @@ generated_B3020,func_1508CAD8,0xD28,0xC7A60060,0xC7AA0060,-,-,Normalize target t
 generated_B3020,func_1508CAD8,0xD34,0xC54801A4,0xC54401A4,-,-,Normalize target tracking register allocation and scheduling,,,false
 generated_B3020,func_1508CAD8,0xD38,0x46064102,0x460A2202,-,-,Normalize target tracking register allocation and scheduling,,,false
 generated_B3020,func_1508CAD8,0xD3C,0xE54401A8,0xE54801A8,-,-,Normalize target tracking register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x48,0x3C020000,0x00008025,R_MIPS_HI16:D_800CC2D0,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4C,0x00008025,0x3C020000,-,R_MIPS_HI16:D_800CC2D0,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x54,0x00008825,0x00001825,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x58,0x24050019,0x24060019,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x5C,0x240401EB,0x240501EB,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x60,0x24030098,0x24040098,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x68,0x26310001,0x24630001,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x6C,0x146E0008,0x148E0008,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x78,0x148F0005,0x14AF0005,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x90,0x1625FFF4,0x1466FFF4,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x98,0x1200033F,0x12000344,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x2F0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C70,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x2F4,0xC4340018,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C70,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x304,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C74,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x308,0xC432001C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C74,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x348,0x45000036,0x45000037,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x354,0x24120001,0x24020001,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x36C,0x2412FFFF,0x2402FFFF,-,-,Bind linked effect literals and normalize register allocation and scheduling,0x00409025,,false
+generated_124920,func_150F892C,0x440,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C78,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x444,0xC4240020,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C78,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x49C,0x450000AF,0x450000B0,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4B8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C7C,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4C0,0x2417FFFF,0x2402FFFF,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4C4,0x24170001,0x24020001,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4C8,0xC43C0024,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C7C,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C80,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4D0,0xC43A0028,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C80,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4D4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C84,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4D8,0xC438002C,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C84,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4DC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C88,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x4E0,0xC4360030,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C88,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x54C,0xE7B0019C,0xE7B0019C,-,-,Bind linked effect literals and normalize register allocation and scheduling,0x0040B825,,false
+generated_124920,func_150F892C,0x620,0xE7A20164,0xE7A20160,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x628,0xE7A20160,0xE7A20164,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x6DC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C8C,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x6E0,0xC4240034,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C8C,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x6E4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C90,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x6E8,0xC4300038,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C90,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x764,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C94,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x768,0xC426003C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C94,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x76C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C98,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x770,0xC4300040,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C98,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x788,0x3C080020,0x3C0A0020,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x79C,0x35080005,0x24084404,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x7A8,0x240A4404,0x354A0005,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x7E8,0x450200CF,0x450200D0,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x7F4,0x44808000,0x44809000,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x800,0x13200002,0x13200003,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x804,0x241800FF,0x241800FF,-,-,Bind linked effect literals and normalize register allocation and scheduling,0x10000001,,false
+generated_124920,func_150F892C,0x810,0xA7AA00E8,0xAFAA00E0,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x820,0xAFA800E0,0xA7A800E8,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x874,0x44819000,0x44818000,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x880,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1C9C,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x884,0xC43A0044,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1C9C,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x888,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1CA0,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x88C,0xC4380048,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1CA0,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x8FC,0xE7B0014C,0xE7B2014C,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x900,0xAFA201D4,0xAFA2009C,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x904,0xE7B20104,0xE7B00104,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0x934,0x8FB801D4,0x8FB8009C,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xA24,0x00008025,0x00008825,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xA2C,0x24100080,0x24110080,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xA48,0x24020040,0x24100040,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xA4C,0x00001025,0x00008025,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xA50,0x03224825,0x02114825,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xA54,0x01305825,0x03295825,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB34,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1CA4,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB38,0xC42A004C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1CA4,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB3C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1CA8,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB40,0xC4240050,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1CA8,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB64,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1CAC,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB68,0x27B500DC,0x27B500D0,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB6C,0x27B400C8,0x27B400BC,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB74,0xC7C8002C,0xC7C8002C,-,-,Bind linked effect literals and normalize register allocation and scheduling,0x27B300C8,,false
+generated_124920,func_150F892C,0xB90,0x45020082,0x45020083,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xB9C,0x24170001,0x24020001,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xBB0,0x2417FFFF,0x2402FFFF,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xBB4,0xC43E0054,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1CAC,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xBC8,0x27B300D4,0x0040B825,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xC30,0xC7A600D4,0xC7A600C8,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xC38,0xC7A800DC,0xC7A800D0,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xC3C,0xE7B200D8,0xE7B200CC,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xC48,0xE7A400D4,0xE7A400C8,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xC58,0xE7B200DC,0xE7B200D0,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCB8,0x46000506,0x46000586,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCC0,0x46000586,0x46000506,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCCC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1CB0,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCD0,0xC42A0058,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1CB0,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCD4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1CB4,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCD8,0xC432005C,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1CB4,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCDC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1CB8,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCE0,0xC4300060,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1CB8,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCF0,0x4618A102,0x4618B102,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xCFC,0x4612B182,0x4612A182,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
+generated_124920,func_150F892C,0xD74,0xC7C8002C,0xC7C8002C,-,-,Bind linked effect literals and normalize register allocation and scheduling,0x3C013F80,,false
+generated_124920,func_150F892C,0xD90,0x4501FF8E,0x4501FF8D,-,-,Bind linked effect literals and normalize register allocation and scheduling,,,false
