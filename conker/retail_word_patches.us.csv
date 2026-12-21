@@ -76782,3 +76782,235 @@ generated_20AE20,func_151E1744,0xAE4,0x2419003B,0x240F003B,-,-,Normalize team se
 generated_20AE20,func_151E1744,0xAE8,0xAFB90010,0xAFAF0010,-,-,Normalize team setup register allocation and independent scheduling,,,false
 generated_20AE20,func_151E1744,0xB04,0x240E003C,0x2419003C,-,-,Normalize team setup register allocation and independent scheduling,,,false
 generated_20AE20,func_151E1744,0xB08,0xAFAE0010,0xAFB90010,-,-,Normalize team setup register allocation and independent scheduling,,,false
+game_30E90,func_150039E0,0x8C,0x0000C812,0x3C030000,-,R_MIPS_HI16:D_800DBF00,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x90,0x3C030000,0x0000C812,R_MIPS_HI16:D_800DBF00,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x150,0x8FBE00A0,0x8FB700A0,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x164,0xAFA00058,0x0000A825,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x168,0x0000A825,0xAFA00060,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x170,0x8FB70074,0x8FBE0080,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x184,0xAFAB0048,0xAFAB0054,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x190,0x0000A025,0x8E620000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x194,0xAFA00084,0x0000A025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x19C,0x8E630000,0xAFA00084,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1B4,0x01CFF021,0x01CFB821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1B8,0x8FB80058,0x8FA30060,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1BC,0x00758021,0x02A28021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1C4,0x031E4021,0x02E34021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1C8,0xAFA80068,0x85180000,-,-,Rematerialize and spill placement pointer for the bounds call,,,false
+game_30E90,func_150039E0,0x1CC,0x85190000,0x00777021,-,-,Rematerialize and spill placement pointer for the bounds call,,,false
+game_30E90,func_150039E0,0x1D0,0xA6190010,0xA6180010,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1D4,0x850A0002,0x85190002,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1D8,0xA60A0012,0xA6190012,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1DC,0x850B0004,0x850A0004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1E0,0xA60B0014,0xA60A0014,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1E4,0x850C0006,0x850B0006,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1E8,0x448C4000,0x448B4000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1F8,0x850D0008,0x850C0008,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x1FC,0x448D8000,0x448C8000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x20C,0x850E000A,0x850D000A,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x214,0x448E2000,0x448D2000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x234,0xC50A0024,0xAFAE004C,-,-,Rematerialize and spill placement pointer for the bounds call,,,false
+game_30E90,func_150039E0,0x238,0x44804000,0xC50A0024,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x23C,0xE60A0030,0x44804000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x240,0xC5100028,0xE60A0030,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x244,0xE6100034,0xC5100028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x248,0x8D0F000C,0xE6100034,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x24C,0xAE0F001C,0x8D0F000C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x250,0x9118003C,0xAE0F001C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x254,0xA6000088,0x9118003C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x258,0x3319FFF7,0xA6000088,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x25C,0xA2190070,0x3319FFF7,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x260,0x910A0034,0xA2190070,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x264,0xA20A006E,0x910A0034,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x268,0x8D0B0018,0xA20A006E,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x26C,0xAE0B003C,0x8D0B0018,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x270,0x8D020014,0xAE0B003C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x274,0x0041082B,0x8D030014,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x278,0x10200028,0x0061082B,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x27C,0x3C030000,0x10200027,R_MIPS_HI16:D_80088C90,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x280,0x24010028,0x00601025,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x284,0x10410004,0x24010028,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x288,0x24630000,0x10410004,R_MIPS_LO16:D_80088C90,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x28C,0x24010042,0x2404000C,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x290,0x54410008,0x24010042,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x294,0x00027880,0x14410007,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x298,0x920C0070,0x00000000,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x29C,0x240E0001,0x920C0070,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2A0,0x358D0004,0x240E0001,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2A4,0xA20D0070,0x358D0004,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2A8,0xA3AE008B,0xA20D0070,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2AC,0x8D020014,0xA3AE008B,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2B0,0x00027880,0x8D020014,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2B4,0x01E27823,0x00440019,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2B8,0x000F7880,0x3C030000,-,R_MIPS_HI16:D_80088C90,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2BC,0x006FC021,0x24630000,-,R_MIPS_LO16:D_80088C90,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2C0,0x8F190000,0x24010016,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2C4,0x24010016,0x00007812,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2C8,0xAE190038,0x006FC021,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2CC,0x8D0A0014,0x8F190000,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2D0,0x000A5880,0xAE190038,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2D4,0x016A5823,0x8D0A0014,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2D8,0x000B5880,0x01440019,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2DC,0x006B6021,0x00005812,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2E0,0x8D8D0004,0x006B6021,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2E4,0x240B0001,0x8D8D0004,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2E8,0xAE0D0078,0x240B0001,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2EC,0x8D0E0014,0xAE0D0078,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2F0,0x000E7880,0x8D0E0014,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2F4,0x01EE7823,0x01C40019,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x2F8,0x000F7880,0x00007812,-,-,Schedule action lookup with shared 12-byte multiplier instead of shifts,,,false
+game_30E90,func_150039E0,0x310,0x8FAC0048,0x8FA20054,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x31C,0xAE020038,0xAE030038,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x324,0x8FAC0048,0x8FA20054,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x328,0x240300FF,0x8D0C0038,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x32C,0x240D0004,0x8E03001C,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x330,0xA60C005A,0xA602005A,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x334,0x8602005A,0xA602005C,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x338,0x240E00FF,0xA602005E,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x33C,0xAE00007C,0x240200FF,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x340,0xA602005C,0x240D0004,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x344,0xA602005E,0x240E00FF,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x348,0x8E02001C,0xAE00007C,-,-,Reuse the converted zero across three delta stores,,,false
+game_30E90,func_150039E0,0x364,0xE6120060,0xE6060060,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x36C,0xE6060068,0xE6120068,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x378,0xA203008E,0xA202008E,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x37C,0xA203008D,0xA202008D,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x380,0xA203008C,0xA202008C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x384,0xA203008B,0xA202008B,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x394,0x8D180038,0x146000A1,-,-,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x398,0x144000A0,0xAE0C0040,-,-,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x39C,0xAE180040,0x3C030000,-,R_MIPS_HI16:D_800DBF00,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x3A0,0x3C030000,0x90630000,R_MIPS_HI16:D_800DBF00,R_MIPS_LO16:D_800DBF00,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x3A4,0x90630000,0x8D050010,R_MIPS_LO16:D_800DBF00,-,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x3A8,0x8D090010,0x00003025,-,-,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x3AC,0x00002825,0x0071082A,-,-,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x3B0,0x0071082A,0x10200019,-,-,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x3B4,0x10200018,0x00A04825,-,-,Schedule model comparison and keep a copy of the model index,,,false
+game_30E90,func_150039E0,0x3B8,0x0003C900,0x0003C100,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3BC,0x0323C821,0x0303C021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3C0,0x0019C880,0x0018C080,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3C4,0x03D91021,0x02F81021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3CC,0x8C4A000C,0x8C59000C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3D0,0x548A000E,0x5724000E,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3D8,0x8C4B0010,0x8C4A0010,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3DC,0x552B000B,0x5545000B,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3E8,0x8E6C0000,0x8E6B0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3EC,0x00006812,0x00006012,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3F0,0x018D7021,0x016C6821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3F4,0x8DCF001C,0x8DAE001C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x3F8,0x51E00004,0x51C00004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x420,0x24180003,0x240F0003,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x424,0xAFB80010,0xAFAF0010,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x428,0x00003025,0x00002825,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x434,0xAFA80054,0xAFA8005C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x440,0x8FA80054,0x8FA8005C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x45C,0x8E790000,0x8E780000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x464,0x03225021,0x0302C821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x468,0x8D4BFF88,0x8F2AFF88,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x46C,0xAE0B0028,0xAE0A0028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x470,0x8E6C0000,0x8E6B0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x474,0x01826821,0x01626021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x478,0x8DAEFF7C,0x8D8DFF7C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x47C,0xAE0E001C,0xAE0D001C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x480,0x8E6F0000,0x8E6E0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x484,0x01E2C021,0x01C27821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x488,0x8F19FFFC,0x8DF8FFFC,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x48C,0xAE19009C,0xAE18009C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x490,0x8E6A0000,0x8E790000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x494,0x01425821,0x03225021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x498,0x956CFF76,0x954BFF76,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x49C,0xA60C0016,0xA60B0016,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4A0,0x8E6D0000,0x8E6C0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4A4,0x01A27021,0x01826821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4A8,0x8DCFFFA4,0x8DAEFFA4,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4B0,0xAE0F0044,0xAE0E0044,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4B8,0x8ED80000,0x8ECF0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4BC,0xAE18001C,0xAE0F001C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4C0,0x8ED90008,0x8ED80008,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4C4,0x03021823,0x01E25023,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4C8,0x00035903,0x000A5903,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x4D0,0xAE19009C,0xAE18009C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x628,0x10410004,0x10610004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x634,0x54410053,0x54610053,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x648,0x03C01025,0x02E01025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x650,0x548B000F,0x5564000F,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x658,0x8D0C0010,0x8C4C0010,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x65C,0x8C4D0010,0x8D0D0010,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x6B0,0x8D970000,0x8D9E0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x6B4,0x26E20028,0x8FCD0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x6B8,0xAE020028,0x27C20028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x6BC,0x8EED0000,0xAE020028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x6CC,0x8EF80010,0x8FD80010,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x6D4,0x8EF90008,0x8FD90008,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x750,0x8EF80000,0x8FD80000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x7D8,0x8FA50068,0x8FA5004C,-,-,Rematerialize and spill placement pointer for the bounds call,,,false
+game_30E90,func_150039E0,0x7E0,0x8FA20084,0x8FAD0084,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x7F0,0x14400004,0x15A00004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x7F8,0x920D006F,0x920E006F,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x7FC,0x35AE0020,0x35CF0020,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x800,0xA20E006F,0xA20F006F,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x82C,0x8FAF0058,0x8FB80060,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x838,0x25F80044,0x27190044,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x83C,0xAFB80058,0xAFB90060,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x848,0xAFB70074,0xAFBE0080,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x85C,0x8E790000,0x8E6A0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x868,0x03358021,0x02AA8021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x874,0x920A0070,0x920B0070,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x880,0x920A0070,0x920B0070,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x888,0x314B0001,0x316C0001,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x88C,0x562B0013,0x562C0013,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x8A0,0x00046100,0x00046900,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x8A8,0x01802025,0x01A02025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x8B8,0x00046900,0x00047100,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x8BC,0x01A02025,0x01C02025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x8FC,0x8E0C0024,0x8E0D0024,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x904,0x8E180028,0x8E190028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x908,0x8E0E0020,0x8E0F0020,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x910,0x0302C821,0x03225021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x914,0x8F210000,0x8D410000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x918,0x01C27821,0x01E2C021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x920,0xADE10000,0xAF010000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x924,0x8F2B0004,0x8D4C0004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x928,0xADEB0004,0xAF0C0004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x92C,0x8F210008,0x8D410008,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x930,0xADE10008,0xAF010008,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x934,0x8F2B000C,0x8D4C000C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x938,0xADEB000C,0xAF0C000C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x948,0x8E180028,0x8E190028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x950,0x8E0C0024,0x8E0D0024,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x954,0x104C0016,0x104D0016,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x968,0x8E180028,0x8E190028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x96C,0x8E0D0024,0x8E0E0024,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x974,0x03025021,0x03225821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x978,0x8D410000,0x8D610000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x97C,0x01A27021,0x01C27821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x984,0xADC10000,0xADE10000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x988,0x8D590004,0x8D6A0004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x98C,0xADD90004,0xADEA0004,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x990,0x8D410008,0x8D610008,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x994,0xADC10008,0xADE10008,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x998,0x8D59000C,0x8D6A000C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x99C,0xADD9000C,0xADEA000C,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x9A0,0x960B0016,0x960C0016,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x9A4,0x006B082A,0x006C082A,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x9AC,0x8E180028,0x8E190028,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x9CC,0x8E790000,0x8E6A0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x9F4,0x00046180,0x00046980,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0x9F8,0x01802025,0x01A02025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xA1C,0x00046880,0x00047080,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xA20,0x01A02025,0x01C02025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xA7C,0x0004C080,0x0004C880,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xA80,0x03002025,0x03202025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xAAC,0x00047880,0x0004C080,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xAB0,0x01E02025,0x03002025,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xAE0,0x8C6E0000,0x8C6F0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xAEC,0x01C25021,0x01E25821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xAF0,0xAD400000,0xAD600000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB04,0x8C6E0000,0x8C6F0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB24,0x8E790000,0x8E6A0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB28,0x03355821,0x01556021,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB2C,0x916C0072,0x918D0072,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB30,0x55800009,0x55A00009,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB40,0x8E6D0000,0x8E6E0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB48,0x01B5C021,0x01D5C821,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_30E90,func_150039E0,0xB4C,0xA3020072,0xA3220072,-,-,Normalize scene loader registers and instruction scheduling,,,false

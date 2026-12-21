@@ -1,5 +1,9 @@
 # Update Log
 
+## Scene placement loader - 2026-12-20
+
+[Note 3593](WORKING_NOTES/3593-game-scene-placement-loader-match-20261220.md) covers `func_150039E0`. The linked loader matches all 741 words. IDO emits 509 matching words directly and the ledger adjusts 232. Production matches 5,478 / 5,510 (99.42%) overall and 4,805 / 4,837 (99.34%) in Game. The remaining 32 differences are in Game.
+
 ## Multiplayer team setup - 2026-12-20
 
 [Note 3592](WORKING_NOTES/3592-game-team-setup-match-20261220.md) covers `func_151E1744`. The linked menu matches all 720 words with 125 guarded ledger entries. Production matches 5,477 / 5,510 (99.40%) overall and 4,804 / 4,837 (99.32%) in Game. All 33 remaining differences are in Game.
