@@ -960,11 +960,12 @@ ifeq ($(VERSION),us)
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_50D80.c.o: \
         $(SRC_DIR)/game/generated_50D80.c $$(call generated_slice_asm,50D80) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Olimit 5000 -o $@.event.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-loopunroll,0 $(MIPSBIT) -o $@.nounroll.compact $<
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,50D80) $@.padded.s \
-		--function-object func_150241B4=$@.nounroll.compact --word-patches retail_word_patches.us.csv --filename generated_50D80
+		--function-object func_150241B4=$@.nounroll.compact --function-object func_1502460C=$@.event.compact --word-patches retail_word_patches.us.csv --filename generated_50D80 --rodata-symbol jtbl_80096B80_game
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.nounroll.compact $@.padded.s
+	rm -f $@.event.compact $@.compact $@.nounroll.compact $@.padded.s
 endif
 
 # Scene transitions retain their original seven-entry jump table.
