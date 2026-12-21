@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor chain update - 2026-12-21
+
+[Note 3614](WORKING_NOTES/3614-game-actor-chain-update-match-20261221.md) covers `func_1503B9BC`. IDO matches 491 words directly and the guarded build matches all 1,143. Overall, 5,499 / 5,510 functions match (99.80%), including 4,826 / 4,837 in Game (99.77%). All 11 remaining differences are in Game.
+
 ## Menu camera paths and page changes - 2026-12-21
 
 [Note 3613](WORKING_NOTES/3613-game-menu-camera-match-20261221.md) covers `func_151E6C1C`. The production build matches all 1,129 words with 111 checked ledger rows. Overall, 5,498 / 5,510 functions match (99.78%), including 4,825 / 4,837 in Game (99.75%). All 12 remaining differences are in Game.
