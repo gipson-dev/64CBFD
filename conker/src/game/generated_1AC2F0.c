@@ -380,9 +380,146 @@ Gfx *func_1517FB9C(Gfx *commands, s32 size, s32 textureSize, f32 gapX, f32 gapY,
     return commands;
 }
 
-s32 func_15180580() {
-    return 0;
+extern u8 D_800DDE40, D_800C35EA, D_800DDD78[];
+extern f32 *D_800DDE44, *D_800DDE48, *D_800DDE4C;
+extern Gfx D_8008D018[];
+extern s32 D_80090298[];
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+#define MASK_VIEW OVERLAY_VIEWS_1AC2F0[view]
+#define MASK_X (D_800DDDE8[view][0] + MASK_VIEW.extentX)
+#define MASK_Y (D_800DDDE8[view][1] + MASK_VIEW.extentY)
+#define MASK_BRACKET(x0, y0, x1, y1) \
+    top = center[1] + (y0); left = center[0] + (x0); \
+    bottom = center[1] + (y1); right = center[0] + (x1); \
+    commands = func_1517F9F4(commands, left - pass, top - pass, right + pass, bottom + pass, view)
+#define MASK_TEXTURE(index, fmt, depth, last, bits) \
+    gDPSetTextureImage(commands++, fmt, G_IM_SIZ_16b, 1, func_1510D0EC(D_80090298[index], NULL, 3, 0)); \
+    gDPSetTile(commands++, fmt, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, 0, 0, 0, 0, 0, 0); \
+    gDPLoadBlock(commands++, G_TX_LOADTILE, 0, 0, last, 0); \
+    gDPSetTile(commands++, fmt, depth, 8, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, bits, 0, G_TX_CLAMP, bits, 0)
+
+/* Draw the closing viewport mask and optional two-pass sight. */
+Gfx *func_15180580(Gfx *commands, s32 view) {
+    f32 amount, offset;
+
+    if (D_800DDE40) {
+        if (D_800C35EA == 1) {
+            amount = *D_800DDE44 * 0.01f;
+            if (amount > 1.0f) amount = 1.0f;
+            else if (amount < 0.0f) amount = 0.0f;
+            offset = *D_800DDE48 * 0.01f;
+            D_800DDDE8[view][0] = OVERLAY_VIEWS_1AC2F0->width * offset;
+            offset = -(*D_800DDE4C * 0.01f);
+            D_800DDDE8[view][1] = OVERLAY_VIEWS_1AC2F0->height * offset;
+        } else amount = 1.0f;
+    } else amount = D_800DDDC8[view];
+    if (amount == 0.0f) return commands;
+
+    gSPDisplayList(commands++, D_8008D018);
+    gDPPipeSync(commands++);
+    gDPSetFillColor(commands++, 0x00010001);
+    gDPSetPrimColor(commands++, 0, 0, 0, 0, 0, 255);
+    gDPSetCombineMode(commands++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+    gDPSetOtherMode(commands++, 0x0CFF, 0x0F0A4004);
+    gSPClearGeometryMode(commands++, 0x001F0001);
+    gSPSetGeometryMode(commands++, 0x00200004);
+
+    if (amount < 1.0f) {
+        s32 pad[2];
+        s16 edgeTop, edgeLeft, edgeBottom, edgeRight;
+        s16 bottom, top, right, left;
+        s32 radius, pass;
+        s32 center[2];
+
+        edgeTop = MASK_VIEW.top;
+        edgeLeft = MASK_VIEW.left;
+        edgeBottom = MASK_VIEW.bottom;
+        edgeRight = MASK_VIEW.right;
+        radius = (s16)(-399.0f * amount + 400.0f);
+        /* Fill the four bands outside the opening. The helper sorts both axes. */
+        top = MASK_Y - radius;
+        commands = func_1517F9F4(commands, edgeLeft, edgeTop, edgeRight, top, view);
+        bottom = MASK_Y + radius;
+        commands = func_1517F9F4(commands, edgeLeft, bottom, edgeRight, edgeBottom, view);
+        bottom = MASK_Y - radius;
+        top = MASK_Y + radius;
+        left = MASK_X - radius;
+        commands = func_1517F9F4(commands, edgeLeft, bottom, left, top, view);
+        bottom = MASK_Y - radius;
+        right = MASK_X + radius;
+        top = MASK_Y + radius;
+        commands = func_1517F9F4(commands, right, bottom, edgeRight, top, view);
+
+        if (D_800DDE1C[view]) {
+            gDPPipeSync(commands++);
+            gDPSetOtherMode(commands++, 0x2C0F, 0x0F0A4004);
+            gDPSetCombineMode(commands++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+            gDPSetPrimColor(commands++, 0, 0, 0, 0, 0, 255);
+            for (pass = 0; pass < 2; pass++) {
+                top = MASK_VIEW.extentY - 1;
+                bottom = MASK_VIEW.extentY + 1;
+                commands = func_1517F9F4(commands, edgeLeft - pass, top - pass,
+                                         edgeRight + pass, bottom + pass, view);
+                left = MASK_VIEW.extentX - 1;
+                right = MASK_VIEW.extentX + 1;
+                commands = func_1517F9F4(commands, left - pass, edgeTop - pass,
+                                         right + pass, edgeBottom + pass, view);
+                /* The bracket endpoints retain their original direction on each side. */
+                if (D_800DDE1C[view] == 1) {
+                    center[0] = MASK_X;
+                    center[1] = MASK_Y;
+                    MASK_BRACKET(-60, -60, -30, -58);
+                    MASK_BRACKET(-60, -60, -58, -30);
+                    MASK_BRACKET(58, -30, 60, -60);
+                    MASK_BRACKET(30, -58, 60, -60);
+                    MASK_BRACKET(60, 60, 58, 30);
+                    MASK_BRACKET(60, 60, 30, 58);
+                    MASK_BRACKET(-60, 60, -58, 30);
+                    MASK_BRACKET(-60, 60, -30, 58);
+                }
+                if (!pass) {
+                    gDPPipeSync(commands++);
+                    gDPSetOtherMode(commands++, 0x2C0F, 0x00504244);
+                    gDPSetFillColor(commands++, 0);
+                    gDPSetPrimColor(commands++, 0, 0, 255, 255, 255, 0);
+                }
+            }
+        }
+        gDPPipeSync(commands++);
+        gDPSetCombineLERP(commands++, 0, 0, 0, 0, 0, 0, 0, TEXEL0, 0, 0, 0, 0, 0, 0, 0, TEXEL0);
+        gSPTexture(commands++, 0xFFFF, 0xFFFF, 0, 0, G_ON);
+        MASK_TEXTURE(1, G_IM_FMT_I, G_IM_SIZ_8b, 2047, 6);
+        gDPSetTileSize(commands++, 0, 2, 2, 254, 254);
+        gDPSetOtherMode(commands++, 0x002CFF, 0x005011C4);
+        commands = func_1517FB9C(commands, radius, 64, 0, 0, view);
+        if (D_800DDE1C[view]) {
+            gDPPipeSync(commands++);
+            MASK_TEXTURE(2, G_IM_FMT_IA, G_IM_SIZ_8b, 2047, 6);
+            commands = func_1517FB9C(commands, radius / 2, 64, 0, 0, view);
+            if (D_800DDE1C[view] == 2) {
+                gDPSetCombineMode(commands++, G_CC_DECALRGBA, G_CC_DECALRGBA);
+                /* Cycle through three frames of the animated sight. */
+                MASK_TEXTURE(3 + D_800DDD78[view], G_IM_FMT_RGBA, G_IM_SIZ_16b, 1023, 5);
+                commands = func_1517FB9C(commands, radius / 4, 32, 32.0f, 28.0f, view);
+                commands = func_1517FB9C(commands, radius / 4, 32, 28.0f, 32.0f, view);
+                if (D_800DDD78[view] < 2) D_800DDD78[view]++;
+                else D_800DDD78[view] = 0;
+            }
+        }
+    } else {
+        gDPFillRectangle(commands++, (u32)MASK_VIEW.left, (u32)MASK_VIEW.top,
+                          (u32)MASK_VIEW.right, (u32)MASK_VIEW.bottom);
+    }
+    gSPSetGeometryMode(commands++, G_ZBUFFER);
+    return commands;
 }
+
+#undef MASK_TEXTURE
+#undef MASK_BRACKET
+#undef MASK_Y
+#undef MASK_X
+#undef MASK_VIEW
 
 extern u8 D_800DDD70[], D_800DDD74[], D_800BE9B4;
 extern u16 D_800DDD80[];

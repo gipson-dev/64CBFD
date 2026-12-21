@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Viewport mask and sight - 2026-12-20
+
+[Note 3586](WORKING_NOTES/3586-game-viewport-mask-match-20261220.md) documents the 991-word match for `func_15180580`, including 145 guarded compiler adjustments. Production matches 5,471 / 5,510 (99.29%) overall and 4,798 / 4,837 (99.19%) in Game. All 39 remaining differences are in Game.
+
 ## Reflected viewport overlay - 2026-12-20
 
 [Note 3585](WORKING_NOTES/3585-game-reflected-viewport-overlay-match-20261220.md) completes the `func_1517FB9C` reconstruction from Note 3582. All 633 words match after 16 stack offset corrections. Production matches 5,470 / 5,510 (99.27%) overall and 4,797 / 4,837 (99.17%) in Game. All 40 remaining differences are in Game.
