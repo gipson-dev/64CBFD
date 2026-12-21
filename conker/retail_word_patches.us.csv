@@ -78516,3 +78516,27 @@ generated_215960,func_151E89A0,0xC70,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_8008FDC
 generated_215960,func_151E89A0,0xC74,0x97180000,0x95EF0000,R_MIPS_LO16:D_8008FDC0,R_MIPS_LO16:D_8008FDC0,Bind HUD distance and normalize digit and icon code scheduling,,,false
 generated_215960,func_151E89A0,0xC80,0x330D6340,0x31F86340,-,-,Bind HUD distance and normalize digit and icon code scheduling,,,false
 generated_215960,func_151E89A0,0xC84,0x51A00005,0x53000005,-,-,Bind HUD distance and normalize digit and icon code scheduling,,,false
+game_14FF90,func_15123A54,0x158,0x31C200FF,0x31C300FF,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x15C,0x28410010,0x28610010,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x174,0xA20208E4,0xA20308E4,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x178,0x304200FF,0x306200FF,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x448,0x46064381,0x46064081,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x454,0x460E7282,0x46021282,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x568,0x450200D7,0x450000D6,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x56C,0x960907F4,0x00000000,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x68C,0x3C01430C,0xC7A200C4,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x690,0xC7A200C4,0x3C01430C,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x720,0xC7A6008C,0x3C013F80,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x724,0xC7A400E4,0x44817000,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x728,0xC7AA0094,0xC7A6008C,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x72C,0xC7A800EC,0xC7A400E4,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x730,0x46043081,0xC7AA0094,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x734,0x3C013F80,0xC7A800EC,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x738,0x44817000,0x46043081,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x7D0,0x51A0003D,0x11A0003C,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0x7D4,0x960907F4,0x00000000,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0xC80,0xC61002C4,0xC60E02C4,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0xC98,0x46104480,0x460E4400,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0xCA4,0xE6120300,0xE6100300,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0xCA8,0x46109381,0x460E8481,-,-,Normalize orbit camera registers and collision delay slots,,,false
+game_14FF90,func_15123A54,0xCAC,0x460E7202,0x46129202,-,-,Normalize orbit camera registers and collision delay slots,,,false

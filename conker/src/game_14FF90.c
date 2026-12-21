@@ -147,7 +147,12 @@ void func_15123070(struct108 *camera);
 void func_1512317C(struct108 *camera);
 void func_15123568(struct108 *camera);
 void func_151236D0(struct108 *camera);
-s32 func_15123A54();
+void func_15123A54(struct108 *);
+extern f32 D_800895B0, D_800DC000;
+extern u8 D_800BEA0C;
+void func_150AD8B0(struct17 *, struct17 *, struct17 *);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, void *,
+                  f32 *, f32 *, f32 *, f32 *, s32, s32, f32);
 void func_151247C0(CameraPosition14FF90 *camera);
 void func_15124C38(struct108 *, f32 *);
 void func_151256BC(CameraWobble14FF90 *camera);
@@ -650,10 +655,268 @@ s32 func_151239CC(struct108 *arg0, s32 arg1) {
     }
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_14FF90/func_15123A54.s. */
-s32 func_15123A54() {
-    return 0;
+/* Resolve the horizontal camera orbit against terrain, then ease the radius. */
+#define ORBIT_FIELD(type, offset) (*(type *)((u8 *)camera + (offset)))
+void func_15123A54(struct108 *camera) {
+    f32 angle;
+    f32 savedRadius;
+    struct17 ray;
+    s16 triangle[10];
+    f32 hitZ;
+    f32 hitY;
+    f32 hitX;
+    f32 distance;
+    s16 reverseTriangle[12];
+    f32 offsetZ, dx, offsetX;
+    struct17 ab;
+    struct17 ac;
+    struct17 normal;
+    f32 reverseZ;
+    f32 reverseY;
+    f32 reverseX;
+    f32 reverseDistance;
+    f32 dz;
+    struct17 a;
+    struct17 b;
+    struct17 c;
+
+    savedRadius = camera->unk374;
+    ORBIT_FIELD(u8, 0x600) = 0;
+    ORBIT_FIELD(f32, 0x604) = camera->unk374;
+    if (D_800C3671 == 0) {
+        if (0.0f != (ORBIT_FIELD(f32, 0x6F8))) {
+            camera->unk374 =
+                (ORBIT_FIELD(f32, 0x6F8)) < camera->unk374 ? (ORBIT_FIELD(f32, 0x6F8)) : camera->unk374;
+        }
+        if (camera->unk23C == 0) {
+            if ((camera->unk5F0 & 0x10) && (*camera->unk36C & 0x10)) {
+                camera->unk374 = 130.0f;
+            }
+            if ((camera->unk73C == 0) && (camera->unk5F0 & 0x40)) {
+                camera->unk374 = 420.0f;
+            }
+            if (camera->unk2C & 0x403) {
+                if (camera->unk36A & 4) {
+                    ORBIT_FIELD(u8, 0x8E4) = 1;
+                    ORBIT_FIELD(s32, 0x8E8) = 0xB4;
+                    ORBIT_FIELD(f32, 0x8E0) = 0.0f;
+                } else {
+                    if (((*camera->unk36C & 4) != 0) || (ORBIT_FIELD(u8, 0x8E4) != 0)) {
+                        if ((ORBIT_FIELD(u8, 0x8E4) != 0) && ((*camera->unk36C & 4) != 0)) {
+                            ORBIT_FIELD(u8, 0x8E4) += D_800BEA08;
+                            ORBIT_FIELD(u8, 0x8E4) =
+                                ORBIT_FIELD(u8, 0x8E4) > 15 ? 15 : ORBIT_FIELD(u8, 0x8E4);
+                        }
+                        if (ORBIT_FIELD(u8, 0x8E4) == 0xF) {
+                            ORBIT_FIELD(u8, 0x8EC) = 1;
+                            ORBIT_FIELD(s32, 0x7B8) = 20;
+                            camera->unk374 = 300.0f;
+                            camera->unk348 = 150.0f;
+                            func_15049688(&camera->unk37C, camera->unk3D0->unk40 - 180.0f,
+                                          &ORBIT_FIELD(f32, 0x8E0), 1.5f, 2.0f, camera->unk7B4);
+                            if (!(*camera->unk36C & 4)) {
+                                ORBIT_FIELD(u8, 0x8E4) = 0;
+                            }
+                        } else {
+                            func_15049688(&camera->unk37C, camera->unk3D0->unk40 - 180.0f,
+                                          &ORBIT_FIELD(f32, 0x8E0), 2.0f, 4.0f, camera->unk7B4);
+                        }
+                        camera->unk39C = camera->unk37C * D_800A34DC;
+                        if (((s32)ORBIT_FIELD(u8, 0x8E4) < 0xF) && !(*camera->unk36C & 4)) {
+                            if ((s16)ORBIT_FIELD(s16, 0x298) == 0) {
+                                ORBIT_FIELD(s32, 0x8E8) -= D_800BEA08;
+                                if (ORBIT_FIELD(s32, 0x8E8) <= 0) {
+                                    ORBIT_FIELD(u8, 0x8E4) = 0;
+                                } else if (fabsf(camera->unk37C - (camera->unk3D0->unk40 - 180.0f)) <= 2.0f) {
+                                    ORBIT_FIELD(u8, 0x8E4) = 0;
+                                }
+                            } else {
+                                ORBIT_FIELD(u8, 0x8E4) = 0;
+                            }
+                        }
+                    } else if (ORBIT_FIELD(u8, 0x8EC) != 0) {
+                        func_15124B18(camera);
+                        ORBIT_FIELD(u8, 0x8EC) = 0;
+                        ORBIT_FIELD(u8, 0x8E4) = 0;
+                    }
+                }
+            }
+        } else {
+            camera->unk39C = camera->unk37C * D_800A34E0;
+        }
+        angle = camera->unk39C;
+        if (D_800BEA0C != 0) {
+
+            camera->unk37C += (f32)1 * ORBIT_FIELD(f32, 0x7E0) * (f32)D_800BEA08;
+            angle = camera->unk39C = camera->unk37C * D_800A34E4;
+        } else if (func_150ADA20() & 1) {
+            ORBIT_FIELD(f32, 0x7E0) = -1.0f;
+        } else {
+            ORBIT_FIELD(f32, 0x7E0) = 1.0f;
+        }
+        if ((((u8 *)camera->unk3D4)[0x95] != 0) && (camera->unk5F0 & 0x40)) {
+            angle = camera->unk3D0->unk40 + 180.0f;
+            func_15049688(&camera->unk37C, angle, &ORBIT_FIELD(f32, 0x844), 2.0f, 4.0f, camera->unk7B4);
+            angle = camera->unk39C = camera->unk37C * D_800A34E8;
+            camera->unk374 = D_800A34EC;
+        }
+        /* Mode 0x2000 retains the adjusted radius and skips orbit placement. */
+        if (camera->unk2C != 0x2000) {
+            dx = camera->unk2F8 - camera->unk2BC;
+            dz = camera->unk300 - camera->unk2C4;
+            ORBIT_FIELD(f32, 0x370) = sqrtf((dx * dx) + (dz * dz));
+            if ((camera->unk73C != 0) || (camera->unk23C != 0) || (camera->unk3D0->unk102 != 0) ||
+                ((((camera->unk84 & 0x1000) == 0)) && (ORBIT_FIELD(u8, 0x92C) == 0) &&
+                 !(camera->unk84 & 0x40000) && !(camera->unk5F0 & 0x80))) {
+                ray.unk0 = sinf(camera->unk39C);
+                ray.unk4 = 0.0f;
+                ray.unk8 = cosf(camera->unk39C);
+                if ((func_150AC9C0(camera->unk2A4, camera->unk2A8 + 140.0f, ORBIT_FIELD(f32, 0x2AC), ray.unk0,
+                                   ray.unk4, ray.unk8, 0, triangle, &hitX, &hitY, &hitZ, &distance, 0, 0,
+                                   camera->unk374 + 30.0f) != 0) &&
+                    (distance < camera->unk374)) {
+                    offsetX = sinf(camera->unk39C + D_800A34F0) * camera->unk374;
+                    offsetZ = cosf(camera->unk39C + D_800A34F4) * camera->unk374;
+                    a.unk0 = (f32)triangle[0];
+                    a.unk4 = (f32)triangle[1];
+                    a.unk8 = (f32)triangle[2];
+                    b.unk0 = (f32)triangle[3];
+                    b.unk4 = (f32)triangle[4];
+                    b.unk8 = (f32)triangle[5];
+                    c.unk0 = (f32)triangle[6];
+                    c.unk4 = (f32)triangle[7];
+                    c.unk8 = (f32)triangle[8];
+                    func_15048F90(&a, &b, &ab);
+                    func_15048F90(&a, &c, &ac);
+                    func_150AD8B0(&ac, &ab, &normal);
+                    func_1504917C(&normal, &normal);
+                    /* Check the triangle facing and confirm the hit from the opposite side. */
+                    if ((D_800A34F8 < func_150AD900(&ray.unk0, &normal.unk0)) &&
+                        (func_150AC9C0(camera->unk2A4 - offsetX, camera->unk2A8 + 140.0f,
+                                       (ORBIT_FIELD(f32, 0x2AC) - offsetZ), offsetX, 0.0f, offsetZ, 0,
+                                       reverseTriangle, &reverseX, &reverseY, &reverseZ, &reverseDistance, 0,
+                                       0, camera->unk374 + 30.0f) != 0)) {
+                        dx = reverseX - hitX;
+                        dz = reverseZ - hitZ;
+                        if ((sqrtf((dx * dx) + (dz * dz)) < 1.0f) || (camera->unk5F0 & 0x10) ||
+                            ((camera->unk23E == 0xC)) || (camera->unk23E == 9) || (camera->unk23E == 0x38) ||
+                            (camera->unk23E == 0x39) || (camera->unk23E == 0x37) ||
+                            (camera->unk23E == 0x3B) || (camera->unk23E == 0x12) ||
+                            (camera->unk23E == 0x15) || (camera->unk23E == 0x26) ||
+                            (camera->unk23E == 0x3A) || (camera->unk23C != 0)) {
+                            f32 requestedRadius = camera->unk374;
+                            if (camera->unk73C != 0) {
+                                distance = distance - 16.0f;
+                            } else {
+                                distance = distance - 12.0f;
+                            }
+                            distance = distance < 50.0f ? 50.0f : distance;
+                            camera->unk374 = distance < (camera->unk374) ? distance : (camera->unk374);
+                            if (camera->unk23E == 3) {
+                                camera->unk348 *= camera->unk374 / requestedRadius;
+                                if (camera->unk5F0 & 0x10) {
+                                    camera->unk348 = (camera->unk348) < (camera->unk2C0 - camera->unk354)
+                                                         ? (camera->unk2C0 - camera->unk354)
+                                                         : (camera->unk348);
+                                }
+                            }
+                            ORBIT_FIELD(f32, 0x604) = distance;
+                            ORBIT_FIELD(u8, 0x600) = 1;
+                        }
+                    }
+                }
+            }
+            if (camera->unk7F4 != 0) {
+                camera->unk374 = D_800DC000;
+            }
+            if (camera->unk23C != 0) {
+                ORBIT_FIELD(f32, 0x370) = (f32)camera->unk374;
+                ORBIT_FIELD(f32, 0x258) = 0.0f;
+                if (camera->unk84 & 0x200000) {
+                    if (camera->unk2C & 0x40) {
+                        ORBIT_FIELD(f32, 0x974) = 1.0f;
+                        ORBIT_FIELD(f32, 0x964) = 1.0f;
+                        ORBIT_FIELD(f32, 0x978) = 2.0f;
+                        ORBIT_FIELD(f32, 0x968) = 2.0f;
+                    } else {
+                        ORBIT_FIELD(f32, 0x978) = 8.0f;
+                        ORBIT_FIELD(f32, 0x968) = 8.0f;
+                        ORBIT_FIELD(f32, 0x974) = 6.0f;
+                        ORBIT_FIELD(f32, 0x964) = 6.0f;
+                    }
+                    ORBIT_FIELD(f32, 0x984) = 0.0f;
+                    ORBIT_FIELD(f32, 0x988) = 0.0f;
+                }
+            } else {
+                if ((ORBIT_FIELD(s32, 0x7B8) != 0) || (((camera->unk2C & 0x100) != 0)) ||
+                    ((camera->unk2C & 0x80) && (*camera->unk36C & 0x10))) {
+                    ORBIT_FIELD(f32, 0x3B4) = 6.0f;
+                    ORBIT_FIELD(f32, 0x3B8) = 10.0f;
+                } else if ((D_800BE616 != 0) || (camera->unk84 & 0x200000)) {
+                    if (camera->unk2C & 0x40) {
+                        ORBIT_FIELD(f32, 0x974) = 1.0f;
+                        ORBIT_FIELD(f32, 0x978) = 2.0f;
+                    } else {
+                        ORBIT_FIELD(f32, 0x974) = 6.0f;
+                        ORBIT_FIELD(f32, 0x978) = 8.0f;
+                    }
+                    func_150495B0(&ORBIT_FIELD(f32, 0x964), ORBIT_FIELD(f32, 0x974), &ORBIT_FIELD(f32, 0x984),
+                                  1.0f, 2.0f, camera->unk7B4);
+                    func_150495B0(&ORBIT_FIELD(f32, 0x968), ORBIT_FIELD(f32, 0x978), &ORBIT_FIELD(f32, 0x988),
+                                  1.0f, 2.0f, camera->unk7B4);
+                    ORBIT_FIELD(f32, 0x3B4) = ORBIT_FIELD(f32, 0x964);
+                    ORBIT_FIELD(f32, 0x3B8) = (f32)ORBIT_FIELD(f32, 0x968);
+                } else if ((camera->unk3D0->unk102 != 0) || (ORBIT_FIELD(u8, 0x8EC) != 0) ||
+                           ((ORBIT_FIELD(u8, 0x92C) != 0) && (ORBIT_FIELD(u16, 0x920) & 0x40))) {
+                    ORBIT_FIELD(f32, 0x3B4) = 6.0f;
+                    ORBIT_FIELD(f32, 0x3B8) = 8.0f;
+                } else if ((camera->unk36A & 3) || (camera->unk2C & 0x40)) {
+                    ORBIT_FIELD(f32, 0x3B4) = 1.0f;
+                    ORBIT_FIELD(f32, 0x3B8) = 2.0f;
+                } else {
+                    ORBIT_FIELD(f32, 0x3B4) = 2.0f;
+                    ORBIT_FIELD(f32, 0x3B8) = 3.0f;
+                }
+                if (D_800BEA0C == 0) {
+                    if (ORBIT_FIELD(u8, 0x600) != 0) {
+                        if ((camera->unk73C != 0) || (D_800BE616 != 0)) {
+                            func_150495B0(&ORBIT_FIELD(f32, 0x370), camera->unk374, &ORBIT_FIELD(f32, 0x258),
+                                          8.0f, 10.0f, camera->unk7B4);
+                        } else {
+                            func_150495B0(&ORBIT_FIELD(f32, 0x370), camera->unk374, &ORBIT_FIELD(f32, 0x258),
+                                          6.0f, 8.0f, camera->unk7B4);
+                        }
+                    } else {
+                        func_150495B0(&ORBIT_FIELD(f32, 0x370), camera->unk374, &ORBIT_FIELD(f32, 0x258),
+                                      ORBIT_FIELD(f32, 0x3B4), ORBIT_FIELD(f32, 0x3B8), camera->unk7B4);
+                    }
+                } else if ((D_800895B0 == 0.0f) && ((camera->unk3E8 != 0) || (camera->unk3D0->unk102 != 0))) {
+                    func_150495B0(&ORBIT_FIELD(f32, 0x370), 200.0f, &ORBIT_FIELD(f32, 0x258), 4.0f, 8.0f,
+                                  camera->unk7B4);
+                } else {
+                    func_150495B0(&ORBIT_FIELD(f32, 0x370), 200.0f, &ORBIT_FIELD(f32, 0x258), 0.5f, 1.0f,
+                                  camera->unk7B4);
+                }
+            }
+            camera->unk2F8 = (ORBIT_FIELD(f32, 0x370) * sinf(angle)) + camera->unk2BC;
+            camera->unk300 = (ORBIT_FIELD(f32, 0x370) * cosf(angle)) + camera->unk2C4;
+            dx = camera->unk2F8 - camera->unk2BC;
+            dz = camera->unk300 - camera->unk2C4;
+            ORBIT_FIELD(f32, 0x370) = sqrtf((dx * dx) + (dz * dz));
+            if ((2.0f * camera->unk374) < ORBIT_FIELD(f32, 0x370)) {
+                if (((*(camera->unk36C)) & 3) && (D_800BE616 == 0)) {
+                    *camera->unk36C &= 0xFFFC;
+                    camera->unk36A &= 0xFFFC;
+                }
+            }
+            camera->unk374 = savedRadius;
+        }
+    }
 }
+#undef ORBIT_FIELD
+
+
+
 void func_15124770(struct108 *arg0, s32 arg1) {
     if (arg1 != 0) {
         arg0->unk244 = arg1;

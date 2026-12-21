@@ -1,5 +1,9 @@
 # Update Log
 
+## Camera orbit and collision - 2026-12-21
+
+[Note 3602](WORKING_NOTES/3602-game-orbit-camera-match-20261221.md) covers `func_15123A54`. IDO matches 815 of 839 words directly. The linked function matches all 839 after 24 guarded adjustments. Production matches 5,487 / 5,510 (99.58%) overall and 4,814 / 4,837 (99.52%) in Game. All 23 remaining differences are in Game.
+
 ## HUD status renderer - 2026-12-21
 
 [Note 3601](WORKING_NOTES/3601-game-hud-status-match-20261221.md) covers `func_151E89A0`. IDO matches 560 of 819 words directly. The linked renderer matches all 819 after 259 guarded adjustments. Production matches 5,486 / 5,510 (99.56%) overall and 4,813 / 4,837 (99.50%) in Game. All 24 remaining differences are in Game.
