@@ -286,9 +286,174 @@ void func_150C8A68(RingUpdate150C8A68 *effect) {
 }
 
 
-s32 func_150C8DB8() {
-    return 0;
+/* Kind 0x31 ring draw callback. The update prefix is followed by two
+ * frame buffers and the direction table built by func_150C88D0. */
+typedef struct {
+    RingUpdate150C8A68 ring;
+    Vtx *buffers[2];
+    u8 pad5C[0x304];
+    f32 (*lookup)[2];
+} RingDraw150C8DB8;
+typedef struct {
+    s32 count;
+    f32 (*profile)[2];
+} RingProfile150C8DB8;
+extern RingProfile150C8DB8 D_80088820;
+extern u32 D_800A4AC8[];
+extern s32 *D_80090E84;
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+void func_150CCD90(f32, f32 *, f32 *, f32 *);
+
+Gfx *func_150C8DB8(Gfx *dl, RingDraw150C8DB8 *effect, void *context) {
+    RingDraw150C8DB8 *owner = effect;
+    s32 size;
+    u8 dirty = 1;
+    u32 texture;
+    s32 segment, i, used = 0, batch;
+    Vtx *vertices;
+    dl = func_15142B7C(dl, 0x200205, 0x70400);
+    dl = func_15142C10(dl, 255, 255, 255, 255, &dirty);
+    dl = func_15142CF0(dl, 0xf2, 0, 255, 255, 255, 255, &dirty);
+    dl = func_1513F4E4(dl, 0x21, &dirty);
+    dl = func_15142FBC(dl, 0x1daca0, D_800A4AC8[28] | D_800A4AC8[29], &dirty);
+    texture = func_1510D0EC(*D_80090E84, &size, 3, 0);
+    /* Load the indexed mip chain and the palette at the end of the resource. */
+    gSPTexture(dl++, 0xffff, 0xffff, 0, 0, G_ON);
+    gDPSetTextureImage(dl++, G_IM_FMT_CI, G_IM_SIZ_16b, 1, texture);
+    gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_16b, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0);
+    gDPLoadBlock(dl++, 7, 0, 0, 1007, 0);
+    gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_4b, 2, 0, 1, 0, 0, 6, 0, 0, 5, 0);
+    gDPSetTileSize(dl++, 1, 0x402, 0x402, 0x47e, 0x4fe);
+    gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_4b, 1, 128, 2, 0, 0, 5, 1, 0, 4, 1);
+    gDPSetTileSize(dl++, 2, 0x202, 0x202, 0x23e, 0x27e);
+    gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_4b, 1, 160, 3, 0, 0, 4, 2, 0, 3, 2);
+    gDPSetTileSize(dl++, 3, 0x102, 0x102, 0x11e, 0x13e);
+    gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_4b, 1, 176, 4, 0, 0, 3, 3, 0, 2, 3);
+    gDPSetTileSize(dl++, 4, 0x82, 0x82, 0x8e, 0x9e);
+    gDPSetTile(dl++, G_IM_FMT_CI, G_IM_SIZ_4b, 1, 184, 5, 0, 0, 2, 4, 0, 1, 4);
+    gDPSetTileSize(dl++, 5, 0x42, 0x42, 0x46, 0x4e);
+    gDPSetTile(dl++, G_IM_FMT_IA, G_IM_SIZ_4b, 2, 188, 0, 0, 0, 5, 15, 0, 5, 15);
+    gDPSetTileSize(dl++, 0, 0x802, 0x802, 0x87e, 0x87e);
+    gDPSetTextureImage(dl++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, size + texture - 32);
+    gDPSetTile(dl++, G_IM_FMT_IA, G_IM_SIZ_4b, 0, 256, 6, 0, 0, 0, 0, 0, 0, 0);
+    gDPLoadSync(dl++);
+    gDPLoadTLUTCmd(dl++, 6, 15);
+    gSPTexture(dl++, 0xffff, 0xffff, 4, 0, G_ON);
+    vertices = effect->buffers[D_800BE9C0];
+
+    /* Seed one profile before joining each pair of adjacent profiles. */
+    segment = 0;
+    {
+        f32 dx, dz, cx, cz, offset, height, x, y, z;
+        f32 distanceSquared;
+        f32 red, green, blue;
+        f32 projectedS, projectedT;
+        f32 *point;
+        s32 visible;
+        Vtx *v;
+        dx = effect->lookup[segment][0];
+        dz = effect->lookup[segment][1];
+        cx = effect->ring.x + effect->ring.radius * dx;
+        cz = effect->ring.z + effect->ring.radius * dz;
+        v = vertices + used;
+        distanceSquared = cx * cx + cz * cz;
+        if (distanceSquared < 10894295.0f)
+            visible = 1;
+        else
+            visible = 0;
+        for (i = 0; i < D_80088820.count; i++) {
+            point = (f32 *)((u8 *)D_80088820.profile + (i << 3));
+            offset = point[0] * effect->ring.amplitude;
+            height = point[1] * effect->ring.amplitude;
+            x = cx + offset * dx;
+            y = (visible ? height : 0.0f) + effect->ring.y;
+            z = cz + offset * dz;
+            v->v.ob[0] = (s32)x;
+            v->v.ob[1] = (s32)y;
+            v->v.ob[2] = (s32)z;
+            projectedS = -((x * 0.039886619896f + z * 0.037137370557f + 110.230064392090f) * 32.0f);
+            projectedT = -((x * 0.054123952985f + z * -0.058144543320f + 50.144290924072f) * 32.0f);
+            v->v.tc[0] = (s32)projectedS;
+            v->v.tc[1] = (s32)projectedT;
+            func_150CCD90(z, &red, &green, &blue);
+            used++;
+            v->v.cn[0] = (u32)red;
+            v->v.cn[1] = (u32)green;
+            v->v.cn[2] = (u32)blue;
+            if (visible)
+                (v++)->v.cn[3] = 255;
+            else
+                (v++)->v.cn[3] = 0;
+        }
+    }
+    /* The last segment repeats direction zero to close the strip. */
+    for (; segment < owner->ring.count; segment++) {
+        s32 next;
+        if (segment + 1 == effect->ring.count)
+            next = 0;
+        else
+            next = segment + 1;
+        {
+            f32 dx, dz, cx, cz, offset, height, x, y, z;
+            f32 distanceSquared;
+            f32 red, green, blue;
+            f32 projectedS, projectedT;
+            f32 *point;
+            s32 visible;
+            Vtx *v;
+            dx = effect->lookup[next][0];
+            dz = effect->lookup[next][1];
+            cx = effect->ring.x + effect->ring.radius * dx;
+            cz = effect->ring.z + effect->ring.radius * dz;
+            v = vertices + used;
+            distanceSquared = cx * cx + cz * cz;
+            if (distanceSquared < 10894295.0f)
+                visible = 1;
+            else
+                visible = 0;
+            for (i = 0; i < D_80088820.count; i++) {
+                point = (f32 *)((u8 *)D_80088820.profile + (i << 3));
+                offset = point[0] * effect->ring.amplitude;
+                height = point[1] * effect->ring.amplitude;
+                x = cx + offset * dx;
+                y = (visible ? height : 0.0f) + effect->ring.y;
+                z = cz + offset * dz;
+                v->v.ob[0] = (s32)x;
+                v->v.ob[1] = (s32)y;
+                v->v.ob[2] = (s32)z;
+                projectedS =
+                    -((x * 0.039886619896f + z * 0.037137370557f + 110.230064392090f) * 32.0f);
+                projectedT =
+                    -((x * 0.054123952985f + z * -0.058144543320f + 50.144290924072f) * 32.0f);
+                v->v.tc[0] = (s32)projectedS;
+                v->v.tc[1] = (s32)projectedT;
+                func_150CCD90(z, &red, &green, &blue);
+                used++;
+                v->v.cn[0] = (u32)red;
+                v->v.cn[1] = (u32)green;
+                v->v.cn[2] = (u32)blue;
+                if (visible)
+                    (v++)->v.cn[3] = 255;
+                else
+                    (v++)->v.cn[3] = 0;
+            }
+        }
+        batch = D_80088820.count * 2;
+        gSPVertex(dl++, effect->buffers[D_800BE9C0] + (used - batch), batch, 0);
+        for (i = 0; i < D_80088820.count - 1; i++) {
+            gSP1Triangle(dl++, i, i + 1, i + D_80088820.count + 1, 0);
+            gSP1Triangle(dl++, i, i + D_80088820.count + 1, i + D_80088820.count, 0);
+        }
+    }
+    return dl;
 }
+
+
 
 typedef struct {
     u32 field00,field04; u16 field08; s16 lifetime;

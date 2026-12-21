@@ -1,5 +1,9 @@
 # Documentation
 
+## Ring renderer - 2026-12-21
+
+[Note 3598](WORKING_NOTES/3598-game-ring-renderer-match-20261221.md) covers `func_150C8DB8`. The 763-word compiler output matches 276 words at their original positions. The linked renderer matches all 767 words after 358 guarded adjustments including four insertions. Production matches 5,483 / 5,510 (99.51%) overall and 4,810 / 4,837 (99.44%) in Game. All 27 remaining differences are in Game.
+
 ## Particle emitter - 2026-12-21
 
 [Note 3597](WORKING_NOTES/3597-game-particle-emitter-match-20261221.md) covers `func_1516DB90`. IDO matches 729 of 762 words directly. Two delay-slot scheduling changes cover 33 guarded words. Production matches 5,482 / 5,510 (99.49%) overall and 4,809 / 4,837 (99.42%) in Game. All 28 remaining differences are in Game.
