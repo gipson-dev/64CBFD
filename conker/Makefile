@@ -550,6 +550,17 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: RETAIL_POOL_CHECK := check_fra
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FB600.c.o: ../tools/check_framebuffer_bounds_150ce200_pool.py ../tools/experiments/game_framebuffer_bounds_150ce200_pool_manifest.json
 
 # Retain the visibility decoder loop export inside its complete C owner.
+# The ray tracer shares one frame across its eight internal jump targets.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_D86A0.c.o: RETAIL_INTERNAL_LABELS := \
+    --internal-label func_150ACB28=func_150AC9C0+0x168 \
+    --internal-label func_150ACB50=func_150AC9C0+0x190 \
+    --internal-label func_150ACBD8=func_150AC9C0+0x218 \
+    --internal-label func_150ACBF8=func_150AC9C0+0x238 \
+    --internal-label func_150ACE08=func_150AC9C0+0x448 \
+    --internal-label func_150ACEC4=func_150AC9C0+0x504 \
+    --internal-label func_150AD264=func_150AC9C0+0x8A4 \
+    --internal-label func_150AD2F4=func_150AC9C0+0x934
+
 # Keep the wave branches and lookup continuations in their enclosing functions.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_D4450.c.o: RETAIL_INTERNAL_LABELS := \
     --internal-label func_150A7068=func_150A6FA0+0xC8 \

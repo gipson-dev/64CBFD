@@ -1,5 +1,9 @@
 # Documentation
 
+## Handwritten ray query - 2026-12-20
+
+[Note 3580](WORKING_NOTES/3580-game-handwritten-ray-query-restoration-20261220.md) restores all 617 words of `func_150AC9C0` and folds eight internal labels into its frame. This removes one false C placeholder from the converted count with no new C credit. Production matches 5,467 / 5,510 (99.22%) overall and 4,794 / 4,837 (99.11%) in Game. All 43 remaining differences are in Game.
+
 ## Rider movement and sound callback - 2026-12-20
 
 [Note 3579](WORKING_NOTES/3579-game-rider-callback-match-20261220.md) records the guarded match for `func_150D7928`. Production matches 5,467 / 5,511 (99.20%) overall and 4,794 / 4,838 (99.09%) in Game. All 44 remaining differences are in Game.
