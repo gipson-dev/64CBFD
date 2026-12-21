@@ -89,7 +89,8 @@ void func_150A7A48(f32 [4][4], f32 [4][4], f32 [4][4]);
 Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
 
 typedef struct {
-    u8 retained00[0x18];
+    u8 maxSpeed, minSpeed, turnTicks, steerTicks;
+    f32 maxBank, maxTilt, retained0C, maxRate, retained14;
     f32 wave, speed, retained20, phase, amplitude, retained2C, outerRadius, innerRadius;
 } VertexWave1517725C;
 extern VertexWave1517725C D_8008D0B0[];
@@ -409,9 +410,249 @@ void func_15175390(s32 count, s32 slot, s32 x, s32 y, s32 z,
     }
 }
 
-s32 func_15175958() {
-    return 0;
+extern f32 D_800A717C, D_800A7180, D_800A7184, D_800A7188;
+extern f32 D_800A7198, D_800A719C, D_800A71A0, D_800A71A4, D_800A71A8;
+extern u8 D_800C35EA, D_800C35E8, D_800DDF60[], D_800D9C50[];
+extern s32 D_800BE9F0, D_800C35B0, D_800D2138;
+extern f32 D_800D9B1C;
+f32 func_150484A0(f32, f32);
+s32 func_150490A8(struct17 *);
+s32 func_1000F3D0(u16);
+void func_1000F91C(u16, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+f32 sqrtf(f32);
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+#pragma intrinsic (sqrtf)
+
+/* Advance a flying particle, including the scripted inward spiral. */
+void func_15175958(Particle15175390 *r) {
+    s32 pad;
+    struct17 dir[1], angles[1];
+    f32 sx, sy, cx, cy, distance, unused[5];
+    struct17 delta;
+    u8 *surface;
+    VertexWave1517725C *cfg;
+    Gfx **row;
+    s32 alpha;
+    f32 dx, dz;
+    s32 range, flags;
+    f32 step;
+    u32 material;
+    u16 sound;
+
+    if (!*(Gfx **)((u8 *)D_800DDE80 + (u32)r->variant * sizeof(ModelRow15176B84)) || !D_800DDF78[r->variant]) {
+        func_1516972C(r);
+        return;
+    }
+    alpha = r->stateF0;
+    if ((r->variant == 8 || r->variant == 9) && D_800BE9F0 == 6 && D_800C35EA && D_800C35E8 == 15) {
+        r->flags &= ~8;
+        if (!D_800C35EA || D_800C35E8 != 15) {
+            func_1516972C(r);
+            return;
+        }
+        if (D_800C35B0 >= 60 && !(r->flags & 0x200)) {
+            r->flags = (r->flags & ~0x4C) | 0x200;
+            dx = r->position[0] - D_800A717C;
+            dz = r->position[2] - D_800A7180;
+            r->fieldB4 = D_800A7184 - func_150484A0(dx, dz);
+            r->angularRate = D_800A7188;
+            r->fieldBC = sqrtf(dx * dx + dz * dz);
+        }
+    }
+    if (!r->stateF1) {
+        if ((r->flags & 8) && !D_800DDF5C[r->slot]) {
+            r->stateF1 = 1;
+        } else if (alpha != 255) {
+            alpha += D_800BE9E4 * 4;
+            if (alpha > 255) alpha = 255;
+            r->stateF0 = alpha;
+        }
+    } else {
+        if (!alpha) {
+            func_1516972C(r);
+            return;
+        }
+        alpha -= D_800BE9E4 * 4;
+        if (alpha < 0) alpha = 0;
+        r->stateF0 = alpha;
+    }
+    row = (Gfx **)((u8 *)D_800DDE80 + (u32)r->variant * sizeof(ModelRow15176B84));
+    cfg = &D_8008D0B0[r->variant];
+    D_800DDF68[r->variant] = 1;
+    sound = r->sound;
+    if (sound) {
+        if (func_1000F3D0(sound)) {
+            func_1000F91C(r->sound, 32000, 0, 0, 0, r->position[0], r->position[1], r->position[2], 1000, 4000);
+        } else {
+            r->sound = 0;
+        }
+    }
+    /* Turn back outside the outer radius and away inside the exclusion zone. */
+    flags = r->flags;
+    if (flags & 4) {
+        range = func_150AD960(r->position[0], r->position[2], r->sourceX, r->sourceZ);
+        /* Reuse flags as the half-turn request for this correction. */
+        if ((r->flags & 0x10) && range < r->innerRadius) {
+            flags = 1;
+        } else {
+            flags = 0;
+        }
+        if (range > r->outerRadius || flags) {
+            delta.unk0 = r->sourceX - r->position[0];
+            delta.unk8 = r->position[2] - r->sourceZ;
+            range = func_150490A8(&delta);
+            if (flags) range += 128;
+            if (range >= 256) range -= 256;
+            r->fieldE0 = range * 1.40625f;
+            r->fieldDC = cfg->steerTicks;
+            r->state91 = 3;
+        }
+        if (r->state91 == 3) {
+            step = D_800BE9E4 * 0.5f;
+            if (r->fieldE0 < r->heading) step = -step;
+            if (fabsf(r->fieldE0 - r->heading) >= 180.0f) step = -step;
+            if ((step > 0 && r->angularRate < 0) || (step < 0 && r->angularRate > 0)) {
+                r->state91 = 2;
+            } else {
+                r->angularRate += step;
+            }
+        }
+        if (r->state91 == 2) {
+            if (r->angularRate != 0) {
+                if (r->angularRate > 0) {
+                    r->angularRate -= D_800BE9E4 * 0.5f;
+                    if (r->angularRate < 0) r->angularRate = 0;
+                } else {
+                    r->angularRate += D_800BE9E4 * 0.5f;
+                    if (r->angularRate > 0) r->angularRate = 0;
+                }
+            }
+            r->fieldDC -= D_800BE9E4;
+            if (r->fieldDC <= 0) {
+                r->fieldE0 = func_150ADA20() % 360U;
+                r->fieldDC = cfg->turnTicks;
+                r->state91 = 3;
+            }
+        }
+        if (fabsf(r->angularRate) > cfg->maxRate) {
+            r->angularRate = r->angularRate > 0 ? cfg->maxRate : -cfg->maxRate;
+        }
+    }
+    if (r->flags & 0x80) {
+        r->groundHeight = func_1510F8D8(r->position[0], r->position[1], r->position[2], &surface);
+
+        if (surface) {
+            range = surface - D_800DBE3C;
+            material = D_800DBE5C[range / 12];
+        } else {
+            material = 0;
+        }
+        r->surfaceFlags = material;
+    }
+    if (r->flags & 0x40) {
+        if (r->fieldDE >= 0) {
+            r->fieldDE -= D_800BE9E4;
+            if (r->fieldDE <= 0) {
+                r->fieldDE = -1;
+                r->targetHeight = (f32)(func_150ADA20() % (u32)r->verticalRange) + r->sourceY;
+                r->fieldB4 = r->position[1] < r->targetHeight ? -1.0f : 1.0f;
+            } else if (r->tilt > 0) {
+                r->fieldB4 = -1;
+            } else if (r->tilt < 0) {
+                r->fieldB4 = 1;
+            }
+        } else if ((r->fieldB4 > 0 && r->position[1] < r->targetHeight) ||
+                   (r->fieldB4 < 0 && r->position[1] > r->targetHeight)) {
+            r->fieldDE = 120;
+            r->fieldB4 = -r->fieldB4;
+        }
+    }
+    /* These variants use lifetime and mode as speed and speed delta. */
+    if (!(r->flags & 0x200)) {
+        r->tilt += r->fieldB4;
+        r->tilt = r->tilt < -cfg->maxTilt ? -cfg->maxTilt : r->tilt > cfg->maxTilt ? cfg->maxTilt : r->tilt;
+        if (fabsf(r->angularRate) > 0.2f) {
+            r->heading += r->angularRate;
+            if (r->heading < 0) r->heading += 360;
+            else if (r->heading >= 360) r->heading -= 360;
+            if (!(r->flags & 0x20)) {
+                r->fieldBC = -r->angularRate;
+                r->fieldB0 += r->fieldBC;
+                r->fieldB0 = r->fieldB0 < -cfg->maxBank ? -cfg->maxBank :
+                             r->fieldB0 > cfg->maxBank ? cfg->maxBank : r->fieldB0;
+            }
+        } else {
+            if (r->fieldB0 > 0) r->fieldBC = -1;
+            else if (r->fieldB0 < 0) r->fieldBC = 1;
+            r->fieldB0 += r->fieldBC;
+            if (fabsf(r->fieldB0) < 0.2f) r->fieldB0 = 0;
+        }
+        r->lifetime += r->mode;
+        r->lifetime = r->lifetime < cfg->minSpeed ? cfg->minSpeed :
+                      r->lifetime > cfg->maxSpeed ? cfg->maxSpeed : r->lifetime;
+    }
+    flags = r->flags;
+    /* Change models only near the center of the wing stroke. */
+    if (!(flags & 1)) {
+        if (r->tilt >= 0) {
+            if (row[1] == r->model && cfg->wave < cfg->retained20 && cfg->wave > -cfg->retained20)
+                r->model = row[2];
+        } else if (row[2] == r->model && cfg->wave < cfg->retained20 && cfg->wave > -cfg->retained20) {
+            r->model = row[1];
+        }
+    }
+    flags = r->flags;
+    if (flags & 0x200) {
+        /* In spiral mode fieldB4 is the azimuth and fieldBC is the radius. */
+        step = D_800BE9E4;
+        r->fieldB4 += r->angularRate * step;
+        r->angularRate += 0.00519f;
+        if (r->angularRate > 0.14999999f) r->angularRate = 0.14999999f;
+        r->fieldBC -= D_800A7198 * step;
+        if (r->fieldBC < 60) r->fieldBC = 60;
+        sx = func_150AD78C(r->fieldB4);
+        cx = func_150AD780(r->fieldB4);
+        r->position[0] = r->fieldBC * cx + D_800A719C;
+        r->position[2] = r->fieldBC * sx + D_800A71A0;
+        r->position[1] -= 100.0f / ((r->fieldBC - 60.0f) + 4.0f);
+        if (r->position[1] < D_800A71A4 || !D_800C35EA || D_800C35E8 != 15) {
+            func_1516972C(r);
+            return;
+        }
+    } else {
+        angles->unk0 = r->tilt * D_800A71A8;
+        angles->unk4 = r->heading * D_800A71A8;
+        angles->unk8 = r->fieldB0 * D_800A71A8;
+        sx = func_150AD78C(angles->unk0);
+        sy = func_150AD78C(angles->unk4);
+        cx = func_150AD780(angles->unk0);
+        cy = func_150AD780(angles->unk4);
+        dir->unk0 = cx * sy;
+        dir->unk4 = -sx;
+        dir->unk8 = cx * cy;
+        distance = r->lifetime * D_800BE9E4;
+        r->position[0] += dir->unk0 * distance;
+        r->position[1] += dir->unk4 * distance;
+        r->position[2] += dir->unk8 * distance;
+    }
+    if (r->retained00[0] == 19 && !D_800DDF60[r->slot]) {
+        func_10010F88(16, 32767, func_150ADA20() & 127, 0, 0,
+                      r->position[0], r->position[1], r->position[2], 500, 4000);
+        D_800DDF60[r->slot] = (func_150ADA20() & 63) + 30;
+    }
+    if ((r->flags & 2) &&
+        func_1510AEE0(D_800D9C10, r->position[0], r->position[1], r->position[2],
+                      D_800D9B20, D_800D9B1C, D_800D35E0, D_800D35E4, 0, 0) &&
+        (D_800D2138 != 1 ||
+         func_1510AEE0(D_800D9C50, r->position[0], r->position[1], r->position[2],
+                       D_800D9B20, D_800D9B1C, D_800D35E0, D_800D35E4, 0, 0))) {
+        func_1516972C(r);
+    }
 }
+
+
 
 /* Start a nearby particle rising, idle its tilt, and steer it toward its target height. */
 void func_1517685C(Particle15175390 *record) {

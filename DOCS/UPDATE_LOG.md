@@ -1,5 +1,9 @@
 # Update Log
 
+## Particle flight - 2026-12-21
+
+[Note 3607](WORKING_NOTES/3607-game-particle-flight-match-20261221.md) covers `func_15175958`. Production matches all 961 words. Overall, 5,492 / 5,510 functions match (99.67%). Game has 4,819 / 4,837 matches (99.63%) and all 18 remaining differences.
+
 ## Radar display list - 2026-12-21
 
 [Note 3606](WORKING_NOTES/3606-game-radar-display-list-match-20261221.md) covers `func_15093B58`. Production matches all 858 slot words including three trailing padding words. Overall, 5,491 / 5,510 functions match (99.66%). Game has 4,818 / 4,837 matches (99.61%) and all 19 remaining differences.
