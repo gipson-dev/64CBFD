@@ -1,5 +1,9 @@
 # Update Log
 
+## Player jump and swim input - 2026-12-21
+
+[Note 3612](WORKING_NOTES/3612-game-player-jump-input-match-20261221.md) covers `func_1505F298`. The production build matches all 1,137 words with 201 checked ledger rows. Overall, 5,496 / 5,510 functions match (99.75%), including 4,823 / 4,837 in Game (99.71%). All 13 remaining differences are in Game.
+
 ## Dialogue window renderer - 2026-12-21
 
 [Note 3611](WORKING_NOTES/3611-game-dialogue-window-match-20261221.md) covers `func_1516B6BC`. The production build matches all 1,135 words with 461 checked ledger rows. Overall, 5,496 / 5,510 functions match (99.75%), including 4,823 / 4,837 in Game (99.71%). All 14 remaining differences are in Game.

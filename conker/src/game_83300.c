@@ -49,7 +49,7 @@ u8 *func_1505ED34(void);
 struct127 *func_1505EEF4(s32);
 struct127 *func_1505EFD0(s32);
 void func_1505F188(struct127 *object);
-s32 func_1505F298();
+void func_1505F298(struct127 *, OSContPad *);
 void func_1506045C(struct127 *, u32, u32, f32, s32);
 void func_15060BE0(struct127 *);
 void func_15060D54(struct127 *);
@@ -1933,10 +1933,369 @@ void func_1505F188(struct127 *object) {
     *(s16 *)((u8 *)object + 0x19A) = 0;
     *(s16 *)((u8 *)object + 0x19C) = 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505F298.s. */
-s32 func_1505F298() {
-    return 0;
+void func_15060A30(s32, struct127 *);
+s32 func_1506E46C(s32, s32, s32);
+void func_151AE264(struct127 *);
+void func_151C6EA0(void *, u8, s32);
+s32 func_1000EFB4(struct57 *, s32, s32 *, struct11 *, s32, s32 *, u16 *);
+extern u8 D_80099428[];
+extern f32 D_80099634, D_80099638, D_8009963C, D_80099640, D_80099644, D_80099648;
+extern f32 D_8009964C, D_80099650, D_80099654, D_80099658, D_8009965C, D_80099660;
+extern f32 D_80099664, D_80099668, D_8009966C, D_80099670, D_80099674, D_80099678;
+extern f32 D_8009967C, D_80099680, D_80099684, D_80099688;
+#define MOTION_BYTE(offset) (((u8 *)actor->unk31C)[offset])
+#define MOTION_SIGNED(offset) (((s8 *)actor->unk31C)[offset])
+
+/* Resolve swim, ledge, jump and airborne spin input for the current player. */
+void func_1505F298(struct127 *actor, OSContPad *pad) {
+    /* Retail reuses sp+0x8C when water mode is neither 0 nor 1.
+     * Only the matching IDO build retains that stack dependency. */
+#if defined(__sgi) && !defined(__GNUC__)
+    s32 animation;
+#else
+    s32 animation = 0;
+#endif
+    s32 sound;
+    f32 rate;
+    f32 offset;
+    f32 blend;
+    f32 speed;
+    u8 wasAirborne = ((volatile struct127 *)actor)->unk31C->unk31;
+    f32 height;
+    struct126 *state;
+    s32 buttons;
+    volatile s32 reserved64; /* Preserve the linked-actor spill slots. */
+    s32 linked;
+    s32 detach;
+    u8 jump;
+
+    blend = 0.0f;
+    sound = 0;
+    rate = 1.0f;
+    if (actor->stunned || !actor->health) {
+        actor->target_speed = 0.0f;
+        return;
+    }
+    if (*(s16 *)((u8 *)actor->unk31C + 0x46) > 0 || actor->unk31C->unk36 >= 100 || actor->unk31C->unk6B)
+        return;
+    height = actor->unk28;
+    if (actor->unk31C->unk4E == 2) height = actor->unk28 - 150.0f;
+    else if (MOTION_BYTE(0x4F) == 2) height = 0.0f;
+    else if (actor->y_velocity > 0.0f) height += 50.0f;
+    if (actor->unk110) buttons = pad->button & ~0x2000;
+    else buttons = pad->button;
+
+    if (actor->in_water && !MOTION_BYTE(0x95) && actor->unk84.uh != 0x262) {
+        if (actor->in_water == 1) {
+            animation = 0;
+            blend = 2.0f;
+            if ((D_800CC288 & 0x8000) && (D_800BE9F0 != 0x29 || (s16)actor->unk31C->unk8 <= 0) &&
+                actor->unk118 - 60.0f - 30.0f < actor->y_position) {
+                func_15052408(actor);
+                actor->unk31C->unk31 = 0;
+                animation = 0x32;
+                blend = 0.0f;
+                if (MOTION_BYTE(0x7B) != 7 && MOTION_BYTE(0x7B) != 8) actor->unk31C->unk31 = 1;
+                actor->unk76 = actor->unk7A = actor->unk78 = actor->unk31C->unk4C;
+                if (actor->unk31C->unk68 && ((actor->unk76 - actor->unk31C->unk68 + 0x4000) & 0x8000)) {
+                    actor->xz_velocity = 0.0f;
+                    actor->disable_run = 255;
+                }
+                actor->unkAE = 12;
+                actor->y_velocity = 46.0f;
+                actor->gravity = D_80099634;
+                actor->unk81 = 2;
+                actor->unk83 = 0;
+            }
+            actor->target_speed = 0.0f;
+            if ((D_800CC288 & 0x4000) && !(pad->button & 0x10) && MOTION_SIGNED(0x22) < 105)
+                MOTION_SIGNED(0x22) = 15;
+            if (((actor->xz_velocity > 2.0f && MOTION_BYTE(0x21)) ||
+                 (!MOTION_BYTE(0x21) && (MOTION_SIGNED(0x22) > 0 || (!(pad->button & 0x10) && (pad->button & 0x4000))))) &&
+                animation != 0x32) {
+                blend = 9.0f;
+                actor->unk83 = 0;
+                if (actor->unk118 - 60.0f < actor->y_position) {
+                    rate = D_80099638;
+                    animation = 0x22;
+                    actor->target_speed = 15.0f;
+                } else {
+                    rate = D_8009963C;
+                    animation = 0xCE;
+                    actor->target_speed = 23.0f;
+                }
+            }
+        }
+        if (!animation) {
+            blend = 10.0f;
+            rate = D_80099640;
+            animation = 0xD1;
+            if (actor->unk118 - actor->y_position < 70.0f) {
+                animation = 0xCC;
+                rate = D_80099644;
+            }
+            actor->target_speed -= D_80099648;
+            if (actor->target_speed < 0.0f) actor->target_speed = 0.0f;
+        }
+        if (actor->in_water && actor->unk13C) {
+            blend = 7.0f;
+            animation = 0xCB;
+        }
+        if (actor->unk31C->unk11A || (actor->unk31C->unk78 && actor->unk31C->unk78 != 0x27))
+            func_1506045C(actor, 0, 0, height, 1);
+        if (animation) func_1505E650(actor, animation, rate, blend, 0.0f, 0.0f, 0);
+        return;
+    }
+    /* A ledge transition can consume input before the ground jump. */
+    if (actor->unk137 == 1) {
+        animation = 0;
+        if (!MOTION_BYTE(0x53)) {
+            if (pad->stick_y > 50) {
+                rate = D_8009964C;
+                actor->unk31C->unk54 = 12;
+                animation = 0xEA;
+                actor->unk137 = 0;
+                actor->disable_run = 16;
+                actor->unk81 = 1;
+                actor->gravity = 5.0f;
+                actor->y_velocity = 48.0f;
+            } else if (pad->stick_y < -50) {
+                animation = 0x38;
+                actor->unk137 = 0;
+                actor->gravity = 3.5f;
+            }
+        }
+        if ((D_800CC288 & 0x8000) || actor->unk31C->unk84) {
+            actor->unk137 = 2;
+            animation = 0x40;
+            rate = 3.0f;
+        }
+        if (animation) {
+            func_1505E650(actor, animation, rate, 4.0f, 0.0f, 0.0f, 0);
+            return;
+        }
+    }
+
+    linked = 0;
+    detach = 0;
+    animation = 0;
+    /* The actor slot is one-based. Detach only for the supported IDs. */
+    if (actor->unk65) {
+        s32 id = D_800CBFA8[actor->unk65 * 0x32C];
+        if ((id == 0x28 && D_800BE9F0 != 0x23) || id == 0x8A || id == 0x23) {
+            linked = id + 1;
+            detach = 1;
+        }
+    }
+    if (linked || height <= 0.0f || actor->unk31C->unk55) {
+        actor->unk137 = 0;
+        jump = 0;
+        offset = 0.0f;
+        if ((D_800CC288 & 0x8000) && actor->unk31C->unk11A != 1 && actor->unk31C->unk11A != 3 &&
+            (linked || (actor->unk13C < 100 && !actor->disable_jump && actor->disable_run != 255))) {
+            offset = 15.0f;
+            jump = 1;
+            actor->unk100 &= 0xFE;
+            if (detach) func_1506160C(actor, 1, 255, 0, 0);
+            if (MOTION_BYTE(0x17)) {
+                offset = 0.0f;
+                animation = 0x279;
+                rate = 1.25f;
+                actor->unk84.uh = 0;
+                actor->disable_jump = 10;
+                actor->disable_run = 255;
+                actor->unk83 = 255;
+            } else if ((s16)actor->unk31C->unk8) {
+                actor->unk83 = 255;
+                actor->disable_run = 255;
+                jump = 0;
+                func_1505E650(actor, 0x43, 1.3f, 2.0f, 0.0f, 0.0f, 0);
+            } else if (MOTION_BYTE(0x1A)) {
+                animation = 0x32;
+                offset = 0.0f;
+                actor->disable_run = 255;
+                actor->unk81 = 1;
+                actor->y_velocity = 47.0f;
+                actor->gravity = 6.0f;
+            } else if (!(buttons & 0x2000) || MOTION_BYTE(0x7B) == 7 || MOTION_BYTE(0x7B) == 8) {
+                if (actor->disable_run) {
+                    actor->disable_run = 0;
+                    actor->unk7A = actor->unk76 = actor->unk31C->unk4C;
+                }
+                animation = 0x32;
+                if (actor->xz_velocity < 9.0f) {
+                    offset = 0.0f;
+                    actor->unk31C->unk31 = 1;
+                } else {
+                    rate = D_80099650;
+                    actor->unk31C->unk31 = 2;
+                    animation = 0x37;
+                    if (actor->unk31C->unk78 == 0x21) {
+                        animation = 0x19E;
+                        rate = D_80099654;
+                    }
+                }
+                if (MOTION_BYTE(0x7B) == 7 || MOTION_BYTE(0x7B) == 8) actor->unk31C->unk31 = 0;
+                if (actor->unk31C->unk4E == 1) actor->y_velocity = 40.0f;
+                else actor->y_velocity = 59.0f;
+                if (actor->unk31C->unk4E == 2) {
+                    actor->y_velocity = 80.0f;
+                    sound = 0x7E2;
+                }
+                actor->gravity = 4.0f;
+                if ((actor->unk184 & 31) == 12) actor->y_velocity *= D_80099658;
+                if ((actor->unk184 & 31) == 19) {
+                    animation = 0x32;
+                    actor->y_velocity *= D_8009965C;
+                }
+                if (D_800CC27C) actor->unk81 = 0x82;
+                else actor->unk81 = 2;
+            } else {
+                speed = actor->xz_velocity;
+                if (!D_800CC27C) actor->unk81 = 1;
+                else actor->unk81 = 0x81;
+                offset = 0.0f;
+                rate = D_80099660;
+                actor->disable_run = 23;
+                actor->unk83 = 100;
+                animation = 0xEB;
+                if (D_800CC27C) {
+                    actor->xz_velocity = speed;
+                    actor->y_velocity *= D_80099664;
+                    actor->gravity = D_80099668;
+                }
+            }
+        }
+        if (jump) {
+            if (sound && func_1506E46C((s32)actor, (s32)&sound, 1)) func_15060A30(sound, actor);
+            wasAirborne = 0;
+            if (linked) {
+                actor->xz_velocity = 20.0f;
+                if (linked == 0x29) func_15052F58(actor->unk65 - 1, 14);
+                else if (linked == 0x8B) {
+                    func_15052F58(actor->unk65 - 1, 5);
+                    actor->xz_velocity = 30.0f;
+                    if (D_800BE616) {
+                        actor->unk7A = 0x3000;
+                        if (actor->z_position > 0.0f) actor->unk7A = 0xB000;
+                    }
+                } else if (linked == 0x24) {
+                    func_15052F58(actor->unk65 - 1, 14);
+                    actor->xz_velocity = 27.0f;
+                }
+                actor->unk31C->unk30 = 0;
+                actor->immune = 20;
+                actor->unk76 = actor->unk7A + 0x1200;
+                actor->unk65 = 0;
+                actor->disable_run = 255;
+                actor->y_velocity = 30.0f;
+                actor->unk31C->unk31 = 0;
+            }
+            sound = 0;
+            actor->unk31C->unk55 = 0;
+            if (actor->unk31C->unk4E) actor->unkA9 = 5;
+            if (animation != 0xEB && animation != 0x279) {
+                actor->unk83 = 0;
+                actor->unk28 = 80.0f;
+            }
+            if (actor->unk31C->unk4E != 2)
+                func_1505E650(actor, animation, rate, 2.0f, offset, 0.0f, 0);
+            height = 25.0f;
+            actor->unkB8 = 0.0f;
+            actor->unk110 = 0;
+            actor->unk100 &= 0x53;
+        }
+        animation = 0;
+    }
+    func_1506045C(actor, buttons, D_800CC288, height, 0);
+    blend = 2.0f;
+    /* Dispatch can replace the motion state. Read the current pointer. */
+    state = actor->unk31C;
+    if ((MOTION_BYTE(0x98) || (u8)state->unk95) && !actor->disable_jump && (D_800CC288 & 0x8000)) {
+        actor->unk76 = actor->unk7A = actor->unk31C->unk4C;
+        actor->unk31C->unk31 = 1;
+        actor->unk80 = 10;
+        actor->unk83 = 0;
+        actor->unk100 |= 8;
+        actor->disable_run = 0;
+        actor->unk100 &= 0xDE;
+        animation = 0x37;
+        rate = D_8009966C;
+        if (!actor->in_water) {
+            actor->y_velocity = 40.0f;
+            actor->gravity = D_80099670;
+        }
+        actor->xz_velocity = actor->unk44 * D_80099674 + 15.0f;
+        if (actor->unk44 < 4.0f) actor->unk76 = actor->unk7A = actor->unk76 + 0x8000;
+        actor->unk31C->unk95 = 0;
+        actor->unk31C->unk97 = 0;
+        if (MOTION_BYTE(0x98)) func_151AE264(actor);
+        actor->unk31C->unk54 = 0;
+    } else if ((D_800CC288 & 0x8000) && !actor->unk31C->unk4E &&
+               actor->unk84.uh != 0x3B && actor->unk84.uh != 0x3C &&
+               !actor->unk137 && !actor->unk13C && !MOTION_BYTE(0x95) && !actor->unk31C->unk31 &&
+               height > 55.0f && actor->unk118 != D_80099678 && actor->unk118 - actor->unk180 > 100.0f) {
+        actor->unk81 = 1;
+        actor->disable_run = 120;
+        actor->unk137 = 0;
+        animation = 0x3B;
+        actor->gravity = 6.0f;
+        actor->unk1CC = actor->y_position;
+    }
+    /* Start or sustain the tail spin, then cap the falling speed. */
+    if (!D_800BE616 && wasAirborne && !actor->in_water && actor->unk13C < 101 &&
+        actor->id != 150 && actor->unk31C->unk31 && !actor->unk31C->unk4E) {
+        if (actor->unk31C->unk31 < 3) {
+            if ((D_800CC288 & 0x8000) && actor->unk28 > 1.0f) {
+                actor->xz_velocity *= D_8009967C;
+                blend = 6.0f;
+                animation = 0xE9;
+                actor->unk31C->unk31 = 3;
+                actor->y_velocity = 0.0f;
+                actor->unk81 = 1;
+                actor->gravity = 1.0f;
+                actor->unk1CC = actor->y_position;
+                if (actor->unk84.uh != 0xE9) {
+                    func_100109D0(actor);
+                    func_1000FA64(0x61E, actor->x_position, actor->y_position, actor->z_position, 0x7FFF,
+                                  500, 200, (s32)func_1000EFB4, actor, (s32)D_80099428, 0, 0);
+                    func_151C6EA0(actor, 255, 1);
+                }
+            }
+        } else {
+            actor->unk31C->unk31 += D_800BE9A0;
+            if (actor->unk31C->unk31 < 13) actor->y_velocity = 8.0f;
+            if (actor->unk31C->unk31 < 17) actor->animation_speed += 0.25f;
+            else actor->animation_speed += (D_80099680 - actor->animation_speed) * D_80099684;
+            rate = actor->animation_speed;
+            animation = 0xE9;
+            MOTION_BYTE(0x3C) = 6;
+            if ((!(pad->button & 0x8000) && actor->unk31C->unk31 >= 19) || actor->unk31C->unk31 >= 62) {
+                actor->disable_run = 255;
+                actor->unk100 = 0x55;
+                actor->unk31C->unk31 = 0;
+                actor->gravity = 4.5f;
+                func_1506AF74();
+                animation = 0;
+            } else {
+                actor->unk80 = 1;
+                actor->unkAA = 75;
+                actor->unk83 = 1;
+                if (actor->y_velocity < -8.0f) actor->y_velocity = -8.0f;
+            }
+        }
+    }
+    if (animation) func_1505E650(actor, animation, rate, blend, 0.0f, 0.0f, 0);
+    if (sound) func_15060A30(sound, actor);
+    if ((actor->unk81 & 7) == 2 && !(pad->button & 0x8000)) {
+        actor->unk81--;
+        actor->gravity = D_80099688;
+    }
 }
+#undef MOTION_BYTE
+#undef MOTION_SIGNED
+
+
 /* Dispatch the actor's selected state, preserving the recursive overlay. */
 void func_1506045C(struct127 *actor, u32 buttons, u32 flags, f32 height, s32 secondary) {
     s32 stunned;
