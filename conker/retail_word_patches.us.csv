@@ -77014,3 +77014,207 @@ game_30E90,func_150039E0,0xB30,0x55800009,0x55A00009,-,-,Normalize scene loader 
 game_30E90,func_150039E0,0xB40,0x8E6D0000,0x8E6E0000,-,-,Normalize scene loader registers and instruction scheduling,,,false
 game_30E90,func_150039E0,0xB48,0x01B5C021,0x01D5C821,-,-,Normalize scene loader registers and instruction scheduling,,,false
 game_30E90,func_150039E0,0xB4C,0xA3020072,0xA3220072,-,-,Normalize scene loader registers and instruction scheduling,,,false
+game_77AD0,func_15051558,0x2C,0xE7AC0090,0xA3A00087,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x38,0xA3A00087,0xE7AC0090,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x50,0x15C002A0,0x15C002A1,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x3BC,0x11E20031,0x104F0031,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x404,0x92180110,0x92190110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x40C,0x92180110,0x92190110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x414,0x5701000B,0x5721000B,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x41C,0x92190089,0x92090089,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x428,0x13210002,0x11210002,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x484,0x3C090000,0x3C0A0000,R_MIPS_HI16:D_800CC27C,R_MIPS_HI16:D_800CC27C,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x488,0x91290000,0x914A0000,R_MIPS_LO16:D_800CC27C,R_MIPS_LO16:D_800CC27C,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x490,0x5120007A,0x5140007A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x4A4,0x3C0A0000,0x3C0B0000,R_MIPS_HI16:D_800BE9A0,R_MIPS_HI16:D_800BE9A0,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x4BC,0x914A0000,0x916B0000,R_MIPS_LO16:D_800BE9A0,R_MIPS_LO16:D_800BE9A0,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x4C8,0x254B0008,0x256C0008,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x4CC,0xA20B008A,0xA20C008A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x50C,0x240C0001,0x240D0001,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x510,0xA10C0000,0xA10D0000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x514,0x920D0110,0x920E0110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x518,0x318E00FF,0x31AF00FF,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x51C,0x000E7880,0x000FC080,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x520,0x15A0004F,0x15C0004F,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x528,0x002F0821,0x00380821,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x530,0x93AB0087,0x93AC0087,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x53C,0x0062C023,0x0062C823,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x540,0x0018CA03,0x00194A03,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x544,0x27290030,0x252A0030,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x548,0x312A00FF,0x314B00FF,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x54C,0x29410060,0x29610060,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x560,0x240C0003,0x240D0003,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x584,0x11600005,0x11800005,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x588,0x00626823,0x00627023,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x590,0xA20C0110,0xA20D0110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x59C,0x000D7203,0x000E7A03,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5A0,0x25CF0058,0x25F80058,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5A4,0x31F800FF,0x331900FF,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5A8,0x2B0100B0,0x2B2100B0,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5B4,0x24190001,0x24090001,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5B8,0xA2190110,0xA2090110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5C4,0x24090002,0x240A0002,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5C8,0xA2090110,0xA20A0110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5CC,0x920A0104,0x920B0104,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5D0,0x5540002A,0x5560002A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5D8,0x920B013C,0x920C013C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5DC,0x55600027,0x55800027,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5E4,0x920C0089,0x920D0089,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5EC,0x51810023,0x51A10023,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5F4,0x920D0083,0x920E0083,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x5F8,0x29A100FA,0x29C100FA,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x620,0x906E0120,0x906F0120,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x624,0x55C00015,0x55E00015,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x62C,0x906F019B,0x9078019B,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x638,0x55E00010,0x57000010,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x660,0x91180000,0x91190000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x668,0x0018C880,0x00194880,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x66C,0x00390821,0x00290821,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x680,0x26090168,0x260A0168,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x684,0xAFA90010,0xAFAA0010,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6A0,0xC602016C,0xC600016C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6A4,0xC60C0170,0xC6020170,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6AC,0x46028101,0x46008101,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6B0,0xC4200000,0xC42C0000,R_MIPS_LO16:D_80099310,R_MIPS_LO16:D_80099310,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6B4,0x920A0110,0x920B0110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6B8,0x460C8201,0x46028201,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6BC,0x46002182,0x460C2182,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6C4,0x46004102,0x460C4102,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6C8,0x46061280,0x46060280,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6CC,0x46046180,0x46041180,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6D4,0x1140005A,0x1160005A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x6FC,0x8E0B031C,0x8E0C031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x704,0x3C0F0000,0x3C180000,R_MIPS_HI16:D_800CC27C,R_MIPS_HI16:D_800CC27C,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x708,0xA562003E,0xA582003E,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x728,0x8E0C031C,0x8E0D031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x730,0x9182011A,0x91A2011A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x740,0x3C0D0000,0x3C0E0000,R_MIPS_HI16:D_800BE9A0,R_MIPS_HI16:D_800BE9A0,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x744,0x91AD0000,0x91CE0000,R_MIPS_LO16:D_800BE9A0,R_MIPS_LO16:D_800BE9A0,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x748,0x25AE0001,0x25CF0001,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x74C,0xA20E0083,0xA20F0083,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x750,0x91EF0000,0x93180000,R_MIPS_LO16:D_800CC27C,R_MIPS_LO16:D_800CC27C,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x754,0x55E0003B,0x5700003B,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x75C,0x92180110,0x92190110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x764,0x5701002F,0x5721002F,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x770,0x8E19031C,0x8E09031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x77C,0xA722003E,0xA522003E,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x7B4,0x92090104,0x920A0104,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x7C0,0x15200015,0x15400015,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x7E8,0x960B0076,0x960C0076,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x7EC,0x920E0100,0x920F0100,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x7F4,0x396D8000,0x398E8000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x7F8,0x240A001E,0x240B001E,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x7FC,0x35CF0020,0x35F80020,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x808,0xA20A008A,0xA20B008A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x80C,0xA60D0076,0xA60E0076,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x810,0xA60D007A,0xA60E007A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x814,0xA20F0100,0xA2180100,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x860,0x8E0E031C,0x8E0F031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x888,0x8E0E031C,0x8E0F031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x88C,0x8C780004,0x8C790004,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x890,0x1700001C,0x1720001C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x898,0x92190110,0x92090110,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x89C,0x3049000F,0x304A000F,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x8A4,0x17200017,0x15200017,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x8AC,0x11210015,0x11410015,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x8E0,0x8E0A031C,0x8E0B031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x8E8,0xC54A0000,0xC56A0000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x92C,0x8E0B031C,0x8E0C031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x930,0x916C004E,0x918D004E,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x934,0x318D000F,0x31AE000F,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x938,0x15A10007,0x15C10007,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x958,0x8E0E031C,0x8E0F031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x960,0x91CF004E,0x91F8004E,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x964,0x15E10053,0x17010053,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x96C,0x44816000,0x44811000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x970,0xC6000020,0x3C0140C0,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x974,0x3C0140C0,0xC6000020,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x978,0x44813000,0xC6040054,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x97C,0x460C003C,0x44813000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x980,0xC6040054,0x4602003C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x988,0x3C010000,0x46062302,R_MIPS_HI16:D_80099328,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x98C,0x46062082,0xC7A40090,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x994,0xC7A40090,0x3C010000,-,R_MIPS_HI16:D_80099328,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x998,0x460C4281,0x46024281,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9B4,0x3C0D0000,0x3C180000,R_MIPS_HI16:D_800BE616,R_MIPS_HI16:D_800BE616,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9C8,0xC60C00C4,0xC60200C4,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9D0,0x00045040,0x00046840,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9D8,0x30580004,0x304A0004,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9DC,0x2702FFFE,0x2542FFFE,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9E0,0x0002CC00,0x00025C00,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9E4,0x00194C03,0x000B6403,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9E8,0x012A0019,0x018D0019,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9EC,0x44815000,0x44813000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9F4,0xE7AA008C,0xE7A6008C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0x9FC,0x00025C00,0x00027400,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA00,0x000B1403,0x000E1403,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA04,0x44822000,0x44825000,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA0C,0x468021A0,0x46805120,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA10,0x46061080,0x46046300,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA14,0xC60C00C4,0xC60200C4,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA20,0x46006305,0x46001085,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA24,0x460C403C,0x4602403C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA34,0x91AD0000,0x93180000,R_MIPS_LO16:D_800BE616,R_MIPS_LO16:D_800BE616,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA38,0x55A00013,0x57000013,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA40,0x920E01CA,0x921901CA,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA44,0x51C00010,0x53200010,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA4C,0x846F0024,0x84690024,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA50,0x3C18FF02,0x3C0AFF02,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA54,0x37180146,0x354A0146,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA58,0x15E0000A,0x1520000A,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA60,0xAC380000,0xAC2A0000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA68,0xE7A20050,0xE7AC0054,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA6C,0x8E09031C,0x8E0C031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA70,0xC7A20050,0xC7AC0054,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA74,0x24190001,0x240B0001,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA78,0xA5390024,0xA58B0024,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA7C,0xC60C00C4,0xC60200C4,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA80,0x46006305,0x46001085,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xA90,0x460A603C,0x460A103C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xAA0,0x8E0A031C,0x8E0D031C,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xAA4,0xA5400024,0xA5A00024,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xAAC,0x46022180,0x460C2180,-,-,Normalize movement and tilt register allocation and instruction scheduling,,,false
+game_77AD0,func_15051558,0xACC,0x1000002E,0xE60800B8,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAD0,0xE60800B8,0x1000002E,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAD4,0xC60A0118,0xC60000C4,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAD8,0x44812000,0xC60A0118,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xADC,0xC6080018,0x44812000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAE0,0x3C0140C0,0xC6080018,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAE4,0x46045181,0x3C0140C0,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAE8,0x44812000,0x46045181,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAEC,0xC60A003C,0x44812000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAF0,0x3C01437A,0xC60A003C,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAF4,0x46083081,0x3C01437A,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAF8,0x46045182,0x46083081,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xAFC,0x44814000,0x46045182,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB00,0x3C010000,0x44814000,R_MIPS_HI16:D_8009932C,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB04,0x260B0168,0x3C010000,-,R_MIPS_HI16:D_8009932C,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB08,0x46061080,0x46006386,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB0C,0x4602403C,0x260E0168,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB10,0x00000000,0x46061080,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB14,0x45000005,0x4602403C,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB1C,0x3C014020,0x45000005,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB20,0x44811000,0x00000000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB24,0x10000005,0x3C014020,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB28,0xC60000B8,0x44811000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB2C,0xC42A0000,0x10000005,R_MIPS_LO16:D_8009932C,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB30,0x460A1082,0xC60000B8,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB34,0x00000000,0xC42A0000,-,R_MIPS_LO16:D_8009932C,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB38,0xC60000B8,0x460A1082,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB3C,0x3C01420C,0x00000000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB40,0x44812000,0xC60000B8,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB44,0x46000005,0x3C01420C,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB48,0x4604003C,0x44812000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB4C,0x00000000,0x46000005,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB50,0x4502000A,0x4604003C,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB54,0x44806000,0x00000000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB58,0x4602603C,0x45000009,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB60,0x45020006,0x4602603C,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB64,0x44806000,0x00000000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB68,0xC6060054,0x45000005,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB6C,0x46023202,0x00000000,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB70,0x46086280,0xC6060054,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB74,0xE7AA0094,0x46023202,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB78,0x44806000,0x46086280,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB7C,0xAFAB0010,0xE7AA0094,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false
+game_77AD0,func_15051558,0xB84,0x46006386,0xAFAE0010,-,-,Schedule water tilt and reuse incoming zero across branch delay slots,,,false

@@ -10,7 +10,7 @@ void func_1504C0E8(struct127 *, s32, f32);
 s32 func_1504CB98();
 void func_150511E8(struct127 *actor);
 void func_1510F820(void *, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
-s32 func_15051558();
+void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle);
 s32 func_15052260();
 void func_15052590(struct127 *);
 void func_15052760(struct127 *, s16);
@@ -1124,10 +1124,236 @@ void func_150511E8(struct127 *actor) {
     }
     func_1505A250(-x, -z, rate, &actor->unk164, &actor->unk168);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15051558.s. */
-s32 func_15051558() {
-    return 0;
+extern f32 D_80099304, D_80099308, D_8009930C, D_80099310;
+extern f32 D_80099314, D_80099318, D_8009931C, D_80099320;
+extern f32 D_80099324, D_80099328, D_8009932C;
+extern f32 D_800990C0[], D_800990E0[];
+extern u8 D_800CBFA8[];
+void func_15087EF0(s32, u8 *);
+
+/* The movement latch is the first byte of the field at 0x162.
+ * Other packed values occupy gaps in the shared actor and movement views. */
+#define MOTION_LATCH(a) (*(u8 *)&(a)->unk162)
+#define MOTION_ANGLE(a) (*(u16 *)&(a)->pad111[1])
+#define MOTION_HEADING(a) (*(u16 *)&(a)->unk31C->pad3C[2])
+#define MOTION_SPEED(a) (*(f32 *)&(a)->unk31C->pad0[0])
+#define MOTION_FLAGS(a) (*(u32 *)&(a)->unk31C->pad0[4])
+#define MOTION_SOUND(a) (*(s16 *)&(a)->unk31C->pad20[4])
+
+/* Update movement transitions and smooth the actor's pitch and roll. */
+void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle) {
+    /* The zero literal spellings control IDO floating-register reuse. */
+    f32 roll = 0.0f;
+    f32 pitch = 0.0f;
+    f32 blend = D_80099304;
+    f32 height = actor->unk28;
+    u8 triggered = 0;
+    s32 previous;
+    s32 linked;
+    f32 dx, dy, dz;
+    f32 directionX, directionZ, rate;
+    f32 speed;
+    f32 animationRate;
+    f32 magnitude;
+    u16 animation;
+    u16 heading;
+    f32 tilt;
+    s16 shake;
+    f32 damping;
+    f32 limit;
+
+    if (!actor->in_water) {
+        previous = MOTION_LATCH(actor);
+        directionX = 0.0f;
+        directionZ = 0.0f;
+        rate = 3.0f;
+        if (actor->unk31C->unk4E == 2) {
+            func_1510F820((void *)actor->pad188, &actor->unk18C, &directionX, &directionZ, &rate, &roll, &pitch);
+            magnitude = roll * roll + pitch * pitch;
+            if (magnitude > D_80099308 && magnitude < 1000.0f) {
+                actor->disable_jump = 6;
+                if (height < 80.0f && actor->disable_run == 0) {
+                    func_15087EF0(D_800C3E78, (u8 *)actor);
+                }
+            }
+            if (height >= 0.000f) {
+                directionX = 0.000f;
+                directionZ = 0.000f;
+                roll = 0.000f;
+                pitch = 0.000f;
+                rate = 3.0f;
+            }
+        } else if ((height <= 0.0f || actor->unk110) && !actor->unk31C->pad4F[0]) {
+            func_1510F820(NULL, &actor->unk18C, &directionX, &directionZ, &rate, &roll, &pitch);
+        }
+        if (!actor->unk31C->unk4E && !actor->unk31C->unk84) {
+            if ((!D_800CC27C && (roll * roll + pitch * pitch > 1.0f || (((u32)actor->unk184 >> 12) & 15) == 4)) ||
+                (D_800CC27C && actor->unk31C->pad17[0])) {
+                if ((((u32)actor->unk184 >> 12) & 15) != 3) {
+                    D_800CC27C = 1;
+                    triggered = 1;
+                }
+            }
+        }
+        /* The linked actor can suppress the immediate transition. */
+        linked = actor->unk274 ? D_800CBFA8[actor->unk274 * sizeof(struct127)] : -1;
+        if (!D_800CC27C) {
+            directionX = 0.0f;
+            directionZ = 0.0f;
+            rate = 3.0f;
+        }
+        switch (linked) {
+            case 8: triggered = 0; break;
+            case 0x49: triggered = 0; break;
+        }
+        if (D_800CC27C && actor->unk28 < 5.0f && actor->unk110) {
+            MOTION_LATCH(actor) = 1;
+            if (actor->disable_run != 254) actor->disable_run = D_800BE9A0 + 1;
+        } else {
+            MOTION_LATCH(actor) = 0;
+        }
+        /* Preserve horizontal motion as the actor enters or leaves the latch. */
+        dx = x - actor->old_x_position;
+        dy = actor->y_position - actor->old_y_position;
+        dz = z - actor->old_z_position;
+        speed = sqrtf(dx * dx + dy * dy + dz * dz) * 2.0f * D_800BE9A8;
+        if (MOTION_LATCH(actor) != previous) {
+            if (MOTION_LATCH(actor)) {
+                actor->unk164 = dx * D_800BE9A8;
+                actor->unk168 = dz * D_800BE9A8;
+                actor->xz_velocity = 0.0f;
+            } else {
+                actor->xz_velocity = speed;
+                if (actor->xz_velocity < 22.0f) actor->xz_velocity = 22.0f;
+                if (actor->unk110 == 3) {
+                    actor->unk110 = 0;
+                    if (actor->disable_run != 254) actor->disable_run = 0;
+                    actor->xz_velocity = D_8009930C;
+                }
+                actor->unk76 = func_1505A630(x - actor->old_x_position, actor->old_z_position - z, 0);
+                actor->unk164 = 0.0f;
+                actor->unk168 = 0.0f;
+                actor->unk16C = 0.0f;
+                actor->unk170 = 0.0f;
+            }
+        }
+        if (D_800CC27C && actor->unk28 < 5.0f) {
+            animationRate = 1.0f;
+            actor->disable_jump = D_800BE9A0 + 8;
+            MOTION_ANGLE(actor) = func_1505A630(-directionX, directionZ, 0);
+            heading = func_1505A630(actor->x_position - actor->old_x_position, actor->old_z_position - actor->z_position, 0);
+            D_800CC27C = 1;
+            if (!actor->unk110) {
+                rate = D_800990C0[D_800CC27C];
+                if ((u8)(((MOTION_ANGLE(actor) - heading) >> 8) + 0x30) < 0x60) {
+                    heading = actor->unk44 > 8.0f ? angle : actor->unk7A;
+                    if (triggered) {
+                        actor->unk110 = 3;
+                        animation = 0x28E;
+                        animationRate = 2.0f;
+                    } else if ((u8)(((MOTION_ANGLE(actor) - heading) >> 8) + 0x58) < 0xB0) {
+                        actor->unk110 = 1;
+                        animation = 0x101;
+                    } else {
+                        animation = 0xD0;
+                        actor->unk110 = 2;
+                    }
+                    if (!actor->stunned && !actor->unk13C && actor->disable_run != 255 && actor->unk83 < 250 &&
+                        actor->unk31C->unk11A != 1 && actor->unk31C->unk11A != 3 &&
+                        !actor->unk31C->unk120 && !actor->unk31C->unk19B) {
+                        func_1505E650(actor, animation, animationRate, 6.0f, 0.000f, 0.000f, 0);
+                    }
+                }
+            } else {
+                rate = D_800990E0[D_800CC27C];
+            }
+        }
+        func_1505A250(-directionX, -directionZ, rate, &actor->unk164, &actor->unk168);
+        damping = D_80099310;
+        actor->unk16C += (0.0f - actor->unk16C) * damping;
+        actor->unk170 += (0.0f - actor->unk170) * damping;
+        if (actor->unk110) {
+            MOTION_HEADING(actor) = func_1505A630(actor->x_position - actor->old_x_position, actor->old_z_position - actor->z_position, 0);
+            if ((actor->unk84.uh == 0x28E || actor->unk84.uh == 0x101 || actor->unk84.uh == 0xD0) &&
+                actor->unk31C->unk11A != 1 && actor->unk31C->unk11A != 3) {
+                actor->unk83 = D_800BE9A0 + 1;
+            }
+            if (!D_800CC27C) {
+                if (actor->unk110 == 2) {
+                    MOTION_HEADING(actor) = actor->unk76 = MOTION_ANGLE(actor);
+                    if (actor->xz_velocity < 2.0f && actor->unk28 == 0.0f) {
+                        if (!actor->stunned) {
+                            func_1505E650(actor, 0xA5, 1.4f, 5.0f, 0.0f, 0.0f, 0);
+                            actor->unk83 = 60;
+                            actor->disable_run = 60;
+                            actor->disable_jump = 30;
+                            actor->unk76 ^= 0x8000;
+                            actor->unk7A = actor->unk76;
+                            actor->unk100 |= 0x20;
+                        }
+                        actor->unk110 = 0;
+                    }
+                } else if (actor->xz_velocity < 12.0f) {
+                    actor->unk110 = 0;
+                }
+            }
+        }
+        if (height <= 0.0f) {
+            roll = func_1505210C(actor, roll, pitch, &pitch, 50.0f);
+            if (actor->unk31C->unk4E != 2) {
+                if (!MOTION_FLAGS(actor) && !actor->unk110 && (actor->unk31C->unk4E & 15) != 1) {
+                    roll *= MOTION_SPEED(actor) * D_80099314 + D_80099318;
+                    pitch *= MOTION_SPEED(actor) * D_8009931C + D_80099320;
+                } else {
+                    roll *= D_80099324;
+                    pitch *= D_80099324;
+                    if ((actor->unk31C->unk4E & 15) == 1) {
+                        roll *= 0.5f;
+                        pitch = 0.0f;
+                    }
+                }
+            }
+        }
+        if (actor->unk31C->unk4E == 2) {
+            tilt = actor->pad54 * 6.0f;
+            limit = actor->y_velocity;
+            if (limit < -30.0f) pitch -= -30.0f;
+            else pitch -= limit;
+            blend = D_80099328;
+            if (actor->unk31C->unk44 > 0) {
+                shake = (D_800CC250 & 4) - 2;
+                shake *= (s32)(actor->unk31C->unk44 << 1);
+                blend = 0.25f;
+                tilt += shake;
+            }
+            if (fabsf(actor->unkC4) > 70.0f && !D_800BE616 && actor->health && !MOTION_SOUND(actor)) {
+                D_800D1580 = 0xFF020146;
+                func_1506E8D8();
+                MOTION_SOUND(actor) = 1;
+            }
+            if (fabsf(actor->unkC4) < 20.0f) MOTION_SOUND(actor) = 0;
+            roll += tilt;
+        }
+        actor->unkB8 += (pitch - actor->unkB8) * blend;
+    } else {
+        /* Water uses surface height and forward speed instead of ground tilt. */
+        tilt = actor->unk118 - 30.0f - actor->y_position;
+        tilt += actor->xz_velocity * 6.0f;
+        if (tilt > 250.0f) tilt = 2.5f;
+        else tilt *= D_8009932C;
+        if (fabsf(actor->unkB8) < 35.0f && tilt > 0.0f) roll += actor->pad54 * tilt;
+        func_1505A250(0.00f, 0.00f, 0.3f, &actor->unk164, &actor->unk168);
+    }
+    actor->unkC4 += (roll - actor->unkC4) * blend;
 }
+#undef MOTION_LATCH
+#undef MOTION_ANGLE
+#undef MOTION_HEADING
+#undef MOTION_SPEED
+#undef MOTION_FLAGS
+#undef MOTION_SOUND
+
+
 /* Rotate the input pair by actor heading, then wrap and clamp both angles. */
 f32 func_1505210C(struct127 *actor, f32 x, f32 z, f32 *secondary, f32 limit) {
     f32 cosine;

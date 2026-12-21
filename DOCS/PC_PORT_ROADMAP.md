@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor movement and tilt - 2026-12-21
+
+[Note 3594](WORKING_NOTES/3594-game-actor-movement-and-tilt-match-20261221.md) covers `func_15051558`. IDO matches 545 of 749 words directly. The linked routine matches all 749 after 204 guarded adjustments. Production matches 5,479 / 5,510 (99.44%) overall and 4,806 / 4,837 (99.36%) in Game. All 31 remaining differences are in Game.
+
 ## Scene placement loader - 2026-12-20
 
 [Note 3593](WORKING_NOTES/3593-game-scene-placement-loader-match-20261220.md) covers `func_150039E0`. The linked loader matches all 741 words. IDO emits 509 matching words directly and the ledger adjusts 232. Production matches 5,478 / 5,510 (99.42%) overall and 4,805 / 4,837 (99.34%) in Game. The remaining 32 differences are in Game.
