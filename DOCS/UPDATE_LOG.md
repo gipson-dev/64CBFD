@@ -1,5 +1,9 @@
 # Update Log
 
+## Multiplayer team setup - 2026-12-20
+
+[Note 3592](WORKING_NOTES/3592-game-team-setup-match-20261220.md) covers `func_151E1744`. The linked menu matches all 720 words with 125 guarded ledger entries. Production matches 5,477 / 5,510 (99.40%) overall and 4,804 / 4,837 (99.32%) in Game. All 33 remaining differences are in Game.
+
 ## Actor shadow pass - 2026-12-20
 
 [Note 3591](WORKING_NOTES/3591-game-actor-shadow-pass-match-20261220.md) covers `func_15186794`. The linked pass matches all 711 words with 497 guarded ledger entries. Production now matches 5,476 / 5,510 (99.38%) overall and 4,803 / 4,837 (99.30%) in Game. All 34 remaining differences are in Game.

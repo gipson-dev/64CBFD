@@ -452,7 +452,7 @@ void func_151DFF38(void);
 void func_151E0424(void);
 void func_151E09DC(void);
 void func_151E0B70(void);
-s32 func_151E1744(void);
+void func_151E1744(void);
 void func_151E2284(void);
 void func_151E1214(void);
 
@@ -1432,9 +1432,203 @@ void func_151E1214(void) {
     *(u16 *)(D_8008FDD4 + 32) &= ~32;
 }
 
-s32 func_151E1744() {
-    return 0;
+extern s8 D_800E0BB0, D_800E0BC8[];
+extern s8 D_800AB710[][12];
+extern u8 D_800AB62C[];
+extern char D_800AB864[], D_800AB868[], D_800AB86C[], D_800AB870[], D_800AB874[], D_800AB878[];
+extern char D_800AB87C[], D_800AB880[], D_800AB884[], D_800AB88C[];
+extern u8 D_800AB890[], D_800AB894[], D_800AB898[];
+s32 func_151E24F0(s32 *output);
+
+#define TEAM_KEYS (*(u16 *)(D_8008FDD4 + 0x20))
+#define TEAM_SIZE (*(s8 *)&D_800E0BB1)
+
+/* Configure team membership and fill vacant roster positions with CPU players. */
+void func_151E1744(void) {
+    s32 alpha;
+    s32 i;
+    s32 minPlayers, maxPlayers;
+    s32 numbers[4];
+    s8 *rules;
+    s8 count[4];
+    s32 team;
+    s16 step, x, y;
+    s16 column[4], row[4];
+    s8 offset[4] = { -12, -12, -12, -12 };
+    s8 limit[4], size[4];
+    s32 sound;
+    s8 cap, secondCap;
+    s16 total;
+    s32 numbered;
+
+    sound = 0;
+    if (D_800E0A96 != -1) {
+        TEAM_KEYS &= ~0x20;
+        alpha = D_800E0A95 - D_800BE9E4 * 32;
+        if (alpha <= 0) {
+            D_800E0A95 = 0;
+            D_8008FDD4[0x3F] = D_800E0A96;
+            D_800E0A96 = -1;
+            return;
+        }
+        D_800E0A95 = alpha;
+    } else {
+        alpha = D_800E0A95 + D_800BE9E4 * 32;
+        if (alpha > 255) alpha = 255;
+        D_800E0A95 = alpha;
+    }
+    func_1504332C(255, 255, 255, alpha);
+    rules = D_800AB710[D_800AB691[D_8008FDD4[0x42] * 10]];
+    /* The first and second triples are the limits for 1-2 and 3-4 controllers. */
+    secondCap = rules[7];
+    D_800E0BB0 = rules[0];
+    D_800E0BC8[0] = rules[8];
+    D_800E0BC8[1] = rules[9];
+    D_800E0BC8[2] = rules[10];
+    D_800E0BC8[3] = rules[11];
+
+    if (D_8008FE40 < 3) {
+        minPlayers = rules[1];
+        maxPlayers = rules[2];
+        cap = rules[3];
+    } else {
+        minPlayers = rules[4];
+        maxPlayers = rules[5];
+        cap = rules[6];
+    }
+    for (i = 0; i < 4; i++) {
+        limit[i] = cap;
+        if (secondCap && i >= 1) limit[i] = secondCap;
+    }
+
+    for (i = 0; i < D_800E0BB0; i++) {
+        count[i] = 0;
+        row[i] = 110;
+    }
+    for (i = 0; i < D_8008FE40; i++) count[D_800E0C00[i]]++;
+    for (i = D_8008FE40; i < 16; i++) D_8008FE44[i] = -1;
+    for (i = 0; i < D_8008FE40; i++) {
+        if (D_8008FE44[i] >= 0) {
+            team = D_800E0C00[i];
+#define PLAYER_KEYS (((u16 *)(D_8008FDD4 + 0x22))[D_8008FE44[i]])
+            if (PLAYER_KEYS & 15) sound = 1279;
+            if (PLAYER_KEYS & 8) D_800E0C00[i]++;
+            if (PLAYER_KEYS & 4) D_800E0C00[i]--;
+            if (PLAYER_KEYS & 2) D_8008FDA0++;
+            if (PLAYER_KEYS & 1) D_8008FDA0--;
+#undef PLAYER_KEYS
+            if (D_8008FDA0 < 0) {
+                D_8008FDA0 = 0;
+                sound = 0;
+            }
+            D_800E0C00[i] &= D_800E0BB0 - 1;
+            if (count[D_800E0C00[i]] >= limit[D_800E0C00[i]]) D_800E0C00[i] = team;
+            count[D_800E0C00[i]]++;
+            count[team]--;
+        }
+    }
+    TEAM_SIZE = 1;
+    for (i = 0; i < D_800E0BB0; i++) {
+        if (TEAM_SIZE < count[i]) TEAM_SIZE = count[i];
+    }
+    TEAM_SIZE += D_8008FDA0;
+    while (TEAM_SIZE * D_800E0BB0 < minPlayers) {
+        TEAM_SIZE++;
+        D_8008FDA0++;
+    }
+    while (TEAM_SIZE * D_800E0BB0 > maxPlayers) {
+        TEAM_SIZE--;
+        D_8008FDA0--;
+        if (D_8008FDA0 < 0) D_8008FDA0 = 0;
+    }
+    if (secondCap && TEAM_SIZE == 1) secondCap = 1;
+    for (i = 0; i < 4; i++) {
+        team = TEAM_SIZE;
+        if (i == 1 && secondCap) team = secondCap;
+        size[i] = team;
+    }
+    if (D_800E0BB0 == 2) {
+
+        if (TEAM_KEYS & 0x40) D_8008FDC4++;
+        else if (TEAM_KEYS & 0x80) D_8008FDC4--;
+        if (D_8008FE40 >= 3) D_8008FDC4 = 0;
+        cap = TEAM_SIZE;
+        if (D_8008FDC4 < -cap) D_8008FDC4 = -cap;
+        else if (D_8008FDC4 > cap) D_8008FDC4 = cap;
+        else if (TEAM_KEYS & 0xC0) sound = 1279;
+        size[0] += D_8008FDC4;
+        size[1] -= D_8008FDC4;
+        for (i = 0; i < 2; i++) {
+            cap = (i == 1 && secondCap) ? secondCap : 8;
+            if (size[i] < 1) size[i] = 1;
+            if (size[i] > cap) size[i] = cap;
+        }
+    }
+    /* Negative slots distinguish unused positions (-1) from CPU entries (-2). */
+    step = 296 / D_800E0BB0;
+    x = step >> 1;
+    total = D_8008FE40;
+    for (i = 0; i < D_800E0BB0; i++) {
+        column[i] = x;
+        x += step;
+        while (count[i] < size[i]) {
+            D_8008FE44[total] = -2;
+            D_800E0C00[total] = i;
+            count[i]++;
+            total++;
+        }
+    }
+    if (alpha == 255) {
+        if (TEAM_KEYS & 0x10) {
+            D_800E0B94 = 7;
+            D_800E0A88 = (s32)func_151E4314;
+            D_8008FD74 = 8;
+            sound = 1280;
+        } else if (TEAM_KEYS & 0x20) D_800E0A96 = 4;
+    }
+    TEAM_KEYS &= ~0x20;
+    func_1504332C(255, 255, 0, alpha);
+    func_150432FC(148, 120 + (D_800E0BB0 == 4) * 32);
+    func_15042E3C(D_800AB864, 26);
+    for (i = 0; i < D_800E0BB0; i++) {
+        x = column[i];
+        func_1504332C(((u8 *)D_800AB62C)[D_800E0BC8[i] * 3],
+                      ((u8 *)D_800AB62C)[D_800E0BC8[i] * 3 + 1],
+                      ((u8 *)D_800AB62C)[D_800E0BC8[i] * 3 + 2], alpha);
+        func_150432FC(x, 80);
+        if (D_800E0BC8[i] == 4) func_15042E3C(D_800AB868, 9);
+        else if (D_800E0BC8[i] == 5) func_15042E3C(D_800AB86C, 8);
+        else if (D_800E0BC8[i] == 7) func_15042E3C(D_800AB870, 10);
+        else if (D_800E0BC8[i] == 8) func_15042E3C(D_800AB874, 11);
+        else if (D_800E0BC8[i] == 9) func_15042E3C(D_800AB878, 52);
+        else func_15042E3C(D_800AB87C, (D_800E0BC8[i] < 4 ? 89 : 76) + D_800E0BC8[i]);
+    }
+    numbered = func_151E24F0(numbers);
+    func_1504332C(255, 255, 255, alpha);
+    for (i = 0; i < total; i++) {
+        team = D_800E0C00[i];
+        if (total == D_800E0BB0) offset[team] = 0;
+        x = column[team] + offset[team];
+        y = row[team];
+        offset[team] = -offset[team];
+        if (offset[team] < 0) row[team] += 24;
+        func_150432FC(x, y);
+        if (D_8008FE44[i] >= 0) {
+            func_15042E3C(D_800AB880, D_8008FE44[i] + 1);
+            if (numbered) func_15042E3C(D_800AB884, numbers[i] + 1);
+        } else func_15042E3C(D_800AB88C, 5);
+    }
+    if (sound) func_10010F30(sound, sound == 1279 ? 18000 : 32000, 64, 0, 0);
+    if (D_800E0BB0 == 2) {
+        func_15042D94(148, 180, 129, D_800AB890, 58);
+        func_15042D94(123, 180, 129, D_800AB894, 59);
+        func_15042D94(173, 180, 129, D_800AB898, 60);
+    }
 }
+#undef TEAM_KEYS
+#undef TEAM_SIZE
+
+
 
 void func_151E2284(void) {
     D_8008FD80 = 3;

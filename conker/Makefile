@@ -285,6 +285,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_209B50.c.o: RETAIL_RODATA_SYMBOL := D_800AB528
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: RETAIL_RODATA_SYMBOL := jtbl_800AB994
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: RETAIL_PAIRED_FUNCTION := func_151E1744
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: RETAIL_PAIR_FLAGS := -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game_33990.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A00_game
 $(BUILD_DIR)/$(SRC_DIR)/game/entrypoint.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A30_game
 $(BUILD_DIR)/$(SRC_DIR)/game_433F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_800966C0_game
