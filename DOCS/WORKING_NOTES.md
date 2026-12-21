@@ -1,5 +1,9 @@
 # Working Notes
 
+## Multiplayer round standings replay - 2026-12-20
+
+[Note 3576](WORKING_NOTES/3576-game-round-rank-replay-20261220.md) records the 1,024-frame replay for `func_151E565C` and the remaining switch and compiler layout differences. The draft stays in the tools fixtures. Production totals are unchanged.
+
 ## MP3 side information - 2026-12-20
 
 [Note 3575](WORKING_NOTES/3575-game-mp3-side-information-match-20261220.md) records the direct C match for `func_151F6FD0`. Production matches 5,464 / 5,511 (99.15%) overall and 4,791 / 4,838 (99.03%) in Game. All 47 remaining differences are in Game.

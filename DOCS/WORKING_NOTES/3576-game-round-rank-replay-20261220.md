@@ -1,0 +1,19 @@
+# Multiplayer round standings replay
+
+## Scope
+
+The call at 0x1509ACC8 in `func_15099C14` enters `func_151E565C` without setting up arguments. The routine ranks players or teams, writes placements, and latches the end of a round. It also returns the completion flag. The US slot spans ROM [0x212B0C, 0x213414) and has SHA-256 `b0637338fb8f6a8e79c42b964e8e1b4e244988304f53e8249da459a82c7da495`.
+
+Tools commit `77cfe5f6` keeps the draft in `tests/fixtures/round_151e565c_candidate.inc`. The production owner `conker/src/game/generated_20AE20.c` still contains its placeholder. The totals from [Note 3575](3575-game-mp3-side-information-match-20261220.md) stand.
+
+## Replay
+
+Run `python3 -B -m unittest tools.tests.test_game_round_151e565c` from the parent checkout on Linux with Unicorn, the private US image and 32-bit GCC support. To also test a compiled draft, run `python3 -B -m tools.tests.test_game_round_151e565c SOURCE BINARY TABLE` with the draft source, bound big-endian function bytes and its own 44-byte dispatch table rebased to the function entry.
+
+For 512 seeded states, two consecutive calls per state agreed across US MIPS, the private IDO build and native C at -O0 and -O2 with undefined-behavior traps. The comparison covers the return, completion latch, eligibility byte, placement counter, winner, both 16-byte placement arrays and ordered helper arguments. Statistic queries and the coordinate setter use test doubles. This does not exercise the complete caller or gameplay.
+
+## Remaining layout work
+
+The private `y12` build has the right 578 words and 192-byte frame, with the score array at sp+0x5C. Only 111 words agree at their retail positions under the private binding. The three statistic calls land at words 289, 293 and 308 instead of 288, 292 and 306. Expressing six times the stat as (4x − x) × 2 aligned those calls but shortened the function to 574 words.
+
+The US table at 0x800ABA38 selects words 339, 341, 343 and 350. The draft selects 341, 343, 345 and 351. Its compact .rodata addend is 0x80, whereas the owner base 0x800AB994 requires 0xA4. The private replay binds the table explicitly and uses the draft destinations. Resolve both the owner relocation and the destinations before testing the linked production image. Check the earlier switches in the same object as well.
