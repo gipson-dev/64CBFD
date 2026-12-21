@@ -1,5 +1,9 @@
 # Working Notes
 
+## Type 0x27 slot effect update - 2026-12-20
+
+[Note 3574](WORKING_NOTES/3574-game-slot-effect-update-match-20261220.md) records the guarded match for `func_150E3738`. Production matches 5,463 / 5,511 (99.13%) overall and 4,790 / 4,838 (99.01%) in Game. All 48 remaining differences are in Game.
+
 ## Per-view billboard callback - 2026-12-20
 
 [Note 3573](WORKING_NOTES/3573-game-billboard-match-20261220.md) records the guarded match for `func_151408A4`. Production matches 5,462 / 5,511 (99.11%) overall and 4,789 / 4,838 (98.99%) in Game. All 49 remaining differences are in Game.

@@ -222,8 +222,170 @@ void func_150E36BC(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
-s32 func_150E3738() {
-    return 0;
+typedef struct {
+    s16 values[9];
+} SlotSurface;
+
+typedef struct {
+    s32 flags;
+    f32 distance;
+    vertex destination, previous, origin, start, direction;
+    SlotSurface surface;
+    s16 index;
+    u8 state, enabled, reserved;
+    s32 owner, context;
+} SlotEmission;
+
+extern f32 D_800A1034, D_800A1038, D_800A103C, D_800A1040;
+extern f32 D_800A1044, D_800A1048, D_800A104C;
+extern s32 D_800BE9E4;
+f32 sqrtf(f32);
+#pragma intrinsic (sqrtf)
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_15143874(s16, f32, f32 *, f32 *);
+s32 func_15046C80(vertex *, u16, f32, f32 *);
+s32 func_15145128(vertex *, vertex *, f32 *, f32 *);
+void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
+    f32, f32, f32, f32, f32, u8, s32, u8, u8, u8, u8, u8, u8,
+    s8, s32, f32, u8, s8, s32, u8, s32);
+void func_15103254(s16, u8, f32, vertex *, u8, u8, s32);
+
+/* Move the slot effect and distribute emissions along this frame's path. */
+void func_150E3738(struct102 *actor) {
+    u32 choice;
+    vertex old, next, delta, travel;
+    f32 distance, step, scale;
+    s32 emitted = 0;
+    vertex probe, hit;
+    f32 fraction;
+    vertex start, direction;
+    f32 remaining, inverse, dz, dx;
+    u8 *target;
+    f32 *point;
+    s32 angleOrMode;
+    SlotEmission packet;
+    f32 spread;
+    u32 sample;
+    SlotEffect150E3020 *effect = (SlotEffect150E3020 *)actor;
+
+    /* Expiration releases the slot but the current update still runs. */
+    if (effect->selector != -99) {
+        effect->selector -= D_800BE9E4;
+        if (effect->selector < 0) func_150E3514((u8 *)effect);
+    }
+    old = *(vertex *)&effect->header.x;
+    target = (u8 *)effect->context;
+    if (target) {
+        if (!*(s32 *)target) {
+            func_150E3514((u8 *)effect);
+            return;
+        }
+        effect->target[0] = *(f32 *)(target + 20);
+        effect->target[1] = *(f32 *)(target + 24);
+        effect->target[2] = *(f32 *)(target + 28);
+    } else if ((point = (f32 *)effect->field78) != NULL) {
+        effect->target[0] = point[0];
+        effect->target[1] = point[1];
+        effect->target[2] = point[2];
+    }
+    delta.x = effect->target[0] - effect->header.x;
+    delta.y = effect->target[1] - effect->header.y;
+    delta.z = effect->target[2] - effect->header.z;
+    distance = sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+    step = effect->step * D_800BE9E4;
+    /* A tracked target gets a short continuation after contact. */
+    if (!effect->field78) {
+        if (!effect->timer) {
+            if (distance <= step) {
+                if (effect->context) {
+                    effect->timer = 30;
+                    effect->context = 0;
+                    effect->target[0] += delta.x * 500.0f;
+                    effect->target[1] += delta.y * 500.0f;
+                    effect->target[2] += delta.z * 500.0f;
+                } else {
+                    func_150E3514((u8 *)effect);
+                    return;
+                }
+            }
+        } else if ((effect->timer -= D_800BE9E4) <= 0) {
+            func_150E3514((u8 *)effect);
+            return;
+        }
+    }
+    if (distance != 0.0f) {
+        scale = step / distance;
+        travel.x = scale * delta.x;
+        travel.y = scale * delta.y;
+        travel.z = scale * delta.z;
+        next.x = old.x + travel.x;
+        next.y = old.y + travel.y;
+        next.z = old.z + travel.z;
+    } else {
+        next = *(vertex *)effect->target;
+        travel = delta;
+    }
+    *(vertex *)&effect->header.x = next;
+    effect->field4C += (D_800A1034 + func_150ADA68() * D_800A1038) * D_800A103C * D_800BE9A4;
+    while (effect->field4C > 1.0f) {
+        /* Sample along the segment and project the offset onto the ground. */
+        fraction = func_150ADA68();
+        start = *(vertex *)effect->soundPosition;
+        angleOrMode = func_150ADA20();
+        func_15143874(angleOrMode & 255, func_150ADA68() * 129.0f, &dx, &dz);
+        probe.x = fraction * travel.x + old.x + dx;
+        probe.y = fraction * travel.y + old.y + 200.0f;
+        probe.z = fraction * travel.z + old.z + dz;
+        hit = probe;
+        if (func_15046C80(&probe, 0, probe.y - 1000.0f, &effect->field54)) hit.y = effect->field54;
+        direction.x = hit.x - start.x;
+        direction.y = hit.y - start.y;
+        direction.z = hit.z - start.z;
+        if (func_15145128(&direction, &direction, &remaining, &inverse)) {
+            distance = func_150ADA68() * D_800BE9A4;
+            scale = 190.0f * distance;
+            start.x += direction.x * scale;
+            start.y += direction.y * scale;
+            start.z += direction.z * scale;
+            remaining -= scale;
+        }
+        packet.flags = 0;
+        packet.distance = remaining;
+        packet.destination = hit;
+        packet.previous = hit;
+        packet.origin = hit;
+        packet.start = start;
+        packet.direction = direction;
+        packet.surface = *(SlotSurface *)effect->reserved58;
+        packet.index = 0;
+        packet.state = 0;
+        packet.enabled = 1;
+        packet.reserved = 0;
+        if (effect->field71 == 2 || effect->field71 == 3) packet.owner = effect->field74;
+        else packet.owner = 0;
+        packet.context = effect->field6C;
+        spread = func_150ADA68();
+        fraction = func_150ADA68();
+        sample = func_150ADA20();
+        /* Retry the first emission mode until allocation succeeds. */
+        angleOrMode = emitted || effect->field78 ? 2 : 1;
+        if (func_151C229C(&start, NULL, NULL, NULL, 0, &packet, 190.0f, D_800A1040,
+                          spread * 50.0f + 10.0f, fraction * 191.0f + 160.0f, 80.0f, sample % 176 + 80,
+                          0, 0, 0, 0, 0, 0, 1, angleOrMode, effect->kind, 0.0f, 255, -1, 0, ((u8 *)effect)[12], ((u8 *)effect)[1])) {
+            emitted = 1;
+        }
+        effect->field4C -= 1.0f;
+    }
+    if (effect->field78) return;
+    effect->field50 += (56.0f + func_150ADA68() * 235.0f) * D_800A1044 * D_800BE9A4;
+    while (effect->field50 > 1.0f) {
+        choice = func_150ADA20();
+        sample = func_150ADA20();
+        func_15103254((choice & 3) + 6, sample % 156 + 100, func_150ADA68() * D_800A104C + D_800A1048,
+                      (vertex *)effect->soundPosition, 255, ((u8 *)effect)[12], ((u8 *)effect)[1]);
+        effect->field50 -= 1.0f;
+    }
 }
 
 /* Submit this actor's position and direction as object slot 25. */
