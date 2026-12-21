@@ -1,10 +1,10 @@
-# Text and inline icon renderer replay
+# Text and inline icon renderer match
 
 ## Scope
 
-`func_150417AC` in `conker/src/game/generated_6E770.c` still has its production placeholder. The private candidate takes a display list, position, text, four color bytes, two scales and a character count. It returns the updated display-list pointer or rolls back the current character at the buffer limit. It handles color changes, fade, vertical motion, icon frames, glyph tile reuse and clipping. Retail restores Y with the X scale and advances X with the Y scale. A marker byte of 0xBC skips mapping and retains the previous code. The initial marker case assumes a cleared stack.
+`func_150417AC` in `conker/src/game/generated_6E770.c` replaces the production placeholder. It takes a display list, position, text, four color bytes, two scales and a character count. It returns the updated display-list pointer or rolls back the current character at the buffer limit. It handles color changes, fade, vertical motion, icon frames, glyph tile reuse and clipping. Retail restores Y with the X scale and advances X with the Y scale. A marker byte of 0xBC skips mapping and retains the previous code. The initial marker case assumes a cleared stack.
 
-## Reproduction
+## Earlier private replay
 
 The local candidate and object are in `conker/build/game-150417AC-n2159-private`. Keep this directory during cleanup. The candidate.c SHA-256 is `2f171604dbef7365d39c33de45954985bffd87d3123dd06631a762f2096a2a2a`. The local AZbank.py in the n751 private directory builds the candidate and negative control using the generated slice flags and relative IDO paths. From the repository root with Unicorn and MIPS binutils available, run
 
@@ -52,7 +52,7 @@ The revised candidate passed 2,083 guest cases. Native -O0 and -O2 each matched 
 
 ## Texture offset and isolated link
 
-Continue from `texture.c` in the same private directory. Its SHA-256 is `4eef49afdd9b861fb2dd518ed4f36eb5db53cd7acc0829959f0b926e72a723c8`. The n751 script AZtexture.py builds this trial from search24.json entry 100. Calculating the 224-byte glyph offset before tile setup and moving the texture step divisions into the rectangle macro brought the direct count to 286 / 1,098 while preserving the stack frame, calls and dispatch table.
+The adopted translation unit was qualified as `texture.c` in the same private directory. Its SHA-256 is `4eef49afdd9b861fb2dd518ed4f36eb5db53cd7acc0829959f0b926e72a723c8`. The n751 script AZtexture.py builds this trial from search24.json entry 100. Calculating the 224-byte glyph offset before tile setup and moving the texture step divisions into the rectangle macro brought the direct count to 286 / 1,098 while preserving the stack frame, calls and dispatch table.
 
 Tools commit `feb74188` compiles the source in a temporary mirror, checks the compact object and runs the repository Make rule including the separate measurement profile. The second command runs the native replay.
 
@@ -66,6 +66,19 @@ All 2,083 guest cases passed. Both native builds matched 17,301,160 bytes each. 
 
 The private AZlink.py test linked the candidate against the existing object set. The slot exactly matched the independently bound texture.bin. No loaded bytes outside the slot changed. All 116 retail pool bytes were intact. The 739 other differing file bytes were in ELF symbol and string metadata. Comparing symbol records by name and attributes showed only the renderer size change from 12 to 4,392. The control relink reproduced the production ELF byte for byte. See texture-link.json in the private directory.
 
-## Remaining work
+## Production match
 
-812 words still differ from retail. Concentrate on the initial scale and color setup, glyph table reloads and rectangle scheduling. Keep the measurement profile and the 22 binding checks separate from any later instruction changes. The trial establishes link isolation for this draft. Repeat the checks on the final source and verify the complete predicted image before installation. Production source, ledger and count remain unchanged at 5,494 / 5,510.
+The production ELF matches the complete 4,392-byte slot at ROM offset 0x6EC5C. Its SHA-256 for the slot is `b24ec998ddfd429d1f4bf37baff2c73d522ec49a7b91829228ed5f0e22b9745a`. Of 1,098 instructions, 286 match after ordinary binding. The 819 checked ledger rows cover 812 differing words and seven bindings whose resolved values already agree. They include the color and pool bindings described above. No separate insert or omit rows are needed.
+
+Tools commit `63c2825b` derives the transformations from the compiled instructions and relocations. It checks the input fingerprints, keeps the scaled coordinates in floating registers on entry, changes the color stores and pulse schedule, rotates icon temporaries and retains the glyph table base across rectangle clipping. It also restores the normal-exit icon and frame spills. The final object has 172 renderer relocations and all seven neighbors remain unchanged. The verifier rejected a one-bit mutation at each of 1,098 word positions and removal of each of 168 compact relocations.
+
+From the US checkout on Linux with IDO, MIPS binutils, Unicorn and 32-bit GCC available, run
+
+```sh
+python3 -m tools.experiments.game_text_150417ac_object conker/src/game/generated_6E770.c --scheduled
+python3 -m tools.experiments.game_text_150417ac_native conker/src/game/generated_6E770.c
+```
+
+The compact guest replay and both native runs passed again on the installed source. These checks use a cleared stack for an initial repeat marker. The C draft initializes icon and font state defensively, while the retail schedule can read existing stack contents. Malformed text, live graphics output and hardware behavior remain unverified.
+
+The independent prediction, isolated Make build and production ELF agree at SHA-256 `93f7945b9a0a5903f5e0bceda0130e35efec86c0c38a2ef86765fc00aaabd521`. The image audit preserved 5,914 other sized functions and all 189,088 protected bytes across 720 owners. The production recount is 5,495 / 5,510 overall and 4,822 / 4,837 in Game. Fifteen Game functions remain with no address drift.

@@ -1,8 +1,8 @@
 # Working Notes
 
-## Text and inline icon renderer replay - 2026-12-21
+## Text and inline icon renderer - 2026-12-21
 
-[Note 3610](WORKING_NOTES/3610-game-text-icon-replay-20261221.md) records 2,083 passing guest and x86 cases plus the eight direct calls for the private `func_150417AC` candidate. The 440-byte frame, six calls and 27 switch targets now match. The isolated link preserved all other loaded bytes. There are 812 instruction differences. All 16 remaining Game functions are still open.
+[Note 3610](WORKING_NOTES/3610-game-text-icon-replay-20261221.md) covers `func_150417AC`. The production build matches all 1,098 words using 819 checked ledger rows. Overall, 5,495 / 5,510 functions match (99.73%), including 4,822 / 4,837 in Game (99.69%). All 15 remaining differences are in Game.
 
 ## Player aiming camera - 2026-12-21
 
