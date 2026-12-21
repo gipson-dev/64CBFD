@@ -41,7 +41,7 @@ Gfx *func_150911F4(Gfx *);
 s32 func_15091534();
 s32 func_150916B4();
 s32 func_150918EC();
-s32 func_15093B58();
+Gfx *func_15093B58(Gfx *, s32, s16 *, u32, u8);
 /* End generated placeholder declarations. */
 
 void func_1508F060(void) {
@@ -865,10 +865,152 @@ Gfx *func_150938BC(Gfx *cursor) {
     return cursor;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_15093B58.s. */
-s32 func_15093B58() {
-    return 0;
+
+extern s8 D_8008FD90, D_8008FD8C;
+extern u8 D_CF2[], D_800CC2D0[], *D_800BE628, *D_800DBFF0, D_800AB62C[];
+extern u16 D_800E0BCC;
+extern f32 D_8009DE7C, D_8009DE80, D_8009DE84, D_8009DE88, D_8009DE8C, D_8009DE90;
+s32 func_150859AC(s16, s16);
+s32 func_15085DA8(f32);
+f32 sinf(f32);
+f32 cosf(f32);
+#define RADAR_FIELD(t, p, o) (*(t *)((p) + (o)))
+#define RADAR_POS(p, o) RADAR_FIELD(f32, p, o)
+#define RADAR_ACTOR(i) (D_800CC2D0 + (i) * 0x32C)
+/* Rotate nearby actors into each active viewport's radar and mark floor differences. */
+Gfx *func_15093B58(Gfx *cursor, s32 step, s16 *coords, u32 mode, u8 inset) {
+    f32 scale, zoom, centerX, centerZ, cosine, sine, angle, x, range, z;
+    u32 texture;
+    s32 i, j, spacing, radius, size;
+    s8 other, floor;
+    s32 focus;
+    u8 *actor, *target, *view, *camera;
+    s32 color;
+    s32 px, py, width, increment;
+    s32 compact;
+    s32 cx, cy;
+    scale = D_8009DE7C;
+    range = 3136.0f;
+    spacing = step;
+    radius = coords[16];
+    zoom = inset ? D_8009DE80 : 1.0f;
+    if (D_8008FD90 == 1) {
+        scale = D_8009DE84;
+        range = 7744.0f;
+        spacing = (step * 2) / 3;
+        radius = coords[24];
+    }
+    scale *= D_8008FE1C;
+    range *= D_8008FE1C;
+    size = D_8008FE1C == 1.0f ? 4 : 6;
+    texture = func_1510D0EC((s32)(D_CF2 + 1), 0, 3, 0);
+    if (texture == 0x80000000)
+        return cursor;
+    gDPLoadTextureBlockS(cursor++, texture, G_IM_FMT_IA, G_IM_SIZ_8b, 32, 32, 0, G_TX_CLAMP, G_TX_CLAMP, 5,
+                         5, 0, 0);
+    gDPSetOtherMode(cursor++, mode | 15, 0x504244);
+    for (i = 0; i < D_8008FD90; i++) {
+        if (func_150859AC(i, 3) <= 0)
+            continue;
+        actor = RADAR_ACTOR(i);
+        view = D_800BE628 + i * 0x180;
+        compact = inset;
+        cx = ((s32)RADAR_POS(view, 0x30) - coords[7] - radius) * 4;
+        cy = ((s32)RADAR_POS(view, 0x24) + coords[21] + radius) * 4;
+        if (compact) {
+            cx -= 454;
+            cy -= 70;
+        }
+        gDPPipeSync(cursor++);
+        gDPSetEnvColor(cursor++, 255, 255, 255, 128);
+        gDPSetCombine(cursor++, 0x129A25, 0xFF37FFFF);
+        if (compact) {
+            width = (s32)(radius * 4 * D_8009DE88);
+            increment = (s32)((s32)(f32)spacing * D_8009DE8C);
+        } else {
+            width = radius * 4;
+            increment = spacing;
+        }
+        gSPScisTextureRectangle(cursor++, cx - width, cy - width, cx + width, cy + width, 0, 0, 0,
+                                increment, increment);
+        gDPPipeSync(cursor++);
+        gDPSetCombine(cursor++, 0x62FEC5, 0xFFFFFBFD);
+        gDPSetEnvColor(cursor++, 255, 0, 0, 255);
+        camera = D_800DBFF0 + i * 0x9A0;
+        angle = RADAR_POS(camera, 0x37C) * D_8009DE90;
+        sine = sinf(angle);
+        cosine = cosf(angle);
+
+        /* A spectator tracks one of the first two actor slots. */
+        if (RADAR_FIELD(s32, actor, 0) != 0x25) {
+            focus = -1;
+            centerX = RADAR_POS(actor, 20);
+            centerZ = RADAR_POS(actor, 28);
+            floor = func_15085DA8(RADAR_POS(actor, 24));
+        } else {
+            focus = 0;
+            if (RADAR_FIELD(u8 *, actor, 0x318) && RADAR_FIELD(u8 *, actor, 0x318)[0x23D] == 3)
+                focus = 1;
+            centerX = RADAR_POS(RADAR_ACTOR(focus), 20);
+            centerZ = RADAR_POS(RADAR_ACTOR(focus), 28);
+            floor = func_15085DA8(RADAR_POS(RADAR_ACTOR(focus), 24));
+        }
+        j = 0;
+        do {
+            if (j == i || j == focus)
+                continue;
+            target = RADAR_ACTOR(j);
+            if (!RADAR_FIELD(s32, target, 0) || !RADAR_FIELD(s8, target, 0x328))
+                continue;
+            color = RADAR_FIELD(s8, target, 0x328) - 1;
+            if (j < D_8008FD8C) {
+                if (func_150859AC(j, 3) <= 0)
+                    color = -1;
+                else if (func_150859AC(j, 4) <= 0)
+                    color = -1;
+                else if (D_800E0BCC & (1 << j))
+                    color = -1;
+                else if (!target[0x1CA])
+                    color = -1;
+                else if ((RADAR_FIELD(u8 *, target, 0x31C)[0x75] & 127) == 33)
+                    color = -1;
+            }
+            if (color == -1)
+                continue;
+            /* Each radar color occupies three bytes. */
+            color += color + color;
+            x = (RADAR_POS(target, 20) - centerX) * scale;
+            z = (RADAR_POS(target, 28) - centerZ) * scale;
+            if (x * x + z * z < range) {
+                gDPPipeSync(cursor++);
+                gDPSetEnvColor(cursor++, D_800AB62C[color], D_800AB62C[color + 1], D_800AB62C[color + 2],
+                               255);
+                px = (s32)((x * cosine - z * sine) * zoom) + cx;
+                py = (s32)((x * sine + z * cosine) * zoom) + cy;
+                gSPScisTextureRectangle(cursor++, px - size, py - size, px + size, py + size, 0, 0, 0, 1024,
+                                        1024);
+                other = func_15085DA8(RADAR_POS(target, 24));
+                if (floor != other) {
+                    gDPPipeSync(cursor++);
+                    gDPSetEnvColor(cursor++, 0, 0, 0, 255);
+                    if (floor < other) {
+                        gSPScisTextureRectangle(cursor++, px - size, py - size - size, px + size, py - size,
+                                                0, 0, 0, 1024, 1024);
+                    } else if (other < floor) {
+                        gSPScisTextureRectangle(cursor++, px - size, py + size, px + size, py + size + size,
+                                                0, 0, 0, 1024, 1024);
+                    }
+                }
+            }
+        } while (++j < 25);
+    }
+    return cursor;
 }
+#undef RADAR_FIELD
+#undef RADAR_POS
+#undef RADAR_ACTOR
+
+
 
 extern u8 D_800CC2D0[];
 

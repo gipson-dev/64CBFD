@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Radar display list - 2026-12-21
+
+[Note 3606](WORKING_NOTES/3606-game-radar-display-list-match-20261221.md) covers `func_15093B58`. Production matches all 858 slot words including three trailing padding words. Overall, 5,491 / 5,510 functions match (99.66%). Game has 4,818 / 4,837 matches (99.61%) and all 19 remaining differences.
+
 ## Linked record effects - 2026-12-21
 
 [Note 3605](WORKING_NOTES/3605-game-linked-record-effects-match-20261221.md) covers `func_150F892C`. The linked function matches all 893 words after 96 guarded adjustments. Production matches 5,490 / 5,510 (99.64%) overall and 4,817 / 4,837 (99.59%) in Game. The 20 remaining differences are in Game.
