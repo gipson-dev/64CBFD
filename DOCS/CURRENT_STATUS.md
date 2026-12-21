@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Reflected viewport overlay - 2026-12-20
+
+[Note 3585](WORKING_NOTES/3585-game-reflected-viewport-overlay-match-20261220.md) completes the `func_1517FB9C` reconstruction from Note 3582. All 633 words match after 16 stack offset corrections. Production matches 5,470 / 5,510 (99.27%) overall and 4,797 / 4,837 (99.17%) in Game. All 40 remaining differences are in Game.
+
 ## Chapter selector - 2026-12-20
 
 [Note 3584](WORKING_NOTES/3584-game-chapter-selector-match-20261220.md) completes `func_151DF574` from Note 3583. All 625 words match after binding four local statics and exchanging two saved registers. Production matches 5,469 / 5,510 (99.26%) overall and 4,796 / 4,837 (99.15%) in Game. All 41 remaining differences are in Game.
