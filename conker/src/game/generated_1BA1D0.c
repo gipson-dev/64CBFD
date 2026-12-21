@@ -321,9 +321,367 @@ s32 func_1518D1C0(void *object, s16 selector, s16 value, u8 replace, u8 priority
     return 0;
 }
 
-s32 func_1518D6E0() {
-    return 0;
+typedef struct {
+    f32 x, y, z;
+} EmitterPoint1518;
+typedef struct {
+    EmitterPoint1518 pos;
+    s16 bone, pad;
+} EmitterAnchor1518;
+typedef struct {
+    f32 x, y, z, w, h, a, b;
+    EmitterPoint1518 parameters;
+    s16 start, end;
+    f32 spin, scale;
+    s16 base, range;
+    u8 create[3], release[4], init;
+} EmitterPreset1518;
+typedef struct {
+    f32 x, y, initialX, z, w, h, initialZ;
+    s16 ticks, delay;
+    f32 a, b;
+    u8 pad28[4];
+    s16 time;
+    u8 pad2E[2];
+    EmitterPoint1518 velocity, parameters;
+    s16 start, end;
+    f32 spin, scale;
+    EmitterPreset1518 *preset;
+} EmitterMotion1518;
+typedef struct {
+    u8 pad0[28];
+    s16 timer;
+    u8 pad1E[22];
+    EmitterPoint1518 pos, prev;
+    u8 pad4C[12];
+    u32 flags;
+    u8 pad5C[180];
+    EmitterMotion1518 motion;
+} EmitterChild1518;
+typedef struct EmitterSlot1518 {
+    EmitterChild1518 *child;
+    s32 ticks;
+    EmitterPoint1518 offset;
+    struct EmitterSlot1518 *next;
+} EmitterSlot1518;
+typedef struct {
+    EmitterPreset1518 *preset;
+    s32 count;
+    EmitterAnchor1518 *anchors;
+    f32 rate;
+    s32 limit;
+    s16 base, range;
+    u8 shape, mode, pad[2];
+    f32 radius, height, lift;
+    EmitterPoint1518 origin;
+    u8 bone;
+} EmitterSetup1518;
+typedef struct {
+    s16 count;
+    u8 *types;
+} EmitterGroup1518;
+typedef struct {
+    EmitterSetup1518 **table;
+    s16 count;
+    EmitterGroup1518 *groups;
+} EmitterLookup1518;
+typedef struct {
+    s32 active;
+    u8 pad04[16];
+    EmitterPoint1518 pos;
+    u8 pad20[27], tag, pad3C[56], mask, pad75[15];
+    u16 type;
+    u8 pad86[322], variant, pad1C9[11];
+    u8 *bones;
+} EmitterActor1518;
+typedef struct {
+    u8 pad[24];
+    f32 *value;
+} EmitterScale1518;
+typedef struct {
+    u8 pad0[16];
+    u32 flags, unused;
+    EmitterActor1518 *actor;
+    u8 tag, pad1D;
+    s16 timer;
+    u8 timed;
+    s8 callback;
+    u8 setup, pad23;
+    f32 amount;
+    s32 used;
+    u8 state, mode, pad2E[2];
+    EmitterScale1518 *source;
+    f32 scale;
+    EmitterPoint1518 pos;
+    u8 pad44[4];
+    EmitterSlot1518 slots[100];
+} Emitter1518;
+typedef struct {
+    u8 id, pad;
+    s16 flags;
+    s16 timer;
+    u8 pad6[2];
+    s32 a, b;
+    u8 rgba[4];
+    f32 x, y;
+    u8 pad1C[24];
+    EmitterPoint1518 scale;
+    s32 d;
+    u8 alpha, extra, pad46[18];
+} EmitterSpawn1518;
+extern s32 D_80082FA4;
+extern f32 D_800BE9A8, D_800A7B5C;
+extern EmitterLookup1518 *D_8008D5E0[];
+extern s32 (*D_8008D628[])(Emitter1518 *);
+extern void (*D_8008D620[])(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, s16 *);
+void func_1518E308(u8 *);
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+void func_15143134(f32 *, f32 *, u8 *);
+void *func_1513D524(void *, u8, u8, u8, u8, u8, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Update attached effects, releasing expired children and recycling their slots. */
+void func_1518D6E0(Emitter1518 *self) {
+    Emitter1518 *volatile owner = self;
+    s8 done = 0;
+    u8 state;
+    EmitterSetup1518 *setup;
+    EmitterLookup1518 *lookup;
+    EmitterSetup1518 **row;
+    s16 i, j;
+    s32 found;
+    u8 reset;
+    EmitterSlot1518 *slot, *head, *tail;
+    s32 n, freeCount;
+    u8 available;
+    EmitterMotion1518 *motion;
+    EmitterSpawn1518 spawn;
+    EmitterMotion1518 data;
+    EmitterPreset1518 *preset;
+    u8 ok, flags;
+    s32 choice;
+    Emitter1518 *current;
+    if (!(self->flags & 1)) {
+        if (self->used) {
+            func_1518E308((u8 *)self);
+            self->state = 1;
+        }
+        return;
+    }
+    if (!self->actor || !self->actor->active || self->actor->tag != self->tag)
+        goto invalid;
+    {
+        if (self->source)
+            self->scale = *self->source->value * D_800A7B5C;
+        if (self->timed & 1) {
+            self->timer -= D_800BE9E4;
+            if (self->timer < 0) {
+                if (self->callback != -1)
+                    done = D_8008D628[self->callback](self);
+                else
+                    done = 1;
+            }
+        }
+        if (self->actor->mask & (1 << D_80082FA4)) {
+            if (!(self->state & 1)) {
+                func_1518E308((u8 *)self);
+                self->state |= 1;
+            }
+            goto finish;
+        }
+        reset = 0;
+        head = NULL;
+        freeCount = 0;
+        tail = NULL;
+        lookup = D_8008D5E0[self->setup];
+        /* Two fallback entries follow each variant's type-specific groups. */
+        if (self->actor->bones && (self->actor->mask & 15) != 15) {
+            state = 4;
+            row = &lookup->table[self->actor->variant * (lookup->count + 2)];
+            setup = row[lookup->count];
+            i = 0;
+            for (found = 0; !found && i < lookup->count; i++) {
+                for (j = 0; !found && j < lookup->groups[i].count; j++) {
+                    if (lookup->groups[i].types[j] == self->actor->type) {
+                        found = 1;
+                        setup = row[i];
+                    }
+                }
+            }
+        } else {
+            setup = lookup->table[self->actor->variant * (lookup->count + 2) + lookup->count + 1];
+            state = 2;
+        }
+        if (!(self->state & 8) && (state != self->state || self->mode != setup->mode)) {
+            func_1518E308((u8 *)self);
+            reset = 1;
+            self->amount = setup->limit;
+        }
+        if (state == 2) {
+            self->pos.x = self->actor->pos.x;
+            self->pos.y = self->actor->pos.y + setup->lift;
+            self->pos.z = self->actor->pos.z;
+        } else if (setup->mode == 2) {
+            func_150A7960((f32 *)(self->actor->bones + setup->bone * 64), setup->origin.x,
+                          setup->origin.y, setup->origin.z, &self->pos.x, &self->pos.y,
+                          &self->pos.z);
+        }
+        /* Detach expired children and chain all free slots in reverse order. */
+        for (n = 0, slot = self->slots; n < setup->count; n++, slot++) {
+            available = 1;
+            if (slot->child) {
+                slot->child->prev = slot->child->pos;
+                if (setup->mode == 2 || state == 2) {
+                    slot->child->pos.x = self->pos.x + slot->offset.x;
+                    slot->child->pos.y = self->pos.y + slot->offset.y;
+                    slot->child->pos.z = self->pos.z + slot->offset.z;
+                } else {
+                    func_15143134(&setup->anchors[n].pos.x, &slot->child->pos.x,
+                                  self->actor->bones + setup->anchors[n].bone * 64);
+                }
+                slot->ticks -= D_800BE9E4;
+                if (slot->ticks < 0) {
+                    motion = &slot->child->motion;
+                    motion->velocity.x = (slot->child->pos.x - slot->child->prev.x) * D_800BE9A8;
+                    if (motion->velocity.x > 10.0f)
+                        motion->velocity.x = 10.0f;
+                    else if (motion->velocity.x < -10.0f)
+                        motion->velocity.x = -10.0f;
+                    motion->velocity.z = (slot->child->pos.z - slot->child->prev.z) * D_800BE9A8;
+                    if (motion->velocity.z > 10.0f)
+                        motion->velocity.z = 10.0f;
+                    else if (motion->velocity.z < -10.0f)
+                        motion->velocity.z = -10.0f;
+                    motion->velocity.y = 0;
+                    func_1513F680((struct171 *)slot->child, motion->preset->release[0],
+                                  motion->preset->release[1], motion->preset->release[2],
+                                  motion->preset->release[3]);
+                    slot->child->timer =
+                        (u32)func_150ADA20() % (motion->preset->range + 1) + motion->preset->base;
+                    slot->child->flags |= 1;
+                    slot->child = NULL;
+                    self->used--;
+                } else
+                    available = 0;
+            }
+            if (available) {
+                freeCount++;
+                if (!tail)
+                    tail = slot;
+                slot->next = head;
+                head = slot;
+            }
+        }
+        if (freeCount) {
+            self->amount += setup->rate;
+            if (self->amount > 1.0f) {
+                preset = setup->preset;
+                ok = 1;
+                /* Close the free list so a full revolution selects the first slot again. */
+                tail->next = head;
+                spawn.a = 0;
+                data.a = preset->a;
+                data.b = preset->b;
+                data.time = 0;
+                spawn.b = (s32)((preset->a + preset->b) * 0.5f);
+                data.parameters.x = preset->parameters.x;
+                data.parameters.y = preset->parameters.y;
+                data.parameters.z = preset->parameters.z;
+                data.spin = preset->spin;
+                data.scale = preset->scale;
+                data.start = preset->start;
+                data.end = preset->end;
+                data.x = preset->x * self->scale;
+                data.y = preset->y * self->scale;
+                data.ticks = 0;
+                data.initialX = spawn.x = reset ? (data.x + data.y) * 0.5f : 0.0f;
+                data.z = preset->z * self->scale;
+                data.w = preset->w * self->scale;
+                data.h = preset->h * self->scale;
+                data.delay = 0;
+                data.initialZ = spawn.y = reset ? (data.z + data.w) * 0.5f : 0.0f;
+                data.preset = preset;
+                spawn.scale.x = 1;
+                spawn.scale.y = 0;
+                spawn.scale.z = 1;
+                spawn.d = 0x40000000;
+                spawn.alpha = 255;
+                spawn.extra = 255;
+                if (freeCount && !(self->amount < 1.0f) && self->used < setup->limit)
+                    do {
+                        choice = (u32)func_150ADA20() % (freeCount + 1);
+                        while (choice--) {
+                            tail = head;
+                            head = head->next;
+                        }
+                        D_8008D620[preset->init](&spawn.id, &flags, &spawn.rgba[0], &spawn.rgba[1],
+                                                 &spawn.rgba[2], &spawn.rgba[3], &spawn.flags);
+                        head->child = func_1513D524(&spawn, preset->create[0], preset->create[1], 0,
+                                                    preset->create[2], flags, 88, 255, 0);
+                        if (head->child) {
+                            memcpy(&head->child->motion, &data, 88);
+                            head->child->flags |= 0x40000000;
+                            if (setup->mode == 2 || state == 2) {
+                                switch (setup->shape) {
+                                case 1: {
+                                    u8 yaw = (u32)func_150ADA20() % 256;
+                                    u8 pitch = (u32)func_150ADA20() % 256;
+                                    f32 radius = func_150ADA68() * setup->radius;
+                                    f32 a = func_151423D8(pitch - 64);
+                                    f32 b = func_151423D8(pitch);
+                                    f32 c = func_151423D8(yaw - 64);
+                                    f32 d = func_151423D8(yaw);
+                                    head->offset.x = radius * b * c;
+                                    head->offset.y = -radius * a;
+                                    head->offset.z = radius * b * d;
+                                    break;
+                                }
+                                case 2: {
+                                    u8 angle = (u32)func_150ADA20() % 256;
+                                    f32 r = func_150ADA68() * setup->radius;
+                                    head->offset.x = func_151423D8(angle) * r;
+                                    head->offset.y = func_150ADA68() * setup->height;
+                                    head->offset.z = -func_151423D8(angle - 64) * r;
+                                    break;
+                                }
+                                }
+                                head->child->pos.x = self->pos.x + head->offset.x;
+                                head->child->pos.y = self->pos.y + head->offset.y;
+                                head->child->pos.z = self->pos.z + head->offset.z;
+                            } else {
+                                n = head - self->slots;
+                                func_15143134(&setup->anchors[n].pos.x, &head->child->pos.x,
+                                              self->actor->bones + setup->anchors[n].bone * 64);
+                            }
+                            head->child->prev = head->child->pos;
+                            head->ticks = (u32)func_150ADA20() % (setup->range + 1) + setup->base;
+                            head = head->next;
+                            tail->next = head;
+                            self->used++;
+                        } else
+                            ok = 0;
+                        /* A failed allocation still consumes an emission interval. */
+                        freeCount--;
+                        self->amount -= 1.0f;
+                        current = owner;
+                    } while (ok && freeCount && !(self->amount < 1.0f) &&
+                             current->used < setup->limit);
+                while (self->amount > 1.0f)
+                    self->amount -= 1.0f;
+            }
+        }
+        self->state = state;
+        self->mode = setup->mode;
+    }
+    goto finish;
+invalid:
+    done = 1;
+finish:
+    if (done)
+        func_1516972C((struct102 *)self);
 }
+
+
 
 s32 func_1518E298(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *source = *(u8 **)(arg0 + 0x1C);

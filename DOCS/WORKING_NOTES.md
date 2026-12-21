@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment emitter - 2026-12-21
+
+[Note 3595](WORKING_NOTES/3595-game-attachment-emitter-match-20261221.md) covers `func_1518D6E0`. IDO matches 267 of 750 words directly. The linked callback matches all 750 after 483 guarded adjustments. Production matches 5,480 / 5,510 (99.46%) overall and 4,807 / 4,837 (99.38%) in Game. The remaining 30 differences are in Game.
+
 ## Actor movement and tilt - 2026-12-21
 
 [Note 3594](WORKING_NOTES/3594-game-actor-movement-and-tilt-match-20261221.md) covers `func_15051558`. IDO matches 545 of 749 words directly. The linked routine matches all 749 after 204 guarded adjustments. Production matches 5,479 / 5,510 (99.44%) overall and 4,806 / 4,837 (99.36%) in Game. All 31 remaining differences are in Game.
