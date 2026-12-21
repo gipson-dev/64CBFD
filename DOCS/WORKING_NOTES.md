@@ -2,7 +2,7 @@
 
 ## Multiplayer round standings replay - 2026-12-20
 
-[Note 3576](WORKING_NOTES/3576-game-round-rank-replay-20261220.md) records the 1,024-frame replay for `func_151E565C` and the remaining switch and compiler layout differences. The draft stays in the tools fixtures. Production totals are unchanged.
+[Note 3576](WORKING_NOTES/3576-game-round-rank-replay-20261220.md) records the 1,024-frame replay for `func_151E565C`. All 11 switch entries and four calls align in the isolated build. The draft stays in the tools fixtures with 445 word differences. Production totals are unchanged.
 
 ## MP3 side information - 2026-12-20
 
