@@ -66,9 +66,7 @@ s32 func_150979CC(s32 index, s32 *context) {
     return 999999;
 }
 
-s32 func_15097A8C() {
-    return 0;
-}
+
 
 typedef struct {
     s16 x, y, z, flags;
@@ -121,6 +119,919 @@ f32 sqrtf(f32);
 #define TARGET_Z (*(f32 *)(target + 0x1C))
 #define QUERY_SLOT ((ScriptQueryActor *)actor - D_800CC2D0)
 #define PACK_XZ(x, z) (xOrNode = (x), zCoord = (z), ((u32)xOrNode << 16) | (zCoord & 0xFFFF))
+
+void func_1503DE70(struct127 *, s32, s32);
+void func_15042D78(u8);
+void func_150432CC(s32, s32);
+void func_150432FC(s16, s16);
+s32 func_15048AD0(s32, s32);
+void func_1504BAF0(struct127 *);
+void func_15052F9C(struct127 *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_1505959C(struct127 *, s32);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
+void func_1505E650(struct127 *, u16, f32, f32, f32, f32, s32);
+void func_1506160C(struct127 *, u8, u8, u8, u8);
+void func_15062BDC(struct127 *, f32, f32);
+void func_15063254(struct127 *, u32, u32, f32);
+void func_15063404(struct127 *);
+void func_150634E4(struct127 *);
+void func_15063570(struct127 *);
+struct127 *func_15072208(struct127 *, s32);
+s32 func_1507BB28(s32, s32);
+void func_1507CD64(struct127 *, s32);
+void func_1507D1D8(struct127 *);
+void func_1507D4F8(s32);
+void func_1507EB2C(s32);
+void func_1507EB4C(u8 *, s32);
+void func_15080620(s32, s32, s32, s32);
+u8 *func_15083568(u8 *, s32, f32, s32);
+void func_150836CC(u8 *, s32);
+void func_15085410(struct127 *, s32);
+void func_15085710(s16, s16, s32);
+s32 func_150ADA20(void);
+void func_1510E7A4(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32);
+void func_1514DE94(u8 *);
+void func_15172D28(u8 *, s32);
+void func_1517EE40(s32, s32, s32, s32, s8, s32);
+void *func_1518BA90(u8 *, u8, s32);
+void func_1518BBF4(u8 *);
+void func_15193660(u8 *, s32, s32);
+void func_151937F4(u8 *, s32, s32);
+void func_151D6BFC(u8 *, u8, s32);
+extern s32 D_80082FA0;
+extern s8 D_8008FD8C;
+extern s8 D_8008FD90;
+extern u16 D_8008FDBC;
+extern s32 D_800BE3E4;
+extern u8 D_800BE616;
+extern u16 **D_800BE728;
+extern s8 D_800C3E78;
+extern struct { s16 x, y, z; } D_800C3FF4;
+extern struct127 *D_800D154C;
+extern f32 D_800D1898[];
+extern u8 D_800D18C0;
+extern u8 D_800D2456;
+extern u8 D_800D2457;
+extern struct {
+    u8 pad[0x2F8];
+    f32 x, y, z;
+    u8 gap[0x9C];
+    f32 yaw;
+} *D_800DBFF0;
+extern s32 D_800E9D00;
+
+
+/* The actor pool has a 0x32C-byte stride. Keep the signed division and
+ * byte pointers used by the script handlers. */
+#define COMMAND_SLOT(p) (((u8 *)(p) - (u8 *)D_800CC2D0) / 0x32C)
+
+/* Actor command provider for script type 2. The selector and command occupy
+ * the first two words of the shared argument buffer. */
+s32 func_15097A8C(s32 selector, s32 command, s32 *args) {
+    f32 savedX;
+    f32 savedZ;
+    f32 limit;
+    f32 worldX;
+    f32 speed;
+    f32 radians;
+    f32 worldZ;
+    f32 offsetRadius;
+    f32 worldY;
+    s32 upperAngle;
+    s32 screenCell;
+    s32 slotA;
+    struct127 *volatile savedLink;
+    s32 sampleX;
+    s32 sampleZ;
+    f32 height;
+    s32 slotB;
+    f32 pointX;
+    f32 pointY;
+    f32 pointZ;
+    s32 slotC;
+    s32 slotD;
+    s32 playerSlot;
+    s32 angleXor;
+    s32 actorIndex;
+    s32 mask;
+    s32 fieldValue;
+    s32 angleMin;
+    s32 firstValue;
+    s32 value;
+    s32 angleMax;
+    u32 yaw;
+    s32 i;
+    s32 secondValue;
+    struct127 *actor;
+    struct127 *linkedActor;
+    s32 angle;
+    s32 radius;
+    struct127 *effectTarget;
+    struct127 *child;
+    u16 *playerFlags;
+    u16 *sharedFlags;
+    u16 savedFlags;
+    u32 turn;
+    u8 *linkedObject;
+    u8 *owner;
+    s32 positionIndex;
+    s32 pointIndex;
+    void *record;
+    s32 spill; /* Reserve space for the original IDO spill offsets. */
+    s32 enabled;
+
+    actor = func_1505EEF4(selector);
+    if (actor == NULL) {
+        return 0;
+    }
+    switch (command) {
+    case 0x1:
+        if (args[2] != 0) {
+            actor->unk25C |= args[3];
+        } else {
+            actor->unk25C &= ~args[3];
+        }
+        return 1;
+    case 0x7:
+        D_800D154C = actor;
+        func_1504BAF0(D_800D154C);
+        break;
+    case 0x2:
+        actor->unk25C |= 8;
+        return 1;
+    case 0x3:
+        actor->unk25C &= ~8;
+        return 1;
+    case 0x4:
+        actor->unk25C |= 0x10;
+        return 1;
+    case 0xA:
+        actor->unk25C &= ~4;
+        break;
+    case 0x6:
+        actor->unk25C |= 4;
+        actor->unk25C &= ~1;
+        return 1;
+    case 0x5:
+        actor->unk25C |= 1;
+        return 1;
+    case 0x8:
+        if (args[2] != 0x7FFFFFFF) {
+            actor->x_position = (f32) args[2];
+        }
+        if (args[3] != 0x7FFFFFFF) {
+            actor->y_position = (f32) args[3];
+        }
+        if (args[4] != 0x7FFFFFFF) {
+            actor->z_position = (f32) args[4];
+        }
+        break;
+    case 0x9:
+        positionIndex = func_15086D48(args[2]);
+        if (positionIndex != -1) {
+            func_15086CBC(positionIndex, &actor->x_position, &actor->y_position, &actor->z_position);
+        }
+        return 1;
+    case 0xC:
+    case 0xD:
+        actor->xz_velocity = (f32) args[2] * 0.000015258789f;
+        break;
+    case 0xE:
+        actor->y_velocity = (f32) args[2] * 0.000015258789f;
+        break;
+    case 0xF:
+        actor->gravity = (f32) args[2] * 0.000015258789f;
+        break;
+    case 0x10:
+        /* Convert 16.16 degrees to binary angles relative to a quarter turn. */
+        yaw = (u32)((f32) args[2] * 0.000015258789f * 182.04445f);
+        actor->unk7A = yaw - 0x4000;
+        actor->unk76 = actor->unk7A;
+        break;
+    case 0x11:
+        turn = (u32) ((f32) args[2] * 0.00390625f);
+        actor->unk7A = (u16) turn;
+        actor->unk76 = actor->unk7A;
+        break;
+    case 0x12:
+        actor->unk78 = (u16) (u32) ((f32) args[2] * 0.00390625f);
+        break;
+    case 0x13:
+        actor->immune = (u8) args[2];
+        break;
+    case 0x14:
+        actor->unk232 = (u8) args[2];
+        D_800D154C = actor;
+        D_800C3E78 = (s8) (COMMAND_SLOT(D_800D154C));
+        actor->unk218 = (struct216 *)func_1507BB28(0, actor->unk232);
+        actor->unk21C = 0;
+        break;
+    case 0x61:
+        mask = args[2];
+        if (actor->unk31C != NULL) {
+            if (mask == -1) {
+                mask = 0x8000;
+            }
+            actor->unk31C->unk8C = (u16) mask;
+            actor->unk31C->unk8F = 0;
+            slotA = args[2];
+            if ((slotA == -1) || (slotA == 4) || (slotA == 0x2000)) {
+                actor->unk31C->unk8A = (s16) mask;
+                actor->unk31C->unk8E = 2;
+                return 1;
+            }
+        }
+        break;
+    case 0x66:
+        func_150432CC((s32)actor, args[2]);
+        break;
+    case 0x67:
+        screenCell = args[2];
+        func_15042D78(0);
+        if ((D_80082FA0 == 2) || (D_80082FA0 == 3)) {
+            func_150432FC((s16) (((screenCell & 1) * 0x96) + 0xA), (s16) ((screenCell >> 1) * 0x73));
+        }
+        break;
+    case 0x62:
+        slotA = COMMAND_SLOT(actor);
+        if ((slotA >= 0) && (slotA < D_8008FD8C)) {
+            func_15085710((s16) (COMMAND_SLOT(actor)), 0xA, args[2]);
+        }
+        D_800BE3E4 = func_150859AC((s16) (COMMAND_SLOT(actor)), 6);
+        return 1;
+    case 0x63:
+        slotB = COMMAND_SLOT(actor);
+        if ((slotB >= 0) && (slotB < D_8008FD8C)) {
+            func_15085710((s16) (COMMAND_SLOT(actor)), 9, args[2]);
+        }
+        D_800BE3E4 = func_150859AC((s16) (COMMAND_SLOT(actor)), 6);
+        return 1;
+    case 0x64:
+        fieldValue = args[2];
+        if ((D_800BE616 == 0) && (D_800E9D00 & 0x200)) {
+            fieldValue = 0x33;
+        }
+        slotC = COMMAND_SLOT(actor);
+        if ((slotC >= 0) && (slotC < D_8008FD8C)) {
+            func_15085710((s16) (COMMAND_SLOT(actor)), 2, fieldValue);
+        }
+        break;
+    case 0x65:
+        slotD = COMMAND_SLOT(actor);
+        if ((slotD >= 0) && (slotD < D_8008FD8C)) {
+            func_15085710((s16) (COMMAND_SLOT(actor)), 3, args[2]);
+        }
+        break;
+    case 0x5F:
+        limit = (f32) args[2];
+        if (limit < actor->unk44) {
+            actor->unk44 = limit;
+        }
+        break;
+    case 0x60:
+        if (args[2] < 0) {
+            actor->unk211 = 0xFF;
+        } else {
+            actor->unk211 = func_15086D48(args[2]);
+        }
+        actor->unk20F = 0xFF;
+        actor->unk25C &= ~0x800;
+        actor->unk232 = (u8) args[3];
+        D_800D154C = actor;
+        D_800C3E78 = (s8) (COMMAND_SLOT(D_800D154C));
+        actor->unk218 = (struct216 *)func_1507BB28(0, actor->unk232);
+        actor->unk21C = 0;
+        break;
+    case 0x5B:
+        if (args[2] < 0) {
+            actor->unk211 = 0xFF;
+        } else {
+            actor->unk211 = func_15086D48(args[2]);
+        }
+        break;
+    case 0x5C:
+        if (args[2] < 0) {
+            actor->unk20F = 0xFF;
+        } else {
+            actor->unk20F = func_15086D48(args[2]);
+        }
+        break;
+    case 0x5D:
+        if (args[2] < 0) {
+            actor->unk212[0] = 0xFF;
+        } else {
+            actor->unk212[0] = func_15086D48(args[2]);
+        }
+        break;
+    case 0xB:
+        actor->unk13D = (u8) args[2];
+        break;
+    case 0x15:
+        actor->unkB8 = (f32) args[2] * 0.000015258789f;
+        break;
+    case 0x16:
+        actor->unk48 = (f32) args[2] * 0.000015258789f;
+        break;
+    case 0x17:
+        if (args[2] != 0) {
+            func_1518BA90((u8 *)actor, 0xFF, 0);
+        } else {
+            func_1518BBF4((u8 *)actor);
+        }
+        break;
+    case 0x72:
+        if (actor->unk31C != NULL) {
+            actor->unk31C->pad129[0] = (u8) args[2];
+        } else {
+            actor->unk222 = (u8) args[2];
+        }
+        break;
+    case 0x18:
+        actor->unk247 = (u8) args[2];
+        break;
+    case 0x19:
+        if (args[2] < 0) {
+            actor->unk222 = (u8) args[2];
+        } else if (func_15084000(args[2] & 0xFFFF0FFF) != -1) {
+            actor->unk222 = func_15084000(args[2] & 0xFFFF0FFF);
+        }
+        break;
+    case 0x1A:
+        (*(s8 *)((u8 *)actor+0x20A)) = (s8) args[2];
+        break;
+    case 0x1B:
+        if (args[2] == 1) {
+            actor->unk9C |= args[3];
+        } else {
+            actor->unk9C &= ~args[3];
+        }
+        break;
+    case 0x1C:
+        actor->unk154 = (f32) args[2] * 0.000015258789f;
+        actor->unk158 = (f32) args[3] * 0.000015258789f;
+        actor->unk15C = (f32) args[4] * 0.000015258789f;
+        break;
+    case 0x1E:
+        if (args[2] != 0) {
+            actor->unk2FA |= 0x80;
+        } else {
+            actor->unk2FA &= 0xFF7F;
+        }
+        break;
+    case 0x1F:
+        func_15085410(actor, args[2] & 0xFFF);
+        break;
+    case 0x5A:
+        func_15172D28((u8 *)actor, -1);
+        break;
+    case 0x20:
+        actor->health = (u8) args[2];
+        if (D_800D3840 == 4) {
+            D_800D2456 = actor->health;
+            D_800D2457 = D_800D2456;
+        }
+        break;
+    case 0x1D:
+        if (args[2] != 0) {
+            actor->disable_run = 0xFF;
+            actor->disable_jump = 0xFF;
+            actor->unk83 = 0xFF;
+        } else {
+            actor->disable_run = 0;
+            actor->disable_jump = 0;
+            actor->unk83 = 0;
+        }
+        break;
+    case 0x53:
+        actor->disable_run = (u8) args[2];
+        break;
+    case 0x21:
+        func_15085710((s16) selector, args[2], args[3]);
+        break;
+    case 0x22:
+        /* The float and integer lists have distinct leave-unchanged values. */
+        for (i = 0; i < D_800D3840 - 2; i++) {
+            if (args[i + 2] != 0x78000000)
+                ((f32 *)((u8 *)actor + 0x2D8))[i] = args[i + 2] * 0.000015258789f;
+        }
+        break;
+    case 0x23:
+        for (i = 0; i < D_800D3840 - 2; i++) {
+            if (args[i + 2] != 0x7fffffff)
+                ((s32 *)((u8 *)actor + 0x2E4))[i] = args[i + 2];
+        }
+        break;
+    case 0x25:
+        actor->unk31C->unk8 = (u16) args[2];
+        actor->unk31C->unkE = 0xA6;
+        break;
+    case 0x24:
+        if (args[2] == 0) {
+            func_1507EB2C((s32)actor);
+            actor->unk31C->unk8 = 0;
+            actor->unk31C->unk16 = 0;
+        } else {
+            actor->unk31C->unk8 = 1;
+            if (args[2] == 1U) {
+                func_1507EB4C((u8 *)actor, 0x15);
+            } else if (args[2] == 2U) {
+                func_1507EB4C((u8 *)actor, 0x2A);
+                actor->unk31C->unk16 = 0xFF;
+            }
+        }
+        break;
+    case 0x26:
+        func_15080620(selector, 0, args[2], 0);
+        break;
+    case 0x27:
+        func_15080620(selector, 1, args[2], 0);
+        if ((D_800D3840 == 3) && (args[2] == 0)) {
+            actor->unk31C->unk78 = 0;
+        }
+        break;
+    case 0x70:
+        if (args[3] == 0) {
+            actor->unk31C->unk128 &= ~args[2];
+        } else {
+            actor->unk31C->unk128 |= args[2];
+        }
+        break;
+    case 0x28:
+        actor->unk31C->pad76[0] = (u8) args[2];
+        break;
+    case 0x29:
+        actor->unk251 = (u8) args[2];
+        break;
+    case 0x2A:
+        func_1505D024(actor, args[2], args[3], -1);
+        break;
+    case 0x2B:
+        func_1505D024(actor, args[2], args[3], args[4]);
+        break;
+    case 0x2C:
+        func_1505D1C4((f32) args[3], (f32) args[4], (f32) args[5], args[2], args[6], args[7], 0, 0);
+        break;
+    case 0x2D:
+        actor->unk21E = (u8) args[2];
+        break;
+    case 0x2E:
+        D_800BE710[args[2]] = (s16) args[3];
+        *D_800BE728[args[2]] = (s16) args[3];
+        break;
+    case 0x56:
+        actor->unk65 = (u8) args[2];
+        break;
+    case 0x2F:
+        linkedActor = func_15072208(actor, args[2]);
+        savedLink = linkedActor;
+        if (linkedActor == NULL) {
+            break;
+        }
+        {
+            switch (args[3]) {
+            case 0:
+                func_15062BDC(actor, (f32) args[4] * 0.000015258789f, (f32) args[5] * 0.000015258789f);
+                break;
+            case 1:
+                func_1505E650(savedLink, args[4], (f32) args[5] * 0.000015258789f, (f32) args[6] * 0.000015258789f, 0.0f, 0.0f, 0);
+                break;
+            case 2:
+                linkedActor->unk218 = NULL;
+                linkedActor->unk232 = (u8) args[4];
+                break;
+            }
+        }
+        return 1;
+    case 0x30:
+        actor->stunned = (u8) args[2];
+        break;
+    case 0x31:
+        actor->unk239 = (s8) args[2];
+        break;
+    case 0x32:
+        actor->pad10A = (u8) args[2];
+        break;
+    case 0x33:
+        D_800D1898[args[2]] = (f32) args[3] * 0.000015258789f;
+        break;
+    case 0x34:
+        /* Reflect a random position back across each exceeded boundary. */
+        sampleX = (s32) D_800DBFF0->x;
+        sampleZ = (s32) D_800DBFF0->z;
+        sampleX = (s32) ((f32) sampleX - (sinf(D_800DBFF0->yaw) * 1800.0f));
+        sampleZ = (s32) ((f32) sampleZ - (cosf(D_800DBFF0->yaw) * 1800.0f));
+        sampleX += (func_150ADA20() % 800U) - 400;
+        sampleZ += (func_150ADA20() % 800U) - 400;
+        if (sampleX < args[2]) {
+            sampleX = args[2] + (args[2] - sampleX);
+        } else {
+            if (args[3] < sampleX) {
+                sampleX = args[3] + (args[3] - sampleX);
+            }
+        }
+        if (sampleZ < args[4]) {
+            sampleZ = args[4] + (args[4] - sampleZ);
+        } else {
+            if (args[5] < sampleZ) {
+                sampleZ = args[5] + (args[5] - sampleZ);
+            }
+        }
+        worldY = D_800DBFF0->y;
+        worldX = (f32) sampleX;
+        worldZ = (f32) sampleZ;
+        savedX = worldX;
+        savedZ = worldZ;
+        height = worldY;
+        func_1510E7A4(0, 0, (s32)&height, 0, 0, 0, worldX, worldY, worldZ, worldY, 0, 0, -10000.0f, 20000.0f);
+        actor->x_position = savedX;
+        actor->z_position = savedZ;
+        actor->y_position = (f32) args[6] + height;
+        return 1;
+    case 0x35:
+        D_800D154C = actor;
+        D_800C3E78 = (s8) (COMMAND_SLOT(D_800D154C));
+        actor->unk218 = (struct216 *)func_1507BB28(0, args[2]);
+        actor->unk21C = 0;
+        break;
+    case 0x36:
+        if (args[2] != 0) {
+            actor->unk31C->pad20[0] |= args[3];
+        } else {
+            actor->unk31C->pad20[0] &= ~args[3];
+        }
+        break;
+    case 0x37:
+        actor->unk1E4 = (u8) args[2];
+        break;
+    case 0x38:
+        actor->unk232 = (u8) args[2];
+        break;
+    case 0x39:
+        actor->unk221 = (s8) args[2];
+        break;
+    case 0x3A:
+        /* Use the same 16.16 speed for both parameters. */
+        speed = (f32) args[2] * 0.000015258789f;
+        func_15062BDC(actor, speed, speed);
+        return 1;
+    case 0x3B:
+        (*(u16 *)((u8 *)actor->unk31C+0x32)) |= args[2];
+        if (D_800D3840 == 4) {
+            (*(s16 *)((u8 *)actor->unk31C+0x34)) = (s16) args[3];
+        }
+        break;
+    case 0x3C:
+        enabled = 1;
+        if (args[2] != 0) {
+            actor->unk31C->pad1A[0] = enabled;
+        } else {
+            actor->unk31C->pad1A[0] = 0;
+        }
+        break;
+    case 0x3D:
+        if (args[2] == 0) {
+            actor->unk94 = ~(args[3] | 1);
+        } else if (args[2] == 1) {
+            actor->unk94 &= ~args[3];
+        } else {
+            actor->unk94 |= args[3];
+        }
+        break;
+    case 0x3E:
+        func_1503DE70(actor, args[2], args[3]);
+        break;
+    case 0x3F:
+        actor->disable_jump = (u8) args[2];
+        break;
+    case 0x40:
+        if (args[2] != 0) {
+            actor->unkF8 |= args[3];
+        } else {
+            actor->unkF8 &= ~args[3];
+        }
+        break;
+    case 0x41:
+        actor->unk1CC = (f32) args[2];
+        break;
+    case 0x42:
+        actor->unk246 = (u8) ((s32) args[2] >> 8);
+        actor->unk249 = args[2] & 255;
+        break;
+    case 0x43:
+        D_800D2104[actor->unk13F][args[2]+1].x = (s16) args[3];
+        D_800D2104[actor->unk13F][args[2]+1].y = (s16) args[4];
+        D_800D2104[actor->unk13F][args[2]+1].z = (s16) args[5];
+        break;
+    case 0x44:
+        pointIndex = func_15086D48(args[3]);
+        if (pointIndex != -1) {
+            func_15086CBC(pointIndex, &pointX, &pointY, &pointZ);
+            D_800D2104[actor->unk13F][args[2]+1].x = (s16) (s32) pointX;
+            D_800D2104[actor->unk13F][args[2]+1].y = (s16) (s32) pointY;
+            D_800D2104[actor->unk13F][args[2]+1].z = (s16) (s32) pointZ;
+        }
+        break;
+    case 0x45:
+        actor->unk31C->pad79[2] = (u8) args[2];
+        break;
+    case 0x46:
+        actor->unk234 = (u8) args[2];
+        actor->unk236 = (u8) args[3];
+        actor->unk237 = (u8) args[4];
+        break;
+    case 0x47:
+        actor->unk31C->pad1A[1] = (u8) args[2];
+        break;
+    case 0x48:
+        actor->unkD0 = (u8) args[2];
+        actor->unk114 = (f32) args[3];
+        break;
+    case 0x49:
+        actor->unk1C9 = (u8) args[2];
+        break;
+    case 0x4A:
+        func_1507EB4C((u8 *)actor, args[2]);
+        break;
+    case 0x4B:
+        func_15083568((u8 *)actor, args[2], 0.0f, 0);
+        break;
+    case 0x4C:
+        func_150836CC((u8 *)actor, args[2]);
+        break;
+    case 0x4D:
+        record = (void *)func_1503195C((u8 *)actor, args[2], args[3]);
+        if (record != NULL) {
+            *(s32 *)((u8 *)record+0x38) = (s32) args[4];
+            return 1;
+        }
+        break;
+    case 0x4E:
+        linkedObject = func_15083E90(args[2] & 0xFF);
+        if (linkedObject != NULL) {
+            if (args[4] == 0) {
+                actor->unk101 |= 4;
+            }
+            actor->unk65 = (COMMAND_SLOT(linkedObject)) + 1;
+            actor->unk5C = args[3];
+        }
+        break;
+    case 0x4F:
+        actor->unique_id = (u8) args[2];
+        break;
+    case 0x50:
+        actor->unk74 = (actor->unk74 & ~args[3]) | args[2];
+        break;
+    case 0x51:
+        actor->unk31C->chased = (s8) args[2];
+        break;
+    case 0x54:
+        /* The script count includes the selector and command. */
+        firstValue = args[2];
+        if (D_800D3840 == 3) {
+            value = 1;
+            secondValue = 0;
+        } else {
+            value = 2;
+            secondValue = args[3];
+        }
+        func_1506160C(actor, value, firstValue, secondValue, 0);
+        break;
+    case 0x57:
+        actor->unk21C = (u16) args[2];
+        break;
+    case 0x58:
+        /* This command only touches the first byte at 0x140. */
+        *((s8 *)actor + 0x140) = args[2];
+        break;
+    case 0x55:
+        playerSlot = COMMAND_SLOT(actor);
+        if (playerSlot < 4) {
+            playerFlags = D_800BE728[playerSlot];
+            sharedFlags = &D_800BE710[playerSlot];
+            *playerFlags |= 0x4000;
+            *sharedFlags |= 0x4000;
+        }
+        return 1;
+    case 0x59:
+        *(s8 *)((u8 *)actor + args[3] + 0x20B) = (s8) args[2];
+        break;
+    case 0x68:
+        *(s16 *)((u8 *)actor + 0x10) = args[2];
+        break;
+    case 0x69:
+        D_800D18C0 |= args[2];
+        break;
+    case 0x6C:
+        if (args[2] == 9) {
+            func_15063404(actor);
+        } else if (args[2] == 0x3B) {
+            func_15063570(actor);
+        }
+        break;
+    case 0x6D:
+        if (args[2] == 9) {
+            func_150634E4(actor);
+        }
+        break;
+    case 0x6A:
+        if (args[2] != 0) {
+            actor->unk101 |= 1;
+        } else {
+            actor->unk101 &= 0xFFFE;
+        }
+        break;
+    case 0x6B:
+        if (args[2] == 1) {
+            actor->unk101 |= args[3];
+        } else {
+            actor->unk101 &= ~args[3];
+        }
+        break;
+    case 0x6E:
+        *(s8 *)((u8 *)actor + args[2] + 0x6C) = (s8) (args[3] + 0xA);
+        return 1;
+    case 0x6F:
+        *(s8 *)((u8 *)actor + args[2] + 0x68) = (s8) args[3];
+        return 1;
+    case 0x71:
+        /* Sorting also updates the shared script operands. */
+        angleMin = args[6];
+        angleMax = args[7];
+        angleXor = angleMin ^ angleMax;
+        if (angleMin >= angleMax) {
+            upperAngle = angleMax ^ angleXor;
+            angleMin = angleXor ^ upperAngle;
+            args[6] = angleMin;
+            args[7] = upperAngle;
+            angleMax = upperAngle;
+        }
+        angle = func_15048AD0((s32) (f32) angleMin, (s32) (f32) angleMax);
+        angle = args[6] + ((u32)func_150ADA20() % angle);
+        radius = (func_150ADA20() % (u32) (args[5] - args[4])) + args[4];
+        radians = (f32) angle * 0.017453292f;
+        offsetRadius = -(f32) radius;
+        actor->x_position = (f32) args[2] + (sinf(radians) * offsetRadius);
+        actor->z_position = (f32) args[3] + (cosf(radians) * offsetRadius);
+        return 1;
+    case 0x73:
+        actor->interaction_state = args[2];
+        break;
+    case 0x74:
+        actor->unk31C->unk31 = (u8) args[2];
+        break;
+    case 0x75:
+        if (args[2] != 0) {
+            actor->unk2F8 |= args[3];
+        } else {
+            actor->unk2F8 &= ~args[3];
+        }
+        break;
+    case 0x76:
+        if (actor->unk31C != NULL) {
+            (*(s8 *)((u8 *)actor->unk31C+0x1AE)) = (s8) args[2];
+        }
+        break;
+    case 0x77:
+        D_800C3FF4.x = (s16) args[2];
+        D_800C3FF4.y = (s16) args[3];
+        D_800C3FF4.z = (s16) args[4];
+        break;
+    case 0x78:
+        switch (args[2]) {
+        case 0:
+            func_15083568((u8 *)actor, 0x79, 0.0f, 0);
+            if ((COMMAND_SLOT(actor)) < D_8008FD90) {
+                actor->unk31C->unk4E = 2;
+                func_1505E650(actor, 5U, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+            }
+            break;
+        case 1:
+            func_1514DE94((u8 *)actor);
+            break;
+        case 2:
+            actor->unk31C->pad17[0] = 1;
+            actor->unk1C9 = 6;
+            break;
+        case 3:
+            effectTarget = func_1505EEF4(args[3] & 0xFFFF0FFF);
+            if (effectTarget != NULL) {
+                actor->unk31C->unk4E = 1;
+                func_15052F9C(effectTarget, 50.0f, 0x17, 4, 0, 1, 0, 0, 1, 0);
+            }
+            break;
+        case 4:
+            func_15193660((u8 *)actor, 0xFF, 1);
+            func_151937F4((u8 *)actor, 0xFF, 1);
+            func_151D6BFC((u8 *)actor, 0xFF, 1);
+            break;
+        case 5:
+            func_1505E650(actor, 0x16U, 1.0f, 0.0f, 0.0f, 0.0f, 0);
+            break;
+        }
+        break;
+    case 0x79:
+        if (args[2] != 0) {
+            actor->unk31C->matrix_physics = 1;
+        } else {
+            actor->unk31C->matrix_physics = 0;
+        }
+        break;
+    case 0x7A:
+        owner = func_15083E90(args[2] & 0xFF);
+        if (owner != NULL) {
+            actor->unk13C = (COMMAND_SLOT(owner)) + 0x64;
+            actor->xz_velocity = 0.0f;
+            func_1505959C((struct127 *)owner, COMMAND_SLOT(actor));
+        }
+        break;
+    case 0x7B:
+        (*(s8 *)((u8 *)actor->unk31C+0x1AF)) = (s8) args[2];
+        break;
+    case 0x7C:
+        actor->unk23E = (u8) args[2];
+        break;
+    case 0x7D:
+        actor->pad328[0] = args[2] + 1;
+        break;
+    case 0x7E:
+        actor->unk31C->pad79[3] = (u8) args[2];
+        break;
+    case 0x7F:
+        actor->unk144->unk0 = (u16) args[2];
+        break;
+    case 0x80:
+        func_15063254(actor, args[2], args[3], (f32) args[4] * 0.01f);
+        break;
+    case 0x81:
+        actor->pad275 = (u8) args[2];
+        break;
+    case 0x82:
+        savedFlags = D_8008FDBC;
+        D_8008FDBC = 0;
+        func_1507D1D8(actor);
+        D_8008FDBC = savedFlags;
+        return 1;
+    case 0x83:
+        actor->unk238 = (u8) args[2];
+        break;
+    case 0x84:
+        actor->unk31C->unk4E = (u8) args[2];
+        break;
+    case 0x85:
+        func_1507D4F8(COMMAND_SLOT(actor));
+        break;
+    case 0x86:
+        actor->unk23D = (u8) args[2];
+        break;
+    case 0x87:
+        func_1507CD64(actor, 0xF);
+        break;
+    case 0x88:
+        func_1507CD64(actor, 9);
+        break;
+    case 0x89:
+        actor->unk22E = (s16) args[2];
+        break;
+    case 0x8A:
+        (*(s8 *)((u8 *)actor+0xA4)) = (s8) args[2];
+        (*(s8 *)((u8 *)actor+0xA5)) = (s8) args[3];
+        (*(s8 *)((u8 *)actor+0xA6)) = (s8) args[4];
+        actor->padA0 = (u32) args[5];
+        (*(s8 *)((u8 *)actor+0xA7)) = (s8) args[6];
+        break;
+    case 0x8C:
+        (*(s8 *)((u8 *)actor->unk31C+0x11A)) = (u8) args[2];
+        break;
+    case 0x8B:
+        if (D_80082FA0 >= (COMMAND_SLOT(actor))) {
+            func_1517EE40(args[2], args[3], args[4], args[5], args[6], COMMAND_SLOT(actor));
+        }
+        break;
+    case 0x8D:
+        /* Child links use one-based actor numbers. */
+        for (actorIndex = 0; actorIndex < 25; actorIndex++) {
+            child = (struct127 *)&D_800CC2D0[actorIndex];
+            if ((child->interaction_state != 0) && (((COMMAND_SLOT(actor)) + 1) == child->unk124) && (child->unk5 == 5)) {
+
+                func_15060F28(child, 0);
+            }
+        }
+        break;
+    case 0x8E:
+        actor->unk180 = (f32) args[2];
+        break;
+    default:
+        return 0;
+    case 0x52:
+    case 0x5E:
+        break;
+    }
+    return 1;
+}
+
+
+#undef COMMAND_SLOT
 
 /* Dispatch an actor query. Script operands start at args[2]. The two existence
  * checks also accept absent actors, and 0xB7 bypasses actor resolution.

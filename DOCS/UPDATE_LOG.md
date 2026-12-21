@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor script commands - 2026-12-21
+
+[Note 3622](WORKING_NOTES/3622-game-actor-command-provider-match-20261221.md) records the guarded 2,146-word match for `func_15097A8C`. Overall, 5,507 / 5,510 functions match (99.95%), including 4,834 / 4,837 in Game (99.94%). Three Game differences remain.
+
 ## Sequence event dispatcher - 2026-12-21
 
 [Note 3621](WORKING_NOTES/3621-game-sequence-event-dispatcher-match-20261221.md) covers the guarded 2,032-word match for `func_1502460C`. Overall, 5,506 / 5,510 functions match (99.93%), including 4,833 / 4,837 in Game (99.92%). Four Game differences remain.

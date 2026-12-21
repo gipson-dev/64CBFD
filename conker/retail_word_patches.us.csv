@@ -85711,3 +85711,348 @@ generated_50D80,func_1502460C,0x1f6c,0x240E0064,0x24180064,-,-,Normalize sequenc
 generated_50D80,func_1502460C,0x1f74,0xA04E0000,0xA0580000,-,-,Normalize sequence event register allocation,,,false
 generated_50D80,func_1502460C,0x1f84,0x864D0006,0x864F0006,-,-,Normalize sequence event register allocation,,,false
 generated_50D80,func_1502460C,0x1f90,0xA42D0000,0xA42F0000,R_MIPS_LO16:D_800C3C9E,R_MIPS_LO16:D_800C3C9E,Normalize sequence event register allocation,,,false
+generated_C4DC0,func_15097A8C,0x2c,0x1000084F,0x10000851,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x40,0x10200847,0x10200849,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x78,0x1000083C,0x1000083E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x94,0x10000835,0x10000837,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb0,0x1000082E,0x10000830,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc4,0x10000829,0x1000082B,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xdc,0x10000823,0x10000825,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xf0,0x1000081E,0x10000820,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x104,0x10000818,0x1000081A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x124,0x10000811,0x10000813,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x138,0x1000080C,0x1000080E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x184,0x510307F9,0x510307FB,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x198,0x100007F3,0x100007F5,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x1c4,0x100007E9,0x100007EB,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x1e8,0x100007DF,0x100007E1,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x20c,0x100007D6,0x100007D8,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x230,0x100007CD,0x100007CF,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x2ec,0x1000079E,0x100007A0,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x394,0x10000774,0x10000776,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x438,0x1000074B,0x1000074D,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x444,0x10000748,0x1000074A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x4b8,0x1000072B,0x1000072D,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x4cc,0x50600727,0x50600729,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x4f4,0x8E39031C,0x8C59031C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x500,0x5481071A,0x5481071C,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x508,0x8E39031C,0x8C59031C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x510,0x24020001,0xA725008A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x514,0xA725008A,0x8C4B031C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x518,0x8E2B031C,0xA16A008E,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x51c,0x10000713,0x10000715,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x520,0xA16A008E,0x24020001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x530,0x1000070E,0x10000710,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x544,0x3C020000,0x3C040000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x548,0x8C420000,0x8C840000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x550,0x32240001,0x00112843,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x554,0x10410003,0x10810003,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x558,0x00046880,0x000578C0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x560,0x14410701,0x14810703,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x564,0x01A46821,0x32240001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x568,0x00112843,0x00046880,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x56c,0x000578C0,0x01A46821,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x5b0,0x100006EE,0x100006F0,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x6a8,0x100006B0,0x100006B2,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x7a0,0x10000672,0x10000674,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x810,0x04620656,0x04620658,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x824,0x50200651,0x50200653,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x868,0x10000640,0x10000642,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x8b0,0x0462062E,0x04620630,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x8c8,0x50200628,0x5020062A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x90c,0x10000617,0x10000619,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x930,0x4502060E,0x45020610,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x938,0x1000060B,0x1000060D,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x9e8,0x100005DF,0x100005E1,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa00,0x100005D9,0x100005DB,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa10,0x100005D5,0x100005D7,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa28,0x100005CF,0x100005D1,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa38,0x100005CB,0x100005CD,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa50,0x100005C5,0x100005C7,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa60,0x100005C1,0x100005C3,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa6c,0x100005BE,0x100005C0,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xa90,0x100005B5,0x100005B7,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xab4,0x100005AC,0x100005AE,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xad8,0x100005A4,0x100005A6,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xae8,0x100005A0,0x100005A2,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb00,0x10000599,0x1000059B,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb0c,0x10000596,0x10000598,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb18,0x10000593,0x10000595,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb34,0x1000058C,0x1000058E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb48,0x50460588,0x5046058A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb68,0x1000057F,0x10000581,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb74,0x1000057C,0x1000057E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xb80,0x24010001,0x24030001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xb84,0x55E10007,0x546F0007,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xb98,0x10000573,0x10000575,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xbb0,0x1000056D,0x1000056F,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc04,0x10000558,0x1000055A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc20,0x10000551,0x10000553,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc30,0x1000054D,0x1000054F,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc4c,0x10000547,0x10000549,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc60,0x10000542,0x10000544,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc80,0x17210539,0x1721053B,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xc94,0x10000534,0x10000536,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xcb4,0x1000052C,0x1000052E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xcc4,0x10000528,0x1000052A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xcd0,0x10000525,0x10000527,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xce8,0x10000520,0x10000522,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xcf8,0x00003025,0x00001825,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd04,0x18E00518,0x18E0051A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xd18,0x8CA30008,0x8CA60008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd1c,0x24C60001,0x24630001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd24,0x5103000A,0x5106000A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd28,0x00C7082A,0x0067082A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd2c,0x44832000,0x44862000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd4c,0x00C7082A,0x0067082A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd58,0x10000504,0x10000506,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xd68,0x00003025,0x00001825,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd74,0x18E004FC,0x18E004FE,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xd84,0x8CA30008,0x8CA60008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd88,0x24C60001,0x24630001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd90,0x11030005,0x11060005,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xd98,0xADE302E4,0xADE602E4,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xda8,0x00C7082A,0x0067082A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xdb4,0x100004ED,0x100004EF,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xdd0,0x100004E5,0x100004E7,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xdf8,0x100004DB,0x100004DD,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xe04,0x24080001,0x24030001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xe0c,0xA5E80008,0xA5E30008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xe10,0x8E030008,0x8E050008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xe18,0x15030005,0x14650005,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xe28,0x100004D0,0x100004D2,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xe30,0x146104CD,0x14A104CF,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xe48,0x100004C7,0x100004C9,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xe64,0x100004C1,0x100004C3,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xe8c,0x572104B7,0x572104B9,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xe98,0x554004B4,0x554004B6,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xea4,0x100004B0,0x100004B2,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xecc,0x100004A6,0x100004A8,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xee4,0x100004A0,0x100004A2,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xef4,0x1000049C,0x1000049E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xf00,0x10000499,0x1000049B,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xf1c,0x10000493,0x10000495,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xf38,0x1000048C,0x1000048E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xf88,0x10000478,0x1000047A,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xf94,0x10000474,0x10000476,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xfd0,0x10000465,0x10000467,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xfdc,0x10000462,0x10000464,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xff0,0x1040045D,0x1040045F,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0xff8,0x8E03000C,0x8E04000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0xffc,0x24010001,0x24030001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1000,0x50600008,0x50800008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1008,0x10610017,0x10830017,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1010,0x5061002C,0x5081002C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1018,0x10000454,0x10000456,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x1060,0x10000442,0x10000444,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x10b8,0x1000042C,0x1000042E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x10cc,0x10000427,0x10000429,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x10d8,0x10000423,0x10000425,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x10e4,0x10000420,0x10000422,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x10f0,0x1000041D,0x1000041F,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x1120,0x10000411,0x10000413,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x1260,0x44883000,0x44884000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1264,0x44894000,0x44895000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1268,0xC58002FC,0xC58602FC,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x126c,0x468030A0,0x46804020,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1274,0xC42A023C,0xC430023C,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x127c,0xC4300240,0xC4320240,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1280,0x46804320,0x468050A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1284,0xE7A20018,0xE7A00018,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1288,0xE7A20054,0xE7A00054,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1298,0xE7AC0020,0xE7A20020,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x129c,0xE7AC0050,0xE7A20050,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12ac,0xE7A000E8,0xE7A600E8,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12b0,0xE7A0001C,0xE7A6001C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12b4,0xE7A00024,0xE7A60024,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12b8,0xE7AA0030,0xE7B00030,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12c0,0xE7B00034,0xE7B20034,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12c4,0xC7A20054,0xC7A00054,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12c8,0xC7AC0050,0xC7A20050,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12cc,0x24020001,0xE6200014,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12d0,0xE6220014,0x8E0E0018,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12d4,0xE62C001C,0xC7AA00E8,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12d8,0x8E0E0018,0xE622001C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12dc,0xC7A600E8,0x448E2000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12e0,0x448E9000,0x00000000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12e4,0x00000000,0x46802220,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12e8,0x46809120,0x460A4180,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12ec,0x46062200,0xE6260018,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x12f0,0x1000039E,0x100003A0,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x12f4,0xE6280018,0x24020001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x135c,0x10000382,0x10000384,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x1380,0x10000379,0x1000037B,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x139c,0x10000372,0x10000374,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x13a8,0x1000036F,0x10000371,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x13b4,0x1000036C,0x1000036E,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x13c0,0x10000369,0x1000036B,-,-,Adjust branch across actor speed conversion delay slots,,,false
+generated_C4DC0,func_15097A8C,0x13c8,0x8E0C0008,0x3C013780,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x13cc,0x3C013780,0x44811000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x13d0,0x44811000,0x00000000,-,-,Restore actor speed conversion COP1 issue spacing,0x8E0C0008,,false
+generated_C4DC0,func_15097A8C,0x13d4,0x448C5000,0x02202025,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x13d8,0x02202025,0x448C8000,-,-,Restore actor speed conversion COP1 issue spacing,0x00000000,,false
+generated_C4DC0,func_15097A8C,0x13dc,0x46805420,0x468084A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x13e0,0x46028002,0x46029002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1460,0x24010001,0x24030001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1480,0x54A10008,0x54650008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1514,0x448B9000,0x448B2000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x151c,0x46809120,0x46802220,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1524,0xE44401CC,0xE44801CC,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x15e8,0xC7A600E0,0xC7AA00E0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x15fc,0x4600320D,0x4600518D,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1610,0x440F4000,0x440F3000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1620,0xC7AA00DC,0xC7B000DC,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x162c,0x4600540D,0x4600848D,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1640,0x44198000,0x44199000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1654,0xC7B200D8,0xC7A400D8,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1660,0x4600910D,0x4600220D,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1670,0x440B2000,0x440B4000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x16cc,0x448C3000,0x448C5000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x16d4,0x46803220,0x468051A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x16dc,0xE4480114,0xE4460114,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1708,0x8E050008,0x44060000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x170c,0x44060000,0x8E050008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1720,0x02202025,0x8E050008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1728,0x8E050008,0x02202025,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1734,0x02202025,0x8E050008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1738,0x8E050008,0x8E06000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1740,0x8E06000C,0x02202025,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x18b0,0x1020000F,0x1020022D,-,-,Use common success return for non-player actors,,,false
+generated_C4DC0,func_15097A8C,0x19c0,0x24010001,0x24030001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x19c4,0x55410007,0x546A0007,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x19f8,0x8E0A000C,0x8E030008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x19fc,0x8E0C0008,0x8E04000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a00,0x24020001,0x00437821,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a04,0x254F000A,0x248A000A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a08,0x022CC021,0xA1EA006C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a10,0xA30F006C,0x24020001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a14,0x8E0E0008,0x8E030008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a18,0x8E19000C,0x8E04000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a1c,0x24020001,0x00436021,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a20,0x022E5821,0xA1840068,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a28,0xA1790068,0x24020001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a30,0x8E03001C,0x8E02001C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a34,0x00C3082A,0x00C2082A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a3c,0x00C32826,0x00C21826,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a40,0x00651026,0x00432026,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a44,0x00A23026,0x00643026,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a4c,0xAE02001C,0xAE04001C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a50,0x00401825,0x00801025,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a54,0x44865000,0x44868000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a58,0x44832000,0x44824000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a5c,0x46805420,0x468084A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a60,0x468021A0,0x468042A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a64,0x4600848D,0x4600910D,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a68,0x4600320D,0x4600518D,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a6c,0x44049000,0x44042000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a70,0x44054000,0x44053000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a84,0x8FAC0094,0x8FAB0094,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a88,0x8E180018,0x8E0A0018,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a8c,0x004C001B,0x004B001B,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a90,0x00007810,0x00006810,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a94,0x01F87021,0x01AA7821,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1a98,0x15800002,0x15600002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1aa4,0xAFAE0094,0xAFAF0094,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ab4,0x8E190014,0x8E0C0014,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ab8,0x8FAC0094,0x8FAB0094,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ac0,0x03235823,0x0183C023,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ac4,0x004B001B,0x0058001B,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ac8,0x448C5000,0x448B8000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1acc,0xC4320244,0xC4240244,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ad0,0x00006810,0x0000C810,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ad4,0x46805420,0x468084A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ad8,0x15600002,0x17000002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ae4,0x46128302,0x46049302,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ae8,0x006D5021,0x03237021,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1aec,0xAFAA0090,0xAFAE0090,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1af8,0x8FAF0090,0x8FAD0090,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1afc,0x8E180008,0x8E0A0008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b04,0x448F2000,0x448D4000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b08,0x44984000,0x448A3000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b0c,0x468020A0,0x468040A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b10,0x468042A0,0x46803420,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b18,0x46020182,0x46020282,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b1c,0x460A3400,0x46105480,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b20,0xE6300014,0xE6320014,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b2c,0x8E0E000C,0x8E0F000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b34,0x24020001,0x448F4000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b38,0x448E2000,0x46020102,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b3c,0x46020482,0x468041A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b40,0x46802220,0x46062280,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b44,0x46089180,0xE62A001C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b4c,0xE626001C,0x24020001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b50,0x8E190008,0x8E0C0008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b58,0xAC590000,0xAC4C0000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b5c,0x8E0B0008,0x8E180008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b60,0x8C4D031C,0x8C59031C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b68,0xA1AB0031,0xA3380031,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b6c,0x8E0A0008,0x8E0E0008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b70,0x51400007,0x51C00007,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b74,0x8E19000C,0x8E0C000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b78,0x944C02F8,0x944B02F8,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b7c,0x8E0F000C,0x8E0D000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b80,0x018FC025,0x016D5025,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b88,0xA45802F8,0xA44A02F8,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b8c,0x8E19000C,0x8E0C000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b90,0x944E02F8,0x944F02F8,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b94,0x03205827,0x0180C027,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1b98,0x01CB6824,0x01F8C824,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ba0,0xA44D02F8,0xA45902F8,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bb0,0x8E0A0008,0x8E0E0008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bb8,0xA06A01AE,0xA06E01AE,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bbc,0x8E0C0008,0x8E0B0008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bc8,0xA44C0000,0xA44B0000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bcc,0x8E0F000C,0x8E0D000C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bd0,0xA44F0002,0xA44D0002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bd4,0x8E180010,0x8E0A0010,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bdc,0xA4580004,0xA44A0004,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1be0,0x8E190008,0x8E0C0008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1be4,0x2F210006,0x2D810006,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bec,0x0019C880,0x000C6080,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bf4,0x00390821,0x002C0821,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bf8,0x8C390248,0x8C2C0248,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1bfc,0x03200008,0x01800008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c0c,0x24050079,0x44060000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c10,0x44060000,0x24050079,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c28,0x02287023,0x02287823,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c2c,0x01C9001A,0x01E9001A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c30,0x3C0D0000,0x3C190000,R_MIPS_HI16:D_8008FD90,R_MIPS_HI16:D_8008FD90,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c34,0x81AD0000,0x83390000,R_MIPS_LO16:D_8008FD90,R_MIPS_LO16:D_8008FD90,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c38,0x00005812,0x0000C012,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c58,0x15C10002,0x15E10002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c64,0x016D082A,0x0319082A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c6c,0x240A0002,0x240E0002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c70,0x8E2C031C,0x8E2B031C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1c7c,0xA18A004E,0xA16E004E,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cb0,0x8C4F031C,0x8C4A031C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cb4,0x24080001,0x240D0001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cb8,0x24180006,0x240C0006,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cbc,0xA1E80017,0xA14D0017,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cc4,0xA05801C9,0xA04C01C9,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cd4,0x0081C824,0x00817824,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cdc,0x03202025,0x01E02025,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ce8,0x8E2E031C,0x8E39031C,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cec,0x24080001,0x24180001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cf0,0x240B0001,0x240E0001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cf4,0xA1C8004E,0xA338004E,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cf8,0x240D0001,0x240B0001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1cfc,0xAFAD0020,0xAFAB0020,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1d0c,0xAFAB0014,0xAFAE0014,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1d90,0x8E0A0008,0x8E0D0008,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1d94,0x51400006,0x51A00006,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1da0,0x24080001,0x240A0001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1da8,0xA188007D,0xA18A007D,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1eac,0xC4240260,0xC4280260,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1eb0,0x448F5000,0x448F8000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ebc,0x46805420,0x468084A0,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ec4,0x46048482,0x46089002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x1ec8,0x44079000,0x44070000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x20bc,0x02287823,0x02285023,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x20c8,0x01E9001A,0x0149001A,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x20cc,0x908A0124,0x90980124,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x20d0,0x00006012,0x00007812,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x20d4,0x25980001,0x25EC0001,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x20f0,0x15E10002,0x15410002,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x20fc,0x1558000B,0x1598000B,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x214c,0x448B4000,0x448B2000,-,-,Restore actor command register allocation and scheduling,,,false
+generated_C4DC0,func_15097A8C,0x2154,0x468041A0,0x468021A0,-,-,Restore actor command register allocation and scheduling,,,false
