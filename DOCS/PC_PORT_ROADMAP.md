@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Settings menu - 2026-12-21
+
+[Note 3608](WORKING_NOTES/3608-game-settings-menu-match-20261221.md) covers `func_151E3344`. IDO emits all 968 words after jump table relocation. Production has 5,493 / 5,510 matches (99.69%) overall and 4,820 / 4,837 (99.65%) in Game. All 17 remaining differences are in Game.
+
 ## Particle flight - 2026-12-21
 
 [Note 3607](WORKING_NOTES/3607-game-particle-flight-match-20261221.md) covers `func_15175958`. Production matches all 961 words. Overall, 5,492 / 5,510 functions match (99.67%). Game has 4,819 / 4,837 matches (99.63%) and all 18 remaining differences.

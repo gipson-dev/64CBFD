@@ -75083,7 +75083,7 @@ generated_20AE20,func_151E565C,0x52C,0x2F21000B,0x2DC1000B,-,-,Normalize round r
 generated_20AE20,func_151E565C,0x534,0x0019C880,0x000E7080,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x538,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800ABA38,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x53C,0x00390821,0x002E0821,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
-generated_20AE20,func_151E565C,0x540,0x8C390080,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800ABA38,Normalize round ranking register lifetimes and loop scheduling,,,false
+generated_20AE20,func_151E565C,0x540,0x8C3900B0,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800ABA38,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x544,0x03200008,0x01C00008,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x55C,0x80D80003,0x80D90003,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
 generated_20AE20,func_151E565C,0x564,0x2B010003,0x2B210003,-,-,Normalize round ranking register lifetimes and loop scheduling,,,false
@@ -79204,3 +79204,7 @@ generated_1A20A0,func_15175958,0xE04,0x002F0821,0x002E0821,-,-,Bind flight liter
 generated_1A20A0,func_15175958,0xE0C,0x86180092,0x860C0092,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xE18,0x33090002,0x318F0002,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
 generated_1A20A0,func_15175958,0xE1C,0x1120002F,0x11E0002F,-,-,Bind flight literals and normalize model branches delay slots and registers,,,false
+generated_20AE20,func_151E3344,0x76C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AB9EC,Bind settings value and descriptor switches to the retail tables,,,false
+generated_20AE20,func_151E3344,0x774,0x8C2A0080,0x8C2A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB9EC,Bind settings value and descriptor switches to the retail tables,,,false
+generated_20AE20,func_151E3344,0x8E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800ABA04,Bind settings value and descriptor switches to the retail tables,,,false
+generated_20AE20,func_151E3344,0x8E8,0x8C2E0098,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800ABA04,Bind settings value and descriptor switches to the retail tables,,,false
