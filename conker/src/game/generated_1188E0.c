@@ -36,13 +36,13 @@ void func_150EBC80(GeneratedCDE80Record *, u8, s32);
 
 s32 func_150EB484(f32 *, f32 *, f32 *);
 
-void func_150EB430(f32 *arg0, f32 *arg1, f32 *output) {
+s32 func_150EB430(f32 *arg0, f32 *arg1, f32 *output) {
     f32 sum[3];
 
     sum[0] = arg1[0] + arg0[0];
     sum[1] = arg1[1] + arg0[1];
     sum[2] = arg1[2] + arg0[2];
-    func_150EB484(arg0, sum, output);
+    return func_150EB484(arg0, sum, output);
 }
 
 /* Test the priority group first, retaining its selected index across callbacks.

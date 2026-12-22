@@ -1438,7 +1438,7 @@ extern u8   D_800E0B94;
 extern s32  D_800E0C20;
 extern s32  D_800E0E04;
 extern struct134 *D_800E0900[]; // probably not struct134
-extern void *D_800E0930;
+extern s32 (*D_800E0930)(f32 *start, f32 *delta, f32 *output);
 extern s32  D_800E0934;
 extern void *D_800E0940;
 extern u8   D_800E0950[20];

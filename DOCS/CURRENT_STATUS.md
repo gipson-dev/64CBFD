@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Segment callback return value - 2026-12-22
+
+[Note 3635](WORKING_NOTES/3635-game-segment-callback-return-20261222.md) corrects the three-argument callback used by func_151C1180. All 5,528 converted functions still match and the US cartridge comparison passed. The caller remains in progress.
+
 ## Surface crossing trace - 2026-12-22
 
 [Note 3634](WORKING_NOTES/3634-game-surface-crossing-trace-20261222.md) records the direct C match of func_151C196C and the four scheduling guards for func_151C1D5C. All 5,528 converted functions match, and the complete US cartridge comparison passed. Of 523 assembly entries left, 475 are in Game, 47 in Init and one in Debugger.
