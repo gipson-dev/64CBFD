@@ -42,7 +42,6 @@ s32 func_151DA368();
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
     f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 s32 func_151DA938();
-s32 func_151DAA88();
 s32 func_151DAB58();
 Vtx *func_151DAE28(u8 *, s16);
 s32 func_151DB5D0();
@@ -236,10 +235,10 @@ void func_151D9EB0(u8 *owner) {
         *(s16 *)record = func_150ADA20() % 111U + 30;
     }
 }
-void func_151D9FC0(u8 arg0, f32 arg1, u8 arg2, s32 arg3, s32 arg4, u8 arg5, s32 arg6) {
-    func_151DBCBC(arg0, arg1 * 0.5f, arg2, arg3, arg4, arg5, arg6);
+void func_151D9FC0(u8 arg0, f32 arg1, u8 arg2, s32 arg3, f32 *point, u8 arg5, s32 arg6) {
+    func_151DBCBC(arg0, arg1 * 0.5f, arg2, arg3, point, arg5, arg6);
     if ((arg0 != 5) && (arg0 != 2)) {
-        func_151DA08C(arg0, arg1 * D_800AB46C, 1.0099999904632568f, arg2, 100, arg3, arg4, arg5, arg6);
+        func_151DA08C(arg0, arg1 * D_800AB46C, 1.0099999904632568f, arg2, 100, arg3, point, arg5, arg6);
     }
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA08C.s. */
@@ -335,8 +334,31 @@ u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA938.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA938.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DAA88.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DAA88.s")
+typedef struct {
+    f32 x, y, z, velocityY, reserved;
+} Sample2062D0;
+
+typedef struct {
+    f32 scale;
+    u8 reserved04[0x17], alpha, reserved1C[4], state, reserved21[0x2B];
+    f32 multiplier;
+    u8 mode;
+} Impact2062D0;
+
+/* Use the active sample's horizontal position and the contact height. */
+s32 func_151DAA88(u8 *actor, f32 prevX, f32 prevY, f32 prevZ, f32 height, void *contact) {
+    Impact2062D0 *impact = *(Impact2062D0 **)(actor + 0x98);
+    Sample2062D0 *samples = *(Sample2062D0 **)(actor + 0x94);
+    f32 point[3];
+
+    point[0] = samples[*(s8 *)(actor + 0x2D)].x;
+    point[1] = height;
+    point[2] = samples[*(s8 *)(actor + 0x2D)].z;
+    func_151D9FC0(impact->mode, impact->scale * 11.0f * impact->multiplier,
+                  impact->alpha, (s32)contact, point, actor[0xC], actor[1]);
+    impact->state = 4;
+    return 1;
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DAB58.s. */
 /* Note 362: original ROM blood effect and dependencies. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DAB58.s")

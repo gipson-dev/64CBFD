@@ -1,5 +1,9 @@
 # Update Log
 
+## Surface impact callback - 2026-12-22
+
+[Note 3709](WORKING_NOTES/3709-game-surface-impact-callback-20261222.md) records the direct match for func_151DAA88. All 5,650 converted functions and the complete US ROM match retail. The 401 assembly entries comprise 353 Game, 47 Init and one Debugger.
+
 ## Vertex double buffer - 2026-12-22
 
 [Note 3708](WORKING_NOTES/3708-game-vertex-double-buffer-20261222.md) records the direct match for func_151D5D60. All 5,649 converted functions and the complete US ROM match retail. The 402 assembly entries comprise 354 Game, 47 Init and one Debugger.
