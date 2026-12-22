@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Effect refresh and trail sound - 2026-12-22
+
+[Note 3652](WORKING_NOTES/3652-game-effect-refresh-and-trail-sound-20261222.md) records direct C matches for effect refresh and positional trail sound. All 5,563 converted functions and the complete US ROM match retail. The 488 assembly entries comprise 440 Game, 47 Init and one Debugger.
+
 ## Attached effect constructors - 2026-12-22
 
 [Note 3651](WORKING_NOTES/3651-game-attached-effect-constructors-20261222.md) records direct C matches for the hit, trail and sound effect constructors. All 5,561 converted functions and the complete US ROM match retail. The 490 assembly entries comprise 442 Game, 47 Init and one Debugger.

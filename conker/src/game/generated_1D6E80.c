@@ -268,7 +268,24 @@ u8 *func_151AA48C(u8 *actor, u8 *owner) {
     return created;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA5A4.s")
+s32 func_150ADA20(void);
+s32 func_151EF610(void);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+
+/* Reset the trail phase and play one of two positional sounds with varied pitch. */
+s32 func_151AA5A4(u8 *trail) {
+    *(u32 *)(trail + 0x88) = 0;
+    if (func_150ADA20() & 1) {
+        func_10010F88(10, 22000, func_151EF610() % 1200 - 600, 0, 0,
+                      *(f32 *)(trail + 0x58), *(f32 *)(trail + 0x5C),
+                      *(f32 *)(trail + 0x60), 500, 2500);
+    } else {
+        func_10010F88(11, 22000, func_151EF610() % 1200 - 600, 0, 0,
+                      *(f32 *)(trail + 0x58), *(f32 *)(trail + 0x5C),
+                      *(f32 *)(trail + 0x60), 500, 2500);
+    }
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA6D8.s")
 
@@ -285,7 +302,33 @@ f32 func_151AAA4C(u8 *trail) {
     return value;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AAABC.s")
+u8 *func_151AB2C4(u8 *, u8 *);
+
+typedef struct {
+    u8 pad00[0x14];
+    u8 *trail;
+    u8 pad18[4];
+    u8 *sound;
+} LinkedActorEffects;
+
+/* Notify existing effects or create each missing one independently. */
+void func_151AAABC(u8 *owner) {
+    u8 *actor = *(u8 **)(owner + 0x18);
+    LinkedActorEffects *effects = (LinkedActorEffects *)(owner + 0x58);
+
+    if (effects->trail) {
+        u8 *payload = effects->trail + 0x80;
+        payload[4] = 1;
+    } else {
+        effects->trail = func_151AA48C(actor, owner);
+    }
+    if (effects->sound) {
+        u8 *payload = effects->sound + 0x58;
+        payload[4] = 1;
+    } else {
+        effects->sound = func_151AB2C4(actor, owner);
+    }
+}
 
 s32 func_151AAB50(u8 *arg0) {
     u8 *temp_v0 = *(u8 **)(arg0 + 0x80) + 0x58;
