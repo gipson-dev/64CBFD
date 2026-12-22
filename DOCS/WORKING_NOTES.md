@@ -1,5 +1,9 @@
 # Working Notes
 
+## Binding release command - 2026-12-22
+
+[Note 3699](WORKING_NOTES/3699-game-binding-release-command-20261222.md) records the direct match for func_151BE0AC. All 5,636 converted functions and the complete US ROM match retail. The 415 assembly entries comprise 367 Game, 47 Init and one Debugger.
+
 ## Binding state events - 2026-12-22
 
 [Note 3698](WORKING_NOTES/3698-game-binding-state-events-20261222.md) records the direct match for func_150C4B60. All 5,635 converted functions and the complete US ROM match retail. The 416 assembly entries comprise 368 Game, 47 Init and one Debugger.

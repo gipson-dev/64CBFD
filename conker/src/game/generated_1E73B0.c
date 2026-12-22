@@ -1210,7 +1210,27 @@ s32 func_151BD7F4(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BDD8C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BE0AC.s")
+typedef struct {
+    s32 value;
+    u8 tag;
+} EffectBinding1E73B0;
+
+void func_15169850(s32, u8, s32, s32, s32);
+
+/* Command 0x3B releases an effect when either part of its binding matches. */
+void func_151BE0AC(struct260 *effect, s32 source, u8 command) {
+    EffectBinding1E73B0 *binding = (EffectBinding1E73B0 *)((u8 *)effect + 0x28);
+
+    if (command == 0x3B) {
+        u8 *incoming = (u8 *)source;
+        if (binding->value == *(s32 *)source ||
+            binding->tag == incoming[4]) {
+            func_1516972C((struct102 *)effect);
+        }
+    } else {
+        func_15169850(source, command, (s32)binding, (s32)&binding->tag, (s32)effect);
+    }
+}
 
 typedef struct {
     u8 reserved[0x08];
