@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 s32 func_1515D480(s32);
 s32 func_1515D440(void);
@@ -572,9 +573,41 @@ s32 func_15159084(u8 *arg0, u8 arg1) {
     return result;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_15159120.s")
+/* Classes 2 and 3 bypass the lower height test. */
+s32 func_15159120(u8 *owner, u8 classification) {
+    s32 result;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_15159184.s")
+    if (classification == 2 || classification == 3) {
+        result = 1;
+    } else if (*(f32 *)(owner + 0x180) < *(f32 *)(owner + 0x118) - 35.0f) {
+        result = 1;
+    } else {
+        result = 0;
+    }
+    return result;
+}
+
+extern u8 D_800C35EA;
+
+/* For classes 2 and 3, only apply the position test in mode 1. */
+s32 func_15159184(u8 *owner, u8 classification) {
+    s32 result;
+
+    if (classification == 2 || classification == 3) {
+        if (D_800C35EA != 1) {
+            result = 0;
+        } else if (*(f32 *)(owner + 0x118) - 75.0f < *(f32 *)(owner + 0x18)) {
+            result = 1;
+        } else {
+            result = 0;
+        }
+    } else if (*(f32 *)(owner + 0x118) - 75.0f < *(f32 *)(owner + 0x18)) {
+        result = 1;
+    } else {
+        result = 0;
+    }
+    return result;
+}
 
 s32 func_15159230(u8 *arg0, f32 *arg1, u8 arg2) {
     s32 result;
@@ -691,7 +724,58 @@ s32 func_1515942C(u8 *actor, s16 first, s16 second, s16 third, s16 fourth, s16 f
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_15159594.s")
+typedef struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags;
+    u8 state;
+    u16 pad1E;
+    s32 value;
+} HeightResult71820;
+s32 func_1514672C(struct17 *);
+s32 func_15046C00(f32 *, u16, f32, HeightResult71820 *);
+f32 func_150ADA68(void);
+u8 func_151D8E20(void);
+void func_151DBCBC(u8, f32, s16, s32, void *, u8, s32);
+
+extern f32 D_800A63A4;
+s32 func_151596BC(u8 *, u8 *);
+
+/* Stop on floor contact and submit a secondary effect for surface state 3. */
+s32 func_15159594(u8 *record, f32 *position) {
+    /* Keep the status byte and point at their retail stack offsets. */
+    volatile u8 result = 1;
+    u8 selector;
+    s32 pad40;
+    f32 point[3];
+    s32 pad30;
+
+    if (func_151596BC(record, (u8 *)position)) {
+        if (*(f32 *)(record + 0x5C) > 0.0f) {
+            point[0] = *(f32 *)(record + 0x4C) + *(f32 *)(record + 0x40);
+            point[1] = position[1];
+            point[2] = *(f32 *)(record + 0x54) + *(f32 *)(record + 0x48);
+            if (!func_1514672C((struct17 *)point)) {
+                return 0;
+            }
+            if (func_15046C00(point, 0, *(f32 *)(record + 0x44), (HeightResult71820 *)(record + 0x80))) {
+                point[1] = *(f32 *)(record + 0x80);
+                if (record[0x9D] == 3) {
+                    selector = func_151D8E20();
+                    func_151DBCBC(selector, *(f32 *)(record + 0xA8) * D_800A63A4, 255,
+                                  (s32)(record + 0x84), point, record[0xC], record[1]);
+                }
+                result = 0;
+                return result;
+            }
+        }
+    } else {
+        result = 0;
+    }
+    return result;
+}
 
 
 typedef struct
@@ -845,7 +929,6 @@ u8 *func_15159BB0(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, u8
     return func_15159890(&position, &velocity, arg6[0xC], arg6[1]);
 }
 
-#include "structs.h"
 
 typedef struct {
     struct17 position;
@@ -981,32 +1064,43 @@ s32 func_1515A11C(u8 *owner, u8 *workspace) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_1515A238.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_1515A60C.s")
+typedef struct {
+    f32 center;
+    u8 firstPhase, secondPhase;
+    s8 firstVelocity, secondVelocity;
+    f32 firstRadius, secondRadius;
+    u8 xPhase, zPhase, xVelocity, zVelocity;
+    f32 xRadius, zRadius, decay, rate;
+} PhaseMotion1515A60C;
 
-#include "structs.h"
-typedef struct HeightResult71820 {
-    f32 height;
-    s16 vertices[9];
-    s16 pad16;
-    u32 metadata;
-    u8 flags;
-    u8 state;
-    u16 pad1E;
-    s32 value;
-} HeightResult71820;
-void func_1515A60C(u8 *, f32 *);
-s32 func_1514672C(struct17 *);
-s32 func_15046C00(f32 *, u16, f32, HeightResult71820 *);
-f32 func_150ADA68(void);
-u8 func_151D8E20(void);
-void func_151DBCBC(u8, f32, s16, s32, void *, u8, s32);
+/* Sample all four phases before advancing them and decaying velocity per tick. */
+s32 func_1515A60C(u8 *record, f32 *position) {
+    PhaseMotion1515A60C *motion = (PhaseMotion1515A60C *)(record + 0xA8);
+    s32 ticks;
+
+    *(f32 *)(record + 0x38) = func_151423D8((u8)(motion->firstPhase - 64)) * motion->firstRadius + motion->center;
+    *(f32 *)(record + 0x3C) = func_151423D8((u8)(motion->secondPhase - 64)) * motion->secondRadius + motion->center;
+    *(f32 *)(record + 0x4C) = func_151423D8((u8)(motion->xPhase - 64)) * motion->xRadius;
+    *(f32 *)(record + 0x54) = func_151423D8((u8)(motion->zPhase - 64)) * motion->zRadius;
+    motion->firstPhase += (u32)motion->firstVelocity * (u32)D_800BE9E4;
+    motion->secondPhase += (u32)motion->secondVelocity * (u32)D_800BE9E4;
+    motion->xPhase += (u32)motion->xVelocity * (u32)D_800BE9E4;
+    motion->zPhase += (u32)motion->zVelocity * (u32)D_800BE9E4;
+    for (ticks = D_800BE9E4; ticks > 0; ticks--) {
+        *(f32 *)(record + 0x58) *= motion->decay;
+        *(f32 *)(record + 0x5C) *= motion->decay;
+        *(f32 *)(record + 0x60) *= motion->decay;
+    }
+    return 1;
+}
+
 extern f32 D_800A6408, D_800A640C, D_800A6410;
 
 /* Query the effect's floor and optionally submit its contact effect. */
 s32 func_1515A78C(u8 *record, f32 *position) {
     u8 result = 1;
     f32 point[3];
-    MotionPayload1515A11C *motion;
+    PhaseMotion1515A60C *motion;
     u8 selector;
     f32 rate;
 
@@ -1015,7 +1109,7 @@ s32 func_1515A78C(u8 *record, f32 *position) {
     point[0] = *(f32 *)(record + 0x4C) + *(f32 *)(record + 0x40);
     point[1] = position[1];
     point[2] = *(f32 *)(record + 0x54) + *(f32 *)(record + 0x48);
-    motion = (MotionPayload1515A11C *)(record + 0xA8);
+    motion = (PhaseMotion1515A60C *)(record + 0xA8);
     rate = motion->rate;
     if (rate == D_800A6408) {
         if (!func_1514672C((struct17 *)point)) return 0;
@@ -1037,7 +1131,18 @@ s32 func_1515A78C(u8 *record, f32 *position) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_1515A920.s")
+/* Leave the caller's output untouched when the selector record is absent. */
+s32 func_1515A920(u8 *actor, u8 **output) {
+    void *node;
+    u8 *data;
+
+    if (!func_1514ECE0(*(void **)(actor + 0x2F4), 0x13, &node)) {
+        return 0;
+    }
+    data = *(u8 **)((u8 *)node + 0x10);
+    *output = data + 0x34;
+    return 1;
+}
 
 typedef struct {u8 bytes[4];} TableSpawnHeader1515A974;
 typedef struct {f32 values[10];} TableSpawnValues1515A974;

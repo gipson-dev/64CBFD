@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Particle classification, motion and selector lookup - 2026-12-22
+
+[Note 3639](WORKING_NOTES/3639-game-particle-classification-and-motion-20261222.md) records five compiler-only Game matches. All 5,536 converted functions and the complete US ROM match retail. The 515 assembly entries comprise 467 Game, 47 Init and one Debugger.
+
 ## Carried actor attachment - 2026-12-22
 
 [Note 3638](WORKING_NOTES/3638-game-carried-actor-attachment-20261222.md) covers two compiler-only matches, func_151B5BA0 and func_151B4FE0. All 5,531 converted functions and the complete US ROM match retail. The 520 assembly entries comprise 472 Game, 47 Init and one Debugger.
