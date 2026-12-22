@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trail sampling and sound - 2026-12-22
+
+[Note 3650](WORKING_NOTES/3650-game-trail-sampling-and-sound-20261222.md) records direct C matches for the trail sampler and sound callback. All 5,558 converted functions and the complete US ROM match retail. The 493 assembly entries comprise 445 Game, 47 Init and one Debugger.
+
 ## Record detachment - 2026-12-22
 
 [Note 3649](WORKING_NOTES/3649-game-record-detachment-20261222.md) records three direct C matches for record detachment. All 5,556 converted functions and the complete US ROM match retail. The 495 assembly entries comprise 447 Game, 47 Init and one Debugger.

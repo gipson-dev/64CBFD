@@ -162,7 +162,26 @@ void func_151AA210(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA6D8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AAA4C.s")
+extern s32 D_800BE9E4;
+f32 func_151423D8(u8);
+
+typedef struct {
+    u8 pad00[8];
+    u32 phase;
+    u32 rate;
+    f32 base;
+    f32 amplitude;
+} TrailOscillator;
+
+/* Sample a quarter cycle behind the current phase, then advance by elapsed ticks. */
+f32 func_151AAA4C(u8 *trail) {
+    TrailOscillator *osc = (TrailOscillator *)(trail + 0x80);
+    f32 value;
+
+    value = func_151423D8((u8)((osc->phase >> 16) - 64)) * osc->amplitude + osc->base;
+    osc->phase += osc->rate * D_800BE9E4;
+    return value;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AAABC.s")
 
@@ -406,7 +425,6 @@ typedef struct {
     u16 opaque1A;
     f32 gain;
 } EmbeddedIntegerOscillator;
-extern s32 D_800BE9E4;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 /* Capture and clear notification, renew expired timing, then blend the signed rate. */
@@ -472,8 +490,6 @@ void func_151AB1C4(u8 *owner) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB3A4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB6B8.s")
-
 void func_100111C8(u16 handle);
 void func_151346EC(struct102 *);
 void func_1513470C(struct102 *);
@@ -485,9 +501,31 @@ typedef struct {
 
 typedef struct {
     u8 *owner;
-    u8 pad04[2];
+    u8 notification;
+    u8 pad05;
     u16 handle;
 } ActorSoundPayload;
+
+extern u8 *D_800DBFF0;
+u16 func_10010F30(s32, u16, u8, s16, u8);
+
+/* Follow flag 0 and consume the owner's one-shot notification. */
+s32 func_151AB6B8(u8 *actor) {
+    u8 active = 1;
+    ActorSoundPayload *sound = (ActorSoundPayload *)(actor + 0x58);
+
+    if (sound->handle && !(*(u32 *)(D_800DBFF0 + 0x5F0) & 1)) {
+        func_100111C8(sound->handle);
+        sound->handle = 0;
+    } else if (!sound->handle && (*(u32 *)(D_800DBFF0 + 0x5F0) & 1)) {
+        sound->handle = func_10010F30(0x355, 32000, 64, 0, 0);
+    }
+    if (!sound->notification) {
+        active = 0;
+    }
+    sound->notification = 0;
+    return active;
+}
 
 /* Keep the original owner payload across the optional sound stop. */
 void func_151AB788(struct102 *actor) {
@@ -582,7 +620,6 @@ typedef struct {
     u8 padding19[3];
 } ActorAccumulator151AB9C8;
 extern f32 D_800BE9A4, D_800A9018, D_800A901C;
-f32 func_151423D8(u8);
 void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
                   f32, f32, u8, s32, u8, u8, u8, s32);
 
