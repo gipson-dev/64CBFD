@@ -8,7 +8,15 @@ void func_1505E650(u8 *, u16, f32, f32, f32, f32, s32);
 
 /* Actor actions and command dispatch from asm/90840.s. */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063390.s")
+u16 func_1505A630(f32, f32, s32);
+
+/* Return the signed heading toward the target selected by the actor. */
+s32 func_15063390(struct127 *actor) {
+    struct127 *target = &D_800CC2D0[actor->unk222];
+
+    return (s16)func_1505A630(target->x_position - actor->x_position,
+                             actor->z_position - target->z_position, 0);
+}
 
 /* Set nested state 9, start requests 0x1D/0x1E, and reset its counters. */
 void func_15063404(struct127 *actor) {
@@ -53,7 +61,20 @@ void func_15063570(struct127 *actor) {
     func_1505E650((u8 *)actor, 0x221, 1.0f, 0.0f, 0.0f, 0.0f, 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063628.s")
+void func_150636A4(u8 *);
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
+
+/* Trace the stored segment and mark any actor it hits. */
+void func_15063628(struct127 *actor, f32 radius) {
+    u8 *state = (u8 *)actor->unk31C;
+    struct17 *end = (struct17 *)(state + 0x130);
+    struct17 *start = (struct17 *)(state + 0x13C);
+
+    func_15081690((u8 *)actor, start->unk0, start->unk4, start->unk8,
+                  end->unk0, end->unk4, end->unk8, state + 0xB0, radius,
+                  0, 0, 0, -1, 0, 0);
+    func_150636A4((u8 *)actor);
+}
 
 // Matched with guarded nested-pointer register normalization.
 void func_150636A4(u8 *arg0) {
@@ -72,7 +93,19 @@ void func_150636A4(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_150636F0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_150639BC.s")
+extern s16 D_800CC2B2;
+
+/* Wrap the heading difference to a signed halfword before limiting the turn. */
+s32 func_150639BC(struct127 *actor) {
+    D_800CC2B2 = actor->unk7A - actor->unk31C->unk12 - func_15063390(actor);
+    if (D_800CC2B2 > 16000) {
+        D_800CC2B2 = 16000;
+    }
+    if (D_800CC2B2 < -16000) {
+        D_800CC2B2 = -16000;
+    }
+    return D_800CC2B2;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063A38.s")
 
@@ -94,7 +127,6 @@ extern f32 D_800997D0, D_800997D4, D_800997D8, D_800997DC, D_800997E0, D_800997E
 void func_15074664(void);
 struct127 *func_1505F0AC(s32);
 void func_15060A30(s32, struct127 *);
-u16 func_1505A630(f32, f32, s32);
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 #define PLAYER(t, o) (*(t *)((u8 *)actor->unk31C + (o)))
@@ -322,7 +354,6 @@ s32 func_151F2CDC(void);
 
 s32 func_15063E84(struct127 *,u16,u16,s32,u32);
 s32 func_15063A38(struct127 *,u32,u32);
-s32 func_15063390(struct127 *);
 void func_15063B64(struct127 *);
 struct127 *func_15063C60(struct127 *,s32);
 s32 func_150641D8(struct127 *,s32,s32,s32);
@@ -331,7 +362,6 @@ void func_15073FA0(void);
 void func_150D8B88(struct127 *);
 void func_150FC438(void *,struct127 *,u8,u8);
 void func_151D469C(struct127 *,s32,s32,s32,s32);
-extern s16 D_800CC2B2;
 extern u16 D_800BE710[];
 extern u8 D_800D2E60[];
 typedef struct {u16 buttons; s8 stickX; s8 stickY; u16 tail;} Input90840;

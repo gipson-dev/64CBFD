@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Target heading, segment trace and turn limit - 2026-12-22
+
+[Note 3661](WORKING_NOTES/3661-game-target-heading-trace-and-turn-limit-20261222.md) records three direct C matches. All 5,581 converted functions and the complete US ROM match retail. The 470 assembly entries comprise 422 Game, 47 Init and one Debugger.
+
 ## Direction basis construction - 2026-12-22
 
 [Note 3660](WORKING_NOTES/3660-game-direction-basis-20261222.md) records the direct C match for func_15146078. All 5,578 converted functions and the complete US ROM match retail. The 473 assembly entries comprise 425 Game, 47 Init and one Debugger.
