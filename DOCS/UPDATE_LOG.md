@@ -1,5 +1,9 @@
 # Update Log
 
+## Burst scale guard reduction - 2026-12-22
+
+[Note 3753](WORKING_NOTES/3753-game-burst-scale-guard-reduction-20261222.md) records six fewer relocation guards for func_150FF840. All 5,694 converted functions and the complete US ROM match retail. The 357 assembly entries comprise 309 Game, 47 Init and one Debugger.
+
 ## Descriptor origin fallback - 2026-12-22
 
 [Note 3752](WORKING_NOTES/3752-game-descriptor-origin-fallback-20261222.md) records the guarded match for func_150FF2D4. All 5,694 converted functions and the complete US ROM match retail. The 357 assembly entries comprise 309 Game, 47 Init and one Debugger.

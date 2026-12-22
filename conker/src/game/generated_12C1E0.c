@@ -153,6 +153,9 @@ void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s3
 void func_15081E78(u8 *, void *, s32);
 void func_150FFC3C(u8 *);
 
+/* Burst scale factors in retail order: 3400.0f, 0.001f and 0.1f. */
+extern const f32 D_800A2170, D_800A2174, D_800A2178;
+
 /* Sample the actor frame, submit the optional burst and trace, then submit the follow-up effect. */
 void func_150FF840(u8 *actor, u8 emit, u8 trace, u8 slot, s32 context) {
     vertex pos;
@@ -169,8 +172,8 @@ void func_150FF840(u8 *actor, u8 emit, u8 trace, u8 slot, s32 context) {
         u32 intensityRoll;
         u32 variantRoll;
         func_151D3F14(&pos, slot, context);
-        scale[1] = (func_150ADA68() * 3400.0f + 4800.0f) * 0.001f;
-        scale[0] = (func_150ADA68() * 220.0f + 320.0f) * 0.1f;
+        scale[1] = (func_150ADA68() * D_800A2170 + 4800.0f) * D_800A2174;
+        scale[0] = (func_150ADA68() * 220.0f + 320.0f) * D_800A2178;
         /* Draw both integers before the speed so evaluation order is explicit. */
         variantRoll = func_150ADA20();
         intensityRoll = func_150ADA20();
