@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor effect packet - 2026-12-22
+
+[Note 3736](WORKING_NOTES/3736-game-actor-effect-packet-20261222.md) records the direct match for func_151D469C. All 5,679 converted functions and the complete US ROM match retail. The 372 assembly entries comprise 324 Game, 47 Init and one Debugger.
+
 ## Linked effect - 2026-12-22
 
 [Note 3734](WORKING_NOTES/3734-game-linked-effect-20261222.md) records the direct match for func_151B85AC. All 5,678 converted functions and the complete US ROM match retail. The 373 assembly entries comprise 325 Game, 47 Init and one Debugger.

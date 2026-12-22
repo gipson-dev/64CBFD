@@ -112,7 +112,45 @@ s32 func_151D4668(u8 *arg0) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D469C.s")
+typedef struct {
+    u8 *actor;
+    u8 actorId;
+    s16 parameter;
+    u8 kind;
+    f32 value;
+    u8 flags;
+    struct17 position;
+} ActorEffect151D469C;
+
+extern void (*D_8008FC70[])(u8 *, s16, struct17 *);
+void *memcpy(void *, const void *, size_t);
+struct260 *func_15149130(s16, s8, s8, s8, u8, u8, struct37 *, u8, s32);
+
+/* Attach an effect and capture its initial position when the actor is ready. */
+void func_151D469C(u8 *actor, u8 kind, s16 lifetime, u8 view, s32 mode) {
+    ActorEffect151D469C packet;
+    struct260 *effect;
+
+    packet.actor = actor;
+    packet.actorId = actor[0x3B];
+    packet.kind = kind;
+    packet.parameter = -1;
+    packet.value = 0.0f;
+    packet.flags = 0;
+    if (kind == 6) {
+        packet.parameter = 0x82;
+    }
+    if (*(void **)(actor + 0x1D4) && (actor[0x74] & 0xF) != 0xF) {
+        D_8008FC70[kind](actor, packet.parameter, &packet.position);
+        packet.flags |= 1;
+    }
+    /* The allocator's pointer-typed seventh argument carries the payload size. */
+    effect = func_15149130(lifetime, -1, 0x41, -1, 1, 0x35, (struct37 *)sizeof(packet), view, mode);
+    if (effect) {
+        /* Retail leaves position unspecified until flag bit 0 is set. */
+        memcpy((u8 *)effect + 0x28, &packet, sizeof(packet));
+    }
+}
 
 
 
