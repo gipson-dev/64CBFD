@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Effect scale phases - 2026-12-22
+
+[Note 3718](WORKING_NOTES/3718-game-effect-scale-phases-20261222.md) records the direct match for func_151D9450. All 5,661 converted functions and the complete US ROM match retail. The 390 assembly entries comprise 342 Game, 47 Init and one Debugger.
+
 ## Record priority - 2026-12-22
 
 [Note 3717](WORKING_NOTES/3717-game-record-priority-20261222.md) records the direct match for func_150AF200. All 5,660 converted functions and the complete US ROM match retail. The 391 assembly entries comprise 343 Game, 47 Init and one Debugger.

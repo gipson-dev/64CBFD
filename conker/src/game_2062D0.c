@@ -35,7 +35,8 @@ u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32,
 /* Generated placeholder declarations. */
 void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
     f32, f32, u8, s32, u8, u8, u8, s32);
-s32 func_151D9450(s32 arg0, s32 arg1);
+struct PulseOwner151D9450;
+s32 func_151D9450(struct PulseOwner151D9450 *, void *);
 s32 func_151D9534(s32 arg0, s32 arg1);
 void func_151D9EB0(u8 *owner);
 s32 func_151DA368();
@@ -151,8 +152,34 @@ s32 func_151D93F4(void *arg0, void *arg1) {
     }
     return res;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151D9450.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9450.s")
+typedef struct {
+    f32 base;
+    u8 phaseX, phaseY;
+    s8 rateX, rateY;
+    f32 amplitudeX, amplitudeY;
+} PulseState151D9450;
+
+typedef struct PulseOwner151D9450 {
+    u8 pad00[0x38];
+    f32 scaleX, scaleY;
+    u8 pad40[0x68];
+    PulseState151D9450 pulse;
+    u8 padB8[9], flags;
+} PulseOwner151D9450;
+
+/* Advance the two scale phases independently unless the effect is frozen. */
+s32 func_151D9450(PulseOwner151D9450 *owner, void *unused) {
+    PulseState151D9450 *state = &owner->pulse;
+
+    if (owner->flags & 1) {
+        return 1;
+    }
+    state->phaseX += state->rateX * (u32)D_800BE9E4;
+    state->phaseY += state->rateY * (u32)D_800BE9E4;
+    owner->scaleX = func_151423D8((u8)(state->phaseX - 64)) * state->amplitudeX + state->base;
+    owner->scaleY = func_151423D8((u8)(state->phaseY - 64)) * state->amplitudeY + state->base;
+    return 1;
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151D9534.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9534.s")
 u8 func_151D97A8(void) {
