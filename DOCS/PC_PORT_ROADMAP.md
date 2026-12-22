@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Camera axis and bounce sound - 2026-12-22
+
+[Note 3705](WORKING_NOTES/3705-game-camera-axis-and-bounce-sound-20261222.md) records the direct matches for func_151CC77C and func_15133D20. All 5,645 converted functions and the complete US ROM match retail. The 406 assembly entries comprise 358 Game, 47 Init and one Debugger.
+
 ## Actor trail constructor - 2026-12-22
 
 [Note 3704](WORKING_NOTES/3704-game-actor-trail-constructor-20261222.md) records the direct match for func_150EA500. All 5,643 converted functions and the complete US ROM match retail. The 408 assembly entries comprise 360 Game, 47 Init and one Debugger.

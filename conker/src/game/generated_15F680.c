@@ -812,7 +812,15 @@ s32 func_15133C58(u8 *actor, f32 x, f32 y, f32 z, f32 height, void *contact) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_15F680/func_15133D20.s")
+/* Apply the bounce response and choose one of ten impact sounds on odd draws. */
+s32 func_15133D20(Motion15F680 *actor, f32 x, f32 y, f32 z, f32 height, ContactVertices *contact) {
+    func_15133B98((u8 *)actor, x, y, z, height, contact);
+    if (func_150ADA20() & 1) {
+        func_10010F88((u32)func_150ADA20() % 10 + 440,
+                     24000, 0, 0, 0, (s32)x, (s32)y, (s32)z, 500, 1000);
+    }
+    return 1;
+}
 
 void func_15133DE8(u8 *arg0, u8 *arg1, u8 arg2) {
     u32 id;

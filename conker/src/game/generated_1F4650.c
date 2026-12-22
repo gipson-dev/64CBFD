@@ -1590,7 +1590,31 @@ void func_151CC290(void *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC524.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC77C.s")
+extern f32 D_800AAED4, D_800AAED8;
+
+/* Project one of the camera target's angles onto the effect axis. */
+s32 func_151CC77C(u8 *effect) {
+    struct108 *camera = *(struct108 **)(effect + 0x70);
+    struct127 *target = camera->unk3D0;
+    struct126 *data;
+    struct17 *direction;
+    f32 first, second;
+    f32 offset;
+
+    if (target == NULL) return 0;
+    data = target->unk31C;
+    if (data == NULL) return 0;
+    direction = (struct17 *)((u8 *)data + 0x130);
+    func_15145974(direction, &first, &second);
+    if (effect[0x20] == 0x9A) {
+        offset = -(first * D_800AAED4 * 2560.0f);
+        *(f32 *)(effect + 0x60) = offset + offset;
+    } else {
+        offset = second * D_800AAED8 * 2560.0f;
+        *(f32 *)(effect + 0x64) = offset + offset;
+    }
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC840.s")
 
