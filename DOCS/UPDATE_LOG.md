@@ -1,5 +1,9 @@
 # Update Log
 
+## Joint trail - 2026-12-22
+
+[Note 3737](WORKING_NOTES/3737-game-joint-trail-20261222.md) records the direct match for func_150E9FE0. All 5,680 converted functions and the complete US ROM match retail. The 371 assembly entries comprise 323 Game, 47 Init and one Debugger.
+
 ## Actor effect packet - 2026-12-22
 
 [Note 3736](WORKING_NOTES/3736-game-actor-effect-packet-20261222.md) records the direct match for func_151D469C. All 5,679 converted functions and the complete US ROM match retail. The 372 assembly entries comprise 324 Game, 47 Init and one Debugger.

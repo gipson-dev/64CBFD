@@ -1588,7 +1588,7 @@ typedef struct { f32 xyz[6][3]; } SequencePoints6_50D80;
 typedef struct { f32 xyz[4][3]; } SequencePoints4_50D80;
 typedef struct { f32 xyz[3][3]; } SequencePoints3_50D80;
 typedef struct { f32 height; s16 vertices[9],pad; u32 metadata; u8 flags,state; u16 pad1E; s32 value; } HeightResult71820;
-void func_150E9FE0(u8 *, s16, u8, s32);
+u8 *func_150E9FE0(u8 *, s16, u8, s32);
 void func_150EA500(u8 *, s16, u8, s32);
 s32 func_151356D4(f32 *, f32, f32, f32, u8, u8, s16, s16, s16, s16, s32, s32);
 s32 func_15136404(u8 *, f32, u8, s32);

@@ -13,7 +13,68 @@ extern u8 *D_800DBEF4;
 
 void func_150E5AE0(void);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150E9FE0.s")
+typedef struct {
+    u32 phase, step;
+    f32 base, amplitude;
+} TrailWave;
+
+typedef struct {
+    u8 ownerTag;
+    u8 pad01[3];
+    u8 *owner;
+    u8 joint;
+    u8 pad09[3];
+    f32 start[3], end[3];
+    u8 kind;
+    u8 pad25;
+    s16 duration, delay, lifetime;
+    u8 pad2C[2];
+    u8 begin, emit;
+    s8 sample;
+    u8 pad31[3];
+    f32 rate;
+    u8 field38;
+    s8 update;
+} AttachedTrailDescriptor;
+
+extern f32 D_800A1410, D_800A1414;
+void *func_15134DAC(s32, s32);
+
+/* Attach a trail to joint 8 and initialize the wave sampled by func_150EA490. */
+u8 *func_150E9FE0(u8 *actor, s16 lifetime, u8 flags, s32 mode) {
+    AttachedTrailDescriptor trail;
+    u8 *created;
+    TrailWave wave;
+
+    trail.ownerTag = actor[0x3B];
+    trail.owner = actor;
+    trail.joint = 8;
+    trail.start[0] = -9.0f;
+    trail.start[1] = -14.0f;
+    trail.start[2] = 27.0f;
+    trail.end[0] = -21.0f;
+    trail.end[1] = -14.0f;
+    trail.end[2] = 41.0f;
+    trail.kind = 2;
+    trail.duration = 60;
+    trail.delay = 60;
+    trail.lifetime = lifetime;
+    trail.begin = 2;
+    trail.emit = 2;
+    trail.sample = 2;
+    trail.field38 = 3;
+    trail.update = -1;
+    trail.rate = 0.5f;
+    wave.phase = 0;
+    wave.step = 0x11111;
+    wave.base = D_800A1410;
+    wave.amplitude = D_800A1414;
+    created = func_15134DAC((s32)&trail, sizeof(wave));
+    if (created != NULL) {
+        memcpy(created + 0x80, &wave, sizeof(wave));
+    }
+    return created;
+}
 
 s32 func_150EA10C(u8 *arg0) {
     *(s32 *)(arg0 + 0x80) = 0;
@@ -24,11 +85,6 @@ s32 func_150EA10C(u8 *arg0) {
 
 extern s32 D_800BE9E4;
 f32 func_151423D8(u8 angle);
-typedef struct {
-    u32 phase, step;
-    f32 base, amplitude;
-} TrailWave;
-
 /* Sample the current phase before advancing the fixed-point accumulator. */
 f32 func_150EA490(u8 *trail) {
     TrailWave *wave = (TrailWave *)(trail + 0x80);
