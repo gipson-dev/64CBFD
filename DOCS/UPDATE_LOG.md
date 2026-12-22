@@ -1,5 +1,9 @@
 # Update Log
 
+## Angle and vector emitter dispatch - 2026-12-22
+
+[Note 3680](WORKING_NOTES/3680-game-angle-and-vector-emitter-dispatch-20261222.md) records the direct matches for func_151A2A14, func_151A2AD4 and func_151A2BD0. All 5,614 converted functions and the complete US ROM match retail. The 437 assembly entries comprise 389 Game, 47 Init and one Debugger.
+
 ## Impact point and rotation requests - 2026-12-22
 
 [Note 3679](WORKING_NOTES/3679-game-impact-point-and-rotation-requests-20261222.md) records the direct matches for func_151BBEE4 and func_151BBFBC. All 5,611 converted functions and the complete US ROM match retail. The 440 assembly entries comprise 392 Game, 47 Init and one Debugger.

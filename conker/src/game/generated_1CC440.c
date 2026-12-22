@@ -1449,9 +1449,26 @@ void func_151A25E0(u8 *effect) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A2960.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A2A14.s")
+void func_151A2C24(void *, f32 *, s16, s16, f32, f32, f32, s32,
+                   f32, f32, f32, f32, s16, s16, s16, s16, s16, s16, s8, u8, s32, u8);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A2AD4.s")
+/* Select the angle-based direction callback. */
+void func_151A2A14(void *origin, s16 yaw, s16 pitch, f32 length, f32 base, f32 slope, s32 count,
+                   f32 spread, f32 field24, f32 field28Base, f32 field28Range,
+                   s16 firstBase, s16 firstRange, s16 secondBase, s16 secondRange, s16 limitA, s16 limitB,
+                   s8 mode, u8 slot, s32 context) {
+    func_151A2C24(origin, NULL, yaw, pitch, length, base, slope, count, spread, field24, field28Base, field28Range,
+                  firstBase, firstRange, secondBase, secondRange, limitA, limitB, mode, slot, context, 1);
+}
+
+/* Select the direction vector supplied by the caller. */
+void func_151A2AD4(void *origin, f32 *direction, f32 base, f32 slope, s32 count,
+                   f32 spread, f32 field24, f32 field28Base, f32 field28Range,
+                   s16 firstBase, s16 firstRange, s16 secondBase, s16 secondRange, s16 limitA, s16 limitB,
+                   s8 mode, u8 slot, s32 context) {
+    func_151A2C24(origin, direction, 0, 0, 0.0f, base, slope, count, spread, field24, field28Base, field28Range,
+                  firstBase, firstRange, secondBase, secondRange, limitA, limitB, mode, slot, context, 0);
+}
 
 void func_151A2B84(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 *arg5) {
     f32 t = 1.0f - arg4;
@@ -1461,7 +1478,12 @@ void func_151A2B84(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 *arg5)
     arg5[2] = arg0[2] * t;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A2BD0.s")
+void func_15143794(s16, s16, f32, vertex *);
+
+/* Scale the remaining length before converting angles to a vector. */
+void func_151A2BD0(f32 *unused, s16 yaw, s16 pitch, f32 length, f32 progress, vertex *out) {
+    func_15143794(yaw, pitch, (1.0f - progress) * length, out);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A2C24.s")
 
