@@ -1,5 +1,9 @@
 # Documentation
 
+## Motion strip detachment - 2026-12-22
+
+[Note 3693](WORKING_NOTES/3693-game-motion-strip-detachment-20261222.md) records the direct match for func_151AE264. All 5,630 converted functions and the complete US ROM match retail. The 421 assembly entries comprise 373 Game, 47 Init and one Debugger.
+
 ## Timed effect scale - 2026-12-22
 
 [Note 3692](WORKING_NOTES/3692-game-timed-effect-scale-20261222.md) records the direct match for func_151DA6A8. All 5,629 converted functions and the complete US ROM match retail. The 422 assembly entries comprise 374 Game, 47 Init and one Debugger.

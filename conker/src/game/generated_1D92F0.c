@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 extern f32 D_800A9D70;
 s32 func_15045800(f32 *, u16, f32, void *);
 u16 func_10010FFC(s32, s32, u16, s16, u8, void *);
@@ -11,7 +12,7 @@ void func_151AEAB4(f32 *position, s32 mode, s32 channel);
 
 void func_151AE3A8(u8 *input);
 void func_151AE0E4(u8 *actor, u8 key);
-s32 func_151AE264(u8 *arg0, u8 arg1);
+void func_151AE264(struct127 *actor);
 
 extern f32 D_800BE9A4;
 
@@ -207,7 +208,7 @@ typedef struct {
     u32 state;
     Vtx *vertices;
     f32 time;
-    u8 padding50[2];
+    u8 direction, motion;
     s16 status;
     u8 padding54[4];
 } StripRecord151ACBD4;
@@ -613,7 +614,7 @@ void func_151AE06C(u8 *arg0, u8 *arg1) {
         if (current == requested) {
             return;
         }
-        func_151AE264(arg0, requested);
+        func_151AE264((struct127 *)arg0);
         func_151AE0E4(arg0, requested);
     }
 }
@@ -670,7 +671,21 @@ void func_151AE0E4(u8 *actor, u8 key) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D92F0/func_151AE264.s")
+extern f32 D_800A9294;
+
+/* Preserve the motion on the strip before detaching the actor. */
+void func_151AE264(struct127 *actor) {
+    StripRecord151ACBD4 *strip = *(StripRecord151ACBD4 **)((u8 *)actor->unk31C + 0x9C);
+
+    f32 speed = actor->xz_velocity * D_800A9294;
+    strip->time = speed;
+    strip->direction = actor->unk76 >> 8;
+    strip->motion = ((u8 *)actor->unk31C)[0xAE];
+    strip->status = 20;
+    strip->state = 0;
+    ((u8 *)actor->unk31C)[0x98] = 0;
+    *(StripRecord151ACBD4 **)((u8 *)actor->unk31C + 0x9C) = NULL;
+}
 
 /* Locate the height segment and publish its normalized curve progress. */
 void func_151AE2BC(f32 *output, CurveProgress1D92F0 *curve,
