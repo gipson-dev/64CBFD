@@ -401,7 +401,29 @@ void *func_15106F98(MapTrailPoint133190 *first, MapTrailPoint133190 *last, s32 d
     return effect;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_133190/func_151070F8.s")
+/* Split the left interval recursively, then continue with the right interval. */
+void func_151070F8(void *effect, s16 first, s16 last, f32 width) {
+    EdgeState15106F98 *edge = (EdgeState15106F98 *)((u8 *)effect + 0x28);
+    MapTrailPoint133190 *start;
+    s16 middle;
+    f32 dx, dy, dz, fraction;
+
+    if (last - first < 2) {
+        return;
+    }
+
+    middle = first + ((last - first) >> 1);
+    start = &edge->points[first];
+    dx = edge->points[last].x - edge->points[first].x;
+    dy = edge->points[last].y - edge->points[first].y;
+    dz = edge->points[last].z - edge->points[first].z;
+    fraction = func_150ADA68() * (width + width) + (0.5f - width);
+    edge->points[middle].x = start->x + dx * fraction;
+    edge->points[middle].y = start->y + dy * fraction;
+    edge->points[middle].z = start->z + dz * fraction;
+    func_151070F8(effect, first, middle, width);
+    func_151070F8(effect, middle, last, width);
+}
 
 typedef struct {
     f32 spreadBase, spreadRange, width, radiusBase, radiusRange;

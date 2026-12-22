@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Recursive edge subdivision - 2026-12-22
+
+[Note 3748](WORKING_NOTES/3748-game-recursive-edge-subdivision-20261222.md) records the direct match for func_151070F8. All 5,690 converted functions and the complete US ROM match retail. The 361 assembly entries comprise 313 Game, 47 Init and one Debugger.
+
 ## Subdivided edge constructor - 2026-12-22
 
 [Note 3747](WORKING_NOTES/3747-game-subdivided-edge-constructor-20261222.md) records the direct match for func_15106F98. All 5,689 converted functions and the complete US ROM match retail. The 362 assembly entries comprise 314 Game, 47 Init and one Debugger.
