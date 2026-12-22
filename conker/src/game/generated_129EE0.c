@@ -156,7 +156,20 @@ void func_150FCFB0(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FDB0C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FDBA0.s")
+Vtx *func_1513EDE4(u8 *actor, s16 view);
+
+/* Set the two texture column coordinates on the projected quad. */
+Vtx *func_150FDBA0(u8 *actor, s16 view) {
+    Vtx *vertices = func_1513EDE4(actor, view);
+
+    if (vertices != NULL) {
+        vertices[0].v.tc[0] = *(f32 *)(actor + 0x124);
+        vertices[1].v.tc[0] = *(f32 *)(actor + 0x128);
+        vertices[2].v.tc[0] = *(f32 *)(actor + 0x128);
+        vertices[3].v.tc[0] = *(f32 *)(actor + 0x124);
+    }
+    return vertices;
+}
 
 void func_1516972C(struct102 *);
 void func_100111C8(u16);

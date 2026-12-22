@@ -1,5 +1,9 @@
 # Update Log
 
+## Quad texture columns - 2026-12-22
+
+[Note 3690](WORKING_NOTES/3690-game-quad-texture-columns-20261222.md) records the direct match for func_150FDBA0. All 5,625 converted functions and the complete US ROM match retail. The 426 assembly entries comprise 378 Game, 47 Init and one Debugger.
+
 ## Actor endpoint swap - 2026-12-22
 
 [Note 3689](WORKING_NOTES/3689-game-actor-endpoint-swap-20261222.md) records the direct match for func_151C4AB0. All 5,624 converted functions and the complete US ROM match retail. The 427 assembly entries comprise 379 Game, 47 Init and one Debugger.
