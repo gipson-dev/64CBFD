@@ -1,5 +1,9 @@
 # Documentation
 
+## Joint point transform - 2026-12-22
+
+[Note 3696](WORKING_NOTES/3696-game-joint-point-transform-20261222.md) records the direct match for func_150FEBC8. All 5,633 converted functions and the complete US ROM match retail. The 418 assembly entries comprise 370 Game, 47 Init and one Debugger.
+
 ## Trail wave sampler - 2026-12-22
 
 [Note 3695](WORKING_NOTES/3695-game-trail-wave-sampler-20261222.md) records the direct match for func_150EA490. All 5,632 converted functions and the complete US ROM match retail. The 419 assembly entries comprise 371 Game, 47 Init and one Debugger.
