@@ -1,5 +1,9 @@
 # Documentation
 
+## Paired effect emitter - 2026-12-22
+
+[Note 3760](WORKING_NOTES/3760-game-paired-effect-emitter-20261222.md) records the guarded match for func_150FB8C0 in generated_128D70.c and its 335 new guard rows. All 5,708 converted functions and the complete US ROM match retail. The 343 assembly entries comprise 295 Game, 47 Init and one Debugger.
+
 ## Paired effect callbacks - 2026-12-22
 
 [Note 3759](WORKING_NOTES/3759-game-paired-effect-callbacks-20261222.md) records the three direct matches for creation, update and event handling in generated_128D70.c. All 5,707 converted functions and the complete US ROM match retail. The 344 assembly entries comprise 296 Game, 47 Init and one Debugger.

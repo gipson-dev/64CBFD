@@ -3,7 +3,237 @@
 
 /* Paired actor effects from asm/128D70.s. */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_128D70/func_150FB8C0.s")
+typedef struct {
+    f32 x, y, width, height;
+    u8 resource, pad11;
+    u16 lifetime, flags, value16, alpha;
+    u8 style, red, green, blue, value1E, color[5];
+    u32 zero24, mask, mode, value30, value34, value38, value3C;
+    u8 zero40, value41, pad42[2], slot, pad45[3];
+    f32 scaleX, scaleY, offsetX, offsetY;
+} PairedEffectSprite;
+
+typedef struct {
+    u8 pad[0x130];
+    vertex direction;
+    vertex origin;
+} PairedEffectAim;
+
+extern u8 D_800A1DD0[], D_800A1E34[], D_800BE616;
+extern vertex D_800A1DD4[], D_800A1DEC[], D_800A1E04[], D_800A1E1C[];
+extern vertex D_800A1E38[], D_800A1E50[], D_800A1E68[], D_800A1E80[];
+extern const f32 D_800A1E98, D_800A1E9C, D_800A1EA0, D_800A1EA4, D_800A1EA8, D_800A1EAC;
+extern s32 D_800BE9F0;
+struct127 *func_1507515C(struct127 *);
+f32 func_150ADA68(void);
+s32 func_150ADA20(void);
+void func_15145EA4(vertex **, vertex **, u8 *, s32);
+void func_151450B4(vertex *, vertex *, vertex *);
+void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
+    f32, f32, f32, f32, f32, u8, s32, u8, u8, u8, u8, u8, u8,
+    s8, s32, f32, u8, s8, s32, u8, s32);
+void *func_151602C0(void *, void *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+void *func_15102B38(u8 *, u8, void *, void *, f32 *, s32, s32, f32, vertex *, s32, s32, s32, u8, s32);
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+void func_1515572C(void *, u8);
+
+/* Emit from one of the two joints selected by the alternating update.
+ * A linked player can aim through the plane of the attachment. */
+void func_150FB8C0(struct127 *actor, u8 side, f32 age, u8 mode, u8 slot, s32 context) {
+    struct127 *linked;
+    u8 aimed;
+    vertex origin, direction, hit, ray, edge, other;
+    vertex *inputs[3], *outputs[3];
+    u8 *matrix;
+    vertex offset, normal, delta;
+    f32 distance;
+    vertex *eye;
+    u8 mask;
+    s8 variant;
+    struct { u8 kind; s8 index; u16 duration; u8 flags; } spark;
+    s32 point[3];
+    f32 scale[2];
+    u8 burstMask;
+    PairedEffectSprite sprite;
+    struct { u8 side; struct108 *camera; } event;
+
+    /* Keep IDO's argument evaluation order on hosts that evaluate right to left. */
+#if !defined(__sgi) || defined(__GNUC__)
+    f32 sizeRoll, speedRoll, burstSpeedRoll;
+    u32 opacityRoll, burstKindRoll, burstOpacityRoll;
+#endif
+
+    if (!actor || side < 0 || side >= 2) {
+        return;
+    }
+    if (mode) {
+        linked = NULL;
+        aimed = 0;
+    } else {
+        linked = func_1507515C(actor);
+        if (!linked || !linked->unk31C) {
+            return;
+        }
+        if (((u8 *)linked->unk31C)[0x197]) {
+            aimed = 1;
+        } else {
+            aimed = 0;
+        }
+    }
+    if (!actor->unk1D4) {
+        return;
+    }
+    if (actor->id == 0x23) {
+        inputs[0] = &D_800A1E38[side];
+        if (aimed) {
+            inputs[1] = &D_800A1E68[side];
+        } else {
+            inputs[1] = &D_800A1E50[side];
+        }
+        inputs[2] = &D_800A1E80[side];
+        matrix = D_800A1E34[side] * 64 + (u8 *)actor->unk1D4;
+    } else {
+        offset.x = (13.0f - (1.0f + func_150ADA68() * 6.0f)) * (side ? -1 : 1);
+        offset.y = D_800A1DEC[side].y;
+        offset.z = D_800A1DEC[side].z;
+        inputs[0] = &D_800A1DD4[side];
+        if (aimed) {
+            inputs[1] = &D_800A1E04[side];
+        } else {
+            inputs[1] = &offset;
+        }
+        inputs[2] = &D_800A1E1C[side];
+        matrix = D_800A1DD0[side] * 64 + (u8 *)actor->unk1D4;
+    }
+    outputs[0] = &origin;
+    outputs[1] = aimed ? &edge : &direction;
+    outputs[2] = &other;
+    func_15145EA4(inputs, outputs, matrix, aimed ? 3 : 2);
+    if (aimed) {
+        eye = &((PairedEffectAim *)linked->unk31C)->origin;
+        edge.x -= origin.x;
+        edge.y -= origin.y;
+        edge.z -= origin.z;
+        other.x -= origin.x;
+        other.y -= origin.y;
+        other.z -= origin.z;
+        func_151450B4(&edge, &other, &normal);
+        delta.x = origin.x - eye->x;
+        delta.y = origin.y - eye->y;
+        delta.z = origin.z - eye->z;
+        distance = (normal.x * delta.x + normal.y * delta.y + normal.z * delta.z) /
+                   (normal.x * ((PairedEffectAim *)linked->unk31C)->direction.x +
+                    normal.y * ((PairedEffectAim *)linked->unk31C)->direction.y +
+                    normal.z * ((PairedEffectAim *)linked->unk31C)->direction.z);
+        hit.x = eye->x + distance * ((PairedEffectAim *)linked->unk31C)->direction.x;
+        hit.y = eye->y + distance * ((PairedEffectAim *)linked->unk31C)->direction.y;
+        hit.z = eye->z + distance * ((PairedEffectAim *)linked->unk31C)->direction.z;
+        ray.x = ((PairedEffectAim *)linked->unk31C)->direction.x;
+        ray.y = ((PairedEffectAim *)linked->unk31C)->direction.y;
+        ray.z = ((PairedEffectAim *)linked->unk31C)->direction.z;
+    } else {
+        direction.x -= origin.x;
+        direction.y -= origin.y;
+        direction.z -= origin.z;
+    }
+    if (!aimed || !linked->camera) {
+        mask = 255;
+    } else {
+        mask = ~(1U << linked->camera->unk23D);
+    }
+    variant = D_800BE9F0 == 0x34 || D_800BE9F0 == 0x26 ? 5 : 4;
+#if !defined(__sgi) || defined(__GNUC__)
+    sizeRoll = func_150ADA68();
+    speedRoll = func_150ADA68();
+    opacityRoll = func_150ADA20();
+#endif
+    func_151C229C(&origin, aimed ? NULL : &direction, aimed ? &hit : NULL,
+                  aimed ? &ray : NULL, aimed ? 1 : 0, NULL, 252.0f, D_800A1E98,
+#if defined(__sgi) && !defined(__GNUC__)
+                  func_150ADA68() * 20.0f + 75.0f, func_150ADA68() * 250.0f + 502.0f, 50.0f,
+                  (u32)func_150ADA20() % 31 + 225,
+#else
+                  sizeRoll * 20.0f + 75.0f, speedRoll * 250.0f + 502.0f, 50.0f,
+                  opacityRoll % 31 + 225,
+#endif
+                  (s32)(linked ? linked : actor), 1, 1,
+                  D_800BE616 ? 0 : 1, 50, 0, 1, variant, 44, age, mask, 0, 0, slot, context);
+
+    if ((actor->unk74 & 15) != 15) {
+        if (!(func_150ADA20() & 7)) {
+            spark.kind = 3;
+            spark.index = -1;
+            spark.duration = (u32)func_150ADA20() % 5 + 4;
+            spark.flags = 0;
+            point[0] = origin.x;
+            point[1] = origin.y;
+            point[2] = origin.z;
+            func_151602C0(&spark, point, (u32)func_150ADA20() % 31 + 70,
+                          255, 255, 255, 255, 0, 0, slot, context);
+        }
+        if (!(func_150ADA20() & 1)) {
+            scale[1] = func_150ADA68() * D_800A1E9C + D_800A1EA0;
+            scale[0] = func_150ADA68() * D_800A1EA4 + D_800A1EA8;
+            if (!aimed || !linked->camera) {
+                burstMask = 255;
+            } else {
+                burstMask = ~(1U << linked->camera->unk23D);
+            }
+#if !defined(__sgi) || defined(__GNUC__)
+            burstKindRoll = func_150ADA20();
+            burstOpacityRoll = func_150ADA20();
+            burstSpeedRoll = func_150ADA68();
+#endif
+            func_15102B38((u8 *)actor, actor->id == 0x23 ? D_800A1E34[side] : D_800A1DD0[side],
+                          actor->id == 0x23 ? &D_800A1E38[side] : &D_800A1DD4[side],
+                          actor->id == 0x23 ? &D_800A1E50[side] : &D_800A1DEC[side], scale,
+#if defined(__sgi) && !defined(__GNUC__)
+                          (u32)func_150ADA20() % 3 + 4, (u32)func_150ADA20() % 101 + 155,
+                          func_150ADA68() * 1012.0f + D_800A1EAC,
+#else
+                          burstKindRoll % 3 + 4, burstOpacityRoll % 101 + 155,
+                          burstSpeedRoll * 1012.0f + D_800A1EAC,
+#endif
+                          &origin, burstMask,
+                          0, -1, slot, context);
+        }
+    }
+    if (aimed && linked->camera) {
+        sprite.x = side ? -59.0f : 59.0f;
+        sprite.y = 68.0f;
+        sprite.width = func_150ADA68() * 20.0f + 40.0f;
+        sprite.height = func_150ADA68() * 20.0f + 80.0f;
+        sprite.resource = 128;
+        sprite.lifetime = (func_150ADA20() & 3) + 5;
+        sprite.flags = (side ? 2 : 0) | 0x39;
+        sprite.value16 = 3;
+        sprite.alpha = 85;
+        sprite.style = 0;
+        sprite.red = 255;
+        sprite.green = 255;
+        sprite.blue = 255;
+        sprite.value1E = (u32)func_150ADA20() % 56 + 200;
+        sprite.color[0] = 255;
+        sprite.color[1] = 255;
+        sprite.color[2] = 255;
+        sprite.color[3] = 255;
+        sprite.color[4] = 255;
+        sprite.zero24 = 0;
+        sprite.mask = 0x200004;
+        sprite.mode = 0x1F0601;
+        sprite.value30 = 3;
+        sprite.value34 = 34;
+        sprite.value38 = 128;
+        sprite.value3C = 32;
+        sprite.zero40 = 0;
+        sprite.value41 = 7;
+        sprite.slot = linked->camera->unk23D;
+        func_1515548C((u8 *)&sprite, 0, NULL, 0, 0, 0, context);
+        event.side = side;
+        event.camera = linked->camera;
+        func_1515572C(&event, 0x37);
+    }
+}
 
 void func_151C3B0C(void *, f32, f32, f32, f32, s32, s32, s32);
 

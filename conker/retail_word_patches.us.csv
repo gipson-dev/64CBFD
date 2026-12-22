@@ -92908,3 +92908,338 @@ generated_12BD10,func_150FE860,0x118,0x460C6202,0xC7B20100,-,-,Reload axis Z bef
 generated_12BD10,func_150FE860,0x11C,0xC7B20100,0x460C6202,-,-,Square axis X at the shared normalization entry,,,false
 generated_12BD10,func_150FE860,0x148,0x10000004,0x00000000,-,-,Keep the multiply pipeline bubble,,,false
 generated_12BD10,func_150FE860,0x14C,0x00000000,0x10000005,-,-,Load the shared radius in the branch delay slot,0x3C014208,,false
+generated_128D70,func_150FB8C0,0x008,0x30F900FF,0x30EC00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x00C,0x03203825,0x01803825,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x020,0x8FAB01C8,0x8FAE01C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x028,0x5160029C,0x51C0029C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x070,0x906F0197,0x90790197,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x074,0x24180001,0x240F0001,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x078,0x51E00004,0x53200004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x084,0xA3B801C3,0xA3AF01C3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x08C,0x8FAD01C8,0x8FB801C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x090,0x8FAE01C8,0x8FAD01C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x094,0x8DAC01D4,0x8F0B01D4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x098,0x51800280,0x51600280,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0A0,0x91D90004,0x91AC0004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0A8,0x17210028,0x15810028,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0B0,0x93AB01CF,0x93AE01CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0B4,0x93AC01C3,0x93AB01C3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0B8,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800A1E38,R_MIPS_HI16:D_800A1E38,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0BC,0x000B7880,0x000EC880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0C0,0x01EB7823,0x032EC823,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0C4,0x000F7880,0x0019C880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0C8,0x27180000,0x25EF0000,R_MIPS_LO16:D_800A1E38,R_MIPS_LO16:D_800A1E38,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0CC,0x01F86821,0x032FC021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0D0,0x11800006,0x11600006,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0D4,0xAFAD016C,0xAFB8016C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0D8,0x3C0E0000,0x3C0D0000,R_MIPS_HI16:D_800A1E68,R_MIPS_HI16:D_800A1E68,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0DC,0x25CE0000,0x25AD0000,R_MIPS_LO16:D_800A1E68,R_MIPS_LO16:D_800A1E68,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0E0,0x01EEC821,0x032D6021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0E8,0xAFB90170,0xAFAC0170,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0EC,0x93AB01CF,0x93AE01CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0F0,0x3C0D0000,0x3C180000,R_MIPS_HI16:D_800A1E50,R_MIPS_HI16:D_800A1E50,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0F4,0x25AD0000,0x27180000,R_MIPS_LO16:D_800A1E50,R_MIPS_LO16:D_800A1E50,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0F8,0x000BC080,0x000E7880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x0FC,0x030BC023,0x01EE7823,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x100,0x0018C080,0x000F7880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x104,0x030D6021,0x01F85821,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x108,0xAFAC0170,0xAFAB0170,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x10C,0x93AF01CF,0x93B901CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x110,0x3C190000,0x3C0C0000,R_MIPS_HI16:D_800A1E80,R_MIPS_HI16:D_800A1E80,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x114,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800A1E34,R_MIPS_HI16:D_800A1E34,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x118,0x000F7080,0x00196880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x11C,0x01CF7023,0x01B96823,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x120,0x8FAC01C8,0x8FAB01C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x124,0x000E7080,0x000D6880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x128,0x27390000,0x258C0000,R_MIPS_LO16:D_800A1E80,R_MIPS_LO16:D_800A1E80,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x12C,0x030FC021,0x01F97821,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x130,0x93180000,0x91EF0000,R_MIPS_LO16:D_800A1E34,R_MIPS_LO16:D_800A1E34,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x134,0x01D95821,0x01AC7021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x138,0xAFAB0174,0xAFAE0174,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x13C,0x8D8E01D4,0x8D6D01D4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x140,0x00186980,0x000FC180,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x148,0x01AE3021,0x030D3021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x154,0x93B901CF,0x93AC01CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x160,0x13200003,0x11800003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x17C,0x93AB01CF,0x93AE01CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x188,0x000B7880,0x000EC880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x18C,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800A1DEC,R_MIPS_HI16:D_800A1DEC,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x190,0x01EB7823,0x032EC823,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x194,0x000F7880,0x0019C880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x198,0x27180000,0x25EF0000,R_MIPS_LO16:D_800A1DEC,R_MIPS_LO16:D_800A1DEC,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1A4,0x01F81021,0x032F1021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1A8,0x93AE01C3,0x93AD01C3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1B0,0x3C0C0000,0x3C0B0000,R_MIPS_HI16:D_800A1DD4,R_MIPS_HI16:D_800A1DD4,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1B4,0x258C0000,0x256B0000,R_MIPS_LO16:D_800A1DD4,R_MIPS_LO16:D_800A1DD4,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1C0,0x3C190000,0x3C0C0000,R_MIPS_HI16:D_800A1E04,R_MIPS_HI16:D_800A1E04,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1C4,0x01EC6821,0x032BC021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1C8,0x27390000,0x258C0000,R_MIPS_LO16:D_800A1E04,R_MIPS_LO16:D_800A1E04,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1CC,0xAFAD016C,0xAFB8016C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1D8,0x01F95821,0x032C7021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1DC,0x27B80150,0x27AF0150,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1E8,0x11C00003,0x11A00003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1F4,0xAFAB0170,0xAFAE0170,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1F8,0xAFB80170,0xAFAF0170,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x1FC,0x93AC01CF,0x93AB01CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x200,0x3C0E0000,0x3C0D0000,R_MIPS_HI16:D_800A1E1C,R_MIPS_HI16:D_800A1E1C,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x204,0x8FB801C8,0x8FAF01C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x208,0x000C6880,0x000BC080,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x20C,0x01AC6823,0x030BC023,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x210,0x000D6880,0x0018C080,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x214,0x25CE0000,0x25AD0000,R_MIPS_LO16:D_800A1E1C,R_MIPS_LO16:D_800A1E1C,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x218,0x3C190000,0x3C0C0000,R_MIPS_HI16:D_800A1DD0,R_MIPS_HI16:D_800A1DD0,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x21C,0x01AE7821,0x030DC821,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x220,0x032CC821,0x018B6021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x224,0x93390000,0x918C0000,R_MIPS_LO16:D_800A1DD0,R_MIPS_LO16:D_800A1DD0,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x228,0xAFAF0174,0xAFB90174,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x22C,0x8F0D01D4,0x8DF801D4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x230,0x00195980,0x000C7180,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x234,0x016D3021,0x01D83021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x238,0x93AF01C3,0x93B901C3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x23C,0x27AE01B4,0x27AD01B4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x240,0xAFAE0160,0xAFAD0160,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x244,0x11E00004,0x13200004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x24C,0x27AC0184,0x27AB0184,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x254,0xAFAC0164,0xAFAB0164,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x258,0x27B901A8,0x27AC01A8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x25C,0xAFB90164,0xAFAC0164,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x260,0x93AB01C3,0x93AE01C3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x264,0x27B80178,0x27AF0178,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x268,0xAFB80168,0xAFAF0168,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x26C,0x11600004,0x11C00004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x274,0x240D0003,0x24180003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x27C,0xAFAD00AC,0xAFB800AC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x29C,0x8FAE01C4,0x8FAD01C4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x2A8,0x8DC3031C,0x8DA3031C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x360,0x93A701C3,0x46064200,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x364,0x46064200,0xC7A6014C,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x368,0xC7A6014C,0x460A3282,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x36C,0x460A3282,0x460A4200,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x370,0x460A4200,0x460C2282,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x374,0x460C2282,0xC7A40078,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x378,0xC7A40078,0x460E2102,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x37C,0x460E2102,0x46045280,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x380,0x46045280,0x46103102,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x384,0x46103102,0x46045180,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x388,0x46045180,0x46083483,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x38C,0x46083483,0x46029282,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x390,0x46029282,0x460A0100,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x394,0x460A0100,0xE7A4019C,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x398,0xE7A4019C,0x8C99031C,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x39C,0x8C8F031C,0xC4660004,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3A0,0xC4660004,0xC7280134,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3A4,0xC5E80134,0x46089282,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3A8,0x46089282,0x460A3100,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3AC,0x460A3100,0xE7A401A0,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3B0,0xE7A401A0,0x8C8B031C,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3B4,0x8C8C031C,0xC4680008,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3B8,0xC4680008,0xC5660138,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3BC,0xC5860138,0x46069282,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3C0,0x46069282,0x460A4100,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3C4,0x460A4100,0xE7A401A4,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3C8,0xE7A401A4,0x8C8C031C,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3CC,0x8C99031C,0xC5860130,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3D0,0xC7260130,0xE7A60190,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3D4,0xE7A60190,0x8C8F031C,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3D8,0x8C98031C,0xC5E80134,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3DC,0xC7080134,0xE7A80194,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3E0,0xE7A80194,0x8C8E031C,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3E4,0x8C8B031C,0xC5CA0138,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3E8,0xC56A0138,0xE7AA0198,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x3F0,0xE7AA0198,0x93A701C3,-,-,Move the independent aim flag reload to the branch delay slot,,,false
+generated_128D70,func_150FB8C0,0x42C,0x240D00FF,0x241800FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x438,0x240D00FF,0x241800FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x440,0xA3AD012F,0xA3B8012F,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x444,0x904E023D,0x904D023D,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x448,0x240F0001,0x24190001,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x44C,0x01CF6004,0x01B95804,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x450,0x0180C827,0x01607827,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x454,0xA3B9012F,0xA3AF012F,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x470,0x240B0004,0x24180004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x474,0x24180005,0x240E0005,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x47C,0xA3B8012E,0xA3AE012E,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x480,0xA3AB012E,0xA3B8012E,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x488,0x27AD01A8,0x27B901A8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x494,0x27AD01A8,0x27B901A8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x498,0xAFAD008C,0xAFB9008C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x4A0,0x27AF019C,0x27AD019C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x4A8,0xAFAF0090,0xAFAD0090,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x4B4,0x27AE0190,0x27AB0190,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x4BC,0xAFAE0094,0xAFAB0094,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x4F8,0x3C190000,0x3C0F0000,R_MIPS_HI16:D_800BE616,R_MIPS_HI16:D_800BE616,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x510,0x93390000,0x91EF0000,R_MIPS_LO16:D_800BE616,R_MIPS_LO16:D_800BE616,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x51C,0x13200003,0x11E00003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x568,0x8FB80098,0x8FAE0098,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x56C,0x240F0001,0x240D0001,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x57C,0x240E0001,0x240B0001,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x59C,0x00005810,0x0000C010,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5A4,0x256D00E1,0x271900E1,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5A8,0xAFAD002C,0xAFB9002C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5AC,0xAFAE0038,0xAFAB0038,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5B0,0xAFAF0034,0xAFAD0034,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5B4,0xAFB80010,0xAFAE0010,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5B8,0x83B8012E,0x83AE012E,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5BC,0x93AF01DB,0x93AD01DB,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5C0,0x8FAE01DC,0x8FAB01DC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5C4,0x93AD012F,0x93B9012F,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5CC,0x240B002C,0x2418002C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5D4,0x24190001,0x240F0001,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5D8,0xAFB90048,0xAFAF0048,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x5E0,0xAFAB0050,0xAFB80050,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x604,0xAFB8004C,0xAFAE004C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x608,0xAFAF0064,0xAFAD0064,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x60C,0xAFAE0068,0xAFAB0068,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x610,0xAFAD0058,0xAFB90058,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x624,0x91990074,0x918F0074,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x628,0x3338000F,0x31EE000F,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x62C,0x530100A8,0x51C100A8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x630,0x93B801C3,0x93B901C3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x63C,0x304B0007,0x30580007,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x640,0x1560002C,0x1700002C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x644,0x240D0003,0x24190003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x648,0x240FFFFF,0x240DFFFF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x64C,0xA3AD0128,0xA3B90128,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x654,0xA3AF0129,0xA3AD0129,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x668,0x00007010,0x00005810,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x674,0x25CC0004,0x256C0004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x67C,0x44182000,0x440E2000,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x688,0x440D4000,0x44194000,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x690,0xAFB8011C,0xAFAE011C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x694,0x440E2000,0x440B2000,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x698,0xAFAD0120,0xAFB90120,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6A0,0xAFAE0124,0xAFAB0124,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6AC,0x93AB01DB,0x93B801DB,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6B0,0x8FAD01DC,0x8FB901DC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6BC,0x241900FF,0x240F00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6C0,0x241800FF,0x240E00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6C4,0xAFB80018,0xAFAE0018,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6C8,0xAFB90014,0xAFAF0014,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6E8,0xAFAB0024,0xAFB80024,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6F0,0xAFAD0028,0xAFB90028,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x6FC,0x304F0001,0x304D0001,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x700,0x15E00072,0x15A00072,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x708,0x00037080,0x00035880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x70C,0x01C37023,0x01635823,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x710,0x000E1880,0x000B1880,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x758,0x8FB901C4,0x8FAF01C4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x75C,0x241800FF,0x240E00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x76C,0x8F220318,0x8DE20318,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x774,0x904B023D,0x9058023D,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x77C,0xA3B80113,0xA3AE0113,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x780,0x904B023D,0x9058023D,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x784,0x240D0001,0x24190001,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x788,0x016D7804,0x03196804,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x78C,0x01E07027,0x01A06027,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x790,0xA3AE0113,0xA3AC0113,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x794,0x8FAC01C8,0x8FAF01C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x798,0x93AD01CF,0x93B801CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7A0,0x91820004,0x91E20004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7A4,0x3C0B0000,0x3C0D0000,R_MIPS_HI16:D_800A1DD0,R_MIPS_HI16:D_800A1DD0,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7A8,0x93B901CF,0x93AE01CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7B0,0x016D5821,0x01B86821,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7B4,0x3C180000,0x3C190000,R_MIPS_HI16:D_800A1E34,R_MIPS_HI16:D_800A1E34,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7B8,0x0319C021,0x032EC821,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7BC,0x93180000,0x93390000,R_MIPS_LO16:D_800A1E34,R_MIPS_LO16:D_800A1E34,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7C4,0xAFB80094,0xAFB90094,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7C8,0x916B0000,0x91AD0000,R_MIPS_LO16:D_800A1DD0,R_MIPS_LO16:D_800A1DD0,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7CC,0xAFAB0094,0xAFAD0094,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7D4,0x3C0C0000,0x3C0F0000,R_MIPS_HI16:D_800A1DD4,R_MIPS_HI16:D_800A1DD4,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7D8,0x3C0F0000,0x3C0B0000,R_MIPS_HI16:D_800A1E38,R_MIPS_HI16:D_800A1E38,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7DC,0x25EF0000,0x256B0000,R_MIPS_LO16:D_800A1E38,R_MIPS_LO16:D_800A1E38,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7E0,0x006F7021,0x006B6021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7E8,0xAFAE0098,0xAFAC0098,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7EC,0x258C0000,0x25EF0000,R_MIPS_LO16:D_800A1DD4,R_MIPS_LO16:D_800A1DD4,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7F0,0x006CC821,0x006F7021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7F4,0xAFB90098,0xAFAE0098,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x7FC,0x3C0B0000,0x3C0D0000,R_MIPS_HI16:D_800A1DEC,R_MIPS_HI16:D_800A1DEC,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x800,0x3C180000,0x3C190000,R_MIPS_HI16:D_800A1E50,R_MIPS_HI16:D_800A1E50,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x804,0x27180000,0x27390000,R_MIPS_LO16:D_800A1E50,R_MIPS_LO16:D_800A1E50,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x808,0x00786821,0x0079C021,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x810,0xAFAD00A0,0xAFB800A0,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x814,0x256B0000,0x25AD0000,R_MIPS_LO16:D_800A1DEC,R_MIPS_LO16:D_800A1DEC,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x818,0x006B7821,0x006D5821,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x81C,0xAFAF00A0,0xAFAB00A0,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x84C,0x00006010,0x00007810,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x850,0x25990004,0x25EE0004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x854,0xAFB90014,0xAFAE0014,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x870,0x27AE0114,0x27AC0114,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x874,0x8FB901DC,0x8FAE01DC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x878,0x93AC01DB,0x93AF01DB,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x87C,0x93AF0113,0x93AB0113,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x880,0xAFAE0010,0xAFAC0010,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x884,0x0000C010,0x0000C810,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x88C,0x270D009B,0x2738009B,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x890,0x240EFFFF,0x240CFFFF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x894,0x27AB01B4,0x27AD01B4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x898,0xAFAB0020,0xAFAD0020,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x89C,0xAFAE002C,0xAFAC002C,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8A0,0xAFAD0018,0xAFB80018,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8BC,0xAFB90034,0xAFAE0034,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8C0,0xAFAC0030,0xAFAF0030,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8C8,0xAFAF0024,0xAFAB0024,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8CC,0x93B801C3,0x93B901C3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8D0,0x8FAD01C4,0x8FB801C4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8D4,0x53000071,0x53200071,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8DC,0x8DAB0318,0x8F0D0318,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8E0,0x93AF01CF,0x93AB01CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8E4,0x5160006D,0x51A0006D,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x8EC,0x11E00005,0x11600005,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x954,0x240E0080,0x240C0080,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x958,0xA3AE00C8,0xA3AC00C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x968,0x93B801CF,0x93B901CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x96C,0x304C0003,0x304F0003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x970,0x25990005,0x25EE0005,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x974,0x13000003,0x13200003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x978,0xA7B900CA,0xA7AE00CA,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x988,0x346D0039,0x346C0039,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x98C,0x240B0003,0x240F0003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x990,0x240F0055,0x240E0055,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x994,0x240E00FF,0x241900FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x998,0x240C00FF,0x241800FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x99C,0x241900FF,0x240D00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9A0,0xA7AD00CC,0xA7AC00CC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9A4,0xA7AB00CE,0xA7AF00CE,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9A8,0xA7AF00D0,0xA7AE00D0,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9B0,0xA3AE00D3,0xA3B900D3,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9B4,0xA3AC00D4,0xA3B800D4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9BC,0xA3B900D5,0xA3AD00D5,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9C8,0x0000C010,0x00005810,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9CC,0x270D00C8,0x256C00C8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9D0,0x3C180020,0x3C0B0020,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9D4,0x37180004,0x356B0004,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9D8,0xA3AD00D6,0xA3AC00D6,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9DC,0x240B00FF,0x240F00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9E0,0x240F00FF,0x240E00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9E4,0x240E00FF,0x241900FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9E8,0x240C00FF,0x241800FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9EC,0x241900FF,0x240D00FF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9F0,0xAFB800E0,0xAFAB00E0,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9F4,0x8FB801C4,0x8FAB01C4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9F8,0xA3AB00D7,0xA3AF00D7,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0x9FC,0xA3AF00D8,0xA3AE00D8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA00,0xA3AE00D9,0xA3B900D9,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA04,0xA3AC00DA,0xA3B800DA,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA08,0xA3B900DB,0xA3AD00DB,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA0C,0x3C0D001F,0x3C0C001F,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA10,0x35AD0601,0x358C0601,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA14,0x240B0003,0x240F0003,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA18,0x240F0022,0x240E0022,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA1C,0x240E0080,0x24190080,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA20,0x240C0020,0x24180020,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA24,0x24190007,0x240D0007,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA2C,0xAFAD00E4,0xAFAC00E4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA30,0xAFAB00E8,0xAFAF00E8,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA34,0xAFAF00EC,0xAFAE00EC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA38,0xAFAE00F0,0xAFB900F0,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA3C,0xAFAC00F4,0xAFB800F4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA44,0xA3B900F9,0xA3AD00F9,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA48,0x8F0D0318,0x8D6C0318,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA4C,0x8FAF01DC,0x8FAE01DC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA54,0x91AB023D,0x918F023D,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA6C,0xAFAF0018,0xAFAE0018,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA74,0xA3AB00FC,0xA3AF00FC,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA78,0x93AE01CF,0x93B901CF,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA7C,0x8FAC01C4,0x8FB801C4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA84,0xA3AE00B0,0xA3B900B0,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA88,0x8D990318,0x8F0D0318,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_128D70,func_150FB8C0,0xA94,0xAFB900B4,0xAFAD00B4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
