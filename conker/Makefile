@@ -139,7 +139,7 @@ RETAIL_PAD_SKIP_C_FILES := \
 	$(SRC_DIR)/game/done/game_75950.c
 RETAIL_PAD_C_FILES := $(filter-out $(GENERATED_SLICE_C_FILES) $(RETAIL_PAD_SKIP_C_FILES),$(C_FILES))
 RETAIL_PAD_O_FILES := $(foreach file,$(RETAIL_PAD_C_FILES),$(BUILD_DIR)/$(file:.c=.c.o))
-RETAIL_PAD_GLOBAL_ASM_O_FILES := $(filter-out $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o,$(filter $(GLOBAL_ASM_O_FILES),$(RETAIL_PAD_O_FILES)))
+RETAIL_PAD_GLOBAL_ASM_O_FILES := $(filter-out $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o $(BUILD_DIR)/$(SRC_DIR)/game_77AD0.c.o,$(filter $(GLOBAL_ASM_O_FILES),$(RETAIL_PAD_O_FILES)))
 RETAIL_PAD_PLAIN_O_FILES := $(filter-out \
 	$(GLOBAL_ASM_O_FILES) $(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o $(BUILD_DIR)/$(SRC_DIR)/init_8F90.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/init_EB00.c.o $(BUILD_DIR)/$(SRC_DIR)/game_221290.c.o $(BUILD_DIR)/$(SRC_DIR)/game_476D0.c.o $(BUILD_DIR)/$(SRC_DIR)/game_33990.c.o $(BUILD_DIR)/$(SRC_DIR)/game_6D800.c.o, \
@@ -523,6 +523,23 @@ ifeq ($(VERSION),us)
 $(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: private HUD_UPDATE := -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009DD4C_game
 $(BUILD_DIR)/$(SRC_DIR)/game_BC510.c.o: Makefile
+# Preserve the default profile for neighbors of the state 1 actor update.
+$(BUILD_DIR)/$(SRC_DIR)/game_77AD0.c.o: \
+		$(SRC_DIR)/game_77AD0.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py \
+		retail_word_patches.us.csv include/variables.h include/structs.h include/functions.h \
+		$(wildcard asm/nonmatchings/game_77AD0/*.s) Makefile
+	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(LOOP_UNROLL) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
+	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
+		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Olimit 5000 -o $@.actor.compact $(BUILD_DIR)/$<
+	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.actor.compact \
+		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_77AD0 $@.padded.s \
+		--word-patches retail_word_patches.us.csv --function-object func_1504CB98=$@.actor.compact
+	$(AS) $(ASFLAGS) -o $@ $@.padded.s
+	rm -f $@.compact $@.actor.compact $@.padded.s
+
 $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv include/variables.h include/structs.h include/functions.h
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(LOOP_UNROLL) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<

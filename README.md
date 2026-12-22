@@ -35,8 +35,8 @@ and cross-project boundaries are maintained separately in the
 
 ## Status
 
-Snapshot verified on 2026-12-21. "Converted" means a function has C source;
-"byte-exact" means its linked instructions match the retail game. See
+Snapshot verified on 2026-12-22. "Converted" counts functions with C source.
+"Byte-exact" counts linked matches, including guarded matches. See
 [Current Decomp Status](DOCS/CURRENT_STATUS.md) for the detailed handoff.
 
 | Section | Converted functions | Converted bytes |
@@ -48,9 +48,9 @@ Snapshot verified on 2026-12-21. "Converted" means a function has C source;
 
 | Section | Byte-exact | Address drift | Still different |
 | --- | ---: | ---: | ---: |
-| Total | `[#####################---]` 5,509 / 5,510 (99.98%) | 0 | 1 |
+| Total | `[########################]` 5,510 / 5,510 (100.00%) | 0 | 0 |
 | Init | `[########################]` 492 / 492 (100.00%) | 0 | 0 |
-| Game | `[#####################---]` 4,836 / 4,837 (99.98%) | 0 | 1 |
+| Game | `[########################]` 4,837 / 4,837 (100.00%) | 0 | 0 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
 
 Function-by-function recovery updates and their supporting working-note links

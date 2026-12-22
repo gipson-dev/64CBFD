@@ -1,5 +1,9 @@
 # Documentation
 
+## All converted functions match retail - 2026-12-22
+
+[Note 3625](WORKING_NOTES/3625-game-state-one-actor-update-match-20261222.md) records the guarded match for `func_1504CB98`. The US production recount reached **5,510 / 5,510** linked matches, including 4,837 / 4,837 in Game, with zero address drift. The remaining 541 assembly functions need classification before further conversion. These counts cover converted functions only. Earlier entries below describe previous checkpoints.
+
 ## Actor command dispatcher - 2026-12-22
 
 [Note 3624](WORKING_NOTES/3624-game-actor-command-dispatcher-match-20261222.md) records the guarded match for `func_15065A5C`. The recount reached 5,509 / 5,510 overall and 4,836 / 4,837 in Game (both 99.98%). The sole remaining converted difference is `func_1504CB98`.
