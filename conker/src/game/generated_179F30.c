@@ -27,7 +27,7 @@ void func_1500EE18();
 
 void func_1514F194(u8 *);
 void func_1514DCAC();
-s32 func_1515F10C();
+void func_1515F10C(void *);
 s32 func_1514E920();
 s32 func_1514E89C();
 void *func_15158BD0(u8 *, u8, s32);

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Live list member removal - 2026-12-22
+
+[Note 3658](WORKING_NOTES/3658-game-live-list-member-removal-20261222.md) records the direct C match for func_1515F10C. All 5,576 converted functions and the complete US ROM match retail. The 475 assembly entries comprise 427 Game, 47 Init and one Debugger.
+
 ## Point and surface emitter bases - 2026-12-22
 
 [Note 3657](WORKING_NOTES/3657-game-point-and-surface-emitter-bases-20261222.md) records two direct C matches. All 5,575 converted functions and the complete US ROM match retail. The 476 assembly entries comprise 428 Game, 47 Init and one Debugger.

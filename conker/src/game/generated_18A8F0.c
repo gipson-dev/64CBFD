@@ -708,7 +708,25 @@ void func_1515F0AC(f32 arg0, s32 arg1) {
     D_800DCD10[arg1] = (s32) arg0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_18A8F0/func_1515F10C.s")
+void *func_15105C24(s32 key);
+void func_10004074(void *);
+
+/* The caller supplies a live list member. Unlink it before freeing it. */
+void func_1515F10C(void *member) {
+    LinkedNode *node = (LinkedNode *)D_800DCD78;
+    LinkedNode *previous = NULL;
+
+    while (node != member) {
+        previous = node;
+        node = node->next;
+    }
+    if (previous != NULL) {
+        previous->next = node->next;
+    } else {
+        D_800DCD78 = (u8 *)node->next;
+    }
+    func_10004074(node);
+}
 
 void func_1515F170(s32 arg0, u8 arg1) {
     u8 *ptr = D_800DCD78;

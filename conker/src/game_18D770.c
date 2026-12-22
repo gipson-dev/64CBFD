@@ -1,6 +1,7 @@
 #include <ultra64.h>
 #include "functions.h"
 #include "variables.h"
+void func_1515F10C(void *);
 typedef struct {
     struct17 base;
     struct17 amplitude;
@@ -639,14 +640,14 @@ void func_151617E4(struct225 *arg0) {
 
 void func_15161804(struct225 *arg0) {
     if ((arg0->unkE & 2) != 0) {
-        func_1515F10C(arg0->unk14, arg0);
+        func_1515F10C(arg0->unk14);
     }
     D_8008B208[arg0->unk12](arg0);
 }
 
 void func_15161860(struct225 *arg0) {
     if ((arg0->unkE & 2) != 0) {
-        func_1515F10C(arg0->unk14, arg0);
+        func_1515F10C(arg0->unk14);
     }
     D_8008B2B0[arg0->unk12](arg0);
 }
