@@ -365,9 +365,38 @@ void func_15194E54(s32 arg0, u8 *arg1, s32 arg2) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1C1150/func_15194EA8.s")
+void func_15182670(u8, u8, u8, u8, s16, u8, u8, s32);
+void func_15194BF0(void *, struct127 *, u8 *);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1C1150/func_15194F48.s")
+/* Consume both random draws before applying the camera flash. */
+void func_15194EA8(void *context, struct127 *actor, u8 *unused) {
+    u8 state = 0;
+
+    if (actor->camera != NULL) {
+        s32 duration;
+        volatile s32 first = func_150ADA20();
+        duration = func_150ADA20() % 11U + 35;
+        func_15182670(255, 255, 255, 255, duration,
+                      actor->camera->unk23D, 255, 1);
+    }
+    func_15194BF0(context, actor, &state);
+}
+
+typedef struct HeightActor71820 HeightActor71820;
+void func_151C0098(struct17 *, HeightActor71820 *, u8, u8, s32);
+
+/* Emit the effect 50 units above the actor before switching to state 6. */
+void func_15194F48(void *context, struct127 *actor, u8 *unused) {
+    struct17 point;
+
+    point.unk0 = actor->x_position;
+    point.unk4 = actor->y_position + 50.0f;
+    point.unk8 = actor->z_position;
+    func_151C0098(&point, (HeightActor71820 *)actor, 1, 255, 1);
+    func_15136C3C(actor, 0, 0, 1, 0, 0, 255, 1);
+    func_15145A50(actor);
+    func_1507CD64(actor, 6);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_1C1150/func_15194FF4.s")
 

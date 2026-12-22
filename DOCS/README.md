@@ -1,5 +1,9 @@
 # Documentation
 
+## Camera flash and raised effect - 2026-12-22
+
+[Note 3701](WORKING_NOTES/3701-game-camera-flash-and-raised-effect-20261222.md) records the direct matches for func_15194EA8 and func_15194F48. All 5,640 converted functions and the complete US ROM match retail. The 411 assembly entries comprise 363 Game, 47 Init and one Debugger.
+
 ## Bound quad and owner exchange - 2026-12-22
 
 [Note 3700](WORKING_NOTES/3700-game-bound-quad-and-owner-exchange-20261222.md) records the direct matches for func_151BE4B8 and func_151BE558. All 5,638 converted functions and the complete US ROM match retail. The 413 assembly entries comprise 365 Game, 47 Init and one Debugger.
