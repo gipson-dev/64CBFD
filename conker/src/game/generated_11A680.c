@@ -31,4 +31,17 @@ f32 func_150ED234(void *actor, void *other) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150EEC84.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150EEDA8.s")
+#include "structs.h"
+void func_151045E0(s32, s32, s32);
+void func_15052590(struct127 *actor);
+
+/* Enter state three once, then run the actor update on every call. */
+void func_150EEDA8(struct127 *actor) {
+    if (actor->unk5 != 3) {
+        func_151045E0((s32)actor, 15, 0x437A0000);
+        actor->unk5 = 3;
+        actor->unkE4 = 0;
+        actor->immune = 255;
+    }
+    func_15052590(actor);
+}

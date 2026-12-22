@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor state-three transition - 2026-12-22
+
+[Note 3694](WORKING_NOTES/3694-game-actor-state-three-transition-20261222.md) records the direct match for func_150EEDA8. All 5,631 converted functions and the complete US ROM match retail. The 420 assembly entries comprise 372 Game, 47 Init and one Debugger.
+
 ## Motion strip detachment - 2026-12-22
 
 [Note 3693](WORKING_NOTES/3693-game-motion-strip-detachment-20261222.md) records the direct match for func_151AE264. All 5,630 converted functions and the complete US ROM match retail. The 421 assembly entries comprise 373 Game, 47 Init and one Debugger.
