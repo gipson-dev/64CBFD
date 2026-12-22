@@ -1110,7 +1110,7 @@ void func_151C9ED4(void *);
 void func_151C9F38(void *, s32, u8, s8, u8);
 void func_151CA6A0(void *, u8);
 void func_151CAD28(struct108 *, u8);
-void func_151CCE94(void *);
+void func_151CCE94(struct108 *);
 void func_151C9DE8(void *, u8, s8, u8, s32);
 void func_151CC524(void *, s32, s32, s32, u8, u8);
 void func_151CC840(void *, s32, s32, s32, u8, u8);
@@ -1481,7 +1481,21 @@ void func_151CC290(void *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CCD1C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CCE94.s")
+void *func_151A4FD0(s32, u32, s32, s32, s32, s32, u8, u32);
+
+/* Give the green view effect a copy of its owner pointer for the callback. */
+void func_151CCE94(struct108 *owner) {
+    u8 *record;
+    struct108 *link;
+
+    if (D_800BE616) {
+        link = owner;
+        record = func_151A4FD0(0, 0, 0, 255, 0, owner->unk23D, 1, sizeof(link));
+        if (record != NULL) {
+            memcpy(record + 0x20, &link, sizeof(link));
+        }
+    }
+}
 
 extern s32 D_80082FA0;
 extern f32 D_800AAD8C[], D_800AADB4[];

@@ -1,5 +1,9 @@
 # Working Notes
 
+## View effect owner - 2026-12-22
+
+[Note 3671](WORKING_NOTES/3671-game-view-effect-owner-20261222.md) records the direct C match for func_151CCE94. All 5,595 converted functions and the complete US ROM match retail. The 456 assembly entries comprise 408 Game, 47 Init and one Debugger.
+
 ## Linked object cleanup - 2026-12-22
 
 [Note 3670](WORKING_NOTES/3670-game-linked-object-cleanup-20261222.md) records direct matches for func_150FDC2C and func_151BE138. All 5,594 converted functions and the complete US ROM match retail. The 457 assembly entries comprise 409 Game, 47 Init and one Debugger.
