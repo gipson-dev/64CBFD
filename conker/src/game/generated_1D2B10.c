@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 void func_100111C8(u16 arg0);
 void func_151A5D2C();
 
@@ -197,15 +198,26 @@ u16 arg0;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6600.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6AB8.s")
+s32 func_1000EF40(struct57 *, struct57 *, s32 *, s32, s32, s32, u16 *);
+void func_1000FD38(s32, s32, s32);
+void func_1516972C(struct102 *);
+
+/* Mark the sound source inactive and remove the optional attached effect. */
+void func_151A6AB8(u8 *actor) {
+    (*(u8 **)(actor + 0x110))[0x14] = 1;
+    func_1000FD38((s32)func_1000EF40, *(s32 *)(actor + 0x110), 0);
+    if (*(struct102 **)(actor + 0x120) != NULL) {
+        func_1516972C(*(struct102 **)(actor + 0x120));
+    }
+}
 
 s32 func_151A6B10(s32 arg0) {
-    func_151A6AB8(arg0);
+    func_151A6AB8((u8 *)arg0);
     func_1513CA6C(arg0);
 }
 
 s32 func_151A6B3C(s32 arg0) {
-    func_151A6AB8(arg0);
+    func_151A6AB8((u8 *)arg0);
     func_1513CAA0(arg0);
 }
 

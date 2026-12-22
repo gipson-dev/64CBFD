@@ -12,6 +12,7 @@ void func_15179FE0(u8, s16, s16, s16, s8, u16, u16, u8, u8, u8, s32);
 
 extern u8 *D_800D2E4C;
 extern u8 *D_800DBEF4;
+void func_151150BC(u8 *);
 void func_1511650C(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
 u8 *func_15083E90(s32);
 
@@ -36,8 +37,13 @@ void func_150C78E0(u8 *arg0) {
     }
 }
 
-// Retail materializes and discards temp_v0 + 0x1E0 before the call.
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_F4D20/func_150C7930.s")
+/* Use the fourth scene record's signed high half as the angular rate. */
+void func_150C7930(u8 *record) {
+    u8 *source = D_800DBEF4 + 0x1E0;
+
+    *(u32 *)(record + 0x3C) = *(u32 *)(source + 0x3C) & 0xFFFF0000;
+    func_151150BC(record);
+}
 
 void func_150C7968(u8 *arg0) {
     func_15116110(arg0);

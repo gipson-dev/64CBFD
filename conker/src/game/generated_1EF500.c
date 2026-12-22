@@ -39,7 +39,13 @@ s32 func_151C2E94(u8 *arg0, u8 *arg1) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2EF0.s")
+void func_151D4DAC(void *, u8 *, f32 *, f32 *, void *, s32, f32 *, u8, s32);
+
+/* Forward the impact with the projectile's type, direction and owner fields. */
+void func_151C2EF0(void *target, u8 *owner, u8 *projectile, f32 *point, f32 *normal, void *hit) {
+    func_151D4DAC(target, owner, point, normal, hit, *(s32 *)(projectile + 0x1B4),
+                  (f32 *)(projectile + 0x170), projectile[0xC], projectile[1]);
+}
 
 /* Note 364: original projectile impact callback. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2F48.s")

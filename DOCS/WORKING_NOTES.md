@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scene rotation, sound cleanup and projectile impact - 2026-12-22
+
+[Note 3654](WORKING_NOTES/3654-game-scene-rotation-sound-cleanup-and-impact-20261222.md) records three direct C matches across the scene, audio and projectile handlers. All 5,567 converted functions and the complete US ROM match retail. The 484 assembly entries comprise 436 Game, 47 Init and one Debugger.
+
 ## Gated ground effect - 2026-12-22
 
 [Note 3653](WORKING_NOTES/3653-game-gated-ground-effect-20261222.md) records the direct C match for func_151A9CA0. All 5,564 converted functions and the complete US ROM match retail. The 487 assembly entries comprise 439 Game, 47 Init and one Debugger.
