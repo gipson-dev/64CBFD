@@ -1150,6 +1150,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game_6D800.c.o: \
 	rm -f $@.compact $@.padded.s
 endif
 
+# The surface trace advances 0.1f beyond each crossing.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800AA9C4
 # The attachment trail uses a single 1.1f scale constant.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F3780.c.o: RETAIL_RODATA_SYMBOL := D_800AAC04
 # Sound-record dispatch retains its original five-entry switch table.

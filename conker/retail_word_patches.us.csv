@@ -92873,3 +92873,7 @@ game_77AD0,func_1504CB98,0x4624,0xB9A10003,0xB9C10003,-,-,Restore actor update r
 game_77AD0,func_1504CB98,0x462C,0xA5A10004,0xA5C10004,-,-,Restore actor update register allocation,,,false
 game_77AD0,func_1504CB98,0x4634,0x8FAE0188,0x8FB80188,-,-,Restore actor update register allocation,,,false
 game_77AD0,func_1504CB98,0x4638,0xA50E0088,0xA5180088,-,-,Restore actor update register allocation,,,false
+generated_1ED0F0,func_151C1D5C,0x100,0x24010040,0x00401825,-,-,Preserve independent surface pointer and mask setup,,,false
+generated_1ED0F0,func_151C1D5C,0x104,0x00401825,0x24010040,-,-,Preserve independent surface pointer and mask setup,,,false
+generated_1ED0F0,func_151C1D5C,0x110,0x00000000,0x00001025,-,-,Clear repeat flag in the surface branch delay slot,,,false
+generated_1ED0F0,func_151C1D5C,0x1F0,0x00001025,0x00000000,-,-,Clear repeat flag in the surface branch delay slot,,,false

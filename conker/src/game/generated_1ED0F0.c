@@ -444,9 +444,147 @@ void func_151C1940(s32 arg0, s32 arg1, s32 *arg2) {
     func_151C02E4(arg0, arg1, arg2[0], &arg2[1]);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C196C.s")
+typedef struct {
+    u8 pad[0x4F];
+    u8 flags;
+} TraceSurface151C1D5C;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1D5C.s")
+typedef struct {
+    s32 field0;
+    f32 distance;
+    struct17 hit;
+    struct17 hit2, hit3;
+    struct17 start;
+    struct17 direction;
+    Triangle151BFE84 triangle;
+    s16 field56;
+    u8 field58, collided, field5A, pad5B;
+    TraceSurface151C1D5C *surface;
+    u32 metadata;
+} Trace151C1D5C;
+
+typedef struct {
+    f32 height;
+    Triangle151BFE84 triangle;
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    TraceSurface151C1D5C *surface;
+} TraceCrossing151C1D5C;
+
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, Trace151C1D5C *, f32, s32, s32, s32, s32, s32, s32);
+
+void func_151C1D5C(u8 *owner, struct17 *start, struct17 *direction, Trace151C1D5C *trace,
+                   f32 radius, s32 arg5, s32 arg6, s32 arg7, s8 arg8, s32 arg9,
+                   struct17 *crossing, f32 *distance, TraceCrossing151C1D5C *ground, s32 arg13);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+extern f32 D_800AA9C0;
+
+/* Retry from the requested origin, then extend a miss to the maximum distance. */
+s32 func_151C196C(Trace151C1D5C *trace, struct17 *origin, struct17 *direction,
+                   struct17 *altStart, struct17 *altDirection, u8 *owner, s32 arg6,
+                   struct17 *crossing, f32 *distance, TraceCrossing151C1D5C *ground, s32 arg10) {
+    u8 retry = 1;
+    u8 found = 0;
+
+    if (altStart != NULL && altDirection != NULL) {
+        trace->start = *altStart;
+        trace->direction = *altDirection;
+        func_151C1D5C(owner, &trace->start, &trace->direction, trace, 0.0f, 0, 0, 1, 3, arg6,
+                      crossing, distance, ground, arg10);
+        if (!trace->collided) {
+            if (origin->unk0 != trace->start.unk0 || origin->unk4 != trace->start.unk4 || origin->unk8 != trace->start.unk8) {
+                trace->start = *origin;
+                trace->direction = *altDirection;
+            } else {
+                retry = 0;
+            }
+        } else if (origin->unk0 != trace->start.unk0 || origin->unk4 != trace->start.unk4 || origin->unk8 != trace->start.unk8) {
+            trace->start = *origin;
+            trace->direction.unk0 = trace->hit.unk0 - origin->unk0;
+            trace->direction.unk4 = trace->hit.unk4 - origin->unk4;
+            trace->direction.unk8 = trace->hit.unk8 - origin->unk8;
+            if (!func_15145128(&trace->direction, &trace->direction, &trace->distance, NULL)) {
+                return 0;
+            }
+        }
+    } else {
+        trace->start = *origin;
+        trace->direction = *direction;
+    }
+    if (retry) {
+        func_151C1D5C(owner, &trace->start, &trace->direction, trace, 0.0f, 0, 1, 1, 3, arg6,
+                      crossing, distance, ground, arg10);
+        if (trace->collided) {
+            found = 1;
+        }
+    }
+    if (!found) {
+        struct17 *dir;
+        f32 limit = D_800AA9C0;
+
+        trace->field0 = 0;
+        trace->distance = limit;
+        trace->start = *origin;
+        dir = altDirection != NULL ? altDirection : direction;
+        trace->direction = *dir;
+        trace->hit.unk0 = trace->start.unk0 + trace->direction.unk0 * limit;
+        trace->hit.unk4 = trace->start.unk4 + trace->direction.unk4 * limit;
+        trace->hit.unk8 = trace->start.unk8 + trace->direction.unk8 * limit;
+        trace->hit2 = trace->hit;
+        trace->hit3 = trace->hit;
+        trace->field56 = 0;
+        trace->field58 = 0;
+        trace->collided = 0;
+        trace->field5A = 0;
+        trace->surface = NULL;
+        trace->metadata = 0;
+    }
+    return 1;
+}
+
+/* Continue the trace past flagged surfaces and retain the last crossing. */
+void func_151C1D5C(u8 *owner, struct17 *start, struct17 *direction, Trace151C1D5C *trace,
+                   f32 radius, s32 arg5, s32 arg6, s32 arg7, s8 arg8, s32 arg9,
+                   struct17 *crossing, f32 *distance, TraceCrossing151C1D5C *ground, s32 arg13) {
+    s32 again;
+    struct17 current;
+    f32 total = 0.0f;
+    TraceSurface151C1D5C *surface;
+
+    *distance = 0.0f;
+    current = *start;
+    do {
+        func_15081690(owner, current.unk0, current.unk4, current.unk8,
+                      direction->unk0, direction->unk4, direction->unk8, trace, radius, arg5, arg6, arg7, arg8, arg9, arg13);
+        total += trace->distance;
+        if (trace->surface != NULL) {
+            surface = trace->surface;
+            if ((surface->flags & 0x60) == 0x40) {
+                again = 1;
+                current.unk0 = trace->hit.unk0 + trace->direction.unk0 * 0.1f;
+                current.unk4 = trace->hit.unk4 + trace->direction.unk4 * 0.1f;
+                current.unk8 = trace->hit.unk8 + trace->direction.unk8 * 0.1f;
+                *crossing = trace->hit;
+                *distance = total;
+                ground->height = trace->hit.unk4;
+                ground->triangle = trace->triangle;
+                ground->metadata = trace->metadata;
+                ground->flags = 7;
+                ground->state = 3;
+                ground->surface = surface;
+                total += 0.1f;
+            } else {
+                again = 0;
+            }
+        } else {
+            again = 0;
+        }
+    } while (again);
+    trace->start = *start;
+    trace->distance = total;
+}
 
 typedef struct {
     u8 kind;

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Surface crossing trace - 2026-12-22
+
+[Note 3634](WORKING_NOTES/3634-game-surface-crossing-trace-20261222.md) records the direct C match of func_151C196C and the four scheduling guards for func_151C1D5C. All 5,528 converted functions match, and the complete US cartridge comparison passed. Of 523 assembly entries left, 475 are in Game, 47 in Init and one in Debugger.
+
 ## World emitter and ground probe - 2026-12-22
 
 [Note 3633](WORKING_NOTES/3633-game-world-emitter-ground-probe-20261222.md) records the direct C conversion of func_151C0098. All 5,526 converted functions match, and the complete US cartridge comparison passed. Of 525 assembly entries left, 477 are in Game, 47 in Init and one in Debugger.
