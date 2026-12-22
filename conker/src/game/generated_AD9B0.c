@@ -39,7 +39,25 @@ void func_15080500(struct127 *actor, struct178 *record, s32 secondary, s32 comma
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AD9B0/func_15080620.s")
+/* D_800CC5EC names the state pointer at offset 0x31C in the first actor. */
+typedef struct {
+    u8 *state;
+    u8 padding[0x328];
+} ActorStateSlot15080620;
+
+extern ActorStateSlot15080620 D_800CC5EC[];
+
+/* Mark nonzero commands as pending in the selected player channel. */
+void func_15080620(s32 index, s32 secondary, s32 command, s32 unused) {
+    if (command) {
+        command |= 0x80;
+    }
+    if (secondary == 0) {
+        D_800CC5EC[index].state[0x74] = command;
+    } else {
+        D_800CC5EC[index].state[0x75] = command;
+    }
+}
 
 void func_150806A8(s32 index) {
     struct127 *object = &D_800CC2D0[index];

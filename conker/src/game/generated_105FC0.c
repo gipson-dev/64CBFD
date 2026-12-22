@@ -24,7 +24,21 @@ void func_150D8B3C(s32 arg0, s32 arg1) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D8B88.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D8D84.s")
+typedef struct {
+    f32 x, y, z;
+} MotionVector150D8D84;
+
+extern f32 D_800A0B4C, D_800A0B50;
+
+/* Integrate position from the velocity at the start of this step. */
+void func_150D8D84(MotionVector150D8D84 *position, MotionVector150D8D84 *velocity, f32 dt) {
+    MotionVector150D8D84 initial = *velocity;
+
+    velocity->y += D_800A0B4C * dt;
+    position->x += initial.x * dt;
+    position->y += initial.y * dt + D_800A0B50 * dt * dt;
+    position->z += initial.z * dt;
+}
 
 void func_150D8E1C(u8 *arg0) {
     *(u16 *) (arg0 + 0x1E) &= 0xFFFD;

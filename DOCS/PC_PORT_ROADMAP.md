@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Motion integration and command channels - 2026-12-22
+
+[Note 3728](WORKING_NOTES/3728-game-motion-and-command-20261222.md) records the direct matches for func_150D8D84 and func_15080620. All 5,673 converted functions and the complete US ROM match retail. The 378 assembly entries comprise 330 Game, 47 Init and one Debugger.
+
 ## Color transition - 2026-12-22
 
 [Note 3727](WORKING_NOTES/3727-game-color-transition-20261222.md) records the direct match for func_1502EA98. All 5,671 converted functions and the complete US ROM match retail. The 380 assembly entries comprise 332 Game, 47 Init and one Debugger.
