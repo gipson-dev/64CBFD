@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Marker crossfade - 2026-12-22
+
+[Note 3742](WORKING_NOTES/3742-game-marker-crossfade-20261222.md) records the direct match for func_151CB970. All 5,686 converted functions and the complete US ROM match retail. The 365 assembly entries comprise 317 Game, 47 Init and one Debugger.
+
 ## Marker color event - 2026-12-22
 
 [Note 3741](WORKING_NOTES/3741-game-marker-color-event-20261222.md) records the direct match for func_151CC2BC. All 5,685 converted functions and the complete US ROM match retail. The 366 assembly entries comprise 318 Game, 47 Init and one Debugger.

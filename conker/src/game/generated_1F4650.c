@@ -1546,7 +1546,49 @@ void func_151CB918(u8 *resource, u8 *payload, u8 command) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CB970.s")
+typedef struct {
+    u8 reserved00[0xC];
+    u8 flags, mode;
+    u8 reserved0E[2];
+    f32 phase, alpha, lower, upper, scale;
+} MarkerFade151CB970;
+
+extern f32 D_800AAEAC, D_800AAEB0, D_800AAEB4;
+f32 sinf(f32);
+
+/* Slide the marker into its sampled position and crossfade the paired sprites. */
+s32 func_151CB970(u8 *resource) {
+    MarkerFade151CB970 *state = (MarkerFade151CB970 *)(resource + 0x70);
+    f32 sample = func_151CC1D4(resource);
+    u8 alpha;
+    f32 offset = (1.0f - (sample - state->lower) * state->scale) * 75.0f;
+    f32 target;
+    f32 start;
+
+    if (state->flags & 1) {
+        target = 91.0f + offset;
+        start = 112.0f + offset;
+        *(f32 *)(resource + 0x14) = sinf(state->phase) * (start - target) + target;
+        state->phase += D_800AAEAC * D_800BE9A4;
+        if (state->phase >= D_800AAEB0) {
+            *(f32 *)(resource + 0x14) = target;
+            state->flags &= ~1;
+        }
+    } else {
+        *(f32 *)(resource + 0x14) = 91.0f + offset;
+    }
+    if (state->mode == 2) {
+        *(f32 *)(resource + 0x14) -= 20.0f;
+    }
+    alpha = (u32)state->alpha;
+    if (resource[0x20] == 0x7C) {
+        resource[0x2E] = 255 - alpha;
+    } else {
+        resource[0x2E] = alpha;
+    }
+    state->alpha += (255.0f - state->alpha) * D_800AAEB4;
+    return 1;
+}
 
 /* Release the resource when the event identifies its owner or linked actor. */
 void func_151CBB6C(u8 *resource, u8 **owner, u8 event) {
