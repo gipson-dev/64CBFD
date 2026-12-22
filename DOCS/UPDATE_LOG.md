@@ -1,5 +1,9 @@
 # Update Log
 
+## Surface effect update - 2026-12-22
+
+[Note 3762](WORKING_NOTES/3762-game-surface-effect-update-20261222.md) records the direct C match for func_150FD514 and the stale actor fallback in generated_129EE0.c. All 5,710 converted functions and the complete US ROM match retail. The 341 assembly entries comprise 293 Game, 47 Init and one Debugger.
+
 ## Surface effect creator - 2026-12-22
 
 [Note 3761](WORKING_NOTES/3761-game-surface-effect-creator-20261222.md) records the conversion of func_150FCFD4 and removal of all four guards from func_150FCF1C. All 5,709 converted functions and the complete US ROM match retail. The 342 assembly entries comprise 294 Game, 47 Init and one Debugger.
