@@ -1,5 +1,9 @@
 # Documentation
 
+## Timed selector update - 2026-12-22
+
+[Note 3711](WORKING_NOTES/3711-game-timed-selector-update-20261222.md) records the direct match for func_151BE6CC. All 5,652 converted functions and the complete US ROM match retail. The 399 assembly entries comprise 351 Game, 47 Init and one Debugger.
+
 ## Actor distance and heading - 2026-12-22
 
 [Note 3710](WORKING_NOTES/3710-game-actor-distance-heading-20261222.md) records the direct match for func_1505DF10. All 5,651 converted functions and the complete US ROM match retail. The 400 assembly entries comprise 352 Game, 47 Init and one Debugger.

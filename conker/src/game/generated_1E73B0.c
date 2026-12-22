@@ -1339,7 +1339,40 @@ s32 func_151BE6A0(s32 arg0) {
     func_1513CAA0(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BE6CC.s")
+typedef struct {
+    u8 reserved00[0x48];
+    f32 value;
+    u8 reserved4C[0x14];
+    s16 timer;
+    u8 reserved62[2];
+    f32 target;
+} State151BE6CC;
+
+typedef struct {
+    u8 reserved00[0x18], entry, reserved19[0xF7];
+    State151BE6CC state;
+} Actor151BE6CC;
+
+typedef struct { s32 values[4]; } Selectors1E73B0;
+extern Selectors1E73B0 D_800AA7A8;
+extern f32 D_800AA8AC;
+
+/* Refresh the selector on expiry and approach the target each tick. */
+s32 func_151BE6CC(u8 *record) {
+    State151BE6CC *state;
+    Selectors1E73B0 choices = D_800AA7A8;
+    Actor151BE6CC *actor = (Actor151BE6CC *)record;
+
+    actor->state.timer -= D_800BE9E4;
+    if (actor->state.timer < 0) {
+        actor->entry = choices.values[func_150ADA20() & 3];
+        actor->state.timer = (func_150ADA20() & 7) + 3;
+    }
+    /* Preserve the separate payload base in the N64 address calculation. */
+    state = (State151BE6CC *)((u32)actor - (u32)-0x110);
+    state->value += (actor->state.target - state->value) * D_800AA8AC;
+    return 1;
+}
 
 void func_151BE788(u8 *arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, (s32) (arg0 + 0x180), (s32) (arg0 + 0x184), (s32) arg0);
