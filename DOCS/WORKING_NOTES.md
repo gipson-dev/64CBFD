@@ -1,5 +1,9 @@
 # Working Notes
 
+## Carried actor attachment - 2026-12-22
+
+[Note 3638](WORKING_NOTES/3638-game-carried-actor-attachment-20261222.md) covers two compiler-only matches, func_151B5BA0 and func_151B4FE0. All 5,531 converted functions and the complete US ROM match retail. The 520 assembly entries comprise 472 Game, 47 Init and one Debugger.
+
 ## Projectile spawn investigation - 2026-12-22
 
 [Note 3637](WORKING_NOTES/3637-game-projectile-spawn-investigation-20261222.md) records 2,160 paired executions of the private func_151C0698 candidate. The stack frame matches, but instruction placement and local offsets still differ. Production stays at 5,529 converted functions and 522 assembly entries.

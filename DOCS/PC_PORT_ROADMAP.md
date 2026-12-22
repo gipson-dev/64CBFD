@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Carried actor attachment - 2026-12-22
+
+[Note 3638](WORKING_NOTES/3638-game-carried-actor-attachment-20261222.md) covers two compiler-only matches, func_151B5BA0 and func_151B4FE0. All 5,531 converted functions and the complete US ROM match retail. The 520 assembly entries comprise 472 Game, 47 Init and one Debugger.
+
 ## Projectile lifetime callback - 2026-12-22
 
 [Note 3636](WORKING_NOTES/3636-game-projectile-lifetime-20261222.md) records the conversion of func_151C1180 with 25 scheduling and register guards. All 5,529 converted functions match, and the complete US cartridge comparison passed. Of 522 assembly entries left, 474 are in Game, 47 in Init and one in Debugger.

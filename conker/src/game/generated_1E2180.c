@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 extern f32 D_800AA3D0;
 extern u8 D_800A3FE6[];
@@ -23,8 +24,6 @@ extern f32 D_800AA3D4,D_800AA3D8,D_800AA3DC;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void *func_151D9014(f32 *,f32 *,u8,f32,s16,u8,f32,u8,f32,f32,u8,s32,u8,u8,u8,s32);
-
-/* Non-matching placeholders for the text-only asm slice asm/1E2180.s. */
 
 /* Submit an owner-linked effect and copy its descriptor-specific payload. */
 void *func_151B4CD0(u8 *owner, u8 selector, s32 category) {
@@ -108,8 +107,34 @@ void func_151B4EA4(f32 *position, f32 x, f32 y, f32 z, u8 selector, u8 mode) {
 }
 
 
-/* Note 454: original carried actor attachment/effect. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E2180/func_151B4FE0.s")
+extern f32 D_800AA3E0, D_800AA3E4;
+
+/* Attach the carried actor's effect for 300 ticks, keeping its identity byte. */
+void *func_151B4FE0(struct127 *actor, u8 slot, s32 context) {
+    void *effect;
+    OwnerEffectDescriptor1E2180 descriptor;
+
+    if (actor == NULL) {
+        return NULL;
+    }
+    descriptor.zero0 = 0;
+    descriptor.zero4 = 0;
+    descriptor.ownerIdentity = ((u8 *)actor)[0x3B];
+    descriptor.owner = (u8 *)actor;
+    descriptor.attachment = 2;
+    descriptor.vector[0] = 0.0f;
+    descriptor.vector[1] = -27.0f;
+    descriptor.vector[2] = 16.0f;
+    descriptor.value20 = D_800AA3E0;
+    descriptor.value24 = D_800AA3E4;
+    descriptor.flags = 2;
+    descriptor.duration = 300;
+    descriptor.kind = 9;
+    descriptor.callback = -1;
+    descriptor.mode = 8;
+    effect = func_1513418C(&descriptor, 0, slot, context);
+    return effect;
+}
 
 void *func_151B50F4(f32 *, f32, f32, f32, u8);
 

@@ -1,6 +1,11 @@
 #include <ultra64.h>
+#include "structs.h"
 
-/* Non-matching placeholders for the text-only asm slice asm/1E3050.s. */
+void *func_151B4FE0(struct127 *actor, u8 slot, s32 context);
 
-/* Note 454: original carried actor attachment/effect. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E3050/func_151B5BA0.s")
+/* Only this owner and carried actor pair requests the attachment effect. */
+void func_151B5BA0(struct127 *owner, struct127 *carried) {
+    if (owner->id == 0x53 && carried->id == 0x16) {
+        func_151B4FE0(carried, 0xFF, 1);
+    }
+}
