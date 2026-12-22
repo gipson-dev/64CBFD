@@ -1080,4 +1080,31 @@ void *func_151AF388(f32 *position, f32 x, f32 y, f32 z, u8 selector) {
 }
 
 /* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D92F0/func_151AF4D0.s")
+typedef struct {
+    u8 joint;
+    u8 reserved[3];
+    f32 first[3];
+    f32 second[3];
+} JointPair151AF4D0;
+
+extern JointPair151AF4D0 D_800A9DF0[];
+extern f32 D_800AA0E4;
+void func_15143134(f32 *, f32 *, u8 *);
+void func_15135DD0(f32 *, f32 *, f32, u8, s32);
+
+/* Transform the selected pair through the same joint before sampling the effect multiplier. */
+void func_151AF4D0(u8 *actor, u8 index, u8 channel, s32 context) {
+    f32 first[3];
+    f32 second[3];
+    u8 *matrix;
+    u8 (*palette)[64];
+    JointPair151AF4D0 *pair;
+
+    if (actor != NULL && (palette = *(u8 (**)[64])(actor + 0x1D4)) != NULL && (actor[0x74] & 15) != 15) {
+        pair = &D_800A9DF0[index];
+        matrix = palette[pair->joint];
+        func_15143134(pair->first, first, matrix);
+        func_15143134(pair->second, second, matrix);
+        func_15135DD0(first, second, (func_150ADA68() * 170.0f + 71.0f) * D_800AA0E4, channel, context);
+    }
+}

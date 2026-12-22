@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Mesh scroll and joint pair - 2026-12-22
+
+[Note 3719](WORKING_NOTES/3719-game-mesh-scroll-and-joint-pair-20261222.md) records direct matches for func_150ED638 and func_151AF4D0. All 5,663 converted functions and the complete US ROM match retail. The 388 assembly entries comprise 340 Game, 47 Init and one Debugger.
+
 ## Effect scale phases - 2026-12-22
 
 [Note 3718](WORKING_NOTES/3718-game-effect-scale-phases-20261222.md) records the direct match for func_151D9450. All 5,661 converted functions and the complete US ROM match retail. The 390 assembly entries comprise 342 Game, 47 Init and one Debugger.

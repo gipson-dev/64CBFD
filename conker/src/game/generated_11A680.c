@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 u16 func_1505A630(f32, f32, s32);
 
 f32 func_15144BC8(f32);
@@ -25,13 +26,32 @@ f32 func_150ED234(void *actor, void *other) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED578.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED638.s")
+void func_15062FC0(struct127 *, s32, s32, s32, s32, s32, u32, u32);
+
+/* Scroll two mesh parts. Actor 0x28 reverses the inputs and uses 124 vertices per part. */
+void func_150ED638(void *record, s32 first, s32 second) {
+    struct127 *actor = record;
+    s32 count;
+    s32 swap;
+
+    first = first < -45 ? -45 : (first > 45 ? 45 : first);
+    second = second < -45 ? -45 : (second > 45 ? 45 : second);
+    if (actor->id == 0x28) {
+        count = 124;
+    } else {
+        swap = first;
+        first = second;
+        count = 28;
+        second = swap;
+    }
+    func_15062FC0(actor, 0, 0, 2048, 2048, count, -second * 7, 0);
+    func_15062FC0(actor, 1, count, 2048, 2048, count, -first * 7, 0);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED748.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150EEC84.s")
 
-#include "structs.h"
 void func_151045E0(s32, s32, s32);
 void func_15052590(struct127 *actor);
 
