@@ -1,5 +1,9 @@
 # Documentation
 
+## Randomized effect and white flash - 2026-12-22
+
+[Note 3675](WORKING_NOTES/3675-game-randomized-effect-and-flash-20261222.md) records the direct matches for func_150D65F0 and func_150D66A4. All 5,605 converted functions and the complete US ROM match retail. The 446 assembly entries comprise 398 Game, 47 Init and one Debugger.
+
 ## Timed player effect requests - 2026-12-22
 
 [Note 3674](WORKING_NOTES/3674-game-player-effect-requests-20261222.md) records the direct matches for func_150FE288 and func_150FE7D4. All 5,603 converted functions and the complete US ROM match retail. The 448 assembly entries comprise 400 Game, 47 Init and one Debugger.

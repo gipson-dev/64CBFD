@@ -260,9 +260,31 @@ void func_150D64E8(EffectPreset150D64E8 *preset, f32 *auxiliary) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1028F0/func_150D65F0.s")
+void *func_151A5D58(f32, u8, void *, f32 *, s16, u8, u8, u8, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1028F0/func_150D66A4.s")
+/* Randomize the effect scale and its two integer parameters. */
+void func_150D65F0(void *effect, f32 *position, u8 selector, s32 context) {
+    u32 pad; /* Preserve the retail random draw spill offsets. */
+    u32 first;
+    f32 draw;
+
+    draw = func_150ADA68();
+    first = (u32)func_150ADA20();
+    func_151A5D58(draw * 100.0f + 150.0f, first % 71 + 130, effect, position,
+                  (u32)func_150ADA20() % 31 + 50, 0, 1, selector, context);
+}
+
+void func_15182670(u8, u8, u8, u8, s16, u8, u8, s32);
+
+/* Submit a white flash with randomized intensity and duration. */
+void func_150D66A4(u8 player, u8 selector, s32 context) {
+    u32 pad; /* Preserve the retail random draw spill offsets. */
+    u32 first;
+
+    first = (u32)func_150ADA20();
+    func_15182670(255, 255, 255, first % 56 + 200,
+                  (u32)func_150ADA20() % 6 + 25, player, selector, context);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1028F0/func_150D6730.s")
 
