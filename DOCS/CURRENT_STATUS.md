@@ -2,7 +2,7 @@
 
 ## Point effects and actor matrix selection - 2026-12-22
 
-[Note 3629](WORKING_NOTES/3629-game-effect-draw-order-20261222.md) records three direct C conversions. All 5,517 converted functions match retail. The US cartridge comparison passed with 534 assembly entries remaining.
+[Note 3629](WORKING_NOTES/3629-game-effect-draw-order-20261222.md) records three direct C conversions. All 5,517 converted functions match retail. The US cartridge comparison passed with 534 assembly entries remaining (486 Game, 47 Init and one Debugger).
 
 ## Randomized point effect - 2026-12-22
 

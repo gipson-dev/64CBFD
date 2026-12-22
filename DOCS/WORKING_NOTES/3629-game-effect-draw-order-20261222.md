@@ -19,4 +19,4 @@ Starting at 343a53c1, three more routines in [generated_1ED0F0.c](../../conker/s
 
 The two production builds reproduced the complete original object including relocations, the map and the ELF. The object SHA-256 is f318c5d473378dd765ed02f26daea24dbc6e214fb4c23e8e3c847bbadf36544c. The ELF SHA-256 is e494d039adb5c340fe2fcc30d4fc4c9b897f39b59328602ab897bc8b105c4b63. The guard ledger and 189,088 protected bytes remained unchanged. Only the three target language fields changed in the Game and combined progress lists.
 
-The post-link recount reached 5,517 / 5,517 converted matches with zero drift. The [US verifier](../../scripts/verify-us-rom.py) reproduced all 67,108,864 cartridge bytes. The remaining 534 assembly entries include 487 Game, 47 Init and one Debugger. Next inspect the two callers and field ownership of func_151C1570.
+The post-link recount reached 5,517 / 5,517 converted matches with zero drift. The [US verifier](../../scripts/verify-us-rom.py) reproduced all 67,108,864 cartridge bytes. The remaining 534 assembly entries include 486 Game, 47 Init and one Debugger. Next inspect the two callers and field ownership of func_151C1570.
