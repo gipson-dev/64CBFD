@@ -1,0 +1,7 @@
+# Randomized joint effect - 2026-12-22
+
+func_150FEC28 submits a joint effect through func_15102B38. It draws two scale values in reverse array order, consumes two integer draws and uses the low two bits of the first to select a value from 6 to 9. The second integer draw advances the generator. A final floating-point draw sets the angle. The three-slot integer array retains the compiler's stack layout. Only its first two elements are written.
+
+The MIPS harness ran 4,096 calls from func_150FB324 and func_150FE860 at 0x150FB470 and 0x150FEBAC with controlled random draws and a controlled receiver. It verified draw order, both scale values and all 14 submission arguments. Native 32-bit tests ran 131,072 calls at two optimization levels and rejected 16 mutations.
+
+All 63 instruction words and 16 relocation bindings match without guards. The three trailing zero words at 0x150FED24 through 0x150FED2C are alignment after the assembly end label. The new ELF and owner object matched the independently predicted change to the function symbol size from 264 to 252 bytes. All 1,474 other objects, the complete 264-byte slot, map, guard CSV and 189,088 protected bytes stayed unchanged. All 5,659 converted functions matched with zero address drift. Of these, 3,953 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

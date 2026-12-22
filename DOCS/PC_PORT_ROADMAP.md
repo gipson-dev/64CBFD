@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Randomized joint effect - 2026-12-22
+
+[Note 3716](WORKING_NOTES/3716-game-randomized-joint-effect-20261222.md) records the direct match for func_150FEC28. All 5,659 converted functions and the complete US ROM match retail. The 392 assembly entries comprise 344 Game, 47 Init and one Debugger.
+
 ## Attachment points - 2026-12-22
 
 [Note 3715](WORKING_NOTES/3715-game-attachment-points-20261222.md) records the direct match for func_150D4AE0. All 5,658 converted functions and the complete US ROM match retail. The 393 assembly entries comprise 345 Game, 47 Init and one Debugger.
