@@ -14,7 +14,7 @@ extern f32 D_800A31E0;
 
 /* Non-matching placeholders for the text-only asm slice asm/142560.s. */
 
-s32 func_151169B4();
+void func_151169B4(u8 *actor);
 u8 *func_151149AC(u32 arg0);
 u8 *func_15083E90(s32 arg0);
 f32 func_150484A0(f32 arg0, f32 arg1);
@@ -703,11 +703,140 @@ void func_15116930(u8 *arg0, u8 *arg1) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_15116984.s")
+/* Scene action 43 enables target tracking through bit 1 of the state byte. */
+void func_15116984(u8 *actor) {
+    if (actor[0x73] & 2) {
+        func_151169B4(actor);
+    }
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_151169B4.s")
+typedef struct {
+    s16 soundIds[4];
+    s16 approachSound;
+    s16 leadTicks;
+} AngleSpringSound151172D8;
+extern AngleSpringSound151172D8 D_80089260[];
+/* Alternate update and stop sound fields use the same 12-byte table stride. */
+extern s16 D_80089268[][6];
+extern s16 D_80089264[][6];
+void func_15116BAC(u8 *actor);
+s32 func_15114D24(u8 *actor, s32 soundId, s32 volume, s16 pitch, s16 range, s32 flags);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_15116BAC.s")
+/* Approach the three targets and retain each axis's signed displacement. */
+void func_151169B4(u8 *actor) {
+    s32 step;
+    s32 selector;
+    s32 i;
+    s16 *pos;
+    s32 *goal;
+    s16 *delta;
+    s32 sound;
+
+    selector = *(s32 *)(actor + 0x3C) >> 10;
+    if (*(s32 *)(actor + 0x7C) != *(s16 *)(actor + 0x10) ||
+        *(s32 *)(actor + 0x80) != *(s16 *)(actor + 0x12) ||
+        *(s32 *)(actor + 0x84) != *(s16 *)(actor + 0x14)) {
+        if (selector && D_80089268[selector][0]) {
+            func_15116BAC(actor);
+            return;
+        }
+        step = *(s32 *)(actor + 0x3C) & 0xFFFF03FF;
+        if (selector && !*(u16 *)(actor + 0x74)) {
+            sound = D_80089260[selector].soundIds[0];
+            if (sound) {
+                func_15114D24(actor, sound, 24000, 2000, 4000, 0);
+            }
+        }
+        step *= (u32)D_800BE9E4;
+        step >>= 1;
+        pos = (s16 *)(actor + 0x10);
+        goal = (s32 *)(actor + 0x7C);
+        delta = (s16 *)(actor + 0x5A);
+        for (i = 0; i < 3; i++) {
+            delta[i] = pos[i];
+            if (pos[i] != goal[i]) {
+                if (pos[i] > goal[i]) {
+                    pos[i] -= step;
+                    if (pos[i] < goal[i]) {
+                        pos[i] = goal[i];
+                    }
+                } else {
+                    pos[i] += step;
+                    if (pos[i] > goal[i]) {
+                        pos[i] = goal[i];
+                    }
+                }
+            }
+            delta[i] = pos[i] - delta[i];
+        }
+    } else {
+        *(s16 *)(actor + 0x5A) = *(s16 *)(actor + 0x5C) = *(s16 *)(actor + 0x5E) = 0;
+        if (*(u16 *)(actor + 0x74)) {
+            if (selector && (sound = D_80089264[selector][0])) {
+                func_15114D24(actor, sound, 24000, 2000, 4000, 4);
+            }
+            *(u16 *)(actor + 0x74) = 0;
+        }
+    }
+}
+
+/* Trigger the approach sound when the last axis reaches its lead distance. */
+void func_15116BAC(u8 *actor) {
+    s32 speed;
+    s32 started;
+    s32 selector = *(s32 *)(actor + 0x3C) >> 10;
+    s32 step;
+    s32 i;
+    s16 *pos;
+    s32 *goal;
+    s16 *delta;
+    s32 remaining;
+    s32 farthest;
+    s32 sound;
+
+    started = 0;
+    farthest = 0;
+    speed = *(s32 *)(actor + 0x3C) & 0xFFFF03FF;
+    if (selector && !*(u16 *)(actor + 0x74)) {
+        sound = D_80089260[selector].soundIds[0];
+        if (sound) {
+            func_15114D24(actor, sound, 24000, 2000, 4000, 0);
+            started = 1;
+        }
+    }
+    step = (s32)(speed * (u32)D_800BE9E4) >> 1;
+    pos = (s16 *)(actor + 0x10);
+    goal = (s32 *)(actor + 0x7C);
+    delta = (s16 *)(actor + 0x5A);
+    for (i = 0; i < 3; i++) {
+        delta[i] = pos[i];
+        if (pos[i] != goal[i]) {
+            if (pos[i] > goal[i]) {
+                pos[i] -= step;
+                remaining = pos[i] - goal[i];
+                if (remaining < 0) {
+                    pos[i] = goal[i];
+                }
+            } else {
+                pos[i] += step;
+                remaining = goal[i] - pos[i];
+                if (remaining < 0) {
+                    pos[i] = goal[i];
+                }
+            }
+            if (remaining > farthest) {
+                farthest = remaining;
+            }
+        }
+        delta[i] = pos[i] - delta[i];
+    }
+    if (selector && (sound = D_80089260[selector].approachSound)) {
+        farthest -= (s32)(D_80089260[selector].leadTicks * (u32)speed) >> 1;
+        if (farthest <= 0 && (farthest > -step || started)) {
+            func_15114D24(actor, sound, 24000, 2000, 4000, 0);
+        }
+    }
+}
 
 /* Approach three target angular velocities and wrap each updated angle once. */
 void func_15116D7C(u8 *state) {
@@ -821,14 +950,8 @@ void func_15116EA4(FrameActor15116EA4 *actor) {
     actor->phase = phase;
 }
 
-typedef struct {
-    s16 soundIds[4];
-    u8 retained08[4];
-} AngleSpringSound151172D8;
-extern AngleSpringSound151172D8 D_80089260[];
 extern f32 D_800A2FD8;
 f32 func_15048A70(f32 current, f32 target);
-s32 func_15114D24(u8 *actor, s32 soundId, s32 volume, s16 pitch, s16 range, s32 flags);
 
 /* Integrate the wrapped target angle and damp its stored angular velocity. */
 f32 func_151172D8(u8 *actor, f32 angle) {
