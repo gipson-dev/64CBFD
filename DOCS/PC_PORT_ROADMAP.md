@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Bounce response - 2026-12-22
+
+[Note 3731](WORKING_NOTES/3731-game-bounce-response-20261222.md) records the direct match for func_15133B98. All 5,676 converted functions and the complete US ROM match retail. The 375 assembly entries comprise 327 Game, 47 Init and one Debugger.
+
 ## Camera mask - 2026-12-22
 
 [Note 3730](WORKING_NOTES/3730-game-camera-mask-20261222.md) records the direct match for func_150ED578. All 5,675 converted functions and the complete US ROM match retail. The 376 assembly entries comprise 328 Game, 47 Init and one Debugger.

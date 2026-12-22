@@ -445,7 +445,8 @@ typedef struct {
 typedef struct {
     u8 pad00[16];
     f32 radius;
-    u8 pad14[12];
+    f32 bounceScale;
+    u8 pad18[8];
     f32 angles[3];
     u8 pad2C[12];
     f32 position[3], velocity[3], spin[3], gravity;
@@ -796,9 +797,35 @@ s32 func_15133A94(Mtx *output, u8 *actor) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_15F680/func_15133B98.s")
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
 
-s32 func_15133B98(u8 *, f32, f32, f32, f32, void *);
+/* Reflect vertical velocity on impact and stop motion below the bounce threshold. */
+s32 func_15133B98(u8 *object, f32 x, f32 y, f32 z, f32 height, void *contact) {
+    Motion15F680 *actor = (Motion15F680 *)object;
+    f32 scale;
+
+    actor->position[1] = actor->radius + height;
+    scale = actor->bounceScale;
+    actor->velocity[0] *= scale;
+    actor->velocity[1] *= -scale;
+    actor->velocity[2] *= scale;
+    actor->spin[0] *= scale;
+    actor->spin[1] *= scale;
+    actor->spin[2] *= scale;
+    if (fabsf(actor->velocity[1]) < 4.0f) {
+        actor->flags &= ~0x69;
+        actor->velocity[0] = 0.0f;
+        actor->velocity[1] = 0.0f;
+        actor->velocity[2] = 0.0f;
+        actor->spin[0] = 0.0f;
+        actor->spin[1] = 0.0f;
+        actor->spin[2] = 0.0f;
+        actor->gravity = 0.0f;
+    }
+    return 1;
+}
+
 s32 func_150ADA20(void);
 u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
 
