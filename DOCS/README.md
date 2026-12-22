@@ -1,5 +1,9 @@
 # Documentation
 
+## Timed player effect requests - 2026-12-22
+
+[Note 3674](WORKING_NOTES/3674-game-player-effect-requests-20261222.md) records the direct matches for func_150FE288 and func_150FE7D4. All 5,603 converted functions and the complete US ROM match retail. The 448 assembly entries comprise 400 Game, 47 Init and one Debugger.
+
 ## Channel definition and part mask - 2026-12-22
 
 [Note 3673](WORKING_NOTES/3673-game-channel-definition-and-part-mask-20261222.md) records the direct matches for func_1507E3C0 and func_1507E5C8. All 5,601 converted functions and the complete US ROM match retail. The 450 assembly entries comprise 402 Game, 47 Init and one Debugger.
