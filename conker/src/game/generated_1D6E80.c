@@ -429,8 +429,23 @@ s32 func_151AB090(u8 *input) {
     return notified;
 }
 
-// Retail retains the otherwise dead temp_v0 + 0x58 update before the call.
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB180.s")
+void func_1513F6C0(struct210 *, u8, u8);
+
+typedef struct {
+    u8 pad00[0x18];
+    u8 *link;
+} DetachedPayload;
+
+/* Release both links before resetting the callback on this record. */
+s32 func_151AB180(u8 *record) {
+    DetachedPayload *payload = (DetachedPayload *)(*(u8 **)(record + 0xB0) + 0x58);
+
+    payload->link = NULL;
+    *(u8 **)(record + 0xB0) = NULL;
+    *(u32 *)(record + 0x18) |= 2;
+    func_1513F6C0((struct210 *)record, 0, 0);
+    return 0;
+}
 
 /* Probe below the attached actor, submit the hit effect and sound, then finalize it. */
 void func_151AB1C4(u8 *owner) {

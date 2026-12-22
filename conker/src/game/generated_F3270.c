@@ -1,6 +1,7 @@
 #include <ultra64.h>
+#include "structs.h"
 
-/* Non-matching placeholders for the text-only asm slice asm/F3270.s. */
+/* Recovered text-only asm slice asm/F3270.s. */
 
 s32 func_150C6460();
 s32 func_150C5F94();
@@ -51,8 +52,22 @@ s32 func_150C5E0C(u8 *input) {
     return notified;
 }
 
-// Retail retains the otherwise dead temp_v0 + 0x58 update before the call.
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_F3270/func_150C5EFC.s")
+void func_1513F6C0(struct210 *, u8, u8);
+
+typedef struct {
+    u8 *link;
+} DetachedPayload;
+
+/* Release both links before resetting the callback on this record. */
+s32 func_150C5EFC(u8 *record) {
+    DetachedPayload *payload = (DetachedPayload *)(*(u8 **)(record + 0xB0) + 0x58);
+
+    payload->link = NULL;
+    *(u8 **)(record + 0xB0) = NULL;
+    *(u32 *)(record + 0x18) |= 2;
+    func_1513F6C0((struct210 *)record, 0, 0);
+    return 0;
+}
 
 void func_150C5F40(u8 *arg0) {
     u8 *owner = *(u8 **)(arg0 + 0x18);

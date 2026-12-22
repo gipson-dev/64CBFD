@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Record detachment - 2026-12-22
+
+[Note 3649](WORKING_NOTES/3649-game-record-detachment-20261222.md) records three direct C matches for record detachment. All 5,556 converted functions and the complete US ROM match retail. The 495 assembly entries comprise 447 Game, 47 Init and one Debugger.
+
 ## Sound owner cleanup - 2026-12-22
 
 [Note 3648](WORKING_NOTES/3648-game-sound-owner-cleanup-20261222.md) records two direct C matches for sound owner cleanup. All 5,553 converted functions and the complete US ROM match retail. The 498 assembly entries comprise 450 Game, 47 Init and one Debugger.
