@@ -3,7 +3,7 @@
 /* Timed scene requests and particle effects. */
 
 s32 func_15103828();
-f32 func_15165BB0(u8 *, f32 *, s32, s32, f32);
+f32 func_15165BB0(u8 *, f32 *, f32, f32, f32);
 extern s16 *D_800D9AA0[3];
 extern f32 D_800A1F2C;
 
@@ -142,7 +142,7 @@ f32 func_150FCF1C(u8 *arg0) {
     position[0] = D_800D9AA0[0][0];
     position[1] = D_800D9AA0[0][1];
     position[2] = D_800D9AA0[0][2];
-    return func_15165BB0(arg0, position, 0x44FAE000, 0x460CB400, D_800A1F2C);
+    return func_15165BB0(arg0, position, 2007.0f, 9005.0f, D_800A1F2C);
 }
 
 void func_150FCFB0(s32 arg0) {

@@ -1,5 +1,9 @@
 # Update Log
 
+## Distance attenuation callbacks - 2026-12-22
+
+[Note 3642](WORKING_NOTES/3642-game-distance-attenuation-20261222.md) records two compiler-only Game matches and the corrected float arguments in their shared caller path. All 5,541 converted functions and the complete US ROM match retail. The 510 assembly entries comprise 462 Game, 47 Init and one Debugger.
+
 ## Particle scale callback - 2026-12-22
 
 [Note 3641](WORKING_NOTES/3641-game-particle-scale-callback-20261222.md) records the final compiler-only conversion in generated_15D730.c. All 5,539 converted functions and the complete US ROM match retail. The 512 assembly entries comprise 464 Game, 47 Init and one Debugger.
