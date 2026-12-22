@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 extern u8 D_800BE616, D_800DDE3C[];
 extern f32 D_800A72B4;
 extern f32 D_800D9D10[][4][4];
@@ -820,7 +821,32 @@ Gfx *func_15181EE0(Gfx *commands) {
 }
 #undef LOAD_EDGE_15181EE0
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1AC2F0/func_15182670.s")
+struct260 *func_15149130(s16, s8, s8, s8, u8, u8, struct37 *, u8, s32);
+
+/* Queue a per-player color overlay with a linear fade. */
+void func_15182670(u8 red, u8 green, u8 blue, u8 intensity, volatile s16 duration,
+                   u8 player, u8 selector, s32 context) {
+    struct260 *record;
+    struct {
+        u8 red, green, blue, intensity, player, pad;
+        s16 step;
+    } flash;
+
+    /* Retail reloads the signed duration for the divide and allocation. */
+    if (duration > 0) {
+        flash.red = red;
+        flash.green = green;
+        flash.blue = blue;
+        flash.intensity = intensity;
+        flash.player = player;
+        flash.step = intensity / duration;
+        /* The allocator treats argument seven as the payload size. */
+        record = func_15149130(duration, -1, 0x39, 3, 1, 0, (struct37 *)8, selector, context);
+        if (record != NULL) {
+            memcpy((u8 *)record + 0x28, &flash, 8);
+        }
+    }
+}
 
 void func_15182748(u8 *arg0) {
     *(u8 *)(arg0 + 0x2B) = *(s16 *)(arg0 + 0xE) * *(s16 *)(arg0 + 0x2E);

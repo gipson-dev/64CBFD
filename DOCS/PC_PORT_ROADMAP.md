@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Player overlay fade - 2026-12-22
+
+[Note 3676](WORKING_NOTES/3676-game-player-overlay-fade-20261222.md) records the direct match for func_15182670. All 5,606 converted functions and the complete US ROM match retail. The 445 assembly entries comprise 397 Game, 47 Init and one Debugger.
+
 ## Randomized effect and white flash - 2026-12-22
 
 [Note 3675](WORKING_NOTES/3675-game-randomized-effect-and-flash-20261222.md) records the direct matches for func_150D65F0 and func_150D66A4. All 5,605 converted functions and the complete US ROM match retail. The 446 assembly entries comprise 398 Game, 47 Init and one Debugger.
