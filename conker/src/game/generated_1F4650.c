@@ -1112,7 +1112,7 @@ void func_151CA6A0(void *, u8);
 void func_151CAD28(struct108 *, u8);
 void func_151CCE94(struct108 *);
 void func_151C9DE8(void *, u8, s8, u8, s32);
-void func_151CC524(void *, s32, s32, s32, u8, u8);
+void func_151CC524(struct108 *, u8, u8, u8, u8, u8);
 void func_151CC840(void *, s32, s32, s32, u8, u8);
 void func_151CCD1C(struct108 *, u8, u8, u8);
 void func_151CB5FC(void *, s32, u8, s8, u8);
@@ -1178,7 +1178,7 @@ void func_151C9BA0(struct108 *owner, s32 command) {
 
 extern s32 D_800BE9F0;
 void func_151C9F38(void *, s32, u8, s8, u8);
-void func_151CC524(void *, s32, s32, s32, u8, u8);
+void func_151CC524(struct108 *, u8, u8, u8, u8, u8);
 void func_151CC840(void *, s32, s32, s32, u8, u8);
 void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel);
 void func_150BDE90(void *, u8, s32);
@@ -1244,7 +1244,8 @@ typedef struct {
     u16 lifetime, flags, value16, alpha;
     u8 style, red, green, blue, value1E, color[5];
     u32 zero24, mask, mode, value30, value34, value38, value3C;
-    u8 zero40, value41, pad42[2], slot, tail[19];
+    u8 zero40, value41, pad42[2], slot, pad45[3];
+    f32 scaleX, scaleY, offsetX, offsetY;
 } CornerSprite151CAD28;
 typedef struct {
     struct108 *owner;
@@ -1632,7 +1633,69 @@ void func_151CC290(void *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC2BC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC524.s")
+extern f32 D_800AAEC4, D_800AAEC8, D_800AAECC, D_800AAED0;
+
+/* Create the vertical and horizontal arms independently. */
+void func_151CC524(struct108 *owner, u8 red, u8 green, u8 blue, u8 alternate, u8 selector) {
+    CornerSprite151CAD28 desc;
+    u8 *sprite;
+    CornerState151CAD28 state;
+
+    state.owner = owner;
+    state.initial = 0.0f;
+    state.range = 130.0f;
+    state.second = 0;
+    state.first = 0;
+    desc.offsetX = 0.0f;
+    desc.offsetY = 0.0f;
+    desc.lifetime = 300;
+    desc.flags = (alternate ? 0x40 : 0) | 0x10 | 0x80 | 0x100 | 0x200 | (1U << (owner->unk23D + 11));
+    desc.value16 = 1;
+    desc.alpha = 255;
+    desc.style = 7;
+    desc.red = red;
+    desc.green = green;
+    desc.blue = blue;
+    desc.value1E = 130;
+    desc.color[0] = 255;
+    desc.color[1] = 255;
+    desc.color[2] = 255;
+    desc.color[3] = 255;
+    desc.color[4] = 255;
+    desc.zero24 = 0;
+    desc.mask = 0x200004;
+    desc.mode = 0x1F0601;
+    desc.value30 = 8;
+    desc.value34 = 68;
+    desc.value38 = 128;
+    desc.value3C = 32;
+    desc.zero40 = 0;
+    desc.value41 = 10;
+    desc.slot = owner->unk23D;
+    desc.scaleX = D_800AAEC4;
+    desc.scaleY = 1.0f;
+    desc.resource = 154;
+    desc.width = 28.0f;
+    desc.height = D_800AAEC8;
+    desc.x = 0.0f;
+    desc.y = -37.0f;
+    sprite = func_1515548C((u8 *)&desc, 9, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.scaleX = 1.0f;
+    desc.scaleY = D_800AAECC;
+    desc.resource = 155;
+    desc.width = D_800AAED0;
+    desc.height = 28.0f;
+    desc.x = -37.0f;
+    desc.y = 0.0f;
+    sprite = func_1515548C((u8 *)&desc, 9, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+}
 
 extern f32 D_800AAED4, D_800AAED8;
 
