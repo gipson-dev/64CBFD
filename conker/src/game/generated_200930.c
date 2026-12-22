@@ -65,9 +65,37 @@ void func_151D3E04(u8 *actor, f32 *out, f32 *point, u8 index, f32 height) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D3E6C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D3F14.s")
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D3FF4.s")
+/* Gold effect. Draw the frame before truncating the world position. */
+void func_151D3F14(f32 *position, u8 channel, s32 context) {
+    Header header;
+    Header2 point;
+
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (u32)func_150ADA20() % 3 + 4;
+    header.unk4 = 0;
+    point.unk0 = position[0];
+    point.unk4 = position[1];
+    point.unk8 = position[2];
+    func_151602C0(&header, &point, (u32)func_150ADA20() % 13 + 20, 255, 232, 171, 255, 0, 0, channel, context);
+}
+
+/* Pink effect. Draw the frame before truncating the world position. */
+void func_151D3FF4(f32 *position, u8 channel, s32 context) {
+    Header header;
+    Header2 point;
+
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (u32)func_150ADA20() % 11 + 20;
+    header.unk4 = 0;
+    point.unk0 = position[0];
+    point.unk4 = position[1];
+    point.unk8 = position[2];
+    func_151602C0(&header, &point, (u32)func_150ADA20() % 24 + 34, 255, 161, 162, 255, 0, 0, channel, context);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D40D4.s")
 

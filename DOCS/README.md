@@ -1,5 +1,9 @@
 # Documentation
 
+## Gold and pink effect submissions - 2026-12-22
+
+[Note 3666](WORKING_NOTES/3666-game-gold-and-pink-effects-20261222.md) records two direct C matches for func_151D3F14 and func_151D3FF4. All 5,586 converted functions and the complete US ROM match retail. The 465 assembly entries comprise 417 Game, 47 Init and one Debugger.
+
 ## Actor launch origin and aim - 2026-12-22
 
 [Note 3664](WORKING_NOTES/3664-game-actor-launch-20261222.md) records the direct C match for func_15063FA0. All 5,584 converted functions and the complete US ROM match retail. The 467 assembly entries comprise 419 Game, 47 Init and one Debugger.

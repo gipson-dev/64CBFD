@@ -1,5 +1,9 @@
 # Working Notes
 
+## Gold and pink effect submissions - 2026-12-22
+
+[Note 3666](WORKING_NOTES/3666-game-gold-and-pink-effects-20261222.md) records two direct C matches for func_151D3F14 and func_151D3FF4. All 5,586 converted functions and the complete US ROM match retail. The 465 assembly entries comprise 417 Game, 47 Init and one Debugger.
+
 ## Actor frame interface - 2026-12-22
 
 [Note 3665](WORKING_NOTES/3665-game-actor-frame-interface-20261222.md) records the pointer types shared by both callers of func_150FFCC8 and the remaining midpoint conversion work. The complete ROM and linked counts are unchanged.
