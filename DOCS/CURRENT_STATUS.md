@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Alternate origin effect - 2026-12-22
+
+[Note 3756](WORKING_NOTES/3756-game-alternate-origin-effect-20261222.md) records the direct match for func_150FED30. All 5,697 converted functions and the complete US ROM match retail. The 354 assembly entries comprise 306 Game, 47 Init and one Debugger.
+
 ## Six-point trail effects - 2026-12-22
 
 [Note 3755](WORKING_NOTES/3755-game-six-point-trail-effects-20261222.md) records the six-point effect match for func_150FF474 and ten fewer guards. All 5,696 converted functions and the complete US ROM match retail. The 355 assembly entries comprise 307 Game, 47 Init and one Debugger.

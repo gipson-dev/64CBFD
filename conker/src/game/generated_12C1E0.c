@@ -19,8 +19,70 @@ extern u8 *D_8008FC94;
 extern f32 D_800A211C;
 extern u8 D_800CC2D0[];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FED30.s")
+u8 *func_150FF288(u8 *);
+void func_151D5148(u8 *);
+void func_150FF2AC(struct127 *, struct17 *, struct17 *, struct17 *);
+void func_150FF2D4(u8 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
+                   struct17 *, struct17 *, struct17 *, struct17 **, struct17 **, struct17 *, struct127 *, u8 *);
+void func_150F7470(struct17 *, struct17 *, struct17 *, struct17 *, s32, void *, f32, f32, f32,
+                   struct127 *, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+void func_151D3F14(vertex *, u8, s32);
+void func_151D4408(struct17 *, struct17 *, void *, u8 *, f32, u8, s32);
+void func_150FF474(struct17 *, struct17 *, u8, s32);
 
+extern u8 D_800BE616;
+extern const f32 D_800A2110;
+f32 func_150ADA68(void);
+void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
+    f32, f32, f32, f32, f32, u8, s32, u8, u8, u8, u8, u8, u8,
+    s8, s32, f32, u8, s8, s32, u8, s32);
+
+/* Submit the effect from the alternate origin even when the transform fails.
+ * State 15 disables the descriptor points but keeps the fallback effect. */
+void func_150FED30(struct127 *actor, u8 slot, s32 context) {
+    struct17 origin, other;
+    struct17 axis, second, third;
+    struct17 direction, velocity;
+    struct17 hit, normal;
+    struct17 points[6];
+    struct17 *hitOut, *normalOut;
+    u8 *descriptor;
+    u8 enabled;
+    s32 variant, sign;
+    u32 opacityRoll;
+    f32 secondRoll, firstRoll;
+
+    descriptor = func_150FF288((u8 *)actor);
+    if (descriptor != NULL) {
+        func_151D5148((u8 *)actor);
+        func_150FF2AC(actor, &axis, &second, &third);
+        if (actor->unk1D4 && (actor->unk74 & 15) != 15) {
+            enabled = 1;
+        } else {
+            enabled = 0;
+        }
+        func_150FF2D4(&enabled, points, &origin, &direction, &velocity, &axis, &second, &third,
+                      &hit, &normal, &hitOut, &normalOut, &other, actor, descriptor);
+        firstRoll = func_150ADA68();
+        secondRoll = func_150ADA68();
+        opacityRoll = func_150ADA20();
+        variant = D_800BE616 ? 53 : 26;
+        sign = actor->id == 0x98 ? 1 : -1;
+        func_151C229C(&other, (vertex *)&axis, hitOut, (vertex *)normalOut, 1, NULL,
+                      300.0f, D_800A2110, firstRoll * 10.0f + 25.0f,
+                      secondRoll * 200.0f + 600.0f, 50.0f, opacityRoll % 156 + 100,
+                      (s32)actor, 99, 1, 1, 1, 0, 1, 0, variant, 0.0f, 255,
+                      sign, 0, slot, context);
+        if (enabled) {
+            func_151D3F14((vertex *)&origin, slot, context);
+            /* The descriptor selects a 64-byte matrix in the current bank. */
+            func_151D4408(&direction, &velocity,
+                          (void *)((descriptor[2] << 6) + (u32)*(struct255 **)((u8 *)actor + 0x1D4)),
+                          (u8 *)actor, 1.0f, slot, context);
+            func_150FF474(&origin, points, slot, context);
+        }
+    }
+}
 
 extern struct17 D_800A2050;
 s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
@@ -51,17 +113,6 @@ void func_150FEFD0(struct127 *actor, s16 key, struct17 *point) {
 
 
 extern const f32 D_800A2114, D_800A2118;
-u8 *func_150FF288(u8 *);
-void func_151D5148(u8 *);
-void func_150FF2AC(struct127 *, struct17 *, struct17 *, struct17 *);
-void func_150FF2D4(u8 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
-                   struct17 *, struct17 *, struct17 *, struct17 **, struct17 **, struct17 *, struct127 *, u8 *);
-void func_150F7470(struct17 *, struct17 *, struct17 *, struct17 *, s32, void *, f32, f32, f32,
-                   struct127 *, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
-void func_151D3F14(vertex *, u8, s32);
-void func_151D4408(struct17 *, struct17 *, void *, u8 *, f32, u8, s32);
-void func_150FF474(struct17 *, struct17 *, u8, s32);
-
 /* Submit the trail even when the descriptor transform falls back to the actor.
  * Only a successful transform supplies the six points for the extra effects. */
 void func_150FF084(struct127 *actor, u8 slot, s32 context) {
@@ -144,7 +195,6 @@ void func_150FF2D4(u8 *enabled, struct17 *points, struct17 *origin, struct17 *di
 }
 
 extern u8 D_800A4AA0[];
-f32 func_150ADA68(void);
 void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 
 typedef struct {
@@ -242,7 +292,6 @@ s32 func_150FF6E0(struct17 *points, struct17 *origin, struct17 *direction, struc
 
 extern s32 D_800A213C;
 s32 func_150FFCC8(struct127 *, vertex *, struct17 *, struct17 *, struct17 *);
-f32 func_150ADA68(void);
 void *func_15102B38(u8 *, u8, void *, void *, f32 *, s32, s32, f32, vertex *, s32, s32, s32, u8, s32);
 void func_150FFD84(vertex *, struct17 *, u8, s32);
 void func_150FFB6C(f32 *, vertex *, u8 *, s32);
@@ -374,7 +423,6 @@ extern vertex D_800A5480;
 
 void func_15145974(struct17 *, f32 *, f32 *);
 void func_15143794(s16, s16, f32, vertex *);
-f32 func_150ADA68(void);
 void *func_15130280(void *, u8, void *, s32, u8, s32);
 
 /* Emit 10 to 18 particles using the direction's yaw and a fixed pitch. */

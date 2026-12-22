@@ -1,0 +1,9 @@
+# Alternate origin effect - 2026-12-22
+
+func_15071360 calls func_150FED30 at 0x150713A0 with the current actor, slot 255 and context 1. When the descriptor exists, the function updates the actor counters and computes the frame axes. A missing matrix bank or a low nibble of 15 at offset 0x74 disables the point transform. The main effect still uses the alternate origin supplied by func_150FF2D4. Only a successful transform enables the additional three effect calls.
+
+Two float draws precede the unsigned opacity draw. Explicit locals preserve draw order across compilers. D_800BE616 selects 53 or 26, and actor ID 0x98 selects a positive sign. The actor's current matrix bank is read after func_151D3F14. IDO matches all 168 words and 15 relocation bindings directly in a 344-byte frame. The last GLOBAL_ASM in generated_12C1E0.c is gone. Its existing 13 guard rows belong to the fallback and six-point helpers.
+
+The 8,192 MIPS cases ran the caller's argument setup, JAL and delay slot, linked counter update, transform, fallback, projection and six-point routines. The harness controlled descriptor lookup, axis and matrix results, RNG, effect endpoints and allocations. It checked every state byte, both global variants and signs, missing and failed transforms, counters and argument order. The native harness passed 65,536 cases at each of -O0 and -O2 with a matrix bank replacement. Eight mutations failed per setting.
+
+The point transform, fallback, trail dispatcher, six-point effect and burst scale regressions also passed. Scoped Make excluded the unchanged Makefile and shared CSV timestamps. The production build preserved all 1,475 object hashes, the ELF, map, guard CSV and 189,088 protected bytes. All 5,697 converted functions matched with zero address drift. Of these, 3,992 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.
