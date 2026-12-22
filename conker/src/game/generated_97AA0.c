@@ -214,4 +214,20 @@ void func_1506AC58(s32 arg0, u8 arg1) {
     func_151CEAAC((u8 *)arg0, 0, 1, 0xFF, 1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_97AA0/func_1506AC8C.s")
+extern f32 D_800CC254, D_800CC258, D_800CC25C;
+extern void (*D_80086110[])(struct127 *, void *);
+
+/* Publish both endpoints even when the selected effect has no handler. */
+void func_1506AC8C(struct127 *actor, s32 index, void *payload) {
+    if (index >= 0 && index < 15) {
+        *(f32 *)(D_800D1560 + 0) = actor->old_x_position;
+        *(f32 *)(D_800D1560 + 4) = actor->old_y_position;
+        *(f32 *)(D_800D1560 + 8) = actor->old_z_position;
+        *(f32 *)(D_800D1570 + 0) = D_800CC254;
+        *(f32 *)(D_800D1570 + 4) = D_800CC258;
+        *(f32 *)(D_800D1570 + 8) = D_800CC25C;
+        if (D_80086110[index] != NULL) {
+            D_80086110[index](actor, payload);
+        }
+    }
+}

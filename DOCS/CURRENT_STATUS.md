@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor endpoint dispatch - 2026-12-22
+
+[Note 3684](WORKING_NOTES/3684-game-actor-endpoint-dispatch-20261222.md) records the direct match for func_1506AC8C. All 5,618 converted functions and the complete US ROM match retail. The 433 assembly entries comprise 385 Game, 47 Init and one Debugger.
+
 ## Actor-scaled point effect - 2026-12-22
 
 [Note 3683](WORKING_NOTES/3683-game-actor-scaled-point-effect-20261222.md) records the direct match for func_15107B78. All 5,617 converted functions and the complete US ROM match retail. The 434 assembly entries comprise 386 Game, 47 Init and one Debugger.
