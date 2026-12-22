@@ -195,6 +195,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_EC420.c.o: RETAIL_RODATA_SYMBOL := D_800A
 $(BUILD_DIR)/$(SRC_DIR)/game_3DF10.c.o: RETAIL_RODATA_SYMBOL := D_800964A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A48C0.c.o: RETAIL_RODATA_SYMBOL := D_800A71C0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A5440.c.o: RETAIL_RODATA_SYMBOL := D_800A71E4
+# The six-point constants bind separately. Burst constants begin at pool offset 0x0C.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o: RETAIL_RODATA_SYMBOL := D_800A2170
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10C170.c.o: RETAIL_RODATA_SYMBOL := D_800A0F04
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: RETAIL_RODATA_SYMBOL := D_8009FEE8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E0560.c.o: RETAIL_RODATA_SYMBOL := D_800AA3B0

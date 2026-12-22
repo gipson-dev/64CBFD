@@ -1,5 +1,9 @@
 # Documentation
 
+## Six-point trail effects - 2026-12-22
+
+[Note 3755](WORKING_NOTES/3755-game-six-point-trail-effects-20261222.md) records the six-point effect match for func_150FF474 and ten fewer guards. All 5,696 converted functions and the complete US ROM match retail. The 355 assembly entries comprise 307 Game, 47 Init and one Debugger.
+
 ## Descriptor trail dispatch - 2026-12-22
 
 [Note 3754](WORKING_NOTES/3754-game-descriptor-trail-dispatch-20261222.md) records the direct match for func_150FF084. All 5,695 converted functions and the complete US ROM match retail. The 356 assembly entries comprise 308 Game, 47 Init and one Debugger.
