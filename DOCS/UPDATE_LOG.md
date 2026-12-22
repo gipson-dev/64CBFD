@@ -1,5 +1,9 @@
 # Update Log
 
+## Record priority - 2026-12-22
+
+[Note 3717](WORKING_NOTES/3717-game-record-priority-20261222.md) records the direct match for func_150AF200. All 5,660 converted functions and the complete US ROM match retail. The 391 assembly entries comprise 343 Game, 47 Init and one Debugger.
+
 ## Randomized joint effect - 2026-12-22
 
 [Note 3716](WORKING_NOTES/3716-game-randomized-joint-effect-20261222.md) records the direct match for func_150FEC28. All 5,659 converted functions and the complete US ROM match retail. The 392 assembly entries comprise 344 Game, 47 Init and one Debugger.

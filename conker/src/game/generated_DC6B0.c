@@ -7,7 +7,7 @@ extern void *D_800DD198[];
 extern u8 D_800C3E78;
 void func_1516972C(struct102 *);
 extern s32 D_800BE9F0;
-s32 func_150AF200(s32, u8);
+void func_150AF200(s32, u8);
 void func_15179008(s32);
 void func_151CF898(u8 *, f32, f32);
 extern f32 D_800BE9A4;
@@ -52,7 +52,28 @@ typedef struct {
     f32 unk14;
 } UnkB060C;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_DC6B0/func_150AF200.s")
+extern u8 D_800CC3D4;
+extern u8 *D_800DBEF4;
+extern u32 *D_800DBF94;
+extern struct127 D_800CC2D0[];
+s32 func_1505D024(struct127 *, s32, u16, s32);
+
+/* The first enabled record takes priority over the alternate. */
+void func_150AF200(s32 first, u8 alternate) {
+    s32 index;
+
+    if (!D_800CC3D4) {
+        index = (func_151149AC(first) - D_800DBEF4) / 0xA0;
+        if (D_800DBF94[index] & 1) {
+            func_1505D024(D_800CC2D0, 0x3F, 0x6E00, -1);
+        } else {
+            index = (func_151149AC(alternate) - D_800DBEF4) / 0xA0;
+            if (D_800DBF94[index] & 1) {
+                func_1505D024(D_800CC2D0, 0x3F, 0xEE00, -1);
+            }
+        }
+    }
+}
 
 // Matched with guarded commutative-add normalization.
 void func_150AF2E0(s32 arg0, u8 *arg1) {
