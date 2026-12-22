@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 typedef struct { f32 x, y, z; } BindingVector150C4120;
 typedef struct { s32 values[4]; } BindingPalette150C4120;
@@ -10,7 +11,7 @@ typedef struct {
     u8 *effect;
     f32 zero10;
     s16 selector;
-    s8 state;
+    u8 state;
     u8 pad17;
     s32 zero18;
 } BindingPayload150C4120;
@@ -141,13 +142,26 @@ s32 func_150C4AD8(u8 *arg0) {
 }
 
 s32 func_150C4B08(s32 arg0) {
-    func_150C4AD8(arg0);
+    func_150C4AD8((u8 *)arg0);
     func_1514933C(arg0);
 }
 
 s32 func_150C4B34(s32 arg0) {
-    func_150C4AD8(arg0);
+    func_150C4AD8((u8 *)arg0);
     func_15149368(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_F15D0/func_150C4B60.s")
+void func_15149514(s32, u8, s32, s32, s32);
+
+/* Toggle the binding state bit or forward the event to the owner handler. */
+void func_150C4B60(struct260 *effect, s32 source, u8 event) {
+    BindingPayload150C4120 *binding = (BindingPayload150C4120 *)((u8 *)effect + 0x28);
+
+    if (event == 0x55) {
+        binding->state &= ~2;
+    } else if (event == 0x56) {
+        binding->state |= 2;
+    } else {
+        func_15149514(source, event, (s32)binding, (s32)&binding->identity, (s32)effect);
+    }
+}

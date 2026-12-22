@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Binding state events - 2026-12-22
+
+[Note 3698](WORKING_NOTES/3698-game-binding-state-events-20261222.md) records the direct match for func_150C4B60. All 5,635 converted functions and the complete US ROM match retail. The 416 assembly entries comprise 368 Game, 47 Init and one Debugger.
+
 ## Attachment position fallback - 2026-12-22
 
 [Note 3697](WORKING_NOTES/3697-game-attachment-position-fallback-20261222.md) records the direct match for func_150FEFD0. All 5,634 converted functions and the complete US ROM match retail. The 417 assembly entries comprise 369 Game, 47 Init and one Debugger.
