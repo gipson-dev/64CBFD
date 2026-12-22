@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 extern s32 D_800BE9F0;
 void func_1511490C(f32 matrix[4][4], u8 *actor);
@@ -1065,7 +1066,72 @@ void func_15117798(u8 *arg0) {
     *(f32 *)(arg0 + 8) = func_15117518(arg0, *(f32 *)(arg0 + 8));
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_151177C0.s")
+void func_15104A80(struct131 *record);
+
+/* Lower the scene record, hold it at the limit, then return to its saved height. */
+void func_151177C0(u8 *record) {
+    s32 distance = 40;
+    s32 speed = 3;
+    s32 release = 0;
+    void (*onLimit)(struct131 *) = NULL;
+    s32 mode = record[0x73] & 3;
+    s32 locked = record[0x73] & 4;
+    s32 origin;
+    s16 lower;
+
+    if (*(u16 *)(record + 0x54) == 0x800B && D_800BE9F0 == 12) {
+        distance = 34;
+    } else if (D_800BE9F0 == 49) {
+        distance = 20;
+        release = 1;
+    } else if (D_800BE9F0 == 10) {
+        distance = 20;
+        release = 1;
+    } else if (D_800BE9F0 == 52) {
+        distance = 10;
+        release = 1;
+        speed = 6;
+        onLimit = func_15104A80;
+    } else if (*(u16 *)(record + 0x54) == 4) {
+        distance = 15;
+    }
+    if (!*(s32 *)(record + 0x7C)) {
+        *(s32 *)(record + 0x7C) = *(s16 *)(record + 0x12) | 0x80000000;
+    }
+    origin = *(s32 *)(record + 0x7C) & 0xFFFF;
+    origin = (s16)origin;
+    if (mode == 3) {
+        lower = origin - distance;
+        if (lower != *(s16 *)(record + 0x12)) {
+            *(s16 *)(record + 0x12) = lower;
+        }
+        if (release && !(record[0x4F] & 4) && !locked) {
+            mode = 1;
+        }
+    } else if (mode == 0) {
+        if ((s16)(origin - distance) != *(s16 *)(record + 0x12)) {
+            *(s16 *)(record + 0x12) = origin;
+        }
+    } else if (mode == 2) {
+        lower = origin - distance;
+        *(s16 *)(record + 0x12) -= speed;
+        if (*(s16 *)(record + 0x12) <= lower) {
+            *(s16 *)(record + 0x12) = lower;
+            mode = 3;
+            if (onLimit) {
+                onLimit((struct131 *)record);
+            }
+        }
+    } else if (mode == 1) {
+        *(s16 *)(record + 0x12) += 3;
+        if (*(s16 *)(record + 0x12) >= origin) {
+            *(s16 *)(record + 0x12) = origin;
+            mode = 0;
+        }
+    }
+    record[0x73] &= 0xFFFC;
+    record[0x73] |= mode;
+}
 
 typedef struct {
     f32 angle[3];
@@ -1154,7 +1220,26 @@ void func_151179BC(Travel151179BC *actor) {
     actor->mode |= mode;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_15117D3C.s")
+/* Scene actions 1 and 72 can require an eligible owner before activation. */
+/* Retail consumes a0 and a1. Native calls use the dispatcher's full prototype. */
+#if defined(__sgi) && !defined(__GNUC__)
+void func_15117D3C(u8 *record, u8 *actor) {
+#else
+void func_15117D3C(u8 *record, u8 *actor, u8 *records) {
+#endif
+    s32 parameter = *(s32 *)(record + 0x3C) & 0xFFFF;
+    s32 state;
+
+    if (*(s32 *)actor == 1 && (record[0x4F] & 4)) {
+        state = record[0x73];
+        if (!(state & 3) && !(state & 4)) {
+            if (!parameter || (*(u8 **)(actor + 0x31C))[0x57] == 1) {
+                record[0x73] = state & 0xFFFC;
+                record[0x73] |= 2;
+            }
+        }
+    }
+}
 
 typedef struct {
     f32 angleX, angleY;
