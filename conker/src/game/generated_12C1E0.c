@@ -3,11 +3,11 @@
 extern s32 D_800A2130;
 extern u8 D_80088BB0;
 void func_15145EA4(void *, void *, s32, s32);
-void func_15145740(s32, s32, s32, s32, f32);
+void func_15145740(struct127 *, struct17 *, struct17 *, struct17 *, f32);
 s32 func_15081E0C(u8 *, u16, u8);
 s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 
-/* Non-matching placeholders for the text-only asm slice asm/12C1E0.s. */
+/* Actor attachments, trails and burst effects from asm/12C1E0.s. */
 
 s32 func_1503195C(u8 *, s32, u32);
 s32 func_150ADA20(void);
@@ -50,14 +50,60 @@ void func_150FEFD0(struct127 *actor, s16 key, struct17 *point) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF084.s")
+extern const f32 D_800A2114, D_800A2118;
+u8 *func_150FF288(u8 *);
+void func_151D5148(u8 *);
+void func_150FF2AC(struct127 *, struct17 *, struct17 *, struct17 *);
+void func_150FF2D4(u8 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
+                   struct17 *, struct17 *, struct17 *, struct17 **, struct17 **, struct17 *, struct127 *, u8 *);
+void func_150F7470(struct17 *, struct17 *, struct17 *, struct17 *, s32, void *, f32, f32, f32,
+                   struct127 *, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+void func_151D3F14(vertex *, u8, s32);
+void func_151D4408(struct17 *, struct17 *, void *, u8 *, f32, u8, s32);
+void func_150FF474(struct17 *, struct17 *, u8, s32);
+
+/* Submit the trail even when the descriptor transform falls back to the actor.
+ * Only a successful transform supplies the six points for the extra effects. */
+void func_150FF084(struct127 *actor, u8 slot, s32 context) {
+    struct17 origin, other;
+    struct17 axis, second, third;
+    struct17 direction, velocity;
+    struct17 hit, normal;
+    struct17 points[6];
+    struct17 *hitOut, *normalOut;
+    u8 *descriptor;
+    u8 enabled;
+
+    descriptor = func_150FF288((u8 *)actor);
+    if (descriptor != NULL) {
+        func_151D5148((u8 *)actor);
+        func_150FF2AC(actor, &axis, &second, &third);
+        if (actor->unk1D4) {
+            enabled = 1;
+        } else {
+            enabled = 0;
+        }
+        func_150FF2D4(&enabled, points, &origin, &direction, &velocity, &axis, &second, &third,
+                      &hit, &normal, &hitOut, &normalOut, &other, actor, descriptor);
+        func_150F7470(&origin, &axis, hitOut, normalOut, normalOut == NULL ? 0 : 1, NULL, D_800A2114, D_800A2118,
+                      300.0f, actor, 1, 1, 1, 0, 26, 1, (u32)func_150ADA20() % 5 + 0x327, 0, slot, context);
+        if (enabled) {
+            func_151D3F14((vertex *)&origin, slot, context);
+            /* The descriptor selects a 64-byte matrix in the current bank. */
+            func_151D4408(&direction, &velocity,
+                          (void *)((descriptor[2] << 6) + (u32)*(struct255 **)((u8 *)actor + 0x1D4)),
+                          (u8 *)actor, 1.0f, slot, context);
+            func_150FF474(&origin, points, slot, context);
+        }
+    }
+}
 
 u8 *func_150FF288(u8 *actor) {
     return (u8 *)func_1503195C(actor, 0x82, 0);
 }
 
-void func_150FF2AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_15145740(arg0, arg1, arg2, arg3, D_800A211C);
+void func_150FF2AC(struct127 *actor, struct17 *axis, struct17 *second, struct17 *third) {
+    func_15145740(actor, axis, second, third, D_800A211C);
 }
 
 f32 fabsf(f32);
@@ -143,8 +189,6 @@ s32 func_150FF6E0(struct17 *points, struct17 *origin, struct17 *direction, struc
 
 extern s32 D_800A213C;
 s32 func_150FFCC8(struct127 *, vertex *, struct17 *, struct17 *, struct17 *);
-void func_151D5148(u8 *);
-void func_151D3F14(vertex *, u8, s32);
 f32 func_150ADA68(void);
 void *func_15102B38(u8 *, u8, void *, void *, f32 *, s32, s32, f32, vertex *, s32, s32, s32, u8, s32);
 void func_150FFD84(vertex *, struct17 *, u8, s32);

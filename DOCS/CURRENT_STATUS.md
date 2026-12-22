@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Descriptor trail dispatch - 2026-12-22
+
+[Note 3754](WORKING_NOTES/3754-game-descriptor-trail-dispatch-20261222.md) records the direct match for func_150FF084. All 5,695 converted functions and the complete US ROM match retail. The 356 assembly entries comprise 308 Game, 47 Init and one Debugger.
+
 ## Burst scale guard reduction - 2026-12-22
 
 [Note 3753](WORKING_NOTES/3753-game-burst-scale-guard-reduction-20261222.md) records six fewer relocation guards for func_150FF840. All 5,694 converted functions and the complete US ROM match retail. The 357 assembly entries comprise 309 Game, 47 Init and one Debugger.
