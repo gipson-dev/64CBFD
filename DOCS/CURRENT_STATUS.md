@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Scene sound selection - 2026-12-22
+
+[Note 3646](WORKING_NOTES/3646-game-scene-sound-selection-20261222.md) records the recovered sound selector and verification of both jump tables. All 5,550 converted functions and the complete US ROM match retail. The 501 assembly entries comprise 453 Game, 47 Init and one Debugger.
+
 ## Scene motion and fade - 2026-12-22
 
 [Note 3645](WORKING_NOTES/3645-game-scene-motion-and-fade-20261222.md) records three compiler-only Game matches for scene actions 63, 67 and 68. All 5,549 converted functions and the complete US ROM match retail. The 502 assembly entries comprise 454 Game, 47 Init and one Debugger.

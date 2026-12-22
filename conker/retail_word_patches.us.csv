@@ -65992,7 +65992,7 @@ generated_142560,func_1511E780,0x124,0x00026880,0x00036880,-,-,Normalize angle m
 generated_142560,func_1511E780,0x154,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x164,0x2C41000E,0x2C61000E,-,-,Normalize angle motion mode register from v0 to v1,,,false
 generated_142560,func_1511E780,0x16C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
-generated_142560,func_1511E780,0x174,0x8C2D012C,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
+generated_142560,func_1511E780,0x174,0x8C2D0204,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A331C_game,Bind angle motion dispatch to fourteen retail entries,,,false
 generated_1A48C0,func_15177A94,0x034,0x3C030000,0x3C020000,R_MIPS_HI16:D_800DD418,R_MIPS_HI16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x038,0x90630000,0x90420000,R_MIPS_LO16:D_800DD418,R_MIPS_LO16:D_800DD418,Normalize vertex job temporary register allocation,,,false
 generated_1A48C0,func_15177A94,0x03C,0x3C0E0000,0x0000F025,R_MIPS_HI16:D_800DD410,-,Normalize vertex job opening schedule,,,false
@@ -92902,3 +92902,5 @@ generated_1ED0F0,func_151C1180,0x358,0x50400014,0x50600014,-,-,Keep attachment p
 generated_1ED0F0,func_151C1180,0x364,0x8C590014,0x8C790014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
 generated_1ED0F0,func_151C1180,0x37C,0x8C4A0014,0x8C6A0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
 generated_1ED0F0,func_151C1180,0x394,0x8C4D0014,0x8C6D0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_142560,func_1511DD98,0x044,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3218_game,Bind scene sound selection to its 54 retail jump table entries,,,false
+generated_142560,func_1511DD98,0x04C,0x8C39012C,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3218_game,Bind scene sound selection to its 54 retail jump table entries,,,false
