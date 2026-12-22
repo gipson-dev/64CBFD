@@ -1,5 +1,9 @@
 # Update Log
 
+## Particle fade and secondary effect - 2026-12-22
+
+[Note 3682](WORKING_NOTES/3682-game-particle-fade-and-secondary-effect-20261222.md) records the direct match for func_151A2960. All 5,616 converted functions and the complete US ROM match retail. The 435 assembly entries comprise 387 Game, 47 Init and one Debugger.
+
 ## Line effect emitter - 2026-12-22
 
 [Note 3681](WORKING_NOTES/3681-game-line-effect-emitter-20261222.md) records the direct match for func_151A2C24. All 5,615 converted functions and the complete US ROM match retail. The 436 assembly entries comprise 388 Game, 47 Init and one Debugger.

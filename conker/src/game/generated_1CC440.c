@@ -1447,7 +1447,29 @@ void func_151A25E0(u8 *effect) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A26EC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A2960.s")
+extern u8 D_800BE616;
+extern void (*D_8008F8E0[])(u8 *);
+s32 func_1513170C(u8 *, s32);
+
+/* Fade near expiry and trigger the configured secondary effect once. */
+s32 func_151A2960(u8 *record, f32 *previous) {
+    struct {
+        s16 fadeStart;
+        s16 fadeRate;
+        s16 trigger;
+        s8 callback;
+    } *effect = (void *)(record + 0xB0);
+
+    if (*(s16 *)(record + 0x1A) < effect->fadeStart) {
+        record[0x2C] = effect->fadeRate * *(s16 *)(record + 0x1A);
+    }
+    if (!D_800BE616 && effect->trigger != -1 && effect->callback != -1 &&
+        effect->trigger >= *(s16 *)(record + 0x1A)) {
+        D_8008F8E0[effect->callback](record);
+        effect->trigger = -1;
+    }
+    return func_1513170C(record, (s32)previous);
+}
 
 void func_151A2C24(void *, f32 *, s16, s16, f32, f32, f32, s32,
                    f32, f32, f32, f32, s16, s16, s16, s16, s16, s16, s8, u8, s32, u8);
