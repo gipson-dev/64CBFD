@@ -1,5 +1,9 @@
 # Update Log
 
+## Vertex double buffer - 2026-12-22
+
+[Note 3708](WORKING_NOTES/3708-game-vertex-double-buffer-20261222.md) records the direct match for func_151D5D60. All 5,649 converted functions and the complete US ROM match retail. The 402 assembly entries comprise 354 Game, 47 Init and one Debugger.
+
 ## Entry fade and phase - 2026-12-22
 
 [Note 3707](WORKING_NOTES/3707-game-entry-fade-and-phase-20261222.md) records the direct match for func_151D275C. All 5,648 converted functions and the complete US ROM match retail. The 403 assembly entries comprise 355 Game, 47 Init and one Debugger.

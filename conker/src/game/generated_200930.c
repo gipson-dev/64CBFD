@@ -317,7 +317,27 @@ void func_151D5714(struct127 *actor, f32 *first, f32 *second, s32 joint,
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5B6C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5D60.s")
+extern u8 D_800BE9C0;
+s32 allocate_memory(s32, s32, s32, s32);
+
+/* Allocate both halves once and select the active buffer for this frame. */
+void func_151D5D60(void *buffers, s16 index, s32 size, Vtx **output, u8 *created) {
+    u8 fallback;
+
+    if (created == NULL) {
+        created = &fallback;
+    }
+    *created = 0;
+    if (((Vtx **)buffers)[index] == NULL) {
+        ((Vtx **)buffers)[index] = (Vtx *)allocate_memory(size * 2, 1, 2, 1);
+        if (((Vtx **)buffers)[index] == NULL) {
+            *output = NULL;
+            return;
+        }
+        *created = 1;
+    }
+    *output = (Vtx *)((u8 *)((Vtx **)buffers)[index] + (D_800BE9C0 ? 0 : size));
+}
 
 void func_151D5E30(s32 *arg0) {
     s32 entry;
