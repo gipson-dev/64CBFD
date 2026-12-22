@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Attachment frame - 2026-12-22
+
+[Note 3766](WORKING_NOTES/3766-game-attachment-frame-20261222.md) records the guarded C match for func_151D5A18 in generated_200930.c. All 5,714 converted functions and the complete US ROM match retail. The 337 assembly entries comprise 289 Game, 47 Init and one Debugger.
+
 ## Paired impact - 2026-12-22
 
 [Note 3765](WORKING_NOTES/3765-game-paired-impact-20261222.md) records the guarded C match for func_151D40D4 in generated_200930.c. All 5,713 converted functions and the complete US ROM match retail. The 338 assembly entries comprise 290 Game, 47 Init and one Debugger.

@@ -12,10 +12,10 @@ s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 s32 func_1503195C(u8 *, s32, u32);
 s32 func_150ADA20(void);
 s32 func_151D3E6C(struct127 *, vertex *, vertex *, s32);
-s32 func_151D5A18();
+void func_151D5A18(struct127 *, vertex *, struct17 *, struct17 *, struct17 *, struct17 *, u8);
 void func_151D8868(void *, s32, s32, s32);
-extern s32 D_8008FC8C;
-extern u8 *D_8008FC94;
+extern struct17 *D_8008FC8C[2];
+extern u8 *D_8008FC94[2];
 extern f32 D_800A211C;
 extern u8 D_800CC2D0[];
 
@@ -389,7 +389,7 @@ void func_150FFC3C(u8 *arg0) {
 
 /* Build the actor frame, then submit a zero-length segment at its origin. */
 s32 func_150FFCC8(struct127 *actor, vertex *position, struct17 *direction, struct17 *up, struct17 *right) {
-    func_151D5A18(actor, position, direction, up, right, D_8008FC8C, *D_8008FC94);
+    func_151D5A18(actor, position, direction, up, right, D_8008FC8C[0], *D_8008FC94[0]);
     return func_151D3E6C(actor, position, position, 0x8003A);
 }
 

@@ -405,7 +405,40 @@ void func_151D5714(struct127 *actor, f32 *first, f32 *second, s32 joint,
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D57F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5A18.s")
+extern const f32 D_800AB240;
+extern const f32 D_800AB244;
+void func_15145740(struct127 *, struct17 *, struct17 *, struct17 *, f32);
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+
+/* Transform the attachment point, or offset the actor along the reflected XZ axis. */
+void func_151D5A18(struct127 *actor, vertex *position, struct17 *direction, struct17 *up,
+                   struct17 *right, struct17 *attachment, u8 joint) {
+    struct17 *input;
+    struct17 *output;
+    f32 inverse;
+    f32 z;
+    f32 x;
+
+    func_15145740(actor, direction, up, right, D_800AB240);
+    if (actor->unk1D4 != NULL) {
+        output = (struct17 *)position;
+        input = attachment;
+        func_15145EA4(&input, &output, (u8 *)actor->unk1D4 + joint * 0x40, 1);
+    } else {
+        if (fabsf(direction->unk0) > D_800AB244 || fabsf(direction->unk8) > D_800AB244) {
+            inverse = 1.0f / sqrtf(direction->unk0 * direction->unk0 + direction->unk8 * direction->unk8);
+            z = direction->unk8 * inverse;
+            x = -direction->unk0 * inverse;
+        } else {
+            z = 1.0f;
+            x = 0.0f;
+        }
+        position->x = actor->x_position + 34.0f * x;
+        position->y = actor->y_position + 49.0f;
+        position->z = actor->z_position + 34.0f * z;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5B6C.s")
 

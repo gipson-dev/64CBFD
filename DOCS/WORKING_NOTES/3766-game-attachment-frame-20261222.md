@@ -1,0 +1,11 @@
+# Attachment frame - 2026-12-22
+
+func_151D5A18 builds an attachment frame. The call at 0x150FFCFC in func_150FFCC8 uses the first point and joint selector. At 0x151D5850, func_151D57F8 indexes the same tables. The two words starting at 0x8008FC8C point to 0x800A2130 and 0x800A19E0. The next two at 0x8008FC94 point to joint bytes at 0x80088BB0 and 0x80088B10. The typed declaration and table accesses in generated_12C1E0.c preserve the caller object.
+
+The helper calls func_15145740 with the direction, up and right outputs before checking the matrix palette. A present palette selects joint * 64 and transforms one local point through func_15145EA4. This passes the three-float vertex output as a struct17 view, consistent with the guest layout. Without matrices, the fallback reflects X and normalizes the horizontal direction. When neither absolute component exceeds the threshold at D_800AB244 it uses positive Z. The offset is 34 horizontal units and 49 vertical units.
+
+IDO emits 84 words with a 72-byte frame and six relocation bindings. Fourteen expected-word guards schedule the threshold load and matrix arguments, preserve branch destinations and restore a multiply bubble. The branch delay slot repeats the common 34.0f upper immediate on the normalized path, accounting for the 85th word. This matches the earlier pattern in func_150FF2D4. The routine remains guarded.
+
+Both raw and padded MIPS ran 2,048 cases each through direct calls and the two caller paths with controlled axis and transform providers. A second pass of 2,048 cases per version used the linked floating matrix transform with a synthetic palette. The direction provider remained controlled. SDK32 C passed 65,536 cases at each of -O0 and -O2 with undefined behavior checks and five negative controls per profile.
+
+The frozen 541-slot inventory has 337 assembly entries covering 263,988 bytes with 198 frame candidates. Scoped Make ignored Makefile and CSV timestamps. Both affected objects rebuilt from changed sources. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,714 converted functions matched with zero address drift. Of these, 4,003 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.
