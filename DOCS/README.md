@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor steering - 2026-12-22
+
+[Note 3662](WORKING_NOTES/3662-game-actor-steering-20261222.md) records the direct C match for func_15063A38. All 5,582 converted functions and the complete US ROM match retail. The 469 assembly entries comprise 421 Game, 47 Init and one Debugger.
+
 ## Target heading, segment trace and turn limit - 2026-12-22
 
 [Note 3661](WORKING_NOTES/3661-game-target-heading-trace-and-turn-limit-20261222.md) records three direct C matches. All 5,581 converted functions and the complete US ROM match retail. The 470 assembly entries comprise 422 Game, 47 Init and one Debugger.

@@ -107,7 +107,33 @@ s32 func_150639BC(struct127 *actor) {
     return D_800CC2B2;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063A38.s")
+typedef struct {u16 buttons; s8 stickX; s8 stickY; u16 tail;} Input90840;
+extern Input90840 *D_800CC284;
+extern s16 D_800CC264;
+extern f32 D_800CC2B4;
+
+/* Apply stick or target steering, transferring excess turn to the actor. */
+s32 func_15063A38(struct127 *actor, u32 buttons, u32 mask) {
+    if (buttons & mask) {
+        D_800CC2B2 = D_800CC284->stickX * 200;
+        if (actor->unk31C->unk84) {
+            D_800CC2B2 = func_150639BC(actor);
+        }
+        D_800CC2B4 = 12.0f;
+        D_800CC2B2 = actor->unk31C->unk12 + D_800CC2B2 * D_800CC264 / 2000;
+        if (D_800CC2B2 < -9000) {
+            actor->unk76 = actor->unk7A = actor->unk7A - D_800CC2B2 - 9000;
+            D_800CC2B2 = -9000;
+        }
+        if (D_800CC2B2 > 9000) {
+            actor->unk76 = actor->unk7A = actor->unk7A - D_800CC2B2 + 9000;
+            D_800CC2B2 = 9000;
+        }
+        actor->unk31C->unk12 = D_800CC2B2;
+        return 1;
+    }
+    return 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_90840/func_15063B64.s")
 
@@ -353,7 +379,6 @@ void func_151D4D58(u8 *arg0);
 s32 func_151F2CDC(void);
 
 s32 func_15063E84(struct127 *,u16,u16,s32,u32);
-s32 func_15063A38(struct127 *,u32,u32);
 void func_15063B64(struct127 *);
 struct127 *func_15063C60(struct127 *,s32);
 s32 func_150641D8(struct127 *,s32,s32,s32);
@@ -364,8 +389,6 @@ void func_150FC438(void *,struct127 *,u8,u8);
 void func_151D469C(struct127 *,s32,s32,s32,s32);
 extern u16 D_800BE710[];
 extern u8 D_800D2E60[];
-typedef struct {u16 buttons; s8 stickX; s8 stickY; u16 tail;} Input90840;
-extern Input90840 *D_800CC284;
 extern u8 D_80086100[], D_800996A0[], D_800996A6[], D_800996C0[], D_800996C8[], D_800996D0[];
 void func_1000EC24(void);
 void func_1000EFB4(void);
@@ -414,11 +437,9 @@ extern u8 D_800BE9B4;
 extern s32 D_800BE9E4;
 extern u8 D_800C3A58;
 extern u8 D_800C3E78;
-extern s16 D_800CC264;
 extern s32 D_800CC280;
 extern s32 D_800CC290;
 extern s8 D_800CC2B0;
-extern f32 D_800CC2B4;
 extern struct126 *D_800CC5EC;
 extern struct127 *D_800D154C;
 extern u8 D_800D1940;
