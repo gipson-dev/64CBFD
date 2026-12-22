@@ -1,5 +1,9 @@
 # Documentation
 
+## Scene motion and fade - 2026-12-22
+
+[Note 3645](WORKING_NOTES/3645-game-scene-motion-and-fade-20261222.md) records three compiler-only Game matches for scene actions 63, 67 and 68. All 5,549 converted functions and the complete US ROM match retail. The 502 assembly entries comprise 454 Game, 47 Init and one Debugger.
+
 ## Scene lift and activation - 2026-12-22
 
 [Note 3644](WORKING_NOTES/3644-game-scene-lift-and-activation-20261222.md) records two compiler-only Game matches for scene actions 1 and 72. All 5,546 converted functions and the complete US ROM match retail. The 505 assembly entries comprise 457 Game, 47 Init and one Debugger.

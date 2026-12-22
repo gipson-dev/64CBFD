@@ -3781,9 +3781,83 @@ void func_1511E780(AngleMotion1511E780 *actor) {
     actor->flags |= phase;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_1511EC50.s")
+typedef struct {
+    u8 pad00[0x12];
+    s16 height;
+    s16 z;
+    u8 pad16[0x26];
+    s32 slow;
+    u8 pad40[0x2E];
+    u8 inactive;
+    u8 pad6F[3];
+    u8 variant;
+    u8 pad73[9];
+    s32 initialized;
+    s32 active;
+    f32 base;
+} Motion1511EC50;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_1511ED84.s")
+/* Scene action 67 stops after crossing the upper limit or settles at the saved height. */
+void func_1511EC50(Motion1511EC50 *record) {
+    f32 step;
+
+    if (!record->initialized) {
+        record->base = record->height;
+    }
+    step = D_800BE9E4 * 4.0f;
+    if (record->slow) {
+        step *= 0.25f;
+    }
+    if (record->active) {
+        record->height += step * 5.0f;
+        if (record->height > record->base + 500.0f) {
+            record->height = record->base + 500.0f;
+            record->inactive = 1;
+        }
+    } else {
+        record->height -= step;
+        if (record->height < record->base) {
+            record->height = record->base;
+        }
+    }
+    record->initialized = 1;
+}
+
+/* Scene action 68 slides 350 units along Z or returns to the saved position. */
+void func_1511ED84(Motion1511EC50 *record) {
+    f32 step;
+    s32 reverse;
+
+    if (!record->initialized) {
+        record->base = record->z;
+    }
+    step = D_800BE9E4 * 4.0f;
+    reverse = 1 - (record->variant & 1);
+    if (record->active) {
+        if (reverse & 1) {
+            record->z += step;
+            if (record->z > record->base) {
+                record->z = record->base;
+            }
+        } else {
+            record->z -= step;
+            if (record->z < record->base) {
+                record->z = record->base;
+            }
+        }
+    } else if (reverse & 1) {
+        record->z -= step;
+        if (record->z < record->base - 350.0f) {
+            record->z = record->base - 350.0f;
+        }
+    } else {
+        record->z += step;
+        if (record->z > record->base + 350.0f) {
+            record->z = record->base + 350.0f;
+        }
+    }
+    record->initialized = 1;
+}
 
 extern f32 D_800A3378;
 extern s32 D_80082FA0;
@@ -3900,7 +3974,43 @@ void func_1511F31C(u8 *object) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_1511F3E8.s")
+typedef struct {
+    u8 pad00[0x3C];
+    s32 durations;
+    u8 pad40[0x2E];
+    u8 inactive;
+    u8 pad6F[0xD];
+    s32 initialized;
+    s32 delay;
+    s32 remaining;
+    u8 pad88[2];
+    u8 opacity;
+} Fade1511F3E8;
+
+/* Scene action 63 counts down a delay before fading the record out. */
+void func_1511F3E8(Fade1511F3E8 *record) {
+    s32 duration;
+
+    if (!record->initialized) {
+        duration = record->durations;
+        record->delay = ((duration >> 16) & 0xFFFF) * 60;
+        record->initialized = 1;
+    }
+    duration = (record->durations & 0xFFFF) * 60;
+    if (record->delay) {
+        if (record->delay > D_800BE9E4) {
+            record->delay -= D_800BE9E4;
+        } else {
+            record->delay = 0;
+            record->remaining = duration;
+        }
+    } else if (record->remaining > D_800BE9E4) {
+        record->remaining -= D_800BE9E4;
+        record->opacity = (record->remaining * 255) / duration;
+    } else {
+        record->inactive = 1;
+    }
+}
 
 /* Advance two staged coordinate offsets for four linked records. */
 void func_1511F4D0(u8 *record) {
