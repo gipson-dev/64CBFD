@@ -1,5 +1,9 @@
 # Update Log
 
+## Paired fade builder - 2026-12-22
+
+[Note 3743](WORKING_NOTES/3743-game-paired-fade-builder-20261222.md) records the direct match for func_151CB5FC. All 5,687 converted functions and the complete US ROM match retail. The 364 assembly entries comprise 316 Game, 47 Init and one Debugger.
+
 ## Marker crossfade - 2026-12-22
 
 [Note 3742](WORKING_NOTES/3742-game-marker-crossfade-20261222.md) records the direct match for func_151CB970. All 5,686 converted functions and the complete US ROM match retail. The 365 assembly entries comprise 317 Game, 47 Init and one Debugger.

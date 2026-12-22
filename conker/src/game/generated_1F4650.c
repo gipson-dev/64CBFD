@@ -1115,7 +1115,7 @@ void func_151C9DE8(void *, u8, s8, u8, s32);
 void func_151CC524(struct108 *, u8, u8, u8, u8, u8);
 void func_151CC840(struct108 *, u8, u8, u8, u8, u8);
 void func_151CCD1C(struct108 *, u8, u8, u8);
-void func_151CB5FC(void *, s32, u8, s8, u8);
+void func_151CB5FC(struct108 *, u8, u8, s8, u8);
 void func_151CAB78(struct108 *, u8);
 
 /* Reset tagged effects, then dispatch using the live attached-actor kind. */
@@ -1182,7 +1182,7 @@ void func_151CC524(struct108 *, u8, u8, u8, u8, u8);
 void func_151CC840(struct108 *, u8, u8, u8, u8, u8);
 void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel);
 void func_150BDE90(void *, u8, s32);
-void func_151CB5FC(void *, s32, u8, s8, u8);
+void func_151CB5FC(struct108 *, u8, u8, s8, u8);
 
 /* Submit the ordered effect suite and mark category 0x27 after the helpers. */
 void func_151C9DE8(void *owner, u8 slot, s8 kind, u8 selector, s32 value) {
@@ -1520,7 +1520,95 @@ ConditionalBlendState *func_151CB510(ConditionalByteBlend *record) {
     return blend;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CB5FC.s")
+typedef struct {
+    struct108 *view;
+    f32 initial, range;
+    u8 flags, mode, side, reserved0F;
+    f32 phase, alpha, lower, upper, scale;
+    u8 reserved24[0x30];
+    s8 index;
+} MarkerFade151CB970;
+
+extern f32 D_800AAD84[], D_800AADAC[];
+
+/* Give each side two sprites with complementary opacity in update slot 5. */
+void func_151CB5FC(struct108 *owner, u8 mode, u8 alternate, s8 index, u8 selector) {
+    CornerSprite151CAD28 desc;
+    u8 *sprite;
+    MarkerFade151CB970 state;
+
+    state.view = owner;
+    state.initial = 255.0f;
+    state.range = 255.0f;
+    state.mode = mode;
+    /* Keep the zero flag term so IDO selects a register before storing the byte. */
+    state.flags = (index == -1 ? 0 : 4) | 0;
+    state.index = index;
+    state.phase = 0.0f;
+    state.alpha = 255.0f;
+    desc.width = 49.0f;
+    desc.height = 18.0f;
+    desc.lifetime = 300;
+    desc.flags = (alternate ? 0x40 : 0) | 0x32 | (1U << (owner->unk23D + 11));
+    desc.value16 = 1;
+    desc.alpha = 255;
+    desc.style = 7;
+    desc.red = 255;
+    desc.green = 255;
+    desc.blue = 255;
+    desc.color[0] = 255;
+    desc.color[1] = 255;
+    desc.color[2] = 255;
+    desc.color[3] = 255;
+    desc.color[4] = 255;
+    desc.zero24 = 0;
+    desc.mask = 0x200004;
+    desc.mode = 0x1F0601;
+    desc.value30 = 7;
+    desc.value34 = 34;
+    desc.value38 = 128;
+    desc.value3C = 32;
+    desc.zero40 = 0;
+    desc.value41 = 7;
+    desc.slot = owner->unk23D;
+    state.side = 0;
+    desc.value1E = 255;
+    desc.resource = 123;
+    desc.x = 88.0f;
+    desc.y = 91.0f;
+    state.lower = D_800AAD84[D_80082FA0 == 1];
+    state.upper = 0.0f;
+    state.scale = D_800AADAC[D_80082FA0 == 1];
+    sprite = func_1515548C((u8 *)&desc, 5, NULL, 0, sizeof(state), selector, 0);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.value1E = 0;
+    desc.resource = 124;
+    sprite = func_1515548C((u8 *)&desc, 5, NULL, 0, sizeof(state), selector, 0);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= ~2;
+    desc.x = -88.0f;
+    desc.y = 91.0f;
+    desc.value1E = 255;
+    desc.resource = 123;
+    state.side = 1;
+    sprite = func_1515548C((u8 *)&desc, 5, NULL, 0, sizeof(state), selector, 0);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.value1E = 0;
+    desc.resource = 124;
+    sprite = func_1515548C((u8 *)&desc, 5, NULL, 0, sizeof(state), selector, 0);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+}
 
 typedef struct {
     struct108 *view;
@@ -1545,13 +1633,6 @@ void func_151CB918(u8 *resource, u8 *payload, u8 command) {
         state->flags |= 1;
     }
 }
-
-typedef struct {
-    u8 reserved00[0xC];
-    u8 flags, mode;
-    u8 reserved0E[2];
-    f32 phase, alpha, lower, upper, scale;
-} MarkerFade151CB970;
 
 extern f32 D_800AAEAC, D_800AAEB0, D_800AAEB4;
 f32 sinf(f32);
