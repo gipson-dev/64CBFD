@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor trail constructor - 2026-12-22
+
+[Note 3704](WORKING_NOTES/3704-game-actor-trail-constructor-20261222.md) records the direct match for func_150EA500. All 5,643 converted functions and the complete US ROM match retail. The 408 assembly entries comprise 360 Game, 47 Init and one Debugger.
+
 ## Position effect countdown - 2026-12-22
 
 [Note 3703](WORKING_NOTES/3703-game-position-effect-countdown-20261222.md) records the direct match for func_150E83AC. All 5,642 converted functions and the complete US ROM match retail. The 409 assembly entries comprise 361 Game, 47 Init and one Debugger.

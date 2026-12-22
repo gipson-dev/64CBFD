@@ -38,7 +38,42 @@ f32 func_150EA490(u8 *trail) {
     return value;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150EA500.s")
+extern f32 D_800A1438;
+void *func_1513418C(void *, s32, u8, s32);
+
+typedef struct {
+    s32 field0, field4;
+    u8 identity;
+    u8 *owner;
+    u8 joint;
+    f32 x, y, z, width, scale;
+    s16 duration;
+    u8 flags, kind;
+    s8 index;
+    u8 mode;
+} TrailDescriptor117490;
+
+/* Bind a trail to this actor and enable its timer only for explicit durations. */
+void func_150EA500(u8 *actor, s16 duration, u8 unusedSlot, s32 unusedContext) {
+    TrailDescriptor117490 trail;
+
+    trail.field0 = 0;
+    trail.field4 = 0;
+    trail.identity = actor[0x3B];
+    trail.owner = actor;
+    trail.joint = 1;
+    trail.x = 0.0f;
+    trail.y = 0.0f;
+    trail.z = 0.0f;
+    trail.width = 25.0f;
+    trail.scale = D_800A1438;
+    trail.duration = duration == -1 ? 300 : duration;
+    trail.flags = (duration == -1 ? 0 : 4) | 10;
+    trail.kind = 7;
+    trail.index = -1;
+    trail.mode = 6;
+    func_1513418C(&trail, 0, 255, 0);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150EA5CC.s")
 
