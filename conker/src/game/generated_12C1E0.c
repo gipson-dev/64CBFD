@@ -11,7 +11,7 @@ s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 
 s32 func_1503195C(u8 *, s32, u32);
 s32 func_150ADA20(void);
-s32 func_151D3E6C();
+s32 func_151D3E6C(struct127 *, vertex *, vertex *, s32);
 s32 func_151D5A18();
 void func_151D8868(void *, s32, s32, s32);
 extern s32 D_8008FC8C;
@@ -49,7 +49,7 @@ s32 func_150FF6B4(u8 *arg0, u8 arg1, u8 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF6E0.s")
 
 extern s32 D_800A213C;
-s32 func_150FFCC8(s32, s32, s32, s32, s32);
+s32 func_150FFCC8(struct127 *, vertex *, struct17 *, struct17 *, struct17 *);
 void func_151D5148(u8 *);
 void func_151D3F14(vertex *, u8, s32);
 f32 func_150ADA68(void);
@@ -69,7 +69,7 @@ void func_150FF840(u8 *actor, u8 emit, u8 trace, u8 slot, s32 context) {
     u32 scratch[25];
     u8 *hit;
 
-    func_150FFCC8((s32)actor, (s32) & pos, (s32) & dir, (s32) & up, (s32) & right);
+    func_150FFCC8((struct127 *)actor, &pos, &dir, &up, &right);
     func_151D5148(actor);
     if (*(s32 *)(actor + 0x1D4) && (actor[0x74] & 15) != 15) {
         f32 speed;
@@ -145,9 +145,10 @@ void func_150FFC3C(u8 *arg0) {
     }
 }
 
-s32 func_150FFCC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_151D5A18(arg0, arg1, arg2, arg3, arg4, D_8008FC8C, *D_8008FC94);
-    return func_151D3E6C(arg0, arg1, arg1, 0x8003A);
+/* Build the actor frame, then submit a zero-length segment at its origin. */
+s32 func_150FFCC8(struct127 *actor, vertex *position, struct17 *direction, struct17 *up, struct17 *right) {
+    func_151D5A18(actor, position, direction, up, right, D_8008FC8C, *D_8008FC94);
+    return func_151D3E6C(actor, position, position, 0x8003A);
 }
 
 void func_150FFD2C(s32 arg0, u8 *arg1, s32 arg2) {

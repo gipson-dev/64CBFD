@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor frame interface - 2026-12-22
+
+[Note 3665](WORKING_NOTES/3665-game-actor-frame-interface-20261222.md) records the pointer types shared by both callers of func_150FFCC8 and the remaining midpoint conversion work. The complete ROM and linked counts are unchanged.
+
 ## Actor launch origin and aim - 2026-12-22
 
 [Note 3664](WORKING_NOTES/3664-game-actor-launch-20261222.md) records the direct C match for func_15063FA0. All 5,584 converted functions and the complete US ROM match retail. The 467 assembly entries comprise 419 Game, 47 Init and one Debugger.
