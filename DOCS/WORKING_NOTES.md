@@ -1,5 +1,9 @@
 # Working Notes
 
+## Owner release callback - 2026-12-22
+
+[Note 3686](WORKING_NOTES/3686-game-owner-release-callback-20261222.md) records the direct match for func_151CBB6C. All 5,621 converted functions and the complete US ROM match retail. The 430 assembly entries comprise 382 Game, 47 Init and one Debugger.
+
 ## Volume occupancy and view query - 2026-12-22
 
 [Note 3685](WORKING_NOTES/3685-game-volume-occupancy-and-view-query-20261222.md) records the direct matches for func_150A2CA4 and func_150A2D84. All 5,620 converted functions and the complete US ROM match retail. The 431 assembly entries comprise 383 Game, 47 Init and one Debugger.

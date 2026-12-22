@@ -1457,7 +1457,19 @@ ConditionalBlendState *func_151CB510(ConditionalByteBlend *record) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CB970.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CBB6C.s")
+/* Release the resource when the event identifies its owner or linked actor. */
+void func_151CBB6C(u8 *resource, u8 **owner, u8 event) {
+    if (event == 0x21) {
+        if (*(u8 **)(resource + 0x20) == *owner) {
+            func_1516972C(resource);
+        }
+    } else if (event == 0) {
+        u8 *actor = *owner;
+        if (*(u8 **)(resource + 0x20) == *(u8 **)(actor + 0x318)) {
+            func_1516972C(resource);
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CBBE0.s")
 
