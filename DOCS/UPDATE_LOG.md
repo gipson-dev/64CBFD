@@ -1,5 +1,9 @@
 # Update Log
 
+## View effect reset - 2026-12-22
+
+[Note 3688](WORKING_NOTES/3688-game-view-effect-reset-20261222.md) records the direct match for func_151CB918. All 5,623 converted functions and the complete US ROM match retail. The 428 assembly entries comprise 380 Game, 47 Init and one Debugger.
+
 ## Sampled effect rotation - 2026-12-22
 
 [Note 3687](WORKING_NOTES/3687-game-sampled-effect-rotation-20261222.md) records the direct match for func_151CBBE0. All 5,622 converted functions and the complete US ROM match retail. The 429 assembly entries comprise 381 Game, 47 Init and one Debugger.

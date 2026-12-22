@@ -1453,7 +1453,29 @@ ConditionalBlendState *func_151CB510(ConditionalByteBlend *record) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CB5FC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CB918.s")
+typedef struct {
+    struct108 *view;
+    u8 reserved04[8];
+    u8 flags, reserved0D, selector, reserved0F;
+    f32 first, second;
+} EffectResetState;
+
+typedef struct {
+    u8 selector;
+    u8 reserved01[3];
+    struct108 *view;
+} EffectResetEvent;
+
+/* Reset both accumulators only for the selected view and channel. */
+void func_151CB918(u8 *resource, u8 *payload, u8 command) {
+    EffectResetEvent *event = (EffectResetEvent *)payload;
+    EffectResetState *state = (EffectResetState *)(resource + 0x70);
+
+    if (command == 0x37 && state->selector == event->selector && state->view == event->view) {
+        state->second = state->first = 0.0f;
+        state->flags |= 1;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CB970.s")
 
