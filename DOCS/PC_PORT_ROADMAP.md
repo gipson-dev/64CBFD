@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Side-dependent joint effect - 2026-12-22
+
+[Note 3721](WORKING_NOTES/3721-game-side-joint-effect-20261222.md) records the direct match for func_151C6D70. All 5,665 converted functions and the complete US ROM match retail. The 386 assembly entries comprise 338 Game, 47 Init and one Debugger.
+
 ## Grenade release - 2026-12-22
 
 [Note 3720](WORKING_NOTES/3720-game-grenade-release-20261222.md) records the direct match for func_15063B64. All 5,664 converted functions and the complete US ROM match retail. The 387 assembly entries comprise 339 Game, 47 Init and one Debugger.

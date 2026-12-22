@@ -36,7 +36,7 @@ void func_151D5148(u8 *);
 void func_15145EA4(TrailVector151C6A28 **, TrailVector151C6A28 **, void *, s32);
 void func_151D3F14(TrailVector151C6A28 *, u8, s32);
 void func_151D4408(TrailVector151C6A28 *, TrailVector151C6A28 *, void *, u8 *, f32, u8, s32);
-void func_151C6D70(u8 *, u8, TrailVector151C6A28 *, s32, u8, s32);
+void func_151C6D70(u8 *, u8, TrailVector151C6A28 *, s16, u8, s32);
 s32 func_1514ECE0(void *, s32, u8 **);
 void func_150F7470(TrailVector151C6A28 *, s32, s32, s32, s32, TrailRecord151C6A28 *, f32, f32, f32, u8 *,
                    s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
@@ -103,7 +103,28 @@ done:
     return;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F3780/func_151C6D70.s")
+extern f32 D_800AAC10, D_800AAC14, D_800AAC18, D_800AAC1C, D_800AAC20;
+extern TrailVector151C6A28 D_800AAB20[];
+f32 func_150ADA68(void);
+s32 func_150ADA20(void);
+void *func_15102B38(u8 *, u8, TrailVector151C6A28 *, TrailVector151C6A28 *, f32 *,
+                   s16, u8, f32, TrailVector151C6A28 *, u8, s32, s16, u8, s32);
+
+/* Select both endpoints by side and preserve the second integer draw. */
+void func_151C6D70(u8 *owner, u8 side, TrailVector151C6A28 *origin, s16 variant, u8 slot, s32 context) {
+    f32 scale[2];
+    f32 angle;
+    s32 random[2];
+
+    scale[1] = func_150ADA68() * D_800AAC10 + D_800AAC14;
+    scale[0] = func_150ADA68() * D_800AAC18 + D_800AAC1C;
+    random[0] = func_150ADA20();
+    random[1] = func_150ADA20();
+    angle = func_150ADA68() * 270.0f;
+    func_15102B38(owner, (u32)D_800AAB00[side] >> 6, &D_800AAB08[side], &D_800AAB20[side],
+                  scale, (random[0] & 3) + 6, 255, angle + D_800AAC20,
+                  origin, 255, 0, variant, slot, context);
+}
 
 #include "libc/string.h"
 
