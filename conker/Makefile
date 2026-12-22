@@ -111,13 +111,14 @@ MIXED_PROFILE_GENERATED_SLICE_O_FILES := \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_1A0790.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_6A3D0.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_50D80.c.o \
+	$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_12DAB0.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_6E770.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_197C20.c.o \
 	$(BUILD_DIR)/$(SRC_DIR)/game/generated_EB340.c.o
 ISOLATED_WRAPPER_GENERATED_SLICE_O_FILES := $(BUILD_DIR)/$(SRC_DIR)/game/generated_10EF60.c.o
-GLOBAL_ASM_GENERATED_SLICE_O_FILES := $(filter-out $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o,$(filter $(GLOBAL_ASM_O_FILES),$(GENERATED_SLICE_O_FILES)))
+GLOBAL_ASM_GENERATED_SLICE_O_FILES := $(filter-out $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o,$(filter $(GLOBAL_ASM_O_FILES),$(GENERATED_SLICE_O_FILES)))
 STANDARD_GENERATED_SLICE_O_FILES := \
 	$(filter-out $(MIXED_PROFILE_GENERATED_SLICE_O_FILES) $(ISOLATED_WRAPPER_GENERATED_SLICE_O_FILES) $(GLOBAL_ASM_GENERATED_SLICE_O_FILES) $(BUILD_DIR)/$(SRC_DIR)/game/generated_108320.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_116D40.c.o $(BUILD_DIR)/$(SRC_DIR)/game/generated_1C2C60.c.o,$(GENERATED_SLICE_O_FILES))
 RETAIL_LAYOUT := retail_layout.$(VERSION).txt
@@ -693,6 +694,21 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_6A3D0.c.o: \
 		--function-object func_1503D804=$@.unrolled.compact --word-patches retail_word_patches.us.csv --filename generated_6A3D0
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.unrolled.compact $@.padded.s
+
+# Use the higher optimization limit only for the actor command dispatcher.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: \
+		$(SRC_DIR)/game/generated_90840.c $$(call generated_slice_asm,90840) $$(wildcard asm/nonmatchings/generated_90840/*.s asm/nonmatchings/game_90840/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
+	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
+		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Olimit 5000 -o $@.command.compact $(BUILD_DIR)/$<
+	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.command.compact \
+		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,90840) $@.padded.s \
+		--function-object func_15065A5C=$@.command.compact --word-patches retail_word_patches.us.csv --filename generated_90840 --rodata-symbol $(RETAIL_RODATA_SYMBOL)
+	$(AS) $(ASFLAGS) -o $@ $@.padded.s
+	rm -f $@.compact $@.command.compact $@.padded.s
 
 # Preserve no-unroll neighbors; select only the route projection, cyclic weights,
 # and mode-context initializer from the qualified normal-profile object.

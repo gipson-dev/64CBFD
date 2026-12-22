@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor command dispatcher - 2026-12-22
+
+[Note 3624](WORKING_NOTES/3624-game-actor-command-dispatcher-match-20261222.md) records the guarded match for `func_15065A5C`. The recount reached 5,509 / 5,510 overall and 4,836 / 4,837 in Game (both 99.98%). The sole remaining converted difference is `func_1504CB98`.
+
 ## Middle sequence event handler - 2026-12-21
 
 [Note 3623](WORKING_NOTES/3623-game-sequence-event-handler-match-20261221.md) records the guarded match for `func_150265CC`. Overall, 5,508 / 5,510 functions match (99.96%), including 4,835 / 4,837 in Game (99.96%). The two remaining differences are `func_1504CB98` and `func_15065A5C`.
