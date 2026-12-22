@@ -1,5 +1,9 @@
 # Working Notes
 
+## Timed effect scale - 2026-12-22
+
+[Note 3692](WORKING_NOTES/3692-game-timed-effect-scale-20261222.md) records the direct match for func_151DA6A8. All 5,629 converted functions and the complete US ROM match retail. The 422 assembly entries comprise 374 Game, 47 Init and one Debugger.
+
 ## Link removal, dispatch and sampling - 2026-12-22
 
 [Note 3691](WORKING_NOTES/3691-game-link-dispatch-and-sampling-20261222.md) records the direct matches for func_150FDB0C, func_151CAACC and func_151CC1D4. All 5,628 converted functions and the complete US ROM match retail. The 423 assembly entries comprise 375 Game, 47 Init and one Debugger.

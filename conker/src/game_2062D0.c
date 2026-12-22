@@ -246,7 +246,23 @@ void func_151D9FC0(u8 arg0, f32 arg1, u8 arg2, s32 arg3, s32 arg4, u8 arg5, s32 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA08C.s")
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA368.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA368.s")
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA6A8.s")
+typedef struct {
+    u8 reserved[0x10];
+    f32 scale, multiplier;
+} TimedScale151DA6A8;
+
+/* Apply one multiplication per elapsed tick to retain single-precision rounding. */
+s32 func_151DA6A8(u8 *actor) {
+    if (*(u32 *)(actor + 0x58) & 1) {
+        TimedScale151DA6A8 *state = (TimedScale151DA6A8 *)(actor + 0x128);
+        s32 ticks = D_800BE9E4;
+
+        while (ticks--) {
+            state->scale *= state->multiplier;
+        }
+    }
+    return 1;
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA6F8.s. */
 u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     u8 mode, f32 time, s32 requestSelector, u8 opaque, f32 first, f32 second,
