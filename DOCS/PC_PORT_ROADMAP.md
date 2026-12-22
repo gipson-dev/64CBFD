@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Position effect countdown - 2026-12-22
+
+[Note 3703](WORKING_NOTES/3703-game-position-effect-countdown-20261222.md) records the direct match for func_150E83AC. All 5,642 converted functions and the complete US ROM match retail. The 409 assembly entries comprise 361 Game, 47 Init and one Debugger.
+
 ## Linked effect node - 2026-12-22
 
 [Note 3702](WORKING_NOTES/3702-game-linked-effect-node-20261222.md) records the direct match for func_1515D5F8. All 5,641 converted functions and the complete US ROM match retail. The 410 assembly entries comprise 362 Game, 47 Init and one Debugger.

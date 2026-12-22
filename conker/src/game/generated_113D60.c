@@ -844,7 +844,22 @@ void func_150E81A8(u8 index, u8 slot, s32 context) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_113D60/func_150E83AC.s")
+/* A duration of -1 initializes the timer to 300 with countdown disabled. */
+void func_150E83AC(struct17 *position, s16 duration, u8 slot, s32 context) {
+    struct {
+        struct17 position;
+        f32 field0C;
+    } payload;
+    void *record;
+
+    payload.position = *position;
+    payload.field0C = 0.0f;
+    record = func_15149130(duration == -1 ? 300 : duration, -1, 0x28, -1,
+                           duration == -1 ? 0 : 1, 0, sizeof(payload), slot, context);
+    if (record != NULL) {
+        memcpy((u8 *)record + 0x28, &payload, sizeof(payload));
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_113D60/func_150E8470.s")
 
