@@ -85,7 +85,60 @@ void func_151BFDA0(struct17 *point, struct17 *direction, u8 emit, u8 slot, s32 c
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151BFE84.s")
+typedef struct { s16 values[9]; } Triangle151BFE84;
+typedef struct {
+    struct17 direction;
+    Triangle151BFE84 triangle;
+    f32 radius;
+    EmitterBody151BFC40 body;
+} OrientedEmitter151BFE84;
+
+s32 func_15144E80(s16 *, f32 *, f32 *, f32 *);
+void func_1514FBFC(OrientedEmitter151BFE84 *, u8, s32);
+void func_151C0644(u8 *, u8, s32);
+void func_151C0360(s16 *, struct17 *, u8, s32);
+
+/* A downward-facing surface gets an extra effect before the oriented emitter. */
+void func_151BFE84(Triangle151BFE84 *triangle, struct17 *point, struct17 *direction,
+                   u8 emit, u8 slot, s32 context) {
+    struct17 right, up, normal;
+
+    /* Take both addresses once so IDO reloads the trailing arguments from the stack. */
+    func_151C0418(point, (&slot)[0], (&context)[0]);
+    func_151C04F8((u8 *)point, slot, context);
+    func_151C05A4((u8 *)point, slot, context);
+    func_151C05F0((u8 *)point, slot, context);
+    if (triangle != NULL && emit) {
+        if (func_15144E80(triangle->values, &right.unk0, &up.unk0, &normal.unk0) && normal.unk4 < 0.0f) {
+            func_151C0644((u8 *)point, slot, context);
+        }
+    }
+    if (triangle != NULL && emit) {
+        func_151C0360(triangle->values, point, slot, context);
+    }
+    if (emit) {
+        if (triangle != NULL) {
+            OrientedEmitter151BFE84 emitter;
+
+            emitter.direction.unk0 = -direction->unk0;
+            emitter.direction.unk4 = -direction->unk4;
+            emitter.direction.unk8 = -direction->unk8;
+            emitter.triangle = *triangle;
+            emitter.body.position = *point;
+            func_151BFC40(&emitter.body, &emitter.radius);
+            func_1514FBFC(&emitter, slot, context);
+        } else {
+            PointEmitter151BFC40 emitter;
+
+            emitter.direction.unk0 = -direction->unk0;
+            emitter.direction.unk4 = -direction->unk4;
+            emitter.direction.unk8 = -direction->unk8;
+            func_151BFC40(&emitter.body, &emitter.radius);
+            emitter.body.position = *point;
+            func_1514FB98(&emitter, slot, context);
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0098.s")
 

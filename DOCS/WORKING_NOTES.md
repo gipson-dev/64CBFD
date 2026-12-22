@@ -1,5 +1,9 @@
 # Working Notes
 
+## Oriented impact emitter - 2026-12-22
+
+[Note 3632](WORKING_NOTES/3632-game-oriented-impact-emitter-20261222.md) records the direct C conversion of func_151BFE84. All 5,525 converted functions match, and the complete US cartridge comparison passed. Of 526 assembly entries left, 478 are in Game, 47 in Init and one in Debugger.
+
 ## Impact dispatch and point emitter setup - 2026-12-22
 
 [Note 3631](WORKING_NOTES/3631-game-impact-dispatch-and-emitter-20261222.md) records three direct C conversions. All 5,524 converted functions match, and the complete US cartridge comparison passed. Of 527 assembly entries left, 479 are in Game, 47 in Init and one in Debugger.
