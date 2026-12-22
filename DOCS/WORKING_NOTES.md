@@ -1,5 +1,9 @@
 # Working Notes
 
+## Marker tint - 2026-12-22
+
+[Note 3744](WORKING_NOTES/3744-game-marker-tint-20261222.md) records the relocation bindings for func_151CBC60. All 5,688 converted functions and the complete US ROM match retail. The 363 assembly entries comprise 315 Game, 47 Init and one Debugger.
+
 ## Paired fade builder - 2026-12-22
 
 [Note 3743](WORKING_NOTES/3743-game-paired-fade-builder-20261222.md) records the direct match for func_151CB5FC. All 5,687 converted functions and the complete US ROM match retail. The 364 assembly entries comprise 316 Game, 47 Init and one Debugger.
