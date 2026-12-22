@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Impact point and rotation requests - 2026-12-22
+
+[Note 3679](WORKING_NOTES/3679-game-impact-point-and-rotation-requests-20261222.md) records the direct matches for func_151BBEE4 and func_151BBFBC. All 5,611 converted functions and the complete US ROM match retail. The 440 assembly entries comprise 392 Game, 47 Init and one Debugger.
+
 ## Linked actor cleanup and timer callback - 2026-12-22
 
 [Note 3678](WORKING_NOTES/3678-game-linked-actor-cleanup-and-timer-callback-20261222.md) records the direct matches for func_150D4C2C and func_150D4CC4. All 5,609 converted functions and the complete US ROM match retail. The 442 assembly entries comprise 394 Game, 47 Init and one Debugger.

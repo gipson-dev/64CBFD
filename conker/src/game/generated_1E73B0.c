@@ -469,9 +469,38 @@ void func_151BB61C(s32 active, ImpactVector *start, ImpactVector *end, u8 slot, 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BBA9C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BBEE4.s")
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BBFBC.s")
+/* Capture the impact point between the two random draws. */
+void func_151BBEE4(ImpactVector *point, u8 slot, s32 context) {
+    Header header;
+    Header2 position;
+
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (func_150ADA20() & 15) + 5;
+    header.unk4 = 0;
+    position.unk0 = point->x;
+    position.unk4 = point->y;
+    position.unk8 = point->z;
+    func_151602C0(&header, &position, (u32)func_150ADA20() % 21 + 30,
+                  255, 97, 54, 255, 0, 0, slot, context);
+}
+
+f32 func_150ADA68(void);
+void func_150E7FEC(f32, u8, s16 *, ImpactVector *, u32, s32, s32, s32, s32, s32, u8, s32);
+
+/* This effect always uses context zero, regardless of the caller's context. */
+void func_151BBFBC(ImpactRotation *rotation, ImpactVector *point, u8 slot, s32 context) {
+    u32 variation;
+    u32 shade;
+    f32 sample = func_150ADA68();
+
+    shade = (u32)func_150ADA20();
+    variation = (u32)func_150ADA20();
+    func_150E7FEC(sample * 75.0f + 75.0f, shade % 56 + 200, rotation->m, point,
+                  variation % 205 + 299, 1, 1, 0, 0, 0, slot, 0);
+}
 
 s32 func_151BC074(s32 arg0) {
     if (arg0 != 0) {
