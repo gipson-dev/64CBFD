@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Position burst - 2026-12-22
+
+[Note 3714](WORKING_NOTES/3714-game-position-burst-20261222.md) records the direct match for func_151036B4. All 5,657 converted functions and the complete US ROM match retail. The 394 assembly entries comprise 346 Game, 47 Init and one Debugger.
+
 ## Effect expiration - 2026-12-22
 
 [Note 3713](WORKING_NOTES/3713-game-effect-expiration-20261222.md) records the direct match for func_151C455C. All 5,656 converted functions and the complete US ROM match retail. The 395 assembly entries comprise 347 Game, 47 Init and one Debugger.
