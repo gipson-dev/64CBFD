@@ -442,7 +442,7 @@ typedef struct {
     s16 values[9];
 } ContactVertices;
 
-typedef struct {
+typedef struct Motion15F680 {
     u8 pad00[16];
     f32 radius;
     f32 bounceScale;
@@ -735,7 +735,18 @@ s32 func_15133760(u8 *arg0, u8 *arg1) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_15F680/func_151337C0.s")
+/* Integrate the vertical acceleration over the frame before updating velocity. */
+s32 func_151337C0(Motion15F680 *actor) {
+    actor->position[0] += actor->velocity[0] * D_800BE9A4;
+    actor->position[1] += actor->velocity[1] * D_800BE9A4 +
+                          actor->gravity * D_800BE9A4 * D_800BE9A4 * 0.5f;
+    actor->position[2] += actor->velocity[2] * D_800BE9A4;
+    actor->velocity[1] += actor->gravity * D_800BE9A4;
+    actor->angles[0] += actor->spin[0] * D_800BE9A4;
+    actor->angles[1] += actor->spin[1] * D_800BE9A4;
+    actor->angles[2] += actor->spin[2] * D_800BE9A4;
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_15F680/func_15133894.s")
 

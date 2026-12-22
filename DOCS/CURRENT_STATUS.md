@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Motion step - 2026-12-22
+
+[Note 3732](WORKING_NOTES/3732-game-motion-step-20261222.md) records the direct match for func_151337C0. All 5,677 converted functions and the complete US ROM match retail. The 374 assembly entries comprise 326 Game, 47 Init and one Debugger.
+
 ## Bounce response - 2026-12-22
 
 [Note 3731](WORKING_NOTES/3731-game-bounce-response-20261222.md) records the direct match for func_15133B98. All 5,676 converted functions and the complete US ROM match retail. The 375 assembly entries comprise 327 Game, 47 Init and one Debugger.
