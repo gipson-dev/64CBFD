@@ -1594,9 +1594,34 @@ void func_15114B94(u32 index) {
     }
 }
 
-extern s32 func_15114CC4();
+typedef struct {
+    u8 pad00[0x10];
+    s16 x, y, z;
+} SoundPositionSource;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_13D350/func_15114CC4.s")
+typedef struct {
+    u8 pad00[2];
+    s16 x, y, z;
+    u8 pad08[0x10];
+    SoundPositionSource *source;
+    s32 initialized;
+} SoundPositionState;
+
+/* Copy the source coordinates on the first update or nonzero volume. */
+s32 func_15114CC4(SoundPositionState *state, s32 *callbackValue, s32 *volume,
+                  s32 *pan, s32 *cents, s32 *fx, u16 *soundId) {
+    s32 remove = 1;
+    SoundPositionSource *source = state->source;
+
+    if (source != NULL && (*volume || !state->initialized)) {
+        state->initialized = 1;
+        state->x = source->x;
+        state->y = source->y;
+        state->z = source->z;
+        return 0;
+    }
+    return remove;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_13D350/func_15114D24.s")
 
