@@ -53,7 +53,40 @@ extern s32 (*D_80089874[])(BounceRecord15D730 *, void *, f32 *, BounceResponse15
 s32 func_151319C4(BounceRecord15D730 *, void *, BounceResponse15D730 *);
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_15D730/func_15130280.s")
+void *func_15167A68(s32, s32, s32, s32, u8, u8);
+void *memcpy(void *, const void *, u32);
+
+/* Reserve the fixed particle record followed by the caller's payload. */
+void *func_15130280(void *request, u8 type, void *surface, s32 extraBytes, u8 slot, s32 context) {
+    u8 *particle;
+    s32 category;
+
+    switch (type) {
+        case 0:
+            category = 0x2B;
+            break;
+        case 1:
+            category = 0x52;
+            break;
+        case 2:
+            category = 0x47;
+            break;
+        default:
+            category = 0x2B;
+            break;
+    }
+    particle = func_15167A68(category, context, (s32)((u32)extraBytes + 0xA8U), 1, slot, 1);
+    if (particle == NULL) {
+        return NULL;
+    }
+    memcpy(particle + 0x10, request, 0x70);
+    if (surface != NULL) {
+        *(HeightResult71820 *)(particle + 0x80) = *(HeightResult71820 *)surface;
+    } else {
+        particle[0x9C] = 0;
+    }
+    return particle;
+}
 
 
 void *func_15130374(void *arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
@@ -681,7 +714,6 @@ extern f32 D_800A3850;
 extern struct17 D_800A5480;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
-void *memcpy(void *, const void *, u32);
 
 /* Create an effect whose scale and quadratic fade are advanced by func_15131DEC. */
 u8 *func_15131EE4(struct17 *position, f32 scale, u8 priority, s32 context) {

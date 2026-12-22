@@ -1062,7 +1062,21 @@ s32 func_1515A11C(u8 *owner, u8 *workspace) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_185560/func_1515A238.s")
+typedef struct {
+    u32 flags, secondaryFlags;
+    u16 kind, randomSize;
+    u32 zero0C, zero10;
+    u8 channel[8];
+    u8 alpha, style;
+    s16 duration, count, control22;
+    f32 intensity, scale0, scale1;
+    OscillationVector15159890 position, zeroVector, velocity;
+    f32 scalar;
+    u32 options, retained5C;
+    u8 variant0, variant1, variant2;
+    s8 variant3, variant4;
+    u8 variant5, retained66[10];
+} PairedEmitterRequest1515AB88;
 
 typedef struct {
     f32 center;
@@ -1072,6 +1086,103 @@ typedef struct {
     u8 xPhase, zPhase, xVelocity, zVelocity;
     f32 xRadius, zRadius, decay, rate;
 } PhaseMotion1515A60C;
+
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+extern f32 D_800A63E4, D_800A63E8, D_800A63EC, D_800A63F0;
+extern f32 D_800A63F4, D_800A63F8, D_800A63FC, D_800A6400, D_800A6404;
+
+/* Initialize a phase-driven particle. Only vertical motion needs a floor query. */
+u8 *func_1515A238(OscillationVector15159890 *position, OscillationVector15159890 *velocity,
+                  f32 gravity, f32 decay, HeightResult71820 *surface, f32 size,
+                  s16 lifetime, u8 intensity, u8 checkContact, u8 slot, s32 context) {
+    u8 *created;
+    /* The allocator copies the full request, including the untouched slots. */
+    PairedEmitterRequest1515AB88 request;
+    PhaseMotion1515A60C motion;
+    HeightResult71820 floor;
+    u32 secondOption, firstOption;
+
+    request.style = 0x2F;
+    request.kind = 0x2203;
+    request.flags = 0x200005;
+    request.secondaryFlags = 0;
+    request.channel[6] = 0;
+    request.channel[5] = 0;
+    request.channel[4] = 0;
+    request.channel[3] = 0;
+    request.channel[2] = 0;
+    request.channel[1] = 0;
+    request.channel[0] = 0;
+    request.zero10 = 0;
+    request.zero0C = 0;
+    request.alpha = 255;
+    request.control22 = 0;
+    request.intensity = 0.0f;
+    /* Keep each random draw in the original order. */
+    firstOption = (func_150ADA20() & 1) ? 0x40 : 0;
+    secondOption = (func_150ADA20() & 1) ? 0x80 : 0;
+    request.options = secondOption | 0x1007 | firstOption | 0x4000 | 0x8000;
+    request.variant0 = 6;
+    request.variant1 = 8;
+    if (checkContact) {
+        request.variant2 = 21;
+    } else {
+        request.variant2 = 20;
+    }
+    request.variant3 = -1;
+    request.variant4 = -1;
+    request.position = *position;
+    request.zeroVector.x = 0.0f;
+    request.zeroVector.y = 0.0f;
+    request.zeroVector.z = 0.0f;
+    request.duration = 1;
+    request.count = 255;
+    motion.center = size;
+    request.scale0 = size;
+    request.scale1 = size;
+    motion.firstPhase = (u32)func_150ADA20() % 256U;
+    motion.secondPhase = (u32)func_150ADA20() % 256U;
+    motion.firstVelocity = (u32)func_150ADA20() % 5U + 4;
+    motion.secondVelocity = (u32)func_150ADA20() % 5U + 4;
+    motion.firstRadius = (func_150ADA68() * 0.25f + D_800A63E4) * motion.center;
+    motion.secondRadius = (func_150ADA68() * 0.25f + D_800A63E8) * motion.center;
+    motion.xPhase = 0;
+    motion.zPhase = 0;
+    motion.xVelocity = (u32)func_150ADA20() % 5U + 4;
+    motion.zVelocity = (u32)func_150ADA20() % 5U + 4;
+    motion.xRadius = (func_150ADA68() * D_800A63EC + D_800A63F0) * motion.center;
+    motion.zRadius = (func_150ADA68() * D_800A63F4 + D_800A63F8) * motion.center;
+    request.velocity = *velocity;
+    request.randomSize = lifetime;
+    request.channel[7] = intensity;
+    request.scalar = gravity;
+    motion.decay = decay;
+    request.variant5 = 0;
+    if (velocity->x || velocity->z) {
+        motion.rate = D_800A63FC;
+    } else {
+        if (surface != NULL) {
+            floor = *surface;
+        } else {
+            floor.flags = 0;
+        }
+        if (func_1514672C((struct17 *)position)) {
+            if (func_15046C00((f32 *)position, 0, 19500.0f, &floor)) {
+                motion.rate = floor.height;
+                surface = &floor;
+            } else {
+                motion.rate = D_800A6400;
+            }
+        } else {
+            motion.rate = D_800A6404;
+        }
+    }
+    created = func_15130280(&request, 2, surface, sizeof(motion), slot, context);
+    if (created != NULL) {
+        memcpy(created + 0xA8, &motion, sizeof(motion));
+    }
+    return created;
+}
 
 /* Sample all four phases before advancing them and decaying velocity per tick. */
 s32 func_1515A60C(u8 *record, f32 *position) {
@@ -1232,24 +1343,7 @@ typedef struct {
     u8 minimumChannel, channelRange, color[3];
 } PairedEmitter1515AB88;
 
-typedef struct {
-    u32 flags, secondaryFlags;
-    u16 kind, randomSize;
-    u32 zero0C, zero10;
-    u8 channel[8];
-    u8 alpha, style;
-    s16 duration, count, control22;
-    f32 intensity, scale0, scale1;
-    OscillationVector15159890 position, zeroVector, velocity;
-    f32 scalar;
-    u32 options, retained5C;
-    u8 variant0, variant1, variant2;
-    s8 variant3, variant4;
-    u8 variant5, retained66[10];
-} PairedEmitterRequest1515AB88;
-
 extern f32 D_800A6414, D_800A6418, D_800A641C;
-void *func_15130280(void *, u8, void *, s32, u8, s32);
 
 /* Drain the accumulated rate into randomized paired oscillation records. */
 void func_1515AB88(struct260 *record) {

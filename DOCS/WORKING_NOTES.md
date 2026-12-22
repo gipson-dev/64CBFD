@@ -1,5 +1,9 @@
 # Working Notes
 
+## Phase particle creation and allocation - 2026-12-22
+
+[Note 3640](WORKING_NOTES/3640-game-phase-particle-creation-20261222.md) records two compiler-only Game matches. All 5,538 converted functions and the complete US ROM match retail. The 513 assembly entries comprise 465 Game, 47 Init and one Debugger.
+
 ## Particle classification, motion and selector lookup - 2026-12-22
 
 [Note 3639](WORKING_NOTES/3639-game-particle-classification-and-motion-20261222.md) records five compiler-only Game matches. All 5,536 converted functions and the complete US ROM match retail. The 515 assembly entries comprise 467 Game, 47 Init and one Debugger.
