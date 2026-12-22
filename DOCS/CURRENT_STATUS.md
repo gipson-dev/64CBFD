@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Linked effect - 2026-12-22
+
+[Note 3734](WORKING_NOTES/3734-game-linked-effect-20261222.md) records the direct match for func_151B85AC. All 5,678 converted functions and the complete US ROM match retail. The 373 assembly entries comprise 325 Game, 47 Init and one Debugger.
+
 ## Motion step - 2026-12-22
 
 [Note 3732](WORKING_NOTES/3732-game-motion-step-20261222.md) records the direct match for func_151337C0. All 5,677 converted functions and the complete US ROM match retail. The 374 assembly entries comprise 326 Game, 47 Init and one Debugger.

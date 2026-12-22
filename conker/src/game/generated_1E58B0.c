@@ -7,7 +7,38 @@ extern Vtx *func_1513FA70(struct210 *actor, s16 view);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E58B0/func_151B8400.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E58B0/func_151B85AC.s")
+typedef struct { f32 x, y, z; } EffectPoint151B85AC;
+
+typedef struct {
+    u8 pad00[0x38];
+    EffectPoint151B85AC position;
+} EffectSource151B85AC;
+
+typedef struct {
+    u8 pad00[0x34];
+    EffectPoint151B85AC position;
+    f32 offset[3], rate[3];
+    u32 flags;
+    u8 pad5C[0xB4];
+    EffectSource151B85AC *source;
+} LinkedEffect151B85AC;
+
+extern f32 D_800BE9A4;
+
+/* Follow the linked source and advance all three components independently. */
+s32 func_151B85AC(u8 *record) {
+    LinkedEffect151B85AC *effect = (LinkedEffect151B85AC *)record;
+
+    if (effect->source != NULL) {
+        effect->position = effect->source->position;
+        effect->offset[0] += effect->rate[0] * D_800BE9A4;
+        effect->offset[1] += effect->rate[1] * D_800BE9A4;
+        effect->offset[2] += effect->rate[2] * D_800BE9A4;
+    } else {
+        effect->flags |= 1;
+    }
+    return 1;
+}
 
 /* Forward the alternate strip and preserve the first vertex for the caller. */
 Vtx *func_151B863C(struct210 *actor, s16 view) {

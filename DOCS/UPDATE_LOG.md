@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked effect - 2026-12-22
+
+[Note 3734](WORKING_NOTES/3734-game-linked-effect-20261222.md) records the direct match for func_151B85AC. All 5,678 converted functions and the complete US ROM match retail. The 373 assembly entries comprise 325 Game, 47 Init and one Debugger.
+
 ## Shared Game assembly - 2026-12-22
 
 [Note 3733](WORKING_NOTES/3733-game-shared-assembly-20261222.md) groups seven entries by shared stack frames and register conventions. Keep the three groups in assembly. The 374 remaining entries and 5,677 converted functions are unchanged.
