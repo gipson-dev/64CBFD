@@ -1,5 +1,9 @@
 # Update Log
 
+## Attachment position fallback - 2026-12-22
+
+[Note 3697](WORKING_NOTES/3697-game-attachment-position-fallback-20261222.md) records the direct match for func_150FEFD0. All 5,634 converted functions and the complete US ROM match retail. The 417 assembly entries comprise 369 Game, 47 Init and one Debugger.
+
 ## Joint point transform - 2026-12-22
 
 [Note 3696](WORKING_NOTES/3696-game-joint-point-transform-20261222.md) records the direct match for func_150FEBC8. All 5,633 converted functions and the complete US ROM match retail. The 418 assembly entries comprise 370 Game, 47 Init and one Debugger.

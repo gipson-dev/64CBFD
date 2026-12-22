@@ -22,7 +22,32 @@ extern u8 D_800CC2D0[];
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FED30.s")
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_12C1E0/func_150FEFD0.s")
+extern struct17 D_800A2050;
+s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
+
+/* Fall back to the actor position when the attachment is absent. */
+void func_150FEFD0(struct127 *actor, s16 key, struct17 *point) {
+    struct17 *input;
+    struct17 *output;
+    u8 *descriptor;
+
+    if (key == -1) {
+        point->unk0 = actor->x_position;
+        point->unk4 = actor->y_position;
+        point->unk8 = actor->z_position;
+        return;
+    }
+    descriptor = (u8 *)func_1503195C((u8 *)actor, key, 0);
+    if (descriptor == NULL) {
+        point->unk0 = actor->x_position;
+        point->unk4 = actor->y_position;
+        point->unk8 = actor->z_position;
+        return;
+    }
+    input = &D_800A2050;
+    output = point;
+    func_1514654C(actor, descriptor, 0, &input, &output, 1);
+}
 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF084.s")
