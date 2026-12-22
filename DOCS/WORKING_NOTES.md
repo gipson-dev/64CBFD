@@ -1,5 +1,9 @@
 # Working Notes
 
+## Shared Game assembly - 2026-12-22
+
+[Note 3733](WORKING_NOTES/3733-game-shared-assembly-20261222.md) groups seven entries by shared stack frames and register conventions. Keep the three groups in assembly. The 374 remaining entries and 5,677 converted functions are unchanged.
+
 ## Motion step - 2026-12-22
 
 [Note 3732](WORKING_NOTES/3732-game-motion-step-20261222.md) records the direct match for func_151337C0. All 5,677 converted functions and the complete US ROM match retail. The 374 assembly entries comprise 326 Game, 47 Init and one Debugger.
