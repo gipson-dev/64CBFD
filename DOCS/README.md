@@ -1,5 +1,9 @@
 # Documentation
 
+## Sound callback, cleanup and effect packets - 2026-12-22
+
+[Note 3630](WORKING_NOTES/3630-game-sound-callback-and-cleanup-20261222.md) records four direct C conversions. All 5,521 converted functions match, and the complete US cartridge comparison passed. Of 530 assembly entries left, 482 are in Game, 47 in Init and one in Debugger.
+
 ## Point effects and actor matrix selection - 2026-12-22
 
 [Note 3629](WORKING_NOTES/3629-game-effect-draw-order-20261222.md) records three direct C conversions. All 5,517 converted functions match retail. The US cartridge comparison passed with 534 assembly entries remaining.

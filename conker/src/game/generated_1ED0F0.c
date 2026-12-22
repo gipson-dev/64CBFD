@@ -103,19 +103,62 @@ void func_151C0644(u8 *position, u8 slot, s32 context) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0698.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C110C.s")
+/* Track the source coordinates while the positional sound is active. */
+s32 func_151C110C(struct15 *record, s32 *value, s32 *volume, s32 *pan,
+                 s32 *cents, s32 *fx, u16 *soundId) {
+    u8 *source = (u8 *)record->unk18;
+
+    if (source != NULL && *volume != 0) {
+        *(s16 *)((u8 *)record + 2) = (s32)*(f32 *)(source + 0x38);
+        *(s16 *)((u8 *)record + 4) = (s32)*(f32 *)(source + 0x3C);
+        *(s16 *)((u8 *)record + 6) = (s32)*(f32 *)(source + 0x40);
+        return 0;
+    }
+    *soundId = 0;
+    return 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1180.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1570.s")
+typedef struct {
+    u8 pad0[0x80];
+    struct102 *first;
+    struct102 *second;
+    u8 *link;
+    struct102 *last;
+} EffectLinks151C1570;
+
+void func_1516972C(struct102 *);
+void func_1000FD38(s32, s32, s32);
+
+/* A cleanup call can change the next link. Read each just before use. */
+void func_151C1570(u8 *actor) {
+    EffectLinks151C1570 *links = (EffectLinks151C1570 *)(actor + 0x170);
+    s32 *field;
+
+    if (links->first != NULL) {
+        func_1516972C(links->first);
+    }
+    if (links->second != NULL) {
+        func_1516972C(links->second);
+    }
+    if (links->link != NULL) {
+        field = (s32 *)(links->link + 0x110);
+        *field = 0;
+    }
+    if (links->last != NULL) {
+        func_1516972C(links->last);
+    }
+    func_1000FD38((s32)func_151C110C, (s32)actor, 0);
+}
 
 s32 func_151C15FC(s32 arg0) {
-    func_151C1570(arg0);
+    func_151C1570((u8 *)arg0);
     func_15132570(arg0);
 }
 
 s32 func_151C1628(s32 arg0) {
-    func_151C1570(arg0);
+    func_151C1570((u8 *)arg0);
     func_1513259C(arg0);
 }
 
@@ -156,7 +199,21 @@ void func_151C1814(u8 *arg0, s32 *arg1, u8 arg2) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1860.s")
+/* Shorter preset with independent header and submission draws. */
+void func_151C1860(struct17 *point, u8 slot, s32 context) {
+    Header header;
+    Header2 position;
+
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (u32)func_150ADA20() % 5 + 5;
+    header.unk4 = 0;
+    position.unk0 = point->unk0;
+    position.unk4 = point->unk4;
+    position.unk8 = point->unk8;
+    func_151602C0(&header, &position, (u32)func_150ADA20() % 11 + 5,
+                  255, 255, 255, 255, 0, 0, slot, context);
+}
 
 void func_151C1940(s32 arg0, s32 arg1, s32 *arg2) {
     func_151C02E4(arg0, arg1, arg2[0], &arg2[1]);
@@ -166,4 +223,34 @@ void func_151C1940(s32 arg0, s32 arg1, s32 *arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1D5C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1FB8.s")
+typedef struct {
+    u8 kind;
+    u8 pad1;
+    s16 duration;
+    u8 count;
+    u8 playerMask;
+    s8 index;
+    u8 pad7;
+} CameraPacket151C1FB8;
+
+u8 *func_151D8868(u8 *owner, s32 payloadBytes, u8 slot, s32 context);
+
+/* Address the event to the player associated with the actor's camera. */
+void func_151C1FB8(struct127 *actor) {
+    CameraPacket151C1FB8 packet;
+
+    if (actor->camera != NULL) {
+        packet.kind = 1;
+        packet.duration = (u32)func_150ADA20() % 8 + 13;
+#if defined(__sgi) && !defined(__GNUC__)
+        packet.playerMask = 1U << actor->camera->unk23D;
+#else
+        /* MIPS sllv masks the shift count. The receiver copies all eight bytes. */
+        packet.playerMask = 1U << (actor->camera->unk23D & 31);
+        packet.pad1 = packet.pad7 = 0;
+#endif
+        packet.count = (u32)func_150ADA20() % 3 + 6;
+        packet.index = -1;
+        func_151D8868((u8 *)&packet, 0, 255, 1);
+    }
+}
