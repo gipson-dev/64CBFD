@@ -99,7 +99,30 @@ void func_151D3FF4(f32 *position, u8 channel, s32 context) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D40D4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D42E8.s")
+extern struct127 D_800CC2D0[];
+extern f32 D_800AB1D0;
+f32 func_150484A0(f32, f32);
+s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
+
+/* Offset the impact heading by a quarter turn when a direction is supplied. */
+void func_151D42E8(struct17 *point, struct17 *direction, void *source, struct17 *extra, s32 command) {
+    f32 angle;
+    u16 heading;
+
+    if (direction != NULL) {
+        angle = func_150484A0(direction->unk0, direction->unk8);
+#if defined(__sgi) && !defined(__GNUC__)
+        heading = ((u16)(angle * D_800AB1D0) - 0x4000) | 1;
+#else
+        /* Truncate before wrapping a full turn to 16 bits. */
+        heading = ((u16)(u32)(angle * D_800AB1D0) - 0x4000) | 1;
+#endif
+    } else {
+        heading = 0;
+    }
+    func_1505D1C4(point->unk0, point->unk4, point->unk8, command,
+                  (struct127 *)source - D_800CC2D0, heading, 0, 0);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D4408.s")
 

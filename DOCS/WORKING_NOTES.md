@@ -1,5 +1,9 @@
 # Working Notes
 
+## Impact heading - 2026-12-22
+
+[Note 3764](WORKING_NOTES/3764-game-impact-heading-20261222.md) records the guarded C match for func_151D42E8 in generated_200930.c. All 5,712 converted functions and the complete US ROM match retail. The 339 assembly entries comprise 291 Game, 47 Init and one Debugger.
+
 ## Clip selection - 2026-12-22
 
 [Note 3763](WORKING_NOTES/3763-game-clip-selection-20261222.md) records the guarded C match for func_150641D8 in generated_90840.c. All 5,711 converted functions and the complete US ROM match retail. The 340 assembly entries comprise 292 Game, 47 Init and one Debugger.
