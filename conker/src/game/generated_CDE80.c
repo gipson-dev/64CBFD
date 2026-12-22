@@ -832,10 +832,42 @@ s32 func_150A2AEC(s32 actorIndex, s32 count, s32 *identities) {
 }
 
 /* Original active-actor volume occupancy; OGL Note 640. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_CDE80/func_150A2CA4.s")
+extern u8 D_800D2138[];
+
+/* Return the first active slot whose contact bitmap contains the volume. */
+s32 func_150A2CA4(s32 selector) {
+    s32 slot;
+
+    selector &= 0xFFF;
+    if ((u32)D_800D3094 < (u32)selector) return -1;
+    slot = 0;
+    do {
+        if ((*(u16 *)(D_800D2138 + 0x208) & (1 << slot)) &&
+            ((((u64 (*)[3])D_800D30F0)[slot][(u32)selector >> 6] >> (selector & 63U)) & 1)) {
+            return slot;
+        }
+    } while (++slot != 16);
+    return -1;
+}
 
 /* Original view-volume query; OGL Note 545. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_CDE80/func_150A2D84.s")
+/* Test the current and previous view coordinates against one volume. */
+s32 func_150A2D84(s32 viewIndex, s32 selector) {
+    struct108 *view;
+    struct127 query;
+
+    view = &D_800DBFF0[viewIndex];
+    selector &= 0xFFF;
+    if ((u32)D_800D3094 < (u32)selector) return 1;
+    query.x_position = view->unk2F8;
+    query.y_position = view->unk2FC;
+    query.z_position = view->unk300;
+    query.unk180 = query.y_position;
+    query.old_x_position = view->unk304;
+    query.old_y_position = view->unk308;
+    query.old_z_position = view->unk30C;
+    return func_150A1DA0(&query, (s32)&D_800D3098[selector], 0);
+}
 
 // Matched with guarded floating-point allocation and scheduling normalization.
 s32 func_150A2E4C(GeneratedCDE80Plane *plane, f32 value0, f32 value1,

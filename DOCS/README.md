@@ -1,5 +1,9 @@
 # Documentation
 
+## Volume occupancy and view query - 2026-12-22
+
+[Note 3685](WORKING_NOTES/3685-game-volume-occupancy-and-view-query-20261222.md) records the direct matches for func_150A2CA4 and func_150A2D84. All 5,620 converted functions and the complete US ROM match retail. The 431 assembly entries comprise 383 Game, 47 Init and one Debugger.
+
 ## Actor endpoint dispatch - 2026-12-22
 
 [Note 3684](WORKING_NOTES/3684-game-actor-endpoint-dispatch-20261222.md) records the direct match for func_1506AC8C. All 5,618 converted functions and the complete US ROM match retail. The 433 assembly entries comprise 385 Game, 47 Init and one Debugger.
