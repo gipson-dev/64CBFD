@@ -1625,13 +1625,41 @@ f32 func_151CC1D4(u8 *resource) {
     return value;
 }
 
+typedef struct {
+    struct108 *owner;
+} MarkerOwnerEvent151CC2BC;
+
 void func_151CC290(void *arg0) {
-    void *value = arg0;
+    MarkerOwnerEvent151CC2BC value;
+
+    value.owner = arg0;
 
     func_1515572C(&value, 0x46);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC2BC.s")
+typedef struct {
+    struct108 *owner;
+    u8 reserved04[8];
+    u8 flags;
+    u8 reserved0D[0x1F];
+    f32 red, green, blue, alpha;
+    u8 reserved3C[0x14];
+    f32 timer;
+} MarkerFlash151CC2BC;
+
+/* Restore the saved color on event 0x46 for this marker's owner. */
+void func_151CC2BC(u8 *resource, u8 *event, u8 command) {
+    MarkerFlash151CC2BC *state = (MarkerFlash151CC2BC *)(resource + 0x70);
+
+    if (command == 0x46 && state->owner == ((MarkerOwnerEvent151CC2BC *)event)->owner) {
+        state->flags |= 2;
+        state->timer = 35.0f;
+        resource[0x2B] = (u32)state->red;
+        resource[0x2C] = (u32)state->green;
+        resource[0x2D] = (u32)state->blue;
+        resource[0x2E] = (u32)state->alpha;
+    }
+}
 
 extern f32 D_800AAEC4, D_800AAEC8, D_800AAECC, D_800AAED0;
 

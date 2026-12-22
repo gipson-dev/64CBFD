@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Marker color event - 2026-12-22
+
+[Note 3741](WORKING_NOTES/3741-game-marker-color-event-20261222.md) records the direct match for func_151CC2BC. All 5,685 converted functions and the complete US ROM match retail. The 366 assembly entries comprise 318 Game, 47 Init and one Debugger.
+
 ## Nine-sprite marker - 2026-12-22
 
 [Note 3740](WORKING_NOTES/3740-game-nine-sprite-marker-20261222.md) records the direct match for func_151CC840. All 5,684 converted functions and the complete US ROM match retail. The 367 assembly entries comprise 319 Game, 47 Init and one Debugger.
