@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked object cleanup - 2026-12-22
+
+[Note 3670](WORKING_NOTES/3670-game-linked-object-cleanup-20261222.md) records direct matches for func_150FDC2C and func_151BE138. All 5,594 converted functions and the complete US ROM match retail. The 457 assembly entries comprise 409 Game, 47 Init and one Debugger.
+
 ## Bone command writers and float pool - 2026-12-22
 
 [Note 3669](WORKING_NOTES/3669-game-bone-writers-and-float-pool-20261222.md) records the final two C conversions in generated_61490.c and the removal of one jump-table guard. All 5,592 converted functions and the complete US ROM match retail. The 459 assembly entries comprise 411 Game, 47 Init and one Debugger.

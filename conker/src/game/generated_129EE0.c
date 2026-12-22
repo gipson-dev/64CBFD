@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 /* Timed scene requests and particle effects. */
 
@@ -157,14 +158,39 @@ void func_150FCFB0(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FDBA0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FDC2C.s")
+void func_1516972C(struct102 *);
+void func_100111C8(u16);
+typedef struct {
+    u8 reserved[0x24];
+    struct102 *objects[2];
+    u8 pad2C[0x28];
+    u16 handles[2];
+} LinkedEffects150FDC2C;
+
+/* Release the linked objects and sound handles before the owner is removed. */
+void func_150FDC2C(u8 *owner) {
+    LinkedEffects150FDC2C *links = (LinkedEffects150FDC2C *)(owner + 0x110);
+
+    if (links->objects[0] != NULL) {
+        func_1516972C(links->objects[0]);
+    }
+    if (links->objects[1] != NULL) {
+        func_1516972C(links->objects[1]);
+    }
+    if (links->handles[0] != 0) {
+        func_100111C8(links->handles[0]);
+    }
+    if (links->handles[1] != 0) {
+        func_100111C8(links->handles[1]);
+    }
+}
 
 s32 func_150FDCAC(s32 arg0) {
-    func_150FDC2C(arg0);
+    func_150FDC2C((u8 *)arg0);
     func_1513CA6C(arg0);
 }
 
 s32 func_150FDCD8(s32 arg0) {
-    func_150FDC2C(arg0);
+    func_150FDC2C((u8 *)arg0);
     func_1513CAA0(arg0);
 }

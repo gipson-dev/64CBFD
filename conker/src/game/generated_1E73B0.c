@@ -1183,15 +1183,36 @@ s32 func_151BD7F4(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BE0AC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BE138.s")
+typedef struct {
+    u8 reserved[0x08];
+    struct102 *objects[4];
+} LinkedObjects151BE138;
+
+/* Release each linked object before the owner is removed. */
+void func_151BE138(u8 *owner) {
+    LinkedObjects151BE138 *links = (LinkedObjects151BE138 *)(owner + 0x28);
+
+    if (links->objects[0] != NULL) {
+        func_1516972C(links->objects[0]);
+    }
+    if (links->objects[1] != NULL) {
+        func_1516972C(links->objects[1]);
+    }
+    if (links->objects[2] != NULL) {
+        func_1516972C(links->objects[2]);
+    }
+    if (links->objects[3] != NULL) {
+        func_1516972C(links->objects[3]);
+    }
+}
 
 s32 func_151BE1B8(s32 arg0) {
-    func_151BE138(arg0);
+    func_151BE138((u8 *)arg0);
     func_1514933C(arg0);
 }
 
 s32 func_151BE1E4(s32 arg0) {
-    func_151BE138(arg0);
+    func_151BE138((u8 *)arg0);
     func_15149368(arg0);
 }
 
