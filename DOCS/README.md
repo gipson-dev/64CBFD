@@ -1,5 +1,9 @@
 # Documentation
 
+## Channel timing and signed turn - 2026-12-22
+
+[Note 3672](WORKING_NOTES/3672-game-channel-timing-and-signed-turn-20261222.md) records three animation channel conversions and the signed turn helper. All 5,599 converted functions and the complete US ROM match retail. The 452 assembly entries comprise 404 Game, 47 Init and one Debugger.
+
 ## View effect owner - 2026-12-22
 
 [Note 3671](WORKING_NOTES/3671-game-view-effect-owner-20261222.md) records the direct C match for func_151CCE94. All 5,595 converted functions and the complete US ROM match retail. The 456 assembly entries comprise 408 Game, 47 Init and one Debugger.

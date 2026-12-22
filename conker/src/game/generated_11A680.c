@@ -1,10 +1,20 @@
 #include <ultra64.h>
 u16 func_1505A630(f32, f32, s32);
-f32 func_150ED1D0(f32, f32);
 
-/* Non-matching placeholders for the text-only asm slice asm/11A680.s. */
+f32 func_15144BC8(f32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED1D0.s")
+/* Return the shortest signed turn in degrees, keeping a half turn positive. */
+f32 func_150ED1D0(f32 start, f32 end) {
+    f32 delta;
+
+    start = func_15144BC8(start);
+    end = func_15144BC8(end);
+    delta = func_15144BC8(end - start);
+    if (delta > 180.0f) {
+        delta = -360.0f + delta;
+    }
+    return delta;
+}
 
 /* Query the heading helper using relative X/Z and the actor scalar at 0x40. */
 f32 func_150ED234(void *actor, void *other) {

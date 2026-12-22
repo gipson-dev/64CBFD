@@ -1,27 +1,100 @@
 #include <ultra64.h>
+#include "structs.h"
 extern u8 D_8009D910[];
 
-/* Non-matching placeholders for the text-only asm slice asm/AB760.s. */
+/* Actor animation channels and timing. */
 
 void func_1507EB4C();
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E2B0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E3C0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E500.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E5C8.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E6B8.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E73C.s")
-
+s32 func_150849A0(u8 *);
 s32 func_1507E968(u8 *);
 u8 *func_1507E908(u8 *, s32);
 u8 *func_1507E9F8(u8 *, s32 *);
 void func_150302F0(s32, s32);
 void func_1507E5C8(u8 *, s32);
+
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E2B0.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E3C0.s")
+
+/* Stop the previous channel's animation before installing the new one. */
+void func_1507E500(u8 *actor, s32 channel, s32 amount) {
+    u8 *definition;
+    u8 *animations;
+
+    if (channel < func_1507E968(actor)) {
+        definition = func_1507E908(actor, actor[0x6F]);
+        if (definition[4] != 0) {
+            animations = func_1507E9F8(actor, NULL);
+            if (animations != NULL) {
+                func_150302F0((s32)actor, animations[definition[4] - 1]);
+            }
+        }
+        actor[0x6F] = channel;
+        func_1507E5C8(actor, amount);
+        if (amount != 0) {
+            actor[0x135] = amount;
+        } else {
+            actor[0x135] = func_1507E908(actor, channel)[3];
+        }
+    }
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E5C8.s")
+
+/* Check whether the current channel permits an actor update. */
+s32 func_1507E6B8(u8 *actor) {
+    s32 identity;
+    s32 channel;
+
+    if (!actor[0x1CA]) {
+        return 0;
+    }
+    if (actor[0x70] == actor[0x6F]) {
+        return 1;
+    }
+    identity = func_150849A0(actor);
+    channel = actor[0x6F];
+    if (identity == 0) {
+        if (channel == 0x15) {
+            return 1;
+        }
+    } else if (identity == 0x52) {
+        return 1;
+    }
+    return 0;
+}
+
+extern s32 D_800BE9E4;
+void func_1507E2B0(u8 *);
+void func_1507EABC(u8 *);
+
+/* 0xFFFE suspends the channel update. 0xFFFF skips only the countdown. */
+void func_1507E73C(struct127 *owner) {
+    u8 *actor = (u8 *)owner;
+    s32 duration;
+
+    if (actor[5] != 2) {
+        if (*(u16 *)(actor + 0x72) != 0) {
+            duration = *(u16 *)(actor + 0x72);
+            if (duration == 0xFFFE) {
+                return;
+            }
+            if (duration != 0xFFFF) {
+                if (duration > D_800BE9E4) {
+                    *(u16 *)(actor + 0x72) = duration - D_800BE9E4;
+                } else {
+                    *(u16 *)(actor + 0x72) = 0;
+                }
+            }
+        }
+        if (func_1507E6B8(actor)) {
+            func_1507E2B0(actor);
+        }
+        if (*(u16 *)(actor + 0x72) == 0 && actor[0x70] != actor[0x6F]) {
+            func_1507EABC(actor);
+        }
+    }
+}
 
 void func_1507E7E4(u8 *actor, u8 channel, u8 priority, u16 duration, s32 amount) {
     u8 *definition;
@@ -51,7 +124,6 @@ void func_1507E7E4(u8 *actor, u8 channel, u8 priority, u16 duration, s32 amount)
 }
 
 extern u8 *D_800D1C90[];
-s32 func_150849A0(u8 *);
 
 u8 *func_1507E908(u8 *actor, s32 index) {
     u8 *archive;
