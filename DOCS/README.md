@@ -1,5 +1,9 @@
 # Documentation
 
+## Paired effect callbacks - 2026-12-22
+
+[Note 3759](WORKING_NOTES/3759-game-paired-effect-callbacks-20261222.md) records the three direct matches for creation, update and event handling in generated_128D70.c. All 5,707 converted functions and the complete US ROM match retail. The 344 assembly entries comprise 296 Game, 47 Init and one Debugger.
+
 ## Joint trail effect - 2026-12-22
 
 [Note 3758](WORKING_NOTES/3758-game-joint-trail-effect-20261222.md) records the guarded match for func_150FE860 in generated_12BD10.c. All 5,704 converted functions and the complete US ROM match retail. The 347 assembly entries comprise 299 Game, 47 Init and one Debugger.
