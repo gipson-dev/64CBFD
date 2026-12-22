@@ -104,9 +104,46 @@ s32 func_1501BBB8(void) {
 
 #undef FILTER_AXIS
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_48FD0/func_1501C010.s")
+extern u8 D_800BE938, D_800BE940[], D_800BE944[], D_800BE948[];
+extern f32 D_800BE950[], D_800BE960[], D_800BE970[], D_800BE980[], D_800BE9A4;
+extern f32 D_80096960;
+void func_1501C0F0(u8, f32, f32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_48FD0/func_1501C0F0.s")
+/* Convert a rumble level to motor on and off times. */
+void func_1501C010(u8 player, u8 level) {
+    f32 onTime;
+    f32 offTime;
+    f32 amount;
+
+    if (level > 8) {
+        level = 8;
+    }
+    if (level == 8) {
+        onTime = 20.0f;
+        offTime = 0.0f;
+    } else if (level == 0) {
+        onTime = 0.0f;
+        offTime = 99.0f;
+    } else {
+        amount = ((f32)level - 1.0f) * D_80096960 * 5.0f;
+        onTime = amount + 2.0f;
+        offTime = 7.0f - amount;
+    }
+    func_1501C0F0(player, onTime, offTime);
+}
+
+/* Restart the cycle only for a mapped controller with a detected motor. */
+void func_1501C0F0(u8 player, f32 onTime, f32 offTime) {
+    u8 port = D_80084060[player];
+
+    if (port < 4 && D_800BE944[port]) {
+        D_800BE93C[port] = 1;
+        D_800BE950[port] = 0.0f;
+        D_800BE960[port] = onTime;
+        D_800BE970[port] = offTime;
+        D_800BE980[port] = onTime + offTime;
+    }
+}
 
 void func_1501C17C(arg0)
 u8 arg0;
@@ -120,8 +157,6 @@ u8 arg0;
 
 extern OSMesgQueue D_800BE900;
 extern struct156 D_800BE760[];
-extern u8 D_800BE938, D_800BE940[], D_800BE944[], D_800BE948[];
-extern f32 D_800BE950[], D_800BE960[], D_800BE970[], D_800BE980[], D_800BE9A4;
 extern u8 D_800BEAC0, D_800BEAC1, D_800BEAC2, D_800BEAC3, D_800E0A00;
 s32 _MakeMotorData(OSMesgQueue *, OSPfs *, s32);
 #undef osMotorStart

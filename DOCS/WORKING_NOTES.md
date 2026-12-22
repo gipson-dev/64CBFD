@@ -1,5 +1,9 @@
 # Working Notes
 
+## Rumble timing and camera mask - 2026-12-22
+
+[Note 3712](WORKING_NOTES/3712-game-rumble-and-camera-mask-20261222.md) records direct matches for func_1501C010, func_1501C0F0 and func_150FC368. All 5,655 converted functions and the complete US ROM match retail. The 396 assembly entries comprise 348 Game, 47 Init and one Debugger.
+
 ## Timed selector update - 2026-12-22
 
 [Note 3711](WORKING_NOTES/3711-game-timed-selector-update-20261222.md) records the direct match for func_151BE6CC. All 5,652 converted functions and the complete US ROM match retail. The 399 assembly entries comprise 351 Game, 47 Init and one Debugger.
