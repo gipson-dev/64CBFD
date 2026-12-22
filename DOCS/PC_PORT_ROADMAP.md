@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Triangle basis construction - 2026-12-22
+
+[Note 3659](WORKING_NOTES/3659-game-triangle-basis-20261222.md) records the direct C match for func_15144E80. All 5,577 converted functions and the complete US ROM match retail. The 474 assembly entries comprise 426 Game, 47 Init and one Debugger.
+
 ## Live list member removal - 2026-12-22
 
 [Note 3658](WORKING_NOTES/3658-game-live-list-member-removal-20261222.md) records the direct C match for func_1515F10C. All 5,576 converted functions and the complete US ROM match retail. The 475 assembly entries comprise 427 Game, 47 Init and one Debugger.

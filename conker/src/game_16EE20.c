@@ -146,7 +146,7 @@ void func_151442FC(s16 *out0, s16 *out1, s16 *out2, s16 *out3,
     u8 direct0, u8 direct1, u8 direct2, u8 direct3, u8 scale, u8 mode);
 s32 func_15144CEC(struct17 *arg0, f32 *arg1, f32 *arg2,
     f32 *arg3, f32 *arg4, volatile u8 arg5);
-s32 func_15144E80();
+s32 func_15144E80(s16 *, struct17 *, struct17 *, struct17 *);
 s32 func_151451F0(struct17 *arg0, struct17 *arg1, struct17 *arg2,
     f32 arg3, f32 arg4, struct17 *arg5, struct17 *arg6, f32 *arg7, f32 *arg8);
 s32 func_151452C4(struct17 *arg0, struct17 *arg1, struct17 *arg2,
@@ -1558,9 +1558,53 @@ s32 func_15144CEC(struct17 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, vo
     arg1[1] = ((struct140 *)((u8 *)D_800BE628 + offset))->unk38 - *arg4 * yProduct;
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_16EE20/func_15144E80.s. */
-/* Note 374: original surface splash construction and triangle basis. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15144E80.s")
+/* Reject repeated vertices. Distinct collinear vertices still return success. */
+s32 func_15144E80(s16 *triangle, struct17 *first, struct17 *second, struct17 *normal) {
+    struct17 vertices[3];
+    struct17 localNormal;
+    struct17 edgeA;
+    struct17 edgeB;
+
+    if (normal == NULL) {
+        normal = &localNormal;
+    }
+    vertices[0].unk0 = triangle[0];
+    vertices[0].unk4 = triangle[1];
+    vertices[0].unk8 = triangle[2];
+    vertices[1].unk0 = triangle[3];
+    vertices[1].unk4 = triangle[4];
+    vertices[1].unk8 = triangle[5];
+    vertices[2].unk0 = triangle[6];
+    vertices[2].unk4 = triangle[7];
+    vertices[2].unk8 = triangle[8];
+
+    if (vertices[0].unk0 == vertices[1].unk0 &&
+        vertices[0].unk4 == vertices[1].unk4 &&
+        vertices[0].unk8 == vertices[1].unk8) {
+        return 0;
+    }
+    if (vertices[0].unk0 == vertices[2].unk0 &&
+        vertices[0].unk4 == vertices[2].unk4 &&
+        vertices[0].unk8 == vertices[2].unk8) {
+        return 0;
+    }
+    if (vertices[1].unk0 == vertices[2].unk0 &&
+        vertices[1].unk4 == vertices[2].unk4 &&
+        vertices[1].unk8 == vertices[2].unk8) {
+        return 0;
+    }
+
+    edgeA.unk0 = vertices[0].unk0 - vertices[1].unk0;
+    edgeA.unk4 = vertices[0].unk4 - vertices[1].unk4;
+    edgeA.unk8 = vertices[0].unk8 - vertices[1].unk8;
+    edgeB.unk0 = vertices[2].unk0 - vertices[1].unk0;
+    edgeB.unk4 = vertices[2].unk4 - vertices[1].unk4;
+    edgeB.unk8 = vertices[2].unk8 - vertices[1].unk8;
+    func_151450B4(&edgeA, &edgeB, normal);
+    func_151450B4(&edgeA, normal, first);
+    *second = edgeA;
+    return 1;
+}
 
 void func_151450B4(struct17 *arg0, struct17 *arg1, struct17 *arg2) {
     arg2->unk0 = arg0->unk4 * arg1->unk8 - arg0->unk8 * arg1->unk4;
