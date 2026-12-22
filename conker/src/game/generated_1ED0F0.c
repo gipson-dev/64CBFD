@@ -10,9 +10,80 @@ extern f32 D_800AA958[][3];
 s32 func_150ADA20(void);
 void func_150E83AC(u8 *position, s16 id, u8 slot, s32 context);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151BFC40.s")
+/* Same point-emitter layout used by func_150D728C. */
+typedef struct {
+    s32 kind, count;
+    struct17 position;
+    f32 f14, f18, f1C, f20, f24, f28;
+    s32 f2C, f30;
+    f32 f34, f38, f3C, f40;
+    s16 f44, f46, f48, f4A, f4C, f4E;
+    s8 f50;
+    u8 retained51[3];
+} EmitterBody151BFC40;
+typedef struct {
+    struct17 direction;
+    f32 radius;
+    EmitterBody151BFC40 body;
+} PointEmitter151BFC40;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151BFDA0.s")
+extern s32 D_80082FA0;
+extern s8 D_8008FD8C;
+extern f32 D_800AA97C, D_800AA980, D_800AA984, D_800AA988, D_800AA98C;
+
+/* Initialize the emitter preset without overwriting the caller's position. */
+void func_151BFC40(EmitterBody151BFC40 *body, f32 *radius) {
+    body->kind = 3;
+    body->count = 4 >> (D_80082FA0 >= 2 ? 1 : 0);
+    *radius = 494.0f;
+    body->f14 = D_800AA97C;
+    body->f18 = D_800AA980;
+    body->f1C = 45.0f;
+    body->f20 = 53.0f;
+    body->f24 = 203.0f;
+    body->f28 = 414.0f;
+    body->f2C = 7;
+    body->f30 = 3 >> (D_80082FA0 >= 2 || D_8008FD8C >= 8 ? 1 : 0);
+    body->f34 = 15.0f;
+    body->f38 = D_800AA984;
+    body->f3C = D_800AA988;
+    body->f40 = D_800AA98C;
+    body->f44 = 25;
+    body->f46 = 15;
+    body->f48 = 100;
+    body->f4A = 100;
+    body->f4C = 12;
+    body->f4E = 20;
+    if (D_80082FA0 >= 2 || D_8008FD8C >= 8) {
+        body->f50 = -1;
+    } else {
+        body->f50 = 0;
+    }
+}
+
+void func_1514FB98(PointEmitter151BFC40 *, u8, s32);
+void func_151C0418(struct17 *, u8, s32);
+void func_151C04F8(u8 *, u8, s32);
+void func_151C05A4(u8 *, u8, s32);
+void func_151C05F0(u8 *, u8, s32);
+
+/* Submit the four point effects before building the optional reverse emitter. */
+void func_151BFDA0(struct17 *point, struct17 *direction, u8 emit, u8 slot, s32 context) {
+    PointEmitter151BFC40 emitter;
+
+    func_151C0418(point, slot, context);
+    func_151C04F8((u8 *)point, slot, context);
+    func_151C05A4((u8 *)point, slot, context);
+    func_151C05F0((u8 *)point, slot, context);
+    if (emit) {
+        emitter.direction.unk0 = -direction->unk0;
+        emitter.direction.unk4 = -direction->unk4;
+        emitter.direction.unk8 = -direction->unk8;
+        func_151BFC40(&emitter.body, &emitter.radius);
+        emitter.body.position = *point;
+        func_1514FB98(&emitter, slot, context);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151BFE84.s")
 
@@ -162,7 +233,33 @@ s32 func_151C1628(s32 arg0) {
     func_1513259C(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1654.s")
+extern s32 D_800E0934;
+void func_151D42E8(struct17 *, struct17 *, void *, struct17 *, s32);
+void func_151D40D4(struct17 *, struct17 *, void *, void *, struct17 *, s32, s32, s32);
+
+/* Notify the optional position callback before selecting the impact effect. */
+void func_151C1654(struct17 *point, struct17 *direction, void *source, u8 mode, struct17 *extra) {
+    void (*notify)(s32, s32, s32) = (void (*)(s32, s32, s32))D_800E0934;
+
+    if (notify != NULL) {
+        notify(point->unk0, point->unk4, point->unk8);
+    }
+    switch (mode) {
+        case 1:
+            func_151D42E8(point, direction, source, extra, 0x24);
+            break;
+        case 2:
+            func_151D42E8(point, direction, source, extra, 0x25);
+            break;
+        case 3:
+            func_151D40D4(point, direction, source, NULL, extra, 0x16, 0x26, 0);
+            break;
+        case 0:
+        default:
+            func_151D40D4(point, direction, source, NULL, extra, 0x16, 0x15, 0);
+            break;
+    }
+}
 
 void func_15143134(f32 *point, f32 *output, u8 *matrix);
 

@@ -1,5 +1,9 @@
 # Documentation
 
+## Impact dispatch and point emitter setup - 2026-12-22
+
+[Note 3631](WORKING_NOTES/3631-game-impact-dispatch-and-emitter-20261222.md) records three direct C conversions. All 5,524 converted functions match, and the complete US cartridge comparison passed. Of 527 assembly entries left, 479 are in Game, 47 in Init and one in Debugger.
+
 ## Sound callback, cleanup and effect packets - 2026-12-22
 
 [Note 3630](WORKING_NOTES/3630-game-sound-callback-and-cleanup-20261222.md) records four direct C conversions. All 5,521 converted functions match, and the complete US cartridge comparison passed. Of 530 assembly entries left, 482 are in Game, 47 in Init and one in Debugger.
