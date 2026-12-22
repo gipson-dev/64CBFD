@@ -58,7 +58,21 @@ void func_151C2EF0(void *target, u8 *owner, u8 *projectile, f32 *point, f32 *nor
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C3B0C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C436C.s")
+typedef struct {
+    u8 pad00[0x10];
+    f32 x, y, z;
+    f32 targetX, targetY, targetZ;
+} SmoothedPosition;
+
+/* Apply one interpolation step per elapsed tick. */
+void func_151C436C(void *unused, SmoothedPosition *p, s32 ticks) {
+    while (ticks > 0) {
+        p->x += (p->targetX - p->x) * 0.228659f;
+        p->y += (p->targetY - p->y) * 0.228659f;
+        p->z += (p->targetZ - p->z) * 0.228659f;
+        ticks--;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C43E0.s")
 

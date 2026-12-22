@@ -1,5 +1,9 @@
 # Documentation
 
+## Effect entries, projectile motion and attachment transforms - 2026-12-22
+
+[Note 3655](WORKING_NOTES/3655-game-effect-entry-smoothing-attachment-and-index-20261222.md) records four direct C matches for entry creation, interpolation, attachment transforms and object lookup. All 5,571 converted functions and the complete US ROM match retail. The 480 assembly entries comprise 432 Game, 47 Init and one Debugger.
+
 ## Scene rotation, sound cleanup and projectile impact - 2026-12-22
 
 [Note 3654](WORKING_NOTES/3654-game-scene-rotation-sound-cleanup-and-impact-20261222.md) records three direct C matches across the scene, audio and projectile handlers. All 5,567 converted functions and the complete US ROM match retail. The 484 assembly entries comprise 436 Game, 47 Init and one Debugger.

@@ -221,7 +221,23 @@ s32 func_151A6B3C(s32 arg0) {
     func_1513CAA0(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6B68.s")
+extern struct127 D_800CC2D0[26];
+u8 *func_151A6BD8(void *);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+
+/* Report the linked object's pool index, or -1 if the lookup has no object. */
+void func_151A6B68(struct127 *object, void *source) {
+    u8 *entry;
+    struct127 *linked = NULL;
+
+    entry = func_151A6BD8(source);
+
+    if (entry != NULL) {
+        linked = *(struct127 **)(entry + 0x38);
+    }
+    func_1505D024(object, 0x60034, *(u16 *)((u8 *)object + 0x7A),
+                  linked != NULL ? linked - D_800CC2D0 : -1);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6BD8.s")
 

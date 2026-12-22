@@ -2,27 +2,35 @@
 
 /* Recovered effects and remaining assembly from asm/1F3780.s. */
 
-s32 func_151C69CC();
+void func_151C69CC(u8 *, f32 *, u8);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F3780/func_151C62D0.s")
 
 void func_151C6974(s32 arg0, u8 arg1, s32 arg2) {
-    func_151C69CC(arg0, arg2, 0, arg2);
+    func_151C69CC((u8 *)arg0, (f32 *)arg2, 0);
 }
 
 void func_151C69A0(s32 arg0, u8 arg1, s32 arg2) {
-    func_151C69CC(arg0, arg2, 1, arg2);
+    func_151C69CC((u8 *)arg0, (f32 *)arg2, 1);
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F3780/func_151C69CC.s")
-
-
+extern s32 D_800AAB00[];
 typedef struct { f32 x, y, z; } TrailVector151C6A28;
+extern TrailVector151C6A28 D_800AAB08[];
+void func_15143134(f32 *, f32 *, u8 *);
+
+/* Transform the selected local point by its corresponding actor matrix. */
+void func_151C69CC(u8 *actor, f32 *output, u8 index) {
+    u8 *matrix = *(u8 **)(actor + 0x1D4) + D_800AAB00[index];
+
+    func_15143134(&D_800AAB08[index].x, output, matrix);
+}
+
+
 typedef struct { u32 header[2]; TrailVector151C6A28 start; u8 pad[24]; TrailVector151C6A28 end; u8 rest[33]; u8 count; u8 tail[10]; } TrailRecord151C6A28;
 extern f32 D_800AAC08, D_800AAC0C;
-extern s32 D_800AAB00[];
-extern TrailVector151C6A28 D_800AAB08[], D_800AAB38[], D_800AAB50[];
+extern TrailVector151C6A28 D_800AAB38[], D_800AAB50[];
 s32 func_15142A5C(s32 *);
 void func_151D5148(u8 *);
 void func_15145EA4(TrailVector151C6A28 **, TrailVector151C6A28 **, void *, s32);
