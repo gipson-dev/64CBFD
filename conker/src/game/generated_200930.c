@@ -168,11 +168,112 @@ void func_151D5148(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5174.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5334.s")
+extern s32 D_80082FA0;
+typedef struct {
+    struct17 position;
+    f32 inner, outer, scale;
+} PlayerRange200930;
+void func_15164F0C(u8, u8, s32, u8, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5404.s")
+/* Submit the same world-space range to each active player. */
+void func_151D5334(struct17 *position, f32 inner, f32 outer, f32 scale, u8 kind, u8 slot, s32 context) {
+    s32 player;
+    PlayerRange200930 range;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5514.s")
+    range.position = *position;
+    range.inner = inner;
+    range.outer = outer;
+    range.scale = scale;
+    for (player = 0; player < D_80082FA0 + 1; player++) {
+        func_15164F0C(kind, player, (s32)&range, slot, context);
+    }
+}
+
+typedef struct {
+    u8 kind, pad;
+    s16 duration;
+    u8 flags, mask, mode, reserved;
+} RangeOwner200930;
+typedef struct {
+    PlayerRange200930 range;
+    u8 player, reserved[3];
+} PlayerPayload200930;
+u8 *func_151D8868(u8 *, s32, u8, s32);
+void *memcpy(void *, const void *, size_t);
+
+/* Draw once for the group, then allocate a masked record for each player. */
+void func_151D5404(struct17 *position, f32 inner, f32 outer, f32 scale, s16 base, s16 spread, u8 slot, s32 context) {
+    u32 pad; /* Preserve the retail payload offset at sp + 0x38. */
+    PlayerPayload200930 payload;
+    RangeOwner200930 owner;
+    s32 player;
+    u8 *record;
+
+    payload.range.position = *position;
+    payload.range.inner = inner;
+    payload.range.outer = outer;
+    payload.range.scale = scale;
+    owner.kind = 1;
+    owner.duration = (u32)func_150ADA20() % (spread + 1) + base;
+    owner.flags = 0;
+    owner.mode = 0;
+    for (player = 0; player < D_80082FA0 + 1; player++) {
+        owner.mask = 1U << player;
+        payload.player = player;
+        record = func_151D8868((u8 *)&owner, sizeof(payload), 255, 0);
+        if (record != NULL) {
+            memcpy(record + 0x18, &payload, sizeof(payload));
+        }
+    }
+}
+
+typedef struct {
+    s16 f00, f02, f04, f06;
+    s32 f08, f0C;
+    struct17 position;
+    f32 f1C, f20, f24, f28, f2C, f30;
+    s32 f34, f38;
+    f32 f3C, f40, f44, f48;
+    s16 f4C, f4E, f50, f52, f54, f56;
+    s8 f58;
+    u8 retained59[3];
+} Emitter200930;
+extern f32 D_800AB21C, D_800AB220, D_800AB224, D_800AB228;
+extern f32 D_800AB22C, D_800AB230, D_800AB234;
+void func_1514FCE8(Emitter200930 *, u8, s32);
+
+/* Build the emitter descriptor at the supplied world position. */
+void func_151D5514(f32 *position, u8 slot, s32 context) {
+    Emitter200930 emitter;
+
+    emitter.f00 = 0;
+    emitter.f02 = 255;
+    emitter.f04 = -64;
+    emitter.f06 = 74;
+    emitter.f08 = 9;
+    emitter.f0C = 3;
+    emitter.position = *(struct17 *)position;
+    emitter.f1C = D_800AB21C;
+    emitter.f20 = 214.0f;
+    emitter.f24 = 203.0f;
+    emitter.f28 = D_800AB220;
+    emitter.f2C = D_800AB224;
+    emitter.f30 = D_800AB228;
+    emitter.f34 = 7;
+    emitter.f38 = 3;
+    emitter.f3C = 45.0f;
+    emitter.f40 = D_800AB22C;
+    emitter.f44 = D_800AB230;
+    emitter.f48 = D_800AB234;
+    emitter.f4C = 15;
+    emitter.f4E = 15;
+    emitter.f50 = 100;
+    emitter.f52 = 100;
+    emitter.f54 = 12;
+    emitter.f56 = 20;
+    emitter.f58 = 0;
+    func_1514FCE8(&emitter, slot, context);
+}
 
 /* Submit the paired position effects, then the randomized burst. */
 void func_151D5648(f32 *position, u8 kind, s32 mode) {
