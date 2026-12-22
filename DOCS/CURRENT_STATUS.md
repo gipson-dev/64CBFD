@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor distance and heading - 2026-12-22
+
+[Note 3710](WORKING_NOTES/3710-game-actor-distance-heading-20261222.md) records the direct match for func_1505DF10. All 5,651 converted functions and the complete US ROM match retail. The 400 assembly entries comprise 352 Game, 47 Init and one Debugger.
+
 ## Surface impact callback - 2026-12-22
 
 [Note 3709](WORKING_NOTES/3709-game-surface-impact-callback-20261222.md) records the direct match for func_151DAA88. All 5,650 converted functions and the complete US ROM match retail. The 401 assembly entries comprise 353 Game, 47 Init and one Debugger.

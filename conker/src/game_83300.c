@@ -2076,8 +2076,22 @@ s8 func_1505DDA8(struct127 *actor, u8 unused, u16 angle_range, f32 scale) {
     }
     return -1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505DF10.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505DF10.s")
+/* Return squared distance and report the heading, horizontal range and height. */
+f32 func_1505DF10(struct127 *actor, u8 slot, u16 *heading, f32 *horizontalSquared,
+                  f32 *height, s32 unused) {
+    struct127 *target = &D_800CC2D0[slot];
+    f32 dx = target->x_position - actor->x_position;
+    f32 dy = actor->y_position - target->y_position;
+    f32 dz = actor->z_position - target->z_position;
+
+    *height = dy;
+    *heading = func_1505A630(dx, dz, 0);
+    dx *= dx;
+    dy *= dy;
+    dz *= dz;
+    *horizontalSquared = dx + dz;
+    return dx + dy + dz;
+}
 void func_1505DFDC(u8 *arg0) {
     s32 idx;
     u8 *data = *(u8 **)(arg0 + 0x2D0);
