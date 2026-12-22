@@ -1,5 +1,9 @@
 # Working Notes
 
+## Bound quad and owner exchange - 2026-12-22
+
+[Note 3700](WORKING_NOTES/3700-game-bound-quad-and-owner-exchange-20261222.md) records the direct matches for func_151BE4B8 and func_151BE558. All 5,638 converted functions and the complete US ROM match retail. The 413 assembly entries comprise 365 Game, 47 Init and one Debugger.
+
 ## Binding release command - 2026-12-22
 
 [Note 3699](WORKING_NOTES/3699-game-binding-release-command-20261222.md) records the direct match for func_151BE0AC. All 5,636 converted functions and the complete US ROM match retail. The 415 assembly entries comprise 367 Game, 47 Init and one Debugger.

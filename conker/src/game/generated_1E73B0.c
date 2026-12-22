@@ -1267,9 +1267,54 @@ s32 func_151BE1E4(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BE210.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BE4B8.s")
+Vtx *func_1513FAB4(u8 *, u8, f32 *, s16);
+typedef struct {
+    u8 *owner;
+    u8 identity, pad05[0x3B];
+    f32 width, height;
+    u8 pad48[12];
+    f32 scale;
+    u8 flags;
+} BoundQuad1E73B0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BE558.s")
+/* Discard stale bindings and only submit enabled quads. */
+Vtx *func_151BE4B8(u8 *effect, s16 view) {
+    BoundQuad1E73B0 *quad = (BoundQuad1E73B0 *)(effect + 0x110);
+    u8 *owner = quad->owner;
+    f32 size[2];
+
+    if (quad->identity != owner[0x3B] || *(s32 *)owner == 0) {
+        func_1516972C((struct102 *)effect);
+        return NULL;
+    }
+    if (!(quad->flags & 1)) {
+        return NULL;
+    }
+    size[0] = quad->width * quad->scale;
+    size[1] = quad->height * quad->scale;
+    return func_1513FAB4(effect, 0, size, view);
+}
+
+/* Exchange the bound owner and tag, or release a matching effect. */
+void func_151BE558(u8 *effect, s32 source, u8 command) {
+    EffectBinding1E73B0 *binding = (EffectBinding1E73B0 *)(effect + 0xB0);
+
+    if (command == 0x2D) {
+        s32 *pair = (s32 *)source;
+        if (pair[0] == *(s32 *)binding) {
+            *(s32 *)binding = ((s32 *)source)[1];
+            binding->tag = ((u8 *)source)[9];
+        } else if (((s32 *)source)[1] == *(s32 *)binding) {
+            *(s32 *)binding = pair[0];
+            binding->tag = ((u8 *)source)[8];
+        }
+    } else if (command == 0) {
+        s32 first = *(s32 *)source;
+        if (first == *(s32 *)binding || binding->tag == ((u8 *)source)[4]) {
+            func_1516972C((struct102 *)effect);
+        }
+    }
+}
 
 void func_151BE604(u8 *arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, (s32) (arg0 + 0x110), (s32) (arg0 + 0x114), (s32) arg0);
