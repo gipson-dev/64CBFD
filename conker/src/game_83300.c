@@ -39,7 +39,8 @@ void func_15060A9C(s32, struct127 *);
 extern f32 D_800994E8, D_800994EC, D_800994F0, D_800994F4, D_800994F8;
 extern f32 D_800994FC, D_80099500, D_80099504, D_80099508;
 s32 func_1505C7D8(void *arg0, s32 arg1);
-s32 func_1505D408(struct127 *, struct127 *, f32, f32, f32, f32, f32, s32);
+extern f32 D_80099524, D_80099528, D_8009952C;
+extern u8 D_800CC26C, D_800CC26D;
 s32 func_1505D6F0(s32 arg0, s32 arg1);
 s32 func_1505DADC();
 s8 func_1505DDA8(struct127 *, u8, u16, f32);
@@ -2046,8 +2047,58 @@ f32 func_1505D34C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4) {
     *arg4 = (-arg1 * temp_f0) + (arg2 * sp24);
     return (arg1 * sp24) + arg2 * temp_f0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505D408.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505D408.s")
+/* Record contact even when priority prevents moving the source actor. */
+void func_1505D408(struct127 *source, struct127 *actor, f32 dx, f32 dy, f32 dz,
+                   f32 distanceSquared, f32 radius, s32 slot) {
+    f32 response = D_80099524;
+    u8 sourcePriority = 0;
+    u8 actorPriority = 0;
+    f32 distance;
+    f32 inverse;
+
+    if (distanceSquared < 1.0f) {
+        distanceSquared = D_80099528;
+    }
+    if (dx == 0.0f && dz == 0.0f) {
+        dx = 1.0f;
+    }
+    D_800CC268 |= 1U << slot;
+    if (actor->unkF8 & 0x10) {
+        D_800CC26C = slot;
+        response = D_8009952C;
+        if (actor->id == 0x61 && source->interaction_state == 1) {
+            return;
+        }
+    }
+    if (source->unkF8 & 1) {
+        sourcePriority = 1;
+    }
+    if (source->unkF8 & 0x200) {
+        sourcePriority |= 2;
+    }
+    if (actor->unkF8 & 1) {
+        actorPriority = 1;
+    }
+    if (actor->unkF8 & 0x200) {
+        actorPriority |= 2;
+    }
+    if (sourcePriority > actorPriority) {
+        return;
+    }
+    if ((actor->unkF8 & 0x400) && actor->unk28 == 0.0f) {
+        D_800CC26D = slot + 100;
+    }
+    distance = sqrtf(distanceSquared);
+    inverse = 1.0f / distance;
+    dx *= inverse;
+    dy *= inverse;
+    dz *= inverse;
+    radius -= distance;
+    radius *= response;
+    source->x_position += radius * dx;
+    source->z_position += radius * dz;
+    source->y_position += radius * dy;
+}
 /* Rotate the part offset into world space and resolve strict overlaps only. */
 void func_1505D5D0(struct127 *source, struct127 *actor, f32 x, f32 y, f32 z,
                    f32 ratio, f32 radius, s32 context, f32 partRadius, f32 partHeight,

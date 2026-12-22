@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Contact resolution - 2026-12-22
+
+[Note 3724](WORKING_NOTES/3724-game-contact-resolution-20261222.md) records the direct match for func_1505D408. All 5,668 converted functions and the complete US ROM match retail. The 383 assembly entries comprise 335 Game, 47 Init and one Debugger.
+
 ## Part overlap - 2026-12-22
 
 [Note 3723](WORKING_NOTES/3723-game-part-overlap-20261222.md) records the direct match for func_1505D5D0. All 5,667 converted functions and the complete US ROM match retail. The 384 assembly entries comprise 336 Game, 47 Init and one Debugger.
