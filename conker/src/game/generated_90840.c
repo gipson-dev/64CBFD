@@ -139,7 +139,60 @@ s32 func_15063A38(struct127 *actor, u32 buttons, u32 mask) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_90840/func_15063E84.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063FA0.s")
+extern f32 D_80099790, D_80099794, D_80099798, D_8009979C;
+f32 func_150484A0(f32, f32);
+void func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
+void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
+
+#define AIM_FIELD(offset) (*(f32 *)((u8 *)actor->unk31C + (offset)))
+
+/* Offset the launch point for this mode and aim at the stored trace hit if present. */
+void func_15063FA0(struct127 *actor, s32 mode) {
+    f32 vx, vz, vy;
+    f32 speed;
+    struct17 origin;
+    f32 offsetXZ[2];
+    f32 height, reach;
+    f32 angle;
+    f32 pitch, yaw;
+    f32 dx, dy, dz;
+    f32 length;
+
+    speed = 300.0f;
+    reach = height = 0.0f;
+    switch (mode) {
+        case 2:
+            reach = 27.0f;
+            break;
+        case 3:
+        case 6:
+            height = -11.0f;
+            speed = 500.0f;
+            break;
+    }
+    angle = AIM_FIELD(0x16C) * D_80099790;
+    offsetXZ[0] = sinf(angle) * reach;
+    offsetXZ[1] = cosf(angle) * reach;
+    origin.unk0 = AIM_FIELD(0x13C) + offsetXZ[0];
+    origin.unk4 = AIM_FIELD(0x140) + height;
+    origin.unk8 = AIM_FIELD(0x144) + offsetXZ[1];
+    if (((u8 *)actor->unk31C)[0x109] == 0) {
+        pitch = -AIM_FIELD(0x170);
+        yaw = AIM_FIELD(0x16C) + 90.0f;
+    } else {
+        dx = AIM_FIELD(0xB8) - origin.unk0;
+        dy = AIM_FIELD(0xBC) - origin.unk4;
+        dz = AIM_FIELD(0xC0) - origin.unk8;
+        length = sqrtf(dx * dx + dz * dz);
+        pitch = func_150484A0(dy, length) * D_80099794;
+        yaw = func_150484A0(dx, dz) * D_80099798;
+    }
+    func_1505A184((s16)(pitch * D_8009979C), speed, 0.0f, &vx, &vz, &vy);
+    vz = -vz;
+    func_1506C460(yaw, vx, vz, 0.0f, 100, mode, 0.0f, 0.5f, (s32)&origin, 1, 1);
+}
+
+#undef AIM_FIELD
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_150641D8.s")
 
@@ -151,7 +204,6 @@ extern f32 D_800997D0, D_800997D4, D_800997D8, D_800997DC, D_800997E0, D_800997E
 void func_15074664(void);
 struct127 *func_1505F0AC(s32);
 void func_15060A30(s32, struct127 *);
-void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 #define PLAYER(t, o) (*(t *)((u8 *)actor->unk31C + (o)))
 
@@ -2383,7 +2435,6 @@ finish_command:
 }
 
 void func_151D57F8(struct127 *, s32);
-void func_15063FA0(struct127 *, s32);
 s32 func_15081E78(u8 *, void *, s32);
 s32 func_150FFCC8(struct127 *, vertex *, struct17 *, struct17 *, struct17 *);
 void func_150FFD84(vertex *, struct17 *, u8, s32);
