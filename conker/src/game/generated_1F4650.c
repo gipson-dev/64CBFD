@@ -1471,7 +1471,28 @@ void func_151CBB6C(u8 *resource, u8 **owner, u8 event) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CBBE0.s")
+extern f32 D_800AAEB8;
+void func_1514373C(f32, f32, f32 *, f32 *);
+
+typedef struct {
+    u8 reserved[0x18];
+    f32 offset, unused, scale, base, previous;
+} SampleRotation;
+
+/* Recompute the radius-55 offset only when the sampled value changes. */
+s32 func_151CBBE0(u8 *resource) {
+    f32 angle;
+    SampleRotation *state = (SampleRotation *)(resource + 0x70);
+    f32 sample = func_151CC1D4(resource);
+
+    if (sample != state->previous) {
+        state->previous = sample;
+        angle = (sample - state->offset) * state->scale * D_800AAEB8;
+        func_1514373C(state->base + angle, 55.0f,
+                      (f32 *)(resource + 0x10), (f32 *)(resource + 0x14));
+    }
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CBC60.s")
 

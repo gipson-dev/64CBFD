@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Sampled effect rotation - 2026-12-22
+
+[Note 3687](WORKING_NOTES/3687-game-sampled-effect-rotation-20261222.md) records the direct match for func_151CBBE0. All 5,622 converted functions and the complete US ROM match retail. The 429 assembly entries comprise 381 Game, 47 Init and one Debugger.
+
 ## Owner release callback - 2026-12-22
 
 [Note 3686](WORKING_NOTES/3686-game-owner-release-callback-20261222.md) records the direct match for func_151CBB6C. All 5,621 converted functions and the complete US ROM match retail. The 430 assembly entries comprise 382 Game, 47 Init and one Debugger.
