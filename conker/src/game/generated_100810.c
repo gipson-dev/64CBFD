@@ -15,7 +15,32 @@ void func_150D4C2C(u8 *);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D49C0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D4AE0.s")
+extern struct17 D_800A09D0, D_800A09DC;
+s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
+
+/* Transform both attachment points, or use a vertical pair above the actor. */
+s32 func_150D4AE0(struct17 *lower, struct17 *upper, struct127 *actor, u8 *descriptor) {
+    struct17 *input[2];
+    struct17 *output[2];
+
+    if (actor->unk1D4 != NULL) {
+        input[0] = &D_800A09D0;
+        input[1] = &D_800A09DC;
+        output[0] = lower;
+        output[1] = upper;
+        if (func_1514654C(actor, descriptor, 0, input, output, 2)) {
+            return 1;
+        }
+        return 0;
+    }
+    lower->unk0 = actor->x_position;
+    lower->unk4 = actor->y_position + 100.0f;
+    lower->unk8 = actor->z_position;
+    upper->unk0 = actor->x_position;
+    upper->unk4 = actor->y_position + 100.0f + 500.0f;
+    upper->unk8 = actor->z_position;
+    return 2;
+}
 
 s32 func_150D4BD4(s32 arg0) {
     func_150D4C2C((u8 *)arg0);

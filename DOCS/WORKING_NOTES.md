@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment points - 2026-12-22
+
+[Note 3715](WORKING_NOTES/3715-game-attachment-points-20261222.md) records the direct match for func_150D4AE0. All 5,658 converted functions and the complete US ROM match retail. The 393 assembly entries comprise 345 Game, 47 Init and one Debugger.
+
 ## Position burst - 2026-12-22
 
 [Note 3714](WORKING_NOTES/3714-game-position-burst-20261222.md) records the direct match for func_151036B4. All 5,657 converted functions and the complete US ROM match retail. The 394 assembly entries comprise 346 Game, 47 Init and one Debugger.
