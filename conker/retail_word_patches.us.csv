@@ -92877,3 +92877,28 @@ generated_1ED0F0,func_151C1D5C,0x100,0x24010040,0x00401825,-,-,Preserve independ
 generated_1ED0F0,func_151C1D5C,0x104,0x00401825,0x24010040,-,-,Preserve independent surface pointer and mask setup,,,false
 generated_1ED0F0,func_151C1D5C,0x110,0x00000000,0x00001025,-,-,Clear repeat flag in the surface branch delay slot,,,false
 generated_1ED0F0,func_151C1D5C,0x1F0,0x00001025,0x00000000,-,-,Clear repeat flag in the surface branch delay slot,,,false
+generated_1ED0F0,func_151C1180,0x108,0x100000B1,0x100000B4,-,-,Retarget early callback exit past trace scheduling slots,,,false
+generated_1ED0F0,func_151C1180,0x114,0xC7B200D4,0x00000000,-,-,Restore zero comparison latency and move delta load into trace block,0x46100032,-,false
+generated_1ED0F0,func_151C1180,0x118,0x27B90064,0x00000000,-,-,Restore compare latency and forward zero-length branch likely,0x45030038,-,false
+generated_1ED0F0,func_151C1180,0x11C,0x46100032,0xC6280044,-,-,Prefetch velocity only on zero-length path and begin trace arguments,0x8E04006C,-,false
+generated_1ED0F0,func_151C1180,0x120,0x24080001,0x8E250038,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x124,0x24090001,0x8E26003C,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x128,0x240A0003,0x8E270040,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x12C,0x45010031,0xC7B200D4,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x130,0x260B0070,0xC7A400D8,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x134,0x8E04006C,0xC7A600DC,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x138,0x8E250038,0x27B90064,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x13C,0x8E26003C,0x24080001,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x140,0x8E270040,0x24090001,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x144,0xC7A400D8,0x240A0003,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x148,0xC7A600DC,0x260B0070,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x158,0xAFA00028,0xAFA80024,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x15C,0xAFA80024,0xAFB9001C,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x160,0xE7A00020,0xAFA00028,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x164,0xAFB9001C,0xE7A00020,-,-,Schedule swept trace arguments after the zero-length check,,,false
+generated_1ED0F0,func_151C1180,0x2CC,0x8E020080,0x8E030080,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x354,0x8E020080,0x8E030080,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x358,0x50400014,0x50600014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x364,0x8C590014,0x8C790014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x37C,0x8C4A0014,0x8C6A0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
+generated_1ED0F0,func_151C1180,0x394,0x8C4D0014,0x8C6D0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false

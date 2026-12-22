@@ -1,5 +1,9 @@
 # Working Notes
 
+## Projectile lifetime callback - 2026-12-22
+
+[Note 3636](WORKING_NOTES/3636-game-projectile-lifetime-20261222.md) records the conversion of func_151C1180 with 25 scheduling and register guards. All 5,529 converted functions match, and the complete US cartridge comparison passed. Of 522 assembly entries left, 474 are in Game, 47 in Init and one in Debugger.
+
 ## Segment callback return value - 2026-12-22
 
 [Note 3635](WORKING_NOTES/3635-game-segment-callback-return-20261222.md) corrects the three-argument callback used by func_151C1180. All 5,528 converted functions still match and the US cartridge comparison passed. The caller remains in progress.

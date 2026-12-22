@@ -317,7 +317,135 @@ s32 func_151C110C(struct15 *record, s32 *value, s32 *volume, s32 *pan,
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1180.s")
+typedef struct {
+    u8 pad[0x4F];
+    u8 flags;
+} TraceSurface151C1D5C;
+
+typedef struct {
+    s32 field0;
+    f32 distance;
+    struct17 hit;
+    struct17 hit2, hit3;
+    struct17 start;
+    struct17 direction;
+    Triangle151BFE84 triangle;
+    s16 field56;
+    u8 field58, collided, field5A, pad5B;
+    TraceSurface151C1D5C *surface;
+    u32 metadata;
+} Trace151C1D5C;
+
+typedef struct {
+    f32 height;
+    Triangle151BFE84 triangle;
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    TraceSurface151C1D5C *surface;
+} TraceCrossing151C1D5C;
+
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, Trace151C1D5C *, f32, s32, s32, s32, s32, s32, s32);
+
+typedef struct {
+    Trace151C1D5C trace;
+    f32 remaining, speed;
+    u8 *owner;
+    u8 filter[0x10];
+    u8 *attachment;
+    u8 *follower;
+    u8 pad88[0xA];
+    u8 mode, pad93;
+    f32 timer;
+    struct17 effectPosition;
+    u8 effectData[0x24];
+    u8 flags, padC9[3];
+    s32 context;
+} Projectile151C1180;
+
+extern f32 D_800BE9A4;
+extern s32 (*D_800E0930)(f32 *, f32 *, f32 *);
+void func_15055A2C(s32, f32, f32, f32, s32);
+void func_151C1654(struct17 *, struct17 *, void *, u8, struct17 *);
+void func_151ABE40(f32 *, void *, s32, u8, s32);
+
+typedef struct {
+    u8 pad[0x38];
+    struct17 position;
+    struct17 velocity;
+} ProjectileMotion151C1180;
+
+#define PROJECTILE_MOTION (*(ProjectileMotion151C1180 *)actor)
+
+/* Test the swept segment before advancing the projectile and its attachments. */
+s32 func_151C1180(u8 *actor) {
+    Projectile151C1180 *state = (Projectile151C1180 *)(actor + 0x170);
+    f32 length;
+    struct17 delta;
+    struct17 point;
+    Trace151C1D5C result;
+    u8 *attachment;
+
+    if (state->remaining < D_800BE9A4) {
+        length = state->speed * state->remaining;
+    } else {
+        length = state->speed * D_800BE9A4;
+    }
+    delta.unk0 = state->trace.direction.unk0 * length;
+    delta.unk4 = state->trace.direction.unk4 * length;
+    delta.unk8 = state->trace.direction.unk8 * length;
+    if (D_800E0930 != NULL && D_800E0930(&PROJECTILE_MOTION.position.unk0, &delta.unk0, &point.unk0)) {
+        func_15055A2C(0, point.unk0, point.unk4, point.unk8, 0);
+        func_151C1654(&point, &state->trace.direction, state->owner, state->mode, NULL);
+        func_151BFDA0(&point, &state->trace.direction, !(state->flags & 1), actor[0xC], actor[1]);
+        return 0;
+    }
+    if (length) {
+        func_15081690(state->owner, PROJECTILE_MOTION.position.unk0, PROJECTILE_MOTION.position.unk4,
+                      PROJECTILE_MOTION.position.unk8,
+                      delta.unk0, delta.unk4, delta.unk8, &result, length, 1, 0, 1, 3,
+                      (s32)state->filter, state->context);
+        if (result.collided >= 2) {
+            func_15055A2C(1, result.hit.unk0, result.hit.unk4, result.hit.unk8, 0);
+            func_151C1654(&result.hit, &state->trace.direction, state->owner, state->mode, NULL);
+            func_151C0098(&result.hit, (HeightActor71820 *)result.field0, !(state->flags & 1), actor[0xC], actor[1]);
+            return 0;
+        }
+    }
+    PROJECTILE_MOTION.position.unk0 += PROJECTILE_MOTION.velocity.unk0 * D_800BE9A4;
+    PROJECTILE_MOTION.position.unk4 += PROJECTILE_MOTION.velocity.unk4 * D_800BE9A4;
+    PROJECTILE_MOTION.position.unk8 += PROJECTILE_MOTION.velocity.unk8 * D_800BE9A4;
+    if ((state->flags & 1) && state->timer > 0.0f) {
+        state->timer -= D_800BE9A4;
+        if (state->timer <= 0.0f) {
+            func_151ABE40(&state->effectPosition.unk0, state->effectData, 2, actor[0xC], actor[1]);
+        }
+    }
+    state->remaining -= D_800BE9A4;
+    if (state->remaining <= 0.0f) {
+        if (state->trace.collided == 1) {
+            func_15055A2C(0, state->trace.hit.unk0, state->trace.hit.unk4, state->trace.hit.unk8, 0);
+            func_151C1654(&state->trace.hit, &state->trace.direction, state->owner, state->mode,
+                          (struct17 *)&state->trace.triangle);
+            func_151BFE84(&state->trace.triangle, &state->trace.hit, &PROJECTILE_MOTION.velocity,
+                          !(state->flags & 1), actor[0xC], actor[1]);
+        }
+        return 0;
+    }
+    attachment = state->attachment;
+    if (attachment != NULL) {
+        *(s16 *)(*(u8 **)(attachment + 0x14) + 0xE) = (s32)PROJECTILE_MOTION.position.unk0;
+        *(s16 *)(*(u8 **)(attachment + 0x14) + 0x10) = (s32)PROJECTILE_MOTION.position.unk4;
+        *(s16 *)(*(u8 **)(attachment + 0x14) + 0x12) = (s32)PROJECTILE_MOTION.position.unk8;
+    }
+    if (state->follower != NULL) {
+        *(struct17 *)(state->follower + 0x40) = PROJECTILE_MOTION.position;
+    }
+    return 1;
+}
+
+#undef PROJECTILE_MOTION
 
 typedef struct {
     u8 pad0[0x80];
@@ -443,37 +571,6 @@ void func_151C1860(struct17 *point, u8 slot, s32 context) {
 void func_151C1940(s32 arg0, s32 arg1, s32 *arg2) {
     func_151C02E4(arg0, arg1, arg2[0], &arg2[1]);
 }
-
-typedef struct {
-    u8 pad[0x4F];
-    u8 flags;
-} TraceSurface151C1D5C;
-
-typedef struct {
-    s32 field0;
-    f32 distance;
-    struct17 hit;
-    struct17 hit2, hit3;
-    struct17 start;
-    struct17 direction;
-    Triangle151BFE84 triangle;
-    s16 field56;
-    u8 field58, collided, field5A, pad5B;
-    TraceSurface151C1D5C *surface;
-    u32 metadata;
-} Trace151C1D5C;
-
-typedef struct {
-    f32 height;
-    Triangle151BFE84 triangle;
-    s16 pad16;
-    u32 metadata;
-    u8 flags, state;
-    u16 pad1E;
-    TraceSurface151C1D5C *surface;
-} TraceCrossing151C1D5C;
-
-void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, Trace151C1D5C *, f32, s32, s32, s32, s32, s32, s32);
 
 void func_151C1D5C(u8 *owner, struct17 *start, struct17 *direction, Trace151C1D5C *trace,
                    f32 radius, s32 arg5, s32 arg6, s32 arg7, s8 arg8, s32 arg9,
