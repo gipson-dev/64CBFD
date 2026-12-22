@@ -1,5 +1,9 @@
 # Documentation
 
+## Three direct Game conversions and US cartridge match - 2026-12-22
+
+[Note 3627](WORKING_NOTES/3627-game-point-effect-wrappers-20261222.md) records three guard-free conversions and a complete 67,108,864-byte US cartridge comparison. All 5,513 converted functions match retail, including 4,840 in Game. The 538 remaining assembly entries include 490 Game, 47 Init and one Debugger.
+
 ## All converted functions match retail - 2026-12-22
 
 [Note 3625](WORKING_NOTES/3625-game-state-one-actor-update-match-20261222.md) records the guarded match for `func_1504CB98`. The US production recount reached **5,510 / 5,510** linked matches, including 4,837 / 4,837 in Game, with zero address drift. The remaining 541 assembly functions need classification before further conversion. These counts cover converted functions only. Earlier entries below describe previous checkpoints.

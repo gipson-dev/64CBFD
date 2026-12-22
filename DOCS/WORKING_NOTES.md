@@ -1,5 +1,9 @@
 # Working Notes
 
+## Three direct Game conversions and US cartridge match - 2026-12-22
+
+[Note 3627](WORKING_NOTES/3627-game-point-effect-wrappers-20261222.md) records three guard-free conversions and a complete 67,108,864-byte US cartridge comparison. All 5,513 converted functions match retail, including 4,840 in Game. The 538 remaining assembly entries include 490 Game, 47 Init and one Debugger.
+
 [Note 3626](WORKING_NOTES/3626-assembly-inventory-20261222.md) audits all 541 assembly entries before the next Game conversions.
 
 ## All converted functions match retail - 2026-12-22

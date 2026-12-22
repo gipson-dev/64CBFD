@@ -6,7 +6,8 @@ void func_151D5404(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s
 extern u8 D_800AA954[];
 extern u8 D_800AA958[][12];
 
-/* Non-matching placeholders for the text-only asm slice asm/1ED0F0.s. */
+s32 func_150ADA20(void);
+void func_150E83AC(u8 *position, s16 id, u8 slot, s32 context);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151BFC40.s")
 
@@ -45,11 +46,20 @@ s32 func_151C02E4(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C04F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C05A4.s")
+/* Submit the five-count point effect with the supplied slot and context. */
+void func_151C05A4(u8 *position, u8 slot, s32 context) {
+    func_151D5334(position, 800.0f, 2000.0f, 0.0005f, 5, slot, context);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C05F0.s")
+/* Use the paired 15/20 preset with the same distance parameters. */
+void func_151C05F0(u8 *position, u8 slot, s32 context) {
+    func_151D5404(position, 800.0f, 2000.0f, 0.0005f, 15, 20, slot, context);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0644.s")
+/* Use the unsigned draw to select an ID in the inclusive range 120..181. */
+void func_151C0644(u8 *position, u8 slot, s32 context) {
+    func_150E83AC(position, (s16)((u32)func_150ADA20() % 62 + 120), slot, context);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0698.s")
 
