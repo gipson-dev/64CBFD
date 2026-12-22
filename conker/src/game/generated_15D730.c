@@ -673,7 +673,21 @@ void func_15131D4C(s32 arg0, u8 arg1) {
     func_15169260(&tmp, 3, arg0, arg1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_15D730/func_15131D9C.s")
+typedef struct {
+    u8 phases[2];
+    s8 rates[2];
+    f32 base;
+    f32 amplitudes[2];
+} ScaleMotion15131D9C;
+
+/* Advance both scale phases and keep the particle active. */
+s32 func_15131D9C(Particle151303EC *particle, Vec151303EC *previous) {
+    ScaleMotion15131D9C *motion = (ScaleMotion15131D9C *)((u8 *)particle + 0xA8);
+
+    func_15131C84(motion->phases, motion->rates, motion->base, motion->amplitudes,
+                  &particle->width, &particle->height);
+    return 1;
+}
 
 /* Update the paired scale, curve byte, and bounded timer. */
 s32 func_15131DEC(u8 *record, s32 event) {

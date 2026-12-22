@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Particle scale callback - 2026-12-22
+
+[Note 3641](WORKING_NOTES/3641-game-particle-scale-callback-20261222.md) records the final compiler-only conversion in generated_15D730.c. All 5,539 converted functions and the complete US ROM match retail. The 512 assembly entries comprise 464 Game, 47 Init and one Debugger.
+
 ## Phase particle creation and allocation - 2026-12-22
 
 [Note 3640](WORKING_NOTES/3640-game-phase-particle-creation-20261222.md) records two compiler-only Game matches. All 5,538 converted functions and the complete US ROM match retail. The 513 assembly entries comprise 465 Game, 47 Init and one Debugger.
