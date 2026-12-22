@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Trail point accessor - 2026-12-22
+
+[Note 3745](WORKING_NOTES/3745-game-trail-points-guard-removal-20261222.md) records the removal of the last guard from func_151061EC. All 5,688 converted functions match retail, including 3,982 with no CSV entries. The complete US ROM remains identical.
+
 ## Marker tint - 2026-12-22
 
 [Note 3744](WORKING_NOTES/3744-game-marker-tint-20261222.md) records the relocation bindings for func_151CBC60. All 5,688 converted functions and the complete US ROM match retail. The 363 assembly entries comprise 315 Game, 47 Init and one Debugger.

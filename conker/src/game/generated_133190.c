@@ -175,11 +175,12 @@ MapTrailSegment133190 *func_151061E0(void *record) {
     return (MapTrailSegment133190 *)((u8 *)record + 0x88);
 }
 
-// Matched with guarded commutative-add normalization.
-u8 *func_151061EC(u8 *arg0) {
-    s32 temp_v1 = *(s32 *) (arg0 + 0x48);
+/* The point array follows the variable-length trail segments. */
+u8 *func_151061EC(u8 *record) {
+    u32 segmentBytes = ((MapTrailRecord133190 *)record)->packet.pieces;
 
-    return arg0 + temp_v1 * 0x34 + 0x88;
+    segmentBytes *= sizeof(MapTrailSegment133190);
+    return record + segmentBytes + 0x88;
 }
 
 f32 func_151064B4(f32);
