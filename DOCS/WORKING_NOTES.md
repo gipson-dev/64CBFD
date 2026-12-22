@@ -1,5 +1,9 @@
 # Working Notes
 
+## Projectile spawn investigation - 2026-12-22
+
+[Note 3637](WORKING_NOTES/3637-game-projectile-spawn-investigation-20261222.md) records 2,160 paired executions of the private func_151C0698 candidate. The stack frame matches, but instruction placement and local offsets still differ. Production stays at 5,529 converted functions and 522 assembly entries.
+
 ## Projectile lifetime callback - 2026-12-22
 
 [Note 3636](WORKING_NOTES/3636-game-projectile-lifetime-20261222.md) records the conversion of func_151C1180 with 25 scheduling and register guards. All 5,529 converted functions match, and the complete US cartridge comparison passed. Of 522 assembly entries left, 474 are in Game, 47 in Init and one in Debugger.
