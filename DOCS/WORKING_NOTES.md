@@ -1,5 +1,9 @@
 # Working Notes
 
+## Point and surface emitter bases - 2026-12-22
+
+[Note 3657](WORKING_NOTES/3657-game-point-and-surface-emitter-bases-20261222.md) records two direct C matches. All 5,575 converted functions and the complete US ROM match retail. The 476 assembly entries comprise 428 Game, 47 Init and one Debugger.
+
 ## Motion vector lookup and attachment position - 2026-12-22
 
 [Note 3656](WORKING_NOTES/3656-game-motion-vector-and-attachment-position-20261222.md) records two direct C matches. All 5,573 converted functions and the complete US ROM match retail. The 478 assembly entries comprise 430 Game, 47 Init and one Debugger. The trial for func_151A6BD8 still advances loop counters early and remains private.

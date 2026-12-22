@@ -102,9 +102,53 @@ void func_1514F808(f32 *basis, f32 scale, f32 *output) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_1514F8F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_1514FB98.s")
+typedef struct {
+    struct17 direction;
+    f32 radius;
+    u8 body[0x54];
+} PointEmitter17CAF0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_1514FBFC.s")
+void func_1514F8F8(void *, struct17 *, struct17 *, struct17 *, f32, u8, s32);
+
+/* Skip emission when the direction cannot supply a tangent basis. */
+void func_1514FB98(PointEmitter17CAF0 *emitter, u8 slot, s32 context) {
+    struct17 tangent;
+    struct17 bitangent;
+
+    if (func_15146078(&emitter->direction, &tangent, &bitangent)) {
+        func_1514F8F8(emitter->body, &emitter->direction, &tangent, &bitangent,
+                      emitter->radius, slot, context);
+    }
+}
+
+typedef struct {
+    struct17 direction;
+    s16 triangle[9];
+    f32 radius;
+    u8 body[0x54];
+} SurfaceEmitter17CAF0;
+
+/* Orient the normalized face normal toward the supplied direction. */
+void func_1514FBFC(SurfaceEmitter17CAF0 *emitter, u8 slot, s32 context) {
+    struct17 first;
+    f32 firstLength, firstReciprocal;
+    struct17 second;
+    f32 secondLength, secondReciprocal;
+    struct17 normal;
+    f32 normalLength, normalReciprocal;
+
+    if (func_15144E80(emitter->triangle, (f32 *)&first, (f32 *)&second, (f32 *)&normal)) {
+        func_15145128(&first, &first, &firstLength, &firstReciprocal);
+        func_15145128(&second, &second, &secondLength, &secondReciprocal);
+        func_15145128(&normal, &normal, &normalLength, &normalReciprocal);
+        if (func_15144A74((f32 *)&normal, (f32 *)&emitter->direction) < 0.0f) {
+            normal.unk0 = -normal.unk0;
+            normal.unk4 = -normal.unk4;
+            normal.unk8 = -normal.unk8;
+        }
+        func_1514F8F8(emitter->body, &normal, &first, &second, emitter->radius, slot, context);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_1514FCE8.s")
 
