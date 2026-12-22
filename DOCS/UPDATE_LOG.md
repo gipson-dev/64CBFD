@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor-scaled point effect - 2026-12-22
+
+[Note 3683](WORKING_NOTES/3683-game-actor-scaled-point-effect-20261222.md) records the direct match for func_15107B78. All 5,617 converted functions and the complete US ROM match retail. The 434 assembly entries comprise 386 Game, 47 Init and one Debugger.
+
 ## Particle fade and secondary effect - 2026-12-22
 
 [Note 3682](WORKING_NOTES/3682-game-particle-fade-and-secondary-effect-20261222.md) records the direct match for func_151A2960. All 5,616 converted functions and the complete US ROM match retail. The 435 assembly entries comprise 387 Game, 47 Init and one Debugger.

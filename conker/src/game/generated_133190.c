@@ -610,7 +610,25 @@ void func_15107AE0(const f32 start[3], const f32 end[3], f32 first[3], f32 secon
     second[2] = start[2] + dz * secondFraction;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_133190/func_15107B78.s")
+void func_151C329C(vertex *, u8, s32);
+
+/* Project a point about the actor using its vertical scale. */
+void func_15107B78(struct127 *actor, s16 yaw, s16 pitch, u8 slot, s32 context) {
+    vertex point;
+    struct17 origin;
+    f32 radius;
+    f32 otherScale;
+
+    if (actor->unk1D4 != NULL) {
+        func_1515C244(actor, &origin, &radius, &otherScale);
+        func_15143794(yaw, pitch, radius, &point);
+        point.y *= actor->unkF0;
+        point.x += origin.unk0;
+        point.y += origin.unk4;
+        point.z += origin.unk8;
+        func_151C329C(&point, slot, context);
+    }
+}
 
 typedef struct {
     struct127 *actor;
