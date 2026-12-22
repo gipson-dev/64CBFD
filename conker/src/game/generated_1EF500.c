@@ -89,7 +89,36 @@ void func_151C4510(u8 *arg0, f32 *arg1, f32 arg2) {
     *(f32 *) (arg0 + 0x3C) = z + arg1[3] * arg2;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C455C.s")
+typedef struct {
+    u8 flags, reserved01[0x2F];
+    u8 position[0x54];
+    u8 *linked;
+    u8 reserved88[4];
+    f32 remaining;
+    u8 reserved90[0xC];
+    s8 callback;
+} Effect1EF500;
+
+extern void (*D_800E0940)(void *, s32);
+extern u8 *D_800DBEF4;
+extern void (*D_8008FBD0[])(void *);
+
+/* Run the configured callbacks when the effect timer expires. */
+s32 func_151C455C(void *owner, Effect1EF500 *effect, f32 elapsed) {
+    s32 active = 1;
+
+    effect->remaining -= elapsed;
+    if (effect->remaining <= 0.0f) {
+        if (D_800E0940 && (effect->flags & 1) && effect->linked) {
+            D_800E0940(effect->position, (effect->linked - D_800DBEF4) / 0xA0);
+        }
+        if ((effect->flags & 2) && effect->callback != -1) {
+            D_8008FBD0[effect->callback](owner);
+        }
+        active = 0;
+    }
+    return active;
+}
 
 #include "structs.h"
 extern s32 D_800BE9E4;

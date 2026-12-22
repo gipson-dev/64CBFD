@@ -1,5 +1,9 @@
 # Documentation
 
+## Effect expiration - 2026-12-22
+
+[Note 3713](WORKING_NOTES/3713-game-effect-expiration-20261222.md) records the direct match for func_151C455C. All 5,656 converted functions and the complete US ROM match retail. The 395 assembly entries comprise 347 Game, 47 Init and one Debugger.
+
 ## Rumble timing and camera mask - 2026-12-22
 
 [Note 3712](WORKING_NOTES/3712-game-rumble-and-camera-mask-20261222.md) records direct matches for func_1501C010, func_1501C0F0 and func_150FC368. All 5,655 converted functions and the complete US ROM match retail. The 396 assembly entries comprise 348 Game, 47 Init and one Debugger.
