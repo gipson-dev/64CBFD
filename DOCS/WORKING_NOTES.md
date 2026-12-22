@@ -1,5 +1,9 @@
 # Working Notes
 
+## Pending actor actions - 2026-12-22
+
+[Note 3663](WORKING_NOTES/3663-game-pending-action-dispatch-20261222.md) records the C conversion of func_150636F0 with two jump-table relocation bindings. All 5,583 converted functions and the complete US ROM match retail. The 468 assembly entries comprise 420 Game, 47 Init and one Debugger.
+
 ## Actor steering - 2026-12-22
 
 [Note 3662](WORKING_NOTES/3662-game-actor-steering-20261222.md) records the direct C match for func_15063A38. All 5,582 converted functions and the complete US ROM match retail. The 469 assembly entries comprise 421 Game, 47 Init and one Debugger.

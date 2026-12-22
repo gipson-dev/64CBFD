@@ -92904,3 +92904,5 @@ generated_1ED0F0,func_151C1180,0x37C,0x8C4A0014,0x8C6A0014,-,-,Keep attachment p
 generated_1ED0F0,func_151C1180,0x394,0x8C4D0014,0x8C6D0014,-,-,Keep attachment pointer in v1 through coordinate stores,,,false
 generated_142560,func_1511DD98,0x044,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A3218_game,Bind scene sound selection to its 54 retail jump table entries,,,false
 generated_142560,func_1511DD98,0x04C,0x8C39012C,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A3218_game,Bind scene sound selection to its 54 retail jump table entries,,,false
+generated_90840,func_150636F0,0xF0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800996D8_game,Bind the 46-entry pending action table,,,false
+generated_90840,func_150636F0,0xF8,0x8C2B0138,0x8C2B0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800996D8_game,Bind the 46-entry pending action table,,,false
