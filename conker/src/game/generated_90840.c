@@ -428,7 +428,18 @@ void func_150642AC(struct127 *actor, u32 flags, f32 height, s32 force, s32 resul
 }
 #undef PLAYER
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_150649A0.s")
+/* Copy the animation frame, clamping it to the destination sequence. */
+void func_150649A0(s32 from, s32 to) {
+    struct197 *dst = D_800CC2D0[to].unk2D0;
+    struct197 *src = D_800CC2D0[from].unk2D0;
+
+    if (dst != NULL && src != NULL) {
+        dst->unk8 = src->unk8;
+        if (dst->unk8 >= dst->unk18) {
+            dst->unk8 = dst->unk18 - 1.0f;
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15064A14.s")
 

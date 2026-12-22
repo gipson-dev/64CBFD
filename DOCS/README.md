@@ -1,5 +1,9 @@
 # Documentation
 
+## Animation frame copy - 2026-12-22
+
+[Note 3726](WORKING_NOTES/3726-game-animation-frame-copy-20261222.md) records the direct match for func_150649A0. All 5,670 converted functions and the complete US ROM match retail. The 381 assembly entries comprise 333 Game, 47 Init and one Debugger.
+
 ## Actor state lookup - 2026-12-22
 
 [Note 3725](WORKING_NOTES/3725-game-actor-state-lookup-20261222.md) records the direct match for func_1505EEB0. All 5,669 converted functions and the complete US ROM match retail. The 382 assembly entries comprise 334 Game, 47 Init and one Debugger.
