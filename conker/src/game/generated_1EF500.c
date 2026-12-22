@@ -208,6 +208,30 @@ void func_151C4820(struct260 *record) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C4AB0.s")
+typedef struct {
+    u8 reserved[0x90];
+    void *target;
+    u8 index;
+} EffectLink;
+typedef struct {
+    void *first, *second;
+    u8 firstIndex, secondIndex;
+} EffectLinkSwap;
+
+/* Follow the opposite endpoint and copy its corresponding index. */
+void func_151C4AB0(void *actor, s32 eventAddress, u8 command) {
+    EffectLinkSwap *event = (EffectLinkSwap *)eventAddress;
+    EffectLink *link = (EffectLink *)((u8 *)actor + 0x110);
+
+    if (command == 0x2D) {
+        if (link->target == event->first) {
+            link->target = event->second;
+            link->index = event->secondIndex;
+        } else if (link->target == event->second) {
+            link->target = event->first;
+            link->index = event->firstIndex;
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C4B0C.s")

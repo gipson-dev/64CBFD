@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor endpoint swap - 2026-12-22
+
+[Note 3689](WORKING_NOTES/3689-game-actor-endpoint-swap-20261222.md) records the direct match for func_151C4AB0. All 5,624 converted functions and the complete US ROM match retail. The 427 assembly entries comprise 379 Game, 47 Init and one Debugger.
+
 ## View effect reset - 2026-12-22
 
 [Note 3688](WORKING_NOTES/3688-game-view-effect-reset-20261222.md) records the direct match for func_151CB918. All 5,623 converted functions and the complete US ROM match retail. The 428 assembly entries comprise 380 Game, 47 Init and one Debugger.
