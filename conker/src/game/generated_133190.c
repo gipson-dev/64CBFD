@@ -356,7 +356,50 @@ void func_15106F50(u8 *arg0, s32 arg1, u8 arg2) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_133190/func_15106F98.s")
+typedef struct {
+    f32 parameters[5];
+    s16 duration, zero16, step, enabled, count;
+    u16 reserved1E;
+    s32 kind, mode;
+    u8 red, green, blue, alpha, state;
+    u8 reserved2D[3];
+} EdgePacket15106F98;
+
+typedef struct {
+    s32 count, value04, value08;
+    MapTrailPoint133190 *points;
+    EdgePacket15106F98 packet;
+    u8 mode, reserved41[3];
+} EdgeState15106F98;
+
+void *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
+void func_151070F8(void *, s16, s16, f32);
+
+/* A depth of n produces 2^n segments sharing their endpoints. */
+void *func_15106F98(MapTrailPoint133190 *first, MapTrailPoint133190 *last, s32 depth,
+                    EdgePacket15106F98 *packet, f32 width, u8 mode, u8 slot, s32 context) {
+    u8 *effect;
+    EdgeState15106F98 state;
+    EdgeState15106F98 *edge;
+
+    state.count = (1 << depth) + 1;
+    state.value08 = 0;
+    state.value04 = 0;
+    state.packet = *packet;
+    state.mode = mode;
+    effect = func_15149130(0, -1, 0x3E, -1, 0, 0x30,
+                           0x48 + state.count * sizeof(MapTrailPoint133190), slot, context);
+    if (effect != NULL) {
+        edge = (EdgeState15106F98 *)(effect + 0x28);
+        memcpy(edge, &state, sizeof(state));
+        /* The point array starts four bytes beyond the copied state. */
+        edge->points = (MapTrailPoint133190 *)((u8 *)edge + 0x48);
+        edge->points[0] = *first;
+        edge->points[state.count - 1] = *last;
+        func_151070F8(effect, 0, state.count - 1, width);
+    }
+    return effect;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_133190/func_151070F8.s")
 

@@ -1,5 +1,9 @@
 # Update Log
 
+## Subdivided edge constructor - 2026-12-22
+
+[Note 3747](WORKING_NOTES/3747-game-subdivided-edge-constructor-20261222.md) records the direct match for func_15106F98. All 5,689 converted functions and the complete US ROM match retail. The 362 assembly entries comprise 314 Game, 47 Init and one Debugger.
+
 ## Vector dot product - 2026-12-22
 
 [Note 3746](WORKING_NOTES/3746-game-vector-dot-product-guard-removal-20261222.md) records the removal of the last guard from func_15144A74. All 5,688 converted functions match retail, including 3,983 with no CSV entries. The complete US ROM remains identical.
