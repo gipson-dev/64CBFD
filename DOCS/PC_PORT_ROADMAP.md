@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Linked actor cleanup and timer callback - 2026-12-22
+
+[Note 3678](WORKING_NOTES/3678-game-linked-actor-cleanup-and-timer-callback-20261222.md) records the direct matches for func_150D4C2C and func_150D4CC4. All 5,609 converted functions and the complete US ROM match retail. The 442 assembly entries comprise 394 Game, 47 Init and one Debugger.
+
 ## Linked coordinate request - 2026-12-22
 
 [Note 3677](WORKING_NOTES/3677-game-linked-coordinate-request-20261222.md) records the direct match for func_151B8668. All 5,607 converted functions and the complete US ROM match retail. The 444 assembly entries comprise 396 Game, 47 Init and one Debugger.
