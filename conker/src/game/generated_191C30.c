@@ -1,11 +1,50 @@
 #include <ultra64.h>
+#include <string.h>
+#include "structs.h"
 f32 func_15165BB0(u8 *, f32 *, f32, f32, f32);
 
 /* Non-matching placeholders for the text-only asm slice asm/191C30.s. */
 
 extern u8 D_800DCDE0[];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_191C30/func_15164780.s")
+extern struct108 *D_800DBFF0;
+void *func_15167A68(s32, s32, s32, s32, u8, u8);
+
+typedef struct {
+    u8 header[0x10];
+    u8 descriptor[0x38];
+    f32 values[6];
+    u8 enabled[6];
+    u8 pad66[2];
+} Effect15164780;
+
+/* Reserve the caller's trailing data after the six-channel effect header. */
+Effect15164780 *func_15164780(u8 *descriptor, s32 extra, u8 slot, s32 row) {
+    Effect15164780 *effect;
+    struct108 *view = descriptor[6] + D_800DBFF0;
+
+    if (view->unk3D0 != NULL && view->unk3D0->unk31C != NULL && view->unk3D0->unk31C->unk198 != 0) {
+        return NULL;
+    }
+    effect = func_15167A68(0x39, row, extra + 0x68, 1, slot, 1);
+    if (effect == NULL) {
+        return NULL;
+    }
+    memcpy(effect->descriptor, descriptor, 0x38);
+    effect->enabled[0] = 1;
+    effect->enabled[1] = 1;
+    effect->enabled[2] = 1;
+    effect->enabled[3] = 1;
+    effect->enabled[4] = 1;
+    effect->enabled[5] = 1;
+    effect->values[0] = 0.0f;
+    effect->values[1] = 0.0f;
+    effect->values[2] = 0.0f;
+    effect->values[3] = 0.0f;
+    effect->values[4] = 0.0f;
+    effect->values[5] = 0.0f;
+    return effect;
+}
 
 void func_15164888(u8 *arg0) {
     arg0[0x10] |= 2;

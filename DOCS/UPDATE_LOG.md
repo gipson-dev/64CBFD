@@ -1,5 +1,9 @@
 # Update Log
 
+## Effect allocation - 2026-12-22
+
+[Note 3722](WORKING_NOTES/3722-game-effect-allocation-20261222.md) records the direct match for func_15164780. All 5,666 converted functions and the complete US ROM match retail. The 385 assembly entries comprise 337 Game, 47 Init and one Debugger.
+
 ## Side-dependent joint effect - 2026-12-22
 
 [Note 3721](WORKING_NOTES/3721-game-side-joint-effect-20261222.md) records the direct match for func_151C6D70. All 5,665 converted functions and the complete US ROM match retail. The 386 assembly entries comprise 338 Game, 47 Init and one Debugger.
