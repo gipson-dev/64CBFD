@@ -459,9 +459,43 @@ void func_151AB1C4(u8 *owner) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB6B8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB788.s")
+void func_100111C8(u16 handle);
+void func_151346EC(struct102 *);
+void func_1513470C(struct102 *);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB7D8.s")
+typedef struct {
+    u8 pad00[0x1C];
+    struct102 *link;
+} SoundOwnerPayload;
+
+typedef struct {
+    u8 *owner;
+    u8 pad04[2];
+    u16 handle;
+} ActorSoundPayload;
+
+/* Keep the original owner payload across the optional sound stop. */
+void func_151AB788(struct102 *actor) {
+    ActorSoundPayload *sound = (ActorSoundPayload *)((u8 *)actor + 0x58);
+    SoundOwnerPayload *owner = (SoundOwnerPayload *)(sound->owner + 0x58);
+
+    if (sound->handle) {
+        func_100111C8(sound->handle);
+    }
+    owner->link = NULL;
+    func_151346EC(actor);
+}
+
+void func_151AB7D8(struct102 *actor) {
+    ActorSoundPayload *sound = (ActorSoundPayload *)((u8 *)actor + 0x58);
+    SoundOwnerPayload *owner = (SoundOwnerPayload *)(sound->owner + 0x58);
+
+    if (sound->handle) {
+        func_100111C8(sound->handle);
+    }
+    owner->link = NULL;
+    func_1513470C(actor);
+}
 
 void func_151AB828(u8 *arg0) {
     func_15141DA4(*(s32 *) (arg0 + 0x18), 0, 4);

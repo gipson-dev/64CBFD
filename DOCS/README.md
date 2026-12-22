@@ -1,5 +1,9 @@
 # Documentation
 
+## Sound owner cleanup - 2026-12-22
+
+[Note 3648](WORKING_NOTES/3648-game-sound-owner-cleanup-20261222.md) records two direct C matches for sound owner cleanup. All 5,553 converted functions and the complete US ROM match retail. The 498 assembly entries comprise 450 Game, 47 Init and one Debugger.
+
 ## Sound position callback - 2026-12-22
 
 [Note 3647](WORKING_NOTES/3647-game-sound-position-callback-20261222.md) records the direct C match for func_15114CC4. All 5,551 converted functions and the complete US ROM match retail. The 500 assembly entries comprise 452 Game, 47 Init and one Debugger.
