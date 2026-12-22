@@ -1,5 +1,9 @@
 # Documentation
 
+## Entry fade and phase - 2026-12-22
+
+[Note 3707](WORKING_NOTES/3707-game-entry-fade-and-phase-20261222.md) records the direct match for func_151D275C. All 5,648 converted functions and the complete US ROM match retail. The 403 assembly entries comprise 355 Game, 47 Init and one Debugger.
+
 ## Trail emitter modes - 2026-12-22
 
 [Note 3706](WORKING_NOTES/3706-game-trail-emitter-modes-20261222.md) records the direct matches for func_151C5E74 and func_15137E60. All 5,647 converted functions and the complete US ROM match retail. The 404 assembly entries comprise 356 Game, 47 Init and one Debugger.

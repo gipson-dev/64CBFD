@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 extern u8 *D_800DD0E0;
 
 /* Non-matching placeholders for the text-only asm slice asm/1FFB70.s. */
@@ -38,6 +39,30 @@ s16 arg0;
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1FFB70/func_151D275C.s")
+extern s32 D_800BE9E4;
+void func_1516972C(struct102 *);
+
+/* Advance the entry fade and cycle its phase until it leaves the active range. */
+void func_151D275C(Entry1FFB70 *entry) {
+    entry->field0E += D_800BE9E4 * entry->state;
+    if (entry->state > 0 && entry->field0E > 236) {
+        entry->field14 = (u32)(296 - entry->field0E) << 2;
+        if (entry->field14 < 0) {
+            entry->field14 = 0;
+        }
+    } else {
+        entry->field14 = entry->field0E * 2;
+    }
+    if (entry->field14 >= 128) {
+        entry->field14 = 128;
+    }
+    entry->field12++;
+    if (entry->field12 >= 256) {
+        entry->field12 -= 256;
+    }
+    if (entry->field0E > 300 || entry->field0E < 0) {
+        func_1516972C((struct102 *)entry);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1FFB70/func_151D2830.s")
