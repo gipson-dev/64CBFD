@@ -131,7 +131,25 @@ void func_151C56A4(f32 *position, u8 kind, s32 mode) {
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F2730/func_151C577C.s")
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F2730/func_151C5E74.s")
+void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
+                   f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                    f32, f32, u8, s32, u8, u8, u8, s32);
+
+/* Interpolate the trail sample and submit the variant with mode 1. */
+void func_151C5E74(f32 *position, f32 *direction, f32 *positionStep,
+                   f32 *directionStep, f32 time, u8 *trail) {
+    f32 sample[3], axis[3], velocity[3];
+    f32 angle;
+    s16 lifetime;
+    u8 alpha;
+    f32 scale;
+
+    func_15137F30(position, direction, positionStep, directionStep, time,
+                  trail, sample, axis, velocity, &angle, &lifetime, &alpha, &scale);
+    func_151D9014(sample, velocity, 1, angle, lifetime, alpha, scale, 0,
+                  1.0f, 1.0f, 1, 0, 1, 0, trail[0xC], trail[1]);
+}
 
 
 typedef struct { f32 x, y, z; } Point151C5F44;

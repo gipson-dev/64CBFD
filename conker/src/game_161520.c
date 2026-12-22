@@ -59,7 +59,6 @@ void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 red
 s32 func_15136F50();
 s32 func_15137610();
 s32 func_15137C64();
-s32 func_15137E60();
 void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
     f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
 void func_15138120(struct102 *, s32, u8);
@@ -829,9 +828,23 @@ s32 func_15137E10(struct102 *arg0) {
     arg0->unk74 = (func_150ADA68() * 50.0f + 580.0f) * D_800A4828;
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137E60.s. */
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                    f32, f32, u8, s32, u8, u8, u8, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15137E60.s")
+/* Interpolate the trail sample and submit the variant with mode 0. */
+void func_15137E60(Position161520 *position, Position161520 *direction, Position161520 *positionStep,
+                   Position161520 *directionStep, f32 time, Trail161520 *trail) {
+    f32 sample[3], axis[3], velocity[3];
+    f32 angle;
+    s16 lifetime;
+    u8 alpha;
+    f32 scale;
+
+    func_15137F30(&position->x, &direction->x, &positionStep->x, &directionStep->x, time,
+                  trail, sample, axis, velocity, &angle, &lifetime, &alpha, &scale);
+    func_151D9014(sample, velocity, 0, angle, lifetime, alpha, scale, 0,
+                  1.0f, 1.0f, 1, 0, 1, 0, trail->header[0xC], trail->header[1]);
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137F30.s. */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15137F30.s")

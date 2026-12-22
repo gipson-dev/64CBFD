@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Trail emitter modes - 2026-12-22
+
+[Note 3706](WORKING_NOTES/3706-game-trail-emitter-modes-20261222.md) records the direct matches for func_151C5E74 and func_15137E60. All 5,647 converted functions and the complete US ROM match retail. The 404 assembly entries comprise 356 Game, 47 Init and one Debugger.
+
 ## Camera axis and bounce sound - 2026-12-22
 
 [Note 3705](WORKING_NOTES/3705-game-camera-axis-and-bounce-sound-20261222.md) records the direct matches for func_151CC77C and func_15133D20. All 5,645 converted functions and the complete US ROM match retail. The 406 assembly entries comprise 358 Game, 47 Init and one Debugger.
