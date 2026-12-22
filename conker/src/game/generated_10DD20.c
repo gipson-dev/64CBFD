@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 /* Local view of the 0x32C-byte actor; unknown fields retain their offsets. */
 typedef struct TimedMotionActor {
@@ -69,11 +70,11 @@ void func_151D3FF4(f32 *, u8, s32);
 void func_150E83AC(f32 *, s16, u8, s32);
 u8 *func_151541B8(f32 *, f32, f32, f32, f32, u8, s32);
 s32 func_15136C3C(TimedMotionActor *, u8, u8, u8, u8, u8, u8, s32);
-void func_151D40D4(f32 *, f32 *, void *, void *, s32, s32, s32, s32);
+void func_151D40D4(struct17 *, struct17 *, void *, void *, struct17 *, s32, s32, s32);
 
 /* Place the burst above the actor and anchor its surface effects to a flagged hit. */
 void func_150E0870(TimedMotionActor *actor, u8 slot, s32 context) {
-    f32 position[3];
+    union { f32 coords[3]; struct17 point; } burst;
     f32 contact[3];
     u8 hit;
     f32 probe[3];
@@ -84,15 +85,15 @@ void func_150E0870(TimedMotionActor *actor, u8 slot, s32 context) {
             func_10010630(699, actor, 32767, 1000, 2000);
             func_10010630(698, actor, 32767, 1000, 2000);
         }
-        position[0] = actor->x;
-        position[1] = actor->y + 20.0f;
-        position[2] = actor->z;
+        burst.coords[0] = actor->x;
+        burst.coords[1] = actor->y + 20.0f;
+        burst.coords[2] = actor->z;
         hit = 0;
-        probe[0] = position[0];
-        probe[1] = position[1] + 100.0f;
-        probe[2] = position[2];
+        probe[0] = burst.coords[0];
+        probe[1] = burst.coords[1] + 100.0f;
+        probe[2] = burst.coords[2];
         func_1504715C(&result, actor);
-        if (func_15046C80(probe, 0, position[1] - 200.0f, &result) && (result.flags & 1)) {
+        if (func_15046C80(probe, 0, burst.coords[1] - 200.0f, &result) && (result.flags & 1)) {
             contact[0] = probe[0];
             contact[1] = result.height;
             contact[2] = probe[2];
@@ -110,24 +111,24 @@ void func_150E0870(TimedMotionActor *actor, u8 slot, s32 context) {
             }
 #endif
         }
-        func_151D5404(position, 506.0f, 1013.0f, 0.0009871669f, 15, 20, slot, context);
-        func_151D5334(position, 506.0f, 1013.0f, 0.0009871669f, 5, slot, context);
-        func_151D5514(position, slot, context);
-        func_151D3FF4(position, slot, context);
-        func_150E83AC(hit ? contact : position, func_150ADA20() % 62 + 120, slot, context);
+        func_151D5404(burst.coords, 506.0f, 1013.0f, 0.0009871669f, 15, 20, slot, context);
+        func_151D5334(burst.coords, 506.0f, 1013.0f, 0.0009871669f, 5, slot, context);
+        func_151D5514(burst.coords, slot, context);
+        func_151D3FF4(burst.coords, slot, context);
+        func_150E83AC(hit ? contact : burst.coords, func_150ADA20() % 62 + 120, slot, context);
         /* Preserve IDO draw order on hosts with different argument evaluation order. */
 #if defined(__sgi) && !defined(__GNUC__)
-        func_151541B8(position, func_150ADA68() * 4.0f + 12.0f, 1.640999913f, func_150ADA20() % 56 + 200,
+        func_151541B8(burst.coords, func_150ADA68() * 4.0f + 12.0f, 1.640999913f, func_150ADA20() % 56 + 200,
                       0.0f, slot, context);
 #else
         {
             f32 sample = func_150ADA68();
-            func_151541B8(position, sample * 4.0f + 12.0f, 1.640999913f, func_150ADA20() % 56 + 200,
+            func_151541B8(burst.coords, sample * 4.0f + 12.0f, 1.640999913f, func_150ADA20() % 56 + 200,
                           0.0f, slot, context);
         }
 #endif
         func_15136C3C(actor, 1, 1, 1, 1, 0, slot, context);
-        func_151D40D4(position, NULL, actor, actor, 0, 22, 21, 0);
+        func_151D40D4(&burst.point, NULL, actor, actor, 0, 22, 21, 0);
     }
 }
 

@@ -97,12 +97,43 @@ void func_151D3FF4(f32 *position, u8 channel, s32 context) {
     func_151602C0(&header, &point, (u32)func_150ADA20() % 24 + 34, 255, 161, 162, 255, 0, 0, channel, context);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D40D4.s")
-
 extern struct127 D_800CC2D0[];
 extern f32 D_800AB1D0;
 f32 func_150484A0(f32, f32);
 s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
+extern f32 D_800AB1CC;
+void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
+
+/* Both effects share a point behind the impact or halfway up the hit actor. */
+void func_151D40D4(struct17 *point, struct17 *direction, void *source, void *hit,
+                   struct17 *extra, s32 first, s32 second, s32 detail) {
+    u16 heading;
+    struct17 origin;
+    u16 height;
+
+    if (direction != NULL) {
+#if defined(__sgi) && !defined(__GNUC__)
+        heading = ((u16)(func_150484A0(direction->unk0, direction->unk8) * D_800AB1CC) - 0x4000) | 1;
+#else
+        heading = ((u16)(u32)(func_150484A0(direction->unk0, direction->unk8) * D_800AB1CC) - 0x4000) | 1;
+#endif
+        origin.unk0 = point->unk0 + direction->unk0 * -90.0f;
+        origin.unk4 = point->unk4 + direction->unk4 * -90.0f;
+        origin.unk8 = point->unk8 + direction->unk8 * -90.0f;
+    } else {
+        origin = *point;
+        if (hit != NULL) {
+            func_1507C3E0(hit, &height, NULL, NULL);
+            origin.unk4 += (s16)height >> 1;
+        }
+        heading = 0;
+    }
+    /* The final argument carries a guest pointer in a 32-bit ABI word. */
+    func_1505D1C4(point->unk0, point->unk4, point->unk8, first,
+                  (struct127 *)source - D_800CC2D0, heading, detail, (s32)&origin);
+    func_1505D1C4(point->unk0, point->unk4, point->unk8, second,
+                  (struct127 *)source - D_800CC2D0, heading, detail, (s32)&origin);
+}
 
 /* Offset the impact heading by a quarter turn when a direction is supplied. */
 void func_151D42E8(struct17 *point, struct17 *direction, void *source, struct17 *extra, s32 command) {

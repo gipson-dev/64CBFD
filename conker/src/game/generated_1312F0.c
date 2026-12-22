@@ -23,7 +23,7 @@ void func_150E83AC(struct17 *, s16, u8, s32);
 void func_151D5404(struct17 *, f32, f32, f32, s16, s16, u8, s32);
 void func_151D5334(struct17 *, f32, f32, f32, u8, u8, s32);
 void func_151D5514(struct17 *, u8, s32);
-void func_151D40D4(struct17 *, struct17 *, void *, void *, s32, s32, s32, s32);
+void func_151D40D4(struct17 *, struct17 *, void *, void *, struct17 *, s32, s32, s32);
 void func_15055A2C(s32, f32, f32, f32, s32);
 u8 *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
 
