@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Gated ground effect - 2026-12-22
+
+[Note 3653](WORKING_NOTES/3653-game-gated-ground-effect-20261222.md) records the direct C match for func_151A9CA0. All 5,564 converted functions and the complete US ROM match retail. The 487 assembly entries comprise 439 Game, 47 Init and one Debugger.
+
 ## Effect refresh and trail sound - 2026-12-22
 
 [Note 3652](WORKING_NOTES/3652-game-effect-refresh-and-trail-sound-20261222.md) records direct C matches for effect refresh and positional trail sound. All 5,563 converted functions and the complete US ROM match retail. The 488 assembly entries comprise 440 Game, 47 Init and one Debugger.

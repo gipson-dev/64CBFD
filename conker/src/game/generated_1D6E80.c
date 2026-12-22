@@ -64,7 +64,33 @@ void func_151A9BA0(u8 *input) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151A9CA0.s")
+extern f32 D_800A8F80;
+void func_151ABE00(u8 *);
+
+/* Align the effect with the ground probe and play its sound on a hit. */
+void func_151A9CA0(u8 *owner) {
+    u8 *actor;
+    f32 position[3];
+
+    actor = *(u8 **)(owner + 0x18);
+    if (*(u8 **)(actor + 0x31C) != NULL && (*(u8 **)(actor + 0x31C))[0x95]) {
+        return;
+    }
+    position[0] = *(f32 *)(actor + 0x14);
+    if (D_800A8F80 < *(f32 *)(actor + 0x118)) {
+        position[1] = *(f32 *)(actor + 0x118) + 100.0f;
+    } else {
+        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+    }
+    position[2] = *(f32 *)(actor + 0x1C);
+    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
+        position[1] = *(f32 *)(owner + 0x34);
+        func_151ABE40(position, owner + 0x34, 1, owner[0xC], owner[1]);
+        func_10010FFC(0, 8, 0x6978, 0, 0, actor);
+    }
+    func_151AA264(actor, (f32 *)(owner + 0x34));
+    func_151ABE00(actor);
+}
 
 /* Note 313: original ROM implementation, retained as assembly until C conversion. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151A9DC0.s")
