@@ -1,5 +1,9 @@
 # Update Log
 
+## Joint trail effect - 2026-12-22
+
+[Note 3758](WORKING_NOTES/3758-game-joint-trail-effect-20261222.md) records the guarded match for func_150FE860 in generated_12BD10.c. All 5,704 converted functions and the complete US ROM match retail. The 347 assembly entries comprise 299 Game, 47 Init and one Debugger.
+
 ## Paired player effects - 2026-12-22
 
 [Note 3757](WORKING_NOTES/3757-game-paired-player-effects-20261222.md) records six direct C matches in generated_12B7D0.c and generated_12B250.c. All 5,703 converted functions and the complete US ROM match retail. The 348 assembly entries comprise 300 Game, 47 Init and one Debugger.
