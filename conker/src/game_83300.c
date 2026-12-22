@@ -39,8 +39,7 @@ void func_15060A9C(s32, struct127 *);
 extern f32 D_800994E8, D_800994EC, D_800994F0, D_800994F4, D_800994F8;
 extern f32 D_800994FC, D_80099500, D_80099504, D_80099508;
 s32 func_1505C7D8(void *arg0, s32 arg1);
-s32 func_1505D408();
-s32 func_1505D5D0();
+s32 func_1505D408(struct127 *, struct127 *, f32, f32, f32, f32, f32, s32);
 s32 func_1505D6F0(s32 arg0, s32 arg1);
 s32 func_1505DADC();
 s8 func_1505DDA8(struct127 *, u8, u16, f32);
@@ -2049,8 +2048,28 @@ f32 func_1505D34C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4) {
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505D408.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505D408.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505D5D0.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505D5D0.s")
+/* Rotate the part offset into world space and resolve strict overlaps only. */
+void func_1505D5D0(struct127 *source, struct127 *actor, f32 x, f32 y, f32 z,
+                   f32 ratio, f32 radius, s32 context, f32 partRadius, f32 partHeight,
+                   f32 offsetY, f32 offsetX, f32 offsetZ) {
+    f32 dx, dy, dz;
+    f32 combinedRadius;
+    f32 rotatedX;
+    f32 distanceSquared;
+
+    rotatedX = func_1505D34C(actor->unk40, offsetX, offsetZ, actor->xz_scale, &offsetZ);
+    partRadius *= actor->xz_scale;
+    partHeight *= actor->y_scale;
+    dx = x - (actor->x_position + rotatedX);
+    dz = z - (actor->z_position + offsetZ);
+    dy = y - (actor->y_position + offsetY * actor->y_scale);
+    dy *= (ratio + partRadius / partHeight) * 0.5f;
+    combinedRadius = radius + partRadius;
+    distanceSquared = dx * dx + dy * dy + dz * dz;
+    if (distanceSquared < combinedRadius * combinedRadius) {
+        func_1505D408(source, actor, dx, dy, dz, distanceSquared, combinedRadius, context);
+    }
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505D6F0.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505D6F0.s")
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505DADC.s. */
