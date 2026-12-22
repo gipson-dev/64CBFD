@@ -1,5 +1,9 @@
 # Update Log
 
+## Game assembly entry points - 2026-12-22
+
+[Note 3735](WORKING_NOTES/3735-game-interior-calls-20261222.md) identifies 27 direct calls to five interior entries. The 240-byte cross-product slot covers four routines in three objects. Conversion totals are unchanged.
+
 ## Linked effect - 2026-12-22
 
 [Note 3734](WORKING_NOTES/3734-game-linked-effect-20261222.md) records the direct match for func_151B85AC. All 5,678 converted functions and the complete US ROM match retail. The 373 assembly entries comprise 325 Game, 47 Init and one Debugger.
