@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Grenade release - 2026-12-22
+
+[Note 3720](WORKING_NOTES/3720-game-grenade-release-20261222.md) records the direct match for func_15063B64. All 5,664 converted functions and the complete US ROM match retail. The 387 assembly entries comprise 339 Game, 47 Init and one Debugger.
+
 ## Mesh scroll and joint pair - 2026-12-22
 
 [Note 3719](WORKING_NOTES/3719-game-mesh-scroll-and-joint-pair-20261222.md) records direct matches for func_150ED638 and func_151AF4D0. All 5,663 converted functions and the complete US ROM match retail. The 388 assembly entries comprise 340 Game, 47 Init and one Debugger.

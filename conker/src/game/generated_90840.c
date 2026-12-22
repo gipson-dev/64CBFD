@@ -133,7 +133,44 @@ s32 func_15063A38(struct127 *actor, u32 buttons, u32 mask) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_90840/func_15063B64.s")
+s32 func_1503195C(u8 *actor, s32 key, u32 ordinal);
+void func_1506AC8C(struct127 *, s32, void *);
+void func_15143134(f32 *, f32 *, u8 *);
+
+typedef struct {
+    struct127 *owner;
+    f32 position[3];
+    s32 slot;
+} GrenadeRequest15063B64;
+
+/* Release the held grenade at joint four, falling back to the actor position. */
+void func_15063B64(struct127 *actor) {
+    s32 key;
+    GrenadeRequest15063B64 request;
+
+    if (actor->id == 0x75 || actor->id == 0xB1) {
+        key = 100;
+    } else {
+        key = 44;
+    }
+    if (func_1503195C((u8 *)actor, key, 0)) {
+        if (actor->unk1D4 != NULL) {
+            func_15143134(NULL, request.position, (u8 *)actor->unk1D4 + 0x100);
+        } else {
+            request.position[0] = actor->x_position;
+            request.position[1] = actor->y_position;
+            request.position[2] = actor->z_position;
+        }
+        request.slot = (actor - D_800CC2D0) + 1;
+        request.owner = actor;
+        func_1506AC8C(actor, 11, &request);
+        func_150836CC(actor, key);
+        if (actor->unk31C->grenade_count != 0) {
+            actor->unk31C->grenade_count--;
+        }
+        actor->unk31C->unk11A = 0;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063C60.s")
 
@@ -407,7 +444,6 @@ void func_10010720(u16 arg0, struct127 *arg1, s32 arg2, s16 arg3, u16 arg4, s32 
 s32 func_10010894(struct127 *arg0);
 void func_100109D0(struct127 *arg0);
 void func_10010A3C(struct127 *arg0);
-s32 func_1503195C(u8 *actor, s32 key, u32 ordinal);
 f32 func_15048A70(f32 arg0, f32 arg1);
 void func_15062BDC(struct127 *arg0, f32 arg1, f32 arg2);
 void func_1506E5FC(void);
@@ -429,10 +465,8 @@ void func_151D4D58(u8 *arg0);
 s32 func_151F2CDC(void);
 
 s32 func_15063E84(struct127 *,u16,u16,s32,u32);
-void func_15063B64(struct127 *);
 struct127 *func_15063C60(struct127 *,s32);
 s32 func_150641D8(struct127 *,s32,s32,s32);
-void func_1506AC8C(struct127 *,s32,void *);
 void func_15073FA0(void);
 void func_150D8B88(struct127 *);
 void func_150FC438(void *,struct127 *,u8,u8);
