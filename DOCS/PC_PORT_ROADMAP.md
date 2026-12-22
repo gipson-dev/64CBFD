@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Bone command writers and float pool - 2026-12-22
+
+[Note 3669](WORKING_NOTES/3669-game-bone-writers-and-float-pool-20261222.md) records the final two C conversions in generated_61490.c and the removal of one jump-table guard. All 5,592 converted functions and the complete US ROM match retail. The 459 assembly entries comprise 411 Game, 47 Init and one Debugger.
+
 ## Conditional bone command writer - 2026-12-22
 
 [Note 3668](WORKING_NOTES/3668-game-conditional-bone-writer-20261222.md) records the direct C match for func_150343B0 and reconciles all 541 original assembly entries. All 5,590 converted functions and the complete US ROM match retail. The 461 assembly entries comprise 413 Game, 47 Init and one Debugger.

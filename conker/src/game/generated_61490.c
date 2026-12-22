@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/61490.s. */
+/* Actor bone commands and matrix updates from asm/61490.s. */
 
 s32 func_1502DB20(s32 type);
 
@@ -26,7 +26,6 @@ u8 *func_150343B0(u8 *, s32);
 s32 func_1503DA3C(s32, u32);
 s32 func_15034860(u8 *, u8 *, s32, s32);
 extern u8 D_800C3E78[];
-extern f32 D_80097D14;
 extern u8 D_800BEAC0;
 extern s32 D_800D121C;
 
@@ -89,7 +88,7 @@ u8 *func_150341BC(u8 *cursor, s32 slot) {
     s32 extra;
 
     if (attached != NULL && (*(u16 *)(actor + 0x2F8) & 0x80) == 0) {
-        amount = (s32)(*(f32 *)(actor + 0x54) * D_80097D14);
+        amount = (s32)(*(f32 *)(actor + 0x54) * (65536.0f / 360.0f));
         if (*(u16 *)(actor + 0x84) != 0x42 && *(u16 *)(actor + 0x84) != 0x14 && *(u16 *)(actor + 0x84) != 0x76) {
             if (attached[0x78] == 10) {
                 extra = 0;
@@ -146,10 +145,35 @@ u8 *func_150343B0(u8 *cursor, s32 slot) {
     return cursor;
 }
 
-/* Original mounted-gun bone command writer; OGL Note 653. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_61490/func_15034420.s")
+extern u8 D_800CC5B4[];
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_61490/func_150344A0.s")
+/* Split the mounted gun rotation between bones 0 and 24 after narrowing. */
+u8 *func_15034420(u8 *cursor, s32 slot) {
+    s16 angle = (s32)(*(s32 *)&D_800CC5B4[slot * 0x32C] * (65536.0f / 3600.0f));
+    s16 first;
+
+    first = angle >> 4;
+    angle -= first;
+    *(s16 *)cursor = 0;
+    *(s16 *)(cursor + 2) = first;
+    *(s16 *)(cursor + 4) = 24;
+    *(s16 *)(cursor + 6) = angle;
+    return cursor + 8;
+}
+
+/* Apply the two signed components in reverse order, negating the second command. */
+u8 *func_150344A0(u8 *cursor, s32 slot) {
+    f32 scale = 65536.0f / 18000.0f;
+    s32 component;
+
+    *(s16 *)cursor = 18;
+    component = *(s16 *)(D_800CC2D0 + slot * 0x32C + 0x2E6);
+    *(s16 *)(cursor + 2) = (s32)(component * scale);
+    *(s16 *)(cursor + 4) = 14;
+    component = -*(s16 *)(D_800CC2D0 + slot * 0x32C + 0x2E4);
+    *(s16 *)(cursor + 6) = (s32)(component * scale);
+    return cursor + 8;
+}
 
 void func_1503453C(s32 index) {
     switch (D_800CC2D4[(u32)index * 0x32C]) {
