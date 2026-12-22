@@ -134,7 +134,17 @@ u8 *func_15034340(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_61490/func_150343B0.s")
+/* This selector has its own entry even though it emits the same command as func_15034340. */
+u8 *func_150343B0(u8 *cursor, s32 slot) {
+    s8 *actor = (s8 *)&D_800CC2D0[slot * 0x32C];
+
+    if (actor[0x1D1] != 0) {
+        *(s16 *)cursor = 6;
+        cursor += 4;
+        *(s16 *)(cursor - 2) = actor[0x1D1] * 200;
+    }
+    return cursor;
+}
 
 /* Original mounted-gun bone command writer; OGL Note 653. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_61490/func_15034420.s")

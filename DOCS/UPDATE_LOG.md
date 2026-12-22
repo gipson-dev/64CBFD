@@ -1,5 +1,9 @@
 # Update Log
 
+## Conditional bone command writer - 2026-12-22
+
+[Note 3668](WORKING_NOTES/3668-game-conditional-bone-writer-20261222.md) records the direct C match for func_150343B0 and reconciles all 541 original assembly entries. All 5,590 converted functions and the complete US ROM match retail. The 461 assembly entries comprise 413 Game, 47 Init and one Debugger.
+
 ## Per-player ranges and emitter - 2026-12-22
 
 [Note 3667](WORKING_NOTES/3667-game-player-range-and-emitter-20261222.md) records direct C matches for func_151D5334, func_151D5404 and func_151D5514. All 5,589 converted functions and the complete US ROM match retail. The 462 assembly entries comprise 414 Game, 47 Init and one Debugger.
