@@ -2412,31 +2412,18 @@ u8 *func_1505ED34(void) {
     func_1505F188(actor);
     return (u8 *)actor;
 }
-// Likely hand-written assembly in the original game (same class as the
-// func_150ADA20/func_150ADACC PRNG pair and func_15125628): retail
-// materializes %hi(D_800CC2D0) twice (a self-base lw for the entry test
-// plus a separate lui/addiu pointer) where IDO-compiled C always CSEs the
-// two into one register, and it leaves the jr delay slot as a nop with the
-// return-value move scheduled before it, which IDO never does. Tried:
-// pointer do-while (18 diffs, address CSE + register renames), array
-// indexing D_800CC2D0[i] (no strength reduction, multu by 812 appears),
-// scalar-struct extern declaration (still CSEs). The .s reproduces retail
-// byte-exactly. Equivalent C, logic-verified:
-// struct127 *func_1505EEB0(s32 state, s32 *arg1) {
-//     s32 i = 0;
-//     struct127 *obj = D_800CC2D0;
-//
-//     if (state != D_800CC2D0->interaction_state) {
-//         do {
-//             i++;
-//             obj++;
-//         } while ((i < 0x19) && (state != obj->interaction_state));
-//     }
-//     *arg1 = i;
-//     return obj;
-// }
-// I HATE LOOPS.
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505EEB0.s")
+/* Return the first matching actor, or the reserved slot at index 25. */
+struct127 *func_1505EEB0(s32 state, s32 *index) {
+    struct127 *actor = D_800CC2D0;
+    s32 i = 0;
+
+    while (i < 25 && state != actor->interaction_state) {
+        i++;
+        actor++;
+    }
+    *index = i;
+    return actor;
+}
 /* Return the first active actor whose key matches, excluding reserved slot 25. */
 struct127 *func_1505EEF4(s32 key) {
     struct127 *actor;
