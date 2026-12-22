@@ -71,7 +71,40 @@ s32 func_150FF6B4(u8 *arg0, u8 arg1, u8 arg2) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF6E0.s")
+extern struct17 D_800A205C, D_800A2068, D_800A2074;
+extern struct17 D_800A2080[][6];
+
+/* Transform four reference points and one randomly selected six-point bank.
+ * The third result is relative to the second only on successful transforms. */
+s32 func_150FF6E0(struct17 *points, struct17 *origin, struct17 *direction, struct17 *velocity,
+                  struct17 *other, u8 *actor, u8 *descriptor) {
+    u8 bank;
+    struct17 *inputs[10];
+    struct17 *outputs[10];
+    u8 i;
+
+    bank = func_150ADA20() & 1;
+    inputs[0] = &D_800A2050;
+    inputs[1] = &D_800A2068;
+    inputs[2] = &D_800A2074;
+    inputs[3] = &D_800A205C;
+    for (i = 0; i < 6; i++) {
+        inputs[i + 4] = &D_800A2080[bank][i];
+        outputs[i + 4] = &points[i];
+    }
+    outputs[0] = origin;
+    outputs[1] = direction;
+    outputs[2] = velocity;
+    outputs[3] = other;
+    if (func_1514654C((struct127 *)actor, descriptor, 0, inputs, outputs, 10)) {
+        velocity->unk0 -= direction->unk0;
+        velocity->unk4 -= direction->unk4;
+        velocity->unk8 -= direction->unk8;
+    } else {
+        return 0;
+    }
+    return 1;
+}
 
 extern s32 D_800A213C;
 s32 func_150FFCC8(struct127 *, vertex *, struct17 *, struct17 *, struct17 *);

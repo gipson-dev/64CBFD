@@ -1,5 +1,9 @@
 # Documentation
 
+## Descriptor point transform - 2026-12-22
+
+[Note 3751](WORKING_NOTES/3751-game-descriptor-point-transform-20261222.md) records the direct match for func_150FF6E0. All 5,693 converted functions and the complete US ROM match retail. The 358 assembly entries comprise 310 Game, 47 Init and one Debugger.
+
 ## Actor charge commands - 2026-12-22
 
 [Note 3750](WORKING_NOTES/3750-game-actor-charge-commands-20261222.md) records the direct match for func_150D7790. All 5,692 converted functions and the complete US ROM match retail. The 359 assembly entries comprise 311 Game, 47 Init and one Debugger.
