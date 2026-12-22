@@ -1,10 +1,11 @@
 #include <ultra64.h>
+#include "structs.h"
 
 void func_151D5334(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_151D5404(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
 extern u8 D_800AA954[];
-extern u8 D_800AA958[][12];
+extern f32 D_800AA958[][3];
 
 s32 func_150ADA20(void);
 void func_150E83AC(u8 *position, s16 id, u8 slot, s32 context);
@@ -40,11 +41,38 @@ s32 func_151C02E4(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0360.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0418.s")
-
 f32 func_150ADA68(void);
+void func_150E7FEC(f32, u8, s16 *, struct17 *, u32, s32, s32, s32, s32, s32, u8, s32);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+
+/* Retail ignores the incoming context and submits zero for this effect. */
+void func_151C0360(s16 *origin, struct17 *direction, u8 slot, s32 context) {
+    u32 variation;
+    u32 shade;
+    f32 sample = func_150ADA68();
+
+    shade = (u32)func_150ADA20();
+    variation = (u32)func_150ADA20();
+    func_150E7FEC(sample * 75.0f + 75.0f, shade % 56 + 200, origin, direction,
+                  variation % 205 + 299, 1, 1, 0, 0, 0, slot, 0);
+}
+
+/* Truncate the point between the two random draws. */
+void func_151C0418(struct17 *point, u8 slot, s32 context) {
+    Header header;
+    Header2 position;
+
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (u32)func_150ADA20() % 11 + 20;
+    header.unk4 = 0;
+    position.unk0 = point->unk0;
+    position.unk4 = point->unk4;
+    position.unk8 = point->unk8;
+    func_151602C0(&header, &position, (u32)func_150ADA20() % 121 + 60,
+                  255, 255, 255, 255, 0, 0, slot, context);
+}
+
 void *func_151541B8(u8 *position, f32 size, f32 scale, f32 intensity, f32 offset, u8 slot, s32 context);
 
 /* Keep the size draw ahead of the unsigned intensity draw. */
@@ -93,7 +121,25 @@ s32 func_151C1628(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1654.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C1798.s")
+void func_15143134(f32 *point, f32 *output, u8 *matrix);
+
+/* Transform the local point with the matrix selected for this actor ID. */
+void func_151C1798(struct127 *actor, f32 *output) {
+    s32 index;
+
+    switch (actor->id) {
+        case 0x77:
+            index = 1;
+            break;
+        case 0x28:
+            index = 2;
+            break;
+        default:
+            index = 0;
+            break;
+    }
+    func_15143134(D_800AA958[index], output, (u8 *)actor->unk1D4 + D_800AA954[index] * 64);
+}
 
 void func_151C1814(u8 *arg0, s32 *arg1, u8 arg2) {
     u8 *temp_v0 = arg0 + 0x170;

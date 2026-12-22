@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Point effects and actor matrix selection - 2026-12-22
+
+[Note 3629](WORKING_NOTES/3629-game-effect-draw-order-20261222.md) records three direct C conversions. All 5,517 converted functions match retail. The US cartridge comparison passed with 534 assembly entries remaining.
+
 ## Randomized point effect - 2026-12-22
 
 [Note 3628](WORKING_NOTES/3628-game-randomized-point-effect-20261222.md) brings the production count to 5,514 / 5,514 linked matches with 537 assembly entries left. All four adjacent point effect wrappers compile directly from C and the complete US cartridge still matches.
