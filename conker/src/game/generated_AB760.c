@@ -14,7 +14,45 @@ void func_1507E5C8(u8 *, s32);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E2B0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E3C0.s")
+/* Clear one mask bit from each group of three. */
+void func_1507E3C0(u8 *actor) {
+    s32 i;
+    s32 parts[2];
+    u32 pad; /* Keep the two selections at the retail stack offset 0x14. */
+
+    if (actor[4] == 0xF || actor[4] == 0x46 || actor[4] == 0x4C) {
+        for (i = 0; i < 2; i++) {
+            parts[i] = actor[0x6C + i];
+            if (parts[i] >= 10) {
+                parts[i] -= 10;
+                if (parts[i] == 5) {
+                    parts[i] = 0;
+                } else if (parts[i] == 1) {
+                    parts[i] = 1;
+                } else {
+                    parts[i] = 2;
+                }
+            } else if (parts[i] < 2) {
+                parts[i]++;
+            }
+        }
+        *(u32 *)(actor + 0x94) |= 0x7E;
+        if (parts[0] == 0) {
+            *(u32 *)(actor + 0x94) &= ~8;
+        } else if (parts[0] == 1) {
+            *(u32 *)(actor + 0x94) &= ~16;
+        } else {
+            *(u32 *)(actor + 0x94) &= ~4;
+        }
+        if (parts[1] == 0) {
+            *(u32 *)(actor + 0x94) &= ~32;
+        } else if (parts[1] == 1) {
+            *(u32 *)(actor + 0x94) &= ~64;
+        } else {
+            *(u32 *)(actor + 0x94) &= ~2;
+        }
+    }
+}
 
 /* Stop the previous channel's animation before installing the new one. */
 void func_1507E500(u8 *actor, s32 channel, s32 amount) {
@@ -39,7 +77,37 @@ void func_1507E500(u8 *actor, s32 channel, s32 amount) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E5C8.s")
+extern u8 *D_800D1C90[];
+void func_1507EA44(u8 *, s32, s32);
+
+/* Apply the channel definition, falling back to the actor's archive defaults. */
+void func_1507E5C8(u8 *actor, s32 amount) {
+    u8 *definition = func_1507E908(actor, actor[0x6F]);
+
+    if (definition != NULL) {
+        func_1507EA44(actor, definition[4], *(u16 *)(definition + 6));
+        if (definition[2] != actor[0x134]) {
+            actor[0x134] = definition[2];
+            if (amount == 0) {
+                actor[0x135] = definition[3];
+            } else {
+                actor[0x135] = amount;
+            }
+        }
+        actor[0x6C] = definition[0] + 10;
+        actor[0x6D] = definition[1] + 10;
+        if (definition[8] != 0) {
+            actor[0x68] = definition[8];
+        } else {
+            actor[0x68] = D_800D1C90[actor[4]][0x3B];
+        }
+        if (definition[9] != 0) {
+            actor[0x69] = definition[9];
+        } else {
+            actor[0x69] = D_800D1C90[actor[4]][0x3C];
+        }
+    }
+}
 
 /* Check whether the current channel permits an actor update. */
 s32 func_1507E6B8(u8 *actor) {
@@ -123,7 +191,6 @@ void func_1507E7E4(u8 *actor, u8 channel, u8 priority, u16 duration, s32 amount)
     }
 }
 
-extern u8 *D_800D1C90[];
 
 u8 *func_1507E908(u8 *actor, s32 index) {
     u8 *archive;

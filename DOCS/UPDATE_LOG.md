@@ -1,5 +1,9 @@
 # Update Log
 
+## Channel definition and part mask - 2026-12-22
+
+[Note 3673](WORKING_NOTES/3673-game-channel-definition-and-part-mask-20261222.md) records the direct matches for func_1507E3C0 and func_1507E5C8. All 5,601 converted functions and the complete US ROM match retail. The 450 assembly entries comprise 402 Game, 47 Init and one Debugger.
+
 ## Channel timing and signed turn - 2026-12-22
 
 [Note 3672](WORKING_NOTES/3672-game-channel-timing-and-signed-turn-20261222.md) records three animation channel conversions and the signed turn helper. All 5,599 converted functions and the complete US ROM match retail. The 452 assembly entries comprise 404 Game, 47 Init and one Debugger.
