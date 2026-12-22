@@ -260,7 +260,24 @@ void func_1515C0B8(u8 *arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, (s32) (arg0 + 0x18), (s32) (arg0 + 0x1C), (s32) arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_188F90/func_1515C0F8.s")
+struct GameListNode;
+s32 func_1514ECE0(struct GameListNode *, s16, struct GameListNode **);
+
+/* Only publish the motion vector when the owner's key 0x16 is present. */
+s32 func_1515C0F8(void *owner, f32 **motion) {
+    struct GameListNode *node;
+    u8 *record;
+
+    if (owner == NULL) {
+        return 0;
+    }
+    if (func_1514ECE0(*(struct GameListNode **)((u8 *)owner + 0x2F4), 0x16, &node)) {
+        record = *(u8 **)((u8 *)node + 0x10);
+        *motion = (f32 *)(record + 0x38);
+        return 1;
+    }
+    return 0;
+}
 
 void func_1515C158(void) {
     ResetRow *row;

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Motion vector lookup and attachment position - 2026-12-22
+
+[Note 3656](WORKING_NOTES/3656-game-motion-vector-and-attachment-position-20261222.md) records two direct C matches. All 5,573 converted functions and the complete US ROM match retail. The 478 assembly entries comprise 430 Game, 47 Init and one Debugger. The trial for func_151A6BD8 still advances loop counters early and remains private.
+
 ## Effect entries, projectile motion and attachment transforms - 2026-12-22
 
 [Note 3655](WORKING_NOTES/3655-game-effect-entry-smoothing-attachment-and-index-20261222.md) records four direct C matches for entry creation, interpolation, attachment transforms and object lookup. All 5,571 converted functions and the complete US ROM match retail. The 480 assembly entries comprise 432 Game, 47 Init and one Debugger.

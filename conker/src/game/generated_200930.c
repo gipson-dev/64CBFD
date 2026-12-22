@@ -47,7 +47,20 @@ s32 func_151D3D50(BobActor200930 *actor) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D3E04.s")
+void func_15143134(f32 *, f32 *, u8 *);
+
+/* Without a matrix palette, use the actor position plus the vertical offset. */
+void func_151D3E04(u8 *actor, f32 *out, f32 *point, u8 index, f32 height) {
+    u8 (*matrices)[0x40] = *(u8 (**)[0x40])(actor + 0x1D4);
+
+    if (matrices != NULL) {
+        func_15143134(point, out, matrices[index]);
+    } else {
+        out[0] = *(f32 *)(actor + 0x14);
+        out[1] = *(f32 *)(actor + 0x18) + height;
+        out[2] = *(f32 *)(actor + 0x1C);
+    }
+}
 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D3E6C.s")
