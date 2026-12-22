@@ -1,0 +1,11 @@
+# Clip selection - 2026-12-22
+
+func_150641D8 chooses an animation clip and optionally updates the movement heading. All three retail calls come from func_15065A5C at 0x15067CF0, 0x15068720 and 0x15068834. The last passes the same clip three times. The actor pointer and three unsigned halfwords follow the retail argument loads. The target search takes a heading output pointer, zero, category 0xFE and range 64. Its fifth argument is read as a byte at 0x103 on the callee stack.
+
+The RNG runs even when the routine returns 999 before searching. If the current clip is one of the first two, actor byte 0x107 must reach 40 before a follow-up can play. The current follow-up is never reselected. Search result 255 leaves the heading unchanged. Both search outcomes reset byte 0x83. The early return skips that reset.
+
+IDO emits 53 instructions with a 48-byte frame and two JAL relocations. Seventeen expected-word guards move the category and range constants ahead of the clip checks, shift the intervening instructions and adjust the unconditional branch displacement from 20 to 18 to reach the same epilogue. No words were inserted or removed. The alternate -Olimit 5000 build of the command dispatcher and the normal object together produced the original padded object byte for byte.
+
+With controlled RNG and search endpoints, retail and unguarded MIPS each passed 960 checks covering calls, arguments, return, stack and full actor contents. Native C passed 65,536 cases each at -O0 and -O2 using a field fixture. The midpoint helper func_151D3E6C remains assembly. Its local-coordinate candidate still lacked a branch-likely delay-slot load.
+
+The frozen 541-slot inventory now has 340 assembly entries covering 265,148 bytes with 201 frame candidates. Scoped Make ignored the Makefile and guard CSV timestamps to avoid unrelated rebuilds. The changed source forced both compiler passes for the only object affected by the new guard rows. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,711 converted functions matched with zero address drift. Of these, 4,003 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

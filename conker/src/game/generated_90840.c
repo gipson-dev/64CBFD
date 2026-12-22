@@ -231,7 +231,37 @@ void func_15063FA0(struct127 *actor, s32 mode) {
 
 #undef AIM_FIELD
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_150641D8.s")
+s32 func_150ADA20(void);
+s32 func_1505DADC(struct127 *, u16 *, s32, u8, u8);
+
+/* Choose a clip, suppress early repeats, and update heading if a target was found. */
+s32 func_150641D8(struct127 *actor, u16 first, u16 second, u16 followUp) {
+    u16 clip = first;
+    u8 category;
+    s32 range;
+    u16 heading = 0;
+
+    if (func_150ADA20() & 1) {
+        clip = second;
+    }
+    category = 0xFE;
+    range = 64;
+    if (actor->unk84.uh == first || actor->unk84.uh == second) {
+        clip = followUp;
+        if (actor->unk107 < 40) {
+            return 999;
+        }
+    }
+    if (actor->unk84.uh == followUp) {
+        clip = 999;
+    }
+    if (func_1505DADC(actor, &heading, 0, category, range) != 0xFF) {
+        actor->unk76 = heading;
+    }
+    /* Reset even when the target search fails. */
+    actor->unk83 = 0xFF;
+    return clip;
+}
 
 /* Shared actor action globals and helper declarations. */
 extern u32 D_800CC28C;
@@ -467,7 +497,6 @@ void func_15080828(s32 special);
 void func_15080BE8(void);
 s32 func_15080CF4(void);
 u8 *func_15083E90(u8 selector);
-s32 func_150ADA20(void);
 u8 *func_150DBD70(u8 selector);
 void func_1512D2E4(u8 *arg0, s32 arg1);
 s32 func_1514F568(s32 arg0);
@@ -477,7 +506,6 @@ s32 func_151F2CDC(void);
 
 s32 func_15063E84(struct127 *,u16,u16,s32,u32);
 struct127 *func_15063C60(struct127 *,s32);
-s32 func_150641D8(struct127 *,s32,s32,s32);
 void func_15073FA0(void);
 void func_150D8B88(struct127 *);
 void func_150FC438(void *,struct127 *,u8,u8);

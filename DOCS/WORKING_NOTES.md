@@ -1,5 +1,9 @@
 # Working Notes
 
+## Clip selection - 2026-12-22
+
+[Note 3763](WORKING_NOTES/3763-game-clip-selection-20261222.md) records the guarded C match for func_150641D8 in generated_90840.c. All 5,711 converted functions and the complete US ROM match retail. The 340 assembly entries comprise 292 Game, 47 Init and one Debugger.
+
 ## Surface effect update - 2026-12-22
 
 [Note 3762](WORKING_NOTES/3762-game-surface-effect-update-20261222.md) records the direct C match for func_150FD514 and the stale actor fallback in generated_129EE0.c. All 5,710 converted functions and the complete US ROM match retail. The 341 assembly entries comprise 293 Game, 47 Init and one Debugger.
