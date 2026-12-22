@@ -91,7 +91,36 @@ void func_150D7630(s32 arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1048D0/func_150D765C.s")
+typedef struct {
+    s32 *ids[2];
+} SegmentFrames150D765C;
+
+extern SegmentFrames150D765C D_80088900;
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+/* Cycle segments 2 through 7 across two five-frame resource banks. */
+Gfx *func_150D765C(Gfx *dl) {
+    u8 reserved[8];
+    s32 initial;
+    s32 extent;
+    s32 i;
+    s32 frame;
+    s32 bank;
+    SegmentFrames150D765C frames = D_80088900;
+    u32 address;
+
+    bank = 0;
+    initial = D_800D9910 >> 8;
+    frame = initial;
+    for (i = 0; i < 6; i++, frame += 13) {
+        if (i >= 4) {
+            bank = 1;
+        }
+        address = func_1510D0EC(frames.ids[bank][frame % 5], &extent, 3, 0);
+        gSPSegment(dl++, i + 2, address);
+    }
+    return dl;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1048D0/func_150D7790.s")
 

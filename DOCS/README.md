@@ -1,5 +1,9 @@
 # Documentation
 
+## Animated segment selection - 2026-12-22
+
+[Note 3749](WORKING_NOTES/3749-game-animated-segment-selection-20261222.md) records the direct match for func_150D765C. All 5,691 converted functions and the complete US ROM match retail. The 360 assembly entries comprise 312 Game, 47 Init and one Debugger.
+
 ## Recursive edge subdivision - 2026-12-22
 
 [Note 3748](WORKING_NOTES/3748-game-recursive-edge-subdivision-20261222.md) records the direct match for func_151070F8. All 5,690 converted functions and the complete US ROM match retail. The 361 assembly entries comprise 313 Game, 47 Init and one Debugger.
