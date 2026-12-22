@@ -1,5 +1,9 @@
 # Working Notes
 
+## World emitter and ground probe - 2026-12-22
+
+[Note 3633](WORKING_NOTES/3633-game-world-emitter-ground-probe-20261222.md) records the direct C conversion of func_151C0098. All 5,526 converted functions match, and the complete US cartridge comparison passed. Of 525 assembly entries left, 477 are in Game, 47 in Init and one in Debugger.
+
 ## Oriented impact emitter - 2026-12-22
 
 [Note 3632](WORKING_NOTES/3632-game-oriented-impact-emitter-20261222.md) records the direct C conversion of func_151BFE84. All 5,525 converted functions match, and the complete US cartridge comparison passed. Of 526 assembly entries left, 478 are in Game, 47 in Init and one in Debugger.

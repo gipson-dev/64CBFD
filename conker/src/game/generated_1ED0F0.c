@@ -140,7 +140,82 @@ void func_151BFE84(Triangle151BFE84 *triangle, struct17 *point, struct17 *direct
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0098.s")
+typedef struct {
+    s16 f00, f02, f04, f06;
+    EmitterBody151BFC40 body;
+} WorldEmitter151C0098;
+
+typedef struct HeightActor71820 HeightActor71820;
+typedef struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags;
+    u8 state;
+    u16 pad1E;
+    s32 value;
+} HeightResult71820;
+
+extern f32 D_800AA990, D_800AA994, D_800AA998;
+void func_1514FCE8(WorldEmitter151C0098 *, u8, s32);
+void func_1504715C(HeightResult71820 *, HeightActor71820 *);
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+
+/* Submit the world emitter and project its secondary impact onto the ground. */
+void func_151C0098(struct17 *point, HeightActor71820 *actor, u8 emit, u8 slot, s32 context) {
+    WorldEmitter151C0098 emitter;
+    f32 probe[3];
+    HeightResult71820 ground;
+    struct17 hit;
+
+    func_151C0418(point, slot, context);
+    func_151C04F8((u8 *)point, slot, context);
+    func_151C05A4((u8 *)point, slot, context);
+    func_151C05F0((u8 *)point, slot, context);
+    if (emit) {
+        emitter.f00 = 0;
+        emitter.f02 = 255;
+        emitter.f04 = -64;
+        emitter.f06 = 71;
+        emitter.body.kind = 6;
+        emitter.body.count = 4;
+        emitter.body.position = *point;
+        emitter.body.f14 = 23.0f;
+        emitter.body.f18 = 30.0f;
+        emitter.body.f1C = 45.0f;
+        emitter.body.f20 = 53.0f;
+        emitter.body.f24 = 203.0f;
+        emitter.body.f28 = 414.0f;
+        emitter.body.f2C = 7;
+        emitter.body.f30 = 3;
+        emitter.body.f34 = 15.0f;
+        emitter.body.f38 = D_800AA990;
+        emitter.body.f3C = D_800AA994;
+        emitter.body.f40 = D_800AA998;
+        emitter.body.f44 = 25;
+        emitter.body.f46 = 15;
+        emitter.body.f48 = 100;
+        emitter.body.f4A = 100;
+        emitter.body.f4C = 12;
+        emitter.body.f4E = 20;
+        emitter.body.f50 = 0;
+        func_1514FCE8(&emitter, slot, context);
+    }
+    if (emit && actor != NULL) {
+        probe[0] = point->unk0;
+        probe[1] = point->unk4 + 100.0f;
+        probe[2] = point->unk8;
+        func_1504715C(&ground, actor);
+        if (func_15046C80(probe, 0, point->unk4 - 1000.0f, &ground)) {
+            hit.unk0 = probe[0];
+            hit.unk4 = ground.height;
+            hit.unk8 = probe[2];
+            func_151C0360(ground.vertices, &hit, slot, context);
+            func_151C0644((u8 *)point, slot, context);
+        }
+    }
+}
 
 s32 func_151C02E4(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     u8 i = 0;
