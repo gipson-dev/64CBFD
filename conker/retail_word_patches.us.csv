@@ -92905,3 +92905,10 @@ generated_90840,func_150636F0,0xF0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_M
 generated_90840,func_150636F0,0xF8,0x8C2B0138,0x8C2B0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800996D8_game,Bind the 46-entry pending action table,,,false
 generated_1F4650,func_151CBC60,0x84,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAEBC,Bind verified 35-tick marker fade reciprocal,,,false
 generated_1F4650,func_151CBC60,0x2CC,0xC43000D8,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAEBC,Bind verified 35-tick marker fade reciprocal,,,false
+generated_12C1E0,func_150FF2D4,0x060,0x14600039,0x1460003A,-,-,Keep the successful descriptor branch targeting the projection call,,,false
+generated_12C1E0,func_150FF2D4,0x068,0x8FA6004C,0x3C010000,-,R_MIPS_HI16:D_800A2120,Load the axis threshold before the pointer,,,false
+generated_12C1E0,func_150FF2D4,0x06C,0x3C010000,0xC4220000,R_MIPS_HI16:D_800A2120,R_MIPS_LO16:D_800A2120,Keep the relocated threshold pair together,,,false
+generated_12C1E0,func_150FF2D4,0x070,0xC4220000,0x8FA6004C,R_MIPS_LO16:D_800A2120,-,Recover the independent axis pointer load,,,false
+generated_12C1E0,func_150FF2D4,0x0A0,0x45020010,0x45020011,-,-,Keep the short-axis branch targeting the default vector,,,false
+generated_12C1E0,func_150FF2D4,0x0D8,0x10000004,0x00000000,-,-,Retain the bubble after the reflected X multiply,,,false
+generated_12C1E0,func_150FF2D4,0x0DC,0x00000000,0x10000005,-,-,Load the common 34-unit offset in the branch delay slot,0x3C014208,-,false

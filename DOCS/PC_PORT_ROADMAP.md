@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Descriptor origin fallback - 2026-12-22
+
+[Note 3752](WORKING_NOTES/3752-game-descriptor-origin-fallback-20261222.md) records the guarded match for func_150FF2D4. All 5,694 converted functions and the complete US ROM match retail. The 357 assembly entries comprise 309 Game, 47 Init and one Debugger.
+
 ## Descriptor point transform - 2026-12-22
 
 [Note 3751](WORKING_NOTES/3751-game-descriptor-point-transform-20261222.md) records the direct match for func_150FF6E0. All 5,693 converted functions and the complete US ROM match retail. The 358 assembly entries comprise 310 Game, 47 Init and one Debugger.

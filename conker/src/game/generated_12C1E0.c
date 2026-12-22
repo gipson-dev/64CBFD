@@ -60,7 +60,42 @@ void func_150FF2AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_15145740(arg0, arg1, arg2, arg3, D_800A211C);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF2D4.s")
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+extern const f32 D_800A2120;
+s32 func_150FF6E0(struct17 *, struct17 *, struct17 *, struct17 *, struct17 *, u8 *, u8 *);
+void func_151D5174(struct127 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
+                   struct17 *, struct17 **, struct17 **, struct17 *);
+
+/* Use descriptor geometry when available. Otherwise offset both origins
+ * from the actor using the normalized XZ axis with X reflected. */
+void func_150FF2D4(u8 *enabled, struct17 *points, struct17 *origin, struct17 *direction,
+                   struct17 *velocity, struct17 *axis, struct17 *second, struct17 *third,
+                   struct17 *hit, struct17 *normal, struct17 **hitOut, struct17 **normalOut,
+                   struct17 *other, struct127 *actor, u8 *descriptor) {
+    f32 inverse;
+    f32 z;
+    f32 x;
+
+    if (*enabled) {
+        *enabled = func_150FF6E0(points, origin, direction, velocity, other, (u8 *)actor, descriptor);
+    }
+    if (!*enabled) {
+        if (fabsf(axis->unk0) > D_800A2120 || fabsf(axis->unk8) > D_800A2120) {
+            inverse = 1.0f / sqrtf(axis->unk0 * axis->unk0 + axis->unk8 * axis->unk8);
+            z = axis->unk8 * inverse;
+            x = -axis->unk0 * inverse;
+        } else {
+            z = 1.0f;
+            x = 0.0f;
+        }
+        origin->unk0 = actor->x_position + 34.0f * x;
+        origin->unk4 = actor->y_position + 49.0f;
+        origin->unk8 = actor->z_position + 34.0f * z;
+        *other = *origin;
+    }
+    func_151D5174(actor, origin, axis, second, third, hit, normal, hitOut, normalOut, other);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_12C1E0/func_150FF474.s")
 
