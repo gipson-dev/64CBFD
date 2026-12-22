@@ -152,11 +152,121 @@ void func_151AA210(u8 *arg0) {
     func_1519F3B8(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA264.s")
+extern f32 D_800A8F94;
+extern f32 D_800A8FF0;
+void *func_1513418C(void *, s32, u8, s32);
+
+typedef struct {
+    u32 zero0, zero4;
+    u8 ownerIdentity;
+    u8 pad09[3];
+    u8 *owner;
+    u8 attachment;
+    u8 pad11[3];
+    f32 x, y, z;
+    f32 value20, value24;
+    s16 duration;
+    u8 flags, kind;
+    s8 callback;
+    u8 mode;
+} OwnerEffectDescriptor;
+
+/* Submit the short attached effect only when the hit flag is set. */
+void func_151AA264(u8 *actor, f32 *hit) {
+    OwnerEffectDescriptor effect;
+
+    if (((u8 *)hit)[0x1C] & 1) {
+        effect.zero0 = 0;
+        effect.zero4 = 0;
+        effect.ownerIdentity = actor[0x3B];
+        effect.owner = actor;
+        effect.attachment = 1;
+        effect.x = 0.0f;
+        effect.y = 0.0f;
+        effect.z = 0.0f;
+        effect.value20 = 25.0f;
+        effect.value24 = D_800A8F94;
+        effect.duration = 30;
+        effect.flags = 14;
+        effect.kind = 2;
+        effect.callback = -1;
+        effect.mode = 0;
+        func_1513418C(&effect, 0, 0xFF, 0);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA30C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA48C.s")
+typedef struct {
+    u8 ownerTag;
+    u8 pad01[3];
+    u8 *owner;
+    u8 joint;
+    u8 pad09[3];
+    f32 start[3], end[3];
+    u8 kind;
+    u8 pad25;
+    s16 duration, delay, lifetime;
+    u8 pad2C[2];
+    u8 begin, emit;
+    s8 sample;
+    u8 pad31[3];
+    f32 rate;
+    u8 field38;
+    s8 update;
+} AttachedTrailDescriptor;
+
+typedef struct {
+    u8 *owner;
+    u8 notification;
+    u8 pad05[3];
+    u32 phase;
+    u32 rate;
+    f32 base;
+    f32 amplitude;
+} TrailOscillator;
+
+extern f32 D_800A8FA4, D_800A8FA8;
+void *func_15134DAC(s32, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Attach a trail between two local points and seed its slot-one sampler. */
+u8 *func_151AA48C(u8 *actor, u8 *owner) {
+    AttachedTrailDescriptor trail;
+    u8 *created;
+    TrailOscillator osc;
+
+    osc.owner = owner;
+    osc.notification = 1;
+    trail.ownerTag = actor[0x3B];
+    trail.owner = actor;
+    trail.joint = 15;
+    trail.start[0] = -11.0f;
+    trail.start[1] = -2.0f;
+    trail.start[2] = 8.0f;
+    trail.end[0] = -11.0f;
+    trail.end[1] = -2.0f;
+    trail.end[2] = 20.0f;
+    trail.kind = 0;
+    trail.duration = 60;
+    trail.delay = 60;
+    trail.lifetime = 300;
+    trail.begin = 1;
+    trail.emit = 0;
+    trail.sample = 1;
+    trail.field38 = 1;
+    trail.update = 0;
+    trail.rate = 0.5f;
+    osc.phase = 0;
+    osc.rate = 0x11111;
+    osc.base = D_800A8FA4;
+    osc.amplitude = D_800A8FA8;
+    created = func_15134DAC((s32)&trail, sizeof(osc));
+    if (created != NULL) {
+        memcpy(created + 0x80, &osc, sizeof(osc));
+    }
+    return created;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA5A4.s")
 
@@ -164,14 +274,6 @@ void func_151AA210(u8 *arg0) {
 
 extern s32 D_800BE9E4;
 f32 func_151423D8(u8);
-
-typedef struct {
-    u8 pad00[8];
-    u32 phase;
-    u32 rate;
-    f32 base;
-    f32 amplitude;
-} TrailOscillator;
 
 /* Sample a quarter cycle behind the current phase, then advance by elapsed ticks. */
 f32 func_151AAA4C(u8 *trail) {
@@ -344,7 +446,6 @@ extern u8 D_800AB414[];
 f32 func_150ADA68(void);
 s32 func_150ADA20(void);
 u8 *func_1513C73C(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, u8, s32);
-void *memcpy(void *, const void *, u32);
 typedef struct { u8 opaque0[0x18]; u8 *effect; } GroundLinkSlot151AADF8;
 
 /* Notify the existing ground effect, or create it and attach its oscillator. */
@@ -486,7 +587,45 @@ void func_151AB1C4(u8 *owner) {
     func_151AA264(actor, (f32 *)(owner + 0x34));
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB2C4.s")
+typedef struct {
+    u8 *owner;
+    u8 notification;
+    u8 pad05;
+    u16 handle;
+    f32 initialValue;
+} SoundEffectPayload;
+
+/* Initialize the sound payload only after the effect has been allocated. */
+u8 *func_151AB2C4(u8 *actor, u8 *owner) {
+    OwnerEffectDescriptor effect;
+    SoundEffectPayload sound;
+    u8 *created;
+
+    sound.owner = owner;
+    sound.handle = 0;
+    sound.notification = 1;
+    sound.initialValue = *(f32 *)(actor + 0x118);
+    effect.zero0 = 0;
+    effect.zero4 = 0;
+    effect.ownerIdentity = actor[0x3B];
+    effect.owner = actor;
+    effect.attachment = 1;
+    effect.x = 0.0f;
+    effect.y = 0.0f;
+    effect.z = 0.0f;
+    effect.value20 = 25.0f;
+    effect.value24 = D_800A8FF0;
+    effect.duration = 300;
+    effect.flags = 10;
+    effect.kind = 3;
+    effect.callback = 0;
+    effect.mode = 1;
+    created = func_1513418C(&effect, 12, 0xFF, 0);
+    if (created != NULL) {
+        memcpy(created + 0x58, &sound, sizeof(sound));
+    }
+    return created;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB3A4.s")
 

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Attached effect constructors - 2026-12-22
+
+[Note 3651](WORKING_NOTES/3651-game-attached-effect-constructors-20261222.md) records direct C matches for the hit, trail and sound effect constructors. All 5,561 converted functions and the complete US ROM match retail. The 490 assembly entries comprise 442 Game, 47 Init and one Debugger.
+
 ## Trail sampling and sound - 2026-12-22
 
 [Note 3650](WORKING_NOTES/3650-game-trail-sampling-and-sound-20261222.md) records direct C matches for the trail sampler and sound callback. All 5,558 converted functions and the complete US ROM match retail. The 493 assembly entries comprise 445 Game, 47 Init and one Debugger.
