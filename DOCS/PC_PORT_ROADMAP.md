@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Linked effect node - 2026-12-22
+
+[Note 3702](WORKING_NOTES/3702-game-linked-effect-node-20261222.md) records the direct match for func_1515D5F8. All 5,641 converted functions and the complete US ROM match retail. The 410 assembly entries comprise 362 Game, 47 Init and one Debugger.
+
 ## Camera flash and raised effect - 2026-12-22
 
 [Note 3701](WORKING_NOTES/3701-game-camera-flash-and-raised-effect-20261222.md) records the direct matches for func_15194EA8 and func_15194F48. All 5,640 converted functions and the complete US ROM match retail. The 411 assembly entries comprise 363 Game, 47 Init and one Debugger.

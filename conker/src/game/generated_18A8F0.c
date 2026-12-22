@@ -37,7 +37,7 @@ u8 *func_1515EB84(s32, s32, s32, s32, LinkedNode *);
 
 /* Non-matching placeholders for the text-only asm slice asm/18A8F0.s. */
 
-s32 func_1515D5F8();
+struct226 *func_1515D5F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 f32 func_1515F008(u8 *arg0, s32 arg1);
 void func_1515F040(f32 arg0, s32 arg1);
 void func_1515F0AC(f32 arg0, s32 arg1);
@@ -102,7 +102,30 @@ void func_1515D5AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     func_1515D5F8(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_18A8F0/func_1515D5F8.s")
+/* Initialize the linked effect. The three halfwords may also encode an owner address. */
+struct226 *func_1515D5F8(s32 x, s32 y, s32 z, s32 kind, s32 red, s32 green,
+                  s32 blue, s32 alpha, s32 mode, u8 flags) {
+    struct226 *node = (struct226 *)func_1515D520();
+
+    if (node != NULL) {
+        ((u8 *)node)[4] = 0;
+        node->unk5 = red;
+        node->unk6 = green;
+        node->unk7 = blue;
+        ((u8 *)node)[8] = alpha;
+        node->unk9 = mode;
+        ((u8 *)node)[11] = flags;
+        ((u8 *)node)[10] = 0;
+        node->unkE = x;
+        node->unk10 = y;
+        node->unk12 = z;
+        node->unk2F = kind;
+        ((u8 *)node)[44] = 127;
+        ((u8 *)node)[45] = 0;
+        ((u8 *)node)[46] = 0;
+    }
+    return node;
+}
 
 void func_1515D69C(void) {
     u8 *ptr = D_800DCD78;
