@@ -1,5 +1,9 @@
 # Documentation
 
+## Vector dot product - 2026-12-22
+
+[Note 3746](WORKING_NOTES/3746-game-vector-dot-product-guard-removal-20261222.md) records the removal of the last guard from func_15144A74. All 5,688 converted functions match retail, including 3,983 with no CSV entries. The complete US ROM remains identical.
+
 ## Trail point accessor - 2026-12-22
 
 [Note 3745](WORKING_NOTES/3745-game-trail-points-guard-removal-20261222.md) records the removal of the last guard from func_151061EC. All 5,688 converted functions match retail, including 3,982 with no CSV entries. The complete US ROM remains identical.
