@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Trail wave sampler - 2026-12-22
+
+[Note 3695](WORKING_NOTES/3695-game-trail-wave-sampler-20261222.md) records the direct match for func_150EA490. All 5,632 converted functions and the complete US ROM match retail. The 419 assembly entries comprise 371 Game, 47 Init and one Debugger.
+
 ## Actor state-three transition - 2026-12-22
 
 [Note 3694](WORKING_NOTES/3694-game-actor-state-three-transition-20261222.md) records the direct match for func_150EEDA8. All 5,631 converted functions and the complete US ROM match retail. The 420 assembly entries comprise 372 Game, 47 Init and one Debugger.

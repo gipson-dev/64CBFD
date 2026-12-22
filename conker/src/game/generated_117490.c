@@ -22,7 +22,21 @@ s32 func_150EA10C(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150EA11C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150EA490.s")
+extern s32 D_800BE9E4;
+f32 func_151423D8(u8 angle);
+typedef struct {
+    u32 phase, step;
+    f32 base, amplitude;
+} TrailWave;
+
+/* Sample the current phase before advancing the fixed-point accumulator. */
+f32 func_150EA490(u8 *trail) {
+    TrailWave *wave = (TrailWave *)(trail + 0x80);
+    f32 value = func_151423D8((wave->phase >> 16) - 64) * wave->amplitude + wave->base;
+
+    wave->phase += wave->step * D_800BE9E4;
+    return value;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150EA500.s")
 
