@@ -89,7 +89,16 @@ s32 func_15080D20(u8 *origin, u8 *target, s32 part, f32 forwardOffset, f32 radiu
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AE1D0/func_1508108C.s")
+/* Return the first contact table index for this actor type. */
+s32 func_1508108C(u8 *actor) {
+    s32 i;
+    for (i = 0; i < 23; i++) {
+        if (actor[4] == *(u16 *)(D_8009BD30 + i * 4)) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_AE1D0/func_1508114C.s")
 
