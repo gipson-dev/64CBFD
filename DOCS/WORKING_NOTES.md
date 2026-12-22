@@ -1,5 +1,9 @@
 # Working Notes
 
+## Link removal, dispatch and sampling - 2026-12-22
+
+[Note 3691](WORKING_NOTES/3691-game-link-dispatch-and-sampling-20261222.md) records the direct matches for func_150FDB0C, func_151CAACC and func_151CC1D4. All 5,628 converted functions and the complete US ROM match retail. The 423 assembly entries comprise 375 Game, 47 Init and one Debugger.
+
 ## Quad texture columns - 2026-12-22
 
 [Note 3690](WORKING_NOTES/3690-game-quad-texture-columns-20261222.md) records the direct match for func_150FDBA0. All 5,625 converted functions and the complete US ROM match retail. The 426 assembly entries comprise 378 Game, 47 Init and one Debugger.

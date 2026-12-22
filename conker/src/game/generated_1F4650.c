@@ -1212,7 +1212,31 @@ void func_151C9ED4(void *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CA6A0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CAACC.s")
+extern void (*D_8008FC10[])(u8 *, u8 *, u8);
+
+/* Release a matching owner before dispatching the event to the selected effect. */
+void func_151CAACC(u8 *resource, s32 eventAddress, u8 command) {
+    u8 *event = (u8 *)eventAddress;
+    void (*callback)(u8 *, u8 *, u8);
+
+    if (command == 0x21) {
+        u8 **owner = (u8 **)event;
+
+        if (*(u8 **)(resource + 0x70) == *owner) {
+            func_1516972C(resource);
+        }
+    } else if (command == 0) {
+        u8 *actor = *(u8 **)event;
+
+        if (*(u8 **)(resource + 0x70) == *(u8 **)(actor + 0x318)) {
+            func_1516972C(resource);
+        }
+    }
+    callback = D_8008FC10[resource[0x7D]];
+    if (callback != NULL) {
+        callback(resource, event, command);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CAB78.s")
 
@@ -1518,7 +1542,43 @@ s32 func_151CBBE0(u8 *resource) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CBC60.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC1D4.s")
+typedef struct {
+    u8 reserved[0x28];
+    f32 percent;
+    u8 tail[0x18];
+} EffectPercent;
+
+typedef struct {
+    struct108 *view;
+    u8 reserved04[8];
+    u8 flags;
+    u8 reserved0D[11];
+    f32 lower, upper;
+    u8 reserved20[0x34];
+    s8 index;
+} EffectSample;
+
+extern EffectPercent *D_800C3958[];
+extern f32 D_800AAEC0;
+
+/* Clamp either a percentage interpolation or the midpoint of two view values. */
+f32 func_151CC1D4(u8 *resource) {
+    EffectSample *state = (EffectSample *)(resource + 0x70);
+    f32 value;
+
+    if (state->flags & 4) {
+        f32 fraction = D_800C3958[0][state->index].percent * D_800AAEC0;
+        value = state->lower + (state->upper - state->lower) * fraction;
+    } else {
+        value = (state->view->unk19C + state->view->unk1A0) * 0.5f;
+    }
+    if (value < state->lower) {
+        value = state->lower;
+    } else if (value > state->upper) {
+        value = state->upper;
+    }
+    return value;
+}
 
 void func_151CC290(void *arg0) {
     void *value = arg0;

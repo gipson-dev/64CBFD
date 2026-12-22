@@ -154,7 +154,39 @@ void func_150FCFB0(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FD514.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FDB0C.s")
+typedef struct {
+    void *target;
+    u8 index;
+} EffectLink;
+typedef struct {
+    void *first, *second;
+    u8 firstIndex, secondIndex;
+} EffectLinkSwap;
+
+/* Swap linked endpoints on 0x2D or detach a matching target on removal. */
+void func_150FDB0C(void *actor, s32 eventAddress, u8 command) {
+    EffectLinkSwap *event = (EffectLinkSwap *)eventAddress;
+    EffectLink *link = (EffectLink *)((u8 *)actor + 0x110);
+
+    if (command == 0x2D) {
+        void *first;
+
+        if ((first = event->first) == link->target) {
+            link->target = event->second;
+            link->index = event->secondIndex;
+        } else if (link->target == event->second) {
+            link->target = first;
+            link->index = event->firstIndex;
+        }
+    } else if (command == 0) {
+        EffectLink *removal = (EffectLink *)eventAddress;
+        void *removed = removal->target;
+
+        if (link->target == removed || removal->index == link->index) {
+            link->target = NULL;
+        }
+    }
+}
 
 Vtx *func_1513EDE4(u8 *actor, s16 view);
 
