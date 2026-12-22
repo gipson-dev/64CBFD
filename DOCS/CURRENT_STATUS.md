@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Line effect emitter - 2026-12-22
+
+[Note 3681](WORKING_NOTES/3681-game-line-effect-emitter-20261222.md) records the direct match for func_151A2C24. All 5,615 converted functions and the complete US ROM match retail. The 436 assembly entries comprise 388 Game, 47 Init and one Debugger.
+
 ## Angle and vector emitter dispatch - 2026-12-22
 
 [Note 3680](WORKING_NOTES/3680-game-angle-and-vector-emitter-dispatch-20261222.md) records the direct matches for func_151A2A14, func_151A2AD4 and func_151A2BD0. All 5,614 converted functions and the complete US ROM match retail. The 437 assembly entries comprise 389 Game, 47 Init and one Debugger.

@@ -1470,12 +1470,12 @@ void func_151A2AD4(void *origin, f32 *direction, f32 base, f32 slope, s32 count,
                   firstBase, firstRange, secondBase, secondRange, limitA, limitB, mode, slot, context, 0);
 }
 
-void func_151A2B84(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 *arg5) {
-    f32 t = 1.0f - arg4;
+void func_151A2B84(f32 *direction, s16 yaw, s16 pitch, f32 length, f32 progress, vertex *out) {
+    f32 remaining = 1.0f - progress;
 
-    arg5[0] = arg0[0] * t;
-    arg5[1] = arg0[1] * t;
-    arg5[2] = arg0[2] * t;
+    out->x = direction[0] * remaining;
+    out->y = direction[1] * remaining;
+    out->z = direction[2] * remaining;
 }
 
 void func_15143794(s16, s16, f32, vertex *);
@@ -1485,7 +1485,73 @@ void func_151A2BD0(f32 *unused, s16 yaw, s16 pitch, f32 length, f32 progress, ve
     func_15143794(yaw, pitch, (1.0f - progress) * length, out);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A2C24.s")
+typedef struct { u8 rgb[4][3]; } LinePalette151A2C24;
+extern LinePalette151A2C24 D_8008F8E8;
+extern f32 D_800A8D2C;
+void func_151A26EC(void *, vertex *, vertex *, f32, f32, f32, s16, u8, s16, s16, s16,
+                   s8, u8, u8, u8, u8, s32);
+
+/* Emit evenly spaced samples along the chosen direction with random offsets. */
+void func_151A2C24(void *origin, f32 *direction, s16 yaw, s16 pitch, f32 length,
+                   f32 base, f32 slope, s32 count, f32 spread, f32 field24,
+                   f32 field28Base, f32 field28Range, s16 firstBase, s16 firstRange,
+                   s16 secondBase, s16 secondRange, s16 limitA, s16 limitB,
+                   s8 mode, u8 slot, s32 context, u8 useAngles) {
+    s16 minimum;
+    f32 progress;
+    f32 step;
+    void (*sample)(f32 *, s16, s16, f32, f32, vertex *);
+    vertex offset;
+    vertex along;
+    s16 first;
+
+    if (useAngles == 0) {
+        sample = func_151A2B84;
+    } else {
+        sample = func_151A2BD0;
+    }
+    minimum = limitA < limitB ? limitA : limitB;
+    progress = 0.0f;
+    step = 1.0f / count;
+    while (count != 0) {
+        first = (u32)func_150ADA20() % (firstRange + 1) + firstBase;
+        /* IDO evaluates call arguments left to right. Sequence the draws on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_15143794(func_150ADA20() & 255, func_150ADA20() & 255, func_150ADA68() * spread, &offset);
+#else
+        {
+            s32 randomYaw = func_150ADA20() & 255;
+            s32 randomPitch = func_150ADA20() & 255;
+
+            func_15143794(randomYaw, randomPitch, func_150ADA68() * spread, &offset);
+        }
+#endif
+        sample(direction, yaw, pitch, length, progress, &along);
+        {
+            LinePalette151A2C24 palette = D_8008F8E8;
+            s32 index = func_150ADA20() & 3;
+
+#if defined(__sgi) && !defined(__GNUC__)
+            func_151A26EC(origin, &offset, &along, field24,
+                          func_150ADA68() * field28Range + field28Base, slope * progress + base,
+                          first + minimum, (u32)func_150ADA20() % (secondRange + 1) + secondBase,
+                          limitA, limitB, func_150ADA68() < D_800A8D2C ? 25 : -1, mode,
+                          palette.rgb[index][0], palette.rgb[index][1], palette.rgb[index][2], slot, context);
+#else
+            f32 variation = func_150ADA68();
+            u32 second = (u32)func_150ADA20();
+
+            func_151A26EC(origin, &offset, &along, field24,
+                          variation * field28Range + field28Base, slope * progress + base,
+                          first + minimum, second % (secondRange + 1) + secondBase,
+                          limitA, limitB, func_150ADA68() < D_800A8D2C ? 25 : -1, mode,
+                          palette.rgb[index][0], palette.rgb[index][1], palette.rgb[index][2], slot, context);
+#endif
+            progress += step;
+        }
+        count--;
+    }
+}
 
 typedef struct {
     f32 x, y, z;
