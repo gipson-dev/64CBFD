@@ -1113,7 +1113,7 @@ void func_151CAD28(struct108 *, u8);
 void func_151CCE94(struct108 *);
 void func_151C9DE8(void *, u8, s8, u8, s32);
 void func_151CC524(struct108 *, u8, u8, u8, u8, u8);
-void func_151CC840(void *, s32, s32, s32, u8, u8);
+void func_151CC840(struct108 *, u8, u8, u8, u8, u8);
 void func_151CCD1C(struct108 *, u8, u8, u8);
 void func_151CB5FC(void *, s32, u8, s8, u8);
 void func_151CAB78(struct108 *, u8);
@@ -1179,7 +1179,7 @@ void func_151C9BA0(struct108 *owner, s32 command) {
 extern s32 D_800BE9F0;
 void func_151C9F38(void *, s32, u8, s8, u8);
 void func_151CC524(struct108 *, u8, u8, u8, u8, u8);
-void func_151CC840(void *, s32, s32, s32, u8, u8);
+void func_151CC840(struct108 *, u8, u8, u8, u8, u8);
 void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel);
 void func_150BDE90(void *, u8, s32);
 void func_151CB5FC(void *, s32, u8, s8, u8);
@@ -1723,7 +1723,131 @@ s32 func_151CC77C(u8 *effect) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CC840.s")
+/* Build the center, four axis markers and four diagonal markers in order. */
+void func_151CC840(struct108 *owner, u8 red, u8 green, u8 blue, u8 alternate, u8 selector) {
+    CornerSprite151CAD28 desc;
+    u8 *sprite;
+    CornerState151CAD28 state;
+
+    state.owner = owner;
+    state.initial = 0.0f;
+    state.range = 130.0f;
+    state.second = 0;
+    state.first = 0;
+    desc.lifetime = 300;
+    desc.flags = (alternate ? 0x40 : 0) | 0x10 | (1U << (owner->unk23D + 11));
+    desc.value16 = 1;
+    desc.alpha = 255;
+    desc.style = 7;
+    desc.red = red;
+    desc.green = green;
+    desc.blue = blue;
+    desc.value1E = 180;
+    desc.color[0] = 255;
+    desc.color[1] = 255;
+    desc.color[2] = 255;
+    desc.color[3] = 255;
+    desc.color[4] = 255;
+    desc.zero24 = 0;
+    desc.mask = 0x200004;
+    desc.mode = 0x1F0601;
+    desc.value30 = 8;
+    desc.value34 = 68;
+    desc.value38 = 128;
+    desc.value3C = 32;
+    desc.zero40 = 0;
+    desc.value41 = 10;
+    desc.x = 0.0f;
+    desc.y = 0.0f;
+    desc.slot = owner->unk23D;
+    desc.resource = 100;
+    desc.height = 12.0f;
+    desc.width = 12.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    /* Bits 1 and 2 select orientation. Explicit zero orientations preserve IDO scheduling. */
+    desc.resource = 157;
+    desc.flags &= 0xFFF9;
+    desc.flags |= 0;
+    desc.height = 7.0f;
+    desc.width = 7.0f;
+    desc.x = 55.0f;
+    desc.y = 0.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 2;
+    desc.x = -55.0f;
+    desc.y = 0.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.resource = 156;
+    desc.flags &= 0xFFF9;
+    desc.flags |= 4;
+    desc.x = 0.0f;
+    desc.y = 55.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 0;
+    desc.x = 0.0f;
+    desc.y = -55.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.resource = 158;
+    desc.flags &= 0xFFF9;
+    desc.flags |= 6;
+    desc.height = 6.0f;
+    desc.width = 6.0f;
+    desc.x = 44.0f;
+    desc.y = 44.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 4;
+    desc.x = -44.0f;
+    desc.y = 44.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 0;
+    desc.x = -44.0f;
+    desc.y = -44.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 2;
+    desc.x = 44.0f;
+    desc.y = -44.0f;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+}
 
 /* Center the tinted marker and attach its initial state. */
 void func_151CCD1C(struct108 *owner, u8 red, u8 green, u8 blue) {
