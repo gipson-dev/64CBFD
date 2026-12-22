@@ -1357,7 +1357,19 @@ void func_1502EA7C(u8 *arg0, s32 arg1) {
     arg0[0xA6] = arg1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_58F80/func_1502EA98.s")
+/* Restart the fade-in phase without replacing an active transition's settings. */
+void func_1502EA98(u8 *object, u32 red, u32 green, u32 blue, u32 alpha, s32 startOpaque, s32 step) {
+    if (object[0xA4] != 6 && object[0xA4] != 7) {
+        if (startOpaque) {
+            object[0xA5] = 0xFF;
+        } else {
+            object[0xA5] = 0;
+        }
+        *(u32 *)(object + 0xA0) = (alpha << 24) | (red << 16) | (green << 8) | blue;
+        object[0xA6] = step;
+    }
+    object[0xA4] = 6;
+}
 
 void func_1502EAFC(u8 *object) {
     s32 delta, phase;

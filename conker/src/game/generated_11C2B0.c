@@ -355,7 +355,7 @@ f32 func_15144B68(f32);
 f32 sinf(f32);
 void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, TwinTrailTrace *,
                    f32, s32, s32, s32, s32, s32, s32);
-void func_1502EA98(u8 *, u8, u8, u8, u8, s32, u8);
+void func_1502EA98(u8 *, u32, u32, u32, u32, s32, s32);
 s32 func_1505D024(struct127 *, s32, u16, s32);
 
 /* Update the animated trail, its attached light and the hit response. */

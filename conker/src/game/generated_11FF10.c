@@ -94,7 +94,7 @@ typedef union { BurstDescriptorFields2D14 fields; u64 alignment; } BurstDescript
 extern u8 D_800C35EA, D_800CC2D0[], D_800A4AA0[];
 extern f32 D_800A195C[], D_800A1968, D_800A196C;
 extern BurstVector2D14 D_800A5480;
-void func_1502EA98(u8 *, u8, u8, u8, u8, s32, u8);
+void func_1502EA98(u8 *, u32, u32, u32, u32, s32, s32);
 f32 func_150ADA68(void);
 void func_15145EA4(BurstVector2D14 **, BurstVector2D14 **, u8 *, s32);
 s32 func_15146078(BurstVector2D14 *, BurstVector2D14 *, BurstVector2D14 *);

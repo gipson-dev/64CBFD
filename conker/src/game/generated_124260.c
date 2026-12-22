@@ -140,7 +140,7 @@ void func_15145740(u8 *, EffectRayVector *, EffectRayVector *, EffectRayVector *
 void func_15081690(u8 *, f32, f32, f32, f32, f32, f32,
                    AttachmentTrace *, f32, s32, s32, s32, s32, s32, s32);
 s32 func_1506196C(u8 *, s32);
-void func_1502EA98(u8 *, u8, u8, u8, u8, s32, u8);
+void func_1502EA98(u8 *, u32, u32, u32, u32, s32, s32);
 
 /* Callback 0x43 traces from the owner and selects the blue or red child. */
 void func_150F706C(u8 *effect) {

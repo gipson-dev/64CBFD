@@ -39,7 +39,7 @@ void *func_150B53D0(u8 *owner, s16 lifetime, u8 priority, s32 mode) {
 extern f32 D_800BE9A4;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
-void func_1502EA98(u8 *, u8, u8, u8, u8, s32, u8);
+void func_1502EA98(u8 *, u32, u32, u32, u32, s32, s32);
 void *func_15107700(struct127 *, s16, s16, s16, s32, f32, f32, s16, s16, u8 *, u8, s32);
 void func_15107B78(struct127 *, s16, s16, u8, s32);
 

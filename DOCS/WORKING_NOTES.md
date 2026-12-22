@@ -1,5 +1,9 @@
 # Working Notes
 
+## Color transition - 2026-12-22
+
+[Note 3727](WORKING_NOTES/3727-game-color-transition-20261222.md) records the direct match for func_1502EA98. All 5,671 converted functions and the complete US ROM match retail. The 380 assembly entries comprise 332 Game, 47 Init and one Debugger.
+
 ## Animation frame copy - 2026-12-22
 
 [Note 3726](WORKING_NOTES/3726-game-animation-frame-copy-20261222.md) records the direct match for func_150649A0. All 5,670 converted functions and the complete US ROM match retail. The 381 assembly entries comprise 333 Game, 47 Init and one Debugger.

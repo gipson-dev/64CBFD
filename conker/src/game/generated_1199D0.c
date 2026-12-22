@@ -7,8 +7,7 @@ typedef struct {
     u8 identity, first, second, third, fourth, fifth;
 } AttachedEffectPayload1199D0;
 
-void func_1502EA98(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4,
-                   s32 arg5, u8 arg6);
+void func_1502EA98(u8 *, u32, u32, u32, u32, s32, s32);
 
 /* Recovered routines from asm/1199D0.s; the build preserves retail layout. */
 
