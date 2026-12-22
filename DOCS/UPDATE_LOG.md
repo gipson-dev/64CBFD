@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked coordinate request - 2026-12-22
+
+[Note 3677](WORKING_NOTES/3677-game-linked-coordinate-request-20261222.md) records the direct match for func_151B8668. All 5,607 converted functions and the complete US ROM match retail. The 444 assembly entries comprise 396 Game, 47 Init and one Debugger.
+
 ## Player overlay fade - 2026-12-22
 
 [Note 3676](WORKING_NOTES/3676-game-player-overlay-fade-20261222.md) records the direct match for func_15182670. All 5,606 converted functions and the complete US ROM match retail. The 445 assembly entries comprise 397 Game, 47 Init and one Debugger.
