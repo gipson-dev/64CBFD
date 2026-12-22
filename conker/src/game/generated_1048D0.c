@@ -122,8 +122,6 @@ Gfx *func_150D765C(Gfx *dl) {
     return dl;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1048D0/func_150D7790.s")
-
 /* Local 0x32C player stride. The control block is separate from the actor. */
 typedef struct {
     s32 state;
@@ -179,6 +177,57 @@ extern void func_15052490(RideActor *, u16, f32, f32);
 extern void func_150535F4(RideActor *);
 extern f32 fabsf(f32);
 #pragma intrinsic (fabsf)
+
+extern RideActor *func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
+extern s32 func_1508855C(s32);
+extern s32 func_1508868C(u8 *);
+extern void func_150885EC(s32, s32);
+
+/* Consume a charge for commands 0x30 through 0x33. Only 0x33 copies the actor record. */
+void func_150D7790(RideActor *actor, s32 command) {
+    s32 alternate = 0;
+    s32 source;
+    s32 duration;
+    RideActor *spawned;
+
+    if (actor->control != NULL && *(s8 *)(actor->control + 0x1AE) <= 0) {
+        return;
+    }
+    switch (command) {
+    case 0x30:
+    case 0x31:
+        if (actor->control != NULL) {
+            *(s16 *)(actor->control + 0x12C) = 120;
+            (*(s8 *)(actor->control + 0x1AE))--;
+            func_10010154(0x628, actor, 0x7FFF, 500, 1000);
+        }
+        break;
+    case 0x33:
+        alternate = 1;
+        /* fall through */
+    case 0x32:
+        duration = 30 + 30 * alternate;
+        spawned = func_1506C460(actor->angle, 310.0f, 0.0f, 0.0f, duration, 13,
+                                0.0f, 1.0f, 0, 1, !alternate);
+        if (spawned != NULL) {
+            spawned->player = D_800C3E78 + 1;
+        }
+        if (spawned != NULL && duration != 30) {
+            *((s8 *)spawned + 0x221) = -1;
+            source = func_1508855C((s32)actor);
+            if (source != -1) {
+                /* Reuse the command slot for the destination record index. */
+                command = func_1508868C((u8 *)spawned);
+                if (command != -1) {
+                    func_150885EC(source, command);
+                }
+            }
+        }
+        if (actor->control != NULL) {
+            (*(s8 *)(actor->control + 0x1AE))--;
+        }
+    }
+}
 
 /* Follow the attached player or scan for a new rider, then update motion and sound. */
 void func_150D7928(RideActor *actor) {

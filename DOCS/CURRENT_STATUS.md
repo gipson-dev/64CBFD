@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor charge commands - 2026-12-22
+
+[Note 3750](WORKING_NOTES/3750-game-actor-charge-commands-20261222.md) records the direct match for func_150D7790. All 5,692 converted functions and the complete US ROM match retail. The 359 assembly entries comprise 311 Game, 47 Init and one Debugger.
+
 ## Animated segment selection - 2026-12-22
 
 [Note 3749](WORKING_NOTES/3749-game-animated-segment-selection-20261222.md) records the direct match for func_150D765C. All 5,691 converted functions and the complete US ROM match retail. The 360 assembly entries comprise 312 Game, 47 Init and one Debugger.
