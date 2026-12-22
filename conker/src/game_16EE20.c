@@ -156,7 +156,7 @@ void func_1515C1A0(struct127 *, struct17 *, f32 *, f32 *);
 s32 func_15145AD8(struct17 *arg0, struct17 *arg1, struct127 *arg2,
     struct17 *arg3, struct17 *arg4, f32 *arg5, f32 *arg6, struct17 *arg7);
 void func_15145EA4(struct17 **inputArgument, struct17 **destinationArgument, u8 *matrix, s32 count);
-s32 func_15146078();
+s32 func_15146078(struct17 *, struct17 *, struct17 *);
 Gfx *func_151462C8(Gfx *commands, GameLightingDescriptor *descriptor,
     u8 mode, u8 *actor, u8 slot, s16 index, struct17 *position, u8 flags, s32 extra);
 s32 func_15031070(struct126 *, struct127 *, Mtx **, Mtx **);
@@ -2005,8 +2005,86 @@ void func_15145EA4(struct17 **inputArgument, struct17 **destinationArgument, u8 
         }
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_16EE20/func_15146078.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15146078.s")
+/* Use the remaining coordinate axes for an axial direction.
+ * Retail ignores normalization failure when the seed is parallel
+ * to the direction, for example (2, 2, -2). */
+s32 func_15146078(struct17 *direction, struct17 *first, struct17 *second) {
+    u8 zeros;
+    u8 active;
+    u8 missing;
+    u32 i;
+    u32 j;
+    u32 k;
+    f32 length;
+    f32 reciprocal;
+
+    if (0.0f == direction->unk0 && 0.0f == direction->unk4 && 0.0f == direction->unk8) {
+        return 0;
+    }
+    zeros = 0;
+    if (0.0f == direction->unk0) {
+        zeros++;
+        missing = 0;
+    } else {
+        active = 0;
+    }
+    if (0.0f == direction->unk4) {
+        zeros++;
+        missing = 1;
+    } else {
+        active = 1;
+    }
+    if (0.0f == direction->unk8) {
+        zeros++;
+        missing = 2;
+    } else {
+        active = 2;
+    }
+    if (zeros == 2) {
+        switch (active) {
+            case 0:
+                first->unk0 = 0;
+                first->unk8 = 0;
+                first->unk4 = 1.0f;
+                second->unk0 = 0;
+                second->unk4 = 0;
+                second->unk8 = 1.0f;
+                break;
+            case 1:
+                first->unk4 = 0;
+                first->unk8 = 0;
+                first->unk0 = 1.0f;
+                second->unk0 = 0;
+                second->unk4 = 0;
+                second->unk8 = 1.0f;
+                break;
+            case 2:
+                first->unk4 = 0;
+                first->unk8 = 0;
+                first->unk0 = 1.0f;
+                second->unk0 = 0;
+                second->unk8 = 0;
+                second->unk4 = 1.0f;
+                break;
+        }
+        return 1;
+    }
+    i = 0;
+    j = 1;
+    k = 2;
+    if (zeros == 1 && missing == 2) {
+        j = 2;
+        k = 1;
+    }
+    ((f32 *)first)[i] = 1.0f;
+    ((f32 *)first)[j] = 1.0f;
+    ((f32 *)first)[k] = -((f32 *)direction)[i] - ((f32 *)direction)[j] / ((f32 *)direction)[k];
+    func_151450B4(first, direction, second);
+    func_151450B4(second, direction, first);
+    func_15145128(first, first, &length, &reciprocal);
+    func_15145128(second, second, &length, &reciprocal);
+    return 1;
+}
 Gfx *func_151462C8(Gfx *commands, GameLightingDescriptor *descriptor,
     u8 mode, u8 *actor, u8 slot, s16 index, struct17 *position, u8 flags, s32 extra) {
     u8 *lights = descriptor->lights[index];
