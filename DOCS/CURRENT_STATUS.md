@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Surface effect creator - 2026-12-22
+
+[Note 3761](WORKING_NOTES/3761-game-surface-effect-creator-20261222.md) records the conversion of func_150FCFD4 and removal of all four guards from func_150FCF1C. All 5,709 converted functions and the complete US ROM match retail. The 342 assembly entries comprise 294 Game, 47 Init and one Debugger.
+
 ## Paired effect emitter - 2026-12-22
 
 [Note 3760](WORKING_NOTES/3760-game-paired-effect-emitter-20261222.md) records the guarded match for func_150FB8C0 in generated_128D70.c and its 335 new guard rows. All 5,708 converted functions and the complete US ROM match retail. The 343 assembly entries comprise 295 Game, 47 Init and one Debugger.

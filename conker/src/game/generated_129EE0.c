@@ -135,14 +135,15 @@ void func_150FCBC0(u8 index) {
 }
 
 f32 func_150FCF1C(u8 *arg0) {
+    s16 *source = D_800D9AA0[0];
     f32 position[3];
 
-    if (D_800D9AA0[0] == NULL) {
+    if (source == NULL) {
         return 1.0f;
     }
-    position[0] = D_800D9AA0[0][0];
-    position[1] = D_800D9AA0[0][1];
-    position[2] = D_800D9AA0[0][2];
+    position[0] = source[0];
+    position[1] = source[1];
+    position[2] = source[2];
     return func_15165BB0(arg0, position, 2007.0f, 9005.0f, D_800A1F2C);
 }
 
@@ -150,7 +151,177 @@ void func_150FCFB0(s32 arg0) {
     func_15103828();
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FCFD4.s")
+typedef struct {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} SurfaceQuery;
+
+typedef struct {
+    u8 kind, mode;
+    u16 type, life, pad06;
+    s32 user, phase;
+    u8 color[4];
+    f32 width, height;
+    vertex position, reference, scale;
+    u32 flags;
+    u8 opacity, alpha, zero46, mask;
+    s32 zero48;
+    u8 value4C, pad4D[3];
+    s32 zero50;
+    s16 enabled, intensity;
+} SurfaceEffectRequest;
+
+typedef struct {
+    struct127 *actor;
+    u8 identity;
+    f32 radius, size, angle, left, right, first, second;
+    void *objects[2];
+    f32 age;
+    SurfaceQuery surface;
+    u16 handles[2];
+    u8 state, grounded;
+} SurfaceEffectPayload;
+
+extern f32 D_800A1F30, D_800A1F34, D_800A1F38, D_800A1F3C;
+extern vertex D_800A5480;
+extern u8 D_800A1EEC[], D_800A4AA0[];
+void func_1504715C(SurfaceQuery *, struct127 *);
+s32 func_15046C80(f32 *, u16, f32, SurfaceQuery *);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+void *func_1513D2F0(void *, void *, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *func_1516284C(void *, s32 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+void *func_1513D594(void *, void *, u8, u8, u8, u8, s16, f32, f32, s32, void *, s32, s32, u8, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+/* Command 42 attaches the effect at the sampled ground height. A failed
+ * query keeps the actor height and skips the surface-aligned child. */
+void func_150FCFD4(struct127 *actor, u8 slot, s32 context) {
+    SurfaceQuery query;
+    vertex origin;
+    u8 grounded;
+    vertex probe;
+    SurfaceEffectRequest request;
+    SurfaceEffectPayload payload;
+    SurfaceEffectPayload *stored;
+    u8 *effect;
+    struct { u8 kind, mode; u16 life; u8 size; } child;
+    s32 point[3];
+    SurfaceEffectRequest decal;
+
+    if (actor->unk7 < 255) {
+        return;
+    }
+    probe.x = origin.x = actor->x_position;
+    probe.y = actor->y_position + 100.0f;
+    probe.z = origin.z = actor->z_position;
+    func_1504715C(&query, actor);
+    if (func_15046C80(&probe.x, 0, -10000.0f, &query)) {
+        grounded = 1;
+        origin.y = query.height;
+    } else {
+        origin.y = actor->y_position;
+        grounded = 0;
+    }
+    func_1505D024(actor, 0x39, actor->unk7A, -1);
+    payload.actor = actor;
+    payload.identity = actor->unique_id;
+    payload.radius = 60.0f;
+    payload.size = 50.0f;
+    payload.angle = func_150ADA68() * D_800A1F30;
+    payload.left = -2048.0f;
+    payload.right = -2048.0f;
+    payload.state = 0;
+    payload.first = func_150ADA68() * D_800A1F34;
+    payload.second = func_150ADA68() * D_800A1F38;
+    payload.objects[0] = NULL;
+    payload.objects[1] = NULL;
+    payload.age = 0.0f;
+    payload.surface = query;
+    /* Retail only writes the first sound handle before the full payload copy. */
+    payload.handles[0] = func_1000FA64(0x69E, origin.x, origin.y, origin.z,
+                                      32000, 3000, 500, 0, NULL, 0, 0, 0);
+    payload.grounded = (u32)(grounded ? 1 : 0);
+    request.kind = 89;
+    request.mode = 11;
+    request.type = 0x5B1A;
+    request.life = 300;
+    request.user = 0;
+    request.phase = 0;
+    request.color[0] = 255;
+    request.color[1] = 0;
+    request.color[2] = 0;
+    request.color[3] = 255;
+    request.opacity = 255;
+    request.width = 0.0f;
+    request.height = D_800A1F3C;
+    request.position = origin;
+    request.reference = D_800A5480;
+    request.scale.x = 1.0f;
+    request.scale.y = 0.0f;
+    request.scale.z = 1.0f;
+    request.flags = 0x24EC0008;
+    request.alpha = 255;
+    request.zero46 = 0;
+    request.mask = 6;
+    request.zero48 = 0;
+    request.value4C = 255;
+    request.zero50 = 0;
+    request.enabled = 1;
+    request.intensity = 255;
+    effect = func_1513D2F0(&request, D_800A1EEC, 0, 43, 0, 36, 0, 0, 0,
+                           sizeof(payload), slot, context);
+    if (effect) {
+        stored = (SurfaceEffectPayload *)(effect + 0x110);
+        memcpy(stored, &payload, sizeof(payload));
+        child.kind = 2;
+        child.mode = 2;
+        child.life = 300;
+        child.size = 6;
+        point[0] = origin.x;
+        point[1] = origin.y;
+        point[2] = origin.z;
+        stored->objects[0] = func_1516284C(&child, point, 255, 0, 0, 255, 0, 0, 23, slot, context);
+        if (grounded) {
+            decal.kind = 3;
+            decal.mode = 0;
+            decal.type = 0x3103;
+            decal.life = 300;
+            decal.user = 0;
+            decal.phase = 0;
+            decal.color[0] = 255;
+            decal.color[1] = 0;
+            decal.color[2] = 0;
+            decal.color[3] = 255;
+            decal.opacity = 255;
+            decal.width = 1.0f;
+            decal.height = 1.0f;
+            decal.position.x = origin.x;
+            decal.position.y = origin.y + 5.0f;
+            decal.position.z = origin.z;
+            decal.reference = D_800A5480;
+            decal.scale.x = 1.0f;
+            decal.scale.y = 1.0f;
+            decal.scale.z = 1.0f;
+            decal.flags = 0x04EC0008;
+            decal.alpha = 255;
+            decal.zero46 = 0;
+            decal.mask = 6;
+            decal.zero48 = 0;
+            decal.value4C = 255;
+            decal.zero50 = 0;
+            decal.enabled = 1;
+            decal.intensity = 255;
+            stored->objects[1] = func_1513D594(&decal, D_800A4AA0, 0, 0, 0, 0, 0,
+                                              50.0f, 50.0f, 0, query.vertices,
+                                              0, 0, 0, 0, slot, context);
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_129EE0/func_150FD514.s")
 

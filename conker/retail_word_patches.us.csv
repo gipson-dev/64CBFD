@@ -10314,10 +10314,6 @@ game_75E60,func_15048A40,0x01C,0x8FBF0014,0x01C02025,-,-,Normalize quarter-turn 
 game_75E60,func_15048A40,0x020,0x27BD0018,0x8FBF0014,-,-,Normalize quarter-turn wrapper epilogue schedule,,,false
 game_75E60,func_15048A40,0x024,0x03E00008,0x27BD0018,-,-,Normalize quarter-turn wrapper epilogue schedule,,,false
 game_75E60,func_15048A40,0x028,0x00000000,0x03E00008,-,-,Normalize quarter-turn wrapper epilogue schedule,,,false
-generated_129EE0,func_150FCF1C,0x04C,0x27A50024,0x27A50020,-,-,Normalize the recovered position vector to the retail stack offset,,,false
-generated_129EE0,func_150FCF1C,0x050,0xE7A60024,0xE7A60020,-,-,Normalize the recovered position vector to the retail stack offset,,,false
-generated_129EE0,func_150FCF1C,0x064,0xE7AA0028,0xE7AA0024,-,-,Normalize the recovered position vector to the retail stack offset,,,false
-generated_129EE0,func_150FCF1C,0x080,0xE7B2002C,0xE7B20028,-,-,Normalize the recovered position vector to the retail stack offset,,,false
 game_1897A0,func_1515CF9C,0x014,0x1020001A,0x1020001B,-,-,Normalize the recovered ring-index reset exit schedule,,,false
 game_1897A0,func_1515CF9C,0x070,0x57280005,0x57280006,-,-,Normalize the recovered ring-index reset exit schedule,,,false
 game_1897A0,func_1515CF9C,0x078,0x10000002,0xA080002E,-,-,Normalize the recovered ring-index reset exit schedule,0x10000003,-,false
@@ -93243,3 +93239,27 @@ generated_128D70,func_150FB8C0,0xA7C,0x8FAC01C4,0x8FB801C4,-,-,Preserve the pair
 generated_128D70,func_150FB8C0,0xA84,0xA3AE00B0,0xA3B900B0,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
 generated_128D70,func_150FB8C0,0xA88,0x8D990318,0x8F0D0318,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
 generated_128D70,func_150FB8C0,0xA94,0xAFB900B4,0xAFAD00B4,-,-,Preserve the paired emitter temporary register assignment across callback paths,,,false
+generated_129EE0,func_150FCFD4,0x3D8,0xAE020024,0x3C013F80,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x3DC,0x93B80197,0x44810000,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x3E0,0x3C013F80,0xAE020024,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x3E4,0x44810000,0x93B80197,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x3E8,0x13000050,0x3C014248,-,-,Keep the no-surface branch targeting the epilogue,,,false
+generated_129EE0,func_150FCFD4,0x3EC,0x3C014248,0x24080003,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x3F0,0x44811000,0x1300004E,-,-,Keep the no-surface branch targeting the epilogue,,,false
+generated_129EE0,func_150FCFD4,0x3F4,0x3C0140A0,0x240B3103,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x3F8,0x44815000,0x44811000,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x3FC,0xC7A8019C,0x240A012C,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x400,0xC7A60198,0x3C0140A0,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x404,0xC7B201A0,0x44815000,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x408,0x460A4400,0xC7A8019C,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x40C,0x24080003,0xC7A60198,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x410,0x240B3103,0xC7B201A0,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x414,0x240A012C,0x460A4400,-,-,Schedule the optional surface request constants around the ground test,,,false
+generated_129EE0,func_150FCFD4,0x4FC,0xAFA00018,0xE7A20020,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
+generated_129EE0,func_150FCFD4,0x500,0xAFA00014,0xE7A2001C,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
+generated_129EE0,func_150FCFD4,0x504,0xAFA00010,0xAFA00018,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
+generated_129EE0,func_150FCFD4,0x508,0x27A40060,0xAFA00014,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
+generated_129EE0,func_150FCFD4,0x50C,0x00003025,0xAFA00010,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
+generated_129EE0,func_150FCFD4,0x510,0x00003825,0x27A40060,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
+generated_129EE0,func_150FCFD4,0x514,0xE7A20020,0x00003025,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
+generated_129EE0,func_150FCFD4,0x518,0xE7A2001C,0x00003825,-,-,Schedule the two 50-unit arguments before the zero arguments,,,false
