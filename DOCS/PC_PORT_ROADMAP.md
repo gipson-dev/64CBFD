@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Randomized point effect - 2026-12-22
+
+[Note 3628](WORKING_NOTES/3628-game-randomized-point-effect-20261222.md) brings the production count to 5,514 / 5,514 linked matches with 537 assembly entries left. All four adjacent point effect wrappers compile directly from C and the complete US cartridge still matches.
+
 ## Three direct Game conversions and US cartridge match - 2026-12-22
 
 [Note 3627](WORKING_NOTES/3627-game-point-effect-wrappers-20261222.md) records three guard-free conversions and a complete 67,108,864-byte US cartridge comparison. All 5,513 converted functions match retail, including 4,840 in Game. The 538 remaining assembly entries include 490 Game, 47 Init and one Debugger.

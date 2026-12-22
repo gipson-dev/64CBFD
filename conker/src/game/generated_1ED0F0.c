@@ -44,7 +44,19 @@ s32 func_151C02E4(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0418.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C04F8.s")
+f32 func_150ADA68(void);
+void *func_151541B8(u8 *position, f32 size, f32 scale, f32 intensity, f32 offset, u8 slot, s32 context);
+
+/* Keep the size draw ahead of the unsigned intensity draw. */
+void func_151C04F8(u8 *position, u8 slot, s32 context) {
+    u32 draw;
+    f32 sample = func_150ADA68();
+
+    draw = (u32)func_150ADA20();
+
+    func_151541B8(position, sample * 4.0f + 14.0f, 1.182089925f,
+                  (f32)(draw % 56 + 200), 0.0f, slot, context);
+}
 
 /* Submit the five-count point effect with the supplied slot and context. */
 void func_151C05A4(u8 *position, u8 slot, s32 context) {
