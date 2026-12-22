@@ -24,7 +24,30 @@ f32 func_150ED234(void *actor, void *other) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED298.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED578.s")
+extern u8 D_800BE616;
+extern u16 **D_800BE728;
+extern struct127 D_800CC2D0[];
+
+/* Record the selected player's camera bit when the interaction is enabled. */
+void func_150ED578(struct127 *actor) {
+    struct126 *state = actor->unk31C;
+    struct127 *player;
+    struct108 *camera;
+    s32 index;
+
+    if (state != NULL && state->unk84 == 0) {
+        index = D_800BE616 ? actor->unk127 : actor->unk124;
+        if (*D_800BE728[index] & 0x10) {
+            player = &D_800CC2D0[index];
+            if (player->unk31C->pad196[1] != 0) {
+                camera = player->camera;
+                if (camera != NULL) {
+                    actor->pad2FC[0] |= 1U << camera->unk23D;
+                }
+            }
+        }
+    }
+}
 
 void func_15062FC0(struct127 *, s32, s32, s32, s32, s32, u32, u32);
 

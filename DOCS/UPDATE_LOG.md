@@ -1,5 +1,9 @@
 # Update Log
 
+## Camera mask - 2026-12-22
+
+[Note 3730](WORKING_NOTES/3730-game-camera-mask-20261222.md) records the direct match for func_150ED578. All 5,675 converted functions and the complete US ROM match retail. The 376 assembly entries comprise 328 Game, 47 Init and one Debugger.
+
 ## Contact table lookup - 2026-12-22
 
 [Note 3729](WORKING_NOTES/3729-game-contact-table-lookup-20261222.md) records the direct match for func_1508108C. All 5,674 converted functions and the complete US ROM match retail. The 377 assembly entries comprise 329 Game, 47 Init and one Debugger.
