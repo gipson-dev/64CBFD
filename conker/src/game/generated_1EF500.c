@@ -3,7 +3,58 @@
 
 /* Non-matching placeholders for the text-only asm slice asm/1EF500.s. */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2050.s")
+typedef struct {
+    u8 reserved00[0x2C];
+    s16 mode;
+} ImpactAudioState;
+
+extern ImpactAudioState *D_800B0DF0;
+extern u8 D_800BE616;
+extern f32 D_800AAA30, D_800AAA34;
+void func_100114D0(s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+s32 func_1000B060(f32, f32, s32);
+u32 func_1510F8CC(u32);
+void func_1000E7A0(u32, s32);
+
+/* Pack the impact type, volume and pan for audio command 8. */
+void func_151C2050(struct127 *actor, struct17 *point, struct17 *direction, u32 type, f32 distance) {
+    s32 pan;
+    s32 volume;
+    struct108 *camera;
+    s32 cameraPan;
+    s16 mode;
+    u32 command;
+    f32 level;
+
+    if (actor != NULL) {
+        /* Use the listener mix when there is no dedicated camera. */
+        if (D_800BE616 || (camera = actor->camera) == NULL) {
+            mode = D_800B0DF0->mode;
+            if (mode == 36 || mode == 19 || mode == 77 || mode == 133 || mode == 147) {
+                func_100114D0(point->unk0, point->unk4, point->unk8, 32767, 1000, 100,
+                              &pan, &volume, NULL);
+                if ((u32)volume > 4096) {
+                    volume = (u32)volume >> 7;
+                    command = (func_1510F8CC(type) + 1) | ((u32)volume << 8) | ((u32)pan << 16);
+                    func_1000E7A0(8, command);
+                }
+            }
+        } else {
+            mode = D_800B0DF0->mode;
+            if (mode == 36 || mode == 19) {
+                /* Convert the camera angle from radians to a 256-step turn. */
+                level = 255.0f - distance * D_800AAA30;
+                if (level > 16.0f) {
+                    cameraPan = func_1000B060(direction->unk0, direction->unk8,
+                                             (u32)(camera->unk3A0 * D_800AAA34));
+                    command = (func_1510F8CC(type) + 1) | ((u32)(s32)level << 8) |
+                              ((u32)cameraPan << 16);
+                    func_1000E7A0(8, command);
+                }
+            }
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C229C.s")
 

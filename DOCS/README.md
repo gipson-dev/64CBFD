@@ -1,5 +1,9 @@
 # Documentation
 
+## Impact audio dispatch - 2026-12-23
+
+[Note 3823](WORKING_NOTES/3823-game-actor-audio-20261223.md) records the recovery of func_151C2050 with both listener and camera paths and no new guards. All 5,772 converted functions and the complete US ROM match retail. Assembly remaining includes 231 Game, 47 Init and one Debugger routine.
+
 ## Surface effect dispatch - 2026-12-23
 
 [Note 3822](WORKING_NOTES/3822-game-actor-surface-20261223.md) records the recovery of func_151C3B0C with four independent effect checks and no new guards. All 5,771 converted functions and the complete US ROM match retail. Assembly remaining includes 232 Game, 47 Init and one Debugger routine.
