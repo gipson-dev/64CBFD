@@ -1,7 +1,15 @@
 #include <ultra64.h>
+
 extern u32 D_80091970;
 
-/* Non-matching placeholders for the text-only asm slice asm/21CAC0.s. */
+/* Advance the 30-bit random state using the low word of the product. */
+s32 func_151EF610(void) {
+    u32 seed = D_80091970;
+    u32 product;
 
-/* Note 314: original ROM implementation, retained as assembly until C conversion. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_21CAC0/func_151EF610.s")
+    seed <<= 2;
+    product = (seed + 2) * (seed + 3);
+    product >>= 2;
+    D_80091970 = product;
+    return product;
+}

@@ -171,6 +171,7 @@ LDFLAGS = -T $(BUILD_DIR)/$(LD_SCRIPT) -Map $(TARGET).map -T undefined_syms.$(VE
 # Generated game slices whose retail objects were built without -g3
 # (delay slots filled; -O2 scheduling order).
 # Preserve immediate countdown addresses in the controller sampler.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_21CAC0.c.o: RETAIL_PRIMARY_FLAGS := -Wo,-no_const_in_reg,-nordstore
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PRIMARY_FLAGS := -Wo,-no_const_in_reg
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PAIRED_FUNCTION := func_1503FB40
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6CEA0.c.o: RETAIL_PAIR_FLAGS :=

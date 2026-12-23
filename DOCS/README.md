@@ -1,5 +1,9 @@
 # Documentation
 
+## Random state update - 2026-12-22
+
+[Note 3770](WORKING_NOTES/3770-game-random-state-20261222.md) records the guarded C match for func_151EF610 in generated_21CAC0.c. All 5,718 converted functions and the complete US ROM match retail. The 333 assembly entries comprise 285 Game, 47 Init and one Debugger.
+
 ## Projectile launch - 2026-12-22
 
 [Note 3769](WORKING_NOTES/3769-game-projectile-launch-20261222.md) records the guarded C match for func_151C62D0 in generated_1F3780.c. All 5,717 converted functions and the complete US ROM match retail. The 334 assembly entries comprise 286 Game, 47 Init and one Debugger.
