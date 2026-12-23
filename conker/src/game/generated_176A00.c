@@ -1322,10 +1322,44 @@ void func_1514C470(f32 x, f32 y, f32 z, f32 endX, f32 endY, f32 endZ,
 }
 
 /* Note 313: original ROM implementation, retained as assembly until C conversion. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_176A00/func_1514C678.s")
-
 typedef s32 (*AngularCallback176A00)(s32, s16, f32, f32, f32, f32, f32, f32, s32, s32, f32, s32, f32, s32, u8);
 s32 func_150ADA20(void);
+
+/* Sample the inclusive arc in either order, passing the original start to the callback. */
+void func_1514C678(f32 x, f32 y, f32 z, f32 radius, s16 start, s16 end,
+                   s16 count, u8 selector, s32 extra, f32 scale, void *context, u8 channel) {
+    s16 span, minimum, index;
+    u8 angle;
+    f32 quarter, sample, pointY, pointX, pointZ;
+    AngularCallback176A00 callback;
+
+    if (end < start) {
+        span = start - end + 1;
+        minimum = end;
+    } else {
+        span = end - start + 1;
+        minimum = start;
+    }
+    index = 0;
+    if (count > 0) {
+        do {
+            angle = (u32)func_150ADA20() % (u32)(s32)span + (s32)minimum;
+            quarter = func_151423D8((u8)(angle - 64));
+            sample = func_151423D8(angle);
+            pointY = y;
+            pointX = radius * quarter + x;
+            pointZ = radius * sample + z;
+            callback = (AngularCallback176A00)D_8008AA00[selector];
+            if (callback != 0) {
+                if (!callback(2, index, pointX, pointY, pointZ, x, y, z, angle,
+                              start, radius, extra, scale, (s32)context, channel)) {
+                    return;
+                }
+            }
+            index++;
+        } while (index < count);
+    }
+}
 
 /* Sample random angles while retaining the constructor's full start-angle word. */
 void func_1514C858(f32 x, f32 y, f32 z, f32 radius, s16 start,

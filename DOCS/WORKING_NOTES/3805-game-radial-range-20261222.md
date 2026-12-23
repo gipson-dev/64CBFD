@@ -1,0 +1,9 @@
+# Radial range emission - 2026-12-22
+
+The Game image has 18 direct calls to func_1514C678 across 13 callers, including two in the retained func_151ABE40. The C callers agree on four floats followed by signed halfword endpoints and count, a byte selector, a word, a float, a context pointer and a byte channel. No aligned pointer to this routine was found in the decompressed image.
+
+The sampler accepts either endpoint order. It takes the unsigned random remainder over the inclusive span and wraps the angle to a byte. Mode 2 callbacks receive the sampled point, center and original signed start. An absent callback still consumes the samples. A zero return stops the loop. Assigning Y before computing X and Z reproduces IDO's register allocation. The 160-byte frame, 120 words and five relocations match without padding or a word guard.
+
+The retail, raw and padded MIPS bodies each passed 48 cases with controlled random, trigonometric and callback hooks. Checks covered argument words, sample order, early exit, nonpositive counts, reversed and equal bounds and wrapping. SDK32 native tests passed 4,032 cases each at -O0 and -O2. Both builds rejected mutations of the quarter turn, reversed span and callback mode. These checks do not exercise the real effect handlers.
+
+The frozen 541-slot inventory has 296 assembly entries covering 245,176 bytes with 161 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,755 converted functions matched with zero address drift. Of these, 4,023 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.
