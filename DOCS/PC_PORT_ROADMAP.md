@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Carried actor animation - 2026-12-22
+
+[Note 3774](WORKING_NOTES/3774-game-carried-actor-animation-20261222.md) records the direct C match for func_15064A14 in generated_90840.c. All 5,722 converted functions and the complete US ROM match retail. The 329 assembly entries comprise 281 Game, 47 Init and one Debugger.
+
 ## Owned object lookup - 2026-12-22
 
 [Note 3773](WORKING_NOTES/3773-game-owned-object-lookup-20261222.md) records the guarded C match for func_15063C60 in generated_90840.c. All 5,721 converted functions and the complete US ROM match retail. The 330 assembly entries comprise 282 Game, 47 Init and one Debugger.

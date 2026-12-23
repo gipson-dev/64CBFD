@@ -509,7 +509,41 @@ void func_150649A0(s32 from, s32 to) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15064A14.s")
+extern u8 D_800C3E78;
+
+/* Select the carried actor's clip and synchronize its frame with the owner. */
+void func_15064A14(struct127 *actor) {
+    struct127 *owner = &D_800CC2D0[actor->unk65 - 1];
+    s32 clip = 15;
+
+    if (owner->id == 0x0C) {
+        clip = 90;
+        if (owner->unk84.uh == 12) {
+            clip = 91;
+        } else if (owner->unk84.uh == 13) {
+            clip = 92;
+        }
+    } else if (owner->id == 0x53) {
+        clip = 140;
+        if (owner->unk84.uh == 11) {
+            clip = 162;
+        } else if (owner->unk84.uh == 13) {
+            clip = 163;
+        }
+    } else if (owner->id == 0x21) {
+        clip = 361;
+    } else if (owner->id == 0x8A) {
+        s32 alternate = actor->unk31C && ((u8 *)actor->unk31C)[0x1B2] ? 1 : 0;
+
+        if (owner->unk232 == 4) {
+            clip = alternate ? 848 : 420;
+        } else {
+            clip = alternate ? 847 : 417;
+        }
+    }
+    func_1505E650((u8 *)actor, clip, 1.0f, 6.0f, 0.0f, 0.0f, 0);
+    func_150649A0(actor->unk65 - 1, D_800C3E78);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15064B94.s")
 
@@ -595,7 +629,6 @@ extern u8 D_800BE9A0;
 extern u8 D_800BE9B4;
 extern s32 D_800BE9E4;
 extern u8 D_800C3A58;
-extern u8 D_800C3E78;
 extern s32 D_800CC280;
 extern s32 D_800CC290;
 extern s8 D_800CC2B0;
