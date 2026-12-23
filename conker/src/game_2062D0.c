@@ -937,7 +937,6 @@ void func_15150178(void *, void *, s32, u8, s32);
 
 void func_151DC260(struct17 *point, void *context, u8 selector, u8 channel, s32 request) {
     TrailPreset151DBAA8 trail;
-    BurstPreset2062D0 burst;
 
     trail.localized.position = *point;
     trail.localized.countBase = 10;
@@ -965,34 +964,37 @@ void func_151DC260(struct17 *point, void *context, u8 selector, u8 channel, s32 
     trail.localized.requestValue = 0;
     func_15153F18(&trail.angular, &trail.localized, (s32)context, channel, request);
 
-    burst.position = *point;
-    burst.countBase = 12;
-    burst.countRange = 6;
-    burst.radiusBase = 6.0f;
-    burst.radiusRange = 8.0f;
-    burst.angular.firstAngleBase = 0;
-    burst.angular.firstAngleRange = 255;
-    burst.angular.secondAngleBase = -64;
-    burst.angular.secondAngleRange = 36;
-    burst.durationBase = 35;
-    burst.durationRange = 15;
-    burst.valueBase1C = D_800AB4D8;
-    burst.valueRange20 = D_800AB4DC;
-    burst.alphaBase = 155;
-    burst.alphaRange = 100;
-    burst.valueBase28 = 123.0f;
-    burst.valueRange2C = 134.0f;
-    burst.reserved30 = 1;
-    burst.selector = selector;
-    burst.chance34 = D_800AB4E0;
-    burst.mode38 = 1;
-    burst.chance3C = 0.0f;
-    func_15150178(&burst.angular, &burst.position, (s32)context, channel, request);
+    {
+        BurstPreset2062D0 burst;
+
+        burst.position = *point;
+        burst.countBase = 12;
+        burst.countRange = 6;
+        burst.radiusBase = 6.0f;
+        burst.radiusRange = 8.0f;
+        burst.angular.firstAngleBase = 0;
+        burst.angular.firstAngleRange = 255;
+        burst.angular.secondAngleBase = -64;
+        burst.angular.secondAngleRange = 36;
+        burst.durationBase = 35;
+        burst.durationRange = 15;
+        burst.valueBase1C = D_800AB4D8;
+        burst.valueRange20 = D_800AB4DC;
+        burst.alphaBase = 155;
+        burst.alphaRange = 100;
+        burst.valueBase28 = 123.0f;
+        burst.valueRange2C = 134.0f;
+        burst.reserved30 = 1;
+        burst.selector = selector;
+        burst.chance34 = D_800AB4E0;
+        burst.mode38 = 1;
+        burst.chance3C = 0.0f;
+        func_15150178(&burst.angular, &burst.position, (s32)context, channel, request);
+    }
 }
 
 void func_151DC484(struct17 *point, void *context, u8 selector, u8 channel, s32 request) {
     TrailPreset151DBAA8 trail;
-    BurstPreset2062D0 burst;
 
     trail.localized.position = *point;
     trail.localized.countBase = 8;
@@ -1020,27 +1022,31 @@ void func_151DC484(struct17 *point, void *context, u8 selector, u8 channel, s32 
     trail.localized.requestValue = 0;
     func_15153F18(&trail.angular, &trail.localized, (s32)context, channel, request);
 
-    burst.position = *point;
-    burst.countBase = 12;
-    burst.countRange = 6;
-    burst.radiusBase = 7.0f;
-    burst.radiusRange = 3.0f;
-    burst.angular.firstAngleBase = 0;
-    burst.angular.firstAngleRange = 255;
-    burst.angular.secondAngleBase = -64;
-    burst.angular.secondAngleRange = 26;
-    burst.durationBase = 35;
-    burst.durationRange = 15;
-    burst.valueBase1C = D_800AB4EC;
-    burst.valueRange20 = D_800AB4F0;
-    burst.alphaBase = 155;
-    burst.alphaRange = 100;
-    burst.valueBase28 = 59.0f;
-    burst.valueRange2C = 59.0f;
-    burst.reserved30 = 1;
-    burst.selector = selector;
-    burst.chance34 = D_800AB4F4;
-    burst.mode38 = 1;
-    burst.chance3C = 0.0f;
-    func_15150178(&burst.angular, &burst.position, (s32)context, channel, request);
+    {
+        BurstPreset2062D0 burst;
+
+        burst.position = *point;
+        burst.countBase = 12;
+        burst.countRange = 6;
+        burst.radiusBase = 7.0f;
+        burst.radiusRange = 3.0f;
+        burst.angular.firstAngleBase = 0;
+        burst.angular.firstAngleRange = 255;
+        burst.angular.secondAngleBase = -64;
+        burst.angular.secondAngleRange = 26;
+        burst.durationBase = 35;
+        burst.durationRange = 15;
+        burst.valueBase1C = D_800AB4EC;
+        burst.valueRange20 = D_800AB4F0;
+        burst.alphaBase = 155;
+        burst.alphaRange = 100;
+        burst.valueBase28 = 59.0f;
+        burst.valueRange2C = 59.0f;
+        burst.reserved30 = 1;
+        burst.selector = selector;
+        burst.chance34 = D_800AB4F4;
+        burst.mode38 = 1;
+        burst.chance3C = 0.0f;
+        func_15150178(&burst.angular, &burst.position, (s32)context, channel, request);
+    }
 }

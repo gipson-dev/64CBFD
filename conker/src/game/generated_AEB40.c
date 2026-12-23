@@ -23,46 +23,54 @@ f32 func_15143E64(f32 *);
 s32 func_15081C20(struct17 *origin, struct17 *direction, struct127 *actor,
                   struct17 *first, struct17 *second, f32 *firstDistance, f32 *secondDistance) {
     struct17 center;
-    struct17 scaledOrigin;
-    struct17 scaledDirection;
-    struct17 scaledCenter;
-    f32 scale;
-    f32 inverse;
-    f32 delta[3];
 
     center.unk0 = actor->x_position;
     center.unk4 = actor->y_position + actor->unkD6;
     center.unk8 = actor->z_position;
-    scale = actor->unkDC;
-    inverse = actor->unkE0;
-    scaledOrigin.unk0 = origin->unk0;
-    scaledOrigin.unk4 = origin->unk4 * scale;
-    scaledOrigin.unk8 = origin->unk8;
-    scaledDirection.unk0 = direction->unk0;
-    scaledDirection.unk4 = direction->unk4 * scale;
-    scaledDirection.unk8 = direction->unk8;
-    if (!func_15145128(&scaledDirection, &scaledDirection, NULL, NULL)) {
-        return 0;
+
+    {
+        struct17 scaledOrigin;
+        struct17 scaledDirection;
+        struct17 scaledCenter;
+        f32 scale;
+        f32 inverse;
+
+        scale = actor->unkDC;
+        inverse = actor->unkE0;
+        scaledOrigin.unk0 = origin->unk0;
+        scaledOrigin.unk4 = origin->unk4 * scale;
+        scaledOrigin.unk8 = origin->unk8;
+        scaledDirection.unk0 = direction->unk0;
+        scaledDirection.unk4 = direction->unk4 * scale;
+        scaledDirection.unk8 = direction->unk8;
+        if (!func_15145128(&scaledDirection, &scaledDirection, NULL, NULL)) {
+            return 0;
+        }
+
+        scaledCenter.unk0 = center.unk0;
+        scaledCenter.unk4 = center.unk4 * scale;
+        scaledCenter.unk8 = center.unk8;
+        if (!func_151452C4(&scaledOrigin, &scaledDirection, &scaledCenter, actor->unkD2,
+                           first, second, firstDistance, secondDistance)) {
+            return 0;
+        }
+
+        first->unk4 *= inverse;
+        second->unk4 *= inverse;
     }
 
-    scaledCenter.unk0 = center.unk0;
-    scaledCenter.unk4 = center.unk4 * scale;
-    scaledCenter.unk8 = center.unk8;
-    if (!func_151452C4(&scaledOrigin, &scaledDirection, &scaledCenter, actor->unkD2,
-                       first, second, firstDistance, secondDistance)) {
-        return 0;
-    }
+    {
+        f32 delta[3];
 
-    first->unk4 *= inverse;
-    second->unk4 *= inverse;
-    delta[0] = first->unk0 - origin->unk0;
-    delta[1] = first->unk4 - origin->unk4;
-    delta[2] = first->unk8 - origin->unk8;
-    *firstDistance = func_15143E64(delta);
-    delta[0] = second->unk0 - origin->unk0;
-    delta[1] = second->unk4 - origin->unk4;
-    delta[2] = second->unk8 - origin->unk8;
-    *secondDistance = func_15143E64(delta);
+        delta[0] = first->unk0 - origin->unk0;
+        delta[1] = first->unk4 - origin->unk4;
+        delta[2] = first->unk8 - origin->unk8;
+        *firstDistance = func_15143E64(delta);
+        delta[0] = second->unk0 - origin->unk0;
+        delta[1] = second->unk4 - origin->unk4;
+        delta[2] = second->unk8 - origin->unk8;
+        *secondDistance = func_15143E64(delta);
+    }
     return 1;
 }
 
