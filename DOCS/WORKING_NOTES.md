@@ -1,5 +1,9 @@
 # Working Notes
 
+## Two-resource burst - 2026-12-22
+
+[Note 3777](WORKING_NOTES/3777-game-two-resource-burst-20261222.md) records the guarded C match for func_1513A5E0 in game_161520.c. All 5,725 converted functions and the complete US ROM match retail. The 326 assembly entries comprise 278 Game, 47 Init and one Debugger.
+
 ## Midpoint effect - 2026-12-22
 
 [Note 3776](WORKING_NOTES/3776-game-midpoint-effect-20261222.md) records the guarded C match for func_151D3E6C in generated_200930.c. All 5,724 converted functions and the complete US ROM match retail. The 327 assembly entries comprise 279 Game, 47 Init and one Debugger.

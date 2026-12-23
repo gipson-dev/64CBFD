@@ -73,7 +73,7 @@ s32 func_15139768();
 s32 func_15139D74();
 void func_1513A24C(Position161520 *, s32 *, f32 *, s32, f32, u8, u8, u8 *, void *, u8, s32);
 void func_1513A48C(Position161520 *position, u8 channel, s32 context);
-s32 func_1513A5E0(s32 arg0, u8 arg1, s32 arg2);
+void func_1513A5E0(Position161520 *, u8, s32);
 s32 func_1513A6E0();
 s32 func_1513ABB8();
 
@@ -1319,12 +1319,37 @@ void func_1513A48C(Position161520 *position, u8 channel, s32 context) {
     func_15152190(&packet, &D_800A4260, &D_800A4264, 1, 0.0f, 1, channel, context);
 }
 void func_1513A594(struct127 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    func_1513A5E0(arg1, arg3, arg4);
+    func_1513A5E0((Position161520 *)arg1, arg3, arg4);
     (void) *(struct255 *volatile *) &arg0->unk1D4;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_1513A5E0.s. */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_1513A5E0.s")
+extern f32 D_800A4964, D_800A4968, D_800A496C;
+extern s32 D_800A4268[];
+extern f32 D_800A4270[];
+
+/* Submit a two-resource burst at the supplied position. */
+void func_1513A5E0(Position161520 *position, u8 channel, s32 context) {
+    Configuration161520 packet;
+
+    packet.count = 7;
+    packet.countRange = 7;
+    packet.position = *position;
+    packet.angle = 0;
+    packet.angleRange = 255;
+    packet.pitch = -50;
+    packet.pitchRange = 27;
+    packet.speed = 4.0f;
+    packet.speedRange = 4.0f;
+    packet.vertical = D_800A4964;
+    packet.verticalRange = D_800A4968;
+    packet.lifetime = 25;
+    packet.lifetimeRange = 40;
+    packet.scale = 0.0201f;
+    packet.scaleRange = 0.0201f;
+    packet.spread = D_800A496C;
+    func_15152190(&packet, D_800A4268, D_800A4270, 2, 0.0f, 1, channel, context);
+}
+
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_1513A6E0.s. */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_1513A6E0.s")

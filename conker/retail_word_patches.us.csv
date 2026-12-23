@@ -93449,3 +93449,5 @@ generated_200930,func_151D3E6C,0x4C,0x10400007,0x8C82031C,-,-,Schedule midpoint 
 generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback heading in the null-state branch-likely delay slot,0x94830076,-,false
 generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
+game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+game_161520,func_1513A5E0,0x10,0xC4220260,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
