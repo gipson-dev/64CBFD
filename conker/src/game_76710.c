@@ -2,18 +2,16 @@
 
 #include "functions.h"
 #include "variables.h"
+#include "game/triangle_box.h"
 
 /* Three points passed by value through the original 36-byte aggregate ABI. */
 typedef struct { f32 a[3], b[3], c[3]; } PlanePoints;
 
 extern f32 D_80099080;
-typedef struct {
-    s32 words[9];
-} struct_15049260_arg;
-void func_150AAD98(struct_15049260_arg arg0);
+s32 func_150AAD98(BoxTriangle triangle);
 
-void func_15049260(struct_15049260_arg arg0) {
-    func_150AAD98(arg0);
+s32 func_15049260(BoxTriangle triangle) {
+    return func_150AAD98(triangle);
 }
 
 void func_150492CC(f32 arg0, f32 arg1, f32 arg2) {

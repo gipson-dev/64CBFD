@@ -4,11 +4,13 @@ void *func_1502B6BC(s32 *, s32, s32 *, s32, ...);
 
 #include "functions.h"
 #include "variables.h"
+#include "game/triangle_box.h"
 
 void *func_1502B5C8(s32 *size, u32 depth, ...);
 
 #include "macros.h"
 
+void func_15002008(s32, s32, s32, s32, u16 *);
 void func_15002560(u8 *arg0, u8 *arg1);
 s32 func_150027F8(s32 arg0);
 void func_1510F800(s32);
@@ -151,7 +153,7 @@ void func_15001CEC(s32 arg0) {
         sp20[i + 1] = i;
     }
 
-    func_15002008(-0x8000, 0x8000, -0x8000, 0x8000, sp20);
+    func_15002008(-0x8000, 0x8000, -0x8000, 0x8000, (u16 *)sp20);
     func_10004074(sp20);
 }
 
@@ -192,7 +194,7 @@ u16 *func_15001DE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         temp_v0[5] = arg1;
         temp_v0[2] = 0;
         temp_v0[6] = 0;
-        func_15002008(sp54, sp50, sp4C, sp48, sp58);
+        func_15002008(sp54, sp50, sp4C, sp48, (u16 *)sp58);
     } else {
         temp_v0 = func_15001B10();
         temp_v0[0] = sp7C;
@@ -214,10 +216,60 @@ u16 *func_15001DE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return temp_v0;
 }
 
-// 3 loops
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15002008.s")
+typedef s16 *TriangleCorners2DF70[3];
+
+/* Encode the triangle indices accepted by the cell's box test. */
+void func_15002008(s32 minX, s32 maxX, s32 minZ, s32 maxZ, u16 *indices) {
+    s32 count;
+    s32 previous;
+    s32 i;
+    s32 index;
+    s32 j;
+    s16 **corners;
+    vertex *point;
+    BoxTriangle triangle;
+    s32 delta;
+
+    previous = -1;
+    count = indices[0];
+    func_150492CC(maxX - minX, 32000.0f, maxZ - minZ);
+    for (i = 1; i <= count; i++) {
+        index = indices[i];
+        corners = ((TriangleCorners2DF70 *)D_800DBE3C)[index];
+        point = triangle.points;
+        /* Entries at or below the KSEG0 base represent missing corners. */
+        for (j = 0; j < 3; j++) {
+            if ((u32)corners[j] > 0x80000000U) {
+                point[j].x = corners[j][0] - (minX + maxX) / 2;
+                point[j].y = corners[j][1];
+                point[j].z = corners[j][2] - (minZ + maxZ) / 2;
+            } else {
+                point[j].x = 0.0f;
+                point[j].y = 0.0f;
+                point[j].z = 0.0f;
+            }
+        }
+        if (func_15049260(triangle) == 0) {
+            /* The first index and gaps of 128 or more use the marked big-endian form. */
+            if (previous == -1) {
+                func_15001B8C(index | 0x8000);
+            } else {
+                delta = index - previous;
+                if (delta < 128) {
+                    func_15001B5C(delta);
+                } else {
+                    func_15001B8C(index | 0x8000);
+                }
+            }
+            previous = index;
+        }
+    }
+    func_15001B5C(0);
+}
+
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15002248.s")
 
+void func_15002008(s32, s32, s32, s32, u16 *);
 void func_15002560(u8 *arg0, u8 *arg1) {
     u8 *next;
     u8 *sibling;

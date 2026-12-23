@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Cell triangle index encoder - 2026-12-23
+
+[Note 3861](WORKING_NOTES/3861-game-triangle-encoder-20261223.md) covers the compiler-only match of func_15002008 in game_2DF70.c. All 5,806 converted functions and the complete US ROM match retail. Assembly remaining includes 197 Game, 47 Init and one Debugger routine.
+
 ## Angular effects and trail dispatch - 2026-12-23
 
 [Note 3860](WORKING_NOTES/3860-game-angular-effects-20261223.md) covers the compiler-only match of func_151ABE40 in generated_1D92F0.c. All 5,805 converted functions and the complete US ROM match retail. Assembly remaining includes 198 Game, 47 Init and one Debugger routine.
