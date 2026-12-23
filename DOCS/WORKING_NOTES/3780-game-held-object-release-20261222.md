@@ -1,0 +1,11 @@
+# Held object release - 2026-12-22
+
+func_1506AD30 dispatches animation command 0x88 via D_800863FC at 0x1506AEC0. The entry at 0x8008661C is the only aligned retail pointer to func_15073A50. Its void callback signature replaces the unused integer declaration. The existing Training Gargoyle note remains in the source. This pass did not test that scene.
+
+The callback selects the slot in actor byte 0x124. For an occupied item it saves the original command payload, clears the owner's carry byte and the item's immunity, then calls func_1505D024 with the masked payload, zero and current player. Bit 30 selects the current actor's height in place of the default. The item gets 20 immunity ticks and the current actor's facing angle plus the saved payload, wrapping to 16 bits.
+
+A first private replacement missed the comment preceding GLOBAL_ASM. Its comparison was discarded. The corrected probe requires the C definition and rejects the old directive. IDO emits 58 words and all 13 relocation bindings. Six guarded rows reduce the frame from 48 to 40 bytes, moving the item and payload save and restore pairs from 0x1C and 0x24 to 0x18 and 0x20. The return address at 0x14 and outgoing arguments are unaffected.
+
+Raw and padded MIPS each passed 2,048 direct cases and 2,048 through the table lookup and JALR at the end of the dispatch path. The fixture supplied the table base and scaled index. The controlled callee checked arguments and pre-call state, changed the payload and sometimes switched the actor. Tests compared both actor and item records. SDK32 at -O0 and -O2 passed 65,536 cases per profile and rejected isolated changes to the mask, immunity and height flag. The full event loop and callee were outside these tests.
+
+The frozen 541-slot inventory has 323 assembly entries covering 254,912 bytes with 188 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,728 converted functions matched with zero address drift. Of these, 4,005 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

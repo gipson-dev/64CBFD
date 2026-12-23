@@ -93468,3 +93468,9 @@ generated_105FC0,func_150DA50C,0x50,0x5460000E,0x1460000D,-,-,Share command comp
 generated_105FC0,func_150DA50C,0x70,0x554B0018,0x554B0017,-,-,Schedule float store before return and adjust branch offsets,,,false
 generated_105FC0,func_150DA50C,0x80,0x10000014,0x10000013,-,-,Schedule float store before return and adjust branch offsets,,,false
 generated_105FC0,func_150DA50C,0x88,0x2401002D,0x2401002D,-,-,Share command comparison constant in branch delay slot,,,true
+game_981E0,func_15073A50,0x00,0x27BDFFD0,0x27BDFFD8,-,-,Restore 40-byte release frame and paired item and payload spill offsets,,,false
+game_981E0,func_15073A50,0x84,0xAFA4001C,0xAFA40018,-,-,Restore 40-byte release frame and paired item and payload spill offsets,,,false
+game_981E0,func_15073A50,0x8C,0xAFA20024,0xAFA20020,-,-,Restore 40-byte release frame and paired item and payload spill offsets,,,false
+game_981E0,func_15073A50,0x90,0x8FA20024,0x8FA20020,-,-,Restore 40-byte release frame and paired item and payload spill offsets,,,false
+game_981E0,func_15073A50,0x98,0x8FA4001C,0x8FA40018,-,-,Restore 40-byte release frame and paired item and payload spill offsets,,,false
+game_981E0,func_15073A50,0xDC,0x27BD0030,0x27BD0028,-,-,Restore 40-byte release frame and paired item and payload spill offsets,,,false

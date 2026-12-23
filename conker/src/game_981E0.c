@@ -77,7 +77,6 @@ void func_15072B44(void);
 s32 func_15072F10();
 struct127 *func_15073118(struct127 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
 void func_1507342C(void);
-s32 func_15073A50();
 void func_15073B38(void);
 s32 func_15073FA0();
 void func_150746F0(void);
@@ -2881,9 +2880,28 @@ void func_150739C0(void) {
 void func_15073A28(void) {
     D_800D154C->unk44 = (f32) D_800D1580;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15073A50.s. */
-/* Original held-actor release, used by the Training Gargoyle at animation frame 106. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15073A50.s")
+extern f32 D_8009A0D8;
+s32 func_1505D024(struct127 *, s32, u16, s32);
+
+/* Used by the Training Gargoyle at animation frame 106. */
+/* Animation command 0x88 releases the carried object and sets its heading. */
+void func_15073A50(void) {
+    u8 slot = D_800D154C->unk124;
+    struct127 *item = &D_800CC2D0[slot];
+
+    if (item->unk65 != 0) {
+        u32 payload = D_800D1580;
+        D_800D154C->unk13C = 0;
+        item->immune = 0;
+        func_1505D024(item, D_800D1580 & 0x00FF00FF, 0, D_800C3E78);
+        item->unk1CC = D_8009A0D8;
+        if (payload & 0x40000000) {
+            item->unk1CC = D_800D154C->y_position;
+        }
+        item->immune = 20;
+        item->unk76 = D_800D154C->unk7A + payload;
+    }
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15073B38.s. */
 typedef struct {
     u8 pad[0xA8];

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Held object release - 2026-12-22
+
+[Note 3780](WORKING_NOTES/3780-game-held-object-release-20261222.md) records the guarded C match for func_15073A50 in game_981E0.c. All 5,728 converted functions and the complete US ROM match retail. The 323 assembly entries comprise 275 Game, 47 Init and one Debugger.
+
 ## Reference event handler - 2026-12-22
 
 [Note 3779](WORKING_NOTES/3779-game-reference-event-20261222.md) records the guarded C match for func_150DA50C in generated_105FC0.c. All 5,727 converted functions and the complete US ROM match retail. The 324 assembly entries comprise 276 Game, 47 Init and one Debugger.
