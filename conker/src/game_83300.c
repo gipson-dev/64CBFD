@@ -5,7 +5,7 @@
 
 extern u8 D_800C3E90;
 
-s32 func_15194FF4(struct127 *, struct127 *, s32);
+void func_15194FF4(struct127 *, struct127 *, u8);
 void func_1503B840(struct127 *);
 
 

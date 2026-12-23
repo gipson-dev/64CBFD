@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor preset - 2026-12-23
+
+[Note 3818](WORKING_NOTES/3818-game-actor-preset-20261223.md) records the recovery of func_15194FF4 with both switch tables and the optional source payload. All 5,767 converted functions and the complete US ROM match retail. Assembly remaining includes 236 Game, 47 Init and one Debugger routine.
+
 ## Actor reaction - 2026-12-23
 
 [Note 3817](WORKING_NOTES/3817-game-actor-reaction-20261223.md) records the recovery of func_15194BF0 with both switch tables and the shared detach path. All 5,766 converted functions and the complete US ROM match retail. Assembly remaining includes 237 Game, 47 Init and one Debugger routine.

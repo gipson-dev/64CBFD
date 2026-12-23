@@ -22,7 +22,7 @@ extern u8 D_800A8244[];
 
 /* Non-matching placeholders for the text-only asm slice asm/1C1150.s. */
 
-s32 func_15194FF4();
+void func_15194FF4(struct127 *, struct127 *, u8);
 s32 func_1518D1C0(void *, s16, s16, u8, u8, u8, void *);
 
 /* Note 362: original ROM hit effect dispatch. */
@@ -397,11 +397,11 @@ void func_15194BF0(void *context, struct127 *actor, u8 *state) {
 }
 
 void func_15194D80(s32 arg0, s32 arg1, s32 arg2) {
-    func_15194FF4(arg0, arg1, 0);
+    func_15194FF4((struct127 *)arg0, (struct127 *)arg1, 0);
 }
 
 void func_15194DA4(s32 arg0, s32 arg1, s32 arg2) {
-    func_15194FF4(arg0, arg1, 1);
+    func_15194FF4((struct127 *)arg0, (struct127 *)arg1, 1);
 }
 
 void func_15194DC8(s32 arg0, u8 *arg1, s32 arg2) {
@@ -457,7 +457,79 @@ void func_15194F48(void *context, struct127 *actor, u8 *unused) {
     func_1507CD64(actor, 6);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_1C1150/func_15194FF4.s")
+void func_15190518(u8 *);
+void *func_1518F51C(void *, u8, s16, s8, s8, s8, u8, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+typedef struct {
+    s32 value;
+    s32 count;
+    struct127 *source;
+} PresetPayload1C1150;
+
+/* Notify the target before selecting its preset and optional source payload. */
+void func_15194FF4(struct127 *source, struct127 *target, u8 attach) {
+    u8 *created;
+    PresetPayload1C1150 payload;
+
+    func_15190518((u8 *)target);
+    switch (target->id) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 17:
+        case 20:
+        case 22:
+        case 59:
+        case 80:
+        case 83:
+        case 88:
+        case 90:
+        case 95:
+        case 112:
+        case 116:
+        case 117:
+        case 122:
+        case 128:
+        case 135:
+        case 136:
+        case 144:
+        case 150:
+        case 152:
+        case 153:
+        case 156:
+        case 157:
+        case 159:
+        case 160:
+        case 176:
+        case 177:
+        case 178:
+        case 180:
+            if (D_800BE616 != 0) {
+                payload.value = 125;
+                payload.count = 5;
+                if (source->id == 255 && source->unk124 != 0) {
+                    payload.source = &D_800CC2D0[source->unk124 - 1];
+                } else {
+                    payload.source = source;
+                }
+                created = func_1518F51C(target, 0, 250, attach ? 0 : -1,
+                                        attach ? 0 : -1, 8, attach ? 1 : 0,
+                                        attach ? sizeof(payload) : 0, 255, 1);
+                if (created != NULL && attach) {
+                    memcpy(created + 0x90, &payload, sizeof(payload));
+                    if (target->unk31C != NULL) {
+                        ((u8 *)target->unk31C)[0x1AC] = 1;
+                    }
+                }
+            } else {
+                func_1518F51C(target, 0, 300, -1, -1, 8, 0, 0, 255, 1);
+            }
+            break;
+    }
+}
 
 u8 *func_1505ED34(void);
 extern f32 D_800A8704;
