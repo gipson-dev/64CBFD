@@ -77,7 +77,7 @@ s32 func_15072F10();
 struct127 *func_15073118(struct127 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
 void func_1507342C(void);
 void func_15073B38(void);
-s32 func_15073FA0();
+void func_15073FA0(void);
 void func_150746F0(void);
 struct127 *func_1507515C(struct127 *);
 /* End owner-local forward declarations. */

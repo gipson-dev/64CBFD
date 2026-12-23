@@ -1,5 +1,9 @@
 # Update Log
 
+## Projectile release interface - 2026-12-23
+
+[Note 3930](WORKING_NOTES/3930-game-projectile-release-abi-20261223.md) records both direct calls and animation event 155 for func_15073FA0. All 768 cases passed per image. The C candidate is eight words over the retail slot. The assembly body and matching totals are unchanged.
+
 ## Projectile constructor - 2026-12-23
 
 [Note 3929](WORKING_NOTES/3929-game-projectile-constructor-20261223.md) covers func_1506C460 and 984 launch tests per image. All 5,875 converted functions and the US ROM match retail. Assembly remaining includes 128 Game, 47 Init and one Debugger routine.
