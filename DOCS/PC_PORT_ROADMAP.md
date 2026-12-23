@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor animation selection - 2026-12-23
+
+[Note 3898](WORKING_NOTES/3898-game-actor-animation-20261223.md) covers the guarded C conversion of func_1505E650. All 5,844 converted functions and the full US ROM match retail. Assembly remaining includes 159 Game, 47 Init and one Debugger routine.
+
 ## Actor boundary projection - 2026-12-23
 
 [Note 3897](WORKING_NOTES/3897-game-actor-boundary-20261223.md) covers the guarded C conversion of func_15055E50. All 5,843 converted functions and the full US ROM match retail. Assembly remaining includes 160 Game, 47 Init and one Debugger routine.

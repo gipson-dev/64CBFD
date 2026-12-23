@@ -2479,7 +2479,43 @@ void func_1505E0C4(struct127 *actor, AnimEntry *entry, u8 *state, s32 unused,
     if (actor && reload) func_150627D4(actor);
 }
 #undef ANIM_FIELD
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505E650.s")
+
+/* Select an actor animation. Missing tables and invalid components reset the pose. */
+void func_1505E650(struct127 *actor, u16 animation, f32 rate, f32 blend,
+                   f32 frame, f32 limit, s32 flag) {
+    s32 count;
+    s32 id;
+    s32 index;
+    u8 *state;
+    AnimEntry *entries;
+    AnimEntry *entry;
+
+    /* Retail keeps the original table ID across the filter, but validates
+     * the actor's current ID and count again before accessing its state. */
+    id = actor->id;
+    if (D_800C3638 && (!*(u8 *)&D_800C3654 || func_150229E4(actor))) return;
+    if (actor->id == 0xFF || !(u16)D_800C5A90[actor->id]) return;
+    state = (u8 *)actor->unk2D0;
+    if (!state || !(u16)D_800C5A90[actor->id] ||
+        animation >= (u16)D_800C5A90[actor->id]) return;
+    index = animation;
+    entries = (AnimEntry *)D_800D1588[id];
+    if (!entries) {
+        func_1505DFDC((u8 *)actor);
+        return;
+    }
+    count = (u16)D_800C5A90[id];
+    if (index >= count || entries->component == 999) return;
+    entry = entries + animation;
+    if (entry->component == 999) return;
+    if (entry->component >= 30000) {
+        func_1505DFDC((u8 *)actor);
+        return;
+    }
+    if (!actor->unk2FF) blend = 0.0f;
+    func_1505E0C4(actor, entry, state, 0, 0, index, 0, rate, blend, frame, limit, flag);
+}
+
 /* Find the first matching record in the actor's 0x18-byte table. */
 u32 func_1505E7CC(s32 key, struct127 *actor) {
     u8 *header;
