@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## HUD texture and palette setup - 2026-12-22
+
+[Note 3798](WORKING_NOTES/3798-game-hud-texture-20261222.md) records the compiler-only C match for func_15091534 in game_BC510.c. All 5,748 converted functions and the complete US ROM match retail. The 303 assembly entries comprise 255 Game, 47 Init and one Debugger.
+
 ## Hit effect dispatch - 2026-12-22
 
 [Note 3797](WORKING_NOTES/3797-game-hit-effect-20261222.md) records the compiler-only C match for func_15074C80 in game_981E0.c. All 5,747 converted functions and the complete US ROM match retail. The 304 assembly entries comprise 256 Game, 47 Init and one Debugger.
