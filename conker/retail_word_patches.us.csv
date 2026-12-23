@@ -93510,3 +93510,6 @@ generated_1EF500,func_151C43E0,0x0D4,0xA3A300DF,0xA3A800DF,-,-,Exchange v1 and t
 generated_1EF500,func_151C43E0,0x0E4,0x93A300DF,0x93A800DF,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
 generated_1EF500,func_151C43E0,0x114,0x00001825,0x00004025,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
 generated_1EF500,func_151C43E0,0x118,0x00601025,0x01001025,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_15F680,func_15133894,0x0B8,0x8E020130,0x8E040130,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
+generated_15F680,func_15133894,0x0C0,0x10400007,0x10800007,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
+generated_15F680,func_15133894,0x0C8,0x904C004F,0x908C004F,-,-,Use a0 instead of v0 for the floor surface pointer,,,false

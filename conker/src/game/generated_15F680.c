@@ -748,7 +748,37 @@ s32 func_151337C0(Motion15F680 *actor) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_15F680/func_15133894.s")
+/* Advance motion and dispatch eligible floor contacts with the pre-step position. */
+s32 func_15133894(u8 *object) {
+    typedef struct { f32 x, y, z; } Position;
+    s8 result = 1;
+    Position old;
+    f32 query[3];
+    Motion15F680 *actor = (Motion15F680 *)object;
+    s32 skip;
+    u8 *surface;
+
+    old = *(Position *)actor->position;
+    func_151337C0(actor);
+    if ((actor->flags & 1) && actor->floorCallback && actor->position[1] < old.y) {
+        query[0] = actor->position[0];
+        query[1] = actor->radius + old.y;
+        query[2] = actor->position[2];
+        if (func_15046C80(query, 0, actor->position[1] - actor->radius,
+                          (struct HeightResult71820 *)&actor->height)) {
+            surface = *(u8 **)(object + 0x130);
+            skip = 0;
+            if (surface && (surface[0x4F] & 0x60) == 0x40) {
+                skip = 1;
+            }
+            if (!skip) {
+                result = D_80089934[actor->floorCallback](
+                    actor, old.x, old.y, old.z, actor->height, &actor->vertices);
+            }
+        }
+    }
+    return result;
+}
 
 s32 func_151339D4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     f32 scale;

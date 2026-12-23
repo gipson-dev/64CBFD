@@ -1,5 +1,9 @@
 # Working Notes
 
+## Descending floor contact - 2026-12-22
+
+[Note 3788](WORKING_NOTES/3788-game-descending-floor-20261222.md) records the guarded C match for func_15133894 in generated_15F680.c. All 5,738 converted functions and the complete US ROM match retail. The 313 assembly entries comprise 265 Game, 47 Init and one Debugger.
+
 ## Raptor camera callback - 2026-12-22
 
 [Note 3787](WORKING_NOTES/3787-game-raptor-camera-20261222.md) records the compiler-only C match for func_15107FE0 in generated_135490.c. All 5,737 converted functions and the complete US ROM match retail. The 314 assembly entries comprise 266 Game, 47 Init and one Debugger.
