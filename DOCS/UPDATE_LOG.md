@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor aiming without a camera - 2026-12-23
+
+[Note 3908](WORKING_NOTES/3908-game-actor-aim-20261223.md) covers the direct C match of func_151279A0. All 5,853 converted functions and the full US ROM match retail. Assembly remaining includes 150 Game, 47 Init and one Debugger routine.
+
 ## Level light records - 2026-12-23
 
 [Note 3907](WORKING_NOTES/3907-game-light-records-20261223.md) covers the guarded C match for func_15009334 and the corrected light pointer return. All 5,852 converted functions and the complete US ROM match retail. Assembly remaining includes 151 Game, 47 Init and one Debugger routine.

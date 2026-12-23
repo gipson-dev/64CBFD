@@ -164,7 +164,6 @@ void func_1512623C(struct127 *, ActorPositionMetadata14FF90 *, s32, f32 *, f32 *
 s32 func_15126378(struct108 *camera);
 s32 func_15127520(CameraSoundRecord14FF90 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
 s32 func_151277B0(CameraSoundRecord14FF90 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
-s32 func_151279A0();
 s32 func_15128030(struct108 *);
 void func_151283B8(struct108 *camera);
 s32 func_15128540(s32 arg0);
@@ -1567,7 +1566,9 @@ typedef struct
     __attribute__((__may_alias__))
 #endif
 {
-    u8 pad00[0x11A];
+    u8 pad00[0x78], mode, pad79[0x9B];
+    s16 height;
+    u8 pad116[4];
     u8 enabled, pad11B[0x15];
     AimVector14FF90 direction, origin, point;
     u8 pad154[12];
@@ -1803,7 +1804,6 @@ s32 func_15126378(struct108 *camera) {
     func_1510B128(camera->unk23D, camera->unk19C, camera->unk1A0, AIM_VIEW.factor, 71.0f * zoom + 54.0f);
     return 1;
 }
-#undef AIM_LIMIT
 #undef AIM_VIEW
 
 
@@ -1907,8 +1907,93 @@ s32 func_151277B0(CameraSoundRecord14FF90 *slot, s32 *unusedCallbackValue, s32 *
     return 0;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_14FF90/func_151279A0.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_14FF90/func_151279A0.s")
+typedef struct { u16 buttons; s8 stickX, stickY; u16 tail; } AimInput14FF90;
+
+/* Update aiming for actors driven by recorded input without a camera. */
+s32 func_151279A0(struct127 *actor, AimInput14FF90 *input) {
+    AimState14FF90 *state;
+    s32 mode;
+    AimVector14FF90 point, origin;
+    f32 step;
+    AimVector14FF90 direction;
+    f32 horizontal;
+    f32 stickScale;
+    s32 buttons;
+    f32 angle;
+
+    state = (AimState14FF90 *)actor->unk31C;
+    mode = state->mode;
+    step = D_800BE9E4 * D_800A3584;
+    if (mode == 12 || mode == 0x1B) {
+        input->buttons |= 0x10;
+    }
+    if ((mode == 0x23 || mode == 0x24 || mode == 0x16 || mode == 0x12 || mode == 0x18 ||
+         mode == 0x41 || mode == 12 || mode == 0x14 || mode == 0x3F || mode == 0x1B ||
+         mode == 0x1F || mode == 0x29) && (input->buttons & 0x10) && !state->status) {
+        state->status = 2;
+#ifdef __sgi
+        /* IDO copies the incoming stack vector here. The flag refresh does not
+         * consume it and the active path replaces it before returning. */
+        state->origin = origin;
+#endif
+        state->desiredYaw = actor->unk40 - 90.0f;
+        state->desiredPitch = 0.0f;
+        state->pitch = 0.0f;
+        state->yawRate = 0.0f;
+        state->pitchRate = 0.0f;
+        state->yaw = state->desiredYaw;
+        func_150627D4(actor);
+    }
+    if (!state->status)
+        return 0;
+    if (state->status == 2) {
+        buttons = input->buttons;
+        angle = (actor->unk40 - 90.0f) * D_800A3588;
+        point.x = actor->x_position;
+        point.y = actor->y_position + state->height * 0.75f;
+        point.z = actor->z_position;
+        origin = point;
+        /* Retail computes a provisional look point before the release check. */
+        point.x = sinf(angle) * 100.0f + origin.x;
+        point.z = cosf(angle) * 100.0f + origin.z;
+        origin.y += actor->y_position - actor->old_y_position;
+        if (!(buttons & 0x10) || !mode) {
+            state->status = 0;
+            func_150627D4(actor);
+            return 0;
+        }
+        stickScale = D_800A358C;
+        state->desiredYaw -= input->stickX * stickScale;
+        state->desiredPitch += input->stickY * stickScale;
+        func_15048758(&state->desiredYaw);
+        if (mode == 0x1F || mode == 0x29) {
+            state->desiredPitch = AIM_LIMIT(state->desiredPitch, -20.0f, 80.0f);
+        } else {
+            state->desiredPitch = AIM_LIMIT(state->desiredPitch, -80.0f, 80.0f);
+        }
+        func_15049688(&state->yaw, state->desiredYaw, &state->yawRate, 6.0f, 8.0f, step);
+        func_15049688(&state->pitch, state->desiredPitch, &state->pitchRate, 6.0f, 8.0f, step);
+        direction.x = 1.0f;
+        horizontal = cosf(state->pitch * D_800A3590) * direction.x;
+        direction.y = sinf(state->pitch * D_800A3594) * direction.x;
+        direction.x = horizontal;
+        horizontal = cosf(state->yaw * D_800A3598) * direction.x;
+        direction.z = sinf(state->yaw * D_800A359C) * direction.x;
+        direction.x = horizontal;
+        point.x = origin.x + direction.x;
+        point.y = origin.y + direction.y;
+        point.z = origin.z + direction.z;
+        state->point = point;
+        state->origin = origin;
+        state->direction = direction;
+        return 1;
+    }
+#ifndef __sgi
+    /* IDO leaves mode in v0 for other statuses. The sole caller ignores it. */
+    return mode;
+#endif
+}
+#undef AIM_LIMIT
 /* Reset camera state and release the selected actor slot. */
 void func_15127EB8(struct108 *camera) {
     struct127 *actor;

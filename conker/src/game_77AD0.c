@@ -1095,7 +1095,7 @@ s32 func_150A3FC4(f32, f32, void *, s16 *, f32 *);
 void func_150D5A6C(struct127 *, u8, s32);
 void func_150D7790(struct127 *, s32);
 void func_15121490(struct127 *, Input77AD0 *);
-void func_151279A0(struct127 *, Input77AD0 *);
+s32 func_151279A0(struct127 *, Input77AD0 *);
 void func_151AE264(struct127 *);
 typedef struct {
     s16 x, y, z, radius, heightOffset, halfDepth;
