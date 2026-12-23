@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor hit rules - 2026-12-23
+
+[Note 3905](WORKING_NOTES/3905-game-hit-rules-20261223.md) covers the guarded C match of func_1505C1E4. All 5,851 converted functions and the full US ROM match retail. Assembly remaining includes 152 Game, 47 Init and one Debugger routine.
+
 ## Actor hit response - 2026-12-23
 
 [Note 3904](WORKING_NOTES/3904-game-hit-response-20261223.md) covers the guarded C match of func_1505B9C4. All 5,850 converted functions and the full US ROM match retail. Assembly remaining includes 153 Game, 47 Init and one Debugger routine.

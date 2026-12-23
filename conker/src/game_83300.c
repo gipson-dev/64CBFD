@@ -75,7 +75,6 @@ void func_1505A3A8(f32 arg0, void *arg1, f32 arg2, f32 arg3, u8 arg4);
 extern f32 D_800994C0, D_800994C4, D_800994C8, D_800994CC, D_800994D0;
 extern u16 D_800C4ED0[];
 
-s32 func_1505C1E4(void *arg0, struct127 *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 typedef struct {
     s16 x, z, bottom, height;
     u16 radiusFlags;
@@ -2296,8 +2295,169 @@ struct252 *func_1505C1A4(struct127 *arg0) {
     }
     return ret;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505C1E4.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505C1E4.s")
+typedef struct {
+    u8 condition;
+    u8 key;
+    u8 action;
+    u8 parameter;
+} HitRule;
+
+extern u8 D_8009A6A0[];
+extern HitRule *D_80086AA0[];
+void func_15060B04(s32, struct127 *, s32);
+
+/* Resolve the target's hit rules before applying the selected response. */
+s32 func_1505C1E4(struct127 *source, struct127 *target, HitResponse *responses, s32 index,
+                  s32 slot, s32 mask, s32 damageMask) {
+    s32 i;
+    u8 handled = 0;
+    u8 key;
+    u8 callback;
+    u8 count;
+    HitResponse *overrides;
+    HitRule *table;
+    u16 side;
+    u8 action;
+    u8 callbackKey; /* Retail passes scratch storage and ignores the returned key. */
+    s32 sound;
+    HitResponse *hit;
+    s32 op; /* Reused for the command address and the final slot bit. */
+
+    /* The high bit of an action reverses the rule's key comparison. */
+    hit = (HitResponse *)((u8 *)responses + index * (s32)sizeof(HitResponse));
+    key = hit->key & 0x7F;
+    overrides = responses;
+    if (*(u8 *)&target->unk239 & 0x7F) {
+        count = D_8009A6A0[*(u8 *)&target->unk239 & 0x7F];
+        table = D_80086AA0[*(u8 *)&target->unk239 & 0x7F];
+        for (i = 0; i < count; i++) {
+            if ((!(table[i].action & 0x80) && key == table[i].key) ||
+                ((table[i].action & 0x80) && key != table[i].key)) {
+                action = table[i].action & 0x7F;
+                if (table[i].condition == 1 && func_1505C140(source, target) > 0x4000) action = 0xFF;
+                if (table[i].condition == 2 && func_1505C140(source, target) < 0x4000) action = 0xFF;
+                if (table[i].condition == 3 && !target->stunned) action = 0xFF;
+                if (table[i].condition == 4 && target->stunned) action = 0xFF;
+                op = action;
+                if (op < 2) {
+                    side = (func_1505A630(source->x_position - target->x_position,
+                                         target->z_position - source->z_position, 0) -
+                            target->unk7A + 0x4000) >> 15;
+                    if (op == (u16)side) index = table[i].parameter;
+                    break;
+                }
+                if (op == 2) {
+                    index = table[i].parameter;
+                    break;
+                }
+                if (op == 3) {
+                    handled = 1;
+                    break;
+                }
+                if (op == 4) {
+                    if (table[i].parameter != 0xFF) index = table[i].parameter;
+                    damageMask = 0;
+                    break;
+                }
+                /* The receiver indexes both tables with the original index.
+                 * Bias the override address so it selects the requested global record. */
+                if (op == 5) {
+                    u8 param = table[i].parameter;
+                    overrides = (HitResponse *)((u32)D_8009A6D8 + -(index * (s32)sizeof(HitResponse)) +
+                                                (s32)sizeof(HitResponse) * param);
+                    break;
+                }
+                if (op == 6) {
+                    u8 param = table[i].parameter;
+                    damageMask = 0;
+                    overrides = (HitResponse *)((u32)D_8009A6D8 + -(index * (s32)sizeof(HitResponse)) +
+                                                (s32)sizeof(HitResponse) * param);
+                    break;
+                }
+                if (op == 7) {
+                    if ((hit->damage & damageMask) >= target->health) {
+                        u8 param = table[i].parameter;
+                        overrides = (HitResponse *)((u32)D_8009A6D8 + -(index * (s32)sizeof(HitResponse)) +
+                                                    (s32)sizeof(HitResponse) * param);
+                        target->health = 0;
+                        break;
+                    }
+                    continue;
+                }
+                if (op == 8) {
+                    handled = 1;
+                    target->unkF4 &= 0xFFFBFFBF;
+                    mask |= 1U << (slot - 1);
+                    source->pad108 = slot + 0x7F;
+                    source->unk107 = 60;
+                    target->pad1C4 = 0;
+                    target->unk232 = table[i].parameter;
+                    target->unk218 = 0;
+                    target->disable_run = 1;
+                    target->unkD0 = 0;
+                    op = (s32)&D_800D1580;
+                    *(s32 *)op = hit->sound;
+                    if (*(s32 *)op) func_1506E5FC();
+                    if (target->interaction_state == 1 && target->unk31C->unk4E == 2 &&
+                        !target->unk31C->unk84) {
+                        target->unk31C->pad4F[1] = 30;
+                        target->unk81 = 0;
+                        target->y_velocity = 50.0f;
+                        target->gravity = 2.0f;
+                    }
+                    break;
+                }
+                if (op == 9) break;
+                if (op == 10) {
+                    if (target->unk84.uh == 0x283) {
+                        target->unk76 = source->unk7A;
+                        target->xz_velocity = 25.0f;
+                        op = (s32)&D_800D1580;
+                        *(s32 *)op = 0xFF0102E2;
+                        func_1506E5FC();
+                        source->unkD0 = 0;
+                        source->unk232 = 13;
+                        source->unk218 = 0;
+                        handled = 1;
+                    }
+                    break;
+                }
+                if (op == 11) {
+                    if (target->unk28 > 8.0f) handled = 1;
+                    break;
+                }
+                if (op == 12) {
+                    if (target->unk28 == 0.0f) {
+                        source->unk2EC = 100;
+                        source->unkD0 = 0;
+                    }
+                    handled = 1;
+                    break;
+                }
+                if (op == 13) {
+                    callback = hit->callback;
+                    op = (s32)&D_800D1580;
+                    *(s32 *)op = hit->sound;
+                    if (*(s32 *)op) func_1506E5FC();
+                    D_80086694[callback](source, target, &callbackKey);
+                    if (target->unkFC) {
+                        sound = target->unkFC;
+                        if (func_1506E46C((s32)source, (s32)&sound, 1))
+                            func_15060B04(sound, target, 24000);
+                    }
+                    mask |= 1U << (slot - 1);
+                    handled = 1;
+                    break;
+                }
+            }
+        }
+    }
+    if (handled) return mask;
+    /* Actor slots are one-based. */
+    op = 1U << (slot - 1);
+    func_1505B9C4(source, target, responses, overrides, index, slot, damageMask);
+    return mask | op;
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505C7D8.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505C7D8.s")
 // Matched with guarded call-argument register normalization.
@@ -2334,7 +2494,7 @@ s32 func_1505D024(struct127 *arg0, s32 arg1, u16 arg2, s32 arg3) {
     temp_lo = ((s32)arg0 - (s32)D_800CC2D0) / (s32)sizeof(struct127);
     ret = 1 << temp_lo;
     if (arg1 & 0x80000) {
-        ret = func_1505C1E4(&D_800D121C, arg0, sp30, arg1 & 0xFF, temp_lo + 1, 0, 7);
+        ret = func_1505C1E4((struct127 *)&D_800D121C, arg0, (HitResponse *)sp30, arg1 & 0xFF, temp_lo + 1, 0, 7);
     } else {
         func_1505B9C4((struct127 *)&D_800D121C, arg0, (HitResponse *)sp30, (HitResponse *)sp30, arg1 & 0xFF, temp_lo + 1, 7);
     }
@@ -2892,7 +3052,6 @@ typedef struct {
 } ActorReaction;
 
 void func_15060A30(s32, struct127 *);
-void func_15060B04(s32, struct127 *, s32);
 void func_1517F488(s32, s32, s32, s32, s32, s32);
 
 /* Advance the actor's reaction sequence or select a terminal death response. */

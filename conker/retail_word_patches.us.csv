@@ -94549,3 +94549,114 @@ game_83300,func_1505B9C4,0x620,0x8DCE031C,0x8DCE0000,R_MIPS_LO16:D_800CC2D0,R_MI
 game_83300,func_1505B9C4,0x654,0xAFA6007C,0xAFA60060,-,-,Restore hit response local stack offsets,,,false
 game_83300,func_1505B9C4,0x660,0x8FA4007C,0x8FA40060,-,-,Restore hit response local stack offsets,,,false
 game_83300,func_1505B9C4,0x728,0x8FAF0034,0x8FAF0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505C1E4,0x0A8,0x8FB9003C,0x8FAC003C,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x0B4,0x8FB9003C,0x8FAC003C,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x0D8,0xA3AB005D,0xA3AB005B,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x0F0,0x93A6005D,0x93A6005B,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x11C,0xA3A6005D,0xA3A6005B,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x134,0x93A6005D,0x93A6005B,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x248,0x8FAE0048,0x8FAF0048,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x250,0x000E7823,0x000FC823,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x258,0x0002C880,0x00027080,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x25C,0x0322C821,0x01C27021,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x260,0x0019C8C0,0x000E70C0,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x264,0x01F95821,0x01D95821,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x288,0x8FAD0048,0x8FAF0048,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x290,0x00027880,0x00026880,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x294,0x01E27821,0x01A26821,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x298,0x000F78C0,0x000D68C0,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x29C,0x000D7023,0x000F7023,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2A0,0x01CFC821,0x01AEC821,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2C8,0x8FAE0088,0x8FAD0088,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2D0,0x918D000F,0x918F000F,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2D4,0x8FAB0048,0x8FB80048,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2D8,0x01AE7824,0x01ED7024,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2DC,0x01F9082A,0x01D9082A,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2E4,0x000BC023,0x00186023,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2EC,0x3C0E0000,0x3C0D0000,R_MIPS_HI16:D_8009A6D8,R_MIPS_HI16:D_8009A6D8,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2F0,0x25CE0000,0x25AD0000,R_MIPS_LO16:D_8009A6D8,R_MIPS_LO16:D_8009A6D8,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2F4,0x00026080,0x00025880,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2F8,0x01826021,0x01625821,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x2FC,0x000C60C0,0x000B58C0,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x300,0x030C6821,0x016C7821,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x304,0x01AE7821,0x01ED7021,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x308,0xAFAF0064,0xAFAE0064,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x324,0x8E0B00F4,0x8E1800F4,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x32C,0x8FA30080,0x3421FFBF,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x330,0x3421FFBF,0x03015824,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x334,0x0161C024,0xAE0B00F4,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x338,0xAE1800F4,0x8FAF0080,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x344,0x246D001F,0x25ED001F,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x348,0x01AE7804,0x01AEC804,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x34C,0x018FC825,0x0199C025,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x350,0xAFB90084,0xAFB80084,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x354,0x2418003C,0x240E003C,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x358,0x246B007F,0x25EB007F,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x360,0xA2380107,0xA22E0107,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x368,0x90EE0003,0x90ED0003,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x36C,0x240D0001,0x240C0001,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x374,0xA20D0089,0xA20C0089,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x37C,0xA20E0232,0xA20D0232,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x380,0x8FAC0044,0x8FB90044,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x384,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x388,0x24420000,0x24630000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x38C,0x8D8F0004,0x8F380004,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x390,0x11E00003,0x13000003,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x394,0xAC4F0000,0xAC780000,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x3B8,0x9058004E,0x904E004E,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x3BC,0x57010072,0x55C10072,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x3C4,0x904E0084,0x904D0084,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x3C8,0x240D001E,0x240C001E,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x3D0,0x55C0006D,0x55A0006D,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x3E4,0xA04D0050,0xA04C0050,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x40C,0x960C0084,0x96190084,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x414,0x3C19FF01,0x3C030000,-,R_MIPS_HI16:D_800D1580,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x418,0x1581005A,0x1721005A,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x41C,0x373902E2,0x24630000,-,R_MIPS_LO16:D_800D1580,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x424,0x962F007A,0x9638007A,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x42C,0x3C0B0000,0x3C0FFF01,R_MIPS_HI16:D_800D1580,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x430,0x256B0000,0x35EF02E2,R_MIPS_LO16:D_800D1580,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x434,0xA60F0076,0xA6180076,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x440,0xAD790000,0xAC6F0000,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x444,0x2418000D,0x240B000D,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x44C,0xA2380232,0xA22B0232,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x498,0x240F0001,0x24190001,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x4C4,0xA3AF006B,0xA3B9006B,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x4D0,0x8FB90044,0x8FB80044,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x4D4,0x8F2B0004,0x3C030000,-,R_MIPS_HI16:D_800D1580,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x4D8,0x3C020000,0x24630000,R_MIPS_HI16:D_800D1580,R_MIPS_LO16:D_800D1580,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x4DC,0x93230008,0x8F0F0004,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x4E0,0x24420000,0x93020008,R_MIPS_LO16:D_800D1580,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x4E4,0x11600004,0x11E00004,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x4E8,0xAC4B0000,0xAC6F0000,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x4F0,0xA3A30069,0xA3A20053,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x4F4,0x93A30069,0x93A20053,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x4F8,0x00037080,0x00027080,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x514,0x27A6005C,0x27A60054,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x520,0x27A50058,0x27A5004C,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x530,0xAFA20058,0xAFA2004C,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x538,0x8FA40058,0x8FA4004C,-,-,Restore hit rule stack homes and callback temporary,,,false
+game_83300,func_1505C1E4,0x548,0x8FA30080,0x8FAC0080,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x554,0x246C001F,0x2598001F,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x558,0x018F5804,0x030F5804,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x55C,0x240E0001,0x24190001,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x560,0x01ABC025,0x01AB7025,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x564,0xAFB80084,0xAFAE0084,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x56C,0xA3AE006B,0xA3B9006B,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x570,0x8FB9003C,0x8FAC003C,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x57C,0x5519FEC3,0x550CFEC3,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x588,0x8FA30080,0x51E00004,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x58C,0x51E00004,0x8FA20080,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x590,0x8FAC007C,0x10000013,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x594,0x10000012,0x8FA20084,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x598,0x8FA20084,0x8FA20080,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x59C,0x8FAC007C,0x8FB8007C,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x5A4,0x246B001F,0x240E0001,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x5A8,0x24180001,0x244B001F,-,-,Schedule hit rule address loads and final handled branch delay,,,false
+game_83300,func_1505C1E4,0x5AC,0x01787004,0x016EC804,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x5B0,0xAFAE0048,0xAFB90048,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x5C4,0xAFA30014,0xAFA20014,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x5C8,0xAFAC0010,0xAFB80010,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x5D4,0x8FB90084,0x8FA30084,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x5D8,0x8FAF0048,0x8FAC0048,-,-,Restore hit rule temporary register allocation,,,false
+game_83300,func_1505C1E4,0x5DC,0x032F1025,0x006C1025,-,-,Restore hit rule temporary register allocation,,,false
