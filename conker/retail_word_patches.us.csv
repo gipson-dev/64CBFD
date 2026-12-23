@@ -93560,3 +93560,47 @@ generated_1C1150,func_15194FF4,0x17C,0x11400016,0x11400017,-,-,Adjust preset bra
 generated_1C1150,func_15194FF4,0x19C,0x5060000F,0x50600010,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x1A4,0x1000000C,0xA06F01AC,-,-,Schedule attachment flag before branch and restore saved return address in delay slot,,,false
 generated_1C1150,func_15194FF4,0x1A8,0xA06F01AC,0x1000000D,-,-,Schedule attachment flag before branch and restore saved return address in delay slot,0x8FBF002C,-,false
+generated_1EF500,func_151C329C,0x2F8,0xAFA30044,0xAFA30040,-,-,Bind first particle flag spill to retail stack slot,,,false
+generated_1EF500,func_151C329C,0x304,0x8FA30044,0x8FA30040,-,-,Bind first particle flag spill to retail stack slot,,,false
+generated_1EF500,func_151C329C,0x318,0x01C3C825,0x01C37825,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x31C,0x8FAE0148,0x93B90147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x320,0x93AD0147,0x8FA80148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x324,0x3728C200,0x35F8C200,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x328,0x240F0006,0x24090006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x32C,0x24180006,0x240A0006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x330,0x2409FFFF,0x240BFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x334,0x240AFFFF,0x240CFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x338,0x240BFFFF,0x240DFFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x33C,0x240C0004,0x240E0004,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x340,0xAFA800B4,0xAFB800B4,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x344,0xA3AF00BC,0xA3A900BC,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x348,0xA3B800BD,0xA3AA00BD,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x34C,0xA3A900BE,0xA3AB00BE,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x350,0xA3AA00BF,0xA3AC00BF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x354,0xA3AB00C0,0xA3AD00C0,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x358,0xA3AC00C1,0xA3AE00C1,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x36C,0xAFAE0014,0xAFB90010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x374,0xAFAD0010,0xAFA80014,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x378,0x24190003,0x240F0003,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x37C,0x2408FFFF,0x2418FFFF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x380,0xA3B90054,0xA3AF0054,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x388,0xA3A80055,0xA3B80055,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x394,0x00007810,0x00004810,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x398,0x25F80006,0x252A0006,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x39C,0xA7B80056,0xA7AA0056,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3AC,0x440A3000,0x440C3000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3B4,0xAFAA0048,0xAFAC0048,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3C0,0x440C5000,0x440E5000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3C8,0xAFAC004C,0xAFAE004C,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3D4,0x440E9000,0x44089000,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3DC,0xAFAE0050,0xAFA80050,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3E0,0x93B80147,0x93AA0147,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3E4,0x8FA90148,0x8FAB0148,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3EC,0x241900FF,0x240F00FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3F0,0x240800FF,0x241800FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3F4,0x240F00FF,0x240900FF,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3F8,0xAFAF0018,0xAFA90018,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x3FC,0xAFA80014,0xAFB80014,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x400,0xAFB90010,0xAFAF0010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x41C,0xAFB80024,0xAFAA0024,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C329C,0x424,0xAFA90028,0xAFAB0028,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false

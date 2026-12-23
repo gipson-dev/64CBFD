@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 /* Non-matching placeholders for the text-only asm slice asm/1EF500.s. */
 
@@ -50,8 +51,199 @@ void func_151C2EF0(void *target, u8 *owner, u8 *projectile, f32 *point, f32 *nor
 /* Note 364: original projectile impact callback. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2F48.s")
 
-/* Note 362: original ROM hit effect dispatch. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C329C.s")
+typedef struct {
+    s32 baseCount;
+    s32 countRange;
+    struct17 position;
+    f32 field14Base;
+    f32 field18Range;
+    f32 field1CBase;
+    f32 field20Range;
+    f32 radiusBase;
+    f32 radiusRange;
+    s16 firstBase;
+    s16 firstRange;
+    s16 secondBase;
+    s16 secondRange;
+    s32 headerByteBase;
+    s32 headerByteRange;
+    s16 headerShortBase;
+    s16 headerShortRange;
+    u16 field40;
+    u8 fixed42;
+    u8 fixed43;
+    u8 fixed44;
+    u8 byteBase45;
+    u8 byteBase46;
+    u8 byteBase47;
+    u8 byteBase48;
+    u8 byteRange49;
+    u8 byteRange4A;
+    u8 byteRange4B;
+    u8 byteRange4C;
+    u8 byteBase4D;
+    u8 byteBase4E;
+    u8 byteBase4F;
+    u8 byteBase50;
+    u8 byteRange51;
+    u8 byteRange52;
+    u8 byteRange53;
+    u8 byteRange54;
+    u8 byteBase55;
+    u8 byteRange56;
+    u8 fixed57;
+    u8 fixed58;
+    u8 padding59[3];
+    s32 field5C;
+    s32 field60;
+    s16 field64;
+    s16 field66;
+    s16 field68;
+    u8 field6A;
+    u8 padding6B;
+    f32 field6C;
+    s8 field70;
+    s8 field71;
+    u8 privateTail72[2];
+} CompositeEffectInput;
+
+typedef struct {
+    u32 flags00, field04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    struct17 position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, reserved5C;
+    u8 value60, value61;
+    s8 value62, value63, value64, value65;
+    u8 reserved66[2];
+    s16 reserved68;
+    u8 reserved6A[2];
+    f32 reserved6C;
+} ImpactParticle;
+
+extern f32 D_800AAA44, D_800AAA48, D_800AAA4C, D_800AAA50;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_15152B38(CompositeEffectInput *, u8, s32);
+void *func_15130280(ImpactParticle *, u8, void *, s32, u8, s32);
+struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+
+/* Emit the composite burst, a randomized particle and an integer-position effect. */
+void func_151C329C(struct17 *point, u8 channel, s32 request) {
+    CompositeEffectInput packet;
+    ImpactParticle particle;
+    Header header;
+    Header2 coordinates;
+    u32 firstFlag;
+
+    packet.baseCount = 5;
+    packet.countRange = 7;
+    packet.position = *point;
+    packet.field14Base = D_800AAA44;
+    packet.field18Range = D_800AAA48;
+    packet.field1CBase = D_800AAA4C;
+    packet.field20Range = D_800AAA50;
+    packet.radiusBase = 15.0f;
+    packet.radiusRange = 30.0f;
+    packet.firstBase = 0;
+    packet.firstRange = 255;
+    packet.secondBase = -64;
+    packet.secondRange = 80;
+    packet.headerByteBase = 3;
+    packet.headerByteRange = 1;
+    packet.headerShortBase = 20;
+    packet.headerShortRange = 15;
+    packet.field40 = 1;
+    packet.fixed42 = 4;
+    packet.fixed43 = 2;
+    packet.fixed44 = 3;
+    packet.byteBase45 = 255;
+    packet.byteBase46 = 255;
+    packet.byteBase47 = 255;
+    packet.byteBase48 = 255;
+    packet.byteRange49 = 0;
+    packet.byteRange4A = 0;
+    packet.byteRange4B = 0;
+    packet.byteRange4C = 0;
+    packet.byteBase4D = 255;
+    packet.byteBase4E = 255;
+    packet.byteBase4F = 255;
+    packet.byteBase50 = 255;
+    packet.byteRange51 = 0;
+    packet.byteRange52 = 0;
+    packet.byteRange53 = 0;
+    packet.byteRange54 = 0;
+    packet.byteBase55 = 255;
+    packet.byteRange56 = 0;
+    packet.fixed57 = 3;
+    packet.fixed58 = 36;
+    packet.field5C = 0x200005;
+    packet.field60 = 0x60600;
+    packet.field64 = 8;
+    packet.field66 = 31;
+    packet.field68 = 1;
+    packet.field6A = 0;
+    packet.field6C = 1.0f;
+    packet.field70 = -1;
+    packet.field71 = 0;
+    ((s8 *)packet.privateTail72)[0] = -1;
+    ((s8 *)packet.privateTail72)[1] = -1;
+    func_15152B38(&packet, channel, request);
+
+    particle.paletteIndex = 43;
+    particle.code08 = 0x4403;
+    particle.flags00 = 0x200005;
+    particle.field04 = 0x20000;
+    particle.lifetime = (u32)func_150ADA20() % 7U + 6;
+    particle.zero0C = 0;
+    particle.zero10 = 0;
+    particle.rgba14[0] = 255;
+    particle.rgba14[1] = 255;
+    particle.rgba14[2] = 255;
+    particle.rgba14[3] = 255;
+    particle.rgba18[0] = 255;
+    particle.rgba18[1] = 255;
+    particle.rgba18[2] = 255;
+    particle.rgba18[3] = 255;
+    particle.value1C = 255;
+    particle.extentX = particle.extentY = func_150ADA68() * 196.0f + 106.0f;
+    particle.position = *point;
+    particle.value1E = 3;
+    particle.value20 = 85;
+    particle.value22 = 1;
+    particle.velocity.unk0 = 0.0f;
+    particle.velocity.unk4 = 0.0f;
+    particle.velocity.unk8 = 0.0f;
+    particle.acceleration.unk0 = 0.0f;
+    particle.acceleration.unk4 = 0.0f;
+    particle.acceleration.unk8 = 0.0f;
+    particle.parameter = 0.0f;
+    particle.scale = 1.0f;
+    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+    particle.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | 1 | firstFlag | 0xC200;
+    particle.value60 = 6;
+    particle.value61 = 6;
+    particle.value62 = -1;
+    particle.value63 = -1;
+    particle.value64 = -1;
+    particle.value65 = 4;
+    func_15130280(&particle, 1, NULL, 0, channel, request);
+
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (u32)func_150ADA20() % 7U + 6;
+    header.unk4 = 0;
+    coordinates.unk0 = point->unk0;
+    coordinates.unk4 = point->unk4;
+    coordinates.unk8 = point->unk8;
+    func_151602C0(&header, &coordinates, (func_150ADA20() & 1) + 5,
+                  255, 255, 255, 255, 0, 0, channel, request);
+}
 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C36D8.s")

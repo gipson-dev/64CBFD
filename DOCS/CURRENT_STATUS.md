@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor impact - 2026-12-23
+
+[Note 3820](WORKING_NOTES/3820-game-actor-impact-20261223.md) records the recovery of func_151C329C with three effect submissions and 44 matching guards. All 5,769 converted functions and the complete US ROM match retail. Assembly remaining includes 234 Game, 47 Init and one Debugger routine.
+
 ## Actor hit - 2026-12-23
 
 [Note 3819](WORKING_NOTES/3819-game-actor-hit-20261223.md) records the recovery of func_15193CA0 directly from C without new guards. All 5,768 converted functions and the complete US ROM match retail. Assembly remaining includes 235 Game, 47 Init and one Debugger routine.
