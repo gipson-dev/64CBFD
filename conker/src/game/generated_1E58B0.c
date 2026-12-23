@@ -179,4 +179,71 @@ void func_151B86F4(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *emitter) {
                   10, 25, 0, -1, 0, 0, 0, emitter[0xC], emitter[1]);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E58B0/func_151B8908.s")
+typedef struct { s32 style[4]; } StyleTable1E58B0;
+
+typedef struct {
+    u32 flags, field04;
+    s16 mode, lifetime;
+    s32 field0C, field10;
+    u8 color[9], style;
+    s16 field1E, field20, field22;
+    f32 scale, width, height;
+    EffectPoint151B85AC position, velocity, acceleration;
+    f32 field54;
+    u32 renderFlags, field5C;
+    s8 callbacks[6];
+    u8 opacity;
+    s16 limit;
+    f32 range;
+} Particle1E58B0;
+
+extern StyleTable1E58B0 D_800AA4B8;
+extern EffectPoint151B85AC D_800A5480;
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Place a randomly sized particle at the source position. */
+void *func_151B8908(EffectSource151B85AC *source) {
+    void *created;
+    Particle1E58B0 p;
+    StyleTable1E58B0 styles = D_800AA4B8;
+    u32 flag80, flag40;
+
+    p.style = styles.style[func_150ADA20() & 3];
+    p.mode = 0x1303;
+    p.flags = 0x200005;
+    p.field04 = 0;
+    p.lifetime = 300;
+    p.field0C = 0;
+    p.field10 = 0;
+    p.color[0] = 255;
+    p.color[1] = 255;
+    p.color[2] = 255;
+    p.color[3] = 255;
+    p.color[4] = 255;
+    p.color[5] = 255;
+    p.color[6] = 255;
+    p.color[7] = 255;
+    p.color[8] = 255;
+    p.width = p.height = func_150ADA68() * 500.0f + 900.0f;
+    p.position = source->position;
+    p.velocity = D_800A5480;
+    p.acceleration = D_800A5480;
+    p.field1E = 1;
+    p.field20 = 255;
+    p.field22 = 1;
+    p.field54 = 0.0f;
+    p.scale = 1.0f;
+    flag40 = (func_150ADA20() & 1) ? 0x40 : 0;
+    flag80 = (func_150ADA20() & 1) ? 0x80 : 0;
+    p.renderFlags = flag80 | flag40 | 0x4000 | 0x8000 | 0x40000 | 0x800000;
+    p.callbacks[0] = 6;
+    p.callbacks[1] = 5;
+    p.callbacks[2] = -1;
+    p.callbacks[3] = -1;
+    p.callbacks[4] = -1;
+    p.callbacks[5] = 0;
+    p.field5C = 0;
+    p.opacity = 255;
+    created = func_15130280(&p, 1, NULL, 0, source->channel, source->context);
+    return created;
+}

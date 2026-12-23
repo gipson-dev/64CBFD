@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Source particle - 2026-12-23
+
+[Note 3849](WORKING_NOTES/3849-game-source-particle-20261223.md) covers the compiler-only match of func_151B8908 and completion of all six functions in game/generated_1E58B0.c. All 5,798 converted functions and the complete US ROM match retail. Assembly remaining includes 205 Game, 47 Init and one Debugger routine.
+
 ## Radial scatter - 2026-12-23
 
 [Note 3848](WORKING_NOTES/3848-game-radial-scatter-20261223.md) covers the compiler-only match of func_151B86F4 in game/generated_1E58B0.c. All 5,797 converted functions and the complete US ROM match retail. Assembly remaining includes 206 Game, 47 Init and one Debugger routine.
