@@ -1,5 +1,9 @@
 # Working Notes
 
+## Endpoint basis setup - 2026-12-22
+
+[Note 3795](WORKING_NOTES/3795-game-endpoint-basis-20261222.md) records the compiler-only C match for func_15137C64 in game_161520.c. All 5,745 converted functions and the complete US ROM match retail. The 306 assembly entries comprise 258 Game, 47 Init and one Debugger.
+
 ## Trail sample interpolation - 2026-12-22
 
 [Note 3794](WORKING_NOTES/3794-game-trail-sample-20261222.md) records the compiler-only C match for func_15137F30 in game_161520.c. All 5,744 converted functions and the complete US ROM match retail. The 307 assembly entries comprise 259 Game, 47 Init and one Debugger.

@@ -56,7 +56,6 @@ s32 func_15136918();
 void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 reduced, u8 channel, s32 context);
 s32 func_15136F50();
 s32 func_15137610();
-s32 func_15137C64();
 void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
     f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
 void func_15138120(struct102 *, s32, u8);
@@ -852,8 +851,44 @@ void func_1513783C(u8 *actor, u8 channel, s32 context) {
     }
     func_15145A50((struct127 *)actor);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137C64.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15137C64.s")
+
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+s32 func_15146078(struct17 *, struct17 *, struct17 *);
+
+/* A lone endpoint supplies both positions. Only a derived direction is normalized. */
+s32 func_15137C64(struct17 *start, struct17 *end, struct17 *direction,
+                  struct17 *first, struct17 *second, struct17 *from, struct17 *to,
+                  struct17 *overrideDirection) {
+    f32 length, reciprocal;
+
+    if (from && to) {
+        *start = *from;
+        *end = *to;
+    } else if (from) {
+        *start = *from;
+        *end = *from;
+    } else if (to) {
+        *start = *to;
+        *end = *to;
+    } else {
+        return 0;
+    }
+    if (!overrideDirection) {
+        direction->unk0 = end->unk0 - start->unk0;
+        direction->unk4 = end->unk4 - start->unk4;
+        direction->unk8 = end->unk8 - start->unk8;
+        if (!func_15145128(direction, direction, &length, &reciprocal)) {
+            return 0;
+        }
+    } else {
+        *direction = *overrideDirection;
+    }
+    if (!func_15146078(direction, first, second)) {
+        return 2;
+    }
+    return 1;
+}
+
 s32 func_15137E10(struct102 *arg0) {
     arg0->unk74 = (func_150ADA68() * 50.0f + 580.0f) * D_800A4828;
     return 1;
