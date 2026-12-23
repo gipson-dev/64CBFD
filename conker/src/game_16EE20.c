@@ -151,7 +151,7 @@ s32 func_151451F0(struct17 *arg0, struct17 *arg1, struct17 *arg2,
     f32 arg3, f32 arg4, struct17 *arg5, struct17 *arg6, f32 *arg7, f32 *arg8);
 s32 func_151452C4(struct17 *arg0, struct17 *arg1, struct17 *arg2,
     f32 arg3, struct17 *arg4, struct17 *arg5, f32 *arg6, f32 *arg7);
-s32 func_15145740();
+void func_15145740(struct127 *actor, struct17 *forward, struct17 *up, struct17 *third, f32 offset);
 void func_1515C1A0(struct127 *, struct17 *, f32 *, f32 *);
 s32 func_15145AD8(struct17 *arg0, struct17 *arg1, struct127 *arg2,
     struct17 *arg3, struct17 *arg4, f32 *arg5, f32 *arg6, struct17 *arg7);
@@ -1767,49 +1767,12 @@ s32 func_1514563C(struct17 *arg0, struct17 *arg1, struct17 *arg2, struct17 *arg3
     arg3->unk8 = arg0->unk8 + (*arg4 * arg1->unk8);
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_16EE20/func_15145740.s. */
+
+/* Build the forward vector and optional up and third axes. The third axis
+ * requires the up output and adds a radian offset to the actor pitch.
+ * Actor 0x96 must have state even when matrix physics is disabled.
+ * See Note 3854 for the caller audit and raw IDO comparison. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15145740.s")
-// NON-MATCHING: 90% there
-// void func_15145740(struct127 *arg0, struct17 *arg1, struct17 *arg2, struct17 *arg3, f32 arg4) {
-//     struct194 tmp;
-//     f32 temp_f6;
-//     s16 phi_v1;
-//     s16 phi_t0;
-//
-//     if ((arg0->unk4 == 0x96) && ((arg0->unk31C->unk7D != 0))) {
-//         phi_t0 = arg0->unk7A + arg0->unk31C->unk80;
-//     } else {
-//         if (arg0->unk31C != 0) {
-//             phi_t0 = arg0->unk7A - arg0->unk31C->unk12;
-//         } else {
-//             phi_t0 = arg0->unk7A;
-//         }
-//     }
-//     if ((arg0->unk4 == 0x96) && (arg0->unk31C->unk7D != 0)) {
-//         phi_v1 = arg0->unk31C->unk82 + 1024;
-//     } else {
-//         phi_v1 = arg0->unk1D1 * 200;
-//     }
-//     tmp.unk14 = phi_t0;
-//     tmp.unk10 = phi_v1 * 0.005493164f;
-//     tmp.unk0 = tmp.unk10 * D_800A56B4;
-//     func_1505A184(phi_t0, 2000.0f, tmp.unk10, &arg1->unk0, &arg1->unk8, &arg1->unk4);
-//     if (arg2 != 0) {
-//         arg2->unk4 = cosf(tmp.unk0) * 1000.0f;
-//         temp_f6 = sinf(tmp.unk0) * 1000.0f;
-//         tmp.unk8 = temp_f6;
-//         tmp.unk4 = phi_t0 * D_800A56B8;
-//         arg2->unk0 = cosf(tmp.unk4) * tmp.unk8;
-//         arg2->unk8 = sinf(tmp.unk4) * -temp_f6;
-//         if (arg3 != 0) {
-//             tmp.unkC = tmp.unk0 + arg4;
-//             arg3->unk4 = cosf(tmp.unkC) * 1000.0f;
-//             tmp.unk8 = sinf(tmp.unkC) * 1000.0f;
-//             arg3->unk0 = cosf(tmp.unk4) * tmp.unk8;
-//             arg3->unk8 = sinf(tmp.unk4) * -tmp.unk8;
-//         }
-//     }
-// }
 
 void func_15145974(struct17 *arg0, f32 *arg1, f32 *arg2) {
     *arg1 = func_150484A0(arg0->unk0, arg0->unk8) * D_800A56BC;

@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor axes audit - 2026-12-23
+
+[Note 3854](WORKING_NOTES/3854-game-actor-axes-20261223.md) covers the eleven callers of func_15145740 and the new vector checks. The private C trial matches all 660 tested outputs but still differs in 77 words. The production routine remains in assembly.
+
 ## HUD timer - 2026-12-23
 
 [Note 3853](WORKING_NOTES/3853-game-hud-timer-20261223.md) covers the guarded match of func_150916B4 in game_BC510.c. All 5,801 converted functions and the complete US ROM match retail. Assembly remaining includes 202 Game, 47 Init and one Debugger routine.
