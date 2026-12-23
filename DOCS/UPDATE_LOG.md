@@ -1,5 +1,9 @@
 # Update Log
 
+## Ground probe callbacks - 2026-12-22
+
+[Note 3781](WORKING_NOTES/3781-game-ground-probe-callbacks-20261222.md) records the guarded C matches for func_151A9AA4, func_151A9DC0 and func_151A9EC0 in generated_1D6E80.c. All 5,731 converted functions and the complete US ROM match retail. The 320 assembly entries comprise 272 Game, 47 Init and one Debugger.
+
 ## Held object release - 2026-12-22
 
 [Note 3780](WORKING_NOTES/3780-game-held-object-release-20261222.md) records the guarded C match for func_15073A50 in game_981E0.c. All 5,728 converted functions and the complete US ROM match retail. The 323 assembly entries comprise 275 Game, 47 Init and one Debugger.

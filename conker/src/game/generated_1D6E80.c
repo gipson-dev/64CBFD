@@ -2,6 +2,8 @@
 #include "structs.h"
 extern f32 D_800A8FEC;
 void func_151AA264(u8 *, f32 *);
+void func_151ABE00(u8 *);
+extern f32 D_800A8F78, D_800A8F84, D_800A8F88;
 extern f32 D_800A8F7C;
 u16 func_10010FFC(s32, s32, u16, s16, u8, void *);
 extern f32 D_800A8F90;
@@ -41,7 +43,28 @@ void func_151A99D0(u8 *input) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151A9AA4.s")
+/* Submit a kind-three effect on contact, then send the actor event even on a miss. */
+void func_151A9AA4(u8 *owner) {
+    u8 *actor;
+    f32 position[3];
+    f32 height;
+
+    actor = *(u8 **)(owner + 0x18);
+    position[0] = *(f32 *)(actor + 0x14);
+    height = *(f32 *)(actor + 0x118);
+    if (D_800A8F78 < height) {
+        position[1] = height + 100.0f;
+    } else {
+        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+    }
+    position[2] = *(f32 *)(actor + 0x1C);
+    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
+        position[1] = *(f32 *)(owner + 0x34);
+        func_151ABE40(position, owner + 0x34, 3, owner[0xC], owner[1]);
+        func_10010FFC(0, 0x11, 0x5208, 0, 0, actor);
+    }
+    func_151ABE00(actor);
+}
 
 /* Probe below the attached actor, submit an effect, and start its hit sound. */
 void func_151A9BA0(u8 *input) {
@@ -65,7 +88,6 @@ void func_151A9BA0(u8 *input) {
 }
 
 extern f32 D_800A8F80;
-void func_151ABE00(u8 *);
 
 /* Align the effect with the ground probe and play its sound on a hit. */
 void func_151A9CA0(u8 *owner) {
@@ -92,10 +114,51 @@ void func_151A9CA0(u8 *owner) {
     func_151ABE00(actor);
 }
 
-/* Note 313: original ROM implementation, retained as assembly until C conversion. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151A9DC0.s")
+/* Submit a kind-two effect and its sound only on contact. */
+void func_151A9DC0(u8 *owner) {
+    u8 *actor;
+    f32 position[3];
+    f32 height;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151A9EC0.s")
+    actor = *(u8 **)(owner + 0x18);
+    position[0] = *(f32 *)(actor + 0x14);
+    height = *(f32 *)(actor + 0x118);
+    if (D_800A8F84 < height) {
+        position[1] = height + 100.0f;
+    } else {
+        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+    }
+    position[2] = *(f32 *)(actor + 0x1C);
+    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
+        position[1] = *(f32 *)(owner + 0x34);
+        func_151ABE40(position, owner + 0x34, 2, owner[0xC], owner[1]);
+        func_10010FFC(0, 0x11, 0x5208, 0, 0, actor);
+    }
+}
+
+/* Use the alternate hit sound and check the probe for an attached effect on either path. */
+void func_151A9EC0(u8 *owner) {
+    u8 *actor;
+    f32 position[3];
+    f32 height;
+
+    actor = *(u8 **)(owner + 0x18);
+    position[0] = *(f32 *)(actor + 0x14);
+    height = *(f32 *)(actor + 0x118);
+    if (D_800A8F88 < height) {
+        position[1] = height + 100.0f;
+    } else {
+        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+    }
+    position[2] = *(f32 *)(actor + 0x1C);
+    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
+        position[1] = *(f32 *)(owner + 0x34);
+        func_151ABE40(position, owner + 0x34, 2, owner[0xC], owner[1]);
+        func_10010FFC(0, 8, 0x6978, 0, 0, actor);
+    }
+    func_151AA264(actor, (f32 *)(owner + 0x34));
+    func_151ABE00(actor);
+}
 
 /* Probe below the attached actor and submit a height-aligned kind-four effect on a hit. */
 void func_151A9FC8(u8 *input) {
