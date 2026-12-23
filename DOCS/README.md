@@ -1,5 +1,9 @@
 # Documentation
 
+## Surface splash - 2026-12-23
+
+[Note 3839](WORKING_NOTES/3839-game-surface-splash-20261223.md) covers the guarded match of func_151D9B8C across 16 direct calls. All 5,788 converted functions and the complete US ROM match retail. Assembly remaining includes 215 Game, 47 Init and one Debugger routine.
+
 ## Particle ground contact - 2026-12-23
 
 [Note 3838](WORKING_NOTES/3838-game-particle-ground-contact-20261223.md) covers the compiler-only match of func_151D9534 through both the direct caller and callback slot 35. All 5,787 converted functions and the complete US ROM match retail. Assembly remaining includes 216 Game, 47 Init and one Debugger routine.

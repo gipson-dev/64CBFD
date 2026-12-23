@@ -93715,3 +93715,20 @@ generated_113D60,func_150E8470,0x174,0xE7A000D8,0xE7A000D8,-,-,Defer the first v
 generated_113D60,func_150E8470,0x1B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1374,Bind the particle scale multiplier to the retail literal,,,false
 generated_113D60,func_150E8470,0x1B4,0xC43C0004,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1374,Bind the particle scale multiplier to the retail literal,,,false
 generated_113D60,func_150E8470,0x1CC,0x4481A000,0x4481A000,-,-,Group the first velocity clear with the other five clears,0xE7A000D8,-,false
+game_2062D0,func_151D9B8C,0x1D4,0x10400050,0x1040004F,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x1DC,0x1180004E,0x1180004D,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x1F4,0x10400048,0x10400047,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x244,0x3C014090,0x87A200EE,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x248,0x2405FFFF,0x2404FFFF,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x250,0x2406004A,0x3C014090,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x254,0x2407FFFF,0x2405FFFF,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x258,0x45020030,0x2406004A,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x25C,0x8FBF0044,0x8FBF0044,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,true
+game_2062D0,func_151D9B8C,0x260,0xC7B000DC,0x4500002D,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x264,0x44819000,0x2407FFFF,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x268,0x8FAB00E8,0xC7B000DC,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x26C,0xA7A00060,0x44819000,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x270,0x46128102,0x8FAB00E8,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x274,0x87A200EE,0xA7A00060,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x278,0x27B90068,0x46128102,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151D9B8C,0x27C,0x2404FFFF,0x27B90068,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false

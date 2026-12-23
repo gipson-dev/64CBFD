@@ -433,9 +433,104 @@ u8 func_151D9B34(void) {
     s32 tmp[4] = D_800AB3D8;
     return tmp[func_150ADA20() & 3];
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151D9B8C.s. */
-/* Note 374: original surface splash construction and triangle basis. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9B8C.s")
+
+typedef struct {
+    u32 flags;
+    s16 lifetime;
+    u8 style, kind;
+    s32 field08, field0C;
+    u8 alpha, opacity, color[4], first, last;
+    s32 effect, source;
+    u8 blend;
+    s16 size, count;
+} SplashDescriptor;
+
+typedef struct {
+    s16 timer;
+    f32 scale;
+    struct17 point;
+    u8 alpha, variant, selector;
+} SplashEmitter;
+
+extern u8 (*D_8008FD04[])(void);
+s32 func_15144E80(s16 *, struct17 *, struct17 *, struct17 *);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+f32 func_15144A74(f32 *, f32 *);
+
+/* Create a surface splash and optionally attach a repeating emitter on upward-facing triangles. */
+void func_151D9B8C(u8 selector, f32 size, u8 alpha, s32 surface, struct17 *point, s16 lifetime,
+                    u8 mode, u8 variant, u8 repeat, u8 channel, s32 context) {
+    SplashDescriptor p;
+    u8 *created;
+    struct17 first, second, normal, down;
+#if defined(__sgi) && !defined(__GNUC__)
+    s32 frameSlot;
+#endif
+    SplashEmitter extra;
+
+    p.size = 32;
+    p.count = 7;
+    p.style = D_8008FD04[selector]();
+    p.flags = 0x8000 | (0x4000 | (0x2000 | (0x1000 | (0x400 | (0x200 | (0x100 |
+              ((lifetime == -1 ? 0 : 1) | (D_800AB330[selector] ? 0x20000 : 0))))))));
+    if (lifetime == -1) {
+        p.lifetime = 300;
+    } else {
+        p.lifetime = lifetime;
+    }
+    p.field08 = 0;
+    p.field0C = 0;
+    p.alpha = alpha;
+    p.opacity = 255;
+    p.color[2] = 0;
+    p.color[1] = 0;
+    p.color[0] = 0;
+    p.color[3] = 255;
+    p.effect = (mode ? 2 : 3) + ((variant ? 0x3B : 0x22) << 16);
+    p.kind = 0;
+    p.first = 0;
+    p.last = 7;
+    p.blend = 255;
+    p.source = 0;
+    /* IDO draws the byte first, then the low and high bits. */
+#if defined(__sgi) && !defined(__GNUC__)
+    if (func_1513C650((s32)&p, 0, 0, surface, point->unk0, point->unk4, point->unk8, size, size,
+                      func_150ADA20() & 255, (func_150ADA20() & 1) + ((func_150ADA20() & 1) << 1),
+                      variant ? 3 : 0, variant ? 255 : 0, 0, channel, context) && repeat &&
+        func_15144E80((s16 *)surface, &first, &second, &normal)) {
+#else
+    {
+        u8 randomByte = func_150ADA20() & 255;
+        u8 low = func_150ADA20() & 1;
+        u8 high = func_150ADA20() & 1;
+        if (!func_1513C650((s32)&p, 0, 0, surface, point->unk0, point->unk4, point->unk8, size, size,
+                           randomByte, low + (high << 1), variant ? 3 : 0, variant ? 255 : 0, 0, channel, context) ||
+            !repeat || !func_15144E80((s16 *)surface, &first, &second, &normal)) {
+            return;
+        }
+#endif
+#if defined(__sgi) && !defined(__GNUC__)
+        down = *(struct17 *)&D_800AB3E8;
+#else
+        down.unk0 = down.unk8 = 0.0f;
+        down.unk4 = -1.0f;
+#endif
+        func_15145128(&normal, &normal, NULL, NULL);
+        if (func_15144A74(&normal.unk0, &down.unk0) < -0.5f) {
+            extra.timer = 0;
+            extra.scale = size * 4.5f;
+            extra.point = *point;
+            extra.alpha = alpha;
+            extra.variant = variant;
+            extra.selector = selector;
+            created = (u8 *)func_15149130(lifetime == -1 ? 300 : lifetime, -1, 74, -1,
+                                          lifetime == -1 ? 0 : 1, 0, (struct37 *)sizeof(extra), channel, context);
+            if (created) {
+                memcpy(created + 0x28, &extra, sizeof(extra));
+            }
+        }
+    }
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151D9EB0.s. */
 void func_151D9EB0(u8 *owner) {
     u8 *record;
