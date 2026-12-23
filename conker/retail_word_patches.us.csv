@@ -93353,7 +93353,7 @@ generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback head
 generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
-game_161520,func_1513A5E0,0x10,0xC4220484,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+game_161520,func_1513A5E0,0x10,0xC4220494,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
 generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
@@ -94204,3 +94204,39 @@ game_161520,func_15138E98,0x62C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS
 game_161520,func_15138E98,0x630,0xC436047C,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A48EC,Bind part spin range and minimum to retail literals,,,false
 game_161520,func_15139768,0x460,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4910,Bind scaled part spin range to retail literal,,,false
 game_161520,func_15139768,0x47C,0xC4340480,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4910,Bind scaled part spin range to retail literal,,,false
+game_161520,func_15139D74,0x004,0xAFBE0080,0xAFB7007C,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x008,0xAFB60078,0xAFB50074,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x00C,0x0080B025,0x0080A825,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x010,0x30FE00FF,0x30F700FF,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x018,0xAFB7007C,0xAFBE0080,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x01C,0xAFB50074,0xAFB60078,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x098,0xC6C60150,0xC6A60150,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x09C,0xC6C4014C,0xC6A4014C,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x144,0xAFB601B0,0xAFB501B0,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x148,0x92CC003B,0x92AC003B,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x16C,0x008FB821,0x008FB021,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x178,0x8FB501E0,0x8FBE01E0,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x188,0x92F80000,0x92D80000,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x1A4,0xAFB50014,0xAFBE0014,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x1A8,0xAFBE0010,0xAFB70010,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x1F8,0x8ECD01D4,0x8EAD01D4,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x204,0x92CE0074,0x92AE0074,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x218,0x33C500FF,0x32E500FF,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x220,0x02A03025,0x03C03025,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x228,0x8EC401D4,0x8EA401D4,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x280,0xC6C40150,0xC6A40150,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x284,0xC6D2014C,0xC6B2014C,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x2E8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4928,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x320,0xAFB60110,0xAFB50110,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x324,0xC43C0484,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4928,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x328,0x92D9003B,0x92B9003B,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x334,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A492C,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x338,0xC4380488,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A492C,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x33C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4930,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x340,0xC436048C,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4930,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x348,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4934,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x364,0xC4340490,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4934,Bind default part motion to retail literal,,,false
+game_161520,func_15139D74,0x36C,0x92EE0000,0x92CE0000,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x394,0x8EC601D4,0x8EA601D4,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x464,0xAFBE0014,0xAFB70014,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_15139D74,0x46C,0xAFB50018,0xAFBE0018,-,-,Rotate saved registers for actor mask slot and context,,,false

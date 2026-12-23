@@ -1,5 +1,9 @@
 # Documentation
 
+## Default actor parts - 2026-12-23
+
+[Note 3893](WORKING_NOTES/3893-game-default-actor-parts-20261223.md) covers the guarded match of func_15139D74 in game_161520.c and the three-part mask selection. All 5,837 converted functions and the complete US ROM match retail. Assembly remaining includes 166 Game, 47 Init and one Debugger routine.
+
 ## Scaled parts and directional particles - 2026-12-23
 
 [Note 3892](WORKING_NOTES/3892-game-scaled-part-burst-20261223.md) covers the guarded match of func_15139768 in game_161520.c and the two caller scales. All 5,836 converted functions and the complete US ROM match retail. Assembly remaining includes 167 Game, 47 Init and one Debugger routine.
