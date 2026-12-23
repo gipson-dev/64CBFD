@@ -1159,6 +1159,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1EF500.c.o: RETAIL_RODATA_SYMBOL := D_800AAA7C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F3780.c.o: CFLAGS += -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F3780.c.o: RETAIL_RODATA_SYMBOL := D_800AAC04
+# Callback 65 scales the attachment delta by 0.298f.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_200930.c.o: RETAIL_RODATA_SYMBOL := D_800AB20C
 # Sound-record dispatch retains its original five-entry switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19F150.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7000_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBDB0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F480_game

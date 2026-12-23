@@ -222,7 +222,137 @@ void func_151D469C(u8 *actor, u8 kind, s16 lifetime, u8 view, s32 mode) {
 
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D4794.s")
+typedef struct {
+    u32 flags00, zero04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    struct17 position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, reserved5C;
+    u8 value60, value61, value62;
+    s8 value63, value64, value65;
+    u8 reserved66[10];
+} TrailParticle;
+
+typedef struct {
+    u8 first, second, width, height;
+    f32 offsetX, offsetY, depth;
+} TrailExtra;
+
+extern f32 D_800AB1FC, D_800AB200, D_800AB204, D_800AB208, D_800AB210, D_800AB214;
+extern f32 D_800BE9A8;
+f32 func_15143E64(f32 *);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Callback 65 samples the actor attachment and emits particles along short moves. */
+void func_151D4794(struct260 *record) {
+    ActorEffect151D469C *packet;
+    u8 *actor;
+    struct17 previous;
+    u8 ready;
+    f32 delta[3];
+    TrailParticle definition;
+    TrailExtra extra;
+    u8 *effect;
+
+    packet = (ActorEffect151D469C *)((u8 *)record + 0x28);
+    actor = packet->actor;
+    /* The constructor can leave the first position unspecified. */
+#if defined(__sgi) && !defined(__GNUC__)
+    previous = packet->position;
+#else
+    memcpy(&previous, &packet->position, sizeof(previous));
+#endif
+    ready = packet->flags & 1;
+    if (!*(u32 *)actor || actor[0x3B] != packet->actorId) {
+        record->unkE = -1;
+        return;
+    }
+    if (*(void **)(actor + 0x1D4) && (actor[0x74] & 0xF) != 0xF) {
+        D_8008FC70[packet->kind](actor, packet->parameter, &packet->position);
+        packet->flags |= 1;
+    }
+    /* A newly sampled point only seeds the next segment. */
+    if (!ready) {
+        return;
+    }
+    delta[0] = packet->position.unk0 - previous.unk0;
+    delta[1] = packet->position.unk4 - previous.unk4;
+    delta[2] = packet->position.unk8 - previous.unk8;
+    if (func_15143E64(delta) > 5.0f) {
+        return;
+    }
+    packet->value += (D_800AB1FC + func_150ADA68() * D_800AB200) * D_800BE9A4;
+    if (packet->value > 1.0f) {
+        f32 sample = 0.0f;
+        extra.depth = D_800AB204;
+        definition.paletteIndex = 0x6C;
+        definition.code08 = 0x5103;
+        definition.flags00 = 0x200005;
+        definition.value1E = 70;
+        definition.value20 = 3;
+        definition.flags58 = 0x90DE07;
+        definition.value60 = 8;
+        definition.value61 = 6;
+        definition.zero04 = 0;
+        definition.zero0C = 0;
+        definition.zero10 = 0;
+        definition.value62 = 32;
+        definition.value63 = -1;
+        definition.value64 = -1;
+        definition.value65 = 0;
+        definition.value22 = 70;
+        definition.rgba14[0] = 221;
+        definition.rgba14[1] = 211;
+        definition.rgba14[2] = 205;
+        definition.rgba14[3] = 255;
+        definition.rgba18[0] = 87;
+        definition.rgba18[1] = 85;
+        definition.rgba18[2] = 90;
+        definition.value1C = 255;
+        definition.velocity.unk0 = sample;
+        definition.velocity.unk4 = sample;
+        definition.velocity.unk8 = sample;
+        definition.scale = D_800AB208;
+        do {
+            sample = func_150ADA68();
+            definition.position.unk0 = delta[0] * sample + previous.unk0;
+            definition.position.unk4 = delta[1] * sample + previous.unk4;
+            definition.position.unk8 = delta[2] * sample + previous.unk8;
+            {
+                f32 speed = D_800BE9A8;
+                s32 secondFlag, firstFlag;
+
+                definition.acceleration.unk0 = delta[0] * speed * 0.298f;
+                definition.acceleration.unk4 = delta[1] * speed * 0.298f;
+                definition.acceleration.unk8 = delta[2] * speed * 0.298f;
+                extra.first = func_150ADA20() & 255;
+                extra.second = func_150ADA20() & 255;
+                extra.width = func_150ADA20() % 5U + 4;
+                extra.height = func_150ADA20() % 5U + 4;
+                extra.offsetX = func_150ADA68() * 6.0f;
+                extra.offsetY = func_150ADA68() * 6.0f;
+                definition.parameter = func_150ADA68() * D_800AB210 + D_800AB214;
+                definition.flags58 &= ~0xC0U;
+                firstFlag = (func_150ADA20() & 1U) ? 0x80 : 0;
+                secondFlag = (func_150ADA20() & 1U) ? 0x40 : 0;
+                definition.flags58 |= secondFlag | firstFlag;
+                definition.rgba18[3] = func_150ADA20() % 61U + 60;
+                definition.lifetime = func_150ADA20() % 11U + 70;
+                definition.extentX = definition.extentY = func_150ADA68() * 40.0f + 40.0f;
+                effect = func_15130280(&definition, 1, NULL, sizeof(extra), record->pad0[12], record->pad0[1]);
+                if (effect) {
+                    memcpy(effect + 0xA8, &extra, sizeof(extra));
+                }
+                packet->value -= 1.0f;
+            }
+        } while (packet->value > 1.0f);
+    }
+}
 
 
 void func_1516972C(struct102 *);

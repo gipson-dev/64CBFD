@@ -1,5 +1,9 @@
 # Documentation
 
+## Attachment trail callback 65 - 2026-12-23
+
+[Note 3833](WORKING_NOTES/3833-game-attachment-trail-callback-20261223.md) records the compiler-only match of func_151D4794. All 5,782 converted functions and the complete US ROM match retail. Assembly remaining includes 221 Game, 47 Init and one Debugger routine.
+
 ## Paired attachment callback 64 - 2026-12-23
 
 [Note 3832](WORKING_NOTES/3832-game-paired-attachment-callback-20261223.md) records the compiler-only match of func_151BDD8C. All 5,781 converted functions and the complete US ROM match retail. Assembly remaining includes 222 Game, 47 Init and one Debugger routine.
