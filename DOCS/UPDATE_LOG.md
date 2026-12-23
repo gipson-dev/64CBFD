@@ -1,5 +1,9 @@
 # Update Log
 
+## Ground rebound callback - 2026-12-23
+
+[Note 3886](WORKING_NOTES/3886-game-rebound-callback-20261223.md) covers the guarded match of func_15139578 in game_161520.c and four fewer guards for func_151389A8. All 5,830 converted functions and the complete US ROM match retail. Assembly remaining includes 173 Game, 47 Init and one Debugger routine.
+
 ## Actor point effects - 2026-12-23
 
 [Note 3885](WORKING_NOTES/3885-game-actor-point-dispatch-20261223.md) covers the guarded match of func_15138C80 in 161520_actor_point_effects.c and the net reduction of 11 guards. All 5,829 converted functions and the complete US ROM match retail. Assembly remaining includes 174 Game, 47 Init and one Debugger routine.

@@ -50495,36 +50495,6 @@ generated_1E73B0,func_151BC370,0xd4,0x460c2182,0xc7b2007c,-,-,Normalize independ
 generated_1E73B0,func_151BC370,0xd8,0xc7a400a0,0xe7ae0074,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
 generated_1E73B0,func_151BC370,0xdc,0xe7ae0070,0x460c2182,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
 generated_1E73B0,func_151BC370,0xe0,0xe7ae0074,0xc7a400a0,-,-,Normalize independent radial-motion emitter load and floating-point scheduling,,,false
-game_161520,func_151389A8,0xd0,0x44801000,0x46128032,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xd4,0x46128032,0x0,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xd8,0x0,0x4503004a,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xdc,0x45030049,0x24020001,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xe0,0x24020001,0xc6040038,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xe4,0xc6040038,0xe7ac0058,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xe8,0xe7ac0058,0x44804000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xec,0x24180001,0xe7a40054,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xf0,0xe7a40054,0xc6060040,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xf4,0xc6060040,0x24180001,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0xfc,0xc6080030,0xc60a0030,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x100,0x46081032,0x460a4032,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x108,0x45020004,0x45030004,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x10c,0xafb80044,0xafa00044,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x114,0xafa00044,0xafb80044,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x118,0xafb80044,0xafa00044,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x148,0xc4300000,0xc4320000,R_MIPS_LO16:D_800A486C,R_MIPS_LO16:D_800A486C,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x14c,0xc7aa0048,0xc7b00048,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x154,0x46105482,0x46128102,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x15c,0xc4240000,0xc4260000,R_MIPS_LO16:D_800A4870,R_MIPS_LO16:D_800A4870,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x160,0xc60a001c,0xc610001c,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x164,0xc6080018,0xc60a0018,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x170,0x46049180,0x46062200,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x174,0x44819000,0x44812000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x17c,0x460a4400,0x46105480,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x18c,0x46128102,0x46049182,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x1a8,0x46043202,0x46064282,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x1b8,0x44801000,0x30c800ff,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x1bc,0x30c800ff,0x44801000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
-game_161520,func_151389A8,0x1c4,0x44054000,0x44055000,-,-,Normalize rebound contact callback floating registers and equivalent branch scheduling,,,false
 generated_AEB40,func_15084A18,0x3c,0x24130008,0x24120008,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false
 generated_AEB40,func_15084A18,0x4c,0x50610062,0x50610061,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false
 generated_AEB40,func_15084A18,0x50,0x8fab005c,0x8fa9005c,-,-,"Normalize resource-expiration register lifetimes, private slots and equivalent loop scheduling",,,false
@@ -94114,3 +94084,53 @@ game_161520,func_15138C80,0x124,0x10000038,0x10000037,-,-,Keep branch destinatio
 game_161520,func_15138C80,0x148,0x1000002F,0x1000002E,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x170,0x10000025,0x10000024,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x184,0x27A70038,0x27A70038,-,-,Share the surface argument across the two switch arms,,,true
+game_161520,func_151389A8,0x0D0,0x44801000,0x46128032,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0D4,0x46128032,0x00000000,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0D8,0x00000000,0x4503004A,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0DC,0x45030049,0x24020001,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0E0,0x24020001,0xC6040038,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0E4,0xC6040038,0xE7AC0058,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0E8,0xE7AC0058,0x44804000,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0EC,0x24180001,0xE7A40054,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0F0,0xE7A40054,0xC6060040,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0F4,0xC6060040,0x24180001,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x0FC,0xC6080030,0xC60A0030,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x100,0x46081032,0x460A4032,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_151389A8,0x148,0xC4300000,0xC4320000,R_MIPS_LO16:D_800A486C,R_MIPS_LO16:D_800A486C,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x14C,0xC7AA0048,0xC7B00048,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x154,0x46105482,0x46128102,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x15C,0xC4240000,0xC4260000,R_MIPS_LO16:D_800A4870,R_MIPS_LO16:D_800A4870,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x160,0xC60A001C,0xC610001C,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x164,0xC6080018,0xC60A0018,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x170,0x46049180,0x46062200,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x174,0x44819000,0x44812000,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x17C,0x460A4400,0x46105480,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x18C,0x46128102,0x46049182,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x1A8,0x46043202,0x46064282,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x1B8,0x44801000,0x30C800FF,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x1BC,0x30C800FF,0x44801000,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151389A8,0x1C4,0x44054000,0x44055000,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x0D0,0x44800000,0x46128032,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0D4,0x46128032,0x00000000,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0D8,0x00000000,0x45030040,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0DC,0x4503003F,0x24020001,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0E0,0x24020001,0xC6040038,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0E4,0xC6040038,0xE7AC0058,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0E8,0xE7AC0058,0x44804000,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0EC,0x24180001,0xE7A40054,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0F0,0xE7A40054,0xC6060040,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0F4,0xC6060040,0x24180001,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x0FC,0xC6080030,0xC60A0030,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x100,0x46080032,0x460A4032,-,-,Schedule mode test and preserve branch target,,,false
+game_161520,func_15139578,0x138,0xC4300000,0xC4320000,R_MIPS_LO16:D_800A48F8,R_MIPS_LO16:D_800A48F8,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x13C,0xC7AA0048,0xC7B00048,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x144,0xC4240000,0xC4260000,R_MIPS_LO16:D_800A48FC,R_MIPS_LO16:D_800A48FC,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x148,0x46105482,0x46128102,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x154,0xC60A001C,0xC610001C,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x158,0xC6080018,0xC60A0018,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x164,0x46049180,0x46062200,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x168,0x44819000,0x44812000,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x17C,0x460A4400,0x46105480,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x184,0x46128102,0x46049182,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x1A0,0x46043202,0x46064282,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_15139578,0x1C0,0x44054000,0x44055000,-,-,Restore rebound scale floating register allocation,,,false

@@ -64,7 +64,6 @@ s32 func_151389A8(ReboundEffect161520 *, f32, f32, f32, f32, s32);
 void func_15138BC0(struct102 *actor, u8 group, s32 context);
 void func_15138C80(u8 *, u8, s32);
 s32 func_15138E98();
-s32 func_15139578();
 s32 func_15139768();
 s32 func_15139D74();
 void func_1513A24C(Position161520 *, s32 *, f32 *, s32, f32, u8, u8, u8 *, void *, u8, s32);
@@ -1584,8 +1583,8 @@ s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
         point.unk0 = state->position[0];
         point.unk4 = groundHeight;
         point.unk8 = state->position[2];
-        if (state->mode == 0.0f) kind = 0;
-        else kind = 1;
+        if (state->mode != 0.0f) kind = 1;
+        else kind = 0;
         noise = func_150ADA68();
         first = (u32)func_150ADA20();
         second = (u32)func_150ADA20();
@@ -1604,9 +1603,52 @@ s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15138E98.s. */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15138E98.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15139578.s. */
+extern f32 D_800A48F8, D_800A48FC;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15139578.s")
+/* This rebound leaves the timer running and selects a duration of 80 through 223. */
+s32 func_15139578(ReboundEffect161520 *state, f32 previousX, f32 previousY,
+                 f32 previousZ, f32 groundHeight, s32 surfaceAddress) {
+    struct17 point;
+    u32 second;
+    u32 first;
+    f32 noise;
+    s32 kind;
+
+    state->position[1] = state->extent + groundHeight;
+    state->velocity[0] *= state->damping;
+    state->velocity[1] *= -state->damping;
+    state->velocity[2] *= state->damping;
+    state->rotationVelocity[0] *= state->damping;
+    state->rotationVelocity[1] *= state->damping;
+    state->rotationVelocity[2] *= state->damping;
+    if (fabsf(state->velocity[1]) < 4.0f) {
+        state->velocity[0] = 0.0f;
+        state->flags &= 0xFFFFFF96U;
+        state->velocity[1] = 0.0f;
+        state->velocity[2] = 0.0f;
+        state->rotationVelocity[0] = 0.0f;
+        state->rotationVelocity[1] = 0.0f;
+        state->rotationVelocity[2] = 0.0f;
+        state->friction = 0.0f;
+    }
+    if (state->mode != 2.0f) {
+        point.unk0 = state->position[0];
+        point.unk4 = groundHeight;
+        point.unk8 = state->position[2];
+        if (state->mode != 0.0f) kind = 1;
+        else kind = 0;
+        noise = func_150ADA68();
+        first = (u32)func_150ADA20();
+        second = (u32)func_150ADA20();
+        func_151D9B8C((u8)kind,
+            (noise * D_800A48F8 + D_800A48FC) *
+                ((state->firstExtent + state->secondExtent) * 0.5f),
+            (u8)(first % 101U + 100U), surfaceAddress, &point,
+            (s16)(second % 144U + 80U), 1, 1, 0, state->priority, state->identity);
+    }
+    return 1;
+}
+
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15139768.s. */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15139768.s")
