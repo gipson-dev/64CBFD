@@ -52,7 +52,7 @@ s32 func_15135BF8();
 s32 func_15135DD0();
 s32 func_15136404();
 void *func_15136698(f32, f32, u8, u8, s16, s16 *, Position161520 *, s32, s32, u8, s32);
-s32 func_15136918();
+struct210 *func_15136918(f32, u8, u8, s16, s16, s32, Position161520 *, u8, s32);
 void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 reduced, u8 channel, s32 context);
 s32 func_15136F50();
 s32 func_15137610();
@@ -612,9 +612,50 @@ s32 func_151368A8(struct102 *arg0) {
     *(f32*)&arg0->unk30 += *vel * D_800BE9A4;
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136918.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136918.s")
+
+typedef struct {
+    u32 flags;
+    s16 lifetime;
+    u8 kind, mode;
+    s32 user, phase;
+    u8 intensity, alpha, rgba[4], field16, field17;
+    u32 options;
+    s32 extra;
+    u8 opacity;
+    s16 state, blend;
+} EffectRequest161520;
+
+/* A lifetime of -1 selects the default duration and leaves flag bit zero clear. */
+struct210 *func_15136918(f32 scale, u8 intensity, u8 alpha, s16 lifetime,
+                         s16 value, s32 link, Position161520 *position, u8 channel, s32 context) {
+    EffectRequest161520 request;
+    u8 unused[8]; /* Preserve the retail gap before the stack descriptor. */
+
+    (void)unused;
+    request.kind = 0x55;
+    request.flags = 0x300;
+    request.user = 0;
+    request.phase = 0;
+    request.intensity = intensity;
+    request.alpha = alpha;
+    request.rgba[0] = 0;
+    request.rgba[1] = 0;
+    request.rgba[2] = 0;
+    request.rgba[3] = 0;
+    request.options = 0x280001;
+    request.field16 = 1;
+    request.field17 = 1;
+    if (lifetime == -1) {
+        request.lifetime = 300;
+    } else {
+        request.flags = 0x301;
+        request.lifetime = lifetime + 32;
+    }
+    return func_1513C73C((s32)&request, 13, 0, link,
+                         position->x, position->y, position->z, scale, scale,
+                         value, 0, 0, channel, context);
+}
+
 s32 func_15136A1C(struct102 *arg0) {
     s16 temp_v0 = arg0->unk1C;
     if (temp_v0 < 32) {

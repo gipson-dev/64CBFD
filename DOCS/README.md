@@ -1,5 +1,9 @@
 # Documentation
 
+## Effect request - 2026-12-23
+
+[Note 3843](WORKING_NOTES/3843-game-effect-request-20261223.md) covers the compiler-only match of func_15136918 in game_161520.c. All 5,792 converted functions and the complete US ROM match retail. Assembly remaining includes 211 Game, 47 Init and one Debugger routine.
+
 ## Oscillating particle - 2026-12-23
 
 [Note 3842](WORKING_NOTES/3842-game-oscillating-particle-20261223.md) covers the guarded match of func_151DB5D0 and the conversion of all 62 functions in game_2062D0.c. All 5,791 converted functions and the complete US ROM match retail. Assembly remaining includes 212 Game, 47 Init and one Debugger routine.
