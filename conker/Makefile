@@ -748,12 +748,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: \
 # Give the recovered actor-effects dispatcher its typed helper interface while
 # preserving the unrecovered helper definitions in the original owner. The
 # selector's compiler-emitted tables bind to their original Game-data pool.
+# Keep the zero-width random multiplier in the joint particle path.
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A4350_game
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 		$(SRC_DIR)/game_161520.c $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c \
 		$(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-strictIEEE -o $@.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-no_const_in_reg -o $@.effects.compact $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c

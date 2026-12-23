@@ -93353,7 +93353,7 @@ generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback head
 generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
-game_161520,func_1513A5E0,0x10,0xC422043C,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+game_161520,func_1513A5E0,0x10,0xC4220458,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
 generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
@@ -93737,7 +93737,7 @@ game_2062D0,func_151DB5D0,0x2EC,0x01836825,0x01886825,-,-,Normalize oscillating 
 game_161520,func_15136404,0x6C,0x460C3582,0x460C3502,-,-,Normalize splash area temporary from f22 to f20,,,false
 game_161520,func_15136404,0xA8,0x46163582,0x46143582,-,-,Normalize splash area temporary from f22 to f20,,,false
 game_161520,func_15136404,0xE0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4618,Bind 5000.0f ground probe depth to the retail literal,,,false
-game_161520,func_15136404,0xE4,0xC43C026C,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4618,Bind 5000.0f ground probe depth to the retail literal,,,false
+game_161520,func_15136404,0xE4,0xC43C0288,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4618,Bind 5000.0f ground probe depth to the retail literal,,,false
 game_BC510,func_150916B4,0xc4,0x00001812,0x00001012,-,-,Normalize timer seconds minutes and horizontal offset register allocation,,,false
 game_BC510,func_150916B4,0xf0,0x0069001A,0x0049001A,-,-,Normalize timer seconds minutes and horizontal offset register allocation,,,false
 game_BC510,func_150916B4,0x10c,0x14610002,0x14410002,-,-,Normalize timer seconds minutes and horizontal offset register allocation,,,false
@@ -94069,7 +94069,7 @@ generated_AEB40,func_150825C0,0x2E8,0xC42C0050,0xC42C000C,R_MIPS_LO16:.rodata,R_
 generated_AEB40,func_150829D8,0x04C,0x8C290054,0x8C290010,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
 generated_AEB40,func_15083384,0x028,0x8C2F0168,0x8C2F0124,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
 game_161520,func_15137610,0x064,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
-game_161520,func_15137610,0x06C,0x8C280270,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
+game_161520,func_15137610,0x06C,0x8C28028C,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
 game_161520,func_15138C80,0x030,0x10410074,0x10410073,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x064,0x51C00068,0x51C00067,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x08C,0x8FA2006C,0x8FA2006C,-,-,Share the surface argument across the two switch arms,0x27A70038,-,false
@@ -94152,3 +94152,29 @@ game_161520,func_151356D4,0x414,0xC4300268,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS
 game_161520,func_151356D4,0x448,0x460A4400,0x460A4400,-,-,Store the drop field before the random draw,0xE7B000A0,-,false
 game_161520,func_151356D4,0x450,0xE7B000A0,0x00000000,-,-,Keep retail empty call delay slot,,,false
 game_161520,func_151356D4,0x4D0,0x4503FFBE,0x4503FFBC,-,-,Keep the original loop and allocation exit destinations,,,false
+game_161520,func_15135DD0,0x0FC,0x1A200138,0x1A20013B,-,-,Preserve joint particle loop and exit destinations,,,false
+game_161520,func_15135DD0,0x100,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A45E0,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x104,0xC43E026C,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A45E0,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x1E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A45E4,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x1E8,0xC4280270,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A45E4,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x1F0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A45E8,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x1F4,0xC4300274,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A45E8,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x284,0x100000D7,0x100000DA,-,-,Preserve joint particle loop and exit destinations,,,false
+game_161520,func_15135DD0,0x2A4,0x1A40006A,0x1A40006B,-,-,Preserve joint particle loop and exit destinations,,,false
+game_161520,func_15135DD0,0x2A8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A45EC,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x2AC,0xC43E0278,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A45EC,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x2C0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A45F0,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x2C4,0xC438027C,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A45F0,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x358,0x46068100,0x46068100,-,-,Restore the setup instruction before the random draw,0xE7A400E8,-,false
+game_161520,func_15135DD0,0x360,0xE7A400E8,0x00000000,-,-,Restore the empty call delay slot,,,false
+game_161520,func_15135DD0,0x38C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A45F4,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x390,0xC42A0280,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A45F4,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x448,0x1640FFA3,0x1640FFA2,-,-,Preserve joint particle loop and exit destinations,,,false
+game_161520,func_15135DD0,0x458,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4600,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x45C,0xC43E0284,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4600,Bind joint particle scale to retail literal,,,false
+game_161520,func_15135DD0,0x460,0x8FB50158,0x8FB50158,-,-,Restore the setup instruction before the random draw,0x24170065,-,false
+game_161520,func_15135DD0,0x468,0x24170065,0x00000000,-,-,Restore the empty call delay slot,,,false
+game_161520,func_15135DD0,0x47C,0x1A400058,0x1A400059,-,-,Preserve joint particle loop and exit destinations,,,false
+game_161520,func_15135DD0,0x518,0x460A8100,0x460A8100,-,-,Restore the setup instruction before the random draw,0xE7A400D4,-,false
+game_161520,func_15135DD0,0x520,0xE7A400D4,0x00000000,-,-,Restore the empty call delay slot,,,false
+game_161520,func_15135DD0,0x5D8,0x1640FFAF,0x1640FFAE,-,-,Preserve joint particle loop and exit destinations,,,false

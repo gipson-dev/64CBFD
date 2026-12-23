@@ -1,5 +1,9 @@
 # Working Notes
 
+## Joint particle burst - 2026-12-23
+
+[Note 3889](WORKING_NOTES/3889-game-joint-particle-burst-20261223.md) covers the guarded match of func_15135DD0 in game_161520.c and the surface-dependent random draws. All 5,833 converted functions and the complete US ROM match retail. Assembly remaining includes 170 Game, 47 Init and one Debugger routine.
+
 ## Blood sprite constructor - 2026-12-23
 
 [Note 3888](WORKING_NOTES/3888-game-blood-sprite-20261223.md) covers the guarded match of func_151356D4 in game_161520.c and the corrected caller interface. All 5,832 converted functions and the complete US ROM match retail. Assembly remaining includes 171 Game, 47 Init and one Debugger routine.

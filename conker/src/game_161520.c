@@ -47,7 +47,6 @@ void func_151347CC(struct102 *record, s32 *request, u8 command);
 void func_151349D0(struct102 *);
 s32 func_15134CEC();
 s32 func_15135BF8(u8 *);
-s32 func_15135DD0();
 void func_15136404(u8 *, f32, u8, s32);
 void *func_15136698(f32, f32, u8, u8, s16, s16 *, Position161520 *, s32, s32, u8, s32);
 struct210 *func_15136918(f32, u8, u8, s16, s16, s32, Position161520 *, u8, s32);
@@ -919,10 +918,6 @@ s32 func_15135BF8(u8 *owner) {
     return alive;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15135DD0.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15135DD0.s")
-
 typedef struct {
     f32 height;
     s16 vertices[9], pad16;
@@ -931,6 +926,156 @@ typedef struct {
     u16 pad1E;
     s32 value;
 } Ground161520;
+void func_15143794(s16, s16, f32, Position161520 *);
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                    f32, f32, u8, s32, u8, u8, u8, s32);
+extern f32 D_800A45D8, D_800A45DC, D_800A45F8,
+           D_800A45FC, D_800A4604, D_800A4608;
+s32 func_15046460(f32 *, u16, f32, Ground161520 *);
+void *func_151DB5D0(u8, const struct17 *, const struct17 *, f32, f32, f32, f32,
+                    s16, u8, s16, s16, u8, u8, s32);
+u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
+                  f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+
+/* IDO evaluates the random arguments in source order. Keep that order on other compilers. */
+/* Scatter particles along the joint segment, selecting the burst by surface state. */
+void func_15135DD0(f32 *start, f32 *end, f32 speed, u8 channel, s32 context) {
+    Position161520 delta;
+    s32 count;
+    Position161520 probe;
+    Ground161520 ground;
+
+    ground.height = D_800A45D8;
+    ground.metadata = 0;
+    ground.flags = 0;
+    ground.state = 0;
+    ground.value = 0;
+    delta.x = end[0] - start[0];
+    delta.y = end[1] - start[1];
+    delta.z = end[2] - start[2];
+    probe.x = start[0];
+    probe.y = D_800A45DC;
+    probe.z = start[2];
+    if (func_15046460(&probe.x, 0, start[1], &ground) && ground.state == 3) {
+        s16 lifetime;
+        Position161520 velocity;
+        f32 scale;
+        s32 remaining;
+#if defined(__sgi) && !defined(__GNUC__)
+        s32 pad; /* Preserve the retail local vector slots. */
+#endif
+
+        remaining = (u32)func_150ADA20() % 11U + 10;
+        while (remaining > 0) {
+            scale = (func_150ADA68() * 67.0f + 86.0f) * 0.001f;
+            velocity.x = delta.x * scale;
+            velocity.y = delta.y * scale;
+            velocity.z = delta.z * scale;
+            lifetime = (u32)func_150ADA20() % 52U + 99;
+#if defined(__sgi) && !defined(__GNUC__)
+            func_151DB5D0(0, (struct17 *)start, (struct17 *)&velocity,
+                          func_150ADA68() * 50.0f + 30.0f, func_150ADA68() * 0.0f + 1.01f,
+                          1.0f, func_150ADA68() * 0.041f, lifetime,
+                          (u32)func_150ADA20() % 156U + 100, lifetime, 255 / lifetime,
+                          1, channel, context);
+#else
+            {
+                f32 size = func_150ADA68();
+                f32 stretch = func_150ADA68();
+                f32 growth = func_150ADA68();
+                u32 alpha = func_150ADA20();
+                func_151DB5D0(0, (struct17 *)start, (struct17 *)&velocity,
+                              size * 50.0f + 30.0f, stretch * 0.0f + 1.01f,
+                              1.0f, growth * 0.041f, lifetime,
+                              (u32)alpha % 156U + 100, lifetime, 255 / lifetime,
+                              1, channel, context);
+            }
+#endif
+            remaining--;
+        }
+    } else {
+        Position161520 spray;
+        f32 scale;
+#if defined(__sgi) && !defined(__GNUC__)
+        s32 pad1;
+#endif
+        Position161520 mist;
+#if defined(__sgi) && !defined(__GNUC__)
+        s32 pad2;
+#endif
+
+        count = (u32)func_150ADA20() % 5U + 3;
+        while (count > 0) {
+            scale = (func_150ADA68() * 618.0f + 201.0f) * 0.001f;
+#if defined(__sgi) && !defined(__GNUC__)
+            func_15143794(func_150ADA20() & 255, (func_150ADA20() & 127) - 63, speed, &spray);
+#else
+            {
+                u32 yaw = func_150ADA20();
+                u32 pitch = func_150ADA20();
+                func_15143794(yaw & 255, (pitch & 127) - 63, speed, &spray);
+            }
+#endif
+            spray.x += delta.x * scale;
+            spray.y += delta.y * scale;
+            spray.z += delta.z * scale;
+#if defined(__sgi) && !defined(__GNUC__)
+            func_151DA6F8(start, &spray, func_150ADA68() * 1.013f,
+                          (u32)func_150ADA20() % 21U + 20, (u32)func_150ADA20() % 101U + 100,
+                          func_150ADA68() * D_800A45F8 + D_800A45FC, (u32)func_150ADA20() % 3U + 3,
+                          0, 1.0f, 1.0f, 0, 0, 0, 16, 15, 0, channel, context);
+#else
+            {
+                f32 angle = func_150ADA68();
+                u32 lifetime = func_150ADA20();
+                u32 alpha = func_150ADA20();
+                f32 scaleDraw = func_150ADA68();
+                u32 variant = func_150ADA20();
+                func_151DA6F8(start, &spray, angle * 1.013f,
+                              (u32)lifetime % 21U + 20, (u32)alpha % 101U + 100,
+                              scaleDraw * D_800A45F8 + D_800A45FC, (u32)variant % 3U + 3,
+                              0, 1.0f, 1.0f, 0, 0, 0, 16, 15, 0, channel, context);
+            }
+#endif
+            count--;
+        }
+        count = (u32)func_150ADA20() % 11U + 10;
+        while (count > 0) {
+            scale = func_150ADA68() * 200.0f * 0.001f;
+#if defined(__sgi) && !defined(__GNUC__)
+            func_15143794(func_150ADA20() & 255, (func_150ADA20() & 127) - 63, speed, &mist);
+#else
+            {
+                u32 yaw = func_150ADA20();
+                u32 pitch = func_150ADA20();
+                func_15143794(yaw & 255, (pitch & 127) - 63, speed, &mist);
+            }
+#endif
+            mist.x += delta.x * scale;
+            mist.y += delta.y * scale;
+            mist.z += delta.z * scale;
+#if defined(__sgi) && !defined(__GNUC__)
+            func_151D9014(start, &mist.x, 0, func_150ADA68() * D_800A4604 + D_800A4608,
+                          (u32)func_150ADA20() % 52U + 31, (u32)func_150ADA20() % 101U + 155,
+                          func_150ADA68() * 50.0f + 50.0f, 0, 1.0f, 1.0f,
+                          0, 0, 1, 0, channel, context);
+#else
+            {
+                f32 angle = func_150ADA68();
+                u32 lifetime = func_150ADA20();
+                u32 alpha = func_150ADA20();
+                f32 size = func_150ADA68();
+                func_151D9014(start, &mist.x, 0, angle * D_800A4604 + D_800A4608,
+                              (u32)lifetime % 52U + 31, (u32)alpha % 101U + 155,
+                              size * 50.0f + 50.0f, 0, 1.0f, 1.0f,
+                              0, 0, 1, 0, channel, context);
+            }
+#endif
+            count--;
+        }
+    }
+}
+
 void func_1504715C(Ground161520 *, u8 *);
 s32 func_15046C80(Position161520 *, u16, f32, Ground161520 *);
 void func_15143874(s16, f32, f32 *, f32 *);
@@ -1158,8 +1303,6 @@ void func_15136A50(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 arg5) {
     sp.unk19 = -1;
     func_15134908(&sp, 0, arg4, arg5);
 }
-void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
-                    f32, f32, u8, s32, u8, u8, u8, s32);
 
 extern f32 D_800A4624, D_800A4628, D_800A462C;
 
@@ -1668,7 +1811,6 @@ extern f32 D_800A4844, D_800A4848, D_800A484C, D_800A4850, D_800A4854, D_800A485
     D_800A4864, D_800A4868;
 void func_1503F404(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 
-void func_15143794(s16, s16, f32, Position161520 *);
 void *func_1513264C(void *, s32, s32, void *, s32, u8, s32);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
