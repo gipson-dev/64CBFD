@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Recheck Note 3626 slots and screen remaining Game frames for split ownership."""
+
+import argparse
+from collections import Counter, defaultdict
+import csv
+import hashlib
+from pathlib import Path
+import re
+import struct
+
+
+ROOT = Path(__file__).resolve().parents[1]
+GAME = ROOT / "conker"
+INVENTORY = ROOT / "DOCS/WORKING_NOTES/3626-assembly-ef2126c6.tsv"
+SNAPSHOT = "96044c565541f050e9daaad3984adf17599a6334519d0d5010be4b88426a061f"
+# Reviewed exceptions in Note 3813. Keep the historical TSV immutable.
+REVIEW = {
+    "func_15001A08": "checksum boundary and PI access",
+    "func_150183D0": "shared decoder frame",
+    "func_15018500": "shared decoder helper",
+    "func_150A4B04": "split register-save and exit paths",
+}
+WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read_elf(data):
+    """Return executable section contents and section-qualified symbol addresses."""
+    require(data[:6] == b"\x7fELF\x01\x02" and data[18:20] == b"\0\x08",
+            "expected big-endian ELF32 MIPS")
+    offset, = struct.unpack_from(">I", data, 32)
+    stride, count, strings = struct.unpack_from(">HHH", data, 46)
+    headers = [struct.unpack_from(">10I", data, offset + i * stride) for i in range(count)]
+
+    def name(table, index):
+        start = headers[table][4] + index
+        return data[start:data.index(b"\0", start)].decode()
+
+    names = [name(strings, h[0]) for h in headers]
+    sections = {}
+    symbols = set()
+    for section, h in zip(names, headers):
+        _, kind, flags, address, pos, size, link, _, _, entry_size = h
+        if flags & 4 and kind == 1:  # SHF_EXECINSTR, SHT_PROGBITS
+            require(section not in sections, f"duplicate section {section}")
+            sections[section] = address, data[pos:pos + size]
+        if kind == 2:  # SHT_SYMTAB
+            for i in range(pos, pos + size, entry_size):
+                key, value, _, _, _, index = struct.unpack_from(">IIIBBH", data, i)
+                if index < count:
+                    symbols.add((names[index], name(link, key), value))
+    return sections, symbols
+
+
+def screen_frame(row, address, code):
+    """Distinguish omitted trailing zeros from instructions in adjacent files."""
+    path = ROOT / row["source"]
+    parts = [path]
+    if row["symbol"] == "func_150A4B04":
+        parts.extend(path.with_name(f"func_{suffix}.s") for suffix in ("150A4EF4", "150A4F5C"))
+    cursor = 0
+    labels = []
+    for part in parts:
+        text = part.read_text(encoding="utf8")
+        labels.extend(re.findall(r"^\s*glabel\s+(\w+)", text, re.M))
+        for pc, word in WORD.findall(text):
+            require(int(pc, 16) == address + cursor and
+                    bytes.fromhex(word) == code[cursor:cursor + 4], f"{part.name} at {pc}")
+            cursor += 4
+    require(cursor and not any(code[cursor:]), f"unaccounted instructions in {path.name}")
+    if labels != [row["symbol"]] or cursor != len(code):
+        print(f"{row['symbol']}  labels={','.join(labels)}  trailing zero words={(len(code)-cursor)//4}")
+    return row["symbol"] not in REVIEW and labels == [row["symbol"]]
+
+
+def show_callers(candidates, current, game):
+    """List direct JAL sites in progress extents. Indirect calls need separate review."""
+    base, data = game
+    calls = defaultdict(list)
+    for item in current.values():
+        if item["section"] != "game":
+            continue
+        start = int(item["offset"])
+        for pc in range(start, start + int(item["length"]), 4):
+            word, = struct.unpack_from(">I", data, pc - base)
+            if word >> 26 == 3:
+                target = ((pc + 4) & 0xf0000000) | ((word & 0x3ffffff) << 2)
+                calls[target].append(f"{item['function']}({item['language']})@{pc:08X}")
+    print("symbol\tbytes\tdirect JAL sites in Game progress extents")
+    for key in sorted(candidates, key=lambda k: int(current[k]["length"])):
+        row = current[key]
+        sites = calls[int(row["offset"])]
+        print(f"{key}\t{row['length']}\t{', '.join(sites) or '-'}")
+
+
+def verify(callers=False):
+    snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
+    require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
+    rows = list(csv.DictReader(snapshot.decode().splitlines(), delimiter="\t"))
+    with (GAME / "progress.csv").open(newline="", encoding="utf8") as stream:
+        progress = [r for r in csv.DictReader(stream) if r["language"] in ("c", "asm")]
+    current = {r["function"]: r for r in progress}
+    require(len(current) == len(progress), "duplicate progress symbols")
+    reference = (GAME / "conker.us.bin").read_bytes()
+    sections, symbols = read_elf((GAME / "build/conker.us.elf").read_bytes())
+    remaining = Counter()
+    pending = {r["function"] for r in progress if r["language"] == "asm"}
+    candidates = []
+    live_bytes = 0
+    for row in rows:
+        key = row["symbol"]
+        item = current[key]
+        section = "." + row["section"]
+        addr, rom, size = int(row["address"], 16), int(row["rom"], 16), int(row["bytes"])
+        require((item["section"], int(item["offset"]), int(item["length"])) ==
+                (row["section"], addr, size), f"progress extent changed for {key}")
+        require((section, key, addr) in symbols, f"linked symbol moved or missing for {key}")
+        base, data = sections[section]
+        start = addr - base
+        code = data[start:start + size]
+        require(start >= 0 and len(code) == size and code == reference[rom:rom + size] and
+                hashlib.sha256(code).hexdigest() == row["sha256"], f"slot mismatch for {key}")
+        if item["language"] == "asm":
+            pending.remove(key)
+            remaining[row["section"]] += 1
+            live_bytes += size
+            if row["classification"] == "frame-candidate" and screen_frame(row, addr, code):
+                candidates.append(key)
+    require(not pending, f"assembly outside snapshot: {sorted(pending)}")
+    print(f"{len(rows)} original slots verified, {sum(remaining.values())} assembly ({live_bytes} bytes)")
+    print(dict(remaining))
+    print(f"{len(candidates)} frames for further ABI and caller review")
+    for key, reason in REVIEW.items():
+        if current[key]["language"] == "asm":
+            print(f"Hold {key} for {reason}")
+    if callers:
+        show_callers(candidates, current, sections[".game"])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--callers", action="store_true", help="show Game frame candidates by size")
+    verify(parser.parse_args().callers)

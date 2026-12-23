@@ -1,5 +1,9 @@
 # Update Log
 
+## Game frame ownership audit - 2026-12-22
+
+[Note 3813](WORKING_NOTES/3813-game-frame-ownership-audit-20261222.md) identifies three special cases among 154 Game frames. The [inventory verifier](../scripts/verify-assembly-inventory.py) checks all 541 original slots and lists direct callers for the 151 remaining frame candidates with `--callers`. Next review func_15044ED0.
+
 ## Actor-linked effect allocation - 2026-12-22
 
 [Note 3812](WORKING_NOTES/3812-game-actor-linked-effect-20261222.md) records the compiler-only C match for func_15102B38 in game/generated_12FDD0.c. All 5,762 converted functions and the complete US ROM match retail. The 289 assembly entries comprise 241 Game, 47 Init and one Debugger.
