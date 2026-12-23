@@ -41,7 +41,7 @@ void func_1513783C(u8 *, u8, s32);
 void func_15060A9C(s32, struct127 *);
 extern f32 D_800994E8, D_800994EC, D_800994F0, D_800994F4, D_800994F8;
 extern f32 D_800994FC, D_80099500, D_80099504, D_80099508;
-s32 func_1505C7D8(void *arg0, s32 arg1);
+s32 func_1505C7D8(struct127 *, s32);
 extern f32 D_80099524, D_80099528, D_8009952C;
 extern u8 D_800CC26C, D_800CC26D;
 void func_1505D6F0(struct127 *, s32);
@@ -2458,7 +2458,7 @@ s32 func_1505C1E4(struct127 *source, struct127 *target, HitResponse *responses, 
     func_1505B9C4(source, target, responses, overrides, index, slot, damageMask);
     return mask | op;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505C7D8.s. */
+/* Box hits can reuse X and Z left on the stack by a previous scan. See Note 3906. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505C7D8.s")
 // Matched with guarded call-argument register normalization.
 s32 func_1505D024(struct127 *arg0, s32 arg1, u16 arg2, s32 arg3) {
@@ -2521,8 +2521,8 @@ s32 func_1505D1C4(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, u16 arg5, s3
     D_800D12EC = (arg3 & 0xFFFF) + 1;
     D_800D1368 = 0.5f;
     D_800D136C = 0.5f;
-    /* Retail forwards the actor initializer's return value to its caller. */
-    result = func_1505C7D8(&D_800D121C, 25);
+    /* Return the hit mask from the temporary actor's scan. */
+    result = func_1505C7D8((struct127 *)&D_800D121C, 25);
     D_800C3E78 = tmp;
     return result;
 }

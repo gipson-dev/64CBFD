@@ -26,6 +26,7 @@ REVIEW = {
     "func_15018500": "shared decoder helper",
     "func_15044660": "stack-dependent collision bounds",
     "func_150538CC": "stack-dependent cached target fallback",
+    "func_1505C7D8": "stack-dependent box hit coordinates (Note 3906)",
     "func_150A4B04": "split register-save and exit paths",
 }
 WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")

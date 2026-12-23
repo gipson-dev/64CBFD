@@ -161,7 +161,8 @@ extern u8 D_800C3E78, D_800C35EA, D_800CC4B4;
 extern u32 D_800CC268;
 extern f32 D_800A0AF0, D_800A0AF4, D_800A0AF8, D_800A0AFC, D_800A0B00, D_800A0B04, D_800A0B08;
 extern u8 *func_15033E84(RideActor *);
-extern void func_1505C7D8(RideActor *, u8);
+struct struct127;
+extern s32 func_1505C7D8(struct struct127 *, s32);
 extern void func_1505A3A8(f32, RideActor *, f32, f32, u8);
 extern void func_15059140(RideActor *);
 extern s32 func_15052F9C(RideActor *, f32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -300,7 +301,7 @@ void func_150D7928(RideActor *actor) {
         actor->direction = actor->yaw = previous;
         actor->speed = player->speed;
         if (actor->flagD0) {
-            func_1505C7D8(actor, D_800C3E78);
+            func_1505C7D8((struct struct127 *)actor, D_800C3E78);
         }
     } else {
         actor->heading = actor->yaw;

@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Box hit coordinates - 2026-12-23
+
+[Note 3906](WORKING_NOTES/3906-game-box-hit-coordinates-20261223.md) records why func_1505C7D8 stays in assembly. A previous scan can supply two effect coordinates. Both caller edits preserve the full US ROM match. The inventory has 63 frames left for caller and ABI review.
+
 ## Actor hit rules - 2026-12-23
 
 [Note 3905](WORKING_NOTES/3905-game-hit-rules-20261223.md) covers the guarded C match of func_1505C1E4. All 5,851 converted functions and the full US ROM match retail. Assembly remaining includes 152 Game, 47 Init and one Debugger routine.
