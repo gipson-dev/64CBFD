@@ -93781,3 +93781,111 @@ game_BC510,func_150916B4,0x148,0xAFA30030,0xAFA20030,-,-,Normalize timer seconds
 game_BC510,func_150916B4,0x154,0x8FA30030,0x8FA20030,-,-,Normalize timer seconds minutes and horizontal offset register allocation,,,false
 game_BC510,func_150916B4,0x160,0x0069001A,0x0049001A,-,-,Normalize timer seconds minutes and horizontal offset register allocation,,,false
 game_BC510,func_150916B4,0x198,0x14610002,0x14410002,-,-,Normalize timer seconds minutes and horizontal offset register allocation,,,false
+generated_1E73B0,func_151BD828,0x088,0x24440028,0x24500028,-,-,Use s0 to address the record payload,,,false
+generated_1E73B0,func_151BD828,0x08C,0x00808025,0x02002025,-,-,Use s0 to address the record payload,,,false
+generated_1E73B0,func_151BD828,0x0A0,0x44800000,0x3C013F80,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0A4,0xA3A001EC,0x3C030000,-,R_MIPS_HI16:D_800A5480,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0A8,0x3C013F80,0x4481A000,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0AC,0xE7A00150,0x44800000,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0B0,0xE7A00154,0x24630000,-,R_MIPS_LO16:D_800A5480,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0B4,0xC6C60150,0xA3A001EC,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0B8,0xC6C4014C,0xC6C60150,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0BC,0x4481A000,0xC6C4014C,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0C4,0x46062200,0x44815000,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0C8,0x44815000,0x46062200,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0D4,0x460A4402,0xC4320000,-,R_MIPS_LO16:D_800AA868,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0D8,0xC4320000,0x460A4402,R_MIPS_LO16:D_800AA868,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0F0,0xE7B001E8,0xC4280000,-,R_MIPS_LO16:D_800AA874,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0F4,0x92D9003B,0xE7B001E8,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x0F8,0xC4280000,0x92D9003B,R_MIPS_LO16:D_800AA874,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x13C,0x3C030000,0x8FA8020C,R_MIPS_HI16:D_800A5480,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x140,0x8FA8020C,0x8C610000,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x144,0x24630000,0x2409005F,R_MIPS_LO16:D_800A5480,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x148,0x8C610000,0x240A0008,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x14C,0x2409005F,0x240B2203,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x150,0x240A0008,0x240C012C,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x154,0x240B2203,0x240D00FF,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x158,0x240C012C,0x240E00FF,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x15C,0x240D00FF,0x240F00FF,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x160,0x240E00FF,0x241800FF,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x164,0x240F00FF,0xA3B90198,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x168,0x241800FF,0xE7A001B8,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x16C,0xA3B90198,0xE7A001BC,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x170,0xA3A9013C,0xE7A001CC,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x174,0xA3AA013D,0xE7A00150,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x178,0xA7AB013E,0xE7A00154,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x17C,0xA7AC0140,0xE7A001D0,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x180,0xAFA00144,0xE7B401DC,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x184,0xAFA00148,0xE7B401D4,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x188,0xA3AD014C,0xE7B401E0,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x18C,0xA3AE014D,0xE7B401D8,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x190,0xA3AF014E,0xA3A9013C,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x194,0xA3B8014F,0xA3AA013D,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x198,0x27B90158,0xA7AB013E,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x19C,0xE7A001B8,0xA7AC0140,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1A0,0xE7A001BC,0xAFA00144,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1A4,0xE7A001CC,0xAFA00148,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1A8,0xE7A001D0,0xA3AD014C,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1AC,0xE7B401DC,0xA3AE014D,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1B0,0xE7B401D4,0xA3AF014E,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1B4,0xE7B401E0,0xA3B8014F,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1B8,0xE7B401D8,0x27B90158,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x1F4,0x3C130000,0x3C120000,R_MIPS_HI16:D_800A4AA0,R_MIPS_HI16:D_800A4AA0,Exchange s2 and s3 in first attachment loop,,,false
+generated_1E73B0,func_151BD828,0x200,0x26730000,0x26520000,R_MIPS_LO16:D_800A4AA0,R_MIPS_LO16:D_800A4AA0,Exchange s2 and s3 in first attachment loop,,,false
+generated_1E73B0,func_151BD828,0x204,0x27B20194,0x27B30194,-,-,Exchange s2 and s3 in first attachment loop,,,false
+generated_1E73B0,func_151BD828,0x220,0xAFAF017C,0xE7B40170,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x224,0xA3A00180,0xE7B40174,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x228,0xA3B80181,0xE7B40178,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x22C,0xA3A00182,0xAFAF017C,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x230,0xA3A90183,0xA3A00180,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x234,0xAFA00184,0xA3B80181,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x238,0xA3A00199,0xA3A00182,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x23C,0xE7B40170,0xA3A90183,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x240,0xE7B40174,0xAFA00184,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x244,0xE7B40178,0xA3A00199,-,-,Schedule primary quad initialization,,,false
+generated_1E73B0,func_151BD828,0x280,0x02602825,0x02402825,-,-,Exchange s2 and s3 in first attachment loop,,,false
+generated_1E73B0,func_151BD828,0x2A8,0x02402825,0x02602825,-,-,Exchange s2 and s3 in first attachment loop,,,false
+generated_1E73B0,func_151BD828,0x2EC,0x8FA8020C,0x3C010000,-,R_MIPS_HI16:D_800AA888,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x2F0,0xA7A00070,0xC4200000,-,R_MIPS_LO16:D_800AA888,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x2F4,0xE7B40074,0x3C010000,-,R_MIPS_HI16:D_800AA88C,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x2F8,0xAFB60080,0xC4220000,-,R_MIPS_LO16:D_800AA88C,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x2FC,0xAFA80078,0x3C010000,-,R_MIPS_HI16:D_800AA890,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x300,0x92D9003B,0xC42C0000,-,R_MIPS_LO16:D_800AA890,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x30C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800AA888,R_MIPS_HI16:D_800AA894,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x310,0xC4200000,0x8FA8020C,R_MIPS_LO16:D_800AA888,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x314,0x3C010000,0xA7A00070,R_MIPS_HI16:D_800AA88C,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x318,0xC4220000,0xE7B40074,R_MIPS_LO16:D_800AA88C,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x31C,0x3C010000,0xAFB60080,R_MIPS_HI16:D_800AA890,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x320,0xC42C0000,0xAFA80078,R_MIPS_LO16:D_800AA890,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x324,0x3C010000,0x92D9003B,R_MIPS_HI16:D_800AA894,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3A8,0xE7B400F8,0xE7A000E0,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3AC,0xAFA00124,0xE7A000E4,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3B0,0xE7B40128,0xE7A200E8,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3B4,0xA7A0012C,0xE7A200EC,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3B8,0xA7A0012E,0xE7AC00F0,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3BC,0xA7A00130,0xE7AC00F4,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3C0,0xA7A00132,0xE7B400F8,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3C4,0xA3A00134,0xAFA00124,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3C8,0xA3A00135,0xE7B40128,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3CC,0xA3A00136,0xA7A0012C,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3D0,0xA3A00137,0xA7A0012E,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3D4,0xA3A80138,0xA7A00130,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3D8,0xA3AA0088,0xA7A00132,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3DC,0xA3AD0089,0xA3A00134,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3E0,0xA7AB008A,0xA3A00135,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3E4,0xA7AE008C,0xA3A00136,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3E8,0xAFA00090,0xA3A00137,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3EC,0xAFA00094,0xA3A80138,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3F0,0xA3AC0098,0xA3AA0088,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3F4,0xA3AF0099,0xA3AD0089,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3F8,0xA3B8009A,0xA7AB008A,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x3FC,0xA3A9009B,0xA7AE008C,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x400,0x27390000,0xAFA00090,R_MIPS_LO16:D_800A5480,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x404,0xE7AE009C,0xAFA00094,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x408,0xE7AE00A0,0xA3AC0098,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x40C,0xE7A000E0,0xA3AF0099,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x410,0xE7A000E4,0xA3B8009A,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x414,0xE7A200E8,0xA3A9009B,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x418,0xE7A200EC,0xE7AE009C,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x41C,0xE7AC00F0,0xE7AE00A0,-,-,Schedule secondary attachment settings,,,false
+generated_1E73B0,func_151BD828,0x420,0xE7AC00F4,0x27390000,-,R_MIPS_LO16:D_800A5480,Schedule secondary attachment settings,,,false

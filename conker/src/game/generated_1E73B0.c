@@ -1331,7 +1331,209 @@ s32 func_151BD7F4(u8 *arg0) {
     func_151494E0((s32)&temp, 0x3B);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BD828.s")
+typedef struct {
+    u8 *owner;
+    u8 identity;
+    u8 *first[2], *second[2];
+} PairedCreation;
+
+typedef struct {
+    u8 mode, kind;
+    u16 flags;
+    s16 life, pad;
+    s32 event, extra;
+    u8 color[4];
+    f32 width, height;
+    struct17 start, end;
+    f32 axes[3];
+    u32 optionsMask;
+    u8 parameters[4];
+    s32 options;
+    u8 tail[12];
+} AttachmentDescriptorD828;
+
+typedef struct {
+    u8 *owner;
+    u8 identity, index, pad06[2];
+    f32 baseX, baseY, rangeX, rangeY;
+    f32 targetX, targetY, alternateRangeY;
+    f32 timerX, timerY;
+    f32 alphaBase, alphaRange, alphaTarget, alphaTimer, alpha;
+    f32 width, height, targetWidth, targetHeight;
+    u8 *record;
+    f32 scale;
+    u8 flags;
+} BoundQuad1E73B0;
+
+typedef struct {
+    s16 timer, pad;
+    f32 scale;
+    u8 *record;
+    u8 index, padD[3];
+    u8 *owner;
+    u8 identity, pad15[3];
+} SecondaryStateD828;
+
+typedef struct {
+    f32 values[9];
+    s32 colors[8];
+    s32 flags;
+    f32 rate;
+    s16 limits[4];
+    s8 bytes[8];
+    /* The 120-byte copy includes the first 28 bytes of this descriptor. */
+    AttachmentDescriptorD828 first;
+} AttachmentSettingsD828;
+
+extern struct17 D_800A5480;
+extern u8 D_800A4AA0[];
+u8 *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
+extern const f32 D_800AA868, D_800AA86C, D_800AA870, D_800AA874, D_800AA878;
+extern const f32 D_800AA87C, D_800AA880, D_800AA884, D_800AA888, D_800AA88C;
+extern const f32 D_800AA890, D_800AA894, D_800AA898;
+
+/* Slot 64 follows two pairs of attachments until the owner identity changes. */
+void func_151BD828(u8 *owner, u8 channel, s32 context) {
+    struct {
+        PairedCreation init;
+        u8 *record;
+    } creation;
+    PairedCreation *payload;
+    BoundQuad1E73B0 primary;
+    AttachmentSettingsD828 settings;
+    AttachmentDescriptorD828 second;
+    SecondaryStateD828 secondary;
+
+    creation.init.owner = owner;
+    creation.init.identity = ((struct127 *)owner)->unique_id;
+    creation.init.first[0] = creation.init.first[1] = creation.init.second[0] = creation.init.second[1] = NULL;
+    creation.record = func_15149130(300, -1, 64, -1, 0, 51, 24, channel, context);
+    if (creation.record != NULL) {
+        payload = (PairedCreation *)((u8 *)creation.record + 0x28);
+        memcpy(payload, &creation.init, 24);
+        settings.first.width = 0.0f;
+        settings.first.height = 0.0f;
+        primary.flags = 0;
+        primary.scale = (((struct127 *)owner)->xz_scale + ((struct127 *)owner)->y_scale) * 0.5f;
+        primary.owner = owner;
+        primary.identity = ((struct127 *)owner)->unique_id;
+        primary.baseX = D_800AA868;
+        primary.rangeX = D_800AA86C;
+        primary.targetX = D_800AA870;
+        primary.baseY = D_800AA874;
+        primary.rangeY = D_800AA878;
+        primary.alternateRangeY = D_800AA87C;
+        primary.targetY = D_800AA880;
+        primary.timerX = 0.0f;
+        primary.timerY = 0.0f;
+        primary.alphaBase = 160.0f;
+        primary.alphaRange = 95.0f;
+        primary.alphaTarget = D_800AA884;
+        primary.alphaTimer = 0.0f;
+        primary.alpha = 0.0f;
+        primary.targetWidth = 1.0f;
+        primary.width = 1.0f;
+        primary.targetHeight = 1.0f;
+        primary.height = 1.0f;
+        primary.record = creation.record;
+        settings.first.mode = 95;
+        settings.first.kind = 8;
+        settings.first.flags = 0x2203;
+        settings.first.life = 300;
+        settings.first.event = 0;
+        settings.first.extra = 0;
+        settings.first.color[0] = 255;
+        settings.first.color[1] = 255;
+        settings.first.color[2] = 255;
+        settings.first.color[3] = 255;
+        settings.first.start = D_800A5480;
+        settings.first.end = D_800A5480;
+        settings.first.axes[0] = 1.0f;
+        settings.first.axes[1] = 1.0f;
+        settings.first.axes[2] = 1.0f;
+        settings.first.optionsMask = 0x40EC0000;
+        settings.first.parameters[0] = 0;
+        settings.first.parameters[1] = 255;
+        settings.first.parameters[2] = 0;
+        settings.first.parameters[3] = 7;
+        settings.first.options = 0;
+        for (primary.index = 0; primary.index < 2; primary.index++) {
+            payload->first[primary.index] = func_1513D2F0(&settings.first, (s32)D_800A4AA0, 0, 37, 0, 29,
+                ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0, 92, channel, context);
+            if (payload->first[primary.index] != NULL) {
+                memcpy(payload->first[primary.index] + 0x110, &primary, 92);
+            }
+        }
+
+        secondary.timer = 0;
+        secondary.scale = 1.0f;
+        secondary.record = creation.record;
+        secondary.owner = owner;
+        secondary.identity = ((struct127 *)owner)->unique_id;
+        settings.values[0] = D_800AA888;
+        settings.values[1] = D_800AA888;
+        settings.values[2] = D_800AA88C;
+        settings.values[3] = D_800AA88C;
+        settings.values[4] = D_800AA890;
+        settings.values[5] = D_800AA890;
+        settings.values[6] = 1.0f;
+        settings.values[7] = D_800AA894;
+        settings.values[8] = D_800AA898;
+        settings.colors[0] = -1;
+        settings.colors[4] = -1;
+        settings.colors[1] = -1;
+        settings.colors[5] = -1;
+        settings.colors[2] = -1;
+        settings.colors[6] = -1;
+        settings.colors[3] = -1;
+        settings.colors[7] = -1;
+        settings.flags = 0;
+        settings.rate = 1.0f;
+        settings.limits[0] = 0;
+        settings.limits[1] = 0;
+        settings.limits[2] = 0;
+        settings.limits[3] = 0;
+        settings.bytes[0] = 0;
+        settings.bytes[1] = 0;
+        settings.bytes[2] = 0;
+        settings.bytes[3] = 0;
+        settings.bytes[4] = 15;
+        settings.bytes[5] = -1;
+        second.mode = 96;
+        second.kind = 3;
+        second.flags = 0x2203;
+        second.life = 300;
+        second.event = 0;
+        second.extra = 0;
+        second.color[0] = 255;
+        second.color[1] = 255;
+        second.color[2] = 255;
+        second.color[3] = 255;
+        second.width = 100.0f;
+        second.height = 100.0f;
+        second.start = D_800A5480;
+        second.end = D_800A5480;
+        second.axes[0] = 1.0f;
+        second.axes[1] = 1.0f;
+        second.axes[2] = 1.0f;
+        second.optionsMask = 0xCD2002;
+        second.parameters[0] = 255;
+        second.parameters[1] = 255;
+        second.parameters[2] = 0;
+        second.parameters[3] = 7;
+        second.options = 0;
+        second.tail[0] = 255;
+        for (secondary.index = 0; secondary.index < 2; secondary.index++) {
+            payload->second[secondary.index] = func_151407D0(&settings, 120,
+                (u8 *)&second, 0, 42, 0, 0, -1, channel, context);
+            if (payload->second[secondary.index] != NULL) {
+                memcpy((u8 *)payload->second[secondary.index] + 0x170, &secondary, 24);
+            }
+        }
+    }
+}
 
 typedef struct {
     u8 reserved00[0x34];
@@ -1498,19 +1700,6 @@ s32 func_151BE1E4(s32 arg0) {
     func_151BE138((u8 *)arg0);
     func_15149368(arg0);
 }
-
-typedef struct {
-    u8 *owner;
-    u8 identity, pad05[3];
-    f32 baseX, baseY, rangeX, rangeY;
-    f32 targetX, targetY, alternateRangeY;
-    f32 timerX, timerY;
-    f32 alphaBase, alphaRange, alphaTarget, alphaTimer, alpha;
-    f32 width, height, targetWidth, targetHeight;
-    u8 pad50[4];
-    f32 scale;
-    u8 flags;
-} BoundQuad1E73B0;
 
 extern f32 D_800AA89C, D_800AA8A0, D_800AA8A8;
 
@@ -2115,12 +2304,10 @@ typedef struct {
 typedef struct { s32 digits[10]; } NumberPopupDigitTable151BF340;
 typedef struct { struct17 position; f32 first, second; } NumberPopupTransform151BF340;
 extern NumberPopupDigitTable151BF340 D_800AA8B4;
-extern struct17 D_800A5480;
 extern f32 D_800AA910, D_800AA914;
 extern u8 D_800D2458;
 s32 func_150859AC(s16, s16);
 f32 sinf(f32);
-u8 *func_15149130(s16, s8, s8, s8, u8, u8, s32, u8, s32);
 s32 func_15157010(s32, s32, f32, s32, s32, s32, u8, s32);
 void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
 

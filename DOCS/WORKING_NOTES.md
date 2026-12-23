@@ -1,5 +1,9 @@
 # Working Notes
 
+## Paired attachments - 2026-12-23
+
+[Note 3876](WORKING_NOTES/3876-game-paired-attachments-20261223.md) covers the guarded match of func_151BD828 in generated_1E73B0.c. All 5,820 converted functions and the complete US ROM match retail. Assembly remaining includes 183 Game, 47 Init and one Debugger routine.
+
 ## Midpoint impact - 2026-12-23
 
 [Note 3875](WORKING_NOTES/3875-game-midpoint-impact-20261223.md) covers the compiler-only match of func_151BBA9C in generated_1E73B0.c. All 5,819 converted functions and the complete US ROM match retail. Assembly remaining includes 184 Game, 47 Init and one Debugger routine.
