@@ -1,5 +1,9 @@
 # Working Notes
 
+## Matrix point effect - 2026-12-23
+
+[Note 3864](WORKING_NOTES/3864-game-point-effect-20261223.md) covers the compiler-only match of func_151D4408 in generated_200930.c. All 5,808 converted functions and the complete US ROM match retail. Assembly remaining includes 195 Game, 47 Init and one Debugger routine.
+
 ## Retained rendering frames - 2026-12-23
 
 [Note 3863](WORKING_NOTES/3863-game-retained-render-frames-20261223.md) separates two retained assembly renderers from the Game conversion queue. The remaining 104 frames need caller review. All 541 original slots still verify.

@@ -1,10 +1,6 @@
 #include <ultra64.h>
 #include "structs.h"
 void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
-/* Assembly consumer: pass the explicitly truncated selector as an ABI word. */
-void func_151D4408(struct17 *, struct17 *, void *, u8 *, f32, s32, s32);
-
-
 void func_151D5514(f32 *, u8, s32);
 void func_151D3FF4(f32 *, u8, s32);
 f32 func_150ADA68(void);
@@ -169,7 +165,80 @@ void func_151D42E8(struct17 *point, struct17 *direction, void *source, struct17 
                   (struct127 *)source - D_800CC2D0, heading, 0, 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D4408.s")
+typedef struct {
+    f32 start, end, width, height;
+    struct17 rotation, scale, position, velocity, spin;
+    f32 angle;
+    s32 flags;
+    s16 lifetime, id;
+    u8 mode;
+    s32 data;
+    u8 bytes[12];
+    u8 *owner;
+    u8 group;
+    s16 first, last;
+} PointEffect200930;
+
+extern f32 D_800AB1D4, D_800AB1D8, D_800AB1DC, D_800AB1E0, D_800AB1E4;
+extern f32 D_800AB1E8, D_800AB1EC, D_800AB1F0, D_800AB1F4, D_800AB1F8;
+void func_1503F404(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+
+/* Rotate the effect 180 degrees about X and scale its velocity by the first draw. */
+void func_151D4408(struct17 *origin, struct17 *direction, void *matrix, u8 *owner,
+                   f32 scale, u8 slot, s32 context) {
+    f32 speed;
+    PointEffect200930 effect;
+    s32 lifetime;
+    struct17 translation;
+    struct17 stretch;
+
+    func_1503F404(matrix, &translation.unk0, &translation.unk4, &translation.unk8,
+                  &effect.rotation.unk0, &effect.rotation.unk4, &effect.rotation.unk8,
+                  &stretch.unk0, &stretch.unk4, &stretch.unk8);
+    effect.rotation.unk0 += 180.0f;
+    {
+        f32 sample = func_150ADA68();
+
+        effect.start = 1.0f;
+        effect.end = 1.0f;
+        effect.width = effect.height = D_800AB1D4 * scale;
+        effect.scale.unk0 = 1.0f;
+        effect.scale.unk4 = 1.0f;
+        effect.scale.unk8 = 1.0f;
+        effect.position = *origin;
+        speed = (sample * 105.0f + 199.0f) * D_800AB1D8;
+        effect.velocity.unk0 = direction->unk0 * speed;
+        effect.velocity.unk4 = direction->unk4 * speed;
+        effect.velocity.unk8 = direction->unk8 * speed;
+        effect.spin.unk0 = (func_150ADA68() * D_800AB1DC + D_800AB1E0) * D_800AB1E4;
+        effect.spin.unk4 = 0.0f;
+        effect.spin.unk8 = (func_150ADA68() * D_800AB1E8 + D_800AB1EC) * D_800AB1F0;
+        effect.angle = (func_150ADA68() * 320.0f + D_800AB1F4) * D_800AB1F8;
+        effect.flags = 0x29E8;
+        lifetime = (func_150ADA20() & 7) + 28;
+        effect.lifetime = lifetime;
+        effect.id = 37;
+        effect.mode = 0;
+        effect.data = 0;
+        effect.bytes[0] = 255;
+        effect.bytes[1] = 8;
+        effect.bytes[2] = 0;
+        effect.bytes[3] = 0;
+        effect.bytes[4] = 0;
+        effect.bytes[5] = 0;
+        effect.bytes[6] = 0;
+        effect.bytes[7] = 0;
+        effect.bytes[8] = 2;
+        /* The emitter leaves bytes 9 and 11 untouched. */
+        effect.bytes[10] = 1;
+        effect.owner = owner;
+        effect.group = owner[0x3B];
+        effect.first = 6;
+        effect.last = 42;
+        func_15132A4C(&effect, 3, 255, 0, slot, context);
+    }
+}
 
 s32 func_151D4668(u8 *arg0) {
     struct { u8 *ptr; u8 value; } temp;
@@ -577,7 +646,7 @@ void func_151D5648(f32 *position, u8 kind, s32 mode) {
 
 /* Transform both points, then submit their origin and displacement. */
 void func_151D5714(struct127 *actor, f32 *first, f32 *second, s32 joint,
-                   f32 scale, s32 kind, s32 mode) {
+                   f32 scale, u8 kind, s32 mode) {
     struct17 origin;
     struct17 direction;
     u8 *matrix;
@@ -594,7 +663,7 @@ void func_151D5714(struct127 *actor, f32 *first, f32 *second, s32 joint,
         direction.unk0 -= origin.unk0;
         direction.unk4 -= origin.unk4;
         direction.unk8 -= origin.unk8;
-        func_151D4408(&origin, &direction, matrix, (u8 *)actor, scale, (u8)kind, mode);
+        func_151D4408(&origin, &direction, matrix, (u8 *)actor, scale, kind, mode);
     }
 }
 

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Matrix point effect - 2026-12-23
+
+[Note 3864](WORKING_NOTES/3864-game-point-effect-20261223.md) covers the compiler-only match of func_151D4408 in generated_200930.c. All 5,808 converted functions and the complete US ROM match retail. Assembly remaining includes 195 Game, 47 Init and one Debugger routine.
+
 ## Cell triangle filtering and height bounds - 2026-12-23
 
 [Note 3862](WORKING_NOTES/3862-game-triangle-filter-20261223.md) covers the compiler-only match of func_15002248 in game_2DF70.c. All 5,807 converted functions and the complete US ROM match retail. Assembly remaining includes 196 Game, 47 Init and one Debugger routine.
