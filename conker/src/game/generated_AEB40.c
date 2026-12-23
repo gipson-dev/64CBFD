@@ -11,9 +11,123 @@ extern s32 func_1507DF10();
 extern s32 func_150ADA20();
 void func_150843AC(u8 *, s32);
 
-/* Non-matching placeholders for the text-only asm slice asm/AEB40.s. */
+typedef struct {
+    struct127 *target;
+    f32 distance;
+    struct17 entry, center, exitPoint, origin, direction;
+    u8 surface[0x12];
+    s16 joint;
+    u8 priority, kind, sphere, pad5B;
+    u8 *object;
+    s32 detail;
+} RayTrace;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AEB40/func_15081690.s")
+extern f32 D_8009CBE0;
+extern u8 *D_800DBEF4;
+extern s32 (*D_80086C90[])(u8 *, s32, s32);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, u8 **, void *,
+    f32 *, f32 *, f32 *, f32 *, s32 *, s32 *, f32);
+s32 func_1508114C(u8 *, struct17 *, struct17 *, struct17 *, struct17 *,
+    struct17 *, f32 *, s32 *, s32 *, s32 *, s16 *);
+s32 func_15081C20(struct17 *, struct17 *, struct127 *, struct17 *, struct17 *, f32 *, f32 *);
+
+/* Keep the closest world or actor intersection strictly inside the trace limit. */
+void func_15081690(struct127 *owner, f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz,
+    RayTrace *hit, f32 limit, s32 skipWorld, s32 skipActors, s32 boundsOnly,
+    s8 filter, s32 context, s32 excluded) {
+    u8 *surface;
+    f32 worldX, worldY, worldZ, distance, farDistance;
+    s32 priority, joint;
+    s16 offset[3];
+    s32 i;
+    struct127 *actor;
+    s32 selected;
+    s32 ignore;
+    s32 result;
+    u8 linked[25];
+    struct17 entry, exitPoint, center, origin, direction;
+    s32 sphere, object;
+
+    selected = -1;
+    origin.unk0 = x;
+    origin.unk4 = y;
+    origin.unk8 = z;
+    direction.unk0 = dx;
+    direction.unk4 = dy;
+    direction.unk8 = dz;
+    hit->distance = -1.0f;
+    hit->target = NULL;
+    hit->kind = 0;
+    hit->origin = origin;
+    hit->direction = direction;
+    hit->object = NULL;
+    hit->detail = 0;
+    if (limit == 0.0f) limit = D_8009CBE0;
+    if (owner) ignore = owner->unk124 - 1;
+    else ignore = -1;
+
+    /* Map each one-based link back to the actor that owns it. */
+    bzero(linked, sizeof(linked));
+    for (i = 0; i < 25; i++) {
+        actor = &((struct127 *)D_800CC2D0)[i];
+        if (!actor->interaction_state) continue;
+        if (actor->unk65) linked[actor->unk65 - 1] = i + 1;
+    }
+    if (!skipWorld) {
+        if (func_150AC9C0(x, y, z, dx, dy, dz, &surface, hit->surface,
+                &worldX, &worldY, &worldZ, &distance, &object, &hit->detail, 0.0f) && distance < limit) {
+            hit->distance = distance;
+            hit->kind = 1;
+            hit->entry.unk0 = worldX;
+            hit->entry.unk4 = worldY;
+            hit->entry.unk8 = worldZ;
+            hit->exitPoint = hit->entry;
+            if (object != -1) hit->object = D_800DBEF4 + object * 160;
+            else hit->object = NULL;
+        }
+    }
+    if (!skipActors) {
+        for (i = 0; i != 25; i++) {
+            if ((1U << i) & excluded) continue;
+            if (ignore == i) continue;
+            actor = &((struct127 *)D_800CC2D0)[i];
+            if (!actor->interaction_state) continue;
+            if (actor->unk5 == 3) continue;
+            if (actor == owner) continue;
+            if (!(actor->unkF8 & 0x40)) continue;
+            if (filter != -1 && !D_80086C90[filter]((u8 *)actor, (s32)owner, context)) continue;
+            if (!boundsOnly) {
+                result = func_1508114C((u8 *)actor, &origin, &direction, &entry, &exitPoint,
+                    &center, &distance, &sphere, &joint, &priority, offset);
+                if (result > 0 && distance < limit &&
+                    (hit->distance == -1.0f || distance < hit->distance) && selected != linked[i]) {
+                    hit->distance = distance;
+                    hit->target = actor;
+                    hit->priority = priority;
+                    hit->joint = joint;
+                    hit->entry = entry;
+                    hit->center = center;
+                    hit->sphere = sphere;
+                    hit->exitPoint = exitPoint;
+                    hit->kind = 3;
+                    selected = i + 1;
+                }
+                /* Only an unavailable joint query falls back to the actor bound. */
+                if (result != -1) continue;
+            }
+            if (func_15081C20(&origin, &direction, actor, &entry, &exitPoint, &distance, &farDistance)
+                && distance < limit && (hit->distance == -1.0f || distance < hit->distance)
+                && selected != linked[i]) {
+                hit->distance = distance;
+                hit->target = actor;
+                hit->entry = entry;
+                hit->exitPoint = exitPoint;
+                hit->kind = 2;
+                selected = i + 1;
+            }
+        }
+    }
+}
 
 s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
 s32 func_151452C4(struct17 *, struct17 *, struct17 *, f32, struct17 *, struct17 *, f32 *, f32 *);

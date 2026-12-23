@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Ray trace - 2026-12-23
+
+[Note 3882](WORKING_NOTES/3882-game-ray-trace-20261223.md) covers the compiler-only match of func_15081690 in generated_AEB40.c. All 5,826 converted functions and the complete US ROM match retail. Assembly remaining includes 177 Game, 47 Init and one Debugger routine.
+
 ## Joint ray query - 2026-12-23
 
 [Note 3881](WORKING_NOTES/3881-game-joint-ray-query-20261223.md) covers the guarded match of func_1508114C in generated_AE1D0.c. All 5,825 converted functions and the complete US ROM match retail. Assembly remaining includes 178 Game, 47 Init and one Debugger routine.
