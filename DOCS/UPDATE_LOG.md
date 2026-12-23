@@ -1,5 +1,9 @@
 # Update Log
 
+## Class 53 event handler - 2026-12-23
+
+[Note 3921](WORKING_NOTES/3921-game-class53-event-handler-20261223.md) covers func_151604A0 and its two verified jump tables. All 5,867 converted functions and the US ROM match retail. Assembly remaining includes 136 Game, 47 Init and one Debugger routine.
+
 ## Record effect constructors - 2026-12-23
 
 [Note 3920](WORKING_NOTES/3920-game-effect-constructors-20261223.md) covers the compiler-only matches of func_150151D4 and func_15015354 and the corrected callback argument. All 5,866 converted functions and the US ROM match retail. Assembly remaining includes 137 Game, 47 Init and one Debugger routine.

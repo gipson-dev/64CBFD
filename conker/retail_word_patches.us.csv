@@ -95475,3 +95475,9 @@ game_C8950,func_1509BFB0,0x064,0x01803825,0xAC380000,-,R_MIPS_LO16:D_800D2F60,Re
 game_C8950,func_1509BFB0,0x06C,0xAFB80028,0xAFAC0038,-,-,Restore command argument home and packet scheduling,,,false
 game_C8950,func_1509BFB0,0x074,0xAC380004,0xAC2C0000,R_MIPS_LO16:D_800D2F60,R_MIPS_LO16:D_800D2F64,Restore command argument home and packet scheduling,,,false
 game_C8950,func_1509BFB0,0x150,0x8FA50028,0x8FA50038,-,-,Restore command argument home and packet scheduling,,,false
+game_18D770,func_151604A0,0x030,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A6A18_game,Bind class 53 switch to its retail jump table,,,false
+game_18D770,func_151604A0,0x038,0x8C2F0000,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A6A18_game,Bind class 53 switch to its retail jump table,,,false
+game_18D770,func_151604A0,0x044,0x92180012,0x90B80000,-,-,Preserve retail order of independent identity loads,,,false
+game_18D770,func_151604A0,0x048,0x90B90000,0x92190012,-,-,Preserve retail order of independent identity loads,,,false
+game_18D770,func_151604A0,0x060,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A6A48_game,Bind class 53 switch to its retail jump table,,,false
+game_18D770,func_151604A0,0x068,0x8C280030,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A6A48_game,Bind class 53 switch to its retail jump table,,,false

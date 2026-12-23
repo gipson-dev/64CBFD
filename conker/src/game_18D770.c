@@ -68,7 +68,7 @@ typedef struct {
 } StageThresholdPayload1516295C;
 
 /* Generated placeholder declarations. */
-s32 func_151604A0();
+void func_151604A0(void *owner, s32 payload, u8 command);
 s32 func_151606A8(struct225 *arg0);
 struct225 *func_15160A58(u8 *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
 
@@ -194,8 +194,59 @@ void func_151603FC(struct225 *arg0) {
     }
 }
 
-/* Original class-53 event handler; assembly uses the relocated table asset. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18D770/func_151604A0.s")
+extern OwnerIdentityCallback D_8008B150[];
+
+/* Class 53 routes targeted commands by identity and forwards all other events. */
+void func_151604A0(void *owner, s32 payload, u8 command) {
+#define RECORD ((struct225 *)owner)
+    OwnerIdentityCallback callback;
+    u8 *event = (u8 *)payload;
+    struct17 position;
+
+    switch (command) {
+        case 0x17:
+        case 0x18:
+        case 0x1C:
+        case 0x1F:
+        case 0x22:
+            if (*event != RECORD->unk12) {
+                break;
+            }
+            switch (command) {
+                /* Keep the retail table indexed by the unadjusted command. */
+                case 0:
+                    break;
+                case 0x17:
+                    RECORD->unk14->unk9 = 0;
+                    break;
+                case 0x18:
+                    RECORD->unk14->unk9 = 1;
+                    break;
+                case 0x1C:
+                    position.unk0 = RECORD->unk14->unkE;
+                    position.unk4 = RECORD->unk14->unk10;
+                    position.unk8 = RECORD->unk14->unk12;
+                    func_151618BC(16000, 0, 0, 0, &position, 500, 1000);
+                    break;
+                case 0x1F:
+                    RECORD->unkF = 11;
+                    RECORD->unk14->unk9 = 0;
+                    break;
+                case 0x22:
+                    func_1516972C((struct102 *)owner);
+                    break;
+            }
+            break;
+        default:
+            callback = D_8008B150[RECORD->unk12];
+            if (callback != NULL) {
+                callback(owner, event, command);
+            }
+            break;
+    }
+#undef RECORD
+}
+
 s32 func_15160600(struct225 *arg0) {
     arg0->unk14->unk2F = func_151422DC(0, &D_800A6690, 0, 0xFF, 0xFF, &D_800A6698, 575);
     return 1;
