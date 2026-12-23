@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Color effect dispatch - 2026-12-22
+
+[Note 3801](WORKING_NOTES/3801-game-color-effect-20261222.md) records the compiler-only C match for func_151DBCBC in game_2062D0.c. All 5,751 converted functions and the complete US ROM match retail. The 300 assembly entries comprise 252 Game, 47 Init and one Debugger.
+
 ## Linked effect creation - 2026-12-22
 
 [Note 3800](WORKING_NOTES/3800-game-linked-effect-20261222.md) records the compiler-only C match for func_151B8400 in game/generated_1E58B0.c. All 5,750 converted functions and the complete US ROM match retail. The 301 assembly entries comprise 253 Game, 47 Init and one Debugger.

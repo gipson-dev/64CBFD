@@ -742,9 +742,58 @@ void func_151DBBD4(struct17 *arg0, s32 arg1, u8 *arg2, u8 arg3, s32 arg4) {
 
     func_151D9B8C(tmp2.unkF, (tmp2.unk0 * 25.0f) + 10.0f, ((tmp2.unk4 % 0x38U) + 200), arg1 + 4, &tmp, (func_150ADA20() % 0x97U) + 150, 0, 1, 0, arg3, arg4);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DBCBC.s. */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DBCBC.s")
+extern u8 D_800AB414[][3];
+
+/* A nonzero link selects the randomized, attached form of the same effect. */
+void func_151DBCBC(u8 color, f32 scale, s16 intensity, s32 link, void *point, u8 channel, s32 context) {
+    struct {
+        u32 flags;
+        s16 lifetime;
+        u8 kind, mode;
+        s32 user, phase;
+        u8 intensity, alpha, rgba[4], field16, field17;
+        u32 options;
+        s32 extra;
+        u8 opacity;
+        s16 state, blend;
+    } request;
+    s32 third, second, first;
+
+    request.kind = 0x38;
+    request.user = 0;
+    request.phase = 0x8000;
+    request.flags = 0x67B02;
+    request.lifetime = 300;
+    request.intensity = intensity;
+    request.alpha = 255;
+    request.rgba[0] = D_800AB414[color][0];
+    request.rgba[1] = D_800AB414[color][1];
+    request.rgba[2] = D_800AB414[color][2];
+    request.rgba[3] = 255;
+    request.options = 0x440001;
+    request.mode = 0;
+    request.field16 = 0;
+    request.field17 = 6;
+    request.state = 1;
+    request.blend = 255;
+    request.opacity = 255;
+    request.extra = 0;
+    if (link) {
+        first = func_150ADA20();
+        second = func_150ADA20();
+        third = func_150ADA20();
+        func_1513C73C((s32)&request, 0, 0, link,
+                      ((TrailPosition151DA6F8 *)point)->x, ((TrailPosition151DA6F8 *)point)->y,
+                      ((TrailPosition151DA6F8 *)point)->z,
+                      scale, scale, first & 255, ((third & 1) << 1) + (second & 1), 0, channel, context);
+    } else {
+        func_1513C5B0((s32)&request, 0, 0, 0,
+                      ((TrailPosition151DA6F8 *)point)->x, ((TrailPosition151DA6F8 *)point)->y,
+                      ((TrailPosition151DA6F8 *)point)->z,
+                      scale, scale, 0, 0, 0, channel, context);
+    }
+}
 
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DBE80.s. */
 /* Note 313: original ROM implementation, retained as assembly until C conversion. */
