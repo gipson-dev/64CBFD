@@ -239,7 +239,27 @@ void func_151A6B68(struct127 *object, void *source) {
                   linked != NULL ? linked - D_800CC2D0 : -1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6BD8.s")
+extern s32 D_800A5770[2];
+extern u8 *D_800DCE50[2][104];
+
+/* Search each selected effect list in row order for the first matching source. */
+u8 *func_151A6BD8(void *source) {
+    u8 i, row;
+    u8 *entry;
+
+    for (i = 0; i < 2; i++) {
+        for (row = 0; row < 2; row++) {
+            entry = D_800DCE50[row][D_800A5770[i]];
+            while (entry != NULL) {
+                if (entry[0x13] == 0x2C && *(void **)(entry + 0x28) == source) {
+                    return entry;
+                }
+                entry = *(u8 **)(entry + 8);
+            }
+        }
+    }
+    return NULL;
+}
 
 typedef struct { f32 x, y, z; } BurstPosition1A6C90;
 typedef struct {

@@ -93371,3 +93371,13 @@ generated_21CAC0,func_151EF610,0x0C,0x00037080,0x00047080,-,-,Retain seed regist
 generated_21CAC0,func_151EF610,0x24,0xAC220000,0x03E00008,R_MIPS_LO16:D_80091970,-,Schedule random state write in the return delay slot,,,false
 generated_21CAC0,func_151EF610,0x28,0x03E00008,0xAC220000,-,R_MIPS_LO16:D_80091970,Schedule random state write in the return delay slot,,,false
 generated_21CAC0,func_151EF610,0x2C,0x00000000,0x00000000,-,-,Leave final alignment word outside the function symbol,,,true
+generated_1D2B10,func_151A6BD8,0x24,0x24420001,0x24420001,-,-,Delay column increment until both rows finish,,,true
+generated_1D2B10,func_151A6BD8,0x54,0x24630001,0x5080000D,-,-,Schedule row advance on empty and exhausted lists,,,false
+generated_1D2B10,func_151A6BD8,0x58,0x306C00FF,0x24630001,-,-,Schedule row advance on empty and exhausted lists,,,false
+generated_1D2B10,func_151A6BD8,0x5C,0x1080000C,0x1080000C,-,-,Schedule row advance on empty and exhausted lists,,,true
+generated_1D2B10,func_151A6BD8,0x60,0x29810002,0x29810002,-,-,Schedule row advance on empty and exhausted lists,,,true
+generated_1D2B10,func_151A6BD8,0x8C,0x908A0013,0x908A0013,-,-,Schedule row advance on empty and exhausted lists,0x24630001,-,false
+generated_1D2B10,func_151A6BD8,0x90,0x1420FFE8,0x306C00FF,-,-,Schedule row advance on empty and exhausted lists,0x29810002,-,false
+generated_1D2B10,func_151A6BD8,0x94,0x01801825,0x1420FFE7,-,-,Schedule row advance on empty and exhausted lists,0x01801825,-,false
+generated_1D2B10,func_151A6BD8,0x98,0x304D00FF,0x24420001,-,-,Restore column increment and outer loop branch distance,0x304D00FF,-,false
+generated_1D2B10,func_151A6BD8,0xA0,0x1420FFDC,0x1420FFDB,-,-,Restore column increment and outer loop branch distance,,,false

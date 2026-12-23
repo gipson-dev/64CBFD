@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Effect source lookup - 2026-12-22
+
+[Note 3771](WORKING_NOTES/3771-game-effect-source-lookup-20261222.md) records the guarded C match for func_151A6BD8 in generated_1D2B10.c. All 5,719 converted functions and the complete US ROM match retail. The 332 assembly entries comprise 284 Game, 47 Init and one Debugger.
+
 ## Random state update - 2026-12-22
 
 [Note 3770](WORKING_NOTES/3770-game-random-state-20261222.md) records the guarded C match for func_151EF610 in generated_21CAC0.c. All 5,718 converted functions and the complete US ROM match retail. The 333 assembly entries comprise 285 Game, 47 Init and one Debugger.
