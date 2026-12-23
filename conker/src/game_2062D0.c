@@ -46,7 +46,6 @@ void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
 Vtx *func_151DAE28(u8 *, s16);
 s32 func_151DB5D0();
 void func_151DBAA8(struct17 *, s32, u8, u8, s32);
-s32 func_151DC034();
 s32 func_151DC260();
 s32 func_151DC484();
 /* End generated placeholder declarations. */
@@ -853,8 +852,71 @@ void func_151DBE80(u8 color, f32 size, f32 scale, s16 lifetime, TrailPosition151
 #endif
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DC034.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DC034.s")
+extern u8 D_800AB320[];
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Emit a stationary particle with two independently randomized render bits. */
+void func_151DC034(TrailPosition151DA6F8 *point, f32 size, u8 alpha, s16 lifetime,
+                   u8 selector, u8 channel, s32 context) {
+    struct {
+        u32 flags, field04;
+        s16 mode, lifetime;
+        s32 field0C, field10;
+        u8 color[9], style;
+        s16 field1E, field20, field22;
+        f32 scale, width, height;
+        TrailPosition151DA6F8 position, velocity, acceleration;
+        f32 field54;
+        u32 renderFlags, field5C;
+        s8 callbacks[6];
+        u8 opacity;
+        s16 limit;
+        f32 range;
+    } p;
+    s32 base, second, first;
+
+    p.style = D_800AB320[selector];
+    p.mode = 0x4403;
+    p.flags = 0x200005;
+    p.field04 = 0x9F0600;
+    p.lifetime = lifetime;
+    p.field0C = 0;
+    p.field10 = 0;
+    p.color[0] = 255;
+    p.color[1] = 255;
+    p.color[2] = 255;
+    p.color[3] = 255;
+    p.color[4] = 255;
+    p.color[5] = 255;
+    p.color[6] = 255;
+    p.color[7] = alpha;
+    p.color[8] = 255;
+    p.width = p.height = size;
+    p.position = *point;
+    p.velocity = *(TrailPosition151DA6F8 *)&D_800A5480;
+    p.acceleration = *(TrailPosition151DA6F8 *)&D_800A5480;
+    p.field54 = 0.0f;
+    p.field1E = 4;
+    p.field20 = 63;
+    p.field22 = 1;
+    p.scale = 1.0f;
+    first = (func_150ADA20() & 1) ? 0x80 : 0;
+    second = (func_150ADA20() & 1) ? 0x40 : 0;
+    base = D_800AB330[selector] ? 0x800000 : 0;
+    p.renderFlags = base | 1 | second | first | 0xC200 | 0x10000;
+    p.callbacks[0] = 6;
+    p.callbacks[1] = 8;
+    p.callbacks[2] = -1;
+    p.callbacks[3] = -1;
+    p.callbacks[4] = -1;
+    p.callbacks[5] = 0;
+    p.field5C = 0;
+    p.opacity = 255;
+    p.limit = 1000;
+    p.range = 1000.0f;
+    func_15130280(&p, 1, NULL, 0, channel, context);
+}
+
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DC260.s. */
 /* Note 362: original ROM hit effect dispatch. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DC260.s")

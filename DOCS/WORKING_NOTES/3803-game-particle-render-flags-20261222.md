@@ -1,0 +1,11 @@
+# Particle render flags - 2026-12-22
+
+The direct Game calls at 0x15137054 in func_15136F50 and 0x151C5868 in func_151C577C pass stack positions, a floating size, alpha, lifetime, selector, channel and context. Neither consumes the return value. There is no aligned pointer to this function in the image.
+
+The particle takes its style from D_800AB320 and both motion vectors from the three zero words at D_800A5480. The first random low bit controls 0x80 and the next controls 0x40. D_800AB330 supplies the 0x800000 option. The request sets both dimensions to the input size and calls func_15130280.
+
+IDO emits 139 words with a 160-byte frame and all nine relocation bindings. Of these words 118 match directly. Twenty-one expected-word guards at indices 97 through 134 normalize temporary register allocation and independent constant loads. None touch a relocation, change a branch or add or remove instructions. This leaves 93,560 rows for 1,732 functions. Guard removal remains open. Reordering the local declarations recovered the stack slot at sp + 0x24. Changing callback field grouping and splitting the flag expression did not recover the remaining schedule.
+
+Both paths through the selector branch were checked for equivalent stack accesses and argument values including delay slots. Raw and padded MIPS each passed 1,024 cases at each of three entries, the function and both caller fragments. The hooks checked random draw order, initialized fields and emitter arguments. Native SDK32 tests at -O0 and -O2 each covered 65,536 lifetime patterns using three-word backing for the zero vector. Both caught changes to the random bit, base flags and first callback. The tests exclude full callers and rendering.
+
+The frozen 541-slot inventory has 298 assembly entries covering 246,136 bytes with 163 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,753 converted functions matched with zero address drift. Of these, 4,021 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.
