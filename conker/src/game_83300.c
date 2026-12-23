@@ -1,7 +1,11 @@
 #include <ultra64.h>
 
 #include "functions.h"
+/* This file uses the frame scale as a scalar, as in generated_11FF10.c. */
+#define D_800D1550 D_800D1550_legacy_array
 #include "variables.h"
+#undef D_800D1550
+extern f32 D_800D1550;
 
 extern u8 D_800C3E90;
 
@@ -1486,8 +1490,8 @@ void func_15059C84(struct127 *actor) {
     /* This actor variant stores the previous speed as a float at 0x1F4. */
     if (actor->unk1FC & 1) {
         actor->unk1FC &= ~1;
-        if (D_800D1550[0]) {
-            speed = 2.0f * ((*(f32 *)&actor->unk1F4 * actor->xz_scale) / D_800D1550[0]);
+        if (D_800D1550) {
+            speed = 2.0f * ((*(f32 *)&actor->unk1F4 * actor->xz_scale) / D_800D1550);
         }
         *(f32 *)&actor->unk1F4 = actor->xz_velocity;
         yaw = actor->unk7A;
@@ -1519,9 +1523,9 @@ void func_15059C84(struct127 *actor) {
             }
         }
     }
-    dx *= D_800D1550[0];
-    dz *= D_800D1550[0];
-    dy *= D_800D1550[0];
+    dx *= D_800D1550;
+    dz *= D_800D1550;
+    dy *= D_800D1550;
     actor->x_position += dx;
     actor->z_position += dz;
     actor->y_position += dy;
@@ -1556,7 +1560,7 @@ void func_1505A250(f32 target_x, f32 target_z, f32 rate, f32 *x, f32 *z) {
         return;
     }
     distance = sqrtf(delta_x * delta_x + delta_z * delta_z);
-    rate *= D_800D1550[0];
+    rate *= D_800D1550;
     step_x = fabsf(delta_x / distance * rate);
     step_z = fabsf(delta_z / distance * rate);
     if (delta_x >= 0.0f) {
@@ -1587,8 +1591,8 @@ void func_1505A250(f32 target_x, f32 target_z, f32 rate, f32 *x, f32 *z) {
 void func_1505A3A8(f32 target_speed, void *actor_pointer, f32 acceleration, f32 deceleration, u8 magnitude) {
     struct127 *actor = actor_pointer;
 
-    deceleration *= D_800D1550[0];
-    acceleration *= D_800D1550[0];
+    deceleration *= D_800D1550;
+    acceleration *= D_800D1550;
     if (D_800CC27C != 0 && actor->unk28 < 5.0f && actor->interaction_state != 30) {
         acceleration = 0.0f;
     }
@@ -1700,7 +1704,7 @@ void func_1505A770(struct127 *actor) {
 
     if (actor->unk28 != 0.0f || actor->y_velocity > 0.0f) {
         decrement = actor->gravity * D_800994DC;
-        steps = (s32)(D_800D1550[0] / D_800994DC);
+        steps = (s32)(D_800D1550 / D_800994DC);
         for (index = 0; index < steps; index++) {
             actor->y_velocity -= decrement;
             actor->y_position += actor->y_velocity * 0.05f;
@@ -1709,8 +1713,8 @@ void func_1505A770(struct127 *actor) {
             actor->y_velocity = -500.0f;
         }
     } else {
-        actor->y_velocity -= actor->gravity * D_800D1550[0];
-        actor->y_position += actor->y_velocity * D_800D1550[0] * 0.5f;
+        actor->y_velocity -= actor->gravity * D_800D1550;
+        actor->y_position += actor->y_velocity * D_800D1550 * 0.5f;
         if (actor->y_velocity < -500.0f) {
             actor->y_velocity = -500.0f;
         }
@@ -2054,8 +2058,67 @@ void func_1505A9AC(struct127 *actor, f32 floorY) {
 }
 
 
-/* Original floor contact preserves the previous actor height for landing response. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505B5F8.s")
+extern f32 D_8009950C, D_80099510, D_80099514;
+
+/* Keep the previous floor separation for the landing effect and bounce tests. */
+void func_1505B5F8(struct127 *actor, f32 floorY) {
+    f32 previous = actor->unk28;
+    f32 restitution;
+
+    if (actor->unkF8 & 0x8000) return;
+    if (actor->unk252 && actor->unk253 * 8 < actor->unk1CC - actor->y_position &&
+        !actor->stunned) {
+        actor->stunned = 0xFE;
+        actor->unk105 = 0;
+        actor->unk106 = func_1505E7CC(actor->unk252, actor);
+        actor->unk84.uh = 0xFF;
+        func_1505E874(D_800C3E78, actor);
+        actor->y_position = actor->old_y_position;
+    }
+    actor->unk28 = actor->y_position - floorY;
+    if (actor->y_position <= floorY) {
+        actor->unkF4 |= 0x8000;
+        if (D_800B0DF0->unk13 && previous != 0.0f) {
+            func_15174690(D_800C3E78, 0, 4096 / D_800B0DF0->unk13, 0, 0x199, 4, 0xAA, 0xFF, 0);
+        }
+        actor->y_position = floorY;
+        actor->unk28 = 0.0f;
+        if (!actor->stunned && (actor->unkF8 & 0x10000)) return;
+        if (actor->interaction_state == 1) {
+            if (actor->y_velocity < -6.0f) actor->y_velocity = -6.0f;
+            return;
+        }
+        if (actor->unk1CC - actor->y_position > 450.0f && actor->health > 0 &&
+            actor->unk144 && !(actor->unk144->unkE & 0x80)) {
+            actor->health--;
+        }
+        actor->unk1CC = floorY;
+        if (!actor->stunned && actor->gravity > 0.5f) {
+            if ((actor->unkF8 & 0x800) && previous != 0.0f &&
+                actor->y_velocity < -4.0f * actor->gravity * D_800D1550) {
+                restitution = actor->unk2CB * D_8009950C;
+                actor->y_velocity = (0.0f - actor->y_velocity) * restitution;
+                if (actor->unk2CC && actor->y_velocity > 5.0f) {
+                    D_800D1580 = actor->unk2CC;
+                    func_1506E5FC();
+                }
+            } else if (actor->interaction_state != 7) {
+                actor->y_velocity = -4.0f * D_800D1550;
+            }
+        } else {
+            if (actor->unkF4 & 0x80) {
+                actor->y_velocity = -4.0f;
+            } else if (previous == 0.0f ||
+                       actor->y_velocity > -1.5f * actor->gravity * D_800D1550) {
+                actor->y_velocity = 0.0f;
+            } else {
+                restitution = actor->unk2CB * D_80099510;
+                actor->y_velocity = (0.0f - actor->y_velocity) * restitution;
+            }
+            actor->xz_velocity *= D_80099514;
+        }
+    }
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505B9C4.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505B9C4.s")
 s16 func_1505C140(struct127 *arg0, struct127 *arg1) {
