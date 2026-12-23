@@ -617,6 +617,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --in
     --internal-label func_150A5FA4=func_150A5E44+0x160 \
     --internal-label func_150A60C4=func_150A5E44+0x280
 
+# Keep impact constants local to the scatter loop without changing neighboring functions.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: RETAIL_PAIRED_FUNCTION := func_151AECA0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg
+
 # Limit the trigger scan's register profile to its own function.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_PAIRED_FUNCTION := func_150A11C4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_PAIR_FLAGS := -Wo,-rege,7

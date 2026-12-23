@@ -94730,3 +94730,141 @@ generated_1028F0,func_150D6730,0x504,0x44802000,0x44803000,-,-,Retain linked glo
 generated_1028F0,func_150D6730,0x508,0x44803000,0x240F012C,-,-,Retain linked glow scheduling and saved zero-vector base,,,false
 generated_1028F0,func_150D6730,0x50C,0x2409012C,0xADA10008,-,-,Retain linked glow scheduling and saved zero-vector base,,,false
 generated_1028F0,func_150D6730,0x510,0xA7A9006E,0xA7AF006E,-,-,Retain linked glow scheduling and saved zero-vector base,,,false
+generated_1D92F0,func_151AECA0,0x00C,0xAFB10044,0xAFB20048,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x010,0x00808825,0x00809025,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x020,0xAFB20048,0xAFB10044,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x030,0x12200159,0x1240015E,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x03C,0x02202825,0x02402825,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x040,0xC6240014,0xC6440014,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x050,0xC6260018,0xC6460018,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x060,0xC628001C,0xC648001C,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x150,0xC6300018,0xC6500018,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x158,0x24720007,0x24700007,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x15C,0x46128100,0x46128100,-,-,Preserve impact loop registers and spill schedule,0x27B100D4,-,false
+generated_1D92F0,func_151AECA0,0x160,0x124000B6,0x120000B6,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x174,0x00408025,0xAFA2006C,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x188,0x46060202,0x46060202,-,-,Preserve impact loop registers and spill schedule,0x8FA4006C,-,false
+generated_1D92F0,func_151AECA0,0x18C,0x320400FF,0x02203025,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x190,0x0004CC00,0x27A700DC,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x194,0x00192403,0x309900FF,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x198,0x27A600D4,0x00194400,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x19C,0x27A700DC,0x00082403,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x1B4,0xC6240014,0xC6440014,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x1D4,0xC62A001C,0xC64A001C,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x1EC,0xC6320018,0xC6520018,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x200,0x104000E5,0x104000E8,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x204,0x93A90159,0x93AA0159,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x20C,0x112100E2,0x114100E5,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x210,0xC7AA013C,0xC7A0013C,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x218,0x44813000,0x44815000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x220,0x46065400,0x460A0000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x228,0xE7B000D8,0xE7A000D8,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x22C,0x304A0001,0x304B0001,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x230,0x11400044,0x11600043,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x24C,0x44819000,0x44813000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x254,0x44814000,0x44819000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x25C,0x4612A102,0x4606A402,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x260,0x44813000,0x44814000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x268,0x44819000,0x44813000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x26C,0x46060402,0x46080282,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x280,0x46082280,0x46128100,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x284,0x27AD00D4,0x00000000,-,-,Preserve impact loop registers and spill schedule,,,true
+generated_1D92F0,func_151AECA0,0x28C,0x46128100,0x240F0001,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x290,0x44055000,0x46065400,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x294,0x240F0001,0x44052000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x298,0x444BF800,0x444CF800,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x2A4,0x46002224,0x460084A4,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x2B8,0x44064000,0x44069000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x2BC,0x44814000,0x44819000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x2C4,0x46082201,0x46128481,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x2D0,0x46004224,0x460094A4,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x2E8,0x44064000,0x44069000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x300,0x44064000,0x44069000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x310,0x44CBF800,0x44CCF800,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x314,0x30CC00FF,0x30CD00FF,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x318,0x01803025,0x01A03025,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x31C,0xAFAD0010,0xAFB10010,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x340,0x2652FFFF,0x2610FFFF,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x358,0xC42A0000,0xC4240000,R_MIPS_LO16:D_800A9DBC,R_MIPS_LO16:D_800A9DBC,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x360,0xC4300000,0xC42A0000,R_MIPS_LO16:D_800A9DC0,R_MIPS_LO16:D_800A9DC0,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x368,0x460AA182,0x4604A202,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x36C,0x44812000,0x44818000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x374,0x44815000,0x44812000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x378,0x46040202,0x46100482,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x388,0x27A700D4,0x02203825,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x38C,0x46103480,0x460A4180,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x394,0x460A4180,0x46049200,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x398,0x44059000,0x44053000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x3A8,0x46003424,0x460042A4,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x3BC,0x44068000,0x44065000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x3C0,0x44818000,0x44815000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x3C8,0x46103401,0x460A4281,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x3D4,0x46008424,0x460052A4,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x3EC,0x44068000,0x44065000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x404,0x44068000,0x44065000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x430,0x2652FFFF,0x2610FFFF,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x434,0x1640FF4C,0x1600FF4C,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x43C,0xC6320014,0xC6460014,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x444,0x44818000,0x44815000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x448,0xE7B200C8,0xE7A600C8,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x44C,0xC6240018,0xC6500018,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x450,0xC7AA00C8,0xC7A400C8,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x458,0xE7A400CC,0xE7B000CC,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x45C,0xC628001C,0xC652001C,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x460,0xC7A600CC,0xC7A800CC,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x464,0xE7AA00BC,0xE7A400BC,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x468,0xE7A800D0,0xE7B200D0,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x46C,0x44814000,0x44819000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x470,0x46103480,0x460A4180,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x474,0xC7A400D0,0xC7B000D0,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x47C,0x46083281,0x46124101,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x480,0xE7B200C0,0xE7A600C0,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x48C,0x44065000,0x44062000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x494,0xE7A400C4,0xE7B000C4,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x498,0x1040003F,0x10400043,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x4A4,0x1121003C,0x11210040,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x4A8,0xC7B0013C,0xC7A0013C,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x4B0,0x44819000,0x44815000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x4B8,0x46128100,0x460A0000,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x4BC,0xE7A400CC,0x00000000,-,-,Preserve impact loop registers and spill schedule,,,true
+generated_1D92F0,func_151AECA0,0x4C4,0x00000000,0xE7A000CC,-,-,Preserve impact loop registers and spill schedule,,,false
+generated_1D92F0,func_151AECA0,0x4E8,0x3C0141F0,0x24030065,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x4EC,0x44813000,0x0203001B,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x4F0,0x3C0142B4,0x00003010,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x4F4,0x44815000,0x3C0142CE,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x4F8,0x4606A202,0x44810000,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x4FC,0x3C010000,0x0223001B,R_MIPS_HI16:D_800A9DC4,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x500,0xC4320000,0x3C0141F0,R_MIPS_LO16:D_800A9DC4,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x504,0x3C0142CE,0x44813000,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x508,0x44813000,0x3C0142B4,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x50C,0xC7A40070,0x44814000,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x510,0x27AE0140,0x4606A402,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x514,0x460A4400,0x3C010000,-,R_MIPS_HI16:D_800A9DC4,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x518,0x44815000,0xC4240000,-,R_MIPS_LO16:D_800A9DC4,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x51C,0x3C010000,0x00003810,R_MIPS_HI16:D_800A9DC8,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x520,0x27AF00C8,0x3C010000,-,R_MIPS_HI16:D_800A9DC8,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x524,0x46128302,0xC7AA0070,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x528,0xC4320000,0x24E70064,R_MIPS_LO16:D_800A9DC8,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x52C,0x24010065,0x46088480,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x530,0x0201001B,0xC4280000,-,R_MIPS_LO16:D_800A9DC8,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x534,0x00003010,0x24010038,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x538,0x46062202,0x0041001B,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x53C,0x24C6009B,0x46049302,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x540,0x0221001B,0x00006010,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x544,0x00003810,0x24C6009B,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x548,0x24010038,0x46005182,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x54C,0x460A4400,0x30CA00FF,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x550,0x0041001B,0x258D0046,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x554,0x00006010,0x30EB00FF,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x558,0x24E70064,0x27AE0140,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x55C,0x30EB00FF,0x27AF00C8,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x560,0x258D0046,0x24180001,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x564,0x30CA00FF,0x46003400,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x568,0x24180001,0xAFB80020,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x56C,0x46128382,0xAFAF0018,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x570,0xAFB80020,0xAFAE0014,-,-,Restore shared color divisor and retail division checks,,,false
+generated_1D92F0,func_151AECA0,0x574,0x01403025,0x46088382,-,-,Restore shared color divisor and retail division checks,0x14600002,-,false
+generated_1D92F0,func_151AECA0,0x578,0xAFAD0010,0x00000000,-,-,Restore shared color divisor and retail division checks,0x0007000D,-,false
+generated_1D92F0,func_151AECA0,0x57C,0x01603825,0x01603825,-,-,Restore shared color divisor and retail division checks,0xAFAD0010,-,false
+generated_1D92F0,func_151AECA0,0x580,0xAFAF0018,0x01403025,-,-,Restore shared color divisor and retail division checks,0x14600002,-,false
+generated_1D92F0,func_151AECA0,0x584,0xAFAE0014,0x00000000,-,-,Restore shared color divisor and retail division checks,0x0007000D,-,false

@@ -1,5 +1,8 @@
 #include <ultra64.h>
 #include "structs.h"
+void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
+void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
+
 extern f32 D_800A9D70;
 s32 func_15045800(f32 *, u16, f32, void *);
 u16 func_10010FFC(s32, s32, u16, s16, u8, void *);
@@ -109,8 +112,6 @@ s32 func_151AC3CC(u8 *arg0) {
 typedef struct { f32 x, y, z, velocityY, other; } ImpactMotionRecord;
 u8 func_151D8E20(void);
 s32 func_150ADA20(void);
-void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
-void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 
 /* Submit one of two impact effects and mark the captured payload handled. */
 s32 func_151AC408(u8 *actor, f32 previousX, f32 previousY, f32 previousZ,
@@ -1139,8 +1140,114 @@ void func_151AEAB4(f32 *position, s32 mode, s32 channel) {
 }
 
 
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D92F0/func_151AECA0.s")
+typedef struct HeightResult71820 {
+    f32 height; s16 vertices[9]; s16 pad16; u32 metadata;
+    u8 flags, state; u16 pad1E; s32 value;
+} HeightResult71820;
+typedef struct HeightActor71820 HeightActor71820;
+typedef struct { s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAngleRange; } ActorTrailAngles151B01B8;
+typedef struct {
+    f32 position[3], timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
+    s16 countBase, countRange, requestSelectorBase, requestSelectorRange;
+    s16 durationBase, durationRange, modeBase, modeRange;
+    u8 selector, private35[3]; f32 opaqueChance; s16 firstValue, secondValue; s32 requestValue;
+} ActorTrail151B01B8;
+void func_1504715C(HeightResult71820 *, HeightActor71820 *);
+void func_15153F18(void *, void *, s32, s32, s32);
+void func_15143874(s16, f32, f32 *, f32 *);
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+void *func_15136698(f32, f32, u8, u8, s16, s16 *, vertex *, s32, s32, u8, s32);
+
+extern f32 D_800A9DA8, D_800A9DAC, D_800A9DB0, D_800A9DB4, D_800A9DB8;
+extern f32 D_800A9DBC, D_800A9DC0, D_800A9DC4, D_800A9DC8;
+
+/* Scatter impacts around the actor, stopping at the first rejected surface. */
+void func_151AECA0(struct127 *actor, u8 slot, s32 context) {
+    HeightResult71820 ground;
+    ActorTrail151B01B8 trail;
+    ActorTrailAngles151B01B8 angles;
+    s32 reserved;
+    vertex probe, point, center;
+    vertex centerProbe;
+    s32 count;
+    u8 pad[52]; /* Retain the retail outgoing argument and spill layout. */
+
+    if (actor == NULL) return;
+    func_1504715C(&ground, (HeightActor71820 *)actor);
+    trail.position[0] = actor->x_position;
+    trail.position[1] = actor->y_position;
+    trail.position[2] = actor->z_position;
+    trail.timeBase = D_800A9DA8;
+    trail.timeRange = D_800A9DAC;
+    trail.scaleBase = D_800A9DB0;
+    trail.scaleRange = D_800A9DB4;
+    trail.radiusBase = 18.0f;
+    trail.radiusRange = D_800A9DB8;
+    trail.countBase = 10;
+    trail.countRange = 0;
+    angles.firstAngleBase = 0;
+    angles.firstAngleRange = 255;
+    angles.secondAngleBase = -63;
+    angles.secondAngleRange = 45;
+    trail.requestSelectorBase = 3;
+    trail.requestSelectorRange = 2;
+    trail.durationBase = 40;
+    trail.durationRange = 20;
+    trail.modeBase = 155;
+    trail.modeRange = 100;
+    trail.opaqueChance = 0.5f;
+    trail.firstValue = 16;
+    trail.secondValue = 15;
+    trail.requestValue = 0;
+    trail.selector = 0;
+    func_15153F18(&angles, &trail, (s32)&ground, 255, 1);
+
+    count = (u32)func_150ADA20() % 6U + 7;
+    probe.y = actor->y_position + 100.0f;
+    while (count) {
+        {
+            u32 angle = func_150ADA20();
+            func_15143874(angle & 255, func_150ADA68() * 59.0f + 90.0f, &point.x, &point.z);
+        }
+        point.x += actor->x_position;
+        point.z += actor->z_position;
+        probe.x = point.x;
+        probe.z = point.z;
+        if (!func_15046C80(&probe.x, 0, actor->y_position - 500.0f, &ground) || ground.state == 3) return;
+        point.y = ground.height + 10.0f;
+        if (func_150ADA20() & 1) {
+            f32 draw = func_150ADA68();
+            func_151D9B8C(0, draw * 4.5f + 15.0f, (u8)(func_150ADA68() * 100.0f + 155.0f),
+                          ground.vertices, &point.x, 100, 0, 1, 0, slot, context);
+        } else {
+            f32 draw = func_150ADA68();
+            func_151DAB58(0, draw * D_800A9DBC + D_800A9DC0, (u8)(func_150ADA68() * 100.0f + 155.0f),
+                          &point, 1, slot, context);
+        }
+        count--;
+    }
+
+    center.x = actor->x_position;
+    center.y = actor->y_position;
+    center.z = actor->z_position;
+    centerProbe.x = center.x;
+    centerProbe.y = center.y + 100.0f;
+    centerProbe.z = center.z;
+    if (!func_15046C80(&centerProbe.x, 0, center.y - 500.0f, &ground) || ground.state == 3) return;
+    center.y = ground.height + 10.0f;
+    /* Draw size, growth, colors and lifetime in retail order. */
+    {
+        f32 size = func_150ADA68();
+        f32 growth = func_150ADA68();
+        u32 red = func_150ADA20();
+        u32 green = func_150ADA20();
+        u32 duration = func_150ADA20();
+        func_15136698((size * 30.0f + 90.0f) * D_800A9DC4,
+                      (growth * 103.0f + 103.0f) * D_800A9DC8,
+                      red % 101U + 155, green % 101U + 100,
+                      duration % 56U + 70, ground.vertices, &center, 0, 1, slot, context);
+    }
+}
 
 /* Notify the owner before constructing its attached effect descriptor. */
 void *func_151AF270(u8 *owner, u8 selector, s32 category) {
