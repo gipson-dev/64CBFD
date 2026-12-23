@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Four actor parts - 2026-12-23
+
+[Note 3894](WORKING_NOTES/3894-game-four-actor-parts-20261223.md) covers the guarded match of func_1513A6E0 in game_161520.c and the six masks for types 0 and 7. All 5,838 converted functions and the complete US ROM match retail. Assembly remaining includes 165 Game, 47 Init and one Debugger routine.
+
 ## Default actor parts - 2026-12-23
 
 [Note 3893](WORKING_NOTES/3893-game-default-actor-parts-20261223.md) covers the guarded match of func_15139D74 in game_161520.c and the three-part mask selection. All 5,837 converted functions and the complete US ROM match retail. Assembly remaining includes 166 Game, 47 Init and one Debugger routine.
