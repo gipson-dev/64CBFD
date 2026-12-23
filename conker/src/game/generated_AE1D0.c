@@ -6,7 +6,7 @@ s32 func_1508108C(u8 *);
 
 /* Joint-local contact spheres use a ten-byte stride. */
 typedef struct {
-    u8 joint, unused;
+    u8 joint, priority;
     u16 radius;
     s16 x, y, z;
 } ContactSphere;
@@ -100,7 +100,77 @@ s32 func_1508108C(u8 *actor) {
     return -1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AE1D0/func_1508114C.s")
+extern u8 D_8009BD32[];
+s32 func_151452C4(struct17 *, struct17 *, struct17 *, f32, struct17 *, struct17 *, f32 *, f32 *);
+
+/* Reject rays outside the actor bound before testing individual joint spheres. */
+s32 func_1508114C(u8 *actor, struct17 *origin, struct17 *direction,
+    struct17 *entry, struct17 *exitPoint, struct17 *hitCenter, f32 *distance,
+    s32 *index, s32 *joint, s32 *priority, s16 *offset) {
+    s32 part;
+    ContactSphere *base;
+    s32 count;
+    s32 i;
+    s32 selected;
+    f32 first, second;
+    f32 radius;
+    struct17 center, savedCenter, nearPoint, farPoint, local, savedNear, savedFar;
+    ContactSphere *sphere;
+    s32 bestPriority;
+    s32 group;
+    u8 *matrices;
+
+    if (!*(u8 **)(actor + 0x1D4)) return -1;
+    part = func_1508108C(actor);
+    if (part == -1) return -1;
+    group = D_8009BD32[part * 4];
+    base = D_80086C60[group];
+    count = D_8009CBCC[group];
+    *distance = -1.0f;
+    center.unk0 = *(f32 *)(actor + 0x14);
+    center.unk4 = *(s16 *)(D_800D1C90[actor[4]] + 0x10) * *(f32 *)(actor + 0x150) + *(f32 *)(actor + 0x18);
+    center.unk8 = *(f32 *)(actor + 0x1C);
+    radius = *(f32 *)(actor + 0x150) * (f32)(u32)*(u16 *)(D_800D1C90[actor[4]] + 0xE);
+    if (!func_151452C4(origin, direction, &center, radius, &nearPoint, &farPoint, &first, &second)) return 0;
+
+    /* A closer intersection can replace a hit only at equal or higher priority. */
+    bestPriority = -1;
+    for (i = 0, sphere = base; i < count; i++, sphere++) {
+        if (*(u32 *)(actor + 0x9C) & (1U << sphere->joint)) continue;
+        matrices = *(u8 **)(actor + 0x1D4);
+        local.unk0 = sphere->x;
+        local.unk4 = sphere->y;
+        local.unk8 = sphere->z;
+        func_15143134((f32 *)&local, (f32 *)&center, matrices + sphere->joint * 64);
+        if (func_151452C4(origin, direction, &center,
+                *(f32 *)(actor + 0x14C) * (f32)(u32)sphere->radius, &nearPoint, &farPoint, &first, &second)) {
+            if (*distance == -1.0f || (first < *distance && sphere->priority >= bestPriority)) {
+                *distance = first;
+                savedNear = nearPoint;
+                savedFar = farPoint;
+                savedCenter = center;
+                selected = i;
+                bestPriority = sphere->priority;
+            }
+        }
+    }
+    if (*distance == -1.0f) return 0;
+    /* Retail reports the last test distance alongside the selected sphere's points. */
+    *distance = first;
+    *index = selected;
+    sphere = base + selected;
+    *priority = sphere->priority;
+    *joint = sphere->joint;
+    offset[0] = sphere->x;
+    offset[1] = sphere->y;
+    offset[2] = sphere->z;
+    *entry = savedNear;
+    *exitPoint = savedFar;
+    if (hitCenter == NULL) goto done;
+    *hitCenter = savedCenter;
+done:
+    return 1;
+}
 
 /* Find the first loaded actor of this type that passes the spatial query. */
 s32 func_15081574(struct127 *origin, f32 forwardOffset, f32 radius,

@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Joint ray query - 2026-12-23
+
+[Note 3881](WORKING_NOTES/3881-game-joint-ray-query-20261223.md) covers the guarded match of func_1508114C in generated_AE1D0.c. All 5,825 converted functions and the complete US ROM match retail. Assembly remaining includes 178 Game, 47 Init and one Debugger routine.
+
 ## Actor response - 2026-12-23
 
 [Note 3880](WORKING_NOTES/3880-game-actor-response-20261223.md) covers the guarded match of func_1507D754 in game_A9D90.c. All 5,824 converted functions and the complete US ROM match retail. Assembly remaining includes 179 Game, 47 Init and one Debugger routine.
