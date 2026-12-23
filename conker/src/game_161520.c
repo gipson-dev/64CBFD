@@ -43,7 +43,6 @@ extern f32 D_800A486C, D_800A4870;
 
 /* Generated placeholder declarations. */
 s32 func_15134070(u8 *actor);
-s32 func_1513418C();
 s32 func_151342BC();
 void func_151347CC(struct102 *record, s32 *request, u8 command);
 s32 func_151349D0();
@@ -85,7 +84,7 @@ void func_151355B8(struct102 *arg0, s32 *arg1, u8 arg2);
 void func_15136A50(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 arg5);
 void *func_15167A68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5);
 f32 func_150ADA68(void);
-void func_15143134(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_15143134(f32 *, f32 *, u8 *);
 void func_100111C8(u16 arg0);
 void func_15145EA4(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3);
 s32 func_1513B0F8();
@@ -166,44 +165,49 @@ s32 func_1513416C(struct102 *arg0) {
     }
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_1513418C.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_1513418C.s")
-// void *func_1513418C(s32 arg0, s32 arg1 /* size/offset */, u8 arg2, s32 arg3) {
-//     void *sp24;
-//     s32 temp_v1;
-//     u8 temp_a0;
-//     void *temp_ret;
-//     void *temp_v0;
-//     struct127 *temp_v0_2;
-//
-//     temp_ret = func_15167A68(0x28, arg3, arg1 + 0x58, 1, arg2, 1);
-//     temp_v0 = temp_ret;
-//     if (temp_v0 == 0) {
-//         return NULL;
-//     }
-//     sp24 = temp_v0;
-//     memcpy(&temp_v0->unk10, arg0, 0x30); //, temp_v0);
-//     temp_a0 = temp_v0->unk3A;
-//     if ((temp_a0 & 2) != 0) {
-//         temp_v0_2 = temp_v0->unk1C;
-//         if ((temp_v0_2->unk0 == 0) || (temp_v0->unk18 != temp_v0_2->unk3B)) {
-//             func_1516972C(temp_v0);
-//             return NULL;
-//         }
-//         temp_v1 = temp_v0_2->unk1D4;
-//         if ((temp_v1 != 0) && ((temp_v0_2->unk74 & 0xF) != 0xF)) {
-//             sp24 = temp_v0;
-//             func_15143134(temp_v0->unk24, temp_v0->unk40, temp_v1 + (temp_v0->unk20 << 6), temp_v0);
-//         } else {
-//             temp_v0->unk3A = (u8) (temp_a0 | 8);
-//         }
-//     } else {
-//         temp_v0->unk3A = (u8) (temp_a0 | 0x18);
-//     }
-//     temp_ret->unk50 = 0.0f;
-//     temp_ret->unk4C = (f32) (1.0f / (2.0f * temp_ret->unk30));
-//     return temp_ret;
-// }
+typedef struct {
+    u8 header[0x10];
+    u8 data[8];
+    u8 ownerId, reserved19[3];
+    u8 *owner;
+    u8 matrixIndex, reserved21[3];
+    f32 offset[3], radius;
+    u8 reserved34[6], flags, reserved3B[5];
+    f32 position[3], inverseDiameter, elapsed;
+} Emitter1513418C;
+
+/* Copy the emitter descriptor and resolve its optional owner-relative origin. */
+void *func_1513418C(void *descriptor, s32 extraBytes, u8 slot, s32 context) {
+    Emitter1513418C *emitter;
+    u8 *owner;
+    u8 *matrices;
+
+    emitter = func_15167A68(0x28, context, extraBytes + 0x58, 1, slot, 1);
+    if (!emitter) {
+        return NULL;
+    }
+    memcpy((u8 *)emitter + 0x10, descriptor, 0x30);
+    if (emitter->flags & 2) {
+        owner = emitter->owner;
+        if (!*(s32 *)owner || emitter->ownerId != owner[0x3B]) {
+            func_1516972C((struct102 *)emitter);
+            return NULL;
+        }
+        matrices = *(u8 **)(owner + 0x1D4);
+        if (matrices && (owner[0x74] & 0xF) != 0xF) {
+            func_15143134(emitter->offset, emitter->position,
+                          (u8 *)((u32)matrices + (emitter->matrixIndex << 6)));
+        } else {
+            emitter->flags |= 8;
+        }
+    } else {
+        emitter->flags |= 0x18;
+    }
+    emitter->inverseDiameter = 1.0f / (emitter->radius + emitter->radius);
+    emitter->elapsed = 0.0f;
+    return emitter;
+}
+
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_151342BC.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_151342BC.s")
 s32 func_151346D0(s32 arg0, struct102 *arg1, s32 arg2) {
@@ -857,7 +861,7 @@ s32 func_151380B4(struct102 *arg0, s32 arg1, s32 arg2) {
     if ((*(u8*)((u8*)arg0 + 0x74) & 0xF) == 0xF) {
         return 0;
     }
-    func_15143134((arg1 << 4) + (s32)&D_800A3FD8, arg2, temp + 0x300, arg1);
+    func_15143134((f32 *)((arg1 << 4) + (s32)&D_800A3FD8), (f32 *)arg2, (u8 *)(temp + 0x300));
     return 1;
 }
 /* Actor-attached effect and positional sound packet. */

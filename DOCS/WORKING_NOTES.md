@@ -1,5 +1,9 @@
 # Working Notes
 
+## Emitter allocation - 2026-12-22
+
+[Note 3792](WORKING_NOTES/3792-game-emitter-allocation-20261222.md) records the compiler-only C match for func_1513418C in game_161520.c. All 5,742 converted functions and the complete US ROM match retail. The 309 assembly entries comprise 261 Game, 47 Init and one Debugger.
+
 ## Motion ring update - 2026-12-22
 
 [Note 3791](WORKING_NOTES/3791-game-motion-ring-20261222.md) records the guarded C match for func_150D8E4C in game/generated_105FC0.c. All 5,741 converted functions and the complete US ROM match retail. The 310 assembly entries comprise 262 Game, 47 Init and one Debugger.

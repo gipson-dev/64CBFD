@@ -1,0 +1,11 @@
+# Emitter allocation - 2026-12-22
+
+Eleven direct Game callers use func_1513418C. The retail scan found no aligned function pointer. The inputs are a descriptor, extra allocation size, slot byte and context. The allocator receives kind 0x28 and size 0x58 plus the requested extension. A failed allocation returns NULL. Otherwise the function copies 48 bytes to +0x10 using memcpy.
+
+Flag 2 selects an owner-relative emitter. A missing live marker or mismatched owner ID releases the allocation and returns NULL. With a usable matrix table, func_15143134 transforms the offset into the initial position. The fallback sets flag 8. Unattached emitters set bits 0x18. Successful paths clear elapsed time and store the reciprocal of the diameter.
+
+The matrix helper declaration now matches the three arguments defined in game_16EE20.c. The former fourth argument in func_151380B4 was unused. Its instructions and bindings remain identical. The new emitter uses 32-bit address arithmetic to match the retail matrix addition order. All 76 words and four calls match directly from C. The owner comparison included the separate func_15138BC0 translation unit. No guard rows changed.
+
+Raw and padded MIPS each passed 1,024 direct cases plus 128 per JAL site. The harness entered each caller at the JAL with controlled inputs, executed its delay slot and checked the result at the return address. The retail memcpy ran with controlled allocation, release and transform endpoints. Checks covered the entire base allocation, including untouched bytes. Native SDK32 tests passed 65,536 cases per profile at -O0 and -O2 and detected changes to allocation size, attachment flag and fallback flags. These tests exclude full caller execution and live rendering.
+
+The frozen 541-slot inventory has 309 assembly entries covering 250,688 bytes with 174 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,742 converted functions matched with zero address drift. Of these, 4,012 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.
