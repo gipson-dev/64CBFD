@@ -1,0 +1,9 @@
+# Owned object lookup - 2026-12-22
+
+func_15063C60 returns the first active entry in slots 0 through 24 of D_800CC2D0 with the requested id and the actor's one-based pool index in unk65. It returns NULL on a miss. Slot 25 can identify the owner but is outside the search range. The caller func_15065A5C uses the result in its throw handling at 0x1506A170 and 0x1506A388.
+
+Direct indexed array access reproduces the first slot check and six groups of four in the remaining loop. The default compiler emits all 137 instructions. IDO addresses the pool using D_800CC2D0 plus addends. Eight relocation guards map the four HI16/LO16 pairs to the original symbol names for slot 1, the loop end, id and unk65. The offsets are 0x32C, 0x4F4C, 4 and 0x65. All 14 relocations were resolved independently and raw and padded code matched retail before execution. The guards do not change linked instructions.
+
+The guest test ran 4,096 pool configurations through direct entry and both retail JALs with controlled arguments and actual delay slots. The checks covered inactive records, type and owner mismatches, multiple valid objects, type 256, the excluded final slot and pool immutability. The full dispatcher was not executed. SDK32 passed 65,536 cases at each of -O0 and -O2 with undefined behavior traps. Both profiles caught mutations of the slot bound, ownership index and type comparison.
+
+The frozen 541-slot inventory has 330 assembly entries covering 260,232 bytes with 195 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,721 converted functions matched with zero address drift. Of these, 4,004 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

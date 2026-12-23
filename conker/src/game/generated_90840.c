@@ -172,7 +172,18 @@ void func_15063B64(struct127 *actor) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063C60.s")
+/* Find the first active object of the requested type owned by this actor. */
+struct127 *func_15063C60(struct127 *actor, s32 type) {
+    s32 i;
+
+    for (i = 0; i < 25; i++) {
+        if (D_800CC2D0[i].interaction_state && D_800CC2D0[i].id == type &&
+            D_800CC2D0[i].unk65 == (actor - D_800CC2D0) + 1) {
+            return &D_800CC2D0[i];
+        }
+    }
+    return NULL;
+}
 
 /* Request a grounded animation clip, returning 999 when the transition is blocked. */
 s32 func_15063E84(struct127 *actor, u16 clip, u16 options, s32 command, u32 flags) {
@@ -531,7 +542,6 @@ s32 func_151D4668(u8 *arg0);
 void func_151D4D58(u8 *arg0);
 s32 func_151F2CDC(void);
 
-struct127 *func_15063C60(struct127 *,s32);
 void func_15073FA0(void);
 void func_150D8B88(struct127 *);
 void func_150FC438(void *,struct127 *,u8,u8);
