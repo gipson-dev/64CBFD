@@ -93749,3 +93749,18 @@ game_2062D0,func_151DA368,0x230,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS
 game_2062D0,func_151DA368,0x234,0xC42A0008,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB490,Bind surface animation literal to its verified retail slot,,,false
 game_2062D0,func_151DA368,0x24C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB494,Bind surface animation literal to its verified retail slot,,,false
 game_2062D0,func_151DA368,0x254,0xC42A000C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB494,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DB5D0,0x174,0x87A400DE,0x87A300DE,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x1A0,0x14820004,0x14620004,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x1B4,0xA7A4005A,0xA7A3005A,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x25C,0x14820004,0x14620004,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x270,0xA7A40072,0xA7A30072,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x298,0xAFA90028,0xAFA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
+game_2062D0,func_151DB5D0,0x2A0,0x87A400DE,0x87A300DE,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2A8,0x8FA90028,0x8FA90020,-,-,Preserve paired random flag spill and reload at retail stack offset,,,false
+game_2062D0,func_151DB5D0,0x2B0,0x24030040,0x24080040,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2B4,0x00001825,0x00004025,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2BC,0x14810003,0x14610003,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2C8,0x00004025,0x00001825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2CC,0x24080001,0x24030001,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2E4,0x0048C825,0x0043C825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_2062D0,func_151DB5D0,0x2EC,0x01836825,0x01886825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false

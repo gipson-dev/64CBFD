@@ -1,5 +1,9 @@
 # Update Log
 
+## Oscillating particle - 2026-12-23
+
+[Note 3842](WORKING_NOTES/3842-game-oscillating-particle-20261223.md) covers the guarded match of func_151DB5D0 and the conversion of all 62 functions in game_2062D0.c. All 5,791 converted functions and the complete US ROM match retail. Assembly remaining includes 212 Game, 47 Init and one Debugger routine.
+
 ## Surface animation update - 2026-12-23
 
 [Note 3841](WORKING_NOTES/3841-game-surface-animation-update-20261223.md) covers the guarded match of func_151DA368 through callback 14. All 5,790 converted functions and the complete US ROM match retail. Assembly remaining includes 213 Game, 47 Init and one Debugger routine.

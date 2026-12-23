@@ -531,7 +531,6 @@ void func_151D9B8C(u8 selector, f32 size, u8 alpha, s32 surface, struct17 *point
         }
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151D9EB0.s. */
 void func_151D9EB0(u8 *owner) {
     u8 *record;
     u32 value;
@@ -730,7 +729,6 @@ s32 func_151DA6A8(u8 *actor) {
     }
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA6F8.s. */
 u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     u8 mode, f32 time, s32 requestSelector, u8 opaque, f32 first, f32 second,
     u8 fade, u8 selector, s32 extraBytes, s16 firstValue, s16 secondValue,
@@ -1067,16 +1065,121 @@ void func_151DB4CC(struct218 *arg0) {
     arg0->unk19 = (func_150ADA20() % 56U) + 200;
     arg0->unk1A = (func_150ADA20() % 56U) + 200;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DB5D0.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DB5D0.s")
 typedef struct {
     u8 flags, retained01[3];
     f32 damping;
     u8 phaseX, phaseY, phaseZ, speedX, speedY, speedZ;
     u8 retained0E[2];
-    f32 amplitudeX, amplitudeY, amplitudeZ;
+    struct17 amplitude;
 } OscillationParams2062D0;
+
+extern void (*D_8008FD38[])(struct218 *);
+extern f32 D_800AB4B4, D_800AB4B8, D_800AB4BC;
+
+/* Apply the selected colors and attach the three-axis oscillation state. */
+void *func_151DB5D0(u8 selector, const struct17 *point, const struct17 *velocity, f32 size,
+                    f32 scale, f32 damping, f32 change, s16 lifetime, u8 alpha,
+                    s16 fadeTime, s16 fadeStep, u8 oscillate, u8 channel, s32 context) {
+    SprayParticle p;
+    u8 *created;
+    OscillationParams2062D0 extra;
+
+    u8 motionBit, dampingBit, second, timed;
+    s32 first;
+
+    motionBit = oscillate ? 1 : 0;
+    dampingBit = damping == 1.0f ? 0 : 2;
+    extra.flags = dampingBit | motionBit;
+    extra.damping = damping;
+    extra.phaseX = 0;
+    extra.phaseY = 0;
+    extra.phaseZ = 0;
+    if (oscillate) {
+        extra.speedX = (u32)func_150ADA20() % 7 - 3;
+        extra.speedY = (u32)func_150ADA20() % 7 - 3;
+        extra.speedZ = (u32)func_150ADA20() % 7 - 3;
+        extra.amplitude.unk0 = (func_150ADA68() * D_800AB4B4 + D_800AB4B4) * size;
+        extra.amplitude.unk4 = (func_150ADA68() * D_800AB4B8 + D_800AB4B8) * size;
+        extra.amplitude.unk8 = (func_150ADA68() * D_800AB4BC + D_800AB4BC) * size;
+    } else {
+        extra.speedX = 0;
+        extra.speedY = 0;
+        extra.speedZ = 0;
+#if defined(__sgi) && !defined(__GNUC__)
+        extra.amplitude = *(struct17 *)&D_800A5480;
+#else
+        extra.amplitude.unk0 = extra.amplitude.unk4 = extra.amplitude.unk8 = 0.0f;
+#endif
+    }
+#if defined(__sgi) && !defined(__GNUC__)
+    D_8008FD38[selector]((struct218 *)&p);
+#else
+    {
+        struct218 colors;
+        D_8008FD38[selector](&colors);
+        memcpy(p.color, &colors.unk14, 3);
+        memcpy(p.color + 4, &colors.unk18, 3);
+    }
+#endif
+    p.style = 108;
+    p.mode = 0x5103;
+    p.flags = 0x200005;
+    p.field04 = 0x9F0600;
+    if (lifetime == -1) {
+        p.lifetime = 300;
+    } else {
+        p.lifetime = lifetime;
+    }
+    p.field0C = 0;
+    p.field10 = 0;
+    p.color[3] = 255;
+    p.color[7] = alpha;
+    p.color[8] = 255;
+    p.height = size;
+    p.width = size;
+#if defined(__sgi) && !defined(__GNUC__)
+    p.position = *(const TrailPosition151DA6F8 *)point;
+    p.velocity = *(TrailPosition151DA6F8 *)&D_800A5480;
+    p.acceleration = *(const TrailPosition151DA6F8 *)velocity;
+#else
+    memcpy(&p.position, point, sizeof(p.position));
+    p.velocity.x = p.velocity.y = p.velocity.z = 0.0f;
+    memcpy(&p.acceleration, velocity, sizeof(p.acceleration));
+#endif
+    p.field54 = change;
+    p.field1E = fadeTime;
+    p.field20 = fadeStep;
+    if (lifetime == -1) {
+        p.field22 = 1;
+    } else {
+        p.field22 = lifetime;
+    }
+    p.scale = scale;
+    first = (func_150ADA20() & 1) ? 0x80 : 0;
+    second = (func_150ADA20() & 1) ? 0x40 : 0;
+    timed = lifetime == -1 ? 0 : 1;
+    /* Preserve IDO's individual flag operations and draw order. */
+    p.renderFlags = 0x800000 | (0x40000 | (0x8000 | (0x4000 | (0x800 | (0x400 | (0x200 |
+                    (first |
+                    (second | (2 | (4 | (timed |
+                    (oscillate ? 0x1000 : 0))))))))))));
+    p.callbacks[0] = 8;
+    p.callbacks[1] = 6;
+    p.callbacks[2] = 5;
+    p.callbacks[3] = -1;
+    p.callbacks[4] = -1;
+    p.callbacks[5] = 0;
+    p.field5C = 0;
+    p.opacity = 255;
+    p.limit = 1000;
+    p.range = 1000.0f;
+    created = func_15130280(&p, 1, NULL, sizeof(extra), channel, context);
+    if (created) {
+        memcpy(created + 0xA8, &extra, sizeof(extra));
+    }
+    return created;
+}
+
 typedef struct {
     u8 retained00[0x4C];
     f32 offsetX, offsetY, offsetZ;
@@ -1098,9 +1201,9 @@ s32 func_151DB97C(OscillatingEffect2062D0 *effect, s32 context) {
         x = func_151423D8((u8)(params->phaseX - 64));
         y = func_151423D8((u8)(params->phaseY - 64));
         z = func_151423D8((u8)(params->phaseZ - 64));
-        effect->offsetX = params->amplitudeX * x;
-        effect->offsetY = params->amplitudeY * y;
-        effect->offsetZ = params->amplitudeZ * z;
+        effect->offsetX = params->amplitude.unk0 * x;
+        effect->offsetY = params->amplitude.unk4 * y;
+        effect->offsetZ = params->amplitude.unk8 * z;
     }
     return 1;
 }
