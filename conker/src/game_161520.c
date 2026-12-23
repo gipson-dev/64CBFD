@@ -53,7 +53,6 @@ s32 func_15135DD0();
 s32 func_15136404();
 void *func_15136698(f32, f32, u8, u8, s16, s16 *, Position161520 *, s32, s32, u8, s32);
 s32 func_15136918();
-s32 func_15136AE4();
 void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 reduced, u8 channel, s32 context);
 s32 func_15136F50();
 s32 func_15137610();
@@ -654,9 +653,36 @@ void func_15136A50(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 arg5) {
     sp.unk19 = -1;
     func_15134908(&sp, 0, arg4, arg5);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136AE4.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136AE4.s")
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                    f32, f32, u8, s32, u8, u8, u8, s32);
+
+extern f32 D_800A4624, D_800A4628, D_800A462C;
+
+/* Emit at the sampled point with velocity opposite the emitter's displacement. */
+void func_15136AE4(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *emitter) {
+    Position161520 position;
+    f32 velocity[3];
+    f32 speed;
+    f32 scale;
+    u32 alpha, lifetime;
+    f32 angle;
+
+    position.x = x;
+    position.y = y;
+    position.z = z;
+    speed = (func_150ADA68() * 112.0f + 247.0f) * D_800A4624;
+    velocity[0] = -dx * speed;
+    velocity[1] = -dy * speed;
+    velocity[2] = -dz * speed;
+    angle = func_150ADA68();
+    lifetime = (u32)func_150ADA20();
+    alpha = (u32)func_150ADA20();
+    scale = func_150ADA68();
+    func_151D9014(&position, velocity, 0, angle * D_800A4628 + D_800A462C,
+                  lifetime % 16U + 25, alpha % 101U + 155, scale * 119.0f + 129.0f,
+                  0, 1.0f, 1.0f, 1, 0, 1, 0, emitter[0xC], emitter[1]);
+}
+
 extern s32 *D_80089A20[];
 extern s32 D_800A3F14[], D_800A3F64[], D_800A3FF8, D_800A40C8, D_800A40F8;
 extern f32 D_800A3C30[], D_800A4630;
@@ -832,9 +858,6 @@ s32 func_15137E10(struct102 *arg0) {
     arg0->unk74 = (func_150ADA68() * 50.0f + 580.0f) * D_800A4828;
     return 1;
 }
-void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
-                    f32, f32, u8, s32, u8, u8, u8, s32);
-
 /* Interpolate the trail sample and submit the variant with mode 0. */
 void func_15137E60(Position161520 *position, Position161520 *direction, Position161520 *positionStep,
                    Position161520 *directionStep, f32 time, Trail161520 *trail) {

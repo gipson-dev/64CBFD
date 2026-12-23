@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Reverse spray callback - 2026-12-22
+
+[Note 3793](WORKING_NOTES/3793-game-reverse-spray-20261222.md) records the compiler-only C match for func_15136AE4 in game_161520.c. All 5,743 converted functions and the complete US ROM match retail. The 308 assembly entries comprise 260 Game, 47 Init and one Debugger.
+
 ## Emitter allocation - 2026-12-22
 
 [Note 3792](WORKING_NOTES/3792-game-emitter-allocation-20261222.md) records the compiler-only C match for func_1513418C in game_161520.c. All 5,742 converted functions and the complete US ROM match retail. The 309 assembly entries comprise 261 Game, 47 Init and one Debugger.
