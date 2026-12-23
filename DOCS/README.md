@@ -1,5 +1,9 @@
 # Documentation
 
+## Camera-facing trail renderer - 2026-12-23
+
+[Note 3918](WORKING_NOTES/3918-game-trail-renderer-20261223.md) covers the guarded C match of func_150D4300. All 5,863 converted functions and the full US ROM match retail. Assembly remaining includes 140 Game, 47 Init and one Debugger routine.
+
 ## Trail length clipping and taper - 2026-12-23
 
 [Note 3917](WORKING_NOTES/3917-game-trail-clipping-20261223.md) covers the guarded C match of func_150D3FD4. All 5,862 converted functions and the full US ROM match retail. Assembly remaining includes 141 Game, 47 Init and one Debugger routine.

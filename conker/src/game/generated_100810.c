@@ -434,7 +434,139 @@ s32 func_150D3FD4(u8 *raw) {
 }
 #undef TRAIL
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D4300.s")
+extern u8 D_80091100[];
+extern u32 D_800A4AC8[][2], D_800D2C9C;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+Gfx *func_15142E24(Gfx *, u8 *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+f32 sqrtf(f32);
+#pragma intrinsic (sqrtf)
+
+/* Emit the two edges and center of one camera-facing trail section.
+ * Truncate the center and offset separately before combining them. */
+#define TRAIL_SECTION(point, width) do { \
+    s32 x, dx, y, z, dy, dz; \
+    tangent.unk0 = newer.unk0 - older.unk0; \
+    tangent.unk4 = newer.unk4 - older.unk4; \
+    tangent.unk8 = newer.unk8 - older.unk8; \
+    sight.unk0 = (point).unk0 - eye[0]; \
+    sight.unk4 = (point).unk4 - eye[1]; \
+    sight.unk8 = (point).unk8 - eye[2]; \
+    side.unk0 = tangent.unk4 * sight.unk8 - sight.unk4 * tangent.unk8; \
+    side.unk4 = tangent.unk8 * sight.unk0 - sight.unk8 * tangent.unk0; \
+    side.unk8 = tangent.unk0 * sight.unk4 - sight.unk0 * tangent.unk4; \
+    lengthSq = side.unk0 * side.unk0 + side.unk4 * side.unk4 + side.unk8 * side.unk8; \
+    if (lengthSq != 0.0f) { \
+        factor = (width) / sqrtf(lengthSq); \
+        side.unk0 *= factor; \
+        side.unk4 *= factor; \
+        side.unk8 *= factor; \
+    } else { \
+        side.unk8 = side.unk4 = side.unk0 = 0.0f; \
+    } \
+    x = (s32)(point).unk0; \
+    dx = (s32)side.unk0; \
+    y = (s32)(point).unk4; \
+    z = (s32)(point).unk8; \
+    dy = (s32)side.unk4; \
+    dz = (s32)side.unk8; \
+    cursor->v.ob[0] = x + dx; \
+    cursor->v.ob[1] = y + dy; \
+    cursor->v.ob[2] = z + dz; \
+    cursor++; \
+    cursor->v.ob[0] = x; \
+    cursor->v.ob[1] = y; \
+    cursor->v.ob[2] = z; \
+    cursor++; \
+    cursor->v.ob[0] = x - dx; \
+    cursor->v.ob[1] = y - dy; \
+    cursor->v.ob[2] = z - dz; \
+    cursor++; \
+} while (0)
+
+/* Slot 13 of D_8008A2A4. Walk backward through the clipped trail ring. */
+u8 *func_150D4300(u8 *raw, u8 *commands, s16 view) {
+#define TRAIL ((LinkTrail150D3A68 *)raw)
+    LinkedPair150D3360 *links;
+    struct17 older, newer;
+    s32 index, next;
+    f32 *eye;
+    struct17 tangent, sight, side;
+    f32 factor, lengthSq;
+    u8 sync;
+    f32 oldWidth, newWidth;
+    LinkSample150D3A68 *samples;
+    Vtx *cursor;
+    u8 created;
+
+    if (TRAIL->count < 2) return commands;
+    links = TRAIL->links;
+    samples = TRAIL->samples;
+    if (!links->actor->unk1D4 || (links->actor->unk74 & 15) == 15) return commands;
+    func_151D5D60(raw + 0x84, view, (TRAIL->capacity + 5) * 3 * sizeof(Vtx), &cursor, &created);
+    /* Initialize the texture coordinates in both halves on first use. */
+    if (created) {
+        Vtx *v = ((Vtx **)(raw + 0x84))[view];
+        s32 i;
+        for (i = 0; i < TRAIL->capacity * 2 + 10; i++, v += 3) {
+            v[0].v.tc[0] = 5;
+            v[0].v.tc[1] = 0;
+            v[0].v.flag = 0;
+            v[1].v.tc[0] = 4090;
+            v[1].v.tc[1] = 0;
+            v[1].v.flag = 0;
+            v[2].v.tc[0] = 8100;
+            v[2].v.tc[1] = 0;
+            v[2].v.flag = 0;
+        }
+    }
+
+    eye = func_15144B34(view);
+    sync = 1;
+    commands = (u8 *)func_15142E24((Gfx *)commands, D_80091100, 0, 0, 0, 0, 120, 0, NULL, &sync, 62);
+    commands = (u8 *)func_15142C10((Gfx *)commands, 255, 255, 255, 255, &sync);
+    commands = (u8 *)func_15142B7C((Gfx *)commands, 0x200005, 0x1F0600);
+    commands = (u8 *)func_1513F4E4((Gfx *)commands, 0x55, &sync);
+    commands = (u8 *)func_15142FBC((Gfx *)commands, D_800D2C9C | 0x80000 | 0x2CA0, D_800A4AC8[3][0] | D_800A4AC8[3][1], &sync);
+
+    index = TRAIL->tail - 1;
+    if (index < 0) index = TRAIL->capacity - 1;
+    next = index - 1;
+    if (next < 0) next = TRAIL->capacity - 1;
+    newer = samples[index].position;
+    newWidth = samples[index].scale;
+    older = samples[next].position;
+    oldWidth = samples[next].scale;
+    TRAIL_SECTION(newer, newWidth);
+    do {
+        Gfx *packet;
+        /* Reuse the preceding three vertices for the other end of the strip. */
+        TRAIL_SECTION(older, oldWidth);
+        packet = (Gfx *)commands;
+        commands += sizeof(Gfx);
+        gSPVertex(packet, cursor - 6, 6, 0);
+        packet = (Gfx *)commands;
+        commands += sizeof(Gfx);
+        gSP2Triangles(packet, 0, 1, 3, 0, 1, 4, 3, 0);
+        packet = (Gfx *)commands;
+        commands += sizeof(Gfx);
+        gSP2Triangles(packet, 2, 1, 5, 0, 1, 4, 5, 0);
+        index = next;
+        if (--next < 0) next = TRAIL->capacity - 1;
+        if (index != TRAIL->head) {
+            newer = samples[index].position;
+            older = samples[next].position;
+            oldWidth = samples[next].scale;
+        }
+    } while (index != TRAIL->head);
+    return commands;
+#undef TRAIL
+}
+#undef TRAIL_SECTION
 
 void func_1516972C(struct102 *);
 
