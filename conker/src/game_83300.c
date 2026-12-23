@@ -58,7 +58,6 @@ void func_150619A8(void);
 void func_15061B4C(void);
 s32 func_150623F4(struct127 *);
 void func_150626EC(struct127 *, s32);
-s32 func_15062800();
 void func_15062D10(s32, s32, s32, s32, s32, s32);
 void func_15062E24(s32, s32, s32, s32, s32, s32, s32);
 void func_15062FC0(struct127 *, s32, s32, s32, s32, s32, u32, u32);
@@ -3884,8 +3883,64 @@ void func_150627D4(struct127 *arg0) {
     func_1503B840(arg0);
     func_15039CC8(arg0);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_15062800.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15062800.s")
+void func_15033EC4(s32, s32);
+
+/* Exchange the actor records while keeping each slot's identity and 0x144 pointer. */
+void func_15062800(struct127 *src, struct127 *dst) {
+    u32 dstSlot;
+    u32 srcSlot;
+    struct127 saved;
+    s32 i;
+    struct129 *slotData;
+
+    func_15146508(src, dst);
+    bcopy(dst, &saved, sizeof(saved));
+    bcopy(src, dst, sizeof(saved));
+    bcopy(&saved, src, sizeof(saved));
+
+    dstSlot = dst - D_800CC2D0;
+    dst->unk127 = dstSlot;
+    dst->unique_id = dstSlot + 1;
+    dst->unk13F = dstSlot;
+    dst->camera = &D_800DBFF0[dstSlot];
+    srcSlot = src - D_800CC2D0;
+    src->unk127 = srcSlot;
+    src->unique_id = srcSlot + 1;
+    src->unk13F = srcSlot;
+    src->camera = NULL;
+
+    slotData = src->unk144;
+    src->unk144 = dst->unk144;
+    dst->unk144 = slotData;
+    D_800DBFF0[dstSlot].unk3D4 = (struct127 *)dst->unk31C;
+    ((u8 *)dst->unk31C)[0x197] = 0;
+    func_15033EC4(dst->unique_id, src->unique_id);
+    if (*(struct102 **)dst->pad2D4) {
+        func_1516972C(*(struct102 **)dst->pad2D4);
+        *(struct102 **)dst->pad2D4 = NULL;
+    }
+    if (*(struct102 **)src->pad2D4) {
+        func_1516972C(*(struct102 **)src->pad2D4);
+        *(struct102 **)src->pad2D4 = NULL;
+    }
+    func_150615DC(dst);
+    for (i = 0; i < 25; i++) {
+        if ((u32)i != dstSlot && (u32)i != srcSlot && D_800CC2D0[i].interaction_state) {
+            s32 target = D_800CC2D0[i].unk65;
+            if (target) {
+                target--;
+                if ((u32)target == dstSlot) D_800CC2D0[i].unk65 = srcSlot + 1;
+                else if ((u32)target == srcSlot) D_800CC2D0[i].unk65 = dstSlot + 1;
+            }
+        }
+    }
+    if (dst->unk13C >= 100) {
+        u8 linked = dst->unk13C - 100;
+        D_800CC2D0[linked].unk13D = dstSlot + 100;
+    }
+    func_150627D4(dst);
+}
+
 void func_15062AC4(struct127 *arg0) {
     if (arg0->unkE6 && arg0->unkE4) {
         f32 tmp = arg0->unkE4;

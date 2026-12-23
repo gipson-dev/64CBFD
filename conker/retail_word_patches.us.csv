@@ -94361,3 +94361,50 @@ game_83300,func_1505E650,0x0FC,0x94A30000,0x94A20000,-,-,Preserve actor animatio
 game_83300,func_1505E650,0x100,0x10C3001A,0x10C2001A,-,-,Preserve actor animation register allocation and entry address operand order,,,false
 game_83300,func_1505E650,0x104,0x28617530,0x28417530,-,-,Preserve actor animation register allocation and entry address operand order,,,false
 game_83300,func_1505E650,0x14C,0xAFA80014,0xAFA30014,-,-,Preserve actor animation register allocation and entry address operand order,,,false
+game_83300,func_15062800,0x070,0x00071080,0x00071880,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x078,0x00471021,0x00671821,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x084,0x00021080,0x00031880,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x098,0x00471023,0x00671823,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x0A0,0x00021080,0x00031880,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x0A4,0x00471021,0x00671821,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x0A8,0x00021140,0x00031940,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x0AC,0x004FC021,0x006FC021,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x0D0,0x8E030144,0x8E020144,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x0FC,0xAE230144,0xAE220144,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x12C,0x01E2C021,0x01E3C021,-,-,Exchange slot data and camera offset registers,,,false
+game_83300,func_15062800,0x144,0xAFAA0024,0xAFAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x148,0xAFA9002C,0xAFA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x14C,0xAFA70030,0xAFA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x154,0xAFA60028,0xAFA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x15C,0x8FA60028,0x8FA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x160,0x8FA70030,0x8FA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x164,0x8FA9002C,0x8FA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x16C,0x8FAA0024,0x8FAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x170,0xAFA60028,0xAFA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x174,0xAFA70030,0xAFA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x178,0xAFA9002C,0xAFA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x180,0xAFAA0024,0xAFAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x184,0x8FA60028,0x8FA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x188,0x8FA70030,0x8FA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x18C,0x8FA9002C,0x8FA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x190,0x8FAA0024,0x8FAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1A4,0xAFA60028,0xAFA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1A8,0xAFA70030,0xAFA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1AC,0xAFA9002C,0xAFA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1B4,0xAFAA0024,0xAFAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1B8,0x8FA60028,0x8FA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1BC,0x8FA70030,0x8FA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1C0,0x8FA9002C,0x8FA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1C4,0x8FAA0024,0x8FAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1D0,0xAFA60028,0xAFA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1D4,0xAFA70030,0xAFA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1D8,0xAFA9002C,0xAFA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1E0,0xAFAA0024,0xAFAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1EC,0x8FA60028,0x8FA60030,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1F0,0x8FA70030,0x8FA7002C,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1F4,0x8FA9002C,0x8FA90024,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x1F8,0x8FAA0024,0x8FAA0020,-,-,Restore actor slot and unique ID spill offsets across helper calls,,,false
+game_83300,func_15062800,0x200,0x24080019,0x2408032C,-,-,Restore loop constant load order and allocation,,,false
+game_83300,func_15062800,0x204,0x2405032C,0x24050019,-,-,Restore loop constant load order and allocation,,,false
+game_83300,func_15062800,0x218,0x00850019,0x00880019,-,-,Exchange actor stride and loop bound registers,,,false
+game_83300,func_15062800,0x25C,0x1488FFEA,0x1485FFEA,-,-,Exchange actor stride and loop bound registers,,,false

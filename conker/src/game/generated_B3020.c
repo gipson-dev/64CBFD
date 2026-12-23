@@ -4140,7 +4140,8 @@ extern s32 D_800D2E48;
 extern s8 D_8008FD94;
 s32 func_150859AC(s16, s16);
 void func_15085710(s16 slot, s16 field, s32 value);
-void func_15062800(u8 *, u8 *);
+struct struct127;
+void func_15062800(struct struct127 *, struct struct127 *);
 u8 *func_1509B570(s32);
 void func_15128774(u8 *, u8 *);
 
@@ -4193,7 +4194,8 @@ s32 func_1508E89C(s32 destinationSlot, s32 sourceSlot) {
             ((s32 *)((u8 *)D_800D23B0 + 0x16C0))[sourceSlot];
         destination = ((SlotTransferActor *)D_800CC2D0)[destinationSlot].bytes;
         savedHalfword = *(s16 *)(*(u8 **)(destination + 0x31C) + 0x1AA);
-        func_15062800(((SlotTransferActor *)D_800CC2D0)[sourceSlot].bytes, destination);
+        func_15062800((struct struct127 *)((SlotTransferActor *)D_800CC2D0)[sourceSlot].bytes,
+                      (struct struct127 *)destination);
         if (D_800BE9F0 == 0x3F && destination[0x13C] >= 100) {
             linkedSlot = destination[0x13C] - 100;
             script = func_1509B570(D_800D2E48);
