@@ -42,8 +42,7 @@ void func_151D9EB0(u8 *owner);
 s32 func_151DA368();
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
     f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
-s32 func_151DA938();
-s32 func_151DAB58();
+void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
 Vtx *func_151DAE28(u8 *, s16);
 s32 func_151DB5D0();
 void func_151DBAA8(struct17 *, s32, u8, u8, s32);
@@ -359,18 +358,44 @@ u8 *func_151DA6F8(void *position, void *velocity, f32 scale, s16 duration,
     }
     return created;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA938.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA938.s")
 typedef struct {
     f32 x, y, z, velocityY, reserved;
 } Sample2062D0;
 
 typedef struct {
-    f32 scale;
-    u8 reserved04[0x17], alpha, reserved1C[4], state, reserved21[0x2B];
-    f32 multiplier;
+    f32 scale, multiplier;
     u8 mode;
+} ImpactVariant151DA938;
+
+typedef struct {
+    f32 scale;
+    u8 reserved04[0x17], alpha, reserved1C[4], state, reserved21[0x27];
+    ImpactVariant151DA938 variant;
 } Impact2062D0;
+
+extern f32 D_800AB49C;
+
+/* Select one of two impact effects two units above the contact plane. */
+s32 func_151DA938(u8 *actor, f32 prevX, f32 prevY, f32 prevZ, f32 height, void *contact) {
+    Impact2062D0 *impact = *(Impact2062D0 **)(actor + 0x98);
+    Sample2062D0 *samples = *(Sample2062D0 **)(actor + 0x94);
+    struct17 point;
+    ImpactVariant151DA938 *variant;
+
+    point.unk0 = samples[*(s8 *)(actor + 0x2D)].x;
+    point.unk4 = height + 2.0f;
+    point.unk8 = samples[*(s8 *)(actor + 0x2D)].z;
+    variant = &impact->variant;
+    if (func_150ADA20() & 1) {
+        func_151D9B8C(variant->mode, impact->scale * 3.0f * variant->scale,
+                      impact->alpha, (s32)contact, &point, 100, 0, 1, 0, actor[0xC], actor[1]);
+    } else {
+        func_151DAB58(variant->mode, impact->scale * D_800AB49C * variant->scale,
+                      impact->alpha, &point, 1, actor[0xC], actor[1]);
+    }
+    impact->state = 4;
+    return 1;
+}
 
 /* Use the active sample's horizontal position and the contact height. */
 s32 func_151DAA88(u8 *actor, f32 prevX, f32 prevY, f32 prevZ, f32 height, void *contact) {
@@ -381,7 +406,7 @@ s32 func_151DAA88(u8 *actor, f32 prevX, f32 prevY, f32 prevZ, f32 height, void *
     point[0] = samples[*(s8 *)(actor + 0x2D)].x;
     point[1] = height;
     point[2] = samples[*(s8 *)(actor + 0x2D)].z;
-    func_151D9FC0(impact->mode, impact->scale * 11.0f * impact->multiplier,
+    func_151D9FC0(impact->variant.mode, impact->scale * 11.0f * impact->variant.multiplier,
                   impact->alpha, (s32)contact, point, actor[0xC], actor[1]);
     impact->state = 4;
     return 1;

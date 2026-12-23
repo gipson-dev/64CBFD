@@ -1,5 +1,9 @@
 # Documentation
 
+## Impact variant selection - 2026-12-22
+
+[Note 3789](WORKING_NOTES/3789-game-impact-variant-20261222.md) records the compiler-only C match for func_151DA938 in game_2062D0.c. All 5,739 converted functions and the complete US ROM match retail. The 312 assembly entries comprise 264 Game, 47 Init and one Debugger.
+
 ## Descending floor contact - 2026-12-22
 
 [Note 3788](WORKING_NOTES/3788-game-descending-floor-20261222.md) records the guarded C match for func_15133894 in generated_15F680.c. All 5,738 converted functions and the complete US ROM match retail. The 313 assembly entries comprise 265 Game, 47 Init and one Debugger.
