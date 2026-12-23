@@ -53,7 +53,7 @@ void func_1506B634(u8 choiceCount);
 void func_1506BCC8(void);
 void func_1506BF5C(void);
 void func_1506C32C(void);
-s32 func_1506CE6C();
+void func_1506CE6C(void);
 s32 func_1506D2E8();
 void func_1506D958(void);
 void func_1506DE84(void);
@@ -667,9 +667,135 @@ void func_1506C43C(void) {
 
 /* Original projectile constructor; preserve both retail jump tables. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506C460.s")
-// requires jump table
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506CE6C.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506CE6C.s")
+extern f32 D_80099CD8, D_80099CDC, D_80099CE0, D_80099CE4;
+extern f32 D_80099D30, D_80099D34, D_80099D38, D_80099D3C, D_80099D40;
+extern struct126 *D_800CC5EC;
+void func_15145974(struct17 *, f32 *, f32 *);
+
+/* Animation event 11 and command 61 share this launch calculation. */
+void func_1506CE6C(void) {
+    s32 angle;
+    s32 command;
+    f32 pitch = 45.0f;
+    f32 yaw;
+    f32 speed = D_80099CD8;
+    f32 offset = 0.0f;
+    f32 horizontal;
+    f32 vertical;
+    f32 scale = 0.5f;
+    f32 unused;
+    s32 joint;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 heading;
+    f32 elevation;
+    s32 flag;
+    s32 variant = 0;
+    struct17 *origin;
+    struct17 position;
+    f32 *matrix;
+
+    yaw = (D_800D154C->unk7A + 0x4000) * (360.0f / 65536.0f);
+    command = D_800D1580;
+    joint = -1;
+    flag = 0;
+    origin = NULL;
+    if (command == 5 || command == 9 || command == 10) {
+        joint = 3;
+    }
+    if (joint != -1) {
+        if (D_800D154C->unk1D4) {
+            matrix = (f32 *)D_800D154C->unk1D4 + joint * 16;
+            func_150A7960(matrix, 0.0f, 0.0f, 1.0f, &x, &y, &z);
+            x -= matrix[12];
+            y -= matrix[13];
+            z -= matrix[14];
+            heading = func_150484A0(x, z);
+            elevation = func_150484A0(y, sqrtf(x * x + z * z));
+            elevation *= D_80099CDC;
+            heading *= D_80099CDC;
+            if (heading > 180.0f) {
+                heading -= 360.0f;
+            }
+            if (elevation > 180.0f) {
+                elevation -= 360.0f;
+            }
+            yaw = heading;
+            pitch = elevation;
+        }
+    } else if (D_800D154C->camera && D_800D154C->camera->unk2C == 0x100) {
+        pitch = D_800D154C->camera->unk780;
+        elevation = pitch;
+        if (pitch < 0.0f) {
+            elevation = pitch * -0.5f + pitch * D_80099CE0 + 7.0f;
+        } else {
+            elevation = elevation * -0.5f + (60.0f - elevation) * D_80099CE4;
+        }
+        pitch = elevation * 1.40625f;
+    } else {
+        pitch = -D_800D154C->unk1D1;
+    }
+
+    /* Keep the incoming pitch separate from the address passed by command 3. */
+    elevation = pitch;
+    switch (command) {
+    case 2:
+    case 11:
+    case 12:
+    case 18:
+        pitch = elevation;
+        flag = 1;
+        break;
+    case 15:
+        pitch = elevation * D_80099D30 + 7.0f;
+        offset = D_80099D34;
+        break;
+    case 1:
+        pitch = elevation;
+        offset = D_80099D38;
+        break;
+    case 3:
+        speed = 500.0f;
+        /* The direction at 0xE8 follows the launch origin at 0xDC. */
+        func_15145974((struct17 *)&D_800CC5EC->pad98[0x50], &yaw, &pitch);
+        position.unk0 = *(f32 *)&D_800CC5EC->pad98[0x44];
+        position.unk4 = *(f32 *)&D_800CC5EC->pad98[0x48];
+        position.unk8 = *(f32 *)&D_800CC5EC->pad98[0x4C];
+        origin = &position;
+        pitch = -pitch;
+        flag = 1;
+        break;
+    case 6:
+        speed = 500.0f;
+        pitch = 0.0f;
+        flag = 1;
+        break;
+    case 17:
+        speed = 150.0f;
+        pitch = 0.0f;
+        variant = 48;
+        break;
+    case 4:
+        pitch = elevation;
+        speed = 250.0f;
+        break;
+    case 5:
+    case 9:
+    case 10:
+        pitch = elevation;
+        offset = 5.0f;
+        speed = D_80099D3C;
+        scale = 1.5f;
+        flag = 1;
+        break;
+    }
+    angle = pitch * D_80099D40;
+    func_1505A184(angle, speed, 0.0f, &horizontal, &vertical, &unused);
+    vertical = -vertical;
+    func_1506C460(yaw, horizontal, vertical, offset, 100, command, 0.0f, scale,
+                  (s32)origin, variant, flag);
+}
 
 /* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506D2E8.s. */
 /* Includes the original separate no-op entry at 1506D4EC, used by the
@@ -2564,7 +2690,6 @@ extern u8 D_800CC351;
 extern f32 D_800CC49C;
 extern u8 D_800CC544;
 extern struct108 *D_800CC5E8;
-extern struct126 *D_800CC5EC;
 
 /* Copy the selected actor parameters before issuing the record request. */
 void func_15071FDC(void) {

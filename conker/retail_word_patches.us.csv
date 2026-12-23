@@ -57489,17 +57489,17 @@ generated_1C2C60,func_151994B8,0x0F0,0x8D610008,0x2407000C,-,-,Preserve independ
 generated_1C2C60,func_151994B8,0x0F4,0x24060028,0xAC8A0004,-,-,Preserve independent point copy and effect setup scheduling,,,false
 generated_1C2C60,func_151994B8,0x0F8,0x2407000C,0x8D610008,-,-,Preserve independent point copy and effect setup scheduling,,,false
 game_981E0,func_1506F54C,0x008,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_1506F54C,0x00C,0xC4220038,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_1506F54C,0x00C,0xC4220080,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_1506F54C,0x014,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_1506F54C,0x018,0xC42C003C,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_1506F54C,0x018,0xC42C0084,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x000,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x004,0xC4200040,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x004,0xC4200088,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x008,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x00C,0xC4220044,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x00C,0xC422008C,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x010,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x014,0xC42C0048,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x014,0xC42C0090,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x01C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x020,0xC42E004C,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x020,0xC42E0094,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
 generated_1C2C60,func_1519C56C,0x088,0x100000C0,0x100000C1,-,-,Adjust the null return branch for the quad load schedule,,,false
 generated_1C2C60,func_1519C56C,0x1D8,0x4501000C,0x4501000D,-,-,Adjust the zero cross product branch for the quad load schedule,,,false
 generated_1C2C60,func_1519C56C,0x204,0x10000005,0x00000000,-,-,Retain the final multiply interlock before the quad branch,,,false
@@ -95556,7 +95556,7 @@ game_981E0,func_15072B44,0x038,0x1020006D,0x2DC10006,-,-,Preserve switch index s
 game_981E0,func_15072B44,0x03C,0x000E7080,0x1020006C,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x040,0x3C010000,0x000E7080,R_MIPS_HI16:.rodata,-,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_15072B44,0x044,0x002E0821,0x3C010000,-,R_MIPS_HI16:jtbl_80099F50_game,Bind animation completion tables to retail aliases,,,false
-game_981E0,func_15072B44,0x048,0x8C2E0050,0x002E0821,R_MIPS_LO16:.rodata,-,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x048,0x8C2E0098,0x002E0821,R_MIPS_LO16:.rodata,-,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_15072B44,0x04C,0x01C00008,0x8C2E0000,-,R_MIPS_LO16:jtbl_80099F50_game,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_15072B44,0x050,0x00000000,0x01C00008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x054,0x240101D7,0x00000000,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
@@ -95579,7 +95579,7 @@ game_981E0,func_15072B44,0x094,0x2841010D,0x14200011,-,-,Preserve switch index s
 game_981E0,func_15072B44,0x098,0x14200009,0x2841010D,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x09C,0x244FFED4,0x14200008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
-game_981E0,func_15072B44,0x0B4,0x8C2F0068,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x0B4,0x8C2F00B0,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_1507515C,0x014,0x3C030000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_1507515C,0x01C,0x2463032C,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_1507515C,0x020,0x3C0F0000,0x3C0F0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D4,Bind actor array offsets to retail element and field aliases,,,false
@@ -95718,3 +95718,125 @@ game_981E0,func_15070300,0x34C,0xAFAE002C,0xAFAC0034,-,-,Preserve command 61 eff
 game_981E0,func_15070300,0x350,0xAFAC0018,0xAFB90014,-,-,Preserve command 61 effect register allocation and scheduling,,,false
 game_981E0,func_15070300,0x354,0xAFAA0034,0xAFAB0030,-,-,Preserve command 61 effect register allocation and scheduling,,,false
 game_981E0,func_15070300,0x358,0xAFB90014,0xAFA80018,-,-,Preserve command 61 effect register allocation and scheduling,,,false
+game_981E0,func_1506CE6C,0x02C,0xE7A00088,0xAFA00054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x030,0xAFA00058,0xE7A00088,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x054,0x3C090000,0x3C0A0000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x058,0x8D290000,0x8D4A0000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x064,0x2403FFFF,0x2408FFFF,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x068,0x00004025,0x00004825,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x06C,0xAFA00054,0xAFA00050,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x074,0x11210006,0x11410006,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x080,0x11210003,0x11410003,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x088,0x55210003,0x55410003,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x090,0x24030003,0x24080003,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x098,0x50610048,0x51010048,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0A0,0x8C8201D4,0x8C8301D4,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0A4,0x0003C980,0x0008C180,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0AC,0x10400040,0x10600040,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0B0,0x00592021,0x00782021,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0BC,0x27AA0070,0x27B90070,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0D0,0xAFAA0010,0xAFB90010,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0D4,0xAFA40044,0xAFA4003C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0D8,0xAFA8005C,0xAFA90058,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0E0,0xAFA90098,0xAFAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x0E4,0x8FA40044,0x8FA4003C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x11C,0xC7A20070,0xC7B00070,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x124,0x46000406,0x46000086,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x128,0x46021202,0x46108202,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x12C,0xE7B00064,0xE7A20064,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x144,0x3C014334,0x3C010000,-,R_MIPS_HI16:D_80099CDC,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x148,0x44817000,0xC4300000,-,R_MIPS_LO16:D_80099CDC,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x14C,0x3C010000,0xC7A20064,R_MIPS_HI16:D_80099CDC,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x150,0xC4220000,0x3C014334,R_MIPS_LO16:D_80099CDC,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x154,0xC7B00064,0x44819000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x158,0x8FA8005C,0x46101082,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x15C,0x46020302,0x8FA90058,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x160,0x44800000,0x8FAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x164,0x8FA90098,0x46100302,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x168,0x46028402,0x44800000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x170,0x4610703C,0x4602903C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x174,0x00000000,0x46006386,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x17C,0x460C703C,0x460C903C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x188,0x46068401,0x46061081,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x18C,0x460C703C,0x460C903C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x198,0xE7B00090,0xE7A20090,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x1A4,0x46046301,0x46046381,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x1A8,0xE7B00090,0xE7A20090,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x1AC,0xE7AC0094,0xE7AE0094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x1B4,0x2538FFFF,0x2558FFFF,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x1E4,0xC7A20094,0xC7AC0094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x230,0x46022281,0x460C2281,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x244,0x46041282,0x46046282,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x258,0x46066082,0x46066302,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x260,0xE7A20094,0xE7AC0094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x27C,0x2538FFFF,0x2558FFFF,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x290,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506CE6C,0x298,0x8C380000,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506CE6C,0x2A4,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2BC,0x44812000,0x44813000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2C0,0x46086182,0x46086302,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2C8,0xC42A0000,0xC4240000,R_MIPS_LO16:D_80099D34,R_MIPS_LO16:D_80099D34,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2CC,0xE7AA0088,0xE7A40088,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2D0,0x46043080,0x46066300,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2D8,0xE7A20094,0xE7AC0094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2E0,0xC4280000,0xC42A0000,R_MIPS_LO16:D_80099D38,R_MIPS_LO16:D_80099D38,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2EC,0xE7A80088,0xE7AA0088,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x2F8,0x44813000,0x44814000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x308,0xAFA90098,0xAFAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x30C,0xE7A6008C,0xE7A8008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x320,0xC7A60094,0xC7A80094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x324,0x27B90048,0x27B90044,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x328,0xC44400DC,0xC44600DC,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x330,0x8FA90098,0x8FAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x334,0xE7A40048,0xE7A60044,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x338,0xC44A00E0,0xC44400E0,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x33C,0x46003107,0x46004187,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x340,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x344,0xE7AA004C,0xE7A40048,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x348,0xC44800E4,0xC44A00E4,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x34C,0xAFB90054,0xAFB90050,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x350,0xE7A40094,0xE7A60094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x358,0xE7A80050,0xE7AA004C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x360,0x44815000,0x44812000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x364,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x370,0xE7AA008C,0xE7A4008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x378,0x44814000,0x44815000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x37C,0x240A0030,0x240B0030,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x380,0xAFAA0058,0xAFAB0054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x38C,0xE7A8008C,0xE7AA008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x394,0x44813000,0x44814000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3A0,0xE7A6008C,0xE7A8008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3A8,0x44812000,0x44813000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3B0,0xC42A0000,0xC4240000,R_MIPS_LO16:D_80099D3C,R_MIPS_LO16:D_80099D3C,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3B8,0x44814000,0x44815000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3BC,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3C4,0xE7A40088,0xE7A60088,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3C8,0xE7AA008C,0xE7A4008C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3CC,0xE7A8007C,0xE7AA007C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3D4,0xC7A20094,0xC7AC0094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3D8,0xC4260000,0xC4280000,R_MIPS_LO16:D_80099D40,R_MIPS_LO16:D_80099D40,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3E0,0x27AC0080,0x27B80080,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3E4,0x46061102,0x46086182,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3E8,0x27AD0078,0x27B90078,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3EC,0xAFAD0014,0xAFB90014,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3F0,0xAFAC0010,0xAFB80010,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x3FC,0xAFA8005C,0xAFA90058,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x400,0x4600228D,0x4600310D,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x404,0xAFA90098,0xAFAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x408,0x44025000,0x440E2000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x410,0x3044FFFF,0x31C4FFFF,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x418,0x8FA8005C,0x8FA90058,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x41C,0x8FA90098,0x8FAA0098,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x424,0x44804000,0x44805000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x428,0xC7A6007C,0xC7A8007C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x42C,0x8FAF0054,0x8FAC0050,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x430,0x8FB80058,0x8FAD0054,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x438,0x240E0064,0x240B0064,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x43C,0xAFAE0010,0xAFAB0010,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x450,0xAFA80028,0xAFA90028,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x454,0xAFA90014,0xAFAA0014,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x458,0xE7A6001C,0xE7A8001C,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x45C,0xE7A80018,0xE7AA0018,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x460,0xAFAF0020,0xAFAC0020,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506CE6C,0x468,0xAFB80024,0xAFAD0024,-,-,Preserve launch angle register allocation and local stack offsets,,,false
+game_981E0,func_1506DE84,0x024,0x8C2E0048,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099D54_game,Rebase existing switch after launch table insertion,,,false

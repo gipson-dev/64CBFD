@@ -1,5 +1,9 @@
 # Documentation
 
+## Animation launch angles - 2026-12-23
+
+[Note 3927](WORKING_NOTES/3927-game-animation-launch-angles-20261223.md) covers func_1506CE6C, animation event 11 and the command 61 fallback. All 5,874 converted functions and the US ROM match retail. Assembly remaining includes 129 Game, 47 Init and one Debugger routine.
+
 ## Command 61 actor effect - 2026-12-23
 
 [Note 3926](WORKING_NOTES/3926-game-command-61-actor-effect-20261223.md) covers func_15070300 and its linked actor precondition. All 5,873 converted functions and the US ROM match retail. Assembly remaining includes 130 Game, 47 Init and one Debugger routine.
