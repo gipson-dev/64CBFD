@@ -75,7 +75,6 @@ void func_1505A3A8(f32 arg0, void *arg1, f32 arg2, f32 arg3, u8 arg4);
 extern f32 D_800994C0, D_800994C4, D_800994C8, D_800994CC, D_800994D0;
 extern u16 D_800C4ED0[];
 
-u8  func_1505B9C4(void *arg0, struct127 *arg1, struct252 *arg2, struct252 *arg3, u8 arg4, s32 arg5, u8 arg6);
 s32 func_1505C1E4(void *arg0, struct127 *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 typedef struct {
     s16 x, z, bottom, height;
@@ -2119,8 +2118,162 @@ void func_1505B5F8(struct127 *actor, f32 floorY) {
         }
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505B9C4.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505B9C4.s")
+typedef struct {
+    u8 key, pad1[3];
+    s32 sound;
+    u8 callback, pad9[6], damage, heading, pad11[3];
+    f32 speed, lift, gravity;
+    u8 reaction, pad21, immunity, pad23;
+    u16 flags;
+    u8 pad26[2];
+} HitResponse;
+
+typedef struct {
+    struct127 *actor;
+    u8 uniqueId;
+} HitParticipant;
+
+extern void (*D_80086694[])(struct127 *, struct127 *, u8 *);
+extern f32 D_80099518, D_800CC270, D_800CC274, D_800CC278;
+f32 func_1506AD30(struct127 *, f32, u8);
+void func_151AE264(struct127 *);
+void func_151E5FF4(struct127 *, struct127 *, s32);
+s32 func_1506E46C(s32, s32, s32);
+
+/* Apply the selected hit, then start the target's reaction sequence. */
+void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitResponse *overrides,
+                   u8 index, s32 targetSlot, u8 damageMask) {
+    u8 key;
+    u8 linkedSlot;
+    u8 callback;
+    s32 damageOrAction;
+    struct127 *other;
+    s32 savedSlot;
+    HitParticipant participant;
+    s32 address;
+    HitResponse *hit;
+    HitResponse *rule;
+
+    hit = (HitResponse *)((u8 *)overrides + index * (s32)sizeof(HitResponse));
+    rule = (HitResponse *)((u8 *)base + index * (s32)sizeof(HitResponse));
+    if (hit->key & 0x80) key = hit->key & 0x7F;
+    else key = rule->key & 0x7F;
+    target->unk10B = 0;
+    if ((rule->flags & 1) && target->stunned) damageMask = 0;
+    if (!(hit->damage & 0x40)) {
+        target->unk76 = (hit->heading << 8) + source->unk76;
+        if (rule->flags & 0x10)
+            target->unk76 = func_1505A630(target->x_position - source->x_position,
+                                         source->z_position - target->z_position, 0);
+        if (source->id == 0x44) target->unk76 = 0;
+    }
+    if ((hit->damage | rule->damage) & 0x20) target->unk10B |= 2;
+    target->unk3A = 0;
+    target->unk109 = hit->reaction;
+    target->y_velocity = hit->lift;
+    target->xz_velocity = hit->speed;
+    target->gravity = hit->gravity;
+    target->unk100 &= 0xD6;
+    damageOrAction = hit->damage & damageMask;
+    if (damageOrAction < target->health) target->health -= damageOrAction;
+    else target->health = 0;
+
+    /* Temporarily select the struck player while resetting motion. */
+    if (target->interaction_state == 1) {
+        struct126 *state;
+        other = D_800D154C;
+        savedSlot = D_800C3E78;
+        D_800D154C = target;
+        D_800C3E78 = target - D_800CC2D0;
+        state = D_800CC2D0[D_800C3E78].unk31C;
+        if (state->unk4E != 2) state->unk4E = 0;
+        func_1506AD30(target, 800.0f, 1);
+        D_800D154C = other;
+        D_800C3E78 = savedSlot;
+        target->unkF8 &= 0xFEFF7FFF;
+        target->unk31C->unk95 = 0;
+        target->unk31C->unk6B = 0;
+        if (target->unk31C->pad98[0]) func_151AE264(target);
+        target->unk31C->unk54 = 0;
+        target->unk137 = 0;
+        if (target->unk65) {
+            linkedSlot = target->unk65 - 1;
+            other = &D_800CC2D0[linkedSlot];
+            if ((other->id != 0x8A && other->id != 0x23) || !target->health ||
+                (D_800BE616 && target->y_velocity > 30.0f)) {
+                damageOrAction = 0;
+                if (other->id == 0x8A) damageOrAction = 1;
+                if (other->id == 0x23) damageOrAction = 10;
+                if (other->id == 0xC) damageOrAction = 15;
+                if (damageOrAction) {
+                    other->unk232 = damageOrAction;
+                    other->unk218 = 0;
+                }
+                other->pad2FC[0] = 0;
+                other->unk13C = 0;
+                target->unk239 = 0;
+                target->unk65 = 0;
+            }
+        }
+    }
+    /* The callback can replace the key before multiplayer and reaction dispatch. */
+    callback = hit->callback;
+    if (!callback) callback = rule->callback;
+    if (key != 0x27) D_80086694[callback](source, target, &key);
+    if (D_800BE616)
+        func_151E5FF4(source->unk124 ? &D_800CC2D0[source->unk124 - 1] : source, target, key);
+    /* Send the same participant payload first for the source, then the target. */
+    address = (s32)&participant;
+    participant.actor = source;
+    participant.uniqueId = source->unique_id;
+    func_15169070(0, 0x68, address, 2);
+    participant.actor = target;
+    participant.uniqueId = target->unique_id;
+    func_15169070(0, 0x68, address, 2);
+    address = (s32)&D_800D1580;
+    if (rule->sound) {
+        *(s32 *)address = rule->sound;
+        if (func_1506E46C((s32)target, address, 0))
+            func_10010630(D_800D1582, target, 28000, 300, 1800);
+    } else if (hit->sound) {
+        *(s32 *)address = hit->sound;
+        if (func_1506E46C((s32)target, address, 0))
+            func_10010630(D_800D1582, target, 28000, 300, 1800);
+    }
+    source->unk107 = 60;
+    if (!D_800BE616 || target->interaction_state != 1) {
+        target->unk21C = 0;
+        if (rule->flags & 0x100) target->unk218 = 0;
+    }
+    targetSlot--;
+    target->unkD0 = 0;
+    if (source->unk124) target->pad10A = source->unk124 + 0x7F;
+    else target->pad10A = D_800C3E78 | 0x80;
+    source->pad108 = targetSlot | 0x80;
+    if (key != 0x27) {
+        if ((rule->flags & 0x40) && target->interaction_state == 1) {
+            *(u16 *)&D_800CC2D0[targetSlot].unk31C->pad45[1] = 8000;
+        } else {
+            if (target->unk23B) key = target->unk23B;
+            target->stunned = 0xFE;
+            target->unk105 = 0;
+            target->unk106 = func_1505E7CC(key, target);
+            target->unk84.uh = 0xFFFF;
+            func_1505E874(targetSlot, target);
+            if (rule->flags & 0x200) target->unk10B |= 0x20;
+            if (target->y_velocity > 0.0f) target->unk28 += D_80099518;
+            if (rule->flags & 8) {
+                target->unk10B |= 0x40;
+                D_800CC270 = source->x_position;
+                D_800CC274 = source->z_position;
+                D_800CC278 = source->y_position;
+            }
+        }
+        if (rule->flags & 2) target->unk10B |= 0x80;
+    }
+    if ((rule->flags & 0x400) || (hit->flags & 0x400)) target->unk10B |= 4;
+    if (rule->immunity & 0x80) target->immune = rule->immunity & 0x3F;
+}
 s16 func_1505C140(struct127 *arg0, struct127 *arg1) {
     s16 ret = func_1505A630(arg0->x_position - arg1->x_position, arg1->z_position - arg0->z_position, 0);
     ret -= arg1->unk7A;
@@ -2183,7 +2336,7 @@ s32 func_1505D024(struct127 *arg0, s32 arg1, u16 arg2, s32 arg3) {
     if (arg1 & 0x80000) {
         ret = func_1505C1E4(&D_800D121C, arg0, sp30, arg1 & 0xFF, temp_lo + 1, 0, 7);
     } else {
-        func_1505B9C4(&D_800D121C, arg0, sp30, sp30, arg1 & 0xFF, temp_lo + 1, 7);
+        func_1505B9C4((struct127 *)&D_800D121C, arg0, (HitResponse *)sp30, (HitResponse *)sp30, arg1 & 0xFF, temp_lo + 1, 7);
     }
     return ret;
 }
@@ -2740,11 +2893,10 @@ typedef struct {
 
 void func_15060A30(s32, struct127 *);
 void func_15060B04(s32, struct127 *, s32);
-s32 func_1506E46C(s32, s32, s32);
 void func_1517F488(s32, s32, s32, s32, s32, s32);
 
 /* Advance the actor's reaction sequence or select a terminal death response. */
-void func_1505E874(u8 slot, struct127 *actor) {
+void func_1505E874(s32 slot, struct127 *actor) {
     u8 *header;
     ActorReaction *records;
     f32 rate;
@@ -2983,7 +3135,6 @@ void func_1505F188(struct127 *object) {
     *(s16 *)((u8 *)object + 0x19A) = 0;
     *(s16 *)((u8 *)object + 0x19C) = 0;
 }
-void func_151AE264(struct127 *);
 void func_151C6EA0(void *, u8, s32);
 s32 func_1000EFB4(struct57 *, s32, s32 *, struct11 *, s32, s32 *, u16 *);
 extern u8 D_80099428[];

@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor hit response - 2026-12-23
+
+[Note 3904](WORKING_NOTES/3904-game-hit-response-20261223.md) covers the guarded C match of func_1505B9C4. All 5,850 converted functions and the full US ROM match retail. Assembly remaining includes 153 Game, 47 Init and one Debugger routine.
+
 ## Actor reaction sequence - 2026-12-23
 
 [Note 3903](WORKING_NOTES/3903-game-reaction-sequence-20261223.md) covers the guarded C match of func_1505E874. All 5,849 converted functions and the full US ROM match retail. Assembly remaining includes 154 Game, 47 Init and one Debugger routine.

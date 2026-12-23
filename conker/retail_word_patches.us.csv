@@ -94495,3 +94495,57 @@ game_83300,func_1505E874,0x474,0x8E0E00F8,0x8E0D00F8,-,-,Restore reaction sequen
 game_83300,func_1505E874,0x478,0x01C17824,0x01A17024,-,-,Restore reaction sequence temporary register allocation,,,false
 game_83300,func_1505E874,0x480,0xAE0F00F8,0xAE0E00F8,-,-,Restore reaction sequence temporary register allocation,,,false
 game_83300,func_1505E874,0x494,0x97A5005C,0x97A5005A,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505B9C4,0x028,0xAFAF0034,0xAFAF0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x06C,0x8FAE0034,0x8FAE0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x078,0x8FAE0034,0x8FAE0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x080,0x8FAE0034,0x8FAE0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x090,0x8FB90034,0x8FB90038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x0FC,0x8FB90034,0x8FB90038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x104,0x8FB90034,0x8FB90038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x130,0x8FAD0034,0x8FAD0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x144,0x8FAE0034,0x8FAE0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x154,0x8FB90034,0x8FB90038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x160,0x8FAF0034,0x8FAF0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x170,0x8FAE0034,0x8FAE0038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x2B8,0x3C0D0000,0x2406008A,R_MIPS_HI16:D_800CC2D0,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x2E8,0x000F7880,0x3C0D0000,-,R_MIPS_HI16:D_800CC2D0,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x2F0,0x01ED2821,0x000F7880,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x2F4,0x90A40004,0x01ED2821,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x2F8,0x2406008A,0x90A40004,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x32C,0x8FB90034,0x8FB90038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x344,0x8FB90034,0x8FB90038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x394,0x8FB90034,0x8FB90038,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x3B4,0x8FA40068,0x00026880,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3B8,0x00026880,0x3C190000,-,R_MIPS_HI16:D_80086694,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3BC,0x3C190000,0x032DC821,R_MIPS_HI16:D_80086694,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3C0,0x032DC821,0x8F390000,-,R_MIPS_LO16:D_80086694,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3C4,0x8F390000,0x8FA40068,R_MIPS_LO16:D_80086694,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3E8,0x02002825,0x53000018,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3EC,0x53000017,0x8FB80068,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3F0,0x8FB80068,0x91C20124,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3F4,0x91C20124,0x93A60067,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3F8,0x93A60067,0x8FA40068,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x3FC,0x8FA40068,0x1040000F,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x400,0x1040000E,0x02002825,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x44C,0x27A60050,0x27A60040,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x454,0xAFB80050,0xAFB80040,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x460,0xAFA60038,0xAFA6003C,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x470,0xA3AE0054,0xA3AE0044,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x474,0xAFB00050,0xAFB00040,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x47C,0x8FA60038,0x8FA6003C,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x490,0xA3AF0054,0xA3AF0044,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x498,0x3C050000,0x8D220004,R_MIPS_HI16:D_800D1580,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x49C,0x24A50000,0x3C050000,R_MIPS_LO16:D_800D1580,R_MIPS_HI16:D_800D1580,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x4A0,0x8D220004,0x24A50000,-,R_MIPS_LO16:D_800D1580,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x4A4,0x02002025,0x10400013,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x4A8,0x00003025,0x8FB90038,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x4AC,0x10400011,0xACA20000,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x4B0,0x8FB90034,0x02002025,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x4B4,0xACA20000,0x00003025,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x50C,0xAFA90030,0x00003025,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x514,0x00003025,0xAFA90030,-,-,Restore independent hit response argument and address scheduling,,,false
+game_83300,func_1505B9C4,0x618,0x3C0E0000,0x3C0E0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5EC,Bind actor state at D_800CC2D0 plus 0x31C to its retail alias,,,false
+game_83300,func_1505B9C4,0x620,0x8DCE031C,0x8DCE0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5EC,Bind actor state at D_800CC2D0 plus 0x31C to its retail alias,,,false
+game_83300,func_1505B9C4,0x654,0xAFA6007C,0xAFA60060,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x660,0x8FA4007C,0x8FA40060,-,-,Restore hit response local stack offsets,,,false
+game_83300,func_1505B9C4,0x728,0x8FAF0034,0x8FAF0038,-,-,Restore hit response local stack offsets,,,false
