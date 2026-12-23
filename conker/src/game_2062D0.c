@@ -32,7 +32,7 @@ extern f32 D_800AB498;
 u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32,
     s32, s32, void *, s32, u8, s32);
 
-/* Generated placeholder declarations. */
+/* Shared effect declarations. */
 void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
     f32, f32, u8, s32, u8, u8, u8, s32);
 struct PulseOwner151D9450;
@@ -46,7 +46,6 @@ void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
 Vtx *func_151DAE28(u8 *, s16);
 s32 func_151DB5D0();
 void func_151DBAA8(struct17 *, s32, u8, u8, s32);
-/* End generated placeholder declarations. */
 
 u8 func_151D8E20(void) {
     if ((D_800BE9F0 == 0) && (func_150A29C8(0, 0x1C) == 0)) {
@@ -127,11 +126,126 @@ u8 func_151D8FE0(void) {
     return tmp[func_150ADA20() & 3];
 }
 
-// big struct definition
-// void func_151D9014(void *arg0, f32 *arg1, u8 arg2, f32 arg3, s16 arg4, u8 arg5, f32 arg6, u8 arg7, f32 arg8, f32 arg9, u8 argA, s32 argB, u8 argC, u8 argD, u8 argE, s32 argF);
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151D9014.s. */
+typedef struct {
+    u32 flags, field04;
+    s16 mode, lifetime;
+    s32 field0C, field10;
+    u8 color[9], style;
+    s16 field1E, field20, field22;
+    f32 scale, width, height;
+    TrailPosition151DA6F8 position, velocity, acceleration;
+    f32 field54;
+    u32 renderFlags, field5C;
+    s8 callbacks[6];
+    u8 opacity;
+    s16 limit;
+    f32 range;
+} SprayParticle;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9014.s")
+typedef struct {
+    f32 size;
+    u8 first, second, width, height;
+    f32 horizontal, vertical, scaleX, scaleY;
+    u8 selector, flags;
+} SprayPayload;
+
+extern u8 (*D_8008FCD0[])(void);
+extern f32 D_800AB43C, D_800AB440, D_800AB444, D_800AB448;
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Build the spray request and attach its randomized payload after allocation. */
+void *func_151D9014(void *point, f32 *velocity, u8 selector, f32 angle, s16 lifetime, u8 alpha,
+                    f32 size, u8 variant, f32 scaleX, f32 scaleY, u8 wide, s32 surface,
+                    u8 enabled, u8 alternate, u8 channel, s32 context) {
+    u8 *created;
+    SprayParticle p;
+    SprayPayload extra;
+
+    p.style = D_8008FCD0[selector]();
+    p.mode = ((wide ? 0x44 : 0x22) << 8) + 3;
+    p.flags = 0x200005;
+    p.field04 = 0;
+    p.field0C = 0;
+    p.field10 = 0;
+    p.color[0] = 0;
+    p.color[1] = 0;
+    p.color[2] = 0;
+    p.color[3] = 255;
+    p.color[4] = 0;
+    p.color[5] = 0;
+    p.color[6] = 0;
+    p.color[7] = alpha;
+    p.color[8] = 255;
+#if defined(__sgi) && !defined(__GNUC__)
+    p.position = *(TrailPosition151DA6F8 *)point;
+    p.velocity = *(TrailPosition151DA6F8 *)&D_800A5480;
+    p.acceleration = *(TrailPosition151DA6F8 *)velocity;
+#else
+    memcpy(&p.position, point, sizeof(p.position));
+    p.velocity.x = p.velocity.y = p.velocity.z = 0.0f;
+    memcpy(&p.acceleration, velocity, sizeof(p.acceleration));
+#endif
+    p.field22 = 1;
+    p.field54 = angle;
+    p.scale = 1.0f;
+    /* IDO draws the 0x80 bit before the 0x40 bit. Sequence them explicitly on hosts. */
+#if defined(__sgi) && !defined(__GNUC__)
+    p.renderFlags = (wide ? 0x10000 : 0) | (0x8000 | (0x4000 | (0x200 |
+                    (((func_150ADA20() & 1) ? 0x80 : 0) |
+                    (((func_150ADA20() & 1) ? 0x40 : 0) | (2 | (4 | ((lifetime == -99 ? 0 : 1) |
+                    (D_800AB330[selector] ? 0x800000 : 0)))))))));
+#else
+    {
+        u32 first = (func_150ADA20() & 1) ? 0x80 : 0;
+        u32 second = (func_150ADA20() & 1) ? 0x40 : 0;
+        p.renderFlags = (wide ? 0x10000 : 0) | 0xC206 | first | second |
+                        (lifetime == -99 ? 0 : 1) | (D_800AB330[selector] ? 0x800000 : 0);
+    }
+#endif
+    if (lifetime == -99) {
+        p.lifetime = 300;
+        p.field1E = 1;
+        p.field20 = 255;
+    } else {
+        p.lifetime = lifetime + 18;
+        p.field1E = 18;
+        p.field20 = 14;
+    }
+    p.callbacks[0] = 6;
+    p.callbacks[1] = 8;
+    p.callbacks[4] = -1;
+    if (variant) {
+        p.callbacks[2] = 33;
+    } else {
+        p.callbacks[2] = 34;
+    }
+    p.callbacks[3] = -1;
+    p.callbacks[5] = 0;
+    p.field5C = 0;
+    p.opacity = 255;
+    p.limit = 0;
+    p.range = D_800AB43C;
+    extra.first = func_150ADA20() & 0xFF;
+    extra.second = func_150ADA20() & 0xFF;
+    if (p.style == 64 || p.style == 103) {
+        extra.size = p.width = p.height = size * D_800AB440;
+    } else {
+        extra.size = p.width = p.height = size;
+    }
+    extra.width = func_150ADA20() % 6U + 5;
+    extra.height = func_150ADA20() % 6U + 5;
+    extra.horizontal = (func_150ADA68() * 0.25f + D_800AB444) * extra.size;
+    extra.vertical = (func_150ADA68() * 0.25f + D_800AB448) * extra.size;
+    extra.scaleX = scaleX;
+    extra.scaleY = scaleY;
+    extra.selector = selector;
+    extra.flags = (enabled ? 0 : 1) | (alternate ? 2 : 0);
+    created = func_15130280(&p, 1, (void *)surface, sizeof(extra), channel, context);
+    if (created) {
+        memcpy(created + 0xA8, &extra, sizeof(extra));
+    }
+    return created;
+}
 
 s32 func_151D93F4(void *arg0, void *arg1) {
     s32 res;
@@ -851,26 +965,11 @@ void func_151DBE80(u8 color, f32 size, f32 scale, s16 lifetime, TrailPosition151
 }
 
 extern u8 D_800AB320[];
-void *func_15130280(void *, u8, void *, s32, u8, s32);
 
 /* Emit a stationary particle with two independently randomized render bits. */
 void func_151DC034(TrailPosition151DA6F8 *point, f32 size, u8 alpha, s16 lifetime,
                    u8 selector, u8 channel, s32 context) {
-    struct {
-        u32 flags, field04;
-        s16 mode, lifetime;
-        s32 field0C, field10;
-        u8 color[9], style;
-        s16 field1E, field20, field22;
-        f32 scale, width, height;
-        TrailPosition151DA6F8 position, velocity, acceleration;
-        f32 field54;
-        u32 renderFlags, field5C;
-        s8 callbacks[6];
-        u8 opacity;
-        s16 limit;
-        f32 range;
-    } p;
+    SprayParticle p;
     s32 base, second, first;
 
     p.style = D_800AB320[selector];
