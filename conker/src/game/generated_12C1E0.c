@@ -296,7 +296,7 @@ void *func_15102B38(u8 *, u8, void *, void *, f32 *, s32, s32, f32, vertex *, s3
 void func_150FFD84(vertex *, struct17 *, u8, s32);
 void func_150FFB6C(f32 *, vertex *, u8 *, s32);
 void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
-void func_15081E78(u8 *, void *, s32);
+s32 func_15081E78(u8 *, void *, s32);
 void func_150FFC3C(u8 *);
 
 /* Burst scale factors in retail order: 3400.0f, 0.001f and 0.1f. */

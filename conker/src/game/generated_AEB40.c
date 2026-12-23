@@ -200,7 +200,146 @@ s32 func_15081E0C(u8 *arg0, u16 arg1, u8 arg2) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AEB40/func_15081E78.s")
+extern u8 D_80099AC4[];
+extern f32 D_8009CC28;
+void func_150D728C(void *, struct17 *, struct17 *, u8, s32);
+s32 func_150EB484(f32 *, f32 *, f32 *);
+void func_15104608(f32, f32, f32, s32);
+void func_1506AC8C(struct127 *, s32, void *);
+void func_151D3480(f32 *, f32 *, void *, u8, u8, s32);
+void func_15145974(struct17 *, f32 *, f32 *);
+void func_150B5C38(struct17 *, u8, s32);
+void func_150B6754(u8, s32);
+void func_1507DE4C(struct127 *);
+void func_15060A9C(s32, struct127 *);
+s32 func_15138C80(u8 *, u8, s32);
+void func_15060A30(s32, struct127 *);
+u8 *func_150335C8(u8 *, u8 *, s32, s32, s32, s32);
+void func_15137610(u8 *, f32 *, f32 *, f32 *, s32, s32);
+void func_150D7120(struct17 *, u8, s32);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+
+/* Resolve a trace as a miss (0), world impact (1), or actor impact (2). */
+s32 func_15081E78(struct127 *owner, RayTrace *hit, s32 weapon) {
+    s32 damage;
+    f32 yaw, pitch;
+    u8 emit;
+    struct127 *target;
+    s32 effect;
+    s32 dead;
+    s32 distant;
+    s32 material;
+    struct17 result, start, end;
+    struct127 attachment;
+
+    emit = 1;
+    if (owner->unk31C) owner->unk31C->unk1AA++;
+    if (hit->kind == 0) return 0;
+    if (hit->kind == 1) {
+        switch (weapon) {
+            case 18: material = 4; break;
+            case 6: material = 0; break;
+            case 2: material = 1; break;
+            case 7: material = 5; break;
+            case 11: material = 3; break;
+            case 12: material = 2; break;
+            case 13:
+                material = -1;
+                func_150D728C(hit->surface, &hit->entry, &hit->direction, 255, 1);
+                break;
+            case 5:
+                if (D_800BE9F0 == 14) {
+                    start.unk0 = hit->entry.unk0 + hit->direction.unk0 * 5.0f;
+                    start.unk4 = hit->entry.unk4 + hit->direction.unk4 * 5.0f;
+                    start.unk8 = hit->entry.unk8 + hit->direction.unk8 * 5.0f;
+                    end.unk0 = hit->entry.unk0 - hit->direction.unk0 * 5.0f;
+                    end.unk4 = hit->entry.unk4 - hit->direction.unk4 * 5.0f;
+                    end.unk8 = hit->entry.unk8 - hit->direction.unk8 * 5.0f;
+                    func_150EB484((f32 *)&start, (f32 *)&end, (f32 *)&result);
+                }
+                /* fall through */
+            case 9:
+            case 10:
+                material = -1;
+                func_15104608(hit->entry.unk0, hit->entry.unk4, hit->entry.unk8, owner->unk124);
+                func_1506AC8C(owner, 2, NULL);
+                break;
+            default: material = 5; break;
+        }
+        if (material != -1) func_151D3480((f32 *)&hit->entry, (f32 *)&hit->direction, hit->surface, material, 255, 1);
+        return 1;
+    }
+    target = hit->target;
+    if (weapon == 5 || weapon == 9 || weapon == 10) func_1506AC8C(owner, 3, NULL);
+    if (!target->health) dead = 1;
+    else dead = 0;
+    if ((target->immune || target->stunned) && !dead) return 2;
+    distant = 0;
+    damage = D_80099AC4[weapon];
+    if (weapon == 7 && D_800BE9F0 == 43) damage = 39;
+    func_15145974(&hit->direction, &yaw, &pitch);
+    if (hit->kind == 2U) {
+        if (target->id == 148) {
+            emit = 0;
+            func_150B5C38(&hit->entry, 255, 1);
+            func_150B6754(255, 1);
+        }
+    } else if (hit->kind == 3U) {
+        if (!D_800BE616 && (target->id == 159 || target->id == 160) && hit->distance > 1000.0f) distant = 1;
+        /* A priority-10 joint only triggers the special reaction once per actor state. */
+        if (hit->priority == 10 && (!target->unk31C || !*((u8 *)target->unk31C + 0x1AD)) && !distant) {
+            if (weapon != 2 && weapon != 18 && weapon != 11 && weapon != 12) {
+                func_1507DE4C(target);
+                if (target->unk31C) *((u8 *)target->unk31C + 0x1AD) = 1;
+                if (target->id == 128 && hit->sphere == 0 && hit->center.unk4 < hit->entry.unk4 - 5.5f) {
+                    func_15060A9C((func_150ADA20() & 7) + 739, target);
+                }
+                func_15138C80((u8 *)target, 255, 1);
+                damage = 32;
+                if ((target->id == 159 || target->id == 160) && target->unk2EC) damage = 61;
+                func_15060A30(170, target);
+            } else {
+                func_15060A30(263, target);
+            }
+            if (weapon != 11 && weapon != 12 && target->health) target->health = 1;
+        } else if (target->id == 159 || target->id == 160) {
+            func_15081E0C((u8 *)target, hit->priority, distant);
+        }
+        switch (weapon) {
+            case 2: effect = 42; break;
+            case 18: effect = 34; break;
+            case 12: effect = 107; break;
+            case 11: effect = 109; break;
+            default: effect = 0; break;
+        }
+        if (effect && target->health < 2) {
+            attachment.x_position = hit->entry.unk0;
+            attachment.y_position = hit->entry.unk4;
+            attachment.z_position = hit->entry.unk8;
+            attachment.unk40 = yaw + 180.0f;
+            attachment.unkB8 = pitch;
+            attachment.unkC4 = 0.0f;
+            attachment.xz_scale = target->xz_scale;
+            attachment.y_scale = target->y_scale;
+            func_150335C8((u8 *)&attachment, (u8 *)target, effect, (u16)hit->joint, 1, 0);
+            if (hit->priority == 10) damage = 32;
+        }
+    }
+    if (emit) func_15137610((u8 *)hit->target, (f32 *)&hit->entry, (f32 *)&hit->exitPoint, (f32 *)&hit->direction, 255, 1);
+    if (weapon == 13) func_150D7120(&hit->entry, 255, 1);
+    /* Dead targets still receive impact effects. Only living targets take damage. */
+    if (!dead) {
+#if defined(__sgi) && !defined(__GNUC__)
+        func_1505D024(target, damage | 0x80000, (u16)((yaw - 90.0f) * D_8009CC28), owner - (struct127 *)D_800CC2D0);
+#else
+        /* IDO returns all ones when the truncated angle is outside unsigned range. */
+        f32 angle = (yaw - 90.0f) * D_8009CC28;
+        u32 packed = angle > -1.0f && angle < 4294967296.0f ? (u32)angle : (u32)-1;
+        func_1505D024(target, damage | 0x80000, (u16)packed, owner - (struct127 *)D_800CC2D0);
+#endif
+    }
+    return 2;
+}
 
 typedef struct {
     u8 pad, flags, state, reserved[3];
