@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor reaction sequence - 2026-12-23
+
+[Note 3903](WORKING_NOTES/3903-game-reaction-sequence-20261223.md) covers the guarded C match of func_1505E874. All 5,849 converted functions and the full US ROM match retail. Assembly remaining includes 154 Game, 47 Init and one Debugger routine.
+
 ## Actor floor contact - 2026-12-23
 
 [Note 3902](WORKING_NOTES/3902-game-floor-contact-20261223.md) covers the direct compiler match of func_1505B5F8. All 5,848 converted functions and the full US ROM match retail. Assembly remaining includes 155 Game, 47 Init and one Debugger routine.

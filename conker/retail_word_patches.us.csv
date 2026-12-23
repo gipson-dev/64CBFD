@@ -60874,7 +60874,7 @@ generated_AEB40,func_150825C0,0x0EC,0x14200063,0x910B0001,-,-,Schedule respawn t
 generated_AEB40,func_150825C0,0x0F0,0x00405825,0x01601025,-,-,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x0FC,0x31620006,0x01C01025,-,-,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x104,0x14410004,0x15C10004,-,-,Schedule respawn timer and proximity flag checks,,,false
-game_83300,func_150623F4,0x250,0xC436000C,0xC43601B4,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind the view distance literal to its retail slot at D_80099694,,,false
+game_83300,func_150623F4,0x250,0xC43600F8,0xC43601B4,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind the view distance literal to its retail slot at D_80099694,,,false
 generated_CCD00,func_1509F850,0x0C4,0x00001025,0x13200004,-,-,Schedule flag clear and zero return,,,false
 generated_CCD00,func_1509F850,0x0C8,0x13200003,0x00000000,-,-,Schedule flag clear and zero return,,,false
 generated_CCD00,func_1509F850,0x0CC,0x00000000,0xA0600001,-,-,Schedule flag clear and zero return,,,false
@@ -94457,3 +94457,41 @@ game_83300,func_1505D6F0,0x298,0x46000182,0x46021182,-,-,Exchange vertical separ
 game_83300,func_1505D6F0,0x2A8,0x46021202,0x46000202,-,-,Exchange vertical separation and combined radius floating registers,,,false
 game_83300,func_1505D6F0,0x2C0,0x44070000,0x44071000,-,-,Exchange vertical separation and combined radius floating registers,,,false
 game_83300,func_1505D6F0,0x2CC,0xE7A20018,0xE7A00018,-,-,Exchange vertical separation and combined radius floating registers,,,false
+game_83300,func_1505E874,0x040,0xA7AE005C,0xA7AE005A,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x094,0x27A50058,0x27A50054,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x0C0,0xAFA20058,0xAFA20054,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x0D4,0x8FA40058,0x8FA40054,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x128,0x97B9005C,0x97B9005A,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x140,0x01694021,0x012B4021,-,-,Swap commutative record address inputs,,,false
+game_83300,func_1505E874,0x158,0x92040127,0x92050127,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x16C,0x1081001B,0x10A1001B,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x198,0x00002825,0x240400FF,-,-,Schedule independent rumble arguments,,,false
+game_83300,func_1505E874,0x1B4,0xA3AA0057,0xA3AA0053,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x1BC,0xAFA80034,0xAFA80038,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x1C0,0x240400FF,0x00002825,-,-,Schedule independent rumble arguments,,,false
+game_83300,func_1505E874,0x1CC,0x8FA80034,0x8FA80038,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x1D4,0x93AA0057,0x93AA0053,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x1D8,0x92040127,0x92050127,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x1E0,0x50810063,0x50A10063,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x1F8,0x97AF005C,0x97AF005A,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x2D0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099540_game,Bind verified 59-entry reaction switch to its retail jump table,,,false
+game_83300,func_1505E874,0x2D8,0x8C2E000C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099540_game,Bind verified 59-entry reaction switch to its retail jump table,,,false
+game_83300,func_1505E874,0x334,0xAFA0004C,0xAFA00048,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x350,0x8FA5004C,0x8FA50048,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x3E8,0xA7AD005C,0xA7AD005A,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x3F4,0x244F0001,0x244E0001,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x3F8,0xA20F0105,0xA20E0105,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x41C,0x24184E20,0x240F4E20,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x424,0xA618010C,0xA60F010C,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x42C,0xA7A0005C,0xA7A0005A,-,-,Restore reaction sequence local stack offsets,,,false
+game_83300,func_1505E874,0x43C,0x8E0B00F4,0x8E1800F4,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x440,0x8E0C0000,0x8E190000,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x448,0x0161C824,0x03015824,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x450,0xAE1900F4,0xAE0B00F4,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x45C,0x15810013,0x17210013,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x464,0x8E0D031C,0x8E0C031C,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x470,0xA1A00058,0xA1800058,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x474,0x8E0E00F8,0x8E0D00F8,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x478,0x01C17824,0x01A17024,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x480,0xAE0F00F8,0xAE0E00F8,-,-,Restore reaction sequence temporary register allocation,,,false
+game_83300,func_1505E874,0x494,0x97A5005C,0x97A5005A,-,-,Restore reaction sequence local stack offsets,,,false

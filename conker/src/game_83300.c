@@ -2724,8 +2724,141 @@ u32 func_1505E7CC(s32 key, struct127 *actor) {
     }
     return 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505E874.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505E874.s")
+typedef struct {
+    u16 animation;
+    u8 rate, flags;
+} ReactionStep;
+
+typedef struct {
+    u8 key;
+    u8 pad[3];
+    s32 sound;
+    u8 status, pad9;
+    ReactionStep steps[3];
+    u16 end; /* Zero animation sentinel following the three steps. */
+} ActorReaction;
+
+void func_15060A30(s32, struct127 *);
+void func_15060B04(s32, struct127 *, s32);
+s32 func_1506E46C(s32, s32, s32);
+void func_1517F488(s32, s32, s32, s32, s32, s32);
+
+/* Advance the actor's reaction sequence or select a terminal death response. */
+void func_1505E874(u8 slot, struct127 *actor) {
+    u8 *header;
+    ActorReaction *records;
+    f32 rate;
+    f32 blend = 6.0f;
+    u16 next;
+    u16 animation;
+    s32 sound;
+    u8 duration;
+    s32 last;
+    s32 reason;
+    u8 key;
+
+    if (actor->id == 0xFF) return;
+    animation = actor->unk106;
+    header = (u8 *)D_800D1588[actor->id];
+    records = *(ActorReaction **)(header - 8);
+    if (!records) return;
+    if (actor->unk105 == 0) {
+        actor->unk10F = records[animation].status;
+        actor->disable_jump = 0;
+        if (actor->unk31C) actor->unk31C->unk26 = 0;
+        if (actor->id == 0x5E && actor->unk13D) blend = 0.0f;
+        if (records[animation].sound) {
+            sound = records[animation].sound;
+            if (func_1506E46C((s32)actor, (s32)&sound, 1)) {
+                if (sound != 0x33) func_15060A30(sound, actor);
+                else func_15060B04(sound, actor, 24000);
+            }
+        }
+    }
+    actor->unkF4 &= 0xFFF3FEB1;
+    if (actor->unk105 < 3) {
+        ActorReaction *record;
+        record = records + animation;
+        /* Bit zero is a playback flag. The even portion encodes duration. */
+        duration = record->steps[actor->unk105].flags & 0xFE;
+        actor->unk10B &= ~1;
+        actor->unk10B |= record->steps[actor->unk105].flags & 1;
+        if (actor->unk127 != 0xFF && !actor->unk105 && actor->unk31C && actor->camera &&
+            ((u8 *)actor->unk31C)[0x197]) {
+            func_1517F488(255, 0, 0, 180, 20, actor->camera->unk23D);
+        }
+        if (actor->unk127 != 0xFF && !actor->health) {
+            u8 *scan = (u8 *)record + (actor->unk105 << 2);
+            last = actor->unk105;
+            /* The final halfword is a sentinel, outside the steps array. */
+            while (*(u16 *)(scan + 10)) {
+                last++;
+                scan += sizeof(ReactionStep);
+            }
+            if (last < 2) last = 2;
+            if (last == actor->unk105 + 1) {
+                key = *((u8 *)records + animation * (s32)sizeof(ActorReaction));
+                if (actor->id == 0x9A) reason = 14;
+                else if (actor->id == 0x53) reason = 10;
+                else if (actor->in_water) reason = 4;
+                else if (((actor->unk184 & 31) == 14 || (actor->unk184 & 31) == 19) &&
+                         D_800BE9F0 != 0x34) reason = 13;
+                else {
+                    switch (key) {
+                    case 32: case 33: case 37: case 38: case 51: case 52: case 72:
+                        reason = 0;
+                        break;
+                    case 45: case 46: case 47:
+                        reason = 7;
+                        break;
+                    case 44: reason = 8; break;
+                    case 66: reason = 12; break;
+                    case 67: reason = 11; break;
+                    case 14: case 15: reason = 16; break;
+                    case 16:
+                        reason = 0;
+                        ((u8 *)actor->unk31C)[0x1AC] = 1;
+                        D_800D1580 = 0xFF010434;
+                        func_1506E5FC();
+                        D_800D1580 = 0xFF070169;
+                        func_1506E8D8();
+                        break;
+                    default: reason = 1; break;
+                    }
+                }
+                func_1507CD64(actor, reason);
+                actor->unk105 = 3;
+                return;
+            }
+        }
+        if (duration == 200) {
+            actor->unkF4 |= 8;
+            actor->unk10B |= 1;
+        }
+        actor->unk10C = duration * 100;
+        rate = (u32)(records + animation)->steps[actor->unk105].rate;
+        rate /= 100.0f;
+        next = animation = (records + animation)->steps[actor->unk105].animation;
+        if (animation) actor->unk105++;
+        if (rate == 0.0f) rate = 1.0f;
+    } else {
+        actor->unk10C = 20000;
+        rate = 1.0f;
+        next = animation = 0;
+    }
+    if (!next) {
+        actor->unkF4 &= ~8;
+        actor->stunned = 0;
+        actor->unk10B = 0;
+        actor->unk10F = 0;
+        if (actor->interaction_state == 1) {
+            actor->unk31C->unk58 = 0;
+            actor->unkF8 &= 0xFEFFFDFF;
+        }
+    } else {
+        func_1505E650(actor, animation, rate, blend, 0.0f, 0.0f, 0);
+    }
+}
 /* Allocate an actor, recycling eligible entries before using reserved slot 25. */
 u8 *func_1505ED34(void) {
     s32 index;
@@ -2850,8 +2983,6 @@ void func_1505F188(struct127 *object) {
     *(s16 *)((u8 *)object + 0x19A) = 0;
     *(s16 *)((u8 *)object + 0x19C) = 0;
 }
-void func_15060A30(s32, struct127 *);
-s32 func_1506E46C(s32, s32, s32);
 void func_151AE264(struct127 *);
 void func_151C6EA0(void *, u8, s32);
 s32 func_1000EFB4(struct57 *, s32, s32 *, struct11 *, s32, s32 *, u16 *);
