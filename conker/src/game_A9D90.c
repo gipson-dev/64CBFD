@@ -121,8 +121,94 @@ void func_1507D158(s32 actorIndex, s32 value0, s32 value1, s32 value2, s32 value
     u8 selector = D_800CC40F[actorIndex * 812];
     func_1509BFB0(3, selector | 0x2000, value0, value1, value2, value3);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507D1D8.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_A9D90/func_1507D1D8.s")
+
+extern s16 D_800BE9F2;
+s32 func_15082A44(u8 *, s32, s32, s32, s32);
+void func_150054C4(struct108 *, u32, s16, s32);
+void func_15181DC8(s32);
+void func_15085430(struct127 *, s32, s32);
+void func_15088D58(u8 *);
+
+/* The respawn state continues past the shared struct126 prefix. */
+typedef struct {
+    struct126 base;
+    u8 reserved1AC[3];
+    s8 field1AF, field1B0;
+    u8 immunity;
+} RespawnState;
+
+typedef struct {
+    u8 pad[4], identity, rest[43];
+} RespawnRecord;
+
+/* Preserve player fields across actor setup, which can replace unk31C. */
+void func_1507D1D8(struct127 *actor) {
+    s32 index;
+    s32 saved1AA;
+    s8 mode;
+    s8 field1B0;
+    s8 field328;
+    s8 field1AF;
+    s32 selection;
+    s32 status;
+
+    saved1AA = actor->unk31C->unk1AA;
+    field1B0 = ((RespawnState *)actor->unk31C)->field1B0;
+    field328 = *(s8 *)actor->pad328;
+    field1AF = ((RespawnState *)actor->unk31C)->field1AF;
+    mode = D_800BE616 ? actor->unk31C->pad11B : -1;
+    /* Only status values 17 through 32 participate in the identity reroll. */
+    if (D_800BE9F0 == 0x2B) {
+        index = actor - D_800CC2D0;
+        status = func_150859AC(index, 1);
+        if (status >= 17 && status < 33) {
+            selection = (func_150ADA20() & 15) + 17;
+            func_15085710(index, 0, selection);
+            if (selection < 29) {
+                ((RespawnRecord *)D_800D20FC)[index].identity = 0x9C;
+            } else {
+                ((RespawnRecord *)D_800D20FC)[index].identity = 0x9D;
+            }
+        }
+    }
+    index = actor - D_800CC2D0;
+    func_15060F28(actor, 0);
+    D_800D18A8 = 1;
+    func_15082A44(index * sizeof(RespawnRecord) + (u8 *)D_800D20FC, index, 0, 0, 0);
+    ((RespawnState *)actor->unk31C)->field1B0 = field1B0;
+    ((RespawnState *)actor->unk31C)->field1AF = field1AF;
+    actor->pad328[0] = field328;
+    /* Only local players have a view to rebuild and fade in. */
+    if (index <= D_80082FA0) {
+        func_150054C4(&D_800DBFF0[index], index, D_800BE9F2, mode);
+        func_15181DC8(index);
+        func_1517EE40(0, 0, 0, 0, 1, index);
+        func_1517EE40(0, 0, 0, 30, 0, index);
+    } else {
+        func_15085430(actor, mode, 0);
+    }
+    D_800D18A8 = 0;
+    actor->unk31C->unk120 = 0;
+    actor->unk31C->unk122 = 0;
+    actor->unk31C->unk124 = 0;
+    actor->unk31C->unk1AA = saved1AA;
+    actor->health = D_8008726C;
+    actor->unk22C |= 0x100;
+    actor->unk31C->unk75 = 0;
+    actor->unk20F = 255;
+    actor->pad210 = 255;
+    actor->unk211 = 255;
+    actor->unk232 = 1;
+    actor->unk218 = NULL;
+    actor->unk31C->pad11B = mode;
+    if (D_800BE616) {
+        ((RespawnState *)actor->unk31C)->immunity = actor->immune = 150;
+        if (D_800BE9F0 == 0x33) {
+            func_1507D158(index, 120, 0, 0, 0);
+            func_15088D58((u8 *)actor);
+        }
+    }
+}
 
 void func_1509C3A0(void);
 void func_1501C730(s32, s32, s32, s32, s32);
@@ -197,7 +283,6 @@ typedef struct {
 extern Gfx D_80086B80[];
 extern u8 D_D0F[];
 u32 func_1510D0EC(s32, s32 *, s32, s32);
-void func_15181DC8(s32);
 void func_1517EE40(s32, s32, s32, s32, s8, s32);
 
 /* Scale a square texture about the view center until this player's fade ends. */

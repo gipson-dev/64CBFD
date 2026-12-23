@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor respawn - 2026-12-23
+
+[Note 3878](WORKING_NOTES/3878-game-actor-respawn-20261223.md) covers the compiler-only match of func_1507D1D8 in game_A9D90.c. All 5,822 converted functions and the complete US ROM match retail. Assembly remaining includes 181 Game, 47 Init and one Debugger routine.
+
 ## Actor debris - 2026-12-23
 
 [Note 3877](WORKING_NOTES/3877-game-actor-debris-20261223.md) covers the guarded match of func_151BA518 and completes the C conversion of generated_1E73B0.c. All 5,821 converted functions and the complete US ROM match retail. Assembly remaining includes 182 Game, 47 Init and one Debugger routine.
