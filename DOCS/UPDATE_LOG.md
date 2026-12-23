@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor view - 2026-12-23
+
+[Note 3851](WORKING_NOTES/3851-game-actor-view-20261223.md) covers the compiler-only match of func_15121490 in game/generated_14D110.c. All 5,800 converted functions and the complete US ROM match retail. Assembly remaining includes 203 Game, 47 Init and one Debugger routine.
+
 ## Particle fade - 2026-12-23
 
 [Note 3850](WORKING_NOTES/3850-game-particle-fade-20261223.md) covers the compiler-only match of func_151A26EC and completion of all 39 functions in game/generated_1CC440.c. All 5,799 converted functions and the complete US ROM match retail. Assembly remaining includes 204 Game, 47 Init and one Debugger routine.

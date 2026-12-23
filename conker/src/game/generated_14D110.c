@@ -3,7 +3,7 @@
 void func_1506160C(struct127 *, u8, u8, u8, u8);
 void func_151C9ED4(void *);
 
-/* Restored functions and remaining placeholders for asm/14D110.s. */
+/* Camera and actor view updates from asm/14D110.s. */
 
 extern u8 D_800D1940;
 extern f32 D_800A3380, D_800A3384, D_800A3388;
@@ -477,9 +477,57 @@ offsets:
 #undef HEIGHT
 #undef ZOOM
 
+typedef struct { u16 buttons; s8 stickX; s8 stickY; u16 tail; } Input77AD0;
+typedef struct {
+    u8 reserved00[0x114];
+    s16 height;
+    u8 reserved116[0x1A];
+    vertex direction, origin, target;
+    u8 reserved154[0x18];
+    f32 yaw, pitch;
+    u8 reserved174[0x24];
+    u8 active;
+} ActorView14D110;
 
+extern f32 D_800A3408, D_800A340C, D_800A3410, D_800A3414, D_800A3418;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_14D110/func_15121490.s")
+/* Refresh the actor's view vectors only while the button and state allow it. */
+void func_15121490(struct127 *actor, Input77AD0 *input) {
+    ActorView14D110 *view;
+    s32 mode;
+    vertex target, origin;
+    f32 angle;
+    vertex direction;
+    f32 projected;
+
+    actor->unk31C->unk198 = 0;
+    if (!(input->buttons & 0x10)) return;
+    mode = actor->unk31C->unk78;
+    if (mode == 9 || mode == 0x38 || mode == 0x39 || mode == 0x37 ||
+        mode == 0x3B || mode == 0x15 || mode == 0x26 || mode == 0x3A) {
+        view = (ActorView14D110 *)actor->unk31C;
+        angle = (actor->unk40 - 90.0f) * D_800A3408;
+        target.x = actor->x_position;
+        target.y = actor->y_position + view->height * 0.75f;
+        target.z = actor->z_position;
+        origin = target;
+        target.x = sinf(angle) * 100.0f + origin.x;
+        target.y = origin.y;
+        target.z = cosf(angle) * 100.0f + origin.z;
+        origin.y += actor->y_position - actor->old_y_position;
+        view->origin = origin;
+        view->target = target;
+        view->active = 1;
+        direction.x = 1.0f;
+        projected = cosf(view->pitch * D_800A340C) * direction.x;
+        direction.y = sinf(view->pitch * D_800A3410) * direction.x;
+        direction.x = projected;
+        projected = cosf(view->yaw * D_800A3414) * direction.x;
+        direction.z = sinf(view->yaw * D_800A3418) * direction.x;
+        direction.x = projected;
+        view->direction = direction;
+    }
+}
 
 extern s32 D_800BE9F0;
 
