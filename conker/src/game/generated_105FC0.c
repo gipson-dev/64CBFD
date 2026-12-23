@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 void func_15145740(s32, f32 *, f32 *, s32, f32);
 extern f32 D_800A0B44;
 extern f32 D_800A0B40;
@@ -78,7 +79,36 @@ s32 func_150DA4E0(s32 arg0) {
     func_15147928(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150DA50C.s")
+void func_1516972C(struct102 *owner);
+
+/* Slot 2 of D_8008A390. Match the current reference or swap its endpoints. */
+void func_150DA50C(u8 *owner, s32 payload, u8 command) {
+    u8 *state = *(u8 **)(owner + 0x98);
+    u8 *event = (u8 *)payload;
+
+    if (command == 0x44) {
+        if (*(s32 *)state == *(s32 *)event || state[4] == event[4]) {
+            *(f32 *)(state + 0x3C) = *(f32 *)(event + 8);
+        }
+        return;
+    }
+    if (command == 0) {
+        s32 key = *(s32 *)event;
+        if (key == *(s32 *)state || event[4] == state[4]) {
+            func_1516972C((struct102 *)owner);
+        }
+        return;
+    }
+    if (command == 0x2D) {
+        if (*(s32 *)event == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)(event + 4);
+            state[4] = event[9];
+        } else if (*(s32 *)(event + 4) == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)event;
+            state[4] = event[8];
+        }
+    }
+}
 
 void func_150DA5EC(u8 *arg0, f32 arg1) {
     struct {

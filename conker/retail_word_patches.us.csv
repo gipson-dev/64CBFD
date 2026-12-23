@@ -93461,3 +93461,10 @@ generated_AB760,func_1507E2B0,0x9C,0x10000018,0x10000017,-,-,Hoist state constan
 generated_AB760,func_1507E2B0,0xAC,0x50AC0015,0x50CC0014,-,-,Hoist state constant before timer comparison and adjust branches,,,false
 generated_AB760,func_1507E2B0,0xBC,0x24020001,0x24020001,-,-,Hoist state constant before timer comparison and adjust branches,,,true
 generated_AB760,func_1507E2B0,0xFC,0xA082006E,0xA085006E,-,-,Allocate gate constant in a2 and state constant in a1,,,false
+generated_105FC0,func_150DA50C,0x1C,0x14C1000C,0x14C1000D,-,-,Schedule float store before return and adjust branch offsets,,,false
+generated_105FC0,func_150DA50C,0x48,0x10000021,0xE444003C,-,-,Schedule float store before return and adjust branch offsets,0x10000021,-,false
+generated_105FC0,func_150DA50C,0x4C,0xE444003C,0x8FBF0014,-,-,Schedule float store before return and adjust branch offsets,,,false
+generated_105FC0,func_150DA50C,0x50,0x5460000E,0x1460000D,-,-,Share command comparison constant in branch delay slot,,,false
+generated_105FC0,func_150DA50C,0x70,0x554B0018,0x554B0017,-,-,Schedule float store before return and adjust branch offsets,,,false
+generated_105FC0,func_150DA50C,0x80,0x10000014,0x10000013,-,-,Schedule float store before return and adjust branch offsets,,,false
+generated_105FC0,func_150DA50C,0x88,0x2401002D,0x2401002D,-,-,Share command comparison constant in branch delay slot,,,true

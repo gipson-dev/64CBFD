@@ -1,5 +1,9 @@
 # Working Notes
 
+## Reference event handler - 2026-12-22
+
+[Note 3779](WORKING_NOTES/3779-game-reference-event-20261222.md) records the guarded C match for func_150DA50C in generated_105FC0.c. All 5,727 converted functions and the complete US ROM match retail. The 324 assembly entries comprise 276 Game, 47 Init and one Debugger.
+
 ## Paired animation state timer - 2026-12-22
 
 [Note 3778](WORKING_NOTES/3778-game-paired-animation-20261222.md) records the guarded C match for func_1507E2B0 in generated_AB760.c. All 5,726 converted functions and the complete US ROM match retail. The 325 assembly entries comprise 277 Game, 47 Init and one Debugger.
