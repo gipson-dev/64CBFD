@@ -1,5 +1,9 @@
 # Update Log
 
+## Five-slot segment setup - 2026-12-22
+
+[Note 3799](WORKING_NOTES/3799-game-slot-segments-20261222.md) records the compiler-only C match for func_15100464 in game/generated_12D7F0.c. All 5,749 converted functions and the complete US ROM match retail. The 302 assembly entries comprise 254 Game, 47 Init and one Debugger.
+
 ## HUD texture and palette setup - 2026-12-22
 
 [Note 3798](WORKING_NOTES/3798-game-hud-texture-20261222.md) records the compiler-only C match for func_15091534 in game_BC510.c. All 5,748 converted functions and the complete US ROM match retail. The 303 assembly entries comprise 255 Game, 47 Init and one Debugger.

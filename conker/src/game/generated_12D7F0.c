@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Recovered C for asm/12D7F0.s; the remaining routine retains assembly. */
+/* Recovered C for asm/12D7F0.s. */
 
 extern u8 D_800BE500[5], D_800DD405;
 s32 func_150ADA20(void);
@@ -37,4 +37,32 @@ void func_15100340(s32 view) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_12D7F0/func_15100464.s")
+extern s32 D_80090324[];
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+
+/* Cycle segments 2 and 3, then bind the five slot states to segments 4 through 8. */
+Gfx *func_15100464(Gfx *dl) {
+    u32 nextAddress;
+    u32 slotAddress;
+    s32 frame;
+    s32 extent;
+    s32 count = 3;
+    s32 segment;
+    u8 *state;
+    u32 address;
+
+    frame = D_800DD405;
+    frame >>= 2;
+    address = func_1510D0EC(D_80090324[frame % count], &extent, count, 0);
+    gSPSegment(dl++, 2, address);
+    nextAddress = func_1510D0EC(D_80090324[(frame + 1) % count], &extent, count, 0);
+    gSPSegment(dl++, 3, nextAddress);
+
+    state = D_800BE500;
+    for (segment = 4; segment < 9; segment++) {
+        slotAddress = func_1510D0EC(D_80090324[*state + 3], &extent, 3, 0);
+        gSPSegment(dl++, segment, slotAddress);
+        state++;
+    }
+    return dl;
+}
