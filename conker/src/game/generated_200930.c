@@ -258,7 +258,58 @@ void func_151D5148(u8 *arg0) {
     (*(s16 *) (temp_v0 + 0x1AA))++;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5174.s")
+void func_151450B4(struct17 *, struct17 *, struct17 *);
+
+typedef struct {
+    u8 pad[0x130];
+    struct17 axis, start;
+} AttachmentRay200930;
+
+/* Intersect the control ray with the plane through the selected origin.
+ * Retail divides directly even when the ray is parallel to the plane. */
+void func_151D5174(struct127 *actor, struct17 *origin, struct17 *axis, struct17 *second,
+                   struct17 *third, struct17 *hit, struct17 *direction, struct17 **hitOut,
+                   struct17 **directionOut, struct17 *other) {
+    struct17 *start;
+    struct17 cross;
+    struct17 plane;
+    f32 dx, dy, dz;
+    f32 distance;
+
+#define RAY ((AttachmentRay200930 *)actor->unk31C)
+    if (actor->unk1D4 && actor->unk31C) {
+        start = &RAY->start;
+        if (actor->unk31C->unk198 == 2 || actor->unk31C->unk84) {
+            func_151450B4(axis, second, &cross);
+            func_151450B4(&cross, third, &plane);
+            if (other) {
+                dx = other->unk0 - start->unk0;
+                dy = other->unk4 - start->unk4;
+                dz = other->unk8 - start->unk8;
+            } else {
+                dx = origin->unk0 - start->unk0;
+                dy = origin->unk4 - start->unk4;
+                dz = origin->unk8 - start->unk8;
+            }
+            distance = (plane.unk0 * dx + plane.unk4 * dy + plane.unk8 * dz) /
+                       (plane.unk0 * RAY->axis.unk0 +
+                        plane.unk4 * RAY->axis.unk4 +
+                        plane.unk8 * RAY->axis.unk8);
+            hit->unk0 = start->unk0 + distance * RAY->axis.unk0;
+            hit->unk4 = start->unk4 + distance * RAY->axis.unk4;
+            hit->unk8 = start->unk8 + distance * RAY->axis.unk8;
+            direction->unk0 = RAY->axis.unk0;
+            direction->unk4 = RAY->axis.unk4;
+            direction->unk8 = RAY->axis.unk8;
+            *hitOut = hit;
+            *directionOut = direction;
+            return;
+        }
+    }
+#undef RAY
+    *hitOut = NULL;
+    *directionOut = NULL;
+}
 
 extern s32 D_80082FA0;
 typedef struct {
@@ -408,8 +459,6 @@ extern u8 *D_8008FC94[2];
 extern const f32 D_800AB238;
 extern const f32 D_800AB23C;
 void func_151D5A18(struct127 *, vertex *, struct17 *, struct17 *, struct17 *, struct17 *, u8);
-void func_151D5174(struct127 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
-                   struct17 *, struct17 **, struct17 **, struct17 *);
 s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
 void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
 void func_150636A4(u8 *);

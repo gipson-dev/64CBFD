@@ -1,5 +1,9 @@
 # Documentation
 
+## Ray projection - 2026-12-22
+
+[Note 3768](WORKING_NOTES/3768-game-ray-projection-20261222.md) records the guarded C match for func_151D5174 in generated_200930.c. All 5,716 converted functions and the complete US ROM match retail. The 335 assembly entries comprise 287 Game, 47 Init and one Debugger.
+
 ## Attachment trace - 2026-12-22
 
 [Note 3767](WORKING_NOTES/3767-game-attachment-trace-20261222.md) records the guarded C match for func_151D57F8 in generated_200930.c. All 5,715 converted functions and the complete US ROM match retail. The 336 assembly entries comprise 288 Game, 47 Init and one Debugger.

@@ -93309,3 +93309,8 @@ generated_200930,func_151D57F8,0x164,0x00802825,0xC7A400B4,-,-,Schedule independ
 generated_200930,func_151D57F8,0x16C,0xE7AA005C,0x00003825,-,-,Schedule independent normalization arguments and vector loads,,,false
 generated_200930,func_151D57F8,0x170,0x8E0A031C,0xE7AA005C,-,-,Schedule independent normalization arguments and vector loads,,,false
 generated_200930,func_151D57F8,0x174,0x00003825,0x8E0A031C,-,-,Schedule independent normalization arguments and vector loads,,,false
+generated_200930,func_151D5174,0x01C,0x5300005F,0x53000060,-,-,Keep failed projection branches targeting null outputs,,,false
+generated_200930,func_151D5174,0x028,0x5040005C,0x5040005D,-,-,Keep failed projection branches targeting null outputs,,,false
+generated_200930,func_151D5174,0x048,0x11000053,0x11000054,-,-,Keep failed projection branches targeting null outputs,,,false
+generated_200930,func_151D5174,0x190,0x10000005,0xADE20000,-,-,Publish direction before branch and preload return address on success,,,false
+generated_200930,func_151D5174,0x194,0xADE20000,0x10000006,-,-,Publish direction before branch and preload return address on success,0x8FBF001C,-,false
