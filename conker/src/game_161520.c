@@ -45,7 +45,7 @@ extern f32 D_800A486C, D_800A4870;
 s32 func_15134070(u8 *actor);
 s32 func_151342BC();
 void func_151347CC(struct102 *record, s32 *request, u8 command);
-s32 func_151349D0();
+void func_151349D0(struct102 *);
 s32 func_15134CEC();
 s32 func_151356D4();
 s32 func_15135BF8(u8 *);
@@ -295,8 +295,80 @@ void *func_15134908(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
     *(f32*)((u8*)temp + 0x3C) = 0.0f;
     return temp;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_151349D0.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_151349D0.s")
+
+typedef struct Scatter161520 {
+    u8 reserved[0x10];
+    f32 *x, *y, *z;
+    f32 spread, rate;
+    s16 lifetime;
+    u8 flags, kind, reserved28;
+    s8 predicate;
+    Position161520 previous;
+    f32 density, count;
+} Scatter161520;
+
+extern void (*D_80089AFC[])(f32, f32, f32, f32, f32, f32, u8 *);
+extern s32 (*D_80089B18[])(u8 *);
+
+/* Sample the segment from the current position back to the previous update. */
+void func_151349D0(struct102 *owner) {
+    Scatter161520 *emitter = (Scatter161520 *)owner;
+    Position161520 current;
+
+    current.x = *emitter->x;
+    current.y = *emitter->y;
+    current.z = *emitter->z;
+    if ((emitter->flags & 4) && emitter->predicate != -1 &&
+        !D_80089B18[emitter->predicate]((u8 *)owner)) {
+        func_1516972C(owner);
+        return;
+    }
+    if (emitter->flags & 2) {
+        emitter->flags &= ~2;
+    } else {
+        f32 dz, dy, dx;
+        f32 distance, scale;
+
+        dx = emitter->previous.x - current.x;
+        dy = emitter->previous.y - current.y;
+        dz = emitter->previous.z - current.z;
+        distance = sqrtf(dx * dx + dy * dy + dz * dz);
+        scale = emitter->density * distance + 1.0f;
+        emitter->count += scale * D_800BE9A4 * emitter->rate;
+        if (emitter->count > 7.0f) emitter->count = 7.0f;
+        while (emitter->count > 1.0f) {
+            f32 width, fraction;
+            width = emitter->spread + emitter->spread;
+            fraction = func_150ADA68();
+            if (D_80089AFC[emitter->kind]) {
+                /* IDO evaluates the three draws from X to Z. */
+#if defined(__sgi) && !defined(__GNUC__)
+                D_80089AFC[emitter->kind](
+                    current.x + dx * fraction + emitter->spread - func_150ADA68() * width,
+                    current.y + dy * fraction + emitter->spread - func_150ADA68() * width,
+                    current.z + dz * fraction + emitter->spread - func_150ADA68() * width,
+                    dx, dy, dz, (u8 *)owner);
+#else
+                f32 rx = func_150ADA68();
+                f32 ry = func_150ADA68();
+                f32 rz = func_150ADA68();
+                D_80089AFC[emitter->kind](
+                    current.x + dx * fraction + emitter->spread - rx * width,
+                    current.y + dy * fraction + emitter->spread - ry * width,
+                    current.z + dz * fraction + emitter->spread - rz * width,
+                    dx, dy, dz, (u8 *)owner);
+#endif
+            }
+            emitter->count -= 1.0f;
+        }
+    }
+    emitter->previous = current;
+    if (emitter->flags & 1) {
+        emitter->lifetime -= (u32)D_800BE9E4;
+        if (emitter->lifetime < 0) func_1516972C(owner);
+    }
+}
+
 void func_15134C98(struct102 *arg0, s32 arg1, u8 arg2) {
     if (arg0->unk28 == 1) {
         func_151BC5A4(arg0, arg1, arg2);

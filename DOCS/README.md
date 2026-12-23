@@ -1,5 +1,9 @@
 # Documentation
 
+## Scatter emitter - 2026-12-23
+
+[Note 3847](WORKING_NOTES/3847-game-scatter-emitter-20261223.md) covers the compiler-only match of func_151349D0 in game_161520.c. All 5,796 converted functions and the complete US ROM match retail. Assembly remaining includes 207 Game, 47 Init and one Debugger routine.
+
 ## Effect motion - 2026-12-23
 
 [Note 3846](WORKING_NOTES/3846-game-effect-motion-20261223.md) covers the compiler-only match of func_15135BF8 in game_161520.c. All 5,795 converted functions and the complete US ROM match retail. Assembly remaining includes 208 Game, 47 Init and one Debugger routine.
