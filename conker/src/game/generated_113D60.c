@@ -797,7 +797,73 @@ void func_150E7C9C(u8 *record) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_113D60/func_150E7FEC.s")
+typedef struct {
+    u32 flags;
+    s16 lifetime;
+    u8 kind, mode;
+    u32 zero08, zero0C;
+    u8 intensity, alpha, r, g, b, opacity, zero16, layer;
+    u32 texture, reserved1C;
+    u8 mask, reserved21;
+    s16 size, field24;
+} SurfaceSprite;
+
+struct210 *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
+
+/* Emit a tinted surface sprite with a randomized rotation and variant. */
+void func_150E7FEC(f32 scale, u8 intensity, s16 *surface, void *position, s16 lifetime,
+                   u8 enable, u8 alternate, u8 red, u8 green, u8 blue, u8 channel, s32 request) {
+    struct17 *point = position;
+    SurfaceSprite sprite;
+    s32 mode, mask;
+#if !defined(__sgi) || defined(__GNUC__)
+    struct17 coords;
+    u32 rotation, low, high;
+#endif
+
+    sprite.size = 20;
+    sprite.field24 = 12;
+    sprite.kind = 79;
+    sprite.mode = 0;
+    sprite.flags = (lifetime == -1 ? 0 : 1) | (enable ? 0x400 : 0) | 0x8000 | 0x1000 | 0x200 | 0x100 | 0x40000;
+    sprite.lifetime = lifetime == -1 ? 300 : lifetime + 20;
+    sprite.zero08 = 0;
+    sprite.zero0C = 0;
+    sprite.intensity = intensity;
+    sprite.alpha = 255;
+    sprite.r = red;
+    sprite.g = green;
+    sprite.b = blue;
+    sprite.opacity = 255;
+    sprite.texture = (alternate ? 2 : 1) + 0x480000;
+    sprite.zero16 = 0;
+    sprite.layer = 6;
+    if (enable) {
+        mode = 3;
+        mask = 255;
+    } else {
+        mode = 0;
+        mask = 0;
+    }
+    /* IDO evaluates these draws from left to right. Make that order
+     * explicit on hosts with a different argument evaluation order. */
+#if !defined(__sgi) || defined(__GNUC__)
+    rotation = func_150ADA20();
+    low = func_150ADA20();
+    high = func_150ADA20();
+    memcpy(&coords, position, sizeof(coords));
+    point = &coords;
+#endif
+    func_1513C650((s32)&sprite, 0, 0, (s32)surface, point->unk0, point->unk4, point->unk8,
+                  scale, scale,
+#if defined(__sgi) && !defined(__GNUC__)
+                  func_150ADA20() & 255,
+                  (func_150ADA20() & 1) + ((func_150ADA20() & 1) << 1),
+#else
+                  rotation & 255, (low & 1) + ((high & 1) << 1),
+#endif
+                  mode, mask, 0, channel, request);
+}
 
 void func_150E81A8(u8 index, u8 slot, s32 context) {
     WorldPosition113D60 position;

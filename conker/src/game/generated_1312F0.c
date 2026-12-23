@@ -18,7 +18,7 @@ void func_151D3FF4(struct17 *, u8, s32);
 void func_1504715C(ExplosionGround1312F0 *, void *);
 s32 func_15046C80(struct17 *, u16, f32, ExplosionGround1312F0 *);
 /* The bounded lifetime is passed as an o32 word to this assembly consumer. */
-void func_150E7FEC(f32, u8, s16 *, struct17 *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_150E7FEC(f32, u8, s16 *, void *, s16, u8, u8, u8, u8, u8, u8, s32);
 void func_150E83AC(struct17 *, s16, u8, s32);
 void func_151D5404(struct17 *, f32, f32, f32, s16, s16, u8, s32);
 void func_151D5334(struct17 *, f32, f32, f32, u8, u8, s32);

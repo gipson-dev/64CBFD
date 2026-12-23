@@ -241,7 +241,7 @@ s32 func_151C02E4(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 }
 
 f32 func_150ADA68(void);
-void func_150E7FEC(f32, u8, s16 *, struct17 *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_150E7FEC(f32, u8, s16 *, void *, s16, u8, u8, u8, u8, u8, u8, s32);
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
 
 /* Retail ignores the incoming context and submits zero for this effect. */

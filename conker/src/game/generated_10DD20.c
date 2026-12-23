@@ -62,7 +62,7 @@ void func_1504715C(BurstHeight *, TimedMotionActor *);
 s32 func_15046C80(f32 *, u16, f32, BurstHeight *);
 f32 func_150ADA68(void);
 u32 func_150ADA20(void);
-void func_150E7FEC(f32, u8, s16 *, f32 *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_150E7FEC(f32, u8, s16 *, void *, s16, u8, u8, u8, u8, u8, u8, s32);
 void func_151D5404(f32 *, f32, f32, f32, s32, s32, u8, s32);
 void func_151D5334(f32 *, f32, f32, f32, s32, u8, s32);
 void func_151D5514(f32 *, u8, s32);

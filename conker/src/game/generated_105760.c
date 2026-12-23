@@ -165,7 +165,7 @@ void func_1504715C(HeightResult71820 *, HeightActor71820 *);
 s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
 f32 func_150ADA68(void);
 s32 func_150ADA20(void);
-void func_150E7FEC(f32, u8, s16 *, struct17 *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_150E7FEC(f32, u8, s16 *, void *, s16, u8, u8, u8, u8, u8, u8, s32);
 void func_150E83AC(struct17 *, s16, u8, s32);
 void func_15153634(Emission150D85AC *, u8, u8, s32);
 

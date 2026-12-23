@@ -340,7 +340,7 @@ void func_15107B78(struct127 *, s16, s16, u8, s32);
 u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
 void func_151D5404(vertex *, f32, f32, f32, s32, s32, u8, s32);
 void func_151D5334(vertex *, f32, f32, f32, s32, u8, s32);
-void func_150E7FEC(f32, u8, s16 *, vertex *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_150E7FEC(f32, u8, s16 *, void *, s16, u8, u8, u8, u8, u8, u8, s32);
 void func_150E83AC(vertex *, s16, u8, s32);
 f32 func_15144B68(f32);
 f32 func_150AD78C(f32);

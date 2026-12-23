@@ -1,5 +1,9 @@
 # Documentation
 
+## Tinted surface sprite emission - 2026-12-23
+
+[Note 3830](WORKING_NOTES/3830-game-tinted-surface-sprite-20261223.md) records the compiler-only match of func_150E7FEC and the audit of its nine call sites. All 5,779 converted functions and the complete US ROM match retail. Assembly remaining includes 224 Game, 47 Init and one Debugger routine.
+
 ## Surface sprite emission - 2026-12-23
 
 [Note 3829](WORKING_NOTES/3829-game-surface-sprite-20261223.md) records the recovery of func_15102920 without guards and closes the last assembly slot in generated_12FDD0.c. All 5,778 converted functions and the complete US ROM match retail. Assembly remaining includes 225 Game, 47 Init and one Debugger routine.

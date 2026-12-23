@@ -488,7 +488,7 @@ void func_151BBEE4(ImpactVector *point, u8 slot, s32 context) {
 }
 
 f32 func_150ADA68(void);
-void func_150E7FEC(f32, u8, s16 *, ImpactVector *, u32, s32, s32, s32, s32, s32, u8, s32);
+void func_150E7FEC(f32, u8, s16 *, void *, s16, u8, u8, u8, u8, u8, u8, s32);
 
 /* This effect always uses context zero, regardless of the caller's context. */
 void func_151BBFBC(ImpactRotation *rotation, ImpactVector *point, u8 slot, s32 context) {
