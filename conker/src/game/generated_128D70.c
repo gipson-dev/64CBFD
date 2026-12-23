@@ -437,7 +437,7 @@ void func_150FC818(PairedEffect *effect, PairedEffectEvent *event, u8 kind) {
     }
 }
 
-s32 func_150FC930(u8 *arg0, u8 arg1, u8 arg2) {
+s32 func_150FC930(u8 *arg0, s32 owner, s32 context) {
     u8 temp_v0 = *(arg0 + 4);
 
     if ((temp_v0 == 0x12) || (temp_v0 == 0x23) || (temp_v0 == 0x73) || (temp_v0 == 0x8A)) {

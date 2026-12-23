@@ -759,7 +759,45 @@ void func_151D5A18(struct127 *actor, vertex *position, struct17 *direction, stru
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D5B6C.s")
+extern s32 D_800BE9F0;
+extern s32 (*D_80086C90[])(u8 *, s32, s32);
+s32 func_151452C4(struct17 *, struct17 *, struct17 *, f32, struct17 *, struct17 *, f32 *, f32 *);
+
+/* Clear the bit of each eligible actor intersected by the projectile ray. */
+s32 func_151D5B6C(void *origin, vertex *direction, s32 owner, s8 filter, s32 context) {
+    s32 mask;
+    u8 i;
+    struct127 *actor;
+    struct17 center;
+    struct17 first;
+    struct17 second;
+    f32 nearDistance;
+    f32 farDistance;
+
+    mask = -1;
+    for (i = 0; i < 25; i++) {
+        actor = &D_800CC2D0[i];
+        if (actor->interaction_state != 0 && actor->unk5 != 3 &&
+            (D_800BE9F0 == 0x23 || actor->id != 0xFF) &&
+            (s32)actor != owner && (actor->unkF8 & 0x40)) {
+            if (filter != -1 && !D_80086C90[filter]((u8 *)actor, owner, context)) {
+                continue;
+            }
+            {
+                f32 radius = actor->unkD2 < actor->unkD4 ? actor->unkD4 : actor->unkD2;
+
+                center.unk0 = actor->x_position;
+                center.unk4 = actor->y_position + actor->unkD6;
+                center.unk8 = actor->z_position;
+                if (func_151452C4(origin, (struct17 *)direction, &center, radius + radius,
+                                  &first, &second, &nearDistance, &farDistance)) {
+                    mask &= ~(1 << i);
+                }
+            }
+        }
+    }
+    return mask;
+}
 
 extern u8 D_800BE9C0;
 s32 allocate_memory(s32, s32, s32, s32);

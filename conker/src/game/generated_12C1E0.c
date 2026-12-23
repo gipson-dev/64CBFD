@@ -248,7 +248,7 @@ void func_150FF474(struct17 *origin, struct17 *points, u8 slot, s32 context) {
     }
 }
 
-s32 func_150FF6B4(u8 *arg0, u8 arg1, u8 arg2) {
+s32 func_150FF6B4(u8 *arg0, s32 owner, s32 context) {
     if (*(arg0 + 4) == 0x98) {
         return 0;
     }

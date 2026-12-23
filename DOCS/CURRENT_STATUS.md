@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Projectile actor mask - 2026-12-23
+
+[Note 3865](WORKING_NOTES/3865-game-projectile-actor-mask-20261223.md) covers the compiler-only match of func_151D5B6C in generated_200930.c. All 5,809 converted functions and the complete US ROM match retail. Assembly remaining includes 194 Game, 47 Init and one Debugger routine.
+
 ## Matrix point effect - 2026-12-23
 
 [Note 3864](WORKING_NOTES/3864-game-point-effect-20261223.md) covers the compiler-only match of func_151D4408 in generated_200930.c. All 5,808 converted functions and the complete US ROM match retail. Assembly remaining includes 195 Game, 47 Init and one Debugger routine.

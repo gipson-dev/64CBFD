@@ -426,7 +426,7 @@ s32 func_150EF38C(TwinTrailEffect *effect) {
     return 1;
 }
 
-s32 func_150EF784(u8 *arg0, u8 arg1, u8 arg2) {
+s32 func_150EF784(u8 *arg0, s32 owner, s32 context) {
     if (*(arg0 + 4) == 0x28) {
         return 1;
     }

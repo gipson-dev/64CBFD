@@ -274,7 +274,7 @@ void func_151C61A0(void *providerType, s32 requestValue, u8 channel, s32 owner) 
     func_15154684(&input, channel, owner);
 }
 
-s32 func_151C6290(u8 *arg0, u8 arg1, u8 arg2) {
+s32 func_151C6290(u8 *arg0, s32 owner, s32 context) {
     u8 temp_v0 = *(arg0 + 4);
 
     if ((temp_v0 == 0x5A) || (temp_v0 == 0x74) || (temp_v0 == 0x7A)) {

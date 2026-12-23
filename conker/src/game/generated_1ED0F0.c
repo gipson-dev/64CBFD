@@ -568,8 +568,11 @@ void func_151C1860(struct17 *point, u8 slot, s32 context) {
                   255, 255, 255, 255, 0, 0, slot, context);
 }
 
-void func_151C1940(s32 arg0, s32 arg1, s32 *arg2) {
-    func_151C02E4(arg0, arg1, arg2[0], &arg2[1]);
+/* Filter 3 passes a count followed by excluded actor addresses. */
+s32 func_151C1940(u8 *actor, s32 owner, s32 context) {
+    s32 *excluded = (s32 *)context;
+
+    return func_151C02E4((s32)actor, owner, excluded[0], &excluded[1]);
 }
 
 void func_151C1D5C(u8 *owner, struct17 *start, struct17 *direction, Trace151C1D5C *trace,
