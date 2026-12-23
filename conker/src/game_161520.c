@@ -62,7 +62,7 @@ struct ActorEffectSurface;
 void func_151382E0(Position161520 *, s32, struct ActorEffectSurface *, u8, s32);
 s32 func_151389A8(ReboundEffect161520 *, f32, f32, f32, f32, s32);
 void func_15138BC0(struct102 *actor, u8 group, s32 context);
-s32 func_15138C80();
+void func_15138C80(u8 *, u8, s32);
 s32 func_15138E98();
 s32 func_15139578();
 s32 func_15139768();
@@ -1601,9 +1601,6 @@ s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
 
 
 /* Actor point effects are compiled in game/translation_units/161520_actor_point_effects.c. */
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15138C80.s. */
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15138C80.s")
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15138E98.s. */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15138E98.s")

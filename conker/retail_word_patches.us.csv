@@ -94080,33 +94080,8 @@ generated_AEB40,func_15081E78,0x254,0x00000000,0x914C0104,-,-,Schedule dead and 
 generated_AEB40,func_15081E78,0x258,0x914C0104,0x11800006,-,-,Schedule dead and immunity tests with ordinary and likely branch delay slots,,,false
 generated_AEB40,func_15081E78,0x25C,0x11800005,0x00000000,-,-,Schedule dead and immunity tests with ordinary and likely branch delay slots,,,false
 generated_AEB40,func_15081E78,0x260,0x00000000,0x8FAD0394,-,-,Schedule dead and immunity tests with ordinary and likely branch delay slots,,,false
-generated_AEB40,func_15081E78,0x27C,0x00EE1821,0x00EE4021,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x284,0x00004025,0x00001825,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x28C,0x90620000,0x91020000,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x2AC,0xAFA40034,0xAFA40030,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x2BC,0xAFA30030,0xAFA30390,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x2C8,0xAFA80390,0xAFA8002C,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x2D4,0x8FA703B8,0x8FA30390,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x2DC,0x8FA80390,0x8FA703B8,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x33C,0x91630004,0x91620004,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x344,0x10610002,0x10410002,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x34C,0x14610008,0x14410008,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x36C,0x24080001,0x24030001,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x37C,0x91E30004,0x91E20004,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x394,0x91E30004,0x91E20004,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x398,0x15000055,0x14600055,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x46C,0x91230004,0x91220004,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x470,0x24060020,0x24030020,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x478,0x10610004,0x10410004,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x484,0x54610007,0x54410007,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x488,0xAFA603AC,0xAFA303AC,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x498,0xAFA603AC,0xAFA303AC,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x49C,0x2406003D,0x2403003D,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x4A0,0xAFA603AC,0xAFA303AC,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x4F0,0x91E30004,0x91E20004,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x4FC,0x10610004,0x10410004,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x500,0x310600FF,0x306600FF,-,-,Allocate impact state and attachment temporaries in retail order,,,false
-generated_AEB40,func_15081E78,0x508,0x54610005,0x54410005,-,-,Allocate impact state and attachment temporaries in retail order,,,false
+generated_AEB40,func_15081E78,0x2C8,0xAFA80030,0xAFA8002C,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x588,0x44814000,0x44819000,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x594,0xC7B003A8,0xC7A803A8,-,-,Allocate impact state and attachment temporaries in retail order,,,false
 generated_AEB40,func_15081E78,0x598,0xC7A403A4,0xC7B003A4,-,-,Allocate impact state and attachment temporaries in retail order,,,false
@@ -94125,3 +94100,17 @@ generated_AEB40,func_150829D8,0x04C,0x8C290054,0x8C290010,R_MIPS_LO16:.rodata,R_
 generated_AEB40,func_15083384,0x028,0x8C2F0168,0x8C2F0124,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
 game_161520,func_15137610,0x064,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
 game_161520,func_15137610,0x06C,0x8C280264,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
+game_161520,func_15138C80,0x030,0x10410074,0x10410073,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x064,0x51C00068,0x51C00067,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x08C,0x8FA2006C,0x8FA2006C,-,-,Share the surface argument across the two switch arms,0x27A70038,-,false
+game_161520,func_15138C80,0x094,0x10200055,0x10200053,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x09C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A4874_game,Bind actor point effect switch to retail table,,,false
+game_161520,func_15138C80,0x0A4,0x8C2F0000,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A4874_game,Bind actor point effect switch to retail table,,,false
+game_161520,func_15138C80,0x0C8,0x1000004F,0x1000004D,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x0E0,0x10000049,0x10000047,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x100,0x10000041,0x1000003F,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x114,0x27A70038,0x27A70038,-,-,Share the surface argument across the two switch arms,,,true
+game_161520,func_15138C80,0x124,0x10000038,0x10000037,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x148,0x1000002F,0x1000002E,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x170,0x10000025,0x10000024,-,-,Keep branch destination after sharing the surface argument,,,false
+game_161520,func_15138C80,0x184,0x27A70038,0x27A70038,-,-,Share the surface argument across the two switch arms,,,true

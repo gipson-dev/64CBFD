@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor point effects - 2026-12-23
+
+[Note 3885](WORKING_NOTES/3885-game-actor-point-dispatch-20261223.md) covers the guarded match of func_15138C80 in 161520_actor_point_effects.c and the net reduction of 11 guards. All 5,829 converted functions and the complete US ROM match retail. Assembly remaining includes 174 Game, 47 Init and one Debugger routine.
+
 ## Impact response - 2026-12-23
 
 [Note 3884](WORKING_NOTES/3884-game-impact-response-20261223.md) covers the guarded match of func_15137610 in game_161520.c. All 5,828 converted functions and the complete US ROM match retail. Assembly remaining includes 175 Game, 47 Init and one Debugger routine.

@@ -756,9 +756,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
-	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.effects.compact $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-no_const_in_reg -o $@.effects.compact $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_161520 $@.padded.s \
-		--function-object func_15138BC0=$@.effects.compact --word-patches retail_word_patches.us.csv \
+		--function-object func_15138BC0=$@.effects.compact --function-object func_15138C80=$@.effects.compact --word-patches retail_word_patches.us.csv \
 		--rodata-symbol $(RETAIL_RODATA_SYMBOL)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.effects.compact $@.padded.s
