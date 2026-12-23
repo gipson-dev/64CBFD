@@ -295,13 +295,111 @@ void func_151A5F70(struct260 *record, s32 payload, u8 command) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6068.s")
+typedef struct {
+    RegionSource151A5660 *source;
+    f32 age, offset, rate;
+    struct225 *effect;
+    u8 phase, speed, alpha, mode;
+    f32 accumulator;
+} RegionPayload151A6068;
+
+typedef struct {
+    u8 kind, update;
+    s16 flags, duration;
+    u8 reserved06[2];
+    u32 field08, field0C;
+    u8 color[4];
+    f32 radius, height;
+    RegionPosition151A5660 position, velocity, scale;
+    u32 field40;
+    u8 field44, field45, field46, field47;
+    u32 parameter;
+    u8 field4C, reserved4D[11];
+} RegionRequest151A6068;
+
+extern f32 D_800A8D98, D_800A8D9C;
+extern s32 D_800A4AA0;
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+struct225 *func_1516284C(Header *, s32, s32, s32, s32, u8, u8, s32, u8, u8, s32);
+s32 func_1000EF40(struct57 *, struct57 *, s32 *, s32, s32, s32, u16 *);
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+
+/* Attach a region effect when allocation succeeds. The sound follows the
+ * source independently, even when the actor could not be allocated. */
+void func_151A6068(RegionSource151A5660 *source, u32 parameter, u8 active, u8 mode, u8 slot, s32 context) {
+    RegionRequest151A6068 request;
+    RegionPayload151A6068 payload;
+    u8 *actor;
+    RegionPayload151A6068 *state;
+
+    payload.source = source;
+    payload.age = 0.0f;
+    payload.offset = func_150ADA68() * 80.0f + (-380.0f);
+    payload.rate = func_150ADA68() * D_800A8D98 + D_800A8D9C;
+    payload.effect = NULL;
+    payload.phase = func_150ADA20() & 255;
+    payload.speed = (func_150ADA20() & 3) + 4;
+    payload.alpha = 255;
+    payload.accumulator = 0.0f;
+    payload.mode = mode;
+
+    request.kind = 0x6B;
+    request.update = 10;
+    request.flags = 0x4C03;
+    request.duration = 240;
+    request.field08 = 0;
+    request.field0C = 0;
+    request.color[0] = 255;
+    request.color[1] = 255;
+    request.color[2] = 255;
+    request.color[3] = 255;
+    request.radius = source->radius;
+    request.height = source->height;
+    request.position.x = source->x;
+    request.position.y = source->y;
+    request.position.z = source->z;
+    request.velocity.x = 0.0f;
+    request.velocity.y = 0.0f;
+    request.velocity.z = 0.0f;
+    request.scale.x = 1.0f;
+    request.scale.y = 1.0f;
+    request.scale.z = 1.0f;
+    request.field40 = 0x1EC0009;
+    request.field44 = 255;
+    request.field45 = 255;
+    request.field46 = 0;
+    request.field47 = 0;
+    request.parameter = parameter;
+    request.field4C = 255;
+    actor = func_1513D2F0(&request, (s32)&D_800A4AA0, 0, 40, 0, 32, 0, 0, 0, sizeof(payload), slot, context);
+    if (actor != NULL) {
+        state = (RegionPayload151A6068 *)(actor + 0x110);
+        memcpy(state, &payload, sizeof(payload));
+        if (active) {
+            Header header;
+            Header2 position;
+
+            position.unk0 = source->x;
+            position.unk4 = source->y + (source->height >> 1);
+            position.unk8 = source->z;
+            header.unk0 = 2;
+            header.unk1 = 2;
+            header.unk2 = 300;
+            header.unk4 = 6;
+            state->effect = func_1516284C(&header, (s32)&position, 255, 121, 0, 255, 0, 0, 14, slot, context);
+        }
+    }
+    if (active) {
+        func_1000FA64(0x1AA, source->x, source->y, source->z, 0x4000, 1000, 750,
+                      (s32)func_1000EF40, source, 0, 8, func_150ADA20() & 0x300);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6350.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6600.s")
 
-s32 func_1000EF40(struct57 *, struct57 *, s32 *, s32, s32, s32, u16 *);
 void func_1000FD38(s32, s32, s32);
 void func_1516972C(struct102 *);
 

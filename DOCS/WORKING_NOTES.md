@@ -1,5 +1,9 @@
 # Working Notes
 
+## Region effect spawn - 2026-12-23
+
+[Note 3871](WORKING_NOTES/3871-game-region-effect-spawn-20261223.md) covers the compiler-only match of func_151A6068 in generated_1D2B10.c. All 5,815 converted functions and the complete US ROM match retail. Assembly remaining includes 188 Game, 47 Init and one Debugger routine.
+
 ## Fading burst factory - 2026-12-23
 
 [Note 3870](WORKING_NOTES/3870-game-fading-burst-factory-20261223.md) covers the compiler-only match of func_151541B8 in generated_17CAF0.c. All 5,814 converted functions and the complete US ROM match retail. Assembly remaining includes 189 Game, 47 Init and one Debugger routine.
