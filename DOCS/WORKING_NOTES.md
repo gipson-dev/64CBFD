@@ -1,5 +1,9 @@
 # Working Notes
 
+## Linked actor lookup - 2026-12-23
+
+[Note 3925](WORKING_NOTES/3925-game-linked-actor-lookup-20261223.md) covers func_1507515C and its three callers. All 5,872 converted functions and the US ROM match retail. Assembly remaining includes 131 Game, 47 Init and one Debugger routine.
+
 ## Animation completion - 2026-12-23
 
 [Note 3924](WORKING_NOTES/3924-game-animation-completion-20261223.md) covers func_15072B44 and its two jump tables. All 5,871 converted functions and the US ROM match retail. Assembly remaining includes 132 Game, 47 Init and one Debugger routine.

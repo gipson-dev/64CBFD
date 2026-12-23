@@ -79,7 +79,7 @@ void func_1507342C(void);
 void func_15073B38(void);
 s32 func_15073FA0();
 void func_150746F0(void);
-s32 func_1507515C();
+struct127 *func_1507515C(struct127 *);
 /* End owner-local forward declarations. */
 
 extern f32 D_80099F48;
@@ -3534,5 +3534,16 @@ void func_150750C4(struct127 *arg0, struct127 *arg1, u8 *arg2) {
         *arg2 = (u8)39;
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1507515C.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1507515C.s")
+/* Return the first active actor linked to the owner's one-based slot. */
+struct127 *func_1507515C(struct127 *owner) {
+    struct127 *actor;
+    s32 i;
+
+    for (i = 0, actor = D_800CC2D0; i < 26; i++, actor++) {
+        if (actor->interaction_state && actor->id != 0xFF &&
+            actor->unk65 == (owner - D_800CC2D0) + 1) {
+            return actor;
+        }
+    }
+    return NULL;
+}
