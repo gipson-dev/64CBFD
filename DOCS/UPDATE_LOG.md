@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor response - 2026-12-23
+
+[Note 3880](WORKING_NOTES/3880-game-actor-response-20261223.md) covers the guarded match of func_1507D754 in game_A9D90.c. All 5,824 converted functions and the complete US ROM match retail. Assembly remaining includes 179 Game, 47 Init and one Debugger routine.
+
 ## Death transition - 2026-12-23
 
 [Note 3879](WORKING_NOTES/3879-game-death-transition-20261223.md) covers the guarded match of func_1507CD64 in game_A9D90.c. All 5,823 converted functions and the complete US ROM match retail. Assembly remaining includes 180 Game, 47 Init and one Debugger routine.

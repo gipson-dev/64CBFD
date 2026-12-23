@@ -8,7 +8,6 @@ void func_15143134(f32 *, f32 *, u8 *);
 /* Generated placeholder declarations. */
 
 void func_1507D1D8(struct127 *actor);
-s32 func_1507D754();
 void func_1507DFE4();
 s32 func_1507E114(s32 *unusedSelection);
 /* End generated placeholder declarations. */
@@ -359,8 +358,124 @@ void func_1507D4F8(s32 index) {
     D_800BE618--;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507D754.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_A9D90/func_1507D754.s")
+
+void func_150B0348(u8 *, u8, s32);
+void func_150BFFE0(u8 *);
+void func_150D85AC(u8 *);
+void func_150F1D10(struct127 *, u8, s32);
+void func_151C9740(u32, u8, s32);
+void func_151CFA4C(struct127 *, u8, s32);
+void func_150BE494(struct127 *, u8, s32);
+void func_1507DB44(s32, s32);
+void func_150AEB9C(u8 *);
+void func_151BA518(struct127 *, u8, s32);
+u8 *func_151149AC(u8);
+struct127 *func_1507515C(struct127 *);
+void func_15136C3C(u8 *, u8, u8, u8, u8, u8, u8, s32);
+void func_150B7B40(u8 *, u8, s32);
+s32 func_150BC488(u8 *);
+s32 func_150BBB5C(u8 *);
+void func_151A6C90(u8 *, u8, s32);
+void func_150E0870(u8 *, u8, s32);
+void func_151D22B0(struct127 *, u8, s32);
+
+typedef struct {
+    f32 components[3];
+    u8 reserved0C[4];
+    s16 position[3];
+    u8 reserved16[0x58];
+    u8 field6E;
+    u8 reserved6F[13];
+    s32 field7C, field80, field84;
+    u8 reserved88[2];
+    u8 field8A;
+} ActorImpactEffect;
+
+/* Dispatch the actor-specific response to flag 4 in func_15053430. */
+s32 func_1507D754(struct127 *actor) {
+    ActorImpactEffect *effect;
+    struct127 *other;
+
+    switch (actor->id) {
+        case 127: func_150B0348((u8 *)actor, 255, 1); break;
+        case 16:
+        case 56:
+        case 145: func_150BFFE0((u8 *)actor); break;
+        case 58:
+        case 61: func_150D85AC((u8 *)actor); break;
+        case 74: func_150F1D10(actor, 255, 1); break;
+        case 71: func_151C9740((u32)actor, 255, 1); break;
+        case 37:
+            if (actor->unk2EC || D_800BE9F0 == 6 || D_800BE9F0 == 0x3B) {
+                func_151CFA4C(actor, 255, 1);
+            }
+            return 0;
+        case 121: func_150BE494(actor, 255, 1); break;
+        case 5:
+        case 173:
+        case 174:
+        case 175:
+            actor->pad328[0] = 0;
+            func_1507DB44((s32)actor, 0);
+            func_150AEB9C((u8 *)actor);
+            return 1;
+        case 83:
+            if (D_800BE616) {
+                func_1507CD64(actor, 10);
+                return 2;
+            }
+            break;
+        case 144:
+            if (D_800BE616 && D_800BE9F0 == 0x33) {
+                func_1507CD64(actor, 8);
+                return 2;
+            }
+            break;
+        case 40:
+        case 119:
+            effect = NULL;
+            func_151BA518(actor, 255, 1);
+            func_15145A50(actor);
+            if (D_800BE616) {
+                func_1507CD64(actor, 6);
+                effect = (ActorImpactEffect *)func_151149AC(actor->unk127 + 11);
+            } else {
+                if (D_800BE9F0 == 0x23) effect = (ActorImpactEffect *)func_151149AC(1);
+                other = func_1507515C(actor);
+                if (other && D_800C35EA != 1) {
+                    func_15136C3C((u8 *)other, 1, 1, 1, 1, 0, 255, 1);
+                }
+            }
+            /* The effect stores truncated coordinates and three float components. */
+            if (effect) {
+                effect->field6E = 0;
+                effect->position[0] = actor->x_position;
+                effect->position[1] = actor->y_position;
+                effect->position[2] = actor->z_position;
+                effect->components[0] = actor->unkB8;
+                effect->components[1] = actor->unk40;
+                effect->components[2] = actor->unkC4;
+                effect->field8A = 255;
+                effect->field7C = 0;
+                effect->field80 = 0;
+                effect->field84 = 0;
+            }
+            if (D_800BE616) return 2;
+            break;
+        case 13: func_150B7B40((u8 *)actor, 255, 1); break;
+        case 32:
+            if (actor->y_velocity < -20.0f) func_150BC488((u8 *)actor);
+            else func_150BBB5C((u8 *)actor);
+            break;
+        case 79:
+        case 131: func_151A6C90((u8 *)actor, 255, 1); break;
+        case 52: func_150E0870((u8 *)actor, 255, 1); break;
+        case 68: func_151D22B0(actor, 255, 1); break;
+    }
+    return 0;
+}
+
+/* The retail slot ends with two unreferenced jr ra / nop pairs after the epilogue. */
 
 void func_1507DB44(s32 arg0, s32 arg1) {
     func_1503DE70(arg0, arg1, -1);

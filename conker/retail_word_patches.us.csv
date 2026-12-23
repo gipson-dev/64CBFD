@@ -93955,5 +93955,13 @@ game_A9D90,func_1507CD64,0x224,0x24020170,0x24080003,-,-,Publish death mode in s
 game_A9D90,func_1507CD64,0x22C,0x24080003,0xA0780000,-,-,Publish death mode in switch exit delay slot,,,false
 game_A9D90,func_1507CD64,0x23C,0xA0790000,0x2402002F,-,-,Publish death mode in switch exit delay slot,,,false
 game_A9D90,func_1507CD64,0x244,0x2402002F,0xA0790000,-,-,Publish death mode in switch exit delay slot,,,false
-game_A9D90,func_1507DF10,0x010,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B884_game,Preserve actor mode table after death switch,,,false
-game_A9D90,func_1507DF10,0x018,0x8C2E0044,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B884_game,Preserve actor mode table after death switch,,,false
+game_A9D90,func_1507D754,0x070,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B6DC_game,Bind actor response and mode tables across retail float constants,,,false
+game_A9D90,func_1507D754,0x078,0x8C2E0044,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B6DC_game,Bind actor response and mode tables across retail float constants,,,false
+game_A9D90,func_1507D754,0x090,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B748_game,Bind actor response and mode tables across retail float constants,,,false
+game_A9D90,func_1507D754,0x098,0x8C2F00B0,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B748_game,Bind actor response and mode tables across retail float constants,,,false
+game_A9D90,func_1507DF10,0x010,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B884_game,Bind actor response and mode tables across retail float constants,,,false
+game_A9D90,func_1507DF10,0x018,0x8C2E01EC,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B884_game,Bind actor response and mode tables across retail float constants,,,false
+game_A9D90,func_1507D754,0x3D0,0x8FB00028,0x8FB00028,-,-,Keep original epilogue and two unused return pairs in slot,0x27BD0038,-,false
+game_A9D90,func_1507D754,0x3D4,0x27BD0038,0x03E00008,-,-,Keep original epilogue and two unused return pairs in slot,0x00000000,-,false
+game_A9D90,func_1507D754,0x3D8,0x03E00008,0x03E00008,-,-,Keep original epilogue and two unused return pairs in slot,0x00000000,-,false
+game_A9D90,func_1507D754,0x3DC,0x00000000,0x03E00008,-,-,Keep original epilogue and two unused return pairs in slot,0x00000000,-,false
