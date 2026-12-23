@@ -97,7 +97,7 @@ void func_15131D4C(s32 *arg0, s32 arg1);
 void func_15103E40(struct127 *arg0, struct127 *arg1, struct17 *arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_15143134(f32 *point, f32 *output, u8 *matrix);
 void func_151C329C(struct17 *arg0, s32 arg1, s32 arg2);
-void func_151DC484(struct17 *arg0, struct17 *arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_151DC484(struct17 *point, void *context, u8 selector, u8 channel, s32 request);
 /* Animation commands are twelve-byte records; the payload has raw word bits. */
 typedef struct {
     f32 frame;

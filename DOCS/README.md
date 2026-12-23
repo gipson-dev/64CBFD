@@ -1,5 +1,9 @@
 # Documentation
 
+## Paired trail and burst effects - 2026-12-22
+
+[Note 3807](WORKING_NOTES/3807-game-paired-effects-20261222.md) records guarded C matches for func_151DC260 and func_151DC484 in game_2062D0.c. All 5,758 converted functions and the complete US ROM match retail. The 293 assembly entries comprise 245 Game, 47 Init and one Debugger.
+
 ## Scaled ray intersection - 2026-12-22
 
 [Note 3806](WORKING_NOTES/3806-game-scaled-ray-20261222.md) records the guarded C match for func_15081C20 and removal of all 14 guards from func_15084C30 in game/generated_AEB40.c. All 5,756 converted functions and the complete US ROM match retail. The 295 assembly entries comprise 247 Game, 47 Init and one Debugger.

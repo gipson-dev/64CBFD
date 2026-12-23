@@ -46,8 +46,6 @@ void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
 Vtx *func_151DAE28(u8 *, s16);
 s32 func_151DB5D0();
 void func_151DBAA8(struct17 *, s32, u8, u8, s32);
-s32 func_151DC260();
-s32 func_151DC484();
 /* End generated placeholder declarations. */
 
 u8 func_151D8E20(void) {
@@ -611,7 +609,7 @@ typedef struct {
     s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAngleRange;
 } AngularTrailInput151DBAA8;
 typedef struct {
-    struct { f32 x, y, z; } position;
+    struct17 position;
     f32 timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
     s16 countBase, countRange, requestSelectorBase, requestSelectorRange;
     s16 durationBase, durationRange, modeBase, modeRange;
@@ -624,9 +622,9 @@ void func_15153F18(void *, void *, s32, s32, s32);
 /* Emit a localized trail with the preset angle, timing, and radius ranges. */
 void func_151DBAA8(struct17 *point, s32 count, u8 selector, u8 mode, s32 request) {
     TrailPreset151DBAA8 preset;
-    preset.localized.position.x = point->unk0;
-    preset.localized.position.y = point->unk4;
-    preset.localized.position.z = point->unk8;
+    preset.localized.position.unk0 = point->unk0;
+    preset.localized.position.unk4 = point->unk4;
+    preset.localized.position.unk8 = point->unk8;
     preset.angular.firstAngleBase = 0;
     preset.angular.firstAngleRange = 255;
     preset.angular.secondAngleBase = -64;
@@ -917,131 +915,132 @@ void func_151DC034(TrailPosition151DA6F8 *point, f32 size, u8 alpha, s16 lifetim
     func_15130280(&p, 1, NULL, 0, channel, context);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DC260.s. */
-/* Note 362: original ROM hit effect dispatch. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DC260.s")
+/* Both presets pair a localized trail with an angular burst at the same point. */
+typedef struct {
+    AngularTrailInput151DBAA8 angular;
+    struct17 position;
+    s16 countBase, countRange;
+    f32 radiusBase, radiusRange;
+    s16 durationBase, durationRange;
+    f32 valueBase1C, valueRange20;
+    u8 alphaBase, alphaRange, private26[2];
+    f32 valueBase28, valueRange2C;
+    u8 reserved30, selector, private32[2];
+    f32 chance34;
+    u8 mode38, private39[3];
+    f32 chance3C;
+} BurstPreset2062D0;
 
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DC484.s. */
-/* Note 362: original ROM hit effect dispatch. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DC484.s")
+extern f32 D_800AB4D0, D_800AB4D4, D_800AB4D8, D_800AB4DC, D_800AB4E0;
+extern f32 D_800AB4E4, D_800AB4E8, D_800AB4EC, D_800AB4F0, D_800AB4F4;
+void func_15150178(void *, void *, s32, u8, s32);
 
-// typedef struct {
-//     s16 unk10; // sp24
-//     s16 unk12; // sp26
-//     s16 unk14;
-//     s16 unk16; // sp2A
-//     s32 unk18[3];
-//     s16 unk24; // sp38;
-//     s16 unk26; // sp3A
-//     f32 unk28; // sp3C
-//     f32 unk2C; // sp40
-//     s16 unk30; // sp44
-//     s16 unk32; // sp46
-//     f32 unk34; // sp48;
-//     f32 unk38; // sp4C;
-//     s8  unk3C; // sp50;
-//     s8  unk3D; // sp51;
-//     u8  unk3E[2]; //
-//     f32 unk40; // sp54
-//     f32 unk44; // sp58
-//     s8  unk48; // sp5C
-//     u8  unk49; // sp5D
-//     u8  unk4A[2];
-//     f32 unk4C; // sp60
-//     s8  unk50; // sp64
-//     u8  pad51[3];
-//     f32 unk54; // sp68
-// } struct217;
-//
-// typedef struct {
-//     s16 unk58; // sp6C
-//     s16 unk5A; // sp6E
-//     s16 unk5C; // sp70
-//     s16 unk5E; // sp72
-//     s32 unk60[3]; // sp74
-//     f32 unk6C; // sp80
-//     f32 unk70; // sp84
-//     f32 unk74; // sp88
-//     f32 unk78; // sp8C
-//     f32 unk7C; // sp90
-//     f32 unk80; // sp94
-//     s16 unk84; // sp98
-//     s16 unk86; // sp9A
-//     s16 unk88; // sp9C
-//     s16 unk8A; // sp9E
-//     s16 unk8C; // spA0
-//     s16 unk8E; // spA2
-//     s16 unk90; // spA4
-//     s16 unk92; // spA6
-//     u8  unk94; // spA8;
-//     u8  pad95[3];
-//     f32 unk98; // spAC;
-//     s16 unk9C; // spB0
-//     s16 unk9E; // spB2
-//     s32 unkA0; // spB4
-// } struct218;
-//
-// void func_151DC484(struct00 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
-//     struct218 tmp2;
-//     struct217 tmp;
-//
-//     tmp2.unk60[0] = arg0->unk0; // sp74.unk0 = (s32) arg0->unk0;
-//     tmp2.unk60[1] = arg0->unk4; // sp74.unk4 = (s32) arg0->unk4;
-//     tmp2.unk60[2] = arg0->unk8; // sp74.unk8 = (s32) arg0->unk8;
-//
-//     tmp2.unk5A = 0xFF;   // sp6E = 0xFF;
-//     tmp2.unk5C = -0x40;  // sp70 = -0x40;
-//     tmp2.unk84 = 8;      // sp98 = 8;
-//     tmp2.unk86 = 6;      // sp9A = 6;
-//     tmp2.unk58 = 0;      // sp6C = 0;
-//     tmp2.unk88 = 3;      // sp9C = 3;
-//     tmp2.unk8A = 0;      // sp9E = 0;
-//     tmp2.unk5E = 0x28;   // sp72 = 0x28;
-//     tmp2.unk8C = 0x3C;   // spA0 = 0x3C;
-//     tmp2.unk8E = 0x28;   // spA2 = 0x28;
-//
-//     tmp2.unk6C = 3.0f;   // sp80 = 3.0f;
-//     tmp2.unk90 = 100;     // spA4 = 0x64;
-//     tmp2.unk92 = 100;     // spA6 = 0x64;
-//     tmp2.unk9C = 16;      // spB0 = 0x10;
-//     tmp2.unk9E = 15;      // spB2 = 0xF;
-//     tmp2.unk70 = 2.0f;       // sp84 = 2.0f;
-//     tmp2.unk74 = D_800AB4E4; // sp88 = D_800AB4E4;
-//     tmp2.unk78 = D_800AB4E8; // sp8C = D_800AB4E8;
-//     tmp2.unk7C = 8.0f;       // sp90 = 8.0f;
-//     tmp2.unk80 = 5.0f;       // sp94 = 5.0f;
-//     tmp2.unk98 = 1.0f;       // spAC = 1.0f; 0x3f80
-//     tmp2.unk94 = arg2;       // spA8 = arg2;
-//     tmp2.unkA0 = 0;      // spB4 = 0;
-//
-//     // func_15153F18(&sp6C, &sp74, arg1, arg3, arg4);
-//     func_15153F18(&tmp2, &tmp2, arg1, arg3, arg4);
-//
-//     tmp.unk18[0] = arg0->unk0; // sp2C.unk0 = (s32) arg0->unk0;
-//     tmp.unk18[1] = arg0->unk4; // sp2C.unk4 = (s32) arg0->unk4;
-//     tmp.unk18[2] = arg0->unk8; // sp2C.unk8 = (s32) arg0->unk8;
-//
-//     tmp.unk24 = 0xC; // sp38 = 0xC;
-//     tmp.unk12 = 0xFF;   // sp26 = 0xFF;
-//     tmp.unk26 = 6;      // sp3A = 6;
-//     tmp.unk10 = 0;      // sp24 = 0;
-//     tmp.unk14 = -0x40;  // sp28 = -0x40;
-//     tmp.unk16 = 0x1A;   // sp2A = 0x1A;
-//     tmp.unk30 = 0x23;   // sp44 = 0x23;
-//     tmp.unk32 = 0xF;    // sp46 = 0xF;
-//     tmp.unk3C = 0x9B;   // sp50 = 0x9B;
-//     tmp.unk3D = 0x64;   // sp51 = 0x64;
-//     tmp.unk40 = 59.0f;  // sp54 = 59.0f;
-//     tmp.unk44 = 59.0f;  // sp58 = 59.0f;
-//     tmp.unk48 = 1;      // sp5C = 1;
-//     tmp.unk50 = 1;      // sp64 = 1;
-//     tmp.unk54 = 0.0f;   // sp68 = 0.0f;
-//     tmp.unk28 = 7.0f;   // sp3C = 7.0f;
-//     tmp.unk2C = 3.0f;   // sp40 = 3.0f;
-//     tmp.unk34 = D_800AB4EC; // sp48 = D_800AB4EC;
-//     tmp.unk38 = D_800AB4F0; // sp4C = D_800AB4F0;
-//     tmp.unk49 = arg2;       // sp5D = arg2;
-//     tmp.unk4C = D_800AB4F4; // sp60 = D_800AB4F4;
-//     // func_15150178(&sp24, &sp2C, arg1, arg3, arg4);
-//     func_15150178(&tmp, &tmp.unk18, arg1, arg3, arg4);
-// }
+void func_151DC260(struct17 *point, void *context, u8 selector, u8 channel, s32 request) {
+    TrailPreset151DBAA8 trail;
+    BurstPreset2062D0 burst;
+
+    trail.localized.position = *point;
+    trail.localized.countBase = 10;
+    trail.localized.countRange = 10;
+    trail.localized.timeBase = 3.0f;
+    trail.localized.timeRange = 4.0f;
+    trail.localized.scaleBase = D_800AB4D0;
+    trail.localized.scaleRange = D_800AB4D4;
+    trail.localized.radiusBase = 12.0f;
+    trail.localized.radiusRange = 11.0f;
+    trail.angular.firstAngleBase = 0;
+    trail.angular.firstAngleRange = 255;
+    trail.angular.secondAngleBase = -64;
+    trail.angular.secondAngleRange = 40;
+    trail.localized.requestSelectorBase = 3;
+    trail.localized.requestSelectorRange = 1;
+    trail.localized.durationBase = 60;
+    trail.localized.durationRange = 40;
+    trail.localized.modeBase = 100;
+    trail.localized.modeRange = 100;
+    trail.localized.opaqueChance = 1.0f;
+    trail.localized.firstValue = 16;
+    trail.localized.secondValue = 15;
+    trail.localized.selector = selector;
+    trail.localized.requestValue = 0;
+    func_15153F18(&trail.angular, &trail.localized, (s32)context, channel, request);
+
+    burst.position = *point;
+    burst.countBase = 12;
+    burst.countRange = 6;
+    burst.radiusBase = 6.0f;
+    burst.radiusRange = 8.0f;
+    burst.angular.firstAngleBase = 0;
+    burst.angular.firstAngleRange = 255;
+    burst.angular.secondAngleBase = -64;
+    burst.angular.secondAngleRange = 36;
+    burst.durationBase = 35;
+    burst.durationRange = 15;
+    burst.valueBase1C = D_800AB4D8;
+    burst.valueRange20 = D_800AB4DC;
+    burst.alphaBase = 155;
+    burst.alphaRange = 100;
+    burst.valueBase28 = 123.0f;
+    burst.valueRange2C = 134.0f;
+    burst.reserved30 = 1;
+    burst.selector = selector;
+    burst.chance34 = D_800AB4E0;
+    burst.mode38 = 1;
+    burst.chance3C = 0.0f;
+    func_15150178(&burst.angular, &burst.position, (s32)context, channel, request);
+}
+
+void func_151DC484(struct17 *point, void *context, u8 selector, u8 channel, s32 request) {
+    TrailPreset151DBAA8 trail;
+    BurstPreset2062D0 burst;
+
+    trail.localized.position = *point;
+    trail.localized.countBase = 8;
+    trail.localized.countRange = 6;
+    trail.localized.timeBase = 3.0f;
+    trail.localized.timeRange = 2.0f;
+    trail.localized.scaleBase = D_800AB4E4;
+    trail.localized.scaleRange = D_800AB4E8;
+    trail.localized.radiusBase = 8.0f;
+    trail.localized.radiusRange = 5.0f;
+    trail.angular.firstAngleBase = 0;
+    trail.angular.firstAngleRange = 255;
+    trail.angular.secondAngleBase = -64;
+    trail.angular.secondAngleRange = 40;
+    trail.localized.requestSelectorBase = 3;
+    trail.localized.requestSelectorRange = 0;
+    trail.localized.durationBase = 60;
+    trail.localized.durationRange = 40;
+    trail.localized.modeBase = 100;
+    trail.localized.modeRange = 100;
+    trail.localized.opaqueChance = 1.0f;
+    trail.localized.firstValue = 16;
+    trail.localized.secondValue = 15;
+    trail.localized.selector = selector;
+    trail.localized.requestValue = 0;
+    func_15153F18(&trail.angular, &trail.localized, (s32)context, channel, request);
+
+    burst.position = *point;
+    burst.countBase = 12;
+    burst.countRange = 6;
+    burst.radiusBase = 7.0f;
+    burst.radiusRange = 3.0f;
+    burst.angular.firstAngleBase = 0;
+    burst.angular.firstAngleRange = 255;
+    burst.angular.secondAngleBase = -64;
+    burst.angular.secondAngleRange = 26;
+    burst.durationBase = 35;
+    burst.durationRange = 15;
+    burst.valueBase1C = D_800AB4EC;
+    burst.valueRange20 = D_800AB4F0;
+    burst.alphaBase = 155;
+    burst.alphaRange = 100;
+    burst.valueBase28 = 59.0f;
+    burst.valueRange2C = 59.0f;
+    burst.reserved30 = 1;
+    burst.selector = selector;
+    burst.chance34 = D_800AB4F4;
+    burst.mode38 = 1;
+    burst.chance3C = 0.0f;
+    func_15150178(&burst.angular, &burst.position, (s32)context, channel, request);
+}

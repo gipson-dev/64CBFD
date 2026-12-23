@@ -93529,3 +93529,30 @@ generated_AEB40,func_15081C20,0x074,0xC6260004,0xC6260004,-,-,Schedule scaled ra
 generated_AEB40,func_15081C20,0x134,0x02002025,0x02002025,-,-,Schedule the first distance vector after restoring hit heights,,,true
 generated_AEB40,func_15081C20,0x14C,0xC6280000,0xC6440000,-,-,Schedule the first distance vector after restoring hit heights,,,false
 generated_AEB40,func_15081C20,0x150,0xC6440000,0xC6280000,-,-,Schedule the first distance vector after restoring hit heights,0x02002025,-,false
+game_2062D0,func_151DC260,0x11C,0x8FAD00B8,0x27A5002C,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x120,0x27A5002C,0x8FAD00B8,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x128,0x8DA10000,0x240900FF,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x12C,0x240900FF,0x8DA10000,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x134,0xACA10000,0x240AFFC0,-,-,Schedule independent burst preset loads and stores after the trail call,0xACA10000,-,false
+game_2062D0,func_151DC260,0x13C,0x240AFFC0,0x240B0024,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x140,0x240B0024,0x240C0023,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x14C,0x240C0023,0x240F000F,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x150,0x240F000F,0x2418009B,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC260,0x1B0,0x2418009B,0x2418009B,-,-,Schedule independent burst preset loads and stores after the trail call,,,true
+game_2062D0,func_151DC484,0x118,0x8FAC00B8,0x3C01426C,-,-,Schedule independent burst preset loads and stores after the trail call,0x44810000,-,false
+game_2062D0,func_151DC484,0x11C,0x3C01426C,0x27A5002C,-,-,Schedule independent burst preset loads and stores after the trail call,0x8FAC00B8,-,false
+game_2062D0,func_151DC484,0x120,0x44810000,0x240E000C,-,-,Schedule independent burst preset loads and stores after the trail call,0x240800FF,-,false
+game_2062D0,func_151DC484,0x128,0x27A5002C,0x24190006,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC484,0x12C,0x240E000C,0x44802000,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC484,0x138,0x240800FF,0x2409FFC0,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC484,0x13C,0x24190006,0x240A001A,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC484,0x148,0x44802000,0x240B0023,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC484,0x14C,0x2409FFC0,0x2418000F,-,-,Schedule independent burst preset loads and stores after the trail call,,,false
+game_2062D0,func_151DC484,0x190,0x240A001A,0x240A001A,-,-,Schedule independent burst preset loads and stores after the trail call,,,true
+game_2062D0,func_151DC484,0x194,0x240B0023,0x240B0023,-,-,Schedule independent burst preset loads and stores after the trail call,,,true
+game_2062D0,func_151DC484,0x198,0x2418000F,0x2418000F,-,-,Schedule independent burst preset loads and stores after the trail call,,,true
+game_2062D0,func_151DC484,0x1C8,0xA3AF005C,0xE7A00054,-,-,Schedule independent burst preset loads and stores after the trail call,0xE7A00058,-,false
+game_2062D0,func_151DC484,0x1CC,0xA3B90064,0xA3AF005C,-,-,Schedule independent burst preset loads and stores after the trail call,0xA3B90064,-,false
+game_2062D0,func_151DC484,0x1DC,0xE7A00054,0xE7A00054,-,-,Schedule independent burst preset loads and stores after the trail call,,,true
+game_2062D0,func_151DC484,0x1E0,0xE7A00058,0xE7A00058,-,-,Schedule independent burst preset loads and stores after the trail call,,,true
+game_2062D0,func_151DC484,0x214,0x00000000,0x00000000,-,-,Keep the final alignment word inside the original symbol extent,0x00000000,-,false
