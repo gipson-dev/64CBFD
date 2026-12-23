@@ -16,8 +16,79 @@ void func_151AE264(struct127 *actor);
 
 extern f32 D_800BE9A4;
 
-/* Note 313: original ROM implementation, retained as assembly until C conversion. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D92F0/func_151ABE40.s")
+/* Each five-byte row selects two angular effects and an optional trail.
+ * The intervening bytes select presets for the angular callbacks. */
+typedef struct {
+    f32 radius;
+    s16 count;
+    u16 range;
+} AngularPreset1D92F0;
+
+typedef struct {
+    f32 size;
+    s16 lifetime;
+    f32 scale;
+} TrailPreset1D92F0;
+
+typedef struct {
+    void *descriptor;
+    s32 context;
+    u8 color;
+} AngularContext1D92F0;
+
+typedef struct { s8 first, firstStyle, second, secondStyle, trail; } EffectRow1D92F0;
+extern EffectRow1D92F0 D_800A9020[];
+extern AngularPreset1D92F0 D_800A9040[], D_800A9158[];
+extern TrailPreset1D92F0 D_800A925C[];
+u8 func_151D8E20(void);
+s32 func_150ADA20(void);
+void func_1514C678(f32, f32, f32, f32, s16, s16, s16, u8, s32, f32, void *, u8);
+typedef struct { f32 x, y, z; } TrailPosition151DA6F8;
+void func_151DBE80(u8, f32, f32, s16, TrailPosition151DA6F8 *, void *, u8, u8, u8, s32);
+
+void func_151ABE40(f32 *position, void *descriptor, s32 kind, u8 channel, s32 context) {
+    EffectRow1D92F0 *row;
+    u8 color;
+
+    color = func_151D8E20();
+    if (descriptor != NULL) {
+        row = &D_800A9020[kind];
+        if (row->first != -1) {
+            AngularContext1D92F0 args;
+
+            args.descriptor = descriptor;
+            args.context = context;
+            args.color = color;
+            {
+                AngularPreset1D92F0 *preset = &D_800A9040[row->first];
+
+                func_1514C678(position[0], position[1], position[2], preset->radius, 0, 255,
+                              (u32)func_150ADA20() % (preset->range + 1) + preset->count,
+                              11, kind, 0.0f, &args, channel);
+            }
+        }
+        if (row->second != -1) {
+            AngularContext1D92F0 args;
+
+            args.descriptor = descriptor;
+            args.context = context;
+            args.color = color;
+            {
+                AngularPreset1D92F0 *preset = &D_800A9158[row->second];
+
+                func_1514C678(position[0], position[1], position[2], preset->radius, 0, 255,
+                              (u32)func_150ADA20() % (preset->range + 1) + preset->count,
+                              12, kind, 0.0f, &args, channel);
+            }
+        }
+        if (row->trail != -1 && (((u8 *)descriptor)[0x1C] & 1)) {
+            TrailPreset1D92F0 *trail = &D_800A925C[row->trail];
+
+            func_151DBE80(color, trail->size, trail->scale, trail->lifetime,
+                          (TrailPosition151DA6F8 *)position, (u8 *)descriptor + 4, 150, 0, channel, context);
+        }
+    }
+}
 
 /* Note 313: original ROM implementation, retained as assembly until C conversion. */
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D92F0/func_151AC078.s")

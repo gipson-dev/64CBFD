@@ -1,5 +1,9 @@
 # Update Log
 
+## Angular effects and trail dispatch - 2026-12-23
+
+[Note 3860](WORKING_NOTES/3860-game-angular-effects-20261223.md) covers the compiler-only match of func_151ABE40 in generated_1D92F0.c. All 5,805 converted functions and the complete US ROM match retail. Assembly remaining includes 198 Game, 47 Init and one Debugger routine.
+
 ## Cached target fallback - 2026-12-23
 
 [Note 3859](WORKING_NOTES/3859-game-cached-target-20261223.md) records why func_150538CC stays in assembly. Both images passed 144 route and 44 switch checks each. The actor declaration is corrected and 109 frames remain for caller review.
