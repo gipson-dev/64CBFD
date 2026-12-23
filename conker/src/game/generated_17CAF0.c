@@ -150,7 +150,47 @@ void func_1514FBFC(SurfaceEmitter17CAF0 *emitter, u8 slot, s32 context) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_1514FCE8.s")
+typedef struct {
+    s16 yaw, yawRange, pitch, pitchRange;
+    s32 repetitions, repetitionRange;
+    struct17 position;
+    f32 length, lengthRange, base, baseRange, slope, slopeRange;
+    s32 count, countRange;
+    f32 spread, field24, field28Base, field28Range;
+    s16 firstBase, firstRange, secondBase, secondRange, limitA, limitB;
+    s8 mode;
+} WorldEmitter17CAF0;
+
+void func_151A2A14(void *, s16, s16, f32, f32, f32, s32, f32, f32, f32, f32,
+                   s16, s16, s16, s16, s16, s16, s8, u8, s32);
+
+/* Draw the repetition count once, then sample each burst in retail RNG order. */
+void func_1514FCE8(WorldEmitter17CAF0 *emitter, u8 slot, s32 context) {
+    s32 remaining;
+    u32 yaw, pitch, count;
+    f32 length, base, slope;
+
+    remaining = (u32)func_150ADA20() % (emitter->repetitionRange + 1) + emitter->repetitions;
+    while (remaining != 0) {
+        yaw = func_150ADA20();
+        pitch = func_150ADA20();
+        length = func_150ADA68();
+        base = func_150ADA68();
+        slope = func_150ADA68();
+        count = func_150ADA20();
+        func_151A2A14(&emitter->position,
+                      yaw % (emitter->yawRange + 1) + emitter->yaw,
+                      pitch % (emitter->pitchRange + 1) + emitter->pitch,
+                      length * emitter->lengthRange + emitter->length,
+                      base * emitter->baseRange + emitter->base,
+                      slope * emitter->slopeRange + emitter->slope,
+                      count % (emitter->countRange + 1) + emitter->count,
+                      emitter->spread, emitter->field24, emitter->field28Base, emitter->field28Range,
+                      emitter->firstBase, emitter->firstRange, emitter->secondBase, emitter->secondRange,
+                      emitter->limitA, emitter->limitB, emitter->mode, slot, context);
+        remaining--;
+    }
+}
 
 void func_1514FEFC(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     u8 temp[0x2C];

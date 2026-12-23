@@ -1,5 +1,9 @@
 # Working Notes
 
+## Randomized world emitter - 2026-12-22
+
+[Note 3811](WORKING_NOTES/3811-game-world-emitter-20261222.md) records the guarded C match for func_1514FCE8 in game/generated_17CAF0.c. All 5,761 converted functions and the complete US ROM match retail. The 290 assembly entries comprise 242 Game, 47 Init and one Debugger.
+
 ## Stationary particle submission - 2026-12-22
 
 [Note 3810](WORKING_NOTES/3810-game-stationary-particle-20261222.md) records the guarded C match for func_15103254 in game/generated_12FDD0.c. All 5,760 converted functions and the complete US ROM match retail. The 291 assembly entries comprise 243 Game, 47 Init and one Debugger.
