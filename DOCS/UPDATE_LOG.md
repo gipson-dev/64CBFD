@@ -1,5 +1,9 @@
 # Update Log
 
+## Projectile creation and initial update - 2026-12-23
+
+[Note 3824](WORKING_NOTES/3824-game-actor-projectile-20261223.md) records the recovery of func_151C229C with its full creation and cleanup paths and no new guards. All 5,773 converted functions and the complete US ROM match retail. Assembly remaining includes 230 Game, 47 Init and one Debugger routine.
+
 ## Impact audio dispatch - 2026-12-23
 
 [Note 3823](WORKING_NOTES/3823-game-actor-audio-20261223.md) records the recovery of func_151C2050 with both listener and camera paths and no new guards. All 5,772 converted functions and the complete US ROM match retail. Assembly remaining includes 231 Game, 47 Init and one Debugger routine.

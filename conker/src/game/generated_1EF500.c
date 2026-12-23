@@ -1,7 +1,7 @@
 #include <ultra64.h>
 #include "structs.h"
 
-/* Non-matching placeholders for the text-only asm slice asm/1EF500.s. */
+/* Projectile motion, impacts and effects for asm/1EF500.s. */
 
 typedef struct {
     u8 reserved00[0x2C];
@@ -56,7 +56,202 @@ void func_151C2050(struct127 *actor, struct17 *point, struct17 *direction, u32 t
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C229C.s")
+typedef struct {
+    u8 pad00[0x10];
+    f32 x, y, z;
+    f32 targetX, targetY, targetZ;
+} SmoothedPosition;
+
+typedef struct {
+    u8 flags;
+    u8 pad01[0x5F];
+    f32 direction[3];
+    u8 pad6C[0x20];
+    f32 remaining;
+    u8 *owner;
+    u8 pad94[4];
+    f32 speed;
+    u8 pad9C[12];
+    s8 filter;
+    u8 padA9[3];
+    s32 parameter;
+} ProjectileMotion151C43E0;
+
+typedef struct {
+    u8 flags, reserved01[0x2F];
+    u8 position[0x54];
+    u8 *linked;
+    u8 reserved88[4];
+    f32 remaining;
+    u8 reserved90[0xC];
+    s8 callback;
+} Effect1EF500;
+
+typedef struct {
+    u8 flags, reserved01[3];
+    vertex velocity, current, target;
+    /* The trace spans 0x64 bytes, including direction at offset 0x38. */
+    u8 trace[0x38];
+    vertex direction;
+    u8 reserved6C[0x20];
+    f32 remaining;
+    u8 *owner;
+    u8 ownerId, reserved95[3];
+    f32 speed;
+    s8 callback;
+    u8 reserved9D;
+    s16 timer;
+    u8 selected, state, reservedA2[2];
+    s32 type;
+    s8 filter;
+    u8 reservedA9[3];
+    s32 parameter;
+} ProjectileSetup;
+
+typedef struct {
+    u8 kind, mode;
+    s16 code, lifetime, reserved06;
+    s32 zero08, zero0C;
+    u8 rgba[4];
+    f32 width, length;
+    vertex position, velocity, acceleration;
+    u32 flags;
+    u8 intensity, alpha, zero46, zero47;
+    u32 reserved48;
+    u8 mask, reserved4D[11];
+} ProjectileDescriptor;
+
+extern u8 D_800A4AA0[];
+s32 func_150ADA20(void);
+s32 func_15145128(vertex *, vertex *, f32 *, f32 *);
+s32 func_151D5B6C(void *, vertex *, s32, s8, s32);
+s32 func_151C4B0C(void *, void *, void *, vertex *, f32 *, f32, u8, void *, vertex *,
+                  void *, s32, f32, s32, s8, u8, u8, s32, s32);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+void func_151C436C(void *, SmoothedPosition *, s32);
+s32 func_151C43E0(u8 *, ProjectileMotion151C43E0 *, f32);
+void func_151C4510(u8 *, f32 *, f32);
+s32 func_151C455C(void *, Effect1EF500 *, f32);
+void func_1516972C(struct102 *);
+
+/* Prepare the trace and advance the projectile through its first elapsed ticks. */
+void *func_151C229C(void *origin, vertex *axis, void *end, vertex *normal, u8 unitNormal, void *trace,
+                   f32 speed, f32 range, f32 width, f32 length, f32 radius, u8 intensity, s32 owner,
+                   u8 options, u8 collide, u8 ignore, u8 chance, u8 notify, u8 callbackEnabled,
+                   s8 callback, s32 type, f32 ticks, u8 mask, s8 filter, s32 extra, u8 channel, s32 request) {
+    u8 *created;
+    ProjectileDescriptor desc;
+    ProjectileSetup setup;
+    vertex direction;
+    u8 haveDirection = 0;
+    vertex hitNormal;
+    u8 haveNormal = unitNormal && normal != NULL;
+    void *testPoint;
+    vertex *testDirection;
+
+    if (haveNormal) {
+        hitNormal = *normal;
+    }
+    setup.flags = (notify ? 1 : 0) | (callbackEnabled ? 2 : 0) |
+                  (collide ? 4 : 0) | (ignore ? 8 : 0);
+    setup.parameter = 0;
+    setup.filter = filter;
+    setup.callback = callback;
+    setup.type = type;
+    setup.selected = (((u32)func_150ADA20() & 255) < chance) ? 1 : 0;
+    setup.timer = 0;
+    setup.state = 0;
+
+    if (end && normal) {
+        if (!haveNormal) {
+            if (func_15145128(normal, &hitNormal, NULL, NULL)) {
+                haveNormal = 1;
+            } else {
+                return NULL;
+            }
+        }
+        testPoint = end;
+        testDirection = &hitNormal;
+    } else {
+        if (axis) {
+            if (func_15145128(axis, &direction, NULL, NULL)) {
+                haveDirection = 1;
+            } else {
+                return NULL;
+            }
+        }
+        testPoint = origin;
+        testDirection = &direction;
+    }
+    setup.parameter = collide ? func_151D5B6C(testPoint, testDirection, owner, filter, 0) : -1;
+    if (!func_151C4B0C(trace, setup.trace, origin, haveDirection ? &direction : NULL,
+                       &setup.remaining, range, options, end, haveNormal ? &hitNormal : NULL,
+                       &setup, 3, radius, owner, filter, collide, ignore, setup.parameter, 0)) {
+        return NULL;
+    }
+
+    setup.velocity.x = setup.direction.x * speed;
+    setup.velocity.y = setup.direction.y * speed;
+    setup.velocity.z = setup.direction.z * speed;
+    setup.current.x = 0.0f;
+    setup.current.y = 0.0f;
+    setup.current.z = 0.0f;
+    setup.target.x = setup.direction.x * length;
+    setup.target.y = setup.direction.y * length;
+    setup.target.z = setup.direction.z * length;
+    setup.owner = (u8 *)owner;
+    setup.ownerId = setup.owner ? setup.owner[0x3B] : 99;
+    setup.speed = speed;
+
+    desc.kind = 65;
+    desc.mode = 4;
+    desc.code = 0x4503;
+    desc.lifetime = 300;
+    desc.zero08 = 0;
+    desc.zero0C = 0;
+    desc.rgba[0] = 0;
+    desc.rgba[1] = 0;
+    desc.rgba[2] = 0;
+    desc.rgba[3] = 255;
+    desc.intensity = intensity;
+    desc.alpha = 255;
+    desc.width = width;
+    desc.length = length;
+    desc.position = *(vertex *)origin;
+    desc.velocity.x = 0.0f;
+    desc.velocity.y = 0.0f;
+    desc.velocity.z = 0.0f;
+    desc.acceleration.x = 0.0f;
+    desc.acceleration.y = 0.0f;
+    desc.acceleration.z = 0.0f;
+    desc.flags = 0xC04C0008;
+    desc.zero46 = 0;
+    desc.zero47 = 0;
+    desc.mask = mask;
+    created = func_1513D2F0(&desc, (s32)D_800A4AA0, 22, 0, 0, 20, 0, 0, 0,
+                            extra + sizeof(setup), channel, request);
+    if (created) {
+        u8 *motion = created + 0x110;
+        u8 discard = 0;
+
+        memcpy(motion, &setup, sizeof(setup));
+        func_151C436C(created, (SmoothedPosition *)motion, (s32)ticks);
+        if (!func_151C43E0(created, (ProjectileMotion151C43E0 *)motion, ticks)) {
+            discard = 1;
+        }
+        /* Finish the position and timer updates even after a blocking hit. */
+        func_151C4510(created, (f32 *)motion, ticks);
+        if (!func_151C455C(created, (Effect1EF500 *)motion, ticks)) {
+            discard = 1;
+        }
+        if (discard) {
+            func_1516972C((struct102 *)created);
+            return NULL;
+        }
+    }
+    return created;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2734.s")
 
@@ -178,7 +373,6 @@ typedef struct {
 } ImpactParticle;
 
 extern f32 D_800AAA44, D_800AAA48, D_800AAA4C, D_800AAA50;
-s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_15152B38(CompositeEffectInput *, u8, s32);
 void *func_15130280(ImpactParticle *, u8, void *, s32, u8, s32);
@@ -478,13 +672,11 @@ typedef struct { u8 rgb[6][3]; } SurfaceColors;
 typedef struct { u8 rgb[2][3]; } ImpactColors;
 
 extern s32 D_800BE9F0;
-extern u8 D_800BE616, D_800A4AA0[];
 extern SurfaceKinds D_800AA9D0, D_800AA9E8;
 extern SurfaceColors D_800AAA00, D_800AAA14;
 extern ImpactColors D_800AAA28;
 extern f32 D_800AAA64, D_800AAA68, D_800AAA6C, D_800AAA70, D_800AAA74, D_800AAA78;
 struct210 *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
-void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_15153634(SurfaceEmission *, u8, u8, s32);
 
 /* Choose the surface palette, then draw once for each independent effect. */
@@ -660,12 +852,6 @@ void func_151C3B0C(void *record, f32 spriteChance, f32 trailChance,
     }
 }
 
-typedef struct {
-    u8 pad00[0x10];
-    f32 x, y, z;
-    f32 targetX, targetY, targetZ;
-} SmoothedPosition;
-
 /* Apply one interpolation step per elapsed tick. */
 void func_151C436C(void *unused, SmoothedPosition *p, s32 ticks) {
     while (ticks > 0) {
@@ -688,21 +874,6 @@ typedef struct {
     /* Space up to the saved owner in this frame. No additional hit fields are assumed. */
     u8 reserved64[0x10];
 } ProjectileTrace151C43E0;
-
-typedef struct {
-    u8 flags;
-    u8 pad01[0x5F];
-    f32 direction[3];
-    u8 pad6C[0x20];
-    f32 remaining;
-    u8 *owner;
-    u8 pad94[4];
-    f32 speed;
-    u8 pad9C[12];
-    s8 filter;
-    u8 padA9[3];
-    s32 parameter;
-} ProjectileMotion151C43E0;
 
 void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
 
@@ -746,16 +917,6 @@ void func_151C4510(u8 *arg0, f32 *arg1, f32 arg2) {
     *(f32 *) (arg0 + 0x3C) = z + arg1[3] * arg2;
 }
 
-typedef struct {
-    u8 flags, reserved01[0x2F];
-    u8 position[0x54];
-    u8 *linked;
-    u8 reserved88[4];
-    f32 remaining;
-    u8 reserved90[0xC];
-    s8 callback;
-} Effect1EF500;
-
 extern void (*D_800E0940)(void *, s32);
 extern u8 *D_800DBEF4;
 extern void (*D_8008FBD0[])(void *);
@@ -781,9 +942,7 @@ s32 func_151C455C(void *owner, Effect1EF500 *effect, f32 elapsed) {
 extern s32 D_800BE9E4;
 extern f32 D_800AAA80, D_800AAA84;
 f32 func_150ADA68(void);
-s32 func_150ADA20(void);
 struct260 *func_15149130(s16, s8, s8, s8, u8, u8, struct37 *, u8, s32);
-void *memcpy(void *, const void *, u32);
 
 /* Emit a complete particle packet when the timer expires, then rearm it.
  * The legacy factory carries its payload size in a pointer-sized address word. */
@@ -832,9 +991,6 @@ extern f32 D_800BE9A4;
 f32 sinf(f32);
 void func_151436B4(f32, f32, f32, vertex *);
 f32 func_15144B68(f32);
-void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
-    f32, f32, f32, f32, f32, u8, s32, u8, u8, u8, u8, u8, u8,
-    s8, s32, f32, u8, s8, s32, u8, s32);
 
 /* Accumulate emissions and advance the two sine phases for each particle. */
 void func_151C4820(struct260 *record) {
