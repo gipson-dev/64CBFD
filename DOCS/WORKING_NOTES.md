@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor callback argument - 2026-12-23
+
+[Note 3858](WORKING_NOTES/3858-game-actor-dispatch-20261223.md) traces both indirect calls to func_150538CC. The C dispatcher now passes the actor explicitly and still matches all 19 words. The callback remains in assembly.
+
 ## Heading response - 2026-12-23
 
 [Note 3857](WORKING_NOTES/3857-game-heading-response-20261223.md) covers the compiler-only match of func_15052760 in game_77AD0.c. All 5,804 converted functions and the complete US ROM match retail. Assembly remaining includes 199 Game, 47 Init and one Debugger routine.

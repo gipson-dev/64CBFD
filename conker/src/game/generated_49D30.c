@@ -69,7 +69,7 @@ extern u8 *D_800C35F0[];
 u8 *func_15083E90(u8);
 void func_1507E7E4(u8 *, u8, u8, u16, s32);
 
-extern void (*D_80086014[])();
+extern void (*D_80086014[])(s32);
 extern f32 D_800C3594;
 extern f32 D_800C35A0;
 extern s16 D_800C358C[];
@@ -2022,14 +2022,15 @@ void func_150228E4(s32 group) {
     }
 }
 
-void func_15022998(s32 *arg0) {
-    s32 temp_v0 = *arg0;
+/* Both state callbacks receive the actor that retail keeps live in a0. */
+void func_15022998(s32 *actor) {
+    s32 state = *actor;
 
-    if ((temp_v0 == 0x1B) || (temp_v0 == 4)) {
-        void (*temp_v1)() = D_80086014[temp_v0];
+    if (state == 0x1B || state == 4) {
+        void (*update)(s32) = D_80086014[state];
 
-        if (temp_v1 != 0) {
-            temp_v1();
+        if (update != NULL) {
+            update((s32)actor);
         }
     }
 }
