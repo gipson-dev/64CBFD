@@ -7,13 +7,13 @@ typedef struct {
     u8 *actor;
     u8 identity;
     u8 pad05[3];
-    f32 zero08;
+    f32 primaryTimer;
     u8 *effect;
-    f32 zero10;
+    f32 secondaryTimer;
     s16 selector;
     u8 state;
     u8 pad17;
-    s32 zero18;
+    s32 soundHandle;
 } BindingPayload150C4120;
 typedef struct {
     u8 first, second, width, height;
@@ -47,8 +47,6 @@ f32 func_150ADA68(void);
 void *memcpy(void *, const void *, u32);
 
 
-/* Non-matching placeholders for the text-only asm slice asm/F15D0.s. */
-
 /* Bind the actor record to its randomized effect; either allocation may fail. */
 void func_150C4120(u8 *actor, s16 requestedLifetime, u8 priority, s32 context) {
     BindingPayload150C4120 binding;
@@ -62,12 +60,12 @@ void func_150C4120(u8 *actor, s16 requestedLifetime, u8 priority, s32 context) {
 
     binding.actor = actor;
     binding.identity = actor[0x3B];
-    binding.zero08 = 0.0f;
+    binding.primaryTimer = 0.0f;
     binding.effect = 0;
-    binding.zero10 = 0.0f;
+    binding.secondaryTimer = 0.0f;
     binding.selector = -1;
     binding.state = 0;
-    binding.zero18 = 0;
+    binding.soundHandle = 0;
     if (actor[4] == 0x34) {
         binding.selector = 0x54;
         binding.state = 1;
@@ -131,7 +129,147 @@ void func_150C4120(u8 *actor, s16 requestedLifetime, u8 priority, s32 context) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_F15D0/func_150C44A4.s")
+typedef struct {
+    f32 height;
+    s16 vertices[9], pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} BindingGround;
+
+extern struct127 D_800CC2D0[];
+extern struct17 D_800A0350[], D_800A0378[];
+extern u8 D_800A0374[], D_800A03A8[];
+extern s32 D_800BE9F0;
+extern f32 D_800BE9A4, D_800A03B8, D_800A03BC, D_800A03C0, D_800A03C4, D_800A03C8;
+extern f32 D_800A03D0, D_800A03D4, D_800A03D8, D_800A03DC, D_800A03E0;
+void func_1504715C(BindingGround *, struct127 *);
+s32 func_10010154(u16, void *, u16, s16, u16);
+s32 func_1503195C(u8 *, s32, u32);
+s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
+void func_15143134(f32 *, f32 *, u8 *);
+s32 func_150A29C8(u32, u32);
+void func_151C36D8(struct17 *, u8, s32);
+s32 func_1515C0F8(void *, f32 **);
+void func_15143794(s16, s16, f32, vertex *);
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                    f32, f32, u8, BindingGround *, u8, u8, u8, s32);
+
+/* Callback 83 follows an actor attachment and advances two independent emission timers. */
+void func_150C44A4(struct260 *record) {
+    BindingPayload150C4120 *binding;
+    struct127 *actor;
+    struct17 position, offset;
+    f32 progress, fraction;
+    s32 index;
+    BindingGround ground;
+    struct17 *input, *output;
+    u8 *descriptor;
+    s32 enabled;
+    f32 *motion;
+    vertex velocity;
+
+    binding = (BindingPayload150C4120 *)((u8 *)record + 0x28);
+    actor = (struct127 *)binding->actor;
+    if (!actor->interaction_state || actor->unique_id != binding->identity) {
+        record->unkE = -1;
+        return;
+    }
+    if (!actor->unk1D4 || (binding->state & 2)) {
+        if (binding->effect) {
+            binding->effect[0x74] = 3;
+        }
+        return;
+    }
+    func_1504715C(&ground, actor);
+    if (!binding->soundHandle) {
+        binding->soundHandle = func_10010154(0x96, actor, 0x36B0, 400, 0x4268);
+    }
+    if (binding->state & 1) {
+        descriptor = (u8 *)func_1503195C((u8 *)actor, binding->selector, 0);
+        if (!descriptor) {
+            return;
+        }
+        progress = actor->unk2EC ? actor->unk2DC * actor->unk2D8 : 0.0f;
+        index = progress * 4.0f;
+        if (index >= 4) index = 3;
+        fraction = (progress - index * 0.25f) * 4.0f;
+        offset.unk0 = D_800A0378[index].unk0 * fraction;
+        offset.unk4 = D_800A0378[index].unk4 * fraction;
+        offset.unk8 = D_800A0378[index].unk8 * fraction;
+        input = &offset;
+        output = &position;
+        if (!func_1514654C(actor, descriptor, D_800A03A8[index], &input, &output, 1)) {
+            position.unk0 = actor->x_position;
+            position.unk4 = actor->y_position + 800.0f;
+            position.unk8 = actor->z_position;
+        }
+    } else {
+        progress = actor->unk2E8 ? (f32)actor->unk2E4 / actor->unk2E8 : 1.0f;
+        index = progress * 3.0f;
+        if (index >= 3) index = 2;
+        fraction = (progress - index * D_800A03B8) * 3.0f;
+        offset.unk0 = D_800A0350[index].unk0 * fraction;
+        offset.unk4 = D_800A0350[index].unk4 * fraction;
+        offset.unk8 = D_800A0350[index].unk8 * fraction;
+        func_15143134(&offset.unk0, &position.unk0, (u8 *)actor->unk1D4 + D_800A0374[index] * 64);
+    }
+    if (binding->effect) {
+        ((s8 *)binding->effect)[0x74] = -1;
+        *(struct17 *)(binding->effect + 0x40) = position;
+    }
+    enabled = 1;
+    if (D_800BE9F0 == 2 && !func_150A29C8(actor - D_800CC2D0, 0x4065)) {
+        enabled = 0;
+    }
+    if (enabled) {
+        binding->primaryTimer += (D_800A03BC + func_150ADA68() * D_800A03C0) * D_800BE9A4;
+        while (binding->primaryTimer > 1.0f) {
+            func_151C36D8(&position, record->pad0[12], record->pad0[1]);
+            binding->primaryTimer -= 1.0f;
+        }
+    }
+    binding->secondaryTimer += (D_800A03C4 + func_150ADA68() * D_800A03C8) * D_800BE9A4;
+    if (binding->secondaryTimer > 1.0f) {
+        if (!func_1515C0F8(actor, &motion)) {
+            motion = &D_800A5480.x;
+        }
+        do {
+            /* Preserve IDO's left-to-right draws on other compilers. */
+#if !defined(__sgi) || defined(__GNUC__)
+            s16 yaw = func_150ADA20() & 255;
+            s16 pitch = (s32)((u32)func_150ADA20() % 25U) - 64;
+            f32 speed = func_150ADA68() * D_800A03D0 + D_800A03D4;
+            f32 angle, scale;
+            s16 lifetime;
+            u8 alpha, variant;
+
+            func_15143794(yaw, pitch, speed, &velocity);
+#else
+            func_15143794(func_150ADA20() & 255, (u32)func_150ADA20() % 25U - 64,
+                          func_150ADA68() * D_800A03D0 + D_800A03D4, &velocity);
+#endif
+            velocity.x -= motion[0] * 0.6f;
+            velocity.z -= motion[2] * 0.6f;
+#if !defined(__sgi) || defined(__GNUC__)
+            angle = func_150ADA68() * D_800A03D8 + D_800A03DC;
+            lifetime = (u32)func_150ADA20() % 41U + 60;
+            alpha = (u32)func_150ADA20() % 56U + 200;
+            scale = func_150ADA68() * 160.0f + 121.0f;
+            variant = func_150ADA68() < D_800A03E0;
+            func_151D9014(&position, &velocity.x, 12, angle, lifetime, alpha, scale, variant,
+                          1.0f, 1.0f, 0, &ground, 1, 1, record->pad0[12], record->pad0[1]);
+#else
+            func_151D9014(&position, &velocity.x, 12, func_150ADA68() * D_800A03D8 + D_800A03DC,
+                          (u32)func_150ADA20() % 41U + 60, (u32)func_150ADA20() % 56U + 200,
+                          func_150ADA68() * 160.0f + 121.0f, func_150ADA68() < D_800A03E0,
+                          1.0f, 1.0f, 0, &ground, 1, 1, record->pad0[12], record->pad0[1]);
+#endif
+            binding->secondaryTimer -= 1.0f;
+        } while (binding->secondaryTimer > 1.0f);
+    }
+}
 
 s32 func_150C4AD8(u8 *arg0) {
     u8 *temp_a1 = arg0;

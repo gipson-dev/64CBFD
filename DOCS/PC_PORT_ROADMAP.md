@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor binding callback 83 - 2026-12-23
+
+[Note 3834](WORKING_NOTES/3834-game-actor-binding-callback-20261223.md) records the compiler-only match of func_150C44A4 and verifies all 104 effect callbacks in C. All 5,783 converted functions and the complete US ROM match retail. Assembly remaining includes 220 Game, 47 Init and one Debugger routine.
+
 ## Attachment trail callback 65 - 2026-12-23
 
 [Note 3833](WORKING_NOTES/3833-game-attachment-trail-callback-20261223.md) records the compiler-only match of func_151D4794. All 5,782 converted functions and the complete US ROM match retail. Assembly remaining includes 221 Game, 47 Init and one Debugger routine.
