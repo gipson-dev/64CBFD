@@ -1,5 +1,9 @@
 # Documentation
 
+## Impact model burst - 2026-12-23
+
+[Note 3868](WORKING_NOTES/3868-game-impact-model-burst-20261223.md) covers the compiler-only match of func_15151D6C in generated_17CAF0.c. All 5,812 converted functions and the complete US ROM match retail. Assembly remaining includes 191 Game, 47 Init and one Debugger routine.
+
 ## Angular particle emitter - 2026-12-23
 
 [Note 3867](WORKING_NOTES/3867-game-angular-emission-20261223.md) covers the compiler-only match of func_15153634 in generated_17CAF0.c. All 5,811 converted functions and the complete US ROM match retail. Assembly remaining includes 192 Game, 47 Init and one Debugger routine.

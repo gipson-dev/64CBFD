@@ -1082,19 +1082,9 @@ void func_15151A38(void *descriptor, u8 channel, s32 context) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_15151D6C.s")
-
-typedef struct {
-    s32 count, countRange;
-    f32 position[3];
-    s16 angle, angleRange, pitch, pitchRange;
-    f32 speed, speedRange, vertical, verticalRange;
-    s16 lifetime, lifetimeRange;
-    f32 scale, scaleRange, spread;
-} BurstConfiguration15152190;
 typedef struct {
     f32 field00, field04, field08, field0C;
-    f32 rotation[3], scale[3], position[3], velocity[3], field40[3];
+    f32 rotation[3], scale[3]; struct17 position; f32 velocity[3], field40[3];
     f32 field4C;
     u32 flags;
     s16 duration, resource;
@@ -1108,6 +1098,105 @@ typedef struct {
     u8 retained76[2];
     u32 retained78;
 } BurstModelDescriptor15152190;
+typedef struct {
+    u32 count, countRange;
+    struct17 position;
+    f32 direction[3];
+    s16 triangle[9];
+    f32 radius, speed, speedRange, gravity, gravityRange;
+    s16 duration, durationRange;
+    f32 scale, scaleRange, spread;
+} ImpactModelBurst;
+
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+
+/* Project radial motion onto the hit triangle and select a paired model and scale. */
+void func_15151D6C(ImpactModelBurst *input, s32 *resources, f32 *scales, s32 variants, u8 slot, s32 context) {
+    f32 sample;
+    BurstModelDescriptor15152190 descriptor;
+    struct17 first;
+    f32 firstLength, firstReciprocal;
+    struct17 second;
+    f32 secondLength, secondReciprocal;
+    struct17 normal;
+    f32 normalLength, normalReciprocal;
+    f32 y, x;
+    f32 speed;
+    u32 remaining;
+    s32 angle;
+
+    if (func_15144E80(input->triangle, (f32 *)&first, (f32 *)&second, (f32 *)&normal)) {
+        func_15145128(&first, &first, &firstLength, &firstReciprocal);
+        func_15145128(&second, &second, &secondLength, &secondReciprocal);
+        func_15145128(&normal, &normal, &normalLength, &normalReciprocal);
+        if (func_15144A74((f32 *)&normal, input->direction) < 0.0f) {
+            normal.unk0 = -normal.unk0;
+            normal.unk4 = -normal.unk4;
+            normal.unk8 = -normal.unk8;
+        }
+        normal.unk0 *= 1000.0f;
+        normal.unk4 *= 1000.0f;
+        normal.unk8 *= 1000.0f;
+        descriptor.field00 = 1.0f;
+        descriptor.field04 = 1.0f;
+        descriptor.scale[0] = 1.0f;
+        descriptor.scale[1] = 1.0f;
+        descriptor.scale[2] = 1.0f;
+        descriptor.position = input->position;
+        descriptor.field40[1] = 0.0f;
+        descriptor.flags = 0x29E8;
+        remaining = (u32)func_150ADA20() % (input->countRange + 1U) + input->count;
+        descriptor.field58 = 0;
+        descriptor.spatialLeaf = NULL;
+        descriptor.field60 = 255;
+        descriptor.field61 = 8;
+        descriptor.field62 = 0;
+        descriptor.field63 = 0;
+        descriptor.field64 = 0;
+        descriptor.field65 = 0;
+        descriptor.field66 = 0;
+        descriptor.field67 = 0;
+        descriptor.field68 = 2;
+        descriptor.field6A = 0;
+        descriptor.field6C = 0;
+        descriptor.field70 = 0;
+        descriptor.field72 = 12;
+        descriptor.field74 = 21;
+        while (remaining != 0) {
+            speed = func_150ADA68() * input->speedRange + input->speed;
+            angle = func_150ADA20();
+            func_15143874((s16)(angle & 255), func_150ADA68() * input->radius, &x, &y);
+            descriptor.velocity[0] = (first.unk0 * x + second.unk0 * y + normal.unk0) * speed;
+            descriptor.velocity[1] = (first.unk4 * x + second.unk4 * y + normal.unk4) * speed;
+            descriptor.velocity[2] = (first.unk8 * x + second.unk8 * y + normal.unk8) * speed;
+            descriptor.rotation[0] = func_150ADA68() * 360.0f;
+            descriptor.rotation[1] = func_150ADA68() * 360.0f;
+            descriptor.rotation[2] = func_150ADA68() * 360.0f;
+            {
+                u32 selected = (u32)func_150ADA20() % variants;
+                descriptor.resource = resources[selected];
+                sample = func_150ADA68();
+                descriptor.field0C = scales[selected] * (input->scale + sample * input->scaleRange);
+                descriptor.field08 = descriptor.field0C;
+            }
+            descriptor.field40[0] = func_150ADA68() * (input->spread + input->spread) - input->spread;
+            descriptor.field40[2] = func_150ADA68() * (input->spread + input->spread) - input->spread;
+            descriptor.field4C = func_150ADA68() * input->gravityRange + input->gravity;
+            descriptor.duration = (u32)func_150ADA20() % (input->durationRange + 1) + input->duration;
+            func_15132A4C(&descriptor, 3, 255, 0, slot, context);
+            remaining--;
+        }
+    }
+}
+
+typedef struct {
+    s32 count, countRange;
+    f32 position[3];
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} BurstConfiguration15152190;
 f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, f32 *);
 void *func_15132A4C(void *, s32, s32, s32, u8, s32);
@@ -1168,10 +1257,10 @@ void func_15152190(BurstConfiguration15152190 *input, s32 *resources, f32 *scale
         descriptor.field4C = sample * input->verticalRange + input->vertical;
         random = (u32)func_150ADA20();
         descriptor.duration = (s16)(random % (u32)(input->lifetimeRange + 1) + input->lifetime);
-        func_15143794(angle, pitch, radius, descriptor.position);
-        descriptor.position[0] += input->position[0];
-        descriptor.position[1] += input->position[1];
-        descriptor.position[2] += input->position[2];
+        func_15143794(angle, pitch, radius, (f32 *)&descriptor.position);
+        descriptor.position.unk0 += input->position[0];
+        descriptor.position.unk4 += input->position[1];
+        descriptor.position.unk8 += input->position[2];
         random = (u32)func_150ADA20();
         selected = random % (u32)variants;
         descriptor.resource = (s16)resources[selected];

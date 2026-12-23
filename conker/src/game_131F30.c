@@ -360,7 +360,7 @@ extern f32 D_800A23C0, D_800A23C4, D_800A23C8, D_800A23CC, D_800A23D0;
 extern f32 D_800A23D4, D_800A23D8, D_800A23DC, D_800A23E0, D_800A23E4, D_800A23E8;
 void *func_15102920(f32, u8, void *, struct17 *, s16, u8, u8, u32, u8, s32);
 void func_151C329C(MapParticlePoint131F30 *, s32, s32);
-void *func_15151D6C(MapBurstPacket131F30 *, MapBurstIDs131F30 *, MapBurstScales131F30 *, s32, u8, s32);
+void func_15151D6C(MapBurstPacket131F30 *, MapBurstIDs131F30 *, MapBurstScales131F30 *, s32, u8, s32);
 
 /* Emit an expired object's randomized effect and optional point/surface burst. */
 void func_1510558C(MapBurstRecord131F30 *record) {
