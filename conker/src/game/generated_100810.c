@@ -353,7 +353,86 @@ s32 func_150D3A68(u8 *raw) {
 }
 #undef TRAIL
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D3FD4.s")
+extern u8 D_800C35EA;
+extern struct108 *D_800DBFF0;
+extern f32 D_800A0A10;
+
+/* Slot 1 of D_8008A284. Clip the oldest segment at the speed-dependent
+ * length limit, then taper the remaining samples toward the head. */
+s32 func_150D3FD4(u8 *raw) {
+#define TRAIL ((LinkTrail150D3A68 *)raw)
+    LinkedPair150D3360 *links = TRAIL->links;
+    LinkSample150D3A68 *samples = TRAIL->samples;
+    f32 length, inverse;
+    f32 *motion;
+    f32 speed, limit;
+    s32 index, newer;
+
+#if !defined(__sgi) || defined(__GNUC__)
+    /* The second pass is skipped whenever the first pass is skipped. */
+    length = inverse = 0.0f;
+#endif
+    if (D_800C35EA != 1) {
+        if (func_1515C0F8(links->actor, &motion)) {
+            speed = func_15143E64(motion);
+        } else {
+            speed = 0.0f;
+        }
+    } else {
+        speed = (D_800DBFF0->unk5F0 & 4) ? 0.0f : 128.0f;
+    }
+    if (speed < 10.0f) {
+        limit = 0.0f;
+    } else if (speed > 70.0f) {
+        limit = 600.0f;
+    } else {
+        limit = (speed - 10.0f) * D_800A0A10 * 600.0f;
+    }
+
+    if (TRAIL->count >= 2) {
+        length = 0.0f;
+        index = TRAIL->tail - 1;
+        if (index < 0) index = TRAIL->capacity - 1;
+        while (index != TRAIL->head) {
+            newer = index;
+            if (--index < 0) index = TRAIL->capacity - 1;
+            length += samples[newer].distance;
+            if (length > limit) {
+                if (samples[newer].distance) {
+                    f32 fraction = (length - limit) / samples[newer].distance;
+                    struct17 delta;
+                    delta.unk0 = samples[index].position.unk0 - samples[newer].position.unk0;
+                    delta.unk4 = samples[index].position.unk4 - samples[newer].position.unk4;
+                    delta.unk8 = samples[index].position.unk8 - samples[newer].position.unk8;
+                    samples[index].position.unk0 -= delta.unk0 * fraction;
+                    samples[index].position.unk4 -= delta.unk4 * fraction;
+                    samples[index].position.unk8 -= delta.unk8 * fraction;
+                    samples[newer].distance *= 1.0f - fraction;
+                }
+                length = limit;
+                while (TRAIL->head != index) {
+                    TRAIL->head++;
+                    if (TRAIL->head == TRAIL->capacity) TRAIL->head = 0;
+                    TRAIL->count--;
+                }
+            }
+        }
+        inverse = length != 0.0f ? 1.0f / length : 0.0f;
+    }
+
+    if (TRAIL->count >= 2) {
+        f32 remaining = length;
+        f32 scale = links->width * inverse;
+        newer = TRAIL->tail;
+        do {
+            if (--newer < 0) newer = TRAIL->capacity - 1;
+            samples[newer].scale = remaining * scale;
+            remaining -= samples[newer].distance;
+        } while (newer != TRAIL->head);
+    }
+    return 1;
+}
+#undef TRAIL
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D4300.s")
 
@@ -569,7 +648,6 @@ void func_150D4D58(struct17 *position, f32 *motion, f32 heading, u8 slot, s32 co
     } while (--count > 0);
 }
 
-extern u8 D_800C35EA;
 void func_100111C8(u16);
 
 /* Positional sound callback for the linked billboard pair. The mixer supplies
