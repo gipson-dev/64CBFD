@@ -284,7 +284,46 @@ void func_151AA264(u8 *actor, f32 *hit) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA30C.s")
+typedef struct {
+    f32 x, y, z;
+} OscillationVector15159890;
+
+struct HeightResult71820;
+extern f32 D_800A8F98, D_800A8F9C, D_800A8FA0;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+s32 func_1515A920(u8 *, u8 **);
+u8 *func_1515A238(OscillationVector15159890 *, OscillationVector15159890 *,
+                  f32, f32, struct HeightResult71820 *, f32, s16, u8, u8, u8, s32);
+
+/* Emit a falling particle only at or below the owner's height threshold. */
+void func_151AA30C(f32 x, f32 y, f32 z, f32 deltaX, f32 deltaY, f32 deltaZ, u8 *emitter) {
+    OscillationVector15159890 position, velocity;
+    u8 *owner = *(u8 **)(emitter + 0x1C);
+    u8 *surface;
+    u32 intensity, lifetime;
+    f32 size, gravity;
+
+    if (y > *(f32 *)(owner + 0x118)) {
+        return;
+    }
+    if (!func_1515A920(owner, &surface)) {
+        surface = NULL;
+    }
+    velocity.x = 0.0f;
+    velocity.y = -((func_150ADA68() * 196.0f + 199.0f) * D_800A8F98 * deltaY);
+    velocity.z = 0.0f;
+    position.x = x;
+    position.y = y;
+    position.z = z;
+    gravity = func_150ADA68();
+    size = func_150ADA68();
+    lifetime = (u32)func_150ADA20();
+    intensity = (u32)func_150ADA20();
+    func_1515A238(&position, &velocity, (gravity * D_800A8F9C + 454.0f) * D_800A8FA0,
+                  0.972683f, (struct HeightResult71820 *)surface, size * 101.0f + 101.0f,
+                  lifetime % 31U + 50, intensity % 101U + 100, 1, emitter[0xC], emitter[1]);
+}
 
 typedef struct {
     u8 ownerTag;
