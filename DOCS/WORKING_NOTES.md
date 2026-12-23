@@ -1,5 +1,9 @@
 # Working Notes
 
+## HUD timer - 2026-12-23
+
+[Note 3853](WORKING_NOTES/3853-game-hud-timer-20261223.md) covers the guarded match of func_150916B4 in game_BC510.c. All 5,801 converted functions and the complete US ROM match retail. Assembly remaining includes 202 Game, 47 Init and one Debugger routine.
+
 ## Collision bounds audit - 2026-12-23
 
 [Note 3852](WORKING_NOTES/3852-game-stack-dependent-bounds-20261223.md) records why func_15044660 stays in assembly. The retail and rebuilt images both reproduced stack-dependent outputs. The review queue now has 113 frames.

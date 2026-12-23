@@ -39,7 +39,7 @@ Gfx *func_15090630(Gfx *);
 void func_1509093C(void);
 Gfx *func_150911F4(Gfx *);
 Gfx *func_15091534(Gfx *, s32, u8 *);
-void func_150916B4(s32, s32, s32, u8);
+void func_150916B4(s32, s32, s32, s32);
 Gfx *func_150918EC(Gfx *);
 Gfx *func_15093B58(Gfx *, s32, s16 *, u32, u8);
 /* End generated placeholder declarations. */
@@ -787,10 +787,35 @@ Gfx *func_15091534(Gfx *dl, s32 variant, u8 *ready) {
     return dl;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_BC510/func_150916B4.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_BC510/func_150916B4.s")
-#define HUD_EMIT(hi,lo) do { cmd = dl++; cmd->words.w0 = (hi); cmd->words.w1 = (lo); } while (0)
 void func_15042D94(s32, s32, u8, u8 *, ...);
+extern u8 D_8009DCC0[], D_8009DCC4[], D_8009DCCC[];
+extern u8 D_8009DCD4[], D_8009DCD8[], D_8009DCE0[];
+
+/* Draw minutes, seconds and hundredths, or the empty timer for a negative time. */
+void func_150916B4(s32 x, s32 y, s32 ticks, s32 style) {
+    s32 seconds;
+    s32 rate;
+    s32 minuteShift;
+    s32 hundredths;
+
+    rate = 60;
+    if (ticks >= 356400) ticks = 356400;
+    hundredths = (ticks % rate) * 100 / rate;
+    if (hundredths >= 100) hundredths = 99;
+    x -= 8;
+    if (ticks >= 0) {
+        seconds = ticks / rate;
+        minuteShift = (seconds / rate >= 10 ? 5 : 0);
+        func_15042D94(x - minuteShift - 8, y, style, D_8009DCC0, seconds / rate);
+        func_15042D94(x, y, style, D_8009DCC4, seconds % rate);
+        func_15042D94(x + 16, y, style, D_8009DCCC, hundredths);
+    } else {
+        func_15042D94(x - 8, y, style, D_8009DCD4);
+        func_15042D94(x, y, style, D_8009DCD8);
+        func_15042D94(x + 16, y, style, D_8009DCE0);
+    }
+}
+#define HUD_EMIT(hi,lo) do { cmd = dl++; cmd->words.w0 = (hi); cmd->words.w1 = (lo); } while (0)
 void func_1504332C(u8, u8, u8, u8);
 s32 func_150859AC(s16, s16);
 u32 func_1510D0EC(s32, s32 *, s32, s32);

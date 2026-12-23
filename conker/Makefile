@@ -548,12 +548,11 @@ $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../to
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(LOOP_UNROLL) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
-	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $(BUILD_DIR)/$<)
 	$(if $(QUAD_BASIS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(QUAD_BASIS) $(MIPSBIT) -o $@.basis.compact $(BUILD_DIR)/$<)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $(if $(HUD_UPDATE),$@.hud.compact) $(if $(QUAD_BASIS),$@.basis.compact) $@.padded.s
+	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $@.padded.s
 endif
 endif
 
@@ -805,9 +804,10 @@ $(BUILD_DIR)/src/game_305D0.c.o: private RETAIL_ORDERED_FUNCTION := func_150031E
 
 $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_ORDERED_FUNCTION),--preserve-relocation-order $(RETAIL_ORDERED_FUNCTION))
+	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $<)
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_ORDERED_FUNCTION),--preserve-relocation-order $(RETAIL_ORDERED_FUNCTION))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.padded.s
+	rm -f $@.compact $(if $(HUD_UPDATE),$@.hud.compact) $@.padded.s
 
 # Keep normal-profile neighbors; select the settings loader's scalar checksum
 # and explicit four-byte groups from its no-unroll object.

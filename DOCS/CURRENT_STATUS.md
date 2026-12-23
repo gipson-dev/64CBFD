@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## HUD timer - 2026-12-23
+
+[Note 3853](WORKING_NOTES/3853-game-hud-timer-20261223.md) covers the guarded match of func_150916B4 in game_BC510.c. All 5,801 converted functions and the complete US ROM match retail. Assembly remaining includes 202 Game, 47 Init and one Debugger routine.
+
 ## Actor view - 2026-12-23
 
 [Note 3851](WORKING_NOTES/3851-game-actor-view-20261223.md) covers the compiler-only match of func_15121490 in game/generated_14D110.c. All 5,800 converted functions and the complete US ROM match retail. Assembly remaining includes 203 Game, 47 Init and one Debugger routine.
