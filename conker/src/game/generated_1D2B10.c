@@ -396,7 +396,83 @@ void func_151A6068(RegionSource151A5660 *source, u32 parameter, u8 active, u8 mo
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6350.s")
+typedef struct {
+    u8 reserved00[0x2C];
+    f32 radius, height;
+    RegionPosition151A5660 position;
+    u8 reserved40[0x80];
+    Vtx vertexTemplate[4];
+    u8 *buffers[4];
+    RegionPayload151A6068 payload;
+} RegionActor151A6350;
+
+extern f32 D_800DD1D8[], D_800DD1E8[];
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+
+/* Vertex callback 32. Fade the upper edge of the view-facing region quad. */
+Vtx *func_151A6350(u8 *record, s16 view) {
+#define REGION_ACTOR ((RegionActor151A6350 *)record)
+    Vtx *cursor, *first;
+    f32 dx, dz;
+    s32 start;
+    s32 end;
+    u8 fresh;
+
+    func_151D5D60(REGION_ACTOR->buffers, view, 0x40, &cursor, &fresh);
+    first = cursor;
+    if (cursor != NULL) {
+        if (fresh) {
+            memcpy(REGION_ACTOR->buffers[view], REGION_ACTOR->vertexTemplate, 0x40);
+            memcpy(REGION_ACTOR->buffers[view] + 0x40, REGION_ACTOR->vertexTemplate, 0x40);
+        }
+    } else {
+        return NULL;
+    }
+
+    {
+        s16 edge;
+
+        edge = 0x7C0;
+        start = (s16)(s32)REGION_ACTOR->payload.age;
+        end = (s16)(s32)(REGION_ACTOR->payload.age + REGION_ACTOR->payload.rate);
+
+        dx = D_800DD1D8[view] * REGION_ACTOR->radius;
+        dz = D_800DD1E8[view] * REGION_ACTOR->radius;
+        cursor->v.ob[0] = (s32)(REGION_ACTOR->position.x + dz);
+        cursor->v.ob[1] = (s32)REGION_ACTOR->position.y;
+        cursor->v.ob[2] = (s32)(REGION_ACTOR->position.z - dx);
+        cursor->v.tc[0] = start;
+        cursor->v.tc[1] = edge;
+        cursor->v.cn[3] = REGION_ACTOR->payload.alpha;
+        (cursor++)->v.flag = 0;
+
+        cursor->v.ob[0] = (s32)(REGION_ACTOR->position.x - dz);
+        cursor->v.ob[1] = (s32)REGION_ACTOR->position.y;
+        cursor->v.ob[2] = (s32)(REGION_ACTOR->position.z + dx);
+        cursor->v.tc[0] = start;
+        cursor->v.tc[1] = 0;
+        cursor->v.cn[3] = REGION_ACTOR->payload.alpha;
+        (cursor++)->v.flag = 0;
+
+        cursor->v.ob[0] = (s32)(REGION_ACTOR->position.x - dz);
+        cursor->v.ob[1] = (s32)(REGION_ACTOR->position.y + REGION_ACTOR->height);
+        cursor->v.ob[2] = (s32)(REGION_ACTOR->position.z + dx);
+        cursor->v.tc[0] = end;
+        cursor->v.tc[1] = 0;
+        cursor->v.cn[3] = 0;
+        (cursor++)->v.flag = 0;
+
+        cursor->v.ob[0] = (s32)(REGION_ACTOR->position.x + dz);
+        cursor->v.ob[1] = (s32)(REGION_ACTOR->position.y + REGION_ACTOR->height);
+        cursor->v.ob[2] = (s32)(REGION_ACTOR->position.z - dx);
+        cursor->v.tc[0] = end;
+        cursor->v.tc[1] = edge;
+        cursor->v.cn[3] = 0;
+        cursor->v.flag = 0;
+    }
+#undef REGION_ACTOR
+    return first;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6600.s")
 
