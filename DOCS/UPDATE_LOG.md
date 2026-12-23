@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor axes - 2026-12-23
+
+[Note 3922](WORKING_NOTES/3922-game-actor-axes-20261223.md) covers the guarded C match for func_15145740 and verification across eleven call sites. All 5,868 converted functions and the US ROM match retail. Assembly remaining includes 135 Game, 47 Init and one Debugger routine.
+
 ## Class 53 event handler - 2026-12-23
 
 [Note 3921](WORKING_NOTES/3921-game-class53-event-handler-20261223.md) covers func_151604A0 and its two verified jump tables. All 5,867 converted functions and the US ROM match retail. Assembly remaining includes 136 Game, 47 Init and one Debugger routine.

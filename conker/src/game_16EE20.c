@@ -1771,8 +1771,50 @@ s32 func_1514563C(struct17 *arg0, struct17 *arg1, struct17 *arg2, struct17 *arg3
 /* Build the forward vector and optional up and third axes. The third axis
  * requires the up output and adds a radian offset to the actor pitch.
  * Actor 0x96 must have state even when matrix physics is disabled.
- * See Note 3854 for the caller audit and raw IDO comparison. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_16EE20/func_15145740.s")
+ * See Notes 3854 and 3922 for the caller audit and matching details. */
+void func_15145740(struct127 *actor, struct17 *forward, struct17 *up, struct17 *third, f32 offset) {
+    s16 yaw;
+    s16 pitch;
+    /* Preserve the single-precision stack round trips used by IDO. */
+    volatile f32 pitchDegrees;
+    f32 shifted;
+    volatile f32 horizontal;
+    f32 degrees;
+    f32 radius = 1000.0f;
+    f32 yawAngle;
+    volatile f32 pitchAngle;
+
+    if (actor->id == 0x96 && actor->unk31C->matrix_physics) {
+        yaw = actor->unk7A + actor->unk31C->unk80;
+    } else if (actor->unk31C != NULL) {
+        yaw = actor->unk7A - actor->unk31C->unk12;
+    } else {
+        yaw = actor->unk7A;
+    }
+    if (actor->id == 0x96 && actor->unk31C->matrix_physics) {
+        pitch = actor->unk31C->unk82 + 1024;
+    } else {
+        pitch = actor->unk1D1 * 200;
+    }
+    pitchDegrees = pitch * (360.0f / 65536.0f);
+    degrees = pitchDegrees;
+    pitchAngle = degrees * D_800A56B4;
+    func_1505A184(yaw, 2000.0f, degrees, &forward->unk0, &forward->unk8, &forward->unk4);
+    if (up != NULL) {
+        up->unk4 = cosf(pitchAngle) * radius;
+        horizontal = sinf(pitchAngle) * radius;
+        yawAngle = yaw * D_800A56B8;
+        up->unk0 = cosf(yawAngle) * horizontal;
+        up->unk8 = sinf(yawAngle) * -horizontal;
+        if (third != NULL) {
+            shifted = pitchAngle + offset;
+            third->unk4 = cosf(shifted) * radius;
+            horizontal = sinf(shifted) * radius;
+            third->unk0 = cosf(yawAngle) * horizontal;
+            third->unk8 = sinf(yawAngle) * -horizontal;
+        }
+    }
+}
 
 void func_15145974(struct17 *arg0, f32 *arg1, f32 *arg2) {
     *arg1 = func_150484A0(arg0->unk0, arg0->unk8) * D_800A56BC;

@@ -95481,3 +95481,57 @@ game_18D770,func_151604A0,0x044,0x92180012,0x90B80000,-,-,Preserve retail order 
 game_18D770,func_151604A0,0x048,0x90B90000,0x92190012,-,-,Preserve retail order of independent identity loads,,,false
 game_18D770,func_151604A0,0x060,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A6A48_game,Bind class 53 switch to its retail jump table,,,false
 game_18D770,func_151604A0,0x068,0x8C280030,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A6A48_game,Bind class 53 switch to its retail jump table,,,false
+game_16EE20,func_15145740,0x018,0x90830004,0x90830004,-,-,Hoist forward distance and preserve retail pitch multiply delay,0x3C0544FA,-,false
+game_16EE20,func_15145740,0x0CC,0xC4300000,0x3104FFFF,R_MIPS_LO16:D_800A56B4,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0D0,0x8FA70044,0x46083082,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0D4,0x3104FFFF,0x00000000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0D8,0x3C0544FA,0xE7A20038,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0DC,0x46083282,0xC7A20038,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0E0,0x24EE0008,0xC42A0000,-,R_MIPS_LO16:D_800A56B4,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0E4,0x24EF0004,0x8FA70044,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0E8,0xAFAF0014,0x44061000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0EC,0xAFAE0010,0x460A1002,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0F0,0xA7A8003E,0x24EE0008,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0F4,0xE7AA0038,0x24EF0004,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0F8,0xC7A00038,0xAFAF0014,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x0FC,0x46100482,0xAFAE0010,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x100,0x44060000,0xA7A8003E,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x108,0xE7B20020,0xE7A00020,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x114,0x53000043,0xC7AC0020,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x118,0x8FBF001C,0x53000042,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x11C,0xC7AC0020,0x8FBF001C,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x12C,0x44812000,0x44818000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x134,0x46040182,0x46100482,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x138,0xE7260004,0xE7320004,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x14C,0x44814000,0x44812000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x150,0x44888000,0x44884000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x158,0x46080282,0x46040182,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x15C,0xC4240000,0xC4300000,R_MIPS_LO16:D_800A56B8,R_MIPS_LO16:D_800A56B8,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x160,0x468084A0,0x468042A0,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x164,0xE7AA0030,0xE7A60030,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x168,0x46049302,0x46105302,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x174,0xC7A60030,0xC7B20030,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x17C,0x46060202,0x46120102,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x180,0xE5480000,0xE5440000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x18C,0xC7AA0030,0xC7A60030,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x194,0x46005407,0x46003207,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x198,0x46100482,0x46080282,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x19C,0xE5720008,0xE56A0008,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1A4,0xC7A60050,0xC7B20050,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1A8,0x5180001E,0xC7B00020,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1AC,0x8FBF001C,0x5180001D,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1B0,0xC7A40020,0x8FBF001C,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1B4,0x46062300,0x46128300,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1C4,0x44814000,0x44812000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1D0,0x46080282,0x46040182,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1D8,0xE5CA0004,0xE5C60004,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1E0,0x44818000,0x44814000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1E8,0x46100482,0x46080282,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1F0,0xE7B20030,0xE7AA0030,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1F4,0xC7A40030,0xC7B00030,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x1FC,0x46040182,0x46100482,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x200,0xE5A60000,0xE5B20000,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x20C,0xC7A80030,0xC7A40030,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x214,0x46004287,0x46002187,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x218,0x460A0402,0x46060202,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_16EE20,func_15145740,0x21C,0xE5F00008,0xE5E80008,-,-,Normalize actor axis floating registers and load scheduling,,,false
