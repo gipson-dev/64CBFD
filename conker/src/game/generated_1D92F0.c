@@ -86,8 +86,72 @@ s32 func_151AC550(u8 *actor, f32 previousX, f32 previousY, f32 previousZ,
     return 1;
 }
 
-/* Note 313: original ROM implementation, retained as assembly until C conversion. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D92F0/func_151AC61C.s")
+typedef struct {
+    s16 field00, field02;
+    s16 pitch;
+    u16 pitchRange;
+    f32 speed, speedRange;
+    s16 lifetime;
+    u16 lifetimeRange;
+    u8 alpha, alphaRange;
+    f32 size, sizeRange, angle, angleRange, probability;
+} SprayPreset;
+typedef struct { s32 surface, context; u8 selector; } SpraySource;
+extern SprayPreset D_800A9180[];
+extern s8 D_800A9023[];
+void func_15143794(s16, s16, f32, vertex *);
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                    f32, f32, u8, s32, u8, u8, u8, s32);
+
+/* Emit a wide spray particle using the selected motion and appearance preset. */
+s32 func_151AC61C(s32 mode, s16 index, f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz,
+                  s16 yaw, u8 start, f32 radius, s32 kind, f32 scale, s32 context, u8 channel) {
+#if defined(__sgi) && !defined(__GNUC__)
+    /* Preserve the retail frame slots on either side of the vectors. */
+    s32 frameTop;
+#endif
+    SpraySource *source = (SpraySource *)context;
+    SprayPreset *preset = &D_800A9180[D_800A9023[kind * 5]];
+    vertex point, velocity;
+#if defined(__sgi) && !defined(__GNUC__)
+    s32 frameBottom;
+#else
+    u32 pitchDraw, lifetimeDraw, alphaDraw;
+    f32 speedDraw, angleDraw, sizeDraw, variantDraw;
+#endif
+
+    point.x = x;
+    point.y = y;
+    point.z = z;
+#if defined(__sgi) && !defined(__GNUC__)
+    func_15143794(yaw, (u32)func_150ADA20() % (preset->pitchRange + 1) + preset->pitch,
+                  func_150ADA68() * preset->speedRange + preset->speed, &velocity);
+    func_151D9014(&point, &velocity.x, source->selector,
+                  func_150ADA68() * preset->angleRange + preset->angle,
+                  (u32)func_150ADA20() % (preset->lifetimeRange + 1) + preset->lifetime,
+                  (u32)func_150ADA20() % (preset->alphaRange + 1) + preset->alpha,
+                  func_150ADA68() * preset->sizeRange + preset->size,
+                  func_150ADA68() < preset->probability,
+                  1.0f, 1.0f, 1, source->surface, 1, 0, channel, source->context);
+#else
+    /* Keep the IDO draw order across compilers with different argument evaluation. */
+    pitchDraw = func_150ADA20();
+    speedDraw = func_150ADA68();
+    func_15143794(yaw, pitchDraw % (preset->pitchRange + 1) + preset->pitch,
+                  speedDraw * preset->speedRange + preset->speed, &velocity);
+    angleDraw = func_150ADA68();
+    lifetimeDraw = func_150ADA20();
+    alphaDraw = func_150ADA20();
+    sizeDraw = func_150ADA68();
+    variantDraw = func_150ADA68();
+    func_151D9014(&point, &velocity.x, source->selector, angleDraw * preset->angleRange + preset->angle,
+                  lifetimeDraw % (preset->lifetimeRange + 1) + preset->lifetime,
+                  alphaDraw % (preset->alphaRange + 1) + preset->alpha,
+                  sizeDraw * preset->sizeRange + preset->size, variantDraw < preset->probability,
+                  1.0f, 1.0f, 1, source->surface, 1, 0, channel, source->context);
+#endif
+    return 1;
+}
 
 extern f32 D_800DD1D8[], D_800DD1E8[];
 void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
@@ -938,8 +1002,6 @@ void func_151AE890(f32 x, f32 y, f32 z, f32 effectX,
 
 extern f32 D_800A9D8C, D_800A9D90, D_800A9D94;
 s32 func_150ADA20(void);
-void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
-                    f32, f32, u8, s32, u8, u8, u8, s32);
 
 /* Construct a randomized effect from three incoming floating-point values. */
 void *func_151AE984(void *position, f32 x, f32 y, f32 z,

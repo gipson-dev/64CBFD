@@ -1,5 +1,9 @@
 # Update Log
 
+## Spray preset callback - 2026-12-23
+
+[Note 3836](WORKING_NOTES/3836-game-spray-preset-callback-20261223.md) covers the compiler-only match of func_151AC61C across four indirect dispatchers. All 5,785 converted functions and the complete US ROM match retail. Assembly remaining includes 218 Game, 47 Init and one Debugger routine.
+
 ## Spray particle request - 2026-12-23
 
 [Note 3835](WORKING_NOTES/3835-game-spray-particle-20261223.md) covers the compiler-only match of func_151D9014 across 19 call sites. All 5,784 converted functions and the complete US ROM match retail. Assembly remaining includes 219 Game, 47 Init and one Debugger routine.
