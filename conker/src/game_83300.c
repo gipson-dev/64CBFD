@@ -41,7 +41,6 @@ s32 func_1505C7D8(void *arg0, s32 arg1);
 extern f32 D_80099524, D_80099528, D_8009952C;
 extern u8 D_800CC26C, D_800CC26D;
 s32 func_1505D6F0(s32 arg0, s32 arg1);
-s32 func_1505DADC();
 s8 func_1505DDA8(struct127 *, u8, u16, f32);
 f32 func_1505DF10(struct127 *, u8, u16 *, f32 *, f32 *, s32);
 u8 *func_1505ED34(void);
@@ -2258,8 +2257,55 @@ void func_1505D5D0(struct127 *source, struct127 *actor, f32 x, f32 y, f32 z,
 }
 /* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505D6F0.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505D6F0.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505DADC.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505DADC.s")
+extern f32 D_80099534, D_80099538;
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, u8 **, void *,
+                  f32 *, f32 *, f32 *, f32 *, s32 *, s32, f32);
+
+/* Select a visible target within the horizontal and vertical aim windows. */
+s32 func_1505DADC(struct127 *actor, u16 *outHeading, s32 pitch, u8 excluded, u8 range) {
+    u8 i;
+    u8 stunned = 0;
+    u16 heading;
+    struct127 *target;
+    f32 closest = D_80099534;
+    f32 distance;
+    f32 horizontalSquared, height;
+    u8 best = 0xFF;
+    u8 *surface;
+    u32 plane[5];
+    f32 x, y, z, hitDistance;
+
+    if (excluded == 0xFE) closest = D_80099538;
+    for (i = 0; i < 25; i++) {
+        target = &D_800CC2D0[i];
+        if (!target->interaction_state || !target->health ||
+            i == (u8)(actor - D_800CC2D0) || !(target->unkF8 & 0x40) ||
+            i == excluded || !target->unk2FA) continue;
+
+        distance = func_1505DF10(actor, i, &heading, &horizontalSquared, &height, 0);
+        /* An unstunned actor can replace a closer stunned target. */
+        if (distance < closest || (!target->stunned && stunned)) {
+            if ((u8)(((heading - actor->unk7A) >> 8) + range) < range * 2) {
+                if ((u8)((u8)(func_1505A630(sqrtf(horizontalSquared), -height, 0) >> 8) -
+                         (u8)pitch + 16) >= 32) continue;
+                if (func_150AC9C0(actor->x_position, actor->y_position + 80.0f, actor->z_position,
+                                  target->x_position - actor->x_position,
+                                  target->y_position - actor->y_position,
+                                  target->z_position - actor->z_position,
+                                  &surface, plane, &x, &y, &z, &hitDistance, NULL, 0, 0.0f)) {
+                    hitDistance *= hitDistance;
+                    if (hitDistance < distance) continue;
+                }
+                stunned = target->stunned;
+                best = i;
+                closest = distance;
+                *outHeading = heading;
+            }
+        }
+    }
+    return best;
+}
+
 /* Find the first active actor slot inside the scaled radius and heading sector. */
 s8 func_1505DDA8(struct127 *actor, u8 unused, u16 angle_range, f32 scale) {
     u8 slot;

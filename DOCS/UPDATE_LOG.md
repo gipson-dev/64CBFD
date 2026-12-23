@@ -1,5 +1,9 @@
 # Update Log
 
+## Visible target selection - 2026-12-23
+
+[Note 3900](WORKING_NOTES/3900-game-target-selection-20261223.md) covers the guarded C conversion of func_1505DADC. All 5,846 converted functions and the full US ROM match retail. Assembly remaining includes 157 Game, 47 Init and one Debugger routine.
+
 ## Actor slot exchange - 2026-12-23
 
 [Note 3899](WORKING_NOTES/3899-game-actor-slot-exchange-20261223.md) covers the guarded C conversion of func_15062800. All 5,845 converted functions and the full US ROM match retail. Assembly remaining includes 158 Game, 47 Init and one Debugger routine.

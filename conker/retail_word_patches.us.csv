@@ -94408,3 +94408,42 @@ game_83300,func_15062800,0x200,0x24080019,0x2408032C,-,-,Restore loop constant l
 game_83300,func_15062800,0x204,0x2405032C,0x24050019,-,-,Restore loop constant load order and allocation,,,false
 game_83300,func_15062800,0x218,0x00850019,0x00880019,-,-,Exchange actor stride and loop bound registers,,,false
 game_83300,func_15062800,0x25C,0x1488FFEA,0x1485FFEA,-,-,Exchange actor stride and loop bound registers,,,false
+game_83300,func_1505DADC,0x060,0x0000B025,0x0000A025,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x064,0x241700FF,0x241E00FF,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x06C,0x00E0F025,0x00E0B825,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x07C,0x3C140000,0x3C150000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x088,0x26940000,0x26B50000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x090,0x2415032C,0x2416032C,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x094,0x02350019,0x02360019,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x09C,0x028F8021,0x02AF8021,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x0B4,0x02744023,0x02754023,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x0C0,0x0115001A,0x0116001A,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x0CC,0x16A00002,0x16C00002,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x0DC,0x16A10004,0x16C10004,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x108,0x53C2005B,0x52E2005B,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x160,0x52C00045,0x52800045,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x1CC,0xC6080018,0xC662001C,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1D4,0xC662001C,0xC6040014,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1D8,0x46004281,0xC6080018,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1DC,0xC6040014,0xC610001C,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1E0,0x27A900BC,0x460C2181,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1E4,0x27AA00B8,0x27A900BC,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1E8,0xE7AA0010,0x27AA00B8,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1EC,0xC610001C,0x46004281,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1F0,0x460C2181,0x44073000,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1F8,0x27AC00B0,0x46028481,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x1FC,0x46028481,0x27AC00B0,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x200,0x44073000,0x27AD00AC,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x204,0x27AD00AC,0x44061000,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x208,0x44061000,0xAFAD002C,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x20C,0xAFAD002C,0xAFAC0028,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x214,0xAFAC0028,0xAFAB0024,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x218,0xAFAB0024,0xE7AA0010,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x21C,0xE7BA0038,0xAFAA0020,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x220,0xAFA00034,0xAFA9001C,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x224,0xAFA00030,0xE7BA0038,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x228,0xAFAA0020,0xAFA00034,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x22C,0xAFA9001C,0xAFA00030,-,-,Restore target visibility ray argument schedule,,,false
+game_83300,func_1505DADC,0x264,0x92160104,0x92140104,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x268,0x323700FF,0x323E00FF,-,-,Restore target selection saved register allocation,,,false
+game_83300,func_1505DADC,0x288,0x02E01025,0x03C01025,-,-,Restore target selection saved register allocation,,,false
