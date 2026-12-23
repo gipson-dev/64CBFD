@@ -1,5 +1,9 @@
 # Update Log
 
+## Trail sample interpolation - 2026-12-22
+
+[Note 3794](WORKING_NOTES/3794-game-trail-sample-20261222.md) records the compiler-only C match for func_15137F30 in game_161520.c. All 5,744 converted functions and the complete US ROM match retail. The 307 assembly entries comprise 259 Game, 47 Init and one Debugger.
+
 ## Reverse spray callback - 2026-12-22
 
 [Note 3793](WORKING_NOTES/3793-game-reverse-spray-20261222.md) records the compiler-only C match for func_15136AE4 in game_161520.c. All 5,743 converted functions and the complete US ROM match retail. The 308 assembly entries comprise 260 Game, 47 Init and one Debugger.

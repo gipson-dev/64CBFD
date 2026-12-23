@@ -872,9 +872,27 @@ void func_15137E60(Position161520 *position, Position161520 *direction, Position
     func_151D9014(sample, velocity, 0, angle, lifetime, alpha, scale, 0,
                   1.0f, 1.0f, 1, 0, 1, 0, trail->header[0xC], trail->header[1]);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15137F30.s. */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15137F30.s")
+extern f32 D_800A482C;
+
+/* Interpolate both trail endpoints and scale their separation into a velocity. */
+void func_15137F30(f32 *position, f32 *direction, f32 *positionStep, f32 *directionStep,
+                   f32 time, void *context, f32 *sample, f32 *axis, f32 *velocity,
+                   f32 *angle, s16 *lifetime, u8 *alpha, f32 *scale) {
+    sample[0] = positionStep[0] * time + position[0];
+    sample[1] = positionStep[1] * time + position[1];
+    sample[2] = positionStep[2] * time + position[2];
+    axis[0] = directionStep[0] * time + direction[0];
+    axis[1] = directionStep[1] * time + direction[1];
+    axis[2] = directionStep[2] * time + direction[2];
+    velocity[0] = (axis[0] - sample[0]) * ((Trail161520 *)context)->value;
+    velocity[1] = (axis[1] - sample[1]) * ((Trail161520 *)context)->value;
+    velocity[2] = (axis[2] - sample[2]) * ((Trail161520 *)context)->value;
+    *angle = (func_150ADA68() * 217.0f + (-456.0f)) * D_800A482C;
+    *lifetime = (u32)func_150ADA20() % 31U + 30;
+    *alpha = (u32)func_150ADA20() % 156U + 100;
+    *scale = func_150ADA68() * 35.0f + 40.0f;
+}
 
 s32 func_151380B4(struct102 *arg0, s32 arg1, s32 arg2) {
     s32 temp = arg0->unk1D4;
