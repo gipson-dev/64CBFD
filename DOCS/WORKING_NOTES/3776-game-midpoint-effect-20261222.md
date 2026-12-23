@@ -1,0 +1,11 @@
+# Midpoint effect - 2026-12-22
+
+func_151D3E6C submits the midpoint of two vertex positions to func_1505D1C4 and returns its result. The actor's zero-based pool slot is the fifth argument. The sixth is the 16-bit movement heading minus the signed extension offset at 0x12, wrapping to 16 bits. With no extension the movement heading passes through unchanged. The last two arguments are zero.
+
+The retail JAL scan found three callers. func_150FDF38 submits 30 or 40 at 0x150FE020. func_150FE49C supplies 35 at 0x150FE56C. func_150FFCC8 passes the same vertex twice and returns the result of command 0x8003A at 0x150FFD14.
+
+The default compiler emits 41 words with a 40-byte frame and three relocation bindings. Eight guards schedule the pool address and argument setup, move the division constant and third floating-point argument, and restore the retail branch-likely delay slot. The extra word duplicates the fallback heading load. The null path executes that load in the delay slot. The non-null path skips it and performs the subtraction. The midpoint operations, offset arithmetic, division and return sequence are preserved. This resolves the size mismatch recorded in Note 3764.
+
+Both raw and padded MIPS passed 3,072 cases each, entering at the real caller JALs with controlled inputs. The dispatcher endpoint checked all eight arguments, the stack frame and return forwarding. Cases included aliased vertices, all pool slots, null extensions and signed offset extremes. SDK32 at -O0 and -O2 passed 65,536 cases per profile with undefined behavior traps. Both profiles caught mutations to the midpoint, heading and trailing arguments. The tests did not execute the full callers or dispatcher.
+
+The frozen 541-slot inventory has 327 assembly entries covering 255,896 bytes with 192 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,724 converted functions matched with zero address drift. Of these, 4,005 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

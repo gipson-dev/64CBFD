@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Midpoint effect - 2026-12-22
+
+[Note 3776](WORKING_NOTES/3776-game-midpoint-effect-20261222.md) records the guarded C match for func_151D3E6C in generated_200930.c. All 5,724 converted functions and the complete US ROM match retail. The 327 assembly entries comprise 279 Game, 47 Init and one Debugger.
+
 ## Interaction movement animation - 2026-12-22
 
 [Note 3775](WORKING_NOTES/3775-game-interaction-movement-animation-20261222.md) records the guarded C match for func_15064B94 in generated_90840.c. All 5,723 converted functions and the complete US ROM match retail. The 328 assembly entries comprise 280 Game, 47 Init and one Debugger.

@@ -63,7 +63,23 @@ void func_151D3E04(u8 *actor, f32 *out, f32 *point, u8 index, f32 height) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D3E6C.s")
+extern struct127 D_800CC2D0[];
+s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
+
+/* Submit the midpoint and the actor's movement heading relative to its state. */
+s32 func_151D3E6C(struct127 *actor, vertex *first, vertex *second, s32 command) {
+    f32 x = (first->x + second->x) * 0.5f;
+    f32 y = (first->y + second->y) * 0.5f;
+    f32 z = (first->z + second->z) * 0.5f;
+    u16 heading;
+
+    if (actor->unk31C != NULL) {
+        heading = actor->unk76 - actor->unk31C->unk12;
+    } else {
+        heading = actor->unk76;
+    }
+    return func_1505D1C4(x, y, z, command, actor - D_800CC2D0, heading, 0, 0);
+}
 
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
 
@@ -97,10 +113,8 @@ void func_151D3FF4(f32 *position, u8 channel, s32 context) {
     func_151602C0(&header, &point, (u32)func_150ADA20() % 24 + 34, 255, 161, 162, 255, 0, 0, channel, context);
 }
 
-extern struct127 D_800CC2D0[];
 extern f32 D_800AB1D0;
 f32 func_150484A0(f32, f32);
-s32 func_1505D1C4(f32, f32, f32, s32, s32, u16, s32, s32);
 extern f32 D_800AB1CC;
 void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
 
