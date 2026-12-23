@@ -88,12 +88,22 @@ typedef struct {
 } Effect1EF500;
 
 typedef struct {
+    void *target;
+    f32 distance;
+    vertex point;
+    u8 data14[0x18];
+    vertex origin, direction;
+    u8 surface[0x15];
+    u8 hit, pad5A[2];
+    u8 *linked;
+    u32 type;
+} ProjectilePath;
+
+typedef struct {
     u8 flags, reserved01[3];
     vertex velocity, current, target;
     /* The trace spans 0x64 bytes, including direction at offset 0x38. */
-    u8 trace[0x38];
-    vertex direction;
-    u8 reserved6C[0x20];
+    ProjectilePath trace;
     f32 remaining;
     u8 *owner;
     u8 ownerId, reserved95[3];
@@ -125,8 +135,8 @@ extern u8 D_800A4AA0[];
 s32 func_150ADA20(void);
 s32 func_15145128(vertex *, vertex *, f32 *, f32 *);
 s32 func_151D5B6C(void *, vertex *, s32, s8, s32);
-s32 func_151C4B0C(void *, void *, void *, vertex *, f32 *, f32, u8, void *, vertex *,
-                  void *, s32, f32, s32, s8, u8, u8, s32, s32);
+s32 func_151C4B0C(void *, ProjectilePath *, vertex *, vertex *, f32 *, f32, u8, vertex *, vertex *,
+                  void *, u8, f32, s32, s8, u8, u8, s32, u8);
 void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *memcpy(void *, const void *, u32);
 void func_151C436C(void *, SmoothedPosition *, s32);
@@ -185,21 +195,21 @@ void *func_151C229C(void *origin, vertex *axis, void *end, vertex *normal, u8 un
         testDirection = &direction;
     }
     setup.parameter = collide ? func_151D5B6C(testPoint, testDirection, owner, filter, 0) : -1;
-    if (!func_151C4B0C(trace, setup.trace, origin, haveDirection ? &direction : NULL,
+    if (!func_151C4B0C(trace, &setup.trace, origin, haveDirection ? &direction : NULL,
                        &setup.remaining, range, options, end, haveNormal ? &hitNormal : NULL,
                        &setup, 3, radius, owner, filter, collide, ignore, setup.parameter, 0)) {
         return NULL;
     }
 
-    setup.velocity.x = setup.direction.x * speed;
-    setup.velocity.y = setup.direction.y * speed;
-    setup.velocity.z = setup.direction.z * speed;
+    setup.velocity.x = setup.trace.direction.x * speed;
+    setup.velocity.y = setup.trace.direction.y * speed;
+    setup.velocity.z = setup.trace.direction.z * speed;
     setup.current.x = 0.0f;
     setup.current.y = 0.0f;
     setup.current.z = 0.0f;
-    setup.target.x = setup.direction.x * length;
-    setup.target.y = setup.direction.y * length;
-    setup.target.z = setup.direction.z * length;
+    setup.target.x = setup.trace.direction.x * length;
+    setup.target.y = setup.trace.direction.y * length;
+    setup.target.z = setup.trace.direction.z * length;
     setup.owner = (u8 *)owner;
     setup.ownerId = setup.owner ? setup.owner[0x3B] : 99;
     setup.speed = speed;
@@ -299,7 +309,7 @@ s32 func_151C2734(u8 *projectile) {
                 dx = listener->unk2F8 - *(f32 *)(projectile + 0x34);
                 dy = listener->unk2FC - *(f32 *)(projectile + 0x38);
                 dz = listener->unk300 - *(f32 *)(projectile + 0x3C);
-                along = motion->direction.x * dx + dy * motion->direction.y + dz * motion->direction.z;
+                along = motion->trace.direction.x * dx + dy * motion->trace.direction.y + dz * motion->trace.direction.z;
                 if (along < (u32)sample->lead * motion->speed && (sample->lead - 10) * motion->speed < along) {
                     /* Reuse the X delta for the full distance after projection. */
                     dx = sqrtf(dx * dx + dy * dy + dz * dz);
@@ -1327,4 +1337,119 @@ void func_151C4AB0(void *actor, s32 eventAddress, u8 command) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C4B0C.s")
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, void *, f32 *, f32 *, f32 *, f32 *, s32 *, u32 *, f32);
+
+/* Reuse a prepared trace or cast a new one. A miss clears the caller's
+ * mask and preserves the fallback lifetime when a direction is available. */
+s32 func_151C4B0C(void *prepared, ProjectilePath *path, vertex *origin, vertex *axis, f32 *remaining, f32 scale,
+                  u8 trace, vertex *end, vertex *normal, void *flags, u8 mask, f32 fallback,
+                  s32 owner, s8 filter, u8 collide, u8 ignore, s32 parameter, u8 refresh) {
+    ProjectilePath updated;
+    u8 hit;
+    s32 index;
+    f32 distance;
+    ProjectilePath saved;
+
+    if (prepared) {
+        *path = *(ProjectilePath *)prepared;
+        if (origin->x != path->origin.x || origin->y != path->origin.y || origin->z != path->origin.z) {
+            path->direction.x = path->point.x - origin->x;
+            path->direction.y = path->point.y - origin->y;
+            path->direction.z = path->point.z - origin->z;
+            path->origin = *origin;
+            if (!func_15145128(&path->direction, &path->direction, &path->distance, NULL)) {
+                return 0;
+            }
+        }
+        if (refresh && (path->hit == 2 || path->hit == 3)) {
+            func_15081690((u8 *)owner, path->origin.x, path->origin.y, path->origin.z,
+                          path->direction.x, path->direction.y, path->direction.z,
+                          &updated, 0.0f, 0, 1, 1, -1, 0, parameter);
+            if (updated.hit) {
+                *path = updated;
+            }
+        }
+        *remaining = path->distance * scale;
+    } else if (trace) {
+        index = -1;
+        if (end && normal) {
+            path->origin = *end;
+            path->direction = *normal;
+        } else {
+            path->origin = *origin;
+            path->direction = *axis;
+        }
+        func_15081690((u8 *)owner, path->origin.x, path->origin.y, path->origin.z,
+                      path->direction.x, path->direction.y, path->direction.z,
+                      path, 0.0f, 0, collide ? 0 : 1, (ignore && collide) ? 0 : 1, filter, 0, parameter);
+        if (!path->linked) {
+            index = -1;
+        } else {
+            index = (path->linked - D_800DBEF4) / 0xA0;
+        }
+        if (!path->hit) {
+            hit = 0;
+        } else if (path->hit == 1) {
+            hit = 1;
+        } else if (end && normal) {
+            /* Retail snapshots the first hit before the second cast. */
+            saved = *path;
+            (void)saved;
+            path->origin = *origin;
+            path->direction.x = path->point.x - origin->x;
+            path->direction.y = path->point.y - origin->y;
+            path->direction.z = path->point.z - origin->z;
+            if (!func_15145128(&path->direction, &path->direction, &path->distance, NULL)) {
+                return 0;
+            }
+            distance = path->distance;
+            hit = func_150AC9C0(path->point.x, path->point.y, path->point.z,
+                                path->direction.x, path->direction.y, path->direction.z, NULL,
+                                path->surface, &path->point.x, &path->point.y, &path->point.z,
+                                &path->distance, &index, &path->type, 0.0f);
+            if (hit) {
+                path->distance += distance;
+                path->origin = *origin;
+            }
+        } else {
+            hit = func_150AC9C0(origin->x, origin->y, origin->z,
+                                path->direction.x, path->direction.y, path->direction.z, NULL,
+                                path->surface, &path->point.x, &path->point.y, &path->point.z,
+                                &path->distance, &index, &path->type, 0.0f);
+        }
+        if (hit) {
+            /* Keep the original distance for timing even if rebasing changes it. */
+            *remaining = path->distance * scale;
+            if (origin->x != path->origin.x || origin->y != path->origin.y || origin->z != path->origin.z) {
+                path->direction.x = path->point.x - origin->x;
+                path->direction.y = path->point.y - origin->y;
+                path->direction.z = path->point.z - origin->z;
+                path->origin = *origin;
+                if (!func_15145128(&path->direction, &path->direction, &path->distance, NULL)) {
+                    return 0;
+                }
+            }
+            func_151C2050((struct127 *)owner, (struct17 *)&path->point, (struct17 *)&path->direction,
+                          path->type, path->distance);
+            path->linked = index == -1 ? NULL : D_800DBEF4 + index * 0xA0;
+        } else {
+            *(u8 *)flags &= ~mask;
+            *remaining = fallback;
+            if (!axis && !normal) {
+                return 0;
+            }
+        }
+    } else {
+        *(u8 *)flags &= ~mask;
+        *remaining = fallback;
+        path->origin = *origin;
+        if (axis) {
+            path->direction = *axis;
+        } else if (normal) {
+            path->direction = *normal;
+        } else {
+            return 0;
+        }
+    }
+    return 1;
+}

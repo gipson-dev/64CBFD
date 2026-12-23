@@ -1,5 +1,9 @@
 # Documentation
 
+## Projectile trace and fallback direction - 2026-12-23
+
+[Note 3828](WORKING_NOTES/3828-game-actor-trace-20261223.md) records the recovery of func_151C4B0C and closes the last assembly slot in generated_1EF500.c. All 5,777 converted functions and the complete US ROM match retail. Assembly remaining includes 226 Game, 47 Init and one Debugger routine.
+
 ## Projectile expiration effects - 2026-12-23
 
 [Note 3827](WORKING_NOTES/3827-game-actor-expiry-20261223.md) records the recovery of func_151C2F48 and verifies its random draw order and effect packets. All 5,776 converted functions and the complete US ROM match retail. Assembly remaining includes 227 Game, 47 Init and one Debugger routine.

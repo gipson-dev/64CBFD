@@ -93679,3 +93679,33 @@ generated_1EF500,func_151C2F48,0x2B0,0x240BFFFF,0x240BFFFF,-,-,Schedule zero flo
 generated_1EF500,func_151C2F48,0x2B4,0x240EFFFF,0xE7A00070,-,-,Schedule zero float and two independent expiration packet stores,0xE7A00074,-,false
 generated_1EF500,func_151C2F48,0x324,0xE7A00070,0xE7A00070,-,-,Schedule zero float and two independent expiration packet stores,,,true
 generated_1EF500,func_151C2F48,0x328,0xE7A00074,0xE7A00074,-,-,Schedule zero float and two independent expiration packet stores,,,true
+generated_1EF500,func_151C4B0C,0x104,0x10000194,0x10000195,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x1E4,0x1000015B,0x1000015C,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x1F0,0x8FA2015C,0x8FA2015C,-,-,Schedule trace flag and collision argument loads,,,true
+generated_1EF500,func_151C4B0C,0x1FC,0x44809000,0x44809000,-,-,Schedule trace flag and collision argument loads,,,true
+generated_1EF500,func_151C4B0C,0x298,0x93A20173,0x93A20173,-,-,Schedule trace flag and collision argument loads,0x44809000,-,false
+generated_1EF500,func_151C4B0C,0x29C,0x93B90177,0x93B90177,-,-,Schedule trace flag and collision argument loads,0x10400003,-,false
+generated_1EF500,func_151C4B0C,0x2A4,0x10400003,0x10000002,-,-,Schedule trace flag and collision argument loads,,,false
+generated_1EF500,func_151C4B0C,0x2A8,0x24030001,0x00001825,-,-,Schedule trace flag and collision argument loads,,,false
+generated_1EF500,func_151C4B0C,0x2AC,0x10000001,0x24030001,-,-,Schedule trace flag and collision argument loads,,,false
+generated_1EF500,func_151C4B0C,0x2B0,0x00001825,0x00001825,-,-,Schedule trace flag and collision argument loads,,,true
+generated_1EF500,func_151C4B0C,0x370,0x1000007C,0x1000007D,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x380,0x10000078,0x10000079,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x388,0x11200059,0x1120005A,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x390,0x11C00057,0x11C00058,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x438,0x100000C7,0x100000C9,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x4BC,0x13000029,0x1300002A,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x4E8,0x1000001E,0xAD010008,-,-,Keep origin store before branch with empty delay slot,0x1000001E,-,false
+generated_1EF500,func_151C4B0C,0x4EC,0xAD010008,0x00000000,-,-,Keep origin store before branch with empty delay slot,,,false
+generated_1EF500,func_151C4B0C,0x628,0x1000004B,0x1000004C,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x660,0x1000003C,0x1000003D,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x67C,0x10000035,0x10000036,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x6AC,0x55E0002A,0x55E0002B,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x6B4,0x57000028,0x57000029,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x6BC,0x10000026,0x10000027,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x6C0,0x00001025,0x00001025,-,-,Schedule trace flag and collision argument loads,0x8FA2015C,-,false
+generated_1EF500,func_151C4B0C,0x700,0x8FAB0158,0x53000009,-,-,Retain normal reload on the fallback direction path,0x8FAB0158,-,false
+generated_1EF500,func_151C4B0C,0x704,0x13000008,0x13000008,-,-,Retain normal reload on the fallback direction path,,,true
+generated_1EF500,func_151C4B0C,0x708,0x00000000,0x00000000,-,-,Retain normal reload on the fallback direction path,,,true
+generated_1EF500,func_151C4B0C,0x720,0x1000000C,0x1000000D,-,-,Adjust trace branch span for retail delay slots,,,false
+generated_1EF500,func_151C4B0C,0x724,0xAE010040,0xAE010040,-,-,Retain normal reload on the fallback direction path,0x8FAB0158,-,false
