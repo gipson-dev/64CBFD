@@ -1302,10 +1302,65 @@ void func_150597FC(struct127 *actor) {
     func_1505959C(actor, index);
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_150599C8.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_150599C8.s")
-/* Original signed turn direction, including acceleration-limited turns. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15059B54.s")
+/* Return the acceleration-limited error before applying the facing rate.
+ * The body turn owns the previous step at unk1EC. */
+u8 func_150599C8(struct127 *actor, u8 rate, u16 target) {
+    s32 limit = ((rate << 8) + actor->unk1E8) * D_800CC264 / 100;
+    s16 delta = target - actor->unk7A;
+    s16 direction;
+
+    if (actor->unk1EA) {
+        s32 change = actor->unk1EA * D_800CC264 / 100;
+        s16 upper = actor->unk1EC + change;
+        s16 lower = actor->unk1EC - change;
+
+        if (upper < delta) delta = upper;
+        if (delta < lower) delta = lower;
+    }
+    direction = delta;
+    if (delta < 0) delta ^= 0xFFFF;
+    if (delta < limit) limit = delta;
+    if (!(actor->unkF4 & 1) && actor->unk80) {
+        if (direction < 0) {
+            actor->unk7A -= limit;
+        } else {
+            actor->unk7A += limit;
+        }
+    }
+    return delta >> 8;
+}
+
+/* Report the original heading error even when the turn is limited or locked.
+ * Retail uses the one's complement for negative deltas, so -1 gives zero. */
+u8 func_15059B54(struct127 *actor, u16 limit) {
+    s16 delta = actor->unk78 - actor->unk76;
+    s16 error = delta;
+    s16 direction;
+
+    if (delta < 0) error = delta ^ 0xFFFF;
+    if (actor->unk1EA) {
+        s32 change = actor->unk1EA * D_800CC264 / 100;
+        s16 upper = actor->unk1EC + change;
+        s16 lower = actor->unk1EC - change;
+
+        if (upper < delta) delta = upper;
+        if (delta < lower) delta = lower;
+    }
+    direction = delta;
+    if (delta < 0) delta ^= 0xFFFF;
+    if (delta < limit) limit = delta;
+    if (!(actor->unkF4 & 1)) {
+        if (direction < 0) {
+            actor->unk76 -= limit;
+            actor->unk1EC = -limit;
+        } else {
+            actor->unk76 += limit;
+            actor->unk1EC = limit;
+        }
+    }
+    return error >> 8;
+}
+
 typedef struct { f32 a[3], b[3], c[3]; } PlanePoints;
 void func_15049350(PlanePoints points);
 

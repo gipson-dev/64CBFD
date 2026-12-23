@@ -96,7 +96,7 @@ void func_1505A250(f32, f32, f32, f32 *, f32 *);
 void func_1505A3A8(f32, void *, f32, f32, u8);
 void func_15056B08(void *);
 void func_150562FC(void *);
-void func_150599C8(void *, s32, u16);
+u8 func_150599C8(struct127 *, u8, u16);
 void func_1001091C(struct127 *, s32);
 f32 sqrtf(f32);
 
@@ -749,7 +749,7 @@ void func_150C3574(u8 *actor) {
     } else {
         heading = currentHeading ^ 0x8000;
     }
-    func_150599C8(actor, 2, heading);
+    func_150599C8((struct127 *)actor, 2, heading);
     if (30.0f < *(f32 *)(actor + 0x28)) {
         *(f32 *)(actor + 0x44) *= D_800A0324;
     } else {

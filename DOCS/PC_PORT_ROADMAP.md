@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Body and facing turns - 2026-12-23
+
+[Note 3896](WORKING_NOTES/3896-game-actor-turns-20261223.md) covers the direct C matches of func_150599C8 and func_15059B54 in game_83300.c. All 5,842 converted functions and the complete US ROM match retail. Assembly remaining includes 161 Game, 47 Init and one Debugger routine.
+
 ## Final actor pairs in game_161520 - 2026-12-23
 
 [Note 3895](WORKING_NOTES/3895-game-final-actor-pairs-20261223.md) covers func_1513ABB8 and func_1513B0F8. All 65 functions in game_161520 now use C. All 5,840 converted functions and the complete US ROM match retail. Assembly remaining includes 163 Game, 47 Init and one Debugger routine.
