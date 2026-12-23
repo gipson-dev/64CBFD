@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "structs.h"
 
 typedef struct {
     s16 count;
@@ -19,7 +20,7 @@ typedef struct {
 } ActorBurstPacket97AA0;
 typedef char ActorBurstPacketSize97AA0[(sizeof(ActorBurstPacket97AA0) == 0x5C) ? 1 : -1];
 
-typedef struct { f32 x, y, z; } BurstVector1D43B0;
+typedef vertex BurstVector1D43B0;
 typedef struct {
     f32 field00, field04, field08, field0C;
     f32 rotation[3], scale[3];
@@ -68,8 +69,8 @@ void func_1514AB5C(f32, f32, f32, f32, s16, f32, f32, f32, f32, s16, s16, u8);
 
 extern f32 D_800BE9A8;
 extern f32 D_800A8DC8, D_800A8DCC, D_800A8DD0;
-void func_151A26EC(BurstVector1D43B0 *, BurstVector1D43B0 *, BurstVector1D43B0 *,
-    f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+s32 func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32, s16, u8, s16, s16,
+                  s16, s8, u8, u8, u8, u8, s32);
 
 extern s32 D_800BE9E4;
 

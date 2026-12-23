@@ -1445,7 +1445,88 @@ void func_151A25E0(u8 *effect) {
     effect[0x40] = effect[0x41] = effect[0x42] = parameters[7] * time;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1CC440/func_151A26EC.s")
+typedef struct {
+    u32 flags, field04;
+    s16 mode, lifetime;
+    s32 field0C, field10;
+    u8 color[9], style;
+    s16 duration, fadeStep, field22;
+    f32 scale, width, height;
+    vertex position, offset, velocity;
+    f32 field54;
+    u32 renderFlags, field5C;
+    s8 callbacks[6];
+    u8 opacity;
+    s16 limit;
+    f32 range;
+} Particle1CC440;
+
+typedef struct {
+    f32 factor;
+    s16 duration, fadeStep, limit;
+    s8 mode, reserved;
+} Fade1CC440;
+
+void *func_15130374(void *, u8, s32, u8, s32);
+
+/* Clamp both fade durations before calculating the per-tick steps. */
+s32 func_151A26EC(vertex *position, vertex *offset, vertex *velocity, f32 factor,
+                  f32 field54, f32 size, s16 lifetime, u8 alpha, s16 first, s16 second,
+                  s16 limit, s8 mode, u8 red, u8 green, u8 blue, u8 channel, s32 context) {
+    Fade1CC440 fade;
+    u8 *created;
+    Particle1CC440 p;
+    u32 flag80, flag40;
+
+    if (first <= 0) first = 1;
+    if (second <= 0) second = 1;
+    fade.factor = factor;
+    fade.duration = second;
+    fade.fadeStep = 255 / second;
+    p.duration = first;
+    p.fadeStep = 255 / first;
+    fade.limit = limit;
+    fade.mode = mode;
+    p.style = 0x27;
+    p.mode = 0x5203;
+    p.flags = 0x200005;
+    p.field04 = 0;
+    p.lifetime = lifetime;
+    p.field0C = 0;
+    p.field10 = 0;
+    p.color[0] = red;
+    p.color[1] = green;
+    p.color[2] = blue;
+    p.color[3] = 255;
+    p.color[4] = 255;
+    p.color[5] = 255;
+    p.color[6] = 255;
+    p.color[7] = alpha;
+    p.color[8] = 255;
+    p.width = p.height = size;
+    p.position = *position;
+    p.offset = *offset;
+    p.velocity = *velocity;
+    p.field22 = 1;
+    p.field54 = field54;
+    p.scale = 1.0f;
+    flag40 = (func_150ADA20() & 1) ? 0x40 : 0;
+    flag80 = (func_150ADA20() & 1) ? 0x80 : 0;
+    p.renderFlags = (flag80 | 7) | flag40 | 0x8000 | 0x4000 | 0x1000 | 0x200 | 0x800000;
+    p.callbacks[0] = 7;
+    p.callbacks[1] = 2;
+    p.callbacks[2] = 17;
+    p.callbacks[3] = -1;
+    p.callbacks[4] = -1;
+    p.callbacks[5] = 2;
+    created = func_15130374(&p, 1, 16, channel, context);
+    if (created) {
+        /* Retail copies two overlapping eight-byte windows of the fade data. */
+        memcpy(created + 0xA8, &fade, 8);
+        memcpy(created + 0xB0, (u8 *)&fade + 4, 8);
+    }
+    return 0;
+}
 
 extern u8 D_800BE616;
 extern void (*D_8008F8E0[])(u8 *);
@@ -1510,8 +1591,6 @@ void func_151A2BD0(f32 *unused, s16 yaw, s16 pitch, f32 length, f32 progress, ve
 typedef struct { u8 rgb[4][3]; } LinePalette151A2C24;
 extern LinePalette151A2C24 D_8008F8E8;
 extern f32 D_800A8D2C;
-void func_151A26EC(void *, vertex *, vertex *, f32, f32, f32, s16, u8, s16, s16, s16,
-                   s8, u8, u8, u8, u8, s32);
 
 /* Emit evenly spaced samples along the chosen direction with random offsets. */
 void func_151A2C24(void *origin, f32 *direction, s16 yaw, s16 pitch, f32 length,

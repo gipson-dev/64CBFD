@@ -383,8 +383,8 @@ extern f32 D_800A0FBC, D_800A0FC0, D_800A0FC4, D_800A0FC8, D_800A0FCC;
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, vertex *);
-void func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32,
-                  s32, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+s32 func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32, s16, u8, s16, s16,
+                  s16, s8, u8, u8, u8, u8, s32);
 
 /* Add a randomized velocity offset and submit the directional particle. */
 void func_150E03F8(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *owner) {

@@ -613,8 +613,8 @@ void func_151BC104(u8 *owner, u8 priority, s32 context) {
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_15143794(s16, s16, f32, vertex *);
-s32 func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32,
-    s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32, s16, u8, s16, s16,
+                  s16, s8, u8, u8, u8, u8, s32);
 extern f32 D_800AA834, D_800AA838, D_800AA83C, D_800AA840, D_800AA844;
 extern f32 D_800BE9A8;
 

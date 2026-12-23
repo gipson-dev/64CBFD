@@ -41,16 +41,16 @@ Snapshot verified on 2026-12-22. "Converted" counts functions with C source.
 
 | Section | Converted functions | Converted bytes |
 | --- | ---: | ---: |
-| Total | 5,798 / 6,051 (95.82%) | 90.62% |
+| Total | 5,799 / 6,051 (95.84%) | 90.65% |
 | Init | 492 / 539 (91.28%) | 92.53% |
-| Game | 5,125 / 5,330 (96.15%) | 90.39% |
+| Game | 5,126 / 5,330 (96.17%) | 90.42% |
 | Debugger | 181 / 182 (99.45%) | 99.19% |
 
 | Section | Byte-exact | Address drift | Still different |
 | --- | ---: | ---: | ---: |
-| Total | `[########################]` 5,798 / 5,798 (100.00%) | 0 | 0 |
+| Total | `[########################]` 5,799 / 5,799 (100.00%) | 0 | 0 |
 | Init | `[########################]` 492 / 492 (100.00%) | 0 | 0 |
-| Game | `[########################]` 5,125 / 5,125 (100.00%) | 0 | 0 |
+| Game | `[########################]` 5,126 / 5,126 (100.00%) | 0 | 0 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
 
 Function-by-function recovery updates and their supporting working-note links
