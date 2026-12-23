@@ -1806,7 +1806,104 @@ void func_15153298(ShortPacketInput *input, u8 mode, s32 owner) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_15153634.s")
+typedef struct {
+    s16 countBase, countRange;
+    u8 palette, reserved05;
+    u16 code;
+    u32 header, field0C;
+    s16 lifetimeBase, lifetimeRange;
+    u32 valueBase, valueRange;
+    u8 colors[7], byteBase, byteRange, field25;
+    s16 field26, field28, field2A;
+    f32 scale, extentBase, extentRange;
+    struct17 position;
+    s16 yawBase, pitchBase, yawRange, pitchRange;
+    f32 speedBase, speedRange, parameterBase, parameterRange;
+    u32 flags;
+    s8 field60, field61;
+    u8 field62, field63, selector, reserved65[3];
+    f32 payload;
+} AngularEmission;
+
+typedef struct {
+    u32 header, field04;
+    u16 code;
+    s16 lifetime;
+    u32 field0C, value;
+    u8 colors[7], sampledByte, field1C, palette;
+    s16 field1E, field20, field22;
+    f32 scale, extentX, extentY;
+    struct17 position;
+    u8 reserved3C[12];
+    f32 motionX, motionY, motionZ, parameter;
+    u32 flags, reserved5C;
+    u8 field60, field61;
+    s8 field62, field63;
+    u8 reserved64[2], mask, reserved67[9];
+} AngularParticle;
+
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Reuse the fixed fields across the burst. Each successful spawn gets
+ * the same four-byte payload captured before the first angle draw. */
+void func_15153634(AngularEmission *settings, u8 mask, u8 channel, s32 context) {
+    AngularParticle particle;
+    f32 payload;
+    u32 remaining;
+    s16 yaw, pitch;
+    f32 pitchPrimary, pitchQuarter, yawPrimary, yawQuarter, speed;
+    void *created;
+
+    remaining = (u32)func_150ADA20() % (settings->countRange + 1) + settings->countBase;
+    payload = settings->payload;
+    particle.palette = settings->palette;
+    particle.code = settings->code;
+    particle.field04 = settings->field0C;
+    particle.header = settings->header;
+    particle.field0C = 0;
+    particle.colors[0] = settings->colors[0];
+    particle.colors[1] = settings->colors[1];
+    particle.colors[2] = settings->colors[2];
+    particle.colors[3] = settings->colors[3];
+    particle.colors[4] = settings->colors[4];
+    particle.colors[5] = settings->colors[5];
+    particle.colors[6] = settings->colors[6];
+    particle.position = settings->position;
+    particle.flags = settings->flags;
+    particle.field1C = settings->field25;
+    particle.field62 = settings->field60;
+    particle.field63 = settings->field61;
+    particle.field1E = settings->field26;
+    particle.field20 = settings->field28;
+    particle.field60 = settings->field62;
+    particle.field61 = settings->field63;
+    particle.field22 = settings->field2A;
+    particle.scale = settings->scale;
+    particle.mask = mask;
+
+    while (remaining != 0) {
+        yaw = (u32)func_150ADA20() % (settings->yawRange + 1) + settings->yawBase;
+        pitch = (u32)func_150ADA20() % (settings->pitchRange + 1) + settings->pitchBase;
+        pitchPrimary = func_151423D8((u8)pitch);
+        pitchQuarter = func_151423D8((u8)(pitch - 0x40));
+        yawPrimary = func_151423D8((u8)yaw);
+        yawQuarter = func_151423D8((u8)(yaw - 0x40));
+        speed = func_150ADA68() * settings->speedRange + settings->speedBase;
+        particle.lifetime = (u32)func_150ADA20() % (settings->lifetimeRange + 1) + settings->lifetimeBase;
+        particle.value = (u32)func_150ADA20() % (settings->valueRange + 1) + settings->valueBase;
+        particle.extentX = particle.extentY = func_150ADA68() * settings->extentRange + settings->extentBase;
+        particle.motionX = speed * pitchPrimary * yawQuarter;
+        particle.motionY = -speed * pitchQuarter;
+        particle.motionZ = speed * pitchPrimary * yawPrimary;
+        particle.parameter = func_150ADA68() * settings->parameterRange + settings->parameterBase;
+        particle.sampledByte = (u32)func_150ADA20() % (settings->byteRange + 1) + settings->byteBase;
+        created = func_15130280(&particle, settings->selector, NULL, sizeof(payload), channel, context);
+        if (created != NULL) {
+            memcpy((u8 *)created + 0xA8, &payload, sizeof(payload));
+        }
+        remaining--;
+    }
+}
 
 
 typedef struct {
