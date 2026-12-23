@@ -93389,3 +93389,55 @@ generated_90840,func_15063C60,0x01C,0x91EF0004,0x91EF0000,R_MIPS_LO16:D_800CC2D0
 generated_90840,func_15063C60,0x038,0x3C090000,0x3C090000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC335,Preserve retail actor array relocation alias and addend,,,false
 generated_90840,func_15063C60,0x03C,0x91290065,0x91290000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC335,Preserve retail actor array relocation alias and addend,,,false
 generated_90840,func_15063C60,0x088,0x24424F4C,0x24420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Preserve retail actor array relocation alias and addend,,,false
+generated_90840,func_15064B94,0xB9C,0x3C014100,0x3C010000,-,R_MIPS_HI16:D_80099868,Schedule shared movement bias before blend,,,false
+generated_90840,func_15064B94,0xBB0,0x44812000,0xC4220000,-,R_MIPS_LO16:D_80099868,Schedule shared movement bias before blend,,,false
+generated_90840,func_15064B94,0xBB4,0x3C010000,0x3C014100,R_MIPS_HI16:D_80099868,-,Schedule shared movement bias before blend,,,false
+generated_90840,func_15064B94,0xBB8,0xC4220000,0x44812000,R_MIPS_LO16:D_80099868,-,Schedule shared movement bias before blend,,,false
+generated_90840,func_15064B94,0xC24,0x3C014100,0x3C010000,-,R_MIPS_HI16:D_8009986C,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC30,0x44813000,0xC4220000,-,R_MIPS_LO16:D_8009986C,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC38,0x44814000,0x44813000,-,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC40,0x240F0028,0x3C014100,-,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC44,0x46086283,0x46066203,-,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC48,0x3C010000,0x44815000,R_MIPS_HI16:D_8009986C,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC4C,0xA10F00AA,0x240F0028,-,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC50,0xC4300000,0xA10F00AA,R_MIPS_LO16:D_8009986C,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC58,0xE7A60030,0xE7AA0030,-,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC60,0x46105380,0x46024380,-,-,Schedule interaction bias and divide with retail float registers,,,false
+generated_90840,func_15064B94,0xC68,0xC7B20040,0xC7B00040,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xC74,0x4602903C,0x4602803C,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xC78,0x3C014180,0x3C010000,-,R_MIPS_HI16:D_80099870,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xC7C,0x45020007,0x45000006,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xC80,0x44812000,0x00000000,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xC98,0x44812000,0xC4220000,-,R_MIPS_LO16:D_80099870,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xCA0,0x44813000,0x44819000,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xCA4,0x3C010000,0x3C014180,R_MIPS_HI16:D_80099870,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xCA8,0xC42A0000,0x44813000,R_MIPS_LO16:D_80099870,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xCAC,0x46066203,0x46126103,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xCB4,0xE7A40030,0xE7A60030,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xCBC,0x460A4380,0x46022380,-,-,Restore timer fallback constant load and ordinary branch delay,,,false
+generated_90840,func_15064B94,0xCD4,0x44818000,0x44814000,-,-,Normalize controller transition float registers,,,false
+generated_90840,func_15064B94,0xCE0,0xE7B00030,0xE7A80030,-,-,Normalize controller transition float registers,,,false
+generated_90840,func_15064B94,0xD08,0xC4240000,0xC4300000,R_MIPS_LO16:D_80099874,R_MIPS_LO16:D_80099874,Normalize controller transition float registers,,,false
+generated_90840,func_15064B94,0xD0C,0xC5D2003C,0xC5CA003C,-,-,Normalize controller transition float registers,,,false
+generated_90840,func_15064B94,0xD18,0x46049182,0x46105482,-,-,Normalize controller transition float registers,,,false
+generated_90840,func_15064B94,0xD20,0xE5C6003C,0xE5D2003C,-,-,Normalize controller transition float registers,,,false
+generated_90840,func_15064B94,0xD98,0x2403004E,0x2418002D,-,-,Schedule running clip selection in branch delay,,,false
+generated_90840,func_15064B94,0xD9C,0x2418002D,0x3C014110,-,-,Schedule running clip selection in branch delay,,,false
+generated_90840,func_15064B94,0xDA4,0x3C014110,0x2403004E,-,-,Schedule running clip selection in branch delay,,,false
+generated_90840,func_15064B94,0xDA8,0xC588003C,0xC584003C,-,-,Schedule running clip selection in branch delay,,,false
+generated_90840,func_15064B94,0xDAC,0x44815000,0x44813000,-,-,Schedule running clip selection in branch delay,,,false
+generated_90840,func_15064B94,0xDB8,0x460A4383,0x46062383,-,-,Schedule running clip selection in branch delay,,,false
+generated_90840,func_15064B94,0xDE4,0x240F001C,0x3C010000,-,R_MIPS_HI16:D_80099878,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xDE8,0x2408000F,0x240F001C,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xDEC,0x3C014100,0x2408000F,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xDF8,0xA0AF003C,0xC4220000,-,R_MIPS_LO16:D_80099878,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xDFC,0x8FAA0038,0xA0AF003C,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE00,0x44818000,0x8FAA0038,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE08,0xA14800AA,0x44815000,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE0C,0xC7B20048,0xA14800AA,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE10,0x44812000,0xC7A80048,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE14,0x3C010000,0x3C014100,R_MIPS_HI16:D_80099878,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE18,0xC4280000,0x44819000,R_MIPS_LO16:D_80099878,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE1C,0x46049183,0x460A4403,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE28,0xE7B00030,0xE7B20030,-,-,Schedule random animation bias and input speed loads,,,false
+generated_90840,func_15064B94,0xE2C,0x46083380,0x46028380,-,-,Schedule random animation bias and input speed loads,,,false

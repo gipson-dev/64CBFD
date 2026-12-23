@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Interaction movement animation - 2026-12-22
+
+[Note 3775](WORKING_NOTES/3775-game-interaction-movement-animation-20261222.md) records the guarded C match for func_15064B94 in generated_90840.c. All 5,723 converted functions and the complete US ROM match retail. The 328 assembly entries comprise 280 Game, 47 Init and one Debugger.
+
 ## Carried actor animation - 2026-12-22
 
 [Note 3774](WORKING_NOTES/3774-game-carried-actor-animation-20261222.md) records the direct C match for func_15064A14 in generated_90840.c. All 5,722 converted functions and the complete US ROM match retail. The 329 assembly entries comprise 281 Game, 47 Init and one Debugger.
