@@ -472,7 +472,129 @@ void func_151BB61C(s32 active, ImpactVector *start, ImpactVector *end, u8 slot, 
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BBA9C.s")
+extern s32 D_80082FA0;
+extern s8 D_8008FD8C;
+typedef struct {
+    s16 yaw, yawRange, pitch, pitchRange;
+    s32 repetitions, repetitionRange;
+    ImpactVector position;
+    f32 length, lengthRange, base, baseRange, slope, slopeRange;
+    s32 count, countRange;
+    f32 spread, field24, field28Base, field28Range;
+    s16 firstBase, firstRange, secondBase, secondRange, limitA, limitB;
+    s8 mode;
+} MidpointBurst;
+
+typedef struct {
+    s32 count, countRange;
+    ImpactVector position;
+    s16 yaw, yawRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} MidpointSpread;
+
+typedef struct {
+    f32 height;
+    ImpactRotation rotation;
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} ImpactGround;
+typedef struct { s32 values[3]; } ImpactResources;
+typedef struct { f32 values[3]; } ImpactScales;
+extern ImpactResources D_8008FBA0;
+extern ImpactScales D_8008FBAC;
+extern f32 D_800AA80C, D_800AA810, D_800AA814, D_800AA818;
+extern f32 D_800AA81C, D_800AA820, D_800AA824, D_800AA828;
+void func_1514FCE8(MidpointBurst *, u8, s32);
+void func_1504715C(ImpactGround *, s32);
+s32 func_15046C80(ImpactVector *, u16, f32, ImpactGround *);
+void func_15152190(MidpointSpread *, s32 *, f32 *, s32, f32, u8, u8, s32);
+
+/* Emit at the segment midpoint and project the contact effect onto the ground. */
+void func_151BBA9C(s32 actor, ImpactVector *start, ImpactVector *end, u8 slot, s32 context) {
+    ImpactVector midpoint;
+    MidpointBurst burst;
+    ImpactGround ground;
+    ImpactVector probe, point, right, up, normal;
+    MidpointSpread spread;
+
+
+    if (actor) {
+        midpoint.x = (start->x + end->x) * 0.5f;
+        midpoint.y = (start->y + end->y) * 0.5f;
+        midpoint.z = (start->z + end->z) * 0.5f;
+        func_151C04F8(&midpoint, slot, context);
+        func_151C05A4(&midpoint, slot, context);
+        func_151C05F0(&midpoint, slot, context);
+        func_15055A2C(1, midpoint.x, midpoint.y, midpoint.z, 0);
+        func_151BBEE4(&midpoint, slot, context);
+        burst.yaw = 0;
+        burst.yawRange = 255;
+        burst.pitch = -64;
+        burst.pitchRange = 71;
+        burst.repetitions = 6;
+        burst.repetitionRange = 4 >> (D_80082FA0 >= 2 ? 1 : 0);
+        burst.position = midpoint;
+        burst.length = 23.0f;
+        burst.lengthRange = 30.0f;
+        burst.base = 45.0f;
+        burst.baseRange = 53.0f;
+        burst.slope = 203.0f;
+        burst.slopeRange = 414.0f;
+        burst.count = 7;
+        burst.countRange = 3 >> (D_80082FA0 >= 2 || D_8008FD8C >= 8 ? 1 : 0);
+        burst.spread = 15.0f;
+        burst.field24 = D_800AA80C;
+        burst.field28Base = D_800AA810;
+        burst.field28Range = D_800AA814;
+        burst.firstBase = 25;
+        burst.firstRange = 15;
+        burst.secondBase = 100;
+        burst.secondRange = 100;
+        burst.limitA = 12;
+        burst.limitB = 20;
+        if (D_80082FA0 >= 2 || D_8008FD8C >= 8) burst.mode = -1;
+        else burst.mode = 0;
+        func_1514FCE8(&burst, slot, context);
+        func_1504715C(&ground, actor);
+        probe.x = midpoint.x;
+        probe.y = midpoint.y + 100.0f;
+        probe.z = midpoint.z;
+        if (func_15046C80(&probe, 0, midpoint.y - 1000.0f, &ground)) {
+            point.x = probe.x;
+            point.y = ground.height;
+            point.z = probe.z;
+            func_151BBFBC(&ground.rotation, &point, slot, context);
+            if (func_15144E80(ground.rotation.m, &right.x, &up.x, &normal.x) && normal.y < 0.0f)
+                func_151C0644(&point, slot, context);
+        }
+        {
+            ImpactResources resources = D_8008FBA0;
+            ImpactScales scales = D_8008FBAC;
+            spread.count = 4;
+            spread.countRange = 8;
+            spread.position = midpoint;
+            spread.yaw = 0;
+            spread.yawRange = 255;
+            spread.pitch = -63;
+            spread.pitchRange = 87;
+            spread.speed = 12.0f;
+            spread.speedRange = 6.0f;
+            spread.vertical = D_800AA818;
+            spread.verticalRange = D_800AA81C;
+            spread.lifetime = 50;
+            spread.lifetimeRange = 10;
+            spread.scale = D_800AA820;
+            spread.scaleRange = D_800AA824;
+            spread.spread = D_800AA828;
+            func_15152190(&spread, resources.values, scales.values, 3, 0.0f, 1, slot, context);
+        }
+    }
+}
 
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
 
@@ -514,8 +636,6 @@ s32 func_151BC074(s32 arg0) {
 }
 
 
-extern s32 D_80082FA0;
-extern s8 D_8008FD8C;
 extern f32 D_800AA830, D_800DCA24;
 void *func_15134908(void *, s32, u8, s32);
 u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);

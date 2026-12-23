@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Midpoint impact - 2026-12-23
+
+[Note 3875](WORKING_NOTES/3875-game-midpoint-impact-20261223.md) covers the compiler-only match of func_151BBA9C in generated_1E73B0.c. All 5,819 converted functions and the complete US ROM match retail. Assembly remaining includes 184 Game, 47 Init and one Debugger routine.
+
 ## Bound quad update - 2026-12-23
 
 [Note 3874](WORKING_NOTES/3874-game-bound-quad-update-20261223.md) covers the compiler-only match of func_151BE210 in generated_1E73B0.c. All 5,818 converted functions and the complete US ROM match retail. Assembly remaining includes 185 Game, 47 Init and one Debugger routine.
