@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## View-facing projectile trail - 2026-12-23
+
+[Note 3826](WORKING_NOTES/3826-game-actor-strip-20261223.md) records the recovery of func_151C2AD0 and verifies its vertex buffers and camera-facing geometry. All 5,775 converted functions and the complete US ROM match retail. Assembly remaining includes 228 Game, 47 Init and one Debugger routine.
+
 ## Projectile update and flyby audio - 2026-12-23
 
 [Note 3825](WORKING_NOTES/3825-game-actor-flyby-20261223.md) records the recovery of func_151C2734 and its listener selection, playback and removal checks. All 5,774 converted functions and the complete US ROM match retail. Assembly remaining includes 229 Game, 47 Init and one Debugger routine.
