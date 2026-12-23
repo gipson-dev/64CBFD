@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Blood sprite constructor - 2026-12-23
+
+[Note 3888](WORKING_NOTES/3888-game-blood-sprite-20261223.md) covers the guarded match of func_151356D4 in game_161520.c and the corrected caller interface. All 5,832 converted functions and the complete US ROM match retail. Assembly remaining includes 171 Game, 47 Init and one Debugger routine.
+
 ## Moving emitter update - 2026-12-23
 
 [Note 3887](WORKING_NOTES/3887-game-moving-emitter-20261223.md) covers the guarded match of func_151342BC in game_161520.c and the recovered emitter fields. All 5,831 converted functions and the complete US ROM match retail. Assembly remaining includes 172 Game, 47 Init and one Debugger routine.

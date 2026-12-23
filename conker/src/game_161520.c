@@ -46,7 +46,6 @@ s32 func_15134070(u8 *actor);
 void func_151347CC(struct102 *record, s32 *request, u8 command);
 void func_151349D0(struct102 *);
 s32 func_15134CEC();
-s32 func_151356D4();
 s32 func_15135BF8(u8 *);
 s32 func_15135DD0();
 void func_15136404(u8 *, f32, u8, s32);
@@ -744,10 +743,6 @@ f32 func_15135670(s32 arg0) {
     // "power", "../Effects/Blood/blood.c"
     return func_151422DC(0, &D_800A3FB4, 0, 2000, 1000, &D_800A3FBC, 2938) * D_800A45B4;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_151356D4.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_151356D4.s")
-
 typedef struct {
     f32 x, y;
 } Velocity161520;
@@ -758,6 +753,137 @@ typedef struct {
     Velocity161520 velocity;
     f32 acceleration, stretch;
 } Motion161520;
+
+typedef struct {
+    u8 kinds[2];
+} BloodKinds161520;
+
+typedef struct {
+    Velocity161520 position;
+    f32 width, height;
+    u8 kind, reserved11;
+    s16 duration;
+    u16 flags;
+    s16 first, second;
+    u8 layer, red, green, blue, alpha;
+    u8 endRed, endGreen, endBlue, endAlpha, endOpacity;
+    s32 values[3];
+    s32 mode, lifetime, intensity, fade;
+    u8 state, style, reserved42[0x16];
+} BloodSprite161520;
+
+extern BloodKinds161520 D_80089BA0, D_80089BA8;
+extern s32 D_80089BA4;
+extern f32 D_800A45B8, D_800A45BC, D_800A45C0, D_800A45C8, D_800A45CC;
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+
+/* Attach motion to the main blood sprite and scatter smaller drops around it. */
+u8 *func_151356D4(Velocity161520 *origin, f32 size, f32 acceleration, f32 stretch,
+                 u8 alpha, u8 opacity, s16 timer, s16 duration, s16 first, s16 second,
+                 u8 slot, s32 context) {
+    u8 *created;
+    BloodSprite161520 sprite;
+    Motion161520 motion;
+    BloodKinds161520 mainKinds = D_80089BA0;
+    s32 tag = D_80089BA4;
+
+    motion.timer = timer;
+    motion.growth = (func_150ADA68() * 100.0f + 100.0f) * size * D_800A45B8;
+    motion.velocity.x = func_150ADA68() * 6.0f * origin->x * D_800A45BC;
+    motion.velocity.y = func_150ADA68() * 6.0f * origin->y * D_800A45C0;
+    motion.acceleration = acceleration;
+    motion.stretch = stretch;
+    sprite.position = *origin;
+    sprite.width = size;
+    sprite.height = size;
+    sprite.kind = mainKinds.kinds[func_150ADA20() & 1];
+    sprite.duration = duration;
+    /* Keep the unconditional flip draw before the kind-specific draw. */
+#if defined(__sgi) && !defined(__GNUC__)
+    sprite.flags = 9 | ((func_150ADA20() & 1) ? 2 : 0) |
+                   (sprite.kind == 0x3A ? ((func_150ADA20() & 1) ? 4 : 0) : 0);
+#else
+    {
+        s32 flip = (func_150ADA20() & 1) ? 2 : 0;
+        sprite.flags = 9 | flip | (sprite.kind == 0x3A ? ((func_150ADA20() & 1) ? 4 : 0) : 0);
+    }
+#endif
+    sprite.first = first;
+    sprite.second = second;
+    sprite.layer = 2;
+    sprite.red = 255;
+    sprite.green = 255;
+    sprite.blue = 255;
+    sprite.alpha = alpha;
+    sprite.endRed = 255;
+    sprite.endGreen = 255;
+    sprite.endBlue = 255;
+    sprite.endAlpha = 255;
+    sprite.endOpacity = opacity;
+    sprite.values[0] = 0;
+    sprite.values[1] = 0;
+    sprite.values[2] = 0;
+    sprite.state = 0;
+    sprite.style = 9;
+    sprite.mode = 7;
+    sprite.lifetime = 60;
+    sprite.intensity = 128;
+    sprite.fade = 32;
+    created = func_1515548C((u8 *)&sprite, 3, &tag, 1, sizeof(motion), slot, context);
+    if (created) {
+        f32 average;
+        f32 count;
+        BloodSprite161520 drop;
+
+        memcpy(created + 0x70, &motion, sizeof(motion));
+        average = (sprite.width + sprite.height) * 0.5f;
+        count = (func_150ADA68() * 300.0f + 100.0f) * size * 0.001f;
+        drop.duration = 50;
+        drop.flags = 9;
+        drop.first = 16;
+        drop.second = 15;
+        drop.layer = 3;
+        drop.red = 255;
+        drop.green = 255;
+        drop.blue = 255;
+        drop.alpha = alpha;
+        drop.endRed = 255;
+        drop.endGreen = 255;
+        drop.endBlue = 255;
+        drop.endAlpha = 255;
+        drop.endOpacity = opacity;
+        drop.values[0] = 0;
+        drop.values[1] = 0;
+        drop.values[2] = 0;
+        drop.state = 0;
+        drop.style = 9;
+        drop.mode = 7;
+        drop.lifetime = 60;
+        drop.intensity = 64;
+        drop.fade = 0;
+        drop.width = (func_150ADA68() * 120.0f + 80.0f) * (size * average) * D_800A45C8;
+        drop.height = (func_150ADA68() * 120.0f + 80.0f) * (size * average) * D_800A45CC;
+        while (count > 1.0f) {
+            BloodKinds161520 kinds = D_80089BA8;
+            s16 angle;
+            f32 y, x, distance;
+
+            angle = func_150ADA20() & 255;
+            y = func_151423D8(angle - 64);
+            x = func_151423D8(angle);
+            distance = (func_150ADA68() * 300.0f + 1300.0f) * average * 0.001f;
+            drop.position.x = origin->x + distance * x;
+            drop.position.y = origin->y + distance * y;
+            drop.kind = kinds.kinds[func_150ADA20() & 1];
+            drop.flags &= ~6;
+            if (func_150ADA20() & 1) drop.flags |= 2;
+            if (func_150ADA20() & 1) drop.flags |= 4;
+            func_1515548C((u8 *)&drop, 0, NULL, 0, 0, slot, context);
+            count -= 1.0f;
+        }
+    }
+    return created;
+}
 
 /* Method 3 in D_8008ACC8. A zero return asks func_15154C90 to expire the effect. */
 s32 func_15135BF8(u8 *owner) {

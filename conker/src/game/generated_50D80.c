@@ -1590,7 +1590,8 @@ typedef struct { f32 xyz[3][3]; } SequencePoints3_50D80;
 typedef struct { f32 height; s16 vertices[9],pad; u32 metadata; u8 flags,state; u16 pad1E; s32 value; } HeightResult71820;
 u8 *func_150E9FE0(u8 *, s16, u8, s32);
 void func_150EA500(u8 *, s16, u8, s32);
-s32 func_151356D4(f32 *, f32, f32, f32, u8, u8, s16, s16, s16, s16, s32, s32);
+typedef struct { f32 x, y; } BloodPoint50D80;
+u8 *func_151356D4(BloodPoint50D80 *, f32, f32, f32, u8, u8, s16, s16, s16, s16, u8, s32);
 void func_15136404(u8 *, f32, u8, s32);
 void func_15138C80(u8 *, u8, s32);
 void func_151AF4D0(u8 *, u8, u8, s32);
@@ -1702,7 +1703,7 @@ s32 func_150265CC(SequenceSearchRecord50D80 *event, s32 channel, s32 parameter, 
         u8 gap560[4];
         SequenceEvent49D30 *sp564;
         s32 sp568;
-        f32 particleOffset[2];
+        BloodPoint50D80 particleOffset;
         SequenceEvent49D30 *sp574;
         u8 gap578[4];
         SequenceEvent49D30 *sp57C;
@@ -2325,13 +2326,13 @@ block_58:
             if (temp_v1 == 0x48) {
                 if (event->filter4 == 0) {
                     local.sp568 = func_15023BB0((u8 *) event, event->tag, channel, &local.sp564, 1, (s32) temp_v1, 0, 0, 1, (s32) event->filter5, group) - time;
-                    local.particleOffset[0] = (func_150ADA68() * 200.0f) + -100.0f;
-                    local.particleOffset[1] = (func_150ADA68() * 300.0f) + -150.0f;
+                    local.particleOffset.x = (func_150ADA68() * 200.0f) + -100.0f;
+                    local.particleOffset.y = (func_150ADA68() * 300.0f) + -150.0f;
                     low.offsetSample = func_150ADA68();
                     low.speedSample = func_150ADA68();
                     low.scaleSample = func_150ADA68();
                     temp_t1 = func_150ADA20();
-                    func_151356D4(local.particleOffset, (low.offsetSample * 20.0f) + 10.0f, ((low.speedSample * 65.0f) + 35.0f) * D_80096C8C, ((low.scaleSample * 160.0f) + 200.0f) * D_80096C8C, ((u32) temp_t1 % 101U) + 0x64, 0xFF, (func_150ADA20() % 3U) + 4, local.sp568, 4, 0x40, flags, 1);
+                    func_151356D4(&local.particleOffset, (low.offsetSample * 20.0f) + 10.0f, ((low.speedSample * 65.0f) + 35.0f) * D_80096C8C, ((low.scaleSample * 160.0f) + 200.0f) * D_80096C8C, ((u32) temp_t1 % 101U) + 0x64, 0xFF, (func_150ADA20() % 3U) + 4, local.sp568, 4, 0x40, flags, 1);
                 }
                 goto block_374;
             }
