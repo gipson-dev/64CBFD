@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked billboard sound callback - 2026-12-23
+
+[Note 3914](WORKING_NOTES/3914-game-linked-sound-callback-20261223.md) covers the guarded C match of func_150D5124 and its indirect mixer call. All 5,859 converted functions and the full US ROM match retail. Assembly remaining includes 144 Game, 47 Init and one Debugger routine.
+
 ## Linked actor billboards - 2026-12-23
 
 [Note 3913](WORKING_NOTES/3913-game-linked-billboards-20261223.md) covers the guarded C match of func_150D3360. All 5,858 converted functions and the full US ROM match retail. Assembly remaining includes 145 Game, 47 Init and one Debugger routine.

@@ -95180,3 +95180,35 @@ generated_100810,func_150D3360,0x594,0xE7AE00B8,0xA3A00102,-,-,Preserve linked b
 generated_100810,func_150D3360,0x598,0xE7AE00B4,0xA3A00103,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x59C,0xE7A200BC,0xA3A00104,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x5A0,0xE7A200C0,0xA3A90105,-,-,Preserve linked billboard float register and independent store scheduling,,,false
+generated_100810,func_150D5124,0x024,0x00001025,0x00001825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x03C,0x8D230000,0x8D220000,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x044,0x5060001E,0x5040001E,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x048,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x04C,0xC4600028,0xC4400028,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x060,0x44024000,0x44034000,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x068,0x28411389,0x28611389,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x070,0x284101F4,0x286101F4,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x078,0x24021388,0x24031388,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x07C,0x284101F4,0x286101F4,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x088,0x00001025,0x00001825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0B4,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0BC,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0C4,0x54610004,0x54410004,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0D0,0x24421B58,0x24631B58,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0D8,0x14610003,0x14410003,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0E4,0x24421B58,0x24631B58,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0E8,0x10400022,0x10600022,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x0F4,0x00403825,0x00603825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x108,0x24025DC0,0x24035DC0,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x120,0x24020190,0x24030190,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x130,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x138,0x14600005,0x14400005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x140,0x24023E80,0x24033E80,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x150,0x10610005,0x10410005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x16C,0x24022EE0,0x24032EE0,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x174,0x10E20013,0x10E30013,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x178,0x00E2082A,0x00E3082A,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x194,0x0047082A,0x0067082A,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x1A4,0x00403825,0x00603825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x1B4,0x00E2082A,0x00E3082A,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
+generated_100810,func_150D5124,0x1C0,0x00403825,0x00603825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false

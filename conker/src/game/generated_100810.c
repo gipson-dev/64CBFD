@@ -11,7 +11,7 @@ extern f32 D_800A09E8, D_800A09EC, D_800A09F0, D_800A09F4;
 extern f32 D_800A09F8, D_800A09FC, D_800A0A00;
 s32 func_1503195C(u8 *, s32, u32);
 s32 func_150D4AE0(struct17 *, struct17 *, struct127 *, u8 *);
-s32 func_150D5124();
+s32 func_150D5124(struct15 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
 u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
 u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
 u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
@@ -361,4 +361,98 @@ s32 func_150D4CC4(u8 *record) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D4D58.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D5124.s")
+extern u8 D_800C35EA;
+void func_100111C8(u16);
+
+/* Positional sound callback for the linked billboard pair. The mixer supplies
+ * the current volume separately from the gain used for the next update. */
+s32 func_150D5124(struct15 *record, s32 *callbackValue, s32 *volume, s32 *pan,
+                  s32 *cents, s32 *fx, u16 *soundId) {
+    LinkedPair150D3360 *links = (LinkedPair150D3360 *)record->unk18;
+    s32 targetGain = 0;
+    s32 targetCents = 0;
+    s32 gain = record->unkC;
+    s32 pitch = *cents;
+    s32 id = record->unk1C;
+
+    if (id == 0x5B3) {
+        if (links->actor) {
+            targetGain = links->actor->unk28 * 25.0f;
+            if (targetGain > 5000) {
+                targetGain = 5000;
+            } else if (targetGain < 500) {
+                targetGain = 0;
+            }
+            targetCents += links->actor->unk28 * 5.0f;
+            if (targetCents > 1000) targetCents = 1000;
+        }
+        if (links->active == 2) {
+            targetGain += 7000;
+        } else if (links->active == 1) {
+            targetCents = 400;
+            targetGain += 7000;
+        } else {
+            targetCents = 400;
+            if (targetGain) gain = targetGain;
+        }
+    } else if (id == 0x5BC) {
+        if (!links->active) {
+            gain = targetGain = 24000;
+        } else {
+            targetGain = 400;
+        }
+    } else if (id == 0x5B4) {
+        if (!links->active) {
+            targetGain = 16000;
+            targetCents = 400;
+            gain = targetGain;
+        } else if (links->active == 1 || D_8008FD8C >= 5) {
+            targetGain = 12000;
+        } else {
+            targetCents = 400;
+        }
+    }
+
+    if (gain != targetGain) {
+        if (gain < targetGain) {
+            gain += (u32)D_800BE9E4 << 8;
+            if (gain > targetGain) gain = targetGain;
+        } else {
+            gain -= (u32)D_800BE9E4 << 8;
+            if (gain < targetGain) gain = targetGain;
+        }
+    }
+    if (pitch != targetCents) {
+        if (pitch < targetCents) {
+            pitch += (u32)D_800BE9E4 << 8;
+            if (pitch > targetCents) pitch = targetCents;
+        } else {
+            pitch -= (u32)D_800BE9E4 << 3;
+            if (pitch < targetCents) pitch = targetCents;
+        }
+    }
+
+    if (gain < 500) {
+        gain = 0;
+    } else if (!*soundId) {
+        *soundId = *(u16 *)&record->unk0 = id;
+    }
+    *(s16 *)((u8 *)record + 2) = links->actor->x_position;
+    *(s16 *)((u8 *)record + 4) = links->actor->y_position;
+    *(s16 *)((u8 *)record + 6) = links->actor->z_position;
+    if (D_800C35EA == 1) {
+        record->unkC = gain >> 1;
+        *volume = (u32)*volume >> 1;
+    } else {
+        record->unkC = gain;
+    }
+    *cents = *(s16 *)&record->unk20 = pitch;
+    if (!*volume) {
+        if (record->unk24) {
+            func_100111C8(record->unk24);
+            record->unk24 = 0;
+        }
+        *soundId = 0;
+    }
+    return 0;
+}
