@@ -1,5 +1,9 @@
 # Documentation
 
+## Linked effect creation - 2026-12-22
+
+[Note 3800](WORKING_NOTES/3800-game-linked-effect-20261222.md) records the compiler-only C match for func_151B8400 in game/generated_1E58B0.c. All 5,750 converted functions and the complete US ROM match retail. The 301 assembly entries comprise 253 Game, 47 Init and one Debugger.
+
 ## Five-slot segment setup - 2026-12-22
 
 [Note 3799](WORKING_NOTES/3799-game-slot-segments-20261222.md) records the compiler-only C match for func_15100464 in game/generated_12D7F0.c. All 5,749 converted functions and the complete US ROM match retail. The 302 assembly entries comprise 254 Game, 47 Init and one Debugger.
