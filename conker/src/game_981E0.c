@@ -665,8 +665,242 @@ void func_1506C43C(void) {
     func_100109D0(D_800D154C);
 }
 
-/* Original projectile constructor; preserve both retail jump tables. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506C460.s")
+typedef struct {
+    s16 x, y, z, joint;
+} LaunchAttachment;
+
+extern LaunchAttachment D_80099AD8[];
+extern u8 D_80099AC4[], D_800C3E90;
+extern f32 D_80099C90, D_80099C94;
+u8 *func_1505ED34(void);
+struct127 *func_1505EEB0(s32, s32 *);
+s32 func_1505DADC(struct127 *, u16 *, s32, u8, u8);
+u8 *func_1515D480(s32);
+u8 *func_1515D440(void);
+void *func_15158BD0(u8 *, u8, s32);
+s32 func_1514EC1C(s32, s32, s16);
+void func_1506AC8C(struct127 *, s32, void *);
+void *allocate_memory(s32, s32, s32, s32);
+
+struct127 *func_1506C460(f32 yaw, f32 horizontal, f32 vertical, f32 offset,
+                          s32 duration, s32 command, f32 height, f32 scale,
+                          const struct17 *origin, s32 variant, s32 flags) {
+    struct127 *actor;
+    u16 aim;
+    s16 heading;
+    s32 index;
+    struct127 *scan;
+    s32 count;
+    s32 i;
+    f32 *matrix;
+    f32 x, y, z;
+    f32 converted[4][4];
+    s32 model;
+    s32 selected;
+    struct127 *target;
+    f32 targetY;
+    f32 leadX, leadZ, leadY;
+    f32 dx, dy, dz;
+    f32 vx, vz, vy;
+    f32 pitch;
+    f32 unused;
+    LaunchAttachment *attachment;
+    s16 pitchAngle;
+    s32 pad[2]; /* Keep the retail 0x100-byte frame. */
+
+    /* Slot 25 is the fallback and does not count against the five-projectile limit. */
+    count = 0;
+    for (scan = D_800CC2D0; scan < &D_800CC2D0[25]; scan++) {
+        if (scan->interaction_state == 4) {
+            count++;
+        }
+    }
+    if (count >= 5) {
+        actor = func_1505EEB0(4, &index);
+        func_15060F28(actor, 0);
+    } else {
+        actor = (struct127 *)func_1505ED34();
+        if ((u32)(actor - D_800CC2D0) >= 25U && count > 0) {
+            actor = func_1505EEB0(4, &index);
+            func_15060F28(actor, 0);
+        }
+    }
+
+    actor->pad134[2] = 11;
+    actor->interaction_state = 4;
+    actor->health = 1;
+    actor->unk7A = D_800D154C->unk7A;
+    if (origin) {
+        actor->x_position = origin->unk0;
+        actor->y_position = origin->unk4;
+        actor->z_position = origin->unk8;
+    } else if (!D_800D154C->unk1D4) {
+        actor->x_position = D_800D154C->x_position;
+        actor->y_position = D_800D154C->y_position + 50.0f;
+        actor->z_position = D_800D154C->z_position;
+    } else {
+        matrix = (f32 *)D_800D154C->unk1D4;
+        attachment = &D_80099AD8[command];
+        if (D_800C3E90) {
+            guMtxL2F(converted, (Mtx *)matrix + attachment->joint);
+            matrix = &converted[0][0];
+        } else {
+            matrix += attachment->joint * 16;
+        }
+        func_150A7960(matrix, attachment->x, attachment->y, attachment->z, &x, &y, &z);
+        actor->x_position = x;
+        actor->y_position = y;
+        actor->z_position = z;
+    }
+    if (height != 0.0f && actor->y_position < D_800D154C->y_position + height) {
+        actor->y_position = D_800D154C->y_position + height;
+    }
+    *(s16 *)actor->pad160 = 110;
+    actor->unique_id = 255U - (actor - D_800CC2D0);
+    if (command == 0 || command == 1) {
+        actor->unk5 = 2;
+        actor->unk103 = 1;
+    } else {
+        actor->unk5 = 5;
+        for (i = 0; i <= D_80082FA0; i++) {
+            *(u8 **)((u8 *)actor + 0x304 + i * 4) = func_1515D480(1);
+        }
+        if (*(u8 **)((u8 *)actor + 0x300 + i * 4)) {
+            actor->unk301[0] = 1;
+        }
+        *(u8 **)((u8 *)actor + 0x314) = func_1515D440();
+        switch (command) {
+        case 2:
+            actor->unk103 = 1;
+            actor->unkB8 = 260.0f;
+            model = 42;
+            break;
+        case 18:
+            actor->unk103 = 1;
+            actor->unkB8 = 260.0f;
+            model = 34;
+            break;
+        case 11: model = 109; break;
+        case 12: model = 107; break;
+        case 3: model = 57; break;
+        case 6: model = 81; break;
+        case 15: model = 147; break;
+        case 17: model = 57; break;
+        default: model = 80; break;
+        }
+        func_15083568(actor, model, 1.0f, 0);
+    }
+
+    heading = (s32)(yaw * D_80099C90) - 0x4000;
+    if (D_800BE616 && !(variant & 1) && command != 5 && command != 9 &&
+        command != 10 && command != 4) {
+        aim = func_1505A630(horizontal, vertical, 0);
+        selected = func_1505DADC(actor, &aim, (aim >> 8) & 0xFF, 255, 20);
+        if (selected != 255) {
+            target = &D_800CC2D0[(u8)selected];
+            targetY = target->y_position;
+            pitch = func_1505A6F8(D_800D154C, target);
+            heading = aim;
+            if (command == 2 || command == 18) {
+                targetY -= 30.0f;
+            }
+            vertical = (targetY - D_800D154C->y_position) / (pitch / horizontal);
+            offset = 0.0f;
+        }
+    }
+    /* Apply overrides in order. Predictive aim replaces the earlier trajectory. */
+    if (variant & 2) {
+        heading = func_1505A630(D_800CC2D0[0].x_position - actor->x_position,
+                                actor->z_position - D_800CC2D0[0].z_position, 0);
+    }
+    if (variant & 4) {
+        pitch = func_1505A6F8(actor, D_800CC2D0);
+        vertical = (D_800CC2D0[0].y_position + 60.0f - actor->y_position) / (pitch / horizontal);
+    }
+    if (variant & 8) {
+        heading += (u32)func_150ADA20() % 0x1200 - 0x900;
+    }
+    if (variant & 0x10) {
+        /* Aim four frames ahead of the source actor's target. */
+        target = &D_800CC2D0[D_800D154C->unk222];
+        func_1505A184(target->unk76, target->xz_velocity * 4.0f, 0, &vx, &vz, &vy);
+        leadX = target->x_position + vx;
+        leadZ = target->z_position + vz;
+        leadY = target->y_position + 30.0f + target->y_velocity * 4.0f;
+        dx = leadX - actor->x_position;
+        dz = leadZ - actor->z_position;
+        dy = leadY - actor->y_position;
+        pitch = func_150484A0(dy, sqrtf(dx * dx + dz * dz)) * D_80099C94;
+        heading = func_1505A630(dx, -dz, 0);
+        pitchAngle = (s32)pitch;
+        func_1505A184(pitchAngle, horizontal, 0, &horizontal, &vertical, &unused);
+        vertical = -vertical;
+    }
+
+    actor->unk7A = heading;
+    actor->unk76 = heading;
+    actor->unk40 = (s16)(heading + 0x4000) * (360.0f / 65536.0f);
+    actor->gravity = offset;
+    actor->y_velocity = vertical;
+    actor->xz_velocity = horizontal;
+    actor->unk81 = 0;
+    actor->unk7F = 0;
+    actor->unk80 = 255;
+    actor->unk83 = duration;
+    actor->unk82 = 38;
+    if (variant & 0x20) {
+        actor->pad126 = actor->unk80 = D_800D154C->unk222;
+    }
+    if (!flags) {
+        actor->unkD0 = D_80099AC4[command] + 1;
+    }
+    actor->unk28 = 100.0f;
+    actor->unk114 = 255.0f;
+    actor->unkE4 = 5;
+    actor->unkE6 = 5;
+    actor->unkE0 = actor->unkDC = actor->unkF0 = actor->unkEC = 1.0f;
+    actor->unk124 = D_800C3E78 + 1;
+    actor->unk122 = 17;
+    actor->unk232 = 0;
+    actor->immune = 255;
+    actor->unkF8 = 0x100E;
+    if (flags) {
+        actor->unkF8 |= 0x8000;
+        actor->unk31C = allocate_memory(0x1C0, 1, 0, 0);
+        bzero(actor->unk31C, 0x1C0);
+        actor->unk103 = 1;
+    }
+    actor->y_scale = actor->xz_scale = scale;
+    actor->pad66 = D_800D154C->pad66 & 0xC;
+    actor->unk284 = flags;
+    actor->unk278 = command;
+    if (command == 2 || command == 18) {
+        actor->unk282 = 60;
+    }
+    switch (command) {
+    case 1:
+        func_1506AC8C(actor, 1, NULL);
+        func_1514EC1C((s32)func_15158BD0((u8 *)actor, 1, 0), (s32)actor, 19);
+        break;
+    case 15:
+        func_1506AC8C(actor, 13, NULL);
+        break;
+    case 13:
+        func_10010154(0x237, actor, 30000, 500, 2000);
+        /* fall through */
+    case 5:
+    case 9:
+    case 10:
+        func_1506AC8C(actor, 12, NULL);
+        break;
+    case 0:
+        func_1506AC8C(actor, 8, NULL);
+        func_1514EC1C((s32)func_15158BD0((u8 *)actor, 1, 0), (s32)actor, 19);
+        break;
+    }
+    return actor;
+}
+
 extern f32 D_80099CD8, D_80099CDC, D_80099CE0, D_80099CE4;
 extern f32 D_80099D30, D_80099D34, D_80099D38, D_80099D3C, D_80099D40;
 extern struct126 *D_800CC5EC;
@@ -3141,13 +3375,7 @@ void func_150730D0(void) {
         temp_v0->unk2F8 &= 0xFEFF;
       }
 }
-extern u8 D_800C3E90;
 extern f32 D_8009A098;
-u8 *func_1505ED34(void);
-u8 *func_1515D480(s32);
-u8 *func_1515D440(void);
-void *func_15158BD0(u8 *, u8, s32);
-s32 func_1514EC1C(s32, s32, s16);
 
 /* Spawn an effect at a transformed attachment point or at the parent origin. */
 struct127 *func_15073118(struct127 *actor, s32 bone, s32 type, f32 x, f32 y, f32 z,

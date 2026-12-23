@@ -39,6 +39,9 @@ def verify(image):
         raw = cpu.mem_read(addr & 0x1FFFFFFF, struct.calcsize(">" + fmt))
         return struct.unpack(">" + fmt, raw)
 
+    models = {2: 42, 18: 34, 11: 109, 12: 107, 3: 57, 6: 81, 15: 147, 17: 57}
+    events = {0: 8, 1: 1, 5: 12, 9: 12, 10: 12, 13: 12, 15: 13}
+
     def helper(uc, pc, size, data):
         calls.append(pc)
         result = 0
@@ -51,13 +54,19 @@ def verify(image):
         elif pc == RELEASE:
             assert uc.reg_read(UC_MIPS_REG_A0) == ACTORS + STRIDE
             assert uc.reg_read(UC_MIPS_REG_A1) == 0
+        elif pc == 0x15083568:
+            assert uc.reg_read(UC_MIPS_REG_A1) == models.get(command, 80)
+        elif pc == 0x1506AC8C:
+            assert uc.reg_read(UC_MIPS_REG_A1) == events[command]
+        elif pc == 0x1515D480:
+            result = 0x80160000 + calls.count(pc) * 64
         elif pc == 0x10003C40:
             result = 0x80130000
         uc.reg_write(UC_MIPS_REG_V0, result)
 
     # Exercise the actual launcher and its two switches. Disable optional resource
     # records and targeting, and keep external allocation and effects isolated.
-    for pc in (FREE, REUSE, RELEASE, 0x1515D440, 0x15083568, 0x10003C40,
+    for pc in (FREE, REUSE, RELEASE, 0x1515D440, 0x1515D480, 0x15083568, 0x10003C40,
                0x100226F0, 0x1506AC8C, 0x15158BD0, 0x1514EC1C, 0x10010154):
         put(pc, "II", 0x03E00008, 0)
         cpu.hook_add(UC_HOOK_CODE, helper, begin=pc, end=pc)
@@ -88,6 +97,9 @@ def verify(image):
         assert cpu.reg_read(UC_MIPS_REG_SP) == SP and cpu.reg_read(UC_MIPS_REG_S0) == 0x12345678
         selection = [p for p in calls if p in (FREE, REUSE, RELEASE)]
         assert selection == expected
+        assert calls.count(0x15083568) == int(command >= 2)
+        assert calls.count(0x1506AC8C) == int(command in events)
+        assert calls.count(0x10010154) == int(command == 13)
         assert calls.count(0x10003C40) == calls.count(0x100226F0) == allocate
         actor = ACTORS + (free_slot if policy < 2 else 1) * STRIDE
         assert cpu.reg_read(UC_MIPS_REG_V0) == actor
@@ -104,6 +116,7 @@ def verify(image):
         uc.emu_stop()
 
     cpu.hook_add(UC_HOOK_CODE, stop_caller, begin=0x150D78C0, end=0x150D78C0)
+    command = 13
     for alternate in (0, 1):
         calls = []
         free_slot = 8
@@ -119,6 +132,106 @@ def verify(image):
         assert read(actor + 0x124, "B") == (3,)
         assert read(actor + 0x221, "b") == (-alternate,)
         assert read(actor + 0x284, "B") == (1 - alternate,)
+        count += 1
+    # Give each joint a different translation. Both encodings must feed the
+    # retail transform the signed attachment offsets in the same order.
+    matrices = 0x80140000
+    actor = ACTORS + free_slot * STRIDE
+    attachments = [
+        (-2, -14, 60, 4), (-2, -14, 60, 4), (-1, -22, 77, 9), (0, 0, 0, 2),
+        (14, -28, 37, 9), (-4, 23, 201, 3), (0, 0, 0, 2), (0, 0, 0, 0),
+        (0, 0, 0, 0), (-4, 23, 201, 3), (-4, 23, 201, 3), (-1, -20, 12, 14),
+        (-1, -20, 12, 14), (60, 0, 0, 23), (-40, 0, 0, 23), (48, 148, 74, 0),
+        (0, 0, 0, 0), (0, 0, 0, 9), (-1, -22, 77, 9),
+    ]
+
+    def launch(command, variant, origin):
+        calls.clear()
+        cpu.mem_write(ACTORS & 0x1FFFFFFF, bytes(26 * STRIDE))
+        put(ACTORS + 0x14, "fff", 0, 20, 0)
+        put(ACTORS + 0x1D4, "I", matrices if not origin else 0)
+        put(ACTORS + 0x222, "B", 2)
+        put(ACTORS + 2 * STRIDE + 0x14, "ffff", 30, 90, 40, 3)
+        put(ACTORS + 2 * STRIDE + 0x3C, "f", 5)
+        put(SP + 16, "IIffIII", 60, command, 0, 1, origin, variant, 0)
+        cpu.reg_write(UC_MIPS_REG_RA, RETURN)
+        cpu.reg_write(UC_MIPS_REG_A2, 0x40000000)
+        cpu.reg_write(UC_MIPS_REG_A3, 0x40800000)
+        # Load 90 degrees and speed 10 in the o32 floating argument registers.
+        put(0x15000800, "IIIIII", 0x3C0142B4, 0x44816000, 0x3C014120,
+            0x44817000, 0x08000000 | ((ENTRY >> 2) & 0x3FFFFFF), 0)
+        cpu.emu_start(0x15000800, RETURN, count=3000)
+        assert cpu.reg_read(UC_MIPS_REG_PC) == RETURN
+        assert cpu.reg_read(UC_MIPS_REG_V0) == actor and cpu.reg_read(UC_MIPS_REG_SP) == SP
+
+    # The player limit is inclusive. The last returned record controls byte 0x301.
+    put(0x82FA0, "i", 3)
+    for packed in (0, 1):
+        put(0xC3E90, "B", packed)
+        for joint in range(24):
+            values = (2, 0, 0, 0, 0, -1, 0, 0, 0, 0, 3, 0, joint, 4, -5, 1)
+            if packed:
+                put(matrices + joint * 64, "16h32x", *values)
+            else:
+                put(matrices + joint * 64, "16f", *values)
+        for command, (x, y, z, joint) in enumerate(attachments):
+            launch(command, 1, 0)
+            assert read(actor + 0x14, "fff") == (2 * x + joint, 4 - y, 3 * z - 5)
+            records = 4 if command >= 2 else 0
+            assert calls.count(0x1515D480) == records
+            assert read(actor + 0x301, "B") == (int(records > 0),)
+            count += 1
+    # Isolate the launcher's aiming policy from target selection and trigonometry.
+    put(ORIGIN, "fff", 30, 25, 40)
+    put(0xBE616, "B", 1)
+    put(0x150484A0, "IIII", 0x3C013F00, 0x44810000, 0x03E00008, 0)
+
+    def aim(uc, pc, size, data):
+        calls.append(pc)
+        if pc == 0x1505DADC:
+            assert uc.reg_read(UC_MIPS_REG_A2) == 0x12
+            put(uc.reg_read(UC_MIPS_REG_A1), "H", 0x2468)
+            result = selected
+        elif pc == 0x1505A630:
+            result = 0x1234
+        elif pc == 0x150ADA20:
+            result = 0x1B03
+        else:
+            first = calls.count(pc) == 1
+            assert uc.reg_read(UC_MIPS_REG_A0) == (0 if first else 5215)
+            assert uc.reg_read(UC_MIPS_REG_A1) == (0x41A00000 if first else 0x41200000)
+            p, q = read(uc.reg_read(UC_MIPS_REG_SP) + 16, "II")
+            put(uc.reg_read(UC_MIPS_REG_A3), "f", 1 if first else 6)
+            put(p, "f", 2 if first else 7)
+            put(q, "f", 0)
+            result = 0
+        uc.reg_write(UC_MIPS_REG_V0, result)
+
+    for pc in (0x1505DADC, 0x1505A630, 0x150ADA20, 0x1505A184):
+        put(pc, "II", 0x03E00008, 0)
+        cpu.hook_add(UC_HOOK_CODE, aim, begin=pc, end=pc)
+    for command, selected, variant in product(range(19), (2, 255), (0, 1, 2, 4, 8, 16, 32, 63)):
+        launch(command, variant, ORIGIN)
+        searches = not (variant & 1) and command not in (4, 5, 9, 10)
+        assert calls.count(0x1505DADC) == int(searches)
+        heading, horizontal, vertical, gravity = 0, 10, 2, 4
+        if searches and selected != 255:
+            heading = 0x2468
+            vertical = 8 if command in (2, 18) else 14
+            gravity = 0
+        if variant & 2:
+            heading = 0x1234
+        if variant & 4:
+            vertical = 11
+        if variant & 8:
+            heading += 3
+        if variant & 16:
+            heading, horizontal, vertical = 0x1234, 6, -7
+        assert read(actor + 0x76, "H") == read(actor + 0x7A, "H") == (heading,)
+        assert read(actor + 0x20, "ff") == (vertical, gravity)
+        assert read(actor + 0x3C, "f") == (horizontal,)
+        assert read(actor + 0x80, "B") == (2 if variant & 32 else 255,)
+        assert read(actor + 0x126, "B") == (2 if variant & 32 else 0,)
         count += 1
     return count
 

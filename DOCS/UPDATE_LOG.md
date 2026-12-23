@@ -1,5 +1,9 @@
 # Update Log
 
+## Projectile constructor - 2026-12-23
+
+[Note 3929](WORKING_NOTES/3929-game-projectile-constructor-20261223.md) covers func_1506C460 and 984 launch tests per image. All 5,875 converted functions and the US ROM match retail. Assembly remaining includes 128 Game, 47 Init and one Debugger routine.
+
 ## Actor launch interface - 2026-12-23
 
 [Note 3928](WORKING_NOTES/3928-game-actor-launch-abi-20261223.md) reconciles all six calls to func_1506C460 and records 642 launch tests per image. The launcher remains in assembly. All 5,874 converted functions and the US ROM still match retail.

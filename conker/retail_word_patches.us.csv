@@ -57489,17 +57489,17 @@ generated_1C2C60,func_151994B8,0x0F0,0x8D610008,0x2407000C,-,-,Preserve independ
 generated_1C2C60,func_151994B8,0x0F4,0x24060028,0xAC8A0004,-,-,Preserve independent point copy and effect setup scheduling,,,false
 generated_1C2C60,func_151994B8,0x0F8,0x2407000C,0x8D610008,-,-,Preserve independent point copy and effect setup scheduling,,,false
 game_981E0,func_1506F54C,0x008,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_1506F54C,0x00C,0xC4220080,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_1506F54C,0x00C,0xC4220104,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E24,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_1506F54C,0x014,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_1506F54C,0x018,0xC42C0084,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_1506F54C,0x018,0xC42C0108,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099E28,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x000,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x004,0xC4200088,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x004,0xC420010C,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EAC,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x008,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x00C,0xC422008C,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x00C,0xC4220110,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB0,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x010,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x014,0xC42C0090,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x014,0xC42C0114,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB4,Bind verified script effect preset float to its retail pool address,,,false
 game_981E0,func_15070898,0x01C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
-game_981E0,func_15070898,0x020,0xC42E0094,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
+game_981E0,func_15070898,0x020,0xC42E0118,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80099EB8,Bind verified script effect preset float to its retail pool address,,,false
 generated_1C2C60,func_1519C56C,0x088,0x100000C0,0x100000C1,-,-,Adjust the null return branch for the quad load schedule,,,false
 generated_1C2C60,func_1519C56C,0x1D8,0x4501000C,0x4501000D,-,-,Adjust the zero cross product branch for the quad load schedule,,,false
 generated_1C2C60,func_1519C56C,0x204,0x10000005,0x00000000,-,-,Retain the final multiply interlock before the quad branch,,,false
@@ -95556,7 +95556,7 @@ game_981E0,func_15072B44,0x038,0x1020006D,0x2DC10006,-,-,Preserve switch index s
 game_981E0,func_15072B44,0x03C,0x000E7080,0x1020006C,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x040,0x3C010000,0x000E7080,R_MIPS_HI16:.rodata,-,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_15072B44,0x044,0x002E0821,0x3C010000,-,R_MIPS_HI16:jtbl_80099F50_game,Bind animation completion tables to retail aliases,,,false
-game_981E0,func_15072B44,0x048,0x8C2E0098,0x002E0821,R_MIPS_LO16:.rodata,-,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x048,0x8C2E011C,0x002E0821,R_MIPS_LO16:.rodata,-,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_15072B44,0x04C,0x01C00008,0x8C2E0000,-,R_MIPS_LO16:jtbl_80099F50_game,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_15072B44,0x050,0x00000000,0x01C00008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x054,0x240101D7,0x00000000,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
@@ -95579,7 +95579,7 @@ game_981E0,func_15072B44,0x094,0x2841010D,0x14200011,-,-,Preserve switch index s
 game_981E0,func_15072B44,0x098,0x14200009,0x2841010D,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x09C,0x244FFED4,0x14200008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
-game_981E0,func_15072B44,0x0B4,0x8C2F00B0,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x0B4,0x8C2F0134,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_1507515C,0x014,0x3C030000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_1507515C,0x01C,0x2463032C,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_1507515C,0x020,0x3C0F0000,0x3C0F0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D4,Bind actor array offsets to retail element and field aliases,,,false
@@ -95771,7 +95771,7 @@ game_981E0,func_1506CE6C,0x258,0x46066082,0x46066302,-,-,Preserve launch angle r
 game_981E0,func_1506CE6C,0x260,0xE7A20094,0xE7AC0094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x27C,0x2538FFFF,0x2558FFFF,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x290,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
-game_981E0,func_1506CE6C,0x298,0x8C380000,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506CE6C,0x298,0x8C380084,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
 game_981E0,func_1506CE6C,0x2A4,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x2BC,0x44812000,0x44813000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x2C0,0x46086182,0x46086302,-,-,Preserve launch angle register allocation and local stack offsets,,,false
@@ -95839,4 +95839,309 @@ game_981E0,func_1506CE6C,0x458,0xE7A6001C,0xE7A8001C,-,-,Preserve launch angle r
 game_981E0,func_1506CE6C,0x45C,0xE7A80018,0xE7AA0018,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x460,0xAFAF0020,0xAFAC0020,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x468,0xAFB80024,0xAFAD0024,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506DE84,0x024,0x8C2E0048,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099D54_game,Rebase existing switch after launch table insertion,,,false
+game_981E0,func_1506DE84,0x024,0x8C2E00CC,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099D54_game,Rebase existing switch after launch table insertion,,,false
+game_981E0,func_1506C460,0x020,0x3C040000,0x3C040000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x028,0x24844F4C,0x24840000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0D4,0x2408000B,0x2409000B,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0D8,0x24090004,0x240A0004,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0DC,0x240A0001,0x240B0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0E0,0xA2080136,0xA2090136,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0E4,0xAE090000,0xAE0A0000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0E8,0xA20A01CA,0xA20B01CA,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0EC,0x3C0B0000,0x3C0C0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0F0,0x8D6B0000,0x8D8C0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0F4,0x956C007A,0x958D007A,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x0FC,0xA60C007A,0xA60D007A,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x124,0x3C0F0000,0x3C180000,R_MIPS_HI16:D_800C3E90,R_MIPS_HI16:D_800C3E90,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x138,0x3C0D0000,0x3C0E0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x144,0x8DAD0000,0x8DCE0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x14C,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x150,0xC5A40018,0xC5C40018,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x15C,0x8DCE0000,0x8DEF0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x160,0xC5CA001C,0xC5EA001C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x16C,0x91EF0000,0x93180000,R_MIPS_LO16:D_800C3E90,R_MIPS_LO16:D_800C3E90,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x170,0x8FAD0114,0xAFA300E4,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x174,0xAFA300E4,0x8FAF0114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x178,0x11E00010,0x13000010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x17C,0x000D70C0,0x3C190000,-,R_MIPS_HI16:D_80099AD8,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x180,0x8FB80114,0x8FB90114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x184,0x3C080000,0x3C0A0000,R_MIPS_HI16:D_80099AD8,R_MIPS_HI16:D_80099AD8,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x188,0x25080000,0x254A0000,R_MIPS_LO16:D_80099AD8,R_MIPS_LO16:D_80099AD8,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x18C,0x0018C8C0,0x001948C0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x190,0x03281021,0x012A1021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x194,0x844A0006,0x844B0006,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1A0,0x000A5980,0x000B6180,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1A8,0x006B2821,0x01832821,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1AC,0x27AC0098,0x27AE0098,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1B8,0xAFAC00E4,0xAFAE00E4,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1BC,0x3C0F0000,0x000FC0C0,R_MIPS_HI16:D_80099AD8,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1C0,0x25EF0000,0x27390000,R_MIPS_LO16:D_80099AD8,R_MIPS_LO16:D_80099AD8,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1C4,0x01CF1021,0x03191021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1C8,0x84480006,0x84490006,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1CC,0x8FB800E4,0x8FAB00E4,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1D0,0x00085180,0x00095180,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1D4,0x030A4821,0x014B6021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1D8,0xAFA900E4,0xAFAC00E4,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1DC,0x844B0000,0x844D0000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1E0,0x844C0002,0x844E0002,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1E4,0x844D0004,0x844F0004,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1E8,0x448B2000,0x448D2000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1EC,0x448C3000,0x448E3000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1F0,0x448D4000,0x448F4000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1F8,0x27AE00E0,0x27B800E0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x1FC,0x27AF00DC,0x27B900DC,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x200,0x27B900D8,0x27A900D8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x204,0xAFB90018,0xAFA90018,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x210,0xAFAF0014,0xAFB90014,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x214,0xAFAE0010,0xAFB80010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x250,0x3C0A0000,0x3C0C0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x254,0x254A0000,0x258C0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x25C,0x2418006E,0x240B006E,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x260,0x020A4823,0x020C6823,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x26C,0x240C00FF,0x240F00FF,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x270,0x3C080000,0x3C0A0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x274,0x8D080000,0x8D4A0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x27C,0xC50A0018,0xC54A0018,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x298,0x0121001A,0x01A1001A,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x29C,0x00005812,0x00007012,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2A0,0x018B6823,0x01EEC023,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2A4,0xA6180160,0xA60B0160,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2A8,0xA20D003B,0xA218003B,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2AC,0x8FAE0114,0x8FB90114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2B0,0x11C00003,0x13200003,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2B8,0x15C10008,0x17210008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2BC,0x24180005,0x240C0005,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2C0,0x240F0002,0x24090002,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2C4,0x24190001,0x240A0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2C8,0xA20F0005,0xA2090005,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2CC,0xA2190103,0xA20A0103,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2D0,0x8FA80114,0x8FAB0114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2D8,0xAFA80038,0xAFAB0038,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2DC,0xA2180005,0xA20C0005,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2E0,0x3C0A0000,0x3C0D0000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2E4,0x8D4A0000,0x8DAD0000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x2F0,0x0540000E,0x05A0000E,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x30C,0x3C090000,0x3C0F0000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x314,0x8D290000,0x8DEF0000,R_MIPS_LO16:D_80082FA0,R_MIPS_LO16:D_80082FA0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x320,0x0125082A,0x01E5082A,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x32C,0x00056080,0x00057080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x330,0x020C5821,0x020EC021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x334,0x8D6D0300,0x8F190300,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x338,0x240E0001,0x24090001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x33C,0x11A00002,0x13200002,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x344,0xA20E0301,0xA2090301,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x354,0x8FAF0114,0x8FAA0114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x358,0x25F9FFFE,0x254BFFFE,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x35C,0x2F210011,0x2D610011,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x364,0xAFAF0038,0xAFAA0038,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x368,0x0019C880,0x000B5880,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x36C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099C4C_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506C460,0x370,0x00390821,0x002B0821,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x374,0x8C390000,0x8C2B0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099C4C_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506C460,0x378,0x03200008,0x01600008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x388,0x24080001,0x240C0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x38C,0xA2080103,0x2405002A,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x390,0x2405002A,0xA20C0103,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x3A4,0x24180001,0x240D0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x3A8,0xA2180103,0x24050022,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x3AC,0x24050022,0xA20D0103,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x408,0x3C0B0000,0x3C0A0000,R_MIPS_HI16:D_800BE616,R_MIPS_HI16:D_800BE616,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x40C,0x916B0000,0x914A0000,R_MIPS_LO16:D_800BE616,R_MIPS_LO16:D_800BE616,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x414,0x8FAD0124,0x8FAB0124,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x418,0x31AE0001,0x316C0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x420,0x44034000,0x44184000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x428,0x2463C000,0x2708C000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x42C,0x00034C00,0x0008CC00,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x430,0x00096403,0x00194C03,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x434,0x11600044,0x11400044,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x438,0x01801825,0x01204025,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x43C,0x15C00042,0x15800042,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x440,0x8FAF0114,0x8FAD0114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x448,0x11E1003F,0x11A1003F,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x450,0x11E1003D,0x11A1003D,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x458,0x11E1003B,0x11A1003B,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x460,0x11E10039,0x11A10039,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x474,0xA7AC00F8,0xA7A900F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x47C,0x30D900FF,0x30CF00FF,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x480,0x24080014,0x240E0014,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x488,0xAFA80010,0xAFAE0010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x48C,0x03203025,0x01E03025,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4A4,0x10410028,0x87A800F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4A8,0x87A300F8,0x10410027,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4AC,0x305800FF,0x304300FF,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4B0,0x00185080,0x0003C080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4B4,0x01585023,0x0303C023,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4B8,0x000A5080,0x0018C080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4BC,0x01585021,0x0303C021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4C0,0x000A5080,0x0018C080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4C4,0x01585023,0x0303C023,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4C8,0x000A5080,0x0018C080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4CC,0x01585023,0x0303C023,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4D0,0x3C090000,0x3C190000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4D4,0x25290000,0x27390000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4D8,0x000A5080,0x0018C080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4DC,0x01492821,0x03192821,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x4F4,0x8FAC0114,0x8FA90114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x500,0x11810003,0x11210003,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x504,0x87A300FA,0x87A800FA,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x50C,0x15810004,0x15210004,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x524,0x3C0B0000,0x3C0A0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x528,0x8D6B0000,0x8D4A0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x534,0xC5640018,0xC5440018,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x548,0x8FAD0124,0x8FAB0124,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x54C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2E4,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x550,0x31AE0002,0x316C0002,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x554,0x51C0000E,0x5180000E,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x558,0x8FB90124,0x8FAF0124,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x55C,0xC4320014,0xC4320000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2E4,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x568,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2EC,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x56C,0xC428001C,0xC4280000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2EC,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x580,0x00021C00,0x00024400,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x584,0x00037C03,0x00086C03,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x588,0x01E01825,0x01A04025,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x58C,0x8FB90124,0x8FAF0124,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x598,0x33280004,0x31EE0004,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x59C,0x1100000F,0x11C0000F,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5A8,0xA7A300F8,0xA7A800F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5AC,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2E8,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5B0,0xC4260018,0xC4260000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2E8,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5C0,0x87A300F8,0x87A800F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5E0,0x330A0008,0x33190008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5E4,0x5140000C,0x5320000C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5F0,0xA7A300F8,0xA7A800F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x5FC,0x87A300F8,0x87A800F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x600,0x00004810,0x00005010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x604,0x00691821,0x010A4021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x608,0x2463F700,0x2508F700,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x60C,0x00036400,0x00085C00,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x610,0x000C1C03,0x000B4403,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x618,0x3C0F0000,0x3C0E0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x61C,0x31AE0010,0x31AF0010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x620,0x51C00059,0x51E00059,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x624,0x24784000,0x250B4000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x628,0x8DEF0000,0x8DCE0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x62C,0x3C180000,0x3C090000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x630,0x27180000,0x25290000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x634,0x91F90222,0x91D80222,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x640,0x00194080,0x0018C880,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x644,0x01194023,0x0338C823,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x648,0x00084080,0x0019C880,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x64C,0x01194021,0x0338C821,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x650,0x00084080,0x0019C880,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x654,0x01194023,0x0338C823,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x658,0x00084080,0x0019C880,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x65C,0x01194023,0x0338C823,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x660,0x00084080,0x0019C880,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x664,0x01181021,0x03291021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x670,0x27AA0068,0x27AA005C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x678,0x27A90064,0x27AB0058,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x67C,0xAFA90014,0xAFAB0014,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x684,0xAFA2008C,0xAFA20054,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x68C,0x27A7006C,0x27A70060,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x69C,0x8FA2008C,0x8FA20054,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6A0,0xC7AA006C,0xC7AA0060,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6A4,0xC7A40068,0xC7A4005C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6E8,0xE7A80078,0xE7A8006C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6EC,0xC606001C,0xC60A001C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6F0,0xC7A80078,0xC6060018,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6F4,0x46068281,0xC7A8006C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6F8,0x46084182,0x460A8101,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x6FC,0xE7AA0070,0x46069301,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x700,0xC6040018,0xE7A40064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x704,0xC7AA0070,0x46084182,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x708,0x46049301,0xC7AA0064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x724,0xC7AE0070,0xC7AE0064,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x728,0xC7AC0078,0xC7AC006C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x73C,0xE7AA0060,0xE7AA004C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x740,0xC7A60060,0xC7A6004C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x748,0x27A8005C,0x27A90048,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x750,0xAFA80014,0xAFA90014,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x778,0x87A300F8,0x87A800F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x784,0x24784000,0x250B4000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x788,0x00185400,0x000B6400,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x78C,0x000A4C03,0x000C6C03,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x790,0x44893000,0x448D3000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7A0,0xA603007A,0xA608007A,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7A4,0xA6030076,0xA6080076,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7A8,0x240C00FF,0x240E00FF,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7AC,0x240D0026,0x3C013F80,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7B0,0x3C013F80,0x44810000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7B8,0x44810000,0x3C0142C8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7BC,0x3C0142C8,0x3C090000,-,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7C0,0x3C190000,0x240401C0,R_MIPS_HI16:D_800D154C,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7C4,0x24090005,0x24050001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7C8,0x240401C0,0x00003025,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7CC,0x24050001,0x00003825,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7EC,0x00003025,0xE6040020,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7F0,0xE6040020,0xC7A80104,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7F4,0xC7A80104,0xE608003C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7F8,0xA2000081,0x93AF0113,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x7FC,0xA200007F,0xA2000081,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x800,0xA20C0080,0xA200007F,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x804,0xE608003C,0xA20E0080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x808,0x8FAB0110,0xA20F0083,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x80C,0xA20D0082,0x8FB80124,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x810,0x240C0005,0x240F0005,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x814,0xA20B0083,0x240E0005,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x818,0x8FAE0124,0x33190020,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x81C,0x3C0B0000,0x13200005,R_MIPS_HI16:D_800C3E78,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x820,0x00003825,0x3C180000,-,R_MIPS_HI16:D_800C3E78,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x824,0x31CF0020,0x8D290000,-,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x828,0x11E00005,0x91220222,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x82C,0x240E0011,0xA2020080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x830,0x8F390000,0xA2020126,R_MIPS_LO16:D_800D154C,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x834,0x93220222,0x8FA20128,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x838,0xA2020080,0x240A0026,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x83C,0xA2020126,0xA20A0082,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x840,0x8FA20128,0x14400007,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x844,0x8FA80114,0x24090011,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x848,0x240F00FF,0x8FAB0114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x84C,0x14400006,0x3C0C0000,-,R_MIPS_HI16:D_80099AC4,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x850,0x2419100E,0x018B6021,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x854,0x3C180000,0x918C0000,R_MIPS_HI16:D_80099AC4,R_MIPS_LO16:D_80099AC4,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x858,0x0308C021,0x258D0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x85C,0x93180000,0xA20D00D0,R_MIPS_LO16:D_80099AC4,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x860,0x270A0001,0xE60A0028,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x864,0xA20A00D0,0xE6060114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x868,0xE60A0028,0xA60F00E4,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x86C,0xE6060114,0xA60E00E6,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x870,0xA60900E4,0xE60000EC,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x874,0xA60C00E6,0xE60000F0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x878,0xE60000EC,0xE60000DC,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x87C,0xE60000F0,0xE60000E0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x880,0xE60000DC,0x93180000,-,R_MIPS_LO16:D_800C3E78,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x884,0xE60000E0,0x240A00FF,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x888,0x916B0000,0x240B100E,R_MIPS_LO16:D_800C3E78,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x88C,0xA20E0122,0x27190001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x890,0xA2000232,0xA2190124,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x894,0x256D0001,0xA2090122,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x898,0xA20D0124,0xA2000232,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x89C,0xA20F0125,0xA20A0125,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8A4,0xAE1900F8,0xAE0B00F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8A8,0x37388000,0x356D8000,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8B0,0xAE1800F8,0xAE0D00F8,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8C4,0x240A0001,0x240F0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8C8,0xA20A0103,0xA20F0103,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8D4,0x3C090000,0x3C0E0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8E4,0x8D290000,0x8DCE0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8E8,0x240F003C,0x240B003C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8EC,0x912C0066,0x91D80066,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8F0,0xA2020284,0x3319000C,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8F4,0x318B000C,0xA2190066,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8F8,0xA20B0066,0x8FA90114,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x8FC,0x8FAD0114,0xA2020284,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x900,0xA60D0278,0xA6090278,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x904,0x8FAE0038,0x8FAA0038,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x908,0x11C10003,0x11410003,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x910,0x55C10003,0x55410003,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x914,0x8FB90038,0x8FAC0038,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x918,0xA60F0282,0xA60B0282,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x91C,0x8FB90038,0x8FAC0038,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x920,0x2F210010,0x2D810010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x928,0x0019C880,0x000C6080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x92C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099C98_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506C460,0x930,0x00390821,0x002C0821,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x934,0x8C390044,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099C98_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506C460,0x938,0x03200008,0x01800008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x990,0x240807D0,0x240D07D0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+game_981E0,func_1506C460,0x994,0xAFA80010,0xAFAD0010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
