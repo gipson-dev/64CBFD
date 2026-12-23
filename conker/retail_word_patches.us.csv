@@ -93314,3 +93314,54 @@ generated_200930,func_151D5174,0x028,0x5040005C,0x5040005D,-,-,Keep failed proje
 generated_200930,func_151D5174,0x048,0x11000053,0x11000054,-,-,Keep failed projection branches targeting null outputs,,,false
 generated_200930,func_151D5174,0x190,0x10000005,0xADE20000,-,-,Publish direction before branch and preload return address on success,,,false
 generated_200930,func_151D5174,0x194,0xADE20000,0x10000006,-,-,Publish direction before branch and preload return address on success,0x8FBF001C,-,false
+generated_1F3780,func_151C62D0,0x01C,0x1000019C,0x1000019D,-,-,Retain branch destination after restoring the multiply delay,,,false
+generated_1F3780,func_151C62D0,0x030,0x10000197,0x10000198,-,-,Retain branch destination after restoring the multiply delay,,,false
+generated_1F3780,func_151C62D0,0x048,0x10000191,0x10000192,-,-,Retain branch destination after restoring the multiply delay,,,false
+generated_1F3780,func_151C62D0,0x098,0x3C190000,0x8FA5016C,R_MIPS_HI16:D_800AAB00,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x09C,0x27AB0154,0x0003C080,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0A0,0x0003C080,0x3C190000,-,R_MIPS_HI16:D_800AAB00,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0AC,0xAFAB00BC,0x27AB0154,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0B0,0x27AC010C,0xAFAB00BC,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0B4,0xAFAC00C0,0x27AC010C,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0B8,0x00035880,0xAFAC00C0,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0BC,0x03225021,0x00035880,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0C0,0x27AD0100,0x03225021,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0C4,0x3C190000,0x27AD0100,R_MIPS_HI16:D_800AAB08,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0C8,0x3C0C0000,0x3C190000,R_MIPS_HI16:D_800AAB38,R_MIPS_HI16:D_800AAB08,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0D4,0xAFAA00FC,0x3C0C0000,-,R_MIPS_HI16:D_800AAB38,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0D8,0xAFAD00C4,0xAFAA00FC,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0DC,0x27AE013C,0xAFAD00C4,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0E0,0x0018C080,0x27AE013C,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0E4,0x27390000,0x0018C080,R_MIPS_LO16:D_800AAB08,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0E8,0x000B5880,0x27390000,-,R_MIPS_LO16:D_800AAB08,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0F0,0xAFAE00C8,0x000B5880,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0F4,0x27AF0148,0xAFAE00C8,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0F8,0x03195021,0x27AF0148,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x0FC,0x016C6821,0x03195021,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x100,0xAFAF00CC,0x016C6821,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x104,0x00037080,0xAFAF00CC,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x108,0xAFAA00D0,0x00037080,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x10C,0xAFAD00D4,0xAFAA00D0,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x110,0x3C0F0000,0xAFAD00D4,R_MIPS_HI16:D_800AAB50,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x118,0x0003C880,0x3C0F0000,-,R_MIPS_HI16:D_800AAB50,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x11C,0x00036080,0x0003C880,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x120,0x8FA5016C,0x00036080,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x124,0x000E7080,0x25EF0000,-,R_MIPS_LO16:D_800AAB50,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x128,0x25EF0000,0x000E7080,R_MIPS_LO16:D_800AAB50,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x12C,0x3C0A0000,0x0323C823,R_MIPS_HI16:D_800AAB68,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x130,0x3C0D0000,0x3C0A0000,R_MIPS_HI16:D_800AAB20,R_MIPS_HI16:D_800AAB68,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x134,0x0323C823,0x01836023,-,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x138,0x01836023,0x3C0D0000,-,R_MIPS_HI16:D_800AAB20,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x140,0x0019C880,0x254A0000,-,R_MIPS_LO16:D_800AAB68,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x144,0x254A0000,0x0019C880,R_MIPS_LO16:D_800AAB68,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x148,0x000C6080,0x25AD0000,-,R_MIPS_LO16:D_800AAB20,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x14C,0x25AD0000,0x000C6080,R_MIPS_LO16:D_800AAB20,-,Schedule independent attachment transform arguments,,,false
+generated_1F3780,func_151C62D0,0x1A8,0x10000139,0x1000013A,-,-,Retain branch destination after restoring the multiply delay,,,false
+generated_1F3780,func_151C62D0,0x238,0x10000043,0x10000044,-,-,Retain branch destination after restoring the multiply delay,,,false
+generated_1F3780,func_151C62D0,0x248,0x10000111,0x10000112,-,-,Retain branch destination after restoring the multiply delay,,,false
+generated_1F3780,func_151C62D0,0x268,0x45010007,0x45030008,-,-,Preserve short axis test and multiply delay in horizontal fallback,,,false
+generated_1F3780,func_151C62D0,0x26C,0x00000000,0xC7AE0150,-,-,Preserve short axis test and multiply delay in horizontal fallback,,,false
+generated_1F3780,func_151C62D0,0x280,0x45020010,0x45020011,-,-,Retain branch destination after restoring the multiply delay,,,false
+generated_1F3780,func_151C62D0,0x288,0x460C6282,0xC7AE0150,-,-,Preserve short axis test and multiply delay in horizontal fallback,,,false
+generated_1F3780,func_151C62D0,0x28C,0xC7AE0150,0x460C6282,-,-,Preserve short axis test and multiply delay in horizontal fallback,,,false
+generated_1F3780,func_151C62D0,0x2B4,0x46024482,0x46024482,-,-,Preserve short axis test and multiply delay in horizontal fallback,0x00000000,-,false

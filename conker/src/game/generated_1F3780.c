@@ -1,10 +1,8 @@
 #include <ultra64.h>
 
-/* Recovered effects and remaining assembly from asm/1F3780.s. */
+/* Recovered effects from asm/1F3780.s. */
 
 void func_151C69CC(u8 *, f32 *, u8);
-
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F3780/func_151C62D0.s")
 
 void func_151C6974(s32 arg0, u8 arg1, s32 arg2) {
     func_151C69CC((u8 *)arg0, (f32 *)arg2, 0);
@@ -40,6 +38,150 @@ void func_151C6D70(u8 *, u8, TrailVector151C6A28 *, s16, u8, s32);
 s32 func_1514ECE0(void *, s32, u8 **);
 void func_150F7470(TrailVector151C6A28 *, s32, s32, s32, s32, TrailRecord151C6A28 *, f32, f32, f32, u8 *,
                    s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+
+extern TrailVector151C6A28 D_800AAB20[], D_800AAB68[];
+extern const f32 D_800AABF8, D_800AABFC, D_800AAC00;
+extern s32 D_80082FA0;
+extern u8 D_800DCA20;
+f32 fabsf(f32);
+#pragma intrinsic (fabsf)
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_15145740(u8 *, TrailVector151C6A28 *, TrailVector151C6A28 *, TrailVector151C6A28 *, f32);
+s32 func_1514654C(u8 *, u8 *, s32, TrailVector151C6A28 **, TrailVector151C6A28 **, s32);
+void func_151D5174(u8 *, TrailVector151C6A28 *, TrailVector151C6A28 *, TrailVector151C6A28 *,
+                   TrailVector151C6A28 *, TrailVector151C6A28 *, TrailVector151C6A28 *,
+                   TrailVector151C6A28 **, TrailVector151C6A28 **, TrailVector151C6A28 *);
+void func_151D8868(void *, s32, s32, s32);
+void *func_151C229C(void *, TrailVector151C6A28 *, void *, TrailVector151C6A28 *, u8, void *,
+                   f32, f32, f32, f32, f32, u8, u8 *, u8, u8, u8, u8, u8, u8,
+                   s8, s32, f32, u8, s8, s32, u8, s32);
+
+/* Launch a projectile from the selected attachment and submit its side effects. */
+void *func_151C62D0(u8 *actor, u8 side, u8 fromJoint, u8 *descriptor, s16 effect, u8 slot, s32 context) {
+    TrailVector151C6A28 origin, axis, start, hit, normal, up, base, delta;
+    u8 *matrix;
+#if defined(__sgi) && !defined(__GNUC__)
+    u8 padF8[4];
+#endif
+    TrailVector151C6A28 *hitOut, *normalOut;
+    TrailVector151C6A28 right;
+    TrailVector151C6A28 *in[5], *out[5];
+    f32 inv, z, x, offset;
+    struct { u8 kind, pad; s16 duration; u8 level, players; s8 end; } packet;
+    u32 mask;
+    s32 i;
+#if !defined(__sgi) || defined(__GNUC__)
+    f32 sizeRoll, speedRoll;
+    u32 opacityRoll;
+#endif
+
+    if (!actor) return NULL;
+    if (side >= 2) return NULL;
+    if (func_15142A5C((s32 *)actor)) return NULL;
+    func_151D5148(actor);
+    if (!fromJoint) {
+        func_15145740(actor, &axis, &up, &right, D_800AABF8);
+    }
+#if !defined(__sgi) || defined(__GNUC__)
+    /* Joint launches skip the frame builder. Keep host scratch defined if projection is enabled. */
+    else {
+        up.x = up.y = up.z = right.x = right.y = right.z = 0.0f;
+    }
+#endif
+    if (*(u8 **)(actor + 0x1D4)) {
+        matrix = *(u8 **)(actor + 0x1D4) + D_800AAB00[side];
+        out[0] = &origin;
+        out[1] = &base;
+        out[2] = &delta;
+        out[3] = &start;
+        out[4] = &axis;
+        in[0] = &D_800AAB08[side];
+        in[1] = &D_800AAB38[side];
+        in[2] = &D_800AAB50[side];
+        in[3] = &D_800AAB68[side];
+        in[4] = &D_800AAB20[side];
+        if (descriptor) {
+            if (!func_1514654C(actor, descriptor, 0, in, out, fromJoint ? 5 : 4)) return NULL;
+        } else {
+            func_15145EA4(in, out, matrix, fromJoint ? 5 : 4);
+        }
+        delta.x -= base.x;
+        delta.y -= base.y;
+        delta.z -= base.z;
+        if (fromJoint) {
+            axis.x -= origin.x;
+            axis.y -= origin.y;
+            axis.z -= origin.z;
+        }
+    } else {
+        if (fromJoint) return NULL;
+        if (fabsf(axis.x) > D_800AABFC || fabsf(axis.z) > D_800AABFC) {
+            inv = 1.0f / sqrtf(axis.x * axis.x + axis.z * axis.z);
+            z = axis.z * inv;
+            x = -axis.x * inv;
+        } else {
+            z = 1.0f;
+            x = 0.0f;
+        }
+        offset = side ? 34.0f : -34.0f;
+        origin.x = *(f32 *)(actor + 0x14) + offset * x;
+        origin.y = *(f32 *)(actor + 0x18) + 49.0f;
+        origin.z = *(f32 *)(actor + 0x1C) + offset * z;
+        start = origin;
+    }
+    func_151D5174(actor, &origin, &axis, &up, &right, &hit, &normal, &hitOut, &normalOut, &start);
+    /* MIPS variable shifts use the low five bits. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define SIDE_BIT(n) (1U << (n))
+#else
+#define SIDE_BIT(n) (1U << ((n) & 31))
+#endif
+    if (*(u8 **)(actor + 0x318)) {
+        packet.kind = 1;
+        packet.duration = (u32)func_150ADA20() % 11 + 11;
+        packet.players = SIDE_BIT((*(u8 **)(actor + 0x318))[0x23D]);
+        /* The fixed level still consumes the second draw. */
+        func_150ADA20();
+        packet.level = 8;
+        packet.end = -1;
+        func_151D8868(&packet, 0, 255, 1);
+    }
+    if (*(u8 **)(actor + 0x1D4) && (actor[0x74] & 15) != 15) {
+        if (fromJoint || (D_80082FA0 < 2 && (func_150ADA20() & 1))) {
+            func_151D3F14(&origin, slot, context);
+        }
+        if ((fromJoint || D_80082FA0 < 2) && (func_150ADA20() & 1)) {
+            func_151D4408(&base, &delta, matrix, actor, 1.0f, slot, context);
+        }
+        mask = 1;
+        i = D_800DCA20;
+        while (i) {
+            mask |= SIDE_BIT(i);
+            i--;
+        }
+        if (fromJoint || !(func_150ADA20() & mask)) {
+            func_151C6D70(actor, side, &origin, effect, slot, context);
+        }
+    }
+#undef SIDE_BIT
+    /* Preserve the two float draws before the opacity draw on all hosts. */
+#if !defined(__sgi) || defined(__GNUC__)
+    sizeRoll = func_150ADA68();
+    speedRoll = func_150ADA68();
+    opacityRoll = func_150ADA20();
+#endif
+    return func_151C229C(&start, &axis, hitOut, normalOut, 1, NULL, 300.0f, D_800AAC00,
+#if defined(__sgi) && !defined(__GNUC__)
+                         func_150ADA68() * 10.0f + 25.0f, func_150ADA68() * 150.0f + 400.0f,
+                         50.0f, (u32)func_150ADA20() % 156 + 100, actor, fromJoint ? 0 : 1,
+#else
+                         sizeRoll * 10.0f + 25.0f, speedRoll * 150.0f + 400.0f,
+                         50.0f, opacityRoll % 156 + 100, actor, fromJoint ? 0 : 1,
+#endif
+                         fromJoint ? 0 : 1, fromJoint ? 0 : 1, 8, fromJoint ? 0 : 1, 1, 0,
+                         26, 0.0f, 255, -1, 0, slot, context);
+}
 
 /* Transform the attachment on the selected side, then emit a private
  * trail copy so extending its endpoint cannot alter the saved samples. */

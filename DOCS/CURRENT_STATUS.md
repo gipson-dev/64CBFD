@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Projectile launch - 2026-12-22
+
+[Note 3769](WORKING_NOTES/3769-game-projectile-launch-20261222.md) records the guarded C match for func_151C62D0 in generated_1F3780.c. All 5,717 converted functions and the complete US ROM match retail. The 334 assembly entries comprise 286 Game, 47 Init and one Debugger.
+
 ## Ray projection - 2026-12-22
 
 [Note 3768](WORKING_NOTES/3768-game-ray-projection-20261222.md) records the guarded C match for func_151D5174 in generated_200930.c. All 5,716 converted functions and the complete US ROM match retail. The 335 assembly entries comprise 287 Game, 47 Init and one Debugger.

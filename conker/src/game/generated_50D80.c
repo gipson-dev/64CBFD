@@ -1594,7 +1594,12 @@ s32 func_151356D4(f32 *, f32, f32, f32, u8, u8, s16, s16, s16, s16, s32, s32);
 s32 func_15136404(u8 *, f32, u8, s32);
 s32 func_15138C80(u8 *, u8, s32);
 void func_151AF4D0(u8 *, u8, u8, s32);
-void func_151C62D0(u8 *, s32, s32, s32, s16, s32, s32);
+/* Retail passes promoted argument words. The callee reads the low bytes. */
+#if defined(__sgi) && !defined(__GNUC__)
+void *func_151C62D0(u8 *, s32, s32, u8 *, s16, s32, s32);
+#else
+void *func_151C62D0(u8 *, u8, u8, u8 *, s16, u8, s32);
+#endif
 typedef struct { u8 colors[3][6]; } EffectPalette;
 extern EffectPalette D_80084148;
 extern u8 *D_8008ABE8[];
@@ -2487,7 +2492,7 @@ block_58:
                             } else {
                                 var_v0_5 = 0xA5;
                             }
-                            func_151C62D0(primary, event->filter5 & 0xFF, 1, effectIndex, var_v0_5, flags, 1);
+                            func_151C62D0(primary, event->filter5 & 0xFF, 1, (u8 *)effectIndex, var_v0_5, flags, 1);
                         }
                         break;
                     case 6:                         /* switch 5 */

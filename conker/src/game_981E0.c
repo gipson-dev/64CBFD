@@ -1702,11 +1702,18 @@ void func_1506FA90(s32 arg0) {
     func_150E2EA4(a0 = D_800D154C, a0->unique_id, 0x1A, -1, -181.0f, -218.0f, -1.0f, D_80099E9C, -584.0f, -2.0f, 3, 3, 5, 20.0f, (func_150ADA68() * 10.0f) + 40.0f, 0, 0.0f);
 }
 
+/* Retail passes promoted argument words. The callee reads the low bytes. */
+#if defined(__sgi) && !defined(__GNUC__)
+void *func_151C62D0(u8 *, s32, s32, u8 *, s16, s32, s32);
+#else
+void *func_151C62D0(u8 *, u8, u8, u8 *, s16, u8, s32);
+#endif
+
 void func_1506FB60(s32 arg0) {
     if (func_151044F4() != 0) {
         func_151C6A28(D_800D154C, (arg0 - 0x13) & 0xFF, 0xFF, 0);
     } else {
-        func_151C62D0(D_800D154C, (arg0 - 0x13) & 0xFF, 0, 0, -1, 0xFF, 0);
+        func_151C62D0((u8 *)D_800D154C, (arg0 - 0x13) & 0xFF, 0, 0, -1, 0xFF, 0);
     }
 }
 

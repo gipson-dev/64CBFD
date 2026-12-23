@@ -1,0 +1,13 @@
+# Projectile launch - 2026-12-22
+
+func_151C62D0 is the final assembly replacement in generated_1F3780.c. It validates the actor and side, builds a frame or derives an axis from a fifth attachment point, then calls func_151D5174 and returns the result of func_151C229C. Without matrices only the frame path can launch. It offsets the actor by 34 units to either side and 49 vertically. The fixed packet level still consumes a random draw.
+
+The Game scan found direct calls from func_150265CC at 0x15028A3C and func_1506FB60 at 0x1506FBD0. IDO uses promoted words at the calls and reads the low bytes in the callee. Declaring all three byte arguments narrow in the event caller grew its code by eight bytes. The retail declarations retain that target-specific ABI difference across translation units. Host prototypes use the definition's byte types.
+
+IDO 5.3 with loop unrolling disabled for this object emits 424 words and a 352-byte frame. The default profile expanded the mask loop. The 51 new guards reschedule attachment setup, restore the horizontal threshold test and multiply delay, and retarget seven branches around the inserted word. The guarded routine has 425 words. Both versions have 43 relocation bindings. The complete rebuilt owner and both caller objects match their pre-change hashes.
+
+512 paired MIPS runs compared relocated compiler output with the retail-identical guarded routine using controlled helper calls. Checks covered rejection, four and five points, horizontal fallback, packet bytes, mask shifts, random draw order and the final 27 arguments. SDK32 tests at -O0 and -O2 with undefined behavior traps passed 1,024 matrix cases per profile and rejected speed and level mutations. These tests stubbed the projection and spawn helpers.
+
+Joint launches skip frame construction. Retail can pass stale stack vectors to an enabled projection. Hosts initialize these vectors to zero, mask shift counts and sequence the random draws explicitly. Zero vectors can still cause non-finite projection results. In-game behavior on that path remains unverified.
+
+The frozen 541-slot inventory has 334 assembly entries covering 261,296 bytes with 195 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,717 converted functions matched with zero address drift. Of these, 4,003 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.
