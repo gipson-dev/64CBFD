@@ -2251,8 +2251,6 @@ void func_15153F18(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_151541B8.s")
-
 extern f32 D_800BE9A4;
 f32 sqrtf(f32);
 
@@ -2260,6 +2258,70 @@ typedef struct {
     f32 age, lifetime, size, alpha, fade;
     u8 flags;
 } FadingBurst;
+
+extern f32 D_800A6004, D_800A6008, D_800A600C, D_800A6010, D_800A6014, D_800A6018;
+
+/* Spawn model 0x54 with the quadratic fade consumed by lifetime callback 15. */
+u8 *func_151541B8(struct17 *position, f32 lifetime, f32 size, f32 alpha, f32 height, u8 slot, s32 context) {
+    u8 *actor;
+    BurstModelDescriptor15152190 model;
+    FadingBurst burst;
+    s32 fixedHeight;
+
+    if (lifetime <= 0.0f) {
+        return NULL;
+    }
+    burst.age = 0.0f;
+    burst.lifetime = lifetime;
+    burst.size = size;
+    burst.alpha = alpha;
+    burst.fade = alpha / (lifetime * lifetime);
+    fixedHeight = height ? 1 : 0;
+    burst.flags = fixedHeight;
+
+    model.field00 = 1.0f;
+    model.field04 = 1.0f;
+    model.field08 = 0.0f;
+    model.field0C = height;
+    model.rotation[0] = height ? 0.0f : func_150ADA68() * 360.0f;
+    model.rotation[1] = func_150ADA68() * 360.0f;
+    model.rotation[2] = height ? 0.0f : func_150ADA68() * 360.0f;
+    model.scale[0] = 1.0f;
+    model.scale[1] = 1.0f;
+    model.scale[2] = 1.0f;
+    model.position = *position;
+    model.velocity[0] = 0.0f;
+    model.velocity[1] = 0.0f;
+    model.velocity[2] = 0.0f;
+    model.field40[0] = height ? 0.0f : func_150ADA68() * D_800A6004 + D_800A6008;
+    model.field40[1] = height ? func_150ADA68() * D_800A600C + D_800A6010 : 0.0f;
+    model.field40[2] = height ? 0.0f : func_150ADA68() * D_800A6014 + D_800A6018;
+    model.field4C = 0.0f;
+    model.flags = 0x100140;
+    model.resource = 0x54;
+    model.field58 = 0;
+    model.spatialLeaf = NULL;
+    model.field60 = (u32)alpha;
+    model.field61 = 15;
+    model.field62 = 0;
+    model.field63 = 0;
+    model.field64 = 0;
+    model.field65 = 0;
+    model.field66 = 0;
+    model.field67 = 0;
+    model.field68 = 2;
+    model.field6A = 0;
+    model.field6C = 0;
+    model.field70 = 0;
+    model.field72 = 1;
+    model.field74 = 255;
+    model.duration = 300;
+    actor = func_15132A4C(&model, 0, 0, sizeof(burst), slot, context);
+    if (actor != NULL) {
+        memcpy(actor + 0x170, &burst, sizeof(burst));
+    }
+    return actor;
+}
 
 /* Lifetime callback 15. Update size and opacity before testing expiry. */
 s32 func_1515452C(u8 *actor) {

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Fading burst factory - 2026-12-23
+
+[Note 3870](WORKING_NOTES/3870-game-fading-burst-factory-20261223.md) covers the compiler-only match of func_151541B8 in generated_17CAF0.c. All 5,814 converted functions and the complete US ROM match retail. Assembly remaining includes 189 Game, 47 Init and one Debugger routine.
+
 ## Burst lifetime callback - 2026-12-23
 
 [Note 3869](WORKING_NOTES/3869-game-burst-lifetime-20261223.md) covers the compiler-only match of func_1515452C in generated_17CAF0.c. All 5,813 converted functions and the complete US ROM match retail. Assembly remaining includes 190 Game, 47 Init and one Debugger routine.
