@@ -92,7 +92,7 @@ void func_150B12FC(struct127 *actor) {
 typedef struct { u8 pad[8]; s16 y; u8 tail[38]; } Height150B1484;
 extern Height150B1484 *D_800D20FC;
 void func_150585F0(struct127 *, f32);
-s32 func_15052760(struct127 *, s16);
+void func_15052760(struct127 *, s16);
 
 /* Track the selected height unless stunned. Mode 14 uses the flight
  * duration to reach the selected player's height plus a signed offset. */

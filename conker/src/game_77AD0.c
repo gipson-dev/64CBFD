@@ -3227,8 +3227,39 @@ void func_15052590(struct127 *actor) {
         func_1502178C(actor, 0, -1);
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_15052760.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_77AD0/func_15052760.s")
+
+extern f32 D_80099348, D_8009934C;
+
+/* Smooth the change in heading, suppressing reversals in the fast response mode. */
+void func_15052760(struct127 *actor, s16 heading) {
+    s32 turn;
+    s32 divisor;
+    f32 blend;
+    s8 sample;
+
+    /* Wrap the heading difference to a signed halfword before scaling. */
+    heading = (u16)heading - actor->unk76;
+    turn = (heading * 100) / D_800CC264;
+    /* Retail tests 0x29 explicitly before excluding ID 8. */
+    if (actor->id == 0x29 || actor->id != 8) {
+        if (!(actor->unk22C & 8)) {
+            blend = D_80099348;
+            divisor = 7;
+            if (actor->id == 10) divisor = 40;
+            if (actor->unk226 == 0xFF) {
+                sample = turn >> 8;
+                if ((actor->unk87 ^ sample) & 0x80) turn = 0;
+                blend = D_8009934C;
+                divisor = 4;
+                actor->unk87 = sample;
+            }
+            if (actor->unk1E5 != 0) {
+                actor->unkC4 += (turn / (actor->unk1E5 * divisor) - actor->unkC4) * blend;
+            }
+        }
+    }
+}
+
 extern f32 D_80099350, D_80099354, D_80099358, D_8009935C, D_80099360, D_80099364;
 void func_150D7790(struct127 *, s32);
 
