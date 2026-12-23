@@ -1,5 +1,9 @@
 # Working Notes
 
+## Attachment event handler - 2026-12-22
+
+[Note 3783](WORKING_NOTES/3783-game-attachment-event-20261222.md) records the compiler-only C match for func_150D49C0 in generated_100810.c. All 5,733 converted functions and the complete US ROM match retail. The 318 assembly entries comprise 270 Game, 47 Init and one Debugger.
+
 ## Region event handler - 2026-12-22
 
 [Note 3782](WORKING_NOTES/3782-game-region-event-20261222.md) records the guarded C match for func_151A5F70 in generated_1D2B10.c. All 5,732 converted functions and the complete US ROM match retail. The 319 assembly entries comprise 271 Game, 47 Init and one Debugger.

@@ -13,7 +13,45 @@ void func_150D4C2C(u8 *);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D4300.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D49C0.s")
+void func_1516972C(struct102 *);
+s32 func_1503195C(u8 *, s32, u32);
+
+typedef struct {
+    u8 *actor;
+    u8 identity;
+    u8 reserved05[3];
+    s32 attachment;
+} ActorLink150D49C0;
+
+typedef struct {
+    u8 *first;
+    u8 *second;
+    u8 firstId;
+    u8 secondId;
+} ActorSwap150D49C0;
+
+/* Slot 15 of D_8008A390. Refresh the attachment when linked actors swap. */
+void func_150D49C0(u8 *owner, s32 payload, u8 command) {
+    ActorLink150D49C0 *link = *(ActorLink150D49C0 **)(owner + 0x98);
+    ActorSwap150D49C0 *swap = (ActorSwap150D49C0 *)payload;
+
+    if (command == 0 || command == 0x2E || command == 3) {
+        u8 *actor = *(u8 **)payload;
+        if (actor == link->actor || link->identity == ((u8 *)payload)[4]) {
+            func_1516972C((struct102 *)owner);
+        }
+    } else if (command == 0x2D) {
+        if (link->actor == swap->first) {
+            link->actor = swap->second;
+            link->identity = swap->secondId;
+            link->attachment = func_1503195C(link->actor, link->actor[4] == 0x48 ? 0x7A : 0x79, 0);
+        } else if (link->actor == swap->second) {
+            link->actor = swap->first;
+            link->identity = swap->firstId;
+            link->attachment = func_1503195C(link->actor, link->actor[4] == 0x48 ? 0x7A : 0x79, 0);
+        }
+    }
+}
 
 extern struct17 D_800A09D0, D_800A09DC;
 s32 func_1514654C(struct127 *, u8 *, s32, struct17 **, struct17 **, s32);
@@ -54,7 +92,6 @@ s32 func_150D4C00(s32 arg0) {
 
 extern s8 D_8008FD8C;
 void func_1000FD38(s32, s32, s32);
-void func_1516972C(struct102 *);
 s32 func_150D5124();
 
 /* Cancel the callback registrations before releasing the two linked actors. */
