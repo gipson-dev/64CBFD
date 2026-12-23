@@ -1,5 +1,9 @@
 # Documentation
 
+## Animation duration - 2026-12-22
+
+[Note 3785](WORKING_NOTES/3785-game-animation-duration-20261222.md) records the compiler-only C match for func_1506D584 in game_981E0.c. All 5,735 converted functions and the complete US ROM match retail. The 316 assembly entries comprise 268 Game, 47 Init and one Debugger.
+
 ## Camera and player reset - 2026-12-22
 
 [Note 3784](WORKING_NOTES/3784-game-camera-player-reset-20261222.md) records the compiler-only C match for func_150EEC84 in generated_11A680.c. All 5,734 converted functions and the complete US ROM match retail. The 317 assembly entries comprise 269 Game, 47 Init and one Debugger.

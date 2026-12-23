@@ -55,7 +55,6 @@ void func_1506BF5C(void);
 void func_1506C32C(void);
 s32 func_1506CE6C();
 s32 func_1506D2E8();
-s32 func_1506D584();
 void func_1506D958(void);
 void func_1506DE84(void);
 void func_1506E0EC(void);
@@ -734,8 +733,31 @@ void func_1506D538(void) {
 void func_1506D570(void) {
     D_800D154C->unk6E = 0;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506D584.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506D584.s")
+extern f32 D_80099D48;
+void func_1507E7E4(u8 *, u8, u8, u16, s32);
+
+/* Animation command 12. Scale finite durations by the current animation rate. */
+void func_1506D584(void) {
+    u8 channel;
+    u8 priority;
+    u16 duration;
+    f32 rate;
+
+    if (((u8 *)D_800D154C)[0x70] == 0x2A) {
+        return;
+    }
+    channel = D_800D1580 >> 24;
+    priority = (D_800D1580 >> 16) & 0xFF;
+    duration = D_800D1580 & 0xFFFF;
+    rate = D_800D154C->unk2D0->unk10;
+    if (rate == 0.0f) {
+        rate = D_80099D48;
+    }
+    if (duration != 0xFFFF) {
+        duration = (u32)((u32)duration / rate);
+    }
+    func_1507E7E4((u8 *)D_800D154C, channel, priority, duration, 0);
+}
 // ???
 void func_1506D6B4(void) {
     struct127 *player = D_800D154C;
