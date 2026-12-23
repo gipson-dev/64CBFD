@@ -93451,3 +93451,13 @@ generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint 
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
 game_161520,func_1513A5E0,0x10,0xC4220260,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
+generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
+generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
+generated_AB760,func_1507E2B0,0x54,0xA082006A,0xA085006A,-,-,Allocate gate constant in a2 and state constant in a1,,,false
+generated_AB760,func_1507E2B0,0x5C,0xA082006B,0xA085006B,-,-,Allocate gate constant in a2 and state constant in a1,,,false
+generated_AB760,func_1507E2B0,0x8C,0x8C630000,0x8C630000,R_MIPS_LO16:D_800BE9E4,R_MIPS_LO16:D_800BE9E4,Hoist state constant before timer comparison and adjust branches,0x24050001,-,false
+generated_AB760,func_1507E2B0,0x9C,0x10000018,0x10000017,-,-,Hoist state constant before timer comparison and adjust branches,,,false
+generated_AB760,func_1507E2B0,0xAC,0x50AC0015,0x50CC0014,-,-,Hoist state constant before timer comparison and adjust branches,,,false
+generated_AB760,func_1507E2B0,0xBC,0x24020001,0x24020001,-,-,Hoist state constant before timer comparison and adjust branches,,,true
+generated_AB760,func_1507E2B0,0xFC,0xA082006E,0xA085006E,-,-,Allocate gate constant in a2 and state constant in a1,,,false

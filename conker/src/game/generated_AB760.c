@@ -12,7 +12,41 @@ u8 *func_1507E9F8(u8 *, s32 *);
 void func_150302F0(s32, s32);
 void func_1507E5C8(u8 *, s32);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_AB760/func_1507E2B0.s")
+extern u8 D_800C35EA;
+extern s32 D_800BE9E4;
+s32 func_150ADA20(void);
+
+/* Alternate the paired animation states when the channel timer expires. */
+void func_1507E2B0(u8 *actor) {
+    if (actor[4] == 0x2B || D_800C35EA == 1) {
+        return;
+    }
+    if (actor[0x127] != 0xFF && (*(u8 **)(actor + 0x31C))[0x120]) {
+        actor[0x6A] = 1;
+        actor[0x6B] = 1;
+        return;
+    }
+    if (actor[0x6A] >= 3) {
+        actor[0x6A] = 0;
+    }
+    if (actor[0x6B] >= 3) {
+        actor[0x6B] = 0;
+    }
+    if (actor[0x6E] >= D_800BE9E4) {
+        actor[0x6E] -= (u32)D_800BE9E4;
+    } else {
+        actor[0x6E] = 0;
+        if (actor[0x6C] != 1) {
+            actor[0x6A] ^= 1;
+            actor[0x6B] ^= 1;
+            if (actor[0x6A] == 0) {
+                actor[0x6E] = (u32)func_150ADA20() % 140 + 10;
+            } else {
+                actor[0x6E] = 1;
+            }
+        }
+    }
+}
 
 /* Clear one mask bit from each group of three. */
 void func_1507E3C0(u8 *actor) {
@@ -132,8 +166,6 @@ s32 func_1507E6B8(u8 *actor) {
     return 0;
 }
 
-extern s32 D_800BE9E4;
-void func_1507E2B0(u8 *);
 void func_1507EABC(u8 *);
 
 /* 0xFFFE suspends the channel update. 0xFFFF skips only the countdown. */

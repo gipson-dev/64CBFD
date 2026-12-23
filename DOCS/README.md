@@ -1,5 +1,9 @@
 # Documentation
 
+## Paired animation state timer - 2026-12-22
+
+[Note 3778](WORKING_NOTES/3778-game-paired-animation-20261222.md) records the guarded C match for func_1507E2B0 in generated_AB760.c. All 5,726 converted functions and the complete US ROM match retail. The 325 assembly entries comprise 277 Game, 47 Init and one Debugger.
+
 ## Two-resource burst - 2026-12-22
 
 [Note 3777](WORKING_NOTES/3777-game-two-resource-burst-20261222.md) records the guarded C match for func_1513A5E0 in game_161520.c. All 5,725 converted functions and the complete US ROM match retail. The 326 assembly entries comprise 278 Game, 47 Init and one Debugger.
