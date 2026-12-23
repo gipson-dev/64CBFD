@@ -1,5 +1,9 @@
 # Update Log
 
+## Surface animation update - 2026-12-23
+
+[Note 3841](WORKING_NOTES/3841-game-surface-animation-update-20261223.md) covers the guarded match of func_151DA368 through callback 14. All 5,790 converted functions and the complete US ROM match retail. Assembly remaining includes 213 Game, 47 Init and one Debugger routine.
+
 ## Surface animation - 2026-12-23
 
 [Note 3840](WORKING_NOTES/3840-game-surface-animation-20261223.md) covers the compiler-only match of func_151DA08C and its corrected pointer return. All 5,789 converted functions and the complete US ROM match retail. Assembly remaining includes 214 Game, 47 Init and one Debugger routine.

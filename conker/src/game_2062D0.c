@@ -40,12 +40,12 @@ s32 func_151D9450(struct PulseOwner151D9450 *, void *);
 struct BounceOwner;
 s32 func_151D9534(struct BounceOwner *, struct17 *);
 void func_151D9EB0(u8 *owner);
-s32 func_151DA368();
+s32 func_151DA368(u8 *);
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
     f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
 void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 Vtx *func_151DAE28(u8 *, s16);
-s32 func_151DB5D0();
+void *func_151DB5D0(u8, const struct17 *, const struct17 *, f32, f32, f32, f32, s16, u8, s16, s16, u8, u8, s32);
 void func_151DBAA8(struct17 *, s32, u8, u8, s32);
 
 u8 func_151D8E20(void) {
@@ -657,8 +657,62 @@ u8 *func_151DA08C(u8 selector, f32 size, f32 multiplier, u8 alpha, s16 lifetime,
     }
     return created;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA368.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA368.s")
+
+typedef struct {
+    u8 pad00, context, pad02[10], channel, pad0D[0x1F];
+    f32 width, height;
+    struct17 position;
+    u8 pad40[0xE8];
+    SurfacePayload animation;
+} SurfaceEffect;
+
+extern f32 D_800AB480, D_800AB484;
+
+/* Update both surface phases and emit one particle per accumulated unit above one. */
+s32 func_151DA368(u8 *record) {
+    SurfaceEffect *effect = (SurfaceEffect *)record;
+    SurfacePayload *state = &effect->animation;
+    struct17 point, velocity;
+    s16 angle, lifetime;
+    f32 radius, cosine, size;
+
+    state->phaseX += state->rateX * (u32)D_800BE9E4;
+    state->phaseY += state->rateY * (u32)D_800BE9E4;
+    effect->width = func_151423D8((u8)(state->phaseX - 64)) * state->horizontal + state->size;
+    effect->height = func_151423D8((u8)(state->phaseY - 64)) * state->vertical + state->size;
+    state->elapsed += (D_800AB480 + func_150ADA68() * D_800AB484) * D_800BE9A4;
+    size = (effect->width + effect->height) * 0.5f;
+    while (state->elapsed > 1.0f) {
+        angle = func_150ADA20() & 255;
+        radius = func_150ADA68() * (size * 500.0f);
+        cosine = func_151423D8((u8)(angle - 64));
+        point.unk0 = effect->position.unk0 + func_151423D8((u8)angle) * radius;
+        point.unk4 = effect->position.unk4 + -3.5f;
+        point.unk8 = effect->position.unk8 + cosine * radius;
+        velocity.unk0 = 0.0f;
+        velocity.unk4 = 0.0f;
+        velocity.unk8 = 0.0f;
+        lifetime = (u32)func_150ADA20() % 51 + 150;
+        /* Draw the scale adjustment before the vertical change on every compiler. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_151DB5D0(state->selector, &point, &velocity, size * 471.0f,
+                      (func_150ADA68() * 154.0f + 10106.0f) * 0.0001f, 1.0f,
+                      (func_150ADA68() * 25.0f + -50.0f) * 0.001f,
+                      lifetime, 155, lifetime, 255 / lifetime, 1, effect->channel, effect->context);
+#else
+        {
+            f32 scaleDraw = func_150ADA68();
+            f32 changeDraw = func_150ADA68();
+            func_151DB5D0(state->selector, &point, &velocity, size * 471.0f,
+                          (scaleDraw * 154.0f + 10106.0f) * 0.0001f, 1.0f,
+                          (changeDraw * 25.0f + -50.0f) * 0.001f,
+                          lifetime, 155, lifetime, 255 / lifetime, 1, effect->channel, effect->context);
+        }
+#endif
+        state->elapsed -= 1.0f;
+    }
+    return 1;
+}
 typedef struct {
     u8 reserved[0x10];
     f32 scale, multiplier;

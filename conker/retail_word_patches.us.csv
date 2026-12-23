@@ -93732,3 +93732,20 @@ game_2062D0,func_151D9B8C,0x270,0x46128102,0x8FAB00E8,-,-,Share splash epilogue 
 game_2062D0,func_151D9B8C,0x274,0x87A200EE,0xA7A00060,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
 game_2062D0,func_151D9B8C,0x278,0x27B90068,0x46128102,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
 game_2062D0,func_151D9B8C,0x27C,0x2404FFFF,0x27B90068,-,-,Share splash epilogue and schedule lifetime load across surface-angle test,,,false
+game_2062D0,func_151DA368,0xCC,0x0C000000,0xE6260030,R_MIPS_26:func_150ADA68,-,Store height before the random draw and restore its empty delay slot,,,false
+game_2062D0,func_151DA368,0xD0,0xE6260030,0x0C000000,-,R_MIPS_26:func_150ADA68,Store height before the random draw and restore its empty delay slot,0x00000000,-,false
+game_2062D0,func_151DA368,0x144,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB488,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DA368,0x148,0xC4320000,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB488,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DA368,0x1B4,0x46140182,0x46140202,-,-,Exchange the two single-use operands of the horizontal position sum,,,false
+game_2062D0,func_151DA368,0x1B8,0xC6280034,0xC6260034,-,-,Exchange the two single-use operands of the horizontal position sum,,,false
+game_2062D0,func_151DA368,0x1D8,0xE7B800B8,0x46065200,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
+game_2062D0,func_151DA368,0x1DC,0xE7B800BC,0xE7A800CC,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
+game_2062D0,func_151DA368,0x1E0,0x46065200,0xE7B800B8,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
+game_2062D0,func_151DA368,0x1E4,0xE7B800C0,0xE7B800BC,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
+game_2062D0,func_151DA368,0x1EC,0xE7A800CC,0xE7B800C0,-,-,Schedule the last coordinate before clearing the velocity vector,,,false
+game_2062D0,func_151DA368,0x228,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB48C,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DA368,0x22C,0xC4320004,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB48C,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DA368,0x230,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB490,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DA368,0x234,0xC42A0008,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB490,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DA368,0x24C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB494,Bind surface animation literal to its verified retail slot,,,false
+game_2062D0,func_151DA368,0x254,0xC42A000C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB494,Bind surface animation literal to its verified retail slot,,,false
