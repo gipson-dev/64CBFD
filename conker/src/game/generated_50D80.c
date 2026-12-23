@@ -1591,7 +1591,7 @@ typedef struct { f32 height; s16 vertices[9],pad; u32 metadata; u8 flags,state; 
 u8 *func_150E9FE0(u8 *, s16, u8, s32);
 void func_150EA500(u8 *, s16, u8, s32);
 s32 func_151356D4(f32 *, f32, f32, f32, u8, u8, s16, s16, s16, s16, s32, s32);
-s32 func_15136404(u8 *, f32, u8, s32);
+void func_15136404(u8 *, f32, u8, s32);
 s32 func_15138C80(u8 *, u8, s32);
 void func_151AF4D0(u8 *, u8, u8, s32);
 /* Retail passes promoted argument words. The callee reads the low bytes. */

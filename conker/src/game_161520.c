@@ -50,7 +50,7 @@ s32 func_15134CEC();
 s32 func_151356D4();
 s32 func_15135BF8();
 s32 func_15135DD0();
-s32 func_15136404();
+void func_15136404(u8 *, f32, u8, s32);
 void *func_15136698(f32, f32, u8, u8, s16, s16 *, Position161520 *, s32, s32, u8, s32);
 struct210 *func_15136918(f32, u8, u8, s16, s16, s32, Position161520 *, u8, s32);
 void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 reduced, u8 channel, s32 context);
@@ -593,9 +593,68 @@ f32 func_15135670(s32 arg0) {
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15135DD0.s. */
 /* Note 362: original ROM blood effect and dependencies. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15135DD0.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136404.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136404.s")
+
+typedef struct {
+    f32 height;
+    s16 vertices[9], pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} Ground161520;
+void func_1504715C(Ground161520 *, u8 *);
+s32 func_15046C80(Position161520 *, u16, f32, Ground161520 *);
+void func_15143874(s16, f32, f32 *, f32 *);
+extern f32 D_800A460C, D_800A4610, D_800A4614;
+
+/* Scatter splashes over the ground around the actor, skipping surface state 3. */
+void func_15136404(u8 *actor, f32 radius, u8 channel, s32 context) {
+    f32 count;
+    s16 *vertices;
+    Ground161520 ground;
+    Position161520 probe;
+    struct17 point;
+
+    if (actor == NULL) return;
+    count = D_800A460C * radius * radius;
+    count = (func_150ADA68() * D_800A4610 + 108.0f) * D_800A4614 * count;
+    func_1504715C(&ground, actor);
+    vertices = ground.vertices;
+    while (count > 1.0f) {
+        /* IDO evaluates these arguments left to right. Sequence native draws explicitly. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_15143874((s16)(func_150ADA20() & 255), func_150ADA68() * radius, &probe.x, &probe.z);
+#else
+        u32 angle = (u32)func_150ADA20();
+        func_15143874((s16)(angle & 255), func_150ADA68() * radius, &probe.x, &probe.z);
+#endif
+        probe.x += *(f32 *)(actor + 0x14);
+        probe.z += *(f32 *)(actor + 0x1C);
+        probe.y = *(f32 *)(actor + 0x18) + 500.0f;
+        if (func_15046C80(&probe, 0, *(f32 *)(actor + 0x18) - 5000.0f, &ground) &&
+            ground.state != 3) {
+            point.unk0 = probe.x;
+            point.unk4 = ground.height;
+            point.unk8 = probe.z;
+#if defined(__sgi) && !defined(__GNUC__)
+            func_151D9B8C(0, func_150ADA68() * 20.0f + 10.0f, (u32)func_150ADA20() % 101U + 100U,
+                          (s32)vertices, &point, (u32)func_150ADA20() % 201U + 400U,
+                          1, 1, 0, channel, context);
+#else
+            {
+                f32 size = func_150ADA68();
+                u32 alpha = (u32)func_150ADA20();
+                u32 lifetime = (u32)func_150ADA20();
+                func_151D9B8C(0, size * 20.0f + 10.0f, alpha % 101U + 100U,
+                              (s32)vertices, &point, lifetime % 201U + 400U,
+                              1, 1, 0, channel, context);
+            }
+#endif
+        }
+        count -= 1.0f;
+    }
+}
+
 
 typedef struct {
     s32 kinds[4];
@@ -804,15 +863,6 @@ extern s32 *D_80089A20[];
 extern s32 D_800A3F14[], D_800A3F64[], D_800A3FF8, D_800A40C8, D_800A40F8;
 extern f32 D_800A3C30[], D_800A4630;
 void func_1515C244(u8 *, Position161520 *, f32 *, f32 *);
-typedef struct {
-    f32 height;
-    s16 vertices[9], pad16;
-    u32 metadata;
-    u8 flags, state;
-    u16 pad1E;
-    s32 value;
-} Ground161520;
-void func_1504715C(Ground161520 *, u8 *);
 void func_15150D1C(void *, u8, s32);
 void func_151A9834(Position161520 *, f32, f32, void *, s32, s32, u8 *, u8, s32);
 void func_151C61A0(Position161520 *, void *, u8, s32);
@@ -894,7 +944,6 @@ void func_15136C3C(u8 *actor, u8 particles, u8 plume, u8 burst, u8 extra, u8 red
 extern u8 D_800A3FE6[];
 extern f32 D_800A481C, D_800A4820, D_800A4824;
 s32 func_1514672C(Position161520 *);
-s32 func_15046C80(Position161520 *, u16, f32, Ground161520 *);
 typedef void *SurfaceModelFactory(const Position161520 *, const Position161520 *, f32,
                                   const Position161520 *, const Position161520 *, f32,
                                   s16, u8, u32, f32, u8, u8, u8, s32);

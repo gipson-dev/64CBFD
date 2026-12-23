@@ -93383,7 +93383,7 @@ generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback head
 generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
-game_161520,func_1513A5E0,0x10,0xC4220260,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+game_161520,func_1513A5E0,0x10,0xC4220264,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
 generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
@@ -93764,3 +93764,7 @@ game_2062D0,func_151DB5D0,0x2C8,0x00004025,0x00001825,-,-,Normalize oscillating 
 game_2062D0,func_151DB5D0,0x2CC,0x24080001,0x24030001,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
 game_2062D0,func_151DB5D0,0x2E4,0x0048C825,0x0043C825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
 game_2062D0,func_151DB5D0,0x2EC,0x01836825,0x01886825,-,-,Normalize oscillating particle lifetime and flag temporaries,,,false
+game_161520,func_15136404,0x6C,0x460C3582,0x460C3502,-,-,Normalize splash area temporary from f22 to f20,,,false
+game_161520,func_15136404,0xA8,0x46163582,0x46143582,-,-,Normalize splash area temporary from f22 to f20,,,false
+game_161520,func_15136404,0xE0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4618,Bind 5000.0f ground probe depth to the retail literal,,,false
+game_161520,func_15136404,0xE4,0xC43C0260,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4618,Bind 5000.0f ground probe depth to the retail literal,,,false
