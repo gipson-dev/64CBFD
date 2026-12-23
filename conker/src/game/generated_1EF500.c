@@ -74,7 +74,62 @@ void func_151C436C(void *unused, SmoothedPosition *p, s32 ticks) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C43E0.s")
+typedef struct {
+    void *target;
+    f32 distance;
+    f32 point[3];
+    u8 pad14[12];
+    f32 normal[3];
+    u8 pad2C[0x2D];
+    u8 hit;
+    u8 pad5A[10];
+    /* Space up to the saved owner in this frame. No additional hit fields are assumed. */
+    u8 reserved64[0x10];
+} ProjectileTrace151C43E0;
+
+typedef struct {
+    u8 flags;
+    u8 pad01[0x5F];
+    f32 direction[3];
+    u8 pad6C[0x20];
+    f32 remaining;
+    u8 *owner;
+    u8 pad94[4];
+    f32 speed;
+    u8 pad9C[12];
+    s8 filter;
+    u8 padA9[3];
+    s32 parameter;
+} ProjectileMotion151C43E0;
+
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
+
+/* Trace the remaining step and stop the projectile on a blocking impact. */
+s32 func_151C43E0(u8 *projectile, ProjectileMotion151C43E0 *motion, f32 ticks) {
+    u8 keepMoving = 1;
+    u8 *owner = motion->owner;
+    ProjectileTrace151C43E0 trace;
+    f32 distance;
+
+    if (motion->flags & 4) {
+        if (motion->remaining < ticks) {
+            distance = motion->speed * motion->remaining;
+        } else {
+            distance = motion->speed * ticks;
+        }
+        if (distance != 0.0f) {
+            func_15081690(owner, *(f32 *)(projectile + 0x34), *(f32 *)(projectile + 0x38),
+                          *(f32 *)(projectile + 0x3C), motion->direction[0], motion->direction[1],
+                          motion->direction[2], &trace, distance, 1, 0, !(motion->flags & 8),
+                          motion->filter, 0, motion->parameter);
+            if (trace.hit >= 2) {
+                func_151C2EF0(trace.target, owner, projectile, trace.point, trace.normal, &trace);
+                keepMoving = 0;
+            }
+        }
+    }
+    return keepMoving;
+}
 
 void func_151C4510(u8 *arg0, f32 *arg1, f32 arg2) {
     f32 x;

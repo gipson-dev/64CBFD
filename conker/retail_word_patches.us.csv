@@ -93500,3 +93500,13 @@ generated_1D2B10,func_151A5F70,0x09C,0x904CFFE4,0x910C000C,-,-,Use original reco
 generated_1D2B10,func_151A5F70,0x0AC,0x904DFFD9,0x910D0001,-,-,Use original record base for header byte,,,false
 generated_1D2B10,func_151A5F70,0x0C4,0xAFA20028,0xAFA2002C,-,-,Move paired link spill within the same frame,,,false
 generated_1D2B10,func_151A5F70,0x0D0,0x8FA20028,0x8FA2002C,-,-,Move paired link spill within the same frame,,,false
+generated_1EF500,func_151C43E0,0x01C,0x24030001,0x24080001,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x024,0x92080000,0x92030000,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x028,0x310F0004,0x306F0004,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x030,0x00601025,0x01001025,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x03C,0x31020008,0x30620008,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x07C,0x00601025,0x01001025,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x0D4,0xA3A300DF,0xA3A800DF,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x0E4,0x93A300DF,0x93A800DF,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x114,0x00001825,0x00004025,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false
+generated_1EF500,func_151C43E0,0x118,0x00601025,0x01001025,-,-,Exchange v1 and t0 for trace flags and continuation byte,,,false

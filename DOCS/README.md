@@ -1,5 +1,9 @@
 # Documentation
 
+## Projectile trace - 2026-12-22
+
+[Note 3786](WORKING_NOTES/3786-game-projectile-trace-20261222.md) records the guarded C match for func_151C43E0 in generated_1EF500.c. All 5,736 converted functions and the complete US ROM match retail. The 315 assembly entries comprise 267 Game, 47 Init and one Debugger.
+
 ## Animation duration - 2026-12-22
 
 [Note 3785](WORKING_NOTES/3785-game-animation-duration-20261222.md) records the compiler-only C match for func_1506D584 in game_981E0.c. All 5,735 converted functions and the complete US ROM match retail. The 316 assembly entries comprise 268 Game, 47 Init and one Debugger.
