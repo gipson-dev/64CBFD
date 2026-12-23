@@ -37,7 +37,8 @@ void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
     f32, f32, u8, s32, u8, u8, u8, s32);
 struct PulseOwner151D9450;
 s32 func_151D9450(struct PulseOwner151D9450 *, void *);
-s32 func_151D9534(s32 arg0, s32 arg1);
+struct BounceOwner;
+s32 func_151D9534(struct BounceOwner *, struct17 *);
 void func_151D9EB0(u8 *owner);
 s32 func_151DA368();
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
@@ -289,8 +290,90 @@ s32 func_151D9450(PulseOwner151D9450 *owner, void *unused) {
     owner->scaleY = func_151423D8((u8)(state->phaseY - 64)) * state->amplitudeY + state->base;
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151D9534.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151D9534.s")
+
+typedef struct {
+    u8 pad00[0x10];
+    f32 scale, multiplier;
+    u8 selector, flags;
+} BounceVariant;
+
+typedef struct HeightResult71820 {
+    f32 height;
+    s16 vertices[9];
+    s16 pad16;
+    u32 metadata;
+    u8 flags, state;
+    u16 pad1E;
+    s32 value;
+} HeightResult71820;
+
+typedef struct BounceOwner {
+    u8 pad00, context, pad02[10], channel, pad0D[0x1E], alpha, pad2C[12];
+    f32 width, height;
+    struct17 position;
+    u8 pad4C[12];
+    struct17 velocity;
+    f32 acceleration;
+    u32 flags;
+    u8 pad6C[0x14];
+    HeightResult71820 ground;
+    u8 padA4[4];
+    BounceVariant variant;
+} BounceOwner;
+
+extern f32 D_800AB44C, D_800AB450, D_800AB454, D_800AB458, D_800AB45C, D_800AB460;
+s32 func_1514672C(struct17 *);
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+void func_151D9FC0(u8, f32, u8, s32, f32 *, u8, s32);
+
+/* Keep moving after a bounce, or replace the particle with a contact effect. */
+s32 func_151D9534(BounceOwner *owner, struct17 *previous) {
+    u8 keep = 1;
+    struct17 point;
+    f32 drag, size;
+    BounceVariant *variant;
+
+    if (owner->position.unk4 < previous->unk4) {
+        point.unk0 = owner->position.unk0;
+        point.unk4 = previous->unk4;
+        point.unk8 = owner->position.unk8;
+        if (!func_1514672C(&point)) {
+            return 0;
+        }
+        if (func_15046C80(&point.unk0, 0, owner->position.unk4, &owner->ground)) {
+            point.unk4 = owner->ground.height + 2.0f;
+            if (owner->variant.flags & 2) {
+                drag = D_800AB44C;
+                owner->position.unk4 = owner->height * D_800AB450 + point.unk4;
+                owner->velocity.unk0 *= drag;
+                owner->velocity.unk4 *= D_800AB454;
+                owner->velocity.unk8 *= drag;
+                if (fabsf(owner->velocity.unk4) < D_800AB458) {
+                    owner->velocity.unk0 = 0.0f;
+                    owner->velocity.unk4 = 0.0f;
+                    owner->velocity.unk8 = 0.0f;
+                    owner->acceleration = 0.0f;
+                    owner->flags &= ~6;
+                }
+            } else {
+                keep = 0;
+                size = (owner->width + owner->height) * 0.5f;
+                variant = &owner->variant;
+                if (owner->ground.state == 3) {
+                    func_151D9FC0(variant->selector, variant->multiplier * size, owner->alpha,
+                                  (s32)owner->ground.vertices, &point.unk0, owner->channel, owner->context);
+                } else if (func_150ADA20() & 1) {
+                    func_151D9B8C(variant->selector, size * D_800AB45C * variant->scale, owner->alpha,
+                                  (s32)owner->ground.vertices, &point, 100, 0, 1, 0, owner->channel, owner->context);
+                } else {
+                    func_151DAB58(variant->selector, size * D_800AB460 * variant->scale, owner->alpha,
+                                  &point, 1, owner->channel, owner->context);
+                }
+            }
+        }
+    }
+    return keep;
+}
 u8 func_151D97A8(void) {
     s32 tmp[7] = D_800AB350;
     return tmp[func_150ADA20() % 7U];

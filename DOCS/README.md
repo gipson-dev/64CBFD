@@ -1,5 +1,9 @@
 # Documentation
 
+## Particle ground contact - 2026-12-23
+
+[Note 3838](WORKING_NOTES/3838-game-particle-ground-contact-20261223.md) covers the compiler-only match of func_151D9534 through both the direct caller and callback slot 35. All 5,787 converted functions and the complete US ROM match retail. Assembly remaining includes 216 Game, 47 Init and one Debugger routine.
+
 ## Impact effect - 2026-12-23
 
 [Note 3837](WORKING_NOTES/3837-game-impact-effect-20261223.md) covers the compiler-only match of func_151DAB58 across eight direct calls. All 5,786 converted functions and the complete US ROM match retail. Assembly remaining includes 217 Game, 47 Init and one Debugger routine.
