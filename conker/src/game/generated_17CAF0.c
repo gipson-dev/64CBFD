@@ -2253,7 +2253,35 @@ void func_15153F18(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_151541B8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_1515452C.s")
+extern f32 D_800BE9A4;
+f32 sqrtf(f32);
+
+typedef struct {
+    f32 age, lifetime, size, alpha, fade;
+    u8 flags;
+} FadingBurst;
+
+/* Lifetime callback 15. Update size and opacity before testing expiry. */
+s32 func_1515452C(u8 *actor) {
+    FadingBurst *burst = (FadingBurst *)(actor + 0x170);
+    {
+        f32 size = sqrtf(burst->age) * burst->size;
+
+        *(f32 *)(actor + 0x18) = size;
+        if (!(burst->flags & 1)) {
+            *(f32 *)(actor + 0x1C) = size;
+        }
+    }
+    actor[0x70] = (u32)(burst->alpha - burst->fade * burst->age * burst->age);
+    burst->age += D_800BE9A4;
+    if (burst->age > burst->lifetime) {
+        return 0;
+    }
+    *(f32 *)(actor + 0x20) += *(f32 *)(actor + 0x50) * D_800BE9A4;
+    *(f32 *)(actor + 0x24) += *(f32 *)(actor + 0x54) * D_800BE9A4;
+    *(f32 *)(actor + 0x28) += *(f32 *)(actor + 0x58) * D_800BE9A4;
+    return 1;
+}
 
 typedef struct {
     s16 countBase;
