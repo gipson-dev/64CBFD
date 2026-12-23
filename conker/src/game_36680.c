@@ -1,7 +1,28 @@
 #include <ultra64.h>
 
 #include "functions.h"
+/* The first word is the base pointer, not an inline array of records. */
+#define D_800D3098 D_800D3098_legacy_array
 #include "variables.h"
+#undef D_800D3098
+
+typedef struct {
+    s16 x, y, z;
+    u8 reserved06[0xF];
+    u8 kindFlags, flags, reserved17;
+    u32 color, parameters, action;
+    u8 reserved24[0x10];
+} LightRecord36680;
+
+typedef struct {
+    s32 next;
+    LightRecord36680 *record;
+} LightLink36680;
+
+extern LightRecord36680 *D_800D3098;
+s32 allocate_memory(s32 size, s32 color, s32 side, s32 flags);
+struct226 *func_1515D5AC(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+void func_15009334(u32 index);
 
 struct225 *func_151623F4(struct226 *, u8, u8, u8, s8, s16, u8, s32);
 struct225 *func_1516295C(struct226 *owner, u8 selector, u8 kind, u8 flags, s16 duration, s8 callback, s8 tag0, s8 tag1, s8 tag2, s8 tag3, s32 extraSize, u8 priority, s32 category);
@@ -38,7 +59,6 @@ typedef const s16 *InterpolationPoints36680[3];
 extern const f32 D_80095C64[12][2];
 
 /* Generated placeholder declarations. */
-s32 func_15009334(s32 arg0);
 void func_1500A6D8(struct226 *actor, s32 command);
 void func_1500A7E8(struct226 *actor, s32 command);
 void func_1500AC14(void);
@@ -93,9 +113,72 @@ void func_150092DC(void) {
     }
 }
 
-// requires jumptable
-/* Non-matching C placeholders for asm/nonmatchings/game_36680/func_15009334.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_36680/func_15009334.s")
+/* Dispatch packed level lighting records. Reload the record base after external calls. */
+void func_15009334(u32 index) {
+    s32 kind;
+    s32 bgr[3];
+    struct226 *light;
+    s32 x, y, z, type, alpha, mode, flags, callback;
+    u32 color;
+    LightLink36680 *link;
+
+    kind = D_800D3098[index].kindFlags >> 2;
+    switch (kind) {
+    case 9:
+    case 10:
+    case 16:
+        color = D_800D3098[index].color;
+        bgr[2] = color & 0xFF;
+        bgr[1] = (color >> 8) & 0xFF;
+        bgr[0] = (color >> 16) & 0xFF;
+        D_800D3098[index].flags |= 4;
+        switch (kind) {
+        case 10:
+            func_1515D4D4(bgr[2], bgr[1], bgr[0], 0);
+            if (D_800D3098[index].action != 0) {
+                func_1500AB5C(D_800D3098[index].action);
+            }
+            break;
+        case 9:
+            x = D_800D3098[index].x;
+            y = D_800D3098[index].y;
+            z = D_800D3098[index].z;
+            type = (D_800D3098[index].parameters >> 8) & 0xFF;
+            alpha = (D_800D3098[index].color >> 24) & 0x7F;
+            mode = (D_800D3098[index].color >> 31) & 1;
+            callback = D_800D3098[index].action & 0xFFFF;
+            flags = (D_800D3098[index].action >> 16) & 0xFFFF;
+            light = func_1515D5AC(x, y, z, type, bgr[2], bgr[1], bgr[0], alpha, mode, flags);
+            if (light != NULL && callback != 0) {
+                func_1500A94C((s32)light, callback);
+            }
+            break;
+        case 16:
+            D_800DCD24[0] = bgr[2];
+            D_800DCD24[1] = bgr[1];
+            D_800DCD24[2] = bgr[0];
+            D_800DCD28[0] = D_800D3098[index].parameters & 0xFF;
+            D_800DCD28[1] = (D_800D3098[index].parameters >> 8) & 0xFF;
+            D_800DCD28[2] = (D_800D3098[index].parameters >> 16) & 0xFF;
+            D_800DCD3C = (D_800D3098[index].parameters >> 24) & 0xFF;
+            D_800DCD3D = (D_800D3098[index].color >> 24) & 0xFF;
+            break;
+        }
+        break;
+    case 15:
+        link = (LightLink36680 *)allocate_memory(sizeof(*link), 1, 0, 0);
+        link->record = &D_800D3098[index];
+        link->next = D_800DCD80;
+        D_800DCD80 = (s32)link;
+        break;
+    case 24:
+        link = (LightLink36680 *)allocate_memory(sizeof(*link), 1, 0, 0);
+        link->record = &D_800D3098[index];
+        link->next = D_800DCD84;
+        D_800DCD84 = (s32)link;
+        break;
+    }
+}
 
 void func_150095D8(s32 arg0, s32 arg1) {
     func_1516127C(arg0, 0xFF, 1);
@@ -894,7 +977,6 @@ extern ChannelHandler36680 D_8008CEB8[];
 extern s32 D_8008CEB4;
 extern u16 D_800DDC90[];
 extern u8 D_800DDC10[];
-s32 allocate_memory(s32 size, s32 color, s32 side, s32 flags);
 void func_1510F800(s32 context);
 void func_1517B89C(s32 first, s32 last);
 

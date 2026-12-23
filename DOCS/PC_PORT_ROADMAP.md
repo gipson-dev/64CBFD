@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Level light records - 2026-12-23
+
+[Note 3907](WORKING_NOTES/3907-game-light-records-20261223.md) covers the guarded C match for func_15009334 and the corrected light pointer return. All 5,852 converted functions and the complete US ROM match retail. Assembly remaining includes 151 Game, 47 Init and one Debugger routine.
+
 ## Box hit coordinates - 2026-12-23
 
 [Note 3906](WORKING_NOTES/3906-game-box-hit-coordinates-20261223.md) records why func_1505C7D8 stays in assembly. A previous scan can supply two effect coordinates. Both caller edits preserve the full US ROM match. The inventory has 63 frames left for caller and ABI review.
