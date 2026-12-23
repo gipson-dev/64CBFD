@@ -1,5 +1,9 @@
 # Documentation
 
+## Point particle callback 40 - 2026-12-23
+
+[Note 3831](WORKING_NOTES/3831-game-point-particle-callback-20261223.md) records the guarded match of func_150E8470, the last assembly slot in generated_113D60.c. All 5,780 converted functions and the complete US ROM match retail. Assembly remaining includes 223 Game, 47 Init and one Debugger routine.
+
 ## Tinted surface sprite emission - 2026-12-23
 
 [Note 3830](WORKING_NOTES/3830-game-tinted-surface-sprite-20261223.md) records the compiler-only match of func_150E7FEC and the audit of its nine call sites. All 5,779 converted functions and the complete US ROM match retail. Assembly remaining includes 224 Game, 47 Init and one Debugger routine.
