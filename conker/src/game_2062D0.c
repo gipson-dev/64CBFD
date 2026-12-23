@@ -46,7 +46,6 @@ void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
 Vtx *func_151DAE28(u8 *, s16);
 s32 func_151DB5D0();
 void func_151DBAA8(struct17 *, s32, u8, u8, s32);
-s32 func_151DBE80();
 s32 func_151DC034();
 s32 func_151DC260();
 s32 func_151DC484();
@@ -795,9 +794,65 @@ void func_151DBCBC(u8 color, f32 scale, s16 intensity, s32 link, void *point, u8
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DBE80.s. */
-/* Note 313: original ROM implementation, retained as assembly until C conversion. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DBE80.s")
+/* Build a tinted effect at the supplied point and bind it to the source. */
+void func_151DBE80(u8 color, f32 size, f32 scale, s16 lifetime, TrailPosition151DA6F8 *point,
+                   void *source, u8 intensity, u8 alternate, u8 channel, s32 context) {
+    struct {
+        u8 kind, mode;
+        s16 type, lifetime;
+        s32 user, phase;
+        u8 rgba[4];
+        f32 width, height;
+        TrailPosition151DA6F8 position, velocity, scale;
+        u32 flags;
+        u8 shade[4];
+        s32 extra;
+        u8 alpha;
+        s32 offset;
+        s16 state, blend;
+    } request;
+
+    request.kind = 0x38;
+    /* Retail adds the packed prefix before narrowing to the low halfword. */
+    request.type = 0x440000 + (alternate ? 2 : 1);
+    request.lifetime = lifetime;
+    request.user = 0;
+    request.phase = 0x4000;
+    request.rgba[0] = D_800AB414[color][0];
+    request.rgba[1] = D_800AB414[color][1];
+    request.rgba[2] = D_800AB414[color][2];
+    request.rgba[3] = 255;
+    request.height = request.width = 1.0f;
+    request.position = *point;
+    request.scale.x = scale;
+    request.scale.y = request.scale.z = 1.0f;
+    request.velocity.x = request.velocity.y = request.velocity.z = 0.0f;
+    request.flags = 0x466C0001;
+    request.shade[0] = intensity;
+    request.shade[1] = 255;
+    request.mode = 0;
+    request.shade[2] = 0;
+    request.shade[3] = 6;
+    request.extra = 0;
+    request.alpha = 255;
+    request.offset = 0;
+    request.state = 1;
+    request.blend = 255;
+    /* IDO consumes the two variant bits before the random byte. */
+#if defined(__sgi) && !defined(__GNUC__)
+    func_1513D668(&request, 0, 11, 17, 0, (func_150ADA20() & 1) + (func_150ADA20() & 1),
+                  func_150ADA20() & 255, size, size, 0, source, 0, 0, channel, context);
+#else
+    {
+        s32 first = func_150ADA20();
+        s32 second = func_150ADA20();
+        s32 third = func_150ADA20();
+        func_1513D668(&request, 0, 11, 17, 0, (first & 1) + (second & 1),
+                      third & 255, size, size, 0, source, 0, 0, channel, context);
+    }
+#endif
+}
+
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DC034.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DC034.s")
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DC260.s. */

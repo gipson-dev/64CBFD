@@ -1,5 +1,9 @@
 # Documentation
 
+## Tinted effect request - 2026-12-22
+
+[Note 3802](WORKING_NOTES/3802-game-tinted-effect-20261222.md) records the compiler-only C match for func_151DBE80 in game_2062D0.c. All 5,752 converted functions and the complete US ROM match retail. The 299 assembly entries comprise 251 Game, 47 Init and one Debugger.
+
 ## Color effect dispatch - 2026-12-22
 
 [Note 3801](WORKING_NOTES/3801-game-color-effect-20261222.md) records the compiler-only C match for func_151DBCBC in game_2062D0.c. All 5,751 converted functions and the complete US ROM match retail. The 300 assembly entries comprise 252 Game, 47 Init and one Debugger.
