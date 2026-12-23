@@ -20,13 +20,100 @@ extern u8 D_800A8210[];
 extern u8 D_800A822C[];
 extern u8 D_800A8244[];
 
-/* Non-matching placeholders for the text-only asm slice asm/1C1150.s. */
+/* Actor hit and reaction dispatch. */
 
 void func_15194FF4(struct127 *, struct127 *, u8);
 s32 func_1518D1C0(void *, s16, s16, u8, u8, u8, void *);
 
-/* Note 362: original ROM hit effect dispatch. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1C1150/func_15193CA0.s")
+typedef struct {
+    f32 height; s16 vertices[9]; s16 pad16; u32 metadata;
+    u8 flags, state; u16 pad1E; s32 value;
+} Surface15194408;
+
+extern f32 D_800CC2C0, D_800CC2C4, D_800CC2C8;
+extern u32 D_80043B40[];
+void func_150A11C4(struct127 *);
+s32 func_150A1DA0(struct127 *, s32, s32);
+void func_1504715C(void *, void *);
+void func_151C329C(struct17 *, s32, s32);
+void func_151DC484(struct17 *, void *, u8, u8, s32);
+void func_151DC260(struct17 *, void *, u8, u8, s32);
+
+/* Snapshot the hit point and surface before routing the actor's effect. */
+void func_15193CA0(struct127 *actor, u8 alternate, u8 channel, s32 request) {
+    struct17 point;
+    Surface15194408 surface;
+    u8 selector;
+
+    func_1504715C(&surface, actor);
+    point.unk0 = D_800CC2C0;
+    point.unk4 = D_800CC2C4;
+    point.unk8 = D_800CC2C8;
+
+    /* Preserve the retail code range check and its timer-dependent write. */
+    {
+        u32 *cursor;
+        u32 checksum;
+        u32 *end;
+
+        cursor = (u32 *)func_150A11C4;
+        end = (u32 *)func_150A1DA0;
+        checksum = 0;
+        for (; (u32)cursor < (u32)end; cursor++) {
+            checksum ^= *cursor;
+        }
+        if (checksum != 0xA3C35D52) {
+            cursor = &D_80043B40[(osGetCount() & 0xFF) * 8];
+            *cursor = osGetCount() & 0x3FFFF7;
+        }
+    }
+
+    /* Retail repeats the first comparisons for IDs 6, 5 and 37. */
+    if (actor->id == 6 || actor->id == 6 || actor->id == 9 || actor->id == 12 || actor->id == 15 || actor->id == 16 ||
+        actor->id == 18 || actor->id == 23 || actor->id == 27 || actor->id == 30 || actor->id == 40 || actor->id == 41 ||
+        actor->id == 42 || actor->id == 43 || actor->id == 44 || actor->id == 45 || actor->id == 46 || actor->id == 48 ||
+        actor->id == 52 || actor->id == 56 || actor->id == 58 || actor->id == 65 || actor->id == 66 || actor->id == 75 ||
+        actor->id == 70 || actor->id == 71 || actor->id == 73 || actor->id == 74 || actor->id == 76 || actor->id == 77 ||
+        actor->id == 78 || actor->id == 79 || actor->id == 81 || actor->id == 82 || actor->id == 85 || actor->id == 86 ||
+        actor->id == 93 || actor->id == 96 || actor->id == 97 || actor->id == 98 || actor->id == 99 || actor->id == 102 ||
+        actor->id == 103 || actor->id == 111 || actor->id == 112 || actor->id == 115 || actor->id == 119 || actor->id == 123 ||
+        actor->id == 125 || actor->id == 126 || actor->id == 127 || actor->id == 130 || actor->id == 131 || actor->id == 132 ||
+        actor->id == 137 || actor->id == 140 || actor->id == 142 || actor->id == 143 || actor->id == 145 || actor->id == 148 ||
+        actor->id == 158 || actor->id == 161 || actor->id == 166 || actor->id == 171 || actor->id == 172 || actor->id == 178 ||
+        actor->id == 180 || actor->id == 183 || actor->id == 184 || actor->id == 185) {
+        func_151C329C(&point, channel, request);
+        return;
+    } else if (actor->id == 5 || actor->id == 5 || actor->id == 7 || actor->id == 19 || actor->id == 32 || actor->id == 35 ||
+        actor->id == 68 || actor->id == 90 || actor->id == 92 || actor->id == 94 || actor->id == 95 || actor->id == 109 ||
+        actor->id == 116 || actor->id == 117 || actor->id == 120 || actor->id == 122 || actor->id == 138 || actor->id == 141 ||
+        actor->id == 173 || actor->id == 174 || actor->id == 175 || actor->id == 177) {
+        selector = 1;
+    } else if (actor->id == 0 || actor->id == 1 || actor->id == 2 || actor->id == 3 || actor->id == 4 || actor->id == 150 ||
+        actor->id == 8 || actor->id == 10 || actor->id == 17 || actor->id == 20 || actor->id == 22 || actor->id == 26 ||
+        actor->id == 33 || actor->id == 34 || actor->id == 38 || actor->id == 39 || actor->id == 49 || actor->id == 54 ||
+        actor->id == 59 || actor->id == 62 || actor->id == 80 || actor->id == 83 || actor->id == 84 || actor->id == 88 ||
+        actor->id == 91 || actor->id == 100 || actor->id == 105 || actor->id == 113 || actor->id == 107 || actor->id == 114 ||
+        actor->id == 118 || actor->id == 121 || actor->id == 128 || actor->id == 134 || actor->id == 135 || actor->id == 136 ||
+        actor->id == 144 || actor->id == 151 || actor->id == 152 || actor->id == 154 || actor->id == 155 || actor->id == 156 ||
+        actor->id == 157 || actor->id == 159 || actor->id == 160 || actor->id == 162 || actor->id == 164 || actor->id == 165 ||
+        actor->id == 167 || actor->id == 176 || actor->id == 179 || actor->id == 181 || actor->id == 182) {
+        selector = 0;
+    } else if (actor->id == 37 || actor->id == 37 || actor->id == 146 || actor->id == 149) {
+        selector = 2;
+    } else if (actor->id == 63) {
+        selector = 6;
+    } else if (actor->id == 147) {
+        selector = 5;
+    } else {
+        return;
+    }
+
+    if (alternate) {
+        func_151DC484(&point, &surface, selector, channel, request);
+    } else {
+        func_151DC260(&point, &surface, selector, channel, request);
+    }
+}
 
 
 void func_151942B0(arg0, arg1, arg2)
@@ -34,7 +121,7 @@ u8 arg0;
 s32 arg1;
 u8 arg2;
 {
-    func_15193CA0(arg1, 0, 0xFF, 1);
+    func_15193CA0((struct127 *)arg1, 0, 0xFF, 1);
 }
 
 void func_151942E8(arg0, arg1, arg2)
@@ -42,7 +129,7 @@ u8 arg0;
 s32 arg1;
 u8 arg2;
 {
-    func_15193CA0(arg1, 1, 0xFF, 1);
+    func_15193CA0((struct127 *)arg1, 1, 0xFF, 1);
 }
 
 void func_15194320(s32 arg0, u8 *arg1, s32 arg2) {
@@ -69,10 +156,6 @@ void func_15194394(s32 arg0, u8 *arg1, s32 arg2) {
     }
 }
 
-typedef struct {
-    f32 height; s16 vertices[9]; s16 pad16; u32 metadata;
-    u8 flags, state; u16 pad1E; s32 value;
-} Surface15194408;
 typedef struct { s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAngleRange; } Angles15194408;
 typedef struct {
     f32 position[3], timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
@@ -82,7 +165,6 @@ typedef struct {
 } Trail15194408;
 extern f32 D_800A8294, D_800A8298, D_800A829C;
 void *func_151AE7B0(u8 *, f32, s16, u8, s32);
-void func_1504715C(void *, void *);
 void func_15153F18(void *, void *, s32, s32, s32);
 
 /* Submit the surface-aligned angular effect for actor kinds zero through four. */

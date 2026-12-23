@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor hit - 2026-12-23
+
+[Note 3819](WORKING_NOTES/3819-game-actor-hit-20261223.md) records the recovery of func_15193CA0 directly from C without new guards. All 5,768 converted functions and the complete US ROM match retail. Assembly remaining includes 235 Game, 47 Init and one Debugger routine.
+
 ## Actor preset - 2026-12-23
 
 [Note 3818](WORKING_NOTES/3818-game-actor-preset-20261223.md) records the recovery of func_15194FF4 with both switch tables and the optional source payload. All 5,767 converted functions and the complete US ROM match retail. Assembly remaining includes 236 Game, 47 Init and one Debugger routine.
