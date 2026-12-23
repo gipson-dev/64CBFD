@@ -5,7 +5,89 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_12FDD0/func_15102920.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_12FDD0/func_15102B38.s")
+void *memcpy(void *, const void *, u32);
+
+extern struct17 D_800A5480;
+extern u8 D_800A4AA0[];
+s32 func_150ADA20(void);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void func_15103254(s16, u8, f32, vertex *, u8, u8, s32);
+
+typedef struct {
+    struct127 *actor;
+    u8 identity;
+    s32 matrixOffset;
+    s16 descriptorId;
+    s32 descriptorIndex;
+    u8 flags;
+    struct17 output[2];
+} ActorLink12FDD0;
+
+typedef struct { f32 x, y; } Scale12FDD0;
+typedef struct {
+    u8 type, mode;
+    s16 code, lifetime;
+    u32 zero08, zero0C;
+    u8 rgba[4];
+    Scale12FDD0 scale;
+    struct17 first, second, velocity;
+    u32 flags;
+    u8 alpha, value45, value46, value47;
+    u32 reserved48;
+    u8 value4C, reserved4D[11];
+} LinkRequest12FDD0;
+
+/* Attach the transform state when allocation succeeds. A valid actor also gets the point particle. */
+void *func_15102B38(struct127 *actor, u8 joint, struct17 *first, struct17 *second,
+                    f32 *scale, s16 duration, u8 alpha, f32 size, vertex *point,
+                    u8 value, s32 extraBytes, s16 descriptorId, u8 channel, s32 context) {
+    u8 *result;
+    LinkRequest12FDD0 request;
+    ActorLink12FDD0 link;
+
+    if (actor == NULL) {
+        return NULL;
+    }
+    link.flags = 0;
+    link.output[0] = D_800A5480;
+    link.output[1] = D_800A5480;
+    link.descriptorId = descriptorId;
+    link.descriptorIndex = joint;
+    link.actor = actor;
+    link.identity = actor->unique_id;
+    link.matrixOffset = joint << 6;
+
+    request.type = 0x5F;
+    request.mode = 5;
+    request.code = 0x2203;
+    request.lifetime = duration;
+    request.zero08 = 0;
+    request.zero0C = 0;
+    request.rgba[0] = 255;
+    request.rgba[1] = 255;
+    request.rgba[2] = 255;
+    request.rgba[3] = 255;
+    request.scale = *(Scale12FDD0 *)scale;
+    request.first = *first;
+    request.second = *second;
+    request.velocity.unk0 = 0.0f;
+    request.velocity.unk4 = 0.0f;
+    request.velocity.unk8 = 0.0f;
+    request.flags = 0x40CC0009;
+    request.alpha = alpha;
+    request.value45 = 255;
+    request.value46 = 0;
+    request.value47 = 7;
+    request.value4C = value;
+    result = func_1513D2F0(&request, (s32)D_800A4AA0, 41, 0, 0, 22,
+                           ((func_150ADA20() & 1) ? 2 : 0) + 1, 0, 0,
+                           extraBytes + sizeof(link), channel, context);
+    if (result != NULL) {
+        memcpy(result + 0x110, &link, sizeof(link));
+    }
+    func_15103254(duration, alpha, size, point, value, channel, context);
+    return result;
+}
 
 void func_15102D50(u8 *arg0, s32 arg1, u8 arg2) {
     func_15169850(arg1, arg2, (s32) (arg0 + 0x110), (s32) (arg0 + 0x114), (s32) arg0);
@@ -53,7 +135,6 @@ typedef struct {
 } RibbonOwner15102EB8;
 
 void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
-void *memcpy(void *, const void *, u32);
 f32 *func_15144B34(s32);
 void func_15145548(struct17 *, struct17 *, struct17 *, struct17 *, f32 *);
 f32 sqrtf(f32);

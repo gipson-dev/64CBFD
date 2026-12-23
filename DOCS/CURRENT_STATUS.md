@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor-linked effect allocation - 2026-12-22
+
+[Note 3812](WORKING_NOTES/3812-game-actor-linked-effect-20261222.md) records the compiler-only C match for func_15102B38 in game/generated_12FDD0.c. All 5,762 converted functions and the complete US ROM match retail. The 289 assembly entries comprise 241 Game, 47 Init and one Debugger.
+
 ## Randomized world emitter - 2026-12-22
 
 [Note 3811](WORKING_NOTES/3811-game-world-emitter-20261222.md) records the guarded C match for func_1514FCE8 in game/generated_17CAF0.c. All 5,761 converted functions and the complete US ROM match retail. The 290 assembly entries comprise 242 Game, 47 Init and one Debugger.
