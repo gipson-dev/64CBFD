@@ -93493,3 +93493,10 @@ generated_1D6E80,func_151A9EC0,0x020,0xC6040014,0xC4260000,-,R_MIPS_LO16:D_800A8
 generated_1D6E80,func_151A9EC0,0x024,0x3C014316,0xE7A40030,-,-,Schedule actor X and height loads around the probe threshold pair,,,false
 generated_1D6E80,func_151A9EC0,0x028,0xE7A40030,0xC6000118,-,-,Schedule actor X and height loads around the probe threshold pair,,,false
 generated_1D6E80,func_151A9EC0,0x02C,0xC6000118,0x3C014316,-,-,Schedule actor X and height loads around the probe threshold pair,,,false
+generated_1D2B10,func_151A5F70,0x080,0x8D040028,0x25020028,-,-,Form embedded link before source load,,,false
+generated_1D2B10,func_151A5F70,0x084,0x24010001,0x8C440000,-,-,Form embedded link before source load,,,false
+generated_1D2B10,func_151A5F70,0x088,0x25020028,0x24010001,-,-,Form embedded link before source load,,,false
+generated_1D2B10,func_151A5F70,0x09C,0x904CFFE4,0x910C000C,-,-,Use original record base for header byte,,,false
+generated_1D2B10,func_151A5F70,0x0AC,0x904DFFD9,0x910D0001,-,-,Use original record base for header byte,,,false
+generated_1D2B10,func_151A5F70,0x0C4,0xAFA20028,0xAFA2002C,-,-,Move paired link spill within the same frame,,,false
+generated_1D2B10,func_151A5F70,0x0D0,0x8FA20028,0x8FA2002C,-,-,Move paired link spill within the same frame,,,false

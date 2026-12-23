@@ -1,5 +1,9 @@
 # Update Log
 
+## Region event handler - 2026-12-22
+
+[Note 3782](WORKING_NOTES/3782-game-region-event-20261222.md) records the guarded C match for func_151A5F70 in generated_1D2B10.c. All 5,732 converted functions and the complete US ROM match retail. The 319 assembly entries comprise 271 Game, 47 Init and one Debugger.
+
 ## Ground probe callbacks - 2026-12-22
 
 [Note 3781](WORKING_NOTES/3781-game-ground-probe-callbacks-20261222.md) records the guarded C matches for func_151A9AA4, func_151A9DC0 and func_151A9EC0 in generated_1D6E80.c. All 5,731 converted functions and the complete US ROM match retail. The 320 assembly entries comprise 272 Game, 47 Init and one Debugger.
