@@ -93531,3 +93531,7 @@ generated_71820,func_15044ED0,0x1A8,0xC7B2002C,0xA0EC001C,-,-,Normalize lowest t
 generated_71820,func_15044ED0,0x1AC,0xC4E40000,0xC7B2002C,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
 generated_71820,func_15044ED0,0x1B0,0x358F0002,0xC4E40000,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
 generated_71820,func_15044ED0,0x1B4,0x24020001,0x358F0002,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_1D2B10,func_151A5D58,0x158,0xAFA20050,0xAFA20048,-,-,Move paired region burst random draws to retail stack slots,,,false
+generated_1D2B10,func_151A5D58,0x160,0xAFA20054,0xAFA2004C,-,-,Move paired region burst random draws to retail stack slots,,,false
+generated_1D2B10,func_151A5D58,0x19C,0x8FB80050,0x8FB80048,-,-,Move paired region burst random draws to retail stack slots,,,false
+generated_1D2B10,func_151A5D58,0x1A0,0x8FAB0054,0x8FAB004C,-,-,Move paired region burst random draws to retail stack slots,,,false

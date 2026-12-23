@@ -188,7 +188,63 @@ u16 arg0;
     func_100111C8(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A5D58.s")
+struct210 *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32,
+                        u8, u8, s32, s32, s32, u8, s32);
+
+typedef struct {
+    u32 flags;
+    s16 lifetime;
+    u8 category, field07;
+    s32 field08, step;
+    u8 color[4];
+    u8 field14, field15, field16, field17;
+    s32 resource, reserved1C;
+    u8 field20, reserved21;
+    s16 field22, field24;
+} RegionBurst1D2B10;
+
+/* Submit a region burst only for a positive duration. */
+void *func_151A5D58(f32 scale, u8 intensity, void *effect, f32 *position,
+                    s16 duration, u8 alternate, u8 variant, u8 selector, s32 context) {
+    s32 resourceCount;
+    RegionBurst1D2B10 burst;
+    s32 third;
+    s32 second;
+    s32 first;
+
+    if (duration <= 0) {
+        return NULL;
+    }
+    burst.field22 = 20;
+    burst.field24 = 12;
+    burst.category = 56;
+    burst.field07 = 0;
+    /* Retail keeps the -1 defaults even though the entry check excludes them. */
+    burst.flags = (duration == -1 ? 0 : 1) | (alternate ? 0x400 : 0) |
+                  0x100 | 0x200 | 0x1000 | 0x2000 | 0x8000 | 0x20000;
+    burst.lifetime = duration == -1 ? 300 : duration + 20;
+    burst.field08 = 0;
+    burst.step = duration == -1 ? 0 : 0x140000 / (duration + 20);
+    burst.color[0] = intensity;
+    burst.color[1] = 255;
+    burst.color[2] = 255;
+    burst.color[3] = 131;
+    burst.field14 = 30;
+    burst.field15 = 255;
+    burst.resource = 0x440000 + (variant ? 2 : 3);
+    burst.field16 = 0;
+    burst.field17 = 6;
+    burst.field20 = 255;
+    /* Preserve draw order. The third draw supplies the high variant bit. */
+    first = func_150ADA20();
+    second = func_150ADA20();
+    third = func_150ADA20();
+    resourceCount = alternate ? 3 : 0;
+    return func_1513C650((s32)&burst, 0, 0, (s32)effect,
+                        position[0], position[1], position[2], scale, scale,
+                        first & 255, ((third & 1) << 1) + (second & 1),
+                        resourceCount, alternate ? 255 : 0, 0, selector, context);
+}
 
 typedef struct {
     s32 count;

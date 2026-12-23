@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Region burst - 2026-12-23
+
+[Note 3816](WORKING_NOTES/3816-game-region-burst-20261223.md) records the recovery of func_151A5D58 with four stack-offset guards. All 5,765 converted functions and the complete US ROM match retail. Assembly remaining includes 238 Game, 47 Init and one Debugger routine.
+
 ## Actor motion effect - 2026-12-23
 
 [Note 3815](WORKING_NOTES/3815-game-actor-motion-effect-20261223.md) records the recovery of func_150D8B88 without new guards. All 5,764 converted functions and the complete US ROM match retail. Assembly remaining includes 239 Game, 47 Init and one Debugger routine.
