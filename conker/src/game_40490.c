@@ -215,8 +215,8 @@ s32 func_150144B8(DispatchRecord40490 *record);
 s32 func_1501474C(DispatchRecord40490 *record);
 s32 func_15014B60(DispatchRecord40490 *record);
 s32 func_15014F6C(DispatchRecord40490 *record);
-s32 func_150151D4();
-s32 func_15015354();
+s32 func_150151D4(struct16 *record);
+void func_15015354(struct16 *record);
 s32 func_150156F4(DispatchRecord40490 *record);
 /* End generated placeholder declarations. */
 u8 *func_1515F1B0(u8 *arg0);
@@ -958,11 +958,54 @@ s32 func_15015104(u8 *arg0) {
     }
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_150151D4.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_40490/func_150151D4.s")
+
+extern f32 D_800966B4;
+typedef struct {
+    struct16 *source;
+    f32 elapsed;
+    s16 index;
+    u8 reserved0A[2];
+    struct17 position;
+    f32 value18, value1C, limit;
+    u8 reserved24[0x14];
+    s32 zero38;
+    u8 zero3C, zero3D, reserved3E[2];
+    s32 zero40;
+    u8 *leaf;
+} EffectPacket150151D4;
+
+/* D_80082ECC[6]. Retail copies the entire packet, including untouched bytes. */
+s32 func_150151D4(struct16 *record) {
+    EffectPacket150151D4 packet;
+    u8 *effect;
+
+    record->unk16 |= 4;
+    record->unk14 = 1;
+    packet.source = record;
+    packet.elapsed = 0.0f;
+    packet.index = -1;
+    packet.position.unk0 = *(s16 *)((u8 *)record + 0);
+    packet.position.unk4 = *(s16 *)((u8 *)record + 2);
+    packet.position.unk8 = *(s16 *)((u8 *)record + 4);
+    packet.value18 = *(s16 *)((u8 *)record + 6);
+    packet.value1C = *(s16 *)((u8 *)record + 8);
+    packet.limit = D_800966B4;
+    packet.zero40 = 0;
+    packet.zero3D = 0;
+    packet.zero3C = 0;
+    packet.zero38 = 0;
+    func_1510F800(0);
+    packet.leaf = func_1510FD20(*(s16 *)((u8 *)record + 0), *(s16 *)((u8 *)record + 4));
+    effect = (u8 *)func_15149130(300, -1, 0x3C, -1, 0, 0x2D,
+                                 (struct37 *)sizeof(packet), 0xFF, 0);
+    if (effect != NULL) {
+        memcpy(effect + 0x28, &packet, sizeof(packet));
+    }
+    return 1;
+}
 
 s32 func_15015300(struct134 *arg0) {
-    void (*func)(void);
+    void (*func)(struct16 *);
     s32 idx = arg0->unk1C;
 
     if ((idx < 0) || (idx >= 2)) {
@@ -971,15 +1014,85 @@ s32 func_15015300(struct134 *arg0) {
 
     func = D_80082F70[idx];
     if (func != NULL) {
-        func();
+        func((struct16 *)arg0);
     }
 
     return 1;
 }
 
 
-/* Non-matching C placeholders for asm/nonmatchings/game_40490/func_15015354.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_40490/func_15015354.s")
+
+typedef struct {
+    struct16 *source;
+    s16 index;
+    u8 reserved06[2];
+    f32 elapsed;
+    struct17 corners[4];
+    struct17 edges[4];
+    u8 *leaf;
+    s32 zero70;
+} QuadPacket15015354;
+
+/* Build a rotated rectangle and the four directed edges around its perimeter. */
+void func_15015354(struct16 *record) {
+    QuadPacket15015354 packet;
+    u8 i;
+    struct17 center;
+    struct17 offsets[4];
+    f32 matrix[4][4];
+    u8 *effect;
+
+    packet.source = record;
+    packet.index = -1;
+    packet.elapsed = 0.0f;
+    record->unk14 = 1;
+    center.unk0 = *(s16 *)((u8 *)record + 0);
+    center.unk4 = *(s16 *)((u8 *)record + 2);
+    center.unk8 = *(s16 *)((u8 *)record + 4);
+    offsets[0].unk0 = *(s16 *)((u8 *)record + 6);
+    offsets[0].unk4 = 0.0f;
+    offsets[0].unk8 = *(s16 *)((u8 *)record + 10);
+    offsets[1].unk0 = *(s16 *)((u8 *)record + 6);
+    offsets[1].unk4 = 0.0f;
+    offsets[1].unk8 = -*(s16 *)((u8 *)record + 10);
+    offsets[2].unk0 = -*(s16 *)((u8 *)record + 6);
+    offsets[2].unk4 = 0.0f;
+    offsets[2].unk8 = -*(s16 *)((u8 *)record + 10);
+    offsets[3].unk0 = -*(s16 *)((u8 *)record + 6);
+    offsets[3].unk4 = 0.0f;
+    offsets[3].unk8 = *(s16 *)((u8 *)record + 10);
+
+    func_150A8050(matrix, *(f32 *)((u8 *)record + 0xC), *(f32 *)((u8 *)record + 0x10), 0.0f);
+    matrix[3][0] = center.unk0;
+    matrix[3][1] = center.unk4;
+    matrix[3][2] = center.unk8;
+    for (i = 0; i < 4; i++) {
+        func_150A7960(matrix, offsets[i].unk0, offsets[i].unk4, offsets[i].unk8,
+            &packet.corners[i].unk0, &packet.corners[i].unk4, &packet.corners[i].unk8);
+    }
+    packet.edges[0].unk0 = packet.corners[1].unk0 - packet.corners[0].unk0;
+    packet.edges[0].unk4 = packet.corners[1].unk4 - packet.corners[0].unk4;
+    packet.edges[0].unk8 = packet.corners[1].unk8 - packet.corners[0].unk8;
+    packet.edges[1].unk0 = packet.corners[2].unk0 - packet.corners[1].unk0;
+    packet.edges[1].unk4 = packet.corners[2].unk4 - packet.corners[1].unk4;
+    packet.edges[1].unk8 = packet.corners[2].unk8 - packet.corners[1].unk8;
+    packet.edges[2].unk0 = packet.corners[3].unk0 - packet.corners[2].unk0;
+    packet.edges[2].unk4 = packet.corners[3].unk4 - packet.corners[2].unk4;
+    packet.edges[2].unk8 = packet.corners[3].unk8 - packet.corners[2].unk8;
+    packet.edges[3].unk0 = packet.corners[0].unk0 - packet.corners[3].unk0;
+    packet.edges[3].unk4 = packet.corners[0].unk4 - packet.corners[3].unk4;
+    packet.edges[3].unk8 = packet.corners[0].unk8 - packet.corners[3].unk8;
+
+    func_1510F800(0);
+    packet.leaf = func_1510FD20(*(s16 *)((u8 *)record + 0), *(s16 *)((u8 *)record + 4));
+    packet.zero70 = 0;
+    effect = (u8 *)func_15149130(300, -1, 0x3D, -1, 0, 0x2E,
+                                 (struct37 *)sizeof(packet), 0xFF, 0);
+    if (effect != NULL) {
+        memcpy(effect + 0x28, &packet, sizeof(packet));
+    }
+}
+
 s32 func_15015644(u8 *arg0) {
     struct {
         void *unk0;

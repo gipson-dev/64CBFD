@@ -1,5 +1,9 @@
 # Documentation
 
+## Record effect constructors - 2026-12-23
+
+[Note 3920](WORKING_NOTES/3920-game-effect-constructors-20261223.md) covers the compiler-only matches of func_150151D4 and func_15015354 and the corrected callback argument. All 5,866 converted functions and the US ROM match retail. Assembly remaining includes 137 Game, 47 Init and one Debugger routine.
+
 ## Script command dispatch - 2026-12-23
 
 [Note 3919](WORKING_NOTES/3919-game-script-command-dispatch-20261223.md) covers func_1509BFB0 and the removal of 22 caller guards. All 5,864 converted functions and the US ROM match retail. Assembly remaining includes 139 Game, 47 Init and one Debugger routine.

@@ -394,7 +394,7 @@ extern void (*D_80082D90[])(void);
 extern void (*D_80082EA0[])(void);
 extern void (*D_80082ECC[])(void);
 extern void (*D_80082F40[])(void);
-extern void (*D_80082F70[])(void);
+extern void (*D_80082F70[])(struct16 *);
 extern s32  D_80082FA0;
 extern s32  D_80082FA4;
 extern u8   D_80084064;
