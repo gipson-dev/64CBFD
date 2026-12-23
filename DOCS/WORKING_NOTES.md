@@ -1,5 +1,9 @@
 # Working Notes
 
+## Terrain height queries - 2026-12-23
+
+[Note 3814](WORKING_NOTES/3814-game-terrain-height-queries-20261223.md) records the recovery of func_15044ED0 and a net reduction of nine guards. All 5,763 converted functions and the complete US ROM match retail. Assembly remaining includes 240 Game, 47 Init and one Debugger routine.
+
 ## Game frame ownership audit - 2026-12-22
 
 [Note 3813](WORKING_NOTES/3813-game-frame-ownership-audit-20261222.md) identifies three special cases among 154 Game frames. The [inventory verifier](../scripts/verify-assembly-inventory.py) checks all 541 original slots and lists direct callers for the 151 remaining frame candidates with `--callers`. Next review func_15044ED0.

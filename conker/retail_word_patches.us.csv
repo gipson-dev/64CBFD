@@ -10426,30 +10426,12 @@ generated_71820,func_15044B78,0x08C,0xAFAE0024,0xAFAE0020,-,-,Normalize closed o
 generated_71820,func_15044B78,0x0BC,0x8FAB0024,0x8FAB0020,-,-,Normalize closed overlap half-height stack slot,,,false
 generated_71820,func_15044B78,0x0C8,0x8FAE0020,0x8FAE001C,-,-,Normalize closed overlap extent-Z stack slot,,,false
 generated_71820,func_15044B78,0x110,0x8FB9001C,0x8FB90018,-,-,Normalize closed overlap extent-X stack slot,,,false
-generated_71820,func_15045384,0x060,0xAFA60024,0xAFA60020,-,-,Normalize closed lowest-height selected-index spill slot,,,false
-generated_71820,func_15045384,0x084,0x8FA60024,0x8FA60020,-,-,Normalize closed lowest-height selected-index spill slot,,,false
-generated_71820,func_15045384,0x08C,0x00401825,0x00402025,-,-,Normalize closed lowest-height count-index register swap,,,false
-generated_71820,func_15045384,0x094,0x00002025,0x00001825,-,-,Normalize closed lowest-height count-index register swap,,,false
-generated_71820,func_15045384,0x0CC,0x24840001,0x24630001,-,-,Normalize closed lowest-height count-index register swap,,,false
-generated_71820,func_15045384,0x0E0,0x24840001,0x24630001,-,-,Normalize closed lowest-height count-index register swap,,,false
-generated_71820,func_15045384,0x0E4,0x00803025,0x00603025,-,-,Normalize closed lowest-height count-index register swap,,,false
-generated_71820,func_15045384,0x0EC,0x24840001,0x24630001,-,-,Normalize closed lowest-height count-index register swap,,,false
-generated_71820,func_15045384,0x0F0,0x0083082A,0x0064082A,-,-,Normalize closed lowest-height count-index register swap,,,false
 generated_71820,func_15045384,0x13C,0x24630006,0xA46E0004,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
 generated_71820,func_15045384,0x140,0xA46EFFFE,0x844F0002,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
 generated_71820,func_15045384,0x144,0x844F0002,0xA46F0006,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
 generated_71820,func_15045384,0x148,0xA46F0000,0x84580004,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
 generated_71820,func_15045384,0x14C,0x84580004,0xA4780008,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
 generated_71820,func_15045384,0x154,0xA4780002,0x24630006,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
-generated_71820,func_1504554C,0x060,0xAFA60024,0xAFA60020,-,-,Normalize closed context3 highest-height selected-index spill slot,,,false
-generated_71820,func_1504554C,0x084,0x8FA60024,0x8FA60020,-,-,Normalize closed context3 highest-height selected-index spill slot,,,false
-generated_71820,func_1504554C,0x08C,0x00401825,0x00402025,-,-,Normalize closed context3 highest-height count-index register swap,,,false
-generated_71820,func_1504554C,0x094,0x00002025,0x00001825,-,-,Normalize closed context3 highest-height count-index register swap,,,false
-generated_71820,func_1504554C,0x0CC,0x24840001,0x24630001,-,-,Normalize closed context3 highest-height count-index register swap,,,false
-generated_71820,func_1504554C,0x0E0,0x24840001,0x24630001,-,-,Normalize closed context3 highest-height count-index register swap,,,false
-generated_71820,func_1504554C,0x0E4,0x00803025,0x00603025,-,-,Normalize closed context3 highest-height count-index register swap,,,false
-generated_71820,func_1504554C,0x0EC,0x24840001,0x24630001,-,-,Normalize closed context3 highest-height count-index register swap,,,false
-generated_71820,func_1504554C,0x0F0,0x0083082A,0x0064082A,-,-,Normalize closed context3 highest-height count-index register swap,,,false
 generated_71820,func_1504554C,0x13C,0x24630006,0xA46E0004,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
 generated_71820,func_1504554C,0x140,0xA46EFFFE,0x844F0002,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
 generated_71820,func_1504554C,0x144,0x844F0002,0xA46F0006,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
@@ -27979,13 +27961,6 @@ game_1944C0,func_15169070,0x1B4,0x01AF082A,0xAFAD0040,-,-,Normalize closed walke
 game_1944C0,func_15169070,0x1BC,0xAFAD0040,0x26D60034,-,-,Normalize closed walker saved roles and schedule; fold row-array end address and preserve retail limit copy,,,false
 game_A28B0,func_15075650,0x144,0x8D020000,0x8D030000,-,-,Normalize one closed FE actor-reset pointer role from v0 to retail v1,,,false
 game_A28B0,func_15075650,0x14C,0xA0400223,0xA0600223,-,-,Normalize one closed FE actor-reset pointer role from v0 to retail v1,,,false
-generated_71820,func_150450CC,0x0BC,0x00401825,0x00402025,-,-,Normalize closed count/index register roles,,,false
-generated_71820,func_150450CC,0x0C4,0x00002025,0x00001825,-,-,Normalize closed count/index register roles,,,false
-generated_71820,func_150450CC,0x0FC,0x24840001,0x24630001,-,-,Normalize closed count/index register roles,,,false
-generated_71820,func_150450CC,0x110,0x24840001,0x24630001,-,-,Normalize closed count/index register roles,,,false
-generated_71820,func_150450CC,0x114,0x00803025,0x00603025,-,-,Normalize closed count/index register roles,,,false
-generated_71820,func_150450CC,0x11C,0x24840001,0x24630001,-,-,Normalize closed count/index register roles,,,false
-generated_71820,func_150450CC,0x120,0x0083082A,0x0064082A,-,-,Normalize closed count/index register roles,,,false
 generated_71820,func_150450CC,0x170,0x24630006,0xA46F0004,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
 generated_71820,func_150450CC,0x174,0xA46FFFFE,0x84580002,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
 generated_71820,func_150450CC,0x178,0x84580002,0xA4780006,-,-,Normalize coordinate-cursor update and preserve its effective halfword addresses,,,false
@@ -93540,3 +93515,19 @@ generated_12FDD0,func_15103254,0x1C4,0xAFAD0010,0xAFAC0010,-,-,Normalize tempora
 generated_17CAF0,func_1514FCE8,0x0C4,0x46142182,0x4604A182,-,-,Normalize commutative floating multiply operand order,,,false
 generated_17CAF0,func_1514FCE8,0x0D8,0x46168482,0x4610B482,-,-,Normalize commutative floating multiply operand order,,,false
 generated_17CAF0,func_1514FCE8,0x114,0x46184282,0x4608C282,-,-,Normalize commutative floating multiply operand order,,,false
+generated_71820,func_15044ED0,0x140,0x24630006,0xA46F0004,-,-,Normalize lowest terrain query vertex-copy pointer schedule,,,false
+generated_71820,func_15044ED0,0x144,0xA46FFFFE,0x84580002,-,-,Normalize lowest terrain query vertex-copy pointer schedule,,,false
+generated_71820,func_15044ED0,0x148,0x84580002,0xA4780006,-,-,Normalize lowest terrain query vertex-copy pointer schedule,,,false
+generated_71820,func_15044ED0,0x14C,0xA4780000,0x84590004,-,-,Normalize lowest terrain query vertex-copy pointer schedule,,,false
+generated_71820,func_15044ED0,0x150,0x84590004,0xA4790008,-,-,Normalize lowest terrain query vertex-copy pointer schedule,,,false
+generated_71820,func_15044ED0,0x158,0xA4790002,0x24630006,-,-,Normalize lowest terrain query vertex-copy pointer schedule,,,false
+generated_71820,func_15044ED0,0x18C,0x90EB001C,0x240D0001,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x190,0x240D0001,0x24020001,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x194,0xA0ED001D,0xACF90018,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x198,0x356C0005,0x90EB001C,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x19C,0xA0EC001C,0xA0ED001D,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x1A4,0xACF90018,0x356C0005,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x1A8,0xC7B2002C,0xA0EC001C,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x1AC,0xC4E40000,0xC7B2002C,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x1B0,0x358F0002,0xC4E40000,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false
+generated_71820,func_15044ED0,0x1B4,0x24020001,0x358F0002,-,-,Normalize lowest terrain query metadata and flag store schedule,,,false

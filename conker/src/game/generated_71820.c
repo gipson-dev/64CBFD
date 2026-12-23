@@ -116,6 +116,7 @@ extern HeightCandidate71820 D_800D3300[];
 extern QueryTriangle71820 *D_800DBE3C;
 extern u32 *D_800DBE5C;
 extern f32 D_800DBE68, D_800DBE6C, D_800DBE70, D_800DBE74;
+extern f32 D_80098D40;
 extern f32 D_80098D44;
 extern f32 D_80098D48;
 extern f32 D_80098D4C;
@@ -403,14 +404,66 @@ void func_15044E88() {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_71820/func_15044ED0.s")
+/* Copy the lowest triangle at or above the query height before testing the threshold. */
+s32 func_15044ED0(f32 *position, f32 threshold, HeightResult71820 *result) {
+    s32 candidateIndex;
+    s32 selected;
+    s32 count;
+    s32 vertexSlot;
+    f32 height;
+    HeightCandidate71820 *candidate;
+    QueryVertex71820 *vertex;
+    QueryVertex71820 **vertexPointers;
+    s32 vertexIndex;
+    s32 metadataIndex;
+
+    if (threshold < position[1]) {
+        result->flags &= ~2;
+        return 0;
+    }
+    result->height = D_80098D40;
+    selected = -1;
+    func_1510F800(0);
+    count = func_150A3A70((s32)position[0], (s32)position[2]);
+    for (candidateIndex = 0; candidateIndex < count; candidateIndex++) {
+        height = D_800D3300[candidateIndex].fixedHeight * (1.0f / 256.0f);
+        if (position[1] <= height && height < result->height) {
+            selected = candidateIndex;
+            result->height = height;
+        }
+    }
+    if (selected != -1) {
+        candidate = &D_800D3300[selected];
+        vertexPointers = candidate->triangle->vertices;
+        vertexIndex = candidate->vertexIndex;
+        for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
+            vertex = &vertexPointers[vertexSlot][vertexIndex];
+            result->vertices[vertexSlot * 3] = vertex->x;
+            result->vertices[vertexSlot * 3 + 1] = vertex->y;
+            result->vertices[vertexSlot * 3 + 2] = vertex->z;
+        }
+        metadataIndex = candidate->triangle - D_800DBE3C;
+        result->metadata = D_800DBE5C[metadataIndex];
+        result->flags |= 5;
+        result->state = 1;
+        result->value = 0;
+        if (result->height <= threshold) {
+            result->flags |= 2;
+            return 1;
+        }
+        return 0;
+    }
+    result->flags &= ~2;
+    return 0;
+}
 
 /* Copy the highest triangle at or below the query height, then test the threshold. */
 s32 func_150450CC(f32 *position, f32 threshold, HeightResult71820 *result) {
-    u8 flags;
+    s32 candidateIndex;
     s32 selected;
     s32 count;
-    s32 i;
+    u8 flags;
+    s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
     QueryVertex71820 *vertex;
@@ -429,10 +482,10 @@ s32 func_150450CC(f32 *position, f32 threshold, HeightResult71820 *result) {
     D_800DBE70 = position[2];
     D_800DBE74 = threshold;
     count = func_150A3A70((s32)position[0], (s32)position[2]);
-    for (i = 0; i < count; i++) {
-        height = D_800D3300[i].fixedHeight * (1.0f / 256.0f);
+    for (candidateIndex = 0; candidateIndex < count; candidateIndex++) {
+        height = D_800D3300[candidateIndex].fixedHeight * (1.0f / 256.0f);
         if (height <= position[1] && result->height < height) {
-            selected = i;
+            selected = candidateIndex;
             result->height = height;
         }
     }
@@ -440,11 +493,11 @@ s32 func_150450CC(f32 *position, f32 threshold, HeightResult71820 *result) {
         candidate = &D_800D3300[selected];
         vertexPointers = candidate->triangle->vertices;
         vertexIndex = candidate->vertexIndex;
-        for (i = 0; i != 3; i++) {
-            vertex = &vertexPointers[i][vertexIndex];
-            result->vertices[i * 3] = vertex->x;
-            result->vertices[i * 3 + 1] = vertex->y;
-            result->vertices[i * 3 + 2] = vertex->z;
+        for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
+            vertex = &vertexPointers[vertexSlot][vertexIndex];
+            result->vertices[vertexSlot * 3] = vertex->x;
+            result->vertices[vertexSlot * 3 + 1] = vertex->y;
+            result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
         if (D_800DBE5C != NULL) {
             result->metadata = D_800DBE5C[candidate->triangle - D_800DBE3C];
@@ -478,9 +531,10 @@ s32 func_1504530C(f32 *arg0, f32 arg1, HeightResult71820 *arg2) {
 }
 
 s32 func_15045384(f32 *position, f32 threshold, HeightResult71820 *result) {
+    s32 candidateIndex;
     s32 selected;
     s32 count;
-    s32 i;
+    s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
     QueryVertex71820 *vertex;
@@ -495,10 +549,10 @@ s32 func_15045384(f32 *position, f32 threshold, HeightResult71820 *result) {
     selected = -1;
     func_1510F800(3);
     count = func_150A4FA0((s32)position[0], (s32)position[2]);
-    for (i = 0; i < count; i++) {
-        height = D_800D3300[i].fixedHeight * (1.0f / 256.0f);
+    for (candidateIndex = 0; candidateIndex < count; candidateIndex++) {
+        height = D_800D3300[candidateIndex].fixedHeight * (1.0f / 256.0f);
         if (position[1] <= height && height < result->height) {
-            selected = i;
+            selected = candidateIndex;
             result->height = height;
         }
     }
@@ -507,11 +561,11 @@ s32 func_15045384(f32 *position, f32 threshold, HeightResult71820 *result) {
         vertexPointers = candidate->triangle->vertices;
         vertexOffset = candidate->vertexIndex;
         /* Context 3 supplies a byte offset, unlike the indexed context 0 query. */
-        for (i = 0; i != 3; i++) {
-            vertex = (QueryVertex71820 *)((u8 *)vertexPointers[i] + vertexOffset);
-            result->vertices[i * 3] = vertex->x;
-            result->vertices[i * 3 + 1] = vertex->y;
-            result->vertices[i * 3 + 2] = vertex->z;
+        for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
+            vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            result->vertices[vertexSlot * 3] = vertex->x;
+            result->vertices[vertexSlot * 3 + 1] = vertex->y;
+            result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
         result->metadata = 0;
         result->flags |= 6;
@@ -528,9 +582,10 @@ s32 func_15045384(f32 *position, f32 threshold, HeightResult71820 *result) {
 }
 
 s32 func_1504554C(f32 *position, f32 threshold, HeightResult71820 *result) {
+    s32 candidateIndex;
     s32 selected;
     s32 count;
-    s32 i;
+    s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
     QueryVertex71820 *vertex;
@@ -545,10 +600,10 @@ s32 func_1504554C(f32 *position, f32 threshold, HeightResult71820 *result) {
     selected = -1;
     func_1510F800(3);
     count = func_150A4FA0((s32)position[0], (s32)position[2]);
-    for (i = 0; i < count; i++) {
-        height = D_800D3300[i].fixedHeight * (1.0f / 256.0f);
+    for (candidateIndex = 0; candidateIndex < count; candidateIndex++) {
+        height = D_800D3300[candidateIndex].fixedHeight * (1.0f / 256.0f);
         if (height <= position[1] && result->height < height) {
-            selected = i;
+            selected = candidateIndex;
             result->height = height;
         }
     }
@@ -557,11 +612,11 @@ s32 func_1504554C(f32 *position, f32 threshold, HeightResult71820 *result) {
         vertexPointers = candidate->triangle->vertices;
         vertexOffset = candidate->vertexIndex;
         /* Context 3 supplies a byte offset, unlike the indexed context 0 query. */
-        for (i = 0; i != 3; i++) {
-            vertex = (QueryVertex71820 *)((u8 *)vertexPointers[i] + vertexOffset);
-            result->vertices[i * 3] = vertex->x;
-            result->vertices[i * 3 + 1] = vertex->y;
-            result->vertices[i * 3 + 2] = vertex->z;
+        for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
+            vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            result->vertices[vertexSlot * 3] = vertex->x;
+            result->vertices[vertexSlot * 3 + 1] = vertex->y;
+            result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
         result->metadata = 0;
         result->flags |= 6;
