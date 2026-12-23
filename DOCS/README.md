@@ -1,5 +1,9 @@
 # Documentation
 
+## Region particle update - 2026-12-23
+
+[Note 3873](WORKING_NOTES/3873-game-region-particle-update-20261223.md) covers the compiler-only match of func_151A6600 in generated_1D2B10.c. All 5,817 converted functions and the complete US ROM match retail. Assembly remaining includes 186 Game, 47 Init and one Debugger routine.
+
 ## Region quad vertices - 2026-12-23
 
 [Note 3872](WORKING_NOTES/3872-game-region-quad-vertices-20261223.md) covers the compiler-only match of func_151A6350 in generated_1D2B10.c. All 5,816 converted functions and the complete US ROM match retail. Assembly remaining includes 187 Game, 47 Init and one Debugger routine.

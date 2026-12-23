@@ -3,7 +3,7 @@
 void func_100111C8(u16 arg0);
 void func_151A5D2C();
 
-/* Non-matching placeholders for the text-only asm slice asm/1D2B10.s. */
+/* Region effects and actor callbacks from asm/1D2B10.s. */
 
 typedef struct {
     f32 height;
@@ -400,7 +400,9 @@ typedef struct {
     u8 reserved00[0x2C];
     f32 radius, height;
     RegionPosition151A5660 position;
-    u8 reserved40[0x80];
+    u8 reserved40[0x20];
+    s16 *viewMask;
+    u8 reserved64[0x5C];
     Vtx vertexTemplate[4];
     u8 *buffers[4];
     RegionPayload151A6068 payload;
@@ -474,7 +476,101 @@ Vtx *func_151A6350(u8 *record, s16 view) {
     return first;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D2B10/func_151A6600.s")
+typedef struct {
+    u32 flags, field04;
+    u16 code;
+    s16 lifetime;
+    u32 field0C, field10;
+    u8 color[7], alpha, reserved1C, palette;
+    s16 field1E, field20, field22;
+    f32 scale, extentX, extentY;
+    RegionPosition151A5660 position;
+    f32 velocity[3];
+    vertex acceleration;
+    f32 parameter;
+    u32 flags58, reserved5C;
+    u8 field60, field61;
+    s8 field62, field63, field64, field65;
+    u8 reserved66[10];
+} RegionParticle151A6600;
+
+extern s32 D_800BE9E4;
+extern f32 D_800A8DA0, D_800A8DA4;
+void func_1508B20C(f32, f32, f32, f32);
+f32 func_15144528(f32, f32, f32);
+void func_15143874(s16, f32, f32 *, f32 *);
+void func_15143794(s16, s16, f32, vertex *);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+/* Update slot 40. Scroll and pulse the quad even when no view sees it. */
+s32 func_151A6600(u8 *record) {
+#define REGION_ACTOR ((RegionActor151A6350 *)record)
+    RegionPayload151A6068 *state;
+    RegionParticle151A6600 particle;
+    s32 angle, directionDraw;
+
+    state = &REGION_ACTOR->payload;
+    if (state->mode) {
+        func_1508B20C(REGION_ACTOR->position.x, REGION_ACTOR->position.y, REGION_ACTOR->position.z, 500.0f);
+    }
+    state->age += state->offset * D_800BE9A4;
+    state->age = func_15144528(state->age, 2048.0f, 0.0f);
+    state->phase += state->speed * D_800BE9E4;
+    state->alpha = (u32)(func_151423D8((u8)(state->phase - 64)) * 63.0f + 192.0f);
+    if (!func_151464B8(REGION_ACTOR->viewMask)) {
+        state->accumulator += (D_800A8DA0 + func_150ADA68() * D_800A8DA4) * D_800BE9A4;
+        if (state->accumulator > 1.0f) {
+            particle.palette = 40;
+            particle.code = 0x2203;
+            particle.flags = 0x200005;
+            particle.field04 = 0x1F0600;
+            particle.field0C = 0;
+            particle.field10 = 0;
+            particle.color[0] = 255;
+            particle.color[1] = 255;
+            particle.color[2] = 255;
+            particle.color[3] = 255;
+            particle.color[4] = 255;
+            particle.color[5] = 255;
+            particle.color[6] = 255;
+            particle.field1E = 12;
+            particle.field20 = 21;
+            particle.field22 = 1;
+            particle.scale = 1.0f;
+            particle.velocity[0] = 0.0f;
+            particle.velocity[1] = 0.0f;
+            particle.velocity[2] = 0.0f;
+            particle.flags58 = 0xC207;
+            particle.field60 = 6;
+            particle.field61 = 8;
+            particle.field62 = -1;
+            particle.field63 = -1;
+            particle.field64 = -1;
+            particle.field65 = 0;
+            /* Emit only whole units above the strict threshold. */
+            do {
+                directionDraw = func_150ADA20();
+                func_15143874((s16)(directionDraw & 255), func_150ADA68() * state->source->radius,
+                              &particle.position.x, &particle.position.z);
+                particle.position.x += state->source->x;
+                particle.position.y = state->source->y;
+                particle.position.z += state->source->z;
+                particle.lifetime = (func_150ADA20() & 15) + 25;
+                particle.alpha = (u32)func_150ADA20() % 101 + 100;
+                particle.extentX = particle.extentY = func_150ADA68() * 205.0f + 98.0f;
+                angle = func_150ADA20();
+                directionDraw = func_150ADA20();
+                func_15143794((s16)(angle & 255), (s16)((u32)directionDraw % 35 - 64),
+                              func_150ADA68() * 10.0f + 10.0f, &particle.acceleration);
+                particle.parameter = func_150ADA68() * 0.284f + (-0.91f);
+                func_15130280(&particle, 1, NULL, 0, record[0xC], record[1]);
+                state->accumulator -= 1.0f;
+            } while (state->accumulator > 1.0f);
+        }
+    }
+#undef REGION_ACTOR
+    return 1;
+}
 
 void func_1000FD38(s32, s32, s32);
 void func_1516972C(struct102 *);

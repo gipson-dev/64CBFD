@@ -1153,6 +1153,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game_6D800.c.o: \
 	rm -f $@.compact $@.padded.s
 endif
 
+# Region particle parameter constants (-0.91f and 0.284f).
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D2B10.c.o: RETAIL_RODATA_SYMBOL := D_800A8DA8
 # The surface trace advances 0.1f beyond each crossing.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800AA9C4
 # The attachment trail uses a single 1.1f scale constant.
