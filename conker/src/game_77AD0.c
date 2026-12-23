@@ -3431,41 +3431,42 @@ void func_15052F9C(struct127 *actor, f32 height, s32 response,
     }
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_77AD0/func_1505327C.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_77AD0/func_1505327C.s")
-// NON-MATCHING: plenty still to do here
-// void func_1505327C(struct127 *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
-//     // s32 sp44;
-//     f32 sp3C;
-//     struct127 *temp_s0;
-//     struct126 *temp_v0;
-//
-//     temp_s0 = &D_800CC2D0[arg0->unk124];
-//     if ((temp_s0->disable_run == 0) && (temp_s0->stunned == 0)) {
-//         temp_v0 = temp_s0->unk31C;
-//         if ((temp_v0 == 0) || (temp_v0->unk6B == 0)) {
-//             temp_s0->immune = 0xFFU;
-//             temp_s0->y_velocity = arg1;
-//             temp_s0->gravity = arg2;
-//             temp_s0->unk83 = 0xFFU;
-//             temp_s0->disable_run = 0xFFU;
-//             temp_s0->unk76 = arg0->unk7A;
-//             arg0->unk218 = 0;
-//             arg0->unk232 = arg3;
-//             // func_1505E650(arg1, arg2, temp_s0, 0x32, 1.2999999523162842f, 4.0f, 0.0f, 0.0f, 0);
-//             func_1505E650(arg0, 50, 0x3FA66666, 4.0f, 0.0f, 0.0f, 0);
-//             D_800CC2D0[arg0->unk124].unk31C->unk30 = 70;
-//             D_800CC2D0[arg0->unk124].unk31C->unk28 = arg0->unk14;
-//             D_800CC2D0[arg0->unk124].unk31C->unk2C = arg0->unk1C;
-//             if ((arg0->unk1D4 != 0) && (arg4 != -1)) {
-//                 func_15043FF0(&sp3C, arg0->unk1D4 + (arg4 << 6));
-//                 D_800CC2D0[arg0->unk124].unk31C->unk28 = sp3C;
-//                 // D_800CC2D0[arg0->unk124].unk31C->unk2C = sp44;
-//             }
-//             D_800CC2D0[arg0->unk124].unk31C->unk27 = 1;
-//         }
-//     }
-// }
+/* Launch the attached actor from the source position or a specific joint. */
+void func_1505327C(struct127 *source, f32 velocity, f32 gravity, s32 delay, s32 joint) {
+    struct113 *matrix;
+    f32 rate = 1.3f;
+    vertex position;
+    struct127 *actor;
+    struct126 *state;
+
+    actor = &D_800CC2D0[source->unk124];
+    if (actor->disable_run || actor->stunned) return;
+    state = actor->unk31C;
+    if (state != NULL && state->unk6B != 0) return;
+
+    actor->immune = 0xFF;
+    actor->y_velocity = velocity;
+    actor->gravity = gravity;
+    actor->unk83 = 0xFF;
+    actor->disable_run = 0xFF;
+    actor->unk76 = source->unk7A;
+    source->unk232 = delay;
+    source->unk218 = NULL;
+    func_1505E650(actor, 50, rate, 4.0f, 0.0f, 0.0f, 0);
+
+    /* Retail reselects the actor after animation and expects a live state.
+     * These two state words hold floating-point coordinates during launch. */
+    D_800CC2D0[source->unk124].unk31C->unk30 = 70;
+    *(f32 *)&D_800CC2D0[source->unk124].unk31C->unk28 = source->x_position;
+    *(f32 *)&D_800CC2D0[source->unk124].unk31C->unk2C = source->z_position;
+    if (source->unk1D4 != NULL && joint != -1) {
+        matrix = &((struct113 *)source->unk1D4)[joint];
+        func_15043FF0(&position, matrix);
+        *(f32 *)&D_800CC2D0[source->unk124].unk31C->unk28 = position.x;
+        *(f32 *)&D_800CC2D0[source->unk124].unk31C->unk2C = position.z;
+    }
+    D_800CC2D0[source->unk124].unk31C->unk27 = 1;
+}
 
 s32 func_15053430(struct127 *arg0);
 /* Original assembly: asm/nonmatchings/game_77AD0/func_15053430.s. */
