@@ -1,0 +1,11 @@
+# Joint position update - 2026-12-22
+
+The only aligned retail pointer to func_15160B74 is D_8008B0F0[5] at 0x8008B104. There are no direct Game calls. func_151603FC dispatches at 0x15160468 and uses the return value to decide whether to release the record.
+
+The callback checks the owner's live marker and identity before changing the destination. With a usable matrix it transforms the local vector through the selected 64-byte joint matrix. Otherwise it reads the owner's world position. Both paths truncate all three coordinates to signed halfwords before reading the signed tag. Tag -1 returns one. Tags 0 through 3 dispatch through D_8008B1F8 and return the low byte of the result.
+
+IDO emitted 90 words with a 56-byte frame and three bindings. Separate tag reads reproduced the branch delay load. Five expected-word guards use v0 instead of a1 for the tag and move the callback table HI16 from word 78 to 76. The branch moves from word 76 to 77 with its displacement reduced from eight to seven, preserving target word 85 and the index shift in the delay slot. The LO16 stays at word 80. The ledger now covers 1,731 functions with 93,539 rows.
+
+Raw and padded MIPS each passed 2,048 direct cases and 2,048 from dispatcher entry through the expiration decision. Controlled matrix and callback endpoints checked matrix stride, coordinate truncation, both owner rejection paths, all four table entries, the sentinel and low-byte zero results. SDK32 native tests passed 65,536 cases per profile at -O0 and -O2 and rejected mutations to the identity check, matrix stride and default return. The tests exclude the callback bodies, matrix math and subsequent release.
+
+The frozen 541-slot inventory has 305 assembly entries covering 249,168 bytes with 170 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,746 converted functions matched with zero address drift. Of these, 4,015 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

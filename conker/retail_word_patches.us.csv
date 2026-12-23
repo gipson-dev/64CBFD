@@ -93533,3 +93533,8 @@ generated_105FC0,func_150D8E4C,0x0E8,0xE620005C,0xE6200058,-,-,Schedule sample s
 generated_105FC0,func_150D8E4C,0x0EC,0x3C0C0000,0xE620005C,R_MIPS_HI16:D_800BE9E4,-,Schedule sample stride and timer address across the position branch,,,false
 generated_105FC0,func_150D8E4C,0x0F0,0x8D8C0000,0x82AB004D,R_MIPS_LO16:D_800BE9E4,-,Schedule sample stride and timer address across the position branch,,,false
 generated_105FC0,func_150D8E4C,0x0F4,0x82AB004D,0x8D8C0000,-,R_MIPS_LO16:D_800BE9E4,Schedule sample stride and timer address across the position branch,,,false
+game_18D770,func_15160B74,0x0DC,0x80650014,0x80620014,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
+game_18D770,func_15160B74,0x128,0x80650014,0x80620014,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
+game_18D770,func_15160B74,0x130,0x10A10008,0x3C190000,-,R_MIPS_HI16:D_8008B1F8,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
+game_18D770,func_15160B74,0x134,0x00057880,0x10410007,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
+game_18D770,func_15160B74,0x138,0x3C190000,0x00027880,R_MIPS_HI16:D_8008B1F8,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false

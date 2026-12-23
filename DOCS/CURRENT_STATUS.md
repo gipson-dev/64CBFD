@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Joint position update - 2026-12-22
+
+[Note 3796](WORKING_NOTES/3796-game-joint-follow-20261222.md) records the guarded C match for func_15160B74 in game_18D770.c. All 5,746 converted functions and the complete US ROM match retail. The 305 assembly entries comprise 257 Game, 47 Init and one Debugger.
+
 ## Endpoint basis setup - 2026-12-22
 
 [Note 3795](WORKING_NOTES/3795-game-endpoint-basis-20261222.md) records the compiler-only C match for func_15137C64 in game_161520.c. All 5,745 converted functions and the complete US ROM match retail. The 306 assembly entries comprise 258 Game, 47 Init and one Debugger.

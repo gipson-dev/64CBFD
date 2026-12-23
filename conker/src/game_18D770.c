@@ -71,7 +71,6 @@ typedef struct {
 s32 func_151604A0();
 s32 func_151606A8(struct225 *arg0);
 struct225 *func_15160A58(u8 *, u8, void *, u8, s16, s32, s32, s32, s32, s32, s32, s8, s32, u8, u8, s32);
-s32 func_15160B74();
 
 s32 func_15160E30(struct225 *);
 void func_151618BC(u16, s16, u8, s32, struct17 *, s16, s16);
@@ -306,8 +305,40 @@ struct225 *func_15160A58(u8 *owner, u8 kind, void *vector, u8 headerId,
     return result;
 }
 // ??
-/* Non-matching C placeholders for asm/nonmatchings/game_18D770/func_15160B74.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18D770/func_15160B74.s")
+void func_15143134(f32 *, f32 *, u8 *);
+
+/* Follow the owner's joint when available, otherwise use its world position. */
+s32 func_15160B74(struct225 *record) {
+    u8 keep = 1;
+    s8 tag;
+    OwnerVectorPayload15160A58 *payload = (OwnerVectorPayload15160A58 *)&record->unk18;
+    u8 *owner = payload->owner;
+    struct17 point;
+
+    if (!*(s32 *)owner) {
+        return 0;
+    }
+    if (payload->identity != owner[0x3B]) {
+        return 0;
+    }
+    if (*(u32 *)(owner + 0x1D4) && (owner[0x74] & 0xF) != 0xF) {
+        func_15143134(&payload->vector.unk0, &point.unk0,
+                      (u8 *)(*(u32 *)(owner + 0x1D4) + (payload->kind << 6)));
+        record->unk14->unkE = point.unk0;
+        record->unk14->unk10 = point.unk4;
+        record->unk14->unk12 = point.unk8;
+        tag = payload->tag;
+    } else {
+        record->unk14->unkE = *(f32 *)(owner + 0x14);
+        record->unk14->unk10 = *(f32 *)(owner + 0x18);
+        record->unk14->unk12 = *(f32 *)(owner + 0x1C);
+        tag = payload->tag;
+    }
+    if (tag != -1) {
+        keep = D_8008B1F8[tag](record);
+    }
+    return keep;
+}
 /* Payload layout for the two-vector effect provider. */
 /* Retail reference: asm/nonmatchings/game_18D770/func_15160CDC.s. */
 typedef struct { f32 x, y, z; } GameEffectVector15160CDC;
