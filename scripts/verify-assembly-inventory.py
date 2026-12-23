@@ -14,7 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "conker"
 INVENTORY = ROOT / "DOCS/WORKING_NOTES/3626-assembly-ef2126c6.tsv"
 SNAPSHOT = "96044c565541f050e9daaad3984adf17599a6334519d0d5010be4b88426a061f"
-# Reviewed exceptions in Notes 3813 and 3852. Keep the historical TSV immutable.
+# Classifications from follow-up audits. Keep the historical TSV immutable.
+RETAINED_FRAMES = {
+    "func_150A6860": "handwritten billboard renderer with shared interior labels (Note 3562)",
+    "func_150A7DF0": "rotation matrix with custom stack and single saves (Note 3366)",
+}
+
 REVIEW = {
     "func_15001A08": "checksum boundary and PI access",
     "func_150183D0": "shared decoder frame",
@@ -77,7 +82,8 @@ def screen_frame(row, address, code):
     require(cursor and not any(code[cursor:]), f"unaccounted instructions in {path.name}")
     if labels != [row["symbol"]] or cursor != len(code):
         print(f"{row['symbol']}  labels={','.join(labels)}  trailing zero words={(len(code)-cursor)//4}")
-    return row["symbol"] not in REVIEW and labels == [row["symbol"]]
+    symbol = row["symbol"]
+    return symbol not in REVIEW and symbol not in RETAINED_FRAMES and labels == [symbol]
 
 
 def show_callers(candidates, current, game):
@@ -137,6 +143,9 @@ def verify(callers=False):
     print(f"{len(rows)} original slots verified, {sum(remaining.values())} assembly ({live_bytes} bytes)")
     print(dict(remaining))
     print(f"{len(candidates)} frames for further ABI and caller review")
+    for key, reason in RETAINED_FRAMES.items():
+        if current[key]["language"] == "asm":
+            print(f"Retain {key} for {reason}")
     for key, reason in REVIEW.items():
         if current[key]["language"] == "asm":
             print(f"Hold {key} for {reason}")

@@ -1,5 +1,9 @@
 # Update Log
 
+## Retained rendering frames - 2026-12-23
+
+[Note 3863](WORKING_NOTES/3863-game-retained-render-frames-20261223.md) separates two retained assembly renderers from the Game conversion queue. The remaining 104 frames need caller review. All 541 original slots still verify.
+
 ## Cell triangle filtering and height bounds - 2026-12-23
 
 [Note 3862](WORKING_NOTES/3862-game-triangle-filter-20261223.md) covers the compiler-only match of func_15002248 in game_2DF70.c. All 5,807 converted functions and the complete US ROM match retail. Assembly remaining includes 196 Game, 47 Init and one Debugger routine.
