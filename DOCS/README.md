@@ -1,5 +1,9 @@
 # Documentation
 
+## Linked actor billboards - 2026-12-23
+
+[Note 3913](WORKING_NOTES/3913-game-linked-billboards-20261223.md) covers the guarded C match of func_150D3360. All 5,858 converted functions and the full US ROM match retail. Assembly remaining includes 145 Game, 47 Init and one Debugger routine.
+
 ## Endpoint impact burst - 2026-12-23
 
 [Note 3912](WORKING_NOTES/3912-game-endpoint-impact-burst-20261223.md) covers the guarded C match of func_151C577C. All 5,857 converted functions and the full US ROM match retail. Assembly remaining includes 146 Game, 47 Init and one Debugger routine.

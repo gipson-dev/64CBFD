@@ -5,7 +5,223 @@
 
 void func_150D4C2C(u8 *);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D3360.s")
+extern s8 D_8008FD8C;
+extern s32 D_800A09C0[4];
+extern f32 D_800A09E8, D_800A09EC, D_800A09F0, D_800A09F4;
+extern f32 D_800A09F8, D_800A09FC, D_800A0A00;
+s32 func_1503195C(u8 *, s32, u32);
+s32 func_150D4AE0(struct17 *, struct17 *, struct127 *, u8 *);
+s32 func_150D5124();
+u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
+u8 *func_151407D0(void *, s32, u8 *, u8, u8, u8, u8, s8, u8, s32);
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+s32 func_150ADA20(void);
+void *memcpy(void *, const void *, u32);
+
+typedef struct {
+    struct127 *actor;
+    u8 identity, active, reserved06[2];
+    s32 attachment;
+    u8 *first, *second;
+    f32 width, height;
+} LinkedPair150D3360;
+
+typedef struct {
+    u8 kind, mode;
+    u16 code, lifetime, reserved06;
+    u32 zero08, zero0C;
+    u8 rgba[4];
+    f32 width, height;
+    struct17 lower, upper, scale;
+    u32 flags;
+    u8 red, green, blue, variant;
+    s32 zero48;
+    u8 alpha, reserved4D[11];
+} LinkDescriptor150D3360;
+
+typedef struct {
+    f32 width, height, farWidth, farHeight, offset, farOffset, alpha, farAlpha, falloff;
+    s32 screenX[4], screenY[4];
+    u8 *attachment;
+    f32 scale;
+    u16 depth[4];
+    u8 visibility[4], subtype;
+    s8 selector;
+    u8 reserved5A[2];
+} LinkBillboard150D3360;
+
+/* The second 0x68-byte payload includes the first 12 bytes of firstDescriptor. */
+typedef struct {
+    LinkBillboard150D3360 second;
+    LinkDescriptor150D3360 firstDescriptor;
+    struct { LinkBillboard150D3360 params; u8 retained[4]; } first;
+} LinkPayloads150D3360;
+
+typedef struct {
+    struct17 lower;
+    u16 duration, flags;
+    s32 callback;
+    u8 active, count, reserved16[6];
+} LinkRequest150D3360;
+
+#define LINK_SOUND(id) func_1000FA64(id, links->actor->x_position, links->actor->y_position, \
+    links->actor->z_position, 1000, 1000, 200, (s32)func_150D5124, links, id, 12, 0)
+
+/* Attach two billboards to an actor and register their positional sounds. */
+void func_150D3360(u8 *actor, u8 slot, s32 context) {
+    LinkRequest150D3360 request;
+    LinkedPair150D3360 initial;
+    LinkedPair150D3360 *links;
+    struct17 upper;
+    LinkPayloads150D3360 data;
+    LinkDescriptor150D3360 secondDescriptor;
+    struct { s16 state, reserved; f32 scale; } extra;
+
+
+    request.count = 25;
+    request.duration = 300;
+    request.flags = 0x12;
+    request.callback = 15;
+    request.active = 1;
+    initial.width = initial.height = 20.0f;
+    initial.active = 1;
+    initial.second = initial.first = NULL;
+    initial.actor = (struct127 *)actor;
+    initial.identity = actor[0x3B];
+    initial.attachment = func_1503195C(actor, actor[4] == 0x48 ? 0x7A : 0x79, 0);
+    if (!initial.attachment) return;
+    if (func_150D4AE0(&request.lower, &upper, (struct127 *)actor, (u8 *)initial.attachment)) {
+        request.flags |= 4;
+    } else {
+        request.lower.unk8 = request.lower.unk4 = request.lower.unk0 = 0.0f;
+        upper.unk8 = upper.unk0 = 0.0f;
+        upper.unk4 = 500.0f;
+    }
+    /* The allocator returns an owner whose payload pointer is at 0x98. */
+    links = (LinkedPair150D3360 *)func_15147A80(&request, 32, 20, 0, 13, 13, 0, 0, NULL, slot, context);
+    if (!links) return;
+    links = *(LinkedPair150D3360 **)((u8 *)links + 0x98);
+    memcpy(links, &initial, sizeof(initial));
+    if (D_8008FD8C < 5) LINK_SOUND(0x5B3);
+    LINK_SOUND(0x5B4);
+    if (D_8008FD8C < 7 || *(s32 *)(actor + 0x318)) LINK_SOUND(0x5BC);
+
+    data.first.params.width = 200.0f;
+    data.first.params.height = 40.0f;
+    data.first.params.farWidth = 40.0f;
+    data.first.params.farHeight = 40.0f;
+    data.first.params.offset = D_800A09E8;
+    data.first.params.farOffset = D_800A09E8;
+    data.first.params.alpha = D_800A09EC;
+    data.first.params.farAlpha = D_800A09F0;
+    data.first.params.falloff = D_800A09F4;
+    data.first.params.screenX[0] = -1;
+    data.first.params.screenY[0] = -1;
+    data.first.params.screenX[1] = -1;
+    data.first.params.screenY[1] = -1;
+    data.first.params.screenX[2] = -1;
+    data.first.params.screenY[2] = -1;
+    data.first.params.screenX[3] = -1;
+    data.first.params.screenY[3] = -1;
+    data.first.params.attachment = NULL;
+    data.first.params.scale = 1.0f;
+    data.first.params.depth[0] = 0;
+    data.first.params.depth[1] = 0;
+    data.first.params.depth[2] = 0;
+    data.first.params.depth[3] = 0;
+    data.first.params.visibility[0] = 0;
+    data.first.params.visibility[1] = 0;
+    data.first.params.visibility[2] = 0;
+    data.first.params.visibility[3] = 0;
+    data.first.params.subtype = 0;
+    data.first.params.selector = -1;
+    data.firstDescriptor.kind = 21;
+    data.firstDescriptor.mode = 3;
+    data.firstDescriptor.code = 0x5503;
+    data.firstDescriptor.lifetime = 300;
+    data.firstDescriptor.zero08 = 0;
+    data.firstDescriptor.zero0C = 0;
+    data.firstDescriptor.rgba[0] = 255;
+    data.firstDescriptor.rgba[1] = 255;
+    data.firstDescriptor.rgba[2] = 255;
+    data.firstDescriptor.rgba[3] = 255;
+    data.firstDescriptor.width = 100.0f;
+    data.firstDescriptor.height = 100.0f;
+    data.firstDescriptor.lower = request.lower;
+    data.firstDescriptor.upper = upper;
+    data.firstDescriptor.scale.unk0 = 1.0f;
+    data.firstDescriptor.scale.unk4 = 1.0f;
+    data.firstDescriptor.scale.unk8 = 1.0f;
+    data.firstDescriptor.flags = 0xCD2006;
+    data.firstDescriptor.red = 255;
+    data.firstDescriptor.green = 255;
+    data.firstDescriptor.blue = 0;
+    data.firstDescriptor.variant = 6;
+    data.firstDescriptor.zero48 = 0;
+    data.firstDescriptor.alpha = 255;
+    links->first = func_151407D0(&data.first, 0x60, (u8 *)&data.firstDescriptor,
+                                  0, 0, 0, 0, -1, slot, context);
+
+    extra.state = 0;
+    extra.scale = 1.0f;
+    data.second.height = 45.0f;
+    data.second.width = 45.0f;
+    data.second.farHeight = 25.5f;
+    data.second.farWidth = 25.5f;
+    data.second.offset = D_800A09F8;
+    data.second.farOffset = D_800A09F8;
+    data.second.alpha = 1.0f;
+    data.second.farAlpha = D_800A09FC;
+    data.second.falloff = D_800A0A00;
+    data.second.screenX[0] = -1;
+    data.second.screenY[0] = -1;
+    data.second.screenX[1] = -1;
+    data.second.screenY[1] = -1;
+    data.second.screenX[2] = -1;
+    data.second.screenY[2] = -1;
+    data.second.screenX[3] = -1;
+    data.second.screenY[3] = -1;
+    data.second.attachment = NULL;
+    data.second.scale = 1.0f;
+    data.second.depth[0] = 0;
+    data.second.depth[1] = 0;
+    data.second.depth[2] = 0;
+    data.second.depth[3] = 0;
+    data.second.visibility[0] = 0;
+    data.second.visibility[1] = 0;
+    data.second.visibility[2] = 0;
+    data.second.visibility[3] = 0;
+    data.second.subtype = 0;
+    data.second.selector = -1;
+    secondDescriptor.kind = D_800A09C0[func_150ADA20() & 3];
+    secondDescriptor.mode = 3;
+    secondDescriptor.code = 0x2203;
+    secondDescriptor.lifetime = 300;
+    secondDescriptor.zero08 = 0;
+    secondDescriptor.zero0C = 0;
+    secondDescriptor.rgba[0] = 255;
+    secondDescriptor.rgba[1] = 255;
+    secondDescriptor.rgba[2] = 255;
+    secondDescriptor.rgba[3] = 255;
+    secondDescriptor.width = 100.0f;
+    secondDescriptor.height = 100.0f;
+    secondDescriptor.lower = request.lower;
+    secondDescriptor.upper = upper;
+    secondDescriptor.scale.unk0 = 1.0f;
+    secondDescriptor.scale.unk4 = 1.0f;
+    secondDescriptor.scale.unk8 = 1.0f;
+    secondDescriptor.flags = 0xCD2006;
+    secondDescriptor.red = 255;
+    secondDescriptor.green = 255;
+    secondDescriptor.blue = 0;
+    secondDescriptor.variant = 7;
+    secondDescriptor.zero48 = 0;
+    secondDescriptor.alpha = 255;
+    links->second = func_151407D0(&data, 0x68, (u8 *)&secondDescriptor,
+                                   0, 39, 0, 0, -1, slot, context);
+    if (links->second) memcpy(links->second + 0x170, &extra, sizeof(extra));
+}
+#undef LINK_SOUND
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D3A68.s")
 
@@ -14,7 +230,6 @@ void func_150D4C2C(u8 *);
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D4300.s")
 
 void func_1516972C(struct102 *);
-s32 func_1503195C(u8 *, s32, u32);
 
 typedef struct {
     u8 *actor;
@@ -90,9 +305,7 @@ s32 func_150D4C00(s32 arg0) {
     func_15147928(arg0);
 }
 
-extern s8 D_8008FD8C;
 void func_1000FD38(s32, s32, s32);
-s32 func_150D5124();
 
 /* Cancel the callback registrations before releasing the two linked actors. */
 void func_150D4C2C(u8 *actor) {
