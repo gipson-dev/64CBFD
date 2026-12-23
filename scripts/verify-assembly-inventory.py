@@ -14,11 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "conker"
 INVENTORY = ROOT / "DOCS/WORKING_NOTES/3626-assembly-ef2126c6.tsv"
 SNAPSHOT = "96044c565541f050e9daaad3984adf17599a6334519d0d5010be4b88426a061f"
-# Reviewed exceptions in Note 3813. Keep the historical TSV immutable.
+# Reviewed exceptions in Notes 3813 and 3852. Keep the historical TSV immutable.
 REVIEW = {
     "func_15001A08": "checksum boundary and PI access",
     "func_150183D0": "shared decoder frame",
     "func_15018500": "shared decoder helper",
+    "func_15044660": "stack-dependent collision bounds",
     "func_150A4B04": "split register-save and exit paths",
 }
 WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")

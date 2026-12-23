@@ -1,5 +1,9 @@
 # Working Notes
 
+## Collision bounds audit - 2026-12-23
+
+[Note 3852](WORKING_NOTES/3852-game-stack-dependent-bounds-20261223.md) records why func_15044660 stays in assembly. The retail and rebuilt images both reproduced stack-dependent outputs. The review queue now has 113 frames.
+
 ## Actor view - 2026-12-23
 
 [Note 3851](WORKING_NOTES/3851-game-actor-view-20261223.md) covers the compiler-only match of func_15121490 in game/generated_14D110.c. All 5,800 converted functions and the complete US ROM match retail. Assembly remaining includes 203 Game, 47 Init and one Debugger routine.
