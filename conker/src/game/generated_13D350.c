@@ -1597,6 +1597,8 @@ void func_15114B94(u32 index) {
 typedef struct {
     u8 pad00[0x10];
     s16 x, y, z;
+    u8 pad16[0x5E];
+    u16 sound;
 } SoundPositionSource;
 
 typedef struct {
@@ -1623,7 +1625,52 @@ s32 func_15114CC4(SoundPositionState *state, s32 *callbackValue, s32 *volume,
     return remove;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_13D350/func_15114D24.s")
+s32 func_1001147C(u16);
+void func_100111C8(u16);
+void func_1001123C(u16);
+u16 func_10010E78(u16, s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+
+#define SOUND_SOURCE ((SoundPositionSource *)source)
+/* Stop, replace or start a positional sound on this source. */
+void func_15114D24(void *source, s32 soundId, s32 volume, s16 pitch, s16 range, s32 flags) {
+    u16 handle;
+
+    if ((flags & 1) && SOUND_SOURCE->sound && func_1001147C(SOUND_SOURCE->sound) == soundId) {
+        return;
+    }
+    if (soundId == -1) {
+        if (SOUND_SOURCE->sound) {
+            func_100111C8(SOUND_SOURCE->sound);
+            SOUND_SOURCE->sound = 0;
+        }
+        return;
+    }
+
+    handle = (flags & 8) ? 0 : SOUND_SOURCE->sound;
+    if (flags & 4) {
+        func_10010E78(handle, soundId, volume, 0, 0, -1,
+                                    SOUND_SOURCE->x, SOUND_SOURCE->y, SOUND_SOURCE->z, pitch, range);
+        if (!(flags & 8)) {
+            SOUND_SOURCE->sound = 0;
+        }
+    } else if (flags & 2) {
+        if (handle) {
+            func_1001123C(handle);
+            handle = 0;
+        }
+        SOUND_SOURCE->sound = func_10010E78(handle, soundId, volume, 0, 0, -1,
+                                    SOUND_SOURCE->x, SOUND_SOURCE->y, SOUND_SOURCE->z, pitch, range);
+    } else {
+        if (handle) {
+            func_1001123C(handle);
+        }
+        SOUND_SOURCE->sound = func_1000FA64(soundId,
+                                      SOUND_SOURCE->x, SOUND_SOURCE->y, SOUND_SOURCE->z, volume, range, pitch,
+                                      (s32)func_15114CC4, source, 0, 0, 0);
+    }
+}
+#undef SOUND_SOURCE
 
 void func_15114F04(s32 arg0, s32 arg1, s32 arg2) {
     func_1001001C(func_15114CC4, arg0, 0, arg1, arg2);

@@ -721,7 +721,7 @@ extern AngleSpringSound151172D8 D_80089260[];
 extern s16 D_80089268[][6];
 extern s16 D_80089264[][6];
 void func_15116BAC(u8 *actor);
-s32 func_15114D24(u8 *actor, s32 soundId, s32 volume, s16 pitch, s16 range, s32 flags);
+void func_15114D24(void *, s32, s32, s16, s16, s32);
 
 /* Approach the three targets and retain each axis's signed displacement. */
 void func_151169B4(u8 *actor) {

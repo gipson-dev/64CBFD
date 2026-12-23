@@ -5,7 +5,8 @@ u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
 extern s32 D_800D3840;
 u16 func_10010F30();
 u32 func_1509F354();
-s32 func_1509F47C();
+void func_15114D24(void *, s32, s32, s16, s16, s32);
+void func_1509F47C();
 u16 func_1509F4E8();
 u16 func_1509F5A8();
 void func_1509F5F4();
@@ -421,7 +422,7 @@ u32 farDistance;
     return mask;
 }
 
-s32 func_1509F47C(arg0, arg1, arg2, arg3, arg4, arg5)
+void func_1509F47C(arg0, arg1, arg2, arg3, arg4, arg5)
 s32 arg0;
 s32 arg1;
 s32 arg2;
@@ -430,7 +431,7 @@ s16 arg4;
 s32 arg5;
 {
     u8 *record = func_151149AC((u8) arg3);
-    return func_15114D24(record, func_1000F568(arg0, (u8) (arg1 - arg0 + 1)), arg2, arg4, arg5, 0);
+    func_15114D24(record, func_1000F568(arg0, (u8) (arg1 - arg0 + 1)), arg2, arg4, arg5, 0);
 }
 
 typedef struct {

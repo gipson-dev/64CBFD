@@ -1,5 +1,9 @@
 # Update Log
 
+## Positional sound dispatch - 2026-12-22
+
+[Note 3804](WORKING_NOTES/3804-game-positional-sound-20261222.md) records the compiler-only C match for func_15114D24 in game/generated_13D350.c. All 5,754 converted functions and the complete US ROM match retail. The 297 assembly entries comprise 249 Game, 47 Init and one Debugger.
+
 ## Particle render flags - 2026-12-22
 
 [Note 3803](WORKING_NOTES/3803-game-particle-render-flags-20261222.md) records the guarded C match for func_151DC034 in game_2062D0.c. All 5,753 converted functions and the complete US ROM match retail. The 298 assembly entries comprise 250 Game, 47 Init and one Debugger.

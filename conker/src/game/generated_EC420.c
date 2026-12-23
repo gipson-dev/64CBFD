@@ -72,7 +72,7 @@ extern f32 fabsf(f32);
 #pragma intrinsic(fabsf)
 extern u8 D_800C35EA, D_800C35E8, D_800BE9B4, D_800BE9C0;
 extern f32 D_800BE9A4;
-s32 func_15114D24(void *, s32, s32, s32, s32, s32);
+void func_15114D24(void *, s32, s32, s16, s16, s32);
 void func_15114F04(void *, s32, s32);
 f32 sinf(f32);
 f32 cosf(f32);

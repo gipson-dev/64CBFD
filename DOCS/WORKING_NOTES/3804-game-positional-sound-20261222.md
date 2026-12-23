@@ -1,0 +1,11 @@
+# Positional sound dispatch - 2026-12-22
+
+The sound routine is called from 22 sites in 12 Game functions. No aligned function pointer occurs in the US image. The only apparent result forwarding was in func_1509F47C. Its sole caller at 0x1509F118 clears v0 at 0x1509F124. The stop and duplicate paths do not establish a common result. The routine and wrapper now return void. All four caller files use the same declaration.
+
+Bit 0 skips a request when the existing handle plays the same sound. Sound ID -1 stops a live handle and clears it. Bit 3 bypasses the old handle. Bit 2 takes priority over bit 1 and submits without storing a new handle. Bit 1 releases the old handle when needed and stores the result of func_10010E78. The default path supplies func_15114CC4 and the source pointer to func_1000FA64 for position updates.
+
+IDO emits all 120 words and nine relocation bindings directly with a 72-byte frame. Changing the caller declaration to void also changes v0 and v1 allocation in func_1511B07C. The two compiler objects had identical symbol layouts and relocations. All 45 changed words were already guarded. Of these, 28 now match directly and 17 retain the same retail replacements with updated expected words. That function drops from 137 to 109 guards. No new guards were added.
+
+Raw and padded MIPS each passed 128 cases at the function and each of the 22 JAL sites, including delay slots. Tests supplied arguments at the call boundaries, intercepted five audio helpers and checked their arguments, order and handle writes. SDK32 tests at -O0 and -O2 each passed 65,536 cases and detected mutations of the duplicate check, handle bypass and stop sentinel. Full callers and playback were outside these checks.
+
+The frozen 541-slot inventory has 297 assembly entries covering 245,656 bytes with 162 frame candidates. Scoped Make ignored Makefile and CSV timestamps. All five changed source files rebuilt. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,754 converted functions matched with zero address drift. Of these, 4,022 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

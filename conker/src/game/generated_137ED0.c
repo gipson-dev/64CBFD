@@ -3,7 +3,7 @@
 extern s32 D_800BE9E4;
 extern f32 D_800A26B0, D_800A26B4, D_800A26B8;
 f32 cosf(f32);
-s32 func_15114D24(u8 *, s32, s32, s16, s16, s32);
+void func_15114D24(void *, s32, s32, s16, s16, s32);
 
 /* Recovered routines for the text-only asm slice asm/137ED0.s. */
 
