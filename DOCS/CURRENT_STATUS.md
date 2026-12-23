@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Camera and player reset - 2026-12-22
+
+[Note 3784](WORKING_NOTES/3784-game-camera-player-reset-20261222.md) records the compiler-only C match for func_150EEC84 in generated_11A680.c. All 5,734 converted functions and the complete US ROM match retail. The 317 assembly entries comprise 269 Game, 47 Init and one Debugger.
+
 ## Attachment event handler - 2026-12-22
 
 [Note 3783](WORKING_NOTES/3783-game-attachment-event-20261222.md) records the compiler-only C match for func_150D49C0 in generated_100810.c. All 5,733 converted functions and the complete US ROM match retail. The 318 assembly entries comprise 270 Game, 47 Init and one Debugger.

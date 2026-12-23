@@ -73,7 +73,38 @@ void func_150ED638(void *record, s32 first, s32 second) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED748.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150EEC84.s")
+extern OSContPad D_800BE748[];
+void func_151254F4(struct108 *, s32);
+void func_1517F488(s32, s32, s32, s32, s32, s32);
+
+/* Interaction state 37. Reset the actor and update its camera's player slot. */
+void func_150EEC84(s32 address) {
+    struct108 *camera;
+    struct127 *player;
+    s32 slot;
+
+    ((struct127 *)address)->unk5 = 3;
+    ((struct127 *)address)->unkE4 = 0;
+    ((struct127 *)address)->immune = 0xFF;
+    ((struct127 *)address)->pad328[0] = 0;
+    if (((struct127 *)address)->camera != NULL) {
+        camera = ((struct127 *)address)->camera;
+        slot = 0;
+        if (camera->unk23D == 3) {
+            slot = 1;
+        }
+        func_151254F4(camera, slot);
+        ((u8 *)((struct127 *)address)->unk31C)[0x78] = 0x29;
+        D_800BE748[slot].button &= ~0x10;
+        player = &D_800CC2D0[slot];
+        /* func_150054C4 stores the player index used for the actor pool here. */
+        player->pad2FC[0] |= 1U << camera->unk23D;
+        if (player->pad10A) {
+            func_1517F488(255, 0, 0, 180, 20, camera->unk23D);
+            player->pad10A = 0;
+        }
+    }
+}
 
 void func_151045E0(s32, s32, s32);
 void func_15052590(struct127 *actor);

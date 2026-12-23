@@ -1,0 +1,11 @@
+# Camera and player reset - 2026-12-22
+
+func_1504A730 indexes D_80086014 by interaction state. Slot 37 at 0x800860A8 is the only aligned pointer to func_150EEC84 in the retail image. No direct Game JAL was found. The second dispatcher func_15022998 accepts only states 4 and 27. The new definition uses the table's signed 32-bit address argument.
+
+The callback sets the actor state byte to 3, clears the halfword at +0xE4 and byte at +0x328, and sets immunity to 255 even without a camera. When a camera is present its initial player index of 3 selects slot 1. Other indices select slot 0. After func_151254F4 the callback reloads the actor extension, writes 0x29 at +0x78 and clears button bit 0x10 in that slot's OSContPad. It uses the camera's current index to set the player mask bit. A nonzero player byte at +0x10A triggers func_1517F488 before that byte is cleared.
+
+func_150054C4 initializes the index at +0x23D and uses it for the 26-entry actor pool. The unsigned shift assumes a valid player index. Tests varied the post-call index over 0 through 25. IDO emits 73 words, a 56-byte frame and six relocation bindings with no word guards. The guard CSV is unchanged.
+
+Raw and padded MIPS each passed 2,048 direct cases and 2,048 through the retail lookup and indirect call starting at 0x1504AB10. The fixture used controlled callees, changed the extension and camera index, checked both controller records and compared the complete actor, extension and both player records. SDK32 at -O0 and -O2 passed 65,536 cases per profile. Both caught changes to the slot condition, button mask and final call arguments. The full actor loop and the callees were outside the fixture.
+
+The frozen 541-slot inventory has 317 assembly entries covering 253,312 bytes with 182 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,734 converted functions matched with zero address drift. Of these, 4,007 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.
