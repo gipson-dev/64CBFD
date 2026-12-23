@@ -794,7 +794,7 @@ void func_1506CE6C(void) {
     func_1505A184(angle, speed, 0.0f, &horizontal, &vertical, &unused);
     vertical = -vertical;
     func_1506C460(yaw, horizontal, vertical, offset, 100, command, 0.0f, scale,
-                  (s32)origin, variant, flag);
+                  origin, variant, flag);
 }
 
 /* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506D2E8.s. */

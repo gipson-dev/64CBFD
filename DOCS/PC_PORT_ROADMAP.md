@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor launch interface - 2026-12-23
+
+[Note 3928](WORKING_NOTES/3928-game-actor-launch-abi-20261223.md) reconciles all six calls to func_1506C460 and records 642 launch tests per image. The launcher remains in assembly. All 5,874 converted functions and the US ROM still match retail.
+
 ## Animation launch angles - 2026-12-23
 
 [Note 3927](WORKING_NOTES/3927-game-animation-launch-angles-20261223.md) covers func_1506CE6C, animation event 11 and the command 61 fallback. All 5,874 converted functions and the US ROM match retail. Assembly remaining includes 129 Game, 47 Init and one Debugger routine.

@@ -1,4 +1,6 @@
 #include <ultra64.h>
+#include "game/actor_launch.h"
+
 extern s32 D_800BE9E4;
 extern u16 D_800D9910;
 
@@ -179,7 +181,6 @@ extern void func_150535F4(RideActor *);
 extern f32 fabsf(f32);
 #pragma intrinsic (fabsf)
 
-extern RideActor *func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
 extern s32 func_1508855C(s32);
 extern s32 func_1508868C(u8 *);
 extern void func_150885EC(s32, s32);
@@ -189,7 +190,7 @@ void func_150D7790(RideActor *actor, s32 command) {
     s32 alternate = 0;
     s32 source;
     s32 duration;
-    RideActor *spawned;
+    struct127 *spawned;
 
     if (actor->control != NULL && *(s8 *)(actor->control + 0x1AE) <= 0) {
         return;
@@ -211,10 +212,10 @@ void func_150D7790(RideActor *actor, s32 command) {
         spawned = func_1506C460(actor->angle, 310.0f, 0.0f, 0.0f, duration, 13,
                                 0.0f, 1.0f, 0, 1, !alternate);
         if (spawned != NULL) {
-            spawned->player = D_800C3E78 + 1;
+            spawned->unk124 = D_800C3E78 + 1;
         }
         if (spawned != NULL && duration != 30) {
-            *((s8 *)spawned + 0x221) = -1;
+            spawned->unk221 = -1;
             source = func_1508855C((s32)actor);
             if (source != -1) {
                 /* Reuse the command slot for the destination record index. */

@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "structs.h"
+#include "game/actor_launch.h"
 
 extern struct127 D_800CC2D0[];
 void func_150836CC(struct127 *arg0, s32 arg1);
@@ -216,7 +217,6 @@ s32 func_15063E84(struct127 *actor, u16 clip, u16 options, s32 command, u32 flag
 
 extern f32 D_80099790, D_80099794, D_80099798, D_8009979C;
 f32 func_150484A0(f32, f32);
-void func_1506C460(f32, f32, f32, f32, s32, s32, f32, f32, s32, s32, s32);
 void func_1505A184(u16, f32, f32, f32 *, f32 *, f32 *);
 
 #define AIM_FIELD(offset) (*(f32 *)((u8 *)actor->unk31C + (offset)))
@@ -264,7 +264,7 @@ void func_15063FA0(struct127 *actor, s32 mode) {
     }
     func_1505A184((s16)(pitch * D_8009979C), speed, 0.0f, &vx, &vz, &vy);
     vz = -vz;
-    func_1506C460(yaw, vx, vz, 0.0f, 100, mode, 0.0f, 0.5f, (s32)&origin, 1, 1);
+    func_1506C460(yaw, vx, vz, 0.0f, 100, mode, 0.0f, 0.5f, &origin, 1, 1);
 }
 
 #undef AIM_FIELD
