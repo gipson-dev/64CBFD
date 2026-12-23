@@ -6,9 +6,14 @@ void func_151494E0(s32, u8);
 
 
 typedef struct {
-    u8 retained00[0x3B];
+    u32 active;
+    u8 retained04[0x37];
     u8 identity;
-    u8 retained3C[0x2F0];
+    u8 retained3C[0x38];
+    u8 state;
+    u8 retained75[0x15F];
+    u8 *matrices;
+    u8 retained1D8[0x154];
 } MaskEffectOwner1E73B0;
 typedef struct {
     u8 field0;
@@ -1208,7 +1213,116 @@ s32 func_151BD7F4(u8 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BD828.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E73B0/func_151BDD8C.s")
+typedef struct {
+    u8 reserved00[0x34];
+    struct17 start, end;
+    u8 reserved4C[0xC];
+    u32 flags;
+} PairedEffect;
+
+typedef struct {
+    u8 reserved00[0x48];
+    f32 size, length;
+    u8 reserved50[8];
+    u8 flags;
+} PairedPrimary;
+
+typedef struct {
+    u32 reserved00;
+    f32 scale;
+} PairedSecondary;
+
+typedef struct {
+    MaskEffectOwner1E73B0 *owner;
+    u8 identity;
+    PairedEffect *primary[2], *secondary[2];
+} PairedAttachments;
+
+extern struct17 D_800AA778, D_800AA784, D_800AA790, D_800AA79C;
+extern u16 **D_800BE728;
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+
+/* Callback 64 tracks both attachment pairs. Expire the record if its owner slot was reused. */
+void func_151BDD8C(struct260 *record) {
+    PairedEffect *effect;
+    MaskEffectOwner1E73B0 *owner;
+    struct17 starts[2], ends[2];
+    u8 *matrix;
+    struct17 *inputs[4], *outputs[4];
+    u8 i, j, k;
+    PairedSecondary *secondary;
+    s32 index;
+    PairedAttachments *pair;
+
+    pair = (PairedAttachments *)((u8 *)record + 0x28);
+    owner = pair->owner;
+    if (!owner->active || owner->identity != pair->identity) {
+        record->unkE = -1;
+        return;
+    }
+    if (owner->matrices && (owner->state & 15) != 15) {
+        inputs[0] = &D_800AA778;
+        inputs[1] = &D_800AA784;
+        inputs[2] = &D_800AA790;
+        inputs[3] = &D_800AA79C;
+        outputs[0] = &starts[0];
+        outputs[1] = &starts[1];
+        outputs[2] = &ends[0];
+        outputs[3] = &ends[1];
+        matrix = owner->matrices + 0x40;
+        func_15145EA4(inputs, outputs, matrix, 4);
+        for (i = 0; i < 2; i++) {
+            if (pair->primary[i]) {
+                PairedPrimary *active;
+                effect = pair->primary[i];
+                active = (PairedPrimary *)((u8 *)effect + 0x110);
+                active->flags |= 1;
+                effect->start = starts[i];
+                effect->end = ends[i];
+            }
+            if (pair->secondary[i]) {
+                PairedEffect *child = pair->secondary[i];
+                child->flags |= 2;
+                child->flags &= ~4;
+                child->start = starts[i];
+                child->end = ends[i];
+            }
+        }
+    } else {
+        for (j = 0; j < 2; j++) {
+            if (pair->primary[j]) {
+                PairedPrimary *inactive = (PairedPrimary *)((u8 *)pair->primary[j] + 0x110);
+                inactive->flags &= ~1;
+            }
+            if (pair->secondary[j]) {
+                pair->secondary[j]->flags &= ~2;
+            }
+        }
+    }
+    index = owner - D_800CC2D0;
+    if (index < 4) {
+        for (k = 0; k < 2; k++) {
+            if (pair->primary[k]) {
+                PairedPrimary *primary = (PairedPrimary *)((u8 *)pair->primary[k] + 0x110);
+                if (*D_800BE728[(u8)index] & 0x8000) {
+                    primary->size = 6.0f;
+                    primary->length = 21.0f;
+                } else {
+                    primary->size = 3.0f;
+                    primary->length = 8.0f;
+                }
+            }
+            if (pair->secondary[k]) {
+                secondary = (PairedSecondary *)((u8 *)pair->secondary[k] + 0x170);
+                if (*D_800BE728[(u8)index] & 0x8000) {
+                    secondary->scale = 1.5f;
+                } else {
+                    secondary->scale = 1.0f;
+                }
+            }
+        }
+    }
+}
 
 typedef struct {
     s32 value;
