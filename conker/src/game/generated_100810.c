@@ -23,7 +23,7 @@ typedef struct {
     u8 identity, active, reserved06[2];
     s32 attachment;
     u8 *first, *second;
-    f32 width, height;
+    f32 width, targetWidth;
 } LinkedPair150D3360;
 
 typedef struct {
@@ -83,7 +83,7 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
     request.flags = 0x12;
     request.callback = 15;
     request.active = 1;
-    initial.width = initial.height = 20.0f;
+    initial.width = initial.targetWidth = 20.0f;
     initial.active = 1;
     initial.second = initial.first = NULL;
     initial.actor = (struct127 *)actor;
@@ -223,7 +223,135 @@ void func_150D3360(u8 *actor, u8 slot, s32 context) {
 }
 #undef LINK_SOUND
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D3A68.s")
+extern s32 D_800BE9E4;
+extern struct127 D_800CC2D0[];
+extern s8 **D_800BE728;
+extern f32 D_800A0A04, D_800A0A08, D_800A0A0C;
+extern f32 D_800A5480[];
+f32 func_15143E64(f32 *);
+s32 func_1515C0F8(void *, f32 **);
+void func_150D4D58(struct17 *, f32 *, f32, u8, s32);
+
+typedef struct {
+    struct17 position;
+    f32 distance, scale;
+} LinkSample150D3A68;
+
+typedef struct {
+    u8 reserved00, context, reserved02[10], slot, reserved0D[3];
+    struct17 lower;
+    u16 timer, flags;
+    u8 reserved20[5], capacity, reserved26[6];
+    s8 count, head, tail;
+    u8 reserved2F[0x65];
+    LinkSample150D3A68 *samples;
+    LinkedPair150D3360 *links;
+} LinkTrail150D3A68;
+
+/* Slot 13 of D_8008A23C. Track the attachment and feed the trail ring.
+ * The linked sound callback reads the same three activity states. */
+s32 func_150D3A68(u8 *raw) {
+#define TRAIL ((LinkTrail150D3A68 *)raw)
+    LinkedPair150D3360 *links = TRAIL->links;
+    LinkSample150D3A68 *samples = TRAIL->samples;
+    struct127 *actor = links->actor;
+    u8 *attachment = (u8 *)links->attachment;
+    struct17 previous, delta;
+    f32 distance;
+    struct17 upper;
+    LinkSample150D3A68 *sample;
+    u8 previousState;
+    f32 *extra;
+    u8 index;
+    f32 *motion;
+
+    if (!actor->interaction_state || actor->unique_id != links->identity) return 0;
+    if (D_800BE9E4 > 0) {
+        previous = TRAIL->lower;
+        switch (func_150D4AE0(&TRAIL->lower, &upper, actor, attachment)) {
+            case 0:
+                if (links->first) *(u32 *)(links->first + 0x58) &= ~2;
+                if (links->second) *(u32 *)(links->second + 0x58) &= ~2;
+                TRAIL->flags &= ~4;
+                return 1;
+            case 1:
+                if (!(TRAIL->flags & 4)) previous = TRAIL->lower;
+                TRAIL->flags |= 4;
+                if (links->first) {
+                    *(struct17 *)(links->first + 0x34) = TRAIL->lower;
+                    *(struct17 *)(links->first + 0x40) = upper;
+                    *(u32 *)(links->first + 0x58) &= ~4;
+                    *(u32 *)(links->first + 0x58) |= 2;
+                }
+                if (links->second) {
+                    *(struct17 *)(links->second + 0x34) = TRAIL->lower;
+                    *(struct17 *)(links->second + 0x40) = upper;
+                    *(u32 *)(links->second + 0x58) &= ~4;
+                    *(u32 *)(links->second + 0x58) |= 2;
+                }
+                break;
+            case 2:
+                if (!(TRAIL->flags & 4)) previous = TRAIL->lower;
+                TRAIL->flags |= 4;
+                if (links->first) *(u32 *)(links->first + 0x58) &= ~2;
+                if (links->second) *(u32 *)(links->second + 0x58) &= ~2;
+                break;
+        }
+        delta.unk0 = TRAIL->lower.unk0 - previous.unk0;
+        delta.unk4 = TRAIL->lower.unk4 - previous.unk4;
+        delta.unk8 = TRAIL->lower.unk8 - previous.unk8;
+        distance = func_15143E64(&delta.unk0);
+        sample = &samples[TRAIL->tail];
+        sample->position = TRAIL->lower;
+        sample->distance = distance;
+        sample->scale = 100.0f;
+        TRAIL->tail++;
+        if (TRAIL->tail == TRAIL->capacity) TRAIL->tail = 0;
+        TRAIL->count++;
+        if (TRAIL->tail == TRAIL->head) {
+            TRAIL->head++;
+            if (TRAIL->head == TRAIL->capacity) TRAIL->head = 0;
+            TRAIL->count--;
+        }
+
+        if (actor->unk31C) {
+            extra = links->second ? (f32 *)(links->second + 0x170) : NULL;
+            previousState = links->active;
+            if (*((u8 *)actor->unk31C + 0x84)) {
+                if (actor->unk44 > 6.0f) links->active = 0;
+                else if (actor->unk44 > 3.0f) links->active = 1;
+                else links->active = 2;
+            } else {
+                index = actor - D_800CC2D0;
+                if (index >= 4) links->active = 1;
+                else if (D_800BE728[index][3] > 20) links->active = 0;
+                else if (D_800BE728[index][3] < -20) links->active = 2;
+                else links->active = 1;
+            }
+
+            if (links->active == 0) {
+                if (extra) extra[1] = D_800A0A04;
+                links->targetWidth = 50.0f;
+                if (previousState != links->active) {
+                    if (!func_1515C0F8(actor, &motion)) motion = D_800A5480;
+                    func_150D4D58(&TRAIL->lower, motion, actor->unk40, TRAIL->slot, TRAIL->context);
+                }
+            } else if (links->active == 2) {
+                if (extra) extra[1] = D_800A0A08;
+                links->targetWidth = 10.0f;
+                if (previousState != links->active) {
+                    /* Retail checks this transition without spawning an effect. */
+                }
+            } else {
+                links->targetWidth = 20.0f;
+                if (extra) extra[1] = 1.0f;
+            }
+        }
+    }
+    links->width += (links->targetWidth - links->width) * D_800A0A0C;
+    return 1;
+}
+#undef TRAIL
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D3FD4.s")
 
@@ -324,7 +452,6 @@ void func_150D4C2C(u8 *actor) {
     }
 }
 
-extern s32 D_800BE9E4;
 extern s32 D_800A09C0[];
 extern f32 D_800A0A14;
 s32 func_150ADA20(void);

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Linked billboard trail update - 2026-12-23
+
+[Note 3915](WORKING_NOTES/3915-game-linked-trail-update-20261223.md) covers the guarded C match of func_150D3A68. All 5,860 converted functions and the full US ROM match retail. Assembly remaining includes 143 Game, 47 Init and one Debugger routine.
+
 ## Linked billboard sound callback - 2026-12-23
 
 [Note 3914](WORKING_NOTES/3914-game-linked-sound-callback-20261223.md) covers the guarded C match of func_150D5124 and its indirect mixer call. All 5,859 converted functions and the full US ROM match retail. Assembly remaining includes 144 Game, 47 Init and one Debugger routine.
