@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Scaled ray intersection - 2026-12-22
+
+[Note 3806](WORKING_NOTES/3806-game-scaled-ray-20261222.md) records the guarded C match for func_15081C20 and removal of all 14 guards from func_15084C30 in game/generated_AEB40.c. All 5,756 converted functions and the complete US ROM match retail. The 295 assembly entries comprise 247 Game, 47 Init and one Debugger.
+
 ## Radial range emission - 2026-12-22
 
 [Note 3805](WORKING_NOTES/3805-game-radial-range-20261222.md) records the compiler-only C match for func_1514C678 in game/generated_176A00.c. All 5,755 converted functions and the complete US ROM match retail. The 296 assembly entries comprise 248 Game, 47 Init and one Debugger.

@@ -2475,20 +2475,6 @@ generated_C1D70,func_15095060,0x078,0x3C010000,0xA06B0009,R_MIPS_HI16:D_800D2C90
 generated_C1D70,func_15095060,0x07C,0xA02D000A,0x908C0004,R_MIPS_LO16:D_800D2C90,-,Load the final byte through retail's t4 lifetime,,,false
 generated_C1D70,func_15095060,0x080,0x03E00008,0xA06C000A,-,-,Store the final byte before returning,,,false
 generated_C1D70,func_15095060,0x084,0x00000000,0x03E00008,-,-,Restore retail's return after the packed descriptor stores,0x00000000,-,false
-generated_AEB40,func_15084C30,0x008,0x00802825,0x00802825,-,-,Omit IDO's unnecessary incoming-object register copy,,,true
-generated_AEB40,func_15084C30,0x00C,0x90AE0004,0x908E0004,-,-,Read the type byte directly from the incoming object,,,false
-generated_AEB40,func_15084C30,0x01C,0x8CA402D0,0x8C8302D0,-,-,Load the linked record through retail's v1 lifetime,,,false
-generated_AEB40,func_15084C30,0x024,0xAFA4001C,0xAFA3001C,-,-,Spill the linked record from v1 across the random call,,,false
-generated_AEB40,func_15084C30,0x028,0x8FA4001C,0x8FA3001C,-,-,Reload the linked record through v1,,,false
-generated_AEB40,func_15084C30,0x030,0xC4840018,0xC4640018,-,-,Read the divisor float through the retained record pointer,,,false
-generated_AEB40,func_15084C30,0x044,0x00001810,0x0000C810,-,-,Keep the unsigned remainder in retail's t9 lifetime,,,false
-generated_AEB40,func_15084C30,0x048,0x44834000,0x44994000,-,-,Move the unsigned remainder from t9 into f8,,,false
-generated_AEB40,func_15084C30,0x058,0x468042A0,0x46804020,-,-,Convert the unsigned remainder through retail's f0 result,,,false
-generated_AEB40,func_15084C30,0x05C,0x04630005,0x07230005,-,-,Test the sign of retail's t9 remainder,,,false
-generated_AEB40,func_15084C30,0x060,0xE48A0008,0xE4600008,-,-,Store the nonnegative f0 result through the retained record pointer,,,false
-generated_AEB40,func_15084C30,0x064,0x44818000,0x44815000,-,-,Load the unsigned conversion correction into retail's f10,,,false
-generated_AEB40,func_15084C30,0x06C,0x46105280,0x460A0000,-,-,Apply the unsigned conversion correction to f0,,,false
-generated_AEB40,func_15084C30,0x070,0xE48A0008,0xE4600008,-,-,Store the corrected f0 result through the retained record pointer,,,false
 generated_179F30,func_1514DAA4,0x028,0xAFA70028,0x24060008,-,-,Load the payload size before the allocator call,,,false
 generated_179F30,func_1514DAA4,0x030,0x24060008,0xAFA70028,-,-,Spill the retained object in the allocator delay slot,,,false
 generated_179F30,func_1514EBA4,0x04C,0xAC600014,0x8FB80020,-,-,Load the retained payload before clearing the node links,,,false
@@ -93531,3 +93517,15 @@ game_2062D0,func_151DC034,0x1F4,0xA3AC0096,0xA3A90096,-,-,Normalize particle fla
 game_2062D0,func_151DC034,0x1F8,0xA7AF0098,0xA7B90098,-,-,Normalize particle flag and callback constant schedule and temporary registers,,,false
 game_2062D0,func_151DC034,0x210,0xAFB90014,0xAFAA0014,-,-,Normalize particle flag and callback constant schedule and temporary registers,,,false
 game_2062D0,func_151DC034,0x218,0xAFA90010,0xAFB80010,-,-,Normalize particle flag and callback constant schedule and temporary registers,,,false
+generated_AEB40,func_15081C20,0x02C,0x8FAF0084,0x8FAF0084,-,-,Schedule scaled ray inputs and preserve the conversion delay,,,true
+generated_AEB40,func_15081C20,0x030,0x00802825,0x00802825,-,-,Schedule scaled ray inputs and preserve the conversion delay,,,true
+generated_AEB40,func_15081C20,0x040,0x00003025,0x00003025,-,-,Schedule scaled ray inputs and preserve the conversion delay,,,true
+generated_AEB40,func_15081C20,0x044,0x448E4000,0x448E4000,-,-,Schedule scaled ray inputs and preserve the conversion delay,0x00000000,-,false
+generated_AEB40,func_15081C20,0x048,0x00003825,0x00003825,-,-,Schedule scaled ray inputs and preserve the conversion delay,,,true
+generated_AEB40,func_15081C20,0x064,0xC60000DC,0xC60000DC,-,-,Schedule scaled ray inputs and preserve the conversion delay,0x8FAF0084,-,false
+generated_AEB40,func_15081C20,0x068,0xE7A40048,0xE7A40048,-,-,Schedule scaled ray inputs and preserve the conversion delay,0xC6280000,-,false
+generated_AEB40,func_15081C20,0x06C,0xC6280000,0x00802825,-,-,Schedule scaled ray inputs and preserve the conversion delay,0x00003025,-,false
+generated_AEB40,func_15081C20,0x074,0xC6260004,0xC6260004,-,-,Schedule scaled ray inputs and preserve the conversion delay,0x00003825,-,false
+generated_AEB40,func_15081C20,0x134,0x02002025,0x02002025,-,-,Schedule the first distance vector after restoring hit heights,,,true
+generated_AEB40,func_15081C20,0x14C,0xC6280000,0xC6440000,-,-,Schedule the first distance vector after restoring hit heights,,,false
+generated_AEB40,func_15081C20,0x150,0xC6440000,0xC6280000,-,-,Schedule the first distance vector after restoring hit heights,0x02002025,-,false
