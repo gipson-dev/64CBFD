@@ -1,5 +1,9 @@
 # Update Log
 
+## Attachment trace - 2026-12-22
+
+[Note 3767](WORKING_NOTES/3767-game-attachment-trace-20261222.md) records the guarded C match for func_151D57F8 in generated_200930.c. All 5,715 converted functions and the complete US ROM match retail. The 336 assembly entries comprise 288 Game, 47 Init and one Debugger.
+
 ## Attachment frame - 2026-12-22
 
 [Note 3766](WORKING_NOTES/3766-game-attachment-frame-20261222.md) records the guarded C match for func_151D5A18 in generated_200930.c. All 5,714 converted functions and the complete US ROM match retail. The 337 assembly entries comprise 289 Game, 47 Init and one Debugger.

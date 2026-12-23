@@ -2507,7 +2507,7 @@ finish_command:
     return requestedClip;
 }
 
-void func_151D57F8(struct127 *, s32);
+void func_151D57F8(struct127 *, u8);
 s32 func_15081E78(u8 *, void *, s32);
 s32 func_150FFCC8(struct127 *, vertex *, struct17 *, struct17 *, struct17 *);
 void func_150FFD84(vertex *, struct17 *, u8, s32);

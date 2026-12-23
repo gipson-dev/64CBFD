@@ -93300,3 +93300,12 @@ generated_200930,func_151D5A18,0x088,0xC4220000,0xC44E0000,R_MIPS_LO16:D_800AB24
 generated_200930,func_151D5A18,0x0B4,0x45020010,0x45020011,-,-,Preserve matrix and fallback branch destinations,,,false
 generated_200930,func_151D5A18,0x0EC,0x10000004,0x00000000,-,-,Keep multiply bubble and duplicate common offset load in branch delay slot,,,false
 generated_200930,func_151D5A18,0x0F0,0x00000000,0x10000005,-,-,Keep multiply bubble and duplicate common offset load in branch delay slot,0x3C014208,-,false
+generated_200930,func_151D57F8,0x0B4,0x27A900A0,0x27A900A0,-,-,Hoist delta address before fallback tests,0x27A4005C,-,false
+generated_200930,func_151D57F8,0x148,0x1120002E,0x1120002D,-,-,Keep inactive branch targeting cleanup after address hoist,,,false
+generated_200930,func_151D57F8,0x158,0x27A4005C,0x27A4005C,-,-,Remove late copy of hoisted delta address,,,true
+generated_200930,func_151D57F8,0x15C,0x46043281,0x00802825,-,-,Schedule independent normalization arguments and vector loads,,,false
+generated_200930,func_151D57F8,0x160,0xC7A400B4,0x46043281,-,-,Schedule independent normalization arguments and vector loads,,,false
+generated_200930,func_151D57F8,0x164,0x00802825,0xC7A400B4,-,-,Schedule independent normalization arguments and vector loads,,,false
+generated_200930,func_151D57F8,0x16C,0xE7AA005C,0x00003825,-,-,Schedule independent normalization arguments and vector loads,,,false
+generated_200930,func_151D57F8,0x170,0x8E0A031C,0xE7AA005C,-,-,Schedule independent normalization arguments and vector loads,,,false
+generated_200930,func_151D57F8,0x174,0x00003825,0x8E0A031C,-,-,Schedule independent normalization arguments and vector loads,,,false

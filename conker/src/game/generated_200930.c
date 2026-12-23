@@ -403,7 +403,64 @@ void func_151D5714(struct127 *actor, f32 *first, f32 *second, s32 joint,
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D57F8.s")
+extern struct17 *D_8008FC8C[2];
+extern u8 *D_8008FC94[2];
+extern const f32 D_800AB238;
+extern const f32 D_800AB23C;
+void func_151D5A18(struct127 *, vertex *, struct17 *, struct17 *, struct17 *, struct17 *, u8);
+void func_151D5174(struct127 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
+                   struct17 *, struct17 **, struct17 **, struct17 *);
+s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
+void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
+void func_150636A4(u8 *);
+
+typedef struct {
+    u8 pad[0xB0];
+    struct127 *target;
+    f32 distance;
+    struct17 end;
+    u8 reserved[0x45];
+    u8 collided;
+} AttachmentTrace200930;
+
+/* Trace from the attachment toward the projected endpoint, then update the target. */
+void func_151D57F8(struct127 *actor, u8 side) {
+    union { vertex position; struct17 point; } origin;
+    struct17 direction, up, right;
+    struct17 hit, normal;
+    struct17 *start;
+    struct17 *axis;
+    struct17 delta;
+    f32 length;
+    f32 reach;
+
+    func_151D5A18(actor, &origin.position, &direction, &up, &right, D_8008FC8C[side], *D_8008FC94[side]);
+    func_151D5174(actor, &origin.point, &direction, &up, &right, &hit, &normal, &start, &axis, NULL);
+#define TRACE ((AttachmentTrace200930 *)actor->unk31C)
+    TRACE->collided = 1;
+    if (start == NULL) {
+        start = &origin.point;
+    }
+    if (axis == NULL) {
+        axis = &direction;
+    }
+    reach = D_800AB238;
+    TRACE->end.unk0 = start->unk0 + axis->unk0 * reach;
+    TRACE->end.unk4 = start->unk4 + axis->unk4 * reach;
+    TRACE->end.unk8 = start->unk8 + axis->unk8 * reach;
+    if (TRACE->collided) {
+        delta.unk0 = TRACE->end.unk0 - origin.point.unk0;
+        delta.unk4 = TRACE->end.unk4 - origin.point.unk4;
+        delta.unk8 = TRACE->end.unk8 - origin.point.unk8;
+        if (func_15145128(&delta, &delta, &length, NULL)) {
+            func_15081690((u8 *)actor, origin.point.unk0, origin.point.unk4, origin.point.unk8,
+                          delta.unk0, delta.unk4, delta.unk8, &TRACE->target,
+                          length * D_800AB23C, 0, 0, 0, -1, 0, 0);
+        }
+    }
+#undef TRACE
+    func_150636A4((u8 *)actor);
+}
 
 extern const f32 D_800AB240;
 extern const f32 D_800AB244;
