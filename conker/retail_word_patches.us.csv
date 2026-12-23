@@ -93648,3 +93648,21 @@ generated_1EF500,func_151C36D8,0x3F4,0xAFAF0014,0xAFB90014,-,-,Normalize particl
 generated_1EF500,func_151C36D8,0x3F8,0xAFA80010,0xAFAE0010,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C36D8,0x414,0xAFB90024,0xAFA90024,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
 generated_1EF500,func_151C36D8,0x41C,0xAFB80028,0xAFAA0028,-,-,Normalize particle temporary registers and independent channel and request scheduling,,,false
+generated_1EF500,func_151C2734,0x0E8,0x30590007,0x3C040000,-,R_MIPS_HI16:D_800DBFF0,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x0EC,0x3C0A0000,0x30590007,R_MIPS_HI16:D_8008FBE8,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x0F0,0x254A0000,0x3C0A0000,R_MIPS_LO16:D_8008FBE8,R_MIPS_HI16:D_8008FBE8,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x0F4,0x00194880,0x254A0000,-,R_MIPS_LO16:D_8008FBE8,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x0F8,0x012A3821,0x00194880,-,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x0FC,0x94E60002,0x012A3821,-,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x100,0x3C040000,0x94E60002,R_MIPS_HI16:D_800DBFF0,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x108,0x44862000,0xC6340034,-,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x10C,0xC6340034,0x44862000,-,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
+generated_1EF500,func_151C2734,0x200,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAA38,Bind compact flyby cone literal to retail 0.9f,,,false
+generated_1EF500,func_151C2734,0x204,0xC4260000,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAA38,Bind compact flyby cone literal to retail 0.9f,,,false
+generated_1EF500,func_151C2734,0x28C,0xAFB800AC,0xAFB800A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
+generated_1EF500,func_151C2734,0x2B4,0x27AD00AC,0x27AD00A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
+generated_1EF500,func_151C2734,0x2B8,0x27AE00A8,0x27AE00A4,-,-,Place flyby pan and volume output slots four bytes lower,,,false
+generated_1EF500,func_151C2734,0x308,0x8FA600AC,0x8FA600A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
+generated_1EF500,func_151C2734,0x30C,0x8FA200AC,0x8FA200A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
+generated_1EF500,func_151C2734,0x354,0x8FA600AC,0x8FA600A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
+generated_1EF500,func_151C436C,0x020,0xC4340004,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAA7C,Keep smoothing literal bound to D_800AAA7C after compact flyby literal insertion,,,false

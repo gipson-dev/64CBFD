@@ -100,8 +100,8 @@ typedef struct {
     f32 speed;
     s8 callback;
     u8 reserved9D;
-    s16 timer;
-    u8 selected, state, reservedA2[2];
+    u16 soundHandle;
+    u8 flybyEnabled, listenerIndex, reservedA2[2];
     s32 type;
     s8 filter;
     u8 reservedA9[3];
@@ -159,9 +159,9 @@ void *func_151C229C(void *origin, vertex *axis, void *end, vertex *normal, u8 un
     setup.filter = filter;
     setup.callback = callback;
     setup.type = type;
-    setup.selected = (((u32)func_150ADA20() & 255) < chance) ? 1 : 0;
-    setup.timer = 0;
-    setup.state = 0;
+    setup.flybyEnabled = (((u32)func_150ADA20() & 255) < chance) ? 1 : 0;
+    setup.soundHandle = 0;
+    setup.listenerIndex = 0;
 
     if (end && normal) {
         if (!haveNormal) {
@@ -253,7 +253,92 @@ void *func_151C229C(void *origin, vertex *axis, void *end, vertex *normal, u8 un
     return created;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2734.s")
+typedef struct {
+    u16 sound, lead;
+} FlybySound;
+
+extern s32 D_800BE9E4;
+extern f32 D_800BE9A4;
+extern struct108 *D_800DBFF0;
+extern s32 D_80082FA0;
+extern FlybySound D_8008FBE8[];
+s32 func_1000F3D0(u16);
+u16 func_10010F30(s32, u16, u8, s16, u8);
+void func_1000F85C(u16, s16, s32);
+s32 func_1000A420(s32, s32, s32, f32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *);
+f32 sqrtf(f32);
+
+/* Projectile update callback (slot 22). Keep a playing flyby tied to the
+ * first listener that was in range and ahead of the projectile. */
+s32 func_151C2734(u8 *projectile) {
+    s8 active = 1;
+    ProjectileSetup *motion = (ProjectileSetup *)(projectile + 0x110);
+    struct108 *listener;
+    s32 sound;
+    s32 i;
+    FlybySound *sample;
+    f32 dx, dy, dz, along;
+    s32 pan, volume;
+
+    func_151C436C(projectile, (SmoothedPosition *)motion, D_800BE9E4);
+    if (!func_151C43E0(projectile, (ProjectileMotion151C43E0 *)motion, D_800BE9A4)) {
+        active = 0;
+    }
+    func_151C4510(projectile, (f32 *)motion, D_800BE9A4);
+    if (!func_151C455C(projectile, (Effect1EF500 *)motion, D_800BE9A4)) {
+        active = 0;
+    }
+
+    if (motion->flybyEnabled && active == 1) {
+        sound = 0;
+        listener = NULL;
+        if (!motion->soundHandle) {
+            sample = &D_8008FBE8[func_150ADA20() & 7];
+            for (i = 0; i <= D_80082FA0; i++) {
+                listener = &D_800DBFF0[i];
+                dx = listener->unk2F8 - *(f32 *)(projectile + 0x34);
+                dy = listener->unk2FC - *(f32 *)(projectile + 0x38);
+                dz = listener->unk300 - *(f32 *)(projectile + 0x3C);
+                along = motion->direction.x * dx + dy * motion->direction.y + dz * motion->direction.z;
+                if (along < (u32)sample->lead * motion->speed && (sample->lead - 10) * motion->speed < along) {
+                    /* Reuse the X delta for the full distance after projection. */
+                    dx = sqrtf(dx * dx + dy * dy + dz * dz);
+                    if (dx != 0.0f && dx < motion->remaining * motion->speed) {
+                        along /= dx;
+                        if (along > 0.9f) {
+                            sound = sample->sound;
+                            motion->listenerIndex = i;
+                            break;
+                        }
+                    }
+                }
+                listener = NULL;
+            }
+        } else if (func_1000F3D0(motion->soundHandle)) {
+            listener = &D_800DBFF0[motion->listenerIndex];
+        } else {
+            motion->flybyEnabled = 0;
+        }
+
+        if (listener) {
+            pan = 64;
+            func_1000A420(*(f32 *)(projectile + 0x34) - listener->unk2F8,
+                          *(f32 *)(projectile + 0x38) - listener->unk2FC,
+                          *(f32 *)(projectile + 0x3C) - listener->unk300, listener->unk380,
+                          *(f32 *)(projectile + 0x34) - listener->unk2F8,
+                          *(f32 *)(projectile + 0x38) - listener->unk2FC,
+                          *(f32 *)(projectile + 0x3C) - listener->unk300, 10000, 9999,
+                          &pan, &volume, NULL);
+            if (sound) {
+                motion->soundHandle = func_10010F30(sound, 26000, pan & 127, 0, pan & 128);
+            } else {
+                func_1000F85C(motion->soundHandle, 4, pan & 127);
+                func_1000F85C(motion->soundHandle, 256, pan & 128);
+            }
+        }
+    }
+    return active;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2AD0.s")
 

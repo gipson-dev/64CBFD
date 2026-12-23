@@ -1,5 +1,9 @@
 # Update Log
 
+## Projectile update and flyby audio - 2026-12-23
+
+[Note 3825](WORKING_NOTES/3825-game-actor-flyby-20261223.md) records the recovery of func_151C2734 and its listener selection, playback and removal checks. All 5,774 converted functions and the complete US ROM match retail. Assembly remaining includes 229 Game, 47 Init and one Debugger routine.
+
 ## Projectile creation and initial update - 2026-12-23
 
 [Note 3824](WORKING_NOTES/3824-game-actor-projectile-20261223.md) records the recovery of func_151C229C with its full creation and cleanup paths and no new guards. All 5,773 converted functions and the complete US ROM match retail. Assembly remaining includes 230 Game, 47 Init and one Debugger routine.
