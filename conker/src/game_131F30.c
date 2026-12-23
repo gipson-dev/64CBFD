@@ -358,8 +358,7 @@ extern MapBurstIDs131F30 D_800A23A4;
 extern MapBurstScales131F30 D_800A23A8;
 extern f32 D_800A23C0, D_800A23C4, D_800A23C8, D_800A23CC, D_800A23D0;
 extern f32 D_800A23D4, D_800A23D8, D_800A23DC, D_800A23E0, D_800A23E4, D_800A23E8;
-void *func_15102920(f32, u8, MapBurstSurface131F30 *, MapParticlePoint131F30 *,
-    s32, s32, s32, u32, u8, s32);
+void *func_15102920(f32, u8, void *, struct17 *, s16, u8, u8, u32, u8, s32);
 void func_151C329C(MapParticlePoint131F30 *, s32, s32);
 void *func_15151D6C(MapBurstPacket131F30 *, MapBurstIDs131F30 *, MapBurstScales131F30 *, s32, u8, s32);
 
@@ -376,7 +375,7 @@ void func_1510558C(MapBurstRecord131F30 *record) {
     firstRandom = (u32)func_150ADA20();
     emitter = &record->emitter;
     func_15102920(randomValue * 25.0f + 15.0f, (u8)(firstRandom % 56 + 200),
-        &emitter->surface, &emitter->position, (u32)func_150ADA20() % 81 + 50,
+        &emitter->surface, (struct17 *)&emitter->position, (u32)func_150ADA20() % 81 + 50,
         1, 1, emitter->tag, ((u8 *)record)[0xC], ((u8 *)record)[1]);
     if ((emitter->tag & 31) == 9) {
         if (func_150ADA68() < D_800A23C0) {

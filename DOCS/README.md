@@ -1,5 +1,9 @@
 # Documentation
 
+## Surface sprite emission - 2026-12-23
+
+[Note 3829](WORKING_NOTES/3829-game-surface-sprite-20261223.md) records the recovery of func_15102920 without guards and closes the last assembly slot in generated_12FDD0.c. All 5,778 converted functions and the complete US ROM match retail. Assembly remaining includes 225 Game, 47 Init and one Debugger routine.
+
 ## Projectile trace and fallback direction - 2026-12-23
 
 [Note 3828](WORKING_NOTES/3828-game-actor-trace-20261223.md) records the recovery of func_151C4B0C and closes the last assembly slot in generated_1EF500.c. All 5,777 converted functions and the complete US ROM match retail. Assembly remaining includes 226 Game, 47 Init and one Debugger routine.

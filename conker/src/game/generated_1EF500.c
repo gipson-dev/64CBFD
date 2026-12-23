@@ -548,7 +548,7 @@ struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u
 
 extern f32 D_800AAA3C, D_800AAA40, D_800DCA24;
 extern u8 D_800DCA20;
-void *func_15102920(f32, u8, void *, struct17 *, s32, s32, s32, u32, u8, s32);
+void *func_15102920(f32, u8, void *, struct17 *, s16, u8, u8, u32, u8, s32);
 
 typedef struct {
     u8 pad00[0x30];

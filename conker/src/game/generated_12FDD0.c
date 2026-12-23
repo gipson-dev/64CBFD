@@ -1,15 +1,96 @@
 #include <ultra64.h>
 #include "structs.h"
 
-/* Non-matching placeholders for the text-only asm slice asm/12FDD0.s. */
+/* Surface sprites and linked effects for asm/12FDD0.s. */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_12FDD0/func_15102920.s")
+typedef struct {
+    u32 flags;
+    s16 lifetime;
+    u8 kind, mode;
+    u32 zero08, zero0C;
+    u8 intensity, alpha, r, g, b, opacity, zero16, layer;
+    u32 texture, reserved1C;
+    u8 mask, reserved21;
+    s16 size, field24;
+} SurfaceSprite;
+
+extern s32 D_800BE9F0;
+extern f32 D_800A2340;
+u32 func_1510F8CC(u32);
+s32 func_150ADA20(void);
+struct210 *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
+
+/* Select the surface sprite and suppress excluded materials in levels 38 and 54. */
+void *func_15102920(f32 scale, u8 intensity, void *surface, struct17 *point, s16 lifetime,
+                    u8 enable, u8 alternate, u32 tag, u8 channel, s32 request) {
+    u32 material;
+    SurfaceSprite sprite;
+    s32 mode, mask;
+    void *result;
+#if !defined(__sgi) || defined(__GNUC__)
+    u32 rotation, low, high;
+#endif
+
+    sprite.size = 10;
+    sprite.field24 = 25;
+    material = func_1510F8CC(tag);
+    sprite.kind = 92;
+    switch (D_800BE9F0) {
+    case 54:
+        if (material == 9) {
+            return NULL;
+        }
+        sprite.kind = 133;
+        scale *= D_800A2340;
+        break;
+    case 38:
+        if (material == 2) {
+            return NULL;
+        }
+        break;
+    }
+    sprite.mode = 0;
+    sprite.flags = (lifetime == -1 ? 0 : 1) | 0x8000 | 0x1000 | 0x400 | 0x200 | 0x100 | 0x20000;
+    sprite.lifetime = lifetime == -1 ? 300 : lifetime;
+    sprite.zero08 = 0;
+    sprite.zero0C = 0;
+    sprite.intensity = D_800BE9F0 == 54 ? intensity >> 1 : intensity;
+    sprite.alpha = 255;
+    sprite.r = sprite.g = sprite.b = 0;
+    sprite.opacity = 255;
+    sprite.texture = (alternate ? 2 : 1) + 0x3B0000;
+    sprite.zero16 = 0;
+    sprite.layer = 7;
+    if (enable) {
+        mode = 3;
+        mask = 255;
+    } else {
+        mode = 0;
+        mask = 0;
+    }
+    /* IDO evaluates these draws from left to right. Make that order
+     * explicit on hosts with a different argument evaluation order. */
+#if !defined(__sgi) || defined(__GNUC__)
+    rotation = func_150ADA20();
+    low = func_150ADA20();
+    high = func_150ADA20();
+#endif
+    result = func_1513C650((s32)&sprite, 0, 0, (s32)surface, point->unk0, point->unk4, point->unk8,
+                           scale, scale,
+#if defined(__sgi) && !defined(__GNUC__)
+                           func_150ADA20() & 255,
+                           (func_150ADA20() & 1) + ((func_150ADA20() & 1) << 1),
+#else
+                           rotation & 255, (low & 1) + ((high & 1) << 1),
+#endif
+                           mode, mask, 0, channel, request);
+    return result;
+}
 
 void *memcpy(void *, const void *, u32);
 
 extern struct17 D_800A5480;
 extern u8 D_800A4AA0[];
-s32 func_150ADA20(void);
 void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void func_15103254(s16, u8, f32, vertex *, u8, u8, s32);
 
