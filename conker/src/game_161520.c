@@ -43,7 +43,6 @@ extern f32 D_800A486C, D_800A4870;
 
 /* Generated placeholder declarations. */
 s32 func_15134070(u8 *actor);
-s32 func_151342BC();
 void func_151347CC(struct102 *record, s32 *request, u8 command);
 void func_151349D0(struct102 *);
 s32 func_15134CEC();
@@ -163,13 +162,18 @@ s32 func_1513416C(struct102 *arg0) {
 }
 typedef struct {
     u8 header[0x10];
-    u8 data[8];
+    u8 *matrices[2];
     u8 ownerId, reserved19[3];
     u8 *owner;
     u8 matrixIndex, reserved21[3];
     f32 offset[3], radius;
-    u8 reserved34[6], flags, reserved3B[5];
-    f32 position[3], inverseDiameter, elapsed;
+    f32 rate;
+    s16 lifetime;
+    u8 flags, kind;
+    s8 predicate;
+    u8 reserved3D[3];
+    Position161520 position;
+    f32 inverseDiameter, elapsed;
 } Emitter1513418C;
 
 /* Copy the emitter descriptor and resolve its optional owner-relative origin. */
@@ -191,7 +195,7 @@ void *func_1513418C(void *descriptor, s32 extraBytes, u8 slot, s32 context) {
         }
         matrices = *(u8 **)(owner + 0x1D4);
         if (matrices && (owner[0x74] & 0xF) != 0xF) {
-            func_15143134(emitter->offset, emitter->position,
+            func_15143134(emitter->offset, &emitter->position.x,
                           (u8 *)((u32)matrices + (emitter->matrixIndex << 6)));
         } else {
             emitter->flags |= 8;
@@ -204,8 +208,94 @@ void *func_1513418C(void *descriptor, s32 extraBytes, u8 slot, s32 context) {
     return emitter;
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_151342BC.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_151342BC.s")
+extern void (*D_80089A70[])(f32, f32, f32, f32, f32, f32, Emitter1513418C *);
+extern s32 (*D_80089AA0[])(Emitter1513418C *);
+
+/* Sample a moving emitter along its last segment, or restart at the current origin. */
+void func_151342BC(Emitter1513418C *emitter) {
+    u8 *matrices;
+    u8 expired = 0;
+    Position161520 current;
+    Position161520 *previous;
+    u8 *matrix;
+    f32 dz, dy, dx;
+    u8 *owner;
+    f32 distance, scale;
+
+    if (emitter->flags & 4) {
+        emitter->lifetime -= (u32)D_800BE9E4;
+        if (emitter->lifetime < 0) expired = 1;
+    }
+    if (emitter->flags & 8) previous = &current;
+    else previous = &emitter->position;
+
+    if (emitter->flags & 1) {
+        current.x = *(f32 *)(emitter->owner + 0x14);
+        current.y = *(f32 *)(emitter->owner + 0x18);
+        current.z = *(f32 *)(emitter->owner + 0x1C);
+    } else {
+        if (emitter->flags & 2) {
+            owner = emitter->owner;
+            if (!*(s32 *)owner || *(s32 *)owner == 8 || emitter->ownerId != owner[0x3B]) {
+                func_1516972C((struct102 *)emitter);
+                return;
+            }
+            matrices = *(u8 **)(owner + 0x1D4);
+            if (!matrices || (owner[0x74] & 15) == 15) {
+                emitter->flags |= 8;
+                return;
+            }
+            matrix = matrices + ( emitter->matrixIndex << 6);
+        } else {
+            if (emitter->flags & 0x10) return;
+            matrix = emitter->matrices[D_800BE9C0 ? 0 : 1];
+        }
+        func_15143134(emitter->offset, &current.x, matrix);
+    }
+
+    dx = previous->x - current.x;
+    dy = previous->y - current.y;
+    dz = previous->z - current.z;
+    distance = sqrtf(dx * dx + dy * dy + dz * dz);
+    scale = emitter->inverseDiameter * distance + 1.0f;
+    emitter->elapsed += scale * D_800BE9A4 * emitter->rate;
+    if (emitter->elapsed > 7.0f) emitter->elapsed = 7.0f;
+    if ((emitter->flags & 0x20) && D_800C35EA == 1) {
+        while (emitter->elapsed > 1.0f) emitter->elapsed -= 1.0f;
+    } else {
+        while (emitter->elapsed > 1.0f) {
+            f32 width, fraction;
+            width = emitter->radius + emitter->radius;
+            fraction = func_150ADA68();
+            if (D_80089A70[emitter->kind]) {
+#if defined(__sgi) && !defined(__GNUC__)
+                D_80089A70[emitter->kind](
+                    current.x + dx * fraction + emitter->radius - func_150ADA68() * width,
+                    current.y + dy * fraction + emitter->radius - func_150ADA68() * width,
+                    current.z + dz * fraction + emitter->radius - func_150ADA68() * width,
+                    dx, dy, dz, emitter);
+#else
+                f32 rx = func_150ADA68();
+                f32 ry = func_150ADA68();
+                f32 rz = func_150ADA68();
+                D_80089A70[emitter->kind](
+                    current.x + dx * fraction + emitter->radius - rx * width,
+                    current.y + dy * fraction + emitter->radius - ry * width,
+                    current.z + dz * fraction + emitter->radius - rz * width,
+                    dx, dy, dz, emitter);
+#endif
+            }
+            emitter->elapsed -= 1.0f;
+        }
+    }
+    emitter->position = current;
+    emitter->flags &= ~8;
+    if (!expired && emitter->predicate != -1 && !D_80089AA0[emitter->predicate](emitter)) {
+        expired = 1;
+    }
+    if (expired) func_1516972C((struct102 *)emitter);
+}
+
 s32 func_151346D0(s32 arg0, struct102 *arg1, s32 arg2) {
     arg1->unk3A &= 0xFFEF;
     return arg0;

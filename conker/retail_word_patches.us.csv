@@ -94134,3 +94134,8 @@ game_161520,func_15139578,0x17C,0x460A4400,0x46105480,-,-,Restore rebound scale 
 game_161520,func_15139578,0x184,0x46128102,0x46049182,-,-,Restore rebound scale floating register allocation,,,false
 game_161520,func_15139578,0x1A0,0x46043202,0x46064282,-,-,Restore rebound scale floating register allocation,,,false
 game_161520,func_15139578,0x1C0,0x44054000,0x44055000,-,-,Restore rebound scale floating register allocation,,,false
+game_161520,func_151342BC,0x0B0,0xAFB80068,0xAFB8006C,-,-,Use the retail saved position pointer slot,,,false
+game_161520,func_151342BC,0x134,0xAFAF0068,0xAFAF006C,-,-,Use the retail saved position pointer slot,,,false
+game_161520,func_151342BC,0x140,0x01C43021,0x008E3021,-,-,Keep matrix base first in the address addition,,,false
+game_161520,func_151342BC,0x154,0xAFB90068,0xAFB9006C,-,-,Use the retail saved position pointer slot,,,false
+game_161520,func_151342BC,0x370,0x8FAB0068,0x8FAB006C,-,-,Use the retail saved position pointer slot,,,false

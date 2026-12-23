@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Moving emitter update - 2026-12-23
+
+[Note 3887](WORKING_NOTES/3887-game-moving-emitter-20261223.md) covers the guarded match of func_151342BC in game_161520.c and the recovered emitter fields. All 5,831 converted functions and the complete US ROM match retail. Assembly remaining includes 172 Game, 47 Init and one Debugger routine.
+
 ## Ground rebound callback - 2026-12-23
 
 [Note 3886](WORKING_NOTES/3886-game-rebound-callback-20261223.md) covers the guarded match of func_15139578 in game_161520.c and four fewer guards for func_151389A8. All 5,830 converted functions and the complete US ROM match retail. Assembly remaining includes 173 Game, 47 Init and one Debugger routine.
