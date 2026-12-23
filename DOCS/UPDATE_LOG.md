@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor boundary projection - 2026-12-23
+
+[Note 3897](WORKING_NOTES/3897-game-actor-boundary-20261223.md) covers the guarded C conversion of func_15055E50. All 5,843 converted functions and the full US ROM match retail. Assembly remaining includes 160 Game, 47 Init and one Debugger routine.
+
 ## Body and facing turns - 2026-12-23
 
 [Note 3896](WORKING_NOTES/3896-game-actor-turns-20261223.md) covers the direct C matches of func_150599C8 and func_15059B54 in game_83300.c. All 5,842 converted functions and the complete US ROM match retail. Assembly remaining includes 161 Game, 47 Init and one Debugger routine.

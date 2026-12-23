@@ -60874,7 +60874,7 @@ generated_AEB40,func_150825C0,0x0EC,0x14200063,0x910B0001,-,-,Schedule respawn t
 generated_AEB40,func_150825C0,0x0F0,0x00405825,0x01601025,-,-,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x0FC,0x31620006,0x01C01025,-,-,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x104,0x14410004,0x15C10004,-,-,Schedule respawn timer and proximity flag checks,,,false
-game_83300,func_150623F4,0x250,0xC4360008,0xC43601B4,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind the view distance literal to its retail slot at D_80099694,,,false
+game_83300,func_150623F4,0x250,0xC436000C,0xC43601B4,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Bind the view distance literal to its retail slot at D_80099694,,,false
 generated_CCD00,func_1509F850,0x0C4,0x00001025,0x13200004,-,-,Schedule flag clear and zero return,,,false
 generated_CCD00,func_1509F850,0x0C8,0x13200003,0x00000000,-,-,Schedule flag clear and zero return,,,false
 generated_CCD00,func_1509F850,0x0CC,0x00000000,0xA0600001,-,-,Schedule flag clear and zero return,,,false
@@ -94323,3 +94323,25 @@ game_161520,func_1513B0F8,0x34C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS
 game_161520,func_1513B0F8,0x368,0xC43404C4,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49B4,Bind two-part motion to retail literal,,,false
 game_161520,func_1513B0F8,0x370,0x92AD0000,0x92CD0000,-,-,Align saved registers for two-part actor effects,,,false
 game_161520,func_1513B0F8,0x468,0xAFB60014,0xAFB50014,-,-,Align saved registers for two-part actor effects,,,false
+game_83300,func_15055E50,0x120,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009943C,Bind boundary distance bias to retail literal,,,false
+game_83300,func_15055E50,0x124,0xC43A0000,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009943C,Bind boundary distance bias to retail literal,,,false
+game_83300,func_15055E50,0x25C,0x46006004,0x46006584,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x268,0x46006004,0x46006584,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x26C,0x46020581,0x4602B201,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x270,0x461EB03C,0x461E403C,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x280,0x4600E383,0x4616E383,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x284,0x4600B786,0x4602B781,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x288,0x460E8202,0x460E8182,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x290,0x46024182,0x46023282,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x298,0x460E9102,0x460E9202,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x29C,0x4606C280,0x460AC100,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2A0,0x46022202,0x46024182,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2A4,0xE7AA0040,0xE7A40040,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2A8,0x4608A180,0x4606A280,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2AC,0xE7A6003C,0xE7AA003C,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2C4,0xC7AA0040,0xC7A40040,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2CC,0xE48A0014,0xE4840014,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2D0,0xC7A4003C,0xC7A8003C,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_15055E50,0x2DC,0xE484001C,0xE488001C,-,-,Restore boundary distance subtraction and floating register allocation,,,false
+game_83300,func_1505A770,0x074,0xC42C0004,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve scale literal offset after boundary bias insertion,,,false
+game_83300,func_1505A770,0x0C8,0xC42C0008,0xC42C0004,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve scale literal offset after boundary bias insertion,,,false
