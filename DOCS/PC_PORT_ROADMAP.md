@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor effect dispatch - 2026-12-22
+
+[Note 3808](WORKING_NOTES/3808-game-actor-effect-dispatch-20261222.md) records the compiler-only C match for func_15071B18 in game_981E0.c. All 5,759 converted functions and the complete US ROM match retail. The 292 assembly entries comprise 244 Game, 47 Init and one Debugger.
+
 ## Paired trail and burst effects - 2026-12-22
 
 [Note 3807](WORKING_NOTES/3807-game-paired-effects-20261222.md) records guarded C matches for func_151DC260 and func_151DC484 in game_2062D0.c. All 5,758 converted functions and the complete US ROM match retail. The 293 assembly entries comprise 245 Game, 47 Init and one Debugger.

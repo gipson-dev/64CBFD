@@ -1,0 +1,9 @@
+# Actor effect dispatch - 2026-12-22
+
+The decompressed image contains one aligned pointer to func_15071B18 at offset 0x22ADC4 and no direct Game calls. Address 0x80086304 is slot 109 in D_80086150. The dispatcher func_15071D38 loads the slot using D_800D1580 and passes the index as the callback argument.
+
+The callback skips actors with no transform or a low state nibble of 15. It transforms one of three source points using matrix offset 0x1C0, prepares a 36-byte context and optionally submits one of the paired presets recovered in Note 3807. A separate random bit controls the six-model burst. The selection bit is consumed only if the first roll enables a preset. Both speed fields use the same 10.0f local. IDO emits all 124 words with the original 160-byte frame and 31 relocation bindings, with no guard or padding.
+
+The retail dispatcher entered the retail, raw and padded callback in 400 cases per version. The two preset bodies executed with their downstream submissions intercepted. Checks covered random consumption, point selection, matrix and context addresses, preset choice, all 60 bytes of the model burst and the helper arguments. SDK32 tests at -O0 and -O2 each passed 16,384 cases including all state bytes, both transform states and a modified point returned by the preset stub. Both caught mutations of the state mask, point modulus and pitch. Rendering was outside these checks.
+
+The frozen 541-slot inventory has 292 assembly entries covering 243,100 bytes with 157 frame candidates. Scoped Make ignored Makefile and CSV timestamps. The changed source forced the affected object to rebuild. The production build preserved all 1,475 object hashes, the ELF, map and 189,088 protected bytes. All 5,759 converted functions matched with zero address drift. Of these, 4,025 have no guard CSV entry. The complete 67,108,864-byte US ROM matched retail SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. No gameplay or host-port test was run.

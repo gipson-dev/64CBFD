@@ -67,7 +67,7 @@ s32 func_15070300();
 void func_15070898(s32);
 void func_15070D24(s32);
 void func_15070F60(volatile u8);
-s32 func_15071B18();
+void func_15071B18(s32);
 void func_15071FDC(void);
 s32 func_15072420();
 void func_1507266C(void);
@@ -2337,8 +2337,64 @@ void func_15071A64(s32 arg0) {
         }
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15071B18.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15071B18.s")
+
+typedef struct {
+    s32 count, countRange;
+    struct17 position;
+    s16 angle, angleRange, pitch, pitchRange;
+    f32 speed, speedRange, vertical, verticalRange;
+    s16 lifetime, lifetimeRange;
+    f32 scale, scaleRange, spread;
+} BurstConfiguration15071B18;
+
+extern f32 D_80099BC8[][3];
+extern s32 D_80099BEC[];
+extern f32 D_80099C04[];
+extern f32 D_80099F34, D_80099F38, D_80099F3C, D_80099F40, D_80099F44;
+void func_151DC260(struct17 *, void *, u8, u8, s32);
+void func_15152190(BurstConfiguration15071B18 *, s32 *, f32 *, s32, f32, u8, u8, s32);
+
+/* Choose a point on the actor, then roll independently for trails and a model burst. */
+void func_15071B18(s32 arg0) {
+    ActorEffectPoint15070D24 point;
+    u32 context[9];
+    BurstConfiguration15071B18 burst;
+
+    if (D_800D154C->unk1D4 != NULL && (D_800D154C->unk74 & 0xF) != 0xF) {
+        func_15143134(D_80099BC8[(u32)func_150ADA20() % 3], point.coordinates,
+                      (u8 *)D_800D154C->unk1D4 + 0x1C0);
+        func_1504715C(&context, D_800D154C);
+        if (func_150ADA20() & 1) {
+            if (func_150ADA20() & 1) {
+                func_151DC260(&point.point, &context, 0, 0xFF, 1);
+            } else {
+                func_151DC484(&point.point, &context, 0, 0xFF, 1);
+            }
+        }
+        if (func_150ADA20() & 1) {
+            f32 speed = 10.0f;
+
+            burst.count = 8;
+            burst.countRange = 5;
+            burst.position = point.point;
+            burst.angle = 0;
+            burst.angleRange = 255;
+            burst.pitch = -64;
+            burst.pitchRange = 60;
+            burst.speed = speed;
+            burst.speedRange = speed;
+            burst.vertical = D_80099F34;
+            burst.verticalRange = D_80099F38;
+            burst.lifetime = 25;
+            burst.lifetimeRange = 20;
+            burst.scale = D_80099F3C;
+            burst.scaleRange = D_80099F40;
+            burst.spread = D_80099F44;
+            func_15152190(&burst, D_80099BEC, D_80099C04, 6, 25.0f, 0, 0xFF, 1);
+        }
+    }
+}
+
 void func_15071D08(s32 arg0) {
     func_150F2230(D_800D154C, 0xFF, 1);
 }
