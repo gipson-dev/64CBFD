@@ -93671,3 +93671,11 @@ generated_1EF500,func_151C2AD0,0x0A4,0x27AB00A4,0x27AB00A4,-,-,Restore separate 
 generated_1EF500,func_151C2AD0,0x0BC,0xC6060120,0xC4660010,-,-,Restore separate projectile motion base for trail loads and adjust null exit,,,false
 generated_1EF500,func_151C2AD0,0x0C4,0xC6080124,0xC4680014,-,-,Restore separate projectile motion base for trail loads and adjust null exit,,,false
 generated_1EF500,func_151C2AD0,0x0D0,0xC6060128,0xC4660018,-,-,Restore separate projectile motion base for trail loads and adjust null exit,,,false
+generated_1EF500,func_151C2F48,0x01C,0xE7A00050,0xE7A0004C,-,-,Place explicitly sequenced random scale in retail spill slot,,,false
+generated_1EF500,func_151C2F48,0x05C,0xC7A40050,0xC7A4004C,-,-,Place explicitly sequenced random scale in retail spill slot,,,false
+generated_1EF500,func_151C2F48,0x180,0xAFAF0028,0xAFAF0028,-,-,Schedule zero float and two independent expiration packet stores,0x44800000,-,false
+generated_1EF500,func_151C2F48,0x210,0x44800000,0x44800000,-,-,Schedule zero float and two independent expiration packet stores,,,true
+generated_1EF500,func_151C2F48,0x2B0,0x240BFFFF,0x240BFFFF,-,-,Schedule zero float and two independent expiration packet stores,0x240EFFFF,-,false
+generated_1EF500,func_151C2F48,0x2B4,0x240EFFFF,0xE7A00070,-,-,Schedule zero float and two independent expiration packet stores,0xE7A00074,-,false
+generated_1EF500,func_151C2F48,0x324,0xE7A00070,0xE7A00070,-,-,Schedule zero float and two independent expiration packet stores,,,true
+generated_1EF500,func_151C2F48,0x328,0xE7A00074,0xE7A00074,-,-,Schedule zero float and two independent expiration packet stores,,,true

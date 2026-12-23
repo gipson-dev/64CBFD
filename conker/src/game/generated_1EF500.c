@@ -454,9 +454,7 @@ void func_151C2EF0(void *target, u8 *owner, u8 *projectile, f32 *point, f32 *nor
                   (f32 *)(projectile + 0x170), projectile[0xC], projectile[1]);
 }
 
-/* Note 364: original projectile impact callback. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C2F48.s")
-
+/* Shared particle ranges for the projectile expiration and impact callbacks. */
 typedef struct {
     s32 baseCount;
     s32 countRange;
@@ -537,6 +535,99 @@ f32 func_150ADA68(void);
 void func_15152B38(CompositeEffectInput *, u8, s32);
 void *func_15130280(ImpactParticle *, u8, void *, s32, u8, s32);
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
+
+extern f32 D_800AAA3C, D_800AAA40, D_800DCA24;
+extern u8 D_800DCA20;
+void *func_15102920(f32, u8, void *, struct17 *, s32, s32, s32, u32, u8, s32);
+
+typedef struct {
+    u8 pad00[0x30];
+    struct17 point;
+    u8 pad3C[0x30];
+    u8 surface[0x1C];
+    u32 tag;
+} ExpiryTrace;
+
+/* Expiration callback 0 always emits a surface effect. Scale the extra
+ * particles by the current effect settings. */
+void func_151C2F48(void *owner) {
+    ExpiryTrace *trace = (ExpiryTrace *)((u8 *)owner + 0x110);
+    Header header;
+    Header2 coordinates;
+    CompositeEffectInput packet;
+    f32 scale;
+
+    /* Draw the scale before the integer roll on every compiler. */
+    scale = func_150ADA68();
+    func_15102920(scale * 30.0f + 8.0f, 255, trace->surface, &trace->point,
+                  (u32)func_150ADA20() % 46U + 25, 1, 1, trace->tag,
+                  ((u8 *)owner)[0xC], ((u8 *)owner)[1]);
+    if (func_150ADA68() < D_800AAA3C * D_800DCA24) {
+        header.unk0 = 3;
+        header.unk1 = -1;
+        header.unk2 = (u32)func_150ADA20() % 7U + 4;
+        header.unk4 = 0;
+        coordinates.unk0 = trace->point.unk0;
+        coordinates.unk4 = trace->point.unk4;
+        coordinates.unk8 = trace->point.unk8;
+        func_151602C0(&header, &coordinates, (u32)func_150ADA20() % 9U + 12,
+                      255, 255, 255, 255, 0, 0, ((u8 *)owner)[0xC], ((u8 *)owner)[1]);
+
+        packet.baseCount = 5 >> D_800DCA20;
+        packet.countRange = 4 >> D_800DCA20;
+        packet.position = trace->point;
+        packet.field14Base = 8.25f;
+        packet.field18Range = D_800AAA40;
+        packet.field1CBase = 0.0f;
+        packet.field20Range = 0.0f;
+        packet.radiusBase = 7.0f;
+        packet.radiusRange = 16.0f;
+        packet.firstBase = 0;
+        packet.firstRange = 255;
+        packet.secondBase = -61;
+        packet.secondRange = 80;
+        packet.headerByteBase = 3;
+        packet.headerByteRange = 1;
+        packet.headerShortBase = 12;
+        packet.headerShortRange = 10;
+        packet.field40 = 1;
+        packet.fixed42 = 4;
+        packet.fixed43 = 2;
+        packet.fixed44 = 3;
+        packet.byteBase45 = 255;
+        packet.byteBase46 = 255;
+        packet.byteBase47 = 255;
+        packet.byteBase48 = 255;
+        packet.byteRange49 = 0;
+        packet.byteRange4A = 0;
+        packet.byteRange4B = 0;
+        packet.byteRange4C = 0;
+        packet.byteBase4D = 255;
+        packet.byteBase4E = 255;
+        packet.byteBase4F = 255;
+        packet.byteBase50 = 255;
+        packet.byteRange51 = 0;
+        packet.byteRange52 = 0;
+        packet.byteRange53 = 0;
+        packet.byteRange54 = 0;
+        packet.byteBase55 = 255;
+        packet.byteRange56 = 0;
+        packet.fixed57 = 3;
+        packet.fixed58 = 36;
+        packet.field5C = 0x200005;
+        packet.field60 = 0x60600;
+        packet.field64 = 10;
+        packet.field66 = 25;
+        packet.field68 = 1;
+        packet.field6A = 0;
+        packet.field6C = 1.0f;
+        packet.field70 = -1;
+        packet.field71 = 0;
+        ((s8 *)packet.privateTail72)[0] = -1;
+        ((s8 *)packet.privateTail72)[1] = -1;
+        func_15152B38(&packet, ((u8 *)owner)[0xC], ((u8 *)owner)[1]);
+    }
+}
 
 /* Emit the composite burst, a randomized particle and an integer-position effect. */
 void func_151C329C(struct17 *point, u8 channel, s32 request) {

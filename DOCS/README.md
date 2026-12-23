@@ -1,5 +1,9 @@
 # Documentation
 
+## Projectile expiration effects - 2026-12-23
+
+[Note 3827](WORKING_NOTES/3827-game-actor-expiry-20261223.md) records the recovery of func_151C2F48 and verifies its random draw order and effect packets. All 5,776 converted functions and the complete US ROM match retail. Assembly remaining includes 227 Game, 47 Init and one Debugger routine.
+
 ## View-facing projectile trail - 2026-12-23
 
 [Note 3826](WORKING_NOTES/3826-game-actor-strip-20261223.md) records the recovery of func_151C2AD0 and verifies its vertex buffers and camera-facing geometry. All 5,775 converted functions and the complete US ROM match retail. Assembly remaining includes 228 Game, 47 Init and one Debugger routine.
