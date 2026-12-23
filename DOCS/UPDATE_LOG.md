@@ -1,5 +1,9 @@
 # Update Log
 
+## Trail spray - 2026-12-23
+
+[Note 3916](WORKING_NOTES/3916-game-trail-spray-20261223.md) covers the guarded C match of func_150D4D58. All 5,861 converted functions and the full US ROM match retail. Assembly remaining includes 142 Game, 47 Init and one Debugger routine.
+
 ## Linked billboard trail update - 2026-12-23
 
 [Note 3915](WORKING_NOTES/3915-game-linked-trail-update-20261223.md) covers the guarded C match of func_150D3A68. All 5,860 converted functions and the full US ROM match retail. Assembly remaining includes 143 Game, 47 Init and one Debugger routine.

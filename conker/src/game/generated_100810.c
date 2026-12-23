@@ -486,7 +486,88 @@ s32 func_150D4CC4(u8 *record) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_100810/func_150D4D58.s")
+extern f32 D_800A0A18, D_800A0A1C, D_800A0A20, D_800A0A24, D_800A0A28;
+f32 func_150ADA68(void);
+void func_15143794(s16, s16, f32, struct17 *);
+void *func_15130280(void *, u8, void *, s32, u8, s32);
+
+typedef struct {
+    u32 flags, zero04;
+    s16 code, lifetime;
+    u32 zero0C, zero10;
+    u8 primary[4], secondary[4], opacity, palette;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    struct17 position, velocity, acceleration;
+    f32 parameter;
+    u32 renderFlags, zero5C;
+    u8 value60, value61;
+    s8 value62, value63, value64, value65;
+    u8 value66, retained67[9];
+} TrailSpray150D4D58;
+
+/* Scatter particles behind the moving attachment on entry to state zero. */
+void func_150D4D58(struct17 *position, f32 *motion, f32 heading, u8 slot, s32 context) {
+    TrailSpray150D4D58 packet;
+    s32 count = (u32)func_150ADA20() % 11U + 10;
+    s32 baseAngle;
+    f32 factor, spread;
+    u32 firstDraw, secondDraw;
+
+    packet.code = 0x2203;
+    packet.flags = 0x200005;
+    packet.zero04 = 0;
+    packet.zero0C = 0;
+    packet.zero10 = 0;
+    packet.primary[0] = 255;
+    packet.primary[1] = 255;
+    packet.primary[2] = 255;
+    packet.primary[3] = 255;
+    packet.secondary[0] = 255;
+    packet.secondary[1] = 255;
+    packet.secondary[2] = 255;
+    packet.opacity = 255;
+    packet.position = *position;
+    packet.velocity = *(struct17 *)D_800A5480;
+    packet.value1E = 10;
+    packet.value20 = 25;
+    packet.scale = 1.0f;
+    packet.value61 = 7;
+    packet.value62 = -1;
+    packet.renderFlags = 0x4C207;
+    packet.value22 = 1;
+    packet.value60 = 0;
+    packet.value63 = -1;
+    packet.value64 = -1;
+    packet.value65 = 0;
+    packet.zero5C = 0;
+    packet.value66 = 255;
+    /* Truncate to a signed 16-bit turn before taking its high byte. */
+    baseAngle = (s16)(((s16)(s32)(heading * D_800A0A18) >> 8) + 64);
+    spread = D_800A0A20;
+    factor = D_800A0A1C;
+
+    do {
+        /* Retail reuses the heading register for horizontal drag. */
+        heading = func_150ADA68() * spread + factor;
+        packet.palette = D_800A09C0[func_150ADA20() & 3];
+        packet.lifetime = (u32)func_150ADA20() % 18U + 27;
+        packet.secondary[3] = (u32)func_150ADA20() % 156U + 100;
+        packet.extentX = packet.extentY = func_150ADA68() * 233.0f + 199.0f;
+        firstDraw = func_150ADA20();
+        secondDraw = func_150ADA20();
+        func_15143794(firstDraw % 130U + baseAngle, (s32)(secondDraw % 81U) - 64,
+                      func_150ADA68() * 10.0f + 5.0f, &packet.acceleration);
+        packet.acceleration.unk0 -= motion[0] * heading;
+        packet.acceleration.unk8 -= motion[2] * heading;
+        packet.parameter = func_150ADA68() * D_800A0A24 + D_800A0A28;
+        packet.renderFlags &= ~0xC0;
+        firstDraw = (func_150ADA20() & 1) ? 0x80 : 0;
+        secondDraw = (func_150ADA20() & 1) ? 0x40 : 0;
+        packet.renderFlags = packet.renderFlags | (secondDraw | firstDraw);
+        func_15130280(&packet, 1, NULL, 0, slot, context);
+    } while (--count > 0);
+}
 
 extern u8 D_800C35EA;
 void func_100111C8(u16);
