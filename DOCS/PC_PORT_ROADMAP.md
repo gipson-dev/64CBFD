@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Stationary particle submission - 2026-12-22
+
+[Note 3810](WORKING_NOTES/3810-game-stationary-particle-20261222.md) records the guarded C match for func_15103254 in game/generated_12FDD0.c. All 5,760 converted functions and the complete US ROM match retail. The 291 assembly entries comprise 243 Game, 47 Init and one Debugger.
+
 ## Effect and ray guard reduction - 2026-12-22
 
 [Note 3809](WORKING_NOTES/3809-game-effect-and-ray-guard-reduction-20261222.md) records the removal of 38 scheduling guards from func_15081C20, func_151DC260 and func_151DC484. All 5,759 converted functions and the complete US ROM match retail. The 292 assembly entries comprise 244 Game, 47 Init and one Debugger.

@@ -126,4 +126,74 @@ Vtx *func_15102EB8(RibbonOwner15102EB8 *owner, s16 view) {
     return first;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_12FDD0/func_15103254.s")
+extern s32 D_80088BD0[];
+s32 func_150ADA20(void);
+void *func_15130374(void *, u8, s32, u8, s32);
+
+typedef struct {
+    u32 flags00, flags04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, spriteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    vertex position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, reserved5C;
+    u8 value60, value61;
+    s8 value62, value63, value64, value65;
+    u8 value66, reserved67;
+    s16 reserved68;
+    u8 reserved6A[2];
+    f32 reserved6C;
+    u32 reserved70;
+} ParticleDescriptor12FDD0;
+
+/* Select a sprite and two independent flag bits for a stationary particle. */
+void func_15103254(s16 duration, u8 alpha, f32 size, vertex *position,
+                   u8 value66, u8 channel, s32 context) {
+    ParticleDescriptor12FDD0 particle;
+    s32 secondFlag, firstFlag;
+
+    particle.spriteIndex = D_80088BD0[func_150ADA20() & 3];
+    particle.code08 = 0x2203;
+    particle.flags00 = 0x200005;
+    particle.flags04 = 0x20000;
+    particle.lifetime = duration + 1;
+    particle.zero0C = 0;
+    particle.zero10 = 0;
+    particle.rgba14[0] = 255;
+    particle.rgba14[1] = 255;
+    particle.rgba14[2] = 255;
+    particle.rgba14[3] = 255;
+    particle.rgba18[0] = 255;
+    particle.rgba18[1] = 255;
+    particle.rgba18[2] = 255;
+    particle.rgba18[3] = alpha;
+    particle.value1C = 255;
+    particle.extentX = particle.extentY = size;
+    particle.position = *position;
+    particle.velocity.x = 0.0f;
+    particle.velocity.y = 0.0f;
+    particle.velocity.z = 0.0f;
+    particle.acceleration.x = 0.0f;
+    particle.acceleration.y = 0.0f;
+    particle.acceleration.z = 0.0f;
+    particle.value1E = 3;
+    particle.value20 = 85;
+    particle.value22 = 1;
+    particle.parameter = 0.0f;
+    particle.scale = 1.0f;
+    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+    secondFlag = (func_150ADA20() & 1) ? 0x80 : 0;
+    particle.flags58 = secondFlag | 1 | firstFlag | 0xC200 | 0x40000 | 0x800000;
+    particle.value60 = 6;
+    particle.value61 = 8;
+    particle.value62 = -1;
+    particle.value63 = -1;
+    particle.value64 = -1;
+    particle.value65 = 0;
+    particle.value66 = value66;
+    func_15130374(&particle, 1, 0, channel, context);
+}
