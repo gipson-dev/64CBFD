@@ -246,7 +246,119 @@ void func_151C329C(struct17 *point, u8 channel, s32 request) {
 }
 
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C36D8.s")
+extern f32 D_800AAA54, D_800AAA58, D_800AAA5C, D_800AAA60;
+
+/* Use the shorter particle lifetime and smaller extent for this burst. */
+void func_151C36D8(struct17 *point, u8 channel, s32 request) {
+    CompositeEffectInput packet;
+    ImpactParticle particle;
+    Header header;
+    Header2 coordinates;
+    u32 firstFlag;
+
+    packet.baseCount = 8;
+    packet.countRange = 6;
+    packet.position = *point;
+    packet.field14Base = D_800AAA54;
+    packet.field18Range = D_800AAA58;
+    packet.field1CBase = D_800AAA5C;
+    packet.field20Range = D_800AAA60;
+    packet.radiusBase = 10.0f;
+    packet.radiusRange = 8.0f;
+    packet.firstBase = 0;
+    packet.firstRange = 255;
+    packet.secondBase = -64;
+    packet.secondRange = 80;
+    packet.headerByteBase = 3;
+    packet.headerByteRange = 0;
+    packet.headerShortBase = 15;
+    packet.headerShortRange = 10;
+    packet.field40 = 1;
+    packet.fixed42 = 4;
+    packet.fixed43 = 2;
+    packet.fixed44 = 3;
+    packet.byteBase45 = 255;
+    packet.byteBase46 = 255;
+    packet.byteBase47 = 255;
+    packet.byteBase48 = 255;
+    packet.byteRange49 = 0;
+    packet.byteRange4A = 0;
+    packet.byteRange4B = 0;
+    packet.byteRange4C = 0;
+    packet.byteBase4D = 255;
+    packet.byteBase4E = 255;
+    packet.byteBase4F = 255;
+    packet.byteBase50 = 255;
+    packet.byteRange51 = 0;
+    packet.byteRange52 = 0;
+    packet.byteRange53 = 0;
+    packet.byteRange54 = 0;
+    packet.byteBase55 = 255;
+    packet.byteRange56 = 0;
+    packet.fixed57 = 3;
+    packet.fixed58 = 36;
+    packet.field5C = 0x200005;
+    packet.field60 = 0x60600;
+    packet.field64 = 8;
+    packet.field66 = 31;
+    packet.field68 = 1;
+    packet.field6A = 0;
+    packet.field6C = 1.0f;
+    packet.field70 = -1;
+    packet.field71 = 0;
+    ((s8 *)packet.privateTail72)[0] = -1;
+    ((s8 *)packet.privateTail72)[1] = -1;
+    func_15152B38(&packet, channel, request);
+
+    particle.paletteIndex = 43;
+    particle.code08 = 0x4403;
+    particle.flags00 = 0x200005;
+    particle.field04 = 0x20000;
+    particle.lifetime = (u32)func_150ADA20() % 5U + 4;
+    particle.zero0C = 0;
+    particle.zero10 = 0;
+    particle.rgba14[0] = 255;
+    particle.rgba14[1] = 255;
+    particle.rgba14[2] = 255;
+    particle.rgba14[3] = 255;
+    particle.rgba18[0] = 255;
+    particle.rgba18[1] = 255;
+    particle.rgba18[2] = 255;
+    particle.rgba18[3] = 255;
+    particle.value1C = 255;
+    particle.extentX = particle.extentY = func_150ADA68() * 60.0f + 80.0f;
+    particle.position = *point;
+    particle.value1E = 2;
+    particle.value20 = 127;
+    particle.value22 = 1;
+    particle.velocity.unk0 = 0.0f;
+    particle.velocity.unk4 = 0.0f;
+    particle.velocity.unk8 = 0.0f;
+    particle.acceleration.unk0 = 0.0f;
+    particle.acceleration.unk4 = 0.0f;
+    particle.acceleration.unk8 = 0.0f;
+    particle.parameter = 0.0f;
+    particle.scale = 1.0f;
+    firstFlag = (func_150ADA20() & 1) ? 0x40 : 0;
+    particle.flags58 = ((func_150ADA20() & 1) ? 0x80 : 0) | 1 | firstFlag | 0xC200;
+    particle.value60 = 6;
+    particle.value61 = 6;
+    particle.value62 = -1;
+    particle.value63 = -1;
+    particle.value64 = -1;
+    particle.value65 = 4;
+    func_15130280(&particle, 1, NULL, 0, channel, request);
+
+    header.unk0 = 3;
+    header.unk1 = -1;
+    header.unk2 = (u32)func_150ADA20() % 7U + 6;
+    header.unk4 = 0;
+    coordinates.unk0 = point->unk0;
+    coordinates.unk4 = point->unk4;
+    coordinates.unk8 = point->unk8;
+    func_151602C0(&header, &coordinates, (func_150ADA20() & 1) + 5,
+                  255, 255, 255, 255, 0, 0, channel, request);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C3B0C.s")
 

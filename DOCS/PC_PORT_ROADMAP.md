@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor burst - 2026-12-23
+
+[Note 3821](WORKING_NOTES/3821-game-actor-burst-20261223.md) records the recovery of func_151C36D8 with three effect submissions and 44 matching guards. All 5,770 converted functions and the complete US ROM match retail. Assembly remaining includes 233 Game, 47 Init and one Debugger routine.
+
 ## Actor impact - 2026-12-23
 
 [Note 3820](WORKING_NOTES/3820-game-actor-impact-20261223.md) records the recovery of func_151C329C with three effect submissions and 44 matching guards. All 5,769 converted functions and the complete US ROM match retail. Assembly remaining includes 234 Game, 47 Init and one Debugger routine.
