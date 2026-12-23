@@ -14,6 +14,8 @@ extern s32 D_800BE9F0;
 
 /* Recovered callbacks and remaining placeholders from asm/203E20.s. */
 
+void func_150D6730(u8 *target, u8 slot, s32 context);
+
 void func_151D6970(u8 *arg0, s32 arg1) {
     s32 temp_v0 = D_800BE9F0;
 

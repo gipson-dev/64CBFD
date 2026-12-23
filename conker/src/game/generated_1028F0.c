@@ -1,6 +1,8 @@
 #include <ultra64.h>
 #include "structs.h"
 
+void *memcpy(void *, const void *, u32);
+
 typedef struct {
     s32 kind;
     s32 variant;
@@ -286,7 +288,148 @@ void func_150D66A4(u8 player, u8 selector, s32 context) {
                   (u32)func_150ADA20() % 6 + 25, player, selector, context);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1028F0/func_150D6730.s")
+typedef struct {
+    u8 *target;
+    u8 identity;
+    u8 pad05[3];
+    f32 factor;
+} Link150D6CC4;
+typedef struct {
+    u8 *target;
+    u8 identity;
+    u8 pad05[3];
+    f32 elapsed;
+    f32 limit;
+    f32 scale;
+    f32 alpha;
+    f32 decay;
+} Motion150D6F0C;
+extern f32 D_800A0ACC, D_800A0AD0, D_800A0AD4;
+void func_150D6C98(f32 *, f32 *);
+void func_15143794(s16, s16, f32, vertex *);
+
+/* Spawn a burst of linked trails followed by one expanding, fading particle. */
+void func_150D6730(u8 *target, u8 slot, s32 context) {
+    s32 count;
+    TrailParticle p;
+    Link150D6CC4 link;
+    u8 *particle;
+    TrailParticle glow;
+    Motion150D6F0C motion;
+
+    count = (u32)func_150ADA20() % 11 + 15;
+    link.target = target;
+    link.identity = target[0x3B];
+    link.factor = D_800A0ACC;
+    p.style = 0x6C;
+    p.mode = 0x5103;
+    p.flags = 0x200005;
+    p.field04 = p.field0C = p.field10 = 0;
+    p.color[4] = 20;
+    p.color[5] = 20;
+    p.color[6] = 20;
+    p.color[3] = 255;
+    p.color[0] = 75;
+    p.color[1] = 75;
+    p.color[2] = 75;
+    p.color[8] = 255;
+    func_150D6C98((f32 *)target, p.position);
+    p.velocity[1] = p.velocity[0] = p.velocity[2] = 0.0f;
+    p.field1E = 15;
+    p.field20 = 17;
+    p.scale = D_800A0AD0;
+    p.renderFlags = 0x84DE01;
+    p.callbacks[0] = 8;
+    p.callbacks[1] = 6;
+    p.callbacks[2] = 30;
+    p.callbacks[3] = -1;
+    p.callbacks[4] = -1;
+    p.callbacks[5] = 8;
+    p.field5C = 0;
+    p.field66 = 255;
+    do {
+        p.color[7] = (u32)func_150ADA20() % 156 + 100;
+        p.field22 = p.lifetime = (u32)func_150ADA20() % 14 + 8;
+        p.width = p.height = func_150ADA68() * 207.0f + 238.0f;
+#ifdef __sgi
+        func_15143794((u32)func_150ADA20() & 255, (u32)func_150ADA20() % 36 - 25, func_150ADA68() * 30.0f + 25.0f,
+                      (vertex *)p.acceleration);
+#else
+        /* Keep the retail draw order independent of argument evaluation order. */
+        {
+            u32 yaw = func_150ADA20();
+            u32 pitch = func_150ADA20();
+            f32 speed = func_150ADA68() * 30.0f + 25.0f;
+            func_15143794(yaw & 255, (s32)(pitch % 36) - 25, speed, (vertex *)p.acceleration);
+        }
+#endif
+        p.field54 = func_150ADA68() * 0.0f;
+        p.renderFlags &= ~0xC0;
+#ifdef __sgi
+        p.renderFlags |= ((func_150ADA20() & 1) ? 0x40 : 0) | ((func_150ADA20() & 1) ? 0x80 : 0);
+#else
+        if (func_150ADA20() & 1) p.renderFlags |= 0x80;
+        if (func_150ADA20() & 1) p.renderFlags |= 0x40;
+#endif
+        particle = func_15130280(&p, 1, NULL, sizeof(link), slot, context);
+        if (particle != NULL) {
+            memcpy(particle + 0xA8, &link, sizeof(link));
+        }
+    } while (--count > 0);
+
+    motion.target = target;
+    motion.identity = target[0x3B];
+    motion.elapsed = 0.0f;
+    motion.scale = D_800A0AD4;
+    motion.limit = func_150ADA68() * 3.0f + 9.0f;
+    motion.alpha = func_150ADA68() * 80.0f + 100.0f;
+    motion.decay = motion.alpha / (motion.limit * motion.limit);
+    glow.color[7] = (u32)motion.alpha;
+    glow.style = 0x79;
+    glow.mode = 0x4403;
+    glow.flags = 0x200005;
+    glow.field04 = 0;
+    glow.field0C = 0;
+    glow.field10 = 0;
+    glow.color[4] = 255;
+    glow.color[5] = 255;
+    glow.color[6] = 223;
+    glow.color[3] = 255;
+    glow.color[0] = 255;
+    glow.color[1] = 255;
+    glow.color[2] = 255;
+    glow.color[8] = 255;
+    func_150D6C98((f32 *)target, glow.position);
+    *(vertex *)glow.velocity = *(vertex *)D_800A5480;
+    glow.field1E = 1;
+    glow.field20 = 255;
+    glow.field22 = 1;
+    glow.scale = 1.0f;
+#ifdef __sgi
+    glow.renderFlags = ((func_150ADA20() & 1) ? 0x40 : 0) | (0x4C000 | ((func_150ADA20() & 1) ? 0x80 : 0));
+#else
+    glow.renderFlags = 0x4C000;
+    if (func_150ADA20() & 1) glow.renderFlags |= 0x40;
+    if (func_150ADA20() & 1) glow.renderFlags |= 0x80;
+#endif
+    glow.callbacks[0] = 6;
+    glow.callbacks[1] = 6;
+    glow.callbacks[2] = 31;
+    glow.callbacks[3] = -1;
+    glow.callbacks[4] = -1;
+    glow.callbacks[5] = 9;
+    glow.field5C = 0;
+    glow.field66 = 255;
+    *(vertex *)glow.acceleration = *(vertex *)D_800A5480;
+    glow.lifetime = 300;
+    glow.height = 0.0f;
+    glow.width = 0.0f;
+    glow.field54 = 0.0f;
+    particle = func_15130280(&glow, 1, NULL, sizeof(motion), slot, context);
+    if (particle != NULL) {
+        memcpy(particle + 0xA8, &motion, sizeof(motion));
+    }
+}
 
 void func_150D6C98(f32 *arg0, f32 *arg1) {
     arg1[0] = arg0[5];
@@ -296,12 +439,6 @@ void func_150D6C98(f32 *arg0, f32 *arg1) {
 
 extern f32 D_800BE9A4, D_800BE9A8;
 void func_15131958(f32 *, f32);
-typedef struct {
-    u8 *target;
-    u8 identity;
-    u8 pad05[3];
-    f32 factor;
-} Link150D6CC4;
 typedef struct {
     f32 x, y, z;
 } Vec150D6CC4;
@@ -353,16 +490,6 @@ void func_150D6E60(u8 *owner, s32 eventAddress, u8 command) {
 
 extern f32 D_800BE9A4;
 f32 sqrtf(f32);
-typedef struct {
-    u8 *target;
-    u8 identity;
-    u8 pad05[3];
-    f32 elapsed;
-    f32 limit;
-    f32 scale;
-    f32 alpha;
-    f32 decay;
-} Motion150D6F0C;
 
 /* Update the linked owner's position, scale, alpha and elapsed time. */
 s32 func_150D6F0C(u8 *owner, void *context) {

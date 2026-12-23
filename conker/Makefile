@@ -258,6 +258,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8B60.c.o: RETAIL_RODATA_SYMBOL := D_800A7400
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_EE710.c.o: RETAIL_RODATA_SYMBOL := D_800A01D0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10E240.c.o: RETAIL_RODATA_SYMBOL := D_800A1014
+# Preserve the trail RNG multiply by zero and the retail floating-point lifetimes.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1028F0.c.o: RETAIL_PAIRED_FUNCTION := func_150D6730
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1028F0.c.o: RETAIL_PAIR_FLAGS := -Wo,-strictIEEE -Wo,-no_const_in_reg
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1028F0.c.o: RETAIL_RODATA_SYMBOL := D_800A0A3C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1DD500.c.o: RETAIL_RODATA_SYMBOL := D_800AA300
 # Distance fade uses its preserved near/far literal pair.

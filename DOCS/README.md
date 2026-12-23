@@ -1,5 +1,9 @@
 # Documentation
 
+## Linked particle burst - 2026-12-23
+
+[Note 3909](WORKING_NOTES/3909-game-linked-particle-burst-20261223.md) covers the guarded C match of func_150D6730. All 5,854 converted functions and the full US ROM match retail. Assembly remaining includes 149 Game, 47 Init and one Debugger routine.
+
 ## Actor aiming without a camera - 2026-12-23
 
 [Note 3908](WORKING_NOTES/3908-game-actor-aim-20261223.md) covers the direct C match of func_151279A0. All 5,853 converted functions and the full US ROM match retail. Assembly remaining includes 150 Game, 47 Init and one Debugger routine.
