@@ -2749,8 +2749,93 @@ void func_15072A7C(void) {
 void func_15072AF8(void) {
     func_1505E650(D_800D154C, D_800D154C->unk84.uh + 1, 1.0f, 6.0f, 0.0f, 0.0f, 0);
 }
-/* Original animation completion dispatcher restored; OGL Note 350. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15072B44.s")
+/* Animation completion callback, D_8008630C[42]. */
+void func_15072B44(void) {
+    s32 current = D_800D154C->unk84.uh;
+    s32 next = -1;
+
+    switch (current) {
+    case 0x26F:
+    case 0x270:
+    case 0x271:
+    case 0x272:
+    case 0x273:
+        next = current + 1;
+        break;
+    case 0x274:
+        next = 0x26F;
+        break;
+    case 0x1D6:
+        next = 0x1D7;
+        break;
+    case 0x1D7:
+        next = 0x1D8;
+        break;
+    case 0x175:
+        next = 0x177;
+        break;
+    case 0x176:
+        next = 0x177;
+        break;
+    case 0x35:
+        next = 0x3A;
+        break;
+    case 0x3F:
+        next = 0x3A;
+        break;
+    case 0x1CD:
+        next = 0x1CE;
+        break;
+    case 0x1CF:
+        next = 0x1CE;
+        break;
+    case 0xFD:
+        next = 0xFE;
+        break;
+    case 0x10A:
+        next = 0x10A;
+        break;
+    case 0x12C:
+        next = 0x12D;
+        break;
+    case 0x142:
+        next = 0x12D;
+        break;
+    case 0x138:
+        next = 0x3E;
+        break;
+    case 0x10C:
+        if (D_800D154C->unk31C->pad196[1]) {
+            next = 0x10A;
+        } else {
+            func_1507F640();
+        }
+        break;
+    case 0x156:
+        if (D_800D154C->unk31C->pad196[1]) {
+            next = 0x157;
+        } else {
+            func_1507F640();
+        }
+        break;
+    case 0x167:
+        if (D_800D154C->unk31C->pad196[1]) {
+            next = 0x165;
+        } else {
+            func_1507F640();
+        }
+        break;
+    default:
+        if (current == 0xBE ||
+            (current == 0xC1 && !(D_800D154C->unk31C->unk38 & 0x2000))) {
+            next = 0xBF;
+        }
+        break;
+    }
+    if (next != -1) {
+        func_1505E650(D_800D154C, next, 1.0f, 4.0f, 0.0f, 0.0f, 0);
+    }
+}
 void func_15072DA0(void) {
     D_800D154C->unk2F8 &= 0xFFF8;
     D_800D154C->unk2F8 |= D_800D1580;

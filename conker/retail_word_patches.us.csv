@@ -95545,3 +95545,38 @@ game_981E0,func_150727F0,0x040,0xAC200218,0xAC200000,R_MIPS_LO16:D_800CC2D0,R_MI
 game_981E0,func_150727F0,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC502,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_150727F0,0x04C,0xA0280232,0xA0280000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC502,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_150727F0,0x060,0x24424F4C,0x24420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_15072B44,0x01C,0x1420001B,0x1420001C,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x020,0x284101D7,0x244FFED4,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x024,0x14200010,0x284101D7,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x028,0x284101D8,0x14200010,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x02C,0x14200009,0x244EFD91,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x030,0x244EFD91,0x284101D8,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x034,0x2DC10006,0x14200008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x038,0x1020006D,0x2DC10006,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x03C,0x000E7080,0x1020006C,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x040,0x3C010000,0x000E7080,R_MIPS_HI16:.rodata,-,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x044,0x002E0821,0x3C010000,-,R_MIPS_HI16:jtbl_80099F50_game,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x048,0x8C2E0050,0x002E0821,R_MIPS_LO16:.rodata,-,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x04C,0x01C00008,0x8C2E0000,-,R_MIPS_LO16:jtbl_80099F50_game,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x050,0x00000000,0x01C00008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x054,0x240101D7,0x00000000,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x058,0x1041002F,0x240101D7,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x05C,0x00000000,0x1041002E,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x060,0x10000064,0x00000000,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x064,0x240100BE,0x10000063,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x068,0x240101CD,0x240100BE,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x06C,0x10410034,0x240101CD,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x070,0x240101CF,0x10410033,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x074,0x10410034,0x240101CF,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x078,0x240101D6,0x10410033,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x07C,0x10410024,0x240101D6,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x080,0x00000000,0x10410023,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x084,0x1000005B,0x00000000,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x088,0x240100BE,0x1000005A,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x08C,0x284100FE,0x240100BE,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x090,0x14200012,0x284100FE,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x094,0x2841010D,0x14200011,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x098,0x14200009,0x2841010D,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x09C,0x244FFED4,0x14200008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
+game_981E0,func_15072B44,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
+game_981E0,func_15072B44,0x0B4,0x8C2F0068,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false

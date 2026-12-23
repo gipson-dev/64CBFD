@@ -1,5 +1,9 @@
 # Update Log
 
+## Animation completion - 2026-12-23
+
+[Note 3924](WORKING_NOTES/3924-game-animation-completion-20261223.md) covers func_15072B44 and its two jump tables. All 5,871 converted functions and the US ROM match retail. Assembly remaining includes 132 Game, 47 Init and one Debugger routine.
+
 ## Carried actor animation events - 2026-12-23
 
 [Note 3923](WORKING_NOTES/3923-game-carried-actor-events-20261223.md) covers commands 122 and 100 and the separate command 16 entry. All 5,870 converted functions and the US ROM match retail. Assembly remaining includes 133 Game, 47 Init and one Debugger routine.
