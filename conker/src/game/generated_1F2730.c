@@ -128,30 +128,6 @@ void func_151C56A4(f32 *position, u8 kind, s32 mode) {
                  0xFF, 0xE8, 0xAB, 0xFF, 0, 0, kind, mode);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F2730/func_151C577C.s")
-
-
-void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
-                   f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
-void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
-                    f32, f32, u8, s32, u8, u8, u8, s32);
-
-/* Interpolate the trail sample and submit the variant with mode 1. */
-void func_151C5E74(f32 *position, f32 *direction, f32 *positionStep,
-                   f32 *directionStep, f32 time, u8 *trail) {
-    f32 sample[3], axis[3], velocity[3];
-    f32 angle;
-    s16 lifetime;
-    u8 alpha;
-    f32 scale;
-
-    func_15137F30(position, direction, positionStep, directionStep, time,
-                  trail, sample, axis, velocity, &angle, &lifetime, &alpha, &scale);
-    func_151D9014(sample, velocity, 1, angle, lifetime, alpha, scale, 0,
-                  1.0f, 1.0f, 1, 0, 1, 0, trail[0xC], trail[1]);
-}
-
-
 typedef struct { f32 x, y, z; } Point151C5F44;
 typedef struct {
     u32 flags00, zero04;
@@ -176,6 +152,153 @@ extern f32 D_800AAAF0;
 s32 func_150ADA20(void);
 void *func_15130280(void *, u8, void *, s32, u8, s32);
 void *memcpy(void *, const void *, u32);
+
+void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
+                    f32, f32, u8, s32, u8, u8, u8, s32);
+
+extern f32 D_800AAACC, D_800AAAD0, D_800AAAD4, D_800AAADC;
+extern f32 D_800AAAE0, D_800AAAE4, D_800AAAE8, D_800AAAEC;
+s32 func_15137C64(struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
+                  struct17 *, struct17 *, struct17 *);
+void func_151DC034(void *, f32, u8, s16, u8, u8, s32);
+void func_15143874(s16, f32, f32 *, f32 *);
+void func_15143794(s16, s16, f32, Point151C5F44 *);
+u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
+                  f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
+
+/* Emit the initial flash, then independently select radial spray, forward
+ * mist and endpoint particles. Keep random draws in retail call order. */
+void func_151C577C(f32 *from, f32 *to, f32 *axis, u8 mist, u8 spray, u8 particles,
+                   u8 slot, s32 context) {
+    struct17 start;
+    union { struct17 basis; Point151C5F44 point; } end;
+    struct17 direction, first, second;
+    struct17 plane, radial;
+    s16 remaining;
+    f32 magnitude;
+    struct17 velocity;
+    s32 count;
+    ParticleDefinition151C5F44 packet;
+    f32 extra;
+    f32 factor, angle;
+    u32 sampleA, sampleB;
+
+    if (!func_15137C64(&start, &end.basis, &direction, &first, &second,
+                       (struct17 *)from, (struct17 *)to, (struct17 *)axis)) return;
+    angle = func_150ADA68();
+    sampleB = func_150ADA20();
+    sampleA = func_150ADA20();
+    func_151DC034(&start, angle * 24.0f + 168.0f, sampleB % 101U + 155,
+                  (sampleA & 7) + 15, 1, slot, context);
+
+    if (spray) {
+        remaining = (u32)func_150ADA20() % 3U + 5;
+        factor = D_800AAACC;
+        while (remaining) {
+            magnitude = (func_150ADA68() * 33.0f + 60.0f) * factor;
+            func_15143874(func_150ADA20() & 255, magnitude, &plane.unk0, &plane.unk4);
+            radial.unk0 = first.unk0 * plane.unk0 + second.unk0 * plane.unk4;
+            radial.unk4 = first.unk4 * plane.unk0 + second.unk4 * plane.unk4;
+            radial.unk8 = first.unk8 * plane.unk0 + second.unk8 * plane.unk4;
+            angle = func_150ADA68();
+            sampleA = func_150ADA20();
+            sampleB = func_150ADA20();
+            magnitude = func_150ADA68();
+            func_150ADA20(); /* Retail advances the generator before submission. */
+            func_151DA6F8(&start, &radial, angle * D_800AAAD0 + D_800AAAD4,
+                          sampleA % 9U + 18, sampleB % 156U + 100, magnitude * 4.0f + 4.0f,
+                          3, 0, 1.0f, 1.0f, 1, 1, 0, 16, 15, 0, slot, context);
+            remaining--;
+        }
+    }
+
+    factor = D_800AAADC;
+    if (mist) {
+        count = (u32)func_150ADA20() % 6U + 5;
+        while (count) {
+            magnitude = (func_150ADA68() * 150.0f + 200.0f) * factor;
+            velocity.unk0 = direction.unk0 * magnitude;
+            velocity.unk4 = direction.unk4 * magnitude;
+            velocity.unk8 = direction.unk8 * magnitude;
+            angle = func_150ADA68();
+            sampleA = func_150ADA20();
+            sampleB = func_150ADA20();
+            magnitude = func_150ADA68();
+            func_151D9014(&end.basis, &velocity.unk0, 1, angle * D_800AAAE0 + D_800AAAE4,
+                          sampleA % 11U + 5, sampleB % 156U + 100, magnitude * 60.0f + 80.0f,
+                          0, 1.0f, 1.0f, 1, 0, 1, 0, slot, context);
+            count--;
+        }
+    }
+
+    if (particles) {
+        count = (u32)func_150ADA20() % 7U + 3;
+        extra = D_800AAAE8;
+        packet.paletteIndex = 108;
+        packet.code08 = 0x5103;
+        packet.flags00 = 0x200005;
+        packet.zero10 = packet.zero0C = packet.zero04 = 0;
+        packet.value1E = 20;
+        packet.value20 = 12;
+        packet.flags58 = 0x80D207;
+        packet.value60 = 8;
+        packet.value61 = 6;
+        packet.value62 = 16;
+        packet.value63 = -1;
+        packet.value64 = -1;
+        packet.value65 = 0;
+        packet.value22 = 1;
+        packet.scale = 1.0f;
+        packet.rgba14[0] = 226;
+        packet.rgba14[1] = 178;
+        packet.rgba14[2] = 96;
+        packet.rgba14[3] = 255;
+        packet.rgba18[0] = 57;
+        packet.rgba18[1] = 15;
+        packet.rgba18[2] = 0;
+        packet.value1C = 255;
+        packet.position = end.point;
+        packet.velocity.x = packet.velocity.y = packet.velocity.z = 0.0f;
+        factor = D_800AAAEC;
+        while (count > 0) {
+            u8 *created;
+            sampleA = func_150ADA20();
+            sampleB = func_150ADA20();
+            func_15143794(sampleA & 255, -(s32)(sampleB & 63), func_150ADA68() * 7.0f + 2.0f,
+                          &packet.acceleration);
+            packet.parameter = (func_150ADA68() * 117.0f + (-197.0f)) * factor;
+            packet.flags58 &= ~0xC0;
+            sampleA = (func_150ADA20() & 1) ? 0x80 : 0;
+            sampleB = (func_150ADA20() & 1) ? 0x40 : 0;
+            packet.flags58 = (sampleB | sampleA) | packet.flags58;
+            packet.rgba18[3] = (u32)func_150ADA20() % 66U + 190;
+            packet.lifetime = (u32)func_150ADA20() % 45U + 44;
+            packet.extentX = packet.extentY = func_150ADA68() * 122.0f + 77.0f;
+            created = func_15130280(&packet, 1, NULL, 4, slot, context);
+            if (created) memcpy(created + 0xA8, &extra, sizeof(extra));
+            count--;
+        }
+    }
+}
+
+
+void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
+                   f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
+/* Interpolate the trail sample and submit the variant with mode 1. */
+void func_151C5E74(f32 *position, f32 *direction, f32 *positionStep,
+                   f32 *directionStep, f32 time, u8 *trail) {
+    f32 sample[3], axis[3], velocity[3];
+    f32 angle;
+    s16 lifetime;
+    u8 alpha;
+    f32 scale;
+
+    func_15137F30(position, direction, positionStep, directionStep, time,
+                  trail, sample, axis, velocity, &angle, &lifetime, &alpha, &scale);
+    func_151D9014(sample, velocity, 1, angle, lifetime, alpha, scale, 0,
+                  1.0f, 1.0f, 1, 0, 1, 0, trail[0xC], trail[1]);
+}
+
 
 /* Submit a directional particle and initialize its extra fields on success. */
 void *func_151C5F44(void *position, f32 *direction, f32 parameter, f32 mode,

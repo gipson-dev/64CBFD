@@ -1578,7 +1578,7 @@ void func_15136F50(f32 *from, f32 *to, f32 *overrideDirection, u8 kind, u8 slot,
 }
 
 void func_151036B4(f32 *, u8, s32);
-void func_151C577C(f32 *, f32 *, f32 *, s32, s32, s32, u8, s32);
+void func_151C577C(f32 *, f32 *, f32 *, u8, u8, u8, u8, s32);
 void func_151C329C(f32 *, u8, s32);
 
 /* Select the impact response. A world hit has no actor and uses the basic burst. */

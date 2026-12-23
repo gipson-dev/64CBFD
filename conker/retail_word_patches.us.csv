@@ -95058,3 +95058,34 @@ generated_1DD500,func_151B03B8,0x5FC,0x8FB30070,0x8FB30060,-,-,Preserve scatter 
 generated_1DD500,func_151B03B8,0x600,0x8FB40074,0x8FB40064,-,-,Preserve scatter frame and saved registers,,,false
 generated_1DD500,func_151B03B8,0x604,0x8FB50078,0x8FB50068,-,-,Preserve scatter frame and saved registers,,,false
 generated_1DD500,func_151B03B8,0x60C,0x27BD0198,0x27BD0178,-,-,Preserve scatter frame and saved registers,,,false
+generated_1F2730,func_151C577C,0x08C,0x00408025,0x00408825,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x0A4,0x0201001B,0x0221001B,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x124,0x3C010000,0x000B6403,R_MIPS_HI16:D_800AAACC,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x128,0x000B6403,0x11800069,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x130,0x11800067,0x3C010000,-,R_MIPS_HI16:D_800AAACC,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x1F0,0x46000586,0x46000506,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x1F8,0x00408825,0x00408025,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x200,0x00408025,0x00408825,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x208,0x46000506,0x46000586,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x220,0x0221001B,0x0201001B,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x228,0x4610B482,0x4610A482,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x230,0x0213001B,0x0233001B,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x234,0x4618A182,0x4618B182,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x2E8,0x2413009C,0xC43E0000,-,R_MIPS_LO16:D_800AAADC,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x2F0,0xC43E0000,0x2413009C,R_MIPS_LO16:D_800AAADC,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x31C,0x4481A000,0x4481B000,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x32C,0x46140402,0x46160402,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x370,0x46000586,0x46000506,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x3A0,0x460AB102,0x460AA102,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x538,0x3C010000,0xE7A000F8,R_MIPS_HI16:D_800AAAEC,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x53C,0xC43E0000,0xE7A000FC,R_MIPS_LO16:D_800AAAEC,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x540,0xE7A000F8,0x1A40005E,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x544,0xE7A000FC,0xE7A00100,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x548,0x1A40005C,0x3C0142F4,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x54C,0xE7A00100,0x4481F000,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x550,0x3C0142F4,0x3C010000,-,R_MIPS_HI16:D_800AAAEC,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x554,0x4481E000,0xC43C0000,-,R_MIPS_LO16:D_800AAAEC,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x5E8,0x461E9282,0x461C9282,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x618,0x8FB90114,0x8FAE0114,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x628,0x02117025,0x0211C825,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
+generated_1F2730,func_151C577C,0x668,0x461C0102,0x461E0102,-,-,Preserve impact burst register allocation and constant load scheduling,,,false
