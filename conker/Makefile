@@ -1155,6 +1155,9 @@ endif
 
 # Region particle parameter constants (-0.91f and 0.284f).
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D2B10.c.o: RETAIL_RODATA_SYMBOL := D_800A8DA8
+# The bound quad reads pool offset +4 at D_800AA8A4. The impact scale
+# at offset zero has its own relocation to D_800AA7F4 in the patch table.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1E73B0.c.o: RETAIL_RODATA_SYMBOL := D_800AA8A0
 # The surface trace advances 0.1f beyond each crossing.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1ED0F0.c.o: RETAIL_RODATA_SYMBOL := D_800AA9C4
 # The attachment trail uses a single 1.1f scale constant.

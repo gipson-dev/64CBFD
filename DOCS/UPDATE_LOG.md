@@ -1,5 +1,9 @@
 # Update Log
 
+## Bound quad update - 2026-12-23
+
+[Note 3874](WORKING_NOTES/3874-game-bound-quad-update-20261223.md) covers the compiler-only match of func_151BE210 in generated_1E73B0.c. All 5,818 converted functions and the complete US ROM match retail. Assembly remaining includes 185 Game, 47 Init and one Debugger routine.
+
 ## Region particle update - 2026-12-23
 
 [Note 3873](WORKING_NOTES/3873-game-region-particle-update-20261223.md) covers the compiler-only match of func_151A6600 in generated_1D2B10.c. All 5,817 converted functions and the complete US ROM match retail. Assembly remaining includes 186 Game, 47 Init and one Debugger routine.
