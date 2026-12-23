@@ -1,5 +1,9 @@
 # Update Log
 
+## Impact effect - 2026-12-23
+
+[Note 3837](WORKING_NOTES/3837-game-impact-effect-20261223.md) covers the compiler-only match of func_151DAB58 across eight direct calls. All 5,786 converted functions and the complete US ROM match retail. Assembly remaining includes 217 Game, 47 Init and one Debugger routine.
+
 ## Spray preset callback - 2026-12-23
 
 [Note 3836](WORKING_NOTES/3836-game-spray-preset-callback-20261223.md) covers the compiler-only match of func_151AC61C across four indirect dispatchers. All 5,785 converted functions and the complete US ROM match retail. Assembly remaining includes 218 Game, 47 Init and one Debugger routine.

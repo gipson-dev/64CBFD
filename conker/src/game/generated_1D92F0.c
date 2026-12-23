@@ -39,7 +39,7 @@ typedef struct { f32 x, y, z, velocityY, other; } ImpactMotionRecord;
 u8 func_151D8E20(void);
 s32 func_150ADA20(void);
 void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
-void func_151DAB58(u8, f32, u8, f32 *, u8, u8, u8);
+void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 
 /* Submit one of two impact effects and mark the captured payload handled. */
 s32 func_151AC408(u8 *actor, f32 previousX, f32 previousY, f32 previousZ,

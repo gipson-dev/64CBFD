@@ -188,7 +188,7 @@ u8 func_151D8E20(void);
 s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
-void func_151DAB58(u8, f32, u8, f32 *, u8, u8, u8);
+void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 
 /* Emit one of two randomized effects at the actor point. */
 void func_15146E84(u8 *actor, s32 mode, s32 amount) {

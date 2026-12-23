@@ -2358,7 +2358,7 @@ s32 func_1514672C(struct17 *);
 s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
 void func_151DBCBC(u8, f32, s16, s16 *, struct17 *, u8, s32);
 void func_151D9B8C(u8, f32, u8, s16 *, struct17 *, s16, u8, u8, u8, u8, s32);
-void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
+void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 
 /* Advance both endpoints and retire the record after a ground impact. */
 s32 func_15191520(u8 *record) {

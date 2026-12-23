@@ -345,7 +345,7 @@ void func_151B0B88(u8 *record) {
 extern f32 D_800BE9A4, D_800AA2F0, D_800AA2F4, D_800AA2F8;
 s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
 void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
-void func_151DAB58(u8, f32, u8, f32 *, u8, u8, u8);
+void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 
 /* Integrate the detached effect and emit one impact when its enabled probe hits. */
 s8 func_151B118C(u8 *effect) {

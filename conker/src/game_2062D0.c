@@ -42,7 +42,7 @@ void func_151D9EB0(u8 *owner);
 s32 func_151DA368();
 u8 *func_151DA6F8(void *, void *, f32, s16, u8, f32, s32, u8,
     f32, f32, u8, u8, s32, s16, s16, s32, u8, s32);
-void func_151DAB58(u8, f32, u8, struct17 *, u8, u8, u8);
+void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 Vtx *func_151DAE28(u8 *, s16);
 s32 func_151DB5D0();
 void func_151DBAA8(struct17 *, s32, u8, u8, s32);
@@ -521,9 +521,79 @@ s32 func_151DAA88(u8 *actor, f32 prevX, f32 prevY, f32 prevZ, f32 height, void *
     impact->state = 4;
     return 1;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DAB58.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DAB58.s")
+
+typedef struct {
+    u8 style, state;
+    s16 mode, lifetime;
+    s32 field08, field0C;
+    u8 color[4];
+    f32 width, height;
+    struct17 position, velocity, scale;
+    u32 flags;
+    u8 alpha, opacity, first, second;
+    s32 field48;
+    u8 blend;
+    s32 field50;
+    s16 field54, field56;
+} ImpactRequest;
+
+typedef struct {
+    u8 frame, count;
+    f32 horizontal, vertical;
+} ImpactPayload;
+
+extern f32 D_800AB4A0, D_800AB4A4, D_800AB4A8, D_800AB4AC;
+
+/* Create an impact effect and attach the randomized animation parameters. */
+void func_151DAB58(u8 selector, f32 size, u8 alpha, void *point, u8 variant, u8 channel, s32 context) {
+    u8 *created;
+    ImpactRequest p;
+    ImpactPayload extra;
+
+    p.style = D_8008FCD0[selector]();
+    p.mode = ((variant ? 0x3B : 0x22) << 8) + 3;
+    p.lifetime = 100;
+    p.color[2] = 0;
+    p.color[1] = 0;
+    p.color[0] = 0;
+    p.color[3] = 255;
+    p.alpha = alpha;
+    p.opacity = 255;
+#if defined(__sgi) && !defined(__GNUC__)
+    p.position = *(struct17 *)point;
+#else
+    memcpy(&p.position, point, sizeof(p.position));
+#endif
+    p.flags = (D_800AB330[selector] ? 0x40000000 : 0) | 0x0CDC0009;
+    p.velocity.unk0 = 0.0f;
+    p.velocity.unk4 = 0.0f;
+    p.velocity.unk8 = 0.0f;
+    p.scale.unk0 = 1.0f;
+    p.scale.unk4 = 1.0f;
+    p.scale.unk8 = 1.0f;
+    p.field08 = 0;
+    p.field0C = 0;
+    p.height = size;
+    p.width = size;
+    p.first = 0;
+    p.second = 7;
+    extra.frame = 0;
+    extra.count = (u32)func_150ADA20() % 3 + 6;
+    extra.horizontal = func_150ADA68() * D_800AB4A0 + D_800AB4A4;
+    extra.vertical = func_150ADA68() * D_800AB4A8 + D_800AB4AC;
+    p.state = 0;
+    p.field48 = 0;
+    p.blend = 255;
+    p.field50 = 0;
+    p.field54 = 32;
+    p.field56 = 7;
+    created = func_1513D2F0(&p, (s32)&D_800A4AA0, 0, 20, 0, 14,
+                            ((func_150ADA20() & 1) ? 1 : 0) | 2,
+                            variant ? 3 : 0, variant ? 255 : 0, sizeof(extra), channel, context);
+    if (created) {
+        memcpy(created + 0x110, &extra, sizeof(extra));
+    }
+}
 
 typedef struct {
     u8 phase;
