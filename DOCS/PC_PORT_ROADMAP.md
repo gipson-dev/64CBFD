@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Handle release - 2026-12-23
+
+[Note 3855](WORKING_NOTES/3855-game-handle-release-20261223.md) covers the compiler-only match of func_15052260 in game_77AD0.c. All 5,802 converted functions and the complete US ROM match retail. Assembly remaining includes 201 Game, 47 Init and one Debugger routine.
+
 ## HUD timer - 2026-12-23
 
 [Note 3853](WORKING_NOTES/3853-game-hud-timer-20261223.md) covers the guarded match of func_150916B4 in game_BC510.c. All 5,801 converted functions and the complete US ROM match retail. Assembly remaining includes 202 Game, 47 Init and one Debugger routine.

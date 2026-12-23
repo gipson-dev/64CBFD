@@ -1,5 +1,9 @@
 # Working Notes
 
+## Handle release - 2026-12-23
+
+[Note 3855](WORKING_NOTES/3855-game-handle-release-20261223.md) covers the compiler-only match of func_15052260 in game_77AD0.c. All 5,802 converted functions and the complete US ROM match retail. Assembly remaining includes 201 Game, 47 Init and one Debugger routine.
+
 ## Actor axes audit - 2026-12-23
 
 [Note 3854](WORKING_NOTES/3854-game-actor-axes-20261223.md) covers the eleven callers of func_15145740 and the new vector checks. The private C trial matches all 660 tested outputs but still differs in 77 words. The production routine remains in assembly.

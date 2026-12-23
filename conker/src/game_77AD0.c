@@ -14,7 +14,7 @@ void func_1504CB98(struct127 *actor);
 void func_150511E8(struct127 *actor);
 void func_1510F820(void *, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
 void func_15051558(struct127 *actor, f32 x, f32 z, u16 angle);
-s32 func_15052260();
+void func_15052260(struct127 *actor);
 void func_15052590(struct127 *);
 void func_15052760(struct127 *, s16);
 void func_150528C8(struct127 *);
@@ -3088,9 +3088,43 @@ f32 func_1505210C(struct127 *actor, f32 x, f32 z, f32 *secondary, f32 limit) {
     *secondary = z;
     return x;
 }
-/* Retail handle attachment/release physics. The former return-only placeholder
- * left Conker suspended after the Training lever opened the door. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_77AD0/func_15052260.s")
+
+extern f32 D_8009933C, D_80099340;
+
+/* Follow the handle until release, then stop vertical motion on water entry. */
+void func_15052260(struct127 *actor) {
+    struct126 *state = actor->unk31C;
+    f32 blend;
+
+    if (state->unk6B == 1 || state->unk6B == 3) {
+        blend = D_8009933C;
+    } else {
+        blend = 1.0f;
+    }
+    actor->unk1CC = actor->y_position;
+    if (state->unk6B < 4) {
+        actor->x_position += (state->handleX - actor->x_position) * blend;
+        actor->y_position += (state->handleY - 80 - actor->y_position) * blend;
+        actor->z_position += (state->handleZ - actor->z_position) * blend;
+        func_1505E650(actor, 0x14, 1.0f, 6.0f, 0.0f, 0.0f, 0);
+        actor->y_velocity = -10.0f;
+    } else {
+        if ((s32)actor->unk28 == 0) {
+            state->unk6B = 0;
+        } else {
+            func_1505E650(actor, 0x38, 1.0f, 6.0f, 0.0f, 0.0f, 0);
+        }
+        func_1505A770(actor);
+    }
+    actor->gravity = D_80099340;
+    if (actor->y_position < actor->unk118) {
+        actor->gravity = 0.0f;
+        actor->y_velocity = 0.0f;
+        actor->unk31C->unk6B = 0;
+        actor->unk83 = 0;
+        actor->in_water = 1;
+    }
+}
 
 void func_15052408(struct127 *arg0) {
     arg0->unkB2 = 0;

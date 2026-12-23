@@ -984,7 +984,8 @@ typedef struct {
     u16 unk68;
     u8  pad6A;
     u8  unk6B;
-    u8  pad6C[0x9];
+    s16 handleX, handleY, handleZ;
+    u8  pad72[0x3];
     u8  unk75;
     u8  pad76[0x2];
     u8  unk78;
