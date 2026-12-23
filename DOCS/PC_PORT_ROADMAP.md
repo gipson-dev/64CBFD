@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Raptor camera callback - 2026-12-22
+
+[Note 3787](WORKING_NOTES/3787-game-raptor-camera-20261222.md) records the compiler-only C match for func_15107FE0 in generated_135490.c. All 5,737 converted functions and the complete US ROM match retail. The 314 assembly entries comprise 266 Game, 47 Init and one Debugger.
+
 ## Projectile trace - 2026-12-22
 
 [Note 3786](WORKING_NOTES/3786-game-projectile-trace-20261222.md) records the guarded C match for func_151C43E0 in generated_1EF500.c. All 5,736 converted functions and the complete US ROM match retail. The 315 assembly entries comprise 267 Game, 47 Init and one Debugger.
