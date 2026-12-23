@@ -2,7 +2,7 @@
 #include "structs.h"
 
 void func_151C3B0C(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4,
-                   s32 arg5, s32 arg6, s32 arg7);
+                   u8 arg5, u8 arg6, u8 arg7);
 
 /* Joint effects and record filtering for asm/119370.s. */
 

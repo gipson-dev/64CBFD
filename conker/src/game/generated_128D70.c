@@ -235,7 +235,7 @@ void func_150FB8C0(struct127 *actor, u8 side, f32 age, u8 mode, u8 slot, s32 con
     }
 }
 
-void func_151C3B0C(void *, f32, f32, f32, f32, s32, s32, s32);
+void func_151C3B0C(void *, f32, f32, f32, f32, u8, u8, u8);
 
 /* Exclude the linked actor's camera only while its identity is still valid. */
 void func_150FC368(u8 *effect) {

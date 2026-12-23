@@ -360,7 +360,254 @@ void func_151C36D8(struct17 *point, u8 channel, s32 request) {
                   255, 255, 255, 255, 0, 0, channel, request);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1EF500/func_151C3B0C.s")
+typedef struct {
+    u8 reserved00[0x30];
+    struct17 position;
+    u8 reserved3C[0x24];
+    struct17 previous, normal;
+    u8 reserved78[0x10];
+    u32 material;
+} ImpactSurface;
+
+typedef struct {
+    u8 reserved00, request, reserved02[10], channel, reserved0D[0x103];
+    ImpactSurface surface;
+} SurfaceEffectSource;
+
+typedef struct {
+    u32 flags;
+    s16 lifetime;
+    u8 kind, mode;
+    u32 zero08, zero0C;
+    u8 intensity, alpha, r, g, b, opacity, zero16, layer;
+    u32 texture, reserved1C;
+    u8 mask, reserved21;
+    s16 size, field24;
+} SurfaceSprite;
+
+typedef struct {
+    u8 kind, mode;
+    s16 code, lifetime, reserved06;
+    u32 zero08, zero0C;
+    u8 rgba[4];
+    f32 width, height;
+    struct17 position, delta;
+    f32 field34, field38, field3C;
+    u32 flags;
+    u8 intensity, alpha, zero46, layer;
+    u32 zero48;
+    u8 mask, reserved4D[7];
+    s16 field54, field56;
+    u32 reserved58;
+} SurfaceTrail;
+
+typedef struct {
+    s16 count, countRange;
+    u8 kind, retained05;
+    u16 field06;
+    u32 header, field0C;
+    s16 field10, field12;
+    u32 field14, field18;
+    u8 field1C, field1D, field1E, field1F;
+    u8 field20, field21, field22, field23, field24, field25;
+    s16 field26, field28, field2A;
+    f32 field2C, field30, field34;
+    struct17 position;
+    s16 field44, field46, field48, field4A;
+    f32 field4C, field50, field54, field58;
+    u32 flags;
+    s8 field60, field61;
+    u8 field62, field63, field64;
+    u8 retained65[3];
+    f32 payloadValue;
+} SurfaceEmission;
+
+typedef struct { s32 kind[6]; } SurfaceKinds;
+typedef struct { u8 rgb[6][3]; } SurfaceColors;
+typedef struct { u8 rgb[2][3]; } ImpactColors;
+
+extern s32 D_800BE9F0;
+extern u8 D_800BE616, D_800A4AA0[];
+extern SurfaceKinds D_800AA9D0, D_800AA9E8;
+extern SurfaceColors D_800AAA00, D_800AAA14;
+extern ImpactColors D_800AAA28;
+extern f32 D_800AAA64, D_800AAA68, D_800AAA6C, D_800AAA70, D_800AAA74, D_800AAA78;
+struct210 *func_1513C650(s32, u8, u8, s32, f32, f32, f32, f32, f32, u8, u8, s32, s32, s32, u8, s32);
+void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
+void func_15153634(SurfaceEmission *, u8, u8, s32);
+
+/* Choose the surface palette, then draw once for each independent effect. */
+void func_151C3B0C(void *record, f32 spriteChance, f32 trailChance,
+                   f32 emissionChance, f32 pointChance, u8 spriteMask, u8 emissionMask, u8 trailMask) {
+    s32 material = ((SurfaceEffectSource *)record)->surface.material & 31;
+    ImpactSurface *surface;
+    s32 palette;
+
+    if (D_800BE9F0 == 43 || D_800BE9F0 == 48) {
+        switch (material) {
+            case 1:
+                palette = 3;
+                break;
+            case 0:
+            case 5:
+            default:
+                palette = 4;
+                break;
+        }
+    } else if (material == 11 && D_800BE9F0 == 4) {
+        palette = 1;
+    } else if ((material == 1 || material == 10) && D_800BE9F0 == 14) {
+        palette = 2;
+    } else if (D_800BE9F0 == 52) {
+        palette = 3;
+    } else if (D_800BE9F0 == 39) {
+        palette = 5;
+    } else {
+        /* The independent point chance still applies on unlisted surfaces. */
+        palette = 0;
+        spriteChance = emissionChance = trailChance = 0.0f;
+    }
+
+    if (func_150ADA68() < spriteChance) {
+        SurfaceSprite sprite;
+        f32 size;
+        SurfaceKinds sprites = D_800AA9D0;
+
+        size = func_150ADA68() * 15.0f + 15.0f;
+        sprite.kind = sprites.kind[palette];
+        sprite.mode = 0;
+        sprite.flags = (D_800BE616 ? 0x20000 : 0) | 0xBF01;
+        sprite.lifetime = (u32)func_150ADA20() % 61 + 60;
+        sprite.zero08 = 0;
+        sprite.zero0C = 0;
+        sprite.intensity = (u32)func_150ADA20() % 56 + 200;
+        sprite.alpha = 255;
+        sprite.r = 0;
+        sprite.g = 0;
+        sprite.b = 0;
+        sprite.opacity = 255;
+        sprite.texture = (((u8)(palette == 4) ? 72 : 59) << 16) + 2;
+        sprite.zero16 = 0;
+        sprite.layer = (u8)(palette == 4) ? 6 : 7;
+        sprite.mask = spriteMask;
+        sprite.size = 32;
+        sprite.field24 = 7;
+        surface = &((SurfaceEffectSource *)record)->surface;
+        func_1513C650((s32)&sprite, 0, 0, (s32)&surface->normal,
+                      surface->position.unk0, surface->position.unk4, surface->position.unk8,
+                      size, size, func_150ADA20() & 255, 0, 0, 0, 0,
+                      ((SurfaceEffectSource *)record)->channel, ((SurfaceEffectSource *)record)->request);
+    }
+
+    if (func_150ADA68() < trailChance) {
+        SurfaceTrail trail;
+        SurfaceKinds trails = D_800AA9E8;
+
+        surface = &((SurfaceEffectSource *)record)->surface;
+        trail.kind = trails.kind[palette];
+        trail.mode = 0;
+        trail.code = 0x3B03;
+        trail.lifetime = (u32)func_150ADA20() % 6 + 13;
+        trail.zero08 = 0;
+        trail.zero0C = 0;
+        trail.rgba[0] = 255;
+        trail.rgba[1] = 255;
+        trail.rgba[2] = 255;
+        trail.rgba[3] = 255;
+        trail.width = func_150ADA68() * 5.0f + 7.0f;
+        trail.height = func_150ADA68() * 40.0f + 10.0f;
+        trail.position = surface->position;
+        trail.delta.unk0 = surface->position.unk0 - surface->previous.unk0;
+        trail.delta.unk4 = surface->position.unk4 - surface->previous.unk4;
+        trail.delta.unk8 = surface->position.unk8 - surface->previous.unk8;
+        trail.field34 = D_800AAA64;
+        trail.field38 = 1.0f;
+        trail.field3C = D_800AAA68;
+        trail.flags = (D_800BE616 ? 0x40000000 : 0) | 0x8DC0009;
+        trail.intensity = (u32)func_150ADA20() % 76 + 180;
+        trail.alpha = 255;
+        trail.zero46 = 0;
+        trail.layer = 7;
+        trail.zero48 = 0;
+        trail.mask = trailMask;
+        trail.field54 = 8;
+        trail.field56 = 31;
+        func_1513D2F0(&trail, (s32)D_800A4AA0, 34, 0, 0, 28, 2, 0, 0, 0,
+                      ((SurfaceEffectSource *)record)->channel, ((SurfaceEffectSource *)record)->request);
+    }
+
+    if (func_150ADA68() < emissionChance) {
+        SurfaceEmission emission;
+        SurfaceColors start = D_800AAA00;
+        SurfaceColors end = D_800AAA14;
+
+        emission.count = 5;
+        emission.countRange = 15;
+        emission.kind = 108;
+        emission.field06 = 0x5103;
+        emission.header = 0x200005;
+        emission.field0C = 0;
+        emission.field10 = 20;
+        emission.field12 = 15;
+        emission.field14 = 0;
+        emission.field18 = 0;
+        emission.field1F = 255;
+        emission.field1C = start.rgb[palette][0];
+        emission.field1D = start.rgb[palette][1];
+        emission.field1E = start.rgb[palette][2];
+        emission.field20 = end.rgb[palette][0];
+        emission.field21 = end.rgb[palette][1];
+        emission.field22 = end.rgb[palette][2];
+        emission.field23 = 230;
+        emission.field24 = 20;
+        emission.field25 = 255;
+        emission.field26 = 25;
+        emission.field28 = 10;
+        emission.field2A = 30;
+        emission.field2C = D_800AAA6C;
+        emission.field30 = 60.0f;
+        emission.field34 = 65.0f;
+        emission.position = ((SurfaceEffectSource *)record)->surface.position;
+        emission.field44 = 0;
+        emission.field46 = -40;
+        emission.field48 = 255;
+        emission.field4A = 40;
+        emission.field4C = 9.0f;
+        emission.field50 = 17.0f;
+        emission.field54 = D_800AAA70;
+        emission.field58 = D_800AAA74;
+        emission.flags = (D_800BE616 ? 0x800000 : 0) | 0x40E07;
+        emission.field60 = 16;
+        emission.field61 = -1;
+        emission.field62 = 8;
+        emission.field63 = 6;
+        emission.field64 = 1;
+        emission.payloadValue = D_800AAA78;
+        func_15153634(&emission, emissionMask, ((SurfaceEffectSource *)record)->channel,
+                      ((SurfaceEffectSource *)record)->request);
+    }
+
+    if (func_150ADA68() < pointChance) {
+        Header header;
+        Header2 coordinates;
+        ImpactColors colors = D_800AAA28;
+        u8 color;
+
+        surface = &((SurfaceEffectSource *)record)->surface;
+        header.unk0 = 3;
+        header.unk1 = -1;
+        header.unk2 = (u32)func_150ADA20() % 6 + 3;
+        header.unk4 = 0;
+        coordinates.unk0 = surface->position.unk0;
+        coordinates.unk4 = surface->position.unk4;
+        coordinates.unk8 = surface->position.unk8;
+        color = func_150ADA20() & 1;
+        func_151602C0(&header, &coordinates, (u32)func_150ADA20() % 6 + 10,
+                      colors.rgb[color][0], colors.rgb[color][1], colors.rgb[color][2],
+                      255, 0, 0,
+                      ((SurfaceEffectSource *)record)->channel, ((SurfaceEffectSource *)record)->request);
+    }
+}
 
 typedef struct {
     u8 pad00[0x10];

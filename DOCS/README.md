@@ -1,5 +1,9 @@
 # Documentation
 
+## Surface effect dispatch - 2026-12-23
+
+[Note 3822](WORKING_NOTES/3822-game-actor-surface-20261223.md) records the recovery of func_151C3B0C with four independent effect checks and no new guards. All 5,771 converted functions and the complete US ROM match retail. Assembly remaining includes 232 Game, 47 Init and one Debugger routine.
+
 ## Actor burst - 2026-12-23
 
 [Note 3821](WORKING_NOTES/3821-game-actor-burst-20261223.md) records the recovery of func_151C36D8 with three effect submissions and 44 matching guards. All 5,770 converted functions and the complete US ROM match retail. Assembly remaining includes 233 Game, 47 Init and one Debugger routine.
