@@ -11,6 +11,8 @@ void *func_1502B5C8(s32 *size, u32 depth, ...);
 #include "macros.h"
 
 void func_15002008(s32, s32, s32, s32, u16 *);
+s32 allocate_memory(s32, s32, s32, s32);
+s32 func_15002248(s32, s32, s32, s32, s32 *, s32 *, u16 *, u16 **);
 void func_15002560(u8 *arg0, u8 *arg1);
 s32 func_150027F8(s32 arg0);
 void func_1510F800(s32);
@@ -174,7 +176,7 @@ u16 *func_15001DE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 sp4C;
     s32 sp50;
     s32 sp54;
-    s32 sp58;
+    u16 *cellIndices;
 
     tmp0 = D_800B0DD8;
     tmp1 = D_800B0DD4;
@@ -184,7 +186,7 @@ u16 *func_15001DE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     sp4C = arg1 - arg3;
     sp48 = arg1 + arg3;
 
-    if ((func_15002248(sp54, sp50, sp4C, sp48, &sp7C, &sp78, arg5, &sp58) < tmp0) || (arg2 < tmp1)) {
+    if ((func_15002248(sp54, sp50, sp4C, sp48, &sp7C, &sp78, (u16 *)arg5, &cellIndices) < tmp0) || (arg2 < tmp1)) {
         temp_v0 = func_15001B10();
         D_800B0DD0 = (D_800B0DD0 + 1);
         temp_v0[0] = sp7C;
@@ -194,7 +196,7 @@ u16 *func_15001DE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         temp_v0[5] = arg1;
         temp_v0[2] = 0;
         temp_v0[6] = 0;
-        func_15002008(sp54, sp50, sp4C, sp48, (u16 *)sp58);
+        func_15002008(sp54, sp50, sp4C, sp48, cellIndices);
     } else {
         temp_v0 = func_15001B10();
         temp_v0[0] = sp7C;
@@ -204,15 +206,15 @@ u16 *func_15001DE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         temp_v0[5] = arg1;
         temp_v0[2] = 0;
 
-        temp_v0_2 = func_15001DE0(arg0 - (arg2 >> 1), arg1 - (arg3 >> 1), arg2 >> 1, arg3 >> 1, 0, sp58);
+        temp_v0_2 = func_15001DE0(arg0 - (arg2 >> 1), arg1 - (arg3 >> 1), arg2 >> 1, arg3 >> 1, 0, (s32)cellIndices);
         temp_v0[6] = (s32)temp_v0_2 - (s32)temp_v0;
-        temp_v0_3 = func_15001DE0(arg0 - (arg2 >> 1), (arg3 >> 1) + arg1, arg2 >> 1, arg3 >> 1, 0, sp58);
+        temp_v0_3 = func_15001DE0(arg0 - (arg2 >> 1), (arg3 >> 1) + arg1, arg2 >> 1, arg3 >> 1, 0, (s32)cellIndices);
         temp_v0_2[2] = (s32)temp_v0_3 - (s32)temp_v0_2;
-        temp_v0_4 = func_15001DE0((arg2 >> 1) + arg0, arg1 - (arg3 >> 1), arg2 >> 1, arg3 >> 1, 0, sp58);
+        temp_v0_4 = func_15001DE0((arg2 >> 1) + arg0, arg1 - (arg3 >> 1), arg2 >> 1, arg3 >> 1, 0, (s32)cellIndices);
         temp_v0_3[2] = (s32)temp_v0_4 - (s32)temp_v0_3;
-        temp_v0_4[2] = (s32)func_15001DE0((arg2 >> 1) + arg0, (arg3 >> 1) + arg1, arg2 >> 1, arg3 >> 1, 0, sp58) - (s32)temp_v0_4;
+        temp_v0_4[2] = (s32)func_15001DE0((arg2 >> 1) + arg0, (arg3 >> 1) + arg1, arg2 >> 1, arg3 >> 1, 0, (s32)cellIndices) - (s32)temp_v0_4;
     }
-    func_10004074(sp58);
+    func_10004074(cellIndices);
     return temp_v0;
 }
 
@@ -267,7 +269,77 @@ void func_15002008(s32 minX, s32 maxX, s32 minZ, s32 maxZ, u16 *indices) {
     func_15001B5C(0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15002248.s")
+typedef struct {
+    s16 minY, maxY;
+} TriangleHeights2DF70;
+
+extern TriangleHeights2DF70 *D_800DBE44;
+
+/* Build a counted list for this cell and expand the vertical range to grid boundaries. */
+s32 func_15002248(s32 minX, s32 maxX, s32 minZ, s32 maxZ,
+                  s32 *minY, s32 *maxY, u16 *indices, u16 **result) {
+    s32 i;
+    s32 j;
+    s32 accepted;
+    s32 length;
+    s32 index;
+    u16 *list;
+    s32 mask;
+    s32 align;
+    s32 haveBounds;
+    s16 **corners;
+    vertex *point;
+    s32 value;
+    BoxTriangle triangle;
+
+    value = 1 << (D_80082FA0 + 1);
+    mask = value - 1;
+    align = -value;
+    func_150492CC(maxX - minX, 32000.0f, maxZ - minZ);
+    length = indices[0] + 1;
+    accepted = 0;
+    list = (u16 *)allocate_memory(length * 2, 1, 0, 0);
+    *result = list;
+    *minY = 0;
+    *maxY = 0;
+    haveBounds = 0;
+    for (i = 1; i < length; i++) {
+        index = indices[i];
+        corners = ((TriangleCorners2DF70 *)D_800DBE3C)[index];
+        point = triangle.points;
+        /* Entries at or below the KSEG0 base represent missing corners. */
+        for (j = 0; j < 3; j++) {
+            if ((u32)corners[j] > 0x80000000U) {
+                point[j].x = corners[j][0] - ((minX + maxX) >> 1);
+                point[j].y = corners[j][1];
+                point[j].z = corners[j][2] - ((minZ + maxZ) >> 1);
+            } else {
+                point[j].x = 0.0f;
+                point[j].y = 0.0f;
+                point[j].z = 0.0f;
+            }
+        }
+        if (func_15049260(triangle) == 0) {
+            list[++accepted] = index;
+            if (haveBounds) {
+                value = (D_800DBE44[index].minY - mask) & align;
+                if (value < *minY) {
+                    *minY = value;
+                }
+                value = ((D_800DBE44[index].maxY + mask) & align) + mask;
+                if (value > *maxY) {
+                    *maxY = value;
+                }
+            } else {
+                *minY = (D_800DBE44[index].minY - mask) & align;
+                *maxY = ((D_800DBE44[index].maxY + mask) & align) + mask;
+                haveBounds = 1;
+            }
+        }
+    }
+    list[0] = accepted;
+    return accepted;
+}
 
 void func_15002008(s32, s32, s32, s32, u16 *);
 void func_15002560(u8 *arg0, u8 *arg1) {
