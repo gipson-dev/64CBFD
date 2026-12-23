@@ -4,7 +4,7 @@
 extern s32 D_80088A90;
 extern f32 D_800A1480;
 
-void func_1509BFB0(s32 count, s32 selector, s32 value, ...);
+s32 func_1509BFB0(s32 count, ...);
 s32 func_15123934(struct108 *actor, s32 state, s32 a, s32 b, s32 slot);
 s32 func_151239CC(struct108 *actor, s32 slot);
 s32 func_1509BE40(s32 count, ...);

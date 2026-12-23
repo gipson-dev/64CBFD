@@ -6,7 +6,7 @@
 extern f32 D_800A00B0, D_800A00B4;
 extern u8 D_800CC335;
 s32 func_1509BE40(s32, ...);
-void func_1509BFB0(s32, s32, s32, ...);
+s32 func_1509BFB0(s32 count, ...);
 void func_1512868C(struct108 *);
 s32 func_15123934(struct108 *, s32, s32, s32, s32);
 void func_151254F4(struct108 *, s32);

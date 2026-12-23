@@ -25,7 +25,7 @@ extern s32 D_800D2394;
 extern s8 D_800D2398;
 extern s8 D_800D2399;
 void *func_1502B5C8(s32 *size, u32 depth, ...);
-s32 func_1509BFB0();
+s32 func_1509BFB0(s32 count, ...);
 s32 func_15085BE8(void);
 s32 func_150888A8(u8 excludedId, u8 recordIndex, s8 alternate);
 

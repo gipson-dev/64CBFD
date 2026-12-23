@@ -200,7 +200,7 @@ extern f32 D_80088AD0, D_80088AD4, D_80088AD8;
 extern f32 D_80088ADC, D_80088AE0, D_80088AE4;
 extern f32 D_80088AE8, D_80088AEC, D_80088AF0;
 s32 func_1509BE40(s32, ...);
-void func_1509BFB0(s32, s32, s32, ...);
+s32 func_1509BFB0(s32 count, ...);
 void func_150495B0(f32 *, f32, f32 *, f32, f32, f32);
 
 /* Select script-driven view color and range, then smooth and publish RGB. */

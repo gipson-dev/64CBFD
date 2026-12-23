@@ -59326,22 +59326,6 @@ generated_1B8F40,func_1518C0B8,0x140,0x4501000C,0x4501000D,-,-,Keep branch targe
 generated_1B8F40,func_1518C0B8,0x168,0x46088302,0x46088302,-,-,Restore multiply scheduling nop,0x00000000,,false
 generated_1B8F40,func_1518C0B8,0x420,0x240F0002,0x240D0003,-,-,Order independent mode constants,,,false
 generated_1B8F40,func_1518C0B8,0x424,0x240D0003,0x240F0002,-,-,Order independent mode constants,,,false
-generated_10E240,func_150E0D90,0xE0,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0xE8,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x134,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x138,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x144,0x14410005,0x14610005,-,-,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x154,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x158,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x160,0x5441000A,0x5461000A,-,-,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x17C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x184,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x18C,0x1441002A,0x1461002A,-,-,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x20C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x214,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x220,0x3C020000,0x3C030000,R_MIPS_HI16:D_800BE9F0,R_MIPS_HI16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x234,0x8C420000,0x8C630000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_800BE9F0,Use retail v1 for the level ID across state and script checks,,,false
-generated_10E240,func_150E0D90,0x23C,0x1441001F,0x1461001F,-,-,Use retail v1 for the level ID across state and script checks,,,false
 generated_E3C90,func_150B67E0,0x178,0x3C020000,0x3C180000,R_MIPS_HI16:D_80088710,R_MIPS_HI16:D_80088710,Use retail temporaries for the script target and subsequent actor fields,,,false
 generated_E3C90,func_150B67E0,0x17C,0x8C420000,0x8F180000,R_MIPS_LO16:D_80088710,R_MIPS_LO16:D_80088710,Use retail temporaries for the script target and subsequent actor fields,,,false
 generated_E3C90,func_150B67E0,0x188,0x10410009,0x13010009,-,-,Use retail temporaries for the script target and subsequent actor fields,,,false
@@ -59369,12 +59353,6 @@ generated_E3C90,func_150B67E0,0x35C,0x8E39036C,0x8E28036C,-,-,Use retail tempora
 generated_E3C90,func_150B67E0,0x36C,0x97280000,0x95090000,-,-,Use retail temporaries for the script target and subsequent actor fields,,,false
 generated_E3C90,func_150B67E0,0x374,0x31090004,0x312A0004,-,-,Use retail temporaries for the script target and subsequent actor fields,,,false
 generated_E3C90,func_150B67E0,0x378,0x51200005,0x51400005,-,-,Use retail temporaries for the script target and subsequent actor fields,,,false
-generated_F52B0,func_150C7E00,0x84,0x8FA30030,0x8FA20030,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
-generated_F52B0,func_150C7E00,0x88,0x2402FFFF,0x2403FFFF,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
-generated_F52B0,func_150C7E00,0x90,0x10620017,0x10430017,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
-generated_F52B0,func_150C7E00,0xF0,0x10620025,0x10430025,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
-generated_F52B0,func_150C7E00,0x3BC,0x2402FFFF,0x2403FFFF,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
-generated_F52B0,func_150C7E00,0x3C4,0x13020004,0x13030004,-,-,Use retail temporaries for the script target and missing-target sentinel,,,false
 generated_EE710,func_150C1260,0x60,0x8E4401D4,0x8E4301D4,-,-,Keep model in v1 and share the null exit return-address reload,,,false
 generated_EE710,func_150C1260,0x68,0x508000D7,0x106000D6,-,-,Keep model in v1 and share the null exit return-address reload,,,false
 generated_EE710,func_150C1260,0x6C,0x8FBF0074,0x00602025,-,-,Keep model in v1 and share the null exit return-address reload,,,false
@@ -95481,3 +95459,19 @@ generated_100810,func_150D4300,0x660,0x8C6F0004,0x8C6E0004,-,-,Normalize trail v
 generated_100810,func_150D4300,0x664,0xADCF0004,0xAF2E0004,-,-,Normalize trail vertex registers and branch delay and display list scheduling,,,false
 generated_100810,func_150D4300,0x66C,0xADC10008,0xAF210008,-,-,Normalize trail vertex registers and branch delay and display list scheduling,,,false
 generated_100810,func_150D4300,0x67C,0x5482FF6E,0x5482FF6D,-,-,Normalize trail vertex registers and branch delay and display list scheduling,,,false
+game_C8950,func_1509BFB0,0x030,0x244F0007,0x24590007,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x034,0x01E43024,0x03243024,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x038,0x8CD80000,0x8CCC0000,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x040,0x8D690000,0x30EAF000,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x044,0x3C010000,0x8D690000,R_MIPS_HI16:D_800D2F60,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x048,0x30EC0FFF,0x000A7B03,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x04C,0xAC2C0000,0x3C010000,R_MIPS_LO16:D_800D2F60,R_MIPS_HI16:D_800D2F60,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x050,0x30EAF000,0x30F80FFF,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x054,0x000ACB03,0x25EAFFFF,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x058,0x3C010000,0x00000000,R_MIPS_HI16:D_800D2F60,-,Omit duplicate packet-base high relocation,,,true
+game_C8950,func_1509BFB0,0x05C,0x24C30004,0x03003825,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x060,0x272AFFFF,0x24C30004,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x064,0x01803825,0xAC380000,-,R_MIPS_LO16:D_800D2F60,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x06C,0xAFB80028,0xAFAC0038,-,-,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x074,0xAC380004,0xAC2C0000,R_MIPS_LO16:D_800D2F60,R_MIPS_LO16:D_800D2F64,Restore command argument home and packet scheduling,,,false
+game_C8950,func_1509BFB0,0x150,0x8FA50028,0x8FA50038,-,-,Restore command argument home and packet scheduling,,,false

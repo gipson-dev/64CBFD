@@ -4,7 +4,7 @@
 extern s32 D_80088710;
 extern f32 D_8009FCF0, D_8009FCF4;
 s32 func_1509BE40(s32 count, ...);
-void func_1509BFB0(s32 count, s32, s32, ...);
+s32 func_1509BFB0(s32 count, ...);
 s32 func_15123934(struct108 *, s32, s32, s32, s32);
 s32 func_151239CC(struct108 *, s32);
 void func_15124B18(struct108 *);

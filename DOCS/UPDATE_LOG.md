@@ -1,5 +1,9 @@
 # Update Log
 
+## Script command dispatch - 2026-12-23
+
+[Note 3919](WORKING_NOTES/3919-game-script-command-dispatch-20261223.md) covers func_1509BFB0 and the removal of 22 caller guards. All 5,864 converted functions and the US ROM match retail. Assembly remaining includes 139 Game, 47 Init and one Debugger routine.
+
 ## Camera-facing trail renderer - 2026-12-23
 
 [Note 3918](WORKING_NOTES/3918-game-trail-renderer-20261223.md) covers the guarded C match of func_150D4300. All 5,863 converted functions and the full US ROM match retail. Assembly remaining includes 140 Game, 47 Init and one Debugger routine.

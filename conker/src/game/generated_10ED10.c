@@ -8,7 +8,7 @@ extern s32 D_800889C0[4];
 extern s32 D_800889D0[4];
 
 s32 func_1509BE40(s32 count, ...);
-void func_1509BFB0(s32 count, s32 key, s32 command, ...);
+s32 func_1509BFB0(s32 count, ...);
 void func_150495B0(f32 *position, f32 target, f32 *velocity,
                    f32 strength, f32 damping, f32 deltaTime);
 

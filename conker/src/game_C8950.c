@@ -371,7 +371,27 @@ s32 func_1509BE40(s32 count, ...) {
 }
 
 /* Retail variable-argument script dispatcher, also used by Race respawn. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_C8950/func_1509BFB0.s")
+extern s32 (*D_800884D4[])(s32, s32, s32 *);
+s32 func_1509BFB0(s32 count, ...) {
+    va_list args;
+    s32 key, selector, type, previous, result, i;
+    register s32 flags;
+    va_start(args, count);
+    flags = va_arg(args, s32);
+    key = va_arg(args, s32);
+    previous = D_800D3840;
+    type = ((flags & 0xf000) >> 12) - 1;
+    flags &= 0xfff;
+    selector = flags;
+    D_800D2F60[0] = selector;
+    D_800D2F60[1] = key;
+    for (i = 0; i < count; i++) D_800D2F60[i + 2] = va_arg(args, s32);
+    D_800D3840 = count + 2;
+    result = D_800884D4[type](selector, key, D_800D2F60);
+    D_800D3840 = previous;
+    va_end(args);
+    return result;
+}
 
 /* Replace the active state block through a randomized allocation slot. */
 void func_1509C120(void) {

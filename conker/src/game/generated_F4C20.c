@@ -1,6 +1,6 @@
 #include <ultra64.h>
 s32 func_1509BE40(s32, ...);
-void func_1509BFB0(s32, s32, s32, ...);
+s32 func_1509BFB0(s32 count, ...);
 
 /* Non-matching placeholders for the text-only asm slice asm/F4C20.s. */
 

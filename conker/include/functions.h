@@ -707,7 +707,7 @@ void func_1508F9C4(void);
 void func_15093818(s32 arg0);
 void func_15093878(void);
 void func_1509B4A0(s32 arg0, s32 arg1);
-void func_1509BFB0(s32 num, s32, s32, ...);
+s32 func_1509BFB0(s32 count, ...);
 void func_150AECCC(struct42 *arg0);
 void func_150AED4C(struct114 *arg0);
 s32  func_150C3D48(s32 arg0);

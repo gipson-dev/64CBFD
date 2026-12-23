@@ -8,7 +8,7 @@ f32 func_150ADA68();
 extern f32 D_800888C0,D_800888C4,D_800888C8,D_800888CC,D_800888D0,D_800888D4;
 extern f32 D_800888D8,D_800888DC,D_800888E0;
 s32 func_1509BE40(s32,...);
-void func_1509BFB0(s32,s32,s32,...);
+s32 func_1509BFB0(s32 count, ...);
 void func_150495B0(f32 *,f32,f32 *,f32,f32,f32);
 
 /* Select, smooth, and publish the view color through script commands. */
