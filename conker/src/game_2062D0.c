@@ -555,8 +555,108 @@ void func_151D9FC0(u8 arg0, f32 arg1, u8 arg2, s32 arg3, f32 *point, u8 arg5, s3
         func_151DA08C(arg0, arg1 * D_800AB46C, 1.0099999904632568f, arg2, 100, arg3, point, arg5, arg6);
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA08C.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA08C.s")
+
+typedef struct {
+    u8 style, state;
+    s16 mode, lifetime;
+    s32 field08, field0C;
+    u8 color[4];
+    f32 width, height;
+    struct17 position, velocity, scale;
+    u32 flags;
+    u8 alpha, opacity, first, second;
+    s32 field48;
+    u8 blend;
+    s32 field50;
+    s16 field54, field56;
+} ImpactRequest;
+
+typedef struct {
+    u8 phaseX, phaseY;
+    s8 rateX, rateY;
+    f32 horizontal, vertical, elapsed, size, multiplier;
+    u8 selector;
+} SurfacePayload;
+
+extern f32 D_800AB470, D_800AB474, D_800AB478, D_800AB47C;
+
+/* Add a surface effect with independent animation rates and a lifetime-based fade. */
+u8 *func_151DA08C(u8 selector, f32 size, f32 multiplier, u8 alpha, s16 lifetime,
+                  s32 surface, void *point, s32 channel, s32 context) {
+    u8 *created;
+    ImpactRequest p;
+    SurfacePayload extra;
+
+    extra.phaseX = 0;
+    extra.phaseY = 0;
+    extra.size = size;
+    extra.rateX = (u32)func_150ADA20() % 5 + 2;
+    extra.rateY = (u32)func_150ADA20() % 5 + 2;
+    extra.horizontal = (func_150ADA68() * D_800AB470 + D_800AB474) * extra.size;
+    extra.vertical = (func_150ADA68() * D_800AB478 + D_800AB47C) * extra.size;
+    extra.elapsed = 0.0f;
+    extra.selector = selector;
+    p.style = D_8008FD04[selector]();
+    p.mode = 3;
+    p.field08 = 0;
+    p.field0C = 0;
+    p.color[0] = 0;
+    p.color[1] = 0;
+    p.color[2] = 0;
+    p.color[3] = 255;
+    p.height = size;
+    p.width = size;
+#if defined(__sgi) && !defined(__GNUC__)
+    p.position = *(struct17 *)point;
+#else
+    memcpy(&p.position, point, sizeof(p.position));
+#endif
+    p.flags = 0x0CDC0008;
+    p.scale.unk0 = 1.0f;
+    p.scale.unk4 = 1.0f;
+    p.scale.unk8 = 1.0f;
+    p.velocity.unk0 = 0.0f;
+    p.velocity.unk4 = 0.0f;
+    p.velocity.unk8 = 0.0f;
+    /* Retail requires nonzero lifetime. -1 keeps the scale fixed. */
+    if (lifetime == -1) {
+        p.lifetime = 300;
+        extra.multiplier = 1.0f;
+        p.field54 = 1;
+        p.field56 = 255;
+    } else {
+        p.lifetime = lifetime;
+        p.flags |= 1;
+        extra.multiplier = multiplier;
+        p.field54 = lifetime > 255 ? 255 : lifetime;
+        p.field56 = lifetime > 255 ? 1 : 255 / lifetime;
+    }
+    p.alpha = alpha;
+    p.opacity = 255;
+    p.state = 0;
+    p.first = 4;
+    p.second = 5;
+    p.field48 = 0;
+    p.blend = 255;
+    p.field50 = 0;
+    /* The two phase bits are drawn before the random byte. */
+#if defined(__sgi) && !defined(__GNUC__)
+    created = func_1513D668(&p, 0, 14, 19, 0, (func_150ADA20() & 1) + (func_150ADA20() & 1),
+                            func_150ADA20() & 255, 500.0f, 500.0f, 0, (void *)surface, 0, sizeof(extra), 255, 0);
+#else
+    {
+        s32 first = func_150ADA20();
+        s32 second = func_150ADA20();
+        s32 third = func_150ADA20();
+        created = func_1513D668(&p, 0, 14, 19, 0, (first & 1) + (second & 1), third & 255,
+                                500.0f, 500.0f, 0, (void *)surface, 0, sizeof(extra), 255, 0);
+    }
+#endif
+    if (created) {
+        memcpy(created + 0x128, &extra, sizeof(extra));
+    }
+    return created;
+}
 /* Non-matching C placeholders for asm/nonmatchings/game_2062D0/func_151DA368.s. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2062D0/func_151DA368.s")
 typedef struct {
@@ -699,21 +799,6 @@ s32 func_151DAA88(u8 *actor, f32 prevX, f32 prevY, f32 prevZ, f32 height, void *
     impact->state = 4;
     return 1;
 }
-
-typedef struct {
-    u8 style, state;
-    s16 mode, lifetime;
-    s32 field08, field0C;
-    u8 color[4];
-    f32 width, height;
-    struct17 position, velocity, scale;
-    u32 flags;
-    u8 alpha, opacity, first, second;
-    s32 field48;
-    u8 blend;
-    s32 field50;
-    s16 field54, field56;
-} ImpactRequest;
 
 typedef struct {
     u8 frame, count;

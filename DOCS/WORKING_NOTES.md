@@ -1,5 +1,9 @@
 # Working Notes
 
+## Surface animation - 2026-12-23
+
+[Note 3840](WORKING_NOTES/3840-game-surface-animation-20261223.md) covers the compiler-only match of func_151DA08C and its corrected pointer return. All 5,789 converted functions and the complete US ROM match retail. Assembly remaining includes 214 Game, 47 Init and one Debugger routine.
+
 ## Surface splash - 2026-12-23
 
 [Note 3839](WORKING_NOTES/3839-game-surface-splash-20261223.md) covers the guarded match of func_151D9B8C across 16 direct calls. All 5,788 converted functions and the complete US ROM match retail. Assembly remaining includes 215 Game, 47 Init and one Debugger routine.
