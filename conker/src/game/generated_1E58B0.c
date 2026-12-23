@@ -132,6 +132,51 @@ void func_151B8668(u8 *owner, u8 priority, s32 context) {
     func_15134908(&request, 0, priority, context);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1E58B0/func_151B86F4.s")
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+void func_15143794(s16, s16, f32, vertex *);
+s32 func_151A26EC(vertex *, vertex *, vertex *, f32, f32, f32,
+                  s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern f32 D_800AA4CC, D_800AA4D0, D_800AA4D4, D_800AA4D8;
+extern f32 D_800BE9A8;
+
+/* Scatter method 3. Bias the radial direction against the emitter displacement. */
+void func_151B86F4(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *emitter) {
+    vertex position;
+    vertex direction;
+    vertex zero;
+    f32 scale;
+    f32 secondNoise;
+    u32 second;
+    u32 first;
+    f32 firstNoise;
+    f32 step;
+
+    position.x = x;
+    position.y = y;
+    position.z = z;
+    first = (u32)func_150ADA20();
+    second = (u32)func_150ADA20();
+    scale = func_150ADA68();
+    func_15143794((s16)(first & 255U), (s16)((s32)(second % 65U) - 32),
+                  (scale * D_800AA4CC) * D_800AA4D0, &direction);
+    firstNoise = func_150ADA68();
+    step = D_800BE9A8;
+    scale = (firstNoise * 157.0f + 604.0f) * D_800AA4D4;
+    zero.x = 0.0f;
+    zero.y = 0.0f;
+    zero.z = 0.0f;
+    direction.x += (-dx * step) * scale;
+    direction.y += (-dy * step) * scale;
+    direction.z += (-dz * step) * scale;
+    firstNoise = func_150ADA68();
+    secondNoise = func_150ADA68();
+    first = (u32)func_150ADA20();
+    second = (u32)func_150ADA20();
+    func_151A26EC(&position, &zero, &direction, 1.0f,
+                  (firstNoise * 157.0f + -151.0f) * D_800AA4D8,
+                  secondNoise * 55.0f + 75.0f, first % 26U + 25U, second % 101U + 100U,
+                  10, 25, 0, -1, 0, 0, 0, emitter[0xC], emitter[1]);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1E58B0/func_151B8908.s")

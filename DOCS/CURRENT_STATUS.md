@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Radial scatter - 2026-12-23
+
+[Note 3848](WORKING_NOTES/3848-game-radial-scatter-20261223.md) covers the compiler-only match of func_151B86F4 in game/generated_1E58B0.c. All 5,797 converted functions and the complete US ROM match retail. Assembly remaining includes 206 Game, 47 Init and one Debugger routine.
+
 ## Scatter emitter - 2026-12-23
 
 [Note 3847](WORKING_NOTES/3847-game-scatter-emitter-20261223.md) covers the compiler-only match of func_151349D0 in game_161520.c. All 5,796 converted functions and the complete US ROM match retail. Assembly remaining includes 207 Game, 47 Init and one Debugger routine.
