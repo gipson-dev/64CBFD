@@ -33,7 +33,7 @@ void func_15059C84(struct127 *);
 void func_1505A770(struct127 *);
 void func_1505A9AC(struct127 *, f32);
 void func_15055C88(struct127 *);
-s32 func_1507CD64(struct127 *, s32);
+void func_1507CD64(struct127 *, s32);
 void func_1513783C(u8 *, u8, s32);
 void func_15060A9C(s32, struct127 *);
 extern f32 D_800994E8, D_800994EC, D_800994F0, D_800994F4, D_800994F8;

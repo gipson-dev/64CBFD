@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Death transition - 2026-12-23
+
+[Note 3879](WORKING_NOTES/3879-game-death-transition-20261223.md) covers the guarded match of func_1507CD64 in game_A9D90.c. All 5,823 converted functions and the complete US ROM match retail. Assembly remaining includes 180 Game, 47 Init and one Debugger routine.
+
 ## Actor respawn - 2026-12-23
 
 [Note 3878](WORKING_NOTES/3878-game-actor-respawn-20261223.md) covers the compiler-only match of func_1507D1D8 in game_A9D90.c. All 5,822 converted functions and the complete US ROM match retail. Assembly remaining includes 181 Game, 47 Init and one Debugger routine.

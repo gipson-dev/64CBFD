@@ -392,7 +392,7 @@ void func_1504AF10(struct127 *actor, s32 force, s32 release) {
 }
 
 void func_15060A30(s32, struct127 *);
-s32 func_1507CD64(struct127 *, s32);
+void func_1507CD64(struct127 *, s32);
 
 /* Update swimming input, buoyancy, air supply and pitch. Return the movement speed. */
 f32 func_1504B0FC(struct127 *actor, f32 scale) {
@@ -1091,7 +1091,6 @@ void func_15055E50(struct127 *, s32);
 u8 func_150599C8(struct127 *, u8, u16);
 s32 func_1505C7D8(struct127 *, s32);
 void func_1505D6F0(struct127 *, s32);
-s32 func_1507CD64(struct127 *, s32);
 s32 func_150A3FC4(f32, f32, void *, s16 *, f32 *);
 void func_150D5A6C(struct127 *, u8, s32);
 void func_150D7790(struct127 *, s32);

@@ -7,7 +7,6 @@ void func_15143134(f32 *, f32 *, u8 *);
 
 /* Generated placeholder declarations. */
 
-s32 func_1507CD64();
 void func_1507D1D8(struct127 *actor);
 s32 func_1507D754();
 void func_1507DFE4();
@@ -113,8 +112,104 @@ void func_1507CD0C(struct127 *arg0) {
 
 extern u8 D_800CC40F[];
 
-/* Non-matching C placeholders for asm/nonmatchings/game_A9D90/func_1507CD64.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_A9D90/func_1507CD64.s")
+
+extern s16 D_800E0AD0[];
+extern u8 D_800D18A9;
+extern f32 D_8009B6D4, D_8009B6D8;
+void func_15169040(s32, u8);
+void func_1504BAF0(struct127 *);
+void *func_150E7994(s16, f32, u8, s32);
+
+/* Start the actor's death transition. Only reason 9 can supersede a pending one. */
+void func_1507CD64(struct127 *actor, s32 reason) {
+    s32 animation;
+    s32 option;
+    s32 replacing;
+    s32 transition;
+    s32 index;
+    struct {
+        struct127 *actor;
+        u8 identity;
+    } event;
+    struct127 *previous;
+
+    if (actor->unk31C == NULL) return;
+    index = actor - D_800CC2D0;
+    if (index >= D_8008FD8C) return;
+    if (actor->unk31C->unk120) {
+        if (reason == 9 && reason != actor->unk31C->unk121) replacing = 1;
+        else return;
+    } else replacing = 0;
+    actor->unk31C->unk121 = reason;
+    if (D_800BE616 && !replacing) {
+        if (index < 16) D_800E0AD0[index]++;
+        if ((D_8008FDBC & 0x20) && !*(u8 *)&actor->pad128) {
+            func_15085710(1, 10, 1);
+        }
+    }
+    event.actor = actor;
+    event.identity = actor->unique_id;
+    func_15169040((s32)&event, 3);
+    /* These cases follow the retail jump table's target order. */
+    animation = -1;
+    option = 0;
+    transition = 0;
+    D_800D18A9 = 0;
+    if (*((u8 *)actor->unk31C + 0x1AC)) D_800D18A9 = 2;
+
+    switch (reason) {
+        case 11: animation = 0x2D4; break;
+        case 12: animation = 0x2D6; break;
+        case 0: animation = 0x58; break;
+        case 1: animation = 0x13; option = 1; break;
+        case 2: animation = 7; option = 1; break;
+        case 3: animation = 0x28; D_800D18A9 = 1; break;
+        case 4: animation = 0x24; transition = 1; D_800D18A9 = 1; break;
+        case 5: animation = 0x24; transition = 1; D_800D18A9 = 3; break;
+        case 6:
+            if (actor->interaction_state == 1 || actor->interaction_state == 21 ||
+                actor->unk5 == 3 || actor->unk65) {
+                animation = 0x170;
+            }
+            transition = 1;
+            break;
+        case 7: animation = 0x16F; break;
+        case 8: animation = 0x170; transition = 1; D_800D18A9 = 3; break;
+        case 15: animation = 0x170; transition = 3; D_800D18A9 = 3; break;
+        case 9: transition = 2; break;
+        case 10: animation = 0x2F; D_800D18A9 = 3; break;
+        case 14: animation = 0x1E; transition = 1; break;
+        case 13: animation = 0x2D8; transition = 1; break;
+        case 16: animation = 0xF6; transition = 1; break;
+    }
+    if (animation != -1) {
+        func_1505E650(actor, animation, 1.0f, 3.0f, 0.0f, 0.0f, option);
+    }
+    actor->health = 0;
+    actor->immune = 255;
+    actor->stunned = 255;
+    actor->disable_run = 255;
+    actor->unkF8 |= 0x200;
+    actor->unkE4 = 0;
+    actor->unkE6 = 0;
+    actor->xz_velocity = 0.0f;
+    *(s16 *)&actor->unk31C->pad45[1] = 0;
+    /* Cleanup uses the current player pointer, even for another actor. */
+    if (actor->unk13C) {
+        previous = D_800D154C;
+        D_800D154C = actor;
+        func_1504BAF0(actor);
+        D_800D154C = previous;
+    }
+    if (transition == 0 || transition == 3) actor->unk31C->unk120 = 1;
+    else func_1507C8E0(actor, 0);
+    if (transition == 2) actor->unk31C->unk120 = 11;
+    else if (transition == 3) func_1507D4F8(index);
+    if (index == 0 && D_800BE9F0 == 4) {
+        u32 choice = func_150ADA20();
+        func_150E7994(choice % 3U + 4, func_150ADA68() * D_8009B6D4 + D_8009B6D8, 255, 0);
+    }
+}
 
 /* Submit command 3 using the selected actor's byte selector and four payload words. */
 void func_1507D158(s32 actorIndex, s32 value0, s32 value1, s32 value2, s32 value3) {

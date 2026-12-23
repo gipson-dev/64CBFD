@@ -10,7 +10,7 @@ void *func_151AF270(u8 *, u8, s32);
 #include "structs.h"
 s32 func_15136C3C(void *, s32, s32, s32, s32, s32, s32, s32);
 void func_15145A50(struct127 *);
-s32 func_1507CD64(struct127 *, s32);
+void func_1507CD64(struct127 *, s32);
 
 
 extern s8 D_8008FD90;

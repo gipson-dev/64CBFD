@@ -34,7 +34,7 @@ void *func_151925C4(u8 *, s16, u8, s32);
 
 s32 func_151EF610(void);
 
-s32 func_1507CD64(struct127 *, s32);
+void func_1507CD64(struct127 *, s32);
 void func_1517F488(s32,s32,s32,s32,s32,s32);
 
 

@@ -49,7 +49,7 @@ void func_151951E0(u8 *);
 s32 func_10010154(u16,void *,u16,s16,u16);
 s32 func_15136C3C(void *,s32,s32,s32,s32,s32,s32,s32);
 void func_15145A50(struct127 *);
-s32 func_1507CD64(struct127 *,s32);
+void func_1507CD64(struct127 *, s32);
 
 /* Advance stage counters and dispatch four record events for the first actor. */
 void func_150D0E90(s32 unused) {

@@ -146,7 +146,7 @@ void func_15060F28(u8 *, s32);
 s32 func_15136C3C(u8 *, u8, u8, u8, u8, u8, u8, s32);
 void func_10010630(u16, u8 *, s32, s16, u16);
 void func_15145A50(u8 *);
-s32 func_1507CD64(u8 *, s32);
+void func_1507CD64(struct struct127 *, s32);
 u8 *func_15083E90(u8);
 void func_15196318(u8 *, s32, s32);
 
@@ -175,7 +175,7 @@ void func_150F2A60(s32 view) {
                 func_15136C3C(actor, 0, 0, 1, 1, 0, 255, 1);
                 func_10010630(0x627, actor, 28000, 500, 1000);
                 func_15145A50(actor);
-                func_1507CD64(actor, 6);
+                func_1507CD64((struct struct127 *)actor, 6);
                 break;
             }
             i++;

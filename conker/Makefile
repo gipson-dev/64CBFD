@@ -296,7 +296,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: RETAIL_PAIR_FLAGS := -Wo,-loo
 $(BUILD_DIR)/$(SRC_DIR)/game_33990.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A00_game
 $(BUILD_DIR)/$(SRC_DIR)/game/entrypoint.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A30_game
 $(BUILD_DIR)/$(SRC_DIR)/game_433F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_800966C0_game
-$(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009B884_game
+$(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009B690_game
 # Use the floating constant profile only for the quad basis builder.
 $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: private QUAD_BASIS := -Wo,-no_const_in_reg
 $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: Makefile

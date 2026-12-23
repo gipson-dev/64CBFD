@@ -958,7 +958,7 @@ extern f32 D_800A6534;
 s32 func_150AD960(s32, s32, s32, s32);
 void func_15136C3C(void *, u8, u8, u8, u8, u8, u8, s32);
 void func_15145A50(struct127 *);
-s32 func_1507CD64(struct127 *, s32);
+void func_1507CD64(struct127 *, s32);
 
 /* IDO rounds the signed word first, then adds 2^32 for a negative word.
  * A direct native unsigned cast can round differently near 0x80000000. */

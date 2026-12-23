@@ -349,7 +349,8 @@ extern u8 D_800C3E78, D_800BE616;
 extern s8 D_8008FD8C;
 extern u8 D_8009B8B0[];
 extern f32 D_8009BCFC, D_8009BD00;
-s32 func_1507CD64(u8 *, s32);
+struct struct127;
+void func_1507CD64(struct struct127 *, s32);
 
 #define PLAYER_EXTRA (*(u8 **)(D_800D154C + 796))
 #define PLAYER_HALFWORD(p, o) (*(u16 *)((p) + (o)))
@@ -379,7 +380,7 @@ void func_1507F640(void) {
         return;
     }
     if (!D_800D154C[458]) {
-        func_1507CD64(D_800D154C, 0);
+        func_1507CD64((struct struct127 *)D_800D154C, 0);
         return;
     }
     alternateAnimation = 79;
