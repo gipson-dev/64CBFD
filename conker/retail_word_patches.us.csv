@@ -95535,3 +95535,13 @@ game_16EE20,func_15145740,0x20C,0xC7A80030,0xC7A40030,-,-,Normalize actor axis f
 game_16EE20,func_15145740,0x214,0x46004287,0x46002187,-,-,Normalize actor axis floating registers and load scheduling,,,false
 game_16EE20,func_15145740,0x218,0x460A0402,0x46060202,-,-,Normalize actor axis floating registers and load scheduling,,,false
 game_16EE20,func_15145740,0x21C,0xE5F00008,0xE5E80008,-,-,Normalize actor axis floating registers and load scheduling,,,false
+game_981E0,func_150727F0,0x008,0x3C030000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x00C,0x2463032C,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x014,0x3C020000,0x3C020000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x024,0x3C190000,0x3C190000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC335,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x028,0x93390065,0x93390000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC335,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x03C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC4E8,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x040,0xAC200218,0xAC200000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC4E8,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC502,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x04C,0xA0280232,0xA0280000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC502,Bind actor array offsets to retail element and field aliases,,,false
+game_981E0,func_150727F0,0x060,0x24424F4C,0x24420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Bind actor array offsets to retail element and field aliases,,,false

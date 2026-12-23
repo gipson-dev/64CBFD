@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Carried actor animation events - 2026-12-23
+
+[Note 3923](WORKING_NOTES/3923-game-carried-actor-events-20261223.md) covers commands 122 and 100 and the separate command 16 entry. All 5,870 converted functions and the US ROM match retail. Assembly remaining includes 133 Game, 47 Init and one Debugger routine.
+
 ## Actor axes - 2026-12-23
 
 [Note 3922](WORKING_NOTES/3922-game-actor-axes-20261223.md) covers the guarded C match for func_15145740 and verification across eleven call sites. All 5,868 converted functions and the US ROM match retail. Assembly remaining includes 135 Game, 47 Init and one Debugger routine.

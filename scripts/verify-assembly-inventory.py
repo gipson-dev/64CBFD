@@ -27,6 +27,7 @@ REVIEW = {
     "func_15044660": "stack-dependent collision bounds",
     "func_150538CC": "stack-dependent cached target fallback",
     "func_1505C7D8": "stack-dependent box hit coordinates (Note 3906)",
+    "func_1506D2E8": "separate command 16 no-op at 1506D4EC (Note 3923)",
     "func_150A4B04": "split register-save and exit paths",
 }
 WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")
@@ -38,7 +39,7 @@ def require(condition, message):
 
 
 def read_elf(data):
-    """Return executable section contents and section-qualified symbol addresses."""
+    """Return executable sections, Game data and section-qualified symbol addresses."""
     require(data[:6] == b"\x7fELF\x01\x02" and data[18:20] == b"\0\x08",
             "expected big-endian ELF32 MIPS")
     offset, = struct.unpack_from(">I", data, 32)
@@ -54,7 +55,7 @@ def read_elf(data):
     symbols = set()
     for section, h in zip(names, headers):
         _, kind, flags, address, pos, size, link, _, _, entry_size = h
-        if flags & 4 and kind == 1:  # SHF_EXECINSTR, SHT_PROGBITS
+        if kind == 1 and (flags & 4 or section == ".game_data"):
             require(section not in sections, f"duplicate section {section}")
             sections[section] = address, data[pos:pos + size]
         if kind == 2:  # SHT_SYMTAB
@@ -107,6 +108,22 @@ def show_callers(candidates, current, game):
         print(f"{key}\t{row['length']}\t{', '.join(sites) or '-'}")
 
 
+def verify_animation_entries(reference, sections):
+    """Check the animation command pointers, including the second entry in slot 119."""
+    base, data = sections[".game_data"]
+    text_base, code = sections[".game"]
+    table = 0x800863FC - base
+    entries = {16: 0x1506D4EC, 100: 0x150727F0, 119: 0x1506D2E8, 122: 0x15072420}
+    for command, address in entries.items():
+        offset = table + command * 4
+        retail = 0x2275E0 + (0x800863FC - 0x80082B20) + command * 4
+        require(data[offset:offset + 4] == reference[retail:retail + 4] ==
+                struct.pack(">I", address), f"animation command {command} target changed")
+    tail = entries[16] - text_base
+    require(code[tail:tail + 8] == bytes.fromhex("03e0000800000000"),
+            "animation command 16 lost its independent return")
+
+
 def verify(callers=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
@@ -117,6 +134,7 @@ def verify(callers=False):
     require(len(current) == len(progress), "duplicate progress symbols")
     reference = (GAME / "conker.us.bin").read_bytes()
     sections, symbols = read_elf((GAME / "build/conker.us.elf").read_bytes())
+    verify_animation_entries(reference, sections)
     remaining = Counter()
     pending = {r["function"] for r in progress if r["language"] == "asm"}
     candidates = []

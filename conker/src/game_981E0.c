@@ -69,9 +69,9 @@ void func_15070D24(s32);
 void func_15070F60(volatile u8);
 void func_15071B18(s32);
 void func_15071FDC(void);
-s32 func_15072420();
+void func_15072420(void);
 void func_1507266C(void);
-s32 func_150727F0();
+void func_150727F0(void);
 void func_15072B44(void);
 s32 func_15072F10();
 struct127 *func_15073118(struct127 *, s32, s32, f32, f32, f32, f32, f32, f32, f32, s32);
@@ -2598,9 +2598,58 @@ void func_150723E0(void) {
         func_15060F28(temp_v0, 0);
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15072420.s. */
-/* Note 454: original carried actor creation and owned script event. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15072420.s")
+extern u8 *D_800D210C;
+struct127 *func_1505EEF4(s32 key);
+void func_1505F188(struct127 *actor);
+s32 func_15082A44(u8 *record, s32 index, s32 variant, s32 context, s32 requestedSlot);
+
+/* Animation command 122. Replace the keyed actor unless bit 23 suppresses cleanup. */
+void func_15072420(void) {
+    struct127 *carried;
+    s32 command;
+    s32 parameter;
+    s32 slot;
+    s32 key;
+    s32 passive;
+
+    parameter = (D_800D1580 >> 8) & 0x7F;
+    passive = (D_800D1580 >> 15) & 1;
+    command = (D_800D1580 >> 16) & 0xFF;
+    key = func_15083E0C(D_800D1580);
+    if (key == -1) {
+        return;
+    }
+    D_800D210C[key] = 0;
+    if (!(command & 0x80)) {
+        carried = func_1505EEF4(key);
+        if (carried != NULL) {
+            func_15060F28(carried, 0);
+            func_1505F188(carried);
+        }
+    }
+    ((u8 *)D_800D20FC)[key * 0x30 + 2] = 0;
+    slot = func_15082A44(key * 0x30 + (u8 *)D_800D20FC, key, 0, 0, 0);
+    if (slot != 0) {
+        carried = &D_800CC2D0[slot - 1];
+        if (carried != NULL) {
+            carried->unk65 = (D_800D154C - D_800CC2D0) + 1;
+            carried->unk5C = parameter;
+            carried->unk101 = passive ? 0 : 4;
+            carried->unk232 = command & 0x7F;
+            carried->unk124 = D_800C3E78 + 1;
+            carried->x_position = D_800D154C->x_position;
+            carried->y_position = D_800D154C->y_position;
+            carried->z_position = D_800D154C->z_position;
+            if (D_800BE616 && D_800D154C->id == 0x53) {
+                D_800D154C->unk222 = carried - D_800CC2D0;
+            }
+            if (D_800BE9F0 == 0x3F && carried->id == 0x16) {
+                carried->unk94 |= 2;
+            }
+        }
+    }
+}
+
 /* Initialize the carried actor from the packed command, then notify its owner. */
 void func_1507266C(void) {
     s32 parameter;
@@ -2642,9 +2691,18 @@ void func_150727AC(void) {
     D_800D154C->animation_speed = D_800D1580 * D_80099F4C;
     D_800D154C->unk2D0->unk10 = D_800D154C->animation_speed;
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_150727F0.s. */
-/* Note 454: original carried actor creation and owned script event. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_150727F0.s")
+/* Animation command 100. Retail visits slots 0 through 24 only. */
+void func_150727F0(void) {
+    s32 i;
+
+    for (i = 0; i < 25; i++) {
+        if (D_800CC2D0[i].interaction_state && D_800C3E78 + 1 == D_800CC2D0[i].unk65) {
+            D_800CC2D0[i].unk218 = NULL;
+            D_800CC2D0[i].unk232 = D_800D1580;
+        }
+    }
+}
+
 void func_15072918(void) {
     func_15060F28(D_800D154C, 0);
 }
