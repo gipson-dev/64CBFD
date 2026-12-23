@@ -3,7 +3,7 @@
 extern f32 D_800A8708;
 f32 func_150ADA68(void);
 void func_1514373C(f32, f32, f32 *, f32 *);
-void func_15137610(u8 *, f32 *, f32 *, f32 *, s32, s32);
+void func_15137610(u8 *, f32 *, f32 *, f32 *, u8, s32);
 
 
 void *func_151AF270(u8 *, u8, s32);

@@ -1,5 +1,9 @@
 # Documentation
 
+## Impact response - 2026-12-23
+
+[Note 3884](WORKING_NOTES/3884-game-impact-response-20261223.md) covers the guarded match of func_15137610 in game_161520.c. All 5,828 converted functions and the complete US ROM match retail. Assembly remaining includes 175 Game, 47 Init and one Debugger routine.
+
 ## Trace impact - 2026-12-23
 
 [Note 3883](WORKING_NOTES/3883-game-trace-impact-20261223.md) covers the guarded match of func_15081E78 in generated_AEB40.c. All 5,827 converted functions and the complete US ROM match retail. Assembly remaining includes 176 Game, 47 Init and one Debugger routine.

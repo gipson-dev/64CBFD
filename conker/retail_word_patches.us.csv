@@ -93383,7 +93383,7 @@ generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback head
 generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
-game_161520,func_1513A5E0,0x10,0xC4220264,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+game_161520,func_1513A5E0,0x10,0xC4220430,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
 generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
@@ -94123,3 +94123,5 @@ generated_AEB40,func_150825C0,0x130,0xC42C004C,0xC42C0008,R_MIPS_LO16:.rodata,R_
 generated_AEB40,func_150825C0,0x2E8,0xC42C0050,0xC42C000C,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
 generated_AEB40,func_150829D8,0x04C,0x8C290054,0x8C290010,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
 generated_AEB40,func_15083384,0x028,0x8C2F0168,0x8C2F0124,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
+game_161520,func_15137610,0x064,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
+game_161520,func_15137610,0x06C,0x8C280264,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A4650_game,Bind impact response table to retail address,,,false

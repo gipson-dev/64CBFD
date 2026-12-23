@@ -50,7 +50,7 @@ extern f32 D_80099A24;
 
 extern s32 D_800CC260;
 extern u8 D_800CC2D0[];
-s32 func_15137610(u8 *, u8 *, u8 *, s32, u8, s32);
+void func_15137610(u8 *, f32 *, f32 *, f32 *, u8, s32);
 
 void func_151D3480(f32 *, f32 *, void *, u8, u8, s32);
 
@@ -183,7 +183,7 @@ void func_1506AAE0(s32 arg0, s32 arg1) {
 
     while (mask != 0) {
         if (mask & 1) {
-            func_15137610(actor, D_800D1560, D_800D1570, 0, 0xFF, 1);
+            func_15137610(actor, (f32 *)D_800D1560, (f32 *)D_800D1570, 0, 0xFF, 1);
         }
         mask >>= 1;
         actor += 0x32C;

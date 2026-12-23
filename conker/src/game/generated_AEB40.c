@@ -215,7 +215,7 @@ void func_15060A9C(s32, struct127 *);
 s32 func_15138C80(u8 *, u8, s32);
 void func_15060A30(s32, struct127 *);
 u8 *func_150335C8(u8 *, u8 *, s32, s32, s32, s32);
-void func_15137610(u8 *, f32 *, f32 *, f32 *, s32, s32);
+void func_15137610(u8 *, f32 *, f32 *, f32 *, u8, s32);
 void func_150D7120(struct17 *, u8, s32);
 s32 func_1505D024(struct127 *, s32, u16, s32);
 
