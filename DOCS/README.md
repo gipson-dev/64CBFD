@@ -1,5 +1,9 @@
 # Documentation
 
+## Actor reaction - 2026-12-23
+
+[Note 3817](WORKING_NOTES/3817-game-actor-reaction-20261223.md) records the recovery of func_15194BF0 with both switch tables and the shared detach path. All 5,766 converted functions and the complete US ROM match retail. Assembly remaining includes 237 Game, 47 Init and one Debugger routine.
+
 ## Region burst - 2026-12-23
 
 [Note 3816](WORKING_NOTES/3816-game-region-burst-20261223.md) records the recovery of func_151A5D58 with four stack-offset guards. All 5,765 converted functions and the complete US ROM match retail. Assembly remaining includes 238 Game, 47 Init and one Debugger routine.
