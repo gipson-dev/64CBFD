@@ -44,7 +44,7 @@ void func_1513A6E0(struct102 *, vertex *, ActorEffectSurface *, u8, s32);
 void func_15138E98(struct102 *, vertex *, u8, ActorEffectSurface *, u8, s32);
 void func_15139768(struct102 *, vertex *, f32, ActorEffectSurface *, u8, s32);
 void func_1513A594(struct102 *, vertex *, ActorEffectSurface *, u8, s32);
-void func_1513ABB8(struct102 *, vertex *, u8, ActorEffectSurface *, s32, s32);
+void func_1513ABB8(struct102 *, vertex *, u8, ActorEffectSurface *, u8, s32);
 void func_15139D74(struct102 *, vertex *, ActorEffectSurface *, u8, s32);
 
 /* Update the actor even when no point is available for the surface effects. */

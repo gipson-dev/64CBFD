@@ -94276,3 +94276,50 @@ game_161520,func_1513A6E0,0x36C,0x92EE0000,0x92CE0000,-,-,Rotate saved registers
 game_161520,func_1513A6E0,0x394,0x8EC601D4,0x8EA601D4,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_1513A6E0,0x464,0xAFBE0014,0xAFB70014,-,-,Rotate saved registers for actor mask slot and context,,,false
 game_161520,func_1513A6E0,0x46C,0xAFB50018,0xAFBE0018,-,-,Rotate saved registers for actor mask slot and context,,,false
+game_161520,func_1513ABB8,0x004,0xAFB7007C,0xAFB60078,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x010,0x0080B825,0x0080B025,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x01C,0xAFB60078,0xAFB7007C,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x098,0xC6E60150,0xC6C60150,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x09C,0xC6E4014C,0xC6C4014C,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x144,0xAFB701B0,0xAFB601B0,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x148,0x92EC003B,0x92CC003B,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x16C,0x008FF021,0x008FB821,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x178,0x93B601E3,0x93BE01E3,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x188,0x93D80000,0x92F80000,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x1B0,0xAFB60010,0xAFBE0010,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x204,0x8EF801D4,0x8ED801D4,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x210,0x92F90074,0x92D90074,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x224,0x32C500FF,0x33C500FF,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x234,0x8EE401D4,0x8EC401D4,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x28C,0xC6E40150,0xC6C40150,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x290,0xC6F2014C,0xC6D2014C,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x2F4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4990,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x32C,0xAFB70110,0xAFB60110,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x330,0xC43C04A8,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4990,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x334,0x92EA003B,0x92CA003B,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x340,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4994,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x344,0xC43804AC,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4994,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x348,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4998,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x34C,0xC43604B0,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4998,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x354,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A499C,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x370,0xC43404B4,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A499C,Bind two-part motion to retail literal,,,false
+game_161520,func_1513ABB8,0x378,0x93D90000,0x92F90000,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x3B0,0x8EE601D4,0x8EC601D4,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513ABB8,0x48C,0xAFB60014,0xAFBE0014,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x00C,0xAFB60078,0xAFB50074,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x018,0x30F600FF,0x30F500FF,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x028,0xAFB50074,0xAFB60078,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x060,0x32C500FF,0x32A500FF,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x180,0x008FA821,0x008FB021,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x198,0x92B80000,0x92D80000,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x1B8,0xAFB60010,0xAFB50010,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x2EC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49A8,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x324,0xC43C04B8,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49A8,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x338,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49AC,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x33C,0xC43804BC,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49AC,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x340,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49B0,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x344,0xC43604C0,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49B0,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x34C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A49B4,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x368,0xC43404C4,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A49B4,Bind two-part motion to retail literal,,,false
+game_161520,func_1513B0F8,0x370,0x92AD0000,0x92CD0000,-,-,Align saved registers for two-part actor effects,,,false
+game_161520,func_1513B0F8,0x468,0xAFB60014,0xAFB50014,-,-,Align saved registers for two-part actor effects,,,false
