@@ -23,7 +23,79 @@ void func_150D8B3C(s32 arg0, s32 arg1) {
     func_15145740(arg0, spA, spB, arg1, (D_800BE616 != 0) ? D_800A0B40 : D_800A0B44);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D8B88.s")
+extern s32 D_800BE9F0;
+extern f32 D_800A0B48;
+void func_1000D96C(s32, s32, s32);
+s32 func_151EF610(void);
+u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
+void *memcpy(void *, const void *, u32);
+
+typedef struct {
+    struct17 position;
+    s16 lifetime, flags;
+    s32 mode;
+    u8 type, entryCount;
+    s32 value18;
+} MotionRequest105FC0;
+
+typedef struct {
+    struct127 *owner;
+    u8 identity;
+    struct17 position, previous, velocity;
+    f32 value2C;
+    u16 sound;
+    f32 value34, value38, scale;
+    struct17 offset;
+    u8 flags;
+    s8 ticks;
+} MotionPayload105FC0;
+
+/* Start the actor's motion effect with both samples at the same position. */
+void func_150D8B88(struct127 *actor) {
+    MotionRequest105FC0 request;
+    u8 *created;
+    MotionPayload105FC0 payload;
+    struct17 origin;
+
+    if (actor->unk31C == NULL) {
+        return;
+    }
+    if (D_800BE9F0 == 10) {
+        func_1000D96C(10, 55, 0);
+    }
+    func_150D8B10((f32 *)actor, &request.position.unk0);
+    payload.ticks = 0;
+    payload.flags = 1;
+    payload.owner = actor;
+    payload.identity = actor->unique_id;
+    origin = request.position;
+    payload.position = origin;
+    payload.previous = origin;
+    func_150D8B3C((s32)actor, (s32)&payload.velocity);
+    payload.scale = D_800A0B48;
+    /* The signed remainder also permits sound 437 for negative odd values. */
+    payload.sound = func_10010F88(438 + func_151EF610() % 2, 0x7FFF, 0, 0, 0, 0, 0, 0, 500, 5000);
+    payload.value34 = 0.0f;
+    payload.value2C = 0.0f;
+    payload.offset.unk0 = 0.0f;
+    payload.offset.unk4 = 0.0f;
+    payload.offset.unk8 = 0.0f;
+    payload.value38 = -16384.0f;
+    if (actor->unk31C != NULL && actor->unk31C->unk84 != 0) {
+        payload.flags &= ~1;
+    }
+    request.entryCount = 50;
+    request.lifetime = 300;
+    request.flags = 54;
+    request.mode = 2;
+    request.type = 5;
+    request.value18 = 0;
+    created = func_15147A80(&request, sizeof(payload), 0x24, 14, 1, 17, 3, 255, NULL, 255, 1);
+    if (created != NULL) {
+        memcpy(*(void **)(created + 0x98), &payload, sizeof(payload));
+    }
+}
 
 typedef struct {
     f32 x, y, z;

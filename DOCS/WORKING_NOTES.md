@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor motion effect - 2026-12-23
+
+[Note 3815](WORKING_NOTES/3815-game-actor-motion-effect-20261223.md) records the recovery of func_150D8B88 without new guards. All 5,764 converted functions and the complete US ROM match retail. Assembly remaining includes 239 Game, 47 Init and one Debugger routine.
+
 ## Terrain height queries - 2026-12-23
 
 [Note 3814](WORKING_NOTES/3814-game-terrain-height-queries-20261223.md) records the recovery of func_15044ED0 and a net reduction of nine guards. All 5,763 converted functions and the complete US ROM match retail. Assembly remaining includes 240 Game, 47 Init and one Debugger routine.
