@@ -1,5 +1,9 @@
 # Working Notes
 
+## Cached target fallback - 2026-12-23
+
+[Note 3859](WORKING_NOTES/3859-game-cached-target-20261223.md) records why func_150538CC stays in assembly. Both images passed 144 route and 44 switch checks each. The actor declaration is corrected and 109 frames remain for caller review.
+
 ## Actor callback argument - 2026-12-23
 
 [Note 3858](WORKING_NOTES/3858-game-actor-dispatch-20261223.md) traces both indirect calls to func_150538CC. The C dispatcher now passes the actor explicitly and still matches all 19 words. The callback remains in assembly.

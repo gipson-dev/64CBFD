@@ -19,7 +19,7 @@ void func_15052590(struct127 *);
 void func_15052760(struct127 *, s16);
 void func_150528C8(struct127 *);
 void func_15053750(struct127 *);
-s32 func_150538CC();
+void func_150538CC(struct127 *actor);
 void func_15054A94(struct127 *);
 void func_15054F74(struct127 *);
 /* End generated placeholder declarations. */
