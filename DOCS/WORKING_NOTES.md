@@ -1,5 +1,9 @@
 # Working Notes
 
+## Impact burst and surface marks - 2026-12-23
+
+[Note 3890](WORKING_NOTES/3890-game-impact-burst-20261223.md) covers the guarded match of func_15136F50 in game_161520.c and the conditional surface probes. All 5,834 converted functions and the complete US ROM match retail. Assembly remaining includes 169 Game, 47 Init and one Debugger routine.
+
 ## Joint particle burst - 2026-12-23
 
 [Note 3889](WORKING_NOTES/3889-game-joint-particle-burst-20261223.md) covers the guarded match of func_15135DD0 in game_161520.c and the surface-dependent random draws. All 5,833 converted functions and the complete US ROM match retail. Assembly remaining includes 170 Game, 47 Init and one Debugger routine.

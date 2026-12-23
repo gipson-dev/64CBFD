@@ -93353,7 +93353,7 @@ generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback head
 generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
-game_161520,func_1513A5E0,0x10,0xC4220458,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+game_161520,func_1513A5E0,0x10,0xC4220470,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
 generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
@@ -94069,7 +94069,7 @@ generated_AEB40,func_150825C0,0x2E8,0xC42C0050,0xC42C000C,R_MIPS_LO16:.rodata,R_
 generated_AEB40,func_150829D8,0x04C,0x8C290054,0x8C290010,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
 generated_AEB40,func_15083384,0x028,0x8C2F0168,0x8C2F0124,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009CC30,Keep original read-only data offset after new 17-entry table,,,false
 game_161520,func_15137610,0x064,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
-game_161520,func_15137610,0x06C,0x8C28028C,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
+game_161520,func_15137610,0x06C,0x8C2802A4,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A4650_game,Bind impact response table to retail address,,,false
 game_161520,func_15138C80,0x030,0x10410074,0x10410073,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x064,0x51C00068,0x51C00067,-,-,Keep branch destination after sharing the surface argument,,,false
 game_161520,func_15138C80,0x08C,0x8FA2006C,0x8FA2006C,-,-,Share the surface argument across the two switch arms,0x27A70038,-,false
@@ -94178,3 +94178,19 @@ game_161520,func_15135DD0,0x47C,0x1A400058,0x1A400059,-,-,Preserve joint particl
 game_161520,func_15135DD0,0x518,0x460A8100,0x460A8100,-,-,Restore the setup instruction before the random draw,0xE7A400D4,-,false
 game_161520,func_15135DD0,0x520,0xE7A400D4,0x00000000,-,-,Restore the empty call delay slot,,,false
 game_161520,func_15135DD0,0x5D8,0x1640FFAF,0x1640FFAE,-,-,Preserve joint particle loop and exit destinations,,,false
+game_161520,func_15136F50,0x13C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4634,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x140,0xC428028C,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4634,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x144,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4638,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x148,0xC4300290,0xC4300000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4638,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x238,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A463C,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x23C,0xC42A0294,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A463C,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x240,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4640,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x244,0xC4280298,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4640,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x3DC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4644,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x3E0,0xC426029C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4644,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x3E8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4648,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x3EC,0xC43202A0,0xC4320000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4648,Bind impact burst parameter to retail literal,,,false
+game_161520,func_15136F50,0x4B4,0x27B200B8,0x3C01430C,-,-,Schedule surface pointer after radius and point setup,,,false
+game_161520,func_15136F50,0x4B8,0x3C01430C,0x4481B000,-,-,Schedule surface pointer after radius and point setup,,,false
+game_161520,func_15136F50,0x4BC,0x4481B000,0x27B300AC,-,-,Schedule surface pointer after radius and point setup,,,false
+game_161520,func_15136F50,0x4C0,0x27B300AC,0x27B200B8,-,-,Schedule surface pointer after radius and point setup,,,false
