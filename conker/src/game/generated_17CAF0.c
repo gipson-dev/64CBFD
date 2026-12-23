@@ -100,15 +100,77 @@ void func_1514F808(f32 *basis, f32 scale, f32 *output) {
     output[2] = ((basis[6] * first + basis[9] * second) + basis[3]) * scale;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_17CAF0/func_1514F8F8.s")
+typedef struct {
+    u32 countBase, countRange;
+    struct17 origin;
+    f32 speedBase, speedRange;
+    f32 base, baseRange;
+    f32 slope, slopeRange;
+    u32 amount, amountRange;
+    f32 spread, field24, field28Base, field28Range;
+    s16 firstBase, firstRange, secondBase, secondRange, limitA, limitB;
+    s8 mode;
+} BurstSettings17CAF0;
+
+void func_151A2AD4(void *, f32 *, f32, f32, s32, f32, f32, f32, f32,
+                   s16, s16, s16, s16, s16, s16, s8, u8, s32);
+
+/* Scale the supplied direction once, even when the burst count is zero. */
+void func_1514F8F8(BurstSettings17CAF0 *settings, struct17 *direction, struct17 *tangent,
+                   struct17 *bitangent, f32 radius, u8 slot, s32 context) {
+    u32 remaining;
+    f32 velocity[3];
+    f32 second;
+    f32 first;
+    f32 speed;
+#if !defined(__sgi) || defined(__GNUC__)
+    s32 angle;
+    f32 baseSample, slopeSample;
+    u32 amountDraw;
+#endif
+
+    direction->unk0 *= 1000.0f;
+    direction->unk4 *= 1000.0f;
+    direction->unk8 *= 1000.0f;
+    remaining = (u32)func_150ADA20() % (settings->countRange + 1) + settings->countBase;
+    while (remaining != 0) {
+        speed = func_150ADA68() * settings->speedRange + settings->speedBase;
+        /* IDO evaluates the random arguments left to right. Keep that order on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_15143874((s16)(func_150ADA20() & 255), func_150ADA68() * radius, &first, &second);
+#else
+        angle = func_150ADA20();
+        func_15143874((s16)(angle & 255), func_150ADA68() * radius, &first, &second);
+#endif
+        velocity[0] = (tangent->unk0 * first + bitangent->unk0 * second + direction->unk0) * speed;
+        velocity[1] = (tangent->unk4 * first + bitangent->unk4 * second + direction->unk4) * speed;
+        velocity[2] = (tangent->unk8 * first + bitangent->unk8 * second + direction->unk8) * speed;
+#if defined(__sgi) && !defined(__GNUC__)
+        func_151A2AD4(&settings->origin, velocity,
+                      func_150ADA68() * settings->baseRange + settings->base,
+                      func_150ADA68() * settings->slopeRange + settings->slope,
+                      (u32)func_150ADA20() % (settings->amountRange + 1) + settings->amount,
+#else
+        baseSample = func_150ADA68();
+        slopeSample = func_150ADA68();
+        amountDraw = (u32)func_150ADA20();
+        func_151A2AD4(&settings->origin, velocity,
+                      baseSample * settings->baseRange + settings->base,
+                      slopeSample * settings->slopeRange + settings->slope,
+                      amountDraw % (settings->amountRange + 1) + settings->amount,
+#endif
+                      settings->spread, settings->field24, settings->field28Base, settings->field28Range,
+                      settings->firstBase, settings->firstRange, settings->secondBase, settings->secondRange,
+                      settings->limitA, settings->limitB, settings->mode, slot, context);
+        remaining--;
+    }
+}
 
 typedef struct {
     struct17 direction;
     f32 radius;
-    u8 body[0x54];
+    BurstSettings17CAF0 body;
 } PointEmitter17CAF0;
-
-void func_1514F8F8(void *, struct17 *, struct17 *, struct17 *, f32, u8, s32);
 
 /* Skip emission when the direction cannot supply a tangent basis. */
 void func_1514FB98(PointEmitter17CAF0 *emitter, u8 slot, s32 context) {
@@ -116,7 +178,7 @@ void func_1514FB98(PointEmitter17CAF0 *emitter, u8 slot, s32 context) {
     struct17 bitangent;
 
     if (func_15146078(&emitter->direction, &tangent, &bitangent)) {
-        func_1514F8F8(emitter->body, &emitter->direction, &tangent, &bitangent,
+        func_1514F8F8(&emitter->body, &emitter->direction, &tangent, &bitangent,
                       emitter->radius, slot, context);
     }
 }
@@ -125,7 +187,7 @@ typedef struct {
     struct17 direction;
     s16 triangle[9];
     f32 radius;
-    u8 body[0x54];
+    BurstSettings17CAF0 body;
 } SurfaceEmitter17CAF0;
 
 /* Orient the normalized face normal toward the supplied direction. */
@@ -146,7 +208,7 @@ void func_1514FBFC(SurfaceEmitter17CAF0 *emitter, u8 slot, s32 context) {
             normal.unk4 = -normal.unk4;
             normal.unk8 = -normal.unk8;
         }
-        func_1514F8F8(emitter->body, &normal, &first, &second, emitter->radius, slot, context);
+        func_1514F8F8(&emitter->body, &normal, &first, &second, emitter->radius, slot, context);
     }
 }
 

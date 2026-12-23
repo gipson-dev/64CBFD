@@ -1,5 +1,9 @@
 # Working Notes
 
+## Radial burst emitter - 2026-12-23
+
+[Note 3866](WORKING_NOTES/3866-game-radial-burst-20261223.md) covers the compiler-only match of func_1514F8F8 in generated_17CAF0.c. All 5,810 converted functions and the complete US ROM match retail. Assembly remaining includes 193 Game, 47 Init and one Debugger routine.
+
 ## Projectile actor mask - 2026-12-23
 
 [Note 3865](WORKING_NOTES/3865-game-projectile-actor-mask-20261223.md) covers the compiler-only match of func_151D5B6C in generated_200930.c. All 5,809 converted functions and the complete US ROM match retail. Assembly remaining includes 194 Game, 47 Init and one Debugger routine.
