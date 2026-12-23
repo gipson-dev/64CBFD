@@ -40,7 +40,7 @@ extern f32 D_800994FC, D_80099500, D_80099504, D_80099508;
 s32 func_1505C7D8(void *arg0, s32 arg1);
 extern f32 D_80099524, D_80099528, D_8009952C;
 extern u8 D_800CC26C, D_800CC26D;
-s32 func_1505D6F0(s32 arg0, s32 arg1);
+void func_1505D6F0(struct127 *, s32);
 s8 func_1505DDA8(struct127 *, u8, u16, f32);
 f32 func_1505DF10(struct127 *, u8, u16 *, f32 *, f32 *, s32);
 u8 *func_1505ED34(void);
@@ -2255,8 +2255,69 @@ void func_1505D5D0(struct127 *source, struct127 *actor, f32 x, f32 y, f32 z,
         func_1505D408(source, actor, dx, dy, dz, distanceSquared, combinedRadius, context);
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_1505D6F0.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505D6F0.s")
+extern f32 D_80099530;
+
+/* Reset contact results and scan eligible actors against the source's scaled radius. */
+void func_1505D6F0(struct127 *source, s32 slot) {
+    s32 i;
+    s32 count = 25;
+    struct127 *actor;
+    f32 x, y, z;
+    f32 radius, ratio;
+    f32 dx, dy, dz;
+    f32 distanceSquared, combinedRadius, otherRadius;
+
+    D_800CC268 = 0;
+    D_800CC26C = 0;
+    D_800CC26D = 0;
+    if (source->interaction_state == 1 &&
+        (D_800CC2D0[slot].unk31C->unk4E || D_800CC2D0[slot].unk31C->unk27)) return;
+    if (source->unk13D >= 100 || !source->unkE4 || source->unk65 ||
+        (source->unkF8 & 0x1000000) || (source->unkF8 & 0x4000)) return;
+
+    radius = source->unkE4;
+    ratio = source->unkEC;
+    x = source->x_position;
+    y = source->y_position + (s16)source->unkE8;
+    z = source->z_position;
+    /* The restricted scan tests slot zero only. */
+    if (source->unkF8 & 0x2000000) count = 1;
+    for (i = 0; i < count; i++) {
+        actor = &D_800CC2D0[i];
+        if (!actor->interaction_state || actor->unkE4 < 2 ||
+            ((actor->unkF8 & 0x2000000) && source->unk127 == 0xFF) ||
+            (actor->unkF8 & 0x1000000) || i == slot || actor->unk65 == slot + 1 ||
+            actor->unk13D >= 100 || !actor->unk2FA) continue;
+
+        otherRadius = actor->unkE4;
+        dx = x - actor->x_position;
+        dz = z - actor->z_position;
+        dy = y - (actor->y_position + (s16)actor->unkE8);
+        dy *= (ratio + actor->unkEC) * 0.5f;
+        if (D_800BE616 && dx * dx + dy * dy + dz * dz < D_80099530 &&
+            source->interaction_state == 1 && actor->interaction_state == 1 &&
+            *(u8 *)&actor->pad128 != *(u8 *)&source->pad128 &&
+            !source->unk31C->unk78 && actor->unk31C->unk78) {
+            source->unk31C->chased = 20;
+        }
+        distanceSquared = dx * dx + dy * dy + dz * dz;
+        combinedRadius = radius + otherRadius;
+        if (distanceSquared < combinedRadius * combinedRadius) {
+            func_1505D408(source, actor, dx, dy, dz, distanceSquared, combinedRadius, i);
+        }
+        /* Actor 0x34 also has a separate, state-dependent collision volume. */
+        if (actor->id == 0x34) {
+            if (actor->unk251 == 2) {
+                func_1505D5D0(source, actor, x, y, z, ratio, radius, i,
+                              120.0f, 250.0f, 120.0f, -130.0f, 0.0f);
+            } else {
+                func_1505D5D0(source, actor, x, y, z, ratio, radius, i,
+                              130.0f, 140.0f, 250.0f, -50.0f, 0.0f);
+            }
+        }
+    }
+}
+
 extern f32 D_80099534, D_80099538;
 s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, u8 **, void *,
                   f32 *, f32 *, f32 *, f32 *, s32 *, s32, f32);

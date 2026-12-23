@@ -13,7 +13,7 @@ extern u8 D_800C3E78;
 extern u8 D_800BE616;
 f32 func_1506AD30(struct127 *, f32, u8);
 void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
-s32 func_1505D6F0(s32, s32);
+void func_1505D6F0(struct127 *, s32);
 void func_15005818(struct108 *, struct127 *, PlayerSetupVector *);
 void func_15169040(s32, u8);
 
@@ -247,7 +247,7 @@ void func_15085430(struct127 *actor, s32 setupMode, s32 flag) {
     if (actor->unk127 != 0xFF) {
         ((u8 *)actor->unk31C)[0x23] = state;
         if (D_800BE616 != 0 && D_800D18A8 != 0) {
-            func_1505D6F0((s32)actor, slot);
+            func_1505D6F0(actor, slot);
         }
         if (actor->unk31C->unk78 == 0 && actor->unk31C->unk19B != 4 &&
             actor->unk31C->unk19B != 7) {

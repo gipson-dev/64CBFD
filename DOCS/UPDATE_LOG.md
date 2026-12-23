@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor contact scan - 2026-12-23
+
+[Note 3901](WORKING_NOTES/3901-game-actor-contact-scan-20261223.md) covers the guarded C conversion of func_1505D6F0. All 5,847 converted functions and the full US ROM match retail. Assembly remaining includes 156 Game, 47 Init and one Debugger routine.
+
 ## Visible target selection - 2026-12-23
 
 [Note 3900](WORKING_NOTES/3900-game-target-selection-20261223.md) covers the guarded C conversion of func_1505DADC. All 5,846 converted functions and the full US ROM match retail. Assembly remaining includes 157 Game, 47 Init and one Debugger routine.
