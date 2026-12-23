@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Animation clip request - 2026-12-22
+
+[Note 3772](WORKING_NOTES/3772-game-animation-clip-request-20261222.md) records the direct C match for func_15063E84 in generated_90840.c. All 5,720 converted functions and the complete US ROM match retail. The 331 assembly entries comprise 283 Game, 47 Init and one Debugger.
+
 ## Effect source lookup - 2026-12-22
 
 [Note 3771](WORKING_NOTES/3771-game-effect-source-lookup-20261222.md) records the guarded C match for func_151A6BD8 in generated_1D2B10.c. All 5,719 converted functions and the complete US ROM match retail. The 332 assembly entries comprise 284 Game, 47 Init and one Debugger.

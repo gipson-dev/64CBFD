@@ -174,7 +174,34 @@ void func_15063B64(struct127 *actor) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_90840/func_15063C60.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_90840/func_15063E84.s")
+/* Request a grounded animation clip, returning 999 when the transition is blocked. */
+s32 func_15063E84(struct127 *actor, u16 clip, u16 options, s32 command, u32 flags) {
+    if ((flags & 0x4000) && actor->unk28 == 0.0f && actor->y_velocity <= 0.0f &&
+        (u8)actor->unk31C->unk95 == 0 && actor->unk84.uh != clip &&
+        (actor->unk31C->unk11A == 0 || actor->unk31C->unk11A == 2) &&
+        actor->unk31C->unk27 == 0) {
+        if (command && actor->disable_jump) {
+            return 999;
+        }
+        /* Mode 2 can reject the command after the jump lock has started. */
+        if (options & 1) {
+            actor->disable_jump = 20;
+        }
+        if (command) {
+            if (actor->unk31C->unk11A == 2) {
+                return 999;
+            }
+            actor->unk31C->unk11A = 1;
+        } else {
+            actor->unk31C->unk11A = 3;
+        }
+        actor->unk31C->unk78 = command;
+        actor->disable_run = 255;
+        actor->unk83 = 255;
+        return clip;
+    }
+    return 999;
+}
 
 extern f32 D_80099790, D_80099794, D_80099798, D_8009979C;
 f32 func_150484A0(f32, f32);
@@ -504,7 +531,6 @@ s32 func_151D4668(u8 *arg0);
 void func_151D4D58(u8 *arg0);
 s32 func_151F2CDC(void);
 
-s32 func_15063E84(struct127 *,u16,u16,s32,u32);
 struct127 *func_15063C60(struct127 *,s32);
 void func_15073FA0(void);
 void func_150D8B88(struct127 *);
