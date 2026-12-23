@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor debris - 2026-12-23
+
+[Note 3877](WORKING_NOTES/3877-game-actor-debris-20261223.md) covers the guarded match of func_151BA518 and completes the C conversion of generated_1E73B0.c. All 5,821 converted functions and the complete US ROM match retail. Assembly remaining includes 182 Game, 47 Init and one Debugger routine.
+
 ## Paired attachments - 2026-12-23
 
 [Note 3876](WORKING_NOTES/3876-game-paired-attachments-20261223.md) covers the guarded match of func_151BD828 in generated_1E73B0.c. All 5,820 converted functions and the complete US ROM match retail. Assembly remaining includes 183 Game, 47 Init and one Debugger routine.
