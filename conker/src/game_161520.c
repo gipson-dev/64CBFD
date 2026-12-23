@@ -48,7 +48,7 @@ void func_151347CC(struct102 *record, s32 *request, u8 command);
 s32 func_151349D0();
 s32 func_15134CEC();
 s32 func_151356D4();
-s32 func_15135BF8();
+s32 func_15135BF8(u8 *);
 s32 func_15135DD0();
 void func_15136404(u8 *, f32, u8, s32);
 void *func_15136698(f32, f32, u8, u8, s16, s16 *, Position161520 *, s32, s32, u8, s32);
@@ -587,9 +587,52 @@ f32 func_15135670(s32 arg0) {
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_151356D4.s. */
 /* Note 362: original ROM blood effect and dependencies. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_151356D4.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15135BF8.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15135BF8.s")
+
+typedef struct {
+    f32 x, y;
+} Velocity161520;
+
+typedef struct {
+    s16 timer;
+    f32 growth;
+    Velocity161520 velocity;
+    f32 acceleration, stretch;
+} Motion161520;
+
+/* Method 3 in D_8008ACC8. A zero return asks func_15154C90 to expire the effect. */
+s32 func_15135BF8(u8 *owner) {
+    Motion161520 *motion;
+    s32 alive = 1;
+
+    motion = (Motion161520 *)(owner + 0x70);
+    if (motion->timer > 0) {
+        motion->timer -= (u32)D_800BE9E4;
+        *(f32 *)(owner + 0x10) += motion->velocity.x * D_800BE9A4;
+        *(f32 *)(owner + 0x14) += motion->velocity.y * D_800BE9A4;
+        *(f32 *)(owner + 0x18) += motion->growth * D_800BE9A4;
+        *(f32 *)(owner + 0x1C) += motion->growth * D_800BE9A4;
+    } else {
+        Velocity161520 average = motion->velocity;
+        *(f32 *)(owner + 0x14) += motion->velocity.y * D_800BE9A4 +
+            motion->acceleration * D_800BE9A4 * D_800BE9A4 * 0.5f;
+        motion->velocity.y += motion->acceleration * D_800BE9A4;
+        average.x += motion->velocity.x;
+        average.y += motion->velocity.y;
+        average.x *= 0.5f;
+        average.y *= 0.5f;
+        {
+            f32 growth = fabsf(average.x) * motion->stretch;
+            *(f32 *)(owner + 0x18) += growth * D_800BE9A4;
+            *(f32 *)(owner + 0x1C) += growth * D_800BE9A4;
+        }
+    }
+    if (*(f32 *)(owner + 0x10) > 200.0f || *(f32 *)(owner + 0x10) < -200.0f ||
+        *(f32 *)(owner + 0x14) > 200.0f || *(f32 *)(owner + 0x14) < -200.0f) {
+        alive = 0;
+    }
+    return alive;
+}
+
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15135DD0.s. */
 /* Note 362: original ROM blood effect and dependencies. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15135DD0.s")

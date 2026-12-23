@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Effect motion - 2026-12-23
+
+[Note 3846](WORKING_NOTES/3846-game-effect-motion-20261223.md) covers the compiler-only match of func_15135BF8 in game_161520.c. All 5,795 converted functions and the complete US ROM match retail. Assembly remaining includes 208 Game, 47 Init and one Debugger routine.
+
 ## Ground splashes - 2026-12-23
 
 [Note 3845](WORKING_NOTES/3845-game-ground-splashes-20261223.md) covers the guarded match of func_15136404 in game_161520.c. All 5,794 converted functions and the complete US ROM match retail. Assembly remaining includes 209 Game, 47 Init and one Debugger routine.
