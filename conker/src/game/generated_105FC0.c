@@ -49,7 +49,55 @@ void func_150D8E1C(u8 *arg0) {
     *(s16 *) (arg0 + 0x1C) = 0x28;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D8E4C.s")
+typedef struct {
+    MotionVector150D8D84 position, velocity;
+    u8 reserved18[12];
+} MotionSample150D8E4C;
+
+typedef struct {
+    u8 *owner;
+    u8 reserved04[0x49];
+    s8 ticks;
+} MotionTimer150D8E4C;
+
+extern f32 D_800BE9A4;
+extern s32 D_800BE9E4;
+
+/* Integrate the active samples backwards through the ring, including the head. */
+s32 func_150D8E4C(u8 *actor) {
+    MotionTimer150D8E4C *timer = *(MotionTimer150D8E4C **)(actor + 0x98);
+    MotionSample150D8E4C *samples = *(MotionSample150D8E4C **)(actor + 0x94);
+    s32 index;
+    u8 *owner;
+    u8 *state;
+
+    if (*(s8 *)(actor + 0x2C) < 2 && (*(u16 *)(actor + 0x1E) & 8)) {
+        return 0;
+    }
+    index = *(s8 *)(actor + 0x2E);
+    while (index != *(s8 *)(actor + 0x2D)) {
+        if (--index < 0) {
+            index = actor[0x25] - 1;
+        }
+        func_150D8D84(&samples[index].position, &samples[index].velocity, D_800BE9A4);
+    }
+    if (*(s8 *)(actor + 0x2C) > 0) {
+        *(MotionVector150D8D84 *)(actor + 0x54) = samples[*(s8 *)(actor + 0x2D)].position;
+    } else {
+        *(f32 *)(actor + 0x54) = 0.0f;
+        *(f32 *)(actor + 0x58) = 0.0f;
+        *(f32 *)(actor + 0x5C) = 0.0f;
+    }
+    timer->ticks += D_800BE9E4;
+    if (timer->ticks > 60) {
+        owner = timer->owner;
+        if (owner && (state = *(u8 **)(owner + 0x31C))) {
+            (*(s16 *)(state + 0x1AA))++;
+        }
+        timer->ticks = 0;
+    }
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D8FAC.s")
 
