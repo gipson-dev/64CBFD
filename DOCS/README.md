@@ -1,5 +1,9 @@
 # Documentation
 
+## Command 61 actor effect - 2026-12-23
+
+[Note 3926](WORKING_NOTES/3926-game-command-61-actor-effect-20261223.md) covers func_15070300 and its linked actor precondition. All 5,873 converted functions and the US ROM match retail. Assembly remaining includes 130 Game, 47 Init and one Debugger routine.
+
 ## Linked actor lookup - 2026-12-23
 
 [Note 3925](WORKING_NOTES/3925-game-linked-actor-lookup-20261223.md) covers func_1507515C and its three callers. All 5,872 converted functions and the US ROM match retail. Assembly remaining includes 131 Game, 47 Init and one Debugger routine.

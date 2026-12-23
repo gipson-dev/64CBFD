@@ -63,7 +63,7 @@ s32 func_1506E46C(s32 arg0, s32 arg1, s32 arg2);
 void func_1506F1A8(s32);
 void func_1506F54C(s32);
 void func_1506FD30(s32 arg0);
-s32 func_15070300();
+void func_15070300(s32);
 void func_15070898(s32);
 void func_15070D24(s32);
 void func_15070F60(volatile u8);
@@ -1895,8 +1895,94 @@ void func_15070224(s32 arg0) {
     func_151602C0(&header, &position, (u32)func_150ADA20() % 3U + 4U,
                  255, 255, 255, 255, 0, 0, 255, 1);
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15070300.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15070300.s")
+extern s8 D_800E0BCE[];
+extern struct17 D_80099B70, D_80099B7C;
+extern f32 D_80099EA4, D_80099EA8;
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+void func_151C1860(struct17 *, u8, s32);
+
+/* Command 61 uses the linked actor for type 0x28. That path requires a live link. */
+void func_15070300(s32 unused) {
+    u8 active;
+    struct127 *actor;
+    u8 mode;
+    struct127 *partner = NULL;
+    u8 slot;
+    struct {
+        s32 type;
+        struct127 *actor;
+        struct127 *partner;
+        struct127 *source;
+    } request;
+    struct17 first;
+    struct17 second;
+    f32 parameters[2];
+    struct17 position;
+    struct17 *src;
+    struct17 *dst;
+    s32 pad; /* Preserve the stack offsets of the two RNG draws. */
+    u32 randoms[2];
+    f32 sample;
+
+    if (D_800D154C->id == 0x77) {
+        actor = D_800D154C;
+        mode = 1;
+        slot = D_800D154C - D_800CC2D0;
+        if (slot < 2 && D_800E0BCE[slot]) {
+            partner = &D_800CC2D0[D_800E0BCE[slot]];
+            active = 1;
+        } else {
+            active = actor->unk31C->pad196[1] ? 1 : 0;
+        }
+    } else if (D_800D154C->id == 0x28) {
+        actor = func_1507515C(D_800D154C);
+        mode = 0;
+        active = actor->unk31C->pad196[1] ? 1 : 0;
+    } else {
+        return;
+    }
+    func_151C1FB8(actor);
+    if (partner) {
+        func_151C1FB8(partner);
+    }
+    if (D_800BE616) {
+        if (D_800D154C->unk31C->unk128 & 0x10) {
+            D_800D1580 = 10;
+            mode = 2;
+            /* The state counter at 0x12C precedes the action dispatch. */
+            (*(u16 *)&D_800D154C->unk31C->pad129[3])--;
+        } else {
+            D_800D1580 = 9;
+        }
+    } else {
+        D_800D1580 = 5;
+    }
+    if (active) {
+        request.type = 3;
+        request.actor = actor;
+        request.partner = partner;
+        request.source = D_800D154C;
+        func_151C0698(actor, partner, &request, mode, 0xFF, 1);
+    } else {
+        func_1506CE6C();
+    }
+    if (D_800D154C->unk1D4 && (D_800D154C->unk74 & 0xF) != 0xF) {
+        first = D_80099B70;
+        second = D_80099B7C;
+        parameters[0] = func_150ADA68() * 30.0f + 40.0f;
+        parameters[1] = func_150ADA68() * D_80099EA4 + D_80099EA8;
+        src = &first;
+        dst = &position;
+        func_15145EA4(&src, &dst, (u8 *)D_800D154C->unk1D4 + 0x100, 1);
+        randoms[0] = (u32)func_150ADA20();
+        randoms[1] = (u32)func_150ADA20();
+        sample = func_150ADA68();
+        func_15102B38(D_800D154C, 4, &first, &second, parameters,
+                      randoms[0] % 5U + 5U, randoms[1] % 56U + 200U,
+                      sample * 510.0f + 1296.0f, &position, 255, 0, -1, 255, 1);
+        func_151C1860(&position, 255, 1);
+    }
+}
 void func_15070690(s32 arg0) {
     func_150EEE00(D_800D154C, (arg0 - 0x3E) & 0xFF, arg0);
 }
