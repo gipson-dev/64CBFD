@@ -1,5 +1,9 @@
 # Documentation
 
+## Surface decal - 2026-12-23
+
+[Note 3844](WORKING_NOTES/3844-game-surface-decal-20261223.md) covers the compiler-only match of func_15136698 in game_161520.c. All 5,793 converted functions and the complete US ROM match retail. Assembly remaining includes 210 Game, 47 Init and one Debugger routine.
+
 ## Effect request - 2026-12-23
 
 [Note 3843](WORKING_NOTES/3843-game-effect-request-20261223.md) covers the compiler-only match of func_15136918 in game_161520.c. All 5,792 converted functions and the complete US ROM match retail. Assembly remaining includes 211 Game, 47 Init and one Debugger routine.

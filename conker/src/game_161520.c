@@ -596,9 +596,86 @@ f32 func_15135670(s32 arg0) {
 /* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136404.s. */
 /* Note 362: original ROM blood effect and dependencies. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136404.s")
-/* Non-matching C placeholders for asm/nonmatchings/game_161520/func_15136698.s. */
-/* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_161520/func_15136698.s")
+
+typedef struct {
+    s32 kinds[4];
+} DecalKinds161520;
+
+extern DecalKinds161520 D_80089BAC;
+
+typedef struct {
+    u8 kind, mode;
+    s16 type, lifetime;
+    s32 user, phase;
+    u8 rgba[4];
+    f32 width, height;
+    Position161520 position, velocity, scale;
+    u32 flags;
+    u8 shade[4];
+    s32 extra;
+    u8 alpha;
+    s32 offset;
+    s16 state, blend;
+} Decal161520;
+
+void *func_15136698(f32 size, f32 growth, u8 red, u8 green, s16 lifetime,
+                     s16 *vertices, Position161520 *point, s32 alternate, s32 useResource,
+                     u8 channel, s32 context) {
+    u8 *effect;
+    Decal161520 request;
+    f32 rate;
+    DecalKinds161520 table = D_80089BAC;
+    s32 resource, extra;
+    s32 third, second, first;
+
+    rate = growth;
+    request.kind = table.kinds[func_150ADA20() & 3];
+    request.type = 0x300 + ((u8)alternate ? 2 : 1);
+    request.user = 0;
+    request.phase = 0;
+    request.rgba[0] = 0;
+    request.rgba[1] = 0;
+    request.rgba[2] = 0;
+    request.rgba[3] = 255;
+    request.width = request.height = size;
+    request.position = *point;
+    request.flags = 0;
+    request.velocity.x = 0.0f;
+    request.velocity.y = 0.0f;
+    request.velocity.z = 0.0f;
+    request.scale.x = 1.0f;
+    request.scale.y = 1.0f;
+    request.scale.z = 1.0f;
+    if (lifetime == -1) {
+        request.lifetime = 300;
+    } else {
+        request.lifetime = lifetime + 32;
+        request.flags = 1;
+    }
+    request.shade[0] = red;
+    request.shade[1] = green;
+    if ((u8)useResource) {
+        resource = 3;
+        extra = 255;
+    } else {
+        resource = 0;
+        extra = 0;
+    }
+    /* Keep the random draws ordered across compilers. */
+    first = func_150ADA20();
+    second = func_150ADA20();
+    third = func_150ADA20();
+    effect = (u8 *)func_1513D594((s32)&request, 0, 0, 26, 0,
+                                (second & 1) + (first & 1), third & 255,
+                                500.0f, 500.0f, 0, (s32)vertices, resource, extra,
+                                0, 4, channel, context);
+    if (effect) {
+        /* func_151368A8 applies this growth rate to both dimensions. */
+        memcpy(effect + 0x128, &rate, sizeof(rate));
+    }
+    return effect;
+}
+
 s32 func_151368A8(struct102 *arg0) {
     f32 *vel = &arg0->unk128;
     s16 temp = arg0->unk1C;
