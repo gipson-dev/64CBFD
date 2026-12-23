@@ -1,9 +1,30 @@
 #include <ultra64.h>
 #include "structs.h"
+typedef struct HeightResult71820 {
+    f32 height; s16 vertices[9]; s16 pad16; u32 metadata;
+    u8 flags, state; u16 pad1E; s32 value;
+} HeightResult71820;
+typedef struct HeightActor71820 HeightActor71820;
+typedef struct { s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAngleRange; } ActorTrailAngles151B01B8;
+typedef struct {
+    f32 position[3], timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
+    s16 countBase, countRange, requestSelectorBase, requestSelectorRange;
+    s16 durationBase, durationRange, modeBase, modeRange;
+    u8 selector, private35[3]; f32 opaqueChance; s16 firstValue, secondValue; s32 requestValue;
+} ActorTrail151B01B8;
+void func_1504715C(HeightResult71820 *, HeightActor71820 *);
+void func_15153F18(void *, void *, s32, s32, s32);
+void func_15143874(s16, f32, f32 *, f32 *);
+s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
+s32 func_1504697C(f32 *, u16, f32, HeightResult71820 *);
+void *func_15136698(f32, f32, u8, u8, s16, s16 *, vertex *, s32, s32, u8, s32);
+void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
+void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
+
 extern s32 D_800BE9E4;
 f32 func_151423D8(u8);
 
-/* Non-matching placeholders for the text-only asm slice asm/1DD500.s. */
+/* Particle and trail routines from asm/1DD500.s. */
 
 typedef struct { f32 x, y, z; } TrailPoint151B0050;
 extern f32 D_800AA28C, D_800AA290, D_800AA294, D_800AA298, D_800AA29C;
@@ -39,24 +60,10 @@ s32 func_151B0050(s32 kind, s16 index, f32 x, f32 y, f32 z,
     return 1;
 }
 
-typedef struct HeightResult71820 {
-    f32 height; s16 vertices[9]; s16 pad16; u32 metadata;
-    u8 flags, state; u16 pad1E; s32 value;
-} HeightResult71820;
-typedef struct HeightActor71820 HeightActor71820;
-typedef struct { s16 firstAngleBase, firstAngleRange, secondAngleBase, secondAngleRange; } ActorTrailAngles151B01B8;
-typedef struct {
-    f32 position[3], timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
-    s16 countBase, countRange, requestSelectorBase, requestSelectorRange;
-    s16 durationBase, durationRange, modeBase, modeRange;
-    u8 selector, private35[3]; f32 opaqueChance; s16 firstValue, secondValue; s32 requestValue;
-} ActorTrail151B01B8;
 extern u8 D_800A3FD8[];
 extern f32 D_800AA120[], D_800AA2A0, D_800AA2A4, D_800AA2A8, D_800AA2AC, D_800AA2B0;
-void func_1504715C(HeightResult71820 *, HeightActor71820 *);
 s32 func_15134070(u8 *);
 void func_15143134(f32 *, f32 *, u8 *);
-void func_15153F18(void *, void *, s32, s32, s32);
 
 /* Build an angular trail for the actor unless its selected type is disabled. */
 void func_151B01B8(u8 *actor, u8 *source) {
@@ -106,7 +113,99 @@ void func_151B01B8(u8 *actor, u8 *source) {
 }
 
 /* Note 362: original ROM blood effect and dependencies. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1DD500/func_151B03B8.s")
+extern f32 D_800AA2B4, D_800AA2B8, D_800AA2BC, D_800AA2C0, D_800AA2C4;
+extern f32 D_800AA2C8, D_800AA2CC, D_800AA2D0, D_800AA2D4, D_800AA2D8, D_800AA2DC;
+
+/* Scatter impacts around the actor, stopping at the first rejected surface. */
+void func_151B03B8(struct127 *actor, u8 slot, s32 context) {
+    ActorTrail151B01B8 trail;
+    ActorTrailAngles151B01B8 angles;
+    HeightResult71820 surface, ground;
+    vertex probe, point, center;
+    HeightResult71820 centerGround;
+    vertex centerProbe;
+    s32 count;
+
+    if (actor == NULL) return;
+    func_1504715C(&surface, (HeightActor71820 *)actor);
+    trail.position[0] = actor->x_position;
+    trail.position[1] = actor->y_position;
+    trail.position[2] = actor->z_position;
+    trail.timeBase = D_800AA2B4;
+    trail.timeRange = D_800AA2B8;
+    trail.scaleBase = D_800AA2BC;
+    trail.scaleRange = D_800AA2C0;
+    trail.radiusBase = 18.0f;
+    trail.radiusRange = D_800AA2C4;
+    trail.countBase = 10;
+    trail.countRange = 0;
+    angles.firstAngleBase = 0;
+    angles.firstAngleRange = 255;
+    angles.secondAngleBase = -63;
+    angles.secondAngleRange = 45;
+    trail.requestSelectorBase = 3;
+    trail.requestSelectorRange = 2;
+    trail.durationBase = 40;
+    trail.durationRange = 20;
+    trail.modeBase = 155;
+    trail.modeRange = 100;
+    trail.opaqueChance = 0.5f;
+    trail.selector = 0;
+    trail.firstValue = 16;
+    trail.secondValue = 15;
+    trail.requestValue = 0;
+    func_15153F18(&angles, &trail, (s32)&surface, 255, 1);
+
+    count = (u32)func_150ADA20() % 6U + 12;
+    ground.height = D_800AA2C8;
+    ground.value = ground.state = ground.flags = ground.metadata = 0;
+    probe.y = actor->y_position + 100.0f;
+    while (count) {
+        u32 angle = func_150ADA20();
+        func_15143874(angle & 255, func_150ADA68() * 100.0f + 110.0f, &point.x, &point.z);
+        point.x += actor->x_position;
+        point.z += actor->z_position;
+        probe.x = point.x;
+        probe.z = point.z;
+        if (!func_15046C80(&probe.x, 0, actor->y_position - 500.0f, &ground) || ground.state == 3) return;
+        point.y = ground.height + 10.0f;
+        if (func_150ADA20() & 1) {
+            f32 draw = func_150ADA68();
+            func_151D9B8C(0, draw * 4.5f + 15.0f, (u8)(func_150ADA68() * 100.0f + 155.0f),
+                          ground.vertices, &point.x, 100, 0, 1, 0, slot, context);
+        } else {
+            f32 draw = func_150ADA68();
+            func_151DAB58(0, draw * D_800AA2CC + D_800AA2D0, (u8)(func_150ADA68() * 100.0f + 155.0f),
+                          &point, 1, slot, context);
+        }
+        count--;
+    }
+
+    /* The center uses a fresh result and the direct ground query. */
+    center.x = actor->x_position;
+    center.y = actor->y_position;
+    center.z = actor->z_position;
+    centerGround.height = D_800AA2D4;
+    centerGround.metadata = centerGround.flags = centerGround.state = centerGround.value = 0;
+    centerProbe.x = center.x;
+    centerProbe.y = center.y + 100.0f;
+    centerProbe.z = center.z;
+    if (!func_1504697C(&centerProbe.x, 0, center.y - 500.0f, &centerGround) || centerGround.state == 3) return;
+    center.y = centerGround.height + 10.0f;
+
+    /* Draw size, growth, colors and lifetime in retail order. */
+    {
+        f32 size = func_150ADA68();
+        f32 growth = func_150ADA68();
+        u32 red = func_150ADA20();
+        u32 green = func_150ADA20();
+        u32 duration = func_150ADA20();
+        func_15136698((size * 40.0f + 120.0f) * D_800AA2D8,
+                      (growth * 123.0f + 123.0f) * D_800AA2DC,
+                      red % 101U + 155, green % 101U + 100,
+                      duration % 56U + 70, centerGround.vertices, &center, 0, 1, slot, context);
+    }
+}
 
 typedef struct {
     u8 *owner;
@@ -343,9 +442,6 @@ void func_151B0B88(u8 *record) {
 }
 
 extern f32 D_800BE9A4, D_800AA2F0, D_800AA2F4, D_800AA2F8;
-s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
-void func_151D9B8C(u8, f32, u8, s16 *, f32 *, s16, u8, u8, u8, u8, s32);
-void func_151DAB58(u8, f32, u8, void *, u8, u8, s32);
 
 /* Integrate the detached effect and emit one impact when its enabled probe hits. */
 s8 func_151B118C(u8 *effect) {
@@ -648,7 +744,6 @@ typedef struct {
 } PairedParticle;
 extern f32 D_800BE9A4;
 extern TrailPoint151B0050 D_8008FAD0, D_8008FADC;
-void func_15143874(s16, f32, f32 *, f32 *);
 void *func_15130374(void *, u8, s32, u8, s32);
 
 /* Emit around one of two attachment points, consuming pending units even without a transform. */

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Wide impact scatter - 2026-12-23
+
+[Note 3911](WORKING_NOTES/3911-game-wide-impact-scatter-20261223.md) covers the guarded C match of func_151B03B8. All 5,856 converted functions and the full US ROM match retail. Assembly remaining includes 147 Game, 47 Init and one Debugger routine.
+
 ## Actor impact scatter - 2026-12-23
 
 [Note 3910](WORKING_NOTES/3910-game-actor-impact-scatter-20261223.md) covers the guarded C match of func_151AECA0. All 5,855 converted functions and the full US ROM match retail. Assembly remaining includes 148 Game, 47 Init and one Debugger routine.

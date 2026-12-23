@@ -1841,6 +1841,8 @@ void func_15070084(s32 arg0) {
     func_151AECA0(D_800D154C, 0xFF, 1);
 }
 
+void func_151B03B8(struct127 *actor, u8 slot, s32 context);
+
 void func_150700B4(s32 arg0) {
     func_151B03B8(D_800D154C, 0xFF, 1);
 }

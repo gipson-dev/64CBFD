@@ -621,6 +621,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_D3040.c.o: RETAIL_INTERNAL_LABELS := --in
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: RETAIL_PAIRED_FUNCTION := func_151AECA0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D92F0.c.o: RETAIL_PAIR_FLAGS := -Wo,-no_const_in_reg
 
+# Limit the saved registers for the larger impact scatter without changing its neighbors.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1DD500.c.o: RETAIL_PAIRED_FUNCTION := func_151B03B8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1DD500.c.o: RETAIL_PAIR_FLAGS := -Wo,-rege,6
+
 # Limit the trigger scan's register profile to its own function.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_PAIRED_FUNCTION := func_150A11C4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: RETAIL_PAIR_FLAGS := -Wo,-rege,7
