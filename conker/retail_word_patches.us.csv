@@ -93353,7 +93353,7 @@ generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback head
 generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 game_161520,func_1513A5E0,0x0C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
-game_161520,func_1513A5E0,0x10,0xC4220470,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
+game_161520,func_1513A5E0,0x10,0xC4220480,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A4960,Bind shared burst scale literal to its retail address,,,false
 generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
@@ -94194,3 +94194,11 @@ game_161520,func_15136F50,0x4B4,0x27B200B8,0x3C01430C,-,-,Schedule surface point
 game_161520,func_15136F50,0x4B8,0x3C01430C,0x4481B000,-,-,Schedule surface pointer after radius and point setup,,,false
 game_161520,func_15136F50,0x4BC,0x4481B000,0x27B300AC,-,-,Schedule surface pointer after radius and point setup,,,false
 game_161520,func_15136F50,0x4C0,0x27B300AC,0x27B200B8,-,-,Schedule surface pointer after radius and point setup,,,false
+game_161520,func_15138E98,0x334,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A48C8,Bind part spin range and minimum to retail literals,,,false
+game_161520,func_15138E98,0x338,0xC4360470,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A48C8,Bind part spin range and minimum to retail literals,,,false
+game_161520,func_15138E98,0x340,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A48CC,Bind part spin range and minimum to retail literals,,,false
+game_161520,func_15138E98,0x35C,0xC4340474,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A48CC,Bind part spin range and minimum to retail literals,,,false
+game_161520,func_15138E98,0x624,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A48E8,Bind part spin range and minimum to retail literals,,,false
+game_161520,func_15138E98,0x628,0xC4340478,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A48E8,Bind part spin range and minimum to retail literals,,,false
+game_161520,func_15138E98,0x62C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A48EC,Bind part spin range and minimum to retail literals,,,false
+game_161520,func_15138E98,0x630,0xC436047C,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A48EC,Bind part spin range and minimum to retail literals,,,false
