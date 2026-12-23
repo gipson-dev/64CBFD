@@ -1,5 +1,9 @@
 # Documentation
 
+## Hit effect dispatch - 2026-12-22
+
+[Note 3797](WORKING_NOTES/3797-game-hit-effect-20261222.md) records the compiler-only C match for func_15074C80 in game_981E0.c. All 5,747 converted functions and the complete US ROM match retail. The 304 assembly entries comprise 256 Game, 47 Init and one Debugger.
+
 ## Joint position update - 2026-12-22
 
 [Note 3796](WORKING_NOTES/3796-game-joint-follow-20261222.md) records the guarded C match for func_15160B74 in game_18D770.c. All 5,746 converted functions and the complete US ROM match retail. The 305 assembly entries comprise 257 Game, 47 Init and one Debugger.

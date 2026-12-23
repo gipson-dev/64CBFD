@@ -79,7 +79,6 @@ void func_1507342C(void);
 void func_15073B38(void);
 s32 func_15073FA0();
 void func_150746F0(void);
-s32 func_15074C80();
 s32 func_1507515C();
 /* End owner-local forward declarations. */
 
@@ -3212,9 +3211,41 @@ void func_15074C00(s32 arg0, struct127 *arg1, s32 arg2) {
         func_150C04C0(&tmp.unk24, &tmp, 0x16, 1, 0xFF, 0);
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15074C80.s. */
-/* Note 362: original ROM hit effect dispatch. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15074C80.s")
+extern f32 D_8009A104;
+void func_151942E8(s32, s32, s32);
+u8 *func_150335C8(u8 *, u8 *, s32, s32, s32, s32);
+void func_15166118(s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+
+/* Select the hit attachment and emit the type-25 directional effect. */
+void func_15074C80(struct127 *actor, struct127 *other, u8 *context) {
+    if ((u16)actor->unk278 == 0x11) {
+        func_151942E8((s32)actor, (s32)other, (s32)context);
+    }
+    if ((u16)actor->unk278 == 2 || (u16)actor->unk278 == 0x12 ||
+        (u16)actor->unk278 == 3 || (u16)actor->unk278 == 6) {
+        if (!other->health) {
+            s32 kind;
+
+            if ((u16)actor->unk278 == 2) {
+                kind = 0x2A;
+            } else if ((u16)actor->unk278 == 0x12) {
+                kind = 0x2F;
+            } else if ((u16)actor->unk278 == 3) {
+                kind = 0x39;
+            } else {
+                kind = 0x51;
+            }
+            func_150335C8((u8 *)actor, (u8 *)other, kind, 12, 1, 0);
+        }
+        actor->health = 0;
+    }
+    if (other->interaction_state == 0x19) {
+        func_15166118(256.0f - func_150484A0(actor->y_velocity, actor->xz_velocity) * D_8009A104,
+                      192 - (actor->unk76 >> 8),
+                      actor->x_position, actor->y_position, actor->z_position,
+                      16, 20, 0, 255, 0);
+    }
+}
 
 void func_15074DEC(struct127 *arg0, s32 arg1, s32 arg2) {
     arg0->unk2E8 = 1;
