@@ -1,28 +1,29 @@
 #include <ultra64.h>
-#include "functions.h"
-#include "variables.h"
 
+typedef union {
+    f32 values[4][4];
+    u32 words[16];
+} TranslationMatrix;
 
-// setting W values in identity matrix
-void func_150A7DA0(f32 arg0[4][4], u32 arg1, u32 arg2, u32 arg3) {
-    /* Preserve IDO's retail interleaved-store schedule. */
-    if (0) {
-    }
-    ((u32 *) arg0)[1] = 0;
-    arg0[0][0] = 1.0f;
-first_diagonal_stored:
-    ((u32 *) arg0)[2] = 0;
-    ((u32 *) arg0)[3] = 0;
-    ((u32 *) arg0)[4] = 0;
-    arg0[1][1] = 1.0f;
-    ((u32 *) arg0)[6] = 0;
-    ((u32 *) arg0)[7] = 0;
-    ((u32 *) arg0)[8] = 0;
-    ((u32 *) arg0)[9] = 0;
-    arg0[2][2] = 1.0f;
-    ((u32 *) arg0)[11] = 0;
-    ((u32 *) arg0)[12] = arg1;
-    ((u32 *) arg0)[13] = arg2;
-    ((u32 *) arg0)[14] = arg3;
-    arg0[3][3] = 1.0f;
+/* The three o32 argument words carry the float offsets without conversion.
+ * Preserve the interleaved diagonal and zero stores of the retail leaf. */
+void func_150A7DA0(f32 output[4][4], u32 x, u32 y, u32 z) {
+    volatile TranslationMatrix *matrix = (volatile TranslationMatrix *)output;
+
+    matrix->words[1] = 0;
+    matrix->values[0][0] = 1.0f;
+    matrix->words[2] = 0;
+    matrix->words[3] = 0;
+    matrix->words[4] = 0;
+    matrix->values[1][1] = 1.0f;
+    matrix->words[6] = 0;
+    matrix->words[7] = 0;
+    matrix->words[8] = 0;
+    matrix->words[9] = 0;
+    matrix->values[2][2] = 1.0f;
+    matrix->words[11] = 0;
+    matrix->words[12] = x;
+    matrix->words[13] = y;
+    matrix->words[14] = z;
+    matrix->values[3][3] = 1.0f;
 }

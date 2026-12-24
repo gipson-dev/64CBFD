@@ -1548,29 +1548,19 @@ generated_1D4E00,func_151A85D4,0x028,0x00000000,0x0040F809,-,-,Move the optional
 generated_1D4E00,func_151A85D4,0x02C,0x0040F809,0xAFA40018,-,-,Spill the object in the indirect-call delay slot,,,false
 generated_1D4E00,func_151A85D4,0x030,0x00000000,0x8FA40018,-,-,Reload the object after the optional callback,,,false
 generated_1D4E00,func_151A85D4,0x038,0x8FA40018,0xAFA40018,-,-,Preserve the object across the shared teardown call,,,false
-game_D5030,func_150A7B80,0x000,0x08000000,0x24080001,R_MIPS_26:__retail_overflow_func_150A7B80,-,Replace the oversized C trampoline with the retail constant load,
-game_D5030,func_150A7B80,0x004,0x00000000,0xFC800000,-,-,Clear matrix word pair 0 with one 64-bit store,
-game_D5030,func_150A7B80,0x008,0x00000000,0xFC800008,-,-,Clear matrix word pair 1 with one 64-bit store,
-game_D5030,func_150A7B80,0x00C,0x00000000,0xFC800010,-,-,Clear matrix word pair 2 with one 64-bit store,
-game_D5030,func_150A7B80,0x010,0x00000000,0xFC800018,-,-,Clear matrix word pair 3 with one 64-bit store,
-game_D5030,func_150A7B80,0x014,0x00000000,0xFC800020,-,-,Clear matrix word pair 4 with one 64-bit store,
-game_D5030,func_150A7B80,0x018,0x00000000,0xFC800028,-,-,Clear matrix word pair 5 with one 64-bit store,
-game_D5030,func_150A7B80,0x01C,0x00000000,0xFC800030,-,-,Clear matrix word pair 6 with one 64-bit store,
-game_D5030,func_150A7B80,0x020,0x00000000,0xFC800038,-,-,Clear matrix word pair 7 with one 64-bit store,
-game_D5030,func_150A7B80,0x024,0x00000000,0xA4880000,-,-,Write the first fixed-point diagonal element,
-game_D5030,func_150A7B80,0x028,0x00000000,0xA488000A,-,-,Write the second fixed-point diagonal element,
-game_D5030,func_150A7B80,0x02C,0x00000000,0xA4880014,-,-,Write the third fixed-point diagonal element,
-game_D5030,func_150A7B80,0x030,0x00000000,0x03E00008,-,-,Return after the third diagonal store,
-game_D5030,func_150A7B80,0x034,0x00000000,0xA488001E,-,-,Write the fourth diagonal element in the return delay slot,
+game_D5030,func_150A7B80,0x000,0x24020001,0x24080001,-,-,Use retail diagonal constant register t0,,,false
+game_D5030,func_150A7B80,0x024,0xA4820000,0xA4880000,-,-,Use retail diagonal constant register t0,,,false
+game_D5030,func_150A7B80,0x028,0xA482000A,0xA488000A,-,-,Use retail diagonal constant register t0,,,false
+game_D5030,func_150A7B80,0x02C,0xA4820014,0xA4880014,-,-,Use retail diagonal constant register t0,,,false
+game_D5030,func_150A7B80,0x034,0xA482001E,0xA488001E,-,-,Use retail diagonal constant register t0,,,false
 game_D5160,func_150A7CB0,0x040,0xAC800038,0xE484003C,-,-,Store the floating identity element before returning,
 game_D5160,func_150A7CB0,0x044,0xE484003C,0x03E00008,-,-,Restore the retail return position,
 game_D5160,func_150A7CB0,0x048,0x03E00008,0xAC800038,-,-,Clear the final matrix word in the return delay slot,
-game_D5250,func_150A7DA0,0x004,0x44810000,0x44812000,-,-,Keep the shared identity constant in the retail FP register,
-game_D5250,func_150A7DA0,0x00C,0xE4800000,0xE4840000,-,-,Store the first identity element through the retail FP register,
-game_D5250,func_150A7DA0,0x01C,0xE4800014,0xE4840014,-,-,Store the second identity element through the retail FP register,
-game_D5250,func_150A7DA0,0x030,0xE4800028,0xE4840028,-,-,Store the third identity element through the retail FP register,
-game_D5250,func_150A7DA0,0x044,0xE480003C,0x03E00008,-,-,Restore the retail return position,
-game_D5250,func_150A7DA0,0x048,0x03E00008,0xE484003C,-,-,Store the final identity element in the return delay slot,
+game_D5250,func_150A7DA0,0x004,0x44810000,0x44812000,-,-,Use retail diagonal constant register f4,,,false
+game_D5250,func_150A7DA0,0x00C,0xE4800000,0xE4840000,-,-,Use retail diagonal constant register f4,,,false
+game_D5250,func_150A7DA0,0x01C,0xE4800014,0xE4840014,-,-,Use retail diagonal constant register f4,,,false
+game_D5250,func_150A7DA0,0x030,0xE4800028,0xE4840028,-,-,Use retail diagonal constant register f4,,,false
+game_D5250,func_150A7DA0,0x048,0xE480003C,0xE484003C,-,-,Use retail diagonal constant register f4,,,false
 generated_FC5F0,func_150CFE98,0x000,0x27BDFFD8,0x27BDFFE0,-,-,Use the retail 32-byte frame after source lifetime recovery,
 generated_FC5F0,func_150CFE98,0x030,0xAFA60028,0xAFA60020,-,-,Spill the owner pointer in its retail incoming-argument slot,
 generated_FC5F0,func_150CFE98,0x038,0xAFA3001C,0xAFA30018,-,-,Spill the buffer-state pointer in the retail local slot,

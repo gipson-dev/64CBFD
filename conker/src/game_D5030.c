@@ -1,117 +1,25 @@
 #include <ultra64.h>
 
-#include "functions.h"
-#include "variables.h"
+typedef union {
+    u64 pairs[8];
+    s16 halves[32];
+} FixedIdentityMatrix;
 
+/* Clear both halves of the 16.16 matrix, then set the integer diagonal. */
+void func_150A7B80(u64 *output) {
+    FixedIdentityMatrix *matrix = (FixedIdentityMatrix *)output;
 
-void func_150A7B80(u64 *arg0) {
-    s16 *diag = (s16 *)arg0;
+    matrix->pairs[0] = 0;
+    matrix->pairs[1] = 0;
+    matrix->pairs[2] = 0;
+    matrix->pairs[3] = 0;
+    matrix->pairs[4] = 0;
+    matrix->pairs[5] = 0;
+    matrix->pairs[6] = 0;
+    matrix->pairs[7] = 0;
 
-    arg0[0] = 0;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
-    arg0[5] = 0;
-    arg0[6] = 0;
-    arg0[7] = 0;
-
-    diag[0] = 1;
-    diag[5] = 1;
-    diag[10] = 1;
-    diag[15] = 1;
+    matrix->halves[0] = 1;
+    matrix->halves[5] = 1;
+    matrix->halves[10] = 1;
+    matrix->halves[15] = 1;
 }
-
-// struct WORD {
-//     s64 unk0;
-// };
-//
-// struct SHORTS {
-//     s16 unk0;
-//     s16 unk2;
-//     s16 unk4;
-//     s16 unk6;
-// };
-//
-// typedef struct {
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u0;
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u1;
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u2;
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u3;
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u4;
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u5;
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u6;
-//     union {
-//         struct SHORTS s;
-//         struct WORD w;
-//     } u7;
-// } baz;
-//
-// typedef struct {
-//     s16 unk0;
-//     // s16 unk2;
-//     // s16 unk4;
-//     // s16 unk8;
-//     s16 unkA;
-//     // s16 unkC;
-//     // s16 unkE;
-//     // s16 unk10;
-//     // s16 unk12;
-//     s16 unk14;
-//     // s16 unk18;
-//     // s16 unk1A;
-//     // s16 unk1C;
-//     s16 unk1E;
-//     // s16 unk20;
-//     // s16 unk22;
-//     // s16 unk24;
-//     // s16 unk28;
-//     // s16 unk2A;
-//     // s16 unk2C;
-//     // s16 unk2E;
-//     // s16 unk30;
-//     // s16 unk32;
-//     // s16 unk34;
-//     // s16 unk38;
-//     // s16 unk3A;
-//     // s16 unk3C;
-//     // s16 unk3E;
-// } foobar;
-//
-// void func_150A7B80(baz *arg0)
-// {
-//     arg0->u0.w.unk0 = 0;
-//     arg0->u1.w.unk0 = 0;
-//     arg0->u2.w.unk0 = 0;
-//     arg0->u3.w.unk0 = 0;
-//     arg0->u4.w.unk0 = 0;
-//     arg0->u5.w.unk0 = 0;
-//     arg0->u6.w.unk0 = 0;
-//     arg0->u7.w.unk0 = 0;
-//     arg0->u0.s.unk0 = 1;
-//     arg0->u1.s.unk2 = 1;
-//     arg0->u2.s.unk4 = 1;
-//     arg0->u3.s.unk6 = 1;
-//
-// }

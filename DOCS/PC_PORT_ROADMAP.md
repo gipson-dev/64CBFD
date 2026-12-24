@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Matrix guard reduction - 2026-12-23
+
+[Note 3963](WORKING_NOTES/3963-game-matrix-guard-reduction-20261223.md) records ten fewer guards and removal of the 132-byte fixed identity matrix overflow body. All 5,896 converted functions and the independently rebuilt US ROM still match retail.
+
 ## Motion sample interpolation - 2026-12-23
 
 [Note 3962](WORKING_NOTES/3962-game-motion-samples-20261223.md) records the conversion of func_150D8FAC with nine guards. All 5,896 converted functions and the US ROM match retail. Remaining assembly includes 107 Game, 47 Init and one Debugger routine.
