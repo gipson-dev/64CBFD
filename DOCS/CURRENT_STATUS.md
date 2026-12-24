@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init and Debugger verification - 2026-12-24
+
+[Note 3989](WORKING_NOTES/3989-init-debugger-accesses-20261224.md) checks Init access order and the Debugger TLB snapshot through its caller. The 47 Init and one Debugger assembly slots remain intact.
+
 ## Game register review - 2026-12-24
 
 [Note 3988](WORKING_NOTES/3988-game-registers-20261224.md) covers all 22 register-review slots and two triangle cases where retail accepts a geometric miss. The assembly owners remain in place.
