@@ -325,9 +325,11 @@ s32 func_15158684(u8 *record) {
 
 /* Build and submit the state's translated, byte-scaled matrix. */
 s32 func_15158920(Mtx *output, TranslationScaleState15158920 *state) {
-    MatrixOnlyWorkspace15158920 workspace = D_8008AE18;
     f32 scale;
+    s32 pad; /* Keep the 64-byte matrix at the retail SP + 0x18. */
+    MatrixOnlyWorkspace15158920 workspace = D_8008AE18;
 
+    (void)sizeof(pad);
     scale = state->scaleByte * D_800A6070;
     workspace.values[3][0] = state->xPosition;
     workspace.values[3][1] = state->yPosition;

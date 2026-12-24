@@ -49,9 +49,10 @@ extern f32 D_8009F910,D_8009F914;
 s32 func_150B2570(s32 source,s16 index,f32 x,f32 y,f32 z,
     f32 originX,f32 originY,f32 originZ,s32 angle,s32 start,f32 radius,
     s32 style,f32 extra,s32 context,u8 slot) {
+    f32 speed;
     RadialEffect150B2570 packet;
     s16 pitch;
-    f32 startQuarter,startValue,angleQuarter,speed;
+    f32 startQuarter,startValue,angleQuarter;
     startQuarter = func_151423D8((u8)((u32)angle - 64U));
     startValue = func_151423D8((u8)angle);
     pitch = (u32)func_150ADA20() % 21U - 30;

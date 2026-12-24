@@ -25850,28 +25850,6 @@ generated_14D110,func_151218C4,0x074,0xA60B084A,0x44800000,-,-,Schedule the shar
 generated_14D110,func_151218C4,0x078,0x44800000,0xA60B084A,-,-,Schedule the fallback timer store after the shared floating-zero load,,,false
 generated_14D110,func_151218C4,0x090,0xE6040374,0x26020740,-,-,Form the shared view-state base before publishing the reset distance,,,false
 generated_14D110,func_151218C4,0x094,0x26020740,0xE6040374,-,-,Publish the reset distance after forming the shared view-state base,,,false
-generated_185560,func_15158920,0x010,0x27A40020,0x27A40018,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x064,0xC7B20020,0xC7B20018,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x06C,0xE7A80050,0xE7A80048,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x074,0xC7A60024,0xC7A6001C,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x078,0xE7AA0054,0xE7AA004C,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x084,0xC7AA0028,0xC7AA0020,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x088,0xE7B00058,0xE7B00050,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x090,0xC7B20030,0xC7B20028,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x094,0xC7A60034,0xC7A6002C,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x09C,0xE7A40020,0xE7A40018,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0A0,0xC7AA0038,0xC7AA0030,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0A8,0xE7A80024,0xE7A8001C,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0AC,0xC7B20040,0xC7B20038,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0B4,0xE7B00028,0xE7B00020,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0B8,0xC7A60044,0xC7A6003C,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0C0,0xE7A40030,0xE7A40028,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0C4,0xC7AA0048,0xC7AA0040,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0CC,0xE7A80034,0xE7A8002C,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0D4,0xE7B00038,0xE7B00030,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0DC,0xE7A40040,0xE7A40038,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0E0,0xE7A80044,0xE7A8003C,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
-generated_185560,func_15158920,0x0E8,0xE7B00048,0xE7B00040,-,-,Normalize translated byte-scale matrix local workspace placement,,,false
 generated_185560,func_1515AA84,0x078,0x8FA30080,0x8FA80080,-,-,Normalize closed post-RNG owner and lifetime register schedule,,,false
 generated_185560,func_1515AA84,0x084,0x84780082,0x25030080,-,-,Normalize closed post-RNG owner and lifetime register schedule,,,false
 generated_185560,func_1515AA84,0x088,0x84790080,0x84780002,-,-,Normalize closed post-RNG owner and lifetime register schedule,,,false
@@ -42684,38 +42662,6 @@ generated_F5800,func_150C9DC4,0x5C,0xAFAA0084,0xE7A00050,-,-,Normalize independe
 generated_F5800,func_150C9DC4,0x60,0xE7A00050,0xE7A00054,-,-,Normalize independent constant and packet-store schedule,,,false
 generated_F5800,func_150C9DC4,0x64,0xE7A00054,0xE7A00058,-,-,Normalize independent constant and packet-store schedule,,,false
 generated_F5800,func_150C9DC4,0x6C,0xE7A00058,0xAFAA0084,-,-,Normalize independent constant and packet-store schedule,,,false
-generated_DF930,func_150B2570,0x2C,0xE7A00034,0xE7A00030,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x3C,0xE7A00030,0xE7A0002C,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x58,0xA7AF003A,0xA7AF0036,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x64,0xE7A0002C,0xE7A00028,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x6C,0x93A4003B,0x93A40037,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x84,0xC7B00034,0xC7B00030,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x90,0xE7A4003C,0xE7A40038,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x94,0xE7A60040,0xE7A6003C,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x98,0xC7A6002C,0xC7A60028,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0xA4,0xE7A80044,0xE7A80040,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0xA8,0xC7AA0030,0xC7AA002C,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0xB8,0xE7B20048,0xE7B20044,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0xBC,0xE7A8004C,0xE7A80048,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0xC4,0xE7B00050,0xE7B0004C,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0xE4,0xE7A80054,0xE7A80050,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x100,0x27A5005C,0x27A50058,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x104,0x27A6005D,0x27A60059,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x108,0x27A7005E,0x27A7005A,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x114,0xE7A40058,0xE7A40054,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x11C,0x27A50060,0x27A5005C,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x120,0x27A60061,0x27A6005D,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x128,0x27A70062,0x27A7005E,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x138,0xA3B9005F,0xA3B9005B,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x13C,0xA3A80063,0xA3A8005F,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x144,0xA3A90064,0xA3A90060,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x15C,0xA7AB0066,0xA7AB0062,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x188,0xA7AC0068,0xA7AC0064,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x190,0xA3AD0070,0xA3AD006C,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x194,0xA7AE0072,0xA7AE006E,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x198,0xA7AF0074,0xA7AF0070,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x19C,0xE7B0006C,0xE7B00068,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
-generated_DF930,func_150B2570,0x1A4,0x27A4003C,0x27A40038,-,-,Normalize radial random pitch emitter private float pitch and packet stack layout,,,false
 generated_EEB10,func_150C16C0,0xA8,0x3C010000,0x327900FF,R_MIPS_HI16:D_800A01F0,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
 generated_EEB10,func_150C16C0,0xAC,0x327900FF,0x3C010000,-,R_MIPS_HI16:D_800A01F0,Normalize closed radial effect invariant promotion and heading register allocation,,,false
 generated_EEB10,func_150C16C0,0xB0,0x3C1E0000,0x24110001,R_MIPS_HI16:D_800A01F8,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false

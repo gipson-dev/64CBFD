@@ -1,5 +1,9 @@
 # Update Log
 
+## Radial effect and translation matrix - 2026-12-23
+
+[Note 3946](WORKING_NOTES/3946-game-radial-matrix-20261223.md) records two direct compiler matches and 54 guards removed. All 5,887 converted functions and the US ROM remain byte-exact.
+
 ## Radial particle and sprite emitters - 2026-12-23
 
 [Note 3945](WORKING_NOTES/3945-game-radial-emitters-20261223.md) records eight direct compiler matches and 316 guards removed. All 5,887 converted functions and the US ROM remain byte-exact.
