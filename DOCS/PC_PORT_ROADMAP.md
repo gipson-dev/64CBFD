@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Corner and ring marker builder - 2026-12-23
+
+[Note 3947](WORKING_NOTES/3947-game-corner-ring-20261223.md) records the conversion of func_151CA6A0 using 16 scheduling guards. All 5,888 converted functions and the US ROM match retail. Remaining assembly includes 115 Game, 47 Init and one Debugger routine.
+
 ## Radial effect and translation matrix - 2026-12-23
 
 [Note 3946](WORKING_NOTES/3946-game-radial-matrix-20261223.md) records two direct compiler matches and 54 guards removed. All 5,887 converted functions and the US ROM remain byte-exact.

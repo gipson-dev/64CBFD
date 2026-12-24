@@ -1,0 +1,11 @@
+# Corner and ring marker builder - 2026-12-23
+
+The only two Game JALs to `func_151CA6A0` are at 0x151C9C58 and 0x151C9DB8 in `func_151C9BA0`. Commands 35 and 36 pass a struct108 owner and zero for the alternate byte. The US binary contains no literal function pointer. The routine submits four oriented green corners and twelve markers. It advances the angle after each attempt, including allocation failures. The descriptor and state each occupy 88 bytes.
+
+The candidate from Note 3744 was rebuilt against 642f8f33. IDO emitted the retail 248-byte frame, all 267 instruction words and all 22 bindings. Of those words, 251 already occupied the correct positions. Varying conditionals, labels and source lines did not recover the full order. The 16 guards at +0x30C through +0x348 reorder one straight-line block. In zero-based compiler order, retail takes indices 15, 0, 1, 5, 6, 3, 4, 2, 7 through 14. This moves the independent constant 1 and stores to distinct descriptor fields. The two address pairs move with their symbols. No branch, call, dependency or store value changes. The padder rejected a stale expected load and a changed HI16 symbol separately.
+
+The raw candidate and retail code each passed 1,920 MIPS cases covering direct entry, both callers, four slots, display modes and allocation failures. The linked sprite helper ran with modeled allocation and copy calls. Native 32-bit tests exercised all 65,536 allocation masks at both -O0 and -O2 and rejected eight mutations at each setting. The focused candidate suite passed again against the installed source and byte-identical production object. Gameplay was not tested.
+
+Production Make rebuilt one owner. All 1,475 object hashes, ELF, map, binary and 189,088 Game data bytes stayed unchanged. Only this function changed language. The linked recount is 5,888/5,888, with 4,100 functions without word patches and 95,653 guard rows. The 541-slot audit leaves 115 Game, 47 Init and one Debugger function in assembly, totaling 123,252 bytes. The independent 67,108,864-byte US ROM check returned SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.
+
+Next, revisit the 152-byte frame in `func_151C9740`. Moving the probe actor declaration alone did not improve the 72 guards. Omitting the pointer lost a required register copy. Its source remains unchanged.

@@ -1108,7 +1108,7 @@ extern s32 D_800BE9F0;
 extern s32 D_80082FA0;
 void func_151C9ED4(void *);
 void func_151C9F38(void *, s32, u8, s8, u8);
-void func_151CA6A0(void *, u8);
+void func_151CA6A0(struct108 *, u8);
 void func_151CAD28(struct108 *, u8);
 void func_151CCE94(struct108 *);
 void func_151C9DE8(void *, u8, s8, u8, s32);
@@ -1210,7 +1210,138 @@ void func_151C9ED4(void *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151C9F38.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151CA6A0.s")
+typedef struct {
+    f32 x, y, width, height;
+    u8 resource, pad11;
+    u16 lifetime, flags, value16, alpha;
+    u8 style, red, green, blue, value1E, color[5];
+    u32 zero24, mask, mode, value30, value34, value38, value3C;
+    u8 zero40, value41, pad42[2], slot, pad45[3];
+    f32 scaleX, scaleY, offsetX, offsetY;
+} CornerSprite151CAD28;
+typedef struct {
+    struct108 *owner;
+    f32 initial, range;
+    u8 first, second, tail[74];
+} CornerState151CAD28;
+void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
+extern f32 D_800AAE8C, D_800AAE90, D_800AAE94, D_800AAE98;
+
+typedef struct {
+    struct108 *owner;
+    f32 initial, range;
+    u8 first, second, reserved0E[10];
+    f32 lower, upper, scale, angle, limit;
+    u8 reserved2C[44];
+} OrbitState151CA6A0;
+
+/* Place four green corners, then twelve markers spaced by one twelfth of a turn. */
+void func_151CA6A0(struct108 *owner, u8 alternate) {
+    CornerSprite151CAD28 desc;
+    u8 *sprite;
+    OrbitState151CA6A0 state;
+    s32 i;
+    u8 reserved[8]; /* Preserve the descriptor and state offsets in the 0xF8-byte frame. */
+    (void)sizeof(reserved);
+
+    state.owner = owner;
+    state.initial = 0.0f;
+    state.range = 130.0f;
+    state.second = 0;
+    state.first = 0;
+    desc.height = 25.0f;
+    desc.width = 25.0f;
+    if (D_80082FA0 > 0) {
+        desc.resource = 115;
+    } else {
+        desc.resource = 93;
+    }
+    desc.lifetime = 300;
+    desc.flags = (1U << (owner->unk23D + 11)) | 0x50;
+    desc.value16 = 1;
+    desc.alpha = 255;
+    desc.style = 7;
+    desc.red = 0;
+    desc.green = 255;
+    desc.blue = 0;
+    desc.value1E = 130;
+    desc.color[0] = 255;
+    desc.color[1] = 255;
+    desc.color[2] = 255;
+    desc.color[3] = 255;
+    desc.color[4] = 255;
+    desc.zero24 = 0;
+    desc.mask = 0x200004;
+    desc.mode = 0x1F0601;
+    desc.value30 = 8;
+    desc.value34 = 68;
+    desc.value38 = 128;
+    desc.value3C = 32;
+    desc.zero40 = 0;
+    desc.value41 = 10;
+    desc.slot = owner->unk23D;
+
+    /* Bits 1 and 2 select the orientation for each corner. */
+    desc.flags &= 0xFFF9;
+    desc.flags |= 6;
+    desc.x = 25.0f;
+    desc.y = 25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 4;
+    desc.x = -25.0f;
+    desc.y = 25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 0;
+    desc.x = -25.0f;
+    desc.y = -25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    desc.flags &= 0xFFF9;
+    desc.flags |= 2;
+    desc.x = 25.0f;
+    desc.y = -25.0f;
+    sprite = func_1515548C((u8 *)&desc, (u8)(alternate ? 4 : 0), NULL, 0, sizeof(state), 255, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    /* Advance the angle even if a marker allocation fails. */
+    desc.height = 3.0f;
+    desc.width = 3.0f;
+    desc.x = 0.0f;
+    desc.y = 0.0f;
+    desc.resource = 153;
+    desc.flags = (1U << (owner->unk23D + 11)) | 0x50;
+    desc.value30 = 8;
+    desc.value34 = 68;
+    state.limit = D_800AAE8C;
+    state.lower = D_80082FA0 == 1 ? -62.0f : -50.0f;
+    state.upper = 0.0f;
+    state.scale = D_80082FA0 == 1 ? D_800AAE90 : D_800AAE94;
+    i = 0;
+    state.angle = 0.0f;
+    do {
+        sprite = func_1515548C((u8 *)&desc, 7, NULL, 0, sizeof(state), 255, 1);
+        if (sprite != NULL) {
+            memcpy(sprite + 0x70, &state, sizeof(state));
+        }
+        state.angle += D_800AAE98;
+        i++;
+    } while (i < 12);
+}
 
 extern void (*D_8008FC10[])(u8 *, u8 *, u8);
 
@@ -1239,20 +1370,6 @@ void func_151CAACC(u8 *resource, s32 eventAddress, u8 command) {
 }
 
 typedef struct {
-    f32 x, y, width, height;
-    u8 resource, pad11;
-    u16 lifetime, flags, value16, alpha;
-    u8 style, red, green, blue, value1E, color[5];
-    u32 zero24, mask, mode, value30, value34, value38, value3C;
-    u8 zero40, value41, pad42[2], slot, pad45[3];
-    f32 scaleX, scaleY, offsetX, offsetY;
-} CornerSprite151CAD28;
-typedef struct {
-    struct108 *owner;
-    f32 initial, range;
-    u8 first, second, tail[74];
-} CornerState151CAD28;
-typedef struct {
     u8 pad[52];
     f32 x, y;
     u8 tail[324];
@@ -1272,7 +1389,6 @@ typedef struct {
 extern u8 D_800BE616;
 extern s32 D_800BE620;
 extern CornerView151CAD28 *D_800BE628;
-void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
 void *func_1515FF74(void *, s32, u8, s32);
 
 /* Create the centered marker at 12 or 24 units per side. */
