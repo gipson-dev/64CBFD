@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/effect_preset.h"
 #include "structs.h"
 
 /* Timed scene requests and particle effects. */
@@ -21,7 +22,6 @@ typedef struct {
 s32 func_1000EC24();
 void func_150FCBC0(u8 index);
 u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
-void func_15164F0C(u8, u8, s32, u8, s32);
 u8 *func_151D8868(u8 *, s32, u8, s32);
 extern s32 D_80082FA0;
 

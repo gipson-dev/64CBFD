@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/effect_preset.h"
 #include "structs.h"
 extern struct124 *D_800D1C90[187];
 void func_1507C3E0(struct127 *, u16 *, u16 *, u16 *);
@@ -602,7 +603,6 @@ extern f32 D_800AAC58,D_800AAC5C,D_800AAC60,D_800AAC64,D_800AAC68,D_800AAC6C;
 extern s32 D_800AAC30[];
 void func_1514FBFC(ContactBurst *, u8, s32);
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);
-void func_15164F0C(u8, u8, s32, u8, s32);
 u8 *func_151D8868(u8 *, s32, u8, s32);
 s32 func_1505D024(struct127 *, s32, u16, s32);
 s32 func_1000EC24(struct251 *, s32, s32 *, struct11 *, struct04 *, s32 *, u16 *);

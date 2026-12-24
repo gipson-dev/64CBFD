@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include <string.h>
-#include "structs.h"
+#include "game/effect_preset.h"
 f32 func_15165BB0(u8 *, f32 *, f32, f32, f32);
 
 /* Non-matching placeholders for the text-only asm slice asm/191C30.s. */
@@ -10,13 +10,13 @@ extern u8 D_800DCDE0[];
 extern struct108 *D_800DBFF0;
 void *func_15167A68(s32, s32, s32, s32, u8, u8);
 
-typedef struct {
+struct Effect15164780 {
     u8 header[0x10];
     u8 descriptor[0x38];
     f32 values[6];
     u8 enabled[6];
     u8 pad66[2];
-} Effect15164780;
+};
 
 /* Reserve the caller's trailing data after the six-channel effect header. */
 Effect15164780 *func_15164780(u8 *descriptor, s32 extra, u8 slot, s32 row) {
@@ -56,14 +56,208 @@ void func_15164EE4(void) {
     bzero(D_800DCDE0, 0x60);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_191C30/func_15164F0C.s")
-
 typedef struct {
     struct17 channels[4];
     f32 firstScale;
     f32 interval;
     f32 secondScale;
 } EffectProfile15165628;
+
+extern f32 D_800A6B58, D_800A6B5C, D_800A6B60, D_800A6B64;
+extern f32 D_800A6B68, D_800A6B6C, D_800A6B70, D_800A6B74;
+extern f32 D_800A6B78, D_800A6B7C, D_800A6B80, D_800A6B84;
+extern f32 D_800A6B88, D_800A6B8C, D_800A6B90, D_800A6B94;
+extern f32 D_800A6B98, D_800A6B9C, D_800A6BA0, D_800A6BA4;
+extern f32 D_800A6BA8, D_800A6BAC, D_800A6BB0, D_800A6BB4;
+extern f32 D_800A6BB8, D_800A6BBC, D_800A6BC0, D_800A6BC4;
+extern f32 D_800A6BC8, D_800A6BCC, D_800A6BD0, D_800A6BD4;
+extern f32 D_800A6BD8, D_800A6BDC, D_800A6BE0, D_800A6BE4;
+extern f32 D_800A6BE8, D_800A6BEC, D_800A6BF0, D_800A6BF4;
+extern f32 D_800A6BF8, D_800A6BFC, D_800A6C00, D_800A6C04;
+extern f32 D_800A6C08, D_800A6C0C, D_800A6C10, D_800A6C14;
+extern f32 D_800A6C18, D_800A6C1C, D_800A6C20, D_800A6C24;
+extern f32 D_800A6C28, D_800A6C2C, D_800A6C30, D_800A6C34;
+extern f32 D_800A6C38, D_800A6C3C, D_800A6C40, D_800A6C44;
+extern f32 D_800A6C48, D_800A6C4C, D_800A6C50, D_800A6C54;
+extern f32 D_800A6C58, D_800A6C5C, D_800A6C60;
+
+Effect15164780 *func_15165628(EffectProfile15165628 *, u8, s8, s32, u8, s32);
+
+/* Presets 5 and 6 append the caller's position and distance parameters. */
+Effect15164780 *func_15164F0C(u8 kind, u8 view, const EffectRange *range, u8 slot, s32 row) {
+    switch (kind) {
+    case 7: {
+        EffectProfile15165628 profile;
+
+        profile.channels[0].unk0 = 8.0f;
+        profile.channels[0].unk4 = 12.0f;
+        profile.channels[0].unk8 = 9.0f;
+        profile.channels[1].unk0 = 0.5f;
+        profile.channels[1].unk4 = D_800A6B58;
+        profile.channels[1].unk8 = D_800A6B5C;
+        profile.channels[2].unk0 = D_800A6B60;
+        profile.channels[2].unk4 = D_800A6B64;
+        profile.channels[2].unk8 = D_800A6B68;
+        profile.channels[3].unk0 = D_800A6B6C;
+        profile.channels[3].unk4 = D_800A6B70;
+        profile.channels[3].unk8 = D_800A6B74;
+        profile.firstScale = 4.0f;
+        profile.interval = 10.0f;
+        profile.secondScale = 16.0f;
+        return func_15165628(&profile, view, -1, 0, slot, row);
+    }
+    case 0: {
+        EffectProfile15165628 profile;
+
+        profile.channels[0].unk0 = 10.0f;
+        profile.channels[0].unk4 = 4.0f;
+        profile.channels[0].unk8 = 7.0f;
+        profile.channels[1].unk0 = D_800A6B78;
+        profile.channels[1].unk4 = D_800A6B7C;
+        profile.channels[1].unk8 = D_800A6B80;
+        profile.channels[2].unk0 = D_800A6B84;
+        profile.channels[2].unk4 = D_800A6B88;
+        profile.channels[2].unk8 = D_800A6B8C;
+        profile.channels[3].unk0 = D_800A6B90;
+        profile.channels[3].unk4 = D_800A6B94;
+        profile.channels[3].unk8 = D_800A6B98;
+        profile.firstScale = 6.0f;
+        profile.interval = 17.0f;
+        profile.secondScale = 48.0f;
+        return func_15165628(&profile, view, -1, 0, slot, row);
+    }
+    case 1: {
+        EffectProfile15165628 profile;
+
+        profile.channels[0].unk0 = 20.0f;
+        profile.channels[0].unk4 = 19.0f;
+        profile.channels[0].unk8 = 53.0f;
+        profile.channels[1].unk0 = 0.0f;
+        profile.channels[1].unk4 = 0.0f;
+        profile.channels[1].unk8 = D_800A6B9C;
+        profile.channels[2].unk0 = D_800A6BA0;
+        profile.channels[2].unk4 = D_800A6BA4;
+        profile.channels[2].unk8 = D_800A6BA8;
+        profile.channels[3].unk0 = 0.0f;
+        profile.channels[3].unk4 = 0.0f;
+        profile.channels[3].unk8 = D_800A6BAC;
+        profile.firstScale = 3.0f;
+        profile.interval = 5.0f;
+        profile.secondScale = 30.0f;
+        return func_15165628(&profile, view, -1, 0, slot, row);
+    }
+    case 2: {
+        EffectProfile15165628 profile;
+
+        profile.channels[0].unk0 = 10.0f;
+        profile.channels[0].unk4 = 7.0f;
+        profile.channels[0].unk8 = 6.0f;
+        profile.channels[1].unk0 = D_800A6BB0;
+        profile.channels[1].unk4 = D_800A6BB4;
+        profile.channels[1].unk8 = D_800A6BB8;
+        profile.channels[2].unk0 = D_800A6BBC;
+        profile.channels[2].unk4 = D_800A6BC0;
+        profile.channels[2].unk8 = D_800A6BC4;
+        profile.channels[3].unk0 = D_800A6BC8;
+        profile.channels[3].unk4 = D_800A6BCC;
+        profile.channels[3].unk8 = D_800A6BD0;
+        profile.firstScale = 2.0f;
+        profile.interval = 27.0f;
+        profile.secondScale = 15.0f;
+        return func_15165628(&profile, view, -1, 0, slot, row);
+    }
+    case 3: {
+        EffectProfile15165628 profile;
+
+        profile.channels[0].unk0 = 7.0f;
+        profile.channels[0].unk4 = 11.0f;
+        profile.channels[0].unk8 = 5.0f;
+        profile.channels[1].unk0 = D_800A6BD4;
+        profile.channels[1].unk4 = D_800A6BD8;
+        profile.channels[1].unk8 = D_800A6BDC;
+        profile.channels[2].unk0 = D_800A6BE0;
+        profile.channels[2].unk4 = D_800A6BE4;
+        profile.channels[2].unk8 = D_800A6BE8;
+        profile.channels[3].unk0 = D_800A6BEC;
+        profile.channels[3].unk4 = D_800A6BF0;
+        profile.channels[3].unk8 = D_800A6BF4;
+        profile.firstScale = 5.0f;
+        profile.interval = 15.0f;
+        profile.secondScale = 12.0f;
+        return func_15165628(&profile, view, -1, 0, slot, row);
+    }
+    case 4: {
+        EffectProfile15165628 profile;
+
+        profile.channels[0].unk0 = 8.0f;
+        profile.channels[0].unk4 = 17.0f;
+        profile.channels[0].unk8 = 4.0f;
+        profile.channels[1].unk0 = D_800A6BF8;
+        profile.channels[1].unk4 = D_800A6BFC;
+        profile.channels[1].unk8 = D_800A6C00;
+        profile.channels[2].unk0 = D_800A6C04;
+        profile.channels[2].unk4 = D_800A6C08;
+        profile.channels[2].unk8 = D_800A6C0C;
+        profile.channels[3].unk0 = D_800A6C10;
+        profile.channels[3].unk4 = D_800A6C14;
+        profile.channels[3].unk8 = D_800A6C18;
+        profile.firstScale = 5.0f;
+        profile.interval = 3.0f;
+        profile.secondScale = 45.0f;
+        return func_15165628(&profile, view, 0, 0, slot, row);
+    }
+    case 5: {
+        EffectProfile15165628 profile;
+        Effect15164780 *effect;
+
+        profile.channels[0].unk0 = 15.0f;
+        profile.channels[0].unk4 = 10.0f;
+        profile.channels[0].unk8 = 19.0f;
+        profile.channels[1].unk0 = D_800A6C1C;
+        profile.channels[1].unk4 = D_800A6C20;
+        profile.channels[1].unk8 = D_800A6C24;
+        profile.channels[2].unk0 = D_800A6C28;
+        profile.channels[2].unk4 = D_800A6C2C;
+        profile.channels[2].unk8 = D_800A6C30;
+        profile.channels[3].unk0 = D_800A6C34;
+        profile.channels[3].unk4 = D_800A6C38;
+        profile.channels[3].unk8 = D_800A6C3C;
+        profile.firstScale = 5.0f;
+        profile.interval = 5.0f;
+        profile.secondScale = 25.0f;
+        effect = func_15165628(&profile, view, 1, sizeof(*range), slot, row);
+        if (effect != NULL) {
+            memcpy((u8 *)effect + 0x108, range, sizeof(*range));
+        }
+        return effect;
+    }
+    case 6: {
+        EffectProfile15165628 profile;
+        Effect15164780 *effect;
+
+        profile.channels[0].unk0 = 15.0f;
+        profile.channels[0].unk4 = 10.0f;
+        profile.channels[0].unk8 = 19.0f;
+        profile.channels[1].unk0 = D_800A6C40;
+        profile.channels[1].unk4 = D_800A6C44;
+        profile.channels[1].unk8 = D_800A6C48;
+        profile.channels[2].unk0 = D_800A6C4C;
+        profile.channels[2].unk4 = D_800A6C50;
+        profile.channels[2].unk8 = D_800A6C54;
+        profile.channels[3].unk0 = D_800A6C58;
+        profile.channels[3].unk4 = D_800A6C5C;
+        profile.channels[3].unk8 = D_800A6C60;
+        profile.firstScale = 5.0f;
+        profile.interval = 5.0f;
+        profile.secondScale = 25.0f;
+        effect = func_15165628(&profile, view, 1, sizeof(*range), slot, row);
+        if (effect != NULL) {
+            memcpy((u8 *)effect + 0x108, range, sizeof(*range));
+        }
+        return effect;
+    }
+    }
+}
 
 typedef struct {
     struct17 first[4];

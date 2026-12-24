@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/effect_preset.h"
 
 extern s32 D_800BE9E4;
 
@@ -274,7 +275,6 @@ extern u8 D_800CC2D0[], D_800BE9EB;
 extern u8 *D_800DBEF4;
 void func_1518B6B0(f32, f32, f32, u8, s32);
 void func_1518CD20(u8 *, u8, s32);
-void func_15164F0C(u8, u8, s32, u8, s32);
 u8 *func_151D8868(u8 *, s32, u8, s32);
 s32 func_151EF610(void);
 void func_1508EE0C(u16, u16);

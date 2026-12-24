@@ -1,5 +1,9 @@
 # Documentation
 
+## Effect preset dispatch - 2026-12-23
+
+[Note 3934](WORKING_NOTES/3934-game-effect-preset-dispatch-20261223.md) records the guard-free conversion of func_15164F0C and the shared interface for all nine callers. All 5,878 converted functions and the US ROM match retail. The remaining assembly comprises 125 Game, 47 Init and one Debugger routine.
+
 ## Effect profile construction - 2026-12-23
 
 [Note 3933](WORKING_NOTES/3933-game-effect-profile-20261223.md) covers the guard-free recovery of func_15165628 and all eight preset calls. All 5,877 converted functions and the US ROM match retail. The remaining assembly comprises 126 Game, 47 Init and one Debugger routine.

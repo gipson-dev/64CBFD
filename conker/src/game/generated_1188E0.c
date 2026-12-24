@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/effect_preset.h"
 #include "structs.h"
 
 /* Recovered record queries and effects from asm/1188E0.s. */
@@ -168,7 +169,6 @@ s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 void func_150E83AC(struct17 *, s16, u8, s32);
 u8 *func_151D8868(u8 *, s32, u8, s32);
-void func_15164F0C(u8, u8, s32, u8, s32);
 void func_151D3FF4(struct17 *, u8, s32);
 void func_151D5514(struct17 *, u8, s32);
 u8 *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);

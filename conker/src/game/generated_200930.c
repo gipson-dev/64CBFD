@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/effect_preset.h"
 #include "structs.h"
 void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
 void func_151D5514(f32 *, u8, s32);
@@ -525,23 +526,19 @@ void func_151D5174(struct127 *actor, struct17 *origin, struct17 *axis, struct17 
 }
 
 extern s32 D_80082FA0;
-typedef struct {
-    struct17 position;
-    f32 inner, outer, scale;
-} PlayerRange200930;
-void func_15164F0C(u8, u8, s32, u8, s32);
 
 /* Submit the same world-space range to each active player. */
 void func_151D5334(struct17 *position, f32 inner, f32 outer, f32 scale, u8 kind, u8 slot, s32 context) {
     s32 player;
-    PlayerRange200930 range;
+    EffectRange range;
 
     range.position = *position;
     range.inner = inner;
     range.outer = outer;
     range.scale = scale;
     for (player = 0; player < D_80082FA0 + 1; player++) {
-        func_15164F0C(kind, player, (s32)&range, slot, context);
+        /* Keep the stack address conversion that IDO uses for this loop. */
+        func_15164F0C(kind, player, (const EffectRange *)(size_t)&range, slot, context);
     }
 }
 
@@ -551,7 +548,7 @@ typedef struct {
     u8 flags, mask, mode, reserved;
 } RangeOwner200930;
 typedef struct {
-    PlayerRange200930 range;
+    EffectRange range;
     u8 player, reserved[3];
 } PlayerPayload200930;
 u8 *func_151D8868(u8 *, s32, u8, s32);

@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/effect_preset.h"
 #include "structs.h"
 f32 func_150ADA68(void);
 void *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
@@ -457,7 +458,6 @@ void func_150F887C(struct260 *owner, s32 packetAddress, u8 command) {
 extern u8 D_800CC2D0[];
 extern s32 D_800BE9E4;
 u16 func_10010F88(s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
-void func_15164F0C(u8, u8, s32, u8, s32);
 s32 func_151D8868(void *, s32, s32, s32);
 void func_15143874(s16, f32, f32 *, f32 *);
 void func_15143794(s16, s16, f32, f32 *);

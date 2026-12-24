@@ -218,6 +218,16 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: RETAIL_RODATA_SYMBOL := D_800A1D94
 # Linked pair projection uses the original 381.0f radius literal.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_121A20.c.o: RETAIL_RODATA_SYMBOL := D_800A1AA4
+# The preset dispatcher and all seven callers share the range and return types.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_191C30.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A6B38_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_191C30.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_129EE0.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_200930.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EC420.c.o: include/game/effect_preset.h include/structs.h
 # Owner-record dispatch uses its preserved nine-entry retail switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B5370.c.o: RETAIL_RODATA_SYMBOL := D_800A7398
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7410

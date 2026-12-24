@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/effect_preset.h"
 #include <string.h>
 extern f32 *D_80088A3C, *D_80088A40;
 extern f32 D_800A130C;
@@ -267,7 +268,6 @@ s32 func_150E75A0(f32 *position, f32 scale, s16 id, u8 flags, u8 duration,
 s32 func_150E76D0(f32 scale, s16 id, u8 flags, u8 duration, u8 opacity,
                  s16 size0, s16 size1, s32 *pair, s32 mode, u8 slot, s32 context);
 u16 func_10010F30(s32 arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4);
-void func_15164F0C(u8 kind, u8 index, s32 arg2, u8 slot, s32 context);
 s32 func_151D8868(void *packet, s32 arg1, s32 arg2, s32 arg3);
 f32 func_150484A0(f32 x, f32 y);
 f32 sqrtf(f32 value);
