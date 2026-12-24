@@ -43,10 +43,15 @@ s32 func_150C5E0C(u8 *input) {
     oscillator->notification = 0;
     oscillator->remaining -= (u32)D_800BE9E4;
     if (oscillator->remaining < 0) {
+        /* IDO draws before reading the live range and minimum. Enforce that
+         * order explicitly on compilers with different operand evaluation. */
+#if defined(__sgi) && !defined(__GNUC__)
+        oscillator->remaining = (u32)func_150ADA20() % (oscillator->range + 1) + oscillator->minimum;
+#else
         u32 randomValue;
-        /* Read the live range and minimum only after the random draw. */
         randomValue = (u32)func_150ADA20();
         oscillator->remaining = randomValue % (oscillator->range + 1) + oscillator->minimum;
+#endif
         oscillator->target = func_150ADA68();
         oscillator->target = oscillator->target * oscillator->amplitude + oscillator->base;
     }

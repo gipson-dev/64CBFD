@@ -1,5 +1,9 @@
 # Update Log
 
+## Three integer oscillators match directly - 2026-12-24
+
+[Note 3998](WORKING_NOTES/3998-game-integer-oscillators-20261224.md) records the removal of all nine remaining guards from the three integer oscillators. There are now 4,131 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Localized and angular trail emitters match directly - 2026-12-24
 
 [Note 3997](WORKING_NOTES/3997-game-trail-factories-20261224.md) records the removal of all 24 guards from `func_15153CCC` and `func_15153F18`. There are now 4,128 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
