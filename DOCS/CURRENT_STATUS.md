@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Viewport renderer matches without guards - 2026-12-24
+
+[Note 4083](WORKING_NOTES/4083-game-viewport-renderer-20261224.md) records two jump-table guards removed from `func_1510B9D0`. The guard-free count is 4,262 of 5,915 (72.05%). Reaching 75% requires 175 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Effect cleanup callback signatures - 2026-12-24
 
 [Note 4082](WORKING_NOTES/4082-game-effect-cleanup-20261224.md) records six corrected callback signatures and four compiler warnings eliminated. The guard-free count is 4,261 of 5,915 (72.04%). Reaching 75% requires 176 more. All 5,915 linked functions and the complete US ROM remain byte-exact.

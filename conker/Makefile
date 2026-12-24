@@ -64,7 +64,8 @@ RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
-                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c
+                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
+                          $(SRC_DIR)/game/viewport_renderer.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
@@ -324,6 +325,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_124260.c.o: RETAIL_RODATA_SYMBOL := D_800
 # Fractional points use their two original adjacent coefficient literals.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_133190.c.o: RETAIL_RODATA_SYMBOL := D_800A2420
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_135780.c.o: RETAIL_RODATA_SYMBOL := D_800A2450
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: private RETAIL_LITERAL_UNITS := viewport_renderer
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: private RETAIL_LITERAL_viewport_renderer := jtbl_800A2C2C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: $(SRC_DIR)/game/viewport_renderer.c
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_138520.c.o: RETAIL_RODATA_SYMBOL := D_800A2CC0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_13D350.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A2E00_game
 # The map emitter and constructor share the same packet ABI.

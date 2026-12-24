@@ -1,4 +1,4 @@
-"""Verify direct vertex scrolling and the viewport switch after constant reordering."""
+"""Verify direct vertex scrolling and the viewport switch in separate compilation units."""
 import csv
 import os
 from pathlib import Path
@@ -29,9 +29,7 @@ def verify(tmp, sources, guards):
     with guards.open() as stream:
         rows = list(csv.reader(stream))
         assert NAME not in {row[1] for row in rows}
-        binding, = [r for r in rows if r[1] == 'func_1510B9D0' and int(r[2], 0) == 0x170]
-        assert binding[3:7] == ['0x8C2A0004', '0x8C2A0000', 'R_MIPS_LO16:.rodata',
-                                'R_MIPS_LO16:jtbl_800A2C2C']
+        assert 'func_1510B9D0' not in {row[1] for row in rows}
     source = (sources / 'generated_138520.c').read_text()
     obj, _ = compile_owner(ROOT, tmp, source, NAME)
     pool = sections(obj)['.rodata'][1]
@@ -39,17 +37,29 @@ def verify(tmp, sources, guards):
     assert pool[:4] == data[SCALE-base:SCALE-base+4] == bytes.fromhex('38c90fdb')
     assert symbols[NAME] == ENTRY and symbols['D_800A2CC0'] == SCALE
     raw = tuple(bound_blob(*payload(obj, NAME), {**symbols, '.rodata': SCALE}))
+    viewport = (sources / 'viewport_renderer.c').read_text()
+    obj, _ = compile_owner(ROOT, tmp, viewport, 'func_1510B9D0')
+    pool = sections(obj)['.rodata'][1]
     switch, refs = payload(obj, 'func_1510B9D0')
+    assert refs[0x168] == [('R_MIPS_HI16', '.rodata')]
     assert refs[0x170] == [('R_MIPS_LO16', '.rodata')]
-    assert switch[0x170:0x174] == bytes.fromhex('8c2a0004')
+    assert switch[0x170:0x174] == bytes.fromhex('8c2a0000')
     _, functions, _ = parse_object(obj)
     start = functions['func_1510B9D0']['value']
     offsets = [x for x, _ in struct.iter_unpack('>II', sections(obj)['.rel.rodata'][1])]
-    assert sorted(offsets) == list(range(4, 144, 4))
+    assert sorted(offsets) == list(range(0, 140, 4))
     table = b''.join(struct.pack('>I', x - start + 0x1510B9D0)
-                     for x in struct.unpack_from('>35I', pool, 4))
+                     for x in struct.unpack_from('>35I', pool, 0))
     at = symbols['jtbl_800A2C2C'] - base
     assert table == data[at:at+140]
+    padded = GAME / 'build/src/game/generated_138520.c.o'
+    text, bindings = payload(padded, 'func_1510B9D0')
+    translated = {i: [(k, 'jtbl_800A2C2C' if sym == '.rodata' else sym) for k, sym in items]
+                  for i, items in refs.items()}
+    assert switch == text and len(refs) == 100
+    assert list(translated.items()) == list(bindings.items())
+    words = bound_blob(text, bindings, symbols, elf_order=True)
+    assert struct.pack('>356I', *words) == rom[0x138E80:0x138E80+1424]
     caller = 0x151749F8
     for addr, length in ((ENTRY, 616), (0x1510B9D0, 1424), (caller, 172)):
         off = elf_slot_offset(elf, addr, length)
