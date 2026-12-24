@@ -1,5 +1,9 @@
 # Working Notes
 
+## Packed position update matches directly in C - 2026-12-24
+
+[Note 4020](WORKING_NOTES/4020-game-packed-position-20261224.md) records the removal of 32 guards from `func_1516F864`. The guard-free count reached 4,160 of 5,915 (70.33%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## DADB0 vector checks - 2026-12-24
 
 [Note 4019](WORKING_NOTES/4019-game-dadb0-vectors-20261224.md) compares the retail vector helpers with two IDO builds. The 96-byte candidate passed the arithmetic cases but introduced a 16-byte stack adjustment. Both routines remain in assembly.

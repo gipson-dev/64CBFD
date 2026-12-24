@@ -796,23 +796,30 @@ void func_1516F548(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
                  0x36B0, 1000, 100, (s32)func_1000EBC4, (void *)arg3, 0, 0, 0);
 }
 
-// Matched with guarded packed fixed-point register allocation.
-void func_1516F864(u8 *arg0) {
-    s32 position;
-    s32 velocity = *(s8 *) (arg0 + 0x26);
+/* Advance two signed 16.8 positions by their packed 8.8 velocities.
+ * The fractional bytes live separately at +0x2A and +0x2B. */
+void func_1516F864(u8 *record) {
+    s32 first, velocity, second;
 
-    velocity = (velocity << 8) + *(arg0 + 0x27);
-    position = (*(s16 *) (arg0 + 0xE) << 8) + *(arg0 + 0x2A);
-    position += velocity * D_800BE9E4;
-    *(s16 *) (arg0 + 0xE) = position >> 8;
-    *(arg0 + 0x2A) = position;
+    first = *(s16 *)(record + 0xE);
+    first *= 256;
+    first += record[0x2A];
+    velocity = *(s8 *)(record + 0x26);
+    second = *(s16 *)(record + 0x12);
+    velocity *= 256;
+    velocity += record[0x27];
+    first = (s32)((u32)first + (u32)velocity * (u32)D_800BE9E4);
+    *(s16 *)(record + 0xE) = first >> 8;
+    record[0x2A] = first & 0xFF;
 
-    velocity = *(s8 *) (arg0 + 0x28);
-    velocity = (velocity << 8) + *(arg0 + 0x29);
-    position = (*(s16 *) (arg0 + 0x12) << 8) + *(arg0 + 0x2B);
-    position += velocity * D_800BE9E4;
-    *(s16 *) (arg0 + 0x12) = position >> 8;
-    *(arg0 + 0x2B) = position;
+    second *= 256;
+    second += record[0x2B];
+    velocity = *(s8 *)(record + 0x28);
+    velocity *= 256;
+    velocity += record[0x29];
+    second = (s32)((u32)second + (u32)velocity * (u32)D_800BE9E4);
+    *(s16 *)(record + 0x12) = second >> 8;
+    record[0x2B] = second & 0xFF;
 }
 
 /* Scale the signed pair at +0x26 by factor / 256, keeping the low 16 bits. */

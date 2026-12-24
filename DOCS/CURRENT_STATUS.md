@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Packed position update matches directly in C - 2026-12-24
+
+[Note 4020](WORKING_NOTES/4020-game-packed-position-20261224.md) records the removal of 32 guards from `func_1516F864`. The guard-free count reached 4,160 of 5,915 (70.33%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed scalers match directly in C - 2026-12-24
 
 [Note 4017](WORKING_NOTES/4017-game-packed-scalers-20261224.md) records the removal of 12 register guards across two Game scalers. The guard-free count reached 4,159 of 5,915 (70.31%). All 5,915 converted functions and the complete US ROM remain byte-exact.
