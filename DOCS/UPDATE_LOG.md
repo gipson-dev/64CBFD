@@ -1,5 +1,9 @@
 # Update Log
 
+## Interior assembly paths - 2026-12-24
+
+[Note 4018](WORKING_NOTES/4018-assembly-interior-paths-20261224.md) traces 41 interior destinations and adds seven Init calls to the vector helper review. All 541 original slots passed verification.
+
 ## Packed scalers match directly in C - 2026-12-24
 
 [Note 4017](WORKING_NOTES/4017-game-packed-scalers-20261224.md) records the removal of 12 register guards across two Game scalers. The guard-free count reached 4,159 of 5,915 (70.31%). All 5,915 converted functions and the complete US ROM remain byte-exact.

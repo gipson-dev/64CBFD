@@ -231,6 +231,8 @@ def transfers(pc, word):
             op == 1 and rt in (0, 1, 2, 3, 16, 17, 18, 19)) or (
             op in (16, 17, 18) and rs == 8):
         target = pc + 4 + 4 * ((word & 65535) - ((word & 32768) << 1))
+        if op == 1 and rt in (16, 18) and not rs:
+            return "never", None, True
         if op == 1 and rt >= 16:
             return "link", target, True
         if (op in (4, 20) and rs == rt) or (op in (6, 22) and not rs) or (
@@ -241,6 +243,46 @@ def transfers(pc, word):
             return "never", None, True
         return "branch", target, True
     return None
+
+
+def walk_slot(data, base, start, limit, entry):
+    """Trace from one instruction, allowing backward branches within its owner."""
+    require(start <= entry < limit and entry % 4 == 0, "invalid slot entry")
+    work = [entry]
+    visited, exits, indirect, returns = set(), set(), set(), set()
+    while work:
+        pc = work.pop()
+        if pc in visited:
+            continue
+        visited.add(pc)
+        word, = struct.unpack_from(">I", data, pc - base)
+        flow = transfers(pc, word)
+        if flow:
+            kind, target, resume = flow
+            if kind in ("syscall", "break", "eret"):
+                indirect.add((pc, kind))
+                continue
+            annulled = kind == "never" and (
+                word >> 26 in (21, 23) or (word >> 26 == 1 and (word >> 16) & 31 in (2, 18)))
+            if pc + 4 >= limit and not annulled:
+                exits.add((pc, "delay", pc + 4))
+            if kind == "return":
+                returns.add(pc)
+            elif kind.startswith("jr-"):
+                indirect.add((pc, kind))
+            if target is not None:
+                if start <= target < limit:
+                    work.append(target)
+                elif kind not in ("jal", "link"):
+                    exits.add((pc, kind, target))
+            if not resume:
+                continue
+        following = pc + (8 if flow else 4)
+        if following < limit:
+            work.append(following)
+        else:
+            exits.add((pc, "resume" if flow else "fallthrough", following))
+    return exits, indirect, returns
 
 
 def assembly_boundaries(rows, current, sections):
@@ -265,40 +307,7 @@ def assembly_boundaries(rows, current, sections):
         start = int(row["address"], 16)
         limit = start + int(row["bytes"])
         base, data = sections["." + row["section"]]
-        work = [start]
-        visited, exits, indirect, returns = set(), set(), set(), set()
-        while work:
-            pc = work.pop()
-            if pc in visited:
-                continue
-            visited.add(pc)
-            word, = struct.unpack_from(">I", data, pc - base)
-            flow = transfers(pc, word)
-            if flow:
-                kind, target, resume = flow
-                if kind in ("syscall", "break", "eret"):
-                    indirect.add((pc, kind))
-                    continue
-                annulled = kind == "never" and (
-                    word >> 26 in (21, 23) or (word >> 26 == 1 and (word >> 16) & 31 == 2))
-                if pc + 4 >= limit and not annulled:
-                    exits.add((pc, "delay", pc + 4))
-                if kind == "return":
-                    returns.add(pc)
-                elif kind.startswith("jr-"):
-                    indirect.add((pc, kind))
-                if target is not None:
-                    if start <= target < limit:
-                        work.append(target)
-                    elif kind not in ("jal", "link"):
-                        exits.add((pc, kind, target))
-                if not resume:
-                    continue
-            following = pc + (8 if flow else 4)
-            if following < limit:
-                work.append(following)
-            else:
-                exits.add((pc, "resume" if flow else "fallthrough", following))
+        exits, indirect, returns = walk_slot(data, base, start, limit, start)
         for edge in exits:
             if edge[2] in owners:
                 incoming[owners[edge[2]]].add(edge)
@@ -320,7 +329,38 @@ def show_boundaries(rows, current, sections):
               len(returns), sep="\t")
 
 
-def verify(callers=False, boundaries=False, registers=False):
+def interior_paths(rows, current, sections):
+    """Report additional exit sites per distinct direct interior destination."""
+    by_name = {r["symbol"]: r for r in rows}
+    for key, _, start, incoming, exits, indirect, returns in assembly_boundaries(rows, current, sections):
+        row = by_name[key]
+        base, data = sections["." + row["section"]]
+        sites = defaultdict(set)
+        for pc, kind, target in incoming:
+            if target != start and kind in ("jal", "link", "branch", "jump"):
+                sites[target].add((pc, kind))
+        for target in sorted(sites):
+            direct, other, ra = walk_slot(data, base, start, start + int(row["bytes"]), target)
+            yield key, target, sites[target], direct - exits, other - indirect, ra - returns
+
+
+def show_interiors(rows, current, sections, reference):
+    # Sources include converted callers outside the original assembly inventory.
+    for name, offset, size in ((".init", 0x1000, 164048), (".game", 0x2D4B0, 2072880),
+                               (".debugger", 0x255880, 19800)):
+        data = sections[name][1]
+        require(len(data) == size and data == reference[offset:offset + size],
+                f"interior caller section mismatch in {name}")
+    print("symbol\ttarget\tinbound\tadditional_exits\tadditional_register_or_trap\tadditional_ra")
+    for key, target, sites, direct, other, ra in interior_paths(rows, current, sections):
+        print(key, f"{target:08X}",
+              ",".join(f"{pc:08X}:{kind}" for pc, kind in sorted(sites)),
+              ",".join(f"{pc:08X}:{kind}:{dst:08X}" for pc, kind, dst in sorted(direct)) or "-",
+              ",".join(f"{pc:08X}:{kind}" for pc, kind in sorted(other)) or "-",
+              ",".join(f"{pc:08X}" for pc in sorted(ra)) or "-", sep="\t")
+
+
+def verify(callers=False, boundaries=False, registers=False, interiors=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
     rows = list(csv.DictReader(snapshot.decode().splitlines(), delimiter="\t"))
@@ -369,6 +409,8 @@ def verify(callers=False, boundaries=False, registers=False):
     refs = data_references(candidates, current, sections[".game_data"], reference)
     if registers:
         verify_registers(rows, current, sections[".game"])
+    if interiors:
+        show_interiors(rows, current, sections, reference)
     if boundaries:
         show_boundaries(rows, current, sections)
     if callers:
@@ -382,5 +424,7 @@ if __name__ == "__main__":
                         help="trace direct exits from assembly entries and screen aligned inbound references")
     parser.add_argument("--registers", action="store_true",
                         help="verify the Game register review table against linked direct callers")
+    parser.add_argument("--interiors", action="store_true",
+                        help="compare direct interior destinations with their primary slot entries")
     args = parser.parse_args()
-    verify(args.callers, args.boundaries, args.registers)
+    verify(args.callers, args.boundaries, args.registers, args.interiors)

@@ -11,7 +11,7 @@ decode = inventory["transfers"]
 
 
 class Boundaries(unittest.TestCase):
-    def slots(self, *blocks):
+    def slots(self, *blocks, interiors=False):
         sections = {name: (0, b"") for name in (".init", ".debugger")}
         rows = []
         data = bytearray()
@@ -20,6 +20,8 @@ class Boundaries(unittest.TestCase):
                              section="game", classification="sample", bytes=len(block) * 4))
             data.extend(struct.pack(f">{len(block)}I", *block))
         sections[".game"] = 0x15000000, data
+        if interiors:
+            return list(inventory["interior_paths"](rows, {r["symbol"]: {"language": "asm"} for r in rows}, sections))
         return trace(rows, {r["symbol"]: {"language": "asm"} for r in rows}, sections)
 
     def test_call_continues_after_delay_slot(self):
@@ -50,8 +52,30 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(second[5], {(0x15000014, "eret")})
         self.assertFalse(second[4])
 
+    def test_two_calls_one_interior_return(self):
+        paths = self.slots([0x0D400006, 0, 0x0D400006, 0],
+                           [0x03E00008, 0, 0x03E00008, 0], interiors=True)
+        self.assertEqual(paths, [("1", 0x15000018, {(0x15000000, "jal"), (0x15000008, "jal")},
+                                  set(), set(), {0x15000018})])
+
+    def test_interior_backward_branch_rejoins_entry(self):
+        paths = self.slots([0x09400004, 0], [0x03E00008, 0, 0x1000FFFD, 0], interiors=True)
+        self.assertEqual(paths, [("1", 0x15000010, {(0x15000000, "jump")}, set(), set(), set())])
+
+    def test_interior_register_exit_and_fallthrough(self):
+        paths = self.slots([0x09400004, 0], [0x03E00008, 0, 0x15000002, 0, 0x01000008, 0],
+                           [0x03E00008, 0], interiors=True)
+        self.assertEqual(paths, [("1", 0x15000010, {(0x15000000, "jump")},
+                                  {(0x1500001C, "fallthrough", 0x15000020)},
+                                  {(0x15000018, "jr-r8")}, set())])
+
+    def test_continuation_is_not_direct_interior_reference(self):
+        self.assertEqual(self.slots([0x54000002], [0, 0x03E00008, 0], interiors=True), [])
+
     def test_branch_types(self):
         self.assertEqual(decode(0x1000, 0x4503FFFE), ("branch", 0xFFC, True))
+        self.assertEqual(decode(0x1000, 0x04100003), ("never", None, True))
+        self.assertEqual(decode(0x1000, 0x04120003), ("never", None, True))
         self.assertEqual(decode(0x1000, 0x04110003), ("link", 0x1010, True))
         self.assertEqual(decode(0x1000, 0x0320F809), ("jalr", None, True))
         self.assertIsNone(decode(0x1000, 0x42000008))
