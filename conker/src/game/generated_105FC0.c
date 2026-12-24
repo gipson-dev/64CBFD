@@ -491,7 +491,138 @@ s32 func_150D942C(u8 *raw) {
 #undef TRAIL
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D9C7C.s")
+extern u8 D_80091238[];
+extern u32 D_800A4AC8[][2], D_800D2C9C;
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+Gfx *func_15142E24(Gfx *, u8 *, s32, s32, s32, s32, s32, u8, u8 *, u8 *, s32);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+/* Offset both edges four units along the camera-facing perpendicular.
+ * A segment parallel to the sight line collapses to its center. */
+#define TRAIL_SECTION(point, coord) { \
+    tangent.x = newer.x - older.x; \
+    tangent.y = newer.y - older.y; \
+    tangent.z = newer.z - older.z; \
+    sight.x = (point).x - eye[0]; \
+    sight.y = (point).y - eye[1]; \
+    sight.z = (point).z - eye[2]; \
+    side.x = tangent.y * sight.z - sight.y * tangent.z; \
+    side.y = tangent.z * sight.x - sight.z * tangent.x; \
+    side.z = tangent.x * sight.y - sight.x * tangent.y; \
+    scale = side.x * side.x + side.y * side.y + side.z * side.z; \
+    if (scale != 0.0f) { \
+        scale = 4.0f / sqrtf(scale); \
+        side.x *= scale; \
+        side.y *= scale; \
+        side.z *= scale; \
+    } else { \
+        side.z = side.y = side.x = 0.0f; \
+    } \
+    cursor->v.ob[0] = (point).x + side.x; \
+    cursor->v.ob[1] = (point).y + side.y; \
+    cursor->v.ob[2] = (point).z + side.z; \
+    cursor->v.tc[0] = (coord); \
+    cursor->v.tc[1] = 1024; \
+    cursor->v.cn[0] = 255; \
+    cursor->v.cn[1] = 255; \
+    cursor->v.cn[2] = 255; \
+    cursor->v.cn[3] = alpha; \
+    cursor->v.flag = 0; \
+    cursor++; \
+    cursor->v.ob[0] = (point).x - side.x; \
+    cursor->v.ob[1] = (point).y - side.y; \
+    cursor->v.ob[2] = (point).z - side.z; \
+    cursor->v.tc[0] = (coord); \
+    cursor->v.tc[1] = 0; \
+    cursor->v.cn[0] = 255; \
+    cursor->v.cn[1] = 255; \
+    cursor->v.cn[2] = 255; \
+    cursor->v.cn[3] = alpha; \
+    cursor->v.flag = 0; \
+    cursor++; \
+}
+
+/* Draw slot 17. Adjacent quads reuse the two vertices at their shared end. */
+u8 *func_150D9C7C(u8 *raw, u8 *commands, s16 view) {
+#define TRAIL ((MotionTrail105FC0 *)raw)
+    MotionPayload105FC0 *payload;
+    MotionVector150D8D84 older, newer;
+    s32 index, next;
+    f32 *eye;
+    MotionVector150D8D84 tangent, sight, side;
+    Gfx *packet;
+    f32 scale;
+    u8 sync;
+    f32 oldCoord, newCoord;
+    Vtx *cursor;
+    MotionSample150D8E4C *samples;
+    u8 alpha;
+
+    if (TRAIL->count < 2) return commands;
+    payload = TRAIL->payload;
+    samples = TRAIL->samples;
+    func_151D5D60(raw + 0x84, view, (TRAIL->capacity + 5) * 2 * sizeof(Vtx), &cursor, NULL);
+    if (!cursor) return commands;
+
+    eye = func_15144B34(view);
+    sync = 1;
+    commands = (u8 *)func_15142E24((Gfx *)commands, D_80091238, 0, 0, 0, 0, 0x92, 0, NULL, &sync, 3);
+    commands = (u8 *)func_15142B7C((Gfx *)commands, 0x220005, 0x1D0600);
+    commands = (u8 *)func_1513F4E4((Gfx *)commands, 0x4E, &sync);
+    commands = (u8 *)func_15142FBC((Gfx *)commands, D_800D2C9C | 0x80000 | ALPHA_CVG_SEL | ZMODE_DEC | CLR_ON_CVG | Z_UPD,
+        D_800A4AC8[3][0] | D_800A4AC8[3][1], &sync);
+
+    if (TRAIL->flags & 2) {
+        next = TRAIL->tail - 1;
+        if (next < 0) next = TRAIL->capacity - 1;
+        newer = TRAIL->position;
+        newCoord = payload->value38;
+    } else {
+        index = TRAIL->tail - 1;
+        if (index < 0) index = TRAIL->capacity - 1;
+        next = index - 1;
+        if (next < 0) next = TRAIL->capacity - 1;
+        newer = samples[index].position;
+        newCoord = samples[index].value20;
+    }
+    older = samples[next].position;
+    alpha = samples[next].alpha;
+    oldCoord = samples[next].value20;
+    TRAIL_SECTION(newer, newCoord);
+    do {
+        TRAIL_SECTION(older, oldCoord);
+        packet = (Gfx *)commands;
+        commands += sizeof(Gfx);
+        gSPVertex(packet, cursor - 4, 4, 0);
+        packet = (Gfx *)commands;
+        commands += sizeof(Gfx);
+        gSP1Triangle(packet, 0, 1, 2, 0);
+        packet = (Gfx *)commands;
+        commands += sizeof(Gfx);
+        gSP1Triangle(packet, 1, 3, 2, 0);
+        if (oldCoord < newCoord) {
+            /* Duplicate the edge before shifting the preceding quad across the texture seam. */
+            memcpy(cursor, cursor - 2, 2 * sizeof(Vtx));
+            cursor[-2].v.tc[0] -= 0x8000;
+            cursor++;
+            cursor[-2].v.tc[0] -= 0x8000;
+            cursor++;
+        }
+        index = next;
+        if (--next < 0) next = TRAIL->capacity - 1;
+        newer = samples[index].position;
+        older = samples[next].position;
+        newCoord = samples[index].value20;
+        alpha = samples[next].alpha;
+        oldCoord = samples[next].value20;
+    } while (index != TRAIL->head);
+    return commands;
+#undef TRAIL
+}
+#undef TRAIL_SECTION
 
 void func_150DA484(arg0, arg1)
 u8 *arg0;

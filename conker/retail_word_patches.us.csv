@@ -95925,3 +95925,26 @@ generated_105FC0,func_150D942C,0x6DC,0x562EFFEC,0x562EFFE9,-,-,Normalize trail s
 generated_105FC0,func_150D942C,0x700,0x4606B082,0x4606A082,-,-,Normalize trail length and limit floating register allocation,,,false
 generated_105FC0,func_150D942C,0x710,0x4602B301,0x4602A301,-,-,Normalize trail length and limit floating register allocation,,,false
 generated_105FC0,func_150D942C,0x714,0x460CC383,0x460CB383,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D9C7C,0x074,0x100001D0,0x100001D2,-,-,Normalize ribbon branch displacement,,,false
+generated_105FC0,func_150D9C7C,0x0AC,0x100001C2,0x100001C4,-,-,Normalize ribbon branch displacement,,,false
+generated_105FC0,func_150D9C7C,0x250,0xC6880004,0xC6840000,-,-,Schedule camera position loads,,,false
+generated_105FC0,func_150D9C7C,0x254,0xC6840000,0xC6880004,-,-,Schedule camera position loads,,,false
+generated_105FC0,func_150D9C7C,0x2E4,0x4501000D,0x4501000E,-,-,Normalize ribbon branch displacement,,,false
+generated_105FC0,func_150D9C7C,0x314,0x10000005,0x00000000,-,-,Schedule first vertex sum in normalization branch delay slot,,,false
+generated_105FC0,func_150D9C7C,0x318,0x00000000,0x10000006,-,-,Schedule first vertex sum in normalization branch delay slot,0x46023100,-,false
+generated_105FC0,func_150D9C7C,0x488,0xC7A40118,0xC7A40118,-,-,Schedule display list cursor and triangle packet registers,0x02401025,-,false
+generated_105FC0,func_150D9C7C,0x50C,0x4501000D,0x4501000E,-,-,Normalize ribbon branch displacement,,,false
+generated_105FC0,func_150D9C7C,0x53C,0x10000005,0x00000000,-,-,Schedule first vertex sum in normalization branch delay slot,,,false
+generated_105FC0,func_150D9C7C,0x540,0x00000000,0x10000006,-,-,Schedule first vertex sum in normalization branch delay slot,0x46023280,-,false
+generated_105FC0,func_150D9C7C,0x560,0x02401025,0x02401025,-,-,Schedule display list cursor and triangle packet registers,,,true
+generated_105FC0,func_150D9C7C,0x568,0x26520008,0x26520008,-,-,Schedule display list cursor and triangle packet registers,,,true
+generated_105FC0,func_150D9C7C,0x6A0,0x8FB800BC,0x8FB800BC,-,-,Schedule display list cursor and triangle packet registers,0x26520008,-,false
+generated_105FC0,func_150D9C7C,0x6B0,0x26520008,0x26520008,-,-,Schedule display list cursor and triangle packet registers,,,true
+generated_105FC0,func_150D9C7C,0x6BC,0x02401025,0x26520008,-,-,Schedule display list cursor and triangle packet registers,,,false
+generated_105FC0,func_150D9C7C,0x6C0,0x26520008,0x02401825,-,-,Schedule display list cursor and triangle packet registers,,,false
+generated_105FC0,func_150D9C7C,0x6C4,0xAC4C0000,0xAC6C0000,-,-,Schedule display list cursor and triangle packet registers,,,false
+generated_105FC0,func_150D9C7C,0x6C8,0xAC400004,0xAC600004,-,-,Schedule display list cursor and triangle packet registers,0x26520008,-,false
+generated_105FC0,func_150D9C7C,0x798,0xE7A600C0,0x9224001C,-,-,Schedule ribbon alpha load,,,false
+generated_105FC0,func_150D9C7C,0x79C,0xC62A0020,0xE7A600C0,-,-,Schedule ribbon alpha load,,,false
+generated_105FC0,func_150D9C7C,0x7A0,0x9224001C,0xC62A0020,-,-,Schedule ribbon alpha load,,,false
+generated_105FC0,func_150D9C7C,0x7AC,0x546FFF32,0x546FFF31,-,-,Normalize ribbon branch displacement,,,false

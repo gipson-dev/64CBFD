@@ -1,5 +1,9 @@
 # Working Notes
 
+## Motion trail renderer - 2026-12-24
+
+[Note 3976](WORKING_NOTES/3976-game-trail-renderer-20261224.md) records the conversion of func_150D9C7C. All 5,906 converted functions and the US ROM match retail. Remaining assembly includes 97 Game, 47 Init and one Debugger routine.
+
 ## Motion trail clipping and fade - 2026-12-24
 
 [Note 3975](WORKING_NOTES/3975-game-motion-trail-20261224.md) records the conversion of func_150D942C. All 5,905 converted functions and the US ROM match retail. Remaining assembly includes 98 Game, 47 Init and one Debugger routine.
