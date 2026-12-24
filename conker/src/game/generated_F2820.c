@@ -239,6 +239,8 @@ s32 func_150C5B88(u8 *arg0) {
     return 1;
 }
 
+typedef u8 MatrixBytes[];
+
 /* Refresh a live attachment's position only while its saved identity matches. */
 s32 func_150C5BD4(u8 *effect) {
     u8 *attachment = effect + 0xC8;
@@ -257,7 +259,7 @@ s32 func_150C5BD4(u8 *effect) {
         *(f32 *)(effect + 0x2C) = (*(struct127 **)attachment)->z_position;
     } else {
         func_15143134((f32 *)(attachment + 8), (f32 *)(effect + 0x24),
-            (u8 *)matrices + (attachment[5] << 6));
+            &(*(MatrixBytes *)matrices)[attachment[5] << 6]);
     }
     return 1;
 }

@@ -34,6 +34,8 @@ extern s32 (*D_8008F958[])();
 extern void (*D_8008F964[])(u8 *, s32, u8);
 extern void (*D_8008F984[])(u8 *, s32);
 
+typedef u8 RecordBytes[];
+
 /* Allocate a record, copy its descriptor, and initialize endpoint vectors. */
 s32 func_151A7950(u8 *source, s32 bytes, u8 mode, s32 parameter) {
     u8 *record;
@@ -41,7 +43,7 @@ s32 func_151A7950(u8 *source, s32 bytes, u8 mode, s32 parameter) {
     if (record == NULL) return 0;
     memcpy(record + 0x10, source, 0x50);
     *(u8 **)(record + 0x64) = record + 0x80;
-    *(u8 **)(record + 0x60) = *(u8 **)(record + 0x64) + (s32)*(s16 *)(source + 2) * 24;
+    *(u8 **)(record + 0x60) = &(*(RecordBytes *)*(u8 **)(record + 0x64))[(s32)*(s16 *)(source + 2) * 24];
     *(f32 *)(record + 0x68) = 0.0f;
     *(f32 *)(*(u8 **)(record + 0x64) + 0) = 0.0f;
     *(f32 *)(*(u8 **)(record + 0x64) + 4) = 0.0f;
