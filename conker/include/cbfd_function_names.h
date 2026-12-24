@@ -22,4 +22,8 @@
 #define func_1516A538 spawnThresholdEffect
 #define func_150D5124 updateBillboardPairSound
 
+#define func_1517D578 enqueuePositionRecord
+#define func_1509C120 refreshScriptDependencyBits
+#define func_1519C910 matchesEitherOwnerId
+
 #endif

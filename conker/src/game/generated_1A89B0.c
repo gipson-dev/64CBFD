@@ -578,27 +578,27 @@ Gfx *func_1517D074(Gfx *dl, s16 x, s16 y, s16 z, f32 angle,
     return dl;
 }
 
-void func_1517D578(s16 arg0, s16 arg1, s16 arg2, f32 arg3, s32 arg4, s32 arg5, u8 arg6) {
+void func_1517D578(s16 positionX, s16 positionY, s16 positionZ, f32 value, s32 field8, s32 fieldA, u8 flags) {
     register s16 x;
     register s16 y;
     register s16 z;
     PositionQueueEntry *entry;
-    u8 index;
+    s16 index;
 
-    x = arg0;
-    y = arg1;
-    z = arg2;
+    x = positionX;
+    y = positionY;
+    z = positionZ;
     index = D_8008CEB0[0];
     if (index < 3) {
         entry = &D_800DDD28[index];
         entry->unk0 = x;
         entry->unk2 = y;
         entry->unk4 = z;
-        entry->unkC = arg3;
+        entry->unkC = value;
+        entry->unk8 = field8;
+        entry->unkA = fieldA;
+        entry->unk6 = flags;
         D_8008CEB0[0] = index + 1;
-        entry->unk8 = arg4;
-        entry->unkA = arg5;
-        entry->unk6 = arg6;
     }
 }
 

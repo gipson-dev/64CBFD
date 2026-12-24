@@ -396,10 +396,9 @@ s32 func_1509BFB0(s32 count, ...) {
 /* Replace the active state block through a randomized allocation slot. */
 void func_1509C120(void) {
     s32 index;
-    struct102 *old;
-    s32 blocks[4];
     s32 i;
-    s32 kept;
+    s32 blocks[4];
+    struct102 *old;
 
     index = func_150ADA20() & 3;
     old = D_800D2E4C;
@@ -414,8 +413,7 @@ void func_1509C120(void) {
             }
         }
 
-        kept = blocks[index];
-        D_800D2E4C = (struct102 *)kept;
+        D_800D2E4C = (struct102 *)blocks[index];
         if (old != NULL) {
             bcopy(old, D_800D2E4C, 0x1B);
             func_10004074(old);

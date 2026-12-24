@@ -3118,13 +3118,11 @@ Vtx *func_1519C56C(u8 *actor, s16 view) {
 
 /* Compare the current owner ID with either retained descriptor ID. */
 s32 func_1519C910(u8 *owner) {
-    u32 ownerId;
     u8 *descriptor = *(u8 **) (owner + 0x98);
     u8 *object = *(u8 **) descriptor;
 
-    ownerId = *(u16 *) (object + 0x84);
-    if (*(u32 *) (descriptor + 0x158) != ownerId) {
-        if (*(u32 *) (descriptor + 0x15C) != ownerId) {
+    if (*(u32 *) (descriptor + 0x158) != *(u16 *) (object + 0x84)) {
+        if (*(u32 *) (descriptor + 0x15C) != *(u16 *) (object + 0x84)) {
             return 0;
         }
     }
