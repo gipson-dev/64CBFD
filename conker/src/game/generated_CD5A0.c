@@ -8,10 +8,19 @@ typedef union {
         u8 pad1[3];
     } bytes;
     struct {
+#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+        /* Keep the status bits in byte zero on little-endian native builds. */
+        u32 low:2;
+        u32 kind:4;
+        u32 running:1;
+        u32 active:1;
+        u32 reserved:24;
+#else
         u32 active:1;
         u32 running:1;
         u32 kind:4;
         u32 reserved:26;
+#endif
     } timer;
     u32 word;
 } GeneratedCD5A0Flags;
@@ -59,19 +68,19 @@ void func_150A019C(void) {
     }
 }
 
-s32 func_150A0264(s32 index, GeneratedCD5A0Record *arg1) {
-    s32 value;
+/* Command 0xB claims an inactive timer and leaves it stopped. */
+s32 func_150A0264(s32 index, const GeneratedCD5A0Record *request) {
     GeneratedCD5A0Record *record = &D_800D3010[index];
 
-    if ((record->flags.word >> 31) != 0) {
+    if (record->flags.timer.active != 0) {
         return 0;
     }
 
-    record->flags.bytes.status |= 0x80;
-    record->flags.bytes.status &= 0xBF;
-    value = arg1->value;
+    record->flags.timer.active = 1;
+    record->flags.timer.running = 0;
+    /* Read the kind before clearing the counter, even for an in-place request. */
+    record->flags.timer.kind = request->value;
     record->value = 0;
-    record->flags.bytes.status = (record->flags.bytes.status & 0xC3) | ((value << 2) & 0x3C);
     return 1;
 }
 

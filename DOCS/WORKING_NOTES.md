@@ -1,5 +1,9 @@
 # Working Notes
 
+## Packed timer activation matches directly in C - 2026-12-24
+
+[Note 4016](WORKING_NOTES/4016-game-timer-activation-20261224.md) records the removal of 12 register guards from `func_150A0264`. The guard-free count reached 4,157 of 5,915 (70.28%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Mode-8 camera heading uses its original constant pool - 2026-12-24
 
 [Note 4015](WORKING_NOTES/4015-game-mode8-heading-20261224.md) records the removal of two relocation guards from `func_15121C80`. The guard-free count reached 4,156 of 5,915 (70.26%). All 5,915 converted functions and the complete US ROM remain byte-exact.
