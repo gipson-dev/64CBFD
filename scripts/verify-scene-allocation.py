@@ -29,20 +29,21 @@ def compiler():
     owner = "build/src/game_2DF70.c.o"
     plan = subprocess.check_output(["make", "-Bn", owner], cwd=ROOT, text=True)
     assert "--slot-tail func_15001A08=func_15001B08" in plan
-    preprocess, compile_line = plan.splitlines()[:2]
-    args = shlex.split(compile_line)
-    assert args[-3:] == ["-o", owner + ".compact", "build/src/game_2DF70.c"]
+    args = shlex.split(next(line for line in plan.splitlines() if "/cc -c " in line))
+    assert args[-3:] == ["-o", owner + ".compact", "src/game_2DF70.c"]
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
-        src, raw = Path(tmp)/"owner.c", Path(tmp)/"owner.o"
-        src.write_bytes(subprocess.check_output(shlex.split(preprocess.split(" > ")[0]), cwd=ROOT))
-        subprocess.run(args[:-2] + [raw, src], cwd=ROOT, check=True)
+        raw = Path(tmp)/"owner.o"
+        subprocess.run(args[:-2] + [raw, args[-1]], cwd=ROOT, check=True)
+        triangles, refs = payload(raw, "func_15001460")
+        assert len(triangles) == 1296 and len(refs) == 16
+        assert (triangles, refs) == payload(ROOT / owner, "func_15001460")
         first, bindings = payload(raw, "func_15001A08")
         tail, extra = payload(raw, "func_15001B08")
         padded, actual = payload(ROOT / owner, "func_15001A08")
         assert len(first) == 256 and len(bindings) == 25
         assert tail == bytes.fromhex("03e0000800000000") and not extra
         assert (first + tail, bindings) == (padded, actual)
-    print("64 + 2 IDO words and all 25 relocations preserved")
+    print("324 triangle and 64 + 2 allocator words preserved with all 41 relocations")
 
 
 def guest(code, scene, base, word, polls):

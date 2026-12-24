@@ -189,9 +189,6 @@ void func_15000AD0(s32 scene) {
 }
 #undef WRITE_SKY_ROW
 
-// loops!
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15001460.s")
-
 void func_15001970(void) {
     s32 pad;
     s32 tmp;
@@ -853,4 +850,147 @@ void func_15002FB4(s32 arg0) {
 }
 
 void func_1500310C(void) {
+}
+
+typedef struct {
+    s16 minX, minZ, maxX, maxZ;
+} TriangleXZ;
+extern TriangleXZ *D_800DBE40;
+
+typedef union {
+    struct { u32 w0, w1; } words;
+    s8 op;
+    u8 bytes[8];
+} TriCommand;
+
+/* Each pass emits corner references, horizontal bounds and vertical bounds
+ * into separate arrays. Segment-one object lists can reuse earlier extrema. */
+void func_15001460(s32 list) {
+    s32 pc;
+    s32 out;
+    s32 tri;
+    s32 i;
+    s32 j;
+    s32 count;
+    s32 opcode;
+    s16 n;
+    s16 start;
+    s16 *point;
+#if defined(__sgi) && !defined(__GNUC__)
+    s16 *vertices[32];
+#else
+    static s16 *vertices[32];
+#endif
+    s32 vertex;
+    s16 indices[4][3];
+#if defined(__sgi) && !defined(__GNUC__)
+    /* All three retail calls reuse these slots at sp+0x70 and sp+0x68. */
+    s16 low[3];
+    s16 high[3];
+#else
+    /* Preserve prior bounds without reading uninitialized host stack bytes. */
+    static s16 low[3], high[3];
+#endif
+
+    if (list == 0) {
+        return;
+    }
+    pc = 0;
+    out = D_800DBE38;
+#define CMD (*(TriCommand *)((pc << 3) + list))
+#if defined(__sgi) && !defined(__GNUC__)
+#define OP CMD.op
+#else
+#define OP ((s8)(CMD.words.w0 >> 24))
+#endif
+    while (OP != (s8)0xDF) {
+        count = 0;
+        opcode = OP;
+        if ((opcode >> 4) == 1) {
+            /* Four packed triangles. The final index spans both words. */
+            indices[0][0] = (CMD.words.w1 >> 25) & 31;
+            indices[0][1] = (CMD.words.w1 >> 20) & 31;
+            indices[0][2] = (CMD.words.w1 >> 15) & 31;
+            indices[1][0] = (CMD.words.w1 >> 10) & 31;
+            indices[1][1] = (CMD.words.w1 >> 5) & 31;
+            indices[1][2] = (CMD.words.w1) & 31;
+            indices[2][0] = (CMD.words.w0 >> 10) & 31;
+            indices[2][1] = (CMD.words.w0 >> 5) & 31;
+            indices[2][2] = (CMD.words.w0) & 31;
+            indices[3][0] = (CMD.words.w0 >> 23) & 31;
+            indices[3][1] = (CMD.words.w0 >> 18) & 31;
+            indices[3][2] = ((CMD.words.w0 >> 13) & 28) | ((CMD.words.w1 >> 30) & 3);
+            count = 4;
+        } else if (opcode == 6) {
+            indices[0][0] = (CMD.words.w0 >> 17) & 31;
+            indices[0][1] = (CMD.words.w0 >> 9) & 31;
+            indices[0][2] = (CMD.words.w0 >> 1) & 31;
+            indices[1][0] = (CMD.words.w1 >> 17) & 31;
+            indices[1][1] = (CMD.words.w1 >> 9) & 31;
+            indices[1][2] = (CMD.words.w1 >> 1) & 31;
+            count = 2;
+        } else if (opcode == 1) {
+            point = (s16 *)CMD.words.w1;
+            if (((u32)point >> 24) & 15) {
+                point = (s16 *)((&D_800D2C28)[((u32)point >> 24) & 15] +
+                                (u32)point - ((u32)D_800D2C68 << 24));
+            }
+            n = ((s32)CMD.words.w0 >> 12) & 255;
+            start = ((s32)CMD.words.w0 >> 1) & 127;
+            /* Retail uses the count itself as the exclusive cache limit. */
+            start -= n;
+            for (vertex = start; vertex < n; vertex++) {
+                vertices[vertex] = point;
+                point = (s16 *)((u32)point + 16);
+            }
+        } else if (opcode == 5) {
+            for (j = 0; j < 3; j++) {
+#if defined(__sgi) && !defined(__GNUC__)
+                indices[0][j] = CMD.bytes[j + 1] >> 1;
+#else
+                indices[0][j] = ((CMD.words.w0 >> (16 - j * 8)) & 255) >> 1;
+#endif
+            }
+            count = 1;
+        }
+        for (tri = 0; tri < count; tri++) {
+            if ((u32)vertices[0] > 0x100000) {
+                for (i = 0; i < 3; i++) {
+                    if (D_800DBE63 == 0) {
+                        low[i] = high[i] = vertices[indices[tri][0]][i];
+                        for (j = 1; j < 3; j++) {
+                            /* Retail repeats the comparison after possible aliased writes. */
+                            if (vertices[indices[tri][j]][i] < low[i]) {
+                                low[i] = vertices[indices[tri][j]][i];
+                            } else if (vertices[indices[tri][j]][i] > high[i]) {
+                                high[i] = vertices[indices[tri][j]][i];
+                            }
+                            if (vertices[indices[tri][j]][i] < low[i]) {
+                                low[i] = vertices[indices[tri][j]][i];
+                            } else if (vertices[indices[tri][j]][i] > high[i]) {
+                                high[i] = vertices[indices[tri][j]][i];
+                            }
+                        }
+                    } else {
+                        low[i] = -32768;
+                        high[i] = 32767;
+                    }
+                }
+            }
+            for (i = 0; i < 3; i++) {
+                ((TriangleCorners2DF70 *)D_800DBE3C)[out][i] = vertices[indices[tri][i]];
+            }
+            D_800DBE40[out].minX = low[0];
+            D_800DBE40[out].maxX = high[0];
+            D_800DBE40[out].minZ = low[2];
+            D_800DBE40[out].maxZ = high[2];
+            D_800DBE44[out].minY = low[1];
+            D_800DBE44[out].maxY = high[1];
+            out++;
+        }
+        pc++;
+    }
+    D_800DBE38 = out;
+#undef CMD
+#undef OP
 }

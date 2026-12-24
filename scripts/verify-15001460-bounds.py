@@ -3,15 +3,12 @@
 from pathlib import Path
 import struct
 import subprocess
-import sys
 import tempfile
 
 from unicorn import Uc, UC_ARCH_MIPS, UC_HOOK_CODE, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32
 from unicorn import mips_const as reg
 
 GAME = Path(__file__).resolve().parents[1] / "conker"
-sys.path.insert(0, str(GAME.parent))
-from tools.pad_generated_object import parse_object
 
 BUILD, TRIANGLES, ALLOC = 0x15003668, 0x15001460, 0x10003C40
 SP, STOP = 0x801F0000, 0x15000000
@@ -105,9 +102,81 @@ def run(image, prior, offset, opcode, seed):
     return bounds
 
 
+def native():
+    source = (GAME / "src/game_2DF70.c").read_text()
+    start = source.index("typedef struct {\n    s16 minX, minZ, maxX, maxZ;")
+    end = source.index("\n}", source.index("void func_15001460(s32 list)", start)) + 2
+    harness = r"""
+#include <ultra64.h>
+typedef s16 *TriangleCorners2DF70[3];
+typedef struct { s16 minY, maxY; } TriangleHeights2DF70;
+static TriangleCorners2DF70 corners[8];
+static TriangleHeights2DF70 heights[8], *D_800DBE44 = heights;
+static s32 D_800DBE3C, D_800DBE38, segments[16];
+#define D_800D2C28 segments[0]
+static u8 D_800D2C68, D_800DBE63;
+""" + source[start:end] + r"""
+#define CHECK(expr) do { if (!(expr)) __builtin_trap(); } while (0)
+static TriangleXZ boxes[8];
+TriangleXZ *D_800DBE40 = boxes;
+static s16 points[3][8] = {{-10,4,33}, {9,-8,2}, {7,11,-30}};
+static TriCommand commands[3];
+static void check(int count, u32 address, int x0, int z0, int x1, int z1, int y0, int y1) {
+    int i, j;
+    commands[0].words.w1 = address + ((u32)D_800D2C68 << 24);
+    D_800DBE38 = 1;
+    func_15001460((s32)commands);
+    CHECK(D_800DBE38 == count + 1);
+    for (i = 1; i <= count; ++i) {
+        for (j = 0; j < 3; ++j) CHECK((u32)corners[i][j] == address + 16*j);
+        CHECK(boxes[i].minX == x0 && boxes[i].minZ == z0);
+        CHECK(boxes[i].maxX == x1 && boxes[i].maxZ == z1);
+        CHECK(heights[i].minY == y0 && heights[i].maxY == y1);
+    }
+}
+void _start(void) {
+    int count;
+    D_800DBE3C = (s32)corners;
+    commands[0].words.w0 = 0x01003006;
+    commands[2].words.w0 = 0xDF000000;
+    func_15001460(0);
+    func_15001460((s32)&commands[2]);
+    CHECK(D_800DBE38 == 0);
+    for (count = 1; count <= 4; count *= 2) {
+        commands[1].words.w0 = count == 1 ? 0x05000204 : count == 2 ? 0x06000204 : PACKET_HI;
+        commands[1].words.w1 = count == 1 ? 0 : count == 2 ? 0x204 : PACKET_LO;
+        if (count == 1) check(count, 0x1000, 0,0,0,0,0,0);
+        D_800DBE63 = 0;
+        check(count, (u32)points, -10,-30,9,33,-8,11);
+        D_800D2C68 = 1;
+        D_800DBE63 = 1;
+        check(count, 0x100000, -10,-30,9,33,-8,11);
+        D_800D2C68 = 0;
+        check(count, (u32)points, -32768,-32768,32767,32767,-32768,32767);
+        D_800DBE63 = 0;
+        check(count, 0x1000, -32768,-32768,32767,32767,-32768,32767);
+    }
+    __asm__ volatile("int $0x80" :: "a"(1), "b"(0));
+}
+"""
+    hi, lo = struct.unpack(">II", batch(0, 16)[8:])
+    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+        src, exe = Path(tmp)/"native.c", Path(tmp)/"native"
+        src.write_text(harness.replace("PACKET_HI", hex(hi)).replace("PACKET_LO", hex(lo)))
+        for opt in ("-O0", "-O2", "-O3"):
+            subprocess.run(["gcc", "-m32", opt, "-ffreestanding", "-nostdlib", "-static",
+                            "-Wl,-Ttext=0x10010000", "-fno-pie", "-fno-stack-protector",
+                            "-Iinclude", "-Iinclude/2.0L", "-Iinclude/2.0L/PR", "-Iinclude/libc",
+                            "-D_LANGUAGE_C", "-D_MIPS_SZLONG=32", "-fsanitize=undefined",
+                            "-fsanitize-undefined-trap-on-error", src, "-o", exe], cwd=GAME, check=True)
+            subprocess.run([exe], check=True)
+    print("SDK32 cold, prior bounds and override cases passed at O0/O2/O3")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Enable Python assertions")
+    native()
     retail = (GAME / "conker.us.bin").read_bytes()
     linked = (GAME / "build/conker.us.bin").read_bytes()
     assert retail == linked

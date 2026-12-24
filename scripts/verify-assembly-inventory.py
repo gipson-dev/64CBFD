@@ -26,9 +26,6 @@ RETAINED_FRAMES = {
     "func_150A7DF0": "rotation matrix with custom stack and single saves (Note 3366)",
 }
 
-REVIEW = {
-    "func_15001460": "stack-dependent triangle bounds across display lists (Note 3965)",
-}
 WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")
 
 
@@ -84,7 +81,7 @@ def screen_frame(row, address, code):
     if labels != [row["symbol"]] or cursor != len(code):
         print(f"{row['symbol']}  labels={','.join(labels)}  trailing zero words={(len(code)-cursor)//4}")
     symbol = row["symbol"]
-    return symbol not in REVIEW and symbol not in RETAINED_FRAMES and labels == [symbol]
+    return symbol not in RETAINED_FRAMES and labels == [symbol]
 
 
 def data_references(candidates, current, game_data, reference):
@@ -400,9 +397,6 @@ def verify(callers=False, boundaries=False, registers=False, interiors=False):
     for key, reason in RETAINED_FRAMES.items():
         if current[key]["language"] == "asm":
             print(f"Retain {key} for {reason}")
-    for key, reason in REVIEW.items():
-        if current[key]["language"] == "asm":
-            print(f"Hold {key} for {reason}")
     refs = data_references(candidates, current, sections[".game_data"], reference)
     if registers:
         verify_registers(rows, current, sections[".game"])

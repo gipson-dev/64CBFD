@@ -1,5 +1,9 @@
 # Update Log
 
+## Display-list triangle bounds - 2026-12-24
+
+[Note 4105](WORKING_NOTES/4105-triangle-bounds-20261224.md) records the compiler-only match for func_15001460. All 324 words and 16 relocations match. The frame review queue is empty. Game reached 5,246 of 5,330 conversions, and the US ROM still matches.
+
 ## Script counter command - 2026-12-24
 
 [Note 4104](WORKING_NOTES/4104-script-counter-20261224.md) records the guarded C match for func_15079B30. Game reached 5,245 of 5,330 conversions. All 5,918 converted slots and the complete US ROM match. The remaining open Game frame review is func_15001460.
