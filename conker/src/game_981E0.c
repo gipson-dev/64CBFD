@@ -3549,6 +3549,7 @@ s32 func_1505D024(struct127 *, s32, u16, s32);
 /* Used by the Training Gargoyle at animation frame 106. */
 /* Animation command 0x88 releases the carried object and sets its heading. */
 void func_15073A50(void) {
+    s32 releaseCommand;
     u8 slot = D_800D154C->unk124;
     struct127 *item = &D_800CC2D0[slot];
 
@@ -3556,7 +3557,8 @@ void func_15073A50(void) {
         u32 payload = D_800D1580;
         D_800D154C->unk13C = 0;
         item->immune = 0;
-        func_1505D024(item, D_800D1580 & 0x00FF00FF, 0, D_800C3E78);
+        releaseCommand = D_800D1580 & 0x00FF00FF;
+        func_1505D024(item, releaseCommand, 0, D_800C3E78);
         item->unk1CC = D_8009A0D8;
         if (payload & 0x40000000) {
             item->unk1CC = D_800D154C->y_position;
@@ -3565,7 +3567,7 @@ void func_15073A50(void) {
         item->unk76 = D_800D154C->unk7A + payload;
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_15073B38.s. */
+
 typedef struct {
     u8 pad[0xA8];
     f32 value;
@@ -3580,7 +3582,7 @@ void func_15073B38(void) {
     ((GameAttachedPackedState *)D_800D154C->unk31C)->value = value;
     mode = (f32)((D_800D1580 >> 16) & 0xFF);
     ((GameAttachedPackedState *)D_800D154C->unk31C)->mode = (u8)mode;
-    ((GameAttachedPackedState *)D_800D154C->unk31C)->flags = (u8)(D_800D1580 >> 24);
+    ((GameAttachedPackedState *)D_800D154C->unk31C)->flags = (u16)(D_800D1580 >> 24);
 }
 void func_15073C28(void) {
     func_1507F640();

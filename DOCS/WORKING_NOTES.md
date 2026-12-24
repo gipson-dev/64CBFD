@@ -1,5 +1,9 @@
 # Working Notes
 
+## Animation callback guard reduction - 2026-12-23
+
+[Note 3931](WORKING_NOTES/3931-game-animation-guard-reduction-20261223.md) removes all four guards from func_15073B38 and four of six from func_15073A50. The remaining 96,138 guards preserve all 5,875 linked matches and the US ROM identity.
+
 ## Projectile release interface - 2026-12-23
 
 [Note 3930](WORKING_NOTES/3930-game-projectile-release-abi-20261223.md) records both direct calls and animation event 155 for func_15073FA0. All 768 cases passed per image. The C candidate is eight words over the retail slot. The assembly body and matching totals are unchanged.
