@@ -1,5 +1,9 @@
 # Update Log
 
+## Script counter command - 2026-12-24
+
+[Note 4104](WORKING_NOTES/4104-script-counter-20261224.md) records the guarded C match for func_15079B30. Game reached 5,245 of 5,330 conversions. All 5,918 converted slots and the complete US ROM match. The remaining open Game frame review is func_15001460.
+
 ## Script cursor paths - 2026-12-24
 
 [Note 4103](WORKING_NOTES/4103-script-cursors-20261224.md) checks 2,410 cursor positions across nine actor resources. The modeled jumps avoid all nine embedded counter operands. Keep the stack fallback checks for the private func_15079B30 candidate.

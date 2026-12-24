@@ -152,6 +152,96 @@ def execute(image):
     return results
 
 
+def native(source):
+    import subprocess
+    import tempfile
+
+    start = source.index("void func_15079B30(void) {")
+    body = source[start:source.index("\n}", start)+2]
+    harness = r"""
+#include <ultra64.h>
+#include "variables.h"
+
+struct127 D_800CC2D0[26], *D_800D154C;
+u8 D_800C3E78, D_800D1890, D_800D1891, D_800D1892, D_800D1893;
+s16 D_800CC264 = -9;
+s32 D_800BE9E4 = 5;
+static int lookups, heading;
+#define CHECK(expr) do { if (!(expr)) __builtin_trap(); } while (0)
+s32 func_15083FB0(u8 id) { return id == 0 ? 2 : -1; }
+s32 func_1507BB28(s32 unused, s32 id) {
+    CHECK(unused == 0 && id == 254 && D_800C3E78 == 2 && D_800D154C == &D_800CC2D0[2]);
+    lookups++;
+    return 0x12345678;
+}
+u16 func_15079A98(s32 id) { return id == 3 ? 10 : heading; }
+""" + body + r"""
+void _start(void) {
+    struct127 *actor = &D_800CC2D0[1], *other = &D_800CC2D0[2];
+    const u32 change[] = {254, -1, 5, 1, -5, 9, -9, 0};
+    int source, field, op, i;
+    CHECK(sizeof(struct127) == 812);
+    D_800D154C = actor;
+    D_800C3E78 = 1;
+    D_800D1890 = 254;
+    for (source = 0; source <= 3; ++source) {
+        D_800D1891 = source;
+        for (field = 0; field < 256; ++field) {
+            if (field >= 4 && field <= 11) continue;
+            D_800D1892 = field;
+            for (op = 0; op < 8; ++op) {
+                D_800D1893 = op;
+                for (i = 1; i <= 2; ++i) {
+                    struct127 *p = &D_800CC2D0[i];
+                    p->unk2E4 = p->unk2E8 = p->unk2EC = 0;
+                }
+                func_15079B30();
+                for (i = 1; i <= 2; ++i) {
+                    struct127 *p = &D_800CC2D0[i];
+                    u32 result = (source < 2 ? i == 1 : source == 2 && i == 2) ? change[op] : 0;
+                    CHECK((u32)p->unk2E4 == (field == 1 ? result : 0));
+                    CHECK((u32)p->unk2E8 == (field == 2 ? result : 0));
+                    CHECK((u32)p->unk2EC == (field == 3 ? result : 0));
+                }
+            }
+        }
+    }
+    D_800D1891 = 2;
+    D_800D1893 = 3;
+    actor->unk222 = 3;
+    actor->unk23D = 7;
+    for (heading = 9; heading <= 11; ++heading) {
+        other->unk232 = 0;
+        other->unk21C = 123;
+        other->unkB8 = 1;
+        actor->unk221 = 0;
+        for (field = 4; field <= 11; ++field) {
+            D_800D1892 = field;
+            func_15079B30();
+            CHECK(D_800D154C == actor && D_800C3E78 == 1);
+        }
+        CHECK(lookups == heading-8 && other->unk232 == 254);
+        CHECK((u32)other->unk218 == 0x12345678 && other->unk21C == 0);
+        CHECK(other->padC8 == 0x437E0000 && other->unkB8 == 0);
+        CHECK(actor->unk221 == (heading < 10 ? -2 : 0));
+        CHECK(actor->unk244 == 0x3FE && actor->unk236 == 5 && actor->pad22A == 254);
+    }
+    __asm__ volatile("int $0x80" :: "a"(1), "b"(0));
+}
+"""
+    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+        src, exe = Path(tmp)/"native.c", Path(tmp)/"native"
+        src.write_text(harness)
+        for opt in ("-O0", "-O2", "-O3"):
+            subprocess.run(["gcc", "-m32", opt, "-ffreestanding", "-nostdlib", "-static",
+                            "-fno-pie", "-fno-stack-protector", "-Iinclude", "-Iinclude/2.0L",
+                            "-Iinclude/2.0L/PR", "-Iinclude/libc", "-D_LANGUAGE_C",
+                            "-D_MIPS_SZLONG=32", "-fsanitize=undefined",
+                            "-fsanitize-undefined-trap-on-error", src, "-o", exe], cwd=GAME, check=True)
+            subprocess.run([exe], check=True)
+    print("SDK32 counter, invalid selector and special-field checks passed at O0/O2/O3")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable Python assertions")
@@ -159,3 +249,4 @@ if __name__ == "__main__":
     assert len(retail) == 240
     assert execute((GAME / "build/conker.us.bin").read_bytes()) == retail
     print("240 cases per image, 17 distinct switch destinations, stack reuse reproduced")
+    native((GAME / "src/game_A28B0.c").read_text())

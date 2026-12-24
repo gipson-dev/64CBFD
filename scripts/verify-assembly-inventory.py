@@ -28,7 +28,6 @@ RETAINED_FRAMES = {
 
 REVIEW = {
     "func_15001460": "stack-dependent triangle bounds across display lists (Note 3965)",
-    "func_15079B30": "script field fallback reuses the previous stack destination (Note 3960)",
 }
 WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")
 

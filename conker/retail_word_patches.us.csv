@@ -96830,3 +96830,32 @@ game_2DF70,func_15000AD0,0x954,0x3C010000,0x240F0001,R_MIPS_HI16:D_800DBEAC,-,Sc
 game_2DF70,func_15000AD0,0x958,0x24190001,0x3C010000,-,R_MIPS_HI16:D_800DBEAC,Schedule scene flag update,,,false
 game_2DF70,func_15000AD0,0x95C,0x91EE0014,0x932E0014,-,-,Schedule scene flag update,,,false
 game_2DF70,func_15000AD0,0x974,0xA0390000,0xA02F0000,R_MIPS_LO16:D_800DBEAC,R_MIPS_LO16:D_800DBEAC,Schedule scene flag update,,,false
+game_A28B0,func_15079B30,0x010,0x24010001,0x10600003,-,-,Schedule selector branches and current index address with adjusted local displacements,,,false
+game_A28B0,func_15079B30,0x014,0x3C0A0000,0x00601025,R_MIPS_HI16:D_800C3E78,-,Schedule selector branches and current index address with adjusted local displacements,,,false
+game_A28B0,func_15079B30,0x018,0x10600002,0x24010001,-,-,Schedule selector branches and current index address with adjusted local displacements,,,false
+game_A28B0,func_15079B30,0x01C,0x00601025,0x14610004,-,-,Schedule selector branches and current index address with adjusted local displacements,,,false
+game_A28B0,func_15079B30,0x020,0x14610003,0x3C0A0000,-,R_MIPS_HI16:D_800C3E78,Schedule selector branches and current index address with adjusted local displacements,,,false
+game_A28B0,func_15079B30,0x028,0x10000008,0x1000000A,-,-,Schedule selector branches and current index address with adjusted local displacements,,,false
+game_A28B0,func_15079B30,0x04C,0x3C0F0000,0x3C0A0000,R_MIPS_HI16:D_800D1892,R_MIPS_HI16:D_800C3E78,Schedule current index address before field load,,,false
+game_A28B0,func_15079B30,0x050,0x91EF0000,0x254A0000,R_MIPS_LO16:D_800D1892,R_MIPS_LO16:D_800C3E78,Schedule current index address before field load,,,false
+game_A28B0,func_15079B30,0x054,0x3C0A0000,0x3C0F0000,R_MIPS_HI16:D_800C3E78,R_MIPS_HI16:D_800D1892,Schedule current index address before field load,,,false
+game_A28B0,func_15079B30,0x058,0x254A0000,0x91EF0000,R_MIPS_LO16:D_800C3E78,R_MIPS_LO16:D_800D1892,Schedule current index address before field load,,,false
+game_A28B0,func_15079B30,0x15C,0x00036880,0x3C060000,-,R_MIPS_HI16:D_800D154C,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x160,0x01A36823,0x24C60000,-,R_MIPS_LO16:D_800D154C,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x164,0x000D6880,0x00036880,-,-,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x168,0x01A36821,0x01A36823,-,-,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x170,0x01A36823,0x01A36821,-,-,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x178,0x3C060000,0x01A36823,R_MIPS_HI16:D_800D154C,-,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x17C,0x01A36823,0x000D6880,-,-,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x180,0x3C0E0000,0x01A36823,R_MIPS_HI16:D_800CC2D0,-,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x184,0x24C60000,0x3C0E0000,R_MIPS_LO16:D_800D154C,R_MIPS_HI16:D_800CC2D0,Schedule current actor address before subject stride,,,false
+game_A28B0,func_15079B30,0x2EC,0x3C0F0000,0x3C060000,R_MIPS_HI16:D_800D1893,R_MIPS_HI16:D_800D154C,Schedule current actor address before packed operands,,,false
+game_A28B0,func_15079B30,0x2F0,0x91EF0000,0x24C60000,R_MIPS_LO16:D_800D1893,R_MIPS_LO16:D_800D154C,Schedule current actor address before packed operands,,,false
+game_A28B0,func_15079B30,0x2F4,0x3C190000,0x3C0F0000,R_MIPS_HI16:D_800D1890,R_MIPS_HI16:D_800D1893,Schedule current actor address before packed operands,,,false
+game_A28B0,func_15079B30,0x2F8,0x93390000,0x91EF0000,R_MIPS_LO16:D_800D1890,R_MIPS_LO16:D_800D1893,Schedule current actor address before packed operands,,,false
+game_A28B0,func_15079B30,0x2FC,0x3C060000,0x3C190000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D1890,Schedule current actor address before packed operands,,,false
+game_A28B0,func_15079B30,0x300,0x24C60000,0x93390000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D1890,Schedule current actor address before packed operands,,,false
+game_A28B0,func_15079B30,0x06C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009A19C_game,Bind script counter switch to original table,,,false
+game_A28B0,func_15079B30,0x074,0x8C380070,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009A19C_game,Bind script counter switch to original table,,,false
+game_A28B0,func_15079B30,0x0D0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009A1C8_game,Bind script counter switch to original table,,,false
+game_A28B0,func_15079B30,0x0D8,0x8C2D009C,0x8C2D0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009A1C8_game,Bind script counter switch to original table,,,false
