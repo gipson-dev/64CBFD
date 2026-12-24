@@ -1,6 +1,10 @@
 #include <ultra64.h>
 #include "structs.h"
 void func_1516972C(struct102 *);
+void func_15169804(struct102 *);
+void func_15169824(struct102 *);
+void func_151617C4(struct225 *);
+void func_151617E4(struct225 *);
 
 typedef struct {
     u8 retained00[0x0D];
@@ -993,14 +997,15 @@ void func_1518E4A0(u8 *arg0) {
     func_1514EDF0(arg0, *(s32 *) (arg0 + 0x18));
 }
 
-s32 func_1518E4CC(s32 arg0) {
-    func_1518E4A0(arg0);
-    func_15169804(arg0);
+/* Effect type 33 releases its attachment before the common handler. */
+void func_1518E4CC(struct102 *record) {
+    func_1518E4A0((u8 *)record);
+    func_15169804(record);
 }
 
-s32 func_1518E4F8(s32 arg0) {
-    func_1518E4A0(arg0);
-    func_15169824(arg0);
+void func_1518E4F8(struct102 *record) {
+    func_1518E4A0((u8 *)record);
+    func_15169824(record);
 }
 
 /* Initialize flags, choose the kind, and set opaque black RGBA defaults. */
@@ -1793,14 +1798,15 @@ void func_15190454(u8 *arg0) {
     *(s32 *)(temp_v0 + 0x84) = 0;
 }
 
-s32 func_15190464(s32 arg0) {
-    func_15190454(arg0);
-    func_151617C4(arg0);
+/* Record type 37 clears the linked state before forwarding the record. */
+void func_15190464(struct225 *record) {
+    func_15190454((u8 *)record);
+    func_151617C4(record);
 }
 
-s32 func_15190490(s32 arg0) {
-    func_15190454(arg0);
-    func_151617E4(arg0);
+void func_15190490(struct225 *record) {
+    func_15190454((u8 *)record);
+    func_151617E4(record);
 }
 
 // Matched with guarded branch and call-setup scheduling normalization.
@@ -1938,14 +1944,15 @@ void *func_15190770(struct185 *payload, s32 extraBytes, u8 priority, s32 context
     return created;
 }
 
-s32 func_15190840(u8 *arg0) {
-    func_15191400((ActiveResetOwner15191400 *)arg0);
-    func_15169804(arg0);
+/* Effect type 32 resets the active owner before the common handler. */
+void func_15190840(struct102 *record) {
+    func_15191400((ActiveResetOwner15191400 *)record);
+    func_15169804(record);
 }
 
-s32 func_1519086C(u8 *arg0) {
-    func_15191400((ActiveResetOwner15191400 *)arg0);
-    func_15169824(arg0);
+void func_1519086C(struct102 *record) {
+    func_15191400((ActiveResetOwner15191400 *)record);
+    func_15169824(record);
 }
 
 typedef struct {

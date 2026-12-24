@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Effect cleanup callback signatures - 2026-12-24
+
+[Note 4082](WORKING_NOTES/4082-game-effect-cleanup-20261224.md) records six corrected callback signatures and four compiler warnings eliminated. The guard-free count is 4,261 of 5,915 (72.04%). Reaching 75% requires 176 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Actor trail effect matches without guards - 2026-12-24
 
 [Note 4081](WORKING_NOTES/4081-game-actor-trail-effect-20261224.md) records the recovered callback signature and two guards removed from `func_15194794`. The guard-free count is 4,261 of 5,915 (72.04%). Reaching 75% requires 176 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
