@@ -49,7 +49,6 @@ u8 *func_1515D440(void) {
     return temp_v0;
 }
 
-// Matched with guarded frame and local-slot normalization.
 /* The allocator and clear both use the same 0x60-byte record stride. */
 u8 *func_1515D480(s32 count) {
     u8 *records = (u8 *)allocate_memory(count * 0x60, 1, 2, 0);
