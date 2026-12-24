@@ -1,5 +1,9 @@
 # Working Notes
 
+## Animation effect dispatch matches without guards - 2026-12-24
+
+[Note 4061](WORKING_NOTES/4061-game-effect-dispatch-20261224.md) records the removal of the last guard from `func_1506DE84`. The guard-free count rises to 4,227 of 5,915 (71.46%). Reaching 75% requires 210 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Vertex texture scrolling matches without guards - 2026-12-24
 
 [Note 4060](WORKING_NOTES/4060-game-vertex-scroll-20261224.md) records the removal of the last guard from `func_1510C8A8`. The guard-free count rises to 4,226 of 5,915 (71.45%). Reaching 75% requires 211 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

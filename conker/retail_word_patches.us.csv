@@ -94447,7 +94447,7 @@ game_981E0,func_1506CE6C,0x258,0x46066082,0x46066302,-,-,Preserve launch angle r
 game_981E0,func_1506CE6C,0x260,0xE7A20094,0xE7AC0094,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x27C,0x2538FFFF,0x2558FFFF,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x290,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
-game_981E0,func_1506CE6C,0x298,0x8C380084,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506CE6C,0x298,0x8C3800BC,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099CE8_game,Bind launch switch to retail jump table,,,false
 game_981E0,func_1506CE6C,0x2A4,0x24080001,0x24090001,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x2BC,0x44812000,0x44813000,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x2C0,0x46086182,0x46086302,-,-,Preserve launch angle register allocation and local stack offsets,,,false
@@ -94515,7 +94515,6 @@ game_981E0,func_1506CE6C,0x458,0xE7A6001C,0xE7A8001C,-,-,Preserve launch angle r
 game_981E0,func_1506CE6C,0x45C,0xE7A80018,0xE7AA0018,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x460,0xAFAF0020,0xAFAC0020,-,-,Preserve launch angle register allocation and local stack offsets,,,false
 game_981E0,func_1506CE6C,0x468,0xAFB80024,0xAFAD0024,-,-,Preserve launch angle register allocation and local stack offsets,,,false
-game_981E0,func_1506DE84,0x024,0x8C2E00CC,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099D54_game,Rebase existing switch after launch table insertion,,,false
 game_981E0,func_1506C460,0x020,0x3C040000,0x3C040000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x028,0x24844F4C,0x24840000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x0D4,0x2408000B,0x2409000B,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
@@ -94613,7 +94612,7 @@ game_981E0,func_1506C460,0x364,0xAFAF0038,0xAFAA0038,-,-,Preserve projectile con
 game_981E0,func_1506C460,0x368,0x0019C880,0x000B5880,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x36C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099C4C_game,Bind launch switch to retail jump table,,,false
 game_981E0,func_1506C460,0x370,0x00390821,0x002B0821,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x374,0x8C390000,0x8C2B0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099C4C_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506C460,0x374,0x8C390038,0x8C2B0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099C4C_game,Bind launch switch to retail jump table,,,false
 game_981E0,func_1506C460,0x378,0x03200008,0x01600008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x388,0x24080001,0x240C0001,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x38C,0xA2080103,0x2405002A,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
@@ -94817,7 +94816,7 @@ game_981E0,func_1506C460,0x920,0x2F210010,0x2D810010,-,-,Preserve projectile con
 game_981E0,func_1506C460,0x928,0x0019C880,0x000C6080,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x92C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099C98_game,Bind launch switch to retail jump table,,,false
 game_981E0,func_1506C460,0x930,0x00390821,0x002C0821,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-game_981E0,func_1506C460,0x934,0x8C390044,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099C98_game,Bind launch switch to retail jump table,,,false
+game_981E0,func_1506C460,0x934,0x8C39007C,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099C98_game,Bind launch switch to retail jump table,,,false
 game_981E0,func_1506C460,0x938,0x03200008,0x01800008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x990,0x240807D0,0x240D07D0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x994,0xAFA80010,0xAFAD0010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
