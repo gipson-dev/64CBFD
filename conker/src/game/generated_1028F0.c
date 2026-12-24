@@ -184,13 +184,14 @@ void func_150D596C(struct260 *owner, s32 eventAddress, u8 command) {
             func_1516972C((struct102 *)owner);
         }
     } else if (command == 0x2D) {
-        u8 *current = link->owner;
-        if (current == event->before) {
+        u8 *first;
+
+        if (link->owner == (first = event->before)) {
             link->owner = event->after;
             /* Read the identity after the pointer store; packet/link may overlap. */
             link->identity = event->after_identity;
-        } else if (current == event->after) {
-            link->owner = event->before;
+        } else if (link->owner == event->after) {
+            link->owner = first;
             link->identity = event->before_identity;
         }
     }

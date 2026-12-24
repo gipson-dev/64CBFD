@@ -286,6 +286,15 @@ typedef struct {
     u8 key;
 } AttachmentIdentityF2820;
 
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    s32 first, second;
+    u8 firstKey, secondKey;
+} IdentitySwap;
+
 /* Release a matching attachment or retarget its saved identity and key. */
 void func_150C5D0C(u8 *owner, s32 eventAddress, u8 command) {
     AttachmentIdentityF2820 *state = (AttachmentIdentityF2820 *)(owner + 0xC8);
@@ -297,14 +306,15 @@ void func_150C5D0C(u8 *owner, s32 eventAddress, u8 command) {
             func_1516972C((struct102 *)owner);
         }
     } else if (code == 0x2D) {
-        s32 current = state->value;
-        s32 first = *(s32 *)event;
-        if (first == current) {
-            state->value = *(s32 *)(event + 4);
-            state->key = event[9];
-        } else if (*(s32 *)(event + 4) == current) {
+        const IdentitySwap *swap = (const IdentitySwap *)event;
+        s32 first;
+
+        if (state->value == (first = swap->first)) {
+            state->value = swap->second;
+            state->key = swap->secondKey;
+        } else if (state->value == swap->second) {
             state->value = first;
-            state->key = event[8];
+            state->key = swap->firstKey;
         }
     }
 }

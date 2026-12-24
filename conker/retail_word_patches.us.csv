@@ -23271,11 +23271,6 @@ generated_1D92F0,func_151AE590,0x0A8,0x00000000,0x03E00008,-,-,"Derive four-head
 generated_1A89B0,func_1517CFC4,0x02C,0x26100000,0x26520000,R_MIPS_LO16:D_800DDA90,R_MIPS_LO16:D_800DD478,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_1A89B0,func_1517CFC4,0x030,0x26520000,0x26940000,R_MIPS_LO16:D_800DD478,R_MIPS_LO16:D_8003809C,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_1A89B0,func_1517CFC4,0x034,0x26940000,0x26100000,R_MIPS_LO16:D_8003809C,R_MIPS_LO16:D_800DDA90,"Cycle independent pending-drain destination, scratch and source address setup",,,false
-generated_F2820,func_150C5D0C,0x060,0x8C430000,0x8C440000,-,-,Derive closed attachment identity register roles and commutative comparison operands,,,false
-generated_F2820,func_150C5D0C,0x064,0x8CA40000,0x8CA30000,-,-,Derive closed attachment identity register roles and commutative comparison operands,,,false
-generated_F2820,func_150C5D0C,0x068,0x54830007,0x54640007,-,-,Derive closed attachment identity register roles and commutative comparison operands,,,false
-generated_F2820,func_150C5D0C,0x088,0x546B0005,0x55640005,-,-,Derive closed attachment identity register roles and commutative comparison operands,,,false
-generated_F2820,func_150C5D0C,0x090,0xAC440000,0xAC430000,-,-,Derive closed attachment identity register roles and commutative comparison operands,,,false
 generated_1CC440,func_151A1E34,0x078,0x03030019,0x00780019,-,-,Derive commutative unsigned lifetime multiply operand order,,,false
 generated_1CC440,func_151A1E34,0x09C,0x01230019,0x00690019,-,-,Derive commutative unsigned lifetime multiply operand order,,,false
 generated_1CA420,func_1519E818,0x024,0x8C430000,0x8C4F0000,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
@@ -23529,10 +23524,6 @@ generated_C9EC0,func_1509CBD4,0x070,0x012A5804,0x014B6004,-,-,Normalize closed b
 generated_C9EC0,func_1509CBD4,0x074,0x010B6024,0x01896824,-,-,Normalize closed bitmap-check scratch allocation and commutative operands,,,false
 generated_C9EC0,func_1509CBD4,0x078,0x11800003,0x11A00003,-,-,Normalize closed bitmap-check scratch allocation and commutative operands,,,false
 generated_C9EC0,func_1509CBD4,0x098,0x1613FFEC,0x1670FFEC,-,-,Normalize symmetric loop sentinel comparison operand order,,,false
-generated_1028F0,func_150D596C,0x074,0x8C430000,0x8C440000,-,-,Normalize closed owner/event pointer register exchange and symmetric comparison,,,false
-generated_1028F0,func_150D596C,0x078,0x8CA40000,0x8CA30000,-,-,Normalize closed owner/event pointer register exchange and symmetric comparison,,,false
-generated_1028F0,func_150D596C,0x09C,0x546A0005,0x55440005,-,-,Normalize closed owner/event pointer register exchange and symmetric comparison,,,false
-generated_1028F0,func_150D596C,0x0A4,0xAC440000,0xAC430000,-,-,Normalize closed owner/event pointer register exchange and symmetric comparison,,,false
 generated_F2820,func_150C5370,0x040,0x1000001A,0x1000001B,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
 generated_F2820,func_150C5370,0x060,0x27A40020,0xC4640018,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
 generated_F2820,func_150C5370,0x064,0xC4640018,0xC4660024,-,-,Normalize type46 distance record independent schedule and saved result register,,,false

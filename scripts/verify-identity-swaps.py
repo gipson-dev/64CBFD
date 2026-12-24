@@ -1,4 +1,4 @@
-"""Check the seventeen owner identity handlers against their US slots and record layouts."""
+"""Check the nineteen owner identity handlers against their US slots and record layouts."""
 import csv
 import itertools
 from pathlib import Path
@@ -24,6 +24,8 @@ from tools.tests.test_game_row_destination_fill import START
 GAME = ROOT / 'conker'
 # Unit, entry, table slot, raw words, slot bytes, release commands
 HANDLERS = [
+    ('1028F0', 0x150D596C, 40, 48, 192, (0, 3, 0x2F)),
+    ('F2820', 0x150C5D0C, 1, 43, 180, (0,)),
     ('1028F0', 0x150D7068, 9, 43, 184, (0,)),
     ('11C2B0', 0x150F1020, 10, 45, 180, (0, 0x43)),
     ('1DD500', 0x151B19A4, 15, 45, 180, (0, 0x13)),
@@ -47,6 +49,7 @@ HANDLERS = [
 # Dispatcher, extent, registry VA and ROM offsets, length, selector and link offsets
 ACTOR_DISPATCH = (0x15131C2C, 88, 0x80089878, 0x22E338, 14, 0x75, 0xA8)
 EMBEDDED = {
+    0x150C5D0C: (0x150C5CC4, 72, 0x800887C8, 0x22D288, 2, 0x38, 0xC8),
     0x150D7068: ACTOR_DISPATCH,
     0x150F1020: ACTOR_DISPATCH,
     0x150CE694: (0x15160090, 72, 0x8008B0E4, 0x22FBA4, 3, 0x14, 0x18),
@@ -56,7 +59,7 @@ EMBEDDED = {
 
 
 def guest(rom, elf, entry, code, slot, releases):
-    bound = len(releases) == 3
+    bound = entry in (0x15198054, 0x1519986C)
     parent, length, table, start, count = (
         (0x15147D1C, 72, 0x8008A390, 0x22EE50, 20) if bound else
         (0x15149434, 92, 0x8008A8D8, 0x22F398, 74))
@@ -77,7 +80,9 @@ def guest(rom, elf, entry, code, slot, releases):
     assert struct.unpack_from('>I', rom, start+slot*4)[0] == entry
     assert rom.count(struct.pack('>I', entry)) == 1
     assert struct.pack('>I', 0x0C000000 | ((entry >> 2) & 0x3FFFFFF)) not in rom
-    for cmd, match in itertools.product(range(256), range(4)):
+    cases = itertools.product(range(256), range(4), (False,))
+    overlaps = itertools.product((45,), range(4), (True,))
+    for cmd, match, overlap in itertools.chain(cases, overlaps):
         buf = bytearray(range(256))*3
         if bound:
             struct.pack_into('>I', buf, 0x20, slot)
@@ -93,13 +98,25 @@ def guest(rom, elf, entry, code, slot, releases):
         post = entry == 0x150F088C and cmd in (0x22, 0x24, 0x25) and match == 0
         if post:
             buf[512] = slot
+        # Overlap the two companion bytes with the destination word. A swap
+        # must read its companion after the word has been overwritten.
+        if overlap:
+            # Two layouts place the selector inside the overlapping event.
+            # Keep that high byte intact for both matching and distinct keys.
+            if word-8 <= selector < word:
+                assert selector in (word-8, word-4)
+                first = (slot << 24) | (0 if match & 1 else 1)
+                second = (slot << 24) | (0 if match & 2 else 2)
+                struct.pack_into('>I', buf, word, slot << 24)
+            struct.pack_into('>II', buf, word-8, first, second)
         cpu.mem_write(data, bytes(buf))
-        for register, value in [(reg.UC_MIPS_REG_A0, data), (reg.UC_MIPS_REG_A1, packet),
+        for register, value in [(reg.UC_MIPS_REG_A0, data), (reg.UC_MIPS_REG_A1, data+word-8 if overlap else packet),
                                 (reg.UC_MIPS_REG_A2, cmd | 0xAB000000),
                                 (reg.UC_MIPS_REG_SP, stack), (reg.UC_MIPS_REG_RA, end)]:
             cpu.reg_write(register, value)
         if cmd == 45 and match:
-            struct.pack_into('>IB', buf, word, second if match & 1 else first, 255 if match & 1 else 0)
+            struct.pack_into('>I', buf, word, second if match & 1 else first)
+            buf[word+4] = buf[(word if overlap else 520) + (match & 1)]
         # The release layout uses byte 4 of the packet as the identity.
         if post and cmd != 0x22:
             buf[0x169] = 255 if cmd == 0x24 else 2
@@ -169,6 +186,7 @@ void func_151993B4(void *p) { ++calls; }
              'FC5F0': ('LinkStateFC5F0', 'LinkSwap'), 'E2880': ('OwnerReference', 'LinkSwap'),
              '1C2C60': ('BoundObjectReference', 'ReferenceSwap')}
     special = {
+        'func_150C5D0C': ('AttachmentIdentityF2820', 'IdentitySwap'),
         'func_150F1020': ('IdentityEvent11C2B0', 'IdentitySwap'),
         'func_151B19A4': ('OwnerIdentity1DD500', 'OwnerIdentityEvent1DD500'),
         'func_151B1FAC': ('RecordIdentity1DD500', 'IdentitySwap'),
@@ -216,7 +234,7 @@ def verify(tmp):
         assert code.ljust(size, b'\0') == elf[at:at+size] == rom[start:start+size]
         guest(rom, elf, entry, code, slot, releases)
         native(tmp, source, name, key, releases)
-        print(name, '1024 dispatcher cases and 3 x 1024 native cases passed', flush=True)
+        print(name, '1028 dispatcher cases and 3 x 1024 native cases passed', flush=True)
 
 
 if __name__ == '__main__':
