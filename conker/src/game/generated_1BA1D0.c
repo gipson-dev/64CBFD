@@ -2222,11 +2222,11 @@ finish:
 
 /* Advance two phase bytes and ease the planar position toward their sampled offsets. */
 s32 func_15190F9C(u8 *state) {
-    u8 *parameters = state;
-    f32 firstSample;
     f32 secondSample;
     f32 firstCurrent;
+    f32 firstSample;
     f32 secondCurrent;
+    u8 *parameters = state;
 
     state[0x131] += (s32)*(s8 *)(state + 0x133) * (u32)D_800BE9E4;
     state[0x132] += (s32)*(s8 *)(state + 0x134) * (u32)D_800BE9E4;
@@ -2236,12 +2236,12 @@ s32 func_15190F9C(u8 *state) {
 
     firstCurrent = *(f32 *)(state + 0x2C);
     secondCurrent = *(f32 *)(state + 0x30);
-    *(f32 *)(state + 0x2C) =
-        ((*(f32 *)(parameters + 0x30) * firstSample +
-          *(f32 *)(parameters + 0x28)) - firstCurrent) * 0.5f + firstCurrent;
-    *(f32 *)(state + 0x30) =
-        ((*(f32 *)(parameters + 0x34) * secondSample +
-          *(f32 *)(parameters + 0x2C)) - secondCurrent) * 0.5f + secondCurrent;
+    *(f32 *)(state + 0x2C) +=
+        ((*(f32 *)(parameters + 0x28) + *(f32 *)(parameters + 0x30) * firstSample)
+         - firstCurrent) * 0.5f;
+    *(f32 *)(state + 0x30) +=
+        ((*(f32 *)(parameters + 0x2C) + *(f32 *)(parameters + 0x34) * secondSample)
+         - secondCurrent) * 0.5f;
     return 1;
 }
 

@@ -1,5 +1,9 @@
 # Update Log
 
+## Two phase-driven position callbacks match directly - 2026-12-24
+
+[Note 3996](WORKING_NOTES/3996-game-phase-position-callbacks-20261224.md) records the removal of all 18 guards from `func_15190F9C` and `func_151B1828`. There are now 4,126 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Script command 39 event pair matches directly - 2026-12-24
 
 [Note 3995](WORKING_NOTES/3995-game-script-event-pair-20261224.md) records the removal of all 11 guards from `func_150F9720`. There are now 4,124 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
