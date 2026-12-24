@@ -78,8 +78,8 @@ extern s32 D_800E08F0;
 extern u8 D_800A8A9C[];
 extern u8 *D_800E0900[];
 extern s32 D_800BE9E4;
-extern s32 (*D_8008F898[])(u8 *arg0);
-extern s32 (*D_8008F88C[])(u8 *arg0);
+extern void (*D_8008F898[])(u8 *arg0);
+extern void (*D_8008F88C[])(u8 *arg0);
 extern s32 (*D_8008F8C0[])(u8 *arg0);
 extern s32 (*D_8008F8B4[])(u8 *arg0);
 
@@ -506,34 +506,30 @@ void func_15196318(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-/* Note 320: guarded words preserve retail's pointer and selector registers. */
-s32 func_15196330(u8 *arg0) {
-    u8 *temp_v0 = *(u8 **) (arg0 + 0x98);
-    s8 temp_v1 = *(s8 *) (temp_v0 + 0x65);
+/* Keep the original record, but read the second selector after the first callback. */
+void func_15196330(u8 *owner) {
+    s8 *record = (s8 *)*(u8 **)(owner + 0x98);
 
-    if (temp_v1 != -1) {
-        D_8008F898[temp_v1](arg0);
+    if (record[0x65] != -1) {
+        D_8008F898[record[0x65]](owner);
     }
-    temp_v1 = *(s8 *) (temp_v0 + 0x62);
-    if (temp_v1 != -1) {
-        D_8008F88C[temp_v1](arg0);
+    if (record[0x62] != -1) {
+        D_8008F88C[record[0x62]](owner);
     }
-    func_151478F4(arg0);
+    func_151478F4(owner);
 }
 
-/* Note 321: guarded words preserve retail's pointer and selector registers. */
-s32 func_151963B4(u8 *arg0) {
-    u8 *temp_v0 = *(u8 **) (arg0 + 0x98);
-    s8 temp_v1 = *(s8 *) (temp_v0 + 0x65);
+/* Keep the original record, but read the second selector after the first callback. */
+void func_151963B4(u8 *owner) {
+    s8 *record = (s8 *)*(u8 **)(owner + 0x98);
 
-    if (temp_v1 != -1) {
-        D_8008F898[temp_v1](arg0);
+    if (record[0x65] != -1) {
+        D_8008F898[record[0x65]](owner);
     }
-    temp_v1 = *(s8 *) (temp_v0 + 0x62);
-    if (temp_v1 != -1) {
-        D_8008F88C[temp_v1](arg0);
+    if (record[0x62] != -1) {
+        D_8008F88C[record[0x62]](owner);
     }
-    func_15147928(arg0);
+    func_15147928(owner);
 }
 
 typedef struct { f32 axis[3]; } EffectPoint15196438;
@@ -1742,17 +1738,17 @@ void func_151993B4(u8 *arg0) {
     *(temp_v0 + 6) |= 4;
 }
 
-/* Note 390: guards preserve the object-ID register in these structural twins. */
-void func_151993E4(u8 *arg0) {
-    u8 *outer = *(u8 **) (arg0 + 0x98);
+/* Setup clears the first matching object's flag. Cleanup sets it again. */
+void func_151993E4(u8 *owner) {
+    u8 *outer = *(u8 **) (owner + 0x98);
     u8 *object = *(u8 **) outer;
     s32 index = 0;
     s32 found = 0;
-    u8 object_id = object[0x3B];
+    s32 objectId = object[0x3B];
     u8 *id = D_800A8A9C;
 
     do {
-        if (object_id == *id) {
+        if (objectId == *id) {
             found = 1;
         } else {
             index++;
@@ -1765,16 +1761,16 @@ void func_151993E4(u8 *arg0) {
     }
 }
 
-void func_1519944C(u8 *arg0) {
-    u8 *outer = *(u8 **) (arg0 + 0x98);
+void func_1519944C(u8 *owner) {
+    u8 *outer = *(u8 **) (owner + 0x98);
     u8 *object = *(u8 **) outer;
     s32 index = 0;
     s32 found = 0;
-    u8 object_id = object[0x3B];
+    s32 objectId = object[0x3B];
     u8 *id = D_800A8A9C;
 
     do {
-        if (object_id == *id) {
+        if (objectId == *id) {
             found = 1;
         } else {
             index++;
@@ -2829,16 +2825,17 @@ void func_1519BE1C(KinematicVector *position, KinematicVector *velocity,
     position->z += saved.z * timestep;
 }
 
-void func_1519BEB8(u8 *arg0) {
-    u8 *outer = *(u8 **) (arg0 + 0x98);
+/* The second preset family uses the same six object IDs. */
+void func_1519BEB8(u8 *owner) {
+    u8 *outer = *(u8 **) (owner + 0x98);
     u8 *object = *(u8 **) outer;
     s32 index = 0;
     s32 found = 0;
-    u8 object_id = object[0x3B];
+    s32 objectId = object[0x3B];
     u8 *id = D_800A8A9C;
 
     do {
-        if (object_id == *id) {
+        if (objectId == *id) {
             found = 1;
         } else {
             index++;
@@ -2851,16 +2848,16 @@ void func_1519BEB8(u8 *arg0) {
     }
 }
 
-void func_1519BF20(u8 *arg0) {
-    u8 *outer = *(u8 **) (arg0 + 0x98);
+void func_1519BF20(u8 *owner) {
+    u8 *outer = *(u8 **) (owner + 0x98);
     u8 *object = *(u8 **) outer;
     s32 index = 0;
     s32 found = 0;
-    u8 object_id = object[0x3B];
+    s32 objectId = object[0x3B];
     u8 *id = D_800A8A9C;
 
     do {
-        if (object_id == *id) {
+        if (objectId == *id) {
             found = 1;
         } else {
             index++;

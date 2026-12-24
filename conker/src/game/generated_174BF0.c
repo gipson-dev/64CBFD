@@ -1,6 +1,6 @@
 #include <ultra64.h>
-extern void (*D_8008A340[])();
-extern void (*D_8008A2F0[])();
+extern void (*D_8008A340[])(u8 *);
+extern void (*D_8008A2F0[])(u8 *);
 extern void (*D_8008A390[])();
 extern s32 D_80082FA0;
 void func_100043B4(s32 *, u32);
@@ -132,7 +132,7 @@ void func_151479E0(u8 *arg0) {
     } else if (idx >= 0x14) {
         idx = 0;
     }
-    D_8008A2F0[idx]();
+    D_8008A2F0[idx](arg0);
 }
 
 void func_15147A30(u8 *arg0) {
@@ -143,7 +143,7 @@ void func_15147A30(u8 *arg0) {
     } else if (idx >= 0x14) {
         idx = 0;
     }
-    D_8008A340[idx]();
+    D_8008A340[idx](arg0);
 }
 
 u8 *func_15147A80(void *request, s32 payloadBytes, s32 entryBytes,
