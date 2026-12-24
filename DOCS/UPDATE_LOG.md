@@ -1,5 +1,9 @@
 # Update Log
 
+## Display state update matches without guards - 2026-12-24
+
+[Note 4064](WORKING_NOTES/4064-game-display-state-20261224.md) records the removal of the last guard from `func_15179008`. The guard-free count rises to 4,231 of 5,915 (71.53%). Reaching 75% requires 206 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Seven Game constant pools use object-level bindings - 2026-12-24
 
 [Note 4063](WORKING_NOTES/4063-game-pool-bindings-20261224.md) records 34 fewer relocation guards across seven objects. `func_1500E738` and `func_1518B2A8` now match without guards. The guard-free count rises to 4,230 of 5,915 (71.51%). Reaching 75% requires 207 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

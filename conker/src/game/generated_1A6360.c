@@ -72,6 +72,7 @@ void func_15179008(s32 player) {
     s32 i, mode;
     s32 capacity = 300;
     s32 timer;
+    s32 startMode = 4;
 
     timer = D_800DD432;
     timer -= D_800BE9E4;
@@ -89,7 +90,7 @@ void func_15179008(s32 player) {
         case 0:
             mode = D_800DD434;
             if (mode) {
-                if (mode == 4 || D_800DD444 >= 600) {
+                if (startMode == mode || D_800DD444 >= 600) {
                     D_800DD440 = allocate_memory(capacity * sizeof(*D_800DD440), 1, 0, 0);
                     /* Retail clears all 300 pointers before testing the allocation. */
                     i = 0;
