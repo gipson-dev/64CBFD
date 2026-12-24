@@ -59,10 +59,11 @@ GENERATED_SLICE_ASM_FILES := $(foreach file,$(ALL_GENERATED_SLICE_C_FILES),\
 
 S_FILES   = $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.s))
 S_FILES   := $(filter-out $(GENERATED_SLICE_ASM_FILES),$(S_FILES))
-# These units contribute to the existing 176A00 slice, with no standalone link slots.
+# Literal units contribute to existing slices and have no standalone link slots.
 RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
-C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c
+C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -220,7 +221,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A5440.c.o: RETAIL_RODATA_SYMBOL := D_800
 # The six-point constants bind separately. Burst constants begin at pool offset 0x0C.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o: RETAIL_RODATA_SYMBOL := D_800A2170
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10C170.c.o: RETAIL_RODATA_SYMBOL := D_800A0F04
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: RETAIL_RODATA_SYMBOL := D_8009FEE8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: RETAIL_RODATA_SYMBOL := D_8009FEFC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: private RETAIL_LITERAL_UNITS := actor_side_particle
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: private RETAIL_LITERAL_actor_side_particle := D_8009FEE4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: $(SRC_DIR)/game/actor_side_particle.c include/game/actor_emitter.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E0560.c.o: RETAIL_RODATA_SYMBOL := D_800AA3B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_108E90.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A0C40_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009FD00_game
@@ -320,6 +324,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_173D40.c.o: RETAIL_RODATA_SYMBOL := jtbl_
 # Transition burst uses its six existing retail motion constants.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FA360.c.o: RETAIL_RODATA_SYMBOL := D_800A0760
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: RETAIL_RODATA_SYMBOL := D_800A0860
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: private RETAIL_LITERAL_UNITS := surface_emitter
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: private RETAIL_LITERAL_surface_emitter := D_800A0848
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_FC5F0.c.o: $(SRC_DIR)/game/surface_emitter.c
 # Table debris emits its original three motion literals at one fixed anchor.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: RETAIL_RODATA_SYMBOL := D_800A6FA4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1AC2F0.c.o: RETAIL_RODATA_SYMBOL := D_800A7280

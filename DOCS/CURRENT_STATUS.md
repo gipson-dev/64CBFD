@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor and surface emitters match without guards - 2026-12-24
+
+[Note 4074](WORKING_NOTES/4074-game-emitter-pools-20261224.md) records the removal of 18 guards from `func_150BCBBC` and `func_150CF140` by compiling their constant pools separately. The guard-free count rises to 4,249 of 5,915 (71.83%). Reaching 75% requires 188 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Radial spray and effect payload match without guards - 2026-12-24
 
 [Note 4073](WORKING_NOTES/4073-game-effect-pools-20261224.md) records the removal of 38 guards from `func_1514B034` and `func_1514B8E4` by compiling their constant pools separately. The guard-free count rises to 4,247 of 5,915 (71.80%). Reaching 75% requires 190 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
