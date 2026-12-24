@@ -20,17 +20,17 @@ s32 func_150ADA20(void);
 
 /* Build the sprite and retain the live O32 actor argument home across helpers. */
 void func_15193390(u8 *volatile actor) {
-    SeedSpriteDescriptor descriptor;
     SeedSpriteInput *cursor;
+    SeedSpriteDescriptor descriptor;
     s16 height;
     bzero(&descriptor, sizeof(descriptor));
     cursor = (SeedSpriteInput *)(actor + 0x28);
     height = cursor->height;
-    if (D_800A81B0 == (f32)height) {
+    if (D_800A81B0 != (f32)height) {
+        descriptor.height = height;
+    } else {
         descriptor.height = (s32)((f32)cursor->y - 200.0f);
         cursor->variant = 0;
-    } else {
-        descriptor.height = height;
     }
     descriptor.x = cursor->x;
     descriptor.y = cursor->y;

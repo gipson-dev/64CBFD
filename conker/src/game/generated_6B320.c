@@ -422,25 +422,22 @@ s32 func_1503EEC0(s32 index) {
     }
 }
 
-s32 func_1503EF4C(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_1503EF4C(s32 table, s32 index, s32 slot) {
     s32 *base;
     s32 *entry;
-    s32 first;
     s32 entry_offset;
     s32 mask_offset;
 
-    base = D_8008446C[arg0];
-    entry_offset = arg1 * 8;
-    mask_offset = arg2 * 0x10;
+    base = D_8008446C[table];
+    entry_offset = index * 8;
+    mask_offset = slot * 0x10;
     entry = (s32 *) ((u8 *) base + entry_offset);
-    first = entry[0];
 
-    if (first == 0 ||
-            (*(s32 *) (D_800C6664 + mask_offset) & first) != 0) {
-        s32 second = entry[1];
+    if (entry[0] == 0 ||
+            (*(s32 *) (D_800C6664 + mask_offset) & entry[0]) != 0) {
 
-        if (second == 0 ||
-                (*(s32 *) (D_800C6668 + mask_offset) & second) != 0) {
+        if (entry[1] == 0 ||
+                (*(s32 *) (D_800C6668 + mask_offset) & entry[1]) != 0) {
             return 1;
         }
     }

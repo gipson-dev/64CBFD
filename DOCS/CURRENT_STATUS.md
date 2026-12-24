@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Animation frame, paired masks, seed sprite and sequence search - 2026-12-24
+
+[Note 4124](WORKING_NOTES/4124-animation-mask-sprite-sequence-20261224.md) removes 50 guards. The count is now 4,351 of 5,919 C functions without retail word guards (73.51%), leaving 89 to reach 75%. The US ROM matches.
+
 ## Position queue, script dependency bits and owner ID checks - 2026-12-24
 
 [Note 4123](WORKING_NOTES/4123-position-dependencies-20261224.md) removes 38 guards. The count is now 4,347 of 5,919 C functions without retail word guards (73.44%), leaving 93 to reach 75%. The US ROM matches.

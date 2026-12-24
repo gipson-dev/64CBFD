@@ -152,19 +152,17 @@ extern s32 D_800C3640[];
 s32 func_15023BB0(u8 *previous, s32 tag, s32 index, SequenceEvent49D30 **output,
                  s32 check_value, s32 value, s32 check4, s32 value4,
                  s32 check5, s32 value5, s32 slot) {
-    SequenceSearchRecord50D80 *base;
     SequenceSearchRecord50D80 *current;
     u32 count;
     s32 time;
     s32 delta;
     s32 offset;
 
-    base = D_800C3688[slot][index];
-    if (base != NULL) {
+    if (D_800C3688[slot][index] != NULL) {
+        time = D_800C3688[slot][index]->value;
+        current = D_800C3688[slot][index] + 4;
+        offset = (s32)((u8 *)current - (u8 *)D_800C3688[slot][index]);
         count = D_800C35D8[slot][index];
-        current = base + 4;
-        offset = (s32)((u8 *)current - (u8 *)base);
-        time = base->value;
         while ((u32)(offset >> 3) < count) {
             delta = current->delta;
             if (delta == 0 && current->tag == 0) {

@@ -202,16 +202,12 @@ void func_1507C324(struct127 *destination, struct127 *source) {
     struct197 *destinationState = destination->unk2D0;
     struct197 *sourceState = source->unk2D0;
     volatile f32 *output;
-    f32 value;
-    f32 limit;
 
     if ((destinationState != NULL) && (sourceState != NULL)) {
         output = &destinationState->unk8;
-        value = sourceState->unk8;
-        limit = destinationState->unk18;
-        *output = value;
-        if ((limit - 1.0f) <= *output) {
-            *output = limit - 1.0f;
+        *output = sourceState->unk8;
+        if ((destinationState->unk18 - 1.0f) <= *output) {
+            *output = destinationState->unk18 - 1.0f;
         }
     }
 }

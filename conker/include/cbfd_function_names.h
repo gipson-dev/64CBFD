@@ -26,4 +26,9 @@
 #define func_1509C120 refreshScriptDependencyBits
 #define func_1519C910 matchesEitherOwnerId
 
+#define func_1507C324 copyClampedAnimationFrame
+#define func_1503EF4C testPairedMaskRequirements
+#define func_15193390 initializeSeedSprite
+#define func_15023BB0 findNextFilteredSequenceEvent
+
 #endif
