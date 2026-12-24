@@ -42,15 +42,6 @@ game_1FFF60,func_151D2F00,0x020,0x93AE0033,0x240F0001,-,-,Normalize independent 
 game_1FFF60,func_151D2F00,0x024,0x240F0001,0xAFAF0014,-,-,Normalize independent homed allocator argument setup schedule,,,false
 game_1FFF60,func_151D2F00,0x028,0xAFAF0014,0x2404003E,-,-,Normalize independent homed allocator argument setup schedule,,,false
 game_1FFF60,func_151D2F00,0x02C,0x2404003E,0x8FA50034,-,-,Normalize independent homed allocator argument setup schedule,,,false
-generated_1E73B0,func_151BD21C,0x01C,0x14C0000D,0x14C0000E,-,-,Adjust event branch for restored return-delay nop,,,false
-generated_1E73B0,func_151BD21C,0x028,0x50EF0006,0x506F0006,-,-,Normalize closed owner snapshot register reuse,,,false
-generated_1E73B0,func_151BD21C,0x038,0x17190016,0x17190017,-,-,Adjust unmatched selector branch for restored return-delay nop,,,false
-generated_1E73B0,func_151BD21C,0x04C,0x03E00008,0xA48A001E,-,-,Restore flag publication before leaf return,,,false
-generated_1E73B0,func_151BD21C,0x050,0xA48A001E,0x03E00008,-,-,Restore leaf return and its independent delay nop,0x00000000,-,false
-generated_1E73B0,func_151BD21C,0x05C,0x8CA40000,0x8CA30000,-,-,Normalize closed event owner register reuse,,,false
-generated_1E73B0,func_151BD21C,0x060,0x54830007,0x54670007,-,-,Normalize closed owner snapshot and event owner comparison,,,false
-generated_1E73B0,func_151BD21C,0x080,0x146D0004,0x15A70004,-,-,Normalize snapshot register reuse and commutative comparison order,,,false
-generated_1E73B0,func_151BD21C,0x088,0xAC440000,0xAC430000,-,-,Normalize closed event owner register reuse,,,false
 generated_1DD500,func_151B1918,0x028,0x24900034,0x2650000C,-,-,Preserve equivalent child-slot address from payload cursor,,,false
 generated_1DD500,func_151B1918,0x044,0x2673000C,0xAE200000,-,-,Normalize independent loop-counter schedule after slot clearing,,,false
 generated_1DD500,func_151B1918,0x050,0x2673000C,0xAE200000,-,-,Normalize independent loop-counter schedule after slot clearing,,,false
@@ -2548,16 +2539,6 @@ generated_142560,func_1511A410,0x070,0x8FAD0010,0x8FAC0010,-,-,Load the second m
 generated_142560,func_1511A410,0x074,0xACCD0000,0xACCC0000,-,-,Store the second match through retail's t4 lifetime,,,false
 game_14FF90,func_151239CC,0x064,0xAFA30018,0xAFA3001C,-,-,Preserve retail's saved-state slot pointer in the top local frame slot,,,false
 game_14FF90,func_151239CC,0x068,0x8FA30018,0x8FA3001C,-,-,Reload the saved-state slot pointer from retail's top local frame slot,,,false
-generated_185560,func_15158B3C,0x010,0x14C10011,0x14C10012,-,-,Retarget the operation branch across retail's unscheduled second-selector store,,,false
-generated_185560,func_15158B3C,0x040,0x17230011,0x17230012,-,-,Retarget the second-record mismatch branch across retail's unscheduled selector store,,,false
-generated_185560,func_15158B3C,0x050,0x03E00008,0xA0880044,-,-,Store the first selector before retail's second-record return,,,false
-generated_185560,func_15158B3C,0x054,0xA0880044,0x03E00008,-,-,Keep retail's second-record return delay slot empty,0x00000000,-,false
-generated_185560,func_15158B3C,0x060,0x8CA90000,0x8CA20000,-,-,Load the zero-operation record pointer through retail's v0 lifetime,,,false
-generated_185560,func_15158B3C,0x064,0x8C8A0040,0x8C890040,-,-,Load the current selection through retail's t1 lifetime,,,false
-generated_185560,func_15158B3C,0x068,0x512A0006,0x50490006,-,-,Compare the zero-operation pointers through retail's register pair,,,false
-generated_185560,func_15158B3C,0x070,0x908B0044,0x908A0044,-,-,Load the current selector through retail's t2 lifetime,,,false
-generated_185560,func_15158B3C,0x074,0x90AC0004,0x90AB0004,-,-,Load the record selector through retail's t3 lifetime,,,false
-generated_185560,func_15158B3C,0x078,0x156C0003,0x154B0003,-,-,Compare selector bytes through retail's register pair,,,false
 generated_1A89B0,func_1517D578,0x000,0xAFA40000,0x44876000,-,-,Move the incoming float before retail's narrow-coordinate sequence,,,false
 generated_1A89B0,func_1517D578,0x004,0x00047400,0x3C070000,-,R_MIPS_HI16:D_8008CEB0,Materialize the retained queue-count address in retail's a3 lifetime,,,false
 generated_1A89B0,func_1517D578,0x008,0xAFA50004,0xAFA40000,-,-,Spill the first coordinate after the retained count address,,,false

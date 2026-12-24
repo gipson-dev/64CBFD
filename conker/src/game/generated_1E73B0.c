@@ -1340,24 +1340,27 @@ u8 *func_151BCA90(u8 *actor, u8 *commands, s16 index) {
 }
 #undef NEXT_TRAIL_PACKET
 
-void func_151BD21C(u8 *arg0, u8 *arg1, u8 arg2) {
-    u8 *target = *(u8 **)(arg0 + 0x98);
+void func_151BD21C(u8 *record, u8 *event, u8 command) {
+    u8 *target = *(u8 **)(record + 0x98);
     s32 owner = *(s32 *)target;
     s32 eventOwner;
 
-    if (arg2 == 0) {
-        if (*(s32 *)target == *(s32 *)arg1 || target[4] == arg1[4]) {
-            arg0[0x30] = 0;
-            *(u16 *)(arg0 + 0x1E) |= 8;
+    if (command == 0) {
+        if (owner != *(s32 *)event && target[4] != event[4]) {
+            goto releaseDone;
         }
-    } else if (arg2 == 0x2D) {
-        eventOwner = *(s32 *)arg1;
-        if (eventOwner == owner) {
-            *(s32 *)target = *(s32 *)(arg1 + 4);
-            target[4] = arg1[9];
-        } else if (*(s32 *)(arg1 + 4) == owner) {
+        record[0x30] = 0;
+        *(u16 *)(record + 0x1E) |= 8;
+    releaseDone:
+        return;
+    } else if (command == 0x2D) {
+        eventOwner = *(s32 *)event;
+        if (eventOwner == *(s32 *)target) {
+            *(s32 *)target = *(s32 *)(event + 4);
+            target[4] = event[9];
+        } else if (*(s32 *)(event + 4) == *(s32 *)target) {
             *(s32 *)target = eventOwner;
-            target[4] = arg1[8];
+            target[4] = event[8];
         }
     }
 }

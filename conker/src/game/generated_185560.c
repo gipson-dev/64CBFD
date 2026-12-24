@@ -388,22 +388,27 @@ s32 func_15158AFC(u8 *arg0) {
 
 void func_15158B3C(Generated185560Selection *selection,
                    Generated185560SelectionPair *pair, u8 operation) {
+    s32 key;
+
     if (operation == 0x2D) {
         if (selection->current == pair->first) {
             selection->current = pair->second;
             selection->selector = pair->second_selector;
             return;
         }
-        if (selection->current == pair->second) {
-            selection->current = pair->first;
-            selection->selector = pair->first_selector;
+        if (selection->current != pair->second) {
+            goto swapDone;
         }
+        selection->current = pair->first;
+        selection->selector = pair->first_selector;
+    swapDone:
         return;
     }
     if (operation != 0) {
         return;
     }
-    if (selection->current != pair->first) {
+    key = pair->first;
+    if (selection->current != key) {
         if (selection->selector != ((u8 *) pair)[4]) {
             return;
         }
