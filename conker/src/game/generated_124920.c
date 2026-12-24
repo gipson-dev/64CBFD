@@ -7,6 +7,7 @@ void *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
 void func_151D3F14(struct17 *, u8, s32);
 
 
+void func_151494E0(s32, u8);
 extern u8 D_800A1C40[][2];
 
 s32 func_150F78B4(u8 *actor);
@@ -416,7 +417,7 @@ void func_150F884C(u8 arg0, s32 arg1) {
     s32 value[2];
 
     value[0] = arg1;
-    func_151494E0(value, 0x3F);
+    func_151494E0((s32)value, 0x3F);
 }
 
 typedef struct {
@@ -701,15 +702,17 @@ void func_150F892C(struct260 *owner) {
 #undef SIDE
 #undef RECORD_COORD
 
-void func_150F9720(u8 arg0) {
-    s64 value;
-    u8 *pair;
+/* Script command 39 reuses the event. Read the second code after dispatch. */
+void func_150F9720(u8 index) {
+    struct {
+        s32 target;
+        u8 code;
+    } value;
 
-    pair = D_800A1C40[arg0];
-    *(s32 *)&value = 0;
-    ((u8 *)&value)[4] = pair[0];
+    value.target = 0;
+    value.code = D_800A1C40[index][0];
     func_151494E0((s32)&value, 0x42);
-    ((u8 *)&value)[4] = pair[1];
+    value.code = D_800A1C40[index][1];
     func_151494E0((s32)&value, 0x42);
 }
 

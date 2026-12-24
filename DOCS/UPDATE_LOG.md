@@ -1,5 +1,9 @@
 # Update Log
 
+## Script command 39 event pair matches directly - 2026-12-24
+
+[Note 3995](WORKING_NOTES/3995-game-script-event-pair-20261224.md) records the removal of all 11 guards from `func_150F9720`. There are now 4,124 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Four-handler effect reset matches directly - 2026-12-24
 
 [Note 3994](WORKING_NOTES/3994-game-effect-reset-broadcast-20261224.md) records the removal of all four guards from `func_151C9ED4`. There are now 4,123 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
