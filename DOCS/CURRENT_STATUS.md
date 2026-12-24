@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Scene pickup update - 2026-12-24
+
+[Note 3978](WORKING_NOTES/3978-game-scene-pickup-20261224.md) records the conversion of func_1511DF6C. All 5,908 converted functions and the US ROM match retail. Remaining assembly includes 95 Game, 47 Init and one Debugger routine.
+
 ## Phase ribbon renderer - 2026-12-24
 
 [Note 3977](WORKING_NOTES/3977-game-phase-ribbon-20261224.md) records the conversion of func_1514803C. All 5,907 converted functions and the US ROM match retail. Remaining assembly includes 96 Game, 47 Init and one Debugger routine.

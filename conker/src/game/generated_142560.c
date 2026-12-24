@@ -3730,7 +3730,151 @@ void func_1511DD98(u8 *record, struct127 *actor) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_142560/func_1511DF6C.s")
+extern f32 D_800A32F0, D_800A32F4, D_800A32F8, D_800A32FC, D_800A3300;
+extern f32 D_800A3304, D_800A3308, D_800A330C, D_800A3310, D_800A3314, D_800A3318;
+u16 *func_1509B570(s32);
+struct126 *func_1503195C(struct127 *, s32, s32);
+void func_151D6970(u8 *, s32);
+
+typedef struct {
+    u16 tiltPhase, liftPhase, stage, pulsePhase;
+    f32 amplitude, size;
+} PickupState1511DF6C;
+
+typedef struct {
+    f32 tilt, spin;
+    u8 reserved08[8];
+    s16 x, y, z, reserved16;
+    f32 lift;
+    u8 reserved1C[16];
+    f32 scale[3];
+    u8 reserved38[0x1C];
+    u16 model;
+    u8 reserved56[0x18];
+    u8 inactive, reserved6F[13];
+    PickupState1511DF6C *state;
+    s32 collector, filter;
+} ScenePickup1511DF6C;
+
+/* Scene action 40. Animate the pickup and let the first eligible actor collect it. */
+void func_1511DF6C(u8 *record) {
+#define PICKUP ((ScenePickup1511DF6C *)record)
+    PickupState1511DF6C *state;
+    struct127 *actor;
+    f32 radius;
+    s32 blocked;
+    u16 height, width, depth;
+    f32 distanceSq, dx, dz;
+    u16 *object;
+    s32 value, exclusion;
+    s32 mode;
+
+    if (!PICKUP->state) {
+        state = PICKUP->state =
+            (PickupState1511DF6C *)allocate_memory(sizeof(PickupState1511DF6C), 1, 0, 0);
+        bzero(state, sizeof(PickupState1511DF6C));
+        state->size = PICKUP->scale[0];
+        PICKUP->scale[2] = 0.0f;
+        PICKUP->scale[1] = 0.0f;
+        PICKUP->scale[0] = 0.0f;
+    } else {
+        state = PICKUP->state;
+    }
+
+    blocked = 0;
+    exclusion = -1;
+    switch (PICKUP->model) {
+        case 0x54:
+            exclusion = 0x17;
+            if (D_800BE9F0 == 0x2D) {
+                object = func_1509B570(0xBA);
+                if (object) {
+                    value = *(s32 *)((u8 *)object + 0x1FE4);
+                    if (value <= 0) blocked = 1;
+                }
+            }
+            /* fall through */
+        default:
+            PICKUP->spin += D_800BE9E4 * D_800A32F0;
+            PICKUP->tilt = 8.0f * cosf((u32)state->tiltPhase * D_800A32F4);
+            PICKUP->lift = 12.0f * cosf((u32)state->liftPhase * D_800A32F8);
+            state->tiltPhase = (u32)((u32)state->tiltPhase + D_800BE9E4 * D_800A32FC);
+            state->liftPhase = (u32)((u32)state->liftPhase + D_800BE9E4 * D_800A3300);
+            break;
+        case 0x59:
+        case 0x5A:
+            break;
+    }
+
+    if (state->stage < 3 && !blocked && D_8008FD8C > 0) {
+        actor = D_800CC2D0;
+        do {
+            if (!actor->interaction_state || actor->health <= 0 || actor->unk127 == 0xFF) goto nextActor;
+            if (!actor->unk300) goto nextActor;
+            mode = PICKUP->filter;
+            if ((mode == 1 && ((u8 *)actor)[0x128]) ||
+                (mode == 2 && !((u8 *)actor)[0x128]) ||
+                (mode == 3 && (((u8 *)actor)[0x128] & 1))) goto nextActor;
+            if (exclusion != -1 && func_1503195C(actor, exclusion, 0)) goto nextActor;
+
+            radius = 100.0f;
+            /* Keep the horizontal distance calculation together before reusing dx. */
+            do {
+                dx = PICKUP->x - actor->x_position;
+                dz = PICKUP->z - actor->z_position;
+                distanceSq = dx * dx + dz * dz;
+            } while (0);
+            dx = (((s8 *)actor->unk31C)[0x1AF] & 255) * 0.015625f;
+            if (((u8 *)actor->unk31C)[0x84]) dx *= D_800A3304;
+            radius *= dx;
+            if (distanceSq < radius * radius) {
+                func_1507C3E0(actor, &height, &width, &depth);
+                if (PICKUP->y < *(f32 *)((u8 *)actor + 0x17C) &&
+                    actor->y_position < PICKUP->y + radius &&
+                    PICKUP->y - radius < actor->y_position + (s16)height) {
+                    PICKUP->collector = actor->unique_id;
+                    state->stage = 3;
+                    func_1511DD98(record, actor);
+                    func_151D6970((u8 *)actor, (s32)record);
+                    break;
+                }
+            }
+nextActor:
+            actor++;
+        } while (actor < &D_800CC2D0[D_8008FD8C]);
+    }
+
+    if (state->stage == 0) {
+        PICKUP->scale[2] += D_800A3308 * state->size;
+        if (PICKUP->scale[2] >= state->size) {
+            PICKUP->scale[2] = state->size;
+            state->pulsePhase = 0;
+            state->stage++;
+            state->amplitude = D_800A330C;
+        }
+        PICKUP->scale[0] = PICKUP->scale[1] = PICKUP->scale[2];
+    } else if (state->stage == 1) {
+        state->amplitude -= D_800A3310 * state->size;
+        if (state->amplitude <= 0.0f) {
+            state->stage++;
+            state->amplitude = 0.0f;
+        }
+        PICKUP->scale[2] = cosf((u32)state->pulsePhase * D_800A3314) * state->amplitude + state->size;
+        PICKUP->scale[0] = PICKUP->scale[1] = PICKUP->scale[2];
+        state->pulsePhase += (u32)D_800BE9E4 * 5651;
+    } else if (state->stage == 2) {
+        return; /* Hold at full size until collection. */
+    } else if (state->stage == 3) {
+        PICKUP->scale[2] -= D_800A3318 * state->size;
+        if (PICKUP->scale[2] <= 0.0f) {
+            state->stage = 0;
+            PICKUP->inactive = 1;
+            PICKUP->scale[2] = 0.0f;
+        }
+        PICKUP->scale[0] = PICKUP->scale[1] = PICKUP->scale[2];
+    }
+#undef PICKUP
+}
 
 extern f32 D_800A3354, D_800A3358, D_800A335C, D_800A3360;
 extern f32 D_800A3364, D_800A3368;
