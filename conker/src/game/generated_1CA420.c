@@ -654,15 +654,14 @@ void func_1519E570(struct260 *owner, s32 eventAddress, u8 command) {
     PayloadOwnerLinkEvent *event = (PayloadOwnerLinkEvent *)eventAddress;
 
     if (command == 0) {
-        if (link->owner == event->before || link->identity == ((u8 *)event)[4]) {
+        if (event->before == link->owner || link->identity == ((u8 *)event)[4]) {
             func_1516972C((struct102 *)owner);
         }
     } else if (command == 0x2D) {
-        u8 *current = link->owner;
-        if (current == event->before) {
+        if (link->owner == event->before) {
             link->owner = event->after;
             link->identity = event->after_identity;
-        } else if (current == event->after) {
+        } else if (link->owner == event->after) {
             link->owner = event->before;
             link->identity = event->before_identity;
         }

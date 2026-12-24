@@ -1,4 +1,4 @@
-"""Check the five owner identity handlers against their US slots and record layouts."""
+"""Check the eight owner identity handlers against their US slots and record layouts."""
 import csv
 import itertools
 from pathlib import Path
@@ -23,6 +23,9 @@ from tools.tests.test_game_row_destination_fill import START
 GAME = ROOT / 'conker'
 # Unit, entry, table slot, raw words, slot bytes, release commands
 HANDLERS = [
+    ('1CA420', 0x1519E570, 2, 43, 172, (0,)),
+    ('1D0840', 0x151A4D88, 1, 43, 172, (0,)),
+    ('1D6E80', 0x151ABD54, 9, 43, 172, (0,)),
     ('FC5F0', 0x150CF484, 43, 43, 172, (0,)),
     ('E2880', 0x150B5840, 35, 43, 176, (0,)),
     ('1FA770', 0x151D08F0, 49, 46, 184, (0, 24)),
@@ -129,9 +132,11 @@ static int calls;
 void func_1516972C(void *p) { ++calls; }
 void func_151993B4(void *p) { ++calls; }
 """
-    types = {'FC5F0': ('LinkStateFC5F0', 'LinkSwap'), 'E2880': ('OwnerReference', 'LinkSwap'),
+    payload = ('PayloadOwnerLink', 'PayloadOwnerLinkEvent')
+    types = {'1CA420': payload, '1D0840': payload, '1D6E80': payload, '1FA770': (),
+             'FC5F0': ('LinkStateFC5F0', 'LinkSwap'), 'E2880': ('OwnerReference', 'LinkSwap'),
              '1C2C60': ('BoundObjectReference', 'ReferenceSwap')}
-    for typ in types.get(key, ()):
+    for typ in types[key]:
         end = source.index('} ' + typ + ';')
         definitions += source[source.rindex('typedef struct', 0, end):end+len(typ)+3] + '\n'
     unit, exe = tmp / 'native.c', tmp / 'native'

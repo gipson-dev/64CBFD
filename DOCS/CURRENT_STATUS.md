@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Payload link handlers match directly in C - 2026-12-24
+
+[Note 4032](WORKING_NOTES/4032-game-payload-links-20261224.md) records the removal of 18 guards from three payload link handlers. The guard-free count reached 4,185 of 5,915 (70.75%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Identity swap handlers match directly in C - 2026-12-24
 
 [Note 4031](WORKING_NOTES/4031-game-identity-swaps-20261224.md) records the removal of five guards from the identity swap handlers. The guard-free count reached 4,182 of 5,915 (70.70%). All 5,915 converted functions and the complete US ROM remain byte-exact.
