@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Vertex projection callback drops two guards - 2026-12-24
+
+[Note 4046](WORKING_NOTES/4046-game-vertex-projection-20261224.md) records the removal of two guards from `func_15109120`. It retains 99 scheduling and register allocation guards. The guard-free count remains 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Phase effect constructor drops seven guards - 2026-12-24
 
 [Note 4045](WORKING_NOTES/4045-game-phase-constructor-20261224.md) records the removal of seven guards from `func_15108850`. It retains 10 scheduling guards. The guard-free count remains 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.

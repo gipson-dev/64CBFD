@@ -47770,7 +47770,6 @@ generated_135D00,func_15108E10,0x130,0xAFA00018,0xAFA0001C,-,-,Preserve independ
 generated_135D00,func_15108E10,0x134,0x8FA700B0,0xAFA00018,-,-,Preserve independent collision argument scheduling,,,false
 generated_135D00,func_15108E10,0x138,0xE7A80014,0x8FA700B0,-,-,Preserve independent collision argument scheduling,,,false
 generated_135D00,func_15108E10,0x140,0xE7AC0038,0xE7A80014,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15109120,0x6c,0x01F78021,0x02EF8021,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x8c,0xC6040010,0xC7AA00CC,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x90,0xC7AA00CC,0xC6040010,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x98,0xE7A400FC,0xC7B200D0,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
@@ -47786,7 +47785,7 @@ generated_135D00,func_15109120,0xc0,0x46004282,0xC7A600E8,-,-,Normalize proved p
 generated_135D00,func_15109120,0xc4,0xC7B200DC,0x46005402,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0xc8,0xE7A600D0,0xE7A400D0,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0xcc,0xC7A600E0,0xC7AA00EC,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
-generated_135D00,func_15109120,0xd4,0x03372821,0xE7A800D8,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
+generated_135D00,func_15109120,0xd4,0x02F92821,0xE7A800D8,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0xd8,0x24A50078,0xC7B200F0,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0xe0,0xE7AA00D8,0xE7B000DC,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0xe4,0xC7AA00E8,0x3C180000,-,R_MIPS_HI16:D_800BE9C0,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
@@ -47840,7 +47839,6 @@ generated_135D00,func_15109120,0x1b4,0x3C010000,0x3C0142A2,R_MIPS_HI16:D_800A24A
 generated_135D00,func_15109120,0x1b8,0xC43C0000,0x4481E000,R_MIPS_LO16:D_800A24A4,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x1bc,0x3C0142A2,0x3C010000,-,R_MIPS_HI16:D_800A24A4,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x1c0,0x4481F000,0xC43A0000,-,R_MIPS_LO16:D_800A24A4,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
-generated_135D00,func_15109120,0x1e4,0x01375021,0x02E95021,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x200,0x448E4000,0x448E9000,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x204,0x448F5000,0x448F2000,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x208,0x44989000,0x44983000,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false

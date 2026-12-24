@@ -344,7 +344,7 @@ s32 func_15109120(u8 *owner, s16 view) {
     f32 projected[3];
     s32 index;
 
-    state = owner + *(s32 *)(owner + 0x50) + 0xF8;
+    state = &(*(OwnerBytes135D00 *)owner)[*(s32 *)(owner + 0x50) + 0xF8];
     func_150A8050(matrix, *(f32 *)state, 0.0f, *(f32 *)(state + 4));
     matrix[3][1] = *(f32 *)(state + 0x10);
     matrix[0][0] *= D_800A2498;
@@ -356,7 +356,7 @@ s32 func_15109120(u8 *owner, s16 view) {
     matrix[2][0] *= D_800A2498;
     matrix[2][1] *= D_800A2498;
     matrix[2][2] *= D_800A2498;
-    guMtxF2L(matrix, (Mtx *)(owner + ((u32)D_800BE9C0 << 6) + 0x78));
+    guMtxF2L(matrix, (Mtx *)&(*(OwnerBytes135D00 *)owner)[((u32)D_800BE9C0 << 6) + 0x78]);
     direction = func_15144B34(view);
     /* Retail tests X/Y here, then constructs the horizontal axis using X/Z. */
     if (fabsf(direction[0]) > D_800A249C || fabsf(direction[1]) > D_800A249C) {
@@ -371,7 +371,7 @@ s32 func_15109120(u8 *owner, s16 view) {
     horizontalScale = D_800A24A0;
     verticalScale = D_800A24A4;
     for (index = 0; index < 16; index++) {
-        vertex = *(Vtx **)(owner + ((u32)D_800BE9C0 << 4) + (s32)view * 4 + 0x58) + index;
+        vertex = *(Vtx **)&(*(OwnerBytes135D00 *)owner)[((u32)D_800BE9C0 << 4) + (s32)view * 4 + 0x58] + index;
         func_150A7960(matrix, vertex->v.ob[0], vertex->v.ob[1], vertex->v.ob[2], &projected[0], &projected[1], &projected[2]);
         vertical = projected[1] * verticalScale + 81.0f;
         horizontal = (projected[0] * axisX + projected[2] * axisZ) * horizontalScale + 26.0f;
