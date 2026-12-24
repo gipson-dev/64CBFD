@@ -1184,18 +1184,18 @@ s32 func_151253CC(struct108 *arg0) {
     return 0;
 }
 
-struct127 *func_15125490(struct108 *arg0) {
-    struct127 *result;
-
-    result = arg0->unk3D0;
+/* Return the actor at distances 100 through 300 and the sentinel 1
+ * above that band. Only an in_water value of exactly one qualifies. */
+struct127 *func_15125490(struct108 *camera) {
+    struct127 *result = camera->unk3D0;
 
     if (result->in_water == 1) {
-        s32 diff = (s32) fabsf(result->y_position - result->unk118);
+        s32 distance = (s32) fabsf(result->y_position - result->unk118);
 
-        if (diff < 100) {
+        if (distance < 100) {
             return NULL;
         }
-        if (diff >= 301) {
+        if (distance >= 301) {
             return (struct127 *) 1;
         }
     } else {

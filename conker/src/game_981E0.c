@@ -1734,15 +1734,20 @@ void func_1506EE38(void) {
     D_800D154C->unk25C &= ~D_800D1580;
 }
 
-void func_1506EE60(void) {
-    s32 temp_v0;
+void func_15188810(u8 *owner, s32 timer, s32 mode);
+void func_15188A9C(s32 ownerKey);
 
-    temp_v0 = D_800D1580;
-    if (temp_v0 != 0) {
-        func_15188810(D_800D154C, temp_v0 & 0xFFFF, temp_v0 >> 16);
-        return;
+/* A zero command clears all matching timers. Otherwise the high half
+ * selects the signed mode and the low half supplies the timer. */
+void func_1506EE60(void) {
+    s32 packed = D_800D1580;
+    s32 timer = packed & 0xFFFF;
+
+    if (packed != 0) {
+        func_15188810((u8 *)D_800D154C, timer, packed >> 16);
+    } else {
+        func_15188A9C((s32)D_800D154C);
     }
-    func_15188A9C(D_800D154C, temp_v0 & 0xFFFF);
 }
 
 void func_1506EEAC(void) {

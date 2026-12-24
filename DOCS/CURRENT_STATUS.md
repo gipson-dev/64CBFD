@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game overflow removal - 2026-12-23
+
+[Note 3964](WORKING_NOTES/3964-game-overflow-removal-20261223.md) records 31 fewer guards and removal of the last two Game overflow bodies. All 5,896 converted functions and the independently rebuilt US ROM still match retail.
+
 ## Matrix guard reduction - 2026-12-23
 
 [Note 3963](WORKING_NOTES/3963-game-matrix-guard-reduction-20261223.md) records ten fewer guards and removal of the 132-byte fixed identity matrix overflow body. All 5,896 converted functions and the independently rebuilt US ROM still match retail.

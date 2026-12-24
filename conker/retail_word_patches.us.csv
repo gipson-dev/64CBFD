@@ -1884,31 +1884,19 @@ generated_12D630,func_151002BC,0x1C,0x51E10005,0x11E10005,-,-,Keep the invalid-t
 generated_12D630,func_151002BC,0x20,0x2408FFFF,0x00000000,-,-,Keep the invalid-type branch delay slot empty,,,false
 generated_12D630,func_151002BC,0x2C,0x13190003,0x53190004,-,-,Use the retail likely equality branch into the valid path,,,false
 generated_12D630,func_151002BC,0x30,0x2408FFFF,0x8C690318,-,-,Load the optional child pointer in the equality branch delay slot,,,false
-game_14FF90,func_15125490,0x00,0x08000000,0x8C8203D0,R_MIPS_26:__retail_overflow_func_15125490,-,Replace the oversized C trampoline with the retail object load,,,false
-game_14FF90,func_15125490,0x04,0x00000000,0x24010001,-,-,Materialize the in-water discriminator,,,false
-game_14FF90,func_15125490,0x08,0x00000000,0x904E00AD,-,-,Load the typed in-water byte through the retail object lifetime,,,false
-game_14FF90,func_15125490,0x0C,0x00000000,0x55C10013,-,-,Branch to the shared null return for a non-water object,,,false
-game_14FF90,func_15125490,0x10,0x00000000,0x00001025,-,-,Clear the result in the invalid branch delay slot,,,false
-game_14FF90,func_15125490,0x14,0x00000000,0xC4440018,-,-,Load the current vertical position,,,false
-game_14FF90,func_15125490,0x18,0x00000000,0xC4460118,-,-,Load the comparison vertical position,,,false
-game_14FF90,func_15125490,0x1C,0x00000000,0x46062001,-,-,Subtract the two vertical positions,,,false
-game_14FF90,func_15125490,0x20,0x00000000,0x46000005,-,-,Take the absolute vertical distance,,,false
-game_14FF90,func_15125490,0x24,0x00000000,0x4600020D,-,-,Convert the distance to a signed integer,,,false
-game_14FF90,func_15125490,0x28,0x00000000,0x44034000,-,-,Keep the integer distance in the retail v1 lifetime,,,false
-game_14FF90,func_15125490,0x2C,0x00000000,0x00000000,-,-,Preserve the conversion hazard slot,,,false
-game_14FF90,func_15125490,0x30,0x00000000,0x28610064,-,-,Test the lower distance threshold,,,false
-game_14FF90,func_15125490,0x34,0x00000000,0x50200004,-,-,Use the retail likely branch to the upper-threshold test,,,false
-game_14FF90,func_15125490,0x38,0x00000000,0x2861012D,-,-,Fill the lower-threshold branch slot with the upper test,,,false
-game_14FF90,func_15125490,0x3C,0x00000000,0x03E00008,-,-,Return for a below-range distance,,,false
-game_14FF90,func_15125490,0x40,0x00000000,0x00001025,-,-,Return zero for a below-range distance,,,false
-game_14FF90,func_15125490,0x44,0x00000000,0x2861012D,-,-,Repeat the upper-threshold test on the fallthrough path,,,false
-game_14FF90,func_15125490,0x48,0x00000000,0x14200004,-,-,Return the object for an in-range distance,,,false
-game_14FF90,func_15125490,0x4C,0x00000000,0x00000000,-,-,Keep the in-range branch delay slot empty,,,false
-game_14FF90,func_15125490,0x50,0x00000000,0x03E00008,-,-,Return for an above-range distance,,,false
-game_14FF90,func_15125490,0x54,0x00000000,0x24020001,-,-,Return the above-range sentinel in the delay slot,,,false
-game_14FF90,func_15125490,0x58,0x00000000,0x00001025,-,-,Retain the compiler-layout null assignment before the shared return,,,false
-game_14FF90,func_15125490,0x5C,0x00000000,0x03E00008,-,-,Emit the shared object-or-null return,,,false
-game_14FF90,func_15125490,0x60,0x00000000,0x00000000,-,-,Keep the final return delay slot empty,,,false
+game_14FF90,func_15125490,0x00,0x8C8303D0,0x8C8203D0,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x08,0x906E00AD,0x904E00AD,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x10,0x00001825,0x00001025,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x14,0xC4640018,0xC4440018,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x18,0xC4660118,0xC4460118,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x28,0x44024000,0x44034000,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x30,0x28410064,0x28610064,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x38,0x2841012D,0x2861012D,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x44,0x2841012D,0x2861012D,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x48,0x54200005,0x14200004,-,-,Branch directly to the return with actor already in v0,,,false
+game_14FF90,func_15125490,0x4C,0x00601025,0x00000000,-,-,Remove the redundant taken-path actor copy,,,false
+game_14FF90,func_15125490,0x58,0x00001825,0x00001025,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
+game_14FF90,func_15125490,0x5C,0x00601025,0x00000000,-,-,Omit the redundant final actor copy,,,true
 game_2062D0,func_151DADA0,0x24,0x03384021,0x03382021,-,-,Keep the phase sum in retail's a0 lifetime,,,false
 game_2062D0,func_151DADA0,0x28,0xA0A80110,0xA0A40110,-,-,Store the phase sum from retail's a0 lifetime,,,false
 game_2062D0,func_151DADA0,0x2C,0x2509FFC0,0x2484FFC0,-,-,Subtract the phase bias through retail's a0 lifetime,,,false
@@ -1939,25 +1927,6 @@ game_981E0,func_1507488C,0x50,0x906F0138,0x90CD0138,-,-,Load the actor counter t
 game_981E0,func_1507488C,0x54,0x0002C603,0x00037E03,-,-,Extract the signed increment through retail's t7 lifetime,,,false
 game_981E0,func_1507488C,0x58,0x01F8C821,0x01AFC021,-,-,Add the counter and increment through retail's t8 lifetime,,,false
 game_981E0,func_1507488C,0x5C,0xA0790138,0xA0D80138,-,-,Store the updated counter through the actor held in a2,,,false
-game_981E0,func_1506EE60,0x00,0x08000000,0x27BDFFE8,R_MIPS_26:__retail_overflow_func_1506EE60,-,Replace the oversized C trampoline with the retail frame allocation,,,false
-game_981E0,func_1506EE60,0x04,0x00000000,0xAFBF0014,-,-,Save the return address in the retail frame,,,false
-game_981E0,func_1506EE60,0x08,0x00000000,0x3C020000,-,R_MIPS_HI16:D_800D1580,Begin the retained packed-value load,,,false
-game_981E0,func_1506EE60,0x0C,0x00000000,0x8C420000,-,R_MIPS_LO16:D_800D1580,Complete the retained packed-value load,,,false
-game_981E0,func_1506EE60,0x10,0x00000000,0x3C040000,-,R_MIPS_HI16:D_800D154C,Prepare the actor global for both call paths,,,false
-game_981E0,func_1506EE60,0x14,0x00000000,0x10400007,-,-,Branch to the zero-value callback path,,,false
-game_981E0,func_1506EE60,0x18,0x00000000,0x3045FFFF,-,-,Normalize the shared low-half argument in the branch delay slot,,,false
-game_981E0,func_1506EE60,0x1C,0x00000000,0x3C040000,-,R_MIPS_HI16:D_800D154C,Reload the actor global high half for the nonzero path,,,false
-game_981E0,func_1506EE60,0x20,0x00000000,0x8C840000,-,R_MIPS_LO16:D_800D154C,Load the actor pointer for the nonzero callback,,,false
-game_981E0,func_1506EE60,0x24,0x00000000,0x0C000000,-,R_MIPS_26:func_15188810,Call the nonzero packed-value callback,,,false
-game_981E0,func_1506EE60,0x28,0x00000000,0x00023403,-,-,Forward the signed high half in the call delay slot,,,false
-game_981E0,func_1506EE60,0x2C,0x00000000,0x10000004,-,-,Branch from the nonzero callback to the shared epilogue,,,false
-game_981E0,func_1506EE60,0x30,0x00000000,0x8FBF0014,-,-,Restore the return address in the branch delay slot,,,false
-game_981E0,func_1506EE60,0x34,0x00000000,0x0C000000,-,R_MIPS_26:func_15188A9C,Call the zero-value callback,,,false
-game_981E0,func_1506EE60,0x38,0x00000000,0x8C840000,-,R_MIPS_LO16:D_800D154C,Load the actor pointer in the zero-path call delay slot,,,false
-game_981E0,func_1506EE60,0x3C,0x00000000,0x8FBF0014,-,-,Restore the return address after the zero-path callback,,,false
-game_981E0,func_1506EE60,0x40,0x00000000,0x27BD0018,-,-,Release the retail frame,,,false
-game_981E0,func_1506EE60,0x44,0x00000000,0x03E00008,-,-,Return from the packed-value dispatcher,,,false
-game_981E0,func_1506EE60,0x48,0x00000000,0x00000000,-,-,Preserve the return delay slot,,,false
 game_981E0,func_1506EF5C,0x000,0x3C040000,0x3C060000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Keep the active-object global address in retail's a2 lifetime,,,false
 game_981E0,func_1506EF5C,0x004,0x24840000,0x24C60000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Complete the active-object global address through a2,,,false
 game_981E0,func_1506EF5C,0x008,0x8C8F0000,0x8CCB0000,-,-,Load the first active object through retail's t3 lifetime,,,false
