@@ -378,7 +378,7 @@ s32 func_150A43E0(s32, s32, s32, void *);
 
 /* Return the coordinate query's scaled result, or its fallback value. */
 f32 func_1510F648(f32 x, f32 y, f32 z) {
-    s32 intX, intZ, value;
+    s32 intX, value, intZ;
     f32 result;
 
     func_1510F800(2);

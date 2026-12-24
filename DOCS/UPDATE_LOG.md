@@ -1,5 +1,9 @@
 # Update Log
 
+## Coordinate query output pointer - 2026-12-24
+
+[Note 4098](WORKING_NOTES/4098-coordinate-query-20261224.md) records the retail output address in func_1510F648. Four of seven guards remain for two coordinate spills. All 5,916 linked C slots and the full US ROM match.
+
 ## Particle constructor store order - 2026-12-24
 
 [Note 4097](WORKING_NOTES/4097-particle-constructor-20261224.md) records the natural match of func_150B3F5C and removal of its 99 guard rows. Guard-free C reached 4,286 of 5,916 (72.45%). All 5,916 linked C slots and the complete US ROM match.
