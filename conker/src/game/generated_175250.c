@@ -323,6 +323,8 @@ s32 func_151488C4(u8 *actor) {
     return 1;
 }
 
+typedef MotionRecord15148AF4 RingRecords[];
+
 s32 func_15148AF4(u8 *actor) {
     MotionRecord15148AF4 *records = *(MotionRecord15148AF4 **)(actor + 0x94);
     u8 *payload = *(u8 **)(actor + 0x98);
@@ -334,7 +336,7 @@ s32 func_15148AF4(u8 *actor) {
         if (index < 0) {
             index = actor[0x25] - 1;
         }
-        record = records + index;
+        record = &(*(RingRecords *)records)[index];
         record->velocityY -= *(f32 *)(payload + 0x10) * D_800BE9A4;
         record->x += *(f32 *)(payload + 0x04) * D_800BE9A4;
         record->y += record->velocityY * D_800BE9A4;

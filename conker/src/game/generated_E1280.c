@@ -151,6 +151,8 @@ typedef struct {
 extern s32 D_800BE9E4;
 extern f32 D_800BE9A4;
 
+typedef ParticleRingRecord150B40E8 ParticleRecords[];
+
 /* Advance the particle ring, expire old entries, and update its reference point. */
 s32 func_150B40E8(ParticleRingOwner150B40E8 *owner) {
     ParticleRingAux150B40E8 *aux = owner->aux;
@@ -167,7 +169,7 @@ s32 func_150B40E8(ParticleRingOwner150B40E8 *owner) {
         index--;
         if (index < 0) index = owner->capacity - 1;
         expired = 0;
-        record = &records[index];
+        record = &(*(ParticleRecords *)records)[index];
         record->opacity = 255;
         record->lifetime -= D_800BE9E4;
         if (record->lifetime < 0) expired = 1;

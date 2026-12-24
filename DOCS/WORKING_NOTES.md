@@ -1,5 +1,9 @@
 # Working Notes
 
+## Two ring updates match without guards - 2026-12-24
+
+[Note 4048](WORKING_NOTES/4048-game-ring-updates-20261224.md) records the removal of the last guard from each of `func_15148AF4` and `func_150B40E8`. The guard-free count rises to 4,211 of 5,915 (71.19%). Reaching 75% requires 226 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Sine phase updater matches without guards - 2026-12-24
 
 [Note 4047](WORKING_NOTES/4047-game-sine-updater-20261224.md) records the removal of the last guard from `func_150F2480`. The guard-free count rises to 4,209 of 5,915 (71.16%). Another 228 guard-free functions reach 75%. All 5,915 converted functions and the complete US ROM remain byte-exact.
