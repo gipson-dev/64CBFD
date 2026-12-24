@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Exercise the bomb callback through the actor interaction dispatch block."""
+import argparse
 import itertools
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 import struct
 
@@ -8,6 +12,9 @@ from unicorn import Uc, UC_ARCH_MIPS, UC_HOOK_CODE, UC_MODE_BIG_ENDIAN, UC_MODE_
 from unicorn import mips_const as reg
 
 GAME = Path(__file__).resolve().parents[1] / "conker"
+sys.path.insert(0, str(GAME.parent))
+from tools.pad_generated_object import parse_object
+
 ENTRY, SIZE = 0x150C3230, 836
 START, END = 0x1504AB00, 0x1504AB38
 ACTOR, SP = 0x80130000, 0x801F0000
@@ -124,9 +131,50 @@ def execute(image, code):
     return results
 
 
+def compile_raw(source):
+    assert "GLOBAL_ASM" not in source.read_text()
+    with tempfile.TemporaryDirectory(dir=GAME / "build") as temp:
+        obj = Path(temp).relative_to(GAME) / "bomb.o"
+        flags = """
+            -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
+            -Wab,-r4300_mul -D_LANGUAGE_C -D_FINALROM -DF3DEX_GBI_2 -D_MIPS_SZLONG=32
+            -woff 649,838 -I . -I include -I include/2.0L -I include/2.0L/PR
+            -I include/libc -I src/libultra/os -I src/libultra/audio -I src/libultra/io
+            -O2 -g3 -mips2 -o32
+        """.split()
+        subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, source.relative_to(GAME)],
+                       cwd=GAME, check=True)
+        text, functions, refs = parse_object(GAME / obj)
+    fn = functions["func_150C3230"]
+    start = fn["value"]
+    assert fn["size"] == SIZE
+    code = bytearray(text[start:start+SIZE])
+    count = 0
+    for offset in range(0, SIZE, 4):
+        for kind, name in refs.get(start+offset, []):
+            address = int(name.split("_")[1], 16)
+            word = int.from_bytes(code[offset:offset+4], "big")
+            assert not word & 0xFFFF
+            if kind == "R_MIPS_26":
+                assert word == 0x0C000000
+                word |= (address >> 2) & 0x3FFFFFF
+            elif kind == "R_MIPS_HI16":
+                word |= (address + 32768) >> 16
+            else:
+                assert kind == "R_MIPS_LO16"
+                word |= address & 65535
+            code[offset:offset+4] = pack("I", word)
+            count += 1
+    assert count == 25
+    return bytes(code)
+
+
 def main():
     if not __debug__:
         raise SystemExit("Enable Python assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=GAME / "src/game_EF410.c")
+    raw = compile_raw(parser.parse_args().source.resolve())
     retail = (GAME / "conker.us.bin").read_bytes()
     linked = (GAME / "build/conker.us.bin").read_bytes()
     offset = ENTRY - 0x15000000 + 0x2D4B0
@@ -134,6 +182,9 @@ def main():
     assert len(code) == SIZE and code == linked[offset:offset+SIZE]
     expected = execute(retail, code)
     assert len(expected) == 400
+    assert execute(retail, raw) == expected
+    differences = [i for i in range(0, SIZE, 4) if raw[i:i+4] != code[i:i+4]]
+    assert differences == [0x13C, 0x148, 0x14C], differences
     assert execute(linked, linked[offset:offset+SIZE]) == expected
     # A branch that repeats an idempotent delay slot can pass behavioral checks.
     # Retain the independent byte comparison above as well as negative controls.
@@ -145,7 +196,7 @@ def main():
         except AssertionError:
             continue
         raise AssertionError(f"Mutated instruction at {pc:08X} passed")
-    print(len(expected), "bomb dispatch cases per image, five mutations rejected")
+    print(len(expected), "bomb dispatch cases each for retail, raw IDO and linked, five mutations rejected")
 
 
 if __name__ == "__main__":

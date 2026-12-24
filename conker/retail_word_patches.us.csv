@@ -95762,3 +95762,6 @@ generated_EB020,func_150BDB70,0x090,0x02002025,0x9203013C,-,-,Schedule player ba
 generated_EB020,func_150BDB70,0x094,0x00670019,0x50600036,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
 generated_EB020,func_150BDB70,0x098,0x3C060000,0x02002025,R_MIPS_HI16:D_800CC2D0,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
 generated_EB020,func_150BDB70,0x09C,0x24C60000,0x00670019,R_MIPS_LO16:D_800CC2D0,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+game_EF410,func_150C3230,0x13C,0x00000000,0x24020001,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
+game_EF410,func_150C3230,0x148,0x10000002,0x10000003,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
+game_EF410,func_150C3230,0x14C,0x24020001,0x3045FFFF,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false

@@ -685,7 +685,99 @@ Gfx *func_150C3160(Gfx *commands, u8 *actor) {
     return commands;
 }
 /* Original bomb animation, fuse and explosion lifecycle. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_EF410/func_150C3230.s")
+/* D_800CC028[i] aliases D_800CC2D0[i - 1].unk84.uh for a nonzero holder. */
+typedef struct {
+    u16 kind;
+    u8 pad[sizeof(struct127) - sizeof(u16)];
+} BombHolderKind;
+extern BombHolderKind D_800CC028[];
+
+void func_15059C84(struct127 *);
+void func_1505A770(struct127 *);
+void func_1507C324(struct127 *, struct127 *);
+
+typedef struct {
+    struct127 *owner;
+    f32 x, y, z;
+    s32 holderIndex;
+} BombEvent;
+
+/* Bomb owner and holder indices are one-based. */
+void func_150C3230(struct127 *actor) {
+    struct127 *holder;
+    s32 animation;
+    s32 holderIndex;
+    s32 eventCode;
+    BombEvent event;
+
+    actor->unkF8 |= 0x4000000;
+    if (actor->unk222 && !actor->unk65) {
+        actor->old_x_position = D_800CC2D0[actor->unk124 - 1].x_position;
+        actor->old_y_position = D_800CC2D0[actor->unk124 - 1].y_position;
+        actor->old_z_position = D_800CC2D0[actor->unk124 - 1].z_position;
+        actor->unk222 = 0;
+    }
+    func_15059C84(actor);
+    func_1505A770(actor);
+    func_15058898(actor, actor->old_y_position);
+    func_1505B5F8(actor, actor->unk180);
+    if (actor->unk28 == 0.0f) {
+        actor->xz_velocity *= 0.5f;
+    }
+    if (actor->unk65) {
+        actor->unk222 = actor->unk65;
+        if (D_800CC028[actor->unk65].kind == 0x1F9) {
+            animation = 2;
+        } else if (D_800CC028[actor->unk65].kind == 0x1FB) {
+            animation = 3;
+        } else {
+            animation = 1;
+        }
+    } else {
+        animation = 0;
+    }
+    func_1505E650(actor, animation, 0.0f, 0.0f, 0.0f, 0.0f, 0);
+    holderIndex = actor->unk65;
+    if (holderIndex) {
+        func_1507C324(actor, &D_800CC2D0[holderIndex - 1]);
+    }
+    if (actor->unk2E4) {
+        /* Keep the holder for cleanup even if state 5 releases the bomb. */
+        if (actor->unk65) {
+            holder = &D_800CC2D0[actor->unk65 - 1];
+            if (holder->interaction_state == 5) {
+                actor->unk65 = 0;
+                actor->unk2E4 = 0;
+            }
+        } else {
+            holder = NULL;
+        }
+        if (!D_800BE616 && !D_800C35EA && !actor->unk65) {
+            actor->unk2E4 = 0;
+        }
+        if (actor->unk2E4 > D_800BE9E4) {
+            actor->unk2E4 -= D_800BE9E4;
+            if (D_800BE616) {
+                func_1508B20C(actor->x_position, actor->y_position, actor->z_position, 900.0f);
+            }
+        } else {
+            event.x = actor->x_position;
+            event.y = actor->y_position;
+            event.z = actor->z_position;
+            event.owner = &D_800CC2D0[actor->unk124 - 1];
+            event.holderIndex = actor->unk65;
+            if (holder) {
+                holder->immune = holder->stunned = 0;
+                if (holder->health) {
+                    holder->health = 1;
+                }
+            }
+            eventCode = D_800BE616 ? 11 : 14;
+            func_1506AC8C(actor, eventCode, &event);
+            func_15060F28(actor, 1);
+        }
+    }
+}
 /* Update the state-24 actor's movement, facing, animation and loop sound. */
 void func_150C3574(u8 *actor) {
     f32 deceleration = 0.25f;

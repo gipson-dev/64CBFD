@@ -1,5 +1,9 @@
 # Update Log
 
+## Bomb lifecycle conversion - 2026-12-23
+
+[Note 3959](WORKING_NOTES/3959-game-bomb-lifecycle-20261223.md) records the conversion of func_150C3230 with three guards. All 5,894 converted functions and the US ROM match retail. Remaining assembly includes 109 Game, 47 Init and one Debugger routine.
+
 ## Actor dispatch and bomb callback ABI - 2026-12-23
 
 [Note 3958](WORKING_NOTES/3958-game-actor-dispatch-20261223.md) records the indirect caller audit and bomb verification for func_150C3230. All 5,893 converted functions and the US ROM match retail. Remaining assembly includes 110 Game, 47 Init and one Debugger routine.
