@@ -1,0 +1,23 @@
+symbol	address	bytes	game_jals	caller_slots	first_jal	role	retention_evidence
+func_150A613C	0x150A613C	212	6	2	0x150A5D10	Private vertex transform	Reads t4 and f16 through f31. The return delay slot intersects s2 with t3.
+func_150A6210	0x150A6210	324	1	1	0x1511111C	Shared exit	Both jumps at 150A6344 and 150A634C use 150A6354 to restore f20 and f21.
+func_150A6360	0x150A6360	360	7	7	0x1502E794	Shared exit	Uses independent odd singles and FCSR rounding. Return code at 150A64B8 also owns the 150A64C0 entry.
+func_150A6568	0x150A6568	504	4	4	0x150A64E8	Shared exit	The empty case at 150A6578 branches back to 150A64C0. The active path saves integer registers in floating registers.
+guMtxF2L	0x150A7790	464	37	30	0x150046C0	SDK conversion	guMtxF2L uses current FCSR rounding and interleaves fractional and integer halfword stores.
+func_150A7960	0x150A7960	160	86	60	0x1500479C	Shared continuation	150A7A0C jumps here with ra set to 150A7A14. The continuation needs a0, t9 and f0, f2, f4.
+func_150A7A48	0x150A7A48	312	40	23	0x15018068	Matrix product	Saves f20 before allocating the frame, then saves individual single registers through f27.
+func_150A8050	0x150A8050	336	71	53	0x1501312C	Rotation	Saves f24 below sp before allocating 48 bytes. Releases 16 and 32 bytes separately.
+func_150A81A0	0x150A81A0	48	0	0	-	Branch target	150A81FC enters this doubleword copy on a null input. Publishes the advanced pointer via D_80088544.
+func_150A81D0	0x150A81D0	1864	2	2	0x1502DE18	Pose dispatcher	Branches into 150A81A0 and the interior at 150A9000. Preserve the shared exits.
+func_150A8918	0x150A8918	256	2	1	0x150A8654	Pose helper	Reads the list via s0 and shares 150A8A00 with the branch at 150A8AF8.
+func_150A94DC	0x150A94DC	1192	0	0	-	Pose continuation	150A94D4 jumps into 150A956C. The loop at 150A96E0 returns to 150A94DC and a separate exit uses s1.
+func_150A9984	0x150A9984	392	2	2	0x1502E4A0	Matrix packing	Uses f1 as an independent scale and rounds via cvt.w.s including f15.
+func_150A9B0C	0x150A9B0C	308	5	5	0x1502E310	Rotation	Preserves ra in t7 across sine and cosine calls, returns via t7 and stores f17 in the delay slot.
+func_150AA4D0	0x150AA4D0	216	6	2	0x150AAAB4	Pair mask	Live f0 through f5 supply extents and point. Produces twelve signed pair tests.
+func_150AA5A8	0x150AA5A8	156	6	2	0x150AAB08	Corner mask	Live f0 through f5 supply extents and point. Produces eight signed triple tests.
+func_150AA644	0x150AA644	52	6	1	0x150AA6A4	Interpolation	Uses f6 through f12 and saves ra in t9 across 150AA470. Masks v0 with a0 in the return delay slot.
+func_150AA678	0x150AA678	256	6	2	0x150AAB78	Edge test	Keeps ra in t8 across the six paths into 150AA644. Reads the face bits from v1.
+func_150AA778	0x150AA778	156	3	1	0x150AA91C	Orientation	Uses f12 as the threshold and clears bits in t8 independently of the sign result in v0.
+func_150AA9A0	0x150AA9A0	128	14	2	0x150AAA40	Plane calculation	Uses f23 through f31, writes the normal and plane constant to 800CC210 through 800CC21C.
+func_150AAA20	0x150AAA20	888	2	2	0x150ABA00	Triangle test	Consumes preloaded f0 through f2 and f23 through f31. Preserves the outer return address in t7.
+func_150AAD98	0x150AAD98	1112	1	1	0x150492B4	Triangle wrapper	Receives nine coordinates in four integer registers and five stack words. Saves f20 through f31 individually and returns via t7.

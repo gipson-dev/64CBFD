@@ -110,8 +110,8 @@ def data_references(candidates, current, game_data, reference):
     return result
 
 
-def show_callers(candidates, current, game, refs):
-    """List direct JAL sites in progress extents. Indirect calls need separate review."""
+def game_calls(current, game):
+    """Index aligned direct calls by target address."""
     base, data = game
     calls = defaultdict(list)
     for item in current.values():
@@ -122,12 +122,46 @@ def show_callers(candidates, current, game, refs):
             word, = struct.unpack_from(">I", data, pc - base)
             if word >> 26 == 3:
                 target = ((pc + 4) & 0xf0000000) | ((word & 0x3ffffff) << 2)
-                calls[target].append(f"{item['function']}({item['language']})@{pc:08X}")
+                calls[target].append((pc, item["function"]))
+    return calls
+
+
+def verify_registers(rows, current, game):
+    """Recount the Game JAL sites in Note 3988 from the current linked image."""
+    path = INVENTORY.with_name("3988-game-registers.tsv")
+    with path.open(newline="", encoding="utf8") as stream:
+        decisions = list(csv.DictReader(stream, delimiter="\t"))
+    original = {r["symbol"]: r for r in rows if r["classification"] == "review-registers"}
+    require(len(decisions) == len(original) and {r["symbol"] for r in decisions} == set(original),
+            "incomplete or duplicate register decisions")
+    calls = game_calls(current, game)
+    owners = set()
+    total = 0
+    for item in decisions:
+        name = item["symbol"]
+        slot = original[name]
+        require(item["address"] == slot["address"] and item["bytes"] == slot["bytes"]
+                and item["role"] and item["retention_evidence"], f"missing register evidence for {name}")
+        sites = sorted(calls[int(slot["address"], 16)])
+        first = f"0x{sites[0][0]:08X}" if sites else "-"
+        callers = {owner for _, owner in sites}
+        require((len(sites), len(callers), first) ==
+                (int(item["game_jals"]), int(item["caller_slots"]), item["first_jal"]),
+                f"register callers changed for {name}")
+        owners.update(callers)
+        total += len(sites)
+    print(f"{len(decisions)} register decisions verified, {total} Game JALs in {len(owners)} caller slots")
+
+
+def show_callers(candidates, current, game, refs):
+    """List direct JAL sites in progress extents. Indirect calls need separate review."""
+    calls = game_calls(current, game)
     print("symbol\tbytes\tdirect JAL sites in Game progress extents\tGame data entry words"
           "\tinterior words (count, first site and target)")
     for key in sorted(candidates, key=lambda k: int(current[k]["length"])):
         row = current[key]
-        sites = calls[int(row["offset"])]
+        sites = [f"{owner}({current[owner]['language']})@{pc:08X}"
+                 for pc, owner in calls[int(row["offset"])]]
         entries, interior = refs[key]
         addresses = ", ".join(f"{pc:08X}" for pc in entries)
         detail = f"{len(interior)} ({interior[0][0]:08X}->{interior[0][1]:08X})" if interior else "-"
@@ -286,7 +320,7 @@ def show_boundaries(rows, current, sections):
               len(returns), sep="\t")
 
 
-def verify(callers=False, boundaries=False):
+def verify(callers=False, boundaries=False, registers=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
     rows = list(csv.DictReader(snapshot.decode().splitlines(), delimiter="\t"))
@@ -333,6 +367,8 @@ def verify(callers=False, boundaries=False):
         if current[key]["language"] == "asm":
             print(f"Hold {key} for {reason}")
     refs = data_references(candidates, current, sections[".game_data"], reference)
+    if registers:
+        verify_registers(rows, current, sections[".game"])
     if boundaries:
         show_boundaries(rows, current, sections)
     if callers:
@@ -344,5 +380,7 @@ if __name__ == "__main__":
     parser.add_argument("--callers", action="store_true", help="show direct JAL sites and aligned Game data references by frame size")
     parser.add_argument("--boundaries", action="store_true",
                         help="trace direct exits from assembly entries and screen aligned inbound references")
+    parser.add_argument("--registers", action="store_true",
+                        help="verify the Game register review table against linked direct callers")
     args = parser.parse_args()
-    verify(args.callers, args.boundaries)
+    verify(args.callers, args.boundaries, args.registers)

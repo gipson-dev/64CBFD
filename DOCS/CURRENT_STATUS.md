@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game register review - 2026-12-24
+
+[Note 3988](WORKING_NOTES/3988-game-registers-20261224.md) covers all 22 register-review slots and two triangle cases where retail accepts a geometric miss. The assembly owners remain in place.
+
 ## Two Game multiply guards removed - 2026-12-24
 
 [Note 3987](WORKING_NOTES/3987-game-multiply-guards-20261224.md) records direct matches for func_15131DEC and func_15179CB0. Now 4,113 converted functions use no word guards. All 5,915 linked matches and the complete US ROM remain exact.
