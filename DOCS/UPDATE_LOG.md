@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked actor-effect identity loads - 2026-12-24
+
+[Note 4115](WORKING_NOTES/4115-linked-effect-20261224.md) documents 36 required and 96 other retained assembly slots. IDO now emits all 91 words of func_151D2C40 directly, removing two guards. The entire US ROM matches.
+
 ## Game slot restore and phase update - 2026-12-24
 
 [Note 4114](WORKING_NOTES/4114-game-slot-and-phase-20261224.md) removes four guards from func_151239CC and func_15141564. All 62 words and five relocations now come directly from IDO. The full US ROM matches.

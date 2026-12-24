@@ -140,7 +140,7 @@ void func_151D2C40(LinkedEffect151D2C40 *effect) {
     s8 kind;
 
     actor = effect->actor;
-    if (!actor->interaction_state || actor->id == 255 || effect->actorId != actor->unique_id ||
+    if (!actor->interaction_state || actor->id == 255 || actor->unique_id != effect->actorId ||
         !actor->unk1D4 || (actor->unk74 & 15) == 15) {
         func_1516972C((struct102 *)effect);
         return;
