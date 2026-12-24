@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Effect profile envelope - 2026-12-23
+
+[Note 3936](WORKING_NOTES/3936-game-effect-profile-20261223.md) records the guard-free conversion of func_151658DC and 32 complete preset lifecycles through the cleanup call. All 5,880 converted functions and the US ROM match retail. Assembly remaining includes 123 Game, 47 Init and one Debugger routine.
+
 ## Six-channel effect update - 2026-12-23
 
 [Note 3935](WORKING_NOTES/3935-game-effect-update-20261223.md) records the guard-free conversion of func_1516489C and 32 complete preset lifecycles through the cleanup call. All 5,879 converted functions and the US ROM match retail. Assembly remaining includes 124 Game, 47 Init and one Debugger routine.

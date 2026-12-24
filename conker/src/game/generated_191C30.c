@@ -11,8 +11,13 @@ typedef struct {
     s16 duration;
     u8 view;
     u8 pad7;
-    f32 amplitude[6];
-    f32 rate[6];
+    union {
+        struct {
+            f32 amplitude[6];
+            f32 rate[6];
+        };
+        struct17 channels[4];
+    };
 } EffectDescriptor15165628;
 
 typedef struct {
@@ -419,7 +424,62 @@ Effect15164780 *func_15165628(EffectProfile15165628 *profile, u8 view, s8 mode,
     return effect;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_191C30/func_151658DC.s")
+/* Ramp up, hold the preset, then fade using the paired slopes from func_15165628. */
+s32 func_151658DC(Effect15164780 *effect) {
+    EffectData15165628 *data = (EffectData15165628 *)(effect + 1);
+    s32 active = 1;
+
+    data->elapsed += D_800BE9A4;
+    if (data->elapsed < data->original.firstScale) {
+        effect->descriptor.channels[0].unk0 = data->first[0].unk0 * data->elapsed;
+        effect->descriptor.channels[0].unk4 = data->first[0].unk4 * data->elapsed;
+        effect->descriptor.channels[0].unk8 = data->first[0].unk8 * data->elapsed;
+        effect->descriptor.channels[1].unk0 = data->first[1].unk0 * data->elapsed;
+        effect->descriptor.channels[1].unk4 = data->first[1].unk4 * data->elapsed;
+        effect->descriptor.channels[1].unk8 = data->first[1].unk8 * data->elapsed;
+        effect->descriptor.channels[2].unk0 = data->first[2].unk0 * data->elapsed;
+        effect->descriptor.channels[2].unk4 = data->first[2].unk4 * data->elapsed;
+        effect->descriptor.channels[2].unk8 = data->first[2].unk8 * data->elapsed;
+        effect->descriptor.channels[3].unk0 = data->first[3].unk0 * data->elapsed;
+        effect->descriptor.channels[3].unk4 = data->first[3].unk4 * data->elapsed;
+        effect->descriptor.channels[3].unk8 = data->first[3].unk8 * data->elapsed;
+    } else if (data->elapsed < data->original.firstScale + data->original.interval) {
+        effect->descriptor.channels[0] = data->original.channels[0];
+        effect->descriptor.channels[1] = data->original.channels[1];
+        effect->descriptor.channels[2] = data->original.channels[2];
+        effect->descriptor.channels[3] = data->original.channels[3];
+    } else if (data->elapsed < data->original.firstScale + data->original.interval + data->original.secondScale) {
+        f32 elapsed = data->elapsed - (data->original.firstScale + data->original.interval);
+
+        effect->descriptor.channels[0].unk0 =
+            data->original.channels[0].unk0 - data->second[1].unk0 * elapsed;
+        effect->descriptor.channels[0].unk4 =
+            data->original.channels[0].unk4 - data->second[1].unk4 * elapsed;
+        effect->descriptor.channels[0].unk8 =
+            data->original.channels[0].unk8 - data->second[1].unk8 * elapsed;
+        effect->descriptor.channels[1].unk0 =
+            data->original.channels[1].unk0 - data->second[0].unk0 * elapsed;
+        effect->descriptor.channels[1].unk4 =
+            data->original.channels[1].unk4 - data->second[0].unk4 * elapsed;
+        effect->descriptor.channels[1].unk8 =
+            data->original.channels[1].unk8 - data->second[0].unk8 * elapsed;
+        effect->descriptor.channels[2].unk0 =
+            data->original.channels[2].unk0 - data->second[3].unk0 * elapsed;
+        effect->descriptor.channels[2].unk4 =
+            data->original.channels[2].unk4 - data->second[3].unk4 * elapsed;
+        effect->descriptor.channels[2].unk8 =
+            data->original.channels[2].unk8 - data->second[3].unk8 * elapsed;
+        effect->descriptor.channels[3].unk0 =
+            data->original.channels[3].unk0 - data->second[2].unk0 * elapsed;
+        effect->descriptor.channels[3].unk4 =
+            data->original.channels[3].unk4 - data->second[2].unk4 * elapsed;
+        effect->descriptor.channels[3].unk8 =
+            data->original.channels[3].unk8 - data->second[2].unk8 * elapsed;
+    } else {
+        active = 0;
+    }
+    return active;
+}
 
 /* Forward the stored position, range and falloff to the distance evaluator. */
 f32 func_15165B80(u8 *record) {
