@@ -15,6 +15,7 @@ from unicorn import mips_const as reg
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.check_record_display_list_renderer_151582c8_pool import _sections
 from tools.pad_generated_object import parse_object
 
 BASE = 0x151067B8
@@ -38,11 +39,29 @@ def bind(path):
     fn = functions["func_151067B8"]
     start = fn["value"]
     code = bytearray(text[start:start + fn["size"]])
+    # The two interpolation fractions precede the two thresholds in IDO's pool.
+    sections, chunk = _sections(path.read_bytes())
+    pool, = [chunk(section[4], section[5]) for _, name, section in sections if name == ".rodata"]
+    offset = 0x2275E0 + 0x800A2418 - 0x80082B20
+    literals = (ROOT / "conker/conker.us.bin").read_bytes()[offset:offset+16]
+    assert pool == literals[8:] + literals[:8]
+    thresholds = {8: 0x800A2418, 12: 0x800A241C}
+    next_offset = 8
     calls, pairs = [], Counter()
     for i in range(0, len(code), 4):
         for kind, symbol in refs.get(start + i, []):
-            addr = int(symbol.split("_")[1], 16)
             word = int.from_bytes(code[i:i+4], "big")
+            if symbol == ".rodata":
+                if kind == "R_MIPS_HI16":
+                    addr = thresholds[next_offset]
+                else:
+                    assert kind == "R_MIPS_LO16"
+                    assert word & 0xFFFF == next_offset
+                    addr = thresholds[next_offset]
+                    next_offset += 4
+                    word &= 0xFFFF0000
+            else:
+                addr = int(symbol.split("_")[1], 16)
             assert not word & 0xFFFF
             if kind == "R_MIPS_26":
                 assert word == 0x0C000000
@@ -193,10 +212,8 @@ def compile_candidate(mutation=None):
     """Build only the compact object, leaving the production tree untouched."""
     game = ROOT / "conker"
     source = (game / "src/game/generated_133190.c").read_text()
-    pragma = '#pragma GLOBAL_ASM("asm/nonmatchings/generated_133190/func_151067B8.s")'
-    candidate = ROOT / "scripts/fixtures/map_trail_151067b8.c"
-    if source.count(pragma) != 1:
-        raise RuntimeError("Expected one assembly provider in game/generated_133190.c")
+    start = source.index("#define TRAIL_SIDE")
+    end = source.index("#undef TRAIL_SIDE", start)
     processor = [sys.executable, "-B", "../tools/asm-processor/asm_processor.py", "-O2", "-g3"]
     flags = """
         -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
@@ -211,12 +228,12 @@ def compile_candidate(mutation=None):
         src = work / "trail.c"
         pre = work / "pre.c"
         obj = work / "trail.o"
-        body = candidate.read_text()
+        body = source[start:end]
         if mutation:
             old, new = mutation
             assert body.count(old) == 1
             body = body.replace(old, new)
-        (game / src).write_text(source.replace(pragma, body))
+        (game / src).write_text(source[:start] + body + source[end:])
         with (game / pre).open("wb") as output:
             subprocess.run([*processor, src], cwd=game, stdout=output, check=True)
         compiler = subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, pre],
@@ -236,11 +253,11 @@ def main():
     if not __debug__:
         raise SystemExit("Checks require Python assertions enabled")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("object", nargs="?", type=Path, help="Override the fixture with a compact IDO object")
-    parser.add_argument("--controls", action="store_true", help="Check six compiled mutations of the bundled fixture")
+    parser.add_argument("object", nargs="?", type=Path, help="Override the production source with a compact IDO object")
+    parser.add_argument("--controls", action="store_true", help="Check six compiled mutations of the production source")
     args = parser.parse_args()
     if args.controls and args.object:
-        parser.error("--controls requires the bundled fixture")
+        parser.error("--controls requires the production source")
     game = ROOT / "conker"
     image = (game / "conker.us.bin").read_bytes()
     retail = image[OFFSET:OFFSET + SIZE]

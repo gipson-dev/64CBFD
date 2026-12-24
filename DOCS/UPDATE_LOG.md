@@ -1,5 +1,9 @@
 # Update Log
 
+## Map trail renderer - 2026-12-23
+
+[Note 3951](WORKING_NOTES/3951-game-map-trail-renderer-20261223.md) records the conversion of func_151067B8 using 29 guards. All 5,889 converted functions and the US ROM match retail. Remaining assembly includes 114 Game, 47 Init and one Debugger routine.
+
 ## Map trail candidate - 2026-12-23
 
 [Note 3950](WORKING_NOTES/3950-game-map-trail-20261223.md) records a renderer fixture for func_151067B8. Both builds pass 2,016 cases. The candidate remains nine words short and production retains assembly.

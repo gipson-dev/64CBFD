@@ -1,5 +1,9 @@
 # Documentation
 
+## Map trail renderer - 2026-12-23
+
+[Note 3951](WORKING_NOTES/3951-game-map-trail-renderer-20261223.md) records the conversion of func_151067B8 using 29 guards. All 5,889 converted functions and the US ROM match retail. Remaining assembly includes 114 Game, 47 Init and one Debugger routine.
+
 ## Linked trail point updates - 2026-12-23
 
 [Note 3949](WORKING_NOTES/3949-game-linked-points-20261223.md) records two direct compiler matches and 20 guards removed. All 5,888 converted functions and the US ROM remain byte-exact.

@@ -95608,3 +95608,32 @@ generated_1F4650,func_151CA6A0,0x33C,0x25D9000B,0x3C010000,-,R_MIPS_HI16:D_800AA
 generated_1F4650,func_151CA6A0,0x340,0xC4240000,0x25D9000B,R_MIPS_LO16:D_800AAE8C,-,Schedule independent ring setup loads and descriptor stores in retail order,,,false
 generated_1F4650,func_151CA6A0,0x344,0x03285004,0xC4240000,-,R_MIPS_LO16:D_800AAE8C,Schedule independent ring setup loads and descriptor stores in retail order,,,false
 generated_1F4650,func_151CA6A0,0x348,0x24030001,0x03285004,-,-,Schedule independent ring setup loads and descriptor stores in retail order,,,false
+generated_133190,func_151067B8,0x80,0x1000017D,0x10000180,-,-,Account for the renderer frame spills on the empty path,,,false
+generated_133190,func_151067B8,0x140,0x3C010008,0x3C010008,-,-,Fold blend mode constant into ORI and schedule table loads,,,true
+generated_133190,func_151067B8,0x14c,0x34212CA0,0x3C010008,-,-,Fold blend mode constant into ORI and schedule table loads,,,false
+generated_133190,func_151067B8,0x150,0x00A1C825,0x00A1C025,-,-,Fold blend mode constant into ORI and schedule table loads,,,false
+generated_133190,func_151067B8,0x154,0x03202825,0x37052CA0,-,-,Fold blend mode constant into ORI and schedule table loads,,,false
+generated_133190,func_151067B8,0x170,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A2418,Bind verified squared length threshold,,,false
+generated_133190,func_151067B8,0x214,0xC4240008,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2418,Bind verified squared length threshold,,,false
+generated_133190,func_151067B8,0x220,0x00000000,0xE7A000CC,-,-,Restore squared length spill and reload,0xC7A000CC,-,false
+generated_133190,func_151067B8,0x224,0x4500000B,0x4500000C,-,-,Retarget fallback over the duplicated first coordinate,,,false
+generated_133190,func_151067B8,0x24c,0x10000005,0x00000000,-,-,Schedule the final scale product before the branch,0x10000006,-,false
+generated_133190,func_151067B8,0x250,0x00000000,0x46149200,-,-,Compute the first vertex coordinate in the branch delay slot,,,false
+generated_133190,func_151067B8,0x3d0,0x542000A9,0x542000AB,-,-,Adjust empty loop exit over squared length spill,,,false
+generated_133190,func_151067B8,0x3ec,0xC6280008,0xC4420008,-,-,Schedule independent point and camera Z loads,,,false
+generated_133190,func_151067B8,0x3f0,0xC4420008,0xC6280008,-,-,Schedule independent point and camera Z loads,,,false
+generated_133190,func_151067B8,0x408,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A241C,Bind verified squared length threshold,,,false
+generated_133190,func_151067B8,0x464,0xC426000C,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A241C,Bind verified squared length threshold,,,false
+generated_133190,func_151067B8,0x470,0x00000000,0xE7A000CC,-,-,Restore squared length spill and reload,0xC7A000CC,-,false
+generated_133190,func_151067B8,0x474,0x4500000B,0x4500000C,-,-,Retarget fallback over the duplicated first coordinate,,,false
+generated_133190,func_151067B8,0x49c,0x10000005,0x00000000,-,-,Schedule the final scale product before the branch,0x10000006,-,false
+generated_133190,func_151067B8,0x4a0,0x00000000,0x46149281,-,-,Compute the first vertex coordinate in the branch delay slot,,,false
+generated_133190,func_151067B8,0x644,0x24E70001,0xAD410000,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x648,0x2442000C,0x8D0E0004,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x64c,0xAD410000,0xAD4E0004,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x650,0x8D0E0004,0x8D010008,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x654,0xAD4E0004,0xAD410008,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x658,0x8D010008,0x8EB80048,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x65c,0xAD410008,0x24E70001,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x660,0x8EB80048,0x2442000C,-,-,Advance sample index and pointer after copying the point,,,false
+generated_133190,func_151067B8,0x66c,0x5420FF5B,0x5420FF59,-,-,Adjust loop back edge for squared length spill,,,false
