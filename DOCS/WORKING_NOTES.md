@@ -1,5 +1,9 @@
 # Working Notes
 
+## Descriptor command handlers match directly in C - 2026-12-24
+
+[Note 4030](WORKING_NOTES/4030-game-descriptor-commands-20261224.md) records the removal of four guards from the descriptor command handlers. The guard-free count reached 4,177 of 5,915 (70.62%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Owner swap callbacks match directly in C - 2026-12-24
 
 [Note 4029](WORKING_NOTES/4029-game-owner-swap-20261224.md) records the removal of four guards from the four event 0x2D handlers. The guard-free count reached 4,173 of 5,915 (70.55%). All 5,915 converted functions and the complete US ROM remain byte-exact.

@@ -849,13 +849,11 @@ void func_151A4CE0(u8 *owner, s32 eventAddress, u8 command) {
             func_151A4E9C(owner);
         }
     } else if (value == 0x2D) {
-        s32 first = *(s32 *)event;
-        value = *(s32 *)state;
-        if (first == value) {
+        if (*(s32 *)event == *(s32 *)state) {
             *(s32 *)state = *(s32 *)(event + 4);
             state[4] = event[9];
-        } else if (*(s32 *)(event + 4) == value) {
-            *(s32 *)state = first;
+        } else if (*(s32 *)(event + 4) == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)event;
             state[4] = event[8];
         }
     }

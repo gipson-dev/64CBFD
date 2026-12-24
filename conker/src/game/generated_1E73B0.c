@@ -1025,13 +1025,11 @@ void func_151BC5A4(struct102 *object, s32 eventAddress, u8 command) {
             func_1516972C(object);
         }
     } else if (code == 0x2D) {
-        s32 value = *(s32 *)state;
-        first = *(s32 *)event;
-        if (first == value) {
+        if (*(s32 *)event == *(s32 *)state) {
             *(s32 *)state = *(s32 *)(event + 4);
             state[4] = event[9];
-        } else if (*(s32 *)(event + 4) == value) {
-            *(s32 *)state = first;
+        } else if (*(s32 *)(event + 4) == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)event;
             state[4] = event[8];
         }
     }
