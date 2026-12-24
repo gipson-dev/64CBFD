@@ -282,15 +282,23 @@ void func_15108FFC(s32 arg0, s32 arg1, u8 arg2) {
     func_15169260(&tmp, 2, (s32) &payload, 0x1D);
 }
 
-void func_15109064(u8 *arg0, u8 *arg1, u8 arg2) {
-    u8 *sub = arg0 + *(s32 *) (arg0 + 0x50) + 0xF8;
+/* The allocation extends beyond the fixed struct132 header. */
+typedef u8 OwnerBytes15109064[];
 
-    switch (arg2) {
+void func_15109064(struct132 *owner, s32 payloadAddress, u8 command) {
+    u8 *sub = &(*(OwnerBytes15109064 *)owner)[*(s32 *)((u8 *)owner + 0x50)] + 0xF8;
+    u8 *payload = (u8 *)payloadAddress;
+
+    /* Share the default return with the copy path to preserve its delay slot. */
+    switch (command) {
+        default:
+            goto done;
         case 0x1D:
-            *(s32 *) (sub + 0x14) = *(s32 *) arg1;
-            sub[0x18] = arg1[8];
-            *(s32 *) (sub + 0x1C) = *(s32 *) (arg1 + 4);
-            break;
+            *(s32 *) (sub + 0x14) = *(s32 *) payload;
+            sub[0x18] = payload[8];
+            *(s32 *) (sub + 0x1C) = *(s32 *) (payload + 4);
+        done:
+            return;
         case 0x1E:
             if (sub[0x20] != 0) {
                 sub[0x20] = 0;

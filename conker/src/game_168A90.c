@@ -33,7 +33,7 @@ Gfx *func_1513B83C(Gfx *displayList, u8 *resource, s16 view);
 s32 func_1513BAE8(void);
 s32 func_1513BBFC(u8 *resource, s16 view);
 s32 func_1513BEB0(u8 *resource);
-s32 func_15109064(struct132 *, s32, u8);
+void func_15109064(struct132 *, s32, u8);
 void func_151BA468(struct132 *, s32, u8);
 /* End generated placeholder declarations. */
 

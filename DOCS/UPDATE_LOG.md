@@ -1,5 +1,9 @@
 # Update Log
 
+## Record command handler matches directly in C - 2026-12-24
+
+[Note 4041](WORKING_NOTES/4041-game-record-command-20261224.md) records the removal of four guards from `func_15109064`. The guard-free count reached 4,203 of 5,915 (71.06%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Selection event handlers match directly in C - 2026-12-24
 
 [Note 4040](WORKING_NOTES/4040-game-selection-events-20261224.md) records the removal of 19 guards from `func_15158B3C` and `func_151BD21C`. The guard-free count reached 4,202 of 5,915 (71.04%). All 5,915 converted functions and the complete US ROM remain byte-exact.
