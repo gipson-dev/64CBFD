@@ -26,8 +26,6 @@ f32 sinf(f32);
 s32 func_15131828();
 s32 func_15131958();
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D3480.s")
-
 /* Advance the vertical oscillation, or restore the base position. */
 s32 func_151D3D50(BobActor200930 *actor) {
     BobState200930 *bob = &actor->bob;
@@ -887,5 +885,259 @@ void func_151D5E30(s32 *handles) {
             entry = handles[i];
             func_100043B4((s32 *)entry, 3);
         }
+    }
+}
+
+typedef struct {
+    s32 baseCount;
+    s32 countRange;
+    struct17 position;
+    f32 field14Base;
+    f32 field18Range;
+    f32 field1CBase;
+    f32 field20Range;
+    f32 radiusBase;
+    f32 radiusRange;
+    s16 firstBase;
+    s16 firstRange;
+    s16 secondBase;
+    s16 secondRange;
+    s32 headerByteBase;
+    s32 headerByteRange;
+    s16 headerShortBase;
+    s16 headerShortRange;
+    u16 field40;
+    u8 fixed42;
+    u8 fixed43;
+    u8 fixed44;
+    u8 byteBase45;
+    u8 byteBase46;
+    u8 byteBase47;
+    u8 byteBase48;
+    u8 byteRange49;
+    u8 byteRange4A;
+    u8 byteRange4B;
+    u8 byteRange4C;
+    u8 byteBase4D;
+    u8 byteBase4E;
+    u8 byteBase4F;
+    u8 byteBase50;
+    u8 byteRange51;
+    u8 byteRange52;
+    u8 byteRange53;
+    u8 byteRange54;
+    u8 byteBase55;
+    u8 byteRange56;
+    u8 fixed57;
+    u8 fixed58;
+    u8 padding59[3];
+    s32 field5C;
+    s32 field60;
+    s16 field64;
+    s16 field66;
+    s16 field68;
+    u8 field6A;
+    u8 padding6B;
+    f32 field6C;
+    s8 field70;
+    s8 field71;
+    u8 privateTail72[2];
+} CompositeEffectInput;
+
+typedef struct { s16 vertices[9]; } ImpactSurface200930;
+typedef struct { s16 duration; f32 x, y, z; } ImpactMotion200930;
+
+extern u8 D_800DCA20;
+extern f32 D_800DCA24, D_800AB188, D_800AB18C;
+extern f32 D_800AB190, D_800AB194, D_800AB198, D_800AB19C, D_800AB1A0, D_800AB1A4;
+extern f32 D_800AB1A8, D_800AB1AC, D_800AB1B0, D_800AB1B4, D_800AB1B8;
+extern f32 D_800AB1BC, D_800AB1C0, D_800AB1C4, D_800AB1C8;
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, void *, void *, f32 *, f32 *, f32 *, f32 *, s32 *, u32 *, f32);
+u8 func_15145C90(s32);
+s32 func_1000EC24();
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+u16 func_10010E78(u16, s32, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+void func_15152B38(CompositeEffectInput *, u8, s32);
+void func_15145974(struct17 *, f32 *, f32 *);
+void *func_15102920(f32, u8, void *, struct17 *, s16, u8, u8, u32, u8, s32);
+
+/* Resolve the impact surface, then emit the material sound, particles and mark. */
+void func_151D3480(f32 *origin, f32 *vector, void *surface, u8 material, u8 slot, s32 context) {
+    struct17 point;
+    ImpactSurface200930 triangle;
+    u8 hit;
+    s32 surfaceId;
+    u8 mark;
+    s32 id, scatter;
+    void *record;
+    f32 distance;
+    s32 sound;
+    CompositeEffectInput packet;
+    u8 *result;
+    PointEffect200930 effect;
+    struct17 normal;
+    f32 length, inverse, speed;
+    ImpactMotion200930 motion;
+    s32 pad;
+
+    if (material >= 6) return;
+    switch (material) {
+        case 4: id = 12; break;
+        case 2: id = 87; break;
+        case 3: id = 88; break;
+        case 0: id = 52; break;
+        case 1: id = 77; break;
+        case 5:
+        default: id = 0; break;
+    }
+    /* With no supplied triangle, start the trace one vector before the impact. */
+    if (!surface) {
+        if (func_150AC9C0(origin[0] - vector[0], origin[1] - vector[1], origin[2] - vector[2],
+                          vector[0], vector[1], vector[2], &record, &triangle,
+                          &point.unk0, &point.unk4, &point.unk8, &distance, &surfaceId, NULL, 0.0f)) {
+            hit = 1;
+        } else {
+            hit = 0;
+            surfaceId = -1;
+        }
+    } else {
+        surfaceId = -1;
+        point = *(struct17 *)origin;
+        triangle = *(ImpactSurface200930 *)surface;
+        hit = 1;
+    }
+    mark = func_15145C90(surfaceId);
+    if ((func_150ADA20() & 1) || !mark) scatter = 1;
+    else scatter = 0;
+    if (material == 1) {
+        if (scatter) {
+            sound = (u32)func_150ADA20() % 3 + 0x459;
+            if (!D_80082FA0) {
+                func_1000FA64(sound, origin[0], origin[1], origin[2], 0x4000, 1200, 800,
+                              (s32)(u32)func_1000EC24, (void *)40, 0, 0, 0);
+                sound = 0x106;
+            }
+        } else {
+            sound = 0xB0;
+        }
+        func_10010E78(0, sound, 26000, (u32)func_150ADA20() % 500 - 250, 0, 0,
+                      origin[0], origin[1], origin[2], 500, 800);
+    }
+    if (func_150ADA68() < D_800DCA24) {
+        packet.baseCount = 5 >> D_800DCA20;
+        packet.countRange = 4 >> D_800DCA20;
+        packet.position = *(struct17 *)origin;
+        packet.field14Base = 8.25f;
+        packet.field18Range = D_800AB188;
+        packet.field1CBase = 0;
+        packet.field20Range = 0;
+        packet.radiusBase = 7.0f;
+        packet.radiusRange = 16.0f;
+        packet.firstBase = 0;
+        packet.firstRange = 255;
+        packet.secondBase = -61;
+        packet.secondRange = 80;
+        packet.headerByteBase = 3;
+        packet.headerByteRange = 1;
+        packet.headerShortBase = 12;
+        packet.headerShortRange = 10;
+        packet.field40 = 1;
+        packet.fixed42 = 4;
+        packet.fixed43 = 2;
+        packet.fixed44 = 3;
+        packet.byteBase45 = 255;
+        packet.byteBase46 = 255;
+        packet.byteBase47 = 255;
+        packet.byteBase48 = 255;
+        packet.byteRange49 = 0;
+        packet.byteRange4A = 0;
+        packet.byteRange4B = 0;
+        packet.byteRange4C = 0;
+        packet.byteBase4D = 255;
+        packet.byteBase4E = 255;
+        packet.byteBase4F = 255;
+        packet.byteBase50 = 255;
+        packet.byteRange51 = 0;
+        packet.byteRange52 = 0;
+        packet.byteRange53 = 0;
+        packet.byteRange54 = 0;
+        packet.byteBase55 = 255;
+        packet.byteRange56 = 0;
+        packet.fixed57 = 1;
+        packet.fixed58 = 36;
+        packet.field5C = 0x200005;
+        packet.field60 = 0x60600;
+        packet.field64 = 10;
+        packet.field66 = 25;
+        packet.field68 = 1;
+        packet.field6A = 0;
+        packet.field6C = 1.0f;
+        packet.field70 = -1;
+        packet.field71 = 0;
+        ((s8 *)packet.privateTail72)[0] = -1;
+        ((s8 *)packet.privateTail72)[1] = -1;
+        func_15152B38(&packet, slot, context);
+    }
+    if (id && D_80082FA0 < 2) {
+        effect.position = *(struct17 *)origin;
+        func_15145974((struct17 *)vector, &effect.rotation.unk4, &effect.rotation.unk0);
+        effect.start = 1.0f;
+        effect.end = 1.0f;
+        effect.height = effect.width = D_800AB18C;
+        effect.rotation.unk8 = 0.0f;
+        effect.scale.unk0 = 1.0f;
+        effect.scale.unk4 = 1.0f;
+        effect.scale.unk8 = 1.0f;
+        effect.id = id;
+        effect.mode = 0;
+        effect.data = 0;
+        effect.bytes[0] = 255;
+        effect.bytes[2] = 0;
+        effect.bytes[3] = 0;
+        effect.bytes[4] = 0;
+        effect.bytes[5] = 0;
+        effect.bytes[6] = 0;
+        effect.bytes[7] = 0;
+        effect.bytes[8] = 2;
+        effect.bytes[10] = 0;
+        effect.owner = NULL;
+        effect.group = 0;
+        effect.first = 12;
+        effect.last = 21;
+        if (scatter) {
+            if (func_15145128((struct17 *)vector, &normal, &length, &inverse)) {
+                speed = func_150ADA68() * 12.0f + 3.0f;
+                effect.lifetime = (u32)func_150ADA20() % 11 + 30;
+                effect.velocity.unk0 = -normal.unk0 * speed;
+                effect.velocity.unk4 = -normal.unk4 * speed;
+                effect.velocity.unk8 = -normal.unk8 * speed;
+                effect.spin.unk0 = (func_150ADA68() * D_800AB190 + D_800AB194) * D_800AB198;
+                effect.spin.unk4 = (func_150ADA68() * D_800AB19C + D_800AB1A0) * D_800AB1A4;
+                effect.spin.unk8 = (func_150ADA68() * D_800AB1A8 + D_800AB1AC) * D_800AB1B0;
+                effect.angle = (func_150ADA68() * D_800AB1B4 + (-744.0f)) * D_800AB1B8;
+                effect.flags = 0x39E8;
+                effect.bytes[1] = 8;
+                func_15132A4C(&effect, 3, 255, 0, slot, context);
+            }
+        } else {
+            /* The 16-byte payload keeps two bytes of alignment after duration. */
+            motion.duration = (func_150ADA20() & 15) + 20;
+            motion.x = 0.0f;
+            motion.y = (func_150ADA68() * D_800AB1BC + D_800AB1BC) * D_800AB1C0;
+            motion.z = (func_150ADA68() * D_800AB1C4 + 4000.0f) * D_800AB1C8;
+            effect.lifetime = 300;
+            effect.velocity.unk0 = 0;
+            effect.velocity.unk4 = 0;
+            effect.velocity.unk8 = 0;
+            effect.spin = effect.rotation;
+            effect.angle = 0;
+            effect.flags = 0x3980;
+            effect.bytes[1] = 12;
+            result = func_15132A4C(&effect, 3, 255, 16, slot, context);
+            if (result) memcpy(result + 0x170, &motion, sizeof(motion));
+        }
+    }
+    if (hit && mark) {
+        func_15102920(func_150ADA68() * 20.0f + 15.0f, 255, &triangle, &point, 300, 1, 1, 0, slot, context);
     }
 }

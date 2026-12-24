@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Material impact effects - 2026-12-24
+
+[Note 3983](WORKING_NOTES/3983-game-material-impact-20261224.md) records the conversion of func_151D3480. All 5,913 converted functions and the US ROM match retail. Remaining assembly includes 90 Game, 47 Init and one Debugger routine.
+
 ## Ground and ceiling queries - 2026-12-24
 
 [Note 3982](WORKING_NOTES/3982-game-ground-query-20261224.md) records the conversion of func_1510E950. All 5,912 converted functions and the US ROM match retail. Remaining assembly includes 91 Game, 47 Init and one Debugger routine.

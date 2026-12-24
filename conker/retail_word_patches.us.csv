@@ -96961,3 +96961,26 @@ generated_13BB20,func_1510E950,0xC98,0xE5EC0000,0xE5AC0000,-,-,Align ceiling and
 generated_13BB20,func_1510E950,0xC9C,0x8FAB015C,0x8FAE015C,-,-,Align ceiling and contact register allocation,,,false
 generated_13BB20,func_1510E950,0xCA0,0x11600002,0x11C00002,-,-,Align ceiling and contact register allocation,,,false
 generated_13BB20,func_1510E950,0xCA8,0xAD600000,0xADC00000,-,-,Align ceiling and contact register allocation,,,false
+generated_200930,func_151D3480,0x020,0x10200226,0x10200227,-,-,Schedule surface ID reload in the trace failure delay slot,,,false
+generated_200930,func_151D3480,0x034,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800AB170_game,Bind the six material cases to the retail jump table,,,false
+generated_200930,func_151D3480,0x03C,0x8C2F0004,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800AB170_game,Bind the six material cases to the retail jump table,,,false
+generated_200930,func_151D3480,0x088,0x14C0002B,0x14C0002C,-,-,Schedule surface ID reload in the trace failure delay slot,,,false
+generated_200930,func_151D3480,0x120,0x10000020,0x10000021,-,-,Schedule surface ID reload in the trace failure delay slot,,,false
+generated_200930,func_151D3480,0x12C,0xA3A0019F,0xA3A0019F,-,-,Schedule surface ID reload in the trace failure delay slot,0xAFAB0198,-,false
+generated_200930,func_151D3480,0x130,0x1000001C,0x1000001D,-,-,Schedule surface ID reload in the trace failure delay slot,,,false
+generated_200930,func_151D3480,0x134,0xAFAB0198,0x8FA40198,-,-,Schedule surface ID reload in the trace failure delay slot,,,false
+generated_200930,func_151D3480,0x354,0x240D00FF,0x240D00FF,-,-,Schedule independent burst constants and stores,0x44810000,-,false
+generated_200930,func_151D3480,0x358,0x90420000,0x44801000,R_MIPS_LO16:D_800DCA20,-,Schedule independent burst constants and stores,0x2418000C,-,false
+generated_200930,func_151D3480,0x35C,0x8FAB01C0,0x90420000,-,R_MIPS_LO16:D_800DCA20,Schedule independent burst constants and stores,,,false
+generated_200930,func_151D3480,0x360,0x44810000,0x8FAB01C0,-,-,Schedule independent burst constants and stores,0x240C000A,-,false
+generated_200930,func_151D3480,0x398,0x2418000C,0x240B0004,-,-,Schedule independent burst constants and stores,,,false
+generated_200930,func_151D3480,0x39C,0x240C000A,0x240F0002,-,-,Schedule independent burst constants and stores,,,false
+generated_200930,func_151D3480,0x3C4,0x240B0004,0x240B0004,-,-,Schedule independent burst constants and stores,,,true
+generated_200930,func_151D3480,0x3C8,0x240F0002,0x240F0002,-,-,Schedule independent burst constants and stores,,,true
+generated_200930,func_151D3480,0x3F8,0x44801000,0x44801000,-,-,Schedule independent burst constants and stores,,,true
+generated_200930,func_151D3480,0x478,0x240FFFFF,0x240FFFFF,-,-,Schedule independent burst constants and stores,0xE7A20128,-,false
+generated_200930,func_151D3480,0x47C,0xA7A00138,0xE7A2012C,-,-,Schedule independent burst constants and stores,0xA7A00138,-,false
+generated_200930,func_151D3480,0x4C0,0xA3A00176,0xA3A00176,-,-,Schedule independent burst constants and stores,0xE7A00178,-,false
+generated_200930,func_151D3480,0x4E0,0xE7A00178,0xE7A00178,-,-,Schedule independent burst constants and stores,,,true
+generated_200930,func_151D3480,0x4F0,0xE7A20128,0xE7A20128,-,-,Schedule independent burst constants and stores,,,true
+generated_200930,func_151D3480,0x4F4,0xE7A2012C,0xE7A2012C,-,-,Schedule independent burst constants and stores,,,true
