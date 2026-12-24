@@ -1,5 +1,9 @@
 # Working Notes
 
+## Three motion callbacks now match directly - 2026-12-24
+
+[Note 3991](WORKING_NOTES/3991-game-motion-guards-20261224.md) records 99 guard removals from three callbacks. There are now 4,119 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Three point effects now match directly - 2026-12-24
 
 [Note 3990](WORKING_NOTES/3990-game-point-effect-guards-20261224.md) records 57 guard removals from three callbacks. There are now 4,116 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
