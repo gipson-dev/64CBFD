@@ -1,5 +1,9 @@
 # Update Log
 
+## Radial callback preserves draw order with one guard - 2026-12-24
+
+[Note 4012](WORKING_NOTES/4012-game-radial-draws-20261224.md) records the reduction from two guards to one for `func_151A8F6C`. The guard-free count remains 4,147 of 5,915 (70.11%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Randomized emitter matches directly in C - 2026-12-24
 
 [Note 4011](WORKING_NOTES/4011-game-random-emitter-151a91ac-20261224.md) records the removal of four guards from `func_151A91AC`. The guard-free count reached 4,147 of 5,915 (70.11%). All 5,915 converted functions and the complete US ROM remain byte-exact.

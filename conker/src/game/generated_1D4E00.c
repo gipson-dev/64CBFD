@@ -600,9 +600,12 @@ void func_15143874(s16, f32, f32 *, f32 *);
 
 /* Build a random horizontal offset and return the owner height values. */
 void func_151A8F6C(u8 *owner, f32 *vector, f32 *out0, f32 *out1) {
+    f32 draw;
     f32 *state = (f32 *)(owner + 0x28);
+    /* Both draws advance the same seed. Read the scale after the second draw. */
     s32 code = func_150ADA20();
-    func_15143874((s16)(code & 0xFF), state[8] * func_150ADA68(), vector, vector + 2);
+    draw = func_150ADA68();
+    func_15143874((s16)(code & 0xFF), draw * state[8], vector, vector + 2);
     vector[0] += state[4];
     vector[2] += state[6];
     vector[1] = state[5];
