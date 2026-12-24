@@ -2355,12 +2355,12 @@ typedef struct {
     u16 unk20;
 } struct195;
 
+/* Filter 3 reads the count followed by the excluded actor addresses. */
 typedef struct {
-    s32 unk0;
-    struct127 *unk4;
-    s32 unk8;
-    s32 unkC;
-} struct198;
+    s32 count;
+    struct127 *actors[3];
+} ProjectileExclusions;
+typedef ProjectileExclusions struct198;
 
 typedef struct {
     u8  pad0[0x4];

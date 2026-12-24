@@ -111,7 +111,7 @@ extern f32 D_800AA4C8, D_800DCA24;
 void *func_15134908(void *, s32, u8, s32);
 
 /* Link the request to the three live coordinates. */
-void func_151B8668(u8 *owner, u8 priority, s32 context) {
+void *func_151B8668(u8 *owner, u8 priority, s32 context) {
     u32 pad; /* Keep the request at sp + 0x18. */
     struct {
         f32 *x, *y, *z;
@@ -129,7 +129,7 @@ void func_151B8668(u8 *owner, u8 priority, s32 context) {
     request.field16 = 0;
     request.field17 = 3;
     request.field18 = 0;
-    func_15134908(&request, 0, priority, context);
+    return func_15134908(&request, 0, priority, context);
 }
 
 s32 func_150ADA20(void);

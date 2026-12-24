@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Projectile launch - 2026-12-24
+
+[Note 3981](WORKING_NOTES/3981-game-projectile-launch-20261224.md) records the conversion of func_151C0698. All 5,911 converted functions and the US ROM match retail. Remaining assembly includes 92 Game, 47 Init and one Debugger routine.
+
 ## Multiplayer menu rendering - 2026-12-24
 
 [Note 3980](WORKING_NOTES/3980-game-multiplayer-menu-20261224.md) records the conversion of func_151EC648. All 5,910 converted functions and the US ROM match retail. Remaining assembly includes 93 Game, 47 Init and one Debugger routine.

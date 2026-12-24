@@ -300,23 +300,6 @@ void func_151C0644(u8 *position, u8 slot, s32 context) {
     func_150E83AC(position, (s16)((u32)func_150ADA20() % 62 + 120), slot, context);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1ED0F0/func_151C0698.s")
-
-/* Track the source coordinates while the positional sound is active. */
-s32 func_151C110C(struct15 *record, s32 *value, s32 *volume, s32 *pan,
-                 s32 *cents, s32 *fx, u16 *soundId) {
-    u8 *source = (u8 *)record->unk18;
-
-    if (source != NULL && *volume != 0) {
-        *(s16 *)((u8 *)record + 2) = (s32)*(f32 *)(source + 0x38);
-        *(s16 *)((u8 *)record + 4) = (s32)*(f32 *)(source + 0x3C);
-        *(s16 *)((u8 *)record + 6) = (s32)*(f32 *)(source + 0x40);
-        return 0;
-    }
-    *soundId = 0;
-    return 0;
-}
-
 typedef struct {
     u8 pad[0x4F];
     u8 flags;
@@ -352,17 +335,265 @@ typedef struct {
     Trace151C1D5C trace;
     f32 remaining, speed;
     u8 *owner;
-    u8 filter[0x10];
+    ProjectileExclusions filter;
     u8 *attachment;
     u8 *follower;
-    u8 pad88[0xA];
+    u8 *link;
+    struct102 *last;
+    u16 sound;
     u8 mode, pad93;
     f32 timer;
     struct17 effectPosition;
-    u8 effectData[0x24];
+    TraceCrossing151C1D5C effectData;
     u8 flags, padC9[3];
     s32 context;
 } Projectile151C1180;
+
+typedef struct {
+    f32 phase, rate, width, height;
+    struct17 rotation, scale, position, velocity, spin;
+    f32 gravity;
+    u32 flags;
+    s16 life, type;
+    u8 mode, pad59[3];
+    s32 user;
+    u8 alpha, active, params[7], unused, layer, pad6B;
+    struct127 *owner;
+    u8 identity, pad71;
+    s16 start, end;
+    u16 pad76;
+    s32 state;
+} ProjectileSpawn151C0698;
+
+typedef struct {
+    u8 pad[0x130];
+    struct17 direction, origin;
+    u8 pad148[0x4F];
+    u8 aiming;
+} ProjectileAim151C0698;
+
+extern u8 D_800BE616;
+extern s32 D_800BE9F0;
+extern struct17 D_800AA930, D_800AA93C, D_800AA948;
+extern f32 D_800AA99C, D_800AA9A0, D_800AA9A4, D_800AA9A8, D_800AA9AC;
+extern f32 D_800AA9B0, D_800AA9B4, D_800AA9B8, D_800AA9BC;
+void func_151C1798(struct127 *, f32 *);
+f32 func_15144AA8(s32);
+f32 cosf(f32);
+f32 sinf(f32);
+void func_15145740(struct127 *, struct17 *, struct17 *, struct17 *, f32);
+s32 func_151D5B6C(void *, vertex *, s32, s8, s32);
+s32 func_151C196C(Trace151C1D5C *, struct17 *, struct17 *, struct17 *, struct17 *,
+                   u8 *, s32, struct17 *, f32 *, TraceCrossing151C1D5C *, s32);
+void func_15145974(struct17 *, f32 *, f32 *);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void *memcpy(void *, const void *, u32);
+void *func_151B8908(void *);
+u16 func_1000FA64(u16, s16, s16, s16, s32, u16, s16, s32, void *, s32, s32, s32);
+s32 func_151C110C(struct15 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
+void *func_151B8400(void *);
+void *func_151B8668(u8 *, u8, s32);
+void func_1516972C(struct102 *);
+void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
+void *func_15102B38(struct127 *, u8, struct17 *, struct17 *, f32 *, s16, u8, f32,
+                    vertex *, u8, s32, s16, u8, s32);
+void func_15103254(s16, u8, f32, vertex *, u8, u8, s32);
+void func_151C1860(struct17 *, u8, s32);
+
+#define PROJECTILE_AIM(a) ((ProjectileAim151C0698 *)(a)->unk31C)
+
+/* Trace the shot from the selected aim point and launch it from the muzzle. */
+void func_151C0698(struct127 *actor, struct127 *partner, ProjectileExclusions *filter,
+                   s32 mode, u8 slot, s32 context) {
+    Trace151C1D5C trace;
+    f32 distance = 0.0f;
+    struct17 crossing;
+    TraceCrossing151C1D5C ground;
+    u8 aimed;
+    struct17 origin, direction, altStart, altDirection;
+    s32 mask;
+    struct17 *eye;
+    struct127 *source;
+    f32 angle;
+    Projectile151C1180 *payload;
+    struct17 *aimPoint;
+    struct17 up;
+    Projectile151C1180 state;
+    ProjectileSpawn151C0698 spawn;
+    u8 *created;
+    Header header;
+    Header2 position;
+    struct17 first, second, offset;
+    f32 size[2];
+    struct17 point1, point2;
+    struct17 *input[2], *output[2];
+
+    if (D_800BE616) {
+        if (actor->unk1D4 != NULL) {
+            func_151C1798(actor, &origin.unk0);
+        } else {
+            origin.unk0 = actor->x_position;
+            origin.unk4 = actor->y_position + 65.0f;
+            origin.unk8 = actor->z_position;
+        }
+    } else {
+        if (actor->camera != NULL) {
+            eye = &PROJECTILE_AIM(actor)->origin;
+            if (actor->unk65) {
+                origin.unk0 = eye->unk0;
+                origin.unk4 = eye->unk4 + (-13.0f);
+                origin.unk8 = eye->unk8;
+            } else if (PROJECTILE_AIM(actor)->aiming) {
+                angle = func_15144AA8(actor->camera->unk23D) * D_800AA99C;
+                origin.unk0 = cosf(angle) * 25.0f + eye->unk0;
+                origin.unk4 = eye->unk4;
+                origin.unk8 = eye->unk8 - sinf(angle) * 25.0f;
+            } else if (actor->unk1D4 != NULL) {
+                func_151C1798(actor, &origin.unk0);
+            } else {
+                origin.unk0 = actor->x_position;
+                origin.unk4 = actor->y_position + 65.0f;
+                origin.unk8 = actor->z_position;
+            }
+        } else if (actor->unk1D4 != NULL) {
+            func_151C1798(actor, &origin.unk0);
+        } else {
+            origin.unk0 = actor->x_position;
+            origin.unk4 = actor->y_position + 65.0f;
+            origin.unk8 = actor->z_position;
+        }
+    }
+    if ((actor->unk31C && PROJECTILE_AIM(actor)->aiming) || partner) {
+        if (partner) source = partner;
+        else source = actor;
+        aimPoint = &PROJECTILE_AIM(source)->origin;
+        altStart = *aimPoint;
+        altDirection.unk0 = PROJECTILE_AIM(source)->direction.unk0;
+        altDirection.unk4 = PROJECTILE_AIM(source)->direction.unk4;
+        altDirection.unk8 = PROJECTILE_AIM(source)->direction.unk8;
+        aimed = 1;
+    } else {
+        func_15145740(actor, &direction, &up, NULL, 0.0f);
+        direction.unk0 *= D_800AA9A0;
+        direction.unk4 *= D_800AA9A0;
+        direction.unk8 *= D_800AA9A0;
+        aimed = 0;
+    }
+    if (D_800BE9F0 == 36) {
+        mask = 0;
+    } else {
+        mask = func_151D5B6C(aimed ? &altStart : &origin, (vertex *)(aimed ? &altDirection : &direction),
+                             (s32)actor, 3, (s32)filter);
+    }
+    if (!func_151C196C(&trace, &origin, aimed ? NULL : &direction,
+                       aimed ? &altStart : NULL, aimed ? &altDirection : NULL,
+                       (u8 *)actor, (s32)filter, &crossing, &distance, &ground, mask)) return;
+
+    state.context = mask;
+    state.attachment = NULL;
+    state.trace = trace;
+    state.follower = NULL;
+    spawn.phase = spawn.rate = 1.0f;
+    spawn.width = spawn.height = D_800AA9A4;
+    spawn.rotation.unk0 = spawn.rotation.unk4 = spawn.rotation.unk8 = 0.0f;
+    spawn.scale.unk0 = spawn.scale.unk4 = spawn.scale.unk8 = 1.0f;
+    spawn.position = origin;
+    spawn.gravity = 0.0f;
+    spawn.flags = 0x500920;
+    spawn.life = 300;
+    spawn.type = 47;
+    spawn.mode = 1;
+    state.owner = (u8 *)actor;
+    state.filter = *filter;
+    state.timer = distance * D_800AA9A8;
+    state.effectPosition = crossing;
+    state.flags = (s8)(distance != 0.0f ? 1 : 0);
+    state.effectData = ground;
+    state.speed = 200.0f;
+    spawn.velocity.unk0 = state.trace.direction.unk0 * state.speed;
+    spawn.velocity.unk4 = state.trace.direction.unk4 * state.speed;
+    spawn.velocity.unk8 = state.trace.direction.unk8 * state.speed;
+    func_15145974(&spawn.velocity, &spawn.rotation.unk4, &spawn.rotation.unk0);
+    spawn.rotation.unk8 = 0.0f;
+    state.remaining = state.trace.distance * D_800AA9AC;
+    state.mode = mode;
+    spawn.user = 0;
+    spawn.alpha = 255;
+    spawn.active = 10;
+    spawn.params[0] = 0;
+    spawn.params[1] = 0;
+    spawn.params[2] = 0;
+    spawn.params[3] = 0;
+    spawn.params[4] = 0;
+    spawn.params[5] = 0;
+    spawn.params[6] = 2;
+    spawn.layer = 2;
+    spawn.owner = NULL;
+    spawn.identity = 0;
+    spawn.start = 1;
+    spawn.end = 255;
+    spawn.spin.unk0 = 0.0f;
+    spawn.spin.unk4 = 0.0f;
+    spawn.spin.unk8 = 0.0f;
+    created = func_15132A4C(&spawn, 3, 255, sizeof(state), slot, context);
+    if (created) {
+        payload = (Projectile151C1180 *)(created + 0x170);
+        memcpy(payload, &state, sizeof(state));
+        position.unk0 = origin.unk0;
+        position.unk4 = origin.unk4;
+        position.unk8 = origin.unk8;
+        header.unk0 = 2;
+        header.unk1 = -1;
+        header.unk2 = 300;
+        header.unk4 = 0;
+        payload->attachment = (u8 *)func_151602C0(&header, &position, 40, 255, 255, 255, 255, 0, 0, slot, context);
+        payload->follower = func_151B8908(created);
+        payload->sound = func_1000FA64((u32)func_150ADA20() % 3 + 750, origin.unk0, origin.unk4, origin.unk8,
+                                       30000, 1000, 500, (s32)func_151C110C, created, 0, 4, 0);
+        payload->link = func_151B8400(created);
+        if (D_80082FA0 < 2 && D_8008FD8C < 4) payload->last = func_151B8668(created, slot, context);
+        else payload->last = NULL;
+    } else {
+        if (state.attachment) func_1516972C((struct102 *)state.attachment);
+        if (state.follower) func_1516972C((struct102 *)state.follower);
+    }
+
+    /* The muzzle effects also run when projectile allocation fails. */
+    if (!actor->unk1D4 || (actor->unk74 & 15) == 15 || actor->id == 0x77 || actor->id == 0x28) return;
+    first = D_800AA930;
+    second = D_800AA93C;
+    offset = D_800AA948;
+    size[0] = func_150ADA68() * 10.0f + 25.0f;
+    size[1] = func_150ADA68() * D_800AA9B0 + D_800AA9B4;
+    input[0] = &first;
+    input[1] = &second;
+    output[0] = &point1;
+    output[1] = &point2;
+    func_15145EA4(input, output, (u8 *)actor->unk1D4 + 0x240, 2);
+    /* IDO draws duration, opacity and size in that order for each point. */
+    func_15102B38(actor, 9, &first, &offset, size, (u32)func_150ADA20() % 3 + 8,
+                  (u32)func_150ADA20() % 56 + 200, func_150ADA68() * 204.0f + D_800AA9B8,
+                  (vertex *)&point1, 255, 0, -1, slot, context);
+    func_15103254((u32)func_150ADA20() % 3 + 8, (u32)func_150ADA20() % 56 + 200,
+                  func_150ADA68() * 204.0f + D_800AA9BC, (vertex *)&point2, 255, slot, context);
+    func_151C1860(&point2, slot, context);
+}
+#undef PROJECTILE_AIM
+
+/* Track the source coordinates while the positional sound is active. */
+s32 func_151C110C(struct15 *record, s32 *value, s32 *volume, s32 *pan,
+                 s32 *cents, s32 *fx, u16 *soundId) {
+    u8 *source = (u8 *)record->unk18;
+
+    if (source != NULL && *volume != 0) {
+        *(s16 *)((u8 *)record + 2) = (s32)*(f32 *)(source + 0x38);
+        *(s16 *)((u8 *)record + 4) = (s32)*(f32 *)(source + 0x3C);
+        *(s16 *)((u8 *)record + 6) = (s32)*(f32 *)(source + 0x40);
+        return 0;
+    }
+    *soundId = 0;
+    return 0;
+}
 
 extern f32 D_800BE9A4;
 extern s32 (*D_800E0930)(f32 *, f32 *, f32 *);
@@ -405,7 +636,7 @@ s32 func_151C1180(u8 *actor) {
         func_15081690(state->owner, PROJECTILE_MOTION.position.unk0, PROJECTILE_MOTION.position.unk4,
                       PROJECTILE_MOTION.position.unk8,
                       delta.unk0, delta.unk4, delta.unk8, &result, length, 1, 0, 1, 3,
-                      (s32)state->filter, state->context);
+                      (s32)&state->filter, state->context);
         if (result.collided >= 2) {
             func_15055A2C(1, result.hit.unk0, result.hit.unk4, result.hit.unk8, 0);
             func_151C1654(&result.hit, &state->trace.direction, state->owner, state->mode, NULL);
@@ -419,7 +650,7 @@ s32 func_151C1180(u8 *actor) {
     if ((state->flags & 1) && state->timer > 0.0f) {
         state->timer -= D_800BE9A4;
         if (state->timer <= 0.0f) {
-            func_151ABE40(&state->effectPosition.unk0, state->effectData, 2, actor[0xC], actor[1]);
+            func_151ABE40(&state->effectPosition.unk0, (u8 *)&state->effectData, 2, actor[0xC], actor[1]);
         }
     }
     state->remaining -= D_800BE9A4;

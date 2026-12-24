@@ -2220,14 +2220,16 @@ void func_15070114(s32 arg0) {
     func_151937F4(D_800D154C, 0xFF, 1);
 }
 
+void func_151C0698(struct127 *, struct127 *, ProjectileExclusions *, s32, u8, s32);
+
 void func_15070144(s32 arg0) {
-    struct198 tmp;
+    ProjectileExclusions tmp;
     s32 tmp0;
 
-    tmp.unk0 = 1;
-    tmp.unk8 = 0;
-    tmp.unkC = 0;
-    tmp.unk4 = D_800D154C;
+    tmp.count = 1;
+    tmp.actors[1] = NULL;
+    tmp.actors[2] = NULL;
+    tmp.actors[0] = D_800D154C;
 
     if (D_800BE9F0 == 0x2B) {
         tmp0 = 3;
@@ -2273,12 +2275,7 @@ void func_15070300(s32 unused) {
     u8 mode;
     struct127 *partner = NULL;
     u8 slot;
-    struct {
-        s32 type;
-        struct127 *actor;
-        struct127 *partner;
-        struct127 *source;
-    } request;
+    ProjectileExclusions request;
     struct17 first;
     struct17 second;
     f32 parameters[2];
@@ -2323,10 +2320,10 @@ void func_15070300(s32 unused) {
         D_800D1580 = 5;
     }
     if (active) {
-        request.type = 3;
-        request.actor = actor;
-        request.partner = partner;
-        request.source = D_800D154C;
+        request.count = 3;
+        request.actors[0] = actor;
+        request.actors[1] = partner;
+        request.actors[2] = D_800D154C;
         func_151C0698(actor, partner, &request, mode, 0xFF, 1);
     } else {
         func_1506CE6C();

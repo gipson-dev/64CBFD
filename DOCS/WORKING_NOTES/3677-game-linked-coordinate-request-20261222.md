@@ -2,7 +2,7 @@
 
 ## Game slice 1E58B0
 
-func_151C0698 calls func_151B8668 at 0x151C0E54 with an owner pointer, byte priority and context. The wrapper builds a 28-byte request at stack offset 0x18 in a 0x38-byte frame. The first three fields point at the owner's live coordinates at offsets 0x38, 0x3C and 0x40. The radius is 10, the scale is D_800AA4C8 times D_800DCA24 and the lifetime is 300. The caller ignores the result.
+func_151C0698 calls func_151B8668 at 0x151C0E54 with an owner pointer, byte priority and context. The wrapper builds a 28-byte request at stack offset 0x18 in a 0x38-byte frame. The first three fields point at the owner's live coordinates at offsets 0x38, 0x3C and 0x40. The radius is 10, the scale is D_800AA4C8 times D_800DCA24 and the lifetime is 300. Correction from [Note 3981](3981-game-projectile-launch-20261224.md) - the caller stores the returned pointer at projectile payload +0x8C for cleanup.
 
 On allocation success func_15134908 sets bit 1 of byte 0x16, copies the request and snapshots the three floats. It also stores the reciprocal diameter and clears the last float. Allocation failure leaves the destination untouched.
 
