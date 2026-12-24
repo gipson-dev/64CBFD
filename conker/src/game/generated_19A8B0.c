@@ -118,12 +118,11 @@ void func_1516D4E8(
     }
 }
 
-/* Dispatch the packed record; remove only on 1, otherwise advance 24.8 Y.
- * Three expected-word guards preserve the final temporary and operand order. */
+/* Tick the timer before dispatch. Only result 1 releases the binding
+ * and removes the record. Otherwise advance its signed 16.8 Y position. */
 void func_1516D678(u8 *record) {
     s32 value = record[0x24];
     u8 *binding;
-    s32 fixed;
 
     if (value != 0) {
         value = (s32)((u32)value - (u32)D_800BE9E4);
@@ -141,11 +140,11 @@ void func_1516D678(u8 *record) {
         return;
     }
     value = *(s16 *)(record + 0x10);
-    value = value * 256;
+    value *= 256;
     value += record[0x25];
-    fixed = (s32)((u32)value + (u32)(s32)*(s16 *)(record + 0x18) * (u32)D_800BE9E4);
-    *(s16 *)(record + 0x10) = (s32)fixed >> 8;
-    record[0x25] = fixed;
+    value += (u32)(s32)*(s16 *)(record + 0x18) * (u32)D_800BE9E4;
+    *(s16 *)(record + 0x10) = value >> 8;
+    record[0x25] = value & 0xFF;
 }
 
 extern u8 *D_8008CA4C[];

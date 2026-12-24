@@ -1,5 +1,9 @@
 # Working Notes
 
+## Packed record updater matches directly in C - 2026-12-24
+
+[Note 4021](WORKING_NOTES/4021-game-packed-updater-20261224.md) records the removal of three guards from `func_1516D678`. The guard-free count reached 4,161 of 5,915 (70.35%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed position update matches directly in C - 2026-12-24
 
 [Note 4020](WORKING_NOTES/4020-game-packed-position-20261224.md) records the removal of 32 guards from `func_1516F864`. The guard-free count reached 4,160 of 5,915 (70.33%). All 5,915 converted functions and the complete US ROM remain byte-exact.
