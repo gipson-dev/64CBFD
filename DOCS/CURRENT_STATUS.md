@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Three event dispatchers match directly - 2026-12-24
+
+[Note 3993](WORKING_NOTES/3993-game-event-addresses-20261224.md) records 17 guard removals from three event dispatchers. There are now 4,122 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Dual event dispatchers need eight fewer guards - 2026-12-24
 
 [Note 3992](WORKING_NOTES/3992-game-dual-event-guards-20261224.md) records eight guard removals from two event dispatchers. There are still 4,119 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.

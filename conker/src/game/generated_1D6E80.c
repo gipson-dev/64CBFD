@@ -202,20 +202,25 @@ void func_151AA09C(u8 *input) {
 void func_151AA170(s32 arg0) {
 }
 
+void func_15147D64(s32, u8);
+void func_151494E0(s32, u8);
+void func_1519F3B8(u8 *);
+
+typedef struct {
+    u8 *target;
+    u8 code;
+} TargetEvent;
+
+/* Both dispatchers take a 32-bit address and operate on the same event. */
 void func_151AA17C(u8 *arg0) {
     u8 *target;
-    struct {
-        u8 *target;
-        u8 code;
-    } rec;
-    void *volatile rec_ptr;
+    TargetEvent rec;
 
     target = *(u8 **) (arg0 + 0x18);
     rec.target = target;
     rec.code = arg0[0x1C];
-    rec_ptr = &rec;
-    func_15147D64(&rec, 0xA);
-    func_151494E0(rec_ptr, 0xA);
+    func_15147D64((s32)&rec, 0xA);
+    func_151494E0((s32)&rec, 0xA);
     func_1519F3B8(arg0);
 }
 
@@ -229,18 +234,13 @@ void func_151AA1F0(u8 *arg0) {
 
 void func_151AA210(u8 *arg0) {
     u8 *target;
-    struct {
-        u8 *target;
-        u8 code;
-    } rec;
-    void *volatile rec_ptr;
+    TargetEvent rec;
 
     target = *(u8 **) (arg0 + 0x18);
     rec.target = target;
     rec.code = arg0[0x1C];
-    rec_ptr = &rec;
-    func_15147D64(&rec, 0xA);
-    func_151494E0(rec_ptr, 0xA);
+    func_15147D64((s32)&rec, 0xA);
+    func_151494E0((s32)&rec, 0xA);
     func_1519F3B8(arg0);
 }
 

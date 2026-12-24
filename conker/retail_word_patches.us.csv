@@ -1494,11 +1494,6 @@ game_A28B0,func_1507A3E8,0x028,0x01F94025,0x03095025,-,-,Merge the first two pac
 game_A28B0,func_1507A3E8,0x02C,0x00095200,0x000C6A00,-,-,Shift the third packed byte from t4 into t5,
 game_A28B0,func_1507A3E8,0x030,0x010A5825,0x014D7025,-,-,Merge the first three packed bytes into t6,
 game_A28B0,func_1507A3E8,0x034,0x016C1025,0x01D91025,-,-,Merge the fourth packed byte into the return value,
-generated_AC030,func_1507FF94,0x004,0x00803025,0xAFBF0014,-,-,Save the return address before preparing the local record,
-generated_AC030,func_1507FF94,0x008,0x27A40020,0x00803025,-,-,Retain the incoming record pointer in a2,
-generated_AC030,func_1507FF94,0x00C,0xAFBF0014,0xAFA60020,-,-,Store the target pointer into the local record,
-generated_AC030,func_1507FF94,0x010,0xAFA60020,0x90CE003B,-,-,Load the record code through the retained target pointer,
-generated_AC030,func_1507FF94,0x014,0x90CE003B,0x27A40020,-,-,Form the local record address after its field loads,
 game_16DC80,func_1514143C,0x000,0x8C820154,0x8C8E0154,-,-,Load the output vertex into t6 for the null check,
 game_16DC80,func_1514143C,0x004,0x10400009,0x11C0000B,-,-,Branch on the retained t6 value across the retail-sized body,
 game_16DC80,func_1514143C,0x008,0x00000000,0x00000000,-,-,Materialize the embedded object base after the branch delay slot,0x24820110
@@ -1845,18 +1840,6 @@ game_A28B0,func_1507A47C,0x044,0x00407027,0x0040C027,-,-,Complement the packed m
 game_A28B0,func_1507A47C,0x048,0x01AEC024,0x01184824,-,-,Clear the packed bits through t1,,
 game_A28B0,func_1507A47C,0x04C,0xAC780094,0xAC690094,-,-,Store the cleared actor mask from t1,,
 generated_10EF60,func_150E2FC0,0x040,0x14790004,0x17230004,-,-,Preserve retail's equivalent alternate-first branch operand order,,
-generated_1D6E80,func_151AA17C,0x004,0x00803025,0xAFBF0014,-,-,Save the return address before preparing the local record,,
-generated_1D6E80,func_151AA17C,0x008,0x27A4001C,0x00803025,-,-,Retain the incoming object pointer in a2,,
-generated_1D6E80,func_151AA17C,0x00C,0xAFBF0014,0x8CC20018,-,-,Load the record target through v0 before forming its address,,
-generated_1D6E80,func_151AA17C,0x010,0x8CC20018,0x27A4001C,-,-,Form the retail local-record address after loading its target,,
-generated_1D6E80,func_151AA17C,0x020,0xAFA40018,0xAFA60028,-,-,Preserve the incoming object pointer before the first call,,
-generated_1D6E80,func_151AA17C,0x024,0xAFA60028,0xAFA40018,-,-,Spill the retained record pointer in retail's local slot,,
-generated_1D6E80,func_151AA210,0x004,0x00803025,0xAFBF0014,-,-,Save the return address before preparing the local record,,
-generated_1D6E80,func_151AA210,0x008,0x27A4001C,0x00803025,-,-,Retain the incoming object pointer in a2,,
-generated_1D6E80,func_151AA210,0x00C,0xAFBF0014,0x8CC20018,-,-,Load the record target through v0 before forming its address,,
-generated_1D6E80,func_151AA210,0x010,0x8CC20018,0x27A4001C,-,-,Form the retail local-record address after loading its target,,
-generated_1D6E80,func_151AA210,0x020,0xAFA40018,0xAFA60028,-,-,Preserve the incoming object pointer before the first call,,
-generated_1D6E80,func_151AA210,0x024,0xAFA60028,0xAFA40018,-,-,Spill the retained record pointer in retail's local slot,,
 generated_1FA770,func_151D10E4,0x0C,0x8C8701D4,0x30C700FF,-,-,Normalize the byte index directly from the incoming argument register,,,false
 generated_1FA770,func_151D10E4,0x10,0x93AE0023,0x8C8201D4,-,-,Load the optional target into the retail return-value lifetime,,,false
 generated_1FA770,func_151D10E4,0x14,0x3C180000,0x00077080,R_MIPS_HI16:D_800AAF9C,-,Begin the twelve-byte table stride before the null branch,,,false

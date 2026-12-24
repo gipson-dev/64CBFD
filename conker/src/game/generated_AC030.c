@@ -680,18 +680,19 @@ void func_1507FEA0(u8 *actor) {
     func_1507FC2C(actor);
 }
 
+void func_15191B8C(s32, u8);
+void func_151494E0(s32, u8);
+
 void func_1507FF94(u8 *arg0) {
     struct {
         u8 *target;
         u8 code;
     } rec;
-    void *volatile rec_ptr;
 
     rec.target = arg0;
     rec.code = *(arg0 + 0x3B);
-    rec_ptr = &rec;
-    func_15191B8C(&rec, 0xD);
-    func_151494E0(rec_ptr, 0xD);
+    func_15191B8C((s32)&rec, 0xD);
+    func_151494E0((s32)&rec, 0xD);
 }
 
 typedef struct NearbyNodeAC030 {
