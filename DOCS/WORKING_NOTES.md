@@ -1,5 +1,9 @@
 # Working Notes
 
+## Record preset switches match without guards - 2026-12-24
+
+[Note 4080](WORKING_NOTES/4080-game-preset-switches-20261224.md) records four guards removed from `func_1518FDC4` and `func_1519003C` by grouping the two preset functions before the effect descriptor. The guard-free count is 4,260 of 5,915 (72.02%). Reaching 75% requires 177 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Base and mode color switches match without guards - 2026-12-24
 
 [Note 4079](WORKING_NOTES/4079-game-color-switches-20261224.md) records four guards removed from `func_1513137C` and `func_15131514` by restoring retail definition order. The guard-free count is 4,258 of 5,915 (71.99%). Reaching 75% requires 179 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
