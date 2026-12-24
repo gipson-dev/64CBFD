@@ -37,13 +37,17 @@ def compiler():
         triangles, refs = payload(raw, "func_15001460")
         assert len(triangles) == 1296 and len(refs) == 16
         assert (triangles, refs) == payload(ROOT / owner, "func_15001460")
+        for name, size, relocations in (("func_15002754", 164, 15), ("func_150027F8", 128, 0)):
+            code, refs = payload(raw, name)
+            assert len(code) == size and len(refs) == relocations
+            assert (code, refs) == payload(ROOT / owner, name)
         first, bindings = payload(raw, "func_15001A08")
         tail, extra = payload(raw, "func_15001B08")
         padded, actual = payload(ROOT / owner, "func_15001A08")
         assert len(first) == 256 and len(bindings) == 25
         assert tail == bytes.fromhex("03e0000800000000") and not extra
         assert (first + tail, bindings) == (padded, actual)
-    print("324 triangle and 64 + 2 allocator words preserved with all 41 relocations")
+    print("324 triangle, 73 partition/count and 64 + 2 allocator words preserved with all 56 relocations")
 
 
 def guest(code, scene, base, word, polls):

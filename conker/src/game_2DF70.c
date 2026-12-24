@@ -573,23 +573,21 @@ void func_15002724(s32 arg0) {
 
 /* Partition the current context's scratch arrays, then reset the count. */
 void func_15002754(void) {
-    u32 count;
     s32 index;
 
     D_800B0DC0 = (s32) (((u32) D_800B0DC0 + 3U) & ~3U);
-    count = (u32) D_800DBE38;
     index = D_800DBE50;
     D_800DBDD8[index] = D_800B0DC0;
-    D_800B0DC0 = (s32) ((u32) D_800B0DC0 + count * 12U);
+    D_800B0DC0 = (s32) ((u32) D_800B0DC0 + (u32) D_800DBE38 * 12U);
     D_800DBDE8[index] = D_800B0DC0;
-    D_800B0DC0 = (s32) ((u32) D_800B0DC0 + count * 8U);
+    D_800B0DC0 = (s32) ((u32) D_800B0DC0 + (u32) D_800DBE38 * 8U);
     D_800DBDF8[index] = D_800B0DC0;
-    D_800B0DC0 = (s32) ((u32) D_800B0DC0 + count * 4U);
+    D_800B0DC0 = (s32) ((u32) D_800B0DC0 + (u32) D_800DBE38 * 4U);
     func_1510F800(index);
     D_800DBE38 = 0;
 }
 
-
+/* Count triangles in eight-byte records up to the signed 0xDF terminator. */
 s32 func_150027F8(s32 arg0) {
     s8 value;
     s32 count;
@@ -599,9 +597,9 @@ s32 func_150027F8(s32 arg0) {
         return 0;
     }
 
-    value = *(s8 *)arg0;
-    ret = 0;
     count = 0;
+    ret = 0;
+    value = *(s8 *)arg0;
     while (value != -0x21) {
         count++;
         if ((value >> 4) == 1) {

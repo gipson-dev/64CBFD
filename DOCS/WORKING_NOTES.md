@@ -1,5 +1,9 @@
 # Working Notes
 
+## Triangle guard reduction - 2026-12-24
+
+[Note 4106](WORKING_NOTES/4106-triangle-guards-20261224.md) removes 24 guards from func_15002754 and func_150027F8. IDO emits all 73 words directly. The production objects, ELF and US ROM still match.
+
 ## Display-list triangle bounds - 2026-12-24
 
 [Note 4105](WORKING_NOTES/4105-triangle-bounds-20261224.md) records the compiler-only match for func_15001460. All 324 words and 16 relocations match. The frame review queue is empty. Game reached 5,246 of 5,330 conversions, and the US ROM still matches.

@@ -106,6 +106,8 @@ def native():
     source = (GAME / "src/game_2DF70.c").read_text()
     start = source.index("typedef struct {\n    s16 minX, minZ, maxX, maxZ;")
     end = source.index("\n}", source.index("void func_15001460(s32 list)", start)) + 2
+    count_start = source.index("s32 func_150027F8(s32 arg0) {")
+    count_end = source.index("\n}", count_start) + 2
     harness = r"""
 #include <ultra64.h>
 typedef s16 *TriangleCorners2DF70[3];
@@ -115,7 +117,7 @@ static TriangleHeights2DF70 heights[8], *D_800DBE44 = heights;
 static s32 D_800DBE3C, D_800DBE38, segments[16];
 #define D_800D2C28 segments[0]
 static u8 D_800D2C68, D_800DBE63;
-""" + source[start:end] + r"""
+""" + source[start:end] + "\n" + source[count_start:count_end] + r"""
 #define CHECK(expr) do { if (!(expr)) __builtin_trap(); } while (0)
 static TriangleXZ boxes[8];
 TriangleXZ *D_800DBE40 = boxes;
@@ -135,7 +137,19 @@ static void check(int count, u32 address, int x0, int z0, int x1, int z1, int y0
     }
 }
 void _start(void) {
-    int count;
+    int count, op, expected = 0;
+    static s8 stream[258][8];
+    CHECK(func_150027F8(0) == 0);
+    for (op = 0; op <= 255; ++op) {
+        stream[op][0] = (s8)op;
+        stream[op][1] = (s8)0xDF;
+        stream[op+1][0] = (s8)0xDF;
+        stream[op+2][0] = 5;
+        count = op == 5 ? 1 : op == 6 ? 2 : op >= 16 && op < 32 ? 4 : 0;
+        CHECK(func_150027F8((s32)&stream[op]) == count);
+        if (op < 0xDF) expected += count;
+    }
+    CHECK(func_150027F8((s32)stream) == expected);
     D_800DBE3C = (s32)corners;
     commands[0].words.w0 = 0x01003006;
     commands[2].words.w0 = 0xDF000000;
@@ -170,7 +184,7 @@ void _start(void) {
                             "-D_LANGUAGE_C", "-D_MIPS_SZLONG=32", "-fsanitize=undefined",
                             "-fsanitize-undefined-trap-on-error", src, "-o", exe], cwd=GAME, check=True)
             subprocess.run([exe], check=True)
-    print("SDK32 cold, prior bounds and override cases passed at O0/O2/O3")
+    print("SDK32 opcode, cold, prior bounds and override cases passed at O0/O2/O3")
 
 
 def main():
