@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Shared symbol offsets match without guards - 2026-12-24
+
+[Note 4071](WORKING_NOTES/4071-game-shared-addresses-20261224.md) records the removal of 14 guards from five Game functions by retaining compiler relocation order. The guard-free count rises to 4,244 of 5,915 (71.75%). Reaching 75% requires 193 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Actor pool scans match without guards - 2026-12-24
 
 [Note 4070](WORKING_NOTES/4070-game-actor-pool-20261224.md) records the removal of 18 guards from `func_15063C60` and `func_150727F0`. The guard-free count rises to 4,239 of 5,915 (71.67%). Reaching 75% requires 198 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

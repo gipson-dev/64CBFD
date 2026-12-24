@@ -23570,8 +23570,6 @@ generated_EDE60,func_150C1198,0x080,0x14C70004,0x01034821,-,-,Normalize equal si
 generated_EDE60,func_150C1198,0x084,0x01202025,0x01202025,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,true
 generated_EDE60,func_150C1198,0x0A8,0x03032021,0x03034821,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,false
 generated_EDE60,func_150C1198,0x0B0,0xA4990004,0xA5390004,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,false
-generated_CD5A0,func_150A019C,0x004,0x3C0B0000,0x3C0B0000,R_MIPS_HI16:D_800D3010,R_MIPS_HI16:D_800D3088,Bind the ten-record one-past address to its retail end label,,,false
-generated_CD5A0,func_150A019C,0x020,0x256B0078,0x256B0000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3088,Bind the ten-record one-past address to its retail end label,,,false
 generated_15D730,func_15131C84,0x080,0x46002182,0x46040182,-,-,Normalize byte phase-offset commutative floating multiply operand order,,,false
 generated_15D730,func_15131C84,0x0B0,0x46008482,0x46100482,-,-,Normalize byte phase-offset commutative floating multiply operand order,,,false
 generated_F4B20,func_150C7670,0x004,0x3C014F80,0x3C014F80,-,-,Move the existing success result before unsigned conversions and retain the retail nop,0x24020001,-,false
@@ -23850,8 +23848,6 @@ generated_193430,func_151668B8,0x0B0,0x8C78001C,0x8C6B0018,-,-,Normalize closed 
 generated_193430,func_151668B8,0x0B8,0x00A16825,0x00A1C025,-,-,Normalize closed render-mode register roles and independent table reads,,,false
 generated_193430,func_151668B8,0x0BC,0x35A52CA0,0x37052CA0,-,-,Normalize closed render-mode register roles and independent table reads,,,false
 generated_193430,func_151668B8,0x0CC,0x01F83025,0x014B3025,-,-,Normalize closed render-mode register roles and independent table reads,,,false
-game_83300,func_150626EC,0x030,0x3C160000,0x3C160000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Preserve retail name for the 25-record pool endpoint alias,,,false
-game_83300,func_150626EC,0x03C,0x26D64F4C,0x26D60000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Preserve retail name for the 25-record pool endpoint alias,,,false
 generated_FF0E0,func_150D1F6C,0x018,0x14C1000B,0x14C1000C,-,-,Restore actor-command return-address reload and branch layout,,,false
 generated_FF0E0,func_150D1F6C,0x040,0x10000023,0xE444003C,-,-,Restore actor-command return-address reload and branch layout,,,false
 generated_FF0E0,func_150D1F6C,0x044,0xE444003C,0x10000025,-,-,Restore actor-command return-address reload and branch layout,0x8FBF0014,-,false
@@ -26336,8 +26332,6 @@ generated_13BB20,func_1510E670,0x0FC,0x44803000,0x44802000,-,-,Normalize closed 
 generated_13BB20,func_1510E670,0x104,0x4606203C,0x4604003C,-,-,Normalize closed final normal-Y floating register roles,,,false
 generated_173D40,func_15146970,0x0A8,0x3C180000,0x3C180000,R_MIPS_HI16:.data,R_MIPS_HI16:D_800A56D0,Bind recovered five-ID initializer to preserved retail data,,,false
 generated_173D40,func_15146970,0x0AC,0x27180000,0x27180000,R_MIPS_LO16:.data,R_MIPS_LO16:D_800A56D0,Bind recovered five-ID initializer to preserved retail data,,,false
-generated_CDE80,func_150A29C8,0x078,0x3C050000,0x3C050000,R_MIPS_HI16:D_800D30F0,R_MIPS_HI16:D_800D30F4,Bind original low mask word alias with independent signed LO16 carry,,,false
-generated_CDE80,func_150A29C8,0x088,0x8CA50004,0x8CA50000,R_MIPS_LO16:D_800D30F0,R_MIPS_LO16:D_800D30F4,Bind original low mask word alias with independent signed LO16 carry,,,false
 generated_CDE80,func_150A104C,0x4,0xAFBE0038,0xAFB30024,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
 generated_CDE80,func_150A104C,0x8,0x3C1EFFFB,0x3C13FFFB,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
 generated_CDE80,func_150A104C,0x24,0x37DEFFFF,0x3673FFFF,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
@@ -56121,8 +56115,6 @@ generated_20AE20,func_151E24F0,0x84,0x3C0B0000,0x3C0B0000,R_MIPS_HI16:D_8008FE44
 generated_20AE20,func_151E24F0,0x88,0x256B0004,0x256B0000,R_MIPS_LO16:D_8008FE44,R_MIPS_LO16:D_8008FE48,Bind the slot end separately to preserve HI16 carry when the table crosses a signed low boundary,,,false
 generated_215960,func_151EADFC,0x90,0x01609025,0x0180A825,-,-,Restore independent X and Y coordinate moves in retail order,,,false
 generated_215960,func_151EADFC,0x94,0x0180A825,0x01609025,-,-,Restore independent X and Y coordinate moves in retail order,,,false
-generated_215960,func_151EA15C,0x1B8,0x3C100000,0x3C100000,R_MIPS_HI16:D_8008FE44,R_MIPS_HI16:D_8008FE48,Separate the one-past slot address for HI16 carry pairing,,,false
-generated_215960,func_151EA15C,0x1C0,0x26100004,0x26100000,R_MIPS_LO16:D_8008FE44,R_MIPS_LO16:D_8008FE48,Use the retail end symbol without the four-byte addend,,,false
 generated_105760,func_150D85AC,0x024,0x27A400B4,0xE7A600E8,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x028,0xE7A600E8,0xC4A8001C,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x02C,0xC4A8001C,0xE7A800EC,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
@@ -94191,12 +94183,6 @@ game_981E0,func_15072B44,0x098,0x14200009,0x2841010D,-,-,Preserve switch index s
 game_981E0,func_15072B44,0x09C,0x244FFED4,0x14200008,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x0AC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
 game_981E0,func_15072B44,0x0B4,0x8C2F0134,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_80099F68_game,Bind animation completion tables to retail aliases,,,false
-game_981E0,func_1507515C,0x014,0x3C030000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_1507515C,0x01C,0x2463032C,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_1507515C,0x020,0x3C0F0000,0x3C0F0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D4,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_1507515C,0x024,0x91EF0004,0x91EF0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D4,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_1507515C,0x040,0x3C0A0000,0x3C0A0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC335,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_1507515C,0x044,0x914A0065,0x914A0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC335,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_15070300,0x028,0x14410023,0x14410024,-,-,Preserve command 61 actor spill and branch layout,,,false
 game_981E0,func_15070300,0x02C,0x00803825,0x24070001,-,-,Preserve command 61 actor spill and branch layout,,,false
 game_981E0,func_15070300,0x04C,0x24080001,0xAFA400A8,-,-,Preserve command 61 actor spill and branch layout,,,false

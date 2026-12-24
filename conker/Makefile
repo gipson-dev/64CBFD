@@ -193,6 +193,15 @@ $(BUILD_DIR)/$(SRC_DIR)/game_70200.c.o: RETAIL_RODATA_SYMBOL := jtbl_80098B98_ga
 $(BUILD_DIR)/$(SRC_DIR)/game_40490.c.o: RETAIL_RODATA_SYMBOL := jtbl_800965E4_game
 # Vertical motion reuses the two adjacent retail 0.05f literal slots.
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
+# Preserve IDO HI16/LO16 pairing for fields sharing a base symbol.
+$(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1507515C func_150727F0
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150626EC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CD5A0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150A019C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_CDE80.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150A29C8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_215960.c.o: private RETAIL_ORDERED_FUNCTIONS := func_151EA15C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_ORDERED_FUNCTIONS := func_15063C60
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20A3A0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_151DCEF0 func_151DCFD8
+
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: RETAIL_RODATA_SYMBOL := jtbl_80099D54_game
 # Transition particle step, the sole compact float in this slice.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C4DC0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009DF50_game
@@ -583,7 +592,7 @@ $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../to
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s
 endif
@@ -728,7 +737,7 @@ $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.
 	$(if $(RETAIL_UNROLLED_FUNCTIONS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.unrolled.compact $<)
 	$(if $(RETAIL_PAIRED_FUNCTION),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(RETAIL_PAIR_FLAGS) $(MIPSBIT) -o $@.paired.compact $<)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact)
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s $(if $(RETAIL_UNROLLED_FUNCTIONS),$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),$@.paired.compact)
 
@@ -767,7 +776,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: \
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.command.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,90840) $@.padded.s \
-		--function-object func_15065A5C=$@.command.compact --word-patches retail_word_patches.us.csv --filename generated_90840 --rodata-symbol $(RETAIL_RODATA_SYMBOL)
+		--function-object func_15065A5C=$@.command.compact --word-patches retail_word_patches.us.csv --filename generated_90840 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.command.compact $@.padded.s
 
