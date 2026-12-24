@@ -91271,12 +91271,6 @@ generated_12C1E0,func_150FF2D4,0x070,0xC4220000,0x8FA6004C,R_MIPS_LO16:D_800A212
 generated_12C1E0,func_150FF2D4,0x0A0,0x45020010,0x45020011,-,-,Keep the short-axis branch targeting the default vector,,,false
 generated_12C1E0,func_150FF2D4,0x0D8,0x10000004,0x00000000,-,-,Retain the bubble after the reflected X multiply,,,false
 generated_12C1E0,func_150FF2D4,0x0DC,0x00000000,0x10000005,-,-,Load the common 34-unit offset in the branch delay slot,0x3C014208,-,false
-generated_12C1E0,func_150FF474,0x0E4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A2124,Bind the separate six-point effect constants,,,false
-generated_12C1E0,func_150FF474,0x0E8,0xC43A0000,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2124,Bind the separate six-point effect constants,,,false
-generated_12C1E0,func_150FF474,0x0EC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A2128,Bind the separate six-point effect constants,,,false
-generated_12C1E0,func_150FF474,0x0F0,0xC4380004,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2128,Bind the separate six-point effect constants,,,false
-generated_12C1E0,func_150FF474,0x104,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A212C,Bind the separate six-point effect constants,,,false
-generated_12C1E0,func_150FF474,0x114,0xC4340008,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A212C,Bind the separate six-point effect constants,,,false
 generated_12BD10,func_150FE860,0x048,0xC7AC00F8,0x3C010000,-,R_MIPS_HI16:D_800A2034,Prepare the threshold high half before the matrix branch,,,false
 generated_12BD10,func_150FE860,0x04C,0x10400025,0x10400026,-,-,Branch to the fallback past the matrix path delay slot,,,false
 generated_12BD10,func_150FE860,0x050,0x3C010000,0xC7AC00F8,R_MIPS_HI16:D_800A2034,-,Load axis X in the matrix branch delay slot,,,false

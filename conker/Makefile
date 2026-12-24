@@ -65,7 +65,7 @@ RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_L
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
-                          $(SRC_DIR)/game/viewport_renderer.c
+                          $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
@@ -222,7 +222,10 @@ $(BUILD_DIR)/$(SRC_DIR)/game_3DF10.c.o: RETAIL_RODATA_SYMBOL := D_800964A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A48C0.c.o: RETAIL_RODATA_SYMBOL := D_800A71C0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A5440.c.o: RETAIL_RODATA_SYMBOL := D_800A71E4
 # The six-point constants bind separately. Burst constants begin at pool offset 0x0C.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o: RETAIL_RODATA_SYMBOL := D_800A2170
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o: private RETAIL_LITERAL_UNITS := six_point_trail
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o: private RETAIL_LITERAL_six_point_trail := D_800A2124
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o: $(SRC_DIR)/game/six_point_trail.c include/structs.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o: RETAIL_RODATA_SYMBOL := D_800A217C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_10C170.c.o: RETAIL_RODATA_SYMBOL := D_800A0F04
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: RETAIL_RODATA_SYMBOL := D_8009FEFC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E8C10.c.o: private RETAIL_LITERAL_UNITS := actor_side_particle
