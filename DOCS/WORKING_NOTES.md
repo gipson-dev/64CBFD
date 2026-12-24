@@ -1,5 +1,9 @@
 # Working Notes
 
+## Seven Game constant pools use object-level bindings - 2026-12-24
+
+[Note 4063](WORKING_NOTES/4063-game-pool-bindings-20261224.md) records 34 fewer relocation guards across seven objects. `func_1500E738` and `func_1518B2A8` now match without guards. The guard-free count rises to 4,230 of 5,915 (71.51%). Reaching 75% requires 207 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Vertical motion matches without guards - 2026-12-24
 
 [Note 4062](WORKING_NOTES/4062-game-vertical-motion-20261224.md) records the removal of the last two guards from `func_1505A770`. The guard-free count rises to 4,228 of 5,915 (71.48%). Reaching 75% requires 209 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

@@ -29975,8 +29975,6 @@ generated_1A8060,func_1517ABB0,0xFC,0x95230000,0x95220000,,,Normalize closed cac
 generated_1A8060,func_1517ABB0,0x104,0x02A3082A,0x02A2082A,,,Normalize closed cache expiry register allocation and initialization schedule,,,false
 generated_1A8060,func_1517ABB0,0x110,0x26F70001,0x26D60001,,,Normalize closed cache expiry register allocation and initialization schedule,,,false
 generated_1A8060,func_1517ABB0,0x118,0x16E1FFCB,0x16C1FFCB,,,Normalize closed cache expiry register allocation and initialization schedule,,,false
-game_3BA70,func_1500E738,0xA4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800961D0_game,Bind generated view-scale jump table to verified retail table,,,false
-game_3BA70,func_1500E738,0xAC,0x8C390000,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800961D0_game,Bind generated view-scale jump table to verified retail table,,,false
 game_3DC30,func_15010880,0x84,0x3C020000,0x3C0E0000,R_MIPS_HI16:D_800D3098,R_MIPS_HI16:func_150DE32C,Restore independent callback store and resource-base load schedule,,,false
 game_3DC30,func_15010880,0x88,0x8C420000,0x25CE0000,R_MIPS_LO16:D_800D3098,R_MIPS_LO16:func_150DE32C,Restore independent callback store and resource-base load schedule,,,false
 game_3DC30,func_15010880,0x8C,0x3C0E0000,0x3C010000,R_MIPS_HI16:func_150DE32C,R_MIPS_HI16:D_800E0934,Restore independent callback store and resource-base load schedule,,,false
@@ -38443,8 +38441,6 @@ generated_61D10,func_15035FE8,0x124,0x00194080,0x00044080,-,-,"Normalize proved 
 generated_61D10,func_15035FE8,0x128,0x01194023,0x01044023,-,-,"Normalize proved record draw count-bound gate, duplicated limit and register scheduling",,,false
 generated_61D10,func_15035FE8,0x140,0x5420FFDF,0x5420FFD9,-,-,"Normalize proved record draw count-bound gate, duplicated limit and register scheduling",,,false
 generated_61D10,func_15035FE8,0x144,0x920B000B,0x9209000B,-,-,"Normalize proved record draw count-bound gate, duplicated limit and register scheduling",,,false
-generated_61D10,func_15036148,0x080,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80097D74,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
-generated_61D10,func_15036148,0x088,0xC4360000,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80097D74,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
 generated_61D10,func_15036148,0x150,0x8E060014,0x44070000,-,-,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
 generated_61D10,func_15036148,0x154,0x44070000,0x8E060014,-,-,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
 generated_61D10,func_15036148,0x158,0xE7BE0024,0xE7B40014,-,-,Bind verified projection sentinel pool and normalize proved independent submit argument scheduling,,,false
@@ -57685,8 +57681,6 @@ generated_157840,func_1512C20C,0x234,0xA2000948,0xE6100930,-,-,Clear camera requ
 generated_157840,func_1512C20C,0x23C,0xE6100930,0xA2000948,-,-,Clear camera request after heading store,,,false
 generated_157840,func_1512C20C,0x250,0xA2000948,0xE6040930,-,-,Clear camera request after heading store,,,false
 generated_157840,func_1512C20C,0x254,0xE6040930,0xA2000948,-,-,Clear camera request after heading store,,,false
-generated_157840,func_1512B1B8,0x00C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3678,Use shared camera smoothing coefficient,,,false
-generated_157840,func_1512B1B8,0x010,0xC42C0000,0xC42C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3678,Use shared camera smoothing coefficient,,,false
 generated_157840,func_1512B1B8,0x144,0x00006812,0x02202025,-,-,Schedule depth scan call arguments before bounds test,,,false
 generated_157840,func_1512B1B8,0x148,0x016D7021,0x02003825,-,-,Schedule depth scan call arguments before bounds test,,,false
 generated_157840,func_1512B1B8,0x14C,0xC5D2002C,0x00006812,-,-,Schedule depth scan call arguments before bounds test,,,false
@@ -64218,30 +64212,10 @@ generated_CB3D0,func_1509DFC4,0x384,0x016C2021,0x44059000,-,-,Bind script switch
 generated_CB3D0,func_1509DFC4,0x38C,0x46805420,0x01601025,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
 generated_CB3D0,func_1509DFC4,0x390,0x44074000,0x46805420,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
 generated_CB3D0,func_1509DFC4,0x394,0x01601025,0x44074000,-,-,Bind script switch and restore fixed-point scheduling and branch distances,,,false
-generated_1B81D0,func_1518B2A8,0x054,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x058,0xC4240000,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x060,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x064,0xC4260004,0xC4260004,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x068,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x070,0xC4280008,0xC4280008,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x2C4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x2C8,0xC428000C,0xC428000C,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x2CC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A73E0,Bind scatter constants to their retail data base,,,false
-generated_1B81D0,func_1518B2A8,0x2D0,0xC4300010,0xC4300010,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A73E0,Bind scatter constants to their retail data base,,,false
 game_DBA60,func_150AE790,0x064,0x8C4401D4,0x8C4301D4,-,-,Preserve actor model branch delay and load allocation,,,false
 game_DBA60,func_150AE790,0x068,0x508000D8,0x506000D8,-,-,Preserve actor model branch delay and load allocation,,,false
 game_DBA60,func_150AE790,0x080,0x571900D2,0x171900D1,-,-,Preserve actor model branch delay and load allocation,,,false
 game_DBA60,func_150AE790,0x084,0x8FBF0094,0x00602025,-,-,Preserve actor model branch delay and load allocation,,,false
-game_DBA60,func_150AE790,0x1C8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x1CC,0xC4280000,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x1F0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x1F4,0xC42A0004,0xC42A0004,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x1F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x1FC,0xC4320008,0xC4320008,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x210,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x214,0xC426000C,0xC426000C,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x21C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_8009F774,Bind actor spray constants,,,false
-game_DBA60,func_150AE790,0x224,0xC42A0010,0xC42A0010,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_8009F774,Bind actor spray constants,,,false
 game_DBA60,func_150AE790,0x2D4,0x241900FF,0x240C00FF,-,-,Normalize final particle packet register allocation and independent stores,,,false
 game_DBA60,func_150AE790,0x2D8,0xA3B900E0,0xA3AC00E1,-,-,Normalize final particle packet register allocation and independent stores,,,false
 game_DBA60,func_150AE790,0x2DC,0x240900FF,0x3C180000,-,R_MIPS_HI16:D_8008CB14,Normalize final particle packet register allocation and independent stores,,,false
@@ -64352,8 +64326,6 @@ generated_1B81D0,func_1518AD20,0x090,0xE7A000FC,0xA7AE012E,-,-,Preserve fragment
 generated_1B81D0,func_1518AD20,0x448,0x10000001,0x10000002,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x44C,0x00001825,0x00001025,-,-,Normalize fragment callback boolean return and delay slots,,,false
 generated_1B81D0,func_1518AD20,0x450,0x00601025,0x24020001,-,-,Normalize fragment callback boolean return and delay slots,,,false
-generated_1A6360,func_15179008,0x0D0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A71F0_game,Bind display state dispatch to the five retail cases,,,false
-generated_1A6360,func_15179008,0x0D8,0x8C2C0000,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A71F0_game,Bind display state dispatch to the five retail cases,,,false
 generated_1A6360,func_15179008,0x0F8,0x10710006,0x12230006,-,-,Preserve commutative display mode comparison,,,false
 generated_1B6DB0,func_15189A00,0x040,0x14400110,0x14400113,-,-,Normalize emitter registers and scheduling around three empty call delay slots,,,false
 generated_1B6DB0,func_15189A00,0x050,0x3C040000,0x3C020000,R_MIPS_HI16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Normalize emitter registers and scheduling around three empty call delay slots,,,false
@@ -70848,16 +70820,10 @@ generated_A9260,func_1507C3E0,0x114,0xE5000064,0xE7B2009C,-,-,Allocate early dim
 generated_A9260,func_1507C3E0,0x118,0x90830004,0x90820004,-,-,Allocate state pointer and dimension switch temporaries,,,false
 generated_A9260,func_1507C3E0,0x11C,0x28610054,0x28410054,-,-,Allocate state pointer and dimension switch temporaries,,,false
 generated_A9260,func_1507C3E0,0x124,0x246AFF8B,0x244AFF8B,-,-,Allocate state pointer and dimension switch temporaries,,,false
-generated_A9260,func_1507C3E0,0x134,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
-generated_A9260,func_1507C3E0,0x13C,0x8C2A0000,0x8C2A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
 generated_A9260,func_1507C3E0,0x148,0x28610005,0x28410005,-,-,Allocate state pointer and dimension switch temporaries,,,false
 generated_A9260,func_1507C3E0,0x150,0x246BFFDB,0x244BFFDB,-,-,Allocate state pointer and dimension switch temporaries,,,false
-generated_A9260,func_1507C3E0,0x160,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
-generated_A9260,func_1507C3E0,0x168,0x8C2B0118,0x8C2B0118,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
 generated_A9260,func_1507C3E0,0x174,0x2C610005,0x2C410005,-,-,Allocate state pointer and dimension switch temporaries,,,false
 generated_A9260,func_1507C3E0,0x17C,0x00036080,0x00026080,-,-,Allocate state pointer and dimension switch temporaries,,,false
-generated_A9260,func_1507C3E0,0x180,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
-generated_A9260,func_1507C3E0,0x188,0x8C2C01D4,0x8C2C01D4,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009B4A0_game,Bind dimension switch to the retail table,,,false
 generated_A9260,func_1507C3E0,0x194,0x8C85031C,0x8C83031C,-,-,Allocate state pointer and dimension switch temporaries,,,false
 generated_A9260,func_1507C3E0,0x198,0x10A0000A,0x1060000A,-,-,Allocate state pointer and dimension switch temporaries,,,false
 generated_A9260,func_1507C3E0,0x1A0,0x8CAD0004,0x8C6D0004,-,-,Allocate state pointer and dimension switch temporaries,,,false

@@ -179,6 +179,13 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_21D420.c.o: OPT_FLAGS := -O2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_21C4F0.c.o: OPT_FLAGS := -O2
 # Retail object for this slice was built without loop unrolling.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E4070.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
+$(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o: RETAIL_RODATA_SYMBOL := jtbl_800961D0_game
+$(BUILD_DIR)/$(SRC_DIR)/game_DBA60.c.o: RETAIL_RODATA_SYMBOL := D_8009F774
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_157840.c.o: RETAIL_RODATA_SYMBOL := D_800A3678
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1A6360.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A71F0_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1B81D0.c.o: RETAIL_RODATA_SYMBOL := D_800A73E0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_61D10.c.o: RETAIL_RODATA_SYMBOL := D_80097D74
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_A9260.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009B4A0_game
 $(BUILD_DIR)/$(SRC_DIR)/game_39750.c.o: RETAIL_RODATA_SYMBOL := D_8009616C
 $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: RETAIL_RODATA_SYMBOL := D_800959D0
 $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: OPT_FLAGS := -O2 -g3 -Wo,-noheurAB
@@ -1092,7 +1099,7 @@ ifeq ($(VERSION),us)
 $(BUILD_DIR)/$(SRC_DIR)/game_3BA70.c.o: $(SRC_DIR)/game_3BA70.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv include/variables.h include/structs.h include/functions.h Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) -Wo,-loopunroll,0 $(MIPSBIT) -o $@.reset.compact $<
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_3BA70 $@.padded.s --function-object func_1500E5C0=$@.reset.compact --word-patches retail_word_patches.us.csv
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_3BA70 $@.padded.s --function-object func_1500E5C0=$@.reset.compact --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL))
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.reset.compact $@.padded.s
 endif
