@@ -14,11 +14,11 @@ s32 func_151DCFD8(s32);
 /* EEPROM request setup and pending-write polling. */
 
 /* Drain pending EEPROM work, publish the request, then arm its timer. */
-s32 func_151DCEF0(OSMesgQueue *queue, s32 address, void *buffer, s32 length) {
+s32 func_151DCEF0(OSMesgQueue *queue, u8 address, void *buffer, s32 length) {
     while (func_151DCFD8(1) != 0) {
     }
     D_800E0A20 = queue;
-    D_800E0A24 = (u8)address;
+    D_800E0A24 = address;
     D_800E0A28 = buffer;
     D_800E0A2C = length;
     return osSetTimer(&D_80042A58, (12000ULL * D_8002BD10) / 1000000ULL,

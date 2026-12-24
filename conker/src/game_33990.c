@@ -12,7 +12,7 @@ extern s8 D_800E0BE0[28];
 extern s8 D_800E0BFC[];
 extern u8 D_8002AC5C;
 extern OSMesgQueue D_800BE900;
-s32 func_151DCEF0(OSMesgQueue *, s32, void *, s32);
+s32 func_151DCEF0(OSMesgQueue *, u8, void *, s32);
 
 s32 func_151DD3A0(OSMesgQueue *, u8, u8 *, s32);
 s32 func_151DD4E0(OSMesgQueue *, u8, u8 *);

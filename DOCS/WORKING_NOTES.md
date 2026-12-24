@@ -1,5 +1,9 @@
 # Working Notes
 
+## EEPROM timers match without guards - 2026-12-24
+
+[Note 4069](WORKING_NOTES/4069-game-eeprom-timers-20261224.md) records the removal of five guards from `func_151DCEF0` and `func_151DCFD8`. The guard-free count rises to 4,237 of 5,915 (71.63%). Reaching 75% requires 200 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Burst piece factory matches without guards - 2026-12-24
 
 [Note 4068](WORKING_NOTES/4068-game-burst-piece-20261224.md) records the removal of the last guard from `func_1517A644`. The guard-free count rises to 4,235 of 5,915 (71.60%). Reaching 75% requires 202 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
