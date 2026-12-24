@@ -1,5 +1,9 @@
 # Documentation
 
+## Arc launch callback - 2026-12-23
+
+[Note 3942](WORKING_NOTES/3942-game-arc-launch-20261223.md) records the guard-free conversion of func_151AC078. All 5,887 converted functions and the US ROM match retail. Remaining assembly includes 116 Game, 47 Init and one Debugger routine.
+
 ## Moving particle emitters - 2026-12-23
 
 [Note 3941](WORKING_NOTES/3941-game-moving-emitters-20261223.md) records two guard-free Game conversions and 124 guards removed from two related emitters. All 5,886 converted functions and the US ROM match retail. Remaining assembly includes 117 Game, 47 Init and one Debugger routine.

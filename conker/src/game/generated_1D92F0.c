@@ -93,8 +93,106 @@ void func_151ABE40(f32 *position, void *descriptor, s32 kind, u8 channel, s32 co
     }
 }
 
-/* Note 313: original ROM implementation, retained as assembly until C conversion. */
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D92F0/func_151AC078.s")
+typedef struct {
+    u8 start, range;
+    s16 pitch;
+    u16 pitchRange;
+    f32 speed, speedRange;
+    s32 style, styleRange;
+    s16 lifetime;
+    u16 lifetimeRange;
+    f32 scale, scaleRange, delta, deltaRange, chance;
+} ArcPreset1D92F0;
+
+extern s8 D_800A9021[];
+extern ArcPreset1D92F0 D_800A9068[];
+extern u8 D_800AB3F4[], D_800AB404[];
+f32 func_151423D8(u8);
+u8 *func_15147DA0(void *, void *, s32, s32, s32, s32, s32, s32, s32,
+                  s32, s32, void *, s32, u8, s32);
+
+/* Arc selector 11. Draw the optional effect before sampling the launch vector. */
+s32 func_151AC078(s32 mode, s16 index, f32 x, f32 y, f32 z, f32 cx, f32 cy, f32 cz,
+                  s32 yaw, s32 start, f32 radius, s32 kind, f32 scale, s32 context, u8 channel) {
+    ArcPreset1D92F0 *preset = &D_800A9068[D_800A9021[kind * 5]];
+    struct {
+        s32 pad[2];
+        f32 side, forward;
+        struct {
+            s32 zero, enabled, flags, count, width, alpha, height;
+            u8 layer, type;
+            s32 reserved;
+        } render;
+        struct {
+            f32 scale, vx, vy, vz, delta, y;
+            u8 flags, color, alpha, value;
+        } motion;
+        s32 reserved;
+        struct {
+            f32 x, y, z;
+            s16 lifetime, count;
+            s32 active;
+            u8 unused, style;
+        } request;
+    } local;
+
+    f32 speed;
+    s16 pitch;
+    struct {
+        s32 reserved, first, second;
+        s32 pad;
+        f32 pitchSide, pitchValue;
+    } launch;
+
+    local.forward = func_151423D8(yaw);
+    local.side = func_151423D8(yaw - 64);
+    local.render.zero = 0;
+    local.render.enabled = 1;
+    local.render.flags = 0x160600;
+    local.render.count = 1;
+    local.render.width = 16;
+    local.render.alpha = 128;
+    local.render.height = 32;
+    local.render.layer = 0;
+    local.render.type = 9;
+    local.request.active = 1;
+    local.request.count = 1;
+    local.request.x = x;
+    local.motion.y = local.request.y = y;
+    local.request.z = z;
+    local.motion.color = D_800AB3F4[((AngularContext1D92F0 *)context)->color];
+    local.motion.alpha = 255;
+    local.motion.flags = (D_800AB404[((AngularContext1D92F0 *)context)->color] ? 32 : 0) | 8;
+
+#ifndef __GNUC__
+    /* Keep the flags store before the random call's delay slot in IDO. */
+drawEffect:
+#endif
+    if (func_150ADA68() < preset->chance) {
+        local.motion.flags |= 3;
+        launch.second = 6;
+        launch.first = 2;
+    } else {
+        local.motion.flags &= ~3;
+        launch.second = 0;
+        launch.first = 0;
+    }
+    local.motion.value = (u32)func_150ADA20() % (preset->range + 1) + preset->start;
+    pitch = (u32)func_150ADA20() % (preset->pitchRange + 1) + preset->pitch;
+    launch.pitchValue = func_151423D8(pitch);
+    launch.pitchSide = func_151423D8(pitch - 64);
+    speed = func_150ADA68() * preset->speedRange + preset->speed;
+    local.motion.vx = speed * launch.pitchValue * local.side;
+    local.motion.vy = -speed * launch.pitchSide;
+    local.motion.vz = speed * launch.pitchValue * local.forward;
+    local.request.style = (u32)func_150ADA20() % (preset->styleRange + 1) + preset->style;
+    local.request.lifetime = (u32)func_150ADA20() % (preset->lifetimeRange + 1) + preset->lifetime;
+    local.motion.scale = func_150ADA68() * preset->scaleRange + preset->scale;
+    local.motion.delta = func_150ADA68() * preset->deltaRange + preset->delta;
+    func_15147DA0(&local.request, &local.motion, 0, 1, 8, 0, launch.second, launch.first,
+                  0, 0, 0, &local.render, (s32)((AngularContext1D92F0 *)context)->descriptor, channel, ((AngularContext1D92F0 *)context)->context);
+    return 1;
+}
 
 s32 func_151AC3CC(u8 *arg0) {
     u8 *temp_v0 = *(u8 **) (arg0 + 0x98);
