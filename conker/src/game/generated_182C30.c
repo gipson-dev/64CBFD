@@ -7,6 +7,7 @@ typedef struct LookupNode15155FD4 {
     struct LookupNode15155FD4 *next;
     u8 padC[4];
     u8 key;
+    u8 state;
 } LookupNode15155FD4;
 
 typedef struct {
@@ -211,16 +212,17 @@ void func_15155EF8(u8 *arg0) {
     func_1518CA04(0xA6);
 }
 
+/* Step back one transition for the first record matching the current key. */
 void func_15155F3C(void) {
-    u8 *temp_v0 = (u8 *) func_15155FD4(D_800C3E78);
+    LookupNode15155FD4 *record = (LookupNode15155FD4 *)func_15155FD4(D_800C3E78);
 
-    if (temp_v0 != NULL) {
-        u8 state = *(temp_v0 + 0x11);
+    if (record != NULL) {
+        s32 state = record->state;
 
         if (state == 2) {
-            *(temp_v0 + 0x11) = 0;
+            record->state = 0;
         } else if (state == 3) {
-            *(temp_v0 + 0x11) = 2;
+            record->state = 2;
         }
     }
 }

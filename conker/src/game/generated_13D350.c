@@ -1278,7 +1278,7 @@ void func_15113E54(s32 unused) {
     s32 saved_value = 0;
     s32 member;
     u32 object_offset;
-    u16 packed;
+    s32 packed;
     u8 *record;
 
     count = (s32)((u32)D_800DBEF0 - D_800DBF98);

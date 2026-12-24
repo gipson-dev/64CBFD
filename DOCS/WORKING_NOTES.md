@@ -1,5 +1,9 @@
 # Working Notes
 
+## Record state and group dispatch match directly in C - 2026-12-24
+
+[Note 4014](WORKING_NOTES/4014-game-record-and-group-20261224.md) records the removal of 20 guards across two Game routines. The guard-free count reached 4,155 of 5,915 (70.25%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Six effect callbacks match directly in C - 2026-12-24
 
 [Note 4013](WORKING_NOTES/4013-game-effect-id-callbacks-20261224.md) records the removal of 26 guards across six Game callbacks. The guard-free count reached 4,153 of 5,915 (70.21%). All 5,915 converted functions and the complete US ROM remain byte-exact.
