@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/projectile_trail.h"
 #include "structs.h"
 extern s32 D_800A2130;
 extern u8 D_80088BB0;
@@ -24,8 +25,6 @@ void func_151D5148(u8 *);
 void func_150FF2AC(struct127 *, struct17 *, struct17 *, struct17 *);
 void func_150FF2D4(u8 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *, struct17 *,
                    struct17 *, struct17 *, struct17 *, struct17 **, struct17 **, struct17 *, struct127 *, u8 *);
-void func_150F7470(struct17 *, struct17 *, struct17 *, struct17 *, s32, void *, f32, f32, f32,
-                   struct127 *, s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 void func_151D3F14(vertex *, u8, s32);
 void func_151D4408(struct17 *, struct17 *, void *, u8 *, f32, u8, s32);
 void func_150FF474(struct17 *, struct17 *, u8, s32);

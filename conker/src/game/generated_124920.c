@@ -1,16 +1,13 @@
 #include <ultra64.h>
 #include "game/effect_preset.h"
 #include "game/projectile_impact.h"
+#include "game/projectile_trail.h"
 f32 func_150ADA68(void);
 void *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
 void func_151D3F14(struct17 *, u8, s32);
 
 
 extern u8 D_800A1C40[][2];
-
-/* Non-matching placeholders for the text-only asm slice asm/124920.s. */
-
-#pragma GLOBAL_ASM("asm/nonmatchings/game_124920/func_150F7470.s")
 
 s32 func_150F78B4(u8 *actor);
 
@@ -81,8 +78,8 @@ typedef struct {
     f32 extent[2];
     f32 direction[3];
     f32 unitScale[3];
-    f32 position[3];
-    f32 zeroVelocity[3];
+    union { f32 position[3]; struct17 origin; };
+    union { f32 zeroVelocity[3]; f32 velocity[3]; };
     OwnerEffectVector150F802C reference;
     f32 zero4C;
     u32 flags;
@@ -92,11 +89,12 @@ typedef struct {
     u32 zero5C;
     u8 value60, value61, zero62, zero63, zero64, zero65, zero66, zero67, zero68;
     u8 padding69, zero6A, padding6B;
-    u32 zero6C;
-    u8 zero70, padding71;
+    union { u32 zero6C; struct127 *owner; };
+    union { u8 zero70; u8 ownerId; };
+    u8 padding71;
     u16 value72, value74;
     u8 padding76[2];
-    u32 zero78;
+    union { u32 zero78; u32 soundHandle; };
 } OwnerEffectDescriptor150F802C;
 typedef struct ExtendedState15F680 ExtendedState15F680;
 extern f32 D_800A1BDC;
@@ -904,4 +902,112 @@ s32 func_150F78B4(u8 *actor) {
         }
     }
     return active;
+}
+
+extern f32 D_800A1BC0;
+void func_15145974(struct17 *, f32 *, f32 *);
+s32 func_151C4B0C(void *, void *, struct17 *, struct17 *, f32 *, f32, u8, struct17 *, struct17 *,
+                  void *, u8, f32, struct127 *, s8, u8, u8, s32, u8);
+
+typedef struct {
+    /* The trace helper owns the first 0x64 bytes, including direction at 0x38. */
+    u32 target;
+    f32 distance;
+    u8 contact[0x30];
+    struct17 direction;
+    u8 surface[0x20];
+    s32 type;
+    f32 remaining, speed;
+    u8 flags, reserved71[3];
+    struct17 first, second;
+    struct17 step, origin, velocity;
+    s8 filter;
+    u8 reservedB1[3];
+} ProjectileTail150F7470;
+
+/* Prepare the trace, then attach its motion and orientation to the new effect. */
+void func_150F7470(struct17 *origin, struct17 *axis, struct17 *end, struct17 *normal,
+                   u8 unitNormal, void *prepared, f32 speed, f32 scale, f32 fallback,
+                   struct127 *owner, u8 trace, u8 notify, u8 collide, u8 ignore,
+                   s32 type, s8 filter, s32 sound, u8 refresh, u8 slot, s32 context) {
+    ProjectileTail150F7470 tail;
+    OwnerEffectDescriptor150F802C desc;
+    void *result;
+    struct17 direction;
+    u8 haveDirection = 0;
+    struct17 hitNormal;
+    u8 haveNormal = unitNormal;
+
+    if (haveNormal) {
+        hitNormal = *normal;
+    }
+    tail.flags = (notify ? 1 : 0) | (collide ? 2 : 0) | (ignore ? 4 : 0);
+    tail.filter = filter;
+    if (end && normal) {
+        if (!haveNormal) {
+            if (!func_15145128(normal, &hitNormal, NULL, NULL)) return;
+            haveNormal = 1;
+        }
+    } else if (axis) {
+        if (!func_15145128(axis, &direction, NULL, NULL)) return;
+        haveDirection = 1;
+    }
+    if (!func_151C4B0C(prepared, &tail, origin, haveDirection ? &direction : NULL,
+                       &tail.remaining, scale, trace, end, haveNormal ? &hitNormal : NULL,
+                       &tail.flags, 1, fallback, owner, filter, collide, ignore, 0, refresh)) return;
+    if (!func_15146078(&tail.direction, &tail.first, &tail.second)) return;
+    /* Keep the fixed 70-unit step separate from the requested launch speed. */
+    tail.type = type;
+    tail.step.unk0 = tail.step.unk4 = 0.0f;
+    tail.step.unk8 = 70.0f * scale;
+    tail.origin = *origin;
+    tail.velocity.unk0 = tail.direction.unk0 * 70.0f;
+    tail.velocity.unk4 = tail.direction.unk4 * 70.0f;
+    tail.velocity.unk8 = tail.direction.unk8 * 70.0f;
+    tail.speed = speed;
+    tail.flags |= tail.distance > 150.0f ? 1 : 0;
+    desc.scale[0] = 1.0f;
+    desc.scale[1] = 1.0f;
+    desc.extent[1] = desc.extent[0] = D_800A1BC0;
+    func_15145974(&tail.direction, &desc.direction[1], &desc.direction[0]);
+    desc.direction[2] = 0.0f;
+    desc.unitScale[0] = 1.0f;
+    desc.unitScale[1] = 1.0f;
+    desc.unitScale[2] = 1.0f;
+    desc.origin = *origin;
+    desc.velocity[0] = tail.direction.unk0 * speed;
+    desc.velocity[1] = tail.direction.unk4 * speed;
+    desc.velocity[2] = tail.direction.unk8 * speed;
+    desc.reference = D_800A5480;
+    desc.zero4C = 0.0f;
+    desc.flags = 0x120;
+    desc.parameter = 300;
+    desc.resourceId = 47;
+    desc.zero58 = 0;
+    desc.zero5C = 0;
+    desc.value60 = 255;
+    desc.value61 = 19;
+    desc.zero62 = 0;
+    desc.zero63 = 0;
+    desc.zero64 = 0;
+    desc.zero65 = 0;
+    desc.zero66 = 0;
+    desc.zero67 = 0;
+    desc.zero68 = 0;
+    desc.zero6A = 0;
+    desc.owner = owner;
+    desc.ownerId = owner->unique_id;
+    desc.value72 = 1;
+    desc.value74 = 255;
+    if (sound) {
+        desc.soundHandle = func_10010F88(sound, 18000, -500, 0, -1, (s32)desc.origin.unk0,
+                                    (s32)desc.origin.unk4, (s32)desc.origin.unk8, 1000, 2000);
+    } else {
+        desc.soundHandle = 0;
+    }
+    result = func_1513264C((u8 *)&desc, 0, 0, NULL, sizeof(tail), slot, context);
+    if (result) {
+        /* Retail copies the full tail, including untouched padding. */
+        memcpy((u8 *)result + 0x170, &tail, sizeof(tail));
+    }
 }

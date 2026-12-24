@@ -1,5 +1,9 @@
 # Documentation
 
+## Projectile trail constructor - 2026-12-23
+
+[Note 3955](WORKING_NOTES/3955-game-projectile-trail-20261223.md) records a direct compiler match for all 273 words of func_150F7470. All 5,892 converted functions and the US ROM match retail. Remaining assembly includes 111 Game, 47 Init and one Debugger routine.
+
 ## Projectile range error - 2026-12-23
 
 [Note 3954](WORKING_NOTES/3954-game-projectile-range-20261223.md) records the conversion of func_150ED298 using 29 guards. All 5,891 converted functions and the US ROM match retail. Remaining assembly includes 112 Game, 47 Init and one Debugger routine.

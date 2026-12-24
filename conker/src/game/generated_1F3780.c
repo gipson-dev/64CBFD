@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/projectile_trail.h"
 
 /* Recovered effects from asm/1F3780.s. */
 
@@ -36,8 +37,6 @@ void func_151D3F14(TrailVector151C6A28 *, u8, s32);
 void func_151D4408(TrailVector151C6A28 *, TrailVector151C6A28 *, void *, u8 *, f32, u8, s32);
 void func_151C6D70(u8 *, u8, TrailVector151C6A28 *, s16, u8, s32);
 s32 func_1514ECE0(void *, s32, u8 **);
-void func_150F7470(TrailVector151C6A28 *, s32, s32, s32, s32, TrailRecord151C6A28 *, f32, f32, f32, u8 *,
-                   s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 
 extern TrailVector151C6A28 D_800AAB20[], D_800AAB68[];
 extern const f32 D_800AABF8, D_800AABFC, D_800AAC00;
@@ -239,8 +238,8 @@ void func_151C6A28(u8 *actor, u8 side, volatile u8 slot, s32 context) {
     }
     copy = *trail;
     copy.end = end;
-    func_150F7470(&origin, 0, 0, 0, 0, &copy, D_800AAC08, D_800AAC0C, 500.0f,
-                  actor, 0, trail->count >= 2 ? 0 : 1, 1, 0, 26, -1, 0, 1, slot, context);
+    func_150F7470((struct17 *)&origin, NULL, NULL, NULL, 0, &copy, D_800AAC08, D_800AAC0C, 500.0f,
+                  (struct127 *)actor, 0, trail->count >= 2 ? 0 : 1, 1, 0, 26, -1, 0, 1, slot, context);
 done:
     return;
 }
