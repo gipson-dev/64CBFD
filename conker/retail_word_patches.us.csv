@@ -2417,7 +2417,6 @@ generated_135D00,func_15109064,0x048,0x03E00008,0xAC48001C,-,-,Store the final c
 generated_135D00,func_15109064,0x04C,0xAC48001C,0x03E00008,-,-,Restore retail's explicit copy-path return,0x00000000,-,false
 generated_1B7EC0,func_1518AB60,0x050,0x93A40027,0x93B90027,-,-,Preserve retail selector reload register allocation,,,false
 generated_1B7EC0,func_1518AB60,0x05C,0xA064001C,0xA079001C,-,-,Preserve retail selector store register allocation,,,false
-generated_1D92F0,func_151AE06C,0x048,0x50450008,0x50A20008,-,-,Preserve retail's commutative selector equality operand order,,,false
 generated_C1D70,func_15095060,0x004,0x3C0E0000,0x3C030000,R_MIPS_HI16:D_800D2C90,R_MIPS_HI16:D_800D2C90,Publish the descriptor through retail's v1 lifetime,,,false
 generated_C1D70,func_15095060,0x008,0x25CE0000,0x24630000,R_MIPS_LO16:D_800D2C90,R_MIPS_LO16:D_800D2C90,Complete the published descriptor address through v1,,,false
 generated_C1D70,func_15095060,0x00C,0xACCE0010,0xACC30010,-,-,Store the optional descriptor pointer from v1,,,false

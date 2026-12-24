@@ -845,7 +845,8 @@ void func_151AE06C(u8 *arg0, u8 *arg1) {
             func_151AE0E4(arg0, requested);
             return;
         }
-        if (current == requested) {
+        /* Both selectors are bytes. XOR keeps the retail branch operand order. */
+        if ((requested ^ current) == 0) {
             return;
         }
         func_151AE264((struct127 *)arg0);

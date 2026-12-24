@@ -1,0 +1,7 @@
+# Strip selector dispatch - 2026-12-23
+
+Removed the sole guard for func_151AE06C in generated_1D92F0.c. Swapping the source equality operands still gave 0x50450008 at +0x48. Testing the XOR of the two promoted bytes for zero produces the retail 0x50A20008. Both bytes have range 0 through 255, so this preserves equality. The zero-current path still takes precedence, including when both selectors are zero.
+
+All 30 IDO words and four call relocations match the original routine. The paired profile for func_151AECA0 remains unchanged. Private native checks covered every selector pair with both admission outcomes at -O0, -O2 and -O3 (131,072 cases each). The admission stub rewrote the request and the reset stub clobbered it. Changing XOR to OR or reading offset 0x1A failed at -O2. The bound raw object matched US bytes and passed 3,584 MIPS cases covering every request with current selectors 0, 1, 2, 127, 128, 254 and 255 and both admission outcomes.
+
+The private padded object and production Make checks preserved all 1,475 objects, ELF, map, binaries, progress files and 189,088 protected bytes. The independent US ROM check passed at 67,108,864 bytes, SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a. The recount remains 5,893 of 5,893 exact with 158 assembly slots. Guard rows decreased from 95,764 to 95,763 and converted functions without rows increased from 4,105 to 4,106. No conversion credit or gameplay claim.

@@ -1,5 +1,9 @@
 # Documentation
 
+## Strip selector dispatch - 2026-12-23
+
+[Note 3957](WORKING_NOTES/3957-game-selector-guard-20261223.md) records the removal of the last guard from func_151AE06C. There are now 4,106 C functions without guard rows. All 5,893 converted functions and the US ROM match retail. Remaining assembly includes 110 Game, 47 Init and one Debugger routine.
+
 ## Ride controller callback - 2026-12-23
 
 [Note 3956](WORKING_NOTES/3956-game-ride-controller-20261223.md) records the conversion of func_150BDB70 with 12 guards. All 5,893 converted functions and the US ROM match retail. Remaining assembly includes 110 Game, 47 Init and one Debugger routine.
