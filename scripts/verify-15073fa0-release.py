@@ -2,6 +2,9 @@
 
 from pathlib import Path
 import struct
+import subprocess
+import sys
+import tempfile
 
 from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32, UC_HOOK_CODE
 from unicorn.mips_const import (
@@ -10,12 +13,52 @@ from unicorn.mips_const import (
 )
 
 GAME = Path(__file__).resolve().parents[1] / "conker"
+sys.path.insert(0, str(GAME.parent))
+from tools.pad_generated_object import parse_object
+
 ENTRY = 0x15073FA0
 DIRECT = (0x15069F78, 0x150F40E4)
 EVENT = 0x1506AEB0
 OWNER, STATE, SOUND = 0x80110000, 0x80111000, 0x80112000
 SHOT = 0x800CC2D0 + 3 * 0x32C
 SP = 0x801F0000
+
+
+def compile_raw(source, name, size):
+    with tempfile.TemporaryDirectory(dir=GAME / "build") as temp:
+        obj = Path(temp).relative_to(GAME) / "unit.o"
+        flags = """
+            -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
+            -Wab,-r4300_mul -D_LANGUAGE_C -D_FINALROM -DF3DEX_GBI_2 -D_MIPS_SZLONG=32
+            -woff 649,838 -I . -I include -I include/2.0L -I include/2.0L/PR
+            -I include/libc -I src/libultra/os -I src/libultra/audio -I src/libultra/io
+            -O2 -g3 -mips2 -o32
+        """.split()
+        subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, source.relative_to(GAME)],
+                       cwd=GAME, check=True)
+        text, functions, refs = parse_object(GAME / obj)
+    fn = functions[name]
+    start = fn["value"]
+    assert fn["size"] == size
+    code = bytearray(text[start:start+size])
+    count = 0
+    for offset in range(0, size, 4):
+        for kind, name in refs.get(start+offset, []):
+            address = int(name.split("_")[1], 16)
+            word = int.from_bytes(code[offset:offset+4], "big")
+            assert not word & 0xFFFF
+            if kind == "R_MIPS_26":
+                assert word == 0x0C000000
+                word |= (address >> 2) & 0x3FFFFFF
+            elif kind == "R_MIPS_HI16":
+                word |= (address + 32768) >> 16
+            else:
+                assert kind == "R_MIPS_LO16"
+                word |= address & 65535
+            code[offset:offset+4] = struct.pack(">I", word)
+            count += 1
+    assert count == 73
+    return bytes(code)
 
 
 def verify(image):
@@ -53,6 +96,7 @@ def verify(image):
             put(b, "fff", 4, 5, 6)
             result = 0
         elif pc == 0x1505A184:
+            trace.append((a, b, d))
             z, y = get(c.reg_read(UC_MIPS_REG_SP) + 16, "II")
             for addr, value in zip((e, z, y), (7, 8, 9)):
                 put(addr, "f", value)
@@ -71,6 +115,10 @@ def verify(image):
             result = 0
         else:
             assert a == SHOT
+            if pc == 0x1506AC8C:
+                assert (b, d) == (12, 0)
+            else:
+                assert pc == 0x151A3390 and b == 255
             result = 0
         c.reg_write(UC_MIPS_REG_V0, result & 0xFFFFFFFF)
 
@@ -109,6 +157,7 @@ def verify(image):
             put(OWNER + 0x1D4, "I", 0x80140000 if matrix else 0)
             put(STATE + 0x12, "h", 9)
             put(STATE + 0x78, "B", 5)
+            put(STATE + 0x170, "f", 61.5 if aim else 0)
             put(STATE + 0x198, "B", aim)
             put(STATE + 0x19B, "BH", 8, 120)
             put(SOUND + 0x3C, "I", 0x12345678)
@@ -147,6 +196,28 @@ def verify(image):
 
 
 if __name__ == "__main__":
-    reference = verify((GAME / "conker.us.bin").read_bytes())
-    assert verify((GAME / "build/conker.us.bin").read_bytes()) == reference
-    print(len(reference), "projectile release cases passed on each image")
+    if not __debug__:
+        raise SystemExit("Enable Python assertions")
+    retail = (GAME / "conker.us.bin").read_bytes()
+    linked = (GAME / "build/conker.us.bin").read_bytes()
+    start = ENTRY - 0x15000000 + 0x2D4B0
+    end = start + 425*4
+    assert linked[start:end] == retail[start:end]
+    raw = compile_raw(GAME / "src/game_981E0.c", "func_15073FA0", 425*4)
+    candidate = bytearray(retail)
+    candidate[start:end] = raw
+    reference = verify(retail)
+    assert len(reference) == 768
+    assert verify(bytes(candidate)) == reference
+    assert verify(linked) == reference
+    # Perturb the owner offset, the stationary flag and the final health mask.
+    for index in (44, 141, 417):
+        candidate[start:end] = raw
+        candidate[start+index*4+3] ^= 1
+        try:
+            if verify(bytes(candidate)) != reference:
+                continue
+        except AssertionError:
+            continue
+        raise AssertionError(f"Undetected mutation at word {index}")
+    print(len(reference), "projectile release cases each for retail, raw IDO and linked")

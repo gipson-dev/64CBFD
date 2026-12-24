@@ -95841,3 +95841,24 @@ game_2DF70,func_150028BC,0x31C,0x27FF000C,0x031F7821,-,-,Store vertex count at c
 game_2DF70,func_150028BC,0x320,0x031F7821,0xADED0004,-,-,Store vertex count at current run offset and reload list in branch delay slot,,,false
 game_2DF70,func_150028BC,0x324,0x1000008A,0x1000008B,-,-,Store vertex count at current run offset and reload list in branch delay slot,,,false
 game_2DF70,func_150028BC,0x328,0xADEDFFF8,0x8FAF0114,-,-,Store vertex count at current run offset and reload list in branch delay slot,,,false
+game_981E0,func_15073FA0,0x15C,0x26050014,0x8FAE006C,-,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x160,0x8FAE006C,0x000E7980,-,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x164,0x00002025,0x010F3021,-,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x168,0xAFA7007C,0x00002025,-,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x16C,0x000E7980,0x26050014,-,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x170,0x010F3021,0xAFA7007C,-,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x17C,0x3C040000,0x8FA7007C,R_MIPS_HI16:D_800D154C,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x180,0x8FA7007C,0xC7A00074,-,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x184,0xC7A00074,0x3C040000,-,R_MIPS_HI16:D_800D154C,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x1E8,0x3C050000,0x3C030000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Use v1 for the multiplayer release command,,,false
+game_981E0,func_15073FA0,0x20C,0x8CA50000,0x8C630000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Use v1 for the multiplayer release command,,,false
+game_981E0,func_15073FA0,0x230,0x00057403,0x00037403,-,-,Use v1 for the multiplayer release command,,,false
+game_981E0,func_15073FA0,0x2C8,0x3C040000,0xC7A00074,R_MIPS_HI16:D_800D154C,-,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x2CC,0xC7A00074,0x3C040000,-,R_MIPS_HI16:D_800D154C,Schedule projectile joint arguments and owner reloads around transform calls,,,false
+game_981E0,func_15073FA0,0x524,0x920F01CA,0x920D01CA,-,-,Rotate projectile health and mode temporaries at shared exit,,,false
+game_981E0,func_15073FA0,0x574,0x920F01CA,0x920D01CA,-,-,Rotate projectile health and mode temporaries at shared exit,,,false
+game_981E0,func_15073FA0,0x67C,0x920F01CA,0x920D01CA,-,-,Rotate projectile health and mode temporaries at shared exit,,,false
+game_981E0,func_15073FA0,0x680,0x8FA90084,0x8FAF0084,-,-,Rotate projectile health and mode temporaries at shared exit,,,false
+game_981E0,func_15073FA0,0x684,0x35ED0080,0x35A90080,-,-,Rotate projectile health and mode temporaries at shared exit,,,false
+game_981E0,func_15073FA0,0x688,0xA20D01CA,0xA20901CA,-,-,Rotate projectile health and mode temporaries at shared exit,,,false
+game_981E0,func_15073FA0,0x68C,0xA2090232,0xA20F0232,-,-,Rotate projectile health and mode temporaries at shared exit,,,false

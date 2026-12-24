@@ -3662,8 +3662,160 @@ void func_15073F5C(void) {
 void func_15073F78(void) {
     D_800D154C->unk10B &= ~D_800D1580;
 }
-/* Original ROM projectile release, including multiplayer fuse and owner state. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_15073FA0.s")
+
+extern f32 D_8009A0DC, D_8009A0E0, D_8009A0E4;
+extern f32 D_800CC2E4, D_800CC2EC;
+void func_151A3390(u8 *, u8);
+void func_150F16DC(struct127 *, u8, u8, u8, s32);
+s32 func_15033BDC(u8 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
+void func_100100E0(s32, s32, s32, s32, s32, s32);
+
+/* Animation event 155 releases the projectile from the selected joint, or
+ * above the owner when no compatible joint is available. */
+void func_15073FA0(void) {
+    s32 mode;
+    s32 index;
+    s32 fallback;
+    s32 command;
+    f32 speed;
+    s32 slot;
+    s32 joint;
+    struct127 *shot;
+    struct126 *sound;
+    f32 x, z, y;
+    f32 dx, dz, dy;
+    s32 spread;
+    s16 angle;
+    struct127 *owner;
+    f32 distance;
+    s32 firstDraw;
+
+    command = D_800D1580 & 0xFFFF;
+    slot = func_15083E0C(command);
+    if (slot == -1) return;
+    mode = 1;
+    D_800D210C[slot] = 0;
+    index = func_15082A44(slot * 48 + (u8 *)D_800D20FC, slot, 0, 0, 0);
+    if (!index) return;
+    index--;
+    shot = &D_800CC2D0[index];
+    shot->unk124 = D_800C3E78 + 1;
+    shot->unique_id = D_800C3E78 + 150;
+    speed = 40.0f;
+    owner = D_800D154C;
+    fallback = 1;
+    if (owner->unk1D4) {
+        fallback = 0;
+        switch (owner->id) {
+        case 0x75:
+        case 0x80:
+            joint = 4;
+            break;
+        case 0x5A:
+            joint = 19;
+            break;
+        case 0x7B:
+            if (command == 16) joint = (D_800D1580 >> 16) & 255;
+            else fallback = 1;
+            break;
+        default:
+            fallback = 1;
+            break;
+        }
+        if (!fallback) {
+            func_15143134(NULL, &shot->x_position, (u8 *)owner->unk1D4 + joint * 64);
+            owner = D_800D154C;
+        }
+    }
+    if (fallback) {
+        shot->x_position = owner->x_position;
+        shot->y_position = owner->y_position + 100.0f;
+        shot->z_position = owner->z_position;
+    }
+
+    if (D_800BE616) {
+        /* Transfer the remaining fuse before clearing the thrower's state. */
+        shot->unk2E4 = *(u16 *)owner->unk31C->pad19C;
+        mode = 5;
+        owner->unk31C->unk19B = 0;
+        D_800D154C->unk31C->unk78 = 0;
+        /* The spawn slot is dead. Bit 16 suppresses horizontal launch speed. */
+        slot = (D_800D1580 >> 16) & 1;
+        shot->gravity = 4;
+        owner = D_800D154C;
+        speed = (240 - *(u16 *)owner->unk31C->pad19C) * 60.0f / 240.0f;
+        speed += 40.0f;
+        if (slot) speed = 0.0f;
+        if (owner->unk31C->unk198) {
+            func_1505A184((s16)(s32)((45.0f - *(f32 *)&owner->unk31C->pad129[0x47]) * D_8009A0DC),
+                          speed * 4.0f, 0.0f, &x, &z, &y);
+            shot->y_velocity = -z;
+            owner = D_800D154C;
+        } else {
+            shot->y_velocity = 50.0f;
+        }
+        if (owner->id == 0x75) sound = func_1503195C(owner, 100, 0);
+        else sound = func_1503195C(owner, 44, 0);
+        if (sound) {
+            shot->unk8E = *(s32 *)sound->pad3C;
+            func_100100E0((s32)func_15033BDC, (s32)sound, (s32)D_800D154C,
+                          (s32)func_1000EE70, (s32)shot, shot->unique_id);
+        }
+        owner = D_800D154C;
+    }
+
+    angle = owner->unk7A;
+    if (owner->unk31C) angle -= owner->unk31C->unk12;
+    shot->unk7A = angle;
+    shot->unk76 = angle;
+    shot->xz_velocity = speed;
+    shot->unk1CC = shot->y_position;
+    if (owner->id == 0x4A) {
+        mode = 5;
+        shot->xz_velocity = 0.0f;
+        func_151A3390((u8 *)shot, 255);
+        ((s16 *)D_800D2104[shot->unk13F])[4] = (s32)D_800CC2E4;
+        ((s16 *)D_800D2104[shot->unk13F])[6] = (s32)D_800CC2EC;
+    } else if (owner->id == 0x7B) {
+        if (command == 16) {
+            mode = 7;
+            ((s16 *)D_800D2104[shot->unk13F])[4] = (s32)D_800CC2E4;
+            ((s16 *)D_800D2104[shot->unk13F])[5] = 980;
+            ((s16 *)D_800D2104[shot->unk13F])[6] = (s32)D_800CC2EC;
+            shot->unique_id = 255 - index;
+            func_1506AC8C(shot, 12, NULL);
+            /* Keep the two random draws in retail order. */
+            firstDraw = func_150ADA20();
+            slot = func_150ADA20();
+            func_150F16DC(D_800D154C, firstDraw & 1, slot & 3, 255, 1);
+        } else if (command == 10) {
+            mode = 14;
+            shot->y_position = owner->y_position;
+        } else {
+            mode = 4;
+            shot->unique_id = 18;
+            shot->y_position = 1040.0f;
+            shot->xz_velocity = 0.0f;
+        }
+    } else if (owner->id == 0x9A) {
+        spread = (func_150ADA20() & 0xFFF) - 2048;
+        distance = (s16)((u32)func_150ADA20() % 800);
+        mode = 7;
+        func_1505A184(D_800D154C->unk76 + spread, 30.0f - distance * D_8009A0E0,
+                      0.0f, &dx, &dz, &dy);
+        shot->x_position -= dx;
+        shot->z_position -= dz;
+        owner = D_800D154C;
+        shot->xz_velocity = owner->xz_velocity * D_8009A0E4 + 6.0f;
+        shot->y_velocity = owner->y_velocity;
+        shot->immune = 255;
+        shot->y_position = owner->y_position - 40.0f;
+        shot->unk222 = owner->unk222;
+    }
+    shot->health |= 0x80;
+    shot->unk232 = mode;
+}
+
 void func_15074644(void) {
     D_800D154C->unk31C->unk11A = (s8) D_800D1580;
 }

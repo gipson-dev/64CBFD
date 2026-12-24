@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Projectile release - 2026-12-24
+
+[Note 3969](WORKING_NOTES/3969-game-projectile-release-20261224.md) records the conversion of func_15073FA0. All 5,900 converted functions and the US ROM match retail. Remaining assembly includes 103 Game, 47 Init and one Debugger routine.
+
 ## Model geometry expansion - 2026-12-24
 
 [Note 3968](WORKING_NOTES/3968-game-model-geometry-20261224.md) records the conversion of func_150028BC. All 5,899 converted functions and the US ROM match retail. Remaining assembly includes 104 Game, 47 Init and one Debugger routine.
