@@ -191,12 +191,14 @@ void func_15171D4C(f32, f32, f32, s16, u16, u8, f32, s32, s32, s32, s32, s32, u8
 
 /* Submit the randomized effect once the signed record value reaches 0x300. */
 void func_1516A538(u8 *record) {
+    u32 variantRoll;
     u32 variant;
     s32 scale;
     u32 angle;
 
     if (*(s16 *)(record + 0x14) >= 0x300) {
-        variant = (u32)func_150ADA20() % 3u;
+        variantRoll = func_150ADA20();
+        variant = variantRoll % 3u;
         scale = record[0x25];
         angle = (u32)func_150ADA20() % 360u;
         func_15171D4C((f32)*(s16 *)(record + 0x18),

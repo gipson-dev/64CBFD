@@ -786,6 +786,7 @@ void func_100111C8(u16);
  * the current volume separately from the gain used for the next update. */
 s32 func_150D5124(struct15 *record, s32 *callbackValue, s32 *volume, s32 *pan,
                   s32 *cents, s32 *fx, u16 *soundId) {
+    u32 active;
     LinkedPair150D3360 *links = (LinkedPair150D3360 *)record->unk18;
     s32 targetGain = 0;
     s32 targetCents = 0;
@@ -804,7 +805,8 @@ s32 func_150D5124(struct15 *record, s32 *callbackValue, s32 *volume, s32 *pan,
             targetCents += links->actor->unk28 * 5.0f;
             if (targetCents > 1000) targetCents = 1000;
         }
-        if (links->active == 2) {
+        active = links->active;
+        if (active == 2) {
             targetGain += 7000;
         } else if (links->active == 1) {
             targetCents = 400;

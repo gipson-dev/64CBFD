@@ -143,7 +143,7 @@ void func_1509CCB4(s32);
 /* Mark every listed dependency active and count newly activated callbacks. */
 s32 func_1509CCF4(s32 index) {
     u16 *entry = D_80087440[index].entries;
-    s32 resource;
+    u16 resource;
     s32 count = 0;
     if ((resource = *entry) != 0xFFFF) {
         do {

@@ -1,5 +1,9 @@
 # Update Log
 
+## Five direct Game matches for effects, dependencies and sound - 2026-12-24
+
+[Note 4120](WORKING_NOTES/4120-game-effects-guards-20261224.md) removes 59 guards. The count is now 4,333 of 5,919 C functions without retail word guards (73.20%), leaving 107 to reach 75%. The US ROM matches.
+
 ## Direct Init lookup and six Game matches - 2026-12-24
 
 [Note 4119](WORKING_NOTES/4119-mixed-guard-batch-20261224.md) removes 47 guards. The count is now 4,328 of 5,919 C functions without retail word guards (73.12%), leaving 112 to reach 75%. The US ROM matches.

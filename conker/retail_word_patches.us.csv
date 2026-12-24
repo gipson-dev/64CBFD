@@ -11002,12 +11002,6 @@ generated_204660,func_151D75C4,0x100,0xAFA70038,0xAFA70030,-,-,Normalize closed 
 generated_204660,func_151D75C4,0x104,0x8FA30018,0x8FA30020,-,-,Normalize closed actor position owned frame and pointer home mapping,,,false
 generated_204660,func_151D75C4,0x10C,0x8FA70038,0x8FA70030,-,-,Normalize closed actor position owned frame and pointer home mapping,,,false
 generated_204660,func_151D75C4,0x154,0x27BD0038,0x27BD0030,-,-,Normalize closed actor position owned frame and pointer home mapping,,,false
-generated_174BF0,func_15147740,0x80,0xA3A5001F,0xA3A5001B,-,-,Normalize closed actor callback failure flag private spill slot,,,false
-generated_174BF0,func_15147740,0x94,0x83A5001F,0x83A5001B,-,-,Normalize closed actor callback failure flag private spill slot,,,false
-generated_174BF0,func_15147740,0xDC,0xA3A5001F,0xA3A5001B,-,-,Normalize closed actor callback failure flag private spill slot,,,false
-generated_174BF0,func_15147740,0xF0,0x83A5001F,0x83A5001B,-,-,Normalize closed actor callback failure flag private spill slot,,,false
-generated_174BF0,func_15147740,0x154,0xA3A5001F,0xA3A5001B,-,-,Normalize closed actor callback failure flag private spill slot,,,false
-generated_174BF0,func_15147740,0x168,0x83A5001F,0x83A5001B,-,-,Normalize closed actor callback failure flag private spill slot,,,false
 generated_175250,func_15147EB8,0x0,0x27BDFFE0,0x27BDFFD0,-,-,Normalize closed payload callback frame and boolean return lifetime,,,false
 generated_175250,func_15147EB8,0x28,0xAFA3001C,0xAFA3002C,-,-,Normalize closed payload callback frame and boolean return lifetime,,,false
 generated_175250,func_15147EB8,0x2C,0xAFA40020,0xAFA40030,-,-,Normalize closed payload callback frame and boolean return lifetime,,,false
@@ -23689,8 +23683,6 @@ generated_1CC440,func_151A0F28,0x0C0,0xAFA40068,0xE7A00010,-,-,Restore independe
 generated_1CC440,func_151A0F28,0x0C4,0xE7A00010,0xE7A00028,-,-,Restore independent debug constant-load and outgoing-stack-store scheduling,,,false
 generated_1CC440,func_151A0F28,0x0C8,0xE7A00028,0xE7A00044,-,-,Restore independent debug constant-load and outgoing-stack-store scheduling,,,false
 generated_1CC440,func_151A0F28,0x0CC,0xE7A00044,0xAFA40068,-,-,Restore independent debug constant-load and outgoing-stack-store scheduling,,,false
-generated_C9EC0,func_1509CCF4,0x054,0x10760019,0x12C30019,-,-,Preserve retail commutative equality-branch operand order,,,false
-generated_C9EC0,func_1509CCF4,0x0B4,0x5476FFEC,0x56C3FFEC,-,-,Preserve retail commutative equality-branch operand order,,,false
 generated_1F4650,func_151CB510,0x01C,0x24830070,0x24820070,-,-,Normalize closed v1-to-v0 blend cursor allocation and redundant return move,,,false
 generated_1F4650,func_151CB510,0x030,0xC4600008,0xC4400008,-,-,Normalize closed v1-to-v0 blend cursor allocation and redundant return move,,,false
 generated_1F4650,func_151CB510,0x038,0x24830070,0x24820070,-,-,Normalize closed v1-to-v0 blend cursor allocation and redundant return move,,,false
@@ -25389,15 +25381,6 @@ generated_105760,func_150D82BC,0xf0,0x4810002,0x4e10002,-,-,Normalize closed mat
 generated_105760,func_150D82BC,0xf4,0x803025,0xe03025,-,-,Normalize closed material tile callback register allocation,,,false
 generated_105760,func_150D82BC,0xf8,0x8e3021,0xef3021,-,-,Normalize closed material tile callback register allocation,,,false
 generated_105760,func_150D82BC,0x10c,0xac690000,0xac890000,-,-,Normalize closed material tile callback register allocation,,,false
-generated_197120,func_1516A538,0x0,0x27bdffb8,0x27bdffb0,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0x1c,0xafa40048,0xafa40050,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0x28,0x8fa40048,0x8fa40050,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0x30,0xafaf0044,0xafaf0048,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0x3c,0xafb80040,0xafb80044,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0x48,0x8fa40048,0x8fa40050,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0x4c,0x8fab0044,0x8fab0048,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0xac,0x8fae0040,0x8fae0044,-,-,Normalize randomized effect frame and two spill slots,,,false
-generated_197120,func_1516A538,0x104,0x27bd0048,0x27bd0050,-,-,Normalize randomized effect frame and two spill slots,,,false
 game_33990,func_15007168,0x0,0x3c020000,0x3c030000,R_MIPS_HI16:D_800BE358,R_MIPS_HI16:D_800BE2F0,Normalize independent save-default address load scheduling,,,false
 game_33990,func_15007168,0x4,0x3c030000,0x3c020000,R_MIPS_HI16:D_800BE2F0,R_MIPS_HI16:D_800BE358,Normalize independent save-default address load scheduling,,,false
 game_33990,func_15007440,0x24,0x3c060000,0x3c030000,R_MIPS_HI16:D_800BE358,R_MIPS_HI16:D_800BE35A,Normalize settings loader checksum and address lifetime,,,false
@@ -35813,16 +35796,6 @@ generated_1D92F0,func_151AEAB4,0x1A0,0xAFB90018,0xAFB80018,-,-,"Normalize proved
 generated_1D92F0,func_151AEAB4,0x1A8,0x27A5008C,0x27A50088,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
 generated_1D92F0,func_151AEAB4,0x1C4,0xAFAB0040,0xAFAA0040,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
 generated_1D92F0,func_151AEAB4,0x1CC,0xAFA8001C,0xAFB9001C,-,-,"Normalize proved random trail captures, byte arguments and scheduling",,,false
-generated_1DCA70,func_151AFC88,0x0C0,0x44815000,0x44812000,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0C8,0x44819000,0x44814000,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0CC,0x460A0402,0x46040182,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0D0,0xC7A400B0,0xC7AA00B0,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0D4,0xC7A600B4,0xC7B000B4,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0D8,0xC7A800B8,0xC7B200B8,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0DC,0xE7A40064,0xE7AA0064,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0E0,0xE7A60068,0xE7B00068,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0E4,0xE7A8006C,0xE7B2006C,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
-generated_1DCA70,func_151AFC88,0x0E8,0x46128080,0x46083080,-,-,Normalize proved temporary FPR allocation in captured scale and position loads,,,false
 generated_1DD500,func_151B0050,0x068,0xE7A00058,0xE7A00050,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
 generated_1DD500,func_151B0050,0x070,0xAFA2005C,0xAFA20054,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
 generated_1DD500,func_151B0050,0x078,0xAFA20060,0xAFA20058,-,-,Normalize proved private trail capture homes without changing exposed vectors,,,false
@@ -93211,38 +93184,6 @@ generated_100810,func_150D3360,0x594,0xE7AE00B8,0xA3A00102,-,-,Preserve linked b
 generated_100810,func_150D3360,0x598,0xE7AE00B4,0xA3A00103,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x59C,0xE7A200BC,0xA3A00104,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x5A0,0xE7A200C0,0xA3A90105,-,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D5124,0x024,0x00001025,0x00001825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x03C,0x8D230000,0x8D220000,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x044,0x5060001E,0x5040001E,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x048,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x04C,0xC4600028,0xC4400028,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x060,0x44024000,0x44034000,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x068,0x28411389,0x28611389,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x070,0x284101F4,0x286101F4,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x078,0x24021388,0x24031388,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x07C,0x284101F4,0x286101F4,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x088,0x00001025,0x00001825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0B4,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0BC,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0C4,0x54610004,0x54410004,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0D0,0x24421B58,0x24631B58,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0D8,0x14610003,0x14410003,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0E4,0x24421B58,0x24631B58,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0E8,0x10400022,0x10600022,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x0F4,0x00403825,0x00603825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x108,0x24025DC0,0x24035DC0,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x120,0x24020190,0x24030190,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x130,0x91230005,0x91220005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x138,0x14600005,0x14400005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x140,0x24023E80,0x24033E80,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x150,0x10610005,0x10410005,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x16C,0x24022EE0,0x24032EE0,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x174,0x10E20013,0x10E30013,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x178,0x00E2082A,0x00E3082A,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x194,0x0047082A,0x0067082A,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x1A4,0x00403825,0x00603825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x1B4,0x00E2082A,0x00E3082A,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
-generated_100810,func_150D5124,0x1C0,0x00403825,0x00603825,-,-,Normalize linked sound gain and actor temporary v0 and v1 allocation,,,false
 generated_100810,func_150D3A68,0x044,0x10000143,0x10000144,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
 generated_100810,func_150D3A68,0x054,0x59200137,0x59200138,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
 generated_100810,func_150D3A68,0x100,0x10000114,0x10000115,-,-,Restore trail link reload schedule and shared width update delay slot,,,false

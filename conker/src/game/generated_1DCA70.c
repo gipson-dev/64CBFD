@@ -278,10 +278,10 @@ s32 func_151AFC88(s32 kind, s16 index, f32 x, f32 y, f32 z,
     packet.field60 = 3;
     packet.field61 = 3;
     sample = func_150ADA68();
+    packet.field28 = packet.field2C = sample * 202.0f + 101.0f;
     packet.position[0] = x;
     packet.position[1] = y;
     packet.position[2] = z;
-    packet.field28 = packet.field2C = sample * 202.0f + 101.0f;
     random = func_150ADA20();
     sample = func_150ADA68();
     func_15143794(heading, (s16)(random % 21U - 20), (sample * D_800AA110 + 500.0f) * D_800AA114, &packet.direction);

@@ -46,7 +46,8 @@ void func_1514795C(ResourceOwner174BF0 *);
 void func_15169260(s32, s32, s32, u8);
 extern u8 D_800A5760[];
 
-void func_15147740(u8 *actor) {
+void func_15147740(u8 *object) {
+    u8 *actor = object;
     s8 expired = 0;
     u8 first;
     u8 second;
