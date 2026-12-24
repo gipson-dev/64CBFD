@@ -964,8 +964,8 @@ GeneratedCDE80Record *func_150A3194(s32 kind, s32 subtype, s32 x, s32 y, s32 z) 
         if ((((u8 *)D_800D3098)[offset + 0x14] == 0) &&
             ((((u8 *)D_800D3098)[offset + 0x15] >> 2) == kind) &&
             (((u8 *)D_800D3098)[offset + 0x17] == subtype)) {
-            if (func_150A1DA0(&query, offset + (s32)D_800D3098, 0) == 0) {
-                return (GeneratedCDE80Record *)(offset + (s32)D_800D3098);
+            if (func_150A1DA0(&query, offset + (u32)D_800D3098, 0) == 0) {
+                return (GeneratedCDE80Record *)(offset + (u32)D_800D3098);
             }
         }
     }

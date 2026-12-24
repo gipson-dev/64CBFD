@@ -1,5 +1,9 @@
 # Update Log
 
+## Record position query matches without guards - 2026-12-24
+
+[Note 4055](WORKING_NOTES/4055-game-record-position-20261224.md) records the removal of the last two guards from `func_150A3194`. The guard-free count rises to 4,221 of 5,915 (71.36%). Reaching 75% requires 216 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Matrix selection and projection match without guards - 2026-12-24
 
 [Note 4054](WORKING_NOTES/4054-game-matrix-addresses-20261224.md) records the removal of the last two guards from each of `func_15133A94` and `func_1510B5F8`. The guard-free count rises to 4,220 of 5,915 (71.34%). Reaching 75% requires 217 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
