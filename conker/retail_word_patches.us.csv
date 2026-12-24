@@ -60746,8 +60746,6 @@ game_77AD0,func_150511E8,0x34C,0xE7A20068,0xE7A2005C,-,-,Preserve axis clamp reg
 game_77AD0,func_150511E8,0x350,0xE7B0005C,0xE7B2006C,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 game_77AD0,func_150511E8,0x358,0xE7B2006C,0x46007387,-,-,Preserve axis clamp register allocation stack spills and branch delay scheduling,,,false
 generated_C98F0,func_1509C440,0x01C,0x102000D4,0x102000D5,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
-generated_C98F0,func_1509C440,0x024,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009E440,Bind scene command switch and preserve branch delay scheduling,,,false
-generated_C98F0,func_1509C440,0x02C,0x8C2E0000,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009E440,Bind scene command switch and preserve branch delay scheduling,,,false
 generated_C98F0,func_1509C440,0x0E8,0x100000A1,0x100000A2,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
 generated_C98F0,func_1509C440,0x0F0,0x1000009F,0x100000A0,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
 generated_C98F0,func_1509C440,0x180,0x1000007B,0x1000007C,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
@@ -60767,7 +60765,6 @@ generated_C98F0,func_1509C440,0x2DC,0x00000000,0xA0A40000,-,-,Bind scene command
 generated_C98F0,func_1509C440,0x2E8,0x10000022,0x10000023,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
 generated_C98F0,func_1509C440,0x2F0,0x1000001F,0xA0A40000,-,-,Bind scene command switch and preserve branch delay scheduling,,,false
 generated_C98F0,func_1509C440,0x2F4,0xA0A40000,0x10000020,-,-,Bind scene command switch and preserve branch delay scheduling,0x8FBF0024,,false
-generated_C98F0,func_1509C7C8,0x01C,0x8C2E0018,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Remove second table offset already included in jtbl_8009E458,,,false
 game_14FF90,func_15128030,0x05C,0x86020840,0x4480A000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
 game_14FF90,func_15128030,0x100,0x86020840,0x4480A000,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
 game_14FF90,func_15128030,0x104,0x4480A000,0x02002025,-,-,Preserve camera blend countdown and helper argument scheduling across branch delays,,,false
@@ -70378,8 +70375,6 @@ generated_64120,func_15036F34,0x28C,0x10000005,0x10000006,-,-,Adjust branch acro
 generated_64120,func_15036F34,0x29C,0x24080009,0x24080009,-,-,Keep retail fallthrough branch with profile 11 in its delay slot,0x10000001,-,false
 generated_64120,func_15036F34,0x610,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_80098628,Bind orientation query constant or actor switch to retail address,,,false
 generated_64120,func_15036F34,0x614,0xC42003C8,0xC4200000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_80098628,Bind orientation query constant or actor switch to retail address,,,false
-generated_C3E20,func_15096D78,0x06C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009DED0_game,Bind camera commands to their retail jump table,,,false
-generated_C3E20,func_15096D78,0x074,0x8C280000,0x8C280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009DED0_game,Bind camera commands to their retail jump table,,,false
 generated_C3E20,func_15096D78,0x2B4,0x8E0B0008,0x3C070000,-,R_MIPS_HI16:D_800C3600,Normalize camera setup scheduling,,,false
 generated_C3E20,func_15096D78,0x2B8,0x8FAF0028,0x24E70000,-,R_MIPS_LO16:D_800C3600,Normalize camera setup scheduling,,,false
 generated_C3E20,func_15096D78,0x2C0,0x3C010000,0x8E0B0008,R_MIPS_HI16:D_800D2DB4,-,Normalize camera setup scheduling,,,false
@@ -70411,7 +70406,6 @@ generated_C3E20,func_15096D78,0x70C,0x00001025,0xA4490002,-,-,Normalize camera f
 generated_C3E20,func_15096D78,0x710,0xA4690002,0x8E080014,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
 generated_C3E20,func_15096D78,0x714,0x8E080014,0xA4480004,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
 generated_C3E20,func_15096D78,0x71C,0xA4680004,0x00001025,-,-,Normalize camera flag and coordinate register allocation and return scheduling,,,false
-generated_C3E20,func_1509759C,0x060,0x8C390068,0x8C390000,R_MIPS_LO16:.rodata,R_MIPS_LO16:.rodata,Preserve camera query table binding after adding command switch,,,false
 generated_197120,func_15169C70,0x1B8,0x45020152,0x45020154,-,-,Retarget branch crossing the COP1 reload pair,,,false
 generated_197120,func_15169C70,0x1D0,0x4502014C,0x4502014E,-,-,Retarget branch crossing the COP1 reload pair,,,false
 generated_197120,func_15169C70,0x35C,0x10000103,0x10000105,-,-,Retarget branch crossing the COP1 reload pair,,,false

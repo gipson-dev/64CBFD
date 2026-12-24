@@ -1062,7 +1062,7 @@ progress.debugger.csv: $(TARGET).elf
 SHELL = /bin/bash -e -o pipefail
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CCD00.c.o: RETAIL_RODATA_SYMBOL := D_8009F4A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CD860.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F550
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_C98F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009E458
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_C98F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009E440
 $(BUILD_DIR)/$(SRC_DIR)/game_34F20.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A50_game
 $(BUILD_DIR)/$(SRC_DIR)/game_2D4B0.c.o: RETAIL_RODATA_SYMBOL := D_80091A30
 $(BUILD_DIR)/$(SRC_DIR)/game_A28B0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009A1E8_game
@@ -1149,7 +1149,8 @@ endif
 # Audio command dispatch retains its original seven-entry table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBAF0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F3D0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CBAF0.c.o: Makefile
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_C3E20.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009DF38_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_C3E20.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1509759C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_C3E20.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009DED0_game
 
 ifeq ($(VERSION),us)
 # Bind only the verified 0.407f literal to its retained retail data word.
