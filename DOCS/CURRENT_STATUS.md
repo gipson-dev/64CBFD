@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Cubic trail curve builder - 2026-12-23
+
+[Note 3952](WORKING_NOTES/3952-game-trail-curve-20261223.md) records a direct compiler match for func_15106214 and six guards removed. All 5,889 converted functions and the US ROM remain byte-exact.
+
 ## Map trail renderer - 2026-12-23
 
 [Note 3951](WORKING_NOTES/3951-game-map-trail-renderer-20261223.md) records the conversion of func_151067B8 using 29 guards. All 5,889 converted functions and the US ROM match retail. Remaining assembly includes 114 Game, 47 Init and one Debugger routine.

@@ -195,21 +195,18 @@ s32 func_15146078(MapTrailPoint133190 *, MapTrailPoint133190 *, MapTrailPoint133
 
 /* Sample the cubic curve and construct a frame for each interior segment. */
 void func_15106214(MapTrailRecord133190 *record) {
-    MapTrailPoint133190 *tangent, *normal, *binormal;
-    f32 step, parameter;
+    f32 parameter, step;
     s32 i;
-    MapTrailSegment133190 *segment;
+    MapTrailSegment133190 *segment, *first;
     f32 b0, b1, b2, b3, d0, d1, d2, d3;
 
-    segment = func_151061E0(record);
+    first = func_151061E0(record);
     step = record->reciprocal;
     parameter = step;
     i = 0;
     if (record->packet.pieces > 0) {
-        tangent = &segment->tangent;
-        normal = &segment->normal;
-        binormal = &segment->binormal;
         do {
+            segment = &first[i];
             segment->parameter = parameter;
             b0 = func_151064B4(parameter);
             b1 = func_151064DC(parameter);
@@ -231,7 +228,7 @@ void func_15106214(MapTrailRecord133190 *record) {
                 record->packet.points[2].y * d2 + record->packet.points[3].y * d3;
             segment->tangent.z = record->packet.points[0].z * d0 + record->packet.points[1].z * d1 +
                 record->packet.points[2].z * d2 + record->packet.points[3].z * d3;
-            if (func_15146078(tangent, normal, binormal) == 0) {
+            if (func_15146078(&segment->tangent, &segment->normal, &segment->binormal) == 0) {
                 segment->normal.x = 0.0f;
                 segment->normal.y = 0.0f;
                 segment->normal.z = 0.0f;
@@ -240,10 +237,6 @@ void func_15106214(MapTrailRecord133190 *record) {
                 segment->binormal.z = 0.0f;
             }
             i++;
-            segment++;
-            tangent = (MapTrailPoint133190 *)((u8 *)tangent + sizeof(*segment));
-            normal = (MapTrailPoint133190 *)((u8 *)normal + sizeof(*segment));
-            binormal = (MapTrailPoint133190 *)((u8 *)binormal + sizeof(*segment));
             parameter += step;
         } while (i < record->packet.pieces);
     }
