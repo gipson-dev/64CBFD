@@ -10,6 +10,7 @@ typedef struct {
     u16 unkA;
 } Struct15024130;
 
+typedef Struct15024130 DispatchTable15024130[];
 extern Struct15024130 *D_800C3D50;
 void func_1502A8A0(s32, s32, s32, s32, s32);
 
@@ -305,7 +306,7 @@ void func_15024130(s32 count, s32 arg1) {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        Struct15024130 *entry = &D_800C3D50[i];
+        Struct15024130 *entry = &(*(DispatchTable15024130 *)D_800C3D50)[i];
 
         func_1502A8A0(entry->unk0, entry->unk8, entry->unkA, entry->unk4, arg1);
     }
