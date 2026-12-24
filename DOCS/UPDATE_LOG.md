@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor scripts and box hit coordinates - 2026-12-24
+
+[Note 4102](WORKING_NOTES/4102-actor-resources-20261224.md) documents why func_1505C7D8 stays in assembly. Two Game frame reviews remain.
+
 ## Collision and route stack inputs - 2026-12-24
 
 [Note 4101](WORKING_NOTES/4101-stack-provenance-20261224.md) traces the camera bounds and cached route inputs across callers. Both routines remain in assembly. Three Game frame reviews remain.

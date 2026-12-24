@@ -1,6 +1,8 @@
 """Check hit coordinates published by func_1505C7D8 on both US images."""
 
 from pathlib import Path
+
+from actor_resource_census import BOXES, resources
 import struct
 
 from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_WRITE
@@ -23,7 +25,7 @@ def require(test, detail):
         raise ValueError(detail)
 
 
-def probe(image, site, box, group, seed, warm):
+def probe(image, site, box, group, seed, warm, resource=None):
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
     cpu.mem_map(0, 0x200000)
     cpu.mem_map(0x15000000, 0x200000)
@@ -74,6 +76,33 @@ def probe(image, site, box, group, seed, warm):
         put(X, "f", seed[0])
         put(Z, "f", seed[1])
 
+    if resource:
+        identity, index, payload = resource
+        base = 0x80150000
+        script_table, attacks = struct.unpack_from(">II", payload)
+        cpu.mem_write(base & 0x1FFFFFFF, payload)
+        put(base, "II", base + script_table, base + attacks)
+        put(0x800D1588 + identity*4, "I", base + 16)
+        put(source + 4, "B", identity)
+        put(source + 0xD0, "B", index)
+        if identity == 96:
+            # Relocate the lookup table using the game's loader helper.
+            cpu.reg_write(UC_MIPS_REG_0 + 4, base + script_table)
+            cpu.reg_write(UC_MIPS_REG_0 + 5, base + 16)
+            cpu.reg_write(UC_MIPS_REG_0 + 31, 0x15000000)
+            cpu.emu_start(0x1503D45C, 0x15000000, count=500)
+            put(0x800D154C, "I", source)
+            put(source + 0x232, "B", 1)
+            put(source + 0xD0, "B", 0)
+            put(source + 0x114, "f", 0)
+            cpu.reg_write(UC_MIPS_REG_0 + 4, source)
+            cpu.reg_write(UC_MIPS_REG_0 + 29, STACK - 0x1000)
+            cpu.emu_start(0x1507BC14, 0x15000000, count=2000)
+            require(cpu.reg_read(UC_MIPS_REG_PC) == 0x15000000, "script did not return")
+            require(get(source+0xD0, "B") == (1,) and get(source+0x114, "f") == (200,),
+                    "script 1 did not enable the first hit record")
+            require(get(source+0x218, "I") == (base+270,) and get(source+0x21C, "H") == (20000,),
+                    "script did not advance past the wait")
     put(TARGET, "I", 2)
     put(TARGET + 0x1CA, "B", 5)
     put(TARGET + 0x239, "B", group)
@@ -90,7 +119,7 @@ def probe(image, site, box, group, seed, warm):
 
     cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, access, begin=Z & 0x1FFFFFFF, end=X & 0x1FFFFFFF)
     prepare()
-    stop = EFFECT if group == 5 else site + 8
+    stop = 0x1505C1E4 if resource else (EFFECT if group == 5 else site + 8)
     cpu.emu_start(site, stop, count=30000)
     require(cpu.reg_read(UC_MIPS_REG_PC) == stop, f"unexpected exit at {site:#x}")
     require(reads == {X, Z}, f"missing slot reads {reads}")
@@ -98,14 +127,19 @@ def probe(image, site, box, group, seed, warm):
     # The reserved actor's JAL delay slot stores 0.5 as its Y scale.
     x, z = seed if box else (18 if reserved else 14, 20)
     expected = (x, 16 if reserved else 14, z)
+    if resource:
+        expected = (x, 12 + (5 if identity == 102 else 0) * (2 if reserved else 1), z)
     require(get(POINT, "fff") == expected, f"contact point at {site:#x}")
+    if resource:
+        require(reg(6) == base + attacks and reg(7) == index - 1, "wrong record passed to hit handler")
+        return
     if group == 5:
         require(reg(6) == 0x16 and get(reg(4), "fff") == expected, "effect position")
     else:
         require(reg(2) == 0 and reg(29) == STACK, "suppressed hit return")
 
 
-def verify(path):
+def verify(path, bank):
     image = path.read_bytes()
     jal = struct.pack(">I", 0x0C000000 | ((0x1505C7D8 >> 2) & 0x3FFFFFF))
     sites = tuple(0x15000000 + off - 0x2D4B0 for off in range(0x2D4B0, 0x2275E0, 4)
@@ -119,9 +153,17 @@ def verify(path):
                     for warm in (False, True):
                         probe(image, site, box, group, seed, warm)
                         count += 1
-    print(f"{path}: {count} hit coordinate probes passed")
+    retail = 0
+    for identity, index in sorted(BOXES):
+        for site in sites:
+            for seed in ((33, 44), (-7, 44), (33, -18)):
+                for warm in (False, True):
+                    probe(image, site, True, 5, seed, warm, (identity, index, bank[identity]))
+                    retail += 1
+    print(f"{path}: {count} synthetic and {retail} retail record probes passed")
 
 
 if __name__ == "__main__":
-    verify(GAME / "conker.us.bin")
-    verify(GAME / "build/conker.us.bin")
+    bank = dict(resources())
+    verify(GAME / "conker.us.bin", bank)
+    verify(GAME / "build/conker.us.bin", bank)
