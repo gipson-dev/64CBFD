@@ -203,13 +203,15 @@ void func_151AA170(s32 arg0) {
 }
 
 void func_151AA17C(u8 *arg0) {
-    void *volatile rec_ptr;
+    u8 *target;
     struct {
         u8 *target;
         u8 code;
     } rec;
+    void *volatile rec_ptr;
 
-    rec.target = *(u8 **) (arg0 + 0x18);
+    target = *(u8 **) (arg0 + 0x18);
+    rec.target = target;
     rec.code = arg0[0x1C];
     rec_ptr = &rec;
     func_15147D64(&rec, 0xA);
@@ -226,13 +228,15 @@ void func_151AA1F0(u8 *arg0) {
 }
 
 void func_151AA210(u8 *arg0) {
-    void *volatile rec_ptr;
+    u8 *target;
     struct {
         u8 *target;
         u8 code;
     } rec;
+    void *volatile rec_ptr;
 
-    rec.target = *(u8 **) (arg0 + 0x18);
+    target = *(u8 **) (arg0 + 0x18);
+    rec.target = target;
     rec.code = arg0[0x1C];
     rec_ptr = &rec;
     func_15147D64(&rec, 0xA);
