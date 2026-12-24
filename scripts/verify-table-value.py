@@ -82,7 +82,9 @@ f32 sinf(f32 v) { return v; }
 void func_15108B80(u8 *);
 void func_15108BC0(u8 *);
 """
-    start = source.index('typedef u8 OwnerBytes135D00')
+    typedef = source.index('typedef u8 OwnerBytes135D00')
+    code += source[typedef:source.index(';', typedef)+1] + '\n'
+    start = source.index('s32 func_15108AB4(')
     code += source[start:source.index('\n}', source.index('s32 func_15108C38(', start))+2]
     code += """
 static int run(void) {

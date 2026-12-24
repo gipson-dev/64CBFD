@@ -44,6 +44,9 @@ typedef struct { u8 *owner; Header header; } PhaseEffectLink135D00;
 s32 func_1513B5E0(EffectDescriptor1513BAE8 *, u8, s32, u8, s32);
 struct225 *func_1516037C(Header *, struct226 *, s32, u8, s32);
 
+/* The allocation extends beyond the fixed struct132 header. */
+typedef u8 OwnerBytes135D00[];
+
 /* Create asset427/428 phase states and link a child to the first successful root.
  * Keep retained descriptor/state bytes untouched for the original byte copies. */
 void func_15108850(s32 sourceWord) {
@@ -56,8 +59,8 @@ void func_15108850(s32 sourceWord) {
     EffectDescriptor1513BAE8 secondDescriptor;
     PhaseEffectState15108850 secondState;
 
-    firstState.lookupIndex = 999;
     firstState.scale = 226.0f;
+    firstState.lookupIndex = 999;
     firstState.tag = 255;
     firstState.countdown = -1;
     firstState.active = 1;
@@ -83,7 +86,7 @@ void func_15108850(s32 sourceWord) {
     firstDescriptor.field38 = 1;
     created = (u8 *)(u32)func_1513B5E0(&firstDescriptor, 1, sizeof(firstState), 255, 1);
     if (created != NULL) {
-        memcpy(created + *(u32 *)(created + 0x50) + 0xF8, &firstState, sizeof(firstState));
+        memcpy(&(*(OwnerBytes135D00 *)created)[*(u32 *)(created + 0x50) + 0xF8], &firstState, sizeof(firstState));
         childLink.owner = created;
         childLink.header.unk0 = 2;
         childLink.header.unk1 = 8;
@@ -94,9 +97,9 @@ void func_15108850(s32 sourceWord) {
             memcpy((u8 *)child + 0x18, &childLink.owner, sizeof(childLink.owner));
         }
     }
+    secondState.scale = 226.0f;
     secondState.lookupIndex = 999;
     secondState.tag = 255;
-    secondState.scale = 226.0f;
     secondState.countdown = -1;
     secondState.active = 1;
     secondDescriptor.field1 = 1;
@@ -121,12 +124,9 @@ void func_15108850(s32 sourceWord) {
     secondDescriptor.field38 = 1;
     created = (u8 *)(u32)func_1513B5E0(&secondDescriptor, 1, sizeof(secondState), 255, 1);
     if (created != NULL) {
-        memcpy(created + *(u32 *)(created + 0x50) + 0xF8, &secondState, sizeof(secondState));
+        memcpy(&(*(OwnerBytes135D00 *)created)[*(u32 *)(created + 0x50) + 0xF8], &secondState, sizeof(secondState));
     }
 }
-
-/* The allocation extends beyond the fixed struct132 header. */
-typedef u8 OwnerBytes135D00[];
 
 /* Advance the two phases and derive their sine-scaled offsets.
  * Refresh the owner timer and lookup value, then keep the callback active. */

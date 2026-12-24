@@ -1,5 +1,9 @@
 # Update Log
 
+## Phase effect constructor drops seven guards - 2026-12-24
+
+[Note 4045](WORKING_NOTES/4045-game-phase-constructor-20261224.md) records the removal of seven guards from `func_15108850`. It retains 10 scheduling guards. The guard-free count remains 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Projected position callback drops 12 guards - 2026-12-24
 
 [Note 4044](WORKING_NOTES/4044-game-projected-position-20261224.md) records the removal of 12 guards from `func_15108E10`. It retains 15 scheduling guards. The guard-free count remains 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.
