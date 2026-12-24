@@ -36,7 +36,7 @@ typedef struct {
 } Type5AColorRecord;
 
 void func_15169260(void *, s32, s32, u8);
-void func_15143134(void *, void *, s32);
+void func_15143134(f32 *, f32 *, u8 *);
 extern u8 D_800A8D70[];
 extern s32 D_800BE9E4;
 typedef struct { s32 val; } OneWord1D0840;
@@ -783,12 +783,12 @@ void func_151A4A38(u8 *owner) {
         owner[0xD] |= 1;
         return;
     }
-    if (*(s32 *)((u8 *)state->source + 0x1D4) == 0 || (((u8 *)state->source)[0x74] & 15) == 15) return;
+    if (*(u8 **)((u8 *)state->source + 0x1D4) == 0 || (((u8 *)state->source)[0x74] & 15) == 15) return;
     state->accumulator += state->rate * D_800BE9A4;
     if (1.0f < state->accumulator) {
         angle = (*(u16 *)((u8 *)state->source + 0x76) >> 8) - 64;
-        func_15143134(state->point, &position,
-            *(s32 *)((u8 *)state->source + 0x1D4) + (state->matrixIndex << 6));
+        func_15143134(state->point, (f32 *)&position,
+            *(u8 **)((u8 *)state->source + 0x1D4) + (state->matrixIndex << 6));
         packet.count = state->accumulator;
         packet.countRange = 0;
         state->accumulator -= packet.count;
@@ -879,17 +879,20 @@ void func_151A4D88(struct260 *owner, s32 eventAddress, u8 command) {
     }
 }
 
+typedef u8 MatrixBytes1D0840[];
+
+/* Transform the local point through the selected actor matrix when available. */
 s32 func_151A4E34(u8 *arg0, void *arg1) {
     u8 *actor = *(u8 **)arg0;
-    s32 target = *(s32 *)(actor + 0x1D4);
+    u8 *target = *(u8 **)(actor + 0x1D4);
 
-    if (target == 0) {
+    if (target == NULL) {
         return 0;
     }
     if ((actor[0x74] & 0xF) == 0xF) {
         return 0;
     }
-    func_15143134(arg0 + 8, arg1, target + (arg0[5] << 6));
+    func_15143134((f32 *)(arg0 + 8), arg1, &(*(MatrixBytes1D0840 *)target)[arg0[5] << 6]);
     return 1;
 }
 

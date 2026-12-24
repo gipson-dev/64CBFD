@@ -2119,7 +2119,6 @@ game_1944C0,func_15168B44,0x048,0x00B94023,0x00CA5823,-,-,Subtract the upper cou
 game_1944C0,func_15168B44,0x04C,0x2409001E,0x240C001E,-,-,Load the second timer constant through retail's t4 lifetime,,,false
 game_1944C0,func_15168B44,0x050,0xA088003F,0xA08B003F,-,-,Store the available count through retail's t3 lifetime,,,false
 game_1944C0,func_15168B44,0x058,0xA4890038,0xA48C0038,-,-,Store the second timer through retail's t4 lifetime,,,false
-generated_1D0840,func_151A4E34,0x050,0x03233021,0x00793021,-,-,Preserve retail's commutative target-plus-index operand order,,,false
 entrypoint,func_15007830,0x05C,0x240F0002,0x24170002,-,-,Preserve retail register allocation in the recovered entrypoint loop,,,false
 entrypoint,func_15007830,0x060,0xA44F0020,0xA4570000,-,-,Preserve retail register allocation in the recovered entrypoint loop,,,false
 entrypoint,func_15007830,0x064,0xA44F0000,0xA4570020,-,-,Preserve retail register allocation in the recovered entrypoint loop,,,false

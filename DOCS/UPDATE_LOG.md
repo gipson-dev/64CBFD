@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor matrix query matches without guards - 2026-12-24
+
+[Note 4050](WORKING_NOTES/4050-game-actor-matrix-query-20261224.md) records the removal of the last guard from `func_151A4E34`. The guard-free count rises to 4,214 of 5,915 (71.24%). Reaching 75% requires 223 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Attachment and descriptor routines match without guards - 2026-12-24
 
 [Note 4049](WORKING_NOTES/4049-game-attachment-descriptor-20261224.md) records the removal of the last guard from each of `func_150C5BD4` and `func_151A7950`. The guard-free count rises to 4,213 of 5,915 (71.23%). Reaching 75% requires 224 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
