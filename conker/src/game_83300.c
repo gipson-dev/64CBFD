@@ -32,7 +32,6 @@ void func_15056A00(void *, u8, u8);
 void func_15056B08(struct127 *actor);
 void func_150597FC(struct127 *);
 void func_15059C84(struct127 *);
-void func_1505A770(struct127 *);
 void func_1505A9AC(struct127 *, f32);
 void func_15055C88(struct127 *);
 void func_1507CD64(struct127 *, s32);
@@ -73,6 +72,33 @@ void func_1505A3A8(f32 arg0, void *arg1, f32 arg2, f32 arg3, u8 arg4);
 
 extern f32 D_800994C0, D_800994C4, D_800994C8, D_800994CC, D_800994D0;
 extern u16 D_800C4ED0[];
+
+extern f32 D_800994DC;
+
+/* Advance height and vertical velocity before clamping falling speed. */
+void func_1505A770(struct127 *actor) {
+    s32 steps;
+    s32 index;
+    f32 decrement;
+
+    if (actor->unk28 != 0.0f || actor->y_velocity > 0.0f) {
+        decrement = actor->gravity * D_800994DC;
+        steps = (s32)(D_800D1550 / D_800994DC);
+        for (index = 0; index < steps; index++) {
+            actor->y_velocity -= decrement;
+            actor->y_position += actor->y_velocity * 0.05f;
+        }
+        if (actor->y_velocity < -500.0f) {
+            actor->y_velocity = -500.0f;
+        }
+    } else {
+        actor->y_velocity -= actor->gravity * D_800D1550;
+        actor->y_position += actor->y_velocity * D_800D1550 * 0.5f;
+        if (actor->y_velocity < -500.0f) {
+            actor->y_velocity = -500.0f;
+        }
+    }
+}
 
 typedef struct {
     s16 x, z, bottom, height;
@@ -1767,32 +1793,6 @@ f32 func_1505A72C(struct127 *arg0, struct127 *arg1) {
     y = arg0->y_position - arg1->y_position;
     y *= y;
     return sqrtf(x + z + y);
-}
-extern f32 D_800994DC;
-
-/* Advance height and vertical velocity before clamping falling speed. */
-void func_1505A770(struct127 *actor) {
-    s32 steps;
-    s32 index;
-    f32 decrement;
-
-    if (actor->unk28 != 0.0f || actor->y_velocity > 0.0f) {
-        decrement = actor->gravity * D_800994DC;
-        steps = (s32)(D_800D1550 / D_800994DC);
-        for (index = 0; index < steps; index++) {
-            actor->y_velocity -= decrement;
-            actor->y_position += actor->y_velocity * 0.05f;
-        }
-        if (actor->y_velocity < -500.0f) {
-            actor->y_velocity = -500.0f;
-        }
-    } else {
-        actor->y_velocity -= actor->gravity * D_800D1550;
-        actor->y_position += actor->y_velocity * D_800D1550 * 0.5f;
-        if (actor->y_velocity < -500.0f) {
-            actor->y_velocity = -500.0f;
-        }
-    }
 }
 
 /* Resolve floor contact, fall damage and vertical rebound.

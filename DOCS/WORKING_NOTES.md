@@ -1,5 +1,9 @@
 # Working Notes
 
+## Vertical motion matches without guards - 2026-12-24
+
+[Note 4062](WORKING_NOTES/4062-game-vertical-motion-20261224.md) records the removal of the last two guards from `func_1505A770`. The guard-free count rises to 4,228 of 5,915 (71.48%). Reaching 75% requires 209 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Animation effect dispatch matches without guards - 2026-12-24
 
 [Note 4061](WORKING_NOTES/4061-game-effect-dispatch-20261224.md) records the removal of the last guard from `func_1506DE84`. The guard-free count rises to 4,227 of 5,915 (71.46%). Reaching 75% requires 210 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
