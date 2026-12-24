@@ -621,24 +621,19 @@ s32 func_15107924(u8 *owner, u8 *changed) {
     u8 *link = *(u8 **)(owner + 0x60);
     struct127 *actor = *(struct127 **)link;
     struct17 original;
-    f32 *savedPoint;
-    f32 *point;
 
-    if (*(s32 *)actor == 0 ||
-            (point = (f32 *)(owner + 0x14),
-             link[4] != *((u8 *)actor + 0x3B))) {
+    if (*(s32 *)actor == 0 || link[4] != *((u8 *)actor + 0x3B)) {
         return 0;
     }
     *changed = 0;
-    original = *(struct17 *)point;
-    savedPoint = point;
+    original = *(struct17 *)(owner + 0x14);
     func_15107A20(actor, *(s16 *)(link + 6), *(s16 *)(link + 8),
-                  (vertex *)point, NULL);
+                  (vertex *)(owner + 0x14), NULL);
     if (original.unk0 != *(f32 *)(owner + 0x14) ||
             original.unk4 != *(f32 *)(owner + 0x18) ||
             original.unk8 != *(f32 *)(owner + 0x1C)) {
         *changed = 1;
-        func_15107AE0(savedPoint, (f32 *)(owner + 0x38),
+        func_15107AE0((f32 *)(owner + 0x14), (f32 *)(owner + 0x38),
                       (f32 *)(owner + 0x20), (f32 *)(owner + 0x2C));
     }
     return 1;
@@ -763,24 +758,21 @@ s32 func_15107E48(u8 *owner, u8 *changed) {
     u8 *link = *(u8 **)(owner + 0x60);
     u8 *actor = *(u8 **)link;
     struct17 original;
-    f32 *savedPoint;
-    f32 *point;
 
     if (*(s32 *)actor == 0 || link[4] != actor[0x3B]) {
         return 0;
     }
-    if ((point = (f32 *)(owner + 0x14), *(s32 *)(actor + 0x1D4) == 0)) {
+    if (*(s32 *)(actor + 0x1D4) == 0) {
         return 0;
     }
     *changed = 0;
-    original = *(struct17 *)point;
-    savedPoint = point;
-    func_15107F54(actor, link[0x14], link + 8, (u8 *)point);
+    original = *(struct17 *)(owner + 0x14);
+    func_15107F54(actor, link[0x14], link + 8, owner + 0x14);
     if (original.unk0 != *(f32 *)(owner + 0x14) ||
             original.unk4 != *(f32 *)(owner + 0x18) ||
             original.unk8 != *(f32 *)(owner + 0x1C)) {
         *changed = 1;
-        func_15107AE0(savedPoint, (f32 *)(owner + 0x38),
+        func_15107AE0((f32 *)(owner + 0x14), (f32 *)(owner + 0x38),
                       (f32 *)(owner + 0x20), (f32 *)(owner + 0x2C));
     }
     return 1;

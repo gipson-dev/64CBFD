@@ -25472,17 +25472,6 @@ game_EF410,func_150C2424,0x01C,0x3C01C3F5,0x3C010000,-,R_MIPS_HI16:D_800A0268,No
 game_EF410,func_150C2424,0x020,0x44817000,0xC42C0000,-,R_MIPS_LO16:D_800A0268,Normalize dual effect-band first-call constant and global schedule,,,false
 game_EF410,func_150C2424,0x028,0x3C010000,0x3C01C3F5,R_MIPS_HI16:D_800A0268,-,Normalize dual effect-band first-call constant and global schedule,,,false
 game_EF410,func_150C2424,0x02C,0xC42C0000,0x44817000,R_MIPS_LO16:D_800A0268,-,Normalize dual effect-band first-call constant and global schedule,,,false
-generated_133190,func_15107924,0x000,0x27BDFFB8,0x27BDFFC0,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x010,0xAFA5004C,0xAFA50044,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x01C,0xAFAE0040,0xAFAE0038,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x034,0x8FA9004C,0x8FA90044,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x054,0x27AA0034,0x27AA002C,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x080,0x8FA40040,0x8FA40038,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x084,0xC7A40034,0xC7A4002C,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x08C,0xC7A80038,0xC7A80030,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x098,0x8FAE004C,0x8FAE0044,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x0B0,0xC7B0003C,0xC7B00034,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
-generated_133190,func_15107924,0x0F0,0x27BD0048,0x27BD0040,-,-,Normalize linked-actor point updater stack frame and local slots,,,false
 game_18D770,func_151606A8,0x028,0x8E0E0018,0x26020018,-,-,Normalize actor point transform pointer/global register cycle,0x8C4E0000,-,false
 game_18D770,func_151606A8,0x02C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800A66B4,R_MIPS_HI16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false
 game_18D770,func_151606A8,0x030,0x24420000,0x24630000,R_MIPS_LO16:D_800A66B4,R_MIPS_LO16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false
@@ -25995,15 +25984,6 @@ generated_185560,func_15158BD0,0x0A8,0xC608001C,0xA0400031,-,-,Normalize owner-e
 generated_185560,func_15158BD0,0x0B8,0xACCA0010,0xACCB0010,-,-,Normalize owner-effect record factory compiler scheduling,,,false
 generated_185560,func_15158BD0,0x0BC,0xA0490031,0xA04A0031,-,-,Normalize owner-effect record factory compiler scheduling,,,false
 generated_185560,func_15158BD0,0x0C0,0xACCA0010,0xACCB0010,-,-,Normalize owner-effect record factory compiler scheduling,,,false
-generated_133190,func_15107E48,0x000,0x27BDFFC0,0x27BDFFC8,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x014,0xAFA50044,0xAFA5003C,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x048,0x8FA80044,0x8FA8003C,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x068,0x27A9002C,0x27A90024,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x094,0xC7A4002C,0xC7A40024,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x09C,0xC7A80030,0xC7A80028,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x0A8,0x8FAD0044,0x8FAD003C,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x0C0,0xC7B00034,0xC7B0002C,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
-generated_133190,func_15107E48,0x108,0x27BD0040,0x27BD0038,-,-,Normalize linked-matrix point callback frame and snapshot homes,,,false
 generated_1B9DB0,func_1518C900,0x054,0xAFA80034,0xAFA80038,-,-,Normalize resource cache acquire private count/index spill homes,,,false
 generated_1B9DB0,func_1518C900,0x058,0x8FA80034,0x8FA80038,-,-,Normalize resource cache acquire private count/index spill homes,,,false
 generated_1B9DB0,func_1518C900,0x08C,0xAFB90028,0xAFB9002C,-,-,Normalize resource cache acquire private count/index spill homes,,,false
