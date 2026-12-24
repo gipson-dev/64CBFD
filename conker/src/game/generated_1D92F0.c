@@ -1162,8 +1162,8 @@ void func_151AE890(f32 x, f32 y, f32 z, f32 effectX,
         return;
     }
     if (sample < 0.25f) {
-        func_151AEAB4(position,
-                      0.0f < func_150ADA68() ? 1 : 0, actor[0xC]);
+        s32 flag = 0.0f < func_150ADA68() ? 1 : 0;
+        func_151AEAB4(position, flag, actor[0xC]);
     } else {
         s32 flag = D_800A9D88 < func_150ADA68() ? 1 : 0;
         func_151AE984(position, effectX, effectY,

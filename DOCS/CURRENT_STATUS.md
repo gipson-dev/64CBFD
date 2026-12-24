@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Random effect router matches directly in C - 2026-12-24
+
+[Note 4024](WORKING_NOTES/4024-game-random-effect-router-20261224.md) records the removal of two guards from `func_151AE890`. The guard-free count reached 4,164 of 5,915 (70.40%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed record factory matches directly in C - 2026-12-24
 
 [Note 4023](WORKING_NOTES/4023-game-record-factory-20261224.md) records the removal of six guards from `func_1516D99C`. The guard-free count reached 4,163 of 5,915 (70.38%). All 5,915 converted functions and the complete US ROM remain byte-exact.
