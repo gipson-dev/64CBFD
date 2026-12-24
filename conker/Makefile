@@ -382,6 +382,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: private QUAD_BASIS := -Wo,-no_const_in_
 $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_169510.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A5188_game
 # Actor classification emits the original two-table pool at one fixed anchor.
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_UNITS := texture_resolver output_mode secondary_output
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_texture_resolver := jtbl_800A562C_game
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_output_mode := jtbl_800A5648_game
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: private RETAIL_LITERAL_secondary_output := jtbl_800A565C_game
+$(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: include/game/texture_source.h $(SRC_DIR)/game/translation_units/texture_resolver.c $(SRC_DIR)/game/translation_units/output_mode.c $(SRC_DIR)/game/translation_units/secondary_output.c
 $(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A5218_game
 $(BUILD_DIR)/$(SRC_DIR)/game_16EE20.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/libultra/gu/mtxutil2.c.o: OPT_FLAGS := -O3
@@ -829,8 +834,12 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: \
 
 # Preserve no-unroll neighbors; select only the route projection, cyclic weights,
 # and mode-context initializer from the qualified normal-profile object.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_UNITS := mode_context_init route_limit route_mode_code
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_mode_context_init := jtbl_8009DA24_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_route_limit := jtbl_8009DA94_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: private RETAIL_LITERAL_route_mode_code := jtbl_8009DB90_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: \
-		$(SRC_DIR)/game/generated_B3020.c $$(call generated_slice_asm,B3020) $$(wildcard asm/nonmatchings/generated_B3020/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
+		$(SRC_DIR)/game/generated_B3020.c $(SRC_DIR)/game/translation_units/mode_context_init.c $(SRC_DIR)/game/translation_units/route_limit.c $(SRC_DIR)/game/translation_units/route_mode_code.c $$(call generated_slice_asm,B3020) $$(wildcard asm/nonmatchings/generated_B3020/*.s) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< > $(BUILD_DIR)/$<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.compact \
@@ -838,10 +847,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: \
 	$(CC) -c -32 $(filter-out $(B3020_NO_UNROLL_FLAG),$(CFLAGS)) $(OPT_FLAGS) $(MIPSBIT) -o $@.normal.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.normal.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(if $(filter mode_context_init,$(unit)),$(filter-out $(B3020_NO_UNROLL_FLAG),$(CFLAGS)),$(CFLAGS)) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/translation_units/$(unit).c &&) :
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,B3020) $@.padded.s \
-		--function-object func_150891E8=$@.normal.compact --function-object func_1508BC20=$@.normal.compact --function-object func_15089BC0=$@.normal.compact --function-object func_15086364=$@.normal.compact --word-patches retail_word_patches.us.csv --filename generated_B3020
+		--function-object func_150891E8=$@.normal.compact --function-object func_1508BC20=$@.normal.compact --function-object func_15086364=$@.normal.compact --word-patches retail_word_patches.us.csv --filename generated_B3020 $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.normal.compact $@.padded.s
+	rm -f $@.compact $@.normal.compact $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
 # Give the recovered actor-effects dispatcher its typed helper interface while
 # preserving the unrecovered helper definitions in the original owner. The
@@ -918,10 +928,11 @@ $(BUILD_DIR)/src/game_305D0.c.o: private RETAIL_ORDERED_FUNCTION := func_150031E
 $(RETAIL_PAD_PLAIN_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(if $(QUAD_BASIS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(QUAD_BASIS) $(MIPSBIT) -o $@.basis.compact $<)
+	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/translation_units/$(unit).c &&) :)
 	$(if $(HUD_UPDATE),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(HUD_UPDATE) $(MIPSBIT) -o $@.hud.compact $<)
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_ORDERED_FUNCTION),--preserve-relocation-order $(RETAIL_ORDERED_FUNCTION))
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(QUAD_BASIS),--function-object func_1513D6FC=$@.basis.compact) $(if $(HUD_UPDATE),--function-object func_1508F9F4=$@.hud.compact) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(if $(RETAIL_ORDERED_FUNCTION),--preserve-relocation-order $(RETAIL_ORDERED_FUNCTION)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact) $@.padded.s
+	rm -f $@.compact $(if $(QUAD_BASIS),$@.basis.compact) $(if $(HUD_UPDATE),$@.hud.compact) $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
 # Keep normal-profile neighbors; select the settings loader's scalar checksum
 # and explicit four-byte groups from its no-unroll object.

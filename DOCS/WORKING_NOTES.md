@@ -1,5 +1,9 @@
 # Working Notes
 
+## Six game switches match without guards - 2026-12-24
+
+[Note 4089](WORKING_NOTES/4089-game-switches-20261224.md) records twelve jump-table guards removed from six texture, output, context and route functions. The guard-free count is 4,277 of 5,915 (72.31%). Reaching 75% requires 160 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Actor part bursts match without guards - 2026-12-24
 
 [Note 4088](WORKING_NOTES/4088-game-actor-part-bursts-20261224.md) records twelve guards removed from `func_15138E98`, `func_15139768` and `func_1513A5E0`. The guard-free count is 4,271 of 5,915 (72.21%). Reaching 75% requires 166 more. All 5,915 linked functions and the complete US ROM remain byte-exact.

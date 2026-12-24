@@ -10440,8 +10440,6 @@ game_16EE20,func_15141E38,0xAC,0x001170C0,0xAFA20044,-,-,Normalize effect update
 game_16EE20,func_15141E38,0xB0,0xAFA20048,0x001070C0,-,-,Normalize effect updater closed register schedule and private payload/cursor homes,,,false
 game_16EE20,func_15141E38,0xF8,0xA3AD004C,0xA3AD0048,-,-,Normalize effect updater closed register schedule and private payload/cursor homes,,,false
 game_16EE20,func_15141E38,0x108,0x27A50044,0x27A50040,-,-,Normalize effect updater closed register schedule and private payload/cursor homes,,,false
-game_16EE20,func_1514306C,0x20,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A562C_game,Bind texture resolver switch to its preserved retail jump table,,,false
-game_16EE20,func_1514306C,0x28,0x8C2F0258,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A562C_game,Bind texture resolver switch to its preserved retail jump table,,,false
 game_16EE20,func_15143134,0x4,0xAFB10028,0xAFB30030,-,-,Normalize point transform closed saved-register cycle and independent save schedule,,,false
 game_16EE20,func_15143134,0x8,0x3C110000,0x3C130000,R_MIPS_HI16:D_800DCA00,R_MIPS_HI16:D_800DCA00,Normalize point transform closed saved-register cycle and independent save schedule,,,false
 game_16EE20,func_15143134,0xC,0xAFB30030,0xAFB2002C,-,-,Normalize point transform closed saved-register cycle and independent save schedule,,,false
@@ -10543,10 +10541,6 @@ game_16EE20,func_1514401C,0x16C,0x01022021,0x01286821,-,-,Normalize cursor updat
 game_16EE20,func_1514401C,0x170,0xACC40000,0xACCD0000,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
 game_16EE20,func_1514401C,0x174,0x0480FFFD,0x05A0FFFD,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
 game_16EE20,func_1514401C,0x178,0x00804025,0x01A04825,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
-game_16EE20,func_151441A4,0x18,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A5648_game,Bind output mode switch to its preserved retail jump table,,,false
-game_16EE20,func_151441A4,0x20,0x8C2E0270,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A5648_game,Bind output mode switch to its preserved retail jump table,,,false
-game_16EE20,func_151442FC,0x14,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A565C_game,Bind secondary output switch to its preserved retail jump table,,,false
-game_16EE20,func_151442FC,0x1C,0x8C2E0284,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A565C_game,Bind secondary output switch to its preserved retail jump table,,,false
 game_16EE20,func_15144CEC,0x44,0x8FA90058,0x8FA80058,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_15144CEC,0x4C,0x8FA90058,0x8FA80058,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
 game_16EE20,func_15144CEC,0x50,0x93A8005F,0x93A9005F,-,-,Normalize projection wrapper closed temporary allocation and independent four-word capture schedule,,,false
@@ -18766,10 +18760,6 @@ generated_B3020,func_15087350,0x938,0x8FB3003C,0x8FB3003C,-,-,Normalize source-d
 generated_B3020,func_15087350,0x93C,0x8FB40040,0x8FB40040,-,-,Normalize source-derived route update output word 601; closed complete layout,,,false
 generated_B3020,func_15087350,0x940,0x03E00008,0x03E00008,-,-,Normalize source-derived route update output word 602; closed complete layout,,,false
 generated_B3020,func_15087350,0x944,0x27BD01C8,0x27BD01C8,-,-,Normalize source-derived route update output word 603; closed complete layout,,,false
-generated_B3020,func_1508E6D0,0x10,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009DA94_game,Bind semantic route limit switch to its verified retained retail table,,,false
-generated_B3020,func_1508E6D0,0x18,0x8C2E0028,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009DA94_game,Bind semantic route limit switch to its verified retained retail table,,,false
-generated_B3020,func_1508E780,0x24,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009DB90_game,Bind semantic mode-dependent type code to its verified retained retail table,,,false
-generated_B3020,func_1508E780,0x2C,0x8C380124,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009DB90_game,Bind semantic mode-dependent type code to its verified retained retail table,,,false
 generated_B3020,func_1508E89C,0x4C,0x94590000,0x944B0000,-,-,Normalize closed slot-transfer allocation and schedule; output word 19,,,false
 generated_B3020,func_1508E89C,0x5C,0x03287824,0x01687824,-,-,Normalize closed slot-transfer allocation and schedule; output word 23,,,false
 generated_B3020,func_1508E89C,0x68,0xA44F0000,0x00C3C825,-,-,Normalize closed slot-transfer allocation and schedule; output word 26,,,false
@@ -20100,8 +20090,6 @@ generated_B3020,func_15086D94,0x32C,0x8FB00044,0x8FB00044,-,-,Normalize proven c
 generated_B3020,func_15086D94,0x330,0x8FB10048,0x8FB10048,-,-,Normalize proven crossing FP/copy/schedule; source word 0x330,,,false
 generated_B3020,func_15086D94,0x334,0x03E00008,0x03E00008,-,-,Normalize proven crossing FP/copy/schedule; source word 0x334,,,false
 generated_B3020,func_15086D94,0x338,0x27BD0090,0x27BD0090,-,-,Normalize proven crossing FP/copy/schedule; source word 0x338,,,false
-generated_B3020,func_15089BC0,0x38,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009DA24_game,Bind semantic mode-context switch to its verified retained retail table,,,false
-generated_B3020,func_15089BC0,0x40,0x8C2E0008,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_8009DA24_game,Bind semantic mode-context switch to its verified retained retail table,,,false
 generated_B3020,func_1508C1A4,0x0,0x27BDFF58,0x27BDFF58,-,-,Normalize derived pair-query allocation and schedule; source word 0x0,,,false
 generated_B3020,func_1508C1A4,0x4,0xAFBF0044,0xAFBF0044,-,-,Normalize derived pair-query allocation and schedule; source word 0x4,,,false
 generated_B3020,func_1508C1A4,0x8,0xAFA400A8,0xAFA400A8,-,-,Normalize derived pair-query allocation and schedule; source word 0x8,,,false

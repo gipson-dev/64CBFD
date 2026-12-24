@@ -45,21 +45,14 @@ void func_15141E38(u8 *actor, s32 index);
 s32 func_1514ECE0(u8 *, s16, u8 **);
 s32 func_1514EC1C(s32, s32, s16);
 
-typedef struct {
-    u32 unk0;
-    u8 unk4, pad5;
-    u16 unk6, unk8;
-    u8 unkA, unkB;
-} GameTextureSource;
+#include "game/texture_source.h"
+
 extern s32 D_800DD1B0, D_800DD208, D_800DD20C, D_800DD210;
 extern u8 *D_800DD214;
 extern s32 D_800BE9F0;
 extern u8 D_800BE616;
 s32 func_15094FE8(s32, GameTextureSource *, s32, u8 *, s32, s32, s32, s32, s32, s32, s32);
 
-extern s32 D_800915B0, D_80091514;
-extern s32 D_80091564[];
-extern GameTextureSource D_80090B60[];
 
 extern volatile s32 D_800DCA00;
 extern u8 *D_800DCA04;
@@ -723,38 +716,6 @@ Gfx *func_15142FBC(Gfx *arg0, u32 arg1, u32 arg2, u8 *arg3) {
 s16 func_15143044(u8 arg0, s32 arg1) {
     return (s16)(0x7FFF - arg0);
 }
-s32 func_1514306C(GameTextureSource *source, s32 index, s32 subindex, u8 kind) {
-    s32 result;
-    switch (kind) {
-        case 4:
-            result = D_800915B0;
-            break;
-        case 3:
-            result = D_80091514;
-            break;
-        case 1:
-            result = 0;
-            break;
-        case 2:
-            result = D_80091564[index];
-            break;
-        case 5:
-            result = index;
-            break;
-        case 6:
-            index = source->unk0;
-            if ((u32)index >= 0x10000000U) {
-                result = ((s32 *)source->unk0)[subindex];
-            } else {
-                result = index;
-            }
-            break;
-        default:
-            result = ((s32 *)D_80090B60[index].unk0)[subindex];
-            break;
-    }
-    return result;
-}
 void func_15143134(f32 *point, f32 *output, u8 *matrix) {
     f32 converted[4][4];
     D_800DCA00 = 1;
@@ -1172,117 +1133,6 @@ s32 func_1514401C(u8 index, s32 *velocity, s32 *position, u8 flags) {
         }
     }
     return result;
-}
-void func_151441A4(s16 *out0, s16 *out1, s16 *out2, s16 *out3,
-    u8 input0, u8 input1, u8 input2, u8 input3,
-    u8 direct0, u8 direct1, u8 direct2, u8 direct3, u8 scale, u8 mode) {
-    switch (mode) {
-    case 2:
-        *out0 = direct0;
-        *out1 = direct1;
-        *out2 = direct2;
-        *out3 = direct3;
-        break;
-    case 0:
-        *out3 = 0;
-        *out0 = *out1 = *out2 = *out3;
-        break;
-    case 1:
-        *out2 = 0;
-        *out0 = *out1 = *out2;
-        *out3 = direct3;
-        break;
-    case 3:
-        *out0 = (input0 * scale) >> 8;
-        *out1 = (input1 * scale) >> 8;
-        *out2 = (input2 * scale) >> 8;
-        *out3 = 0;
-        break;
-    case 4:
-        *out0 = (input0 * scale) >> 8;
-        *out1 = (input1 * scale) >> 8;
-        *out2 = (input2 * scale) >> 8;
-        *out3 = 0;
-        break;
-    default:
-        *out0 = (input0 * scale) >> 8;
-        *out1 = (input1 * scale) >> 8;
-        *out2 = (input2 * scale) >> 8;
-        *out3 = 0;
-        break;
-    }
-}
-void func_151442FC(s16 *out0, s16 *out1, s16 *out2, s16 *out3,
-    u8 input0, u8 input1, u8 input2, u8 input3,
-    u8 direct0, u8 direct1, u8 direct2, u8 direct3, u8 scale, u8 mode) {
-    switch (mode) {
-    case 2:
-    case 3:
-        *out0 = input0;
-        *out1 = input1;
-        *out2 = input2;
-        *out3 = input3;
-        break;
-    case 13:
-        *out0 = input0;
-        *out1 = input1;
-        *out2 = input2;
-        *out3 = 0;
-        break;
-    case 0:
-        *out3 = 0;
-        *out0 = *out1 = *out2 = *out3;
-        break;
-    case 1:
-        *out0 = *out1 = *out2 = scale;
-        *out3 = 0;
-        break;
-    case 7:
-    case 12:
-        *out2 = 0;
-        *out0 = *out1 = *out2;
-        *out3 = direct3;
-        break;
-    case 8:
-        *out2 = 0;
-        *out0 = *out1 = *out2;
-        *out3 = input3;
-        break;
-    case 4:
-        *out0 = *out1 = *out2 = scale;
-        *out3 = (input3 * direct3) >> 8;
-        break;
-    case 5:
-        *out0 = *out1 = *out2 = scale;
-        *out3 = (input3 * direct3) >> 8;
-        break;
-    case 6:
-        *out0 = input0;
-        *out1 = input1;
-        *out2 = input2;
-        *out3 = direct3;
-        break;
-    case 10:
-        *out0 = direct0;
-        *out1 = direct1;
-        *out2 = direct2;
-        *out3 = direct3;
-        break;
-    case 11:
-        *out0 = direct0;
-        *out1 = direct1;
-        *out2 = direct2;
-        *out3 = input3;
-        break;
-    case 9:
-        *out0 = *out1 = *out2 = scale;
-        *out3 = direct3;
-        break;
-    default:
-        *out0 = *out1 = *out2 = scale;
-        *out3 = (input3 * direct3) >> 8;
-        break;
-    }
 }
 u32 func_151444DC(s32 arg0, s32 arg1, s32 arg2) {
     s32 step;

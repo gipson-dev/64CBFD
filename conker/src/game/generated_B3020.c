@@ -1995,72 +1995,6 @@ void func_15089BB0() {
     D_800D23B0 = 0;
 }
 
-extern s32 D_800D2E48;
-extern s32 D_800D23B0;
-extern s8 D_800E0BD0;
-extern f32 D_800872B0[];
-extern f32 D_800872F8[];
-extern s8 D_800872F0[];
-u8 *func_1509B570(s32 key);
-void func_1508BC20(void);
-
-/* Select the supported asset context, then reset and seed its sixteen rows. */
-s32 func_15089BC0(void) {
-    u8 *data;
-    s32 offset;
-    s32 key;
-
-    key = D_800D2E48;
-    data = func_1509B570(key);
-
-    if (data == NULL) {
-        return 0;
-    }
-    switch (key) {
-        case 0xB9:
-            D_800D23B0 = (s32)data;
-            break;
-        case 0xB8:
-            D_800D23B0 = (s32)data;
-            break;
-        case 0xBB:
-            D_800D23B0 = (s32)data;
-            break;
-        case 0xBA:
-            D_800D23B0 = (s32)data;
-            break;
-        case 0xB7:
-            D_800D23B0 = (s32)data;
-            break;
-        case 0xBD:
-            D_800D23B0 = (s32)data;
-            break;
-        case 0xBE:
-            D_800D23B0 = (s32)data;
-            break;
-        default:
-            D_800D23B0 = 0;
-            return 0;
-    }
-    func_1508BC20();
-    ((u8 *)D_800D23B0)[0x1700] = 0;
-    ((u8 *)D_800D23B0)[0x1701] = 0;
-    ((u8 *)D_800D23B0)[0x1703] = 0;
-    ((u8 *)D_800D23B0)[0x1702] = 0;
-    ((u8 *)D_800D23B0)[0x1704] = 0;
-    *(s16 *)((u8 *)D_800D23B0 + 0x16BC) = key;
-    *(f32 *)((u8 *)D_800D23B0 + 0x16B8) = D_800872B0[D_800E0BD0];
-    ((u8 *)D_800D23B0)[0x1745] = 0;
-    for (offset = 0; offset < 0x40; offset += 4) {
-        *(s32 *)((u8 *)D_800D23B0 + 0x16C0 + offset) = 0;
-        *(f32 *)((u8 *)D_800D23B0 + 0x1868 + offset) = D_800872F8[D_800E0BD0];
-        *(f32 *)((u8 *)D_800D23B0 + 0x17A8 + offset) = 0.0f;
-        *(f32 *)((u8 *)D_800D23B0 + 0x17E8 + offset) = 0.0f;
-        *(f32 *)((u8 *)D_800D23B0 + 0x1828 + offset) = 0.0f;
-    }
-    *(s32 *)((u8 *)D_800D23B0 + 0xC) = D_800872F0[D_800E0BD0];
-    return 0;
-}
 
 extern s32 D_800D23B0;
 extern u8 D_800CC2D0[];
@@ -4073,62 +4007,7 @@ void func_1508DC24(void) {
 void func_1508E6C8() {
 }
 
-/* Return the limit for the selected route type. */
-s32 func_1508E6D0(s32 type) {
-    switch (type) {
-        case 63: return 1800;
-        case 20: return 3200;
-        case 34: return 500;
-        case 35: return 10000;
-        case 22: return 100000;
-        case 21: return 500;
-        case 33: return 500;
-        case 36: return 100000;
-        case 25:
-        case 64: return 500;
-        case 9: return 5000;
-        case 56: return 5000;
-        case 24:
-        case 65: return 100000;
-        case 3: return 750;
-        case 55: return 1500;
-        default: return 100000;
-    }
-}
 
-/* Return the mode-dependent code for the selected type. */
-s32 func_1508E780(s32 type) {
-    if (*(s16 *)((u8 *)D_800D23B0 + 0x16BC) != 0xB8) {
-        switch (type) {
-            case 20: return 0x28;
-            case 63: return 0x2F;
-            case 34: return 0x56;
-            case 35: return 0x16;
-            case 22: return 0x24;
-            case 21: return 0x4B;
-            case 33: return 0x58;
-            case 36: return 0x63;
-            case 25: return 0x57;
-            case 64: return 0x21;
-            case 9: return 0x1D;
-            case 56: return 0x7B;
-            case 57: return 0x82;
-            case 55: return 0x85;
-            case 24: return 0x55;
-            case 65: return 0x2E;
-            case 37: return 0x1060;
-            default: return -1;
-        }
-    } else {
-        switch (type) {
-            case 8: return -1;
-            case 1: return 0x105C;
-            case 16: return 0x1019;
-            case 2: return 0x1059;
-        }
-    }
-    return -1;
-}
 
 extern u8 D_800D18A4[];
 extern u16 D_800D18A2;
