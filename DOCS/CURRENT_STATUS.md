@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Paired trail emitters - 2026-12-23
+
+[Note 3940](WORKING_NOTES/3940-game-trail-emitters-20261223.md) records guard-free conversions of func_151AA6D8 and func_150EA11C. All 5,884 converted functions and the complete US ROM match retail. The remaining assembly includes 119 Game, 47 Init and one Debugger routine.
+
 ## Two-layer view overlay - 2026-12-23
 
 [Note 3939](WORKING_NOTES/3939-game-view-overlay-20261223.md) records the guard-free conversion of func_151D2830. All 5,882 converted functions and the complete US ROM match retail. The remaining assembly includes 121 Game, 47 Init and one Debugger routine.

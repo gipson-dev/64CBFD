@@ -2,7 +2,7 @@
 #include "functions.h"
 #include "variables.h"
 
-typedef struct { f32 x, y, z; } Position161520;
+#include "game/trail.h"
 typedef struct {
     s32 count;
     s32 countRange;
@@ -493,27 +493,6 @@ void *func_15134DAC(s32 arg0, s32 arg1) {
     *(f32*)((u8*)temp + 0x78) = 0.0f;
     return temp;
 }
-typedef struct {
-    u8 header[0x10];
-    u32 flags;
-    u8 reserved14[4], identity, reserved19[3];
-    u8 *actor;
-    u8 joint, reserved21[3];
-    Position161520 localA, localB;
-    u8 options, reserved3D;
-    s16 duration, delay, lifetime;
-    u8 reserved44[2];
-    s8 begin, emit, sample;
-    u8 reserved49[3];
-    f32 rate;
-    u8 reserved50;
-    s8 update;
-    u8 reserved52[2];
-    s16 timer;
-    u8 reserved56[2];
-    Position161520 previousA, previousB;
-    f32 amount, value, elapsed;
-} Trail161520;
 
 extern s32 (*D_80089B1C[])(Trail161520 *);
 extern void (*D_80089B38[])(Position161520 *, Position161520 *, Position161520 *,

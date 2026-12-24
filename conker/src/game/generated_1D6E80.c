@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "structs.h"
+#include "game/trail.h"
 extern f32 D_800A8FEC;
 void func_151AA264(u8 *, f32 *);
 void func_151ABE00(u8 *);
@@ -415,7 +416,18 @@ s32 func_151AA5A4(u8 *trail) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AA6D8.s")
+extern f32 D_800A8FAC, D_800A8FB0, D_800A8FB4, D_800A8FB8;
+extern f32 D_800A8FBC, D_800A8FC0, D_800A8FC4, D_800A8FC8;
+#define EMIT_TRAIL func_151AA6D8
+#define TRAIL_FIRST_RATE D_800A8FAC
+#define TRAIL_FIRST_X D_800A8FB0
+#define TRAIL_FIRST_Y D_800A8FB4
+#define TRAIL_SECOND_X_RANGE D_800A8FB8
+#define TRAIL_SECOND_X_BASE D_800A8FBC
+#define TRAIL_SECOND_Y_RANGE D_800A8FC0
+#define TRAIL_SECOND_Y_BASE D_800A8FC4
+#define TRAIL_ANGLE_SCALE D_800A8FC8
+#include "game/trail_particle.inc"
 
 extern s32 D_800BE9E4;
 f32 func_151423D8(u8);
