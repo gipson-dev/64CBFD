@@ -86,9 +86,10 @@ void *func_1515FF74(void *source, s32 offset, u8 selector, s32 category) {
     return record;
 }
 
+/* Expiry skips dispatch. A zero callback result also releases this record. */
 void func_1515FFEC(u8 *arg0) {
-    s32 remove = 0;
-    s8 callbackIndex;
+    s32 callbackIndex;
+    u8 remove = 0;
 
     if ((arg0[0xE] & 1) != 0) {
         *(s16 *)(arg0 + 0x12) -= D_800BE9E4;
@@ -96,7 +97,7 @@ void func_1515FFEC(u8 *arg0) {
             remove = 1;
         }
     }
-    if (remove == 0) {
+    if (!remove) {
         callbackIndex = *(s8 *)(arg0 + 0xF);
         if ((callbackIndex != -1) && (D_8008B0D0[callbackIndex](arg0) == 0)) {
             remove = 1;

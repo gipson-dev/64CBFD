@@ -1,5 +1,9 @@
 # Update Log
 
+## Compact timed callback matches directly in C - 2026-12-24
+
+[Note 4026](WORKING_NOTES/4026-game-compact-timer-20261224.md) records the removal of two guards from `func_1515FFEC`. The guard-free count reached 4,166 of 5,915 (70.43%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed motion callback matches directly in C - 2026-12-24
 
 [Note 4025](WORKING_NOTES/4025-game-packed-motion-20261224.md) records the removal of six guards from `func_1516A648`. The guard-free count reached 4,165 of 5,915 (70.41%). All 5,915 converted functions and the complete US ROM remain byte-exact.
