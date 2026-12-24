@@ -1,5 +1,9 @@
 # Update Log
 
+## Collision and route stack inputs - 2026-12-24
+
+[Note 4101](WORKING_NOTES/4101-stack-provenance-20261224.md) traces the camera bounds and cached route inputs across callers. Both routines remain in assembly. Three Game frame reviews remain.
+
 ## Game assembly with shared frames - 2026-12-24
 
 [Note 4100](WORKING_NOTES/4100-shared-game-frames-20261224.md) records 255 guest cases supporting assembly retention for the visibility decoder, its prefix-tree builder and the actor triangle bounds routine. Game remains at 5,244 of 5,330 converted slots.

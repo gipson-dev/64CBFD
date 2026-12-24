@@ -5,6 +5,7 @@ from pathlib import Path
 import struct
 
 from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32, UC_HOOK_CODE
+from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ, UC_MEM_WRITE
 from unicorn.mips_const import UC_MIPS_REG_A0, UC_MIPS_REG_PC, UC_MIPS_REG_S0, UC_MIPS_REG_SP, UC_MIPS_REG_V0
 
 
@@ -48,7 +49,7 @@ def check_switches(image):
                 raise ValueError(f"unexpected switch destination at {entry:#x} for {kind}")
 
 
-def probe(image, entry, kind, age, distance, mode, flags, value, tag):
+def fixture(image, kind, age, distance, mode, flags):
     cpu = machine(image)
 
     def put(address, fmt, *values):
@@ -58,16 +59,21 @@ def probe(image, entry, kind, age, distance, mode, flags, value, tag):
         data = cpu.mem_read(address & 0x1FFFFFFF, struct.calcsize(">" + fmt))
         return struct.unpack(">" + fmt, data)[0]
 
-    # Isolate the callback from route geometry. Keep the real record lookup
-    # and target search. The supplied tangent points toward actor 2 for kind 14.
-    put(0x15087350, "II", 0x03E00008, 0)
+    # Two parallel lanes span Z=-50 to Z=50. At t=0 the center is at the origin.
+    routes = 0x80150000
+    put(0x800D2350, "I", routes)
+    put(0x800BE9E4, "I", 1)
+    for i in range(4):
+        put(routes + i*16, "hhh3x5B", (1-i)*100, 0, -50, i+4, 255, 255, 255, 255)
+        put(routes + (i+4)*16, "hhh8xB", (1-i)*100, 0, 50, 4)
+    put(RECORD + 0x2B, "4B", 0, 1, 2, 3)
+    put(RECORD + 0x33, "B", 1)
     put(0x800872A0, "I", TABLE)
     put(0x800D2398, "BB", 2, 0)
     put(0x8008FDBC, "H", flags)
     put(TABLE, "f", 1.0)
     put(TABLE + 0x2F, "BBB", 7, 0, 2)
     put(RECORD, "f", 0.5)
-    put(RECORD + 0x0C, "f", 1.0)
     put(RECORD + 0x31, "B", 1)
     put(ACTOR, "I", 4)
     put(ACTOR + 0x278, "H", kind)
@@ -78,6 +84,11 @@ def probe(image, entry, kind, age, distance, mode, flags, value, tag):
     put(0x80140120, "B", mode == "inactive")
     put(TARGET + 0x125, "B", mode == "immune")
 
+    return cpu, put, get
+
+
+def probe(image, entry, kind, age, distance, mode, flags, value, tag):
+    cpu, put, get = fixture(image, kind, age, distance, mode, flags)
     wrapper = entry == 0x15022998
     frame = SP - (0x18 if wrapper else 0) - 0xF8
     put(frame + 0xC4, "f", value)
@@ -87,11 +98,82 @@ def probe(image, entry, kind, age, distance, mode, flags, value, tag):
     cpu.reg_write(UC_MIPS_REG_A0, ACTOR if wrapper else 0)
     for stop in (FALLBACK, DIRECT):
         cpu.hook_add(UC_HOOK_CODE, lambda u, *_: u.emu_stop(), begin=stop, end=stop)
-    cpu.emu_start(entry, 0x150548D8, count=5000)
+    cpu.emu_start(entry, 0x150548D8, count=20000)
     if cpu.reg_read(UC_MIPS_REG_SP) != frame or get(frame + 0xDC, "I") != 1:
         raise ValueError("unexpected callback frame or record index")
     return (cpu.reg_read(UC_MIPS_REG_PC), get(RECORD, "f"),
             get(RECORD + 0x2F, "B"), get(ACTOR + 0x221, "b"))
+
+
+def lifecycle(image, entry, shared, value, tag):
+    """Run five callback visits on one machine without seeding either stack word."""
+    cpu, put, get = fixture(image, 13, 10, -1, "search", 0)
+    other = TARGET + 0x32C
+    second = RECORD + 0x84
+    put(0x800D2398, "B", 3)
+    put(second + 0x2B, "4B", 0, 1, 2, 3)
+    put(second + 0x31, "B", 3)
+    put(second + 0x33, "B", 1)
+    put(other, "I", 4)
+    put(other + 0x278, "H", 13)
+    put(other + 0x81, "B", 10)
+    put(other + 0x221, "b", -1)
+    # Set positive countdowns to follow the non-expiring callback path.
+    for actor in (ACTOR, other):
+        put(actor + 0x83, "B", 10)
+        put(actor + 0x1CA, "B", 1)
+
+    wrapper = entry == 0x15022998
+    resume = 0x150229D4 if wrapper else 0x1504AB34
+    frame = SP - (0x18 if wrapper else 0) - 0xF8
+    base = frame & 0x1FFFFFFF
+    accesses, visited = [], []
+
+    def observe(machine, access, address, width, data, context):
+        if address in (base + 0xBC, base + 0xC4):
+            accesses.append((machine.reg_read(UC_MIPS_REG_PC), access, address - base, width))
+
+    cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, observe, begin=base+0xBC, end=base+0xC7)
+    cpu.hook_add(UC_HOOK_CODE, lambda u, pc, *_: visited.append(pc))
+    search = [(0x15088510, UC_MEM_WRITE, 0xC4, 4), (0x15088518, UC_MEM_WRITE, 0xBC, 4)]
+    reuse = [(0x15053BB4, UC_MEM_READ, 0xC4, 4), (0x15053BD8, UC_MEM_READ, 0xBC, 4)]
+    reset = [(0x15053B08, UC_MEM_WRITE, 0xBC, 4), (0x15053B10, UC_MEM_WRITE, 0xC4, 4)]
+
+    def visit(actor, stack, cache, expected, searches):
+        accesses.clear()
+        visited.clear()
+        cpu.reg_write(UC_MIPS_REG_SP, stack)
+        cpu.reg_write(UC_MIPS_REG_S0, actor)
+        cpu.reg_write(UC_MIPS_REG_A0, actor if wrapper else 0)
+        cpu.emu_start(entry, resume, count=20000)
+        if (visited[-2:] != [0x150548D0, 0x150548D4] or
+                cpu.reg_read(UC_MIPS_REG_SP) != stack - (0x18 if wrapper else 0) or
+                visited.count(0x15087350) != 1 or 0x15088F30 not in visited or
+                visited.count(0x150883B0) != searches or
+                visited.count(DIRECT) != int(cache > 0 and searches == 1) or
+                visited.count(FALLBACK) != int(searches == 0) or
+                get(actor + 0x221, "b") != cache or accesses != expected):
+            raise ValueError((hex(entry), shared, cache, visited[-4:], accesses))
+
+    visit(ACTOR, SP, 2, search, 1)
+    put(TABLE, "f", value)
+    put(TABLE + 0x2F, "B", tag)
+    visit(other, SP if shared else SP - 0x2000, 2, search if shared else [], 1)
+    put(TABLE, "f", 1.0)
+    put(TABLE + 0x2F, "B", 7)
+    put(TARGET + 0x14, "f", -1002)
+    visit(ACTOR, SP, 2, reuse, 0)
+    source, label = (value, tag) if shared else (1.0, 7)
+    if (get(RECORD, "f"), get(RECORD + 0x2F, "B")) != (0.5 + (source - 0.5) / 8, label):
+        raise ValueError("cached route did not follow the last writer to this stack")
+    put(TARGET + 0x125, "B", 1)
+    visit(ACTOR, SP, -1, reset + reuse, 0)
+    if (get(RECORD, "f"), get(RECORD + 0x2F, "B")) != (0.5, 0):
+        raise ValueError("immune target was not invalidated")
+    # Slot 3 is now nearer than slot 2. The search improves its choice twice.
+    put(TARGET + 0x125, "B", 0)
+    put(TARGET + 0x14, "f", -2)
+    visit(ACTOR, SP, 3, search + search, 1)
 
 
 def verify(path):
@@ -119,7 +201,9 @@ def verify(path):
             if actual != expected:
                 raise ValueError(f"{path} {args}: {actual} != {expected}")
             count += 1
-    print(f"{path}: {count} route and 44 switch checks passed")
+    for args in product((0x15022998, 0x1504AB00), (False, True), (0.25, 0.75), (9, 11)):
+        lifecycle(image, *args)
+    print(f"{path}: {count} route, 44 switch and 16 five-visit lifecycle checks passed")
 
 
 if __name__ == "__main__":

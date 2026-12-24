@@ -16,6 +16,8 @@ INVENTORY = ROOT / "DOCS/WORKING_NOTES/3626-assembly-ef2126c6.tsv"
 SNAPSHOT = "96044c565541f050e9daaad3984adf17599a6334519d0d5010be4b88426a061f"
 # Classifications from follow-up audits. Keep the historical TSV immutable.
 RETAINED_FRAMES = {
+    "func_15044660": "camera probe depends on incoming stack bytes (Note 4101)",
+    "func_150538CC": "cached route reads the previous stack user's search outputs (Note 4101)",
     "func_150183D0": "visibility row scan and shared decoder frame (Note 4100)",
     "func_15018500": "prefix tree builder with caller argument homes and s4 return (Note 4100)",
     "func_150A4B04": "actor triangle bounds with shared cleanup and register restore (Note 4100)",
@@ -25,8 +27,6 @@ RETAINED_FRAMES = {
 
 REVIEW = {
     "func_15001460": "stack-dependent triangle bounds across display lists (Note 3965)",
-    "func_15044660": "stack-dependent collision bounds",
-    "func_150538CC": "stack-dependent cached target fallback",
     "func_1505C7D8": "stack-dependent box hit coordinates (Note 3906)",
     "func_15079B30": "script field fallback reuses the previous stack destination (Note 3960)",
 }
