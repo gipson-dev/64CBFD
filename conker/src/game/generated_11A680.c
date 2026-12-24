@@ -22,7 +22,79 @@ f32 func_150ED234(void *actor, void *other) {
     return func_150ED1D0((f32) (func_1505A630((*(f32 *)((char *)(other) + 0x14)) - (*(f32 *)((char *)(actor) + 0x14)), (*(f32 *)((char *)(actor) + 0x1C)) - (*(f32 *)((char *)(other) + 0x1C)), 0) + 0x4000) * 0.005493164f, (*(f32 *)((char *)(actor) + 0x40)));
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_11A680/func_150ED298.s")
+f32 func_150484A0(f32, f32);
+f32 func_15048408(f32);
+void func_150A7960(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
+f32 sqrtf(f32);
+/* Degrees per radian, no-flight error, radians per degree and two speed
+ * factors (148.25). The final pair converts a speed ratio back to degrees. */
+extern f32 D_800A1590, D_800A1594, D_800A1598, D_800A159C;
+extern f32 D_800A15A0, D_800A15A4, D_800A15A8;
+
+/* Compare the target range with the trajectory at the supplied pitch. */
+f32 func_150ED298(struct127 *actor, f32 pitch, f32 x, f32 y, f32 z, f32 offset) {
+    f32 time, other, root;
+    f32 ox, oy, oz;
+    f32 dx, vertical, horizontal, dz, height, range;
+    f32 angle, error;
+    struct255 *joints;
+    f32 matrix[4][4];
+    f32 gravity, twice;
+
+    joints = actor->unk1D4;
+    if (joints != NULL) {
+        /* Joint 3 supplies the origin and forward direction instead of actor pitch. */
+        guMtxL2F(matrix, (Mtx *)((u8 *)joints + 0xC0));
+        func_150A7960(&matrix[0][0], 0.0f, 0.0f, 1.0f, &ox, &oy, &oz);
+        ox -= matrix[3][0];
+        oy -= matrix[3][1];
+        oz -= matrix[3][2];
+        vertical = func_150484A0(oy, sqrtf(ox * ox + oz * oz)) * D_800A1590;
+        pitch = vertical;
+        if (vertical > 180.0f) {
+            pitch = vertical - 360.0f;
+        }
+        ox = matrix[3][0];
+        oy = matrix[3][1];
+        oz = matrix[3][2];
+    } else {
+        ox = actor->x_position;
+        oy = actor->y_position;
+        oz = actor->z_position;
+    }
+    dx = x - ox;
+    height = y - oy;
+    dz = z - oz;
+    twice = 2.0f;
+    range = sqrtf(dx * dx + dz * dz) - offset;
+    if (range < 100.0f) range = 100.0f;
+    error = D_800A1594;
+    angle = pitch * D_800A1598;
+    horizontal = cosf(angle) * D_800A159C;
+    vertical = sinf(angle) * D_800A15A0;
+    gravity = -2.5f;
+    root = vertical * vertical + twice * (height * gravity);
+    if (root > 0.0f) {
+        root = sqrtf(root);
+        vertical = -vertical;
+        time = (vertical - root) / gravity;
+        /* Preserve the later positive crossing when there are two. */
+        if (time > 0.0f) {
+            other = (vertical + root) / gravity;
+            if (other > 0.0f && other > time) {
+                time = other;
+            }
+        }
+        if (time > 0.0f) {
+            time *= horizontal;
+            error = range - time;
+        }
+    } else {
+        /* At or above the apex, return a scaled pitch correction. */
+        error = (func_15048408(sqrtf(-2.0f * height * gravity) * D_800A15A4) * D_800A15A8 - pitch) * 1000.0f;
+    }
+    return error;
+}
 
 extern u8 D_800BE616;
 extern u16 **D_800BE728;

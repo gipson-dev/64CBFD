@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Projectile range error - 2026-12-23
+
+[Note 3954](WORKING_NOTES/3954-game-projectile-range-20261223.md) records the conversion of func_150ED298 using 29 guards. All 5,891 converted functions and the US ROM match retail. Remaining assembly includes 112 Game, 47 Init and one Debugger routine.
+
 ## Surface quad builder - 2026-12-23
 
 [Note 3953](WORKING_NOTES/3953-game-surface-quad-builder-20261223.md) records the conversion of func_1513E2AC using 91 guards. All 5,890 converted functions and the US ROM match retail. Remaining assembly includes 113 Game, 47 Init and one Debugger routine.

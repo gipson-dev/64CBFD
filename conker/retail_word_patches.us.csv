@@ -95722,3 +95722,32 @@ game_169510,func_1513E2AC,0x3e8,0xA509FFF2,0xA518FFF2,-,-,Allocate projected coo
 game_169510,func_1513E2AC,0x400,0x440B2000,0x44092000,-,-,Schedule last store before likely branch and precompute next index,0x00000000,-,false
 game_169510,func_1513E2AC,0x404,0x1420FFC2,0xA509FFF4,-,-,Schedule last store before likely branch and precompute next index,,,false
 game_169510,func_1513E2AC,0x408,0xA50BFFF4,0x5420FFC1,-,-,Schedule last store before likely branch and precompute next index,0x000260C0,-,false
+generated_11A680,func_150ED298,0x14,0x8C8201D4,0x8C8301D4,-,-,Allocate joint pointer in v1,,,false
+generated_11A680,func_150ED298,0x18,0x10400035,0x10600035,-,-,Allocate joint pointer in v1,,,false
+generated_11A680,func_150ED298,0x1c,0x244500C0,0x246500C0,-,-,Allocate joint pointer in v1,,,false
+generated_11A680,func_150ED298,0x190,0xE7AC0084,0xE7AC0030,-,-,Keep angle in private SP+0x30 slot,,,false
+generated_11A680,func_150ED298,0x19c,0xC7AC0084,0xC7AC0030,-,-,Keep angle in private SP+0x30 slot,,,false
+generated_11A680,func_150ED298,0x1bc,0xC7B0008C,0xC7AE008C,-,-,Allocate target height in f14,,,false
+generated_11A680,func_150ED298,0x1d0,0x46128182,0x46127182,-,-,Allocate target height in f14,,,false
+generated_11A680,func_150ED298,0x1d4,0x00000000,0xE7A20098,-,-,Spill vertical speed for the flight time calculation,,,false
+generated_11A680,func_150ED298,0x1ec,0x00000000,0xE7AC00AC,-,-,Spill and reload squared velocity before sqrt,0xC7A000AC,-,false
+generated_11A680,func_150ED298,0x1f0,0x45000021,0x45020023,-,-,Use likely branch with fallback constant in delay slot,,,false
+generated_11A680,func_150ED298,0x1f4,0x00000000,0x44813000,-,-,Use likely branch with fallback constant in delay slot,,,false
+generated_11A680,func_150ED298,0x1f8,0x46006004,0x46000004,-,-,Take sqrt of reloaded value and reload vertical speed,0xC7B00098,-,false
+generated_11A680,func_150ED298,0x200,0x46001087,0x46008407,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x204,0x46001181,0x46008181,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x208,0x46123403,0x46123383,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x210,0x4610503C,0x460E503C,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x214,0x46008306,0x46007086,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x220,0x460C303C,0x4602303C,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x224,0x46001200,0x46008200,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x22c,0x46124383,0x46124303,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x230,0x460E203C,0x460C203C,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x23c,0x460C303C,0x4602303C,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x240,0x460E803C,0x460C703C,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x24c,0x460C303C,0x4602303C,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x250,0x46007306,0x46006086,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x254,0x460C303C,0x4602303C,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x264,0x460A6302,0x460A1082,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x26c,0x460C4101,0x46024101,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_11A680,func_150ED298,0x284,0x46103282,0x460E3282,-,-,Allocate flight roots and height in retail FPRs,,,false
