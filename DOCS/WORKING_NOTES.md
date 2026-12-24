@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor extent query matches directly in C - 2026-12-24
+
+[Note 4003](WORKING_NOTES/4003-game-actor-extents-15184150-20261224.md) records the removal of both model-ID guards from `func_15184150`. There are now 4,135 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Linked-state refresh matches directly in C - 2026-12-24
 
 [Note 4002](WORKING_NOTES/4002-game-linked-refresh-151a084c-20261224.md) records the removal of both output-pointer guards from `func_151A084C`. There are now 4,134 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.

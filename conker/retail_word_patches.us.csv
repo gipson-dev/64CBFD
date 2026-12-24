@@ -43259,8 +43259,6 @@ generated_105760,func_150D83D8,0x1a8,0x1015025,0x1415825,-,-,Certified closed te
 generated_105760,func_150D83D8,0x1ac,0xad8a0000,0xadab0000,-,-,Certified closed temporary-register allocation cycles; exact access and FP order,,,false
 generated_14D110,func_151216F8,0x98,0x8C8E0084,0x44819000,-,-,Normalize independent type-default flag load and FP constant schedule,,,false
 generated_14D110,func_151216F8,0x9C,0x44819000,0x8C8E0084,-,-,Normalize independent type-default flag load and FP constant schedule,,,false
-generated_1B1600,func_15184150,0x44,0xAFB80038,0xAFB8003C,-,-,Preserve original private model-ID spill store and reload,,,false
-generated_1B1600,func_15184150,0x64,0x8FA40038,0x8FA4003C,-,-,Preserve original private model-ID spill store and reload,,,false
 game_36680,func_1500AC14,0x30,0x3C130000,0x3C150000,R_MIPS_HI16:D_800BE4A0,R_MIPS_HI16:D_800BE4A0,Normalize resource-slot initializer closed register and control-flow layout,,,false
 game_36680,func_1500AC14,0x38,0x26100000,0x26F70000,R_MIPS_LO16:D_800DDA90,R_MIPS_LO16:D_800BE478,Normalize resource-slot initializer closed register and control-flow layout,,,false
 game_36680,func_1500AC14,0x3c,0x26730000,0x26B50000,R_MIPS_LO16:D_800BE4A0,R_MIPS_LO16:D_800BE4A0,Normalize resource-slot initializer closed register and control-flow layout,,,false

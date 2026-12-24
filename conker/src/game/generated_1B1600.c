@@ -49,8 +49,8 @@ typedef struct {
 /* Measure actor-relative matrix positions, falling back to model dimensions.
  * The retail caller ignores the normal-path residual V0; early exits return zero. */
 s32 func_15184150(s32 actorIndex, f32 *x, f32 *y, f32 *z) {
-    struct127 *actor;
     s32 modelId;
+    struct127 *actor;
     s32 count;
     s32 i;
     f32 dx, dy, dz;
