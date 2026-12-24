@@ -708,17 +708,22 @@ void func_151A91AC(u8 *owner, f32 *position, s32 unused2, s32 unused3) {
         (third & 1) + (second & 1), 3, 255, 0, owner[0xC], owner[1]);
 }
 
-void func_151A931C(u8 *arg0, s32 arg1, u8 arg2) {
+/* Commands 0x17 and 0x18 set and clear bit zero for a matching identity. */
+void func_151A931C(u8 *owner, s32 eventAddress, u8 command) {
     u8 *flags;
 
-    if (arg2 == 0x17) {
-        flags = arg0 + 0x28;
-        if (*(u8 *)arg1 == arg0[0x80]) {
-            *flags |= 1;
+    if (command == 0x17) {
+        flags = owner + 0x28;
+        if (*(u8 *)eventAddress != owner[0x80]) {
+            goto setDone;
         }
-    } else if (arg2 == 0x18) {
-        flags = arg0 + 0x28;
-        if (*(u8 *)arg1 == arg0[0x80]) {
+        /* Keep the store before the shared return, outside its delay slot. */
+        *flags |= 1;
+    setDone:
+        return;
+    } else if (command == 0x18) {
+        flags = owner + 0x28;
+        if (*(u8 *)eventAddress == owner[0x80]) {
             *flags &= ~1;
         }
     }

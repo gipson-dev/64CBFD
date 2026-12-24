@@ -1,5 +1,9 @@
 # Update Log
 
+## Event flag handler matches directly in C - 2026-12-24
+
+[Note 4038](WORKING_NOTES/4038-game-event-flag-20261224.md) records the removal of four guards from `func_151A931C`. The guard-free count reached 4,199 of 5,915 (70.99%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Dual identity handler matches directly in C - 2026-12-24
 
 [Note 4037](WORKING_NOTES/4037-game-dual-identity-20261224.md) records the removal of five guards from `func_151B5A9C`. The guard-free count reached 4,198 of 5,915 (70.97%). All 5,915 converted functions and the complete US ROM remain byte-exact.
