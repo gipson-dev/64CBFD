@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor part bursts match without guards - 2026-12-24
+
+[Note 4088](WORKING_NOTES/4088-game-actor-part-bursts-20261224.md) records twelve guards removed from `func_15138E98`, `func_15139768` and `func_1513A5E0`. The guard-free count is 4,271 of 5,915 (72.21%). Reaching 75% requires 166 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Script effect presets match without guards - 2026-12-24
 
 [Note 4087](WORKING_NOTES/4087-game-script-effect-presets-20261224.md) records twelve guards removed from `func_1506F54C` and `func_15070898`. The guard-free count is 4,268 of 5,915 (72.16%). Reaching 75% requires 169 more. All 5,915 linked functions and the complete US ROM remain byte-exact.

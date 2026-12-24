@@ -2,30 +2,10 @@
 #include "functions.h"
 #include "variables.h"
 
-#include "game/emitter.h"
-typedef struct {
-    s32 count;
-    s32 countRange;
-    Position161520 position;
-    s16 angle;
-    s16 angleRange;
-    s16 pitch;
-    s16 pitchRange;
-    f32 speed;
-    f32 speedRange;
-    f32 vertical;
-    f32 verticalRange;
-    s16 lifetime;
-    s16 lifetimeRange;
-    f32 scale;
-    f32 scaleRange;
-    f32 spread;
-} Configuration161520;
+#include "game/actor_parts.h"
 extern f32 D_800A4950, D_800A4954, D_800A4958, D_800A495C;
 extern s32 D_800A4260;
 extern f32 D_800A4264;
-void func_15152190(Configuration161520 *, s32 *, f32 *, s32, f32, u8, u8, s32);
-
 
 typedef struct {
     u8 kind, identity, reserved02[10], priority, reserved0D[3];
@@ -55,14 +35,12 @@ void func_15136F50(f32 *, f32 *, f32 *, u8, u8, s32);
 void func_15137F30(f32 *, f32 *, f32 *, f32 *, f32, void *,
     f32 *, f32 *, f32 *, f32 *, s16 *, u8 *, f32 *);
 void func_15138120(struct102 *, s32, u8);
-struct ActorEffectSurface;
 void func_151382E0(Position161520 *, s32, struct ActorEffectSurface *, u8, s32);
 s32 func_151389A8(ReboundEffect161520 *, f32, f32, f32, f32, s32);
 void func_15138BC0(struct102 *actor, u8 group, s32 context);
 void func_15138C80(u8 *, u8, s32);
 void func_1513A24C(Position161520 *, s32 *, f32 *, s32, f32, u8, u8, u8 *, void *, u8, s32);
 void func_1513A48C(Position161520 *position, u8 channel, s32 context);
-void func_1513A5E0(Position161520 *, u8, s32);
 
 void *func_15134908(void *arg0, s32 arg1, u8 arg2, s32 arg3);
 void *func_15134DAC(s32 arg0, s32 arg1);
@@ -72,7 +50,6 @@ void func_151355B8(struct102 *arg0, s32 *arg1, u8 arg2);
 void func_15136A50(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 arg5);
 void *func_15167A68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5);
 f32 func_150ADA68(void);
-void func_15143134(f32 *, f32 *, u8 *);
 void func_100111C8(u16 arg0);
 void func_15145EA4(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3);
 /* End generated placeholder declarations. */
@@ -884,7 +861,6 @@ typedef struct {
     u16 pad1E;
     s32 value;
 } Ground161520;
-void func_15143794(s16, s16, f32, Position161520 *);
 void *func_151D9014(void *, f32 *, u8, f32, s16, u8, f32, u8,
                     f32, f32, u8, s32, u8, u8, u8, s32);
 extern f32 D_800A45D8, D_800A45DC, D_800A45F8,
@@ -1086,7 +1062,6 @@ void func_15136404(u8 *actor, f32 radius, u8 channel, s32 context) {
         count -= 1.0f;
     }
 }
-
 
 typedef struct {
     s32 kinds[4];
@@ -1915,20 +1890,6 @@ extern PartTable161520_2 D_800A4150;
 extern PartTable161520_2 D_800A4158;
 
 typedef struct {
-    f32 size, drag, width, height;
-    Position161520 axis, scale, position, velocity, spin;
-    f32 angle;
-    s32 value;
-    s16 life, id;
-    u8 flag;
-    s32 data;
-    u8 bytes[12];
-    u8 *owner;
-    u8 group;
-    s16 first, last;
-
-} PointSpawn161520;
-typedef struct {
     u8 pad[12];
     u16 id;
     u8 mode, unused;
@@ -1936,10 +1897,6 @@ typedef struct {
 extern s32 D_800A4018, D_800A4028, D_800A4038;
 extern f32 D_800A4844, D_800A4848, D_800A484C, D_800A4850, D_800A4854, D_800A4858, D_800A485C, D_800A4860,
     D_800A4864, D_800A4868;
-void func_1503F404(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-
-void *func_1513264C(void *, s32, s32, void *, s32, u8, s32);
-void *func_15132A4C(void *, s32, s32, s32, u8, s32);
 
 /* Emit the point effect, then add the matching attachment or each unmasked part. */
 void func_15138424(struct102 *source, Position161520 *position, s32 type, struct ActorEffectSurface *surface,
@@ -2037,7 +1994,6 @@ void func_15138424(struct102 *source, Position161520 *position, s32 type, struct
     }
 }
 
-
 /* Damp a ground rebound, stop small motion and emit the contact effect. */
 s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
                  f32 previousZ, f32 groundHeight, s32 surfaceAddress) {
@@ -2083,183 +2039,7 @@ s32 func_151389A8(ReboundEffect161520 *state, f32 previousX, f32 previousY,
     return 1;
 }
 
-
 /* Actor point effects are compiled in game/translation_units/161520_actor_point_effects.c. */
-extern f32 D_800A48C4, D_800A48D0, D_800A48D4, D_800A48D8, D_800A48DC,
-           D_800A48E0, D_800A48E4, D_800A48F0, D_800A48F4;
-extern u8 D_800A4160[];
-extern s32 D_800A4168[], D_800A4178[];
-extern Position161520 D_800A4188[];
-extern f32 D_800A41B8[];
-
-/* The mask selects attached parts. The remaining parts fly off independently. */
-void func_15138E98(struct102 *source, vertex *point, u8 extra, struct ActorEffectSurface *surface,
-                   u8 slot, s32 context) {
-    /* Stack gaps keep the three independent spawn records at their retail offsets. */
-#if defined(__sgi) && !defined(__GNUC__)
-    s32 pad;
-#endif
-    Position161520 axis;
-    u8 choice = (u32)func_150ADA20() % 6;
-
-    {
-        PointSpawn161520 e;
-        u8 i, bit;
-#if defined(__sgi) && !defined(__GNUC__)
-        u8 pad;
-#endif
-        u8 tag = 12;
-        u8 *created;
-
-        /* Distinct spellings of unity prevent IDO from pooling the scale loads. */
-        e.size = 1.f;
-        e.drag = 1.0f;
-        e.width = e.height = (*(f32 *)((u8 *)source + 0x150) + *(f32 *)((u8 *)source + 0x14C)) * 0.5f;
-        e.axis.x = e.axis.y = e.axis.z = 0.0f;
-        e.scale.x = 1.00f;
-        e.scale.y = 1.000f;
-        e.scale.z = 1.0000f;
-        e.position.x = e.position.y = e.position.z = 0.0f;
-        e.velocity.x = e.velocity.y = e.velocity.z = 0.0f;
-        e.spin.x = e.spin.y = e.spin.z = 0.0f;
-        e.angle = 0.0f;
-        e.value = 0x101900;
-        e.life = 100;
-        e.flag = 5;
-        e.data = 0;
-        e.bytes[0] = 255;
-        e.bytes[1] = 0;
-        e.bytes[2] = 0;
-        e.bytes[3] = 0;
-        e.bytes[4] = 0;
-        e.bytes[5] = 0;
-        e.bytes[6] = 0;
-        e.bytes[7] = 0;
-        e.bytes[8] = 5;
-        e.bytes[10] = 1;
-        e.owner = (u8 *)source;
-        e.group = ((u8 *)source)[0x3B];
-        e.first = 12;
-        e.last = 21;
-        for (i = 0, bit = 1; i < 4; i++, bit <<= 1) {
-            if (D_800A4160[choice] & bit) {
-                e.id = D_800A4168[i];
-                created = func_15132A4C(&e, 3, 255, 1, slot, context);
-                if (created) memcpy(created + 0x170, &tag, 1);
-            }
-        }
-    }
-    if (!*(void **)((u8 *)source + 0x1D4) || (((u8 *)source)[0x74] & 15) == 15) return;
-    func_1513A5E0((Position161520 *)point, slot, context);
-    {
-#if defined(__sgi) && !defined(__GNUC__)
-        u32 pad;
-#endif
-        Position161520 a, b;
-        u8 i, bit;
-        PointSpawn161520 e;
-
-        func_1503F404(*(u8 **)((u8 *)source + 0x1D4) + 0x300, &a.x, &a.y, &a.z, &axis.x, &axis.y,
-                      &axis.z, &b.x, &b.y, &b.z);
-        e.size = 1e0f;
-        e.drag = D_800A48C4;
-        e.width = e.height = (*(f32 *)((u8 *)source + 0x150) + *(f32 *)((u8 *)source + 0x14C)) * 0.5f;
-        e.axis = axis;
-        e.scale.x = 1.e0f;
-        e.scale.y = 0.0f;
-        e.scale.z = 1.0e0f;
-        e.spin.y = 0.0f;
-        e.flag = 0;
-        e.data = 0;
-        e.bytes[0] = 255;
-        e.bytes[2] = 0;
-        e.bytes[4] = 0;
-        e.bytes[5] = 0;
-        e.bytes[6] = 0;
-        e.bytes[7] = 0;
-        e.bytes[10] = 1;
-        e.owner = (u8 *)source;
-        e.group = ((u8 *)source)[0x3B];
-        e.first = 12;
-        e.last = 21;
-        e.value = 0x1039E9;
-        e.bytes[1] = 13;
-        e.bytes[8] = 2;
-        e.bytes[3] = 9;
-        for (i = 0, bit = 1; i < 4; i++, bit <<= 1) {
-            if (!(D_800A4160[choice] & bit)) {
-                e.id = D_800A4178[i];
-                func_15143134(&D_800A4188[i].x, &e.position.x, *(u8 **)((u8 *)source + 0x1D4) + 0x300);
-#if defined(__sgi) && !defined(__GNUC__)
-                func_15143794(func_150ADA20() & 255, (u32)func_150ADA20() % 35 - 84,
-                              func_150ADA68() * D_800A48D0 + 3.0f, &e.velocity);
-#else
-                {
-                    u32 yaw = func_150ADA20();
-                    u32 pitch = func_150ADA20();
-                    func_15143794(yaw & 255, pitch % 35 - 84,
-                                  func_150ADA68() * D_800A48D0 + 3.0f, &e.velocity);
-                }
-#endif
-                e.spin.x = func_150ADA68() * 30.7460022f + (-15.3730011f);
-                e.spin.z = func_150ADA68() * 30.7460022f + (-15.3730011f);
-                e.angle = func_150ADA68() * D_800A48D4 + D_800A48D8;
-                e.life = (u32)func_150ADA20() % 101 + 60;
-                func_1513264C(&e, 3, 255, surface, 0, slot, context);
-            }
-        }
-    }
-    if (extra) {
-#if defined(__sgi) && !defined(__GNUC__)
-        u8 pad[8];
-#endif
-        PointSpawn161520 e;
-
-        e.size = 1.00e0f;
-        e.drag = D_800A48DC;
-        e.width = e.height = (*(f32 *)((u8 *)source + 0x150) + *(f32 *)((u8 *)source + 0x14C)) * 0.5f;
-        e.axis = axis;
-        e.scale.x = 1.000e0f;
-        e.scale.y = 1.0000e0f;
-        e.scale.z = 1e+0f;
-        e.spin.y = 0.0f;
-        e.flag = 0;
-        e.data = 0;
-        e.bytes[0] = 255;
-        e.bytes[2] = 0;
-        e.bytes[4] = 0;
-        e.bytes[5] = 0;
-        e.bytes[6] = 0;
-        e.bytes[7] = 0;
-        e.bytes[10] = 1;
-        e.owner = (u8 *)source;
-        e.group = ((u8 *)source)[0x3B];
-        e.first = 12;
-        e.last = 21;
-        e.value = 0x1039E9;
-        e.bytes[1] = 13;
-        e.bytes[8] = 2;
-        e.bytes[3] = 11;
-        e.id = 72;
-        func_15143134(D_800A41B8, &e.position.x, *(u8 **)((u8 *)source + 0x1D4) + 0x300);
-#if defined(__sgi) && !defined(__GNUC__)
-        func_15143794(func_150ADA20() & 255, (func_150ADA20() & 15) - 60,
-                      func_150ADA68() * D_800A48E0 + D_800A48E4, &e.velocity);
-#else
-        {
-            u32 yaw = func_150ADA20();
-            u32 pitch = func_150ADA20();
-            func_15143794(yaw & 255, (pitch & 15) - 60,
-                          func_150ADA68() * D_800A48E0 + D_800A48E4, &e.velocity);
-        }
-#endif
-        e.spin.x = func_150ADA68() * 48.158001f + (-24.079f);
-        e.spin.z = func_150ADA68() * 48.158001f + (-24.079f);
-        e.angle = func_150ADA68() * D_800A48F0 + D_800A48F4;
-        e.life = (u32)func_150ADA20() % 61 + 100;
-        func_1513264C(&e, 3, 255, surface, 0, slot, context);
-    }
-}
 
 extern f32 D_800A48F8, D_800A48FC;
 
@@ -2305,160 +2085,6 @@ s32 func_15139578(ReboundEffect161520 *state, f32 previousX, f32 previousY,
             (s16)(second % 144U + 80U), 1, 1, 0, state->priority, state->identity);
     }
     return 1;
-}
-
-extern f32 D_800A4900, D_800A4904, D_800A4908, D_800A490C, D_800A4914, D_800A4918, D_800A491C;
-extern u8 D_800A41C4[];
-extern s32 D_800A41C8[], D_800A41D8[];
-extern Position161520 D_800A41E8[];
-void *func_151C5F44(void *, f32 *, f32, f32, u8, s16, f32, u8, void *, u8, s32);
-
-/* Scale both sets of parts to the actor and scatter particles at the impact point. */
-void func_15139768(struct102 *source, vertex *point, f32 scale, struct ActorEffectSurface *surface,
-                   u8 slot, s32 context) {
-    f32 minSpin;
-    Position161520 axis;
-    u8 choice = func_150ADA20() & 3;
-
-    {
-        PointSpawn161520 e;
-        u8 i, bit;
-#if defined(__sgi) && !defined(__GNUC__)
-        u8 pad;
-#endif
-        u8 tag = 12;
-        u8 *created;
-
-        /* Distinct spellings of unity prevent IDO from pooling the scale loads. */
-        e.size = 1.f;
-        e.drag = 1.0f;
-        e.width = e.height = (*(f32 *)((u8 *)source + 0x150) + *(f32 *)((u8 *)source + 0x14C)) * 0.5f * scale;
-        e.axis.x = e.axis.y = e.axis.z = 0.0f;
-        e.scale.x = 1.00f;
-        e.scale.y = 1.000f;
-        e.scale.z = 1.0000f;
-        e.position.x = e.position.y = e.position.z = 0.0f;
-        e.velocity.x = e.velocity.y = e.velocity.z = 0.0f;
-        e.spin.x = e.spin.y = e.spin.z = 0.0f;
-        e.angle = 0.0f;
-        e.value = 0x101900;
-        e.life = 100;
-        e.flag = 5;
-        e.data = 0;
-        e.bytes[0] = 255;
-        e.bytes[1] = 0;
-        e.bytes[2] = 0;
-        e.bytes[3] = 0;
-        e.bytes[4] = 0;
-        e.bytes[5] = 0;
-        e.bytes[6] = 0;
-        e.bytes[7] = 0;
-        e.bytes[8] = 5;
-        e.bytes[10] = 1;
-        e.owner = (u8 *)source;
-        e.group = ((u8 *)source)[0x3B];
-        e.first = 12;
-        e.last = 21;
-        for (i = 0, bit = 1; i < 4; i++, bit <<= 1) {
-            if (D_800A41C4[choice] & bit) {
-                e.id = D_800A41C8[i];
-                created = func_15132A4C(&e, 3, 255, 1, slot, context);
-                if (created) memcpy(created + 0x170, &tag, 1);
-            }
-        }
-    }
-    if (!*(void **)((u8 *)source + 0x1D4) || (((u8 *)source)[0x74] & 15) == 15) return;
-    {
-        s32 count;
-#if defined(__sgi) && !defined(__GNUC__)
-        u32 pad;
-#endif
-        Position161520 velocity;
-
-        count = (func_150ADA20() & 3) + 5;
-        while (count > 0) {
-#if defined(__sgi) && !defined(__GNUC__)
-            func_15143794(func_150ADA20() & 255, (u32)func_150ADA20() % 71 - 60,
-                          func_150ADA68() * 6.0f + 6.0f, &velocity);
-            func_151C5F44(point, &velocity.x, func_150ADA68() * D_800A4900 + D_800A4904,
-                          0.95086497f, (u32)func_150ADA20() % 66 + 190,
-                          (u32)func_150ADA20() % 45 + 44, func_150ADA68() * 20.0f + 50.0f,
-                          0, surface, slot, context);
-#else
-            /* Preserve the order of the seven random draws on other compilers. */
-            u32 yaw = func_150ADA20();
-            u32 pitch = func_150ADA20();
-            f32 speed = func_150ADA68();
-            f32 parameter;
-            u32 alpha, life;
-
-            func_15143794(yaw & 255, pitch % 71 - 60, speed * 6.0f + 6.0f, &velocity);
-            parameter = func_150ADA68();
-            alpha = func_150ADA20();
-            life = func_150ADA20();
-            func_151C5F44(point, &velocity.x, parameter * D_800A4900 + D_800A4904,
-                          0.95086497f, alpha % 66 + 190, life % 45 + 44,
-                          func_150ADA68() * 20.0f + 50.0f, 0, surface, slot, context);
-#endif
-            count--;
-        }
-    }
-    {
-        Position161520 a, b;
-        u8 i, bit;
-        PointSpawn161520 e;
-
-        func_1503F404(*(u8 **)((u8 *)source + 0x1D4) + 0x300, &a.x, &a.y, &a.z, &axis.x, &axis.y,
-                      &axis.z, &b.x, &b.y, &b.z);
-        e.size = 1e0f;
-        e.drag = D_800A4908;
-        e.width = e.height = (*(f32 *)((u8 *)source + 0x150) + *(f32 *)((u8 *)source + 0x14C)) * 0.5f * scale;
-        e.axis = axis;
-        e.scale.x = 1.e0f;
-        e.scale.y = 1.00e0f;
-        e.scale.z = 1.0e0f;
-        e.spin.y = 0.0f;
-        e.flag = 0;
-        e.data = 0;
-        e.bytes[0] = 255;
-        e.bytes[2] = 0;
-        e.bytes[4] = 0;
-        e.bytes[5] = 0;
-        e.bytes[6] = 0;
-        e.bytes[7] = 0;
-        e.bytes[10] = 1;
-        e.owner = (u8 *)source;
-        e.group = ((u8 *)source)[0x3B];
-        e.first = 12;
-        e.last = 21;
-        e.value = 0x1039E9;
-        e.bytes[1] = 13;
-        e.bytes[8] = 2;
-        e.bytes[3] = 9;
-        minSpin = D_800A490C;
-        for (i = 0, bit = 1; i < 4; i++, bit <<= 1) {
-            if (!(D_800A41C4[choice] & bit)) {
-                e.id = D_800A41D8[i];
-                func_15143134(&D_800A41E8[i].x, &e.position.x, *(u8 **)((u8 *)source + 0x1D4) + 0x300);
-#if defined(__sgi) && !defined(__GNUC__)
-                func_15143794(func_150ADA20() & 255, (u32)func_150ADA20() % 35 - 84,
-                              func_150ADA68() * D_800A4914 + 3.0f, &e.velocity);
-#else
-                {
-                    u32 yaw = func_150ADA20();
-                    u32 pitch = func_150ADA20();
-                    func_15143794(yaw & 255, pitch % 35 - 84,
-                                  func_150ADA68() * D_800A4914 + 3.0f, &e.velocity);
-                }
-#endif
-                e.spin.x = func_150ADA68() * 30.7460022f + minSpin;
-                e.spin.z = func_150ADA68() * 30.7460022f + minSpin;
-                e.angle = func_150ADA68() * D_800A4918 + D_800A491C;
-                e.life = (u32)func_150ADA20() % 101 + 60;
-                func_1513264C(&e, 3, 255, surface, 0, slot, context);
-            }
-        }
-    }
 }
 
 extern f32 D_800A4920, D_800A4924;
@@ -2718,33 +2344,6 @@ void func_1513A48C(Position161520 *position, u8 channel, s32 context) {
 void func_1513A594(struct127 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     func_1513A5E0((Position161520 *)arg1, arg3, arg4);
     (void) *(struct255 *volatile *) &arg0->unk1D4;
-}
-
-extern f32 D_800A4964, D_800A4968, D_800A496C;
-extern s32 D_800A4268[];
-extern f32 D_800A4270[];
-
-/* Submit a two-resource burst at the supplied position. */
-void func_1513A5E0(Position161520 *position, u8 channel, s32 context) {
-    Configuration161520 packet;
-
-    packet.count = 7;
-    packet.countRange = 7;
-    packet.position = *position;
-    packet.angle = 0;
-    packet.angleRange = 255;
-    packet.pitch = -50;
-    packet.pitchRange = 27;
-    packet.speed = 4.0f;
-    packet.speedRange = 4.0f;
-    packet.vertical = D_800A4964;
-    packet.verticalRange = D_800A4968;
-    packet.lifetime = 25;
-    packet.lifetimeRange = 40;
-    packet.scale = 0.0201f;
-    packet.scaleRange = 0.0201f;
-    packet.spread = D_800A496C;
-    func_15152190(&packet, D_800A4268, D_800A4270, 2, 0.0f, 1, channel, context);
 }
 
 extern f32 D_800A4970, D_800A4974;

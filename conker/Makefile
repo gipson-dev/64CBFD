@@ -855,17 +855,26 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: include/game/trail.h include/game/emitter.h include/game/moving_particle.inc
 # Keep the zero-width random multiplier in the joint particle path.
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_actor_part_burst := D_800A48C4
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_scaled_part_burst := D_800A4900
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_two_resource_burst := D_800A4960
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A4350_game
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 		$(SRC_DIR)/game_161520.c $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c \
+		include/game/actor_parts.h include/structs.h \
+		$(SRC_DIR)/game/translation_units/actor_part_burst.c \
+		$(SRC_DIR)/game/translation_units/scaled_part_burst.c \
+		$(SRC_DIR)/game/translation_units/two_resource_burst.c \
 		$(RETAIL_LAYOUT) ../tools/pad_c_object.py ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-strictIEEE -o $@.compact $<
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-no_const_in_reg -o $@.effects.compact $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c
+	$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Wo,-strictIEEE -o $@.$(unit).compact $(SRC_DIR)/game/translation_units/$(unit).c &&) :
 	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) game_161520 $@.padded.s \
 		--function-object func_15138BC0=$@.effects.compact --function-object func_15138C80=$@.effects.compact --word-patches retail_word_patches.us.csv \
-		--rodata-symbol $(RETAIL_RODATA_SYMBOL)
+		--rodata-symbol $(RETAIL_RODATA_SYMBOL) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.effects.compact $@.padded.s
+	rm -f $@.compact $@.effects.compact $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
 # Keep the factory and its forwarders in their established compiler contexts.
 # Select both forwarders from the separately compiled wrapper object.
