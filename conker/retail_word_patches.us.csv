@@ -91883,7 +91883,6 @@ game_2062D0,func_151DC034,0x1F4,0xA3AC0096,0xA3A90096,-,-,Normalize particle fla
 game_2062D0,func_151DC034,0x1F8,0xA7AF0098,0xA7B90098,-,-,Normalize particle flag and callback constant schedule and temporary registers,,,false
 game_2062D0,func_151DC034,0x210,0xAFB90014,0xAFAA0014,-,-,Normalize particle flag and callback constant schedule and temporary registers,,,false
 game_2062D0,func_151DC034,0x218,0xAFA90010,0xAFB80010,-,-,Normalize particle flag and callback constant schedule and temporary registers,,,false
-game_2062D0,func_151DC484,0x214,0x00000000,0x00000000,-,-,Keep the final alignment word inside the original symbol extent,0x00000000,-,false
 generated_12FDD0,func_15103254,0x15C,0x01C36825,0x01C36025,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
 generated_12FDD0,func_15103254,0x160,0x35ABC200,0x358FC200,-,-,Normalize temporary registers for particle flags and submission bytes,,,false
 generated_12FDD0,func_15103254,0x168,0x01616025,0x01E1C025,-,-,Normalize temporary registers for particle flags and submission bytes,,,false

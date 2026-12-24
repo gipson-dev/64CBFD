@@ -1,5 +1,9 @@
 # Working Notes
 
+## Final effect preset alignment - 2026-12-24
+
+[Note 4096](WORKING_NOTES/4096-effect-alignment-20261224.md) records the removal of the alignment insertion from func_151DC484. Guard-free C reached 4,285 of 5,916 (72.43%). All 5,916 linked C slots and the complete US ROM match.
+
 ## Four Game switches without guards - 2026-12-24
 
 [Note 4095](WORKING_NOTES/4095-actor-switches-20261224.md) records eight guards removed across scene sound, pending actions, actor modes and impacts. Guard-free C reached 4,284 of 5,916 (72.41%). All 5,916 linked C slots and the complete US ROM match.
