@@ -1,5 +1,9 @@
 # Working Notes
 
+## Map trail candidate - 2026-12-23
+
+[Note 3950](WORKING_NOTES/3950-game-map-trail-20261223.md) records a renderer fixture for func_151067B8. Both builds pass 2,016 cases. The candidate remains nine words short and production retains assembly.
+
 ## Linked trail point updates - 2026-12-23
 
 [Note 3949](WORKING_NOTES/3949-game-linked-points-20261223.md) records two direct compiler matches and 20 guards removed. All 5,888 converted functions and the US ROM remain byte-exact.
