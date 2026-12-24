@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Effect payload matches directly in C - 2026-12-24
+
+[Note 4000](WORKING_NOTES/4000-game-effect-payload-150e8854-20261224.md) records the removal of both payload guards from `func_150E8854`. There are now 4,132 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Height probes use retail stack slots - 2026-12-24
 
 [Note 3999](WORKING_NOTES/3999-game-height-probe-spills-20261224.md) records ten fewer stack-related guards across four height probes. There are now 4,131 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.

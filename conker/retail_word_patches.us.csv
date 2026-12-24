@@ -2292,8 +2292,6 @@ generated_CD5A0,func_150A0264,0x060,0xA0780000,0xA0690000,-,-,Store the merged s
 generated_113D60,func_150E6FAC,0x028,0x50400032,0x50400033,-,-,Retarget fallback store after the closed return-tail expansion,,,false
 generated_113D60,func_150E6FAC,0x0E8,0x10000007,0xE6320008,-,-,Move the final coordinate store before the retail success branch,,,false
 generated_113D60,func_150E6FAC,0x0EC,0xE6320008,0x10000008,-,-,Branch to shared s0 restore with the duplicated saved RA load in its delay slot,0x8FBF001C,-,false
-generated_113D60,func_150E8854,0x044,0xE7A40034,0xE7A40030,-,-,Place the four-byte payload in retail's lower local stack word,,,false
-generated_113D60,func_150E8854,0x050,0x27A50034,0x27A50030,-,-,Pass retail's lower local payload address to memcpy,,,false
 generated_142560,func_15116110,0x028,0x0002C603,0x00024603,-,-,Extract byte three through retail's t0 lifetime,,,false
 generated_142560,func_15116110,0x02C,0x00024403,0x00026403,-,-,Extract byte two through retail's t4 lifetime,,,false
 generated_142560,func_15116110,0x030,0x310900FF,0x30AF7FFF,-,-,Schedule retail's selector mask before the byte masks,,,false

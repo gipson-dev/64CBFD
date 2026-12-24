@@ -1036,8 +1036,8 @@ s32 func_150E8824(u8 *arg0, u8 arg1) {
 }
 
 void func_150E8854(void) {
-    f32 payload;
     void *result;
+    f32 payload;
 
     payload = 10.0f;
     result = func_15149130(0x12C, -1, 0x35, -1, 0, 0, 4, 0xFF, 1);
