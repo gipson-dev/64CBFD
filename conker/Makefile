@@ -1182,6 +1182,12 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: ../tools/check_camera_angles_
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_RODATA_SYMBOL := D_800A57B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_POOL_CHECK := check_radial_burst_1514ab5c_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: ../tools/check_radial_burst_1514ab5c_pool.py ../tools/experiments/game_radial_burst_1514ab5c_pool_manifest.json
+
+# The two trail emitters each load 1.7f from adjacent retail words.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_17CAF0.c.o: RETAIL_RODATA_SYMBOL := D_800A5FFC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_17CAF0.c.o: RETAIL_POOL_CHECK := ../scripts/verify-trail-factories.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_17CAF0.c.o: ../scripts/verify-trail-factories.py
+
 endif
 
 ifeq ($(VERSION),us)

@@ -1,5 +1,9 @@
 # Update Log
 
+## Localized and angular trail emitters match directly - 2026-12-24
+
+[Note 3997](WORKING_NOTES/3997-game-trail-factories-20261224.md) records the removal of all 24 guards from `func_15153CCC` and `func_15153F18`. There are now 4,128 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Two phase-driven position callbacks match directly - 2026-12-24
 
 [Note 3996](WORKING_NOTES/3996-game-phase-position-callbacks-20261224.md) records the removal of all 18 guards from `func_15190F9C` and `func_151B1828`. There are now 4,126 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.

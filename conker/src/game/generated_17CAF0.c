@@ -2127,9 +2127,7 @@ typedef struct {
     s16 secondAngleBase;
     s16 secondAngleRange;
 } AngularTrailInput;
-extern f32 D_800A6000;
 void func_15143794(s16, s16, f32, f32 *);
-extern f32 D_800A5FFC;
 u8 *func_151DA6F8(void *, void *, f32, s16, s32, f32, s32, s32,
                   f32, f32, s32, s32, s32, s16, s16, s32, s32, s32);
 void func_15153CCC(void *, LocalizedTrailInput *, s32, s32, s32);
@@ -2141,115 +2139,120 @@ void func_15153C84(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     func_15153CCC(temp, (LocalizedTrailInput *)arg1, arg2, arg3, arg4);
 }
 
-/* Emit localized trail requests from a complete live configuration. */
+/* IDO evaluates the draw arguments left to right. Sequence them explicitly
+ * on other compilers so the same random samples reach the same fields. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define TRAIL_INTEGER(name) ((u32)func_150ADA20())
+#define TRAIL_REAL(name) func_150ADA68()
+#define TRAIL_CHANNEL(word) (((u8 *)&(word))[3])
+#else
+#define TRAIL_INTEGER(name) (name)
+#define TRAIL_REAL(name) (name)
+#define TRAIL_CHANNEL(word) ((u8)(word))
+#endif
 void func_15153CCC(void *arg0, LocalizedTrailInput *arg1, s32 arg2,
                     s32 arg3, s32 arg4) {
+    s32 remaining;
     f32 velocity[3];
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f24;
-    s32 var_s4;
-    u32 temp_s1;
-    u32 temp_s2;
-    u32 temp_s3;
 
     if (func_1514F6E8(arg0) != 0) {
-        var_s4 = (u32)func_150ADA20() % ((u32)arg1->countRange + 1U) + arg1->countBase;
-        if (var_s4 != 0) {
-            temp_f24 = D_800A5FFC;
+        remaining = (u32)func_150ADA20() % ((u32)arg1->countRange + 1U) + arg1->countBase;
+        if (remaining != 0) {
             do {
                 func_1514F808(arg0,
                               func_150ADA68() * arg1->radiusRange + arg1->radiusBase,
                               velocity);
-                temp_f22 = func_150ADA68();
-                temp_s1 = (u32)func_150ADA20();
-                temp_s2 = (u32)func_150ADA20();
-                temp_f20 = func_150ADA68();
-                temp_s3 = (u32)func_150ADA20();
+#if !defined(__sgi) || defined(__GNUC__)
+                f32 scale = func_150ADA68();
+                u32 duration = (u32)func_150ADA20();
+                u32 mode = (u32)func_150ADA20();
+                f32 time = func_150ADA68();
+                u32 request = (u32)func_150ADA20();
+#endif
                 func_151DA6F8(
                     arg1,
                     velocity,
-                    temp_f22 * arg1->scaleRange + arg1->scaleBase,
-                    (s16)(temp_s1 % ((u32)arg1->durationRange + 1U) + arg1->durationBase),
-                    temp_s2 % ((u32)arg1->modeRange + 1U) + arg1->modeBase,
-                    temp_f20 * arg1->timeRange + arg1->timeBase,
-                    temp_s3 % ((u32)arg1->requestSelectorRange + 1U) + arg1->requestSelectorBase,
+                    TRAIL_REAL(scale) * arg1->scaleRange + arg1->scaleBase,
+                    (s16)(TRAIL_INTEGER(duration) % ((u32)arg1->durationRange + 1U) + arg1->durationBase),
+                    TRAIL_INTEGER(mode) % ((u32)arg1->modeRange + 1U) + arg1->modeBase,
+                    TRAIL_REAL(time) * arg1->timeRange + arg1->timeBase,
+                    TRAIL_INTEGER(request) % ((u32)arg1->requestSelectorRange + 1U) + arg1->requestSelectorBase,
                     func_150ADA68() < arg1->opaqueChance,
-                    temp_f24,
-                    temp_f24,
+                    1.7f,
+                    1.7f,
                     1,
                     arg1->selector,
                     arg2,
                     arg1->firstValue,
                     arg1->secondValue,
                     arg1->requestValue,
-                    ((u8 *)&arg3)[3],
+                    TRAIL_CHANNEL(arg3),
                     arg4);
-                var_s4--;
-            } while (var_s4 != 0);
+                remaining--;
+            } while (remaining != 0);
         }
     }
 }
 
 /* Emit angular localized trails from a complete live configuration. */
-void func_15153F18(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    AngularTrailInput *angularInput = (AngularTrailInput *)arg0;
-    LocalizedTrailInput *localizedInput = (LocalizedTrailInput *)arg1;
-    f32 velocity[3];
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f24;
+#define TRAIL_ANGLES ((AngularTrailInput *)angles)
+#define TRAIL_SETTINGS ((LocalizedTrailInput *)settings)
+void func_15153F18(void *angles, void *settings, s32 arg2, s32 arg3, s32 arg4) {
     s32 remaining;
-    u32 secondRandom;
-    u32 firstRandom;
-    u32 requestRandom;
-    u32 modeRandom;
-    u32 durationRandom;
+    f32 velocity[3];
 
-    remaining = (u32)func_150ADA20() % ((u32)localizedInput->countRange + 1U)
-                + localizedInput->countBase;
+    remaining = (u32)func_150ADA20() % ((u32)TRAIL_SETTINGS->countRange + 1U)
+                + TRAIL_SETTINGS->countBase;
     if (remaining != 0) {
-        temp_f24 = D_800A6000;
         do {
-            firstRandom = (u32)func_150ADA20();
-            secondRandom = (u32)func_150ADA20();
+#if !defined(__sgi) || defined(__GNUC__)
+            u32 firstAngle = (u32)func_150ADA20();
+            u32 secondAngle = (u32)func_150ADA20();
+#endif
             func_15143794(
-                (s16)(firstRandom % ((u32)angularInput->firstAngleRange + 1U)
-                      + angularInput->firstAngleBase),
-                (s16)(secondRandom % ((u32)angularInput->secondAngleRange + 1U)
-                      + angularInput->secondAngleBase),
-                func_150ADA68() * localizedInput->radiusRange + localizedInput->radiusBase,
+                (s16)(TRAIL_INTEGER(firstAngle) % ((u32)TRAIL_ANGLES->firstAngleRange + 1U)
+                      + TRAIL_ANGLES->firstAngleBase),
+                (s16)(TRAIL_INTEGER(secondAngle) % ((u32)TRAIL_ANGLES->secondAngleRange + 1U)
+                      + TRAIL_ANGLES->secondAngleBase),
+                func_150ADA68() * TRAIL_SETTINGS->radiusRange + TRAIL_SETTINGS->radiusBase,
                 velocity);
-            temp_f22 = func_150ADA68();
-            durationRandom = (u32)func_150ADA20();
-            modeRandom = (u32)func_150ADA20();
-            temp_f20 = func_150ADA68();
-            requestRandom = (u32)func_150ADA20();
+#if !defined(__sgi) || defined(__GNUC__)
+            f32 scale = func_150ADA68();
+            u32 duration = (u32)func_150ADA20();
+            u32 mode = (u32)func_150ADA20();
+            f32 time = func_150ADA68();
+            u32 request = (u32)func_150ADA20();
+#endif
             func_151DA6F8(
-                localizedInput,
+                settings,
                 velocity,
-                temp_f22 * localizedInput->scaleRange + localizedInput->scaleBase,
-                (s16)(durationRandom % ((u32)localizedInput->durationRange + 1U)
-                      + localizedInput->durationBase),
-                modeRandom % ((u32)localizedInput->modeRange + 1U) + localizedInput->modeBase,
-                temp_f20 * localizedInput->timeRange + localizedInput->timeBase,
-                requestRandom % ((u32)localizedInput->requestSelectorRange + 1U)
-                    + localizedInput->requestSelectorBase,
-                func_150ADA68() < localizedInput->opaqueChance,
-                temp_f24,
-                temp_f24,
+                TRAIL_REAL(scale) * TRAIL_SETTINGS->scaleRange + TRAIL_SETTINGS->scaleBase,
+                (s16)(TRAIL_INTEGER(duration) % ((u32)TRAIL_SETTINGS->durationRange + 1U)
+                      + TRAIL_SETTINGS->durationBase),
+                TRAIL_INTEGER(mode) % ((u32)TRAIL_SETTINGS->modeRange + 1U) + TRAIL_SETTINGS->modeBase,
+                TRAIL_REAL(time) * TRAIL_SETTINGS->timeRange + TRAIL_SETTINGS->timeBase,
+                TRAIL_INTEGER(request) % ((u32)TRAIL_SETTINGS->requestSelectorRange + 1U)
+                    + TRAIL_SETTINGS->requestSelectorBase,
+                func_150ADA68() < TRAIL_SETTINGS->opaqueChance,
+                1.7f,
+                1.7f,
                 1,
-                localizedInput->selector,
+                TRAIL_SETTINGS->selector,
                 arg2,
-                localizedInput->firstValue,
-                localizedInput->secondValue,
-                localizedInput->requestValue,
-                ((u8 *)&arg3)[3],
+                TRAIL_SETTINGS->firstValue,
+                TRAIL_SETTINGS->secondValue,
+                TRAIL_SETTINGS->requestValue,
+                TRAIL_CHANNEL(arg3),
                 arg4);
             remaining--;
         } while (remaining != 0);
     }
 }
+#undef TRAIL_ANGLES
+#undef TRAIL_SETTINGS
+#undef TRAIL_INTEGER
+#undef TRAIL_REAL
+#undef TRAIL_CHANNEL
 
 extern f32 D_800BE9A4;
 f32 sqrtf(f32);
