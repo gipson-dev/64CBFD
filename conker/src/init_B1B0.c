@@ -520,6 +520,8 @@ s32 func_1000BF60(u32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     return arg0 | packedValues;
 }
 s32 func_1000C350(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    s32 oldMode;
+
     if ((arg0 & 0x80) == 0) {
         arg0 |= 0x80;
         if (D_800C35EA != 1) {
@@ -539,11 +541,12 @@ s32 func_1000C350(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
         return arg0;
     }
 
+    oldMode = arg0 & 0x7F;
     if (D_800BE9F0 != 0x1D) {
         func_10008F24(arg1);
         return arg0;
     }
-    if (D_80041F08 != (arg0 & 0x7F)) {
+    if (oldMode != D_80041F08) {
         switch (D_80041F08) {
             case 1:
                 func_10008790(arg1, 0x1E, 0, 0);

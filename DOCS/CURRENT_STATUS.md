@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Packed audio mode matches without guards - 2026-12-24
+
+[Note 4067](WORKING_NOTES/4067-init-audio-mode-20261224.md) records the removal of the final guard from `func_1000C350`. The guard-free count rises to 4,234 of 5,915 (71.58%). Reaching 75% requires 203 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Actor water and script flags match without guards - 2026-12-24
 
 [Note 4066](WORKING_NOTES/4066-game-actor-water-flags-20261224.md) records the removal of both guards from `func_15103430`. The guard-free count rises to 4,233 of 5,915 (71.56%). Reaching 75% requires 204 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
