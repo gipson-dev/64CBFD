@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Ground and ceiling queries - 2026-12-24
+
+[Note 3982](WORKING_NOTES/3982-game-ground-query-20261224.md) records the conversion of func_1510E950. All 5,912 converted functions and the US ROM match retail. Remaining assembly includes 91 Game, 47 Init and one Debugger routine.
+
 ## Projectile launch - 2026-12-24
 
 [Note 3981](WORKING_NOTES/3981-game-projectile-launch-20261224.md) records the conversion of func_151C0698. All 5,911 converted functions and the US ROM match retail. Remaining assembly includes 92 Game, 47 Init and one Debugger routine.
