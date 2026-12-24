@@ -32,17 +32,8 @@ typedef struct {
     f32 phase;
 } TimedBillboardTargets15149838;
 
-typedef struct {
-    struct17 position;
-    f32 velocityX, accelerationX, velocityZ, accelerationY, accelerationZ;
-    s16 resource0, resource1, lifetime;
-    u8 red, green, blue, alpha;
-    s16 flags;
-    u8 shade, secondaryAlpha, option, variant;
-    u32 extra;
-    u8 category, retainedPadding[3];
-    f32 rate, phase, coefficient0, coefficient1;
-} RandomEffectParams1514AD9C;
+#include "game/radial_spray.h"
+
 typedef struct {
     u8 kind;
     s16 mode, lifetime;
@@ -694,59 +685,6 @@ s32 func_1514AF74(u8 *actor) {
     return 1;
 }
 
-extern f32 D_800A5808, D_800A580C;
-void func_15143874(s16, f32, f32 *, f32 *);
-
-void func_1514B034(struct17 *position, u8 opacity, s32 group) {
-    f32 remaining;
-    RandomEffectParams1514AD9C params;
-    f32 firstScale;
-    f32 secondScale;
-    s32 angle;
-    u32 channel = opacity;
-
-    remaining = (func_150ADA68() * 20.0f + 29.0f) * D_800A5808 * D_800A580C;
-    /* Fractional counts stop at one. Each pass reuses the original height. */
-    if (remaining > 1.0f) {
-        params.resource0 = 0x6231;
-        params.resource1 = 0x1A4D;
-        params.position.unk4 = position->unk4;
-        params.red = 0;
-        params.green = 0;
-        params.blue = 0;
-        params.alpha = 0xFF;
-        params.secondaryAlpha = 0xFF;
-        params.option = 0;
-        params.variant = 1;
-        params.extra = 0;
-        params.flags = 1;
-        params.category = 0x1C;
-        params.phase = 0.0f;
-
-        do {
-            angle = func_150ADA20();
-            func_15143874(angle & 255, func_150ADA68() * 42.0f, &params.position.unk0, &params.position.unk8);
-            params.position.unk0 += position->unk0;
-            params.position.unk8 += position->unk8;
-            params.coefficient0 = (func_150ADA68() * 16.0f + 29.0f) * 0.001f;
-            params.coefficient1 = (func_150ADA68() * 600.0f + 400.0f) * 0.001f;
-            firstScale = (func_150ADA68() * 1205.0f + 304.0f) * 0.001f;
-            secondScale = func_150ADA68();
-            params.velocityX = 22.6f * firstScale;
-            params.velocityZ = 13.786f * firstScale;
-            secondScale = (secondScale * 1006.0f + 504.0f) * 0.001f;
-            params.accelerationX = 57.969f * secondScale;
-            params.accelerationY = 42.714f * secondScale;
-            params.accelerationZ = 118.763f * secondScale;
-            params.lifetime = (u32)func_150ADA20() % 31U + 20;
-            params.rate = func_150ADA68() * 497.0f * 0.001f;
-            params.shade = (u32)func_150ADA20() % 156U + 100;
-            func_15149550(&params, 10, 0, 0, channel, group);
-            remaining -= 1.0f;
-        } while (remaining > 1.0f);
-    }
-}
-
 typedef struct {
     s32 field00;
     s32 field04;
@@ -1026,98 +964,6 @@ s32 func_1514B8B0(u8 *arg0) {
         }
     }
     return 1;
-}
-
-extern u8 D_800A4AA0[];
-void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
-
-typedef struct {
-    u8 kind, mode;
-    s16 type, life, pad06;
-    s32 user, phase;
-    u8 color[4];
-    f32 zero14, zero18;
-    struct17 start, end, scale;
-    u32 flags;
-    u8 opacity, alpha, zero46, mask;
-    s32 zero48;
-    u8 pad4C[8];
-    s16 first, second;
-} Request1514B8E4;
-
-typedef struct {
-    f32 scaled[7], initial[7];
-    struct17 offset;
-    f32 x, y, z;
-} Payload1514B8E4;
-
-/* Create an effect with an optional offset and append its 0x50-byte payload. */
-u8 *func_1514B8E4(f32 *position, f32 *size, s16 life, u8 opacity, void *offset,
-    f32 x, f32 y, f32 z, u8 effectKind, u8 effectMode, u8 effectFirst, s32 kind, u8 flags,
-    s16 first, s16 second, s32 extra, u8 channel, s32 context) {
-    u8 *result;
-    /* Retail leaves bytes 06-07 and 4C-53 of the copied descriptor untouched. */
-    Request1514B8E4 request;
-    Payload1514B8E4 payload;
-
-    if (offset) {
-        payload.offset = *(struct17 *)offset;
-    } else {
-        payload.offset.unk0 = 0.0f;
-        payload.offset.unk4 = 0.0f;
-        payload.offset.unk8 = 0.0f;
-    }
-    payload.x = x;
-    payload.y = y;
-    payload.z = z;
-    payload.initial[0] = 0.0f;
-    payload.initial[1] = 0.0f;
-    payload.initial[5] = 0.0f;
-    request.phase = 0x3E3F;
-    payload.initial[6] = 15935.0f;
-    payload.initial[4] = 15935.0f;
-    payload.initial[2] = 6733.0f;
-    payload.initial[3] = 18404.0f;
-    payload.scaled[0] = size[0] * 15.04527187f;
-    payload.scaled[2] = size[0] * 5.867655754f;
-    payload.scaled[4] = size[0] * 12.11144447f;
-    request.zero14 = 0.0f;
-    payload.scaled[1] = size[1] * 0.3961740136f;
-    payload.scaled[3] = size[1] * 0.1042563021f;
-    payload.scaled[6] = size[1] * 0.5197371244f;
-    payload.scaled[5] = size[1] * 0.3440458775f;
-    request.zero18 = 0.0f;
-    request.kind = kind;
-    request.mode = 0;
-    request.type = 0x2203;
-    request.life = life == -1 ? 300 : life;
-    request.user = 0;
-    request.color[0] = 255;
-    request.color[1] = 255;
-    request.color[2] = 255;
-    request.color[3] = 255;
-    request.start = *(struct17 *)position;
-    request.end.unk0 = position[0];
-    request.end.unk4 = position[1] + 100.0f;
-    request.end.unk8 = position[2];
-    request.scale.unk0 = request.scale.unk4 = request.scale.unk8 = 1.0f;
-    request.flags = (flags & 1 ? 0x800000 : 0) |
-        ((life == -1 ? 0 : 1) | (flags & 2 ? 0x2000000 : 0) |
-         0x40000 | 0x80000 | 0x200000 | 0x400000) | 0x40000000;
-    /* Keep the byte argument in its incoming stack slot. */
-    request.opacity = *(&opacity);
-    request.alpha = 255;
-    request.zero46 = 0;
-    request.mask = 7;
-    request.zero48 = 0;
-    request.first = first;
-    request.second = second;
-    result = func_1513D2F0(&request, (s32)D_800A4AA0, effectKind, effectMode, effectFirst, 28,
-        (func_150ADA20() & 1 ? 1 : 0) | 2, 0, 0, (s32)((u32)extra + 0x50), channel, context);
-    if (result) {
-        memcpy(result + 0x110, &payload, sizeof(payload));
-    }
-    return result;
 }
 
 extern f32 D_800A5888, D_800A588C, D_800A5890;

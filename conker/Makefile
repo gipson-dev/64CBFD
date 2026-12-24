@@ -59,7 +59,10 @@ GENERATED_SLICE_ASM_FILES := $(foreach file,$(ALL_GENERATED_SLICE_C_FILES),\
 
 S_FILES   = $(foreach dir,$(ASM_DIRS),$(wildcard $(dir)/*.s))
 S_FILES   := $(filter-out $(GENERATED_SLICE_ASM_FILES),$(S_FILES))
-C_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c))
+# These units contribute to the existing 176A00 slice, with no standalone link slots.
+RADIAL_LITERAL_UNITS := radial_spray effect_payload
+RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
+C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -733,15 +736,18 @@ RETAIL_PAIR_FLAGS := -Wo,-loopunroll,2
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIRED_FUNCTION := func_15128CB0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_156160.c.o: RETAIL_PAIR_FLAGS := -Wo,-rege,5
 
+literal_objects = $(foreach unit,$(RETAIL_LITERAL_UNITS),--literal-object $(RETAIL_LITERAL_$(unit))=$@.$(unit).compact)
+
 $(STANDARD_GENERATED_SLICE_O_FILES): $(BUILD_DIR)/$(SRC_DIR)/game/generated_%.c.o: \
 		$(SRC_DIR)/game/generated_%.c $$(call generated_slice_asm,$$*) ../tools/pad_generated_object.py retail_word_patches.us.csv Makefile
 	$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.compact $<
 	$(if $(RETAIL_UNROLLED_FUNCTIONS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.unrolled.compact $<)
 	$(if $(RETAIL_PAIRED_FUNCTION),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(RETAIL_PAIR_FLAGS) $(MIPSBIT) -o $@.paired.compact $<)
-	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn))
+	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(RETAIL_PRIMARY_FLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/$(unit).c &&) :)
+	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact $(literal_objects))
+	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,$*) $@.padded.s --word-patches retail_word_patches.us.csv --filename $(basename $(notdir $<)) $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_UNROLLED_FUNCTIONS),--function-object $(fn)=$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),--function-object $(RETAIL_PAIRED_FUNCTION)=$@.paired.compact) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.padded.s $(if $(RETAIL_UNROLLED_FUNCTIONS),$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),$@.paired.compact)
+	rm -f $@.compact $@.padded.s $(if $(RETAIL_UNROLLED_FUNCTIONS),$@.unrolled.compact) $(if $(RETAIL_PAIRED_FUNCTION),$@.paired.compact) $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 
 # The recovered motion-target clamp changes IDO's floating-register state for
 # a later matched routine. Select only this callback from the macro-enabled
@@ -1201,7 +1207,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_POOL_CHECK := check_camera_angles_151287e0_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: ../tools/check_camera_angles_151287e0_pool.py
 
-# Bind only the verified seven-literal radial burst pool to retained retail data.
+# Each translation unit starts its own constant pool at its retail address.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: private RETAIL_LITERAL_UNITS := $(RADIAL_LITERAL_UNITS)
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: private RETAIL_LITERAL_radial_spray := D_800A5810
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: private RETAIL_LITERAL_effect_payload := D_800A5860
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: $(RADIAL_LITERAL_SOURCES) include/game/radial_spray.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_RODATA_SYMBOL := D_800A57B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: RETAIL_POOL_CHECK := check_radial_burst_1514ab5c_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: ../tools/check_radial_burst_1514ab5c_pool.py ../tools/experiments/game_radial_burst_1514ab5c_pool_manifest.json

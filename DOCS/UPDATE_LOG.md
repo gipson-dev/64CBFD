@@ -1,5 +1,9 @@
 # Update Log
 
+## Radial spray and effect payload match without guards - 2026-12-24
+
+[Note 4073](WORKING_NOTES/4073-game-effect-pools-20261224.md) records the removal of 38 guards from `func_1514B034` and `func_1514B8E4` by compiling their constant pools separately. The guard-free count rises to 4,247 of 5,915 (71.80%). Reaching 75% requires 190 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Moving trail literals match without guards - 2026-12-24
 
 [Note 4072](WORKING_NOTES/4072-game-moving-trail-20261224.md) records the removal of ten guards from `func_150F78B4` by binding its five floats to a single read-only section base. The guard-free count rises to 4,245 of 5,915 (71.77%). Reaching 75% requires 192 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
