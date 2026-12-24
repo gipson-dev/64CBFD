@@ -95876,3 +95876,52 @@ generated_105FC0,func_150DA67C,0x3BC,0xC4280000,0x3C010000,R_MIPS_LO16:D_800BE9A
 generated_105FC0,func_150DA67C,0x3C0,0x46020482,0xC4280000,-,R_MIPS_LO16:D_800BE9A4,Schedule independent contact trail rate loads,,,false
 generated_105FC0,func_150DA67C,0x4D4,0x27A20078,0x27A2006C,-,-,Select the retail stack slot for the shared direction vector,,,false
 generated_105FC0,func_150DA67C,0x7E8,0x27BD01C8,0x27BD01C8,-,-,Include final contact emitter alignment in symbol,0x00000000,-,false
+generated_105FC0,func_150D942C,0x04C,0x14200177,0x14200178,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x058,0x4480B000,0x4480A000,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x09C,0xC4340000,0xC4380000,R_MIPS_LO16:D_800A0B68,R_MIPS_LO16:D_800A0B68,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x0A4,0x4481C000,0x4481B000,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x10C,0x4600B580,0x4600A500,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x11C,0x4616A03C,0x4614C03C,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x150,0x4602C303,0x4602B303,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x174,0x4614B181,0x4618A181,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x1C0,0x4600C281,0x4600B281,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x1D4,0x4600A586,0x4600C506,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x220,0x450300FD,0x450300FE,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x224,0x820C002D,0x02408825,-,-,Schedule ring cursor and head test,,,false
+generated_105FC0,func_150D942C,0x23C,0x4602C303,0x4602B303,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x2BC,0x51E000D6,0x51E000D7,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x2C0,0x820C002D,0x02408825,-,-,Schedule ring cursor and head test,,,false
+generated_105FC0,func_150D942C,0x2D8,0x14200099,0x1420009A,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x2FC,0x10000090,0x10000091,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x304,0x16A20023,0x16A20024,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x318,0x1541001E,0x1541001F,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x344,0x4604B181,0x4604A181,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x360,0x460AC101,0x460AB101,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x384,0x5581006F,0x55810070,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x38C,0x1000006C,0xAE200218,-,-,Schedule contact branch and position address,,,false
+generated_105FC0,func_150D942C,0x390,0xAE200218,0x1000006D,-,-,Schedule contact branch and position address,0x27B800F0,-,false
+generated_105FC0,func_150D942C,0x400,0x460AC083,0x460AB083,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x504,0x3C018000,0x3C010000,-,R_MIPS_HI16:D_7FFFC000,Bind retail heading conversion immediate,,,false
+generated_105FC0,func_150D942C,0x52C,0x25A6C000,0x25A60000,-,R_MIPS_LO16:D_7FFFC000,Bind retail heading conversion immediate,,,false
+generated_105FC0,func_150D942C,0x554,0x460AB581,0x460AA501,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x578,0x4606B580,0x4606A500,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x5B4,0x820C002D,0x02408825,-,-,Schedule ring cursor and head test,,,false
+generated_105FC0,func_150D942C,0x614,0x820C002D,0x02408825,-,-,Schedule ring cursor and head test,,,false
+generated_105FC0,func_150D942C,0x618,0x02408825,0x820C002D,-,-,Schedule ring cursor and head test,,,false
+generated_105FC0,func_150D942C,0x61C,0x166CFEA3,0x166CFEA2,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x628,0xE7B6017C,0xE7B4017C,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x630,0x4481C000,0x4481B000,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x63C,0x1420002A,0x1420002B,-,-,Normalize trail clipping branch offset,,,false
+generated_105FC0,func_150D942C,0x640,0xC7B6017C,0xC7B4017C,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x67C,0x3C130000,0x3C130000,R_MIPS_HI16:D_800A0B94,R_MIPS_HI16:D_800A0B94,Normalize trail scroll constant and running distance spill,,,true
+generated_105FC0,func_150D942C,0x680,0x4480A000,0x44801000,-,-,Normalize trail scroll constant and running distance spill,,,false
+generated_105FC0,func_150D942C,0x688,0x26730000,0x26730000,R_MIPS_LO16:D_800A0B94,R_MIPS_LO16:D_800A0B94,Normalize trail scroll constant and running distance spill,,,true
+generated_105FC0,func_150D942C,0x6A0,0x02370019,0x02370019,-,-,Normalize trail scroll constant and running distance spill,0x3C010000,R_MIPS_HI16:D_800A0B94,false
+generated_105FC0,func_150D942C,0x6A4,0xC6680000,0xC4280000,-,R_MIPS_LO16:D_800A0B94,Normalize trail scroll constant and running distance spill,,,false
+generated_105FC0,func_150D942C,0x6C4,0x4606A500,0x46061080,-,-,Normalize trail scroll constant and running distance spill,,,false
+generated_105FC0,func_150D942C,0x6C8,0x4608A102,0x46081102,-,-,Normalize trail scroll constant and running distance spill,0xE7A200B8,-,false
+generated_105FC0,func_150D942C,0x6D0,0x46045300,0x46045300,-,-,Normalize trail scroll constant and running distance spill,0xC7A200B8,-,false
+generated_105FC0,func_150D942C,0x6DC,0x562EFFEC,0x562EFFE9,-,-,Normalize trail scroll constant and running distance spill,,,false
+generated_105FC0,func_150D942C,0x700,0x4606B082,0x4606A082,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x710,0x4602B301,0x4602A301,-,-,Normalize trail length and limit floating register allocation,,,false
+generated_105FC0,func_150D942C,0x714,0x460CC383,0x460CB383,-,-,Normalize trail length and limit floating register allocation,,,false

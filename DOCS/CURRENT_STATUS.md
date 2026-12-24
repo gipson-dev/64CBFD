@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Motion trail clipping and fade - 2026-12-24
+
+[Note 3975](WORKING_NOTES/3975-game-motion-trail-20261224.md) records the conversion of func_150D942C. All 5,905 converted functions and the US ROM match retail. Remaining assembly includes 98 Game, 47 Init and one Debugger routine.
+
 ## Contact direction guard reduction - 2026-12-24
 
 [Note 3974](WORKING_NOTES/3974-game-contact-guards-20261224.md) reduces func_150DA67C from 26 to 14 checked rows. All 5,904 converted functions and the complete US ROM still match retail.

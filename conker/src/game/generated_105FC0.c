@@ -5,7 +5,7 @@ extern f32 D_800A0B44;
 extern f32 D_800A0B40;
 extern u8 D_800BE616;
 
-/* Non-matching placeholders for the text-only asm slice asm/105FC0.s. */
+/* Motion trail creation, integration, clipping and contact effects. */
 
 s32 func_15131828();
 void func_100111C8(u16 arg0);
@@ -123,7 +123,7 @@ void func_150D8E1C(u8 *arg0) {
 
 typedef struct {
     MotionVector150D8D84 position, velocity;
-    f32 age;
+    f32 distance;
     u8 alpha, reserved1D[3];
     f32 value20;
 } MotionSample150D8E4C;
@@ -237,7 +237,7 @@ s32 func_150D8FAC(u8 *actor) {
             sample->velocity.x = payload->scale * direction.unk0;
             sample->velocity.y = payload->scale * direction.unk4;
             sample->velocity.z = payload->scale * direction.unk8;
-            sample->age = 0.0f;
+            sample->distance = 0.0f;
             sample->alpha = 255;
             sample->value20 = 0.0f;
             func_150D8D84(&sample->position, &sample->velocity, elapsed);
@@ -266,7 +266,230 @@ s32 func_150D8FAC(u8 *actor) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D942C.s")
+typedef struct { s16 v[9]; } TrailVertices105FC0;
+typedef struct {
+    u8 *surface;
+    f32 distance;
+    MotionVector150D8D84 position;
+    u8 reserved14[0x30];
+    TrailVertices105FC0 vertices;
+    u8 reserved56[3], state;
+    u16 pad5A;
+    s32 value;
+    u32 metadata;
+} TrailContact105FC0;
+
+typedef struct {
+    u8 reserved00[0x10];
+    MotionVector150D8D84 position;
+    u16 reserved1C, flags;
+    u8 reserved20[5], capacity, reserved26[6];
+    s8 count, head, tail;
+    u8 reserved2F[0x65];
+    MotionSample150D8E4C *samples;
+    MotionPayload105FC0 *payload;
+} MotionTrail105FC0;
+
+extern f32 D_800A0B68, D_800A0B6C, D_800A0B70, D_800A0B74;
+extern f32 D_800A0B78, D_800A0B7C, D_800A0B80, D_800A0B84;
+extern f32 D_800A0B88, D_800A0B8C, D_800A0B90, D_800A0B94, D_800A0B98, D_800A0B9C;
+extern struct127 D_800CC2D0[];
+f32 sqrtf(f32);
+f32 func_15143E64(f32 *);
+void func_15081690(struct127 *, f32, f32, f32, f32, f32, f32, TrailContact105FC0 *,
+                   f32, s32, s32, s32, s8, s32, s32);
+void func_150DA67C(u8 *, TrailContact105FC0 *, MotionVector150D8D84 *);
+void func_1505A250(f32, f32, f32, f32 *, f32 *);
+f32 func_150484A0(f32, f32);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+void func_1000F91C(u16, u16, s16, u8, s32, s16, s16, s16, s16, s16);
+f32 func_15144528(f32, f32, f32);
+
+/* Slot 5 of D_8008A284. Clip the ring at its first contact or length limit,
+ * then update the scrolling coordinate and fade the oldest samples. */
+s32 func_150D942C(u8 *raw) {
+#define TRAIL ((MotionTrail105FC0 *)raw)
+    MotionPayload105FC0 *payload = TRAIL->payload;
+    MotionSample150D8E4C *samples = TRAIL->samples;
+    f32 total;
+    struct127 *owner = payload->owner;
+
+#if !defined(__sgi) || defined(__GNUC__)
+    total = 0.0f;
+#endif
+    if (TRAIL->count >= 2) {
+        s32 index;
+        MotionSample150D8E4C *sample;
+        MotionVector150D8D84 delta;
+        MotionVector150D8D84 *previous;
+        f32 inverse;
+        MotionVector150D8D84 direction;
+        f32 fraction;
+        TrailContact105FC0 hit;
+        f32 limit;
+        u32 reserved[4]; /* Preserve the retail stack layout for IDO. */
+        (void)sizeof(reserved);
+#if !defined(__sgi) || defined(__GNUC__)
+        /* The two retail inverse sentinels both contain -9999.0f. */
+        direction.x = direction.y = direction.z = 0.0f;
+#endif
+
+        total = 0.0f;
+        index = TRAIL->tail;
+        if (TRAIL->flags & 2) {
+            previous = &TRAIL->position;
+        } else {
+            if (--index < 0) index = TRAIL->capacity - 1;
+            previous = &samples[index].position;
+        }
+        limit = D_800A0B68;
+        do {
+            inverse = D_800A0B6C;
+            if (--index < 0) index = TRAIL->capacity - 1;
+            sample = &samples[index];
+            delta.x = sample->position.x - previous->x;
+            delta.y = sample->position.y - previous->y;
+            delta.z = sample->position.z - previous->z;
+            sample->distance = func_15143E64(&delta.x);
+            total += sample->distance;
+            if (total > limit) {
+                if (sample->distance) {
+                    inverse = 1.0f / sample->distance;
+                    direction.x = delta.x * inverse;
+                    direction.y = delta.y * inverse;
+                    direction.z = delta.z * inverse;
+                    fraction = (total - limit) * inverse;
+                    sample->position.x -= delta.x * fraction;
+                    sample->position.y -= delta.y * fraction;
+                    sample->position.z -= delta.z * fraction;
+                    sample->distance *= 1.0f - fraction;
+                }
+                total = limit;
+                while (index != TRAIL->head) {
+                    TRAIL->head++;
+                    if (TRAIL->head == TRAIL->capacity) TRAIL->head = 0;
+                    TRAIL->count--;
+                }
+            }
+            if (sample->distance != 0.0f) {
+                if (inverse == D_800A0B70) {
+                    inverse = 1.0f / sample->distance;
+                    direction.x = delta.x * inverse;
+                    direction.y = delta.y * inverse;
+                    direction.z = delta.z * inverse;
+                }
+                func_15081690(owner, previous->x, previous->y, previous->z,
+                              direction.x, direction.y, direction.z, &hit,
+                              sample->distance, 0, 0, 1, -1, 0, 0);
+                if (hit.state) {
+                    struct127 *target;
+
+                    func_150DA67C(raw, &hit, &direction);
+                    if (hit.state >= 2) {
+                        target = (struct127 *)hit.surface;
+                        target->unk2EC = 1;
+                        if (target->id == 0x3A) {
+                            target->unk232 = 10;
+                            target->unk218 = NULL;
+                        } else if (target->id == 0x10 && target->unk251 == 1) {
+                            func_1505A250(target->x_position - hit.position.x, target->z_position - hit.position.z,
+                                          (1.0f - (total - 50.0f) * D_800A0B74) * D_800A0B78 + D_800A0B7C,
+                                          &target->unk164, &target->unk168);
+                            if (target->unk232 == 15) target->unk218 = NULL;
+                        } else if (target->id == 0x10) {
+                            f32 dx = sample->position.x - owner->x_position;
+                            f32 dz = sample->position.z - owner->z_position;
+
+                            if (target->unk232 == 16) {
+                                f32 scale;
+                                target->xz_velocity *= D_800A0B80;
+                                scale = 1.0f / (sqrtf(dx * dx + dz * dz) * D_800A0B84);
+                                func_1505A250(dx * scale, dz * scale, 0.7f, &target->unk164, &target->unk168);
+                            }
+                            if (!target->immune) {
+                                target->unk232 = 15;
+                                target->unk218 = NULL;
+                            }
+                        } else if (target->id == 0x91) {
+                            target->unk232 = 3;
+                            target->unk218 = NULL;
+                        } else if (target->id == 0x90) {
+                            target->unk232 = 44;
+                            target->unk218 = NULL;
+                        } else {
+#if defined(__sgi) && !defined(__GNUC__)
+                            func_1505D024(target, 0xE0036,
+                                          ((u16)(func_150484A0(direction.x, direction.z) * D_800A0B88) - 0x4000) | 1,
+                                          owner - D_800CC2D0);
+#else
+                            f32 angle = func_150484A0(direction.x, direction.z) * D_800A0B88;
+                            u32 heading = angle > -1.0f && angle < 4294967296.0f ? (u32)angle : 0xFFFFFFFFU;
+                            func_1505D024(target, 0xE0036, (heading - 0x4000U) | 1U, owner - D_800CC2D0);
+#endif
+                        }
+                    }
+                    sample->position = hit.position;
+                    total -= sample->distance;
+                    sample->distance = hit.distance;
+                    total += sample->distance;
+                    while (index != TRAIL->head) {
+                        TRAIL->head++;
+                        if (TRAIL->head == TRAIL->capacity) TRAIL->head = 0;
+                        TRAIL->count--;
+                    }
+                    if (payload->sound) {
+                        func_1000F91C(payload->sound, 0x7FFF, 0, 0, 0, sample->position.x,
+                                      sample->position.y, sample->position.z, 500, 5000);
+                    }
+                }
+            }
+            previous = &sample->position;
+        } while (index != TRAIL->head);
+    }
+    if (TRAIL->count >= 2) {
+        s32 index;
+        f32 distance;
+        MotionSample150D8E4C *sample;
+
+        payload->value38 += D_800A0B8C * D_800BE9A4;
+        payload->value38 = func_15144528(payload->value38, D_800A0B90, -16384.0f);
+        distance = 0.0f;
+        index = TRAIL->tail;
+        do {
+            if (--index < 0) index = TRAIL->capacity - 1;
+            sample = &samples[index];
+            distance += sample->distance;
+            sample->value20 = func_15144528(payload->value38 + distance * D_800A0B94, D_800A0B98, -16384.0f);
+        } while (index != TRAIL->head);
+    }
+    if (TRAIL->count >= 2) {
+        f32 start = total * D_800A0B9C;
+        f32 span = total - start;
+        f32 inverse = 1.0f / span;
+        f32 distance = 0.0f;
+        s32 index = TRAIL->tail;
+        MotionSample150D8E4C *sample;
+
+        do {
+            if (--index < 0) index = TRAIL->capacity - 1;
+            sample = &samples[index];
+            distance += sample->distance;
+            if (distance > start) {
+                f32 opacity = (span - (distance - start)) * inverse * 155.0f;
+#if defined(__sgi) && !defined(__GNUC__)
+                sample->alpha = (u32)opacity;
+#else
+                /* IDO's unsigned conversion yields all ones for an invalid result. */
+                sample->alpha = opacity > -1.0f && opacity < 4294967296.0f ? (u8)(u32)opacity : 255;
+#endif
+            } else {
+                sample->alpha = 155;
+            }
+        } while (index != TRAIL->head);
+    }
+    return 1;
+#undef TRAIL
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D9C7C.s")
 
@@ -367,19 +590,6 @@ typedef struct {
     u8 first, second, width, height;
     f32 offsetX, offsetY, depth;
 } RandomParticleExtra105FC0;
-
-typedef struct { s16 v[9]; } TrailVertices105FC0;
-typedef struct {
-    u8 *surface;
-    u32 reserved04;
-    MotionVector150D8D84 position;
-    u8 reserved14[0x30];
-    TrailVertices105FC0 vertices;
-    u8 reserved56[3], state;
-    u16 pad5A;
-    s32 value;
-    u32 metadata;
-} TrailContact105FC0;
 
 typedef struct {
     MotionVector150D8D84 position;

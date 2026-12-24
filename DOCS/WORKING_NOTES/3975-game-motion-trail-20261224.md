@@ -1,0 +1,13 @@
+# Motion trail clipping and fade - 2026-12-24
+
+Converted func_150D942C in conker/src/game/generated_105FC0.c. The creator func_150D8B88 selects update slot 5 and draw slot 17 for a 50-entry ring with 36-byte samples. The dispatcher func_15147740 calls D_8008A284[5] at table address 0x8008A298 with the record in a0 and checks v0 for expiry. The callback returns one.
+
+The update walks backward from the tail. Flag 2 starts the first segment at the record position. It limits the trail to 1,195 units, tests each nonzero segment for a contact and advances the head when clipped. The contact result goes to func_150DA67C before the target response and positional sound update. Two subsequent passes wrap the scrolling coordinate and fade older samples. The sample field at 0x18 holds segment distance. The two inverse sentinels both contain -9999.0f. Native builds initialize the direction explicitly and model invalid unsigned conversions.
+
+The 2,128-byte symbol spans 532 words. IDO produces 530 words, 42 relocations and the retail 392-byte frame. Four reserved stack words maintain the frame. The 49 checked rows include four insertions and two omissions for the contact branch, scroll constant and distance spill. Other differences include floating register allocation, loop delay slots and the D_7FFFC000 relocation pair on the heading conversion. The padded object is byte-identical to the prior assembly owner.
+
+Run python3 -B scripts/verify-150d942c-trail.py with Unicorn and the US build inputs. Each of retail, raw IDO and linked code passed 896 cases through the actual dispatcher. The tests compare all ring bytes, owner record, payload, target and traces of eight simulated helpers. Cases cover empty and short rings, wraparound, anchored and free starts, zero and over-limit distances, world contacts and target-specific responses. Three mutations were rejected. The neighboring motion and contact suites passed 360 and 384 cases respectively. A private 32-bit native harness passed 40 cases per optimization level at -O0, -O2 and -O3 with undefined-behavior traps and rejected three mutations. Live gameplay was not tested.
+
+Incremental Make compiled one owner with shared dependency timestamps suppressed. All 1,475 objects, map, ELF, binaries and 189,088 protected bytes remained unchanged. Independent verification reproduced the 67,108,864-byte US ROM with SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.
+
+All 5,905 converted functions match after linking. There are 95,926 guard rows and 4,111 guard-free functions. The inventory has 146 assembly slots (100,088 bytes) and 10 Game frames left for review. The next routine in this owner is draw slot 17, func_150D9C7C at D_8008A2A4[17]. No host-port source change.
