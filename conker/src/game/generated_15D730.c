@@ -383,54 +383,6 @@ Gfx *func_15130A9C(Gfx *dl, ParticleDraw15D730 *p, s16 view) {
     }
 }
 
-/* Select the record's color mode and write four halfword output channels. */
-void func_15131514(s16 *red, s16 *green, s16 *blue, s16 *alpha, register u8 *record) {
-    switch (record[0x71]) {
-        case 1:
-        case 5:
-            *blue = 0;
-            *red = *green = *blue;
-            *alpha = 0;
-            break;
-        case 2:
-            *red = *green = *blue = record[0x2C];
-            *alpha = 0;
-            break;
-        case 8:
-            *blue = 0;
-            *red = *green = *blue;
-            *alpha = record[0x2B];
-            break;
-        case 3:
-            *red = record[0x24];
-            *green = record[0x25];
-            *blue = record[0x26];
-            *alpha = 0;
-            break;
-        case 4:
-        case 6:
-            *red = record[0x28];
-            *green = record[0x29];
-            *blue = record[0x2A];
-            *alpha = record[0x2B];
-            break;
-        case 7:
-            *red = *green = *blue = record[0x2C];
-            *alpha = record[0x2B];
-            break;
-        case 9:
-            *red = record[0x24];
-            *green = record[0x25];
-            *blue = record[0x26];
-            *alpha = record[0x2B];
-            break;
-        default:
-            *red = *green = *blue = record[0x2C];
-            *alpha = (record[0x2B] * record[0x27]) >> 8;
-            break;
-    }
-}
-
 /* Select base color channels while preserving ordered, potentially aliased stores. */
 void func_1513137C(s16 *red, s16 *green, s16 *blue, s16 *alpha, register u8 *record) {
     switch (record[0x70]) {
@@ -478,6 +430,54 @@ void func_1513137C(s16 *red, s16 *green, s16 *blue, s16 *alpha, register u8 *rec
             *green = (record[0x2C] * record[0x25]) >> 8;
             *blue = (record[0x2C] * record[0x26]) >> 8;
             *alpha = 0;
+            break;
+    }
+}
+
+/* Select the record's color mode and write four halfword output channels. */
+void func_15131514(s16 *red, s16 *green, s16 *blue, s16 *alpha, register u8 *record) {
+    switch (record[0x71]) {
+        case 1:
+        case 5:
+            *blue = 0;
+            *red = *green = *blue;
+            *alpha = 0;
+            break;
+        case 2:
+            *red = *green = *blue = record[0x2C];
+            *alpha = 0;
+            break;
+        case 8:
+            *blue = 0;
+            *red = *green = *blue;
+            *alpha = record[0x2B];
+            break;
+        case 3:
+            *red = record[0x24];
+            *green = record[0x25];
+            *blue = record[0x26];
+            *alpha = 0;
+            break;
+        case 4:
+        case 6:
+            *red = record[0x28];
+            *green = record[0x29];
+            *blue = record[0x2A];
+            *alpha = record[0x2B];
+            break;
+        case 7:
+            *red = *green = *blue = record[0x2C];
+            *alpha = record[0x2B];
+            break;
+        case 9:
+            *red = record[0x24];
+            *green = record[0x25];
+            *blue = record[0x26];
+            *alpha = record[0x2B];
+            break;
+        default:
+            *red = *green = *blue = record[0x2C];
+            *alpha = (record[0x2B] * record[0x27]) >> 8;
             break;
     }
 }

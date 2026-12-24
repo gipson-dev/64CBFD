@@ -1062,6 +1062,8 @@ progress.debugger.csv: $(TARGET).elf
 SHELL = /bin/bash -e -o pipefail
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CCD00.c.o: RETAIL_RODATA_SYMBOL := D_8009F4A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_CD860.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F550
+# Base and mode color tables share the same contiguous retail section.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_15D730.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A3800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C98F0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009E440
 $(BUILD_DIR)/$(SRC_DIR)/game_34F20.c.o: RETAIL_RODATA_SYMBOL := jtbl_80095A50_game
 $(BUILD_DIR)/$(SRC_DIR)/game_2D4B0.c.o: RETAIL_RODATA_SYMBOL := D_80091A30

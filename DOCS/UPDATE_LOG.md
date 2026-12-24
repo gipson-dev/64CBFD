@@ -1,5 +1,9 @@
 # Update Log
 
+## Base and mode color switches match without guards - 2026-12-24
+
+[Note 4079](WORKING_NOTES/4079-game-color-switches-20261224.md) records four guards removed from `func_1513137C` and `func_15131514` by restoring retail definition order. The guard-free count is 4,258 of 5,915 (71.99%). Reaching 75% requires 179 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Selector and camera query switches match without guards - 2026-12-24
 
 [Note 4078](WORKING_NOTES/4078-game-query-switches-20261224.md) records six guards removed across two command handlers and their queries. Both `func_1509C7C8` and `func_1509759C` now match without guards. The guard-free count is 4,256 of 5,915 (71.95%). Reaching 75% requires 181 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
