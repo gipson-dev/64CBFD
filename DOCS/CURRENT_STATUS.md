@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Two Game multiply guards removed - 2026-12-24
+
+[Note 3987](WORKING_NOTES/3987-game-multiply-guards-20261224.md) records direct matches for func_15131DEC and func_15179CB0. Now 4,113 converted functions use no word guards. All 5,915 linked matches and the complete US ROM remain exact.
+
 ## Scene sky setup - 2026-12-24
 
 [Note 3985](WORKING_NOTES/3985-game-sky-setup-20261224.md) records the conversion of func_15000AD0. All 5,915 converted functions and the US ROM match retail. Remaining assembly includes 88 Game, 47 Init and one Debugger routine.

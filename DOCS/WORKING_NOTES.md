@@ -1,5 +1,9 @@
 # Working Notes
 
+## Two Game multiply guards removed - 2026-12-24
+
+[Note 3987](WORKING_NOTES/3987-game-multiply-guards-20261224.md) records direct matches for func_15131DEC and func_15179CB0. Now 4,113 converted functions use no word guards. All 5,915 linked matches and the complete US ROM remain exact.
+
 ## Remaining assembly boundaries - 2026-12-24
 
 [Note 3986](WORKING_NOTES/3986-assembly-boundaries-20261224.md) traces direct exits across the remaining assembly and records decisions for twelve Game entries.

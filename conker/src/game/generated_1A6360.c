@@ -440,5 +440,5 @@ void func_15179CB0(u8 *record) {
     dx = (f32)*(s16 *)(record + 0xA0) - *(f32 *)(viewer + 0x300);
     dz = (f32)*(s16 *)(record + 0x9C) - *(f32 *)(viewer + 0x2F8);
     distance = sqrtf(dx * dx + dz * dz);
-    record[0xB4] = (u32)(255.0f - distance * 160.0f / 1000.0f);
+    record[0xB4] = (u32)(255.0f - 160.0f * distance / 1000.0f);
 }

@@ -694,7 +694,7 @@ s32 func_15131DEC(u8 *record, s32 event) {
     f32 scale;
     f32 time;
 
-    scale = sqrtf(*(f32 *)(record + 0xA8)) * *(f32 *)(record + 0xB0);
+    scale = *(f32 *)(record + 0xB0) * sqrtf(*(f32 *)(record + 0xA8));
     *(f32 *)(record + 0x3C) = scale;
     *(f32 *)(record + 0x38) = scale;
     time = *(f32 *)(record + 0xA8);
