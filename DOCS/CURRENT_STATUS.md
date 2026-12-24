@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Transform caller guard reduction - 2026-12-24
+
+[Note 4110](WORKING_NOTES/4110-transform-callers-20261224.md) removes four guards from func_1505A184 and func_1511F31C. IDO emits all 102 words and 13 relocations directly. The US ROM remains byte-exact.
+
 ## Signed Game arithmetic - 2026-12-24
 
 [Note 4109](WORKING_NOTES/4109-signed-arithmetic-20261224.md) accounts for 167 signed encodings across 21 slots. Guest tests cover 14 sites missed by local control flow and confirm five interpreter overflow exceptions.

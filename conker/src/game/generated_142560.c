@@ -4099,24 +4099,29 @@ void func_1511EF40(ArcObject1511EF40 *obj) {
     }
 }
 
-/* Position category-0x35 attachments from their linked actor's matrix.
- * Two expected-word guards preserve retail's 0x90-byte matrix frame. */
+/* Position category-0x35 attachments from their linked actor's matrix. */
 void func_1511F31C(u8 *object) {
+    u8 *actor;
+    s32 index;
     f32 matrix[4][4];
     f32 x;
     f32 y;
     f32 z;
-    u8 *actor;
+    s32 coordinate;
     u16 selector = *(u16 *)(object + 0x3E);
 
     if (*(u16 *)(object + 0x54) == 0x8005 && D_800BE9F0 == 0x35) {
-        actor = func_151149AC(selector & 0xFF);
+        index = selector & 0xFF;
+        actor = func_151149AC(index);
         if (actor != NULL) {
             func_1511490C(matrix, actor);
             func_150A7960(matrix, -3.0f, 223.0f, 549.0f, &x, &y, &z);
-            *(s16 *)(object + 0x10) = (s16)(s32)x;
-            *(s16 *)(object + 0x12) = (s16)(s32)y;
-            *(s16 *)(object + 0x14) = (s16)(s32)z;
+            coordinate = (s32)x;
+            *(s16 *)(object + 0x10) = (s16)coordinate;
+            coordinate = (s32)y;
+            *(s16 *)(object + 0x12) = (s16)coordinate;
+            coordinate = (s32)z;
+            *(s16 *)(object + 0x14) = (s16)coordinate;
         }
     }
 }

@@ -14795,8 +14795,6 @@ generated_1A11B0,func_151745F0,0x54,0xAC590038,0x24E90024,-,-,Preserve closed ca
 generated_1A11B0,func_151745F0,0x84,0x2442003C,0x2463003C,-,-,Preserve closed capture-request allocation and independent scheduling,,,false
 generated_1A11B0,func_151745F0,0x88,0x5443FFE3,0x5462FFE3,-,-,Preserve closed capture-request allocation and independent scheduling,,,false
 generated_1A11B0,func_151745F0,0x8C,0x904E000C,0x906E000C,-,-,Preserve closed capture-request allocation and independent scheduling,,,false
-generated_142560,func_1511F31C,0x0,0x27BDFF78,0x27BDFF70,-,-,Preserve retail matrix frame allocation and release,,,false
-generated_142560,func_1511F31C,0xC0,0x27BD0088,0x27BD0090,-,-,Preserve retail matrix frame allocation and release,,,false
 generated_19A8B0,func_1516E8CC,0xC0,0x90870026,0x90850026,-,-,Preserve closed initial ramp-index register lifetime,,,false
 generated_19A8B0,func_1516E8CC,0xCC,0x24EC0008,0x24AC0008,-,-,Preserve closed initial ramp-index register lifetime,,,false
 generated_19A8B0,func_1516E8CC,0xD0,0x00EC082A,0x00AC082A,-,-,Preserve closed initial ramp-index register lifetime,,,false
@@ -24052,8 +24050,6 @@ game_A28B0,func_15076D3C,0x05C,0x3C010000,0x000C3C03,R_MIPS_HI16:D_8009A144,-,No
 game_A28B0,func_15076D3C,0x060,0xC4200000,0x44875000,R_MIPS_LO16:D_8009A144,-,Normalize packed scale independent coefficient-load schedule,,,false
 game_A28B0,func_15076D3C,0x064,0x46805420,0x8C4F0000,-,-,Normalize packed scale independent coefficient-load schedule,,,false
 game_A28B0,func_15076D3C,0x068,0x8C4F0000,0x46805420,-,-,Normalize packed scale independent coefficient-load schedule,,,false
-game_83300,func_1505A184,0x08C,0xE7AC0024,0xE7AC0020,-,-,Normalize paired private yaw-angle spill slot,,,false
-game_83300,func_1505A184,0x090,0xC7AC0024,0xC7AC0020,-,-,Normalize paired private yaw-angle spill slot,,,false
 generated_1B8F40,func_1518BBF4,0x020,0x12000025,0x12000026,-,-,Retarget null-owner exit across the closed loop-rotation word,,,false
 generated_1B8F40,func_1518BBF4,0x028,0x3C140000,0x3C140000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DD190,Bind the table endpoint high half to its retained end alias,,,false
 generated_1B8F40,func_1518BBF4,0x034,0x26730000,0x26310000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Move independent traversal-depth address completion first,,,false

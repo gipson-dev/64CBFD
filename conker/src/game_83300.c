@@ -1634,12 +1634,14 @@ void func_15059C84(struct127 *actor) {
 void func_1505A184(u16 yaw, f32 distance, f32 pitch, f32 *x, f32 *z, f32 *y) {
     f32 cosine;
     f32 sine;
+    f32 pitchCosine;
     f32 yawAngle;
 
     distance *= 0.5f;
     pitch *= D_800994B8;
     *y = func_150AD78C(pitch) * -distance;
-    distance = func_150AD780(pitch) * distance;
+    pitchCosine = func_150AD780(pitch);
+    distance = pitchCosine * distance;
     yawAngle = (f32)(u32)yaw * D_800994BC;
     cosine = func_150AD780(yawAngle);
     sine = func_150AD78C(yawAngle);
