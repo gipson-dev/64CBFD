@@ -125,11 +125,14 @@ void func_15108850(s32 sourceWord) {
     }
 }
 
+/* The allocation extends beyond the fixed struct132 header. */
+typedef u8 OwnerBytes135D00[];
+
 /* Advance the two phases and derive their sine-scaled offsets.
  * Refresh the owner timer and lookup value, then keep the callback active. */
 s32 func_15108AB4(u8 *owner) {
     f32 *delta = &D_800BE9A4;
-    f32 *state = (f32 *)(owner + *(s32 *)(owner + 0x50) + 0xF8);
+    f32 *state = (f32 *)(&(*(OwnerBytes135D00 *)owner)[*(s32 *)(owner + 0x50) + 0xF8]);
 
     state[2] += D_800A2470 * *delta;
     state[3] += D_800A2474 * *delta;
@@ -142,29 +145,35 @@ s32 func_15108AB4(u8 *owner) {
     return 1;
 }
 
-void func_15108B80(u8 *arg0) {
-    s32 end = 0x3E7;
-    u8 *temp_v0 = arg0 + *(s32 *) (arg0 + 0x50) + 0xF8;
+/* A negative countdown marks the lookup index as expired. */
+void func_15108B80(u8 *owner) {
+    u8 *sub = &(*(OwnerBytes135D00 *)owner)[*(s32 *)(owner + 0x50) + 0xF8];
 
-    if (end != *(s32 *) (temp_v0 + 0x14)) {
-        s32 t = *(s32 *) (temp_v0 + 0x1C) - D_800BE9E4;
-
-        *(s32 *) (temp_v0 + 0x1C) = t;
-        if (t < 0) {
-            *(s32 *) (temp_v0 + 0x14) = end;
+    if (0x3E7 != *(s32 *)(sub + 0x14)) {
+        *(s32 *)(sub + 0x1C) -= (u32)D_800BE9E4;
+        if (*(s32 *)(sub + 0x1C) < 0) {
+            *(s32 *)(sub + 0x14) = 0x3E7;
         }
     }
 }
 
-void func_15108BC0(u8 *arg0) {
-    u8 *sub = arg0 + *(s32 *) (arg0 + 0x50) + 0xF8;
+typedef struct {
+    u8 pad0[4];
+    f32 value;
+    u8 pad8[0x3C];
+} TableEntry15108BC0;
+
+/* Use the fallback value for an expired index or an inactive table. */
+void func_15108BC0(u8 *owner) {
+    u8 *sub = &(*(OwnerBytes135D00 *)owner)[*(s32 *)(owner + 0x50) + 0xF8];
     s32 index = *(s32 *) (sub + 0x14);
 
     if (index == 0x3E7) {
         *(f32 *) (sub + 0x10) = 226.0f;
     } else {
         if (D_800C35EA == 1) {
-            *(f32 *) (sub + 0x10) = *(f32 *) (D_800C3958 + index * 0x44 + 4);
+            TableEntry15108BC0 *entry = (TableEntry15108BC0 *)D_800C3958 + index;
+            *(f32 *) (sub + 0x10) = entry->value;
         } else {
             *(f32 *) (sub + 0x10) = 226.0f;
         }
@@ -177,7 +186,7 @@ extern f32 D_800A2480, D_800A2484, D_800A2488, D_800A248C;
  * Refresh the owner timer and lookup value, then publish the live state mode and keep the callback active. */
 s32 func_15108C38(u8 *owner) {
     f32 *delta = &D_800BE9A4;
-    f32 *state = (f32 *)(owner + *(s32 *)(owner + 0x50) + 0xF8);
+    f32 *state = (f32 *)(&(*(OwnerBytes135D00 *)owner)[*(s32 *)(owner + 0x50) + 0xF8]);
 
     state[2] += D_800A2480 * *delta;
     state[3] += D_800A2484 * *delta;
@@ -282,11 +291,8 @@ void func_15108FFC(s32 arg0, s32 arg1, u8 arg2) {
     func_15169260(&tmp, 2, (s32) &payload, 0x1D);
 }
 
-/* The allocation extends beyond the fixed struct132 header. */
-typedef u8 OwnerBytes15109064[];
-
 void func_15109064(struct132 *owner, s32 payloadAddress, u8 command) {
-    u8 *sub = &(*(OwnerBytes15109064 *)owner)[*(s32 *)((u8 *)owner + 0x50)] + 0xF8;
+    u8 *sub = &(*(OwnerBytes135D00 *)owner)[*(s32 *)((u8 *)owner + 0x50) + 0xF8];
     u8 *payload = (u8 *)payloadAddress;
 
     /* Share the default return with the copy path to preserve its delay slot. */

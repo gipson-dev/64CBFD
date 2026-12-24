@@ -73,7 +73,10 @@ def native(tmp, sources):
     code += '\nstatic int called;\nvoid func_151BA468(struct132 *p, s32 event, u8 cmd) { ++called; }\n'
     for entry in (HANDLER, CALLER):
         source = sources[entry]
-        start = source.index('typedef u8 OwnerBytes15109064') if entry == HANDLER else source.index('void func_1513BA78(')
+        if entry == HANDLER:
+            typedef = source.index('typedef u8 OwnerBytes135D00')
+            code += source[typedef:source.index(';', typedef)+1] + '\n'
+        start = source.rindex(f'void func_{entry:X}(')
         code += source[start:source.index('\n}', start)+2] + '\n'
     code += """
 static int run(void) {

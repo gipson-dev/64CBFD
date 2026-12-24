@@ -1,5 +1,9 @@
 # Working Notes
 
+## Phase callbacks, timer and table lookup match directly in C - 2026-12-24
+
+[Note 4042](WORKING_NOTES/4042-game-table-value-20261224.md) records the removal of 20 guards from four Game functions in `generated_135D00.c`. The guard-free count reached 4,207 of 5,915 (71.12%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record command handler matches directly in C - 2026-12-24
 
 [Note 4041](WORKING_NOTES/4041-game-record-command-20261224.md) records the removal of four guards from `func_15109064`. The guard-free count reached 4,203 of 5,915 (71.06%). All 5,915 converted functions and the complete US ROM remain byte-exact.

@@ -1159,13 +1159,6 @@ generated_FA360,func_150CDB6C,0x02C,0x46083282,0x24430028,-,-,Materialize retail
 generated_FA360,func_150CDB6C,0x030,0xE44A002C,0x46083282,-,-,Move multiply after destination pointer materialization,
 generated_FA360,func_150CDB6C,0x034,0x03E00008,0xE46A0004,-,-,Store through retail destination pointer,
 generated_FA360,func_150CDB6C,0x038,0x00000000,0x03E00008,-,-,Move return after retail store,
-generated_135D00,func_15108B80,0x000,0x240503E7,0x240303E7,-,-,Keep terminal marker in retail value register,
-generated_135D00,func_15108B80,0x00C,0x01C41021,0x008E1021,-,-,Use retail operand order for commutative pointer addition,
-generated_135D00,func_15108B80,0x018,0x10AF0007,0x106F0007,-,-,Compare terminal marker from retail value register,
-generated_135D00,func_15108B80,0x028,0x03191823,0x03194023,-,-,Keep countdown result in retail temporary register,
-generated_135D00,func_15108B80,0x02C,0x04610002,0x05010002,-,-,Branch on retail countdown temporary,
-generated_135D00,func_15108B80,0x030,0xAC43001C,0xAC48001C,-,-,Store countdown from retail temporary register,
-generated_135D00,func_15108B80,0x034,0xAC450014,0xAC430014,-,-,Store terminal marker from retail value register,
 game_161520,func_1513A594,0x030,0x8FAF0018,0x8FA20018,-,-,Reload wrapper object through retail pointer register,
 game_161520,func_1513A594,0x038,0x8DE001D4,0x8C4F01D4,-,-,Load retained field through retail pointer register,0x11E00001
 game_161520,func_1513A594,0x03C,0x03E00008,0x00000000,-,-,Restore redundant branch delay slot before return,0x03E00008
@@ -2231,17 +2224,6 @@ generated_124260,func_150F739C,0x024,0x00027080,0x00107080,-,-,Index the first s
 generated_124260,func_150F739C,0x044,0x320200FF,0x321800FF,-,-,Canonicalize the incremented byte index through retail's t8 lifetime,,,false
 generated_124260,func_150F739C,0x048,0x28410002,0x2B010002,-,-,Test the canonical byte index through retail's t8 lifetime,,,false
 generated_124260,func_150F739C,0x050,0x00408025,0x03008025,-,-,Write the canonical byte index back in the loop delay slot,,,false
-generated_135D00,func_15108BC0,0x00C,0x01C41021,0x008E1021,-,-,Preserve retail's commutative base-plus-offset operand order,,,false
-generated_135D00,func_15108BC0,0x034,0x0003C100,0x3C180000,-,R_MIPS_HI16:D_800C3958,Begin the table-pointer load before the mode branch,,,false
-generated_135D00,func_15108BC0,0x038,0x15E10008,0x15E10009,-,-,Retarget the mode branch across retail's explicit return delay slot,,,false
-generated_135D00,func_15108BC0,0x03C,0x3C190000,0x0003C900,R_MIPS_HI16:D_800C3958,-,Scale the table index in the mode-branch delay slot,,,false
-generated_135D00,func_15108BC0,0x040,0x8F390000,0x8F180000,R_MIPS_LO16:D_800C3958,R_MIPS_LO16:D_800C3958,Complete the table-pointer load through retail's t8 lifetime,,,false
-generated_135D00,func_15108BC0,0x044,0x0303C021,0x0323C821,-,-,Accumulate the table index through retail's t9 lifetime,,,false
-generated_135D00,func_15108BC0,0x048,0x0018C080,0x0019C880,-,-,Scale the accumulated table index through retail's t9 lifetime,,,false
-generated_135D00,func_15108BC0,0x04C,0x03194021,0x03192021,-,-,Form the table entry address through retail's a0 lifetime,,,false
-generated_135D00,func_15108BC0,0x050,0xC5060004,0xC4860004,-,-,Load the selected value through retail's a0 lifetime,,,false
-generated_135D00,func_15108BC0,0x054,0x03E00008,0xE4460010,-,-,Store the selected value before retail's explicit return,,,false
-generated_135D00,func_15108BC0,0x058,0xE4460010,0x03E00008,-,-,Restore retail's explicit table-path return,0x00000000,-,false
 generated_1B7EC0,func_1518AB60,0x050,0x93A40027,0x93B90027,-,-,Preserve retail selector reload register allocation,,,false
 generated_1B7EC0,func_1518AB60,0x05C,0xA064001C,0xA079001C,-,-,Preserve retail selector store register allocation,,,false
 generated_C1D70,func_15095060,0x004,0x3C0E0000,0x3C030000,R_MIPS_HI16:D_800D2C90,R_MIPS_HI16:D_800D2C90,Publish the descriptor through retail's v1 lifetime,,,false
@@ -23611,7 +23593,6 @@ generated_1E34C0,func_151B6254,0x008,0x3C010000,0xC4220000,R_MIPS_HI16:D_800AA45
 generated_1E34C0,func_151B6254,0x00C,0xC4220000,0xAFBF0014,R_MIPS_LO16:D_800AA454,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x0A4,0x0C000000,0xE4820018,R_MIPS_26:func_15133894,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x0A8,0xE4820018,0x0C000000,-,R_MIPS_26:func_15133894,Preserve retail save and global-load schedule plus pre-call output store and nop,0x00000000,-,false
-generated_135D00,func_15108AB4,0x02C,0x01C48021,0x008E8021,-,-,Preserve retail operand order for commutative unsigned owner-address addition,,,false
 generated_124920,func_150F9950,0x060,0x8FB8002C,0x8FA8002C,-,-,Normalize one closed descriptor-index matrix-address register allocation cycle,,,false
 generated_124920,func_150F9950,0x06C,0x93190002,0x91090002,-,-,Normalize one closed descriptor-index matrix-address register allocation cycle,,,false
 generated_124920,func_150F9950,0x070,0x8CEA01D4,0x8CF901D4,-,-,Normalize one closed descriptor-index matrix-address register allocation cycle,,,false
@@ -24026,7 +24007,6 @@ generated_49D30,func_1501DE18,0x080,0x26730000,0x00008825,R_MIPS_LO16:D_800C3E78
 generated_E4070,func_150B76BC,0x034,0x240E0001,0x3C01432A,-,-,Rotate independent AT float constant and T6/T7 descriptor constant setup,,,false
 generated_E4070,func_150B76BC,0x038,0x240F0058,0x240E0001,-,-,Rotate independent AT float constant and T6/T7 descriptor constant setup,,,false
 generated_E4070,func_150B76BC,0x03C,0x3C01432A,0x240F0058,-,-,Rotate independent AT float constant and T6/T7 descriptor constant setup,,,false
-generated_135D00,func_15108C38,0x034,0x01D18021,0x022E8021,-,-,Preserve retail commutative owner-offset ADDU operand order,,,false
 generated_203E20,func_151D7000,0x4c,0x5020000B,0x1020000A,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
 generated_203E20,func_151D7000,0x50,0x00C02025,0x00000000,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
 generated_203E20,func_151D7000,0x58,0x01040019,0x00880019,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
