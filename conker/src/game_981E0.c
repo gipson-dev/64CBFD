@@ -4056,6 +4056,8 @@ void func_15074E04(s32 arg0, s32 arg1, s32 arg2) {
     func_1518D1C0((void *)arg1, 0xB, 0, 1, 0xFF, 0, &D_80099C1C);
 }
 
+void func_15194794(struct127 *owner, struct127 *source, void *unusedContext);
+
 void func_15074E80(struct127 *arg0, struct127 *arg1, s32 arg2) {
     s8 sp1F = 0;
     func_15194794(arg0, arg1, &sp1F);

@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor trail effect matches without guards - 2026-12-24
+
+[Note 4081](WORKING_NOTES/4081-game-actor-trail-effect-20261224.md) records the recovered callback signature and two guards removed from `func_15194794`. The guard-free count is 4,261 of 5,915 (72.04%). Reaching 75% requires 176 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Record preset switches match without guards - 2026-12-24
 
 [Note 4080](WORKING_NOTES/4080-game-preset-switches-20261224.md) records four guards removed from `func_1518FDC4` and `func_1519003C` by grouping the two preset functions before the effect descriptor. The guard-free count is 4,260 of 5,915 (72.02%). Reaching 75% requires 177 more. All 5,915 linked functions and the complete US ROM remain byte-exact.

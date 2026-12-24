@@ -2371,8 +2371,6 @@ generated_1A7260,func_1517A9A8,0x034,0x0006C200,0xAFA80020,-,-,Store the final c
 generated_1A7260,func_1517A9A8,0x038,0x03003025,0xAFB9001C,-,-,Store the penultimate constant in retail's argument schedule,,,false
 generated_1A7260,func_1517A9A8,0x03C,0xAFA80020,0x03003025,-,-,Move the shifted selector into retail's third argument register,,,false
 generated_1A7260,func_1517A9A8,0x040,0xAFB9001C,0x27A70034,-,-,Form the output-record address at retail's fourth argument point,,,false
-generated_1C1150,func_15194794,0x04C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82BC_game,Retarget the dispatch table to retail's retained table ownership,,,false
-generated_1C1150,func_15194794,0x054,0x8C2E003C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82BC_game,Load the dispatch target from retail's retained table ownership,,,false
 generated_215960,func_151EC178,0x020,0x1420000F,0x14200010,-,-,Retarget the timer gate across retail's retained alpha merge,,,false
 generated_215960,func_151EC178,0x028,0x000240C0,0x000270C0,-,-,Keep the scaled alpha in retail's temporary register,,,false
 generated_215960,func_151EC178,0x02C,0x29010100,0x29C10100,-,-,Test retail's scaled-alpha temporary,,,false
@@ -38953,7 +38951,7 @@ generated_1C1150,func_151945CC,0x054,0xE7B200A8,0xC604001C,-,-,Normalize the red
 generated_1C1150,func_151945CC,0x058,0xC604001C,0xE7A400AC,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
 generated_1C1150,func_151945CC,0x060,0xE7A400AC,0x02002825,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
 generated_1C1150,func_15194810,0x03C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82D0,Retarget the compact actor-kind table to its retained retail GameData owner,,,false
-generated_1C1150,func_15194810,0x044,0x8C2E0050,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82D0,Retarget the compact actor-kind table to its retained retail GameData owner,,,false
+generated_1C1150,func_15194810,0x044,0x8C2E003C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82D0,Retarget the compact actor-kind table to its retained retail GameData owner,,,false
 generated_1C1150,func_15194810,0x064,0x27A4002C,0x46083280,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
 generated_1C1150,func_15194810,0x068,0x46083280,0xE7AA00A0,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
 generated_1C1150,func_15194810,0x06C,0xE7AA00A0,0xC4B0001C,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
@@ -91981,12 +91979,12 @@ generated_1D2B10,func_151A5D58,0x19C,0x8FB80050,0x8FB80048,-,-,Move paired regio
 generated_1D2B10,func_151A5D58,0x1A0,0x8FAB0054,0x8FAB004C,-,-,Move paired region burst random draws to retail stack slots,,,false
 generated_1C1150,func_15194BF0,0x02C,0x10200053,0x10200054,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x034,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194BF0,0x03C,0x8C2F0064,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
+generated_1C1150,func_15194BF0,0x03C,0x8C2F0050,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82F0_game,Bind actor reaction switch to the retained GameData table,,,false
 generated_1C1150,func_15194BF0,0x054,0x50410030,0x50410031,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x05C,0x10000048,0x10000049,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x068,0x10200044,0x10200045,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x070,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
-generated_1C1150,func_15194BF0,0x078,0x8C3801D8,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
+generated_1C1150,func_15194BF0,0x078,0x8C3801C4,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A8464_game,Bind actor reaction switch to the retained GameData table,,,false
 generated_1C1150,func_15194BF0,0x0D0,0x1080002A,0x1080002B,-,-,Adjust reaction branch over the retail return delay slot,,,false
 generated_1C1150,func_15194BF0,0x0FC,0x016C1021,0x8FAE002C,-,-,Schedule independent actor reload and linked slot address,,,false
 generated_1C1150,func_15194BF0,0x100,0x8FAE002C,0x016C1021,-,-,Schedule independent actor reload and linked slot address,,,false
@@ -91994,10 +91992,10 @@ generated_1C1150,func_15194BF0,0x10C,0x1000001B,0xA1C00065,-,-,Restore actor unl
 generated_1C1150,func_15194BF0,0x110,0xA1C00065,0x1000001C,-,-,Restore actor unlink before branch and saved return address load in delay slot,0x8FBF0024,-,false
 generated_1C1150,func_15194FF4,0x040,0x10200065,0x10200066,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x050,0x8C2E0234,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
+generated_1C1150,func_15194FF4,0x050,0x8C2E0220,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A84C0_game,Bind preset selection to retained GameData table,,,false
 generated_1C1150,func_15194FF4,0x060,0x1020005D,0x1020005E,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x068,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
-generated_1C1150,func_15194FF4,0x070,0x8C2F041C,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
+generated_1C1150,func_15194FF4,0x070,0x8C2F0408,0x8C2F0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A86A8_game,Bind preset selection to retained GameData table,,,false
 generated_1C1150,func_15194FF4,0x08C,0x13000047,0x13000048,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x174,0x10400018,0x10400019,-,-,Adjust preset branch over retail return delay slot,,,false
 generated_1C1150,func_15194FF4,0x17C,0x11400016,0x11400017,-,-,Adjust preset branch over retail return delay slot,,,false

@@ -64,7 +64,7 @@ RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
-                          $(SRC_DIR)/game/owner_mode.c
+                          $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
@@ -286,6 +286,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_61490.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: RETAIL_RODATA_SYMBOL := jtbl_800997A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_AEB40.c.o: RETAIL_RODATA_SYMBOL := D_8009CC30
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BFCB0.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A8160_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1C1150.c.o: private RETAIL_LITERAL_UNITS := actor_trail_effect
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1C1150.c.o: private RETAIL_LITERAL_actor_trail_effect := jtbl_800A82BC_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1C1150.c.o: $(SRC_DIR)/game/actor_trail_effect.c include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1C1150.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A8258_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DC6B0.c.o: RETAIL_RODATA_SYMBOL := D_8009F7B8
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DDB60.c.o: RETAIL_RODATA_SYMBOL := D_8009F874
