@@ -73,7 +73,105 @@ def dispatch(cpu, pc, command):
             cpu.mem_read(0xD1890, 4) == command[1:], ("dispatch", pc))
 
 
+def skip_operands(image):
+    # Direct calls load a0 in their delay slot. B6 calls A1 after replacing
+    # operand 2, which leaves the first operand (the skip) intact.
+    handlers = struct.unpack_from(">247I", image, 0x2275E0 + 0x86730 - 0x82B20)
+    require(handlers[8] == 0x15075DE8 and handlers[0xB6] == 0x150798F8, "handler table")
+    code = image[0x2D4B0:0x2275E0]
+    jumps = []
+    for i, (word,) in enumerate(struct.iter_unpack(">I", code)):
+        if word >> 26 in (2, 3):
+            jumps.append((0x15000000 + i*4, 0x10000000 | ((word & 0x3FFFFFF) << 2)))
+    args = {}
+    for pc, dest in jumps:
+        if dest != 0x15075400:
+            continue
+        handler = max(entry for entry in handlers if entry <= pc)
+        opcode = handlers.index(handler)
+        delay, = struct.unpack_from(">I", code, pc - 0x15000000 + 4)
+        operand = delay - 0x90841890 + 1
+        require(operand in (1, 2, 4), (pc, delay))
+        require(args.setdefault(opcode, operand) == operand, opcode)
+    targets = {handlers[op] for op in args} | {handlers[0xB6]}
+    require([(pc, dst) for pc, dst in jumps if dst in targets] ==
+            [(0x15079910, handlers[0xA1])], "skip wrappers")
+    args[0xB6] = args[0xA1]
+    require(len(args) == 32, args)
+    return args
+
+
+def walk(cpu, identity, data, table, entries, args, counts, fallthrough_only=False):
+    # All named lookups are roots. Retrying a command adds no new position.
+    # Explore both sides of every conditional skip regardless of actor state.
+    base = 0x80150000
+    pending = list(entries.values())
+    # A lookup targeting the executing actor can also be followed by the
+    # dispatcher's five-byte advance (e.g. fields 4 and 5 of command C0).
+    if not fallthrough_only:
+        pending.extend(offset + 5 for offset in entries.values())
+    seen = set()
+    while pending:
+        pc = pending.pop()
+        if not fallthrough_only:
+            require(pc < table, (identity, pc, "cursor beyond scripts"))
+        if pc in seen or pc >= table:
+            continue
+        seen.add(pc)
+        op = data[pc]
+        if op >= 0xF7:
+            pending.append(pc+1)
+            continue
+        if op != 8 or fallthrough_only:
+            pending.append(pc+5)
+        if fallthrough_only or (op != 8 and op not in args):
+            continue
+        cpu.mem_write(0x110218, struct.pack(">I", base + pc))
+        cpu.mem_write(0xD1890, data[pc+1:pc+5])
+        if op == 8:
+            # A zero operand reuses the current ID. All IDs were already
+            # checked individually by check_lookup and seeded above.
+            current = next(iter(entries))
+            cpu.mem_write(0x110232, bytes([current]))
+            script_id = data[pc+2] or current
+            expected = base + entries[script_id] if script_id in entries else 0x8009A120
+            require(script_id in entries or script_id in (1, 250), (identity, pc, script_id))
+            entry = 0x15075DE8
+            counts["restart"] += 1
+        else:
+            step = data[pc+args[op]]
+            cpu.reg_write(UC_MIPS_REG_0 + 4, step)
+            entry = 0x15075400
+            if step < 247:
+                expected = base + pc + 5*(step+1)
+                counts["numeric"] += 1
+            else:
+                pos = pc
+                for _ in range(100):
+                    require(pos < table, (identity, pos))
+                    byte = data[pos]
+                    pos += 1 if byte >= 247 else 5
+                    if byte == step:
+                        break
+                else:
+                    raise ValueError((identity, pc, step))
+                expected = base + pos
+                counts["label"] += 1
+        cpu.reg_write(UC_MIPS_REG_0 + 29, 0x801F0000)
+        cpu.reg_write(UC_MIPS_REG_0 + 31, 0x15000000)
+        cpu.emu_start(entry, 0x15000000, count=5000)
+        require(cpu.reg_read(UC_MIPS_REG_PC) == 0x15000000, (identity, pc))
+        cursor, = struct.unpack(">I", cpu.mem_read(0x110218, 4))
+        require(cursor + 5 == expected, (identity, pc, cursor, expected))
+        if op != 8:
+            pending.append(expected - base)
+    return seen
+
+
 def census(image, bank):
+    args = skip_operands(image)
+    counts = Counter()
+    controls = set()
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
     cpu.mem_map(0, 0x200000)
     cpu.mem_map(0x15000000, 0x200000)
@@ -81,6 +179,9 @@ def census(image, bank):
     cpu.mem_write(0x82B20, image[0x2275E0:0x255880])
     for opcode, handler in [(0x48, 0x1507B578), (0xC0, 0x15079B30)]:
         require(cpu.mem_read(0x86730 + opcode*4, 4) == struct.pack(">I", handler), opcode)
+    for index, (pointer, key) in enumerate([(0x8009A120, 1), (0x8009A120, 250), (0, 0)]):
+        require(struct.unpack(">IB", cpu.mem_read(0x86A88 + 8*index, 5)) == (pointer, key),
+                "fallback directory")
     tables = lookups = hit_tables = records = 0
     boxes, starts, selects, embedded = set(), set(), set(), set()
     fields, operations = Counter(), Counter()
@@ -134,6 +235,21 @@ def census(image, bank):
                         dispatch(cpu, pc, data[pc:pc+5])
                         embedded.add((identity, pos, data[pc]))
                 pc += size
+        # Scan every byte independently of the linear decoding above.
+        if offsets:
+            suspect = {p for p in range(offsets[0], table)
+                       if data[p] == 0xC0 and not 1 <= data[p+3] <= 11 and data[p+4] <= 6}
+            if suspect:
+                counts["operands"] += len(suspect)
+                seen = walk(cpu, identity, data, table, entries, args, counts)
+                counts["positions"] += len(seen)
+                require(not seen & suspect, (identity, seen & suspect))
+                if identity in (57, 71):
+                    control = walk(cpu, identity, data, table, entries, args, Counter(), True)
+                    controls.update((identity, p) for p in control & suspect)
+    require(counts == {"positions": 2410, "operands": 9, "restart": 298, "label": 297}, counts)
+    require(controls == {(57, 103), (71, 1088)}, controls)
+    print("Cursor coverage", dict(counts), "fallthrough-only control", sorted(controls))
     require((len(bank), tables, lookups, len(starts)) == (152, 119, 1076, 1054), "script census")
     require((hit_tables, records, boxes) == (49, 191, BOXES), "hit census")
     require(selects == {(96, 260, 1)}, selects)

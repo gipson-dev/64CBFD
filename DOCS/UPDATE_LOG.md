@@ -1,5 +1,9 @@
 # Update Log
 
+## Script cursor paths - 2026-12-24
+
+[Note 4103](WORKING_NOTES/4103-script-cursors-20261224.md) checks 2,410 cursor positions across nine actor resources. The modeled jumps avoid all nine embedded counter operands. Keep the stack fallback checks for the private func_15079B30 candidate.
+
 ## Actor scripts and box hit coordinates - 2026-12-24
 
 [Note 4102](WORKING_NOTES/4102-actor-resources-20261224.md) documents why func_1505C7D8 stays in assembly. Two Game frame reviews remain.
