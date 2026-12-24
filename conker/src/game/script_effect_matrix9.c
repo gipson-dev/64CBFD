@@ -1,0 +1,108 @@
+#include <ultra64.h>
+#include "game/script_effect_preset.h"
+
+extern struct127 *D_800D154C;
+extern f32 D_80099EBC;
+extern f32 D_80099EC0, D_80099EC4, D_80099EC8, D_80099ECC, D_80099ED0;
+extern f32 D_80099ED4, D_80099ED8, D_80099EDC, D_80099EE0, D_80099EE4;
+extern f32 D_80099EE8, D_80099EEC, D_80099EF0, D_80099EF4, D_80099EF8;
+extern f32 D_80099EFC, D_80099F00, D_80099F04, D_80099F08, D_80099F0C;
+extern f32 D_80099F10, D_80099F14, D_80099F18, D_80099F1C, D_80099F20;
+extern f32 D_80099F24, D_80099F28;
+
+/* Script command 73 attaches the paired effect to matrix 9. */
+void func_15070898(s32 unusedOpcode) {
+    ScriptEffectPreset preset;
+
+    preset.owner = D_800D154C;
+    preset.ownerId = D_800D154C->unique_id;
+    preset.matrixIndex = 9;
+    preset.localPoint[0] = D_80099EBC;
+    preset.localPoint[1] = D_80099EC0;
+    preset.localPoint[2] = 33.4733963f;
+    preset.localEnd[0] = -8.83799744f;
+    preset.localEnd[1] = -159.75f;
+    preset.localEnd[2] = 33.4733963f;
+    preset.field24[0] = D_80099EC4;
+    preset.field24[1] = D_80099EC8;
+    preset.field24[2] = 312.0f;
+    preset.field40[0] = D_80099ECC;
+    preset.field24[3] = D_80099ED0;
+    preset.field24[4] = 5.0f;
+    preset.initialValue = 180;
+    preset.field40[1] = -232.0f;
+    preset.field40[2] = D_80099ED4;
+    preset.setupIndex = -1;
+    preset.field39 = 1;
+    preset.field3A = -1;
+    preset.soundIndex = -1;
+    preset.field3C = -1;
+    preset.field3D = -1;
+    preset.field4C = -1;
+    preset.count = 15;
+    preset.flags = 17;
+    preset.childA = 60;
+    preset.childB = 255;
+    preset.childC = 235;
+    preset.childD = 82;
+    preset.first.field58[0] = D_80099ED8;
+    preset.first.field58[1] = D_80099EDC;
+    preset.first.field60[0] = 25;
+    preset.first.field60[1] = 10;
+    preset.first.field64[0] = D_80099EE0;
+    preset.first.field64[2] = D_80099EE4;
+    preset.first.field64[1] = D_80099EE8;
+    preset.first.field64[3] = D_80099EEC;
+    preset.first.field64[4] = D_80099EF0;
+    preset.first.field64[5] = D_80099EF4;
+    preset.first.field64[6] = 0.125f;
+    preset.first.field64[7] = D_80099EF8;
+    preset.first.field64[8] = D_80099EFC;
+    preset.first.field64[9] = D_80099F00;
+    preset.first.field8C[0] = 12;
+    preset.first.field8C[1] = 21;
+    preset.first.field90 = D_80099F04;
+    preset.first.field94[0] = 80;
+    preset.first.field94[1] = 80;
+    preset.first.field98 = D_80099F08;
+    preset.second.field9C[0] = -8.83799744f;
+    preset.second.field9C[1] = -159.75f;
+    preset.second.field9C[2] = 33.4733963f;
+    preset.second.field9C[3] = 0.3f;
+    preset.second.field9C[4] = D_80099F0C;
+    preset.second.fieldB0[0] = 4;
+    preset.second.fieldB0[1] = 2;
+    preset.second.fieldB8[0] = 26;
+    preset.second.fieldB8[1] = 16;
+    preset.second.fieldBC[0] = 6.0f;
+    /* Keep this 5.0 separate from the header constant in IDO. */
+    preset.second.fieldBC[1] = 5.0;
+    preset.second.fieldBC[2] = 0.3f;
+    preset.second.fieldBC[3] = 0.3f;
+    preset.second.fieldBC[4] = 50.0f;
+    preset.second.fieldBC[5] = 0.0f;
+    preset.second.fieldBC[6] = D_80099F10;
+    preset.second.fieldD8[0] = 80;
+    preset.second.fieldD8[1] = 120;
+    preset.second.fieldD8[2] = 15;
+    preset.second.fieldD8[3] = 17;
+    preset.third.fieldE0[0] = -8.83799744f;
+    preset.third.fieldE0[1] = -159.75f;
+    preset.third.fieldE0[2] = 33.4733963f;
+    preset.third.fieldE0[3] = D_80099F14;
+    preset.third.fieldE0[4] = D_80099F18;
+    preset.third.fieldF4[0] = 30;
+    preset.third.fieldF4[1] = 15;
+    preset.third.fieldF4[2] = 80;
+    preset.third.fieldF4[3] = 80;
+    preset.third.fieldFC[0] = 140.0f;
+    preset.third.fieldFC[1] = 182.0f;
+    preset.third.fieldFC[2] = D_80099F1C;
+    preset.third.fieldFC[3] = D_80099F20;
+    preset.third.fieldFC[4] = 42.0f;
+    preset.third.fieldFC[5] = D_80099F24;
+    preset.third.fieldFC[6] = D_80099F28;
+    preset.third.field118[0] = 10;
+    preset.third.field118[1] = 25;
+    func_151994B8(0, &preset, 255, 0);
+}

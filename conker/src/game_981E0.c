@@ -1,6 +1,7 @@
 #include <ultra64.h>
 
 #include "functions.h"
+#include "game/script_effect_preset.h"
 /* This owner consumes the complete three-float constant, while the shared
  * legacy declaration names only its first component. Keep the view local. */
 #define D_800A5480 D_800A5480_legacyScalarDeclaration981E0
@@ -1823,44 +1824,6 @@ void func_1506F14C(s32 arg0) {
 void func_1506F17C(s32 arg0) {
     func_150AEEB0((u8 *)D_800D154C, 0xFF);
 }
-/* The script presets use the 0x11C-byte input layout consumed by func_151994B8.
- * Keep the two local points and the three parameter blocks in descriptor order. */
-typedef struct {
-    s32 count;
-    struct127 *owner;
-    u8 ownerId, matrixIndex, pad0A[2];
-    f32 localPoint[3], localEnd[3];
-    f32 field24[5];
-    s8 setupIndex, field39, field3A, soundIndex, field3C, field3D;
-    u8 initialValue, pad3F;
-    f32 field40[3];
-    s8 field4C;
-    u8 pad4D[3], childA, childB, childC, childD, flags, pad55[3];
-    struct {
-        f32 field58[2];
-        s16 field60[2];
-        f32 field64[10];
-        s16 field8C[2];
-        f32 field90;
-        u8 field94[2], pad96[2];
-        f32 field98;
-    } first;
-    struct {
-        f32 field9C[5];
-        s32 fieldB0[2];
-        s16 fieldB8[2];
-        f32 fieldBC[7];
-        s16 fieldD8[4];
-    } second;
-    struct {
-        f32 fieldE0[5];
-        s16 fieldF4[4];
-        f32 fieldFC[7];
-        s16 field118[2];
-    } third;
-} ScriptEffectPreset;
-
-u8 *func_151994B8(s32, void *, u8, s32);
 extern f32 D_80099DAC, D_80099DB0, D_80099DB4, D_80099DB8, D_80099DBC;
 extern f32 D_80099DC0, D_80099DC4, D_80099DC8, D_80099DCC, D_80099DD0;
 extern f32 D_80099DD4, D_80099DD8, D_80099DDC, D_80099DE0, D_80099DE4;
@@ -1966,108 +1929,7 @@ void func_1506F1A8(s32 unusedOpcode) {
 void func_1506F524(s32 arg0) {
     func_15197A7C(D_800D154C);
 }
-extern f32 D_80099E2C, D_80099E30, D_80099E34;
-extern f32 D_80099E38, D_80099E3C, D_80099E40, D_80099E44, D_80099E48;
-extern f32 D_80099E4C, D_80099E50, D_80099E54, D_80099E58, D_80099E5C;
-extern f32 D_80099E60, D_80099E64, D_80099E68, D_80099E6C, D_80099E70;
-extern f32 D_80099E74, D_80099E78, D_80099E7C, D_80099E80, D_80099E84;
-extern f32 D_80099E88, D_80099E8C, D_80099E90, D_80099E94;
 
-/* Script command 12 attaches the paired effect to matrix 13. */
-void func_1506F54C(s32 unusedOpcode) {
-    ScriptEffectPreset preset;
-
-    preset.owner = D_800D154C;
-    preset.ownerId = D_800D154C->unique_id;
-    preset.matrixIndex = 13;
-    preset.localPoint[0] = 22.0f;
-    preset.localPoint[1] = 22.0f;
-    preset.localPoint[2] = 165.0f;
-    preset.localEnd[0] = 22.0f;
-    preset.localEnd[1] = 22.0f;
-    preset.localEnd[2] = 193.0f;
-    preset.field24[0] = D_80099E2C;
-    preset.field24[1] = D_80099E30;
-    preset.field24[2] = 370.0f;
-    preset.field40[0] = D_80099E34;
-    preset.field24[3] = D_80099E38;
-    preset.field24[4] = D_80099E3C;
-    preset.initialValue = 159;
-    preset.field40[1] = -191.0f;
-    preset.field40[2] = D_80099E40;
-    preset.setupIndex = 0;
-    preset.field39 = -1;
-    preset.field3A = 0;
-    preset.soundIndex = 0;
-    preset.field3C = 0;
-    preset.field3D = 0;
-    preset.field4C = -1;
-    preset.count = 15;
-    preset.flags = 1;
-    preset.childA = 60;
-    preset.childB = 255;
-    preset.childC = 235;
-    preset.childD = 82;
-    preset.first.field58[0] = D_80099E44;
-    preset.first.field58[1] = D_80099E48;
-    preset.first.field60[0] = 35;
-    preset.first.field60[1] = 10;
-    preset.first.field64[0] = D_80099E4C;
-    preset.first.field64[2] = D_80099E50;
-    preset.first.field64[1] = D_80099E54;
-    preset.first.field64[3] = D_80099E58;
-    preset.first.field64[4] = D_80099E5C;
-    preset.first.field64[5] = D_80099E60;
-    preset.first.field64[6] = 0.0f;
-    preset.first.field64[7] = D_80099E64;
-    preset.first.field64[8] = D_80099E68;
-    preset.first.field64[9] = D_80099E6C;
-    preset.first.field8C[0] = 15;
-    preset.first.field8C[1] = 17;
-    preset.first.field90 = D_80099E70;
-    preset.first.field94[0] = 80;
-    preset.first.field94[1] = 80;
-    preset.first.field98 = D_80099E74;
-    preset.second.field9C[0] = 22.0f;
-    preset.second.field9C[1] = 58.0f;
-    preset.second.field9C[2] = 212.0f;
-    preset.second.field9C[3] = 0.2f;
-    preset.second.field9C[4] = D_80099E78;
-    preset.second.fieldB0[0] = 3;
-    preset.second.fieldB0[1] = 2;
-    preset.second.fieldB8[0] = 25;
-    preset.second.fieldB8[1] = 10;
-    preset.second.fieldBC[0] = 6.0f;
-    preset.second.fieldBC[1] = 10.0f;
-    preset.second.fieldBC[2] = D_80099E7C;
-    preset.second.fieldBC[3] = 0.2f;
-    preset.second.fieldBC[4] = 37.0f;
-    preset.second.fieldBC[5] = D_80099E80;
-    preset.second.fieldBC[6] = D_80099E84;
-    preset.second.fieldD8[0] = 80;
-    preset.second.fieldD8[1] = 80;
-    preset.second.fieldD8[2] = 15;
-    preset.second.fieldD8[3] = 17;
-    preset.third.fieldE0[0] = 22.0f;
-    preset.third.fieldE0[1] = 130.0f;
-    preset.third.fieldE0[2] = 306.0f;
-    preset.third.fieldE0[3] = D_80099E88;
-    preset.third.fieldE0[4] = D_80099E8C;
-    preset.third.fieldF4[0] = 35;
-    preset.third.fieldF4[1] = 15;
-    preset.third.fieldF4[2] = 80;
-    preset.third.fieldF4[3] = 100;
-    preset.third.fieldFC[0] = 198.0f;
-    preset.third.fieldFC[1] = 102.0f;
-    preset.third.fieldFC[2] = 0.040000003f;
-    preset.third.fieldFC[3] = 0.040000003f;
-    preset.third.fieldFC[4] = 89.0f;
-    preset.third.fieldFC[5] = D_80099E90;
-    preset.third.fieldFC[6] = D_80099E94;
-    preset.third.field118[0] = 15;
-    preset.third.field118[1] = 17;
-    func_151994B8(0, &preset, 255, 0);
-}
 void func_1506F8C0(s32 arg0) {
     func_1519EF70(D_800D154C, 0, 0);
 }
@@ -2385,110 +2247,7 @@ void func_15070830(s32 arg0) {
 void func_15070860(s32 arg0) {
     func_150FE49C(D_800D154C, 0xFF, 1, 0, 0);
 }
-extern f32 D_80099EBC;
-extern f32 D_80099EC0, D_80099EC4, D_80099EC8, D_80099ECC, D_80099ED0;
-extern f32 D_80099ED4, D_80099ED8, D_80099EDC, D_80099EE0, D_80099EE4;
-extern f32 D_80099EE8, D_80099EEC, D_80099EF0, D_80099EF4, D_80099EF8;
-extern f32 D_80099EFC, D_80099F00, D_80099F04, D_80099F08, D_80099F0C;
-extern f32 D_80099F10, D_80099F14, D_80099F18, D_80099F1C, D_80099F20;
-extern f32 D_80099F24, D_80099F28;
 
-/* Script command 73 attaches the paired effect to matrix 9. */
-void func_15070898(s32 unusedOpcode) {
-    ScriptEffectPreset preset;
-
-    preset.owner = D_800D154C;
-    preset.ownerId = D_800D154C->unique_id;
-    preset.matrixIndex = 9;
-    preset.localPoint[0] = D_80099EBC;
-    preset.localPoint[1] = D_80099EC0;
-    preset.localPoint[2] = 33.4733963f;
-    preset.localEnd[0] = -8.83799744f;
-    preset.localEnd[1] = -159.75f;
-    preset.localEnd[2] = 33.4733963f;
-    preset.field24[0] = D_80099EC4;
-    preset.field24[1] = D_80099EC8;
-    preset.field24[2] = 312.0f;
-    preset.field40[0] = D_80099ECC;
-    preset.field24[3] = D_80099ED0;
-    preset.field24[4] = 5.0f;
-    preset.initialValue = 180;
-    preset.field40[1] = -232.0f;
-    preset.field40[2] = D_80099ED4;
-    preset.setupIndex = -1;
-    preset.field39 = 1;
-    preset.field3A = -1;
-    preset.soundIndex = -1;
-    preset.field3C = -1;
-    preset.field3D = -1;
-    preset.field4C = -1;
-    preset.count = 15;
-    preset.flags = 17;
-    preset.childA = 60;
-    preset.childB = 255;
-    preset.childC = 235;
-    preset.childD = 82;
-    preset.first.field58[0] = D_80099ED8;
-    preset.first.field58[1] = D_80099EDC;
-    preset.first.field60[0] = 25;
-    preset.first.field60[1] = 10;
-    preset.first.field64[0] = D_80099EE0;
-    preset.first.field64[2] = D_80099EE4;
-    preset.first.field64[1] = D_80099EE8;
-    preset.first.field64[3] = D_80099EEC;
-    preset.first.field64[4] = D_80099EF0;
-    preset.first.field64[5] = D_80099EF4;
-    preset.first.field64[6] = 0.125f;
-    preset.first.field64[7] = D_80099EF8;
-    preset.first.field64[8] = D_80099EFC;
-    preset.first.field64[9] = D_80099F00;
-    preset.first.field8C[0] = 12;
-    preset.first.field8C[1] = 21;
-    preset.first.field90 = D_80099F04;
-    preset.first.field94[0] = 80;
-    preset.first.field94[1] = 80;
-    preset.first.field98 = D_80099F08;
-    preset.second.field9C[0] = -8.83799744f;
-    preset.second.field9C[1] = -159.75f;
-    preset.second.field9C[2] = 33.4733963f;
-    preset.second.field9C[3] = 0.3f;
-    preset.second.field9C[4] = D_80099F0C;
-    preset.second.fieldB0[0] = 4;
-    preset.second.fieldB0[1] = 2;
-    preset.second.fieldB8[0] = 26;
-    preset.second.fieldB8[1] = 16;
-    preset.second.fieldBC[0] = 6.0f;
-    /* Keep this 5.0 separate from the header constant in IDO. */
-    preset.second.fieldBC[1] = 5.0;
-    preset.second.fieldBC[2] = 0.3f;
-    preset.second.fieldBC[3] = 0.3f;
-    preset.second.fieldBC[4] = 50.0f;
-    preset.second.fieldBC[5] = 0.0f;
-    preset.second.fieldBC[6] = D_80099F10;
-    preset.second.fieldD8[0] = 80;
-    preset.second.fieldD8[1] = 120;
-    preset.second.fieldD8[2] = 15;
-    preset.second.fieldD8[3] = 17;
-    preset.third.fieldE0[0] = -8.83799744f;
-    preset.third.fieldE0[1] = -159.75f;
-    preset.third.fieldE0[2] = 33.4733963f;
-    preset.third.fieldE0[3] = D_80099F14;
-    preset.third.fieldE0[4] = D_80099F18;
-    preset.third.fieldF4[0] = 30;
-    preset.third.fieldF4[1] = 15;
-    preset.third.fieldF4[2] = 80;
-    preset.third.fieldF4[3] = 80;
-    preset.third.fieldFC[0] = 140.0f;
-    preset.third.fieldFC[1] = 182.0f;
-    preset.third.fieldFC[2] = D_80099F1C;
-    preset.third.fieldFC[3] = D_80099F20;
-    preset.third.fieldFC[4] = 42.0f;
-    preset.third.fieldFC[5] = D_80099F24;
-    preset.third.fieldFC[6] = D_80099F28;
-    preset.third.field118[0] = 10;
-    preset.third.field118[1] = 25;
-    func_151994B8(0, &preset, 255, 0);
-}
 void func_15070C18(s32 arg0) {
     func_15199834(D_800D154C);
 }

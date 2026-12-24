@@ -1,5 +1,9 @@
 # Working Notes
 
+## Script effect presets match without guards - 2026-12-24
+
+[Note 4087](WORKING_NOTES/4087-game-script-effect-presets-20261224.md) records twelve guards removed from `func_1506F54C` and `func_15070898`. The guard-free count is 4,268 of 5,915 (72.16%). Reaching 75% requires 169 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Marker tint matches without guards - 2026-12-24
 
 [Note 4086](WORKING_NOTES/4086-game-marker-tint-20261224.md) records both guards removed from `func_151CBC60`. The guard-free count is 4,266 of 5,915 (72.12%). Reaching 75% requires 171 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
