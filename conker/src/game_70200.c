@@ -473,7 +473,7 @@ s32 func_15043CA4(struct105 *queue, u8 *output, s32 capacity) {
     s32 messageLength;
 
     messageLength = 0;
-    if (queue->unk8 == queue->unkC) {
+    if (queue->unkC == queue->unk8) {
         return 0;
     }
     cursor = func_15043AC8((u8 *)queue->unk0, queue->unk4, queue->unk8,

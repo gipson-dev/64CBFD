@@ -1,5 +1,9 @@
 # Working Notes
 
+## Seven direct Game matches - 2026-12-24
+
+[Note 4116](WORKING_NOTES/4116-game-guard-batch-20261224.md) removes 42 retail word guards. The guard-free count is 4,307 of 5,919 (72.77%), with 133 remaining to reach 75%. The US ROM is byte-identical.
+
 ## Linked actor-effect identity loads - 2026-12-24
 
 [Note 4115](WORKING_NOTES/4115-linked-effect-20261224.md) documents 36 required and 96 other retained assembly slots. IDO now emits all 91 words of func_151D2C40 directly, removing two guards. The entire US ROM matches.

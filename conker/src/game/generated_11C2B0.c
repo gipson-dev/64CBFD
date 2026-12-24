@@ -781,13 +781,12 @@ void func_150F0280(register u8 *arg0) {
     func_150F02A0(arg0);
 }
 
-// Matched with a base-pointer lifetime and guarded index-register normalization.
-void func_150F02A0(u8 *arg0) {
-    u8 *temp_v0 = *(u8 **)(arg0 + 0x60);
-    u8 *base = *(u8 **)(temp_v0 + 8);
-    u8 index = *(u8 *)(temp_v0 + 0xC);
+/* Clear the indexed word in the slot owner. */
+void func_150F02A0(u8 *actor) {
+    u8 *slot = *(u8 **)(actor + 0x60);
+    u8 *base = *(u8 **)(slot + 8);
 
-    *(s32 *)(base + (index * 4) + 0x12C) = 0;
+    *(s32 *)(base + slot[0xC] * 4 + 0x12C) = 0;
 }
 
 s32 func_150F02C0(s32 arg0) {

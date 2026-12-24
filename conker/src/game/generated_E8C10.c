@@ -839,16 +839,13 @@ s32 func_150BD954(s32 source,s16 index,f32 x,f32 y,f32 z,
 }
 
 
-// Matched with guarded scalar-temporary register normalization.
-s32 func_150BDB3C(u8 *arg0) {
-    u8 *temp_v0 = *(u8 **) (arg0 + 0x98);
-    s32 temp_v1 = *(s16 *) (arg0 + 0x1C);
-    {
-        s32 shifted = temp_v1 << 3;
+/* Lower the byte limit using the signed actor value scaled by eight. */
+s32 func_150BDB3C(u8 *actor) {
+    u8 *state = *(u8 **)(actor + 0x98);
+    s32 scaled = *(s16 *)(actor + 0x1C) * 8;
 
-        if (shifted < *(temp_v0 + 0x1B)) {
-            *(temp_v0 + 0x1B) = shifted;
-        }
+    if (scaled < state[0x1B]) {
+        state[0x1B] = scaled;
     }
     return 1;
 }

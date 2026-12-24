@@ -1071,10 +1071,6 @@ generated_C9EC0,func_1509D054,0x008,0x3C040000,0x3C020000,R_MIPS_HI16:D_800D2FB0
 generated_C9EC0,func_1509D054,0x00C,0x8C840000,0x8C420000,R_MIPS_LO16:D_800D2FB0,R_MIPS_LO16:D_800D2FB0,Load optional pointer into retail return register,
 generated_C9EC0,func_1509D054,0x010,0x50800006,0x50400006,-,-,Test optional pointer in retail return register,
 generated_C9EC0,func_1509D054,0x01C,0x00000000,0x00402025,-,-,Copy optional pointer into call argument delay slot,
-generated_E8C10,func_150BDB3C,0x008,0x904E001B,0x904F001B,-,-,Keep existing byte in retail comparison register,
-generated_E8C10,func_150BDB3C,0x00C,0x000328C0,0x000370C0,-,-,Keep shifted value in retail temporary register,
-generated_E8C10,func_150BDB3C,0x010,0x00AE082A,0x01CF082A,-,-,Compare retail scalar temporaries,
-generated_E8C10,func_150BDB3C,0x01C,0xA045001B,0xA04E001B,-,-,Store shifted value from retail temporary register,
 generated_11FF10,func_150F33B0,0x020,0x9099004F,0x9088004F,-,-,Load set-bit byte into retail temporary register,
 generated_11FF10,func_150F33B0,0x034,0x9099004F,0x9088004F,-,-,Keep unreachable duplicate load in retail temporary register,
 generated_11FF10,func_150F33B0,0x038,0x37280001,0x35090001,-,-,Set flag bit in retail result register,
@@ -1118,10 +1114,6 @@ game_83300,func_15058F24,0x1DC,0xE4880024,0xE4840024,-,-,Store sinking gravity i
 game_83300,func_15058F24,0x1E4,0xE4880024,0xE4840024,-,-,Store sinking gravity after clamping from retail's f4 lifetime,,,false
 game_83300,func_15058F24,0x1F0,0x44812000,0x44815000,-,-,Materialize the terminal-velocity scale through retail's f10 lifetime,,,false
 game_83300,func_15058F24,0x1F8,0x46142082,0x46145082,-,-,Compute terminal velocity through retail's f2 lifetime,,,false
-generated_11C2B0,func_150F02A0,0x004,0x9045000C,0x904E000C,-,-,Load slot index into retail temporary register,
-generated_11C2B0,func_150F02A0,0x00C,0x00057080,0x000E7880,-,-,Scale slot index in retail temporary chain,
-generated_11C2B0,func_150F02A0,0x010,0x006E7821,0x006FC021,-,-,Form slot address in retail temporary register,
-generated_11C2B0,func_150F02A0,0x014,0xADE0012C,0xAF00012C,-,-,Clear slot field through retail address register,
 generated_11C2B0,func_150F1684,0x01C,0x24820018,0x24830018,-,-,Keep the embedded identity pointer in retail v1,
 generated_11C2B0,func_150F1684,0x020,0x8CAF0000,0x8CA20000,-,-,Load the incoming identity word into retail v0,
 generated_11C2B0,func_150F1684,0x024,0x8C580000,0x8C6F0000,-,-,Load the embedded identity word into retail t7,
@@ -9937,12 +9929,6 @@ generated_1D43B0,func_151A787C,0x074,0x00002812,0x0000C812,-,-,Normalize thresho
 generated_1D43B0,func_151A787C,0x078,0xA0850042,0xA0990042,-,-,Normalize threshold intensity updater compiler register allocation and schedule,,,false
 generated_1D43B0,func_151A787C,0x07C,0xA0850041,0xA0990041,-,-,Normalize threshold intensity updater compiler register allocation and schedule,,,false
 generated_1D43B0,func_151A787C,0x080,0xA0850040,0xA0990040,-,-,Normalize threshold intensity updater compiler register allocation and schedule,,,false
-generated_1F4650,func_151CD224,0x018,0x44818000,0x44818000,-,-,Restore mode offset adjuster shared record base,0x24820070,,false
-generated_1F4650,func_151CD224,0x01C,0xC4840088,0xC4440018,-,-,Normalize mode offset adjuster record base allocation,,,false
-generated_1F4650,func_151CD224,0x020,0xC4880090,0xC4480020,-,-,Normalize mode offset adjuster record base allocation,,,false
-generated_1F4650,func_151CD224,0x030,0x9082007D,0x9043000D,-,-,Normalize mode offset adjuster record base and mode allocation,,,false
-generated_1F4650,func_151CD224,0x044,0x14410006,0x14610006,-,-,Normalize mode offset adjuster mode register allocation,,,false
-generated_1F4650,func_151CD224,0x064,0x14410005,0x14610005,-,-,Normalize mode offset adjuster mode register allocation,,,false
 generated_204660,func_151D7538,0x014,0x93A2002B,0x93AE002B,-,-,Normalize event-record matcher selector register allocation,,,false
 generated_204660,func_151D7538,0x018,0x8FA30020,0x8FAB0020,-,-,Normalize event-record matcher object register allocation,,,false
 generated_204660,func_151D7538,0x020,0x14410010,0x15C10011,-,-,Normalize event-record matcher selector branch and inserted-word distance,,,false
@@ -23720,14 +23706,6 @@ game_33990,func_15007360,0x64,0x24690002,0x004B6021,-,-,Normalize closed checksu
 game_33990,func_15007360,0x68,0x004B6021,0x24690002,-,-,Normalize closed checksum loop schedule and equivalent save-block data address,,,false
 game_33990,func_15007360,0x6c,0x0198C821,0x312A0003,-,-,Normalize closed checksum loop schedule and equivalent save-block data address,,,false
 game_33990,func_15007360,0x70,0x312A0003,0x0198C821,-,-,Normalize closed checksum loop schedule and equivalent save-block data address,,,false
-game_BC430,func_1508EF80,0x20,0xC42A0000,0x46062201,R_MIPS_LO16:D_8009DC80,-,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
-game_BC430,func_1508EF80,0x24,0x46062201,0xC4240000,-,R_MIPS_LO16:D_8009DC80,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
-game_BC430,func_1508EF80,0x28,0x460A7502,0xE7A8003C,-,-,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
-game_BC430,func_1508EF80,0x2C,0xE7A8003C,0x46047502,-,-,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
-game_BC430,func_1508EF80,0x30,0xC4B20008,0xC4B00008,-,-,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
-game_BC430,func_1508EF80,0x34,0xC4900008,0xC48A0008,-,-,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
-game_BC430,func_1508EF80,0x3C,0x46128101,0x46105481,-,-,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
-game_BC430,func_1508EF80,0x48,0xE7A40038,0xE7B20038,-,-,Normalize closed XZ pivot rotation opening schedule and volatile-FP allocation,,,false
 generated_1104D0,func_150E35DC,0x030,0x26520000,0x26730000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
 generated_1104D0,func_150E35DC,0x034,0x26730000,0x26940000,R_MIPS_LO16:D_800DD190,R_MIPS_LO16:D_800DD190,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
 generated_1104D0,func_150E35DC,0x038,0x26940000,0x26520000,R_MIPS_LO16:D_800DD190,R_MIPS_LO16:D_800DCE50,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
@@ -23868,8 +23846,6 @@ game_33990,func_1500707C,0x0D8,0x8FB60030,0x8FB6002C,-,-,Normalize closed saved-
 game_33990,func_15007558,0x014,0x24420002,0x24840000,R_MIPS_LO16:D_800BE358,R_MIPS_LO16:D_800E0BFC,Normalize closed payload-pointer displacement and independent address schedule,,,false
 game_33990,func_15007558,0x01C,0x24840000,0x24420000,R_MIPS_LO16:D_800E0BFC,R_MIPS_LO16:D_800BE358,Normalize closed payload-pointer displacement and independent address schedule,,,false
 game_33990,func_15007558,0x034,0xA04EFFFF,0xA04E0001,-,-,Normalize closed payload-pointer displacement and independent address schedule,,,false
-game_70200,func_15043CA4,0x030,0x8E2F000C,0x8E38000C,-,-,Normalize closed empty-queue temporary allocation and symmetric comparison,,,false
-game_70200,func_15043CA4,0x038,0x55EE0004,0x55D80004,-,-,Normalize closed empty-queue temporary allocation and symmetric comparison,,,false
 game_C8950,func_1509B810,0x014,0x8D020008,0x8D030008,-,-,"Normalize closed tail snapshot, loop predicate and final increment temporaries",,,false
 game_C8950,func_1509B810,0x01C,0x00401825,0x00601025,-,-,"Normalize closed tail snapshot, loop predicate and final increment temporaries",,,false
 game_C8950,func_1509B810,0x064,0x00E6C82A,0x00E6082A,-,-,"Normalize closed tail snapshot, loop predicate and final increment temporaries",,,false
@@ -25156,10 +25132,6 @@ game_C8950,func_1509C120,0x0C8,0x11A00008,0x11C00008,-,-,Test the preserved old 
 game_C8950,func_1509C120,0x0CC,0xAC220000,0xAC2D0000,R_MIPS_LO16:D_800D2E4C,R_MIPS_LO16:D_800D2E4C,Install the selected state block through retail's t5 lifetime,,,false
 game_C8950,func_1509C120,0x0D8,0x01A02025,0x01C02025,-,-,Pass the preserved old block to bcopy through retail's t6 lifetime,,,false
 game_C8950,func_1509C120,0x0E8,0x8FA40048,0x8FA40034,-,-,Reload the old block from retail's scalar slot for release,,,false
-generated_F5800,func_150C851C,0x070,0x0013C203,0x00137A03,-,-,Normalize the independent span fixed-point shift register,,,false
-generated_F5800,func_150C851C,0x074,0x00127A03,0x0012C203,-,-,Normalize the independent base fixed-point shift register,,,false
-generated_F5800,func_150C851C,0x078,0x01E09025,0x03009025,-,-,Carry the base through retail's t8 fixed-point lifetime,,,false
-generated_F5800,func_150C851C,0x07C,0x27130032,0x25F30032,-,-,Carry the span through retail's t7 fixed-point lifetime,,,false
 generated_14D110,func_151218C4,0x074,0xA60B084A,0x44800000,-,-,Schedule the shared floating-zero load before the fallback timer store,,,false
 generated_14D110,func_151218C4,0x078,0x44800000,0xA60B084A,-,-,Schedule the fallback timer store after the shared floating-zero load,,,false
 generated_14D110,func_151218C4,0x090,0xE6040374,0x26020740,-,-,Form the shared view-state base before publishing the reset distance,,,false
@@ -25852,20 +25824,6 @@ generated_1B8F40,func_1518C57C,0xC0,0xA7AD00D0,0xA3AC00D8,-,-,Normalize closed s
 generated_1B8F40,func_1518C57C,0xC4,0xA3A000D9,0xA7AD00D0,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C57C,0xC8,0xA7AA00CC,0xA3A000D9,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C57C,0xD0,0xA7AA00CA,0xA7AA00CC,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x144,0xA48A0078,0xA482007A,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x148,0xA482007A,0xA48A0078,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x158,0x84850078,0x8485007A,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x160,0x848E007A,0xA4800088,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x164,0xA4850038,0xA485003A,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x168,0xA4850048,0xA485006A,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x16C,0xA4850008,0xA485002A,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x170,0x8485005A,0x84850078,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x174,0xA4800088,0xA480009C,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x178,0xA480009C,0xA480009E,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x17C,0xA480009E,0xA4850038,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x180,0xA48E003A,0xA4850048,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x184,0xA48E006A,0xA4850008,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-game_1944C0,func_1516865C,0x188,0xA48E002A,0x8485005A,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C69C,0x0,0x27BDFF00,0x27BDFF08,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
 generated_1B8F40,func_1518C69C,0x10,0xAFA50104,0xAFA500FC,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
 generated_1B8F40,func_1518C69C,0x14,0xAFA60108,0xAFA60100,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false

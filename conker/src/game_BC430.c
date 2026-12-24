@@ -13,8 +13,8 @@ void func_1508EF80(f32 *, f32 *, f32, f32 *);
 void func_1508EF80(f32 *point, f32 *pivot, f32 degrees, f32 *output) {
     f32 dx, dz, radians, providerValue, z, x, cachedValue;
     dx = point[0] - pivot[0];
-    radians = degrees * D_8009DC80;
     dz = point[2] - pivot[2];
+    radians = degrees * D_8009DC80;
     cachedValue = cosf(radians);
     providerValue = sinf(radians);
     x = providerValue * dz + cachedValue * dx;

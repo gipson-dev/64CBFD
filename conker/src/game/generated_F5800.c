@@ -71,8 +71,8 @@ void func_150C851C(s32 intensity) {
 
     if (D_800BE4E0 != 0) {
         func_150CDB6C(intensity);
-        base = (intensity * 300) >> 8;
         span = ((intensity * 50) >> 8) + 50;
+        base = (intensity * 300) >> 8;
         for (offset = 0; offset != 100; offset += 10) {
             target = base;
             target += (u32)func_150ADA20() % span;

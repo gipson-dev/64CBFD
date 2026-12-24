@@ -2357,8 +2357,8 @@ void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel) {
 }
 
 void func_151CD224(u8 *arg0) {
-    f32 sampled = func_151CC1D4(arg0);
     Func151CD224Record *record = (Func151CD224Record *)(arg0 + 0x70);
+    f32 sampled = func_151CC1D4(arg0);
     f32 adjustment;
     s32 mode;
 

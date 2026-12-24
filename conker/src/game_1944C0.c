@@ -737,8 +737,8 @@ void func_1516865C(void *input, u8 red, u8 green, u8 blue, u8 alpha) {
     sprite->vertices[7].v.tc[0] = highU;
     sprite->vertices[1].v.tc[0] = sprite->vertices[5].v.tc[0] = sprite->vertices[2].v.tc[0] = sprite->vertices[6].v.tc[0];
     sprite->vertices[5].v.tc[1] = highV;
-    sprite->cleared88 = 0;
     sprite->vertices[2].v.tc[1] = sprite->vertices[6].v.tc[1] = sprite->vertices[3].v.tc[1] = sprite->vertices[7].v.tc[1];
+    sprite->cleared88 = 0;
     sprite->cleared9C = 0;
     sprite->cleared9E = 0;
     sprite->vertices[0].v.tc[0] = sprite->vertices[4].v.tc[0] = sprite->vertices[3].v.tc[0] = sprite->vertices[7].v.tc[0];
