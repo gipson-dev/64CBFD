@@ -243,7 +243,7 @@ s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, void *,
 s32 func_15108E10(u8 *owner) {
     u8 *state;
     u8 *model;
-    f32 height;
+    f32 *height;
     ProjectedPoint15108E10 projected;
     f32 matrix[4][4];
     /* Preserve retail's unused automatic storage before the ray temporaries. */
@@ -252,7 +252,7 @@ s32 func_15108E10(u8 *owner) {
     ProjectedPoint15108E10 position;
 
     model = *(u8 **)(owner + 0x18);
-    state = model + *(s32 *)(model + 0x50) + 0xF8;
+    state = &(*(OwnerBytes135D00 *)model)[*(s32 *)(model + 0x50) + 0xF8];
     func_150A8050(matrix, *(f32 *)state, 0.0f, *(f32 *)(state + 4));
     matrix[3][1] = *(f32 *)(state + 0x10);
     matrix[0][0] *= D_800A2494;
@@ -266,9 +266,9 @@ s32 func_15108E10(u8 *owner) {
     matrix[2][2] *= D_800A2494;
     func_150A7960(matrix, 0.0f, -1108.0f, 0.0f,
                   &projected.x, &projected.y, &projected.z);
-    height = *(f32 *)(state + 0x10);
-    deltaY = projected.y - height;
-    if (func_150AC9C0(0.0f, height, 0.0f,
+    height = (f32 *)(state + 0x10);
+    deltaY = projected.y - *height;
+    if (func_150AC9C0(0.0f, *height, 0.0f,
                       projected.x, deltaY, projected.z,
                       0, NULL, &position.x, &position.y, &position.z,
                       NULL, NULL, 0, 0.0f) == 0) {

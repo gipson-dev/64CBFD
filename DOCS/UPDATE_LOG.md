@@ -1,5 +1,9 @@
 # Update Log
 
+## Projected position callback drops 12 guards - 2026-12-24
+
+[Note 4044](WORKING_NOTES/4044-game-projected-position-20261224.md) records the removal of 12 guards from `func_15108E10`. It retains 15 scheduling guards. The guard-free count remains 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Owner matrix callback matches directly in C - 2026-12-24
 
 [Note 4043](WORKING_NOTES/4043-game-matrix-scale-20261224.md) records the removal of seven guards from `func_15108D24`. The guard-free count reached 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.
