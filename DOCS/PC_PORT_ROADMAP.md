@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Two-layer view overlay - 2026-12-23
+
+[Note 3939](WORKING_NOTES/3939-game-view-overlay-20261223.md) records the guard-free conversion of func_151D2830. All 5,882 converted functions and the complete US ROM match retail. The remaining assembly includes 121 Game, 47 Init and one Debugger routine.
+
 ## Projectile impacts and owner commands - 2026-12-23
 
 [Note 3938](WORKING_NOTES/3938-game-projectile-impact-20261223.md) records the guarded conversion of func_151D4DAC and the compiler-only match for func_151D4C38. Three fewer guards remain overall. All 5,881 converted functions and the US ROM match retail. The 170 remaining assembly slots comprise 122 Game, 47 Init and one Debugger routine.
