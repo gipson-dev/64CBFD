@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## PI queue storage and startup path - 2026-12-24
+
+[Note 4113](WORKING_NOTES/4113-init-pi-queues-20261224.md) identifies the thread ID 6 address as asynchronous I/O slot zero. The direct startup path uses thread ID 3. The declared buffer sizes now match the linked storage.
+
 ## Init PI and audio callers - 2026-12-24
 
 [Note 4112](WORKING_NOTES/4112-init-caller-guards-20261224.md) removes eight guards from func_100046E4, func_1000DE1C and func_1000FE88. IDO emits all 142 words and 12 relocations directly. The complete US ROM remains byte-exact.

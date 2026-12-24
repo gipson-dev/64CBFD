@@ -3,43 +3,41 @@
 #include "functions.h"
 #include "variables.h"
 
-/* Generated placeholder declarations. */
-void func_100046E4(s32 devAddr, void *dramAddr, u32 size);
-/* End generated placeholder declarations. */
-
 void func_10004470(void) {
     int i;
-    osCreatePiManager(150, &D_800388B0, &D_800380E0, 0xC8);
+    osCreatePiManager(150, &D_800388B0, D_800380E0, 200);
 
     for (i = 0; i < 3; i++)
     {
         osCreateMesgQueue(&gMessageQueue[i], &gMessages[i], 1);
     }
 
-    osCreateMesgQueue(&gMessageQueue0, &gMessage0, 300);
+    osCreateMesgQueue(&gMessageQueue0, gMessage0, 300);
     D_8003A570 = 0;
     D_8003A571 = 0;
 }
 
-s32 func_10004514(s32 devAddr, void *dramAddr, u32 size, s32 arg3) {
+s32 func_10004514(s32 devAddr, void *dramAddr, u32 size, s32 blocking) {
     OSMesgQueue *msgQueue;
     OSIoMesg tmpIoMsg;
     OSIoMesg *ioMsg;
-    s32 sp3c;
+    s32 queueIndex;
 
-    sp3c = __osRunningThread->id - 3;
-    if ((size < 0xC8U) && (sp3c == 0)) {
+    queueIndex = __osRunningThread->id - 3;
+    if ((size < 0xC8U) && (queueIndex == 0)) {
         func_1000480C(devAddr, dramAddr, size);
         return;
     }
-    if ((sp3c >= 4) || ( sp3c < 0)) {
-        sp3c = 0;
+    /* Retail accepts index 3, which aliases the first asynchronous I/O message. */
+    if ((queueIndex >= 4) || (queueIndex < 0)) {
+        queueIndex = 0;
     }
-    if (arg3 == 0) {
-        if (D_8003A571 != 300) { // messages waiting?
+    if (blocking == 0) {
+        /* Retail compares byte counters with the 300-entry buffer capacity. */
+        if (D_8003A571 != 300) {
             ioMsg = &D_80038950[D_8003A570];
             msgQueue = &gMessageQueue0;
-            if (D_8003A570 == 299) { // number of message queues used?
+            if (D_8003A570 == 299) {
                 D_8003A570 = 0;
             } else {
                 D_8003A570 += 1U;
@@ -50,12 +48,12 @@ s32 func_10004514(s32 devAddr, void *dramAddr, u32 size, s32 arg3) {
         }
     } else {
         ioMsg = &tmpIoMsg;
-        msgQueue = &gMessageQueue[sp3c];
+        msgQueue = &gMessageQueue[queueIndex];
     }
     osInvalDCache(dramAddr, size);
     osPiStartDma(ioMsg, 0, 0, devAddr, dramAddr, size, msgQueue);
 
-    if (arg3 != 0) {
+    if (blocking != 0) {
         osRecvMesg(msgQueue, 0, OS_MESG_BLOCK);
     }
 }

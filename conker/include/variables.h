@@ -205,17 +205,17 @@ extern s32  D_800380C4;
 extern s32  D_800380C8;
 extern s32  D_800380CC;
 extern s32  D_800380D0;
-extern OSMesg      D_800380E0;
+extern OSMesg      D_800380E0[200];
 extern OSMesgQueue D_800388B0;
 
-extern OSMesg      gMessage0;
+extern OSMesg      gMessage0[300];
 extern OSMesgQueue gMessageQueue0;
 
 extern OSMesg      gMessages[3];
 extern OSMesgQueue gMessageQueue[3];
 
 extern s32 D_80038904;
-extern OSIoMesg D_80038950[];
+extern OSIoMesg D_80038950[300];
 
 extern u8  D_8003A570;
 extern u8  D_8003A571;
