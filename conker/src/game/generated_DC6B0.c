@@ -75,11 +75,10 @@ void func_150AF200(s32 first, u8 alternate) {
     }
 }
 
-// Matched with guarded commutative-add normalization.
-void func_150AF2E0(s32 arg0, u8 *arg1) {
-    s32 temp_v0 = *(s16 *) (arg1 + 2);
-
-    func_151CF898((u8 *)arg0, (f32) (*(s16 *) (arg1 + 8) + temp_v0), (f32) temp_v0);
+/* Pass the upper and lower height bounds from the signed descriptor fields. */
+void func_150AF2E0(u8 *owner, u8 *descriptor) {
+    func_151CF898(owner, (f32)(*(s16 *)(descriptor + 8) + *(s16 *)(descriptor + 2)),
+                  (f32)*(s16 *)(descriptor + 2));
 }
 
 f32 func_150ADA68(void);

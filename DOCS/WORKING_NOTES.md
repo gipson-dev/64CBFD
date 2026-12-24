@@ -1,5 +1,9 @@
 # Working Notes
 
+## Descriptor height callback matches without guards - 2026-12-24
+
+[Note 4052](WORKING_NOTES/4052-game-descriptor-heights-20261224.md) records the removal of the last guard from `func_150AF2E0`. The guard-free count rises to 4,216 of 5,915 (71.28%). Reaching 75% requires 221 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Queue dispatch matches without guards - 2026-12-24
 
 [Note 4051](WORKING_NOTES/4051-game-queue-dispatch-20261224.md) records the removal of the last guard from `func_15024130`. The guard-free count rises to 4,215 of 5,915 (71.26%). Reaching 75% requires 222 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

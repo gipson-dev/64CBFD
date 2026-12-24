@@ -1011,7 +1011,6 @@ debugger,func_16000B14,0x444,0xAF0D011C,0xAD8F011C,-,-,Normalize fixed-address d
 debugger,func_16000B14,0x474,0x27BD0048,0x27BD0050,-,-,Normalize fixed-address debugger main loop to retail,
 game_161520,func_15135480,0x048,0x54590005,0x57220005,-,-,Use loaded event value as first branch operand,
 game_161520,func_15135480,0x0AC,0x10490005,0x11220005,-,-,Use loaded event value as first branch operand,
-generated_DC6B0,func_150AF2E0,0x018,0x01C27821,0x004E7821,-,-,Use retail commutative integer-add operand order,
 generated_DC6B0,func_150AF738,0x004,0xAFBF0014,0xAFA50024,-,-,Preserve the byte argument before the saved return address,
 generated_DC6B0,func_150AF738,0x008,0xAFA40020,0x00C03825,-,-,Move the third argument into its outgoing register early,
 generated_DC6B0,func_150AF738,0x00C,0xAFA50024,0x93A60027,-,-,Narrow the preserved byte argument before saving the return address,
