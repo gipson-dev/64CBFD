@@ -57137,10 +57137,6 @@ generated_1228D0,func_150F64DC,0x268,0x00409025,0x00408025,-,-,Preserve temporar
 generated_1228D0,func_150F64DC,0x26C,0x0236001B,0x0256001B,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
 generated_1228D0,func_150F64DC,0x27C,0x0257001B,0x0217001B,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
 generated_1228D0,func_150F64DC,0x2B8,0x320700FF,0x322700FF,-,-,Preserve temporary register assignment for the three ordered random draws,,,false
-generated_11C2B0,func_150EFB80,0x25C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A1828,Bind the ring acceleration literal to its original address outside the shared pool,,,false
-generated_11C2B0,func_150EFB80,0x260,0xC4240020,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A1828,Bind the ring acceleration literal to its original address outside the shared pool,,,false
-generated_11C2B0,func_150EFB80,0x264,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A182C,Bind the ring acceleration literal to its original address outside the shared pool,,,false
-generated_11C2B0,func_150EFB80,0x268,0xC42A0024,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A182C,Bind the ring acceleration literal to its original address outside the shared pool,,,false
 generated_DDB60,func_150B0D20,0x15C,0xC6B20030,0xC6920008,-,-,Use the payload base for the same accumulated value at record offset 0x30,,,false
 generated_FFBA0,func_150D2924,0x00C,0xAFB20070,0xAFB30074,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
 generated_FFBA0,func_150D2924,0x01C,0x00809025,0x00809825,-,-,Preserve oscillating particle register assignment and zero-load scheduling,,,false
@@ -57550,8 +57546,6 @@ generated_1E73B0,func_151BB0E0,0x410,0x35180880,0x34780880,-,-,Allocate motion m
 generated_1E73B0,func_151BB0E0,0x438,0xAFA80058,0xAFA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
 generated_1E73B0,func_151BB0E0,0x45C,0x8FA80058,0x8FA30058,-,-,Allocate motion mode and next sound in paired temporaries,,,false
 generated_1E73B0,func_151BB0E0,0x4A8,0x01E8C025,0x01E3C025,-,-,Allocate motion mode and next sound in paired temporaries,,,false
-generated_1E73B0,func_151BB61C,0x2F8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AA7F4,Bind the shared impact spread scale to its retail float,,,false
-generated_1E73B0,func_151BB61C,0x2FC,0xC42E0000,0xC42E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AA7F4,Bind the shared impact spread scale to its retail float,,,false
 generated_1E73B0,func_151BCA90,0x060,0x92260025,0x92390025,-,-,Allocate trail vertex buffer size temporaries,,,false
 generated_1E73B0,func_151BCA90,0x06C,0x0006C940,0x00197140,-,-,Allocate trail vertex buffer size temporaries,,,false
 generated_1E73B0,func_151BCA90,0x070,0x272600A0,0x25C600A0,-,-,Allocate trail vertex buffer size temporaries,,,false

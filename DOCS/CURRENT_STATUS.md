@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Ring and impact emitters match without guards - 2026-12-24
+
+[Note 4085](WORKING_NOTES/4085-game-ring-impact-20261224.md) records six guards removed from `func_150EFB80` and `func_151BB61C`. The guard-free count is 4,265 of 5,915 (72.10%). Reaching 75% requires 172 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Six-point trail matches without guards - 2026-12-24
 
 [Note 4084](WORKING_NOTES/4084-game-six-point-trail-20261224.md) records six constant binding guards removed from `func_150FF474`. The guard-free count is 4,263 of 5,915 (72.07%). Reaching 75% requires 174 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
