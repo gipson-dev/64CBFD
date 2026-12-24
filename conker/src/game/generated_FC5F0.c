@@ -104,10 +104,19 @@ typedef struct {
     u8 *buffers[2];
 } BufferState;
 
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    s32 first, second;
+    u8 firstId, secondId;
+} LinkSwap;
+
 /* Event packets use different layouts for removal and link replacement. */
 void func_150CF484(u8 *record, u8 *packet, u8 event) {
     LinkStateFC5F0 *link;
-    s32 first, current;
+    s32 first;
 
     link = (LinkStateFC5F0 *)(record + 0x28);
     if (event == 0) {
@@ -117,14 +126,13 @@ void func_150CF484(u8 *record, u8 *packet, u8 event) {
         }
     } else {
         if (event == 0x2D) {
-            current = link->value;
-            first = *(s32 *)packet;
-            if (first == current) {
-                link->value = *(s32 *)(packet + 4);
-                link->tag = packet[9];
-            } else if (*(s32 *)(packet + 4) == current) {
-                link->value = first;
-                link->tag = packet[8];
+            const LinkSwap *swap = (const LinkSwap *)packet;
+            if (link->value == swap->first) {
+                link->value = swap->second;
+                link->tag = swap->secondId;
+            } else if (link->value == swap->second) {
+                link->value = swap->first;
+                link->tag = swap->firstId;
             }
         }
     }

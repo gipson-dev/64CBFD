@@ -1,0 +1,178 @@
+"""Check the five owner identity handlers against their US slots and record layouts."""
+import csv
+import itertools
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tempfile
+
+from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32
+from unicorn import mips_const as reg
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.experiments.game_remaining_donor_candidates import compile_owner
+from tools.experiments.game_owner_radial_height_match import elf_slot_offset
+from tools.experiments.game_path_heading_turn_roles import bound_blob
+from tools.check_actor_ring_proximity_151987cc_pool import verify as verify_pool
+from tools.pad_generated_object import parse_object
+from tools.tests.test_game_projected_packet_draw import native_command
+from tools.tests.test_game_row_destination_fill import START
+
+GAME = ROOT / 'conker'
+# Unit, entry, table slot, raw words, slot bytes, release commands
+HANDLERS = [
+    ('FC5F0', 0x150CF484, 43, 43, 172, (0,)),
+    ('E2880', 0x150B5840, 35, 43, 176, (0,)),
+    ('1FA770', 0x151D08F0, 49, 46, 184, (0, 24)),
+    ('1C2C60', 0x15198054, 3, 47, 188, (0, 2, 8)),
+    ('1C2C60', 0x1519986C, 14, 47, 188, (0, 2, 38)),
+]
+
+
+def guest(rom, elf, entry, code, slot, releases):
+    bound = len(releases) == 3
+    parent, length, table, start, count = (
+        (0x15147D1C, 72, 0x8008A390, 0x22EE50, 20) if bound else
+        (0x15149434, 92, 0x8008A8D8, 0x22F398, 74))
+    helper = 0x151993B4 if entry == 0x15198054 else 0x1516972C
+    data, packet, stack, end = 0x300000, 0x300200, 0x301800, 0x301000
+    cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
+    cpu.mem_map(data, 0x2000)
+    cpu.mem_map(0x80000, 0x10000)
+    cpu.mem_map(0x15000000, 0x200000)
+    cpu.mem_write(entry, code)
+    for addr, offset, size in [(parent, parent-0x15000000+0x2D4B0, length), (table, start, count*4)]:
+        at = elf_slot_offset(elf, addr, size)
+        assert elf[at:at+size] == rom[offset:offset+size]
+        cpu.mem_write(addr & 0x7FFFFFFF, rom[offset:offset+size])
+    assert struct.unpack_from('>I', rom, start+slot*4)[0] == entry
+    assert rom.count(struct.pack('>I', entry)) == 1
+    assert struct.pack('>I', 0x0C000000 | ((entry >> 2) & 0x3FFFFFF)) not in rom
+    for cmd, match in itertools.product(range(256), range(4)):
+        buf = bytearray(range(256))*3
+        word = 0x100 if bound else 0x28
+        if bound:
+            struct.pack_into('>I', buf, 0x20, slot)
+            struct.pack_into('>I', buf, 0x98, data+word)
+        else:
+            buf[0x13] = slot
+        first = 0x80000000 if match & 1 else 1
+        second = 0x80000000 if match & 2 else 2
+        struct.pack_into('>IB', buf, word, 0x80000000, 0x80)
+        struct.pack_into('>IIBB', buf, 512, first, second, 0, 255)
+        cpu.mem_write(data, bytes(buf))
+        for register, value in [(reg.UC_MIPS_REG_A0, data), (reg.UC_MIPS_REG_A1, packet),
+                                (reg.UC_MIPS_REG_A2, cmd | 0xAB000000),
+                                (reg.UC_MIPS_REG_SP, stack), (reg.UC_MIPS_REG_RA, end)]:
+            cpu.reg_write(register, value)
+        if cmd == 45 and match:
+            struct.pack_into('>IB', buf, word, second if match & 1 else first, 255 if match & 1 else 0)
+        # The release layout uses byte 4 of the packet as the identity.
+        stop = helper if cmd in releases and match else end
+        cpu.emu_start(parent, stop, count=100)
+        assert cpu.reg_read(reg.UC_MIPS_REG_PC) == stop, (entry, cmd, match)
+        if stop == helper:
+            assert cpu.reg_read(reg.UC_MIPS_REG_A0) == data
+            cpu.emu_start(cpu.reg_read(reg.UC_MIPS_REG_RA), end, count=40)
+        assert cpu.reg_read(reg.UC_MIPS_REG_PC) == end
+        assert cpu.reg_read(reg.UC_MIPS_REG_SP) == stack
+        assert cpu.mem_read(data, len(buf)) == buf, (entry, cmd, match)
+
+
+HARNESS = r"""
+static int run(void) {
+    static union { s32 align; u8 bytes[512]; } record, expected;
+    static s32 packet[3];
+    int command, match, i;
+    for (command = 0; command < 256; ++command) {
+        for (match = 0; match < 4; ++match) {
+            s32 current = 0x12345678;
+            packet[0] = match & 1 ? current : 1;
+            packet[1] = match & 2 ? current : 2;
+            ((u8 *)packet)[8] = 0;
+            ((u8 *)packet)[9] = 255;
+            for (i = 0; i < 512; ++i) record.bytes[i] = i;
+            if (WORD == 256) {
+                u8 *state = record.bytes + WORD;
+                __builtin_memcpy(record.bytes + 0x98, &state, 4);
+            }
+            __builtin_memcpy(record.bytes + WORD, &current, 4);
+            record.bytes[WORD+4] = 0x78;
+            expected = record;
+            if (command == 45 && match) {
+                s32 next = match & 1 ? packet[1] : packet[0];
+                __builtin_memcpy(expected.bytes + WORD, &next, 4);
+                expected.bytes[WORD+4] = match & 1 ? 255 : 0;
+            }
+            calls = 0;
+            FUNCTION(record.bytes, PACKET, command);
+            if (calls != ((RELEASES) && match)) return 2;
+            for (i = 0; i < 512; ++i)
+                if (record.bytes[i] != expected.bytes[i]) return 1;
+        }
+    }
+    return 0;
+}
+"""
+
+
+def native(tmp, source, name, key, releases):
+    start = source.index('void ' + name + '(')
+    body = source[start:source.index('\n}', start)+2]
+    definitions = """typedef unsigned char u8;
+typedef int s32;
+typedef void struct260;
+typedef void struct102;
+static int calls;
+void func_1516972C(void *p) { ++calls; }
+void func_151993B4(void *p) { ++calls; }
+"""
+    types = {'FC5F0': ('LinkStateFC5F0', 'LinkSwap'), 'E2880': ('OwnerReference', 'LinkSwap'),
+             '1C2C60': ('BoundObjectReference', 'ReferenceSwap')}
+    for typ in types.get(key, ()):
+        end = source.index('} ' + typ + ';')
+        definitions += source[source.rindex('typedef struct', 0, end):end+len(typ)+3] + '\n'
+    unit, exe = tmp / 'native.c', tmp / 'native'
+    harness = HARNESS.replace('FUNCTION', name).replace('WORD', '256' if key == '1C2C60' else '40')
+    harness = harness.replace('PACKET', '(u8 *)packet' if key == 'FC5F0' else '(s32)packet')
+    harness = harness.replace('RELEASES', ' || '.join(f'command == {c}' for c in releases))
+    unit.write_text(definitions + body + harness + START.replace(
+        'void _start', '__attribute__((force_align_arg_pointer)) void _start'))
+    for opt in ('-O0', '-O2', '-O3'):
+        subprocess.run([*native_command(opt), '-fno-strict-aliasing', unit, '-o', exe], cwd=ROOT, check=True)
+        subprocess.run([exe], check=True)
+
+
+def verify(tmp):
+    rom = (GAME / 'conker.us.bin').read_bytes()
+    elf = (GAME / 'build/conker.us.elf').read_bytes()
+    with (GAME / 'retail_word_patches.us.csv').open() as stream:
+        guards = {row['function'] for row in csv.DictReader(stream)}
+    for key, entry, slot, count, size, releases in HANDLERS:
+        source = (GAME / f'src/game/generated_{key}.c').read_text()
+        name = f'func_{entry:X}'
+        assert name not in guards
+        obj, _ = compile_owner(ROOT, tmp, source, name)
+        if key == '1C2C60':
+            assert verify_pool(obj, GAME / 'game_flamethrower_15198570_owner.json')['verified']
+        text, symbols, refs = parse_object(obj)
+        i = symbols[name]['value']
+        assert symbols[name]['size'] == count*4
+        relocs = {k-i: v for k, v in refs.items() if i <= k < i+count*4}
+        assert len(relocs) == 1
+        code = struct.pack(f'>{count}I', *bound_blob(text[i:i+count*4], relocs))
+        at = elf_slot_offset(elf, entry, size)
+        start = entry - 0x15000000 + 0x2D4B0
+        assert code.ljust(size, b'\0') == elf[at:at+size] == rom[start:start+size]
+        guest(rom, elf, entry, code, slot, releases)
+        native(tmp, source, name, key, releases)
+        print(name, '1024 dispatcher cases and 3 x 1024 native cases passed', flush=True)
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('Assertions required')
+    with tempfile.TemporaryDirectory(dir=GAME / 'build') as directory:
+        verify(Path(directory))

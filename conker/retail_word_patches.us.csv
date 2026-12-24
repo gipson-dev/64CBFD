@@ -16797,7 +16797,6 @@ generated_FC5F0,func_150CF800,0x318,0x92980001,0x928B0001,-,-,Normalize certifie
 generated_FC5F0,func_150CF800,0x324,0xAFB80018,0xAFAB0018,-,-,Normalize certified burst scratch-register roles,,,false
 generated_FC5F0,func_150CF800,0x340,0x00124600,0x00125600,-,-,Normalize certified burst scratch-register roles,,,false
 generated_FC5F0,func_150CF800,0x344,0x00089603,0x000A9603,-,-,Normalize certified burst scratch-register roles,,,false
-generated_FC5F0,func_150CF484,0x88,0x548A0005,0x55440005,-,-,Preserve retail commutative link-equality branch operand order,,,false
 generated_FC5F0,func_150CFF10,0x1C,0x93B8007F,0x93AE007F,-,-,Normalize closed text-constructor scratch-register roles without changing homes or schedule,,,false
 generated_FC5F0,func_150CFF10,0x20,0x83B9007B,0x83AF007B,-,-,Normalize closed text-constructor scratch-register roles without changing homes or schedule,,,false
 generated_FC5F0,func_150CFF10,0x28,0x240E0001,0x24180001,-,-,Normalize closed text-constructor scratch-register roles without changing homes or schedule,,,false
@@ -23171,7 +23170,6 @@ generated_CBAF0,func_1509E640,0x074,0x8CC5000C,0x1000000A,-,-,Restore derived ad
 generated_CBAF0,func_1509E640,0x078,0x10000009,0x24020001,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
 generated_CBAF0,func_1509E640,0x07C,0x24020001,0x8CC40008,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
 generated_CBAF0,func_1509E640,0x084,0x8CC40008,0x00002825,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_E2880,func_150B5840,0x088,0x548A0005,0x55440005,-,-,Preserve retail commutative reference-equality branch operand order,,,false
 generated_1E73B0,func_151BA468,0x018,0x00C04825,0x00C04025,-,-,Normalize checked offset-reference register lifetimes and commutative operand order,,,false
 generated_1E73B0,func_151BA468,0x020,0x01E41821,0x008F1021,-,-,Normalize checked offset-reference register lifetimes and commutative operand order,,,false
 generated_1E73B0,func_151BA468,0x024,0x8C6800F8,0x8C4300F8,-,-,Normalize checked offset-reference register lifetimes and commutative operand order,,,false
@@ -23502,7 +23500,6 @@ generated_64120,func_1503B708,0x0A4,0xAFA90024,0xAFA80024,-,-,Derive fixed direc
 generated_64120,func_1503B708,0x0A8,0x0320F809,0x0C000000,-,R_MIPS_26:func_150380C0,Derive fixed direct calls and closed argument lifetimes with the original sentinel/home/store schedule,,,false
 generated_64120,func_1503B708,0x0AC,0xAFAA0028,0xAFA90028,-,-,Derive fixed direct calls and closed argument lifetimes with the original sentinel/home/store schedule,,,false
 generated_1D4E00,func_151A8F6C,0x44,0x46002182,0x46040182,-,-,Preserve retail multiply operand order after the two sequenced radial draws,,,false
-generated_1FA770,func_151D08F0,0x94,0x548a0005,0x55440005,-,-,Normalize commutative embedded-identity branch operand order,,,false
 generated_142560,func_15116058,0x000,0x8C85003C,0x8C8C003C,-,-,Close texture-coordinate GPR lifetimes and independent opening address schedule,,,false
 generated_142560,func_15116058,0x004,0x948A0016,0x948F0016,-,-,Close texture-coordinate GPR lifetimes and independent opening address schedule,,,false
 generated_142560,func_15116058,0x00C,0x00051403,0x000CC403,-,-,Close texture-coordinate GPR lifetimes and independent opening address schedule,,,false
@@ -23543,8 +23540,6 @@ generated_142560,func_15116058,0x09C,0x948F0016,0x948C0016,-,-,Close texture-coo
 generated_142560,func_15116058,0x0A0,0x24630010,0x25080010,-,-,Close texture-coordinate GPR lifetimes and independent opening address schedule,,,false
 generated_142560,func_15116058,0x0A4,0x00CF082A,0x00CC082A,-,-,Close texture-coordinate GPR lifetimes and independent opening address schedule,,,false
 generated_142560,func_15116058,0x0AC,0x91280000,0x91270000,-,-,Close texture-coordinate GPR lifetimes and independent opening address schedule,,,false
-generated_1C2C60,func_15198054,0x098,0x544B0005,0x55620005,-,-,Normalize symmetric branch-likely comparison operand order,,,false
-generated_1C2C60,func_1519986C,0x098,0x544B0005,0x55620005,-,-,Normalize symmetric branch-likely comparison operand order,,,false
 game_1FFF60,func_151D324C,0x014,0x14C00009,0x14C0000A,-,-,Restore object-event command reload and selector delay schedule,,,false
 game_1FFF60,func_151D324C,0x034,0x10000013,0x93A60023,-,-,Restore object-event command reload and selector delay schedule,0x10000014,-,false
 game_1FFF60,func_151D324C,0x038,0x93A60023,0x9089001D,-,-,Restore object-event command reload and selector delay schedule,,,false

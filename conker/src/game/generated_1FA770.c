@@ -817,13 +817,11 @@ void func_151D08F0(struct260 *record, s32 eventAddress, u8 command) {
             func_1516972C((struct102 *)owner);
         }
     } else if (value == 0x2D) {
-        s32 current = *(s32 *)state;
-        value = *(s32 *)event;
-        if (value == current) {
+        if (*(s32 *)event == *(s32 *)state) {
             *(s32 *)state = *(s32 *)(event + 4);
             state[4] = event[9];
-        } else if (*(s32 *)(event + 4) == current) {
-            *(s32 *)state = value;
+        } else if (*(s32 *)(event + 4) == *(s32 *)state) {
+            *(s32 *)state = *(s32 *)event;
             state[4] = event[8];
         }
     }

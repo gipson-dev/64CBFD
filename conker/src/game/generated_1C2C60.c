@@ -1310,6 +1310,15 @@ typedef struct {
 void func_151993B4(u8 *);
 void func_1516972C(u8 *);
 
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    u8 *first, *second;
+    u8 firstId, secondId;
+} ReferenceSwap;
+
 /* Retire a matching bound object, or update its reference after replacement. */
 void func_15198054(u8 *owner, s32 eventAddress, u8 command) {
     u8 *event = (u8 *)eventAddress;
@@ -1321,13 +1330,13 @@ void func_15198054(u8 *owner, s32 eventAddress, u8 command) {
             func_151993B4(owner);
         }
     } else if (command == 0x2D) {
-        u8 *object = *(u8 **)event;
-        if (object == reference->object) {
-            reference->object = *(u8 **)(event + 4);
-            reference->identifier = event[9];
-        } else if (reference->object == *(u8 **)(event + 4)) {
-            reference->object = object;
-            reference->identifier = event[8];
+        const ReferenceSwap *swap = (const ReferenceSwap *)event;
+        if (reference->object == swap->first) {
+            reference->object = swap->second;
+            reference->identifier = swap->secondId;
+        } else if (reference->object == swap->second) {
+            reference->object = swap->first;
+            reference->identifier = swap->firstId;
         }
     }
 }
@@ -1945,13 +1954,13 @@ void func_1519986C(u8 *owner, s32 eventAddress, u8 command) {
             func_1516972C(owner);
         }
     } else if (command == 0x2D) {
-        u8 *object = *(u8 **)event;
-        if (object == reference->object) {
-            reference->object = *(u8 **)(event + 4);
-            reference->identifier = event[9];
-        } else if (reference->object == *(u8 **)(event + 4)) {
-            reference->object = object;
-            reference->identifier = event[8];
+        const ReferenceSwap *swap = (const ReferenceSwap *)event;
+        if (reference->object == swap->first) {
+            reference->object = swap->second;
+            reference->identifier = swap->secondId;
+        } else if (reference->object == swap->second) {
+            reference->object = swap->first;
+            reference->identifier = swap->firstId;
         }
     }
 }
