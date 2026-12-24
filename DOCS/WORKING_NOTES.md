@@ -1,5 +1,9 @@
 # Working Notes
 
+## Effect profile construction - 2026-12-23
+
+[Note 3933](WORKING_NOTES/3933-game-effect-profile-20261223.md) covers the guard-free recovery of func_15165628 and all eight preset calls. All 5,877 converted functions and the US ROM match retail. The remaining assembly comprises 126 Game, 47 Init and one Debugger routine.
+
 ## Speed camera callback - 2026-12-23
 
 [Note 3932](WORKING_NOTES/3932-game-speed-camera-20261223.md) covers func_150D1530 and camera dispatcher slot 20. All 5,876 converted functions and the complete US ROM match retail. The 175 remaining assembly routines comprise 127 Game, 47 Init and one Debugger.
