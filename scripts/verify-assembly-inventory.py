@@ -22,7 +22,6 @@ RETAINED_FRAMES = {
 
 REVIEW = {
     "func_15001460": "stack-dependent triangle bounds across display lists (Note 3965)",
-    "func_15001A08": "checksum boundary and PI access",
     "func_150183D0": "shared decoder frame",
     "func_15018500": "shared decoder helper",
     "func_15044660": "stack-dependent collision bounds",

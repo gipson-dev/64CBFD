@@ -223,6 +223,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_ORDERED_FUNCTI
 # The last retail symbol includes the first word of IDO text alignment.
 $(BUILD_DIR)/$(SRC_DIR)/game_2062D0.c.o: private RETAIL_FINAL_ALIGNMENT := 1
 $(BUILD_DIR)/$(SRC_DIR)/game_2062D0.c.o: Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_2DF70.c.o: private RETAIL_SLOT_TAILS := func_15001A08=func_15001B08
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_SLOT_TAILS := func_1506D2E8=func_1506D4EC
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_DIR := $(SRC_DIR)/game
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_LITERAL_UNITS := script_effect_matrix13 script_effect_matrix9
@@ -664,7 +665,7 @@ $(RETAIL_PAD_GLOBAL_ASM_O_FILES): $(BUILD_DIR)/%.c.o: %.c $(RETAIL_LAYOUT) ../to
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
 	$(if $(RETAIL_LITERAL_UNITS),$(foreach unit,$(RETAIL_LITERAL_UNITS),$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.$(unit).compact $(SRC_DIR)/game/$(unit).c &&) :)
 	$(if $(RETAIL_POOL_CHECK),$(PYTHON) ../tools/$(RETAIL_POOL_CHECK) $@.compact)
-	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(literal_objects)
+	$(PYTHON) ../tools/pad_c_object.py $@.compact $(RETAIL_LAYOUT) $(basename $(notdir $<)) $@.padded.s --word-patches retail_word_patches.us.csv $(if $(RETAIL_RODATA_SYMBOL),--rodata-symbol $(RETAIL_RODATA_SYMBOL)) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(foreach pair,$(RETAIL_SLOT_TAILS),--slot-tail $(pair)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
 	rm -f $@.compact $@.padded.s $(foreach unit,$(RETAIL_LITERAL_UNITS),$@.$(unit).compact)
 endif

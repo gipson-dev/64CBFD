@@ -251,6 +251,8 @@ void func_15003668(s32 unused) {
     func_1510F800(2);
 }
 
+void func_15001A08(void);
+
 void func_150038A0(void) {
     func_15001A08();
     func_15001BC8(0, &D_800DBE2A, &D_800DBE2C);

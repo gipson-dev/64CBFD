@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Scene allocation and PI access - 2026-12-24
+
+[Note 4099](WORKING_NOTES/4099-scene-allocation-20261224.md) records the direct C match for func_15001A08 and its adjacent return. Game reached 5,244 of 5,330 (98.39%). All 5,917 converted slots and the complete US ROM match.
+
 ## Coordinate query output pointer - 2026-12-24
 
 [Note 4098](WORKING_NOTES/4098-coordinate-query-20261224.md) records the retail output address in func_1510F648. Four of seven guards remain for two coordinate spills. All 5,916 linked C slots and the full US ROM match.
