@@ -68,7 +68,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
-C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/settings_menu.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/settings_menu.c $(SRC_DIR)/game/scene_sound.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -201,6 +201,18 @@ $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: OPT_FLAGS := -O2 -g3 -Wo,-noheurAB
 $(BUILD_DIR)/$(SRC_DIR)/game_70200.c.o: RETAIL_RODATA_SYMBOL := jtbl_80098B98_game
 $(BUILD_DIR)/$(SRC_DIR)/game_40490.c.o: RETAIL_RODATA_SYMBOL := jtbl_800965E4_game
 # Vertical motion reuses the two adjacent retail 0.05f literal slots.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_UNITS := scene_sound
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: private RETAIL_LITERAL_scene_sound := jtbl_800A3218_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_142560.c.o: $(SRC_DIR)/game/scene_sound.c Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_UNITS := pending_action
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: private RETAIL_LITERAL_pending_action := jtbl_800996D8_game
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: $(SRC_DIR)/game/translation_units/pending_action.c Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: private RETAIL_LITERAL_UNITS := actor_response
+$(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: private RETAIL_LITERAL_actor_response := jtbl_8009B884_game
+$(BUILD_DIR)/$(SRC_DIR)/game_A9D90.c.o: $(SRC_DIR)/game/translation_units/actor_response.c Makefile
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_impact_response := jtbl_800A4650_game
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: $(SRC_DIR)/game/translation_units/impact_response.c Makefile
+
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_UNITS := actor_visibility
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_actor_visibility := D_80099694
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: $(SRC_DIR)/game/actor_visibility.c Makefile
@@ -835,10 +847,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_90840.c.o: \
 	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -Olimit 5000 -o $@.command.compact $(BUILD_DIR)/$<
 	$(PYTHON) $(ASM_PROCESSOR_DIR)/asm_processor.py $(OPT_FLAGS) $< --post-process $@.command.compact \
 		--assembler "$(AS) $(ASFLAGS)" --asm-prelude include/asm_processor_prelude.inc
+	$(CC) -c -32 $(CFLAGS) $(OPT_FLAGS) $(MIPSBIT) -o $@.pending_action.compact $(SRC_DIR)/game/translation_units/pending_action.c
 	$(PYTHON) ../tools/pad_generated_object.py $@.compact $(call generated_slice_asm,90840) $@.padded.s \
-		--function-object func_15065A5C=$@.command.compact --word-patches retail_word_patches.us.csv --filename generated_90840 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn))
+		--function-object func_15065A5C=$@.command.compact --word-patches retail_word_patches.us.csv --filename generated_90840 --rodata-symbol $(RETAIL_RODATA_SYMBOL) $(foreach fn,$(RETAIL_ORDERED_FUNCTIONS),--preserve-relocation-order $(fn)) $(literal_objects)
 	$(AS) $(ASFLAGS) -o $@ $@.padded.s
-	rm -f $@.compact $@.command.compact $@.padded.s
+	rm -f $@.compact $@.command.compact $@.padded.s $@.pending_action.compact
 
 # Preserve no-unroll neighbors; select only the route projection, cyclic weights,
 # and mode-context initializer from the qualified normal-profile object.
@@ -873,7 +886,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: include/game/trail.h include/game/emitter.h include/game/moving_particle.inc
 # Keep the zero-width random multiplier in the joint particle path.
-$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_UNITS := actor_part_burst scaled_part_burst two_resource_burst impact_response
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_actor_part_burst := D_800A48C4
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_scaled_part_burst := D_800A4900
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: private RETAIL_LITERAL_two_resource_burst := D_800A4960

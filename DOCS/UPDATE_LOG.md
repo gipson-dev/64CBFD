@@ -1,5 +1,9 @@
 # Update Log
 
+## Four Game switches without guards - 2026-12-24
+
+[Note 4095](WORKING_NOTES/4095-actor-switches-20261224.md) records eight guards removed across scene sound, pending actions, actor modes and impacts. Guard-free C reached 4,284 of 5,916 (72.41%). All 5,916 linked C slots and the complete US ROM match.
+
 ## Settings menu switch tables - 2026-12-24
 
 [Note 4094](WORKING_NOTES/4094-settings-menu-20261224.md) records four guards removed from func_151E3344. Guard-free C reached 4,280 of 5,916 (72.35%). All 5,916 linked C slots and the complete US ROM match.
