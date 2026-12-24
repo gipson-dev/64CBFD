@@ -1197,14 +1197,20 @@ void func_151C9DE8(void *owner, u8 slot, s8 kind, u8 selector, s32 value) {
     }
 }
 
-void func_151C9ED4(void *arg0) {
-    s32 value = (s32) arg0;
-    s32 value_ptr = (s32) &value;
+void func_15160274(s32, u8);
+void func_1515572C(void *, u8);
+void func_151A561C(s32, u8);
+void func_151494E0(s32, u8);
 
-    func_15160274(value_ptr, 0x21);
-    func_1515572C(value_ptr, 0x21);
-    func_151A561C(value_ptr, 0x21);
-    func_151494E0(value_ptr, 0x21);
+/* All four handlers share the same record. Only the second takes a pointer
+ * directly, so convert the N64 address back to its declared pointer type. */
+void func_151C9ED4(void *owner) {
+    void *value = owner;
+
+    func_15160274((s32)&value, 0x21);
+    func_1515572C((void *)(s32)&value, 0x21);
+    func_151A561C((s32)&value, 0x21);
+    func_151494E0((s32)&value, 0x21);
     D_8008CD00 = 0;
 }
 

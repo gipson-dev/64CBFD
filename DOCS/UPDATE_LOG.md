@@ -1,5 +1,9 @@
 # Update Log
 
+## Four-handler effect reset matches directly - 2026-12-24
+
+[Note 3994](WORKING_NOTES/3994-game-effect-reset-broadcast-20261224.md) records the removal of all four guards from `func_151C9ED4`. There are now 4,123 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Three event dispatchers match directly - 2026-12-24
 
 [Note 3993](WORKING_NOTES/3993-game-event-addresses-20261224.md) records 17 guard removals from three event dispatchers. There are now 4,122 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
