@@ -1055,22 +1055,25 @@ LookupNode1D92F0 *func_151AE590(u8 key) {
     return NULL;
 }
 
-void func_151AE640(u8 *arg0, s32 *arg1, u8 arg2) {
+/* Clear or exchange the tracked slot when the event matches it. */
+void func_151AE640(u8 *owner, s32 *event, u8 command) {
     s32 value;
 
-    if (arg2 == 0) {
-        value = arg1[0];
-        if (value == *(s32 *)(arg0 + 0x44)) {
-            *(s32 *)(arg0 + 0x44) = 0;
+    if (command == 0) {
+        value = event[0];
+        if (value != *(s32 *)(owner + 0x44)) {
+            goto clearDone;
         }
+        *(s32 *)(owner + 0x44) = 0;
+    clearDone:
         return;
-    } else if (arg2 == 0x2D) {
-        value = arg1[0];
-        if (value == *(s32 *)(arg0 + 0x44)) {
-            *(s32 *)(arg0 + 0x44) = arg1[1];
+    } else if (command == 0x2D) {
+        value = event[0];
+        if (value == *(s32 *)(owner + 0x44)) {
+            *(s32 *)(owner + 0x44) = event[1];
             return;
-        } else if (arg1[1] == *(s32 *)(arg0 + 0x44)) {
-            *(s32 *)(arg0 + 0x44) = value;
+        } else if (event[1] == *(s32 *)(owner + 0x44)) {
+            *(s32 *)(owner + 0x44) = value;
         }
     }
 }

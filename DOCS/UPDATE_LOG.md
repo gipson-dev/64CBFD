@@ -1,5 +1,9 @@
 # Update Log
 
+## Tracked slot handler matches directly in C - 2026-12-24
+
+[Note 4039](WORKING_NOTES/4039-game-tracked-slot-20261224.md) records the removal of four guards from `func_151AE640`. The guard-free count reached 4,200 of 5,915 (71.01%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Event flag handler matches directly in C - 2026-12-24
 
 [Note 4038](WORKING_NOTES/4038-game-event-flag-20261224.md) records the removal of four guards from `func_151A931C`. The guard-free count reached 4,199 of 5,915 (70.99%). All 5,915 converted functions and the complete US ROM remain byte-exact.
