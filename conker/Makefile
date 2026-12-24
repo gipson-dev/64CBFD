@@ -1173,6 +1173,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: $(SRC_DIR)/game/generated_49D3
 endif
 
 ifeq ($(VERSION),us)
+# Mode 8 has one read-only 999.0f heading override sentinel.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_14F130.c.o: RETAIL_RODATA_SYMBOL := D_800A3448
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_14F130.c.o: RETAIL_POOL_CHECK := ../scripts/verify-mode8-heading.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_14F130.c.o: ../scripts/verify-mode8-heading.py
+
 # Keep the camera angle scales at their original addresses.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_RODATA_SYMBOL := D_800A35B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_POOL_CHECK := check_camera_angles_151287e0_pool.py

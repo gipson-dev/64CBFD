@@ -64580,8 +64580,6 @@ game_DBA60,func_150AE790,0x394,0xA7A900C4,0xAFB800B4,-,-,Normalize final particl
 game_DBA60,func_150AE790,0x398,0xA7AB00C6,0xA7A800C4,-,-,Normalize final particle packet register allocation and independent stores,,,false
 game_DBA60,func_150AE790,0x39C,0xAFB800B8,0xA7AA00C6,-,-,Normalize final particle packet register allocation and independent stores,,,false
 game_DBA60,func_150AE790,0x3A0,0xA7AD00C8,0xA7AC00C8,-,-,Normalize final particle packet register allocation and independent stores,,,false
-generated_14F130,func_15121C80,0x298,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A3448,Bind camera override sentinel to its retail data base,,,false
-generated_14F130,func_15121C80,0x29C,0xC4220000,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A3448,Bind camera override sentinel to its retail data base,,,false
 generated_48FD0,func_1501BBB8,0x00C,0x3C050000,0x3C060000,R_MIPS_HI16:D_800BE748,R_MIPS_HI16:D_800BE748,Normalize controller polling register allocation,,,false
 generated_48FD0,func_1501BBB8,0x018,0x24A50000,0x24C60000,R_MIPS_LO16:D_800BE748,R_MIPS_LO16:D_800BE748,Normalize controller polling register allocation,,,false
 generated_48FD0,func_1501BBB8,0x020,0x94AE0000,0x94CE0000,-,-,Normalize controller polling register allocation,,,false

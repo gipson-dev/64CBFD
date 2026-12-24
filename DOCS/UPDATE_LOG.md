@@ -1,5 +1,9 @@
 # Update Log
 
+## Mode-8 camera heading uses its original constant pool - 2026-12-24
+
+[Note 4015](WORKING_NOTES/4015-game-mode8-heading-20261224.md) records the removal of two relocation guards from `func_15121C80`. The guard-free count reached 4,156 of 5,915 (70.26%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record state and group dispatch match directly in C - 2026-12-24
 
 [Note 4014](WORKING_NOTES/4014-game-record-and-group-20261224.md) records the removal of 20 guards across two Game routines. The guard-free count reached 4,155 of 5,915 (70.25%). All 5,915 converted functions and the complete US ROM remain byte-exact.

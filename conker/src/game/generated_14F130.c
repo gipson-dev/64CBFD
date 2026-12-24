@@ -10,6 +10,7 @@ void func_1512A390(void *);
 void func_15123A54(void *);
 void func_1512E140(void *);
 
+#define NO_HEADING_OVERRIDE 999.0f
 #define CAMERA_FLOAT(offset) (*(f32 *)((u8 *)camera + (offset)))
 #define VIEW_FIELD(type, offset) (*(type *)((u8 *)camera->unk3D4 + (offset)))
 
@@ -48,11 +49,11 @@ void func_15121C80(struct108 *camera, f32 offset) {
         }
         func_15048758(&angle);
         if (camera->unk23C) {
-            if (VIEW_FIELD(f32, 0x18C) != 999.0f) {
+            if (VIEW_FIELD(f32, 0x18C) != NO_HEADING_OVERRIDE) {
                 camera->unk37C = VIEW_FIELD(f32, 0x18C);
                 /* Snap both camera position histories to the one-shot override. */
                 *(struct17 *)&camera->unk304 = *(struct17 *)&camera->unk2F8 = VIEW_FIELD(struct17, 0x160);
-                VIEW_FIELD(f32, 0x18C) = 999.0f;
+                VIEW_FIELD(f32, 0x18C) = NO_HEADING_OVERRIDE;
             } else {
                 camera->unk37C = angle;
             }
@@ -84,5 +85,6 @@ void func_15121C80(struct108 *camera, f32 offset) {
     func_1512E140(camera);
 }
 
+#undef NO_HEADING_OVERRIDE
 #undef CAMERA_FLOAT
 #undef VIEW_FIELD
