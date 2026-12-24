@@ -1,5 +1,9 @@
 # Working Notes
 
+## State flag selector matches without guards - 2026-12-24
+
+[Note 4059](WORKING_NOTES/4059-game-state-selector-20261224.md) records the removal of the last guard from `func_150829D8` and four constant guards from `func_150825C0`. The guard-free count rises to 4,225 of 5,915 (71.43%). Reaching 75% requires 212 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Projectile smoothing matches without guards - 2026-12-24
 
 [Note 4058](WORKING_NOTES/4058-game-projectile-smoothing-20261224.md) records the removal of the last guard from `func_151C436C`. The guard-free count rises to 4,224 of 5,915 (71.41%). Reaching 75% requires 213 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
