@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor water and script flags match without guards - 2026-12-24
+
+[Note 4066](WORKING_NOTES/4066-game-actor-water-flags-20261224.md) records the removal of both guards from `func_15103430`. The guard-free count rises to 4,233 of 5,915 (71.56%). Reaching 75% requires 204 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Marker cursor matches without guards - 2026-12-24
 
 [Note 4065](WORKING_NOTES/4065-game-marker-cursor-20261224.md) records the removal of the last guard from `func_151E82B8`. The guard-free count rises to 4,232 of 5,915 (71.55%). Reaching 75% requires 205 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

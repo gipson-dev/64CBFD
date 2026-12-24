@@ -9,7 +9,9 @@ void func_15103430(s32 actorAddress) {
     s32 queryFlags;
     struct108 *actor = (struct108 *)actorAddress;
     s32 category;
+    s32 specialCategory;
 
+    specialCategory = 0x34;
     queryFlags = actor->unk23D | 0x9000;
 
     if (actor->unk3D0->in_water == 1) {
@@ -18,7 +20,7 @@ void func_15103430(s32 actorAddress) {
         actor->unk84 &= ~0x01000000;
     }
     category = D_800BE9F0;
-    if (category == 0x34) {
+    if (specialCategory == category) {
         if (func_1509BE40(1, 0x406D, 6, queryFlags)) {
             actor->unk84 |= 0x200;
         } else {
@@ -46,7 +48,7 @@ void func_15103430(s32 actorAddress) {
         } else {
             actor->unk84 &= ~0x80000000U;
         }
-    } else if (category == 0x34) {
+    } else if (specialCategory == category) {
         if (func_1509BE40(1, 0x406E, 6, queryFlags)) {
             actor->unk84 |= 0x20000000;
         } else {
