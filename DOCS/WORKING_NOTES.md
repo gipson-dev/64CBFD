@@ -1,5 +1,9 @@
 # Working Notes
 
+## Remaining Game assembly - 2026-12-24
+
+[Note 4091](WORKING_NOTES/4091-game-assembly-20261224.md) lists the evidence for all 87 remaining Game slots and the open PI read experiment. Game remains at 5,243 of 5,330.
+
 ## Carried actor release and command 16 - 2026-12-24
 
 [Note 4090](WORKING_NOTES/4090-carried-release-20261224.md) records the guard-free conversion of commands 119 and 16 in one slot. Game is at 5,243 of 5,330 (98.37%). All 5,916 linked C slots and the complete US ROM match. Guard-free C is at 4,278 of 5,916 (72.31%).
