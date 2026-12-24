@@ -1,5 +1,9 @@
 # Update Log
 
+## Projectile smoothing matches without guards - 2026-12-24
+
+[Note 4058](WORKING_NOTES/4058-game-projectile-smoothing-20261224.md) records the removal of the last guard from `func_151C436C`. The guard-free count rises to 4,224 of 5,915 (71.41%). Reaching 75% requires 213 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record-based vertex colour dispatch matches without guards - 2026-12-24
 
 [Note 4057](WORKING_NOTES/4057-game-record-blend-20261224.md) records the removal of the last two guards from `func_15173C90`. The guard-free count rises to 4,223 of 5,915 (71.39%). Reaching 75% requires 214 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

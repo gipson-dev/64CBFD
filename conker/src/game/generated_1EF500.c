@@ -139,11 +139,20 @@ s32 func_151C4B0C(void *, ProjectilePath *, vertex *, vertex *, f32 *, f32, u8, 
                   void *, u8, f32, s32, s8, u8, u8, s32, u8);
 void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *memcpy(void *, const void *, u32);
-void func_151C436C(void *, SmoothedPosition *, s32);
 s32 func_151C43E0(u8 *, ProjectileMotion151C43E0 *, f32);
 void func_151C4510(u8 *, f32 *, f32);
 s32 func_151C455C(void *, Effect1EF500 *, f32);
 void func_1516972C(struct102 *);
+
+/* Apply one interpolation step per elapsed tick. */
+void func_151C436C(void *unused, SmoothedPosition *p, s32 ticks) {
+    while (ticks > 0) {
+        p->x += (p->targetX - p->x) * 0.228659f;
+        p->y += (p->targetY - p->y) * 0.228659f;
+        p->z += (p->targetZ - p->z) * 0.228659f;
+        ticks--;
+    }
+}
 
 /* Prepare the trace and advance the projectile through its first elapsed ticks. */
 void *func_151C229C(void *origin, vertex *axis, void *end, vertex *normal, u8 unitNormal, void *trace,
@@ -1108,16 +1117,6 @@ void func_151C3B0C(void *record, f32 spriteChance, f32 trailChance,
                       colors.rgb[color][0], colors.rgb[color][1], colors.rgb[color][2],
                       255, 0, 0,
                       ((SurfaceEffectSource *)record)->channel, ((SurfaceEffectSource *)record)->request);
-    }
-}
-
-/* Apply one interpolation step per elapsed tick. */
-void func_151C436C(void *unused, SmoothedPosition *p, s32 ticks) {
-    while (ticks > 0) {
-        p->x += (p->targetX - p->x) * 0.228659f;
-        p->y += (p->targetY - p->y) * 0.228659f;
-        p->z += (p->targetZ - p->z) * 0.228659f;
-        ticks--;
     }
 }
 

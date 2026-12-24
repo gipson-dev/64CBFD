@@ -92289,14 +92289,13 @@ generated_1EF500,func_151C2734,0x100,0x3C040000,0x94E60002,R_MIPS_HI16:D_800DBFF
 generated_1EF500,func_151C2734,0x108,0x44862000,0xC6340034,-,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
 generated_1EF500,func_151C2734,0x10C,0xC6340034,0x44862000,-,-,Schedule listener base and projectile X loads independently of flyby sample lookup,,,false
 generated_1EF500,func_151C2734,0x200,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAA38,Bind compact flyby cone literal to retail 0.9f,,,false
-generated_1EF500,func_151C2734,0x204,0xC4260000,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAA38,Bind compact flyby cone literal to retail 0.9f,,,false
+generated_1EF500,func_151C2734,0x204,0xC4260004,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAA38,Bind compact flyby cone literal to retail 0.9f,,,false
 generated_1EF500,func_151C2734,0x28C,0xAFB800AC,0xAFB800A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
 generated_1EF500,func_151C2734,0x2B4,0x27AD00AC,0x27AD00A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
 generated_1EF500,func_151C2734,0x2B8,0x27AE00A8,0x27AE00A4,-,-,Place flyby pan and volume output slots four bytes lower,,,false
 generated_1EF500,func_151C2734,0x308,0x8FA600AC,0x8FA600A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
 generated_1EF500,func_151C2734,0x30C,0x8FA200AC,0x8FA200A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
 generated_1EF500,func_151C2734,0x354,0x8FA600AC,0x8FA600A8,-,-,Place flyby pan and volume output slots four bytes lower,,,false
-generated_1EF500,func_151C436C,0x020,0xC4340004,0xC4340000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAA7C,Keep smoothing literal bound to D_800AAA7C after compact flyby literal insertion,,,false
 generated_1EF500,func_151C2AD0,0x088,0x100000B6,0x100000B7,-,-,Restore separate projectile motion base for trail loads and adjust null exit,,,false
 generated_1EF500,func_151C2AD0,0x0A4,0x27AB00A4,0x27AB00A4,-,-,Restore separate projectile motion base for trail loads and adjust null exit,0x26030110,-,false
 generated_1EF500,func_151C2AD0,0x0BC,0xC6060120,0xC4660010,-,-,Restore separate projectile motion base for trail loads and adjust null exit,,,false
