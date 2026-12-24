@@ -16,19 +16,19 @@ INVENTORY = ROOT / "DOCS/WORKING_NOTES/3626-assembly-ef2126c6.tsv"
 SNAPSHOT = "96044c565541f050e9daaad3984adf17599a6334519d0d5010be4b88426a061f"
 # Classifications from follow-up audits. Keep the historical TSV immutable.
 RETAINED_FRAMES = {
+    "func_150183D0": "visibility row scan and shared decoder frame (Note 4100)",
+    "func_15018500": "prefix tree builder with caller argument homes and s4 return (Note 4100)",
+    "func_150A4B04": "actor triangle bounds with shared cleanup and register restore (Note 4100)",
     "func_150A6860": "handwritten billboard renderer with shared interior labels (Note 3562)",
     "func_150A7DF0": "rotation matrix with custom stack and single saves (Note 3366)",
 }
 
 REVIEW = {
     "func_15001460": "stack-dependent triangle bounds across display lists (Note 3965)",
-    "func_150183D0": "shared decoder frame",
-    "func_15018500": "shared decoder helper",
     "func_15044660": "stack-dependent collision bounds",
     "func_150538CC": "stack-dependent cached target fallback",
     "func_1505C7D8": "stack-dependent box hit coordinates (Note 3906)",
     "func_15079B30": "script field fallback reuses the previous stack destination (Note 3960)",
-    "func_150A4B04": "split register-save and exit paths",
 }
 WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")
 

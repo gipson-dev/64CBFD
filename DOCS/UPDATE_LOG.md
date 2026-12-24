@@ -1,5 +1,9 @@
 # Update Log
 
+## Game assembly with shared frames - 2026-12-24
+
+[Note 4100](WORKING_NOTES/4100-shared-game-frames-20261224.md) records 255 guest cases supporting assembly retention for the visibility decoder, its prefix-tree builder and the actor triangle bounds routine. Game remains at 5,244 of 5,330 converted slots.
+
 ## Scene allocation and PI access - 2026-12-24
 
 [Note 4099](WORKING_NOTES/4099-scene-allocation-20261224.md) records the direct C match for func_15001A08 and its adjacent return. Game reached 5,244 of 5,330 (98.39%). All 5,917 converted slots and the complete US ROM match.
