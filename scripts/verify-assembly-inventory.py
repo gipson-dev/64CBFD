@@ -5,6 +5,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 import hashlib
+import math
 from pathlib import Path
 import re
 import struct
@@ -104,6 +105,39 @@ def data_references(candidates, current, game_data, reference):
     return result
 
 
+# Keep the layout slots intact for byte comparisons. The zero at the end of
+# the preceding slot is also the first entry of the quarter-wave table.
+MIXED_CODE = {
+    "D_150A9C40": (0x150AA470, 0x150AA4D0),
+    "func_150AA814": (0x150AA814, 0x150AA98C),
+}
+
+
+def geometry_data(pc):
+    return 0x150A9C3C <= pc < 0x150AA470 or 0x150AA98C <= pc < 0x150AA9A0
+
+
+def verify_mixed_geometry(sections):
+    base, code = sections[".game"]
+
+    def words(pc, *expected):
+        require(struct.unpack_from(f">{len(expected)}I", code, pc - base) == expected,
+                f"geometry boundary or reference changed at {pc:08X}")
+
+    words(0x150A8464, 0x3C12150B, 0x26529C3C)
+    words(0x150A905C, 0x3C0D150B, 0x25AD9C3C)
+    words(0x150A9C34, 0x01E00008, 0xE4910028, 0)
+    table = struct.unpack_from(">513f", code, 0x150A9C3C - base)
+    require(all(abs(v - math.sin(i * math.pi / 1024)) < 6e-7 for i, v in enumerate(table)),
+            "quarter-wave table changed")
+    vertex = b"%s%sv %f %f %f\n\0"
+    require(code[0x150AA440-base:0x150AA470-base] ==
+            vertex + b"%s%sp %f %f %f\n\0n %d %d %d %d\n\0\0", "mask prefix changed")
+    words(0x150AA4C8, 0x03E00008, 0)
+    words(0x150AA97C, 0x03200008, 0x24020000, 0x03200008, 0x24020001)
+    require(code[0x150AA98C-base:0x150AA9A0-base] == vertex + bytes(4), "triangle suffix changed")
+
+
 def game_calls(current, game):
     """Index aligned direct calls by target address."""
     base, data = game
@@ -113,6 +147,8 @@ def game_calls(current, game):
             continue
         start = int(item["offset"])
         for pc in range(start, start + int(item["length"]), 4):
+            if geometry_data(pc):
+                continue
             word, = struct.unpack_from(">I", data, pc - base)
             if word >> 26 == 3:
                 target = ((pc + 4) & 0xf0000000) | ((word & 0x3ffffff) << 2)
@@ -293,7 +329,11 @@ def assembly_boundaries(rows, current, sections):
         base, data = sections[section]
         for i, (word,) in enumerate(struct.iter_unpack(">I", data)):
             pc = base + 4 * i
+            if geometry_data(pc):
+                continue
             flow = transfers(pc, word)
+            if flow and flow[1] is not None:
+                require(not geometry_data(flow[1]), f"transfer into geometry data at {pc:08X}")
             if flow and flow[1] in owners and owners.get(pc) != owners[flow[1]]:
                 incoming[owners[flow[1]]].add((pc, flow[0], flow[1]))
     results = []
@@ -301,7 +341,8 @@ def assembly_boundaries(rows, current, sections):
         start = int(row["address"], 16)
         limit = start + int(row["bytes"])
         base, data = sections["." + row["section"]]
-        exits, indirect, returns = walk_slot(data, base, start, limit, start)
+        lo, hi = MIXED_CODE.get(key, (start, limit))
+        exits, indirect, returns = walk_slot(data, base, lo, hi, lo)
         for edge in exits:
             if edge[2] in owners:
                 incoming[owners[edge[2]]].add(edge)
@@ -321,7 +362,6 @@ def show_decisions(rows, current, sections):
         "review-mmio": "Ordered device stores (3989)",
         "review-bitmap": "Inclusive fill with delay-slot increment and late count read (4107)",
         "retain-debugger": "CP0 TLB snapshot (3989)",
-        "mixed-code-data": "Embedded data needs separate code boundaries (4091)",
         "retain-handwritten": "64-bit generator state (4091)",
         "syscall": "System call (3986)",
     }
@@ -341,6 +381,11 @@ def show_decisions(rows, current, sections):
             reason = RETAINED_FRAMES[key]
         elif group == "review-registers":
             reason = registers[key]
+        elif group == "mixed-code-data":
+            reason = {
+                "D_150A9C40": "Table and strings precede 24-word mask using f0 through f5 (4108)",
+                "func_150AA814": "94-word triangle test returns through t9 before string and padding (4108)",
+            }[key]
         elif key in private:
             reason = private[key] + " (3986, 4091)"
         elif group == "handwritten-marker":
@@ -397,7 +442,8 @@ def interior_paths(rows, current, sections):
             if target != start and kind in ("jal", "link", "branch", "jump"):
                 sites[target].add((pc, kind))
         for target in sorted(sites):
-            direct, other, ra = walk_slot(data, base, start, start + int(row["bytes"]), target)
+            lo, hi = MIXED_CODE.get(key, (start, start + int(row["bytes"])))
+            direct, other, ra = walk_slot(data, base, lo, hi, target)
             yield key, target, sites[target], direct - exits, other - indirect, ra - returns
 
 
@@ -430,6 +476,7 @@ def verify(callers=False, boundaries=False, registers=False, interiors=False, de
     verify_animation_entries(reference, sections)
     verify_script_tables(sections)
     verify_triangle_calls(sections)
+    verify_mixed_geometry(sections)
     remaining = Counter()
     pending = {r["function"] for r in progress if r["language"] == "asm"}
     candidates = []

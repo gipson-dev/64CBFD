@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game geometry boundaries - 2026-12-24
+
+[Note 4108](WORKING_NOTES/4108-mixed-geometry-20261224.md) separates two helpers from embedded data. All 15 call sites passed guest tests. Both helpers retain private register conventions and remain in assembly.
+
 ## Remaining assembly decisions - 2026-12-24
 
 [Note 4107](WORKING_NOTES/4107-assembly-decisions-20261224.md) reconciles all 541 original slots with 409 C conversions and 132 remaining assembly decisions. The bitmap fill stays in assembly after the loop and overlap checks.
