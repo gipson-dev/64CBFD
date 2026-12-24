@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Burst piece factory matches without guards - 2026-12-24
+
+[Note 4068](WORKING_NOTES/4068-game-burst-piece-20261224.md) records the removal of the last guard from `func_1517A644`. The guard-free count rises to 4,235 of 5,915 (71.60%). Reaching 75% requires 202 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed audio mode matches without guards - 2026-12-24
 
 [Note 4067](WORKING_NOTES/4067-init-audio-mode-20261224.md) records the removal of the final guard from `func_1000C350`. The guard-free count rises to 4,234 of 5,915 (71.58%). Reaching 75% requires 203 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

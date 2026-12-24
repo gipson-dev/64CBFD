@@ -207,7 +207,7 @@ Gfx *func_1517A3A0(Gfx *commands, SettleFade1517A84C *record, s16 view) {
 }
 
 /* Allocate and initialize one settling burst piece, including its random spin. */
-void func_1517A644(f32 size, u8 kind, s16 x, s16 y, s32 z) {
+void func_1517A644(f32 size, u8 kind, s16 x, s16 y, s16 z) {
     SettleFade1517A84C *record;
     s32 range;
     f32 height;
@@ -218,10 +218,10 @@ void func_1517A644(f32 size, u8 kind, s16 x, s16 y, s32 z) {
         record = func_15167A68(9, 0, 0xB8, 1, 255, 1);
         if (record != NULL) {
             func_1510E82C(0, 0, &height, 0, 0, 0, (f32)x, (f32)y,
-                          (f32)(s16)z, (f32)y, 0, 0);
+                          (f32)z, (f32)y, 0, 0);
             record->y = record->floorY = (s16)(s32)(height + 3.0f);
             record->x = x;
-            record->z = (s16)z;
+            record->z = z;
             record->angleX = 90;
             record->angleY = (u32)func_150ADA20() % 360;
             record->angleZ = 0;
@@ -318,7 +318,7 @@ void func_1517AA20(f32 size, s32 x, s32 yArgument, s32 z, s32 count) {
         pieceSize = (f32)(((u32)func_150ADA20() % range) >> 4) + size;
         kind = func_150ADA20();
         func_1517A644(pieceSize, kind & 1, (s16)((u32)x + (u32)dx), y,
-                     (s32)((u32)z + (u32)dz));
+                     (s16)((u32)z + (u32)dz));
     }
 }
 
