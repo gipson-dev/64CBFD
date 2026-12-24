@@ -1,5 +1,5 @@
 #include <ultra64.h>
-#include "structs.h"
+#include "game/projectile_impact.h"
 
 /* Projectile motion, impacts and effects for asm/1EF500.s. */
 
@@ -456,12 +456,10 @@ s32 func_151C2E94(u8 *arg0, u8 *arg1) {
     return 1;
 }
 
-void func_151D4DAC(void *, u8 *, f32 *, f32 *, void *, s32, f32 *, u8, s32);
-
 /* Forward the impact with the projectile's type, direction and owner fields. */
 void func_151C2EF0(void *target, u8 *owner, u8 *projectile, f32 *point, f32 *normal, void *hit) {
-    func_151D4DAC(target, owner, point, normal, hit, *(s32 *)(projectile + 0x1B4),
-                  (f32 *)(projectile + 0x170), projectile[0xC], projectile[1]);
+    func_151D4DAC(target, (struct127 *)owner, (struct17 *)point, (struct17 *)normal, hit,
+                  *(s32 *)(projectile + 0x1B4), (struct17 *)(projectile + 0x170), projectile[0xC], projectile[1]);
 }
 
 /* Shared particle ranges for the projectile expiration and impact callbacks. */
@@ -1199,7 +1197,6 @@ s32 func_151C455C(void *owner, Effect1EF500 *effect, f32 elapsed) {
     return active;
 }
 
-#include "structs.h"
 extern s32 D_800BE9E4;
 extern f32 D_800AAA80, D_800AAA84;
 f32 func_150ADA68(void);

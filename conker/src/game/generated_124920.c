@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include "game/effect_preset.h"
-#include "structs.h"
+#include "game/projectile_impact.h"
 f32 func_150ADA68(void);
 void *func_151541B8(struct17 *, f32, f32, f32, f32, u8, s32);
 void func_151D3F14(struct17 *, u8, s32);
@@ -799,20 +799,8 @@ typedef struct {
     struct17 previous, step;
     s8 filter;
 } MovingTrail;
-typedef struct {
-    void *target;
-    u32 pad;
-    struct17 point;
-    u8 pad14[12];
-    struct17 normal;
-    u8 pad2C[45];
-    u8 kind;
-    u8 tail[22];
-} TrailContact;
 void func_1000F9D4(u16, s16, s16, s16);
 void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
-void func_151D4DAC(void *, u8 *, struct17 *, struct17 *, void *, s32, struct17 *, u8, s32);
-
 
 /* Advance the moving trail until contact or expiry, sampling every 70 units. */
 s32 func_150F78B4(u8 *actor) {
@@ -821,7 +809,7 @@ s32 func_150F78B4(u8 *actor) {
     s8 active = 1;
     f32 dt;
     f32 distance;
-    TrailContact hit;
+    ProjectileContact hit;
 
     owner = *(u8 **)(actor + 124);
     dt = trail->remaining < D_800BE9A4 ? trail->remaining : D_800BE9A4;
@@ -834,8 +822,8 @@ s32 func_150F78B4(u8 *actor) {
                       trail->direction.unk0, trail->direction.unk4, trail->direction.unk8, &hit, distance, 1,
                       0, !(trail->flags & 4), trail->filter, 0, 0);
         if (hit.kind >= 2) {
-            func_151D4DAC(hit.target, owner, &hit.point, &hit.normal, &hit, 26, &trail->direction, actor[12],
-                          actor[1]);
+            func_151D4DAC(hit.target, (struct127 *)owner, &hit.point, &hit.normal, &hit, 26, &trail->direction,
+                          actor[12], actor[1]);
             if (trail->flags & 1)
                 func_150F7F8C(&hit.point, actor[12], actor[1]);
             active = 0;

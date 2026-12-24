@@ -1,5 +1,9 @@
 # Update Log
 
+## Projectile impacts and owner commands - 2026-12-23
+
+[Note 3938](WORKING_NOTES/3938-game-projectile-impact-20261223.md) records the guarded conversion of func_151D4DAC and the compiler-only match for func_151D4C38. Three fewer guards remain overall. All 5,881 converted functions and the US ROM match retail. The 170 remaining assembly slots comprise 122 Game, 47 Init and one Debugger routine.
+
 ## Buffer allocation tags - 2026-12-23
 
 [Note 3937](WORKING_NOTES/3937-game-buffer-tag-guards-20261223.md) records three guards removed from func_151D5E30. The guard count is 96,143. All 5,880 converted functions and the complete US ROM remain byte-exact. The pending impact candidate has no conversion credit.

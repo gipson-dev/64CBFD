@@ -23997,12 +23997,6 @@ generated_1E34C0,func_151B6254,0x00C,0xC4220000,0xAFBF0014,R_MIPS_LO16:D_800AA45
 generated_1E34C0,func_151B6254,0x0A4,0x0C000000,0xE4820018,R_MIPS_26:func_15133894,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x0A8,0xE4820018,0x0C000000,-,R_MIPS_26:func_15133894,Preserve retail save and global-load schedule plus pre-call output store and nop,0x00000000,-,false
 generated_135D00,func_15108AB4,0x02C,0x01C48021,0x008E8021,-,-,Preserve retail operand order for commutative unsigned owner-address addition,,,false
-generated_200930,func_151D4C38,0x048,0x5719001B,0x5719001C,-,-,Restore payload-owner command flag-store branch and return-address reload,,,false
-generated_200930,func_151D4C38,0x058,0x10000017,0x10000018,-,-,Restore payload-owner command flag-store branch and return-address reload,,,false
-generated_200930,func_151D4C38,0x064,0x1441000E,0x1441000F,-,-,Restore payload-owner command flag-store branch and return-address reload,,,false
-generated_200930,func_151D4C38,0x088,0x554B000B,0x554B000C,-,-,Restore payload-owner command flag-store branch and return-address reload,,,false
-generated_200930,func_151D4C38,0x098,0x10000006,0xA0CD0010,-,-,Restore payload-owner command flag-store branch and return-address reload,,,false
-generated_200930,func_151D4C38,0x09C,0xA0CD0010,0x10000007,-,-,Restore payload-owner command flag-store branch and return-address reload,0x8FBF0024,-,false
 generated_124920,func_150F9950,0x060,0x8FB8002C,0x8FA8002C,-,-,Normalize one closed descriptor-index matrix-address register allocation cycle,,,false
 generated_124920,func_150F9950,0x06C,0x93190002,0x91090002,-,-,Normalize one closed descriptor-index matrix-address register allocation cycle,,,false
 generated_124920,func_150F9950,0x070,0x8CEA01D4,0x8CF901D4,-,-,Normalize one closed descriptor-index matrix-address register allocation cycle,,,false
@@ -96142,3 +96136,6 @@ generated_FE9E0,func_150D1530,0x03C,0x3C01432A,0x8E1903D0,-,-,Schedule speed cla
 generated_FE9E0,func_150D1530,0x238,0x1160000F,0x11600010,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
 generated_FE9E0,func_150D1530,0x24C,0x1000000A,0xE60801A8,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
 generated_FE9E0,func_150D1530,0x250,0xE60801A8,0x1000000A,-,-,Keep camera offset store before branch and restore empty delay slot,0x00000000,-,false
+generated_200930,func_151D4DAC,0x1D8,0x91E301CA,0x91E201CA,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
+generated_200930,func_151D4DAC,0x1DC,0x14600003,0x14400003,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
+generated_200930,func_151D4DAC,0x1E0,0x00601025,0x00401825,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false

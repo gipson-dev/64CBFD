@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include "game/effect_preset.h"
-#include "structs.h"
+#include "game/projectile_impact.h"
 void func_15145EA4(struct17 **, struct17 **, u8 *, s32);
 void func_151D5514(f32 *, u8, s32);
 void func_151D3FF4(f32 *, u8, s32);
@@ -439,7 +439,8 @@ void func_151D4C38(struct260 *owner, s32 eventAddress, u8 command) {
         }
     } else if (command == 4) {
         if (*(s32 *)link == *(s32 *)event || link[4] == event[4]) {
-            link[0x10] &= ~1;
+            u8 *flags = &link[0x10];
+            *flags &= ~1;
         }
     } else {
         func_15149514(eventAddress, command, (s32)link, (s32)(link + 4), (s32)owner);
@@ -459,7 +460,63 @@ void func_151D4D58(u8 *arg0) {
     func_151D469C(arg0, 1, 0x50, 0xFF, 1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_200930/func_151D4DAC.s")
+extern f32 D_800AB218;
+void func_151C2050(struct127 *, struct17 *, struct17 *, u32, f32);
+void func_1507DE4C(struct127 *);
+void func_15138C80(u8 *, u8, s32);
+void func_15137610(u8 *, f32 *, f32 *, f32 *, u8, s32);
+s32 func_1505D024(struct127 *, s32, u16, s32);
+
+/* Apply a projectile impact. Targets already dead still receive the impact effect. */
+void func_151D4DAC(struct127 *target, struct127 *owner, struct17 *point, struct17 *normal,
+                   ProjectileContact *hit, s32 damage, struct17 *direction, u8 view, s32 detail) {
+    s32 dead;
+    s32 health;
+    u16 heading;
+
+    if (target->id == 9 || target->id == 15 || target->id == 16 || target->id == 18 ||
+        target->id == 23 || target->id == 27 || target->id == 30 || target->id == 40 ||
+        target->id == 41 || target->id == 42 || target->id == 43 || target->id == 44 ||
+        target->id == 46 || target->id == 56 || target->id == 65 || target->id == 66 ||
+        target->id == 75 || target->id == 70 || target->id == 71 || target->id == 73 ||
+        target->id == 74 || target->id == 76 || target->id == 77 || target->id == 78 ||
+        target->id == 79 || target->id == 82 || target->id == 93 || target->id == 96 ||
+        target->id == 97 || target->id == 102 || target->id == 103 || target->id == 112 ||
+        target->id == 115 || target->id == 119 || target->id == 123 || target->id == 137 ||
+        target->id == 140 || target->id == 142 || target->id == 143 || target->id == 145 ||
+        target->id == 158 || target->id == 166 || target->id == 171 || target->id == 172 ||
+        target->id == 178 || target->id == 180 || target->id == 91) {
+        func_151C2050(owner, point, direction, 9, hit ? hit->distance : 0.0f);
+    }
+    /* Snapshot health before the priority hit can change it. */
+    health = target->health;
+    if (!health) {
+        dead = 1;
+    } else {
+        dead = 0;
+    }
+    damage |= 0x60000;
+    if (hit && hit->kind == 3 && hit->priority == 10) {
+        if (target->health >= 3) {
+            target->health = health - 1;
+        } else {
+            target->health = 0;
+            func_1507DE4C(target);
+            func_15138C80((u8 *)target, 255, 1);
+            damage = 0x100020;
+        }
+    }
+    func_15137610((u8 *)target, (f32 *)point, (f32 *)normal, (f32 *)direction, view, detail);
+    if (!dead) {
+#if defined(__sgi) && !defined(__GNUC__)
+        heading = (u16)(func_150484A0(direction->unk0, direction->unk8) * D_800AB218);
+#else
+        f32 angle = func_150484A0(direction->unk0, direction->unk8) * D_800AB218;
+        heading = angle > -1.0f && angle < 4294967296.0f ? (u16)(u32)angle : 0xFFFF;
+#endif
+        func_1505D024(target, damage | 0x80000, (heading - 0x4000) | 1, owner ? owner - D_800CC2D0 : -1);
+    }
+}
 
 void func_151D5148(u8 *arg0) {
     u8 *temp_v0 = *(u8 **) (arg0 + 0x31C);
