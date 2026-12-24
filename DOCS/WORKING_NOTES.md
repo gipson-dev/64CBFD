@@ -1,5 +1,9 @@
 # Working Notes
 
+## Multiplayer menu rendering - 2026-12-24
+
+[Note 3980](WORKING_NOTES/3980-game-multiplayer-menu-20261224.md) records the conversion of func_151EC648. All 5,910 converted functions and the US ROM match retail. Remaining assembly includes 93 Game, 47 Init and one Debugger routine.
+
 ## Actor fragment effects - 2026-12-24
 
 [Note 3979](WORKING_NOTES/3979-game-actor-fragments-20261224.md) records the conversion of func_150D5A6C. All 5,909 converted functions and the US ROM match retail. Remaining assembly includes 94 Game, 47 Init and one Debugger routine.

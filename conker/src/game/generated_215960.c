@@ -1254,7 +1254,7 @@ Gfx *func_151EB96C(Gfx *commands) {
     return commands;
 }
 
-extern u8 D_89C, D_85D;
+extern u8 D_89C[], D_85D;
 extern u8 D_800917EC[], D_800917F8[];
 extern f32 D_800ABAE8;
 extern s32 D_800BE620;
@@ -1447,10 +1447,13 @@ typedef struct {
     f32 phase;
     u8 pad04[4];
     f32 progress;
-    u8 pad0C[0x20];
+    f32 delta;
+    u8 pad10[0x1C];
     s8 style;
     u8 pad2D[0x11];
     s8 state;
+    u8 pad3F;
+    s8 mode, selection;
 } HudPanelState151EC3E8;
 
 extern u8 D_800900D4, D_800E0A95;
@@ -1513,7 +1516,187 @@ Gfx *func_151EC3E8(Gfx *commands) {
     return commands;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_215960/func_151EC648.s")
+extern s8 D_800900F8, D_8008FE2C, D_8008FE40, D_800E0B90[];
+extern u32 D_800900D8[], D_800900FC[];
+extern u8 D_88C, D_87B, D_800E0A94, D_800E0C88[];
+extern u8 D_800ABAC8, D_800ABACC, D_800ABAD0;
+extern f32 D_800ABAEC, D_800ABAF0, D_800ABAF4, D_800ABAF8, D_800ABAFC, D_800ABB00;
+extern f32 D_8008FDE8;
+extern struct127 *D_800E0BA0[];
+s32 func_151E24F0(s32 *);
+void func_151E7F60(s32, s32);
+void func_15060F28(struct127 *, s32);
+f32 cosf(f32);
+f32 sinf(f32);
+
+#define HUD_PANEL ((HudPanelState151EC3E8 *)D_8008FDD4)
+
+/* Draw the multiplayer menu heading, rotating options and player slots. */
+Gfx *func_151EC648(Gfx *commands) {
+    s32 alpha, fade, y;
+    s32 width, height;
+    f32 scale;
+    s8 slots;
+    s32 i, index, previous, next, center;
+    f32 angle;
+    s32 pulse, x, player, direction, remaining;
+    s32 highlight;
+    s32 slotY, cursor;
+    s32 suggestions[3];
+    s32 slot, scan, iconAlpha;
+    u32 *entry;
+    s32 span;
+
+    fade = (s32)((HUD_PANEL->phase - 0.5f) * 512.0f);
+    if (fade < 0) fade = -fade;
+    if (fade > 255) fade = 255;
+    gDPPipeSync(commands++);
+    if (HUD_PANEL->progress == 0.0f && HUD_PANEL->delta == 0.0f) {
+        D_800900F8 = HUD_PANEL->style;
+    } else if (!HUD_PANEL->style && HUD_PANEL->delta < 0.0f) {
+        D_800900F8 = 4;
+    }
+    if (HUD_PANEL->style == 0) {
+        y = 106;
+        alpha = 255 - (s32)(HUD_PANEL->progress * 300.0f);
+    } else {
+        alpha = fade;
+        y = 106 - (s32)(HUD_PANEL->progress * (D_800900F8 == 4 ? 68.0f : 76.0f));
+    }
+    if (HUD_PANEL->mode != 3) {
+        if (alpha > 0 && *(entry = &D_800900D8[D_800900F8])) {
+            gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+            width = 2;
+            if (D_800900F8 == 4) {
+                scale = D_800ABAEC;
+                height = 2;
+            } else {
+                scale = 1.0f;
+                height = 1;
+                width = D_800900F8 ? 3 : 2;
+            }
+            D_80090060.resource = *entry;
+            commands = func_151ED430(commands, (u8 *)&D_80090060, 148, y, width, height, scale, 0);
+        }
+        alpha = 255 - (s32)(HUD_PANEL->progress * 300.0f);
+        if (alpha > 0) {
+            gDPPipeSync(commands++);
+            gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+            D_80090060.resource = (u32)&D_88C;
+            commands = func_151ED430(commands, (u8 *)&D_80090060, 148, 30, 3, 1, 1.0f, 0);
+        }
+    }
+    switch (HUD_PANEL->mode) {
+    case 0:
+        /* Reset slot fades and draw only the front-facing arc of the carousel. */
+        D_800E0C88[0] = 0;
+        D_800E0C88[1] = 255;
+        D_800E0C88[2] = 255;
+        D_800E0C88[3] = 255;
+        if (HUD_PANEL->progress >= 0.5f && HUD_PANEL->style == 4) {
+            iconAlpha = (D_800E0A94 * D_800E0A95) >> 8;
+            if (iconAlpha >= 254) iconAlpha = 255;
+            angle = D_800ABAF0 + (D_800ABAF0 + D_800ABAF0 * D_8008FDE8);
+            previous = 126 - (s32)(cosf(angle) * 52.0f);
+            index = HUD_PANEL->selection - 4;
+            if (index < 0) index += 5;
+            for (i = 1; i != 8; i++) {
+                angle -= D_800ABAF4;
+                next = 126 - (s32)(cosf(angle) * 52.0f);
+                if (previous < next) {
+                    span = next - previous;
+                    gDPPipeSync(commands++);
+                    gDPSetEnvColor(commands++, 255, 255, 255, iconAlpha);
+                    scale = span * 0.03125f;
+                    center = (span >> 1) + previous;
+                    D_80090060.resource = D_800900FC[index];
+                    commands = func_151ED430(commands, (u8 *)&D_80090060, 83, center, 2, 1, scale, -1);
+                    if (D_8008FDE8 == 0.0f && i == 5 && !D_8008FE2C) {
+                        pulse = ((u32)D_800BE9AC << 1) & 127;
+                        if (pulse >= 64) pulse = 127 - pulse;
+                        pulse = (iconAlpha * (pulse * 3 + 63)) >> 8;
+                        if (pulse > 255) pulse = 255;
+                        gDPSetEnvColor(commands++, 255, 255, 255, pulse);
+                        D_80090060.resource = D_800900FC[index] + 2;
+                        commands = func_151ED430(commands, (u8 *)&D_80090060, 83, center, 2, 1, scale, -1);
+                    }
+                }
+                if (++index >= 5) index -= 5;
+                previous = next;
+            }
+        }
+        break;
+    case 4:
+        /* Fade each empty slot in and retire its preview once fully visible. */
+        highlight = (D_800E0A95 * (s32)((sinf((D_800BE9AC & 63) * D_800ABAF8 + D_800ABAFC) + 1.0f) * 127.0f)) >> 8;
+        if (HUD_PANEL->style == 7) {
+            x = 112;
+            slots = 2;
+        } else {
+            x = 40;
+            slots = 4;
+        }
+        /* The roster helper returns at most two suggestions. */
+        remaining = func_151E24F0(suggestions);
+        if (remaining) cursor = 0;
+        for (slot = 0; slot < slots; slot++) {
+            player = -1;
+            direction = 1;
+            for (scan = 0; scan < D_8008FE40; scan++) {
+                if (D_8008FE44[scan] == slot) {
+                    player = scan;
+                    scan = D_8008FE40;
+                    direction = -1;
+                }
+            }
+            if (slot && D_800E0BA0[0]) {
+                if (D_800E0C88[slot] != 255) {
+                    if (!D_800E0BA0[slot] && player != -1) func_151E7F60(slot, D_800E0B90[player]);
+                } else if (D_800E0BA0[slot]) {
+                    func_15060F28(D_800E0BA0[slot], 1);
+                    D_800E0BA0[slot] = NULL;
+                }
+            }
+            alpha = D_800E0C88[slot] + direction * (s32)((u32)D_800BE9E4 << 3);
+            if (alpha > 255) alpha = 255;
+            else if (alpha < 0) alpha = 0;
+            D_800E0C88[slot] = alpha;
+            gDPPipeSync(commands++);
+            gDPSetEnvColor(commands++, 255, 255, 255, D_800E0A95);
+            D_80090060.resource = (u32)&D_89C[2];
+            slotY = 140 - (s32)(alpha * D_800ABB00);
+            commands = func_151ED430(commands, (u8 *)&D_80090060, x, slotY, 1, 1, 1.0f, 0);
+            if (alpha > 0) {
+                gDPPipeSync(commands++);
+                gDPSetEnvColor(commands++, 255, 255, 255, highlight);
+                commands = func_151ED430(commands, (u8 *)&D_80090060, x, slotY, 1, 1, 1.0f, 1);
+            }
+            if (alpha > 0) {
+                gDPPipeSync(commands++);
+                alpha = (D_800E0A95 * alpha) >> 8;
+                if (alpha >= 254) alpha = 255;
+                gDPSetEnvColor(commands++, 255, 255, 255, alpha);
+                D_80090060.resource = (u32)&D_87B;
+                commands = func_151ED430(commands, (u8 *)&D_80090060, x, 130, 1, 1, 1.0f, 0);
+            }
+            func_1504332C(255, 255, 255, D_800E0A95);
+            func_15042D94(x, 65, 128, &D_800ABAC8, slot + 1);
+            if (remaining && player >= 0 && D_8008FE44[player] >= 0) {
+                remaining--;
+                func_15042D94(x, 168, 0, &D_800ABACC, 56);
+                func_15042D94(x, 162, 129, &D_800ABAD0, suggestions[cursor] + 1);
+                cursor++;
+            }
+            x += 72;
+        }
+        break;
+    case 3:
+        commands = func_151EA15C(commands, 106, 255, 0);
+        break;
+    }
+    return commands;
+}
+#undef HUD_PANEL
 
 extern u8 D_800E0B97;
 extern u8 D_8009181C[], D_80091828[];
