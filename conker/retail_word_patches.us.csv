@@ -95874,17 +95874,5 @@ generated_105FC0,func_150DA67C,0x3B4,0xC4220000,0x4481B000,R_MIPS_LO16:D_800A0BB
 generated_105FC0,func_150DA67C,0x3B8,0x3C010000,0x46020482,R_MIPS_HI16:D_800BE9A4,-,Schedule independent contact trail rate loads,,,false
 generated_105FC0,func_150DA67C,0x3BC,0xC4280000,0x3C010000,R_MIPS_LO16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Schedule independent contact trail rate loads,,,false
 generated_105FC0,func_150DA67C,0x3C0,0x46020482,0xC4280000,-,R_MIPS_LO16:D_800BE9A4,Schedule independent contact trail rate loads,,,false
-generated_105FC0,func_150DA67C,0x4D4,0x240D0001,0x27A2006C,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4D8,0x29210002,0x240D0001,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4DC,0x54200038,0x29210002,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4E0,0xC6920000,0x54200037,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4E4,0xA3AD00A8,0xC6920000,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4E8,0xC6880000,0xA3AD00A8,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4EC,0x3C0C0000,0xC6880000,R_MIPS_HI16:D_800A5480,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4F0,0x258C0000,0x3C0C0000,R_MIPS_LO16:D_800A5480,R_MIPS_HI16:D_800A5480,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4F4,0x46004407,0x258C0000,-,R_MIPS_LO16:D_800A5480,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4F8,0x27A2006C,0x46004407,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x4FC,0xE7B000AC,0x27AE00C4,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x500,0xC68A0004,0xE7B000AC,-,-,Schedule contact direction temporary address,,,false
-generated_105FC0,func_150DA67C,0x504,0x27AE00C4,0xC68A0004,-,-,Schedule contact direction temporary address,,,false
+generated_105FC0,func_150DA67C,0x4D4,0x27A20078,0x27A2006C,-,-,Select the retail stack slot for the shared direction vector,,,false
 generated_105FC0,func_150DA67C,0x7E8,0x27BD01C8,0x27BD01C8,-,-,Include final contact emitter alignment in symbol,0x00000000,-,false

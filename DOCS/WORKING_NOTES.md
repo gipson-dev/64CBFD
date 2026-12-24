@@ -1,5 +1,9 @@
 # Working Notes
 
+## Contact direction guard reduction - 2026-12-24
+
+[Note 3974](WORKING_NOTES/3974-game-contact-guards-20261224.md) reduces func_150DA67C from 26 to 14 checked rows. All 5,904 converted functions and the complete US ROM still match retail.
+
 ## Contact effect emission - 2026-12-24
 
 [Note 3973](WORKING_NOTES/3973-game-contact-emission-20261224.md) records the conversion of func_150DA67C. All 5,904 converted functions and the US ROM match retail. Remaining assembly includes 99 Game, 47 Init and one Debugger routine.

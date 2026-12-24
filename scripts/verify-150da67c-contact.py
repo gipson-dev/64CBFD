@@ -104,6 +104,8 @@ def exercise(image, code):
             args = (read(b, 100),)
             write(a, bytes(range(36)))
         elif pc in (DIRECTION, TRIANGLE):
+            if pc == DIRECTION:
+                assert read(a+16, 24) == read(0x800A5480, 12) * 2
             args = (read(a, 44 if pc == DIRECTION else 36), read(b, 68),
                     read(c, 36), d, read(sp+16, 4))
         else:
@@ -120,6 +122,10 @@ def exercise(image, code):
             (0., 1.), (False, True), (0, 1)):
         trace = []
         write(SP-512, bytes([0xA5])*1024)
+        if seed:
+            write(0x800A5480, pack('fff', -2., 4., 9.))
+        else:
+            write(0x800A5480, image[0x249F40:0x249F4C])
         write(OWNER+0x98, pack("I", RATES))
         write(OWNER+1, bytes([7]))
         write(OWNER+12, bytes([19]))
@@ -161,6 +167,15 @@ def main():
     linked = (GAME / "build/conker.us.bin").read_bytes()
     code = retail[0x107B2C:0x108320]
     assert code == linked[0x107B2C:0x108320]
+    # IDO omits a transfer interlock and the symbol's last alignment word.
+    # Compare every other word after relocation, including the two vector copies.
+    words = list(struct.unpack(">509I", code))
+    assert words[508] == words[61] == 0
+    del words[508], words[61]
+    compiled = struct.unpack(">507I", raw)
+    differences = [i for i, pair in enumerate(zip(compiled, words)) if pair[0] != pair[1]]
+    assert differences == [16, 18, 24, 58, *range(234, 241), 309], differences
+    assert (compiled[309], words[309]) == (0x27A20078, 0x27A2006C)
     expected = exercise(retail, code)
     assert exercise(retail, raw) == expected
     assert exercise(linked, code) == expected

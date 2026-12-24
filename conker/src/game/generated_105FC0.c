@@ -516,11 +516,15 @@ void func_150DA67C(u8 *record, TrailContact105FC0 *contact, MotionVector150D8D84
             input.selector = 3;
             input.opaqueChance = D_800A0BD4;
             if (contact->state >= 2) {
+                MotionVector150D8D84 basis;
+
                 direction.kind = 1;
                 direction.direction.x = -velocity->x;
                 direction.direction.y = -velocity->y;
                 direction.direction.z = -velocity->z;
-                direction.first = direction.second = D_800A5480;
+                basis = D_800A5480;
+                direction.second = basis;
+                direction.first = basis;
                 direction.range = 300.0f;
                 do {
                     func_15153CCC(&direction, &input, height, record[12], record[1]);
