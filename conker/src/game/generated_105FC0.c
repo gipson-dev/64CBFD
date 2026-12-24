@@ -344,4 +344,214 @@ s32 func_150DA628(u8 *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150DA67C.s")
+typedef struct {
+    u32 flags00, zero04;
+    s16 code08, lifetime;
+    u32 zero0C, zero10;
+    u8 rgba14[4], rgba18[4];
+    u8 value1C, paletteIndex;
+    s16 value1E, value20, value22;
+    f32 scale, extentX, extentY;
+    MotionVector150D8D84 position, velocity, acceleration;
+    f32 parameter;
+    u32 flags58, reserved5C;
+    u8 value60, value61, value62;
+    s8 value63, value64, value65;
+    u8 reserved66[2];
+    s16 reserved68;
+    u8 reserved6A[2];
+    f32 reserved6C;
+} RandomParticleDefinition105FC0;
+
+typedef struct {
+    u8 first, second, width, height;
+    f32 offsetX, offsetY, depth;
+} RandomParticleExtra105FC0;
+
+typedef struct { s16 v[9]; } TrailVertices105FC0;
+typedef struct {
+    u8 *surface;
+    u32 reserved04;
+    MotionVector150D8D84 position;
+    u8 reserved14[0x30];
+    TrailVertices105FC0 vertices;
+    u8 reserved56[3], state;
+    u16 pad5A;
+    s32 value;
+    u32 metadata;
+} TrailContact105FC0;
+
+typedef struct {
+    MotionVector150D8D84 position;
+    f32 timeBase, timeRange, scaleBase, scaleRange, radiusBase, radiusRange;
+    s16 countBase, countRange, selectorBase, selectorRange;
+    s16 durationBase, durationRange, modeBase, modeRange;
+    u8 selector;
+    f32 opaqueChance;
+    s16 firstValue, secondValue;
+    s32 requestValue;
+} TrailInput105FC0;
+
+typedef struct {
+    u8 kind;
+    MotionVector150D8D84 direction, first, second;
+    f32 range;
+} TrailDirection105FC0;
+
+typedef struct {
+    MotionVector150D8D84 direction;
+    TrailVertices105FC0 vertices;
+    f32 range;
+} TrailTriangle105FC0;
+
+typedef struct { u8 reserved00[0x40]; f32 surface, trail, particles; } TrailRates105FC0;
+extern MotionVector150D8D84 D_800A5480;
+extern f32 D_800A0BA0, D_800A0BA4, D_800A0BA8, D_800A0BAC;
+extern f32 D_800A0BB0, D_800A0BB4, D_800A0BB8, D_800A0BBC;
+extern f32 D_800A0BC0, D_800A0BC4, D_800A0BC8, D_800A0BCC;
+extern f32 D_800A0BD0, D_800A0BD4, D_800A0BD8, D_800A0BDC;
+s32 func_150ADA20(void);
+f32 func_150ADA68(void);
+u8 *func_15130280(void *, u8, void *, s32, u8, s32);
+void func_150472C0(void *, void *);
+void func_15153CCC(void *, void *, void *, s32, s32);
+void func_15153C84(void *, void *, void *, u8, s32);
+void func_151D9B8C(u8, f32, u8, s16 *, MotionVector150D8D84 *, s16, u8, u8, u8, u8, s32);
+
+/* Accumulate contact effects separately for special surfaces, trails and ground hits. */
+void func_150DA67C(u8 *record, TrailContact105FC0 *contact, MotionVector150D8D84 *velocity) {
+    u8 *surface;
+    TrailRates105FC0 *rates;
+    RandomParticleDefinition105FC0 p;
+    RandomParticleExtra105FC0 extra;
+    u8 *effect;
+    TrailInput105FC0 input;
+    u32 height[9]; /* HeightResult71820 filled by func_150472C0. */
+    TrailDirection105FC0 direction;
+    TrailTriangle105FC0 triangle;
+
+    rates = *(TrailRates105FC0 **)(record + 0x98);
+    surface = contact->surface;
+    if (contact->state == 0) return;
+    if (contact->state >= 2 && (surface[4] == 0x33 || surface[4] == 0x3A)) {
+        rates->particles += (D_800A0BA0 + func_150ADA68() * D_800A0BA4) * D_800BE9A4;
+        if (rates->particles > 1.0f) {
+            p.velocity.x = 0.0f;
+            p.velocity.y = 0.0f;
+            p.velocity.z = 0.0f;
+            extra.depth = D_800A0BA8;
+            p.paletteIndex = 0x6C;
+            p.code08 = 0x5103;
+            p.flags00 = 0x200005;
+            p.value1E = 46;
+            p.value20 = 5;
+            p.flags58 = 0x90DE07;
+            p.value60 = 8;
+            p.value61 = 6;
+            p.zero04 = 0;
+            p.zero0C = 0;
+            p.zero10 = 0;
+            p.value62 = 36;
+            p.value63 = -1;
+            p.value64 = -1;
+            p.value65 = 0;
+            p.value22 = 46;
+            p.rgba14[0] = 221;
+            p.rgba14[1] = 211;
+            p.rgba14[2] = 205;
+            p.rgba14[3] = 255;
+            p.rgba18[0] = 87;
+            p.rgba18[1] = 85;
+            p.rgba18[2] = 90;
+            p.value1C = 255;
+            p.scale = D_800A0BAC;
+            p.position = contact->position;
+            p.acceleration = D_800A5480;
+            do {
+                extra.first = (u32)func_150ADA20() % 256U;
+                extra.second = (u32)func_150ADA20() % 256U;
+                extra.width = func_150ADA20() % 5U + 4;
+                extra.height = func_150ADA20() % 5U + 4;
+                extra.offsetX = func_150ADA68() * 10.0f;
+                extra.offsetY = func_150ADA68() * 10.0f;
+                p.parameter = func_150ADA68() * D_800A0BB0 + D_800A0BB4;
+                p.flags58 &= ~0xC0U;
+                /* Preserve IDO's draw order on compilers with different operand evaluation. */
+#if defined(__sgi) && !defined(__GNUC__)
+                p.flags58 |= ((func_150ADA20() & 1U) ? 0x40 : 0) | ((func_150ADA20() & 1U) ? 0x80 : 0);
+#else
+                if (func_150ADA20() & 1U) p.flags58 |= 0x80;
+                if (func_150ADA20() & 1U) p.flags58 |= 0x40;
+#endif
+                p.rgba18[3] = func_150ADA20() % 101U + 100;
+                p.lifetime = func_150ADA20() % 11U + 70;
+                p.extentX = p.extentY = func_150ADA68() * 116.0f + 131.0f;
+                effect = func_15130280(&p, 1, NULL, sizeof(extra), record[12], record[1]);
+                if (effect) memcpy(effect + 0xA8, &extra, sizeof(extra));
+                rates->particles -= 1.0f;
+            } while (rates->particles > 1.0f);
+        }
+    } else {
+        rates->trail += (D_800A0BB8 + func_150ADA68() * D_800A0BB8) * D_800BE9A4;
+        if (rates->trail > 1.0f) {
+            func_150472C0(height, contact);
+            input.position = contact->position;
+            input.timeBase = D_800A0BBC;
+            input.timeRange = D_800A0BC0;
+            input.scaleBase = D_800A0BC4;
+            input.scaleRange = D_800A0BC8;
+            input.radiusBase = D_800A0BCC;
+            input.radiusRange = D_800A0BD0;
+            input.countBase = 1;
+            input.countRange = 2;
+            input.selectorBase = 3;
+            input.selectorRange = 1;
+            input.durationBase = 20;
+            input.durationRange = 10;
+            input.modeBase = 200;
+            input.modeRange = 55;
+            input.firstValue = 16;
+            input.secondValue = 15;
+            input.requestValue = 0;
+            input.selector = 3;
+            input.opaqueChance = D_800A0BD4;
+            if (contact->state >= 2) {
+                direction.kind = 1;
+                direction.direction.x = -velocity->x;
+                direction.direction.y = -velocity->y;
+                direction.direction.z = -velocity->z;
+                direction.first = direction.second = D_800A5480;
+                direction.range = 300.0f;
+                do {
+                    func_15153CCC(&direction, &input, height, record[12], record[1]);
+                    rates->trail -= 1.0f;
+                } while (rates->trail > 1.0f);
+            } else {
+                triangle.direction.x = -velocity->x;
+                triangle.direction.y = -velocity->y;
+                triangle.direction.z = -velocity->z;
+                triangle.vertices = contact->vertices;
+                triangle.range = 300.0f;
+                do {
+                    func_15153C84(&triangle, &input, height, record[12], record[1]);
+                    rates->trail -= 1.0f;
+                } while (rates->trail > 1.0f);
+            }
+        }
+    }
+    if (contact->state == 1) {
+        rates->surface += (D_800A0BD8 + func_150ADA68() * D_800A0BDC) * D_800BE9A4;
+        while (rates->surface > 1.0f) {
+#if defined(__sgi) && !defined(__GNUC__)
+            func_151D9B8C(3, func_150ADA68() * 30.0f + 15.0f, func_150ADA20() % 101U + 100,
+#else
+            f32 scale = func_150ADA68() * 30.0f + 15.0f;
+            u8 alpha = func_150ADA20() % 101U + 100;
+            func_151D9B8C(3, scale, alpha,
+#endif
+                          contact->vertices.v, &contact->position, func_150ADA20() % 81U + 60,
+                          1, 1, 1, record[12], record[1]);
+            rates->surface -= 1.0f;
+        }
+    }
+}

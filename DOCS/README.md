@@ -1,5 +1,9 @@
 # Documentation
 
+## Contact effect emission - 2026-12-24
+
+[Note 3973](WORKING_NOTES/3973-game-contact-emission-20261224.md) records the conversion of func_150DA67C. All 5,904 converted functions and the US ROM match retail. Remaining assembly includes 99 Game, 47 Init and one Debugger routine.
+
 ## Conditional callback probe - 2026-12-24
 
 [Note 3972](WORKING_NOTES/3972-game-callback-probe-20261224.md) records the conversion of func_1515FB70. All 5,903 converted functions and the US ROM match retail. Remaining assembly includes 100 Game, 47 Init and one Debugger routine.
