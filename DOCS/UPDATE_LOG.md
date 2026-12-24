@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor visibility without a distance guard - 2026-12-24
+
+[Note 4093](WORKING_NOTES/4093-actor-visibility-20261224.md) records the removal of the final guard from func_150623F4. Guard-free C reached 4,279 of 5,916 (72.33%). All 5,916 linked C slots and the complete US ROM match.
+
 ## Carried actor release and command 16 - 2026-12-24
 
 [Note 4090](WORKING_NOTES/4090-carried-release-20261224.md) records the guard-free conversion of commands 119 and 16 in one slot. Game is at 5,243 of 5,330 (98.37%). All 5,916 linked C slots and the complete US ROM match. Guard-free C is at 4,278 of 5,916 (72.31%).

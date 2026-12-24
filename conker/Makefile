@@ -68,7 +68,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
-C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -201,6 +201,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game_30E90.c.o: OPT_FLAGS := -O2 -g3 -Wo,-noheurAB
 $(BUILD_DIR)/$(SRC_DIR)/game_70200.c.o: RETAIL_RODATA_SYMBOL := jtbl_80098B98_game
 $(BUILD_DIR)/$(SRC_DIR)/game_40490.c.o: RETAIL_RODATA_SYMBOL := jtbl_800965E4_game
 # Vertical motion reuses the two adjacent retail 0.05f literal slots.
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_UNITS := actor_visibility
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_LITERAL_actor_visibility := D_80099694
+$(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: $(SRC_DIR)/game/actor_visibility.c Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: RETAIL_RODATA_SYMBOL := D_800A1B60
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150F78B4
