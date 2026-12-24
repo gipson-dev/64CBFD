@@ -23,10 +23,9 @@ typedef struct { u8 *before; u8 *after; u8 before_identity; u8 after_identity; u
 s32 func_1519F400();
 
 /* Probe below the attached actor and submit a height-aligned effect on a hit. */
-void func_151A99D0(u8 *input) {
-    u8 *owner = input;
-    f32 position[3];
+void func_151A99D0(u8 *owner) {
     u8 *actor;
+    f32 position[3];
 
     actor = *(u8 **)(owner + 0x18);
     position[0] = *(f32 *)(actor + 0x14);
@@ -67,9 +66,9 @@ void func_151A9AA4(u8 *owner) {
 
 /* Probe below the attached actor, submit an effect, and start its hit sound. */
 void func_151A9BA0(u8 *input) {
-    u8 *owner = input;
-    f32 position[3];
     u8 *actor;
+    f32 position[3];
+    u8 *owner = input;
 
     actor = *(u8 **)(owner + 0x18);
     position[0] = *(f32 *)(actor + 0x14);
@@ -160,10 +159,9 @@ void func_151A9EC0(u8 *owner) {
 }
 
 /* Probe below the attached actor and submit a height-aligned kind-four effect on a hit. */
-void func_151A9FC8(u8 *input) {
-    u8 *owner = input;
-    f32 position[3];
+void func_151A9FC8(u8 *owner) {
     u8 *actor;
+    f32 position[3];
 
     actor = *(u8 **)(owner + 0x18);
     position[0] = *(f32 *)(actor + 0x14);
@@ -180,10 +178,9 @@ void func_151A9FC8(u8 *input) {
 }
 
 /* Probe below the attached actor and submit a height-aligned kind-four effect on a hit. */
-void func_151AA09C(u8 *input) {
-    u8 *owner = input;
-    f32 position[3];
+void func_151AA09C(u8 *owner) {
     u8 *actor;
+    f32 position[3];
 
     actor = *(u8 **)(owner + 0x18);
     position[0] = *(f32 *)(actor + 0x14);

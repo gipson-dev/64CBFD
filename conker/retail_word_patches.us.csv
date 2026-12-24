@@ -23906,24 +23906,18 @@ generated_1D6E80,func_151A99D0,0x01C,0xC4440014,0xC4260000,-,R_MIPS_LO16:D_800A8
 generated_1D6E80,func_151A99D0,0x020,0x3C014316,0xE7A40030,-,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151A99D0,0x024,0xE7A40030,0xC4400118,-,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151A99D0,0x028,0xC4400118,0x3C014316,-,-,Normalize independent height probe setup schedule,,,false
-generated_1D6E80,func_151A99D0,0x080,0xAFA70028,0xAFA7002C,-,-,Normalize closed height-result pointer spill slot,,,false
-generated_1D6E80,func_151A99D0,0x0A4,0x8FA50028,0x8FA5002C,-,-,Normalize closed height-result pointer spill slot,,,false
 generated_1D6E80,func_151A9FC8,0x014,0x3C010000,0xC4440014,R_MIPS_HI16:D_800A8F8C,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151A9FC8,0x018,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A8F8C,R_MIPS_HI16:D_800A8F8C,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151A9FC8,0x01C,0xC4440014,0xC4260000,-,R_MIPS_LO16:D_800A8F8C,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151A9FC8,0x020,0x3C014316,0xE7A40030,-,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151A9FC8,0x024,0xE7A40030,0xC4400118,-,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151A9FC8,0x028,0xC4400118,0x3C014316,-,-,Normalize independent height probe setup schedule,,,false
-generated_1D6E80,func_151A9FC8,0x080,0xAFA70028,0xAFA7002C,-,-,Normalize closed height-result pointer spill slot,,,false
-generated_1D6E80,func_151A9FC8,0x0A4,0x8FA50028,0x8FA5002C,-,-,Normalize closed height-result pointer spill slot,,,false
 generated_1D6E80,func_151AA09C,0x014,0x3C010000,0xC4440014,R_MIPS_HI16:D_800A8F90,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151AA09C,0x018,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A8F90,R_MIPS_HI16:D_800A8F90,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151AA09C,0x01C,0xC4440014,0xC4260000,-,R_MIPS_LO16:D_800A8F90,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151AA09C,0x020,0x3C014316,0xE7A40030,-,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151AA09C,0x024,0xE7A40030,0xC4400118,-,-,Normalize independent height probe setup schedule,,,false
 generated_1D6E80,func_151AA09C,0x028,0xC4400118,0x3C014316,-,-,Normalize independent height probe setup schedule,,,false
-generated_1D6E80,func_151AA09C,0x080,0xAFA70028,0xAFA7002C,-,-,Normalize closed height-result pointer spill slot,,,false
-generated_1D6E80,func_151AA09C,0x0A4,0x8FA50028,0x8FA5002C,-,-,Normalize closed height-result pointer spill slot,,,false
 game_A28B0,func_1507B974,0x008,0x3C030000,0x3C020000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Normalize closed path-node gate register allocation and independent address scheduling,,,false
 game_A28B0,func_1507B974,0x00C,0x8C630000,0x8C430000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Normalize closed path-node gate register allocation and independent address scheduling,,,false
 game_A28B0,func_1507B974,0x018,0x90620065,0x90640065,-,-,Normalize closed path-node gate register allocation and independent address scheduling,,,false
@@ -25316,10 +25310,6 @@ generated_1D6E80,func_151A9BA0,0x020,0x3C014316,0xE7A40030,-,-,Normalize indepen
 generated_1D6E80,func_151A9BA0,0x024,0x27A40030,0xC4600118,-,-,Normalize independent height/sound probe setup schedule,,,false
 generated_1D6E80,func_151A9BA0,0x028,0xE7A40030,0x3C014316,-,-,Normalize independent height/sound probe setup schedule,,,false
 generated_1D6E80,func_151A9BA0,0x02C,0xC4600118,0x27A40030,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D6E80,func_151A9BA0,0x088,0xAFA3002C,0xAFA3003C,-,-,Normalize closed attached-actor spill home,,,false
-generated_1D6E80,func_151A9BA0,0x0A0,0x8FA3002C,0x8FA3003C,-,-,Normalize closed attached-actor spill reload,,,false
-generated_1D6E80,func_151A9BA0,0x0BC,0xAFA3002C,0xAFA3003C,-,-,Normalize closed attached-actor spill home,,,false
-generated_1D6E80,func_151A9BA0,0x0CC,0x8FA3002C,0x8FA3003C,-,-,Normalize closed attached-actor spill reload,,,false
 generated_1D92F0,func_151AE6B0,0x014,0x3C010000,0xC4640014,R_MIPS_HI16:D_800A9D70,-,Normalize independent height/sound probe setup schedule,,,false
 generated_1D92F0,func_151AE6B0,0x018,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A9D70,R_MIPS_HI16:D_800A9D70,Normalize independent height/sound probe setup schedule,,,false
 generated_1D92F0,func_151AE6B0,0x01C,0xC4640014,0xC4260000,-,R_MIPS_LO16:D_800A9D70,Normalize independent height/sound probe setup schedule,,,false
