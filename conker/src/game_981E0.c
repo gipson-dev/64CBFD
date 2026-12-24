@@ -55,7 +55,7 @@ void func_1506BCC8(void);
 void func_1506BF5C(void);
 void func_1506C32C(void);
 void func_1506CE6C(void);
-s32 func_1506D2E8();
+void func_1506D2E8(void);
 void func_1506D958(void);
 void func_1506DE84(void);
 void func_1506E0EC(void);
@@ -1097,53 +1097,53 @@ void func_1506CE6C(void) {
                   origin, variant, flag);
 }
 
-/* Non-matching C placeholders for asm/nonmatchings/game_981E0/func_1506D2E8.s. */
-/* Includes the original separate no-op entry at 1506D4EC, used by the
- * animation-event table. Retain the complete original containing span. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_981E0/func_1506D2E8.s")
-// NON-MATCHING: plenty to figure out here
-// void func_1506D2E8(void) {
-//     f32 sp40;
-//     f32 sp3C;
-//     f32 sp38;
-//     f32 sp2C;
-//     u16 temp_v0_2;
-//     struct127 *temp_s0;
-//     f32 phi_f0;
-//
-//     temp_s0 = func_1505EEF4(func_15083E0C(D_800D1580 & 0xFF));
-//     if (temp_s0 != NULL) {
-//         sp2C = 0.0f;
-//         func_151A3390(temp_s0, 0xFF);
-//         phi_f0 = 0.0f;
-//         if ((D_800D1580 & 0xFF00) != 0) {
-//             phi_f0 = D_800D154C->camera->unk780 - 15.0f;
-//         }
-//         temp_v0_2 = D_800D154C->unk7A;
-//         temp_s0->unk78 = temp_v0_2;
-//         temp_s0->unk7A = temp_v0_2;
-//         temp_s0->unk76 = temp_v0_2;
-//         func_1505A184(temp_v0_2, 5000.0f, phi_f0, &sp40, &sp3C, &sp38);
-//         D_800D2104[temp_s0->unk13F]->unk8 = (s16) (s32) (D_800D154C->x_position + sp40);
-//         D_800D2104[temp_s0->unk13F]->unkC = (s16) (s32) (D_800D154C->z_position + sp3C);
-//         D_800D2104[temp_s0->unk13F]->unkA = (s16) (s32) (D_800D154C->y_position + sp38);
-//         temp_s0->unk65 = (u8)0;
-//         temp_s0->unk218 = 0;
-//         if ((D_800D1580 & 0xFF00) != 0) {
-//             temp_s0->unk232 = (u8)4;
-//             temp_s0->unk14C = 0.25f;
-//             temp_s0->unk150 = 0.25f;
-//             temp_s0->y_position = (f32) (D_800D154C->y_position + 70.0f);
-//         } else {
-//             temp_s0->unk232 = (u8)2;
-//             temp_s0->xz_velocity = -15.0f;
-//             temp_s0->y_velocity = 34.0f;
-//             temp_s0->unk14C = 0.5f;
-//             temp_s0->unk150 = 0.5f;
-//             temp_s0->gravity = (f32) D_80099D44;
-//         }
-//     }
-// }
+struct127 *func_1505EEF4(s32 key);
+void func_151A3390(u8 *, u8);
+
+/* Command 119 releases the carried actor and sets its destination. */
+void func_1506D2E8(void) {
+    s32 selector = D_800D1580 & 255;
+    f32 x, z, y;
+    s32 heading;
+    struct127 *actor;
+    f32 pitch;
+
+    actor = func_1505EEF4(func_15083E0C(selector));
+    if (actor != NULL) {
+        pitch = 0.0f;
+        func_151A3390((u8 *)actor, 255);
+        if (D_800D1580 & 0xFF00) {
+            pitch = D_800D154C->camera->unk780 - 15.0f;
+        }
+        heading = D_800D154C->unk7A;
+        actor->unk78 = heading;
+        actor->unk7A = heading;
+        actor->unk76 = heading;
+        func_1505A184(heading, 5000.0f, pitch, &x, &z, &y);
+        ((s16 *)D_800D2104[actor->unk13F])[4] = (s32)(D_800D154C->x_position + x);
+        ((s16 *)D_800D2104[actor->unk13F])[6] = (s32)(D_800D154C->z_position + z);
+        ((s16 *)D_800D2104[actor->unk13F])[5] = (s32)(D_800D154C->y_position + y);
+        actor->unk65 = 0;
+        actor->unk218 = NULL;
+        if (D_800D1580 & 0xFF00) {
+            actor->y_position = D_800D154C->y_position + 70.0f;
+            actor->unk232 = 4;
+            actor->xz_scale = 0.25f;
+            actor->y_scale = 0.25f;
+        } else {
+            actor->unk232 = 2;
+            actor->xz_velocity = -15.0f;
+            actor->y_velocity = 34.0f;
+            actor->gravity = D_80099D44;
+            actor->xz_scale = 0.5f;
+            actor->y_scale = 0.5f;
+        }
+    }
+}
+
+/* Command 16 has its own callback address immediately after command 119. */
+void func_1506D4EC(void) {
+}
 
 void func_1506D4F4(void) {
     func_1505E650(D_800D154C, D_800D154C->unk84.uh, 0.009999999776482582f, 0.0f, 0.0f, 0.0f, 0);
@@ -2805,7 +2805,6 @@ void func_150723E0(void) {
     }
 }
 extern u8 *D_800D210C;
-struct127 *func_1505EEF4(s32 key);
 void func_1505F188(struct127 *actor);
 s32 func_15082A44(u8 *record, s32 index, s32 variant, s32 context, s32 requestedSlot);
 
@@ -3421,7 +3420,6 @@ void func_15073F78(void) {
 
 extern f32 D_8009A0DC, D_8009A0E0, D_8009A0E4;
 extern f32 D_800CC2E4, D_800CC2EC;
-void func_151A3390(u8 *, u8);
 void func_150F16DC(struct127 *, u8, u8, u8, s32);
 s32 func_15033BDC(u8 *, s32 *, s32 *, s32 *, s32 *, s32 *, u16 *);
 void func_100100E0(s32, s32, s32, s32, s32, s32);

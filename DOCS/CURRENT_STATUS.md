@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Carried actor release and command 16 - 2026-12-24
+
+[Note 4090](WORKING_NOTES/4090-carried-release-20261224.md) records the guard-free conversion of commands 119 and 16 in one slot. Game is at 5,243 of 5,330 (98.37%). All 5,916 linked C slots and the complete US ROM match. Guard-free C is at 4,278 of 5,916 (72.31%).
+
 ## Six game switches match without guards - 2026-12-24
 
 [Note 4089](WORKING_NOTES/4089-game-switches-20261224.md) records twelve jump-table guards removed from six texture, output, context and route functions. The guard-free count is 4,277 of 5,915 (72.31%). Reaching 75% requires 160 more. All 5,915 linked functions and the complete US ROM remain byte-exact.

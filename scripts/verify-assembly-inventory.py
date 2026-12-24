@@ -28,7 +28,6 @@ REVIEW = {
     "func_15044660": "stack-dependent collision bounds",
     "func_150538CC": "stack-dependent cached target fallback",
     "func_1505C7D8": "stack-dependent box hit coordinates (Note 3906)",
-    "func_1506D2E8": "separate command 16 no-op at 1506D4EC (Note 3923)",
     "func_15079B30": "script field fallback reuses the previous stack destination (Note 3960)",
     "func_150A4B04": "split register-save and exit paths",
 }

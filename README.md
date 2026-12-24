@@ -35,22 +35,22 @@ and cross-project boundaries are maintained separately in the
 
 ## Status
 
-Snapshot verified on 2026-12-23. "Converted" counts functions with C source.
+Snapshot verified on 2026-12-24. "Converted" counts functions with C source.
 "Byte-exact" counts linked matches, including guarded matches. See
 [Current Decomp Status](DOCS/CURRENT_STATUS.md) for the detailed handoff.
 
 | Section | Converted functions | Converted bytes |
 | --- | ---: | ---: |
-| Total | 5,915 / 6,051 (97.75%) | 96.78% |
+| Total | 5,916 / 6,051 (97.77%) | 96.80% |
 | Init | 492 / 539 (91.28%) | 92.53% |
-| Game | 5,242 / 5,330 (98.35%) | 97.09% |
+| Game | 5,243 / 5,330 (98.37%) | 97.12% |
 | Debugger | 181 / 182 (99.45%) | 99.19% |
 
 | Section | Byte-exact | Address drift | Still different |
 | --- | ---: | ---: | ---: |
-| Total | `[########################]` 5,915 / 5,915 (100.00%) | 0 | 0 |
+| Total | `[########################]` 5,916 / 5,916 (100.00%) | 0 | 0 |
 | Init | `[########################]` 492 / 492 (100.00%) | 0 | 0 |
-| Game | `[########################]` 5,242 / 5,242 (100.00%) | 0 | 0 |
+| Game | `[########################]` 5,243 / 5,243 (100.00%) | 0 | 0 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
 
 Function-by-function recovery updates and their supporting working-note links
