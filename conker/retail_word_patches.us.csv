@@ -2501,10 +2501,6 @@ generated_AD9B0,func_15080BE8,0x028,0x3C040000,0x3C020000,R_MIPS_HI16:D_800D1948
 generated_AD9B0,func_15080BE8,0x02C,0x8C840000,0x8C420000,R_MIPS_LO16:D_800D1948,R_MIPS_LO16:D_800D1948,Complete the optional allocation load through retail's result register,,,false
 generated_AD9B0,func_15080BE8,0x030,0x5080000C,0x5040000C,-,-,Test retail's optional-allocation register,,,false
 generated_AD9B0,func_15080BE8,0x03C,0x00000000,0x00402025,-,-,Move the optional allocation into the free-call delay slot,,,false
-generated_1B0740,func_15183974,0x034,0xAFA20018,0xAFA2001C,-,-,Preserve retail's record-pointer spill in the top local frame slot,,,false
-generated_1B0740,func_15183974,0x040,0x8FA20018,0x8FA2001C,-,-,Reload the record pointer from retail's top local frame slot,,,false
-generated_1B0740,func_15183974,0x05C,0xAFA20018,0xAFA2001C,-,-,Preserve retail's record-pointer spill across the second initializer call,,,false
-generated_1B0740,func_15183974,0x060,0x8FA20018,0x8FA2001C,-,-,Reload the record pointer from retail's top local frame slot after the second call,,,false
 generated_F9430,func_150CC638,0x008,0x51E00019,0x51E0001B,-,-,Retarget the disabled-path branch across retail's two retained address words,,,false
 generated_F9430,func_150CC638,0x010,0x8482001C,0x8483001C,-,-,Keep the signed input in retail's v1 lifetime,,,false
 generated_F9430,func_150CC638,0x014,0x28410020,0x28610020,-,-,Test the signed input through retail's v1 lifetime,,,false
@@ -23779,12 +23775,6 @@ generated_C9EC0,func_1509CE64,0x084,0x012A5804,0x014B6004,-,-,Normalize dependen
 generated_C9EC0,func_1509CE64,0x088,0x010B6025,0x012C6825,-,-,Normalize dependency visitor closed value lifetime and scratch register allocation,,,false
 generated_C9EC0,func_1509CE64,0x08C,0xA04C0000,0xA04D0000,-,-,Normalize dependency visitor closed value lifetime and scratch register allocation,,,false
 generated_C9EC0,func_1509CE64,0x094,0x1613FFEE,0x1670FFEE,-,-,Normalize symmetric dependency loop sentinel comparison,,,false
-generated_1B0740,func_15183C28,0x30,0xafa30018,0xafa3001c,-,-,Normalize closed record pointer spill slot within unchanged frame,,,false
-generated_1B0740,func_15183C28,0x3c,0x8fa30018,0x8fa3001c,-,-,Normalize closed record pointer spill slot within unchanged frame,,,false
-generated_1B0740,func_15183C28,0x98,0xafa30018,0xafa3001c,-,-,Normalize closed record pointer spill slot within unchanged frame,,,false
-generated_1B0740,func_15183C28,0xb0,0x8fa30018,0x8fa3001c,-,-,Normalize closed record pointer spill slot within unchanged frame,,,false
-generated_1B0740,func_15183C28,0xc8,0xafa30018,0xafa3001c,-,-,Normalize closed record pointer spill slot within unchanged frame,,,false
-generated_1B0740,func_15183C28,0xd8,0x8fa30018,0x8fa3001c,-,-,Normalize closed record pointer spill slot within unchanged frame,,,false
 generated_1B0740,func_15183D28,0x84,0x2401000B,0x2A01000B,-,-,Normalize finite eleven-row counter comparison,,,false
 generated_1B0740,func_15183D28,0x88,0x1601FFEC,0x1420FFEC,-,-,Normalize finite eleven-row counter comparison,,,false
 generated_1B0740,func_15183D28,0x9c,0x24630000,0x24A50000,R_MIPS_LO16:D_800DDF60,R_MIPS_LO16:D_800BE9E4,Normalize independent timer address setup,,,false
@@ -25721,12 +25711,6 @@ generated_185560,func_15158BD0,0x0A8,0xC608001C,0xA0400031,-,-,Normalize owner-e
 generated_185560,func_15158BD0,0x0B8,0xACCA0010,0xACCB0010,-,-,Normalize owner-effect record factory compiler scheduling,,,false
 generated_185560,func_15158BD0,0x0BC,0xA0490031,0xA04A0031,-,-,Normalize owner-effect record factory compiler scheduling,,,false
 generated_185560,func_15158BD0,0x0C0,0xACCA0010,0xACCB0010,-,-,Normalize owner-effect record factory compiler scheduling,,,false
-generated_1B9DB0,func_1518C900,0x054,0xAFA80034,0xAFA80038,-,-,Normalize resource cache acquire private count/index spill homes,,,false
-generated_1B9DB0,func_1518C900,0x058,0x8FA80034,0x8FA80038,-,-,Normalize resource cache acquire private count/index spill homes,,,false
-generated_1B9DB0,func_1518C900,0x08C,0xAFB90028,0xAFB9002C,-,-,Normalize resource cache acquire private count/index spill homes,,,false
-generated_1B9DB0,func_1518C900,0x090,0xAFA80034,0xAFA80038,-,-,Normalize resource cache acquire private count/index spill homes,,,false
-generated_1B9DB0,func_1518C900,0x0B0,0x8FAB0028,0x8FAB002C,-,-,Normalize resource cache acquire private count/index spill homes,,,false
-generated_1B9DB0,func_1518C900,0x0B4,0x8FA80034,0x8FA80038,-,-,Normalize resource cache acquire private count/index spill homes,,,false
 generated_1BA1D0,func_1518EF54,0x01C,0xC4840144,0xE4860140,-,-,Normalize checked blended-motion FPR roles and bijective independent schedule,,,false
 generated_1BA1D0,func_1518EF54,0x020,0xE4860140,0xC44A0000,-,-,Normalize checked blended-motion FPR roles and bijective independent schedule,,,false
 generated_1BA1D0,func_1518EF54,0x024,0xC44A0000,0xC4860144,-,-,Normalize checked blended-motion FPR roles and bijective independent schedule,,,false

@@ -139,17 +139,14 @@ void func_151838B0(s32 index) {
     }
 }
 
-void func_15183974(s32 arg0) {
-    Record15183974 *record;
-
-    record = &D_800DDE80[arg0];
-
-    if (record[0].words[0] == 0) {
-        func_15183ACC(arg0);
+/* Load the adjacent records and copy the first record's fourth word on a new second load. */
+void func_15183974(s32 index) {
+    if (D_800DDE80[index].words[0] == 0) {
+        func_15183ACC(index);
     }
-    if (record[1].words[0] == 0) {
-        func_15183ACC(arg0 + 1);
-        record[1].words[3] = record[0].words[3];
+    if (D_800DDE80[index + 1].words[0] == 0) {
+        func_15183ACC(index + 1);
+        D_800DDE80[index + 1].words[3] = D_800DDE80[index].words[3];
     }
 }
 
@@ -229,11 +226,8 @@ void func_10004074(void *allocation);
 
 /* Release a record's resources and its shared backing allocation when ready. */
 void func_15183C28(s32 index) {
-    s16 *resources;
-
-    resources = (s16 *)D_800DDE80[index].words[4];
-    if (resources != 0) {
-        func_1510D630(resources);
+    if ((s16 *)D_800DDE80[index].words[4] != NULL) {
+        func_1510D630((s16 *)D_800DDE80[index].words[4]);
         D_800DDE80[index].words[4] = 0;
     }
     if (index == 8) {

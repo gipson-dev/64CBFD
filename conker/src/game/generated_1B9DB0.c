@@ -16,9 +16,8 @@ void func_15168E54(void *, void *);
 /* Load a cached resource on first use and retain its saturating byte count. */
 s32 func_1518C900(s32 kind) {
     s32 *resource;
-    u8 *count = &D_800DF7D0[kind];
 
-    if (*count == 0) {
+    if (D_800DF7D0[kind] == 0) {
         resource = func_1502B6BC(NULL, 0, NULL, 2, 9, kind);
         if (resource == NULL) {
             return 0;
@@ -30,8 +29,8 @@ s32 func_1518C900(s32 kind) {
     } else {
         resource = D_800E0148[kind];
     }
-    if (*count != 0xFF) {
-        (*count)++;
+    if (D_800DF7D0[kind] != 0xFF) {
+        D_800DF7D0[kind]++;
     }
     return resource[0];
 }
