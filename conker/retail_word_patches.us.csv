@@ -14297,8 +14297,6 @@ generated_6A3D0,func_1503D804,0x0,0x27BDFFC0,0x27BDFFC8,-,-,Normalize closed ver
 generated_6A3D0,func_1503D804,0x94,0xAFA80038,0xAFA80034,-,-,Normalize closed vertex-coordinate copy frame and spill pairs,,,false
 generated_6A3D0,func_1503D804,0xA8,0x8FA80038,0x8FA80034,-,-,Normalize closed vertex-coordinate copy frame and spill pairs,,,false
 generated_6A3D0,func_1503D804,0x174,0x27BD0040,0x27BD0038,-,-,Normalize closed vertex-coordinate copy frame and spill pairs,,,false
-generated_6B320,func_1503E260,0x120,0xAFA20038,0xAFA2003C,-,-,Normalize closed record teardown actor-address spill pair,,,false
-generated_6B320,func_1503E260,0x124,0x8FA20038,0x8FA2003C,-,-,Normalize closed record teardown actor-address spill pair,,,false
 generated_6B320,func_1503EA54,0x118,0x00000000,0x00000000,-,-,Retain unreachable retail duplicate motion return,0x03E00008,-,false
 generated_6B320,func_1503EB78,0x48,0xC4200000,0xC4220000,R_MIPS_LO16:D_80098920,R_MIPS_LO16:D_80098920,Normalize closed impulse coefficient FPR allocation cycle,,,false
 generated_6B320,func_1503EB78,0x54,0x46006302,0x46026002,-,-,Normalize closed impulse coefficient FPR allocation cycle,,,false
@@ -65600,15 +65598,6 @@ generated_142560,func_1511C638,0x2C8,0xAFAA0040,0xAFAA0044,-,-,Move the saved ef
 generated_142560,func_1511C638,0x2F0,0x8FAF0040,0x8FAF0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
 generated_142560,func_1511C638,0x37C,0x8FAD0040,0x8FAD0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
 generated_142560,func_1511C638,0x3DC,0x8FAD0040,0x8FAD0044,-,-,Move the saved effect callback from stack offset 64 to 68,,,false
-generated_14D110,func_1511FC60,0x1D0,0xAFA50024,0xAFA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x1D8,0xAFA30018,0xAFA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x1E0,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x1E4,0x8FA50024,0x8FA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x28C,0xAFA30018,0xAFA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x290,0xAFA50024,0xAFA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x29C,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x2A8,0x8FA30018,0x8FA3001C,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
-generated_14D110,func_1511FC60,0x2AC,0x8FA50024,0x8FA50020,-,-,Keep the saved actor type at sp+32 and transition pointer at sp+28,,,false
 generated_138520,func_1510BF60,0x074,0x10000131,0x1000012E,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
 generated_138520,func_1510BF60,0x07C,0x144D0125,0x144D0126,-,-,Reuse signed end opcode across scan branches and align stage test,,,false
 generated_138520,func_1510BF60,0x098,0x55D9011F,0x15D9011F,-,-,Reuse signed end opcode across scan branches and align stage test,,,false

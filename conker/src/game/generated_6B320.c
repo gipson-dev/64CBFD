@@ -134,27 +134,27 @@ s32 func_1503E1F4(s32 bit, s32 index) {
     return 0;
 }
 
+/* Transfer active bits to the actor before releasing the slot allocation. */
 void func_1503E260(s32 slot) {
-    struct106 *record = &D_800C6660[slot];
     u8 *bits;
     s32 count;
     s32 index;
 
-    if (record->unkF != 0) {
-        bits = D_80084460[((u8 *)record)[0xE]];
+    if (D_800C6660[slot].unkF != 0) {
+        bits = D_80084460[((u8 *)&D_800C6660[slot])[0xE]];
         if (bits != NULL) {
-            count = D_80098914[((u8 *)record)[0xE]];
+            count = D_80098914[((u8 *)&D_800C6660[slot])[0xE]];
             for (index = 0; index < count; index++) {
                 if (bits[index] != 255 && func_1503E1F4(index, slot) != 0) {
                     D_800CC2D0[slot].unk94 |= 1U << bits[index];
                 }
             }
         }
-        record->unkF = 0;
-        if (record->unk0 != 0) {
-            func_10004074((void *)record->unk0);
+        D_800C6660[slot].unkF = 0;
+        if (D_800C6660[slot].unk0 != 0) {
+            func_10004074((void *)D_800C6660[slot].unk0);
         }
-        record->unk0 = 0;
+        D_800C6660[slot].unk0 = 0;
         D_800CC2D0[slot].unk74 &= ~0x80;
     }
 }

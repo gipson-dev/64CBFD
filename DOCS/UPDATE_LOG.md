@@ -1,5 +1,9 @@
 # Update Log
 
+## Record mask teardown and camera entry match directly in C - 2026-12-24
+
+[Note 4010](WORKING_NOTES/4010-game-mask-camera-stack-20261224.md) records the removal of 11 guards across two Game routines. The guard-free count reached 4,146 of 5,915 (70.09%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record loading, cleanup and caching match directly in C - 2026-12-24
 
 [Note 4009](WORKING_NOTES/4009-game-record-lifecycle-15183974-20261224.md) records the removal of 16 guards across three Game routines. The guard-free count reached 4,144 of 5,915 (70.06%). All 5,915 converted functions and the complete US ROM remain byte-exact.

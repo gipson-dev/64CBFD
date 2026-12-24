@@ -27,8 +27,8 @@ typedef struct {
 
 /* Set the camera transition targets for the active actor type. */
 void func_1511FC60(struct108 *camera) {
-    s32 type = camera->unk23E;
     CameraEntry *state = (CameraEntry *)((u8 *)camera + 0x740);
+    s32 type = camera->unk23E;
 
     *(s16 *)((u8 *)camera + 0x84A) = 60;
     if ((camera->unk5F0 & 2) || camera->unk23E == 9 || camera->unk23E == 56 ||
