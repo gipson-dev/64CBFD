@@ -1,5 +1,9 @@
 # Update Log
 
+## Owner matrix callback matches directly in C - 2026-12-24
+
+[Note 4043](WORKING_NOTES/4043-game-matrix-scale-20261224.md) records the removal of seven guards from `func_15108D24`. The guard-free count reached 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Phase callbacks, timer and table lookup match directly in C - 2026-12-24
 
 [Note 4042](WORKING_NOTES/4042-game-table-value-20261224.md) records the removal of 20 guards from four Game functions in `generated_135D00.c`. The guard-free count reached 4,207 of 5,915 (71.12%). All 5,915 converted functions and the complete US ROM remain byte-exact.
