@@ -110,15 +110,12 @@ void func_15173C60(s32 arg0, s32 arg1) {
     func_151739B0(0, 0, arg0, arg1, 0);
 }
 
-void func_15173C90(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *record = func_151149AC(arg2);
+void func_15173C90(s32 weight, s32 selector, s32 recordId) {
+    u8 *record = func_151149AC(recordId);
 
     if (record != NULL) {
-        func_151739B0(
-            *(u16 *) (record + 0x54) & ~0x8000,
-            1,
-            arg0,
-            arg1,
-            (record - D_800DBEF4) / 0xA0);
+        s32 flags = *(u16 *)(record + 0x54) & ~0x8000;
+
+        func_151739B0(flags, 1, weight, selector, (record - D_800DBEF4) / 0xA0);
     }
 }

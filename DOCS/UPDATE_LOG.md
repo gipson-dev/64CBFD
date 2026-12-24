@@ -1,5 +1,9 @@
 # Update Log
 
+## Record-based vertex colour dispatch matches without guards - 2026-12-24
+
+[Note 4057](WORKING_NOTES/4057-game-record-blend-20261224.md) records the removal of the last two guards from `func_15173C90`. The guard-free count rises to 4,223 of 5,915 (71.39%). Reaching 75% requires 214 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record parameter updater matches without guards - 2026-12-24
 
 [Note 4056](WORKING_NOTES/4056-game-record-parameter-20261224.md) records the removal of the last two guards from `func_150A2940`. The guard-free count rises to 4,222 of 5,915 (71.38%). Reaching 75% requires 215 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
