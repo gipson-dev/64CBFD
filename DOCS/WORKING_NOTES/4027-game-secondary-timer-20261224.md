@@ -1,0 +1,11 @@
+# Secondary timed callback matches directly in C - 2026-12-24
+
+The secondary timed callback `func_15158224` now matches all 41 words after five normal relocations. As in [Note 4026](4026-game-compact-timer-20261224.md), declaring a signed word selector before the unsigned byte flag and testing `!remove` recovers the byte spill and reload at stack offset 0x1B. The input selector remains a signed byte. The only raw text changes across 37 functions are at +0x64 and +0x74, removing the two guards from [Note 740](740-game-secondary-timed-callback-record-match-20261002.md).
+
+## Verification
+
+- Tools commit `3dad3798` pins the new complete text and timer body hashes together with the existing direct matrix body. Both previous and new objects passed the renderer check. Each rejected mutations of the timer, renderer, literal pool and relocation table. The 48-byte pool, register information and relocation bindings were unchanged.
+- Run `python3 -B scripts/verify-compact-timer.py` for both layouts. Raw relocated output matched the linked ELF and retail image. The secondary layout passed 960 MIPS cases covering three selectors and the disabled sentinel, plus eight native tests. The compact layout passed 720 MIPS cases and eight native tests. The verifier also repeats four renderer rejection tests on the current object.
+- The secondary table at ROM offset 0x22F8C0 contains 0x15158684, 0x1518A5F4 and 0x15158AFC. The three tests in `tools.tests.test_game_effect_motion_update` passed. The MIPS timer cases simulate callback and release boundaries. No direct Game JAL or literal entry pointer in the extracted image was found for this routine. Runtime reachability remains unconfirmed.
+- The private padded object matched production. Make rebuilt the affected unit. All 1,475 object hashes, the linked ELF, map, extracted binary, progress files and 189,088 protected Game data bytes remained unchanged. A follow-up dry run was current.
+- All 541 original slots were verified with 136 retained assembly slots. The 5,915 linked C functions remain exact. The 67,108,864-byte US ROM passed direct comparison and SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`. There are 97,436 word guards across 1,748 functions and 4,167 guard-free functions (70.45% of 5,915).

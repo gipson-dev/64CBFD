@@ -163,9 +163,10 @@ void func_151581D8(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
     func_151580B0(arg0, 0, 0, arg1, arg2, arg3, arg4);
 }
 
+/* Expiry skips dispatch. A zero callback result also releases this record. */
 void func_15158224(u8 *arg0) {
-    s32 remove = 0;
-    s8 callbackIndex;
+    s32 callbackIndex;
+    u8 remove = 0;
 
     if ((arg0[0x10] & 1) != 0) {
         *(s16 *)(arg0 + 0x14) -= D_800BE9E4;
@@ -173,7 +174,7 @@ void func_15158224(u8 *arg0) {
             remove = 1;
         }
     }
-    if (remove == 0) {
+    if (!remove) {
         callbackIndex = *(s8 *)(arg0 + 0x12);
         if ((callbackIndex != -1) && (D_8008AE00[callbackIndex](arg0) == 0)) {
             remove = 1;
