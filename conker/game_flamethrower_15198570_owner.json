@@ -1,5 +1,5 @@
 {
-  "raw_text_sha256": "bfd30c06648f7dd8570260510db8752616265acac54dc334a18a087a70552b01",
+  "raw_text_sha256": "e3ec881dcd313f7ee8431293082e7e1e9235eb4b853ab6006e703ac95f320fd3",
   "raw_owner_functions": {
     "func_151957B0": {
       "value": 0,
@@ -279,7 +279,7 @@
     "func_1519C09C": {
       "value": 25696,
       "size": 356,
-      "sha256": "560f095c07f6f7a1ab93fe0f5c83ebbc30393be773c06432921de6035013298a"
+      "sha256": "21ec0e3507f1bef7575f23716364d093e6b2dae0eb00f9d32156b046a319a5d9"
     },
     "func_1519C200": {
       "value": 26052,
@@ -3175,11 +3175,11 @@
       ]
     ]
   },
-  "source_SHA256": "9b68be7951a1cf378ae60e351403c25b252d19ae5bcdabe6dabee4aa06dccb61",
+  "source_SHA256": "9fffcee866943dbd5deb25236aebf76405708ae2ff79da89ac352b8164a2418b",
   "source": "conker/src/game/generated_1C2C60.c",
-  "qualification": "Requalified all 69 functions after recovering the second timer selector 12 trail feed. The other 68 bodies and their relative relocations are unchanged.",
+  "qualification": "Requalified the linked effect constructor after moving the owner save before the configuration stores. All 68 neighbors and their relocations are unchanged.",
   "raw_other_functions_unchanged": 68,
-  "profile_function": "func_15199C34",
+  "profile_function": "func_1519C09C",
   "matching_credit": 0,
   "profile_only": true,
   "literal_profile": "proximity_expiration_and_spawn"

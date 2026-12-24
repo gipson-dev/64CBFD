@@ -1246,20 +1246,20 @@ void func_151A1998(struct260 *record) {
 
 /* Later matching lifetime ramps intentionally override earlier ramps. */
 void func_151A1E34(u8 *effect) {
+    /* Halfword 0x1C is the current lifetime. */
     s16 *parameters = (s16 *)(effect + 0x50);
-    s32 time = *(s16 *)(effect + 0x38);
 
-    if (parameters[2] < time) {
-        effect[0x3F] = parameters[0] * (parameters[1] - time);
+    if (parameters[2] < ((s16 *)effect)[0x1C]) {
+        effect[0x3F] = parameters[0] * (parameters[1] - ((s16 *)effect)[0x1C]);
     }
-    if (parameters[5] < time) {
-        *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = parameters[3] * (parameters[4] - time);
+    if (parameters[5] < ((s16 *)effect)[0x1C]) {
+        *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = parameters[3] * (parameters[4] - ((s16 *)effect)[0x1C]);
     }
-    if (time < parameters[6]) {
-        effect[0x3F] = parameters[7] * time;
+    if (((s16 *)effect)[0x1C] < parameters[6]) {
+        effect[0x3F] = parameters[7] * ((s16 *)effect)[0x1C];
     }
-    if (time < parameters[8]) {
-        *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = parameters[9] * time;
+    if (((s16 *)effect)[0x1C] < parameters[8]) {
+        *(s16 *)(effect + 0x34) = *(s16 *)(effect + 0x36) = parameters[9] * ((s16 *)effect)[0x1C];
     }
 }
 

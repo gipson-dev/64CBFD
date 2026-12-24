@@ -1333,12 +1333,12 @@ void func_1502E4C4(s32 slot) {
 void func_1502E9FC(s32 arg0, s32 arg1) {
 }
 
-void func_1502EA0C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    arg0[0xA4] = 4;
-    arg0[0xA5] = 0;
-    arg0[0xA6] = arg5;
-    arg0[0xA7] = 0xFF;
-    *(u32 *) (arg0 + 0xA0) = (arg4 << 24) | (arg1 << 16) | (arg2 << 8) | arg3;
+void func_1502EA0C(u8 *state, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    state[0xA4] = 4;
+    state[0xA5] = 0;
+    state[0xA6] = arg5;
+    *(u32 *) (state + 0xA0) = ((u32)arg4 << 24) | ((u32)arg1 << 16) | ((u32)arg2 << 8) | arg3;
+    state[0xA7] = 0xFF;
 }
 
 void func_1502EA50(u8 *arg0) {

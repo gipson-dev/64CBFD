@@ -349,9 +349,9 @@ s32 func_1517EC1C(ListRecord1AB530 *record, u32 *sampleDepth) {
             dx = record->position[0] - D_800DBFF0->position[0];
             dy = record->position[1] - D_800DBFF0->position[1];
             dz = record->position[2] - D_800DBFF0->position[2];
-            distance = sqrtf((dx * dx + dy * dy) + dz * dz);
             dx = ((dx * record->direction[0] + dy * record->direction[1]) +
-                      dz * record->direction[2]) / distance;
+                      dz * record->direction[2]) /
+                 (distance = sqrtf((dx * dx + dy * dy) + dz * dz));
             if (dx < record->facingThreshold) {
                 return 1;
             }

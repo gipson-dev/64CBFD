@@ -2921,6 +2921,7 @@ struct225 *func_1519C09C(void *owner, f32 *position, u8 a, u8 b, u8 c, u8 d, u8 
     Header2 coords;
     void *savedOwner;
     EffectConfig1519C09C config;
+    savedOwner = owner;
     config.first = 35.0f;
     config.second = 5.0f;
     header.unk0 = 2;
@@ -2929,7 +2930,6 @@ struct225 *func_1519C09C(void *owner, f32 *position, u8 a, u8 b, u8 c, u8 d, u8 
     header.unk4 = 0x22;
     config.third = 110.0f;
     config.fourth = 1.0f;
-    savedOwner = owner;
     config.fifth = 0.0f;
     config.sixth = 7.0f;
     config.seventh = D_800A8AF8;

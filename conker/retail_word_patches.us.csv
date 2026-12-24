@@ -1235,16 +1235,6 @@ generated_58F80,func_1502EE8C,0x040,0x10000006,0x28410004,-,-,Compare the raw by
 generated_58F80,func_1502EE8C,0x044,0x00401825,0x14200003,-,-,Branch to the retail middle-pair assignment,,,false
 generated_58F80,func_1502EE8C,0x048,0x28410004,0x00000000,-,-,Keep the retail empty comparison delay slot,,,false
 generated_58F80,func_1502EE8C,0x04C,0x10200003,0x10000003,-,-,Skip the middle-pair assignment after the high clamp,,,false
-generated_58F80,func_1502EA0C,0x010,0x241800FF,0x00054400,-,-,Schedule the first packed-byte shift before the byte stores,
-generated_58F80,func_1502EA0C,0x014,0xA09800A7,0x00065200,-,-,Schedule the second packed-byte shift before the byte stores,
-generated_58F80,func_1502EA0C,0x01C,0x8FB90010,0x8FB80010,-,-,Load the high packed byte in the retail temporary,
-generated_58F80,func_1502EA0C,0x020,0x00054C00,0x240D00FF,-,-,Load the trailing-byte constant after the stack argument,
-generated_58F80,func_1502EA0C,0x024,0x00065A00,0xA08D00A7,-,-,Store the trailing byte in retail order,
-generated_58F80,func_1502EA0C,0x028,0x00194600,0x0018CE00,-,-,Shift the high packed byte in the retail temporary,
-generated_58F80,func_1502EA0C,0x02C,0x01095025,0x03284825,-,-,Combine the first two packed-byte components,
-generated_58F80,func_1502EA0C,0x030,0x014B6025,0x012A5825,-,-,Combine the third packed-byte component,
-generated_58F80,func_1502EA0C,0x034,0x01876825,0x01676025,-,-,Combine the final packed-byte component,
-generated_58F80,func_1502EA0C,0x038,0xAC8D00A0,0xAC8C00A0,-,-,Store the packed word from the retail result register,
 generated_C1D70,func_15094F40,0x000,0x3C0F0000,0x00801825,R_MIPS_HI16:D_800873D0,-,Preserve the original display-list cursor,
 generated_C1D70,func_15094F40,0x004,0x3C0EDE00,0x3C0F0000,-,R_MIPS_HI16:D_800873D0,Resolve the display-list target before the command constant,
 generated_C1D70,func_15094F40,0x00C,0xAC8E0000,0x3C0EDE00,-,-,Load the display-list command after the target address,
@@ -22907,11 +22897,6 @@ generated_CD5A0,func_150A00F0,0x048,0x3C020000,0xAC200000,R_MIPS_HI16:D_800D3010
 generated_CD5A0,func_150A00F0,0x04C,0x24420078,0xAC200000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3024,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
 generated_CD5A0,func_150A00F0,0x050,0xAC200014,0x24420000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3088,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
 generated_CD5A0,func_150A00F0,0x054,0x24630018,0x24630000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3028,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
-game_1944C0,func_15169850,0x058,0x8C820000,0x8C830000,-,-,Normalize the closed v0/v1 pair-reference allocation cycle,,,false
-game_1944C0,func_15169850,0x05C,0x8CC30000,0x8CC20000,-,-,Normalize the closed v0/v1 pair-reference allocation cycle,,,false
-game_1944C0,func_15169850,0x060,0x54430007,0x54620007,-,-,Normalize the closed v0/v1 pair-reference allocation cycle,,,false
-game_1944C0,func_15169850,0x080,0x55630005,0x55620005,-,-,Normalize the closed v0/v1 pair-reference allocation cycle,,,false
-game_1944C0,func_15169850,0x088,0xACC20000,0xACC30000,-,-,Normalize the closed v0/v1 pair-reference allocation cycle,,,false
 generated_CBAF0,func_1509E640,0x008,0x10A00009,0x10A00008,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
 generated_CBAF0,func_1509E640,0x014,0x10A10010,0x10A1000F,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
 generated_CBAF0,func_1509E640,0x018,0x3C0F0000,0x24010002,R_MIPS_HI16:D_800D3840,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
@@ -23078,8 +23063,6 @@ generated_1D92F0,func_151AE590,0x0A8,0x00000000,0x03E00008,-,-,"Derive four-head
 generated_1A89B0,func_1517CFC4,0x02C,0x26100000,0x26520000,R_MIPS_LO16:D_800DDA90,R_MIPS_LO16:D_800DD478,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_1A89B0,func_1517CFC4,0x030,0x26520000,0x26940000,R_MIPS_LO16:D_800DD478,R_MIPS_LO16:D_8003809C,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_1A89B0,func_1517CFC4,0x034,0x26940000,0x26100000,R_MIPS_LO16:D_8003809C,R_MIPS_LO16:D_800DDA90,"Cycle independent pending-drain destination, scratch and source address setup",,,false
-generated_1CC440,func_151A1E34,0x078,0x03030019,0x00780019,-,-,Derive commutative unsigned lifetime multiply operand order,,,false
-generated_1CC440,func_151A1E34,0x09C,0x01230019,0x00690019,-,-,Derive commutative unsigned lifetime multiply operand order,,,false
 game_40490,func_15013000,0x18,0x3C040000,0x44802000,R_MIPS_HI16:D_800D3094,-,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
 game_40490,func_15013000,0x1c,0x8C840000,0x3C010000,R_MIPS_LO16:D_800D3094,R_MIPS_HI16:D_800DCDC4,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
 game_40490,func_15013000,0x20,0x3C010000,0xAC200000,R_MIPS_HI16:D_800DCDC4,R_MIPS_LO16:D_800DCDC4,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
@@ -30064,16 +30047,6 @@ generated_11C2B0,func_150F1A00,0x12C,0x24C60001,0x24840001,-,-,"Normalize matrix
 generated_11C2B0,func_150F1A00,0x130,0x14C5FFEF,0x1485FFEF,-,-,"Normalize matrix phase frame, registers and loop schedule",,,false
 generated_11C2B0,func_150F1A00,0x134,0x24840010,0x24C60010,-,-,"Normalize matrix phase frame, registers and loop schedule",,,false
 generated_11C2B0,func_150F1A00,0x13C,0x27BD0040,0x27BD0048,-,-,"Normalize matrix phase frame, registers and loop schedule",,,false
-generated_1C2C60,func_1519C09C,0x54,0x8FA80078,0x8FAE0078,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x64,0x240E0002,0x240F0002,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x68,0x240F0002,0x24180002,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x6C,0x2418012C,0x2419012C,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x70,0x24190022,0x24080022,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x74,0xA3AE006C,0xA3AF006C,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x78,0xA3AF006D,0xA3B8006D,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x7C,0xA7B8006E,0xA7B9006E,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x80,0xA3B90070,0xA3A80070,-,-,Normalize effect config initialization scheduling and registers,,,false
-generated_1C2C60,func_1519C09C,0x94,0xAFA8005C,0xAFAE005C,-,-,Normalize effect config initialization scheduling and registers,,,false
 generated_121A20,func_150F48D0,0x4,0x3C050000,0x3C030000,R_MIPS_HI16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Normalize timed motion closed register roles,,,false
 generated_121A20,func_150F48D0,0x8,0x24A50000,0x24630000,R_MIPS_LO16:D_800BE9A4,R_MIPS_LO16:D_800BE9A4,Normalize timed motion closed register roles,,,false
 generated_121A20,func_150F48D0,0x14,0xC4A60000,0xC4660000,-,-,Normalize timed motion closed register roles,,,false
@@ -37965,15 +37938,6 @@ generated_133190,func_15106610,0x19C,0x8FB70034,0x8FBE0038,-,-,Normalize sample 
 generated_133190,func_15106610,0x1A0,0x8FBE0038,0x03E00008,-,-,Normalize sample induction cycle and shared loop entry,,,false
 generated_133190,func_15106610,0x1A4,0x03E00008,0x27BD0070,-,-,Normalize sample induction cycle and shared loop entry,,,false
 generated_133190,func_15106610,0x1A8,0x27BD0070,0x27BD0070,-,-,Normalize sample induction cycle and shared loop entry,,,true
-generated_1AB530,func_1517EC1C,0x0BC,0x460E8482,0x46107482,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x0CC,0x460A9180,0x46125180,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x138,0x46104483,0x46104283,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x15C,0x448D5000,0x448D9000,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x168,0x468051A0,0x468091A0,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x170,0x46069102,0x46065102,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x174,0x44819000,0x44815000,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x17C,0x46048280,0x46048480,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
-generated_1AB530,func_1517EC1C,0x180,0x46125182,0x460A9182,-,-,Normalize commutative facing operands and closed dead-boundary FP scratch roles,,,false
 generated_1AB530,func_1517E28C,0x084,0x12000055,0x12000058,-,-,Normalize proved list-flare conditional paths and helper-boundary scheduling,,,false
 generated_1AB530,func_1517E28C,0x098,0x51C0004D,0x51C00050,-,-,Normalize proved list-flare conditional paths and helper-boundary scheduling,,,false
 generated_1AB530,func_1517E28C,0x0B0,0x13200020,0x13200020,-,-,Normalize proved list-flare conditional paths and helper-boundary scheduling,0x00000000,-,false
