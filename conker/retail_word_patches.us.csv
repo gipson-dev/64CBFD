@@ -55099,8 +55099,7 @@ generated_18A8F0,func_1515E888,0x28C,0xC7A40054,0xC7AA0054,-,-,Normalize point l
 generated_18A8F0,func_1515E888,0x290,0x4600228D,0x4600510D,-,-,Normalize point light F4 and F10 scratch registers,,,false
 generated_18A8F0,func_1515E888,0x294,0x44025000,0x44022000,-,-,Normalize point light F4 and F10 scratch registers,,,false
 generated_138520,func_1510B9D0,0x168,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A2C2C,Bind the 35-entry viewport category switch to the retained retail jump table,,,false
-generated_138520,func_1510B9D0,0x170,0x8C2A0000,0x8C2A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A2C2C,Bind the 35-entry viewport category switch to the retained retail jump table,,,false
-generated_138520,func_1510C8A8,0x064,0xC438008C,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A2CC0,Keep the vertex scroll scale at its original address after the new 35-entry switch table,,,false
+generated_138520,func_1510B9D0,0x170,0x8C2A0004,0x8C2A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A2C2C,Bind the 35-entry viewport category switch to the retained retail jump table,,,false
 generated_18A8F0,func_1515D914,0x05C,0xAFB80058,0xAFB80054,-,-,Restore selector spill for flags or current packet cursor,,,false
 generated_18A8F0,func_1515D914,0x368,0xAFAE004C,0xAFAE0058,-,-,Restore selector spill for flags or current packet cursor,,,false
 generated_18A8F0,func_1515D914,0x374,0x8FAF004C,0x8FAF0058,-,-,Restore selector spill for flags or current packet cursor,,,false

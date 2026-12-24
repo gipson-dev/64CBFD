@@ -1,5 +1,9 @@
 # Update Log
 
+## Vertex texture scrolling matches without guards - 2026-12-24
+
+[Note 4060](WORKING_NOTES/4060-game-vertex-scroll-20261224.md) records the removal of the last guard from `func_1510C8A8`. The guard-free count rises to 4,226 of 5,915 (71.45%). Reaching 75% requires 211 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## State flag selector matches without guards - 2026-12-24
 
 [Note 4059](WORKING_NOTES/4059-game-state-selector-20261224.md) records the removal of the last guard from `func_150829D8` and four constant guards from `func_150825C0`. The guard-free count rises to 4,225 of 5,915 (71.43%). Reaching 75% requires 212 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
