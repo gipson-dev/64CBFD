@@ -95733,3 +95733,31 @@ generated_105FC0,func_150D8FAC,0x320,0xE7A20074,0xE7A20078,-,-,Use retail motion
 generated_105FC0,func_150D8FAC,0x32C,0xC7A20074,0xC7A20078,-,-,Use retail motion increment spill slots across integration,,,false
 generated_105FC0,func_150D8FAC,0x330,0xC7AC0070,0xC7AC0074,-,-,Use retail motion increment spill slots across integration,,,false
 generated_105FC0,func_150D8FAC,0x334,0xC7AE006C,0xC7AE0070,-,-,Use retail motion increment spill slots across integration,,,false
+game_83300,func_15058898,0x054,0x10000169,0x10000168,-,-,Retarget actor floor exit across redundant flag copy,,,false
+game_83300,func_15058898,0x064,0x10000165,0x10000164,-,-,Retarget actor floor exit across redundant flag copy,,,false
+game_83300,func_15058898,0x084,0x1000015D,0x1000015C,-,-,Retarget actor floor exit across redundant flag copy,,,false
+game_83300,func_15058898,0x208,0x510000DE,0x510000DD,-,-,Retarget actor floor exit across redundant flag copy,,,false
+game_83300,func_15058898,0x214,0x552000DB,0x552000DA,-,-,Retarget actor floor exit across redundant flag copy,,,false
+game_83300,func_15058898,0x244,0x45020013,0x45000012,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x248,0x92030004,0x00000000,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x258,0x4502000E,0x4500000D,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x25C,0x92030004,0x00000000,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x270,0x45020008,0x45000007,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x274,0x92030004,0x00000000,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x288,0x450300C0,0x450300BD,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x28C,0x92020255,0x44808000,-,-,Use retail stationary actor branch delay schedule,,,false
+game_83300,func_15058898,0x2C4,0xE7A20068,0xE7A20064,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x2C8,0xE7A0006C,0xE7A00068,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x2E0,0xC7A0006C,0xC7A00068,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x2E8,0xC7A20068,0xC7A20064,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x31C,0x45030099,0x45030098,-,-,Retarget actor floor exit across redundant flag copy,,,false
+game_83300,func_15058898,0x35C,0xE7A0006C,0xE7A00068,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x364,0xE7A20068,0xE7A20064,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x368,0xC7A0006C,0xC7A00068,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x36C,0xC7A20068,0xC7A20064,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x394,0x13000054,0x53000054,-,-,Test refreshed floor flags directly in v0,,,false
+game_83300,func_15058898,0x398,0x00401825,0x30590002,-,-,Test refreshed floor flags directly in v0,,,false
+game_83300,func_15058898,0x42C,0x27A50066,0x27A50060,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x488,0x97AF0066,0x97AF0060,-,-,Use retail saved position and heading stack slots,,,false
+game_83300,func_15058898,0x4E4,0x00401825,0x00000000,-,-,Omit redundant v0 to v1 floor flag copy,,,true
+game_83300,func_15058898,0x4E8,0x30790002,0x30590002,-,-,Test refreshed floor flags directly in v0,,,false

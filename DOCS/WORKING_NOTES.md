@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor floor and wall response - 2026-12-23
+
+[Note 3966](WORKING_NOTES/3966-game-actor-floor-response-20261223.md) records the conversion of func_15058898. All 5,897 converted functions and the US ROM match retail. Remaining assembly includes 106 Game, 47 Init and one Debugger routine.
+
 ## Triangle bounds audit - 2026-12-23
 
 [Note 3965](WORKING_NOTES/3965-game-triangle-bounds-20261223.md) records why func_15001460 remains in assembly. Low vertex addresses can reuse earlier bounds across display lists. The audit leaves 18 other Game frames for review and 155 total assembly slots.

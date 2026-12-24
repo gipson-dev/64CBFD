@@ -1099,7 +1099,143 @@ void func_150585F0(struct127 *arg0, f32 unused_argument) {
         }
     }
 }
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_15058898.s")
+
+extern f32 D_80099488, D_8009948C, D_80099490, D_80099494;
+extern f32 D_80099498, D_8009949C, D_800994A0;
+extern u8 D_800CBDD3;
+typedef struct {
+    s32 flags;
+    u8 remainder[0x328];
+} ActorFlags15058898;
+/* These symbols address the flags field at the actor stride, with
+ * D_800B8698 biased by 100 slots for the encoded owner number. */
+extern ActorFlags15058898 D_800CC3C8[], D_800B8698[];
+
+void func_1502178C(void *, s32, s32);
+s32 func_150A3FC4(f32, f32, void *, s16 *, f32 *);
+void func_1510E8BC(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, u16, s32, f32, f32, s32);
+f32 func_1510F648(f32, f32, f32);
+s32 func_15044380(f32, f32, f32, void *, s32, s32);
+void func_150B9ED0(u8 *, f32, f32, u8, s32);
+s32 func_1505DADC(struct127 *, u16 *, s32, u8, u8);
+
+/* Resolve the actor's floor, then recheck it if wall collision moved the actor. */
+void func_15058898(struct127 *actor, f32 oldY) {
+    f32 floor;
+    s32 flags;
+    s32 slotOrAngle;
+    s32 wallFlags;
+    f32 x, z;
+    u16 heading;
+
+    actor->unk118 = D_80099488;
+    func_1502178C(actor, 0, -1);
+    if (actor->unkF8 & 0x8000) {
+        if (actor->unk5 == 7) {
+            actor->unk28 = 0.0f;
+        } else {
+            actor->unk28 = 1.0f;
+        }
+        return;
+    }
+    if (actor->unkF8 & 0x200000) {
+        actor->unk180 = (s16)actor->unk224;
+        return;
+    }
+    /* Only owner 100 overrides the initial cached-triangle flag. */
+    flags = actor->unkF8 & 2;
+    if (actor->unk13C >= 100) {
+        slotOrAngle = actor->unk13C - 100;
+        if (slotOrAngle == 0) {
+            flags = D_800CC3C8[slotOrAngle].flags & 2;
+        }
+    }
+    if (!flags || !func_150A3FC4(actor->x_position, actor->z_position, (void *)actor->pad188, (s16 *)&actor->unk18C, &floor)) {
+        func_1510E8BC((s32)&actor->pad188, (s32)&actor->unk18C, (s32)&floor,
+                      (actor->unkF8 & 8) ? (s32)&actor->unk118 : 0,
+                      (s32)&actor->unk184, (s32)actor + 0x1A2, actor->x_position, actor->y_position,
+                      actor->z_position, oldY, 0, (s32)actor, D_8009948C, actor->y_position,
+                      actor->unkF8 & 0x4000000);
+    } else if (actor->unkF8 & 8) {
+        actor->unk118 = func_1510F648(actor->x_position, actor->y_position, actor->z_position);
+    }
+
+    /* The wall check uses the owner's flags except for actor type 0x9A. */
+    wallFlags = actor->unkF8;
+    if (actor->unk13C && actor->id != 0x9A) {
+        wallFlags = D_800B8698[actor->unk13C].flags;
+    }
+    if ((wallFlags & 4) && !actor->unk13D) {
+        if (actor->unk127 == 255 && actor->x_position == actor->old_x_position &&
+            floor == actor->old_y_position && actor->unk28 == 0.0f && actor->z_position == actor->old_z_position) {
+            goto finish;
+        }
+        x = actor->x_position;
+        z = actor->z_position;
+        if (actor->id == 0x1B || actor->id == 0x7E) D_800CBDD3 = 1;
+        func_15044380(actor->old_x_position, actor->old_y_position, actor->old_z_position, actor, 1, 0);
+        if (actor->id == 0x1B || actor->id == 0x7E) D_800CBDD3 = 0;
+        if (x != actor->x_position || z != actor->z_position) {
+            actor->unkF4 |= 0x10000;
+            if (actor->unk24E) {
+                if (actor->id == 12) {
+                    func_150B9ED0((u8 *)actor, x, z, 255, 0);
+                }
+                actor->unk232 = actor->unk24E;
+                actor->unk24E = 0;
+                actor->unk218 = NULL;
+                actor->unk7A = actor->unk76;
+                actor->unk78 = actor->unk76;
+            }
+            flags = actor->unkF8;
+            /* Reflect the heading before applying state-specific damping. */
+            if (flags & 0x1000) {
+                slotOrAngle = func_1505A630(actor->x_position - x, z - actor->z_position, 0);
+                actor->unk76 = slotOrAngle - actor->unk76 + slotOrAngle + 0x8000;
+                if (actor->interaction_state == 33) {
+                    actor->xz_velocity *= D_80099490;
+                } else if (actor->interaction_state == 38) {
+                    actor->xz_velocity *= D_80099494;
+                } else if (actor->interaction_state != 4 || !actor->unk103) {
+                    actor->xz_velocity *= D_80099498;
+                } else {
+                    actor->xz_velocity *= D_8009949C;
+                    actor->unk7A = actor->unk76;
+                    if (func_1505DADC(actor, &heading, 0, actor->unk124 - 1, 20) != 255) {
+                        actor->unk76 = heading;
+                    }
+                }
+                if (actor->unk2CC && actor->xz_velocity > 5.0f) {
+                    D_800D1580 = actor->unk2CC;
+                    func_1506E5FC();
+                }
+                if (actor->interaction_state == 4) {
+                    actor->unk102 = 0;
+                    actor->gravity = 3.0f;
+                }
+                flags = actor->unkF8;
+            }
+            if (!(flags & 2) ||
+                !func_150A3FC4(actor->x_position, actor->z_position, (void *)actor->pad188, (s16 *)&actor->unk18C, &floor)) {
+                func_1510E8BC((s32)&actor->pad188, (s32)&actor->unk18C, (s32)&floor, (s32)&actor->unk118,
+                              (s32)&actor->unk184, (s32)actor + 0x1A2, actor->x_position, actor->y_position,
+                              actor->z_position, oldY, 0, (s32)actor, D_800994A0, actor->y_position,
+                              actor->unkF8 & 0x4000000);
+            }
+        }
+    }
+
+finish:
+    if (actor->unk255 && !actor->stunned && floor < actor->unk180 - (actor->unk256 << 3)) {
+        actor->xz_velocity = actor->gravity = actor->y_velocity = 0.0f;
+        actor->unk218 = (struct216 *)func_1507BB28(0, actor->unk255);
+        actor->unk21C = 0;
+        actor->unk255 = 0;
+    } else {
+        actor->unk180 = floor;
+    }
+}
+
 void func_15058EA4(struct127 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     if (arg1 < arg0->y_position) {
         arg0->gravity = arg2;
