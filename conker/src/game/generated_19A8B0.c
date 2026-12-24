@@ -227,8 +227,7 @@ Gfx *func_1516D738(Gfx *out, u8 *record, s32 context) {
     return func_15095760(out, packet);
 }
 
-/* Initialize a packed 0x4C-byte record; cap arg41 for the alternate kind.
- * Six expected-word guards preserve two independent load/store schedules. */
+/* Initialize the 0x4C-byte record. The alternate kind caps arg41 at 3. */
 void func_1516D99C(
     s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5,
     u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11,
@@ -280,9 +279,9 @@ void func_1516D99C(
         record[0x38] = arg23;
         record[0x39] = arg24;
         record[0x3A] = arg25;
+        record[0x3B] = arg26;
         *(u16 *)(record + 0x20) = arg31;
         record[0x3C] = arg31;
-        record[0x3B] = arg26;
         record[0x3D] = arg32;
         record[0x3E] = arg33;
         record[0x3F] = arg34;
@@ -290,8 +289,8 @@ void func_1516D99C(
         *(s16 *)(record + 0x1C) = arg36;
         *(u16 *)(record + 0x1E) = arg37;
         *(u16 *)(record + 0x22) = arg38;
-        record[0x42] = 0;
         record[0x41] = arg39;
+        record[0x42] = 0;
         record[0x43] = arg40;
         if (arg44 != 0 && arg41 >= 4) {
             arg41 = 3;

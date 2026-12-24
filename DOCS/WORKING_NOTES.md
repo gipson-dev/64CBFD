@@ -1,5 +1,9 @@
 # Working Notes
 
+## Packed record factory matches directly in C - 2026-12-24
+
+[Note 4023](WORKING_NOTES/4023-game-record-factory-20261224.md) records the removal of six guards from `func_1516D99C`. The guard-free count reached 4,163 of 5,915 (70.38%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed fade callback matches directly in C - 2026-12-24
 
 [Note 4022](WORKING_NOTES/4022-game-packed-fade-20261224.md) records the removal of three guards from `func_1516ECAC`. The guard-free count reached 4,162 of 5,915 (70.36%). All 5,915 converted functions and the complete US ROM remain byte-exact.
