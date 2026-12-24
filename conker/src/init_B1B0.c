@@ -1351,23 +1351,23 @@ void func_1000D96C(s32 arg0, s32 arg1, s32 arg2) {
 }
 void func_1000DEC4(void);
 
-// Matched with guarded local-array placement normalization.
-void func_1000DE1C(s32 arg0, s32 arg1) {
-    s32 ids[3];
+/* A zero low ID dispatches the mode to each collected positive ID. */
+void func_1000DE1C(s32 id, s32 mode) {
     s32 count;
     s32 i;
+    s32 ids[3];
 
-    arg0 &= 0xFFF;
-    if (arg0 == 0) {
+    id &= 0xFFF;
+    if (id == 0) {
         func_1000DEC4();
         count = func_1000B548(ids);
         for (i = 0; i < count; i++) {
             if (ids[i] > 0) {
-                func_1000D96C(0, ids[i], arg1);
+                func_1000D96C(0, ids[i], mode);
             }
         }
     } else {
-        func_1000D96C(0, arg0, arg1);
+        func_1000D96C(0, id, mode);
     }
 }
 

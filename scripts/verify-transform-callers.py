@@ -1,52 +1,25 @@
 #!/usr/bin/env python3
 """Verify direct IDO matches and the shared trigonometry and matrix paths."""
-import csv
 import itertools
 import math
 from pathlib import Path
 import runpy
-import shlex
 import struct
-import subprocess
 import sys
-import tempfile
 
 from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN, UC_MODE_MIPS32, UC_HOOK_CODE
 from unicorn import mips_const as reg
 
 HERE = Path(__file__).resolve().parent
 GAME = HERE.parent / "conker"
-sys.path.insert(0, str(HERE.parent))
-from tools.experiments.game_paired_ground_constructor_match import payload
+sys.path.insert(0, str(HERE))
+from verify_ido_slots import check_compiler
 
 TARGETS = {
     "build/src/game_83300.c.o": [("func_1505A184", 204, 8)],
     "build/src/game/generated_142560.c.o": [("func_1511F31C", 204, 5)],
     "build/src/game/generated_C1D70.c.o": [("func_150948C0", 220, 4), ("func_1509563C", 292, 11)],
 }
-
-
-def compiler():
-    with (GAME / "retail_word_patches.us.csv").open(newline="") as stream:
-        guards = {r["function"] for r in csv.DictReader(stream)}
-    plan = subprocess.check_output(["make", "-Bn", *TARGETS], cwd=GAME, text=True).splitlines()
-    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
-        for obj, functions in TARGETS.items():
-            command = next(l for l in plan if "/cc -c " in l and f" -o {obj}.compact " in l)
-            args = shlex.split(command)
-            source = args[-1]
-            if source.startswith("build/"):
-                recipe = next(l for l in plan if l.endswith(" > " + source))
-                source = Path(tmp) / "processed.c"
-                with source.open("wb") as stream:
-                    subprocess.run(shlex.split(recipe.split(" > ")[0]), cwd=GAME, stdout=stream, check=True)
-            raw = Path(tmp) / "raw.o"
-            subprocess.run([*args[:-2], raw, source], cwd=GAME, check=True)
-            for name, size, count in functions:
-                assert name not in guards
-                code, refs = payload(raw, name)
-                assert len(code) == size and len(refs) == count
-                assert (code, refs) == payload(GAME / obj, name)
 
 
 def exercise(code, data):
@@ -171,7 +144,7 @@ def exercise(code, data):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable Python assertions")
-    compiler()
+    check_compiler(TARGETS)
     read_elf = runpy.run_path(str(HERE / "verify-assembly-inventory.py"))["read_elf"]
     sections, _ = read_elf((GAME / "build/conker.us.elf").read_bytes())
     retail = (GAME / "conker.us.bin").read_bytes()

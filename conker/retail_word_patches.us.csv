@@ -515,8 +515,6 @@ init_3C40,func_100043B4,0x44,0x8FBF0014,0x2463FFF4,,,Retain retail's dead base-p
 init_3C40,func_100043B4,0x48,0x27BD0018,0x8FBF0014,,,Restore ra after the second call,,
 init_3C40,func_100043B4,0x4C,0x03E00008,0x27BD0018,,,Restore the frame before returning,,
 init_3C40,func_100043B4,0x50,0x00000000,0x03E00008,,,Return at the retail schedule position,,
-init_EB00,func_1000FE88,0x3C,0xAFA30018,0xAFA3001C,,,Preserve retail current-pointer spill in the top frame slot,,
-init_EB00,func_1000FE88,0x40,0x8FA30018,0x8FA3001C,,,Reload current pointer from the retail frame slot,,
 init_EB00,func_100100E0,0x00,0x3C020000,0x3C030000,R_MIPS_HI16:D_80042760,R_MIPS_HI16:D_80042760,Load the record count through retail's v1 lifetime,,,false
 init_EB00,func_100100E0,0x04,0x8C420000,0x8C630000,R_MIPS_LO16:D_80042760,R_MIPS_LO16:D_80042760,Complete the record-count load through v1,,,false
 init_EB00,func_100100E0,0x0C,0x25C30000,0x25C20000,R_MIPS_LO16:D_80041FE0,R_MIPS_LO16:D_80041FE0,Construct the record cursor through retail's v0 lifetime,,,false
@@ -2658,8 +2656,6 @@ generated_124260,func_150F7310,0x048,0x90D90004,0x90C80004,-,-,Load the target i
 generated_124260,func_150F7310,0x04C,0x90680004,0x912A0004,-,-,Load the owner identity byte through retail's pointer and value registers,,,false
 generated_124260,func_150F7310,0x050,0x5728000B,0x550A000B,-,-,Compare the owner identity bytes through retail's value registers,,,false
 generated_124260,func_150F7310,0x078,0xAFA90010,0xAFAB0010,-,-,Forward the object base through retail's overflow-argument register,,,false
-init_B1B0,func_1000DE1C,0x038,0x27A4003C,0x27A40034,-,-,Pass retail's lower local-array address to the identifier collector,,,false
-init_B1B0,func_1000DE1C,0x040,0x27B0003C,0x27B00034,-,-,Retain retail's lower local-array cursor across the dispatch loop,,,false
 init_B1B0,func_1000DF68,0x020,0x1040002D,0x1040002E,-,-,Extend the null-record branch across retail's longer shared epilogue,,,false
 init_B1B0,func_1000DF68,0x060,0x5420001C,0x5420001D,-,-,Extend the short-transition branch across retail's longer shared epilogue,,,false
 init_B1B0,func_1000DF68,0x0BC,0x14200002,0x54200003,-,-,Use retail's likely branch for the in-range transition step,,,false
@@ -2836,10 +2832,6 @@ init_B1B0,func_1000E2F4,0x0B0,0x026A5821,0x026B6021,-,-,Normalize the recovered 
 init_B1B0,func_1000E2F4,0x0B4,0x8D6C0004,0x8D8D0004,-,-,Normalize the recovered entry-mode updater to retail metadata-test register allocation,,,false
 init_B1B0,func_1000E2F4,0x0B8,0x318D0010,0x31AE0010,-,-,Normalize the recovered entry-mode updater to retail metadata-test register allocation,,,false
 init_B1B0,func_1000E2F4,0x0BC,0x55A00005,0x55C00005,-,-,Normalize the recovered entry-mode updater to retail metadata-test register allocation,,,false
-init_4470,func_100046E4,0x000,0x27BDFF78,0x27BDFF80,-,-,Normalize the recovered chunked PI reader to retail frame and message-local offsets,,,false
-init_4470,func_100046E4,0x094,0x27BE0068,0x27BE0064,-,-,Normalize the recovered chunked PI reader to retail frame and message-local offsets,,,false
-init_4470,func_100046E4,0x098,0x27B7006C,0x27B70068,-,-,Normalize the recovered chunked PI reader to retail frame and message-local offsets,,,false
-init_4470,func_100046E4,0x124,0x27BD0088,0x27BD0080,-,-,Normalize the recovered chunked PI reader to retail frame and message-local offsets,,,false
 init_B1B0,func_1000C7E8,0x004,0xAFA60020,0x44867000,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x078,0x1000002F,0x10000030,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x080,0x1000002D,0x1000002E,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false

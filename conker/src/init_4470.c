@@ -71,7 +71,6 @@ void func_10004674(void) {
 }
 
 void func_100046E4(s32 devAddr, void *dramAddr, u32 size) {
-    OSMesgQueue *mesgQueue;
     struct {
         OSMesg mesg;
         OSIoMesg ioMesg;
@@ -87,15 +86,14 @@ void func_100046E4(s32 devAddr, void *dramAddr, u32 size) {
     sent = 0;
     osInvalDCache(dramAddr, size);
     if (size != 0) {
-        mesgQueue = &gMessageQueue[threadId];
         do {
             if ((size - sent) < 0x14000U) {
                 chunkSize = size - sent;
             } else {
                 chunkSize = 0x14000;
             }
-            osPiStartDma(&messages.ioMesg, 0, 0, devAddr, dramAddr, chunkSize, mesgQueue);
-            osRecvMesg(mesgQueue, &messages.mesg, OS_MESG_BLOCK);
+            osPiStartDma(&messages.ioMesg, 0, 0, devAddr, dramAddr, chunkSize, &gMessageQueue[threadId]);
+            osRecvMesg(&gMessageQueue[threadId], &messages.mesg, OS_MESG_BLOCK);
             sent += chunkSize;
             devAddr += chunkSize;
             dramAddr = (u8 *)dramAddr + chunkSize;
