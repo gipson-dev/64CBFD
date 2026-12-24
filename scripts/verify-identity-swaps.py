@@ -1,4 +1,4 @@
-"""Check the thirteen owner identity handlers against their US slots and record layouts."""
+"""Check the seventeen owner identity handlers against their US slots and record layouts."""
 import csv
 import itertools
 from pathlib import Path
@@ -24,6 +24,10 @@ from tools.tests.test_game_row_destination_fill import START
 GAME = ROOT / 'conker'
 # Unit, entry, table slot, raw words, slot bytes, release commands
 HANDLERS = [
+    ('1028F0', 0x150D7068, 9, 43, 184, (0,)),
+    ('11C2B0', 0x150F1020, 10, 45, 180, (0, 0x43)),
+    ('1DD500', 0x151B19A4, 15, 45, 180, (0, 0x13)),
+    ('1DD500', 0x151B1FAC, 17, 43, 180, (0,)),
     ('FB600', 0x150CE694, 2, 43, 172, (0,)),
     ('1028F0', 0x150D6E60, 8, 43, 172, (0,)),
     ('11C2B0', 0x150F088C, 10, 43, 172, (0,)),
@@ -41,9 +45,12 @@ HANDLERS = [
 
 
 # Dispatcher, extent, registry VA and ROM offsets, length, selector and link offsets
+ACTOR_DISPATCH = (0x15131C2C, 88, 0x80089878, 0x22E338, 14, 0x75, 0xA8)
 EMBEDDED = {
+    0x150D7068: ACTOR_DISPATCH,
+    0x150F1020: ACTOR_DISPATCH,
     0x150CE694: (0x15160090, 72, 0x8008B0E4, 0x22FBA4, 3, 0x14, 0x18),
-    0x150D6E60: (0x15131C2C, 88, 0x80089878, 0x22E338, 14, 0x75, 0xA8),
+    0x150D6E60: ACTOR_DISPATCH,
     0x150F088C: (0x151416E8, 220, 0x8008A02C, 0x22EAEC, 18, 0x168, 0x170),
 }
 
@@ -77,7 +84,7 @@ def guest(rom, elf, entry, code, slot, releases):
             struct.pack_into('>I', buf, 0x98, data+word)
         else:
             buf[selector] = slot
-        if entry == 0x150D6E60:
+        if parent == 0x15131C2C:
             struct.pack_into('>I', buf, 0x68, 0x4000)
         first = 0x80000000 if match & 1 else 1
         second = 0x80000000 if match & 2 else 2
@@ -161,13 +168,18 @@ void func_151993B4(void *p) { ++calls; }
              '1CA420': payload, '1D0840': payload, '1D6E80': payload, '1FA770': (),
              'FC5F0': ('LinkStateFC5F0', 'LinkSwap'), 'E2880': ('OwnerReference', 'LinkSwap'),
              '1C2C60': ('BoundObjectReference', 'ReferenceSwap')}
-    for typ in types[key]:
+    special = {
+        'func_150F1020': ('IdentityEvent11C2B0', 'IdentitySwap'),
+        'func_151B19A4': ('OwnerIdentity1DD500', 'OwnerIdentityEvent1DD500'),
+        'func_151B1FAC': ('RecordIdentity1DD500', 'IdentitySwap'),
+    }
+    for typ in (special[name] if name in special else types[key]):
         end = source.index('} ' + typ + ';')
         definitions += source[source.rindex('typedef struct', 0, end):end+len(typ)+3] + '\n'
     unit, exe = tmp / 'native.c', tmp / 'native'
     word = EMBEDDED[int(name[5:], 16)][-1] if int(name[5:], 16) in EMBEDDED else (256 if key == '1C2C60' else 40)
     harness = HARNESS.replace('FUNCTION', name).replace('WORD', str(word))
-    harness = harness.replace('PACKET', '(u8 *)packet' if key in ('FC5F0', '11C2B0') else '(s32)packet')
+    harness = harness.replace('PACKET', '(u8 *)packet' if name in ('func_150CF484', 'func_150F088C') else '(s32)packet')
     harness = harness.replace('RELEASES', ' || '.join(f'command == {c}' for c in releases))
     unit.write_text(definitions + body + harness + START.replace(
         'void _start', '__attribute__((force_align_arg_pointer)) void _start'))
@@ -181,11 +193,14 @@ def verify(tmp):
     elf = (GAME / 'build/conker.us.elf').read_bytes()
     with (GAME / 'retail_word_patches.us.csv').open() as stream:
         guards = {row['function'] for row in csv.DictReader(stream)}
+    objects = {}
     for key, entry, slot, count, size, releases in HANDLERS:
         source = (GAME / f'src/game/generated_{key}.c').read_text()
         name = f'func_{entry:X}'
         assert name not in guards
-        obj, _ = compile_owner(ROOT, tmp, source, name)
+        if key not in objects:
+            objects[key], _ = compile_owner(ROOT, tmp, source, name)
+        obj = objects[key]
         if key == 'FB600':
             assert verify_bounds(obj)['verified']
         if key == '1C2C60':

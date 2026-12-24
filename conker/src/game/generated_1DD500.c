@@ -683,12 +683,12 @@ void func_151B19A4(struct260 *record, s32 eventAddress, u8 command) {
             func_1516972C(owner);
         }
     } else if (code == 0x2D) {
-        void *current = state->owner;
-        void *first = event->before;
-        if (current == first) {
+        void *first;
+
+        if (state->owner == (first = event->before)) {
             state->owner = event->after;
             state->key = event->after_key;
-        } else if (event->after == current) {
+        } else if (state->owner == event->after) {
             state->owner = first;
             state->key = event->before_key;
         }
@@ -828,6 +828,15 @@ typedef struct {
     u8 key;
 } RecordIdentity1DD500;
 
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    s32 first, second;
+    u8 firstKey, secondKey;
+} IdentitySwap;
+
 /* Retarget a saved record identity, or release it for a matching event. */
 void func_151B1FAC(struct260 *record, s32 eventAddress, u8 command) {
     u8 *owner = (u8 *)record;
@@ -836,17 +845,19 @@ void func_151B1FAC(struct260 *record, s32 eventAddress, u8 command) {
     s32 code = command;
 
     if (command == 0x2D) {
-        s32 current = state->value;
-        s32 first = *(s32 *)event;
-        if (first == current) {
-            state->value = *(s32 *)(event + 4);
-            state->key = event[9];
-        } else if (*(s32 *)(event + 4) == current) {
+        const IdentitySwap *swap = (const IdentitySwap *)event;
+        s32 first;
+
+        if (state->value == (first = swap->first)) {
+            state->value = swap->second;
+            state->key = swap->secondKey;
+        } else if (state->value == swap->second) {
             state->value = first;
-            state->key = event[8];
+            state->key = swap->firstKey;
         }
     } else if (code == 0) {
-        if (*(s32 *)event == state->value || state->key == event[4]) {
+        s32 source = *(s32 *)event;
+        if (source == state->value || state->key == event[4]) {
             func_1516972C(owner);
         }
     }

@@ -720,17 +720,19 @@ void func_150D7068(u8 *owner, s32 eventAddress, u8 command) {
     s32 code = command;
 
     if (command == 0x2D) {
-        u8 *current = link->owner;
-        u8 *first = *(u8 **)event;
-        if (first == current) {
-            link->owner = *(u8 **)(event + 4);
-            link->identity = event[9];
-        } else if (*(u8 **)(event + 4) == current) {
+        const OwnerLinkEvent *swap = (const OwnerLinkEvent *)event;
+        u8 *first;
+
+        if (link->owner == (first = swap->before)) {
+            link->owner = swap->after;
+            link->identity = swap->after_identity;
+        } else if (link->owner == swap->after) {
             link->owner = first;
-            link->identity = event[8];
+            link->identity = swap->before_identity;
         }
     } else if (code == 0) {
-        if (*(u8 **)event == link->owner || link->identity == event[4]) {
+        u8 *source = *(u8 **)event;
+        if (source == link->owner || link->identity == event[4]) {
             func_1516972C((struct102 *)owner);
         }
     }

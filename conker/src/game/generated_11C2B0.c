@@ -1166,6 +1166,15 @@ typedef struct {
     u8 key;
 } IdentityEvent11C2B0;
 
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{
+    s32 first, second;
+    u8 firstKey, secondKey;
+} IdentitySwap;
+
 /* Retarget an embedded identity, or release its owner for a matching event. */
 void func_150F1020(u8 *owner, s32 eventAddress, u8 command) {
     IdentityEvent11C2B0 *state = (IdentityEvent11C2B0 *)(owner + 0xA8);
@@ -1173,17 +1182,19 @@ void func_150F1020(u8 *owner, s32 eventAddress, u8 command) {
     s32 code = command;
 
     if (command == 0x2D) {
-        s32 current = state->value;
-        s32 first = *(s32 *)event;
-        if (first == current) {
-            state->value = *(s32 *)(event + 4);
-            state->key = event[9];
-        } else if (*(s32 *)(event + 4) == current) {
+        const IdentitySwap *swap = (const IdentitySwap *)event;
+        s32 first;
+
+        if (state->value == (first = swap->first)) {
+            state->value = swap->second;
+            state->key = swap->secondKey;
+        } else if (state->value == swap->second) {
             state->value = first;
-            state->key = event[8];
+            state->key = swap->firstKey;
         }
     } else if (code == 0 || code == 0x43) {
-        if (*(s32 *)event == state->value || state->key == event[4]) {
+        s32 source = *(s32 *)event;
+        if (source == state->value || state->key == event[4]) {
             func_1516972C((struct102 *)owner);
         }
     }
