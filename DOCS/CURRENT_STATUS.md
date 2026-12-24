@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## List removal matches directly in C - 2026-12-24
+
+[Note 4001](WORKING_NOTES/4001-game-list-removal-1514edf0-20261224.md) records the removal of all three result-pointer guards from `func_1514EDF0`. There are now 4,133 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Effect payload matches directly in C - 2026-12-24
 
 [Note 4000](WORKING_NOTES/4000-game-effect-payload-150e8854-20261224.md) records the removal of both payload guards from `func_150E8854`. There are now 4,132 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.

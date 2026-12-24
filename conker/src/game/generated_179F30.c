@@ -1250,8 +1250,8 @@ s32 func_1514ED8C(GameListNode *node, u8 *owner) {
 
 void func_1514EDF0(s32 key, u8 *owner) {
     GameListNode *current;
-    GameListNode *found;
     s32 result;
+    GameListNode *found;
     u8 removed;
 
     current = *(GameListNode **)(owner + 0x2F4);
