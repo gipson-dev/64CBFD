@@ -1,0 +1,133 @@
+symbol	section	bytes	original_class	retention_evidence
+func_10001000	init	80	retain-init	Boot, SDK or machine entry (976)
+func_100038E0	init	44	review-mmio	Ordered device stores (3989)
+func_10005AB0	init	84	retain-init	Boot, SDK or machine entry (976)
+func_10005B04	init	220	retain-init	Boot, SDK or machine entry (976)
+func_10005BE0	init	76	review-bitmap	Inclusive fill with delay-slot increment and late count read (4107)
+func_10005C2C	init	1484	retain-init	Boot, SDK or machine entry (976)
+func_100061F8	init	72	retain-init	Boot, SDK or machine entry (976)
+func_10006240	init	28	shared-decoder	Coupled decoder entries (976)
+func_1000625C	init	208	shared-decoder	Coupled decoder entries (976)
+func_1000632C	init	84	shared-decoder	Coupled decoder entries (976)
+func_10006380	init	164	shared-decoder	Coupled decoder entries (976)
+func_10006424	init	1028	shared-decoder	Coupled decoder entries (976)
+func_10006828	init	260	shared-decoder	Coupled decoder entries (976)
+func_1000692C	init	64	shared-decoder	Coupled decoder entries (976)
+func_1000696C	init	1172	shared-decoder	Coupled decoder entries (976)
+func_10006E00	init	668	shared-decoder	Coupled decoder entries (976)
+func_1000709C	init	308	shared-decoder	Coupled decoder entries (976)
+func_100071D0	init	1512	retain-init	Boot, SDK or machine entry (976)
+func_100077B8	init	544	retain-init	Boot, SDK or machine entry (976)
+func_100079D8	init	76	retain-init	Boot, SDK or machine entry (976)
+func_10007A24	init	20	retain-init	Boot, SDK or machine entry (976)
+func_10007A38	init	448	retain-init	Boot, SDK or machine entry (976)
+__osCleanupThread	init	124	shared-diagnostics	Shared diagnostic entries (976)
+func_10007C74	init	80	shared-diagnostics	Shared diagnostic entries (976)
+func_10007CC4	init	100	shared-diagnostics	Shared diagnostic entries (976)
+func_10007D28	init	120	shared-diagnostics	Shared diagnostic entries (976)
+func_10007DA0	init	12	retain-init	Boot, SDK or machine entry (976)
+func_10007DAC	init	884	shared-diagnostics	Shared diagnostic entries (976)
+osMapTLBRdb	init	96	retain-init	Boot, SDK or machine entry (976)
+bzero	init	160	retain-init	Boot, SDK or machine entry (976)
+__osSetSR	init	16	retain-init	Boot, SDK or machine entry (976)
+__osGetSR	init	16	retain-init	Boot, SDK or machine entry (976)
+__osSetFpcCsr	init	16	retain-init	Boot, SDK or machine entry (976)
+osInvalICache	init	128	retain-init	Boot, SDK or machine entry (976)
+osInvalDCache	init	176	retain-init	Boot, SDK or machine entry (976)
+__osDisableInt	init	32	retain-init	Boot, SDK or machine entry (976)
+__osRestoreInt	init	32	retain-init	Boot, SDK or machine entry (976)
+bcopy	init	784	retain-init	Boot, SDK or machine entry (976)
+osWritebackDCache	init	128	retain-init	Boot, SDK or machine entry (976)
+osGetCount	init	16	retain-init	Boot, SDK or machine entry (976)
+osSetIntMask	init	160	retain-init	Boot, SDK or machine entry (976)
+osWritebackDCacheAll	init	48	retain-init	Boot, SDK or machine entry (976)
+osUnmapTLB	init	64	retain-init	Boot, SDK or machine entry (976)
+osMapTLB	init	192	retain-init	Boot, SDK or machine entry (976)
+sqrtf	init	16	retain-init	Boot, SDK or machine entry (976)
+__osProbeTLB	init	192	retain-init	Boot, SDK or machine entry (976)
+__osSetCompare	init	16	retain-init	Boot, SDK or machine entry (976)
+func_150183D0	game	304	frame-candidate	visibility row scan and shared decoder frame (Note 4100)
+func_15018500	game	464	review-exit	prefix tree builder with caller argument homes and s4 return (Note 4100)
+func_15044660	game	624	frame-candidate	camera probe depends on incoming stack bytes (Note 4101)
+func_150538CC	game	4108	frame-candidate	cached route reads the previous stack user's search outputs (Note 4101)
+func_1505C7D8	game	2124	frame-candidate	retail resource 96 box uses incoming hit coordinates (Note 4102)
+func_150A3A70	game	1364	review-entry	Shared control (3986, 4091): 150A404C branch 150A3FBC, 150A405C branch 150A3FBC, 150A4460 branch 150A3F5C, 150A44E8 jump 150A3BAC, 150A4AF4 branch 150A3F5C, 150A4AFC jump 150A3BAC, 150A5078 jump 150A3BAC, 150A3A78 branch 150A4A94
+func_150A3FC4	game	1052	review-entry	Shared control (3986, 4091): 150A43E4 branch 150A43D8, 150A404C branch 150A3FBC, 150A405C branch 150A3FBC
+func_150A43E0	game	272	review-exit	Shared control (3986, 4091): 150A43E4 branch 150A43D8, 150A4460 branch 150A3F5C, 150A44E8 jump 150A3BAC
+func_150A44F0	game	1556	review-entry	Shared control (3986, 4091): 150A3A78 branch 150A4A94, 1510F808 jal 150A49F4
+func_150A4B04	game	1180	frame-candidate	actor triangle bounds with shared cleanup and register restore (Note 4100)
+func_150A4FA0	game	288	leaf-review	Jumps into 150A3BAC (3986, 4091)
+func_150A50C0	game	156	review-exit	Shared control (3986, 4091): 150A5154 jump 150A5174
+func_150A515C	game	540	review-entry	Shared control (3986, 4091): 150A5154 jump 150A5174
+func_150A5378	game	912	review-exit	Shared control (3986, 4091): 150A5700 jump 150A579C
+func_150A5708	game	288	review-exit	Shared control (3986, 4091): 150A5700 jump 150A579C, 150A5940 jump 150A579C, 150A5954 jump 150A579C, 150A5964 branch 150A579C, 150A5970 jump 150A579C, 150A5980 branch 150A579C, 150A598C jump 150A579C, 150A59A0 branch 150A579C, 150A59A8 jump 150A579C, 150A59B0 jump 150A579C, 150A59E4 jump 150A579C, 150A5A18 jump 150A579C, 150A5A2C branch 150A579C, 150A5A38 jump 150A579C, 150A5A40 jump 150A579C, 150A57B0 branch 150A593C, 150A57C8 branch 150A59B8, 150A57D0 branch 150A59EC, 150A57D8 branch 150A5948, 150A57E0 branch 150A595C, 150A57E8 branch 150A5978, 150A57F0 branch 150A5994, 150A57F8 branch 150A5A20, 150A5800 branch 150A5A40, 150A5818 branch 150A5A48
+func_150A5828	game	656	review-entry	Shared control (3986, 4091): 150A57B0 branch 150A593C, 150A57C8 branch 150A59B8, 150A57D0 branch 150A59EC, 150A57D8 branch 150A5948, 150A57E0 branch 150A595C, 150A57E8 branch 150A5978, 150A57F0 branch 150A5994, 150A57F8 branch 150A5A20, 150A5800 branch 150A5A40, 150A5818 branch 150A5A48
+func_150A5AB8	game	216	leaf-review	Consumes t0 through t2 and produces t3 (3986, 4091)
+func_150A5B90	game	692	handwritten-marker	4 signed trap-capable instructions, first ADD at 150A5C20
+func_150A5E44	game	760	handwritten-marker	4 signed trap-capable instructions, first ADD at 150A5F70
+func_150A613C	game	212	review-registers	Reads t4 and f16 through f31. The return delay slot intersects s2 with t3.
+func_150A6210	game	324	review-registers	Both jumps at 150A6344 and 150A634C use 150A6354 to restore f20 and f21.
+func_150A6354	game	12	shared-control	Shared control (3986, 4091): 150A6344 jump 150A6354, 150A634C jump 150A6354
+func_150A6360	game	360	review-registers	Uses independent odd singles and FCSR rounding. Return code at 150A64B8 also owns the 150A64C0 entry.
+func_150A6538	game	48	shared-control	Stack arguments to 150A6568 and ra save at sp+0x20 (3986, 4091)
+func_150A6568	game	504	review-registers	The empty case at 150A6578 branches back to 150A64C0. The active path saves integer registers in floating registers.
+func_150A6860	game	1856	frame-candidate	handwritten billboard renderer with shared interior labels (Note 3562)
+func_150A6FA0	game	288	handwritten-marker	10 signed trap-capable instructions, first SUB at 150A6FEC
+func_150A70C0	game	264	handwritten-marker	10 signed trap-capable instructions, first SUB at 150A7108
+func_150A71C8	game	408	handwritten-marker	13 signed trap-capable instructions, first SUB at 150A7240
+func_150A7360	game	444	handwritten-marker	13 signed trap-capable instructions, first SUB at 150A73E0
+func_150A751C	game	468	handwritten-marker	6 signed trap-capable instructions, first SUB at 150A75A0
+func_150A76F0	game	128	handwritten-marker	7 signed trap-capable instructions, first SUB at 150A770C
+func_150A7770	game	32	handwritten-marker	2 signed trap-capable instructions, first ADDI at 150A7774
+guMtxF2L	game	464	review-registers	guMtxF2L uses current FCSR rounding and interleaves fractional and integer halfword stores.
+func_150A7960	game	160	review-registers	150A7A0C jumps here with ra set to 150A7A14. The continuation needs a0, t9 and f0, f2, f4.
+func_150A7A00	game	20	shared-control	Shared control (3986, 4091): 150A7A0C jump 150A7960
+func_150A7A14	game	52	shared-control	Shared control (3986, 4091): 150A7A40 jr-r25
+func_150A7A48	game	312	review-registers	Saves f20 before allocating the frame, then saves individual single registers through f27.
+func_150A7DF0	game	608	frame-candidate	rotation matrix with custom stack and single saves (Note 3366)
+func_150A8050	game	336	review-registers	Saves f24 below sp before allocating 48 bytes. Releases 16 and 32 bytes separately.
+func_150A81A0	game	48	review-registers	150A81FC enters this doubleword copy on a null input. Publishes the advanced pointer via D_80088544.
+func_150A81D0	game	1864	review-registers	Branches into 150A81A0 and the interior at 150A9000. Preserve the shared exits.
+func_150A8918	game	256	review-registers	Reads the list via s0 and shares 150A8A00 with the branch at 150A8AF8.
+func_150A8A18	game	2756	handwritten-marker	4 signed trap-capable instructions, first SUB at 150A8C58
+func_150A94DC	game	1192	review-registers	150A94D4 jumps into 150A956C. The loop at 150A96E0 returns to 150A94DC and a separate exit uses s1.
+func_150A9984	game	392	review-registers	Uses f1 as an independent scale and rounds via cvt.w.s including f15.
+func_150A9B0C	game	308	review-registers	Preserves ra in t7 across sine and cosine calls, returns via t7 and stores f17 in the delay slot.
+D_150A9C40	game	2192	mixed-code-data	Embedded data needs separate code boundaries (4091)
+func_150AA4D0	game	216	review-registers	Live f0 through f5 supply extents and point. Produces twelve signed pair tests.
+func_150AA5A8	game	156	review-registers	Live f0 through f5 supply extents and point. Produces eight signed triple tests.
+func_150AA644	game	52	review-registers	Uses f6 through f12 and saves ra in t9 across 150AA470. Masks v0 with a0 in the return delay slot.
+func_150AA678	game	256	review-registers	Keeps ra in t8 across the six paths into 150AA644. Reads the face bits from v1.
+func_150AA778	game	156	review-registers	Uses f12 as the threshold and clears bits in t8 independently of the sign result in v0.
+func_150AA814	game	396	mixed-code-data	Embedded data needs separate code boundaries (4091)
+func_150AA9A0	game	128	review-registers	Uses f23 through f31, writes the normal and plane constant to 800CC210 through 800CC21C.
+func_150AAA20	game	888	review-registers	Consumes preloaded f0 through f2 and f23 through f31. Preserves the outer return address in t7.
+func_150AAD98	game	1112	review-registers	Receives nine coordinates in four integer registers and five stack words. Saves f20 through f31 individually and returns via t7.
+func_150AB1F0	game	2864	review-exit	Shared control (3986, 4091): 150AC050 branch 150AB6F0, 150AC130 branch 150AB6F0, 150AC298 jump 150AB644, 150AC478 jump 150AB228, 150AC4E4 branch 150AB6F0, 150AC52C branch 150AB6F0, 150AC540 branch 150AB6F0, 150AC57C branch 150AB6F0, 150AC588 branch 150AB6F0, 150AC78C branch 150AB6F0, 150AC7E0 branch 150AB6F0, 150AC7FC branch 150AB6F0, 150AC804 branch 150AB6F0, 150AC9A8 jump 150AB6F0, 150AB320 branch 150AC2D8, 150AB39C jump 150AC2D8, 150AB404 jr-r9
+func_150ABD20	game	1188	review-entry	Shared control (3986, 4091): 150ABCF0 branch 150AC0F8, 150ABCFC branch 150AC0F8, 150ABD10 branch 150AC0F8, 150ABD18 jump 150ABEEC
+func_150AC1C4	game	384	review-entry	Shared control (3986, 4091): 150AB320 branch 150AC2D8, 150AB39C jump 150AC2D8, 150AB6A8 jump 150AC2A0, 150AB71C branch 150AC2A0, 150AB7D0 branch 150AC290, 150AB834 branch 150AC2A0, 150AC9B0 jump 150AC2D8, 150AC288 jr-r8
+func_150AC344	game	160	leaf-review	Reads sp+0x150 and t0, writes f31 on return (3986, 4091)
+func_150AC3E4	game	1484	review-abi	Shared control (3986, 4091): 150AC478 jump 150AB228
+func_150AC9B0	game	16	shared-control	Shared control (3986, 4091): 150AC9B0 jump 150AC2D8
+func_150AC9C0	game	2468	handwritten-marker	1 signed trap-capable instructions, first ADD at 150ACEF4
+func_150AD364	game	1036	leaf-review	Consumes f26 and t2, uses gp as scratch (3986, 4091)
+func_150AD770	game	16	syscall	System call (3986)
+func_150AD780	game	12	shared-control	Shared control (3986, 4091): 150AD788 fallthrough 150AD78C
+func_150AD78C	game	292	shared-control	Shared control (3986, 4091): 150AD788 fallthrough 150AD78C
+func_150AD8B0	game	240	review-entry	Shared control (3986, 4091): 1000A464 jal 150AD960, 1000A4FC jal 150AD960, 1000AD58 jal 150AD900, 1000AD90 jal 150AD930, 1000ADD0 jal 150AD900, 1000AED8 jal 150AD900, 1000AEE4 jal 150AD930, 150354E0 jal 150AD960, 1503E688 jal 150AD930, 1503E700 jal 150AD900, 15049188 jal 150AD930, 15097754 jal 150AD900, 150A1FD0 jal 150AD960, 150E2088 jal 150AD900, 150E5990 jal 150AD930, 150E59EC jal 150AD900, 150F6B7C jal 150AD930, 150F6BA4 jal 150AD900, 151240D0 jal 150AD900, 1512DDF0 jal 150AD930, 1512EB84 jal 150AD900, 1515FCE8 jal 150AD960, 15175CA0 jal 150AD960, 151768FC jal 150AD960, 15176CFC jal 150AD960, 151846A8 jal 150AD930
+func_150AD9A0	game	128	handwritten-marker	5 signed trap-capable instructions, first SUB at 150AD9A8
+func_150ADA20	game	72	retain-handwritten	64-bit generator state (4091)
+func_150ADA68	game	100	retain-handwritten	64-bit generator state (4091)
+func_150ADACC	game	36	retain-handwritten	64-bit generator state (4091)
+func_150ADAF0	game	1936	handwritten-marker	11 signed trap-capable instructions, first ADD at 150ADE24
+func_150AE280	game	32	shared-control	Shared control (3986, 4091): 150AE290 branch 150AE0AC
+func_150B1DB0	game	112	handwritten-marker	2 signed trap-capable instructions, first ADDI at 150B1E08
+func_150FB4C0	game	1024	handwritten-marker	1 signed trap-capable instructions, first ADD at 150FB59C
+func_151F8870	game	188	handwritten-marker	13 signed trap-capable instructions, first SUB at 151F8888
+func_151F892C	game	52	handwritten-marker	4 signed trap-capable instructions, first ADD at 151F8938
+func_151F8960	game	52	handwritten-marker	3 signed trap-capable instructions, first ADD at 151F8968
+func_151F8994	game	440	handwritten-marker	21 signed trap-capable instructions, first ADD at 151F89E0
+func_151F8B4C	game	420	handwritten-marker	18 signed trap-capable instructions, first ADD at 151F8B98
+func_151F8CF0	game	3840	leaf-review	Reads caller window pointer from sp+0xA0 (3986, 4091)
+func_151F9BF0	game	1344	handwritten-marker	15 signed trap-capable instructions, first ADDI at 151FA050
+func_16003650	debugger	160	retain-debugger	CP0 TLB snapshot (3989)

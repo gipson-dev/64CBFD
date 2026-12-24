@@ -74,6 +74,27 @@ def check_init():
                 result = b"\xCD" + b"\xFF"*(length-1) + bytes([(1 << (tail or 8))-1, 0xCD])
                 assert cpu.mem_read(0x60000, length+2) == result
                 count += 1
+    # Overlap the destination with each input in turn. The endpoint must
+    # survive its own overwrite, while the count must reflect the fill.
+    overlaps = 0
+    for site in sites:
+        for offset, length, bits, tail in ((0, 4, 3, 3), (8, 2, 8, 7), (12, 4, 3, 3)):
+            start = 0x8003BE70 + offset
+            end = start + length - 1
+            initial = words(start, 0, bits << 16, end)
+            cpu.mem_write(0x3BE70, initial)
+            accesses.clear()
+            execute(cpu, site, site + 8)
+            expected = [(0x3BE70, 4, None), (0x3BE7C, 4, None)]
+            expected.extend((0x3BE70+offset+i, 1, 255) for i in range(length))
+            expected += [(0x3BE78, 2, None), (0x3BE70+offset+length-1, 1, (1 << tail)-1)]
+            assert accesses == expected, (hex(site), offset, accesses)
+            assert cpu.reg_read(reg.UC_MIPS_REG_V0) == end + 1
+            result = bytearray(initial)
+            result[offset:offset+length] = b"\xFF"*(length-1) + bytes([(1 << tail)-1])
+            assert cpu.mem_read(0x3BE70, 16) == result
+            overlaps += 1
+    print(overlaps, "bitmap input overlaps verified")
     print("Three ordered MMIO setup stores and", count, "bitmap caller comparisons")
 
 

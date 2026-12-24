@@ -309,6 +309,69 @@ def assembly_boundaries(rows, current, sections):
     return results
 
 
+def show_decisions(rows, current, sections):
+    """Reconcile the frozen classifications with later reviews and the live ELF."""
+    original = {row["symbol"]: row for row in rows}
+    with INVENTORY.with_name("3988-game-registers.tsv").open(encoding="utf8", newline="") as stream:
+        registers = {r["symbol"]: r["retention_evidence"] for r in csv.DictReader(stream, delimiter="\t")}
+    reasons = {
+        "retain-init": "Boot, SDK or machine entry (976)",
+        "shared-decoder": "Coupled decoder entries (976)",
+        "shared-diagnostics": "Shared diagnostic entries (976)",
+        "review-mmio": "Ordered device stores (3989)",
+        "review-bitmap": "Inclusive fill with delay-slot increment and late count read (4107)",
+        "retain-debugger": "CP0 TLB snapshot (3989)",
+        "mixed-code-data": "Embedded data needs separate code boundaries (4091)",
+        "retain-handwritten": "64-bit generator state (4091)",
+        "syscall": "System call (3986)",
+    }
+    private = {
+        "func_150A4FA0": "Jumps into 150A3BAC",
+        "func_150A5AB8": "Consumes t0 through t2 and produces t3",
+        "func_150AC344": "Reads sp+0x150 and t0, writes f31 on return",
+        "func_150AD364": "Consumes f26 and t2, uses gp as scratch",
+        "func_151F8CF0": "Reads caller window pointer from sp+0xA0",
+        "func_150A6538": "Stack arguments to 150A6568 and ra save at sp+0x20",
+    }
+    print("symbol\tsection\tbytes\toriginal_class\tretention_evidence")
+    for key, group, start, incoming, exits, indirect, _ in assembly_boundaries(rows, current, sections):
+        row = original[key]
+        size = int(row["bytes"])
+        if key in RETAINED_FRAMES:
+            reason = RETAINED_FRAMES[key]
+        elif group == "review-registers":
+            reason = registers[key]
+        elif key in private:
+            reason = private[key] + " (3986, 4091)"
+        elif group == "handwritten-marker":
+            # An annotation alone cannot establish authorship. Preserve signed
+            # overflow exceptions that wrapping ADDU/SUBU/ADDIU would lose.
+            base, code = sections[".game"]
+            sites = []
+            for pc in range(start, start + size, 4):
+                word, = struct.unpack_from(">I", code, pc - base)
+                if word >> 26 == 8:
+                    sites.append((pc, "ADDI"))
+                elif word >> 26 == 0 and ((word >> 6) & 31) == 0 and (word & 63) in (32, 34):
+                    sites.append((pc, "ADD" if (word & 63) == 32 else "SUB"))
+            require(sites, f"no trapping arithmetic for {key}")
+            reason = f"{len(sites)} signed trap-capable instructions, first {sites[0][1]} at {sites[0][0]:08X}"
+        elif group in ("review-entry", "review-exit", "review-abi", "shared-control"):
+            inbound = sorted(e for e in incoming if e[2] != start or e[1] not in ("jal", "link"))
+            if group == "review-entry":
+                require(any(edge[2] != start for edge in inbound), f"no interior entry for {key}")
+            if group in ("review-exit", "review-abi"):
+                require(exits or indirect, f"missing nonlocal exit for {key}")
+            links = [f"{pc:08X} {kind} {target:08X}" for pc, kind, target in inbound + sorted(exits)]
+            links.extend(f"{pc:08X} {kind}" for pc, kind in sorted(indirect))
+            require(links, f"missing shared control evidence for {key}")
+            reason = "Shared control (3986, 4091): " + ", ".join(links)
+        else:
+            require(group in reasons, f"unresolved {key} ({group})")
+            reason = reasons[group]
+        print(key, row["section"], size, group, reason, sep="\t")
+
+
 def show_boundaries(rows, current, sections):
     """Print one tab-separated line per remaining slot, including isolated leaves."""
     print("symbol\toriginal_class\tentry_calls\tother_inbound\tdirect_exits\tregister_or_trap_exits\tra_sites")
@@ -354,7 +417,7 @@ def show_interiors(rows, current, sections, reference):
               ",".join(f"{pc:08X}" for pc in sorted(ra)) or "-", sep="\t")
 
 
-def verify(callers=False, boundaries=False, registers=False, interiors=False):
+def verify(callers=False, boundaries=False, registers=False, interiors=False, decisions=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
     rows = list(csv.DictReader(snapshot.decode().splitlines(), delimiter="\t"))
@@ -398,7 +461,9 @@ def verify(callers=False, boundaries=False, registers=False, interiors=False):
         if current[key]["language"] == "asm":
             print(f"Retain {key} for {reason}")
     refs = data_references(candidates, current, sections[".game_data"], reference)
-    if registers:
+    if decisions:
+        show_decisions(rows, current, sections)
+    if registers or decisions:
         verify_registers(rows, current, sections[".game"])
     if interiors:
         show_interiors(rows, current, sections, reference)
@@ -417,5 +482,6 @@ if __name__ == "__main__":
                         help="verify the Game register review table against linked direct callers")
     parser.add_argument("--interiors", action="store_true",
                         help="compare direct interior destinations with their primary slot entries")
+    parser.add_argument("--decisions", action="store_true", help="show current retention evidence by live assembly slot")
     args = parser.parse_args()
-    verify(args.callers, args.boundaries, args.registers, args.interiors)
+    verify(args.callers, args.boundaries, args.registers, args.interiors, args.decisions)

@@ -1,5 +1,9 @@
 # Update Log
 
+## Remaining assembly decisions - 2026-12-24
+
+[Note 4107](WORKING_NOTES/4107-assembly-decisions-20261224.md) reconciles all 541 original slots with 409 C conversions and 132 remaining assembly decisions. The bitmap fill stays in assembly after the loop and overlap checks.
+
 ## Triangle guard reduction - 2026-12-24
 
 [Note 4106](WORKING_NOTES/4106-triangle-guards-20261224.md) removes 24 guards from func_15002754 and func_150027F8. IDO emits all 73 words directly. The production objects, ELF and US ROM still match.
