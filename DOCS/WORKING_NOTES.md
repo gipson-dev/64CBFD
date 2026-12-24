@@ -1,5 +1,9 @@
 # Working Notes
 
+## Direct US ROM comparison - 2026-12-24
+
+[Note 4092](WORKING_NOTES/4092-direct-rom-streams-20261224.md) records direct verification of all 63 streams and the final linked ROM. Both matched every byte.
+
 ## Remaining Game assembly - 2026-12-24
 
 [Note 4091](WORKING_NOTES/4091-game-assembly-20261224.md) lists the evidence for all 87 remaining Game slots and the open PI read experiment. Game remains at 5,243 of 5,330.
