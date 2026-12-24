@@ -1,5 +1,9 @@
 # Working Notes
 
+## Sine phase updater matches without guards - 2026-12-24
+
+[Note 4047](WORKING_NOTES/4047-game-sine-updater-20261224.md) records the removal of the last guard from `func_150F2480`. The guard-free count rises to 4,209 of 5,915 (71.16%). Another 228 guard-free functions reach 75%. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Vertex projection callback drops two guards - 2026-12-24
 
 [Note 4046](WORKING_NOTES/4046-game-vertex-projection-20261224.md) records the removal of two guards from `func_15109120`. It retains 99 scheduling and register allocation guards. The guard-free count remains 4,208 of 5,915 (71.14%). All 5,915 converted functions and the complete US ROM remain byte-exact.

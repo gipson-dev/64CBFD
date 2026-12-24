@@ -65,11 +65,13 @@ s32 func_150F23E0(u8 *actor) {
     return 1;
 }
 
+typedef u8 ActorBytes11F780[];
+
 /* Update sine outputs, then advance and wrap both phases. */
 s32 func_150F2480(u8 *actor) {
     f32 *state;
 
-    state = (f32 *)(actor + *(s32 *)(actor + 0x50) + 0xF8);
+    state = (f32 *)&(*(ActorBytes11F780 *)actor)[*(s32 *)(actor + 0x50) + 0xF8];
     state[9] = state[4] * sinf(state[0]);
     state[10] = state[5] * sinf(state[1]);
     state[0] = func_15144B68(state[2] * D_800BE9A4 + state[0]);
