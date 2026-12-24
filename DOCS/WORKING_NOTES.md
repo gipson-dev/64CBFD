@@ -1,5 +1,9 @@
 # Working Notes
 
+## Paired point emitters match directly in C - 2026-12-24
+
+[Note 4006](WORKING_NOTES/4006-game-point-emitters-15146bf8-20261224.md) records the removal of 23 guards from `func_15146BF8` and `func_15146D60`. There are now 4,139 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Actor point emitter matches directly in C - 2026-12-24
 
 [Note 4005](WORKING_NOTES/4005-game-point-emitter-150beacc-20261224.md) records the removal of both saved-mode guards from `func_150BEACC`. There are now 4,137 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.

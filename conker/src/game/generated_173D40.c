@@ -156,17 +156,17 @@ void func_15146BD8(register s32 arg0, register s32 arg1, register s32 arg2) {
     func_15146BF8(arg0, arg1, arg2, 1);
 }
 
+/* Both emitters promote the low mode byte at each call so IDO shares its saved value. */
 /* Emit the flagged point effect and its additional high-intensity effect. */
 void func_15146BF8(u8 *actor, s32 mode, s32 amount, s32 flag) {
     f32 position[3];
     HeightResult71820 result;
-    s32 selected = (u8)mode;
     s32 slot;
     if (*(s32 *)(actor + 0x1D4) == 0) return;
-    if (func_15146890(position, actor, &result, selected) != 0) {
+    if (func_15146890(position, actor, &result, (s32)(u8)mode) != 0) {
         if ((u8)flag) slot = 12; else slot = 11;
         func_15141F78((u8)slot, (u8 *)&result, (f32)amount * D_800A5720,
-                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5724), position, selected);
+                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5724), position, (s32)(u8)mode);
         if (amount >= 115) func_15142180(2, position, result.metadata, 1.0f, 1.0f);
     }
 }
@@ -175,12 +175,11 @@ void func_15146BF8(u8 *actor, s32 mode, s32 amount, s32 flag) {
 void func_15146D60(u8 *actor, s32 mode, s32 amount) {
     f32 position[3];
     HeightResult71820 result;
-    s32 selected = (u8)mode;
 
     if (*(s32 *)(actor + 0x1D4) == 0) return;
-    if (func_15146890(position, actor, &result, selected) != 0) {
+    if (func_15146890(position, actor, &result, (s32)(u8)mode) != 0) {
         func_15141F78(10, (u8 *)&result, (f32)amount * D_800A5728,
-                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A572C), position, selected);
+                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A572C), position, (s32)(u8)mode);
     }
 }
 
