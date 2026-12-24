@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Packed motion callback matches directly in C - 2026-12-24
+
+[Note 4025](WORKING_NOTES/4025-game-packed-motion-20261224.md) records the removal of six guards from `func_1516A648`. The guard-free count reached 4,165 of 5,915 (70.41%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Random effect router matches directly in C - 2026-12-24
 
 [Note 4024](WORKING_NOTES/4024-game-random-effect-router-20261224.md) records the removal of two guards from `func_151AE890`. The guard-free count reached 4,164 of 5,915 (70.40%). All 5,915 converted functions and the complete US ROM remain byte-exact.

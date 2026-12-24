@@ -234,7 +234,7 @@ s32 func_1516A648(u8 *record) {
     func_1516F864(record);
     level = (s32)((u32)func_1510F8D8(*(s16 *)(record + 0x0E), *(s16 *)(record + 0x10), *(s16 *)(record + 0x12), 0) + 10u);
     record[0x2C] = level >> 8;
-    record[0x2D] = level;
+    record[0x2D] = level & 0xFF;
     if (*(s16 *)(record + 0x10) < level) {
         *(s16 *)(record + 0x10) = level;
         *(s16 *)(record + 0x18) = (s32)((f32)*(s16 *)(record + 0x18) * -0.5f);
