@@ -1,5 +1,9 @@
 # Update Log
 
+## Moving particle emitters - 2026-12-23
+
+[Note 3941](WORKING_NOTES/3941-game-moving-emitters-20261223.md) records two guard-free Game conversions and 124 guards removed from two related emitters. All 5,886 converted functions and the US ROM match retail. Remaining assembly includes 117 Game, 47 Init and one Debugger routine.
+
 ## Paired trail emitters - 2026-12-23
 
 [Note 3940](WORKING_NOTES/3940-game-trail-emitters-20261223.md) records guard-free conversions of func_151AA6D8 and func_150EA11C. All 5,884 converted functions and the complete US ROM match retail. The remaining assembly includes 119 Game, 47 Init and one Debugger routine.

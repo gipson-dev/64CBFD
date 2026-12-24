@@ -263,7 +263,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BFDD0.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: RETAIL_RODATA_SYMBOL := D_800A1878
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1199D0.c.o: RETAIL_RODATA_SYMBOL := D_800A1578
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1188E0.c.o: RETAIL_RODATA_SYMBOL := D_800A14EC
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o: RETAIL_RODATA_SYMBOL := D_800A1460
+# Each moving particle callback binds its 0.2f literal to its own retail word.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o: RETAIL_RODATA_SYMBOL := D_800A143C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o: RETAIL_RODATA_SYMBOL := D_800A8FF4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o: RETAIL_RODATA_SYMBOL := D_800A041C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: RETAIL_RODATA_SYMBOL := D_800A045C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: RETAIL_RODATA_SYMBOL := D_800A1350
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8B60.c.o: RETAIL_RODATA_SYMBOL := D_800A7400
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_EE710.c.o: RETAIL_RODATA_SYMBOL := D_800A01D0
@@ -772,11 +776,15 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_B3020.c.o: \
 # Give the recovered actor-effects dispatcher its typed helper interface while
 # preserving the unrecovered helper definitions in the original owner. The
 # selector's compiler-emitted tables bind to their original Game-data pool.
-# Keep the zero-width random multiplier in the joint particle path.
-# Trail emitter slots 0 and 2 share the dispatcher's record layout.
-$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: include/game/trail.h
+# Shared layouts for the moving emitter and the two trail callbacks.
+$(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: include/game/trail.h include/game/emitter.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o \
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o: include/game/trail.h include/game/trail_particle.inc
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o: include/game/trail_particle.inc
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o \
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: include/game/trail.h include/game/emitter.h include/game/moving_particle.inc
+# Keep the zero-width random multiplier in the joint particle path.
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A4350_game
 $(BUILD_DIR)/$(SRC_DIR)/game_161520.c.o: \
 		$(SRC_DIR)/game_161520.c $(SRC_DIR)/game/translation_units/161520_actor_point_effects.c \

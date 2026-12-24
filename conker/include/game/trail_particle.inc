@@ -1,33 +1,4 @@
 /* Shared by trail slots 0 and 2. Each owner supplies its retail constants. */
-typedef struct {
-    f32 scale;
-    u8 first0, first1, first2, first3;
-    f32 firstX, firstY, firstRange, firstRate;
-    u8 second0, second1, second2, second3;
-    f32 secondX, secondY;
-    u32 reserved24; /* Retail copies this word without initializing it. */
-} TrailParticlePayload;
-
-typedef struct {
-    u32 flags, unused04;
-    u16 kind, randomSize;
-    u32 unused0c, unused10;
-    u8 channel[8];
-    u8 alpha, color;
-    s16 duration, count, zero22;
-    f32 zero24, scale0, scale1;
-    Position161520 position, velocity, delta;
-    f32 angle;
-    u32 options, untouched5c;
-    u8 variant0, variant1, variant2;
-    s8 variant3;
-    u8 untouched64[12];
-} TrailParticleDescriptor;
-
-s32 func_150ADA20(void);
-f32 func_150ADA68(void);
-void *func_151303BC(void *, u8, s32);
-
 /* Emit a particle at the sampled point along the trail segment. */
 void EMIT_TRAIL(Position161520 *a, Position161520 *b, Position161520 *velocityA,
                 Position161520 *velocityB, f32 elapsed, Trail161520 *trail) {

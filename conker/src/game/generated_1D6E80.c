@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include "structs.h"
-#include "game/trail.h"
+#include "game/emitter.h"
 extern f32 D_800A8FEC;
 void func_151AA264(u8 *, f32 *);
 void func_151ABE00(u8 *);
@@ -19,8 +19,6 @@ void func_1516972C(struct102 *);
 
 typedef struct { u8 *owner; u8 identity; u8 opaque5[3]; } PayloadOwnerLink;
 typedef struct { u8 *before; u8 *after; u8 before_identity; u8 after_identity; u8 opaqueA[2]; } PayloadOwnerLinkEvent;
-
-/* Non-matching placeholders for the text-only asm slice asm/1D6E80.s. */
 
 s32 func_1519F400();
 
@@ -810,7 +808,20 @@ u8 *func_151AB2C4(u8 *actor, u8 *owner) {
     return created;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D6E80/func_151AB3A4.s")
+extern f32 D_800A8FF8, D_800A8FFC, D_800A9000;
+extern f32 D_800A9004, D_800A9008, D_800A900C, D_800A9010;
+
+/* Emit from the current sample using the height in the emitter extension. */
+#define EMIT_MOVING_PARTICLE func_151AB3A4
+#define PARTICLE_HEIGHT (*(f32 *)((u8 *)emitter + 0x60))
+#define PARTICLE_FIRST_X D_800A8FF8
+#define PARTICLE_FIRST_Y D_800A8FFC
+#define PARTICLE_SECOND_X_RANGE D_800A9000
+#define PARTICLE_SECOND_X_BASE D_800A9004
+#define PARTICLE_SECOND_Y_RANGE D_800A9008
+#define PARTICLE_SECOND_Y_BASE D_800A900C
+#define PARTICLE_ANGLE_SCALE D_800A9010
+#include "game/moving_particle.inc"
 
 void func_100111C8(u16 handle);
 void func_151346EC(struct102 *);

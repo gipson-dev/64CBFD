@@ -2,7 +2,7 @@
 #include "functions.h"
 #include "variables.h"
 
-#include "game/trail.h"
+#include "game/emitter.h"
 typedef struct {
     s32 count;
     s32 countRange;
@@ -152,21 +152,6 @@ s32 func_1513416C(struct102 *arg0) {
     }
     return 1;
 }
-typedef struct {
-    u8 header[0x10];
-    u8 *matrices[2];
-    u8 ownerId, reserved19[3];
-    u8 *owner;
-    u8 matrixIndex, reserved21[3];
-    f32 offset[3], radius;
-    f32 rate;
-    s16 lifetime;
-    u8 flags, kind;
-    s8 predicate;
-    u8 reserved3D[3];
-    Position161520 position;
-    f32 inverseDiameter, elapsed;
-} Emitter1513418C;
 
 /* Copy the emitter descriptor and resolve its optional owner-relative origin. */
 void *func_1513418C(void *descriptor, s32 extraBytes, u8 slot, s32 context) {

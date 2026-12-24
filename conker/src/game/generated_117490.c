@@ -1,9 +1,9 @@
 #include <ultra64.h>
 #include <string.h>
 #include "structs.h"
-#include "game/trail.h"
+#include "game/emitter.h"
 
-extern f32 D_800BE9A4;
+extern f32 D_800BE9A4, D_800A1460;
 typedef struct { f32 height; s16 vertices[9]; s16 pad16; u32 metadata; u8 flags; u8 state; u16 pad1e; s32 value; } HeightResult71820;
 s32 func_15046C80(f32 *, u16, f32, HeightResult71820 *);
 typedef struct { f32 x, z, dx, dz, height, queryHeight, remaining; HeightResult71820 result; } EffectMotion;
@@ -143,7 +143,20 @@ void func_150EA500(u8 *actor, s16 duration, u8 unusedSlot, s32 unusedContext) {
     func_1513418C(&trail, 0, 255, 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_117490/func_150EA5CC.s")
+extern f32 D_800A1440, D_800A1444, D_800A1448;
+extern f32 D_800A144C, D_800A1450, D_800A1454, D_800A1458;
+
+/* Emit from the current sample using a fixed height. */
+#define EMIT_MOVING_PARTICLE func_150EA5CC
+#define PARTICLE_HEIGHT 1000.0f
+#define PARTICLE_FIRST_X D_800A1440
+#define PARTICLE_FIRST_Y D_800A1444
+#define PARTICLE_SECOND_X_RANGE D_800A1448
+#define PARTICLE_SECOND_X_BASE D_800A144C
+#define PARTICLE_SECOND_Y_RANGE D_800A1450
+#define PARTICLE_SECOND_Y_BASE D_800A1454
+#define PARTICLE_ANGLE_SCALE D_800A1458
+#include "game/moving_particle.inc"
 
 void func_150EA8E0(s32 arg0) {
     func_150E5AE0();
@@ -242,7 +255,7 @@ void func_150EAB10(struct260 *record) {
         motion.result.flags = 0;
         motion.result.state = 0;
         motion.result.value = 0;
-        motion.result.height = -10000.0f;
+        motion.result.height = D_800A1460;
         motion.height = state->height;
         motion.queryHeight = state->queryHeight;
         header.unk0 = 2;
