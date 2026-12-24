@@ -1,5 +1,9 @@
 # Working Notes
 
+## Signed Game arithmetic - 2026-12-24
+
+[Note 4109](WORKING_NOTES/4109-signed-arithmetic-20261224.md) accounts for 167 signed encodings across 21 slots. Guest tests cover 14 sites missed by local control flow and confirm five interpreter overflow exceptions.
+
 ## Game geometry boundaries - 2026-12-24
 
 [Note 4108](WORKING_NOTES/4108-mixed-geometry-20261224.md) separates two helpers from embedded data. All 15 call sites passed guest tests. Both helpers retain private register conventions and remain in assembly.

@@ -275,7 +275,7 @@ def transfers(pc, word):
     return None
 
 
-def walk_slot(data, base, start, limit, entry):
+def walk_slot(data, base, start, limit, entry, covered=None):
     """Trace from one instruction, allowing backward branches within its owner."""
     require(start <= entry < limit and entry % 4 == 0, "invalid slot entry")
     work = [entry]
@@ -285,6 +285,8 @@ def walk_slot(data, base, start, limit, entry):
         if pc in visited:
             continue
         visited.add(pc)
+        if covered is not None:
+            covered.add(pc)
         word, = struct.unpack_from(">I", data, pc - base)
         flow = transfers(pc, word)
         if flow:
@@ -294,6 +296,8 @@ def walk_slot(data, base, start, limit, entry):
                 continue
             annulled = kind == "never" and (
                 word >> 26 in (21, 23) or (word >> 26 == 1 and (word >> 16) & 31 in (2, 18)))
+            if covered is not None and not annulled and pc + 4 < limit:
+                covered.add(pc + 4)
             if pc + 4 >= limit and not annulled:
                 exits.add((pc, "delay", pc + 4))
             if kind == "return":
@@ -350,6 +354,36 @@ def assembly_boundaries(rows, current, sections):
     return results
 
 
+def signed_arithmetic(game, start, size):
+    """Separate zero-operand copies and nonlocal paths from raw opcode counts."""
+    base, code = game
+    covered = set()
+    walk_slot(code, base, start, start + size, start, covered)
+    sites, copies = set(), set()
+    for pc in range(start, start + size, 4):
+        word, = struct.unpack_from(">I", code, pc - base)
+        op, rs, rt = word >> 26, (word >> 21) & 31, (word >> 16) & 31
+        if op == 8:
+            sites.add(pc)
+            if not rs or not word & 65535:
+                copies.add(pc)
+        elif op == 0 and word & 2047 in (32, 34):
+            sites.add(pc)
+            # SUB zero, reg can overflow for INT_MIN. ADD zero, reg cannot.
+            if not rt or (not rs and word & 63 == 32) or (rs == rt and word & 63 == 34):
+                copies.add(pc)
+    require(sites - copies, f"no variable signed arithmetic at {start:08X}")
+    extra = sites - covered
+    expected = {
+        0x150A751C: {0x150A75DC, 0x150A7610, 0x150A7640},
+        0x150ADAF0: {0x150ADE24, 0x150ADE30, 0x150ADE6C, 0x150ADF88, 0x150ADFD4, 0x150AE040,
+                     0x150AE050, 0x150AE078, 0x150AE080, 0x150AE208, 0x150AE24C},
+    }
+    require(extra == expected.get(start, set()), f"review indirect paths at {start:08X}")
+    return (f"{len(sites)} signed encodings, {len(copies)} zero-operand copies, "
+            f"{len(sites & covered)} on direct paths, {len(extra)} via guest tracing (4109)")
+
+
 def show_decisions(rows, current, sections):
     """Reconcile the frozen classifications with later reviews and the live ELF."""
     original = {row["symbol"]: row for row in rows}
@@ -389,18 +423,7 @@ def show_decisions(rows, current, sections):
         elif key in private:
             reason = private[key] + " (3986, 4091)"
         elif group == "handwritten-marker":
-            # An annotation alone cannot establish authorship. Preserve signed
-            # overflow exceptions that wrapping ADDU/SUBU/ADDIU would lose.
-            base, code = sections[".game"]
-            sites = []
-            for pc in range(start, start + size, 4):
-                word, = struct.unpack_from(">I", code, pc - base)
-                if word >> 26 == 8:
-                    sites.append((pc, "ADDI"))
-                elif word >> 26 == 0 and ((word >> 6) & 31) == 0 and (word & 63) in (32, 34):
-                    sites.append((pc, "ADD" if (word & 63) == 32 else "SUB"))
-            require(sites, f"no trapping arithmetic for {key}")
-            reason = f"{len(sites)} signed trap-capable instructions, first {sites[0][1]} at {sites[0][0]:08X}"
+            reason = signed_arithmetic(sections[".game"], start, size)
         elif group in ("review-entry", "review-exit", "review-abi", "shared-control"):
             inbound = sorted(e for e in incoming if e[2] != start or e[1] not in ("jal", "link"))
             if group == "review-entry":
