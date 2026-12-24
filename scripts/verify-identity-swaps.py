@@ -1,4 +1,4 @@
-"""Check the nineteen owner identity handlers against their US slots and record layouts."""
+"""Check the twenty owner identity handlers against their US slots and record layouts."""
 import csv
 import itertools
 from pathlib import Path
@@ -24,6 +24,7 @@ from tools.tests.test_game_row_destination_fill import START
 GAME = ROOT / 'conker'
 # Unit, entry, table slot, raw words, slot bytes, release commands
 HANDLERS = [
+    ('1CA420', 0x1519E818, 4, 45, 180, (0,)),
     ('1028F0', 0x150D596C, 40, 48, 192, (0, 3, 0x2F)),
     ('F2820', 0x150C5D0C, 1, 43, 180, (0,)),
     ('1028F0', 0x150D7068, 9, 43, 184, (0,)),
@@ -69,6 +70,10 @@ def guest(rom, elf, entry, code, slot, releases):
     helper = 0x151993B4 if entry == 0x15198054 else 0x1516972C
     data, packet, stack, end = 0x300000, 0x300200, 0x301800, 0x301000
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
+    clears_global = entry == 0x1519E818
+    global_addr = 0xE0920
+    if clears_global:
+        cpu.mem_map(0xE0000, 0x1000)
     cpu.mem_map(data, 0x2000)
     cpu.mem_map(0x80000, 0x10000)
     cpu.mem_map(0x15000000, 0x200000)
@@ -109,6 +114,9 @@ def guest(rom, elf, entry, code, slot, releases):
                 second = (slot << 24) | (0 if match & 2 else 2)
                 struct.pack_into('>I', buf, word, slot << 24)
             struct.pack_into('>II', buf, word-8, first, second)
+        if clears_global:
+            initial = struct.pack('>I', packet)
+            cpu.mem_write(global_addr, initial)
         cpu.mem_write(data, bytes(buf))
         for register, value in [(reg.UC_MIPS_REG_A0, data), (reg.UC_MIPS_REG_A1, data+word-8 if overlap else packet),
                                 (reg.UC_MIPS_REG_A2, cmd | 0xAB000000),
@@ -125,9 +133,14 @@ def guest(rom, elf, entry, code, slot, releases):
         assert cpu.reg_read(reg.UC_MIPS_REG_PC) == stop, (entry, cmd, match)
         if stop == helper:
             assert cpu.reg_read(reg.UC_MIPS_REG_A0) == data
+            if clears_global:
+                assert cpu.mem_read(global_addr, 4) == initial
+                cpu.mem_write(global_addr, struct.pack('>I', data))
             cpu.emu_start(cpu.reg_read(reg.UC_MIPS_REG_RA), end, count=40)
         assert cpu.reg_read(reg.UC_MIPS_REG_PC) == end
         assert cpu.reg_read(reg.UC_MIPS_REG_SP) == stack
+        if clears_global:
+            assert cpu.mem_read(global_addr, 4) == (bytes(4) if stop == helper else initial)
         assert cpu.mem_read(data, len(buf)) == buf, (entry, cmd, match)
 
 
@@ -156,8 +169,10 @@ static int run(void) {
                 __builtin_memcpy(expected.bytes + WORD, &next, 4);
                 expected.bytes[WORD+4] = match & 1 ? 255 : 0;
             }
+            D_800E0920 = (u8 *)packet;
             calls = 0;
             FUNCTION(record.bytes, PACKET, command);
+            if (CHECK_GLOBAL && D_800E0920 != (calls ? NULL : (u8 *)packet)) return 3;
             if (calls != ((RELEASES) && match)) return 2;
             for (i = 0; i < 512; ++i)
                 if (record.bytes[i] != expected.bytes[i]) return 1;
@@ -175,8 +190,10 @@ def native(tmp, source, name, key, releases):
 typedef int s32;
 typedef void struct260;
 typedef void struct102;
+#define NULL ((void *)0)
+static u8 *D_800E0920;
 static int calls;
-void func_1516972C(void *p) { ++calls; }
+void func_1516972C(void *p) { ++calls; D_800E0920 = p; }
 void func_151993B4(void *p) { ++calls; }
 """
     payload = ('PayloadOwnerLink', 'PayloadOwnerLinkEvent')
@@ -199,6 +216,7 @@ void func_151993B4(void *p) { ++calls; }
     harness = HARNESS.replace('FUNCTION', name).replace('WORD', str(word))
     harness = harness.replace('PACKET', '(u8 *)packet' if name in ('func_150CF484', 'func_150F088C') else '(s32)packet')
     harness = harness.replace('RELEASES', ' || '.join(f'command == {c}' for c in releases))
+    harness = harness.replace('CHECK_GLOBAL', str(int(name == 'func_1519E818')))
     unit.write_text(definitions + body + harness + START.replace(
         'void _start', '__attribute__((force_align_arg_pointer)) void _start'))
     for opt in ('-O0', '-O2', '-O3'):
@@ -227,7 +245,12 @@ def verify(tmp):
         i = symbols[name]['value']
         assert symbols[name]['size'] == count*4
         relocs = {k-i: v for k, v in refs.items() if i <= k < i+count*4}
-        assert len(relocs) == 1
+        if entry == 0x1519E818:
+            assert relocs == {0x44: [('R_MIPS_26', 'func_1516972C')],
+                              0x4C: [('R_MIPS_HI16', 'D_800E0920')],
+                              0x50: [('R_MIPS_LO16', 'D_800E0920')]}, relocs
+        else:
+            assert len(relocs) == 1
         code = struct.pack(f'>{count}I', *bound_blob(text[i:i+count*4], relocs))
         at = elf_slot_offset(elf, entry, size)
         start = entry - 0x15000000 + 0x2D4B0

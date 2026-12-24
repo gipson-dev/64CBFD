@@ -23273,24 +23273,6 @@ generated_1A89B0,func_1517CFC4,0x030,0x26520000,0x26940000,R_MIPS_LO16:D_800DD47
 generated_1A89B0,func_1517CFC4,0x034,0x26940000,0x26100000,R_MIPS_LO16:D_8003809C,R_MIPS_LO16:D_800DDA90,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_1CC440,func_151A1E34,0x078,0x03030019,0x00780019,-,-,Derive commutative unsigned lifetime multiply operand order,,,false
 generated_1CC440,func_151A1E34,0x09C,0x01230019,0x00690019,-,-,Derive commutative unsigned lifetime multiply operand order,,,false
-generated_1CA420,func_1519E818,0x024,0x8C430000,0x8C4F0000,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x028,0x8CA40000,0x8CB80000,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x02C,0x10640005,0x11F80005,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x034,0x904F0004,0x90590004,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x038,0x90B80004,0x90A80004,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x03C,0x55F8001A,0x5728001A,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x068,0x8C430000,0x8C440000,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x06C,0x8CA40000,0x8CA30000,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x074,0x8CA90004,0x8CAB0004,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x078,0x8CB90004,0x8CA90004,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x07C,0xAC590000,0xAC490000,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x080,0x90A80009,0x90AA0009,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x088,0xA0480004,0xA04A0004,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x08C,0x8CA90004,0x8CAB0004,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x090,0x54690005,0x55640005,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x098,0xAC440000,0xAC430000,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x09C,0x90AA0008,0x90AC0008,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
-generated_1CA420,func_1519E818,0x0A0,0xA04A0004,0xA04C0004,-,-,Restore phase-local global identity callback roles and equality operand order,,,false
 game_40490,func_15013000,0x18,0x3C040000,0x44802000,R_MIPS_HI16:D_800D3094,-,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
 game_40490,func_15013000,0x1c,0x8C840000,0x3C010000,R_MIPS_LO16:D_800D3094,R_MIPS_HI16:D_800DCDC4,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
 game_40490,func_15013000,0x20,0x3C010000,0xAC200000,R_MIPS_HI16:D_800DCDC4,R_MIPS_LO16:D_800DCDC4,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false

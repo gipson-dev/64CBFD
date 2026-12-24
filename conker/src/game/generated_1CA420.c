@@ -741,19 +741,20 @@ void func_1519E818(struct260 *owner, s32 eventAddress, u8 command) {
     s32 code = command;
 
     if (command == 0) {
-        u8 *current = link->owner;
-        u8 *first = event->before;
-        if (current == first || link->identity == ((u8 *)event)[4]) {
+        s32 sameOwner = event->before == link->owner;
+
+        if (sameOwner || link->identity == ((u8 *)event)[4]) {
             func_1516972C((struct102 *)owner);
             D_800E0920 = NULL;
         }
     } else if (code == 0x2D) {
-        u8 *current = link->owner;
-        if (current == event->before) {
+        u8 *first;
+
+        if (link->owner == (first = event->before)) {
             link->owner = event->after;
             link->identity = event->after_identity;
-        } else if (current == event->after) {
-            link->owner = event->before;
+        } else if (link->owner == event->after) {
+            link->owner = first;
             link->identity = event->before_identity;
         }
     }

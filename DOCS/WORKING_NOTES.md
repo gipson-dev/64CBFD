@@ -1,5 +1,9 @@
 # Working Notes
 
+## Global identity handler matches directly in C - 2026-12-24
+
+[Note 4036](WORKING_NOTES/4036-game-global-identity-20261224.md) records the removal of 18 guards from `func_1519E818`. The guard-free count reached 4,197 of 5,915 (70.96%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Attachment and owner handlers match directly in C - 2026-12-24
 
 [Note 4035](WORKING_NOTES/4035-game-attachment-swaps-20261224.md) records the removal of nine guards from two identity handlers. The guard-free count reached 4,196 of 5,915 (70.94%). All 5,915 converted functions and the complete US ROM remain byte-exact.
