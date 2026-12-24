@@ -1,5 +1,9 @@
 # Update Log
 
+## Record parameter updater matches without guards - 2026-12-24
+
+[Note 4056](WORKING_NOTES/4056-game-record-parameter-20261224.md) records the removal of the last two guards from `func_150A2940`. The guard-free count rises to 4,222 of 5,915 (71.38%). Reaching 75% requires 215 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record position query matches without guards - 2026-12-24
 
 [Note 4055](WORKING_NOTES/4055-game-record-position-20261224.md) records the removal of the last two guards from `func_150A3194`. The guard-free count rises to 4,221 of 5,915 (71.36%). Reaching 75% requires 216 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
