@@ -709,8 +709,8 @@ Gfx *func_1519FE6C(SideEmitter1519F7F0 *effect, Gfx *output, s16 view) {
 /* Refresh the selected linked-state value and invalidate a completed entry. */
 void func_151A084C(struct260 *entry) {
     u8 **link;
-    u8 *actor;
     FourWord1CC440 *outputs;
+    u8 *actor;
     u8 invalid;
     link = (u8 **)((u8 *)entry + 0x28);
     actor = *(u8 **)(*link + 0x18);

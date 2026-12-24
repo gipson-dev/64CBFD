@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Linked-state refresh matches directly in C - 2026-12-24
+
+[Note 4002](WORKING_NOTES/4002-game-linked-refresh-151a084c-20261224.md) records the removal of both output-pointer guards from `func_151A084C`. There are now 4,134 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## List removal matches directly in C - 2026-12-24
 
 [Note 4001](WORKING_NOTES/4001-game-list-removal-1514edf0-20261224.md) records the removal of all three result-pointer guards from `func_1514EDF0`. There are now 4,133 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
