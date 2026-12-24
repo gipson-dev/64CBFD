@@ -1,5 +1,9 @@
 # Update Log
 
+## Marker pair submission - 2026-12-24
+
+[Note 3970](WORKING_NOTES/3970-game-marker-pair-20261224.md) records the conversion of func_151C9F38. All 5,901 converted functions and the US ROM match retail. Remaining assembly includes 102 Game, 47 Init and one Debugger routine.
+
 ## Projectile release - 2026-12-24
 
 [Note 3969](WORKING_NOTES/3969-game-projectile-release-20261224.md) records the conversion of func_15073FA0. All 5,900 converted functions and the US ROM match retail. Remaining assembly includes 103 Game, 47 Init and one Debugger routine.

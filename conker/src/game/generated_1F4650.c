@@ -1107,7 +1107,7 @@ extern struct127 D_800CC2D0[26];
 extern s32 D_800BE9F0;
 extern s32 D_80082FA0;
 void func_151C9ED4(void *);
-void func_151C9F38(void *, s32, u8, s8, u8);
+void func_151C9F38(void *, u8, u8, s8, u8);
 void func_151CA6A0(struct108 *, u8);
 void func_151CAD28(struct108 *, u8);
 void func_151CCE94(struct108 *);
@@ -1177,7 +1177,7 @@ void func_151C9BA0(struct108 *owner, s32 command) {
 }
 
 extern s32 D_800BE9F0;
-void func_151C9F38(void *, s32, u8, s8, u8);
+void func_151C9F38(void *, u8, u8, s8, u8);
 void func_151CC524(struct108 *, u8, u8, u8, u8, u8);
 void func_151CC840(struct108 *, u8, u8, u8, u8, u8);
 void func_151CCF08(u8 *owner, u8 slot, s8 kind, u8 channel);
@@ -1208,8 +1208,6 @@ void func_151C9ED4(void *arg0) {
     D_8008CD00 = 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1F4650/func_151C9F38.s")
-
 typedef struct {
     f32 x, y, width, height;
     u8 resource, pad11;
@@ -1226,6 +1224,95 @@ typedef struct {
 } CornerState151CAD28;
 void *func_1515548C(u8 *, s32, s32 *, s32, s32, u8, s32);
 extern f32 D_800AAE8C, D_800AAE90, D_800AAE94, D_800AAE98;
+
+typedef struct {
+    f32 red, green, blue, alpha;
+} MarkerColor151C9F38;
+
+typedef struct {
+    void *owner;
+    f32 initial, range;
+    u8 flags, layers, reserved0E[10];
+    f32 lower, upper, scale, reserved24, previous;
+    MarkerColor151C9F38 start, target;
+    f32 height, remaining;
+    s8 kind;
+    u8 reserved55[3];
+} MarkerState151C9F38;
+
+extern MarkerColor151C9F38 D_800AAC80, D_800AAC90[], D_800AACE0[];
+extern f32 D_800AAD30[], D_800AAD44[], D_800AAD58[];
+extern f32 D_800AAD6C[][2], D_800AAD94[][2], D_800AAE88;
+
+/* Submit the animated marker and its larger backing sprite independently. */
+void func_151C9F38(void *owner, u8 mode, u8 alternate, s8 kind, u8 selector) {
+    CornerSprite151CAD28 desc;
+    u8 *sprite;
+    MarkerState151C9F38 state;
+
+    state.start = D_800AAC80;
+    state.target = D_800AAC90[mode];
+    state.height = D_800AAD44[mode] - 1.0f;
+    state.owner = owner;
+    state.initial = 0.0f;
+    state.range = 130.0f;
+    state.layers = 0;
+    /* Keep the empty base mask explicit so IDO joins before the byte store. */
+    state.flags = (kind == -1 ? 0 : 4) | 0;
+    state.kind = kind;
+
+    desc.lifetime = 300;
+    desc.value16 = 1;
+    desc.alpha = 255;
+    desc.style = 7;
+    desc.color[0] = 255;
+    desc.color[1] = 255;
+    desc.color[2] = 255;
+    desc.color[3] = 255;
+    desc.color[4] = 255;
+    desc.zero24 = 0;
+    desc.mask = 0x200004;
+    desc.mode = 0x1F0601;
+    desc.value38 = 128;
+    desc.value3C = 32;
+    desc.zero40 = 0;
+    desc.value41 = 10;
+    desc.slot = ((struct108 *)owner)->unk23D;
+    desc.x = D_800AAD58[mode];
+    desc.y = 0.0f;
+    desc.width = D_800AAD30[mode];
+    desc.height = D_800AAD44[mode];
+    desc.resource = 255;
+    desc.flags = (alternate ? 0x40 : 0) | 0x10 | (1U << (((struct108 *)owner)->unk23D + 11));
+    desc.value30 = 8;
+    desc.value34 = 84;
+
+    state.previous = D_800AAE88;
+    state.lower = D_800AAD6C[mode][D_80082FA0 == 1];
+    state.upper = 0.0f;
+    state.scale = D_800AAD94[mode][D_80082FA0 == 1];
+    state.layers = 3;
+    desc.red = D_800AAC90[mode].red;
+    desc.green = D_800AAC90[mode].green;
+    desc.blue = D_800AAC90[mode].blue;
+    desc.value1E = D_800AAC90[mode].alpha;
+    sprite = func_1515548C((u8 *)&desc, 8, NULL, 0, sizeof(state), selector, 1);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+
+    state.layers = 0;
+    desc.width = D_800AAD30[mode] + 2.0f;
+    desc.height = D_800AAD44[mode] + 2.0f;
+    desc.red = D_800AACE0[mode].red;
+    desc.green = D_800AACE0[mode].green;
+    desc.blue = D_800AACE0[mode].blue;
+    desc.value1E = D_800AACE0[mode].alpha;
+    sprite = func_1515548C((u8 *)&desc, 0, NULL, 0, sizeof(state), selector, 0);
+    if (sprite != NULL) {
+        memcpy(sprite + 0x70, &state, sizeof(state));
+    }
+}
 
 typedef struct {
     struct108 *owner;
