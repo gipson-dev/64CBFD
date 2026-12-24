@@ -1,5 +1,9 @@
 # Update Log
 
+## Packed fade callback matches directly in C - 2026-12-24
+
+[Note 4022](WORKING_NOTES/4022-game-packed-fade-20261224.md) records the removal of three guards from `func_1516ECAC`. The guard-free count reached 4,162 of 5,915 (70.36%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed record updater matches directly in C - 2026-12-24
 
 [Note 4021](WORKING_NOTES/4021-game-packed-updater-20261224.md) records the removal of three guards from `func_1516D678`. The guard-free count reached 4,161 of 5,915 (70.35%). All 5,915 converted functions and the complete US ROM remain byte-exact.

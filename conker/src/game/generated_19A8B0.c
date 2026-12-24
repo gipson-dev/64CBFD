@@ -614,8 +614,8 @@ s32 func_1516E8CC(u8 *record) {
     return 0;
 }
 
-/* Fade intensity and scale both extents; report completion.
- * Three relocation-aware guards retain the retail operand-load schedule. */
+/* Fade in while the timer runs, then decay at the record's rate.
+ * Once both timer and intensity reach zero, leave both extents unchanged. */
 s32 func_1516ECAC(u8 *record) {
     s32 value = record[0x1F];
     s32 scale;
@@ -630,7 +630,7 @@ s32 func_1516ECAC(u8 *record) {
             record[0x1F] = value;
         }
     } else if (value != 0) {
-        value = (s32)((u32)value - (u32)D_800BE9E4 * record[0x26]);
+        value -= (u32)D_800BE9E4 * record[0x26];
         if (value < 0) {
             value = 0;
         }
