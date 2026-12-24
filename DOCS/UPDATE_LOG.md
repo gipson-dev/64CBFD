@@ -1,5 +1,9 @@
 # Update Log
 
+## Randomized emitter matches directly in C - 2026-12-24
+
+[Note 4011](WORKING_NOTES/4011-game-random-emitter-151a91ac-20261224.md) records the removal of four guards from `func_151A91AC`. The guard-free count reached 4,147 of 5,915 (70.11%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record mask teardown and camera entry match directly in C - 2026-12-24
 
 [Note 4010](WORKING_NOTES/4010-game-mask-camera-stack-20261224.md) records the removal of 11 guards across two Game routines. The guard-free count reached 4,146 of 5,915 (70.09%). All 5,915 converted functions and the complete US ROM remain byte-exact.

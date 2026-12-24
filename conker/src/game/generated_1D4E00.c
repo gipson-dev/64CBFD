@@ -678,9 +678,9 @@ void func_151A91AC(u8 *owner, f32 *position, s32 unused2, s32 unused3) {
     RandomEmitter151A91AC descriptor;
     f32 range;
     RandomChoice151A91AC choices;
-    u32 second, first;
-    /* Preserve the unused retail stack slot after the local choice table. */
+    /* Retail leaves a word between the choice table and the saved draws. */
     u32 retained;
+    u32 second, first;
     choices = D_8008F9A4;
     range = func_150ADA68() * 50.0f + 50.0f;
     descriptor.slot = choices.value[(u32)func_150ADA20() % 3U];
