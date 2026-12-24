@@ -95765,3 +95765,12 @@ generated_EB020,func_150BDB70,0x09C,0x24C60000,0x00670019,R_MIPS_LO16:D_800CC2D0
 game_EF410,func_150C3230,0x13C,0x00000000,0x24020001,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
 game_EF410,func_150C3230,0x148,0x10000002,0x10000003,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
 game_EF410,func_150C3230,0x14C,0x24020001,0x3045FFFF,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
+generated_105FC0,func_150D8FAC,0x1B0,0xC62C0034,0xC6220034,-,-,Use retail pending sample register,,,false
+generated_105FC0,func_150D8FAC,0x1B4,0x460CC03C,0x4602C03C,-,-,Use retail pending sample register,,,false
+generated_105FC0,func_150D8FAC,0x1E8,0x460CC003,0x4602C003,-,-,Use retail pending sample register,,,false
+generated_105FC0,func_150D8FAC,0x314,0xE7AE006C,0xE7AE0070,-,-,Use retail motion increment spill slots across integration,,,false
+generated_105FC0,func_150D8FAC,0x318,0xE7AC0070,0xE7AC0074,-,-,Use retail motion increment spill slots across integration,,,false
+generated_105FC0,func_150D8FAC,0x320,0xE7A20074,0xE7A20078,-,-,Use retail motion increment spill slots across integration,,,false
+generated_105FC0,func_150D8FAC,0x32C,0xC7A20074,0xC7A20078,-,-,Use retail motion increment spill slots across integration,,,false
+generated_105FC0,func_150D8FAC,0x330,0xC7AC0070,0xC7AC0074,-,-,Use retail motion increment spill slots across integration,,,false
+generated_105FC0,func_150D8FAC,0x334,0xC7AE006C,0xC7AE0070,-,-,Use retail motion increment spill slots across integration,,,false

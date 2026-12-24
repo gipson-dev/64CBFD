@@ -43,9 +43,9 @@ typedef struct {
     struct127 *owner;
     u8 identity;
     struct17 position, previous, velocity;
-    f32 value2C;
+    f32 elapsed;
     u16 sound;
-    f32 value34, value38, scale;
+    f32 pendingSamples, value38, scale;
     struct17 offset;
     u8 flags;
     s8 ticks;
@@ -76,8 +76,8 @@ void func_150D8B88(struct127 *actor) {
     payload.scale = D_800A0B48;
     /* The signed remainder also permits sound 437 for negative odd values. */
     payload.sound = func_10010F88(438 + func_151EF610() % 2, 0x7FFF, 0, 0, 0, 0, 0, 0, 500, 5000);
-    payload.value34 = 0.0f;
-    payload.value2C = 0.0f;
+    payload.pendingSamples = 0.0f;
+    payload.elapsed = 0.0f;
     payload.offset.unk0 = 0.0f;
     payload.offset.unk4 = 0.0f;
     payload.offset.unk8 = 0.0f;
@@ -123,7 +123,9 @@ void func_150D8E1C(u8 *arg0) {
 
 typedef struct {
     MotionVector150D8D84 position, velocity;
-    u8 reserved18[12];
+    f32 age;
+    u8 alpha, reserved1D[3];
+    f32 value20;
 } MotionSample150D8E4C;
 
 typedef struct {
@@ -171,7 +173,98 @@ s32 func_150D8E4C(u8 *actor) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D8FAC.s")
+extern f32 D_800A0B54, D_800A0B58, D_800A0B5C, D_800A0B60, D_800A0B64;
+
+/* Interpolate samples between the previous and current owner poses. */
+s32 func_150D8FAC(u8 *actor) {
+    MotionPayload105FC0 *payload;
+    struct127 *owner;
+    MotionSample150D8E4C *samples;
+    struct17 position, velocity;
+    f32 inverse, elapsed;
+    u16 input;
+    f32 step;
+    struct17 delta, change, point, direction;
+    struct17 advance;
+
+    payload = *(MotionPayload105FC0 **)(actor + 0x98);
+    samples = *(MotionSample150D8E4C **)(actor + 0x94);
+    owner = payload->owner;
+    if (owner->unk31C->unk78 != 3 || owner->health <= 0) {
+        func_150D8E1C(actor);
+    }
+    if (!owner->interaction_state || owner->unique_id != payload->identity) {
+        return 0;
+    }
+    func_150D8B10((f32 *)owner, &position.unk0);
+    func_150D8B3C((s32)owner, (s32)&velocity);
+    *(struct17 *)(actor + 0x10) = position;
+    if (payload->flags & 1) {
+        f32 limit;
+
+        input = owner->unk31C->unk8A;
+        if (input & 0x2000) {
+            limit = D_800A0B54;
+            payload->scale += D_800A0B58 * D_800BE9A4;
+            if (payload->scale > limit) payload->scale = limit;
+        } else {
+            limit = D_800A0B5C;
+            payload->scale -= D_800A0B60 * D_800BE9A4;
+            if (payload->scale < limit) payload->scale = limit;
+        }
+    }
+    payload->pendingSamples += D_800A0B64 * D_800BE9A4;
+    if (payload->pendingSamples > 1.0f) {
+        f32 pending = payload->pendingSamples;
+
+        elapsed = payload->elapsed + D_800BE9A4;
+        inverse = 1.0f / pending;
+        point = payload->previous;
+        direction = payload->velocity;
+        delta.unk0 = position.unk0 - payload->previous.unk0;
+        delta.unk4 = position.unk4 - payload->previous.unk4;
+        delta.unk8 = position.unk8 - payload->previous.unk8;
+        change.unk0 = velocity.unk0 - payload->velocity.unk0;
+        change.unk4 = velocity.unk4 - payload->velocity.unk4;
+        change.unk8 = velocity.unk8 - payload->velocity.unk8;
+        step = elapsed * inverse;
+        advance.unk0 = delta.unk0 * inverse;
+        advance.unk4 = delta.unk4 * inverse;
+        advance.unk8 = delta.unk8 * inverse;
+        do {
+            MotionSample150D8E4C *sample = &samples[*(s8 *)(actor + 0x2E)];
+            *(struct17 *)&sample->position = point;
+            sample->velocity.x = payload->scale * direction.unk0;
+            sample->velocity.y = payload->scale * direction.unk4;
+            sample->velocity.z = payload->scale * direction.unk8;
+            sample->age = 0.0f;
+            sample->alpha = 255;
+            sample->value20 = 0.0f;
+            func_150D8D84(&sample->position, &sample->velocity, elapsed);
+            elapsed -= step;
+            (*(s8 *)(actor + 0x2E))++;
+            if (actor[0x25] == *(s8 *)(actor + 0x2E)) *(s8 *)(actor + 0x2E) = 0;
+            (*(s8 *)(actor + 0x2C))++;
+            /* Keep one slot empty by advancing the oldest sample on collision. */
+            if (*(s8 *)(actor + 0x2D) == *(s8 *)(actor + 0x2E)) {
+                (*(s8 *)(actor + 0x2D))++;
+                if (actor[0x25] == *(s8 *)(actor + 0x2D)) *(s8 *)(actor + 0x2D) = 0;
+                (*(s8 *)(actor + 0x2C))--;
+            }
+            point.unk0 += advance.unk0;
+            point.unk4 += advance.unk4;
+            point.unk8 += advance.unk8;
+            direction.unk0 += change.unk0 * inverse;
+            direction.unk4 += change.unk4 * inverse;
+            direction.unk8 += change.unk8 * inverse;
+            payload->pendingSamples -= 1.0f;
+        } while (payload->pendingSamples > 1.0f);
+        payload->previous = point;
+        payload->velocity = direction;
+        payload->elapsed = elapsed;
+    }
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/generated_105FC0/func_150D942C.s")
 
