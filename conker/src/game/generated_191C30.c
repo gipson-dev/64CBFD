@@ -3,18 +3,35 @@
 #include "game/effect_preset.h"
 f32 func_15165BB0(u8 *, f32 *, f32, f32, f32);
 
-/* Non-matching placeholders for the text-only asm slice asm/191C30.s. */
+typedef struct {
+    u8 flags;
+    s8 updateIndex;
+    s8 gainIndex;
+    u8 pad3; /* Retail leaves the two padding bytes untouched. */
+    s16 duration;
+    u8 view;
+    u8 pad7;
+    f32 amplitude[6];
+    f32 rate[6];
+} EffectDescriptor15165628;
 
-extern u8 D_800DCDE0[];
+typedef struct {
+    u8 axis[3];
+} EffectHalfCycle;
+
+extern f32 D_800DCDE0[][6];
 
 extern struct108 *D_800DBFF0;
 void *func_15167A68(s32, s32, s32, s32, u8, u8);
 
 struct Effect15164780 {
     u8 header[0x10];
-    u8 descriptor[0x38];
-    f32 values[6];
-    u8 enabled[6];
+    EffectDescriptor15165628 descriptor;
+    f32 angle[6];
+    union {
+        u8 firstHalf[6];
+        EffectHalfCycle halves[2];
+    };
     u8 pad66[2];
 };
 
@@ -30,19 +47,19 @@ Effect15164780 *func_15164780(u8 *descriptor, s32 extra, u8 slot, s32 row) {
     if (effect == NULL) {
         return NULL;
     }
-    memcpy(effect->descriptor, descriptor, 0x38);
-    effect->enabled[0] = 1;
-    effect->enabled[1] = 1;
-    effect->enabled[2] = 1;
-    effect->enabled[3] = 1;
-    effect->enabled[4] = 1;
-    effect->enabled[5] = 1;
-    effect->values[0] = 0.0f;
-    effect->values[1] = 0.0f;
-    effect->values[2] = 0.0f;
-    effect->values[3] = 0.0f;
-    effect->values[4] = 0.0f;
-    effect->values[5] = 0.0f;
+    memcpy(&effect->descriptor, descriptor, 0x38);
+    effect->firstHalf[0] = 1;
+    effect->firstHalf[1] = 1;
+    effect->firstHalf[2] = 1;
+    effect->firstHalf[3] = 1;
+    effect->firstHalf[4] = 1;
+    effect->firstHalf[5] = 1;
+    effect->angle[0] = 0.0f;
+    effect->angle[1] = 0.0f;
+    effect->angle[2] = 0.0f;
+    effect->angle[3] = 0.0f;
+    effect->angle[4] = 0.0f;
+    effect->angle[5] = 0.0f;
     return effect;
 }
 
@@ -50,7 +67,79 @@ void func_15164888(u8 *arg0) {
     arg0[0x10] |= 2;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_191C30/func_1516489C.s")
+extern s32 D_800BE9E4;
+extern f32 D_800BE9A4;
+extern f32 D_800A6B20, D_800A6B24, D_800A6B28, D_800A6B2C, D_800A6B30, D_800A6B34;
+extern s32 (*D_8008B390[])(Effect15164780 *);
+extern f32 (*D_8008B394[])(u8 *);
+f32 func_15144B68(f32 angle);
+f32 sinf(f32 angle);
+void func_1516972C(struct102 *);
+
+/* Update class 57. Stopping channels run to their next half-cycle boundary. */
+void func_1516489C(struct102 *node) {
+    Effect15164780 *effect = (Effect15164780 *)node;
+    u8 finished = 0;
+    u8 stop = 0;
+    f32 gain;
+    EffectHalfCycle previousA;
+    EffectHalfCycle previousB;
+
+    if (effect->descriptor.flags & 1) {
+        effect->descriptor.duration -= D_800BE9E4;
+        if (effect->descriptor.duration < 0) {
+            stop = 1;
+        }
+    }
+    if (!stop && effect->descriptor.updateIndex != -1 && !D_8008B390[effect->descriptor.updateIndex](effect)) {
+        stop = 1;
+    }
+    if (stop) {
+        func_15164888((u8 *)effect);
+    }
+
+    previousA = effect->halves[0];
+    previousB = effect->halves[1];
+    gain = 1.0f;
+    if ((effect->descriptor.flags & 4) && effect->descriptor.gainIndex != -1) {
+        gain = D_8008B394[effect->descriptor.gainIndex]((u8 *)effect);
+    }
+
+#define UPDATE_CHANNEL(i, previous, axisIndex, boundary) do { \
+    if (effect->descriptor.rate[i] != 0.0f) { \
+        effect->angle[i] = func_15144B68(effect->descriptor.rate[i] * D_800BE9A4 + effect->angle[i]); \
+        effect->firstHalf[i] = effect->angle[i] < boundary; \
+        if ((effect->descriptor.flags & 2) && previous.axis[axisIndex] != effect->firstHalf[i]) { \
+            effect->descriptor.rate[i] = 0.0f; \
+            effect->angle[i] = 0.0f; \
+        } \
+        D_800DCDE0[effect->descriptor.view][i] += sinf(effect->angle[i]) * effect->descriptor.amplitude[i] * gain; \
+    } \
+} while (0)
+    UPDATE_CHANNEL(0, previousA, 0, D_800A6B20);
+    UPDATE_CHANNEL(1, previousA, 1, D_800A6B24);
+    UPDATE_CHANNEL(2, previousA, 2, D_800A6B28);
+    UPDATE_CHANNEL(3, previousB, 0, D_800A6B2C);
+    UPDATE_CHANNEL(4, previousB, 1, D_800A6B30);
+    UPDATE_CHANNEL(5, previousB, 2, D_800A6B34);
+#undef UPDATE_CHANNEL
+
+    /* Retail reloads the rates after the callbacks and half-cycle stops. */
+    {
+        const volatile Effect15164780 *current = effect;
+        if (current->descriptor.rate[0] == 0.0f &&
+            current->descriptor.rate[1] == 0.0f &&
+            current->descriptor.rate[2] == 0.0f &&
+            current->descriptor.rate[3] == 0.0f &&
+            current->descriptor.rate[4] == 0.0f &&
+            current->descriptor.rate[5] == 0.0f) {
+            finished = 1;
+        }
+    }
+    if (finished) {
+        func_1516972C(node);
+    }
+}
 
 void func_15164EE4(void) {
     bzero(D_800DCDE0, 0x60);
@@ -266,17 +355,6 @@ typedef struct {
     f32 elapsed;
 } EffectData15165628;
 
-typedef struct {
-    u8 flags;
-    u8 phase;
-    s8 mode;
-    u8 pad3; /* Retail leaves the two padding bytes untouched. */
-    s16 duration;
-    u8 view;
-    u8 pad7;
-    f32 values[12];
-} EffectDescriptor15165628;
-
 /* Build the two scaled sets for the preset and keep the original values.
  * The second set exchanges the two channels in each pair. */
 Effect15164780 *func_15165628(EffectProfile15165628 *profile, u8 view, s8 mode,
@@ -293,22 +371,22 @@ Effect15164780 *func_15165628(EffectProfile15165628 *profile, u8 view, s8 mode,
     first = 1.0f / profile->firstScale;
     second = 1.0f / profile->secondScale;
     descriptor.flags = 4;
-    descriptor.phase = 0;
+    descriptor.updateIndex = 0;
     descriptor.duration = 300;
     descriptor.view = view;
-    descriptor.mode = mode;
-    descriptor.values[0] = 0.0f;
-    descriptor.values[1] = 0.0f;
-    descriptor.values[2] = 0.0f;
-    descriptor.values[3] = 0.0f;
-    descriptor.values[4] = 0.0f;
-    descriptor.values[5] = 0.0f;
-    descriptor.values[6] = 0.0f;
-    descriptor.values[7] = 0.0f;
-    descriptor.values[8] = 0.0f;
-    descriptor.values[9] = 0.0f;
-    descriptor.values[10] = 0.0f;
-    descriptor.values[11] = 0.0f;
+    descriptor.gainIndex = mode;
+    descriptor.amplitude[0] = 0.0f;
+    descriptor.amplitude[1] = 0.0f;
+    descriptor.amplitude[2] = 0.0f;
+    descriptor.amplitude[3] = 0.0f;
+    descriptor.amplitude[4] = 0.0f;
+    descriptor.amplitude[5] = 0.0f;
+    descriptor.rate[0] = 0.0f;
+    descriptor.rate[1] = 0.0f;
+    descriptor.rate[2] = 0.0f;
+    descriptor.rate[3] = 0.0f;
+    descriptor.rate[4] = 0.0f;
+    descriptor.rate[5] = 0.0f;
 
 #define SCALE_CHANNEL(dst, src, factor) do { \
     (dst).unk0 = (src).unk0 * (factor); \

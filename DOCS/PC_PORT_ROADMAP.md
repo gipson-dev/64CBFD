@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Six-channel effect update - 2026-12-23
+
+[Note 3935](WORKING_NOTES/3935-game-effect-update-20261223.md) records the guard-free conversion of func_1516489C and 32 complete preset lifecycles through the cleanup call. All 5,879 converted functions and the US ROM match retail. Assembly remaining includes 124 Game, 47 Init and one Debugger routine.
+
 ## Effect preset dispatch - 2026-12-23
 
 [Note 3934](WORKING_NOTES/3934-game-effect-preset-dispatch-20261223.md) records the guard-free conversion of func_15164F0C and the shared interface for all nine callers. All 5,878 converted functions and the US ROM match retail. The remaining assembly comprises 125 Game, 47 Init and one Debugger routine.
