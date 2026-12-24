@@ -9,6 +9,7 @@ s32 func_150EB8C4(void);
 void func_150F9720(u8);
 void func_151616D0(u8, u8, s32);
 struct struct127 *func_1505EEF4(s32);
+void func_150D5A6C(struct struct127 *, u8, s32);
 s32 func_150F6DB0(u8 *);
 void func_151CD394(s32);
 void func_150E35DC(s32);

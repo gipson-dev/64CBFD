@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor fragment effects - 2026-12-24
+
+[Note 3979](WORKING_NOTES/3979-game-actor-fragments-20261224.md) records the conversion of func_150D5A6C. All 5,909 converted functions and the US ROM match retail. Remaining assembly includes 94 Game, 47 Init and one Debugger routine.
+
 ## Scene pickup update - 2026-12-24
 
 [Note 3978](WORKING_NOTES/3978-game-scene-pickup-20261224.md) records the conversion of func_1511DF6C. All 5,908 converted functions and the US ROM match retail. Remaining assembly includes 95 Game, 47 Init and one Debugger routine.

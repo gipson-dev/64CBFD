@@ -204,7 +204,205 @@ void func_150D5A4C(u8 *arg0) {
     func_15149368(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1028F0/func_150D5A6C.s")
+typedef struct {
+    f32 phase, rate, width, height;
+    vertex rotation, scale, position, velocity, spin;
+    f32 gravity;
+    u32 flags;
+    s16 life, type;
+    u8 mode, pad59[3];
+    s32 user;
+    u8 alpha, active, params[7], unused, layer, pad6B;
+    struct127 *owner;
+    u8 identity, pad71;
+    s16 start, end;
+    u16 pad76;
+    s32 state, pad7C;
+} Fragment150D5A6C;
+
+typedef struct { s32 ids[3]; } FragmentTypes150D5A6C;
+extern FragmentTypes150D5A6C D_800A0A30;
+extern f32 D_800A0A64, D_800A0A68, D_800A0A6C, D_800A0A70, D_800A0A74;
+extern f32 D_800A0A78, D_800A0A7C, D_800A0A80, D_800A0A84, D_800A0A88;
+extern f32 D_800A0A8C, D_800A0A90, D_800A0A94, D_800A0A98, D_800A0A9C;
+extern f32 D_800A0AA0, D_800A0AA4, D_800A0AA8, D_800A0AAC;
+extern s32 *D_80089A20[], D_800A3F14[];
+s32 func_15134070(u8 *);
+void func_10010630(u16, struct127 *, s32, s16, u16);
+void func_151C05A4(u8 *, u8, s32);
+void func_151C05F0(u8 *, u8, s32);
+void func_15145A50(struct127 *);
+s32 func_15145128(vertex *, vertex *, f32 *, f32 *);
+s32 func_150AC9C0(f32, f32, f32, f32, f32, f32, s32, void *,
+                  f32 *, f32 *, f32 *, f32 *, s32 *, s32 *, f32);
+s32 func_15144E80(s16 *, vertex *, vertex *, vertex *);
+f32 func_15144A74(f32 *, f32 *);
+s32 func_15146078(vertex *, vertex *, vertex *);
+void func_15143874(s16, f32, f32 *, f32 *);
+void *func_15132A4C(void *, s32, s32, s32, u8, s32);
+void func_150D66A4(u8, u8, s32);
+void func_150D65F0(void *, f32 *, u8, s32);
+void func_151C0360(s16 *, struct17 *, u8, s32);
+void func_150D6434(f32 *, u8, s32);
+void func_150D6388(f32 *, u8, s32);
+
+/* Scatter three common fragments followed by the actor-specific pieces. */
+void func_150D5A6C(struct127 *actor, u8 selector, s32 context) {
+    vertex center, motion, point;
+    u8 hit = 0;
+    s16 triangle[9];
+    f32 distance, inverse;
+    s32 surface, kind;
+    f32 fraction;
+    vertex normal, first, second;
+    Fragment150D5A6C fragment;
+    f32 len1, inv1, len2, inv2, len3, inv3;
+    FragmentTypes150D5A6C types;
+    f32 speed;
+    f32 y, x;
+    s32 moving, fallback;
+    f32 v, u;
+    s32 i, angle;
+
+    center.x = actor->x_position;
+    center.y = actor->y_position + 50.0f;
+    center.z = actor->z_position;
+    motion.x = actor->x_position - actor->old_x_position;
+    motion.y = actor->y_position - actor->old_y_position;
+    motion.z = actor->z_position - actor->old_z_position;
+    kind = func_15134070((u8 *)actor);
+    if (kind == 99) return;
+
+    if ((actor->unk184 & 31) == 14) {
+        func_10010630(0x434, actor, 32000, 700, 2000);
+    } else {
+        func_10010630(0x4C8, actor, -32000, 700, 2000);
+    }
+    func_10010630((func_150ADA20() & 1) + 0x2B6, actor, 32000, 1000, 3000);
+    func_10010630((func_150ADA20() & 3) + 0x2B1, actor, 32000, 700, 2000);
+    func_151C05A4((u8 *)&center, selector, context);
+    func_151C05F0((u8 *)&center, selector, context);
+    func_15145A50(actor);
+    if (!actor->unk1D4 || (actor->unk74 & 15) == 15) return;
+
+    if (func_15145128(&motion, &motion, &distance, &inverse)) {
+        moving = 1;
+    } else {
+        moving = 0;
+    }
+    if (moving == 1) {
+        if (func_150AC9C0(actor->old_x_position, actor->old_y_position, actor->old_z_position,
+                          motion.x, motion.y, motion.z, 0, triangle, &point.x, &point.y, &point.z,
+                          &fraction, NULL, &surface, 0.0f) && fraction < D_800A0A64) hit = 1;
+    }
+
+    /* Orient the normal against the incoming motion. */
+    if (hit) {
+        fallback = 0;
+        if (func_15144E80(triangle, &first, &second, &normal)) {
+            func_15145128(&first, &first, &len1, &inv1);
+            func_15145128(&second, &second, &len2, &inv2);
+            func_15145128(&normal, &normal, &len3, &inv3);
+            if (func_15144A74(&normal.x, &motion.x) > 0.0f) {
+                normal.x = -normal.x;
+                normal.y = -normal.y;
+                normal.z = -normal.z;
+            }
+        } else fallback = 1;
+    } else fallback = 1;
+    /* A stationary actor with no usable triangle scatters upward. */
+    if (fallback) {
+        if (moving) {
+            normal.x = -motion.x;
+            normal.y = -motion.y;
+            normal.z = -motion.z;
+            func_15146078(&normal, &first, &second);
+        } else {
+            normal.x = 0.0f;
+            normal.y = 1.0f;
+            normal.z = 0.0f;
+            first.x = 1.0f;
+            first.y = 0.0f;
+            first.z = 0.0f;
+            second.x = 0.0f;
+            second.y = 0.0f;
+            second.z = 1.0f;
+        }
+    }
+    normal.x *= 1000.0f;
+    normal.y *= 1000.0f;
+    normal.z *= 1000.0f;
+    fragment.phase = fragment.rate = 1.0f;
+    fragment.width = actor->xz_scale;
+    fragment.height = actor->y_scale;
+    fragment.scale.x = fragment.scale.y = fragment.scale.z = 1.0f;
+    fragment.position = center;
+    fragment.flags = 0x21E8;
+    fragment.mode = 0;
+    fragment.user = 0;
+    fragment.alpha = 255;
+    fragment.active = 8;
+    fragment.params[0] = 0;
+    fragment.params[1] = 0;
+    fragment.params[2] = 0;
+    fragment.params[3] = 0;
+    fragment.params[4] = 0;
+    fragment.params[5] = 0;
+    fragment.params[6] = 2;
+    fragment.layer = 1;
+    fragment.owner = actor;
+    fragment.identity = actor->unique_id;
+    fragment.state = 0;
+    fragment.spin.y = 0.0f;
+    types = D_800A0A30;
+    fragment.start = 12;
+    fragment.end = 21;
+    for (i = 0; i != 3; i++) {
+        speed = func_150ADA68() * D_800A0A68 + D_800A0A6C;
+        angle = func_150ADA20();
+        func_15143874(angle & 255, func_150ADA68() * D_800A0A70, &x, &y);
+        fragment.velocity.x = (first.x * x + second.x * y + normal.x) * speed;
+        fragment.velocity.y = (first.y * x + second.y * y + normal.y) * speed;
+        fragment.velocity.z = (first.z * x + second.z * y + normal.z) * speed;
+        fragment.rotation.x = func_150ADA68() * 360.0f;
+        fragment.rotation.y = func_150ADA68() * 360.0f;
+        fragment.rotation.z = func_150ADA68() * 360.0f;
+        fragment.spin.x = func_150ADA68() * D_800A0A74 + D_800A0A78;
+        fragment.spin.z = func_150ADA68() * D_800A0A7C + D_800A0A80;
+        fragment.gravity = func_150ADA68() * D_800A0A84 + D_800A0A88;
+        fragment.life = (u32)func_150ADA20() % 21 + 30;
+        fragment.type = types.ids[i];
+        func_15132A4C(&fragment, 0, 0, 0, selector, context);
+    }
+    fragment.start = 12;
+    fragment.end = 21;
+    for (i = 2; i < D_800A3F14[kind]; i++) {
+        speed = func_150ADA68() * D_800A0A8C + D_800A0A90;
+        angle = func_150ADA20();
+        func_15143874(angle & 255, func_150ADA68() * D_800A0A94, &u, &v);
+        fragment.velocity.x = (first.x * u + second.x * v + normal.x) * speed;
+        fragment.velocity.y = (first.y * u + second.y * v + normal.y) * speed;
+        fragment.velocity.z = (first.z * u + second.z * v + normal.z) * speed;
+        fragment.rotation.x = func_150ADA68() * 360.0f;
+        fragment.rotation.y = func_150ADA68() * 360.0f;
+        fragment.rotation.z = func_150ADA68() * 360.0f;
+        fragment.spin.x = func_150ADA68() * D_800A0A98 + D_800A0A9C;
+        fragment.spin.z = func_150ADA68() * D_800A0AA0 + D_800A0AA4;
+        fragment.gravity = func_150ADA68() * D_800A0AA8 + D_800A0AAC;
+        fragment.life = (u32)func_150ADA20() % 41 + 40;
+        fragment.type = D_80089A20[kind][i];
+        func_15132A4C(&fragment, 0, 0, 0, selector, context);
+    }
+
+    if (actor->camera && D_80082FA0 <= 0)
+        func_150D66A4(((u8 *)actor->camera)[0x23D], selector, context);
+    if (hit && actor->camera) {
+        if ((surface & 31) == 14) func_150D65F0(triangle, &point.x, selector, context);
+        else func_151C0360(triangle, (struct17 *)&point, selector, context);
+    }
+    func_150D6434(&center.x, selector, context);
+    func_150D6388(&center.x, selector, context);
+}
 
 f32 func_150ADA68(void);
 s32 func_150ADA20(void);
