@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor point emitter matches directly in C - 2026-12-24
+
+[Note 4005](WORKING_NOTES/4005-game-point-emitter-150beacc-20261224.md) records the removal of both saved-mode guards from `func_150BEACC`. There are now 4,137 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record timer callback matches directly in C - 2026-12-24
 
 [Note 4004](WORKING_NOTES/4004-game-record-timer-151d8a24-20261224.md) records the removal of all four expiration-flag guards from `func_151D8A24`. There are now 4,136 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.

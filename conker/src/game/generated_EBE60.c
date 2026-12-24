@@ -55,11 +55,11 @@ s32 func_150BEAA8(s32 arg0, s32 arg1) {
 void func_150BEACC(u8 *actor, s32 mode, s32 amount) {
     f32 position[3];
     HeightResult71820 result;
-    s32 selected = (u8)mode;
+
     if (*(s32 *)(actor + 0x1D4) == 0) return;
-    if (func_150BE9B0(position, actor, &result, selected) != 0) {
+    if (func_150BE9B0(position, actor, &result, (u8)mode) != 0) {
         func_15141F78(11, (u8 *)&result, ((f32)amount * D_800A00C0) * D_800A00C4,
-                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A00C8), position, selected);
+                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A00C8), position, (u8)mode);
         if (amount >= 76) {
             func_15142180(2, position, result.metadata, 3.232f, D_800A00CC);
         }
