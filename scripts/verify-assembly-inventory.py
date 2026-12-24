@@ -486,7 +486,21 @@ def show_interiors(rows, current, sections, reference):
               ",".join(f"{pc:08X}" for pc in sorted(ra)) or "-", sep="\t")
 
 
-def verify(callers=False, boundaries=False, registers=False, interiors=False, decisions=False):
+def retention_table(rows, current):
+    """Count only explicit retention classes plus the syscall and MMIO writer."""
+    required = {"retain-init", "retain-debugger", "retain-handwritten", "syscall", "review-mmio"}
+    live = [r for r in rows if current[r["symbol"]]["language"] == "asm"]
+    lines = ["| Section | Required ASM | Other retained ASM | Total ASM | ASM bytes |",
+             "| --- | ---: | ---: | ---: | ---: |"]
+    for section in ("total", "init", "game", "debugger"):
+        group = [r for r in live if section == "total" or r["section"] == section]
+        fixed = sum(r["classification"] in required for r in group)
+        size = sum(int(r["bytes"]) for r in group)
+        lines.append(f"| {section.title()} | {fixed:,} | {len(group) - fixed:,} | {len(group):,} | {size:,} |")
+    return "\n".join(lines)
+
+
+def verify(callers=False, boundaries=False, registers=False, interiors=False, decisions=False, retention=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
     rows = list(csv.DictReader(snapshot.decode().splitlines(), delimiter="\t"))
@@ -531,6 +545,10 @@ def verify(callers=False, boundaries=False, registers=False, interiors=False, de
         if current[key]["language"] == "asm":
             print(f"Retain {key} for {reason}")
     refs = data_references(candidates, current, sections[".game_data"], reference)
+    if retention:
+        table = retention_table(rows, current)
+        print(table)
+        require(table in (ROOT / "README.md").read_text(encoding="utf8"), "stale README assembly table")
     if decisions:
         show_decisions(rows, current, sections)
     if registers or decisions:
@@ -553,5 +571,6 @@ if __name__ == "__main__":
     parser.add_argument("--interiors", action="store_true",
                         help="compare direct interior destinations with their primary slot entries")
     parser.add_argument("--decisions", action="store_true", help="show current retention evidence by live assembly slot")
+    parser.add_argument("--retention", action="store_true", help="print and check README assembly counts")
     args = parser.parse_args()
-    verify(args.callers, args.boundaries, args.registers, args.interiors, args.decisions)
+    verify(args.callers, args.boundaries, args.registers, args.interiors, args.decisions, args.retention)

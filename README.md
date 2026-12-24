@@ -53,6 +53,20 @@ Snapshot verified on 2026-12-24. "Converted" counts functions with C source.
 | Game | `[########################]` 5,246 / 5,246 (100.00%) | 0 | 0 |
 | Debugger | `[########################]` 181 / 181 (100.00%) | 0 | 0 |
 
+### Assembly retained in the US build
+
+Required ASM counts the boot, SDK and machine entries, the device writer, the
+handwritten 64-bit generator, the system call and the Debugger TLB reader. Other retained
+slots have [individual retention decisions](DOCS/WORKING_NOTES/4107-assembly-decisions-20261224.tsv).
+Both columns count assembly separately from converted C.
+
+| Section | Required ASM | Other retained ASM | Total ASM | ASM bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Total | 36 | 96 | 132 | 69,572 |
+| Init | 31 | 16 | 47 | 12,252 |
+| Game | 4 | 80 | 84 | 57,160 |
+| Debugger | 1 | 0 | 1 | 160 |
+
 Function-by-function recovery updates and their supporting working-note links
 are maintained in the [Update Log](DOCS/UPDATE_LOG.md), not in this overview.
 
