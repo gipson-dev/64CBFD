@@ -193,6 +193,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game_70200.c.o: RETAIL_RODATA_SYMBOL := jtbl_80098B98_ga
 $(BUILD_DIR)/$(SRC_DIR)/game_40490.c.o: RETAIL_RODATA_SYMBOL := jtbl_800965E4_game
 # Vertical motion reuses the two adjacent retail 0.05f literal slots.
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: RETAIL_RODATA_SYMBOL := D_800A1B60
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150F78B4
 # Preserve IDO HI16/LO16 pairing for fields sharing a base symbol.
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1507515C func_150727F0
 $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150626EC

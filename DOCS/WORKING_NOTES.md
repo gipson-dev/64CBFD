@@ -1,5 +1,9 @@
 # Working Notes
 
+## Moving trail literals match without guards - 2026-12-24
+
+[Note 4072](WORKING_NOTES/4072-game-moving-trail-20261224.md) records the removal of ten guards from `func_150F78B4` by binding its five floats to a single read-only section base. The guard-free count rises to 4,245 of 5,915 (71.77%). Reaching 75% requires 192 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Shared symbol offsets match without guards - 2026-12-24
 
 [Note 4071](WORKING_NOTES/4071-game-shared-addresses-20261224.md) records the removal of 14 guards from five Game functions by retaining compiler relocation order. The guard-free count rises to 4,244 of 5,915 (71.75%). Reaching 75% requires 193 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
