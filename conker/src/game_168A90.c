@@ -165,6 +165,8 @@ s32 func_1513BAD4(s32 arg0, s32 arg1) {
     return 0;
 }
 
+typedef u8 ResourceBytes168A90[];
+
 /* Build the fixed effect and preserve its handle even on validation release. */
 s32 func_1513BAE8(void) {
     u32 handle;
@@ -196,7 +198,7 @@ s32 func_1513BAE8(void) {
         if (*(s32 *)(handle + 0x50) != 0x1180) {
             func_1516972C((struct102 *)handle);
         } else {
-            memcpy((void *)(handle + *(s32 *)(handle + 0x50) + 0xF8), &payload, 20);
+            memcpy(&(*(ResourceBytes168A90 *)handle)[*(s32 *)(handle + 0x50) + 0xF8], &payload, 20);
         }
     }
     return handle;
@@ -254,7 +256,7 @@ s32 func_1513BBFC(u8 *resource, s16 view) {
 /* Advance texture phases and retain both inclusive 0..4096 scrolls. */
 s32 func_1513BEB0(u8 *resource) {
     f32 *payload;
-    payload = (f32 *)(resource + *(u32 *)(resource + 0x50) + 0xF8);
+    payload = (f32 *)&(*(ResourceBytes168A90 *)resource)[*(u32 *)(resource + 0x50) + 0xF8];
     payload[2] += D_800A4A84 * D_800BE9A4;
     payload[2] = func_15144B68(payload[2]);
     payload[0] += D_800A4A88 * D_800BE9A4;
