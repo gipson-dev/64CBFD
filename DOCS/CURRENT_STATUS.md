@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Carried actor update - 2026-12-23
+
+[Note 3967](WORKING_NOTES/3967-game-actor-carrier-update-20261223.md) records the conversion of func_150562FC. All 5,898 converted functions and the US ROM match retail. Remaining assembly includes 105 Game, 47 Init and one Debugger routine.
+
 ## Actor floor and wall response - 2026-12-23
 
 [Note 3966](WORKING_NOTES/3966-game-actor-floor-response-20261223.md) records the conversion of func_15058898. All 5,897 converted functions and the US ROM match retail. Remaining assembly includes 106 Game, 47 Init and one Debugger routine.

@@ -95,7 +95,7 @@ extern f32 D_800A032C, D_800A0330;
 void func_1505A250(f32, f32, f32, f32 *, f32 *);
 void func_1505A3A8(f32, void *, f32, f32, u8);
 void func_15056B08(void *);
-void func_150562FC(void *);
+void func_150562FC(struct127 *);
 u8 func_150599C8(struct127 *, u8, u16);
 void func_1001091C(struct127 *, s32);
 f32 sqrtf(f32);
@@ -808,7 +808,7 @@ void func_150C3574(u8 *actor) {
     animationScale *= 0.75f;
     func_15056B08(actor);
     if (actor[0x13D] != 0) {
-        func_150562FC(actor);
+        func_150562FC((struct127 *)actor);
     }
     func_15059140((struct127 *)actor);
     *(f32 *)(actor + 0xBC) =

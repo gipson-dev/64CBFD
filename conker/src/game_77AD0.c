@@ -39,7 +39,7 @@ void func_1504BB88(struct127 *);
 void func_15056B08(struct127 *);
 void func_150585F0(struct127 *, f32);
 void func_150597FC(struct127 *);
-s32 func_150562FC(struct127 *);
+void func_150562FC(struct127 *);
 s32 func_150535F4(struct127 *);
 void func_1502178C(void *, s32, s32);
 

@@ -28,7 +28,6 @@ extern TextureSection15062E24 *D_800C5338[];
 void func_15094AB8(Vtx *, s16 *, s32, f32, s32, s32);
 
 /* Generated placeholder declarations. */
-s32 func_150562FC();
 void func_15056A00(void *, u8, u8);
 void func_15056B08(struct127 *actor);
 void func_150597FC(struct127 *);
@@ -210,215 +209,156 @@ void func_15056258(struct127 *arg0) {
         }
     }
 }
-/* Non-matching C placeholders for asm/nonmatchings/game_83300/func_150562FC.s. */
-#pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_150562FC.s")
-// NON-MATCHING: 10% of the way there...
-// void func_150562FC(struct127 *arg0) {
-//     f32 sp70;
-//     f32 sp6C;
-//     f32 sp68;
-//     u8 sp63;
-//     s32 sp54;
-//     f32 sp4C;
-//     f32 temp_f0;
-//     f32 temp_f12;
-//     f32 temp_f14;
-//
-//     s32 *temp_a3;
-//     // s32 temp_t1;
-//     s32 temp_t1_2;
-//     s32 temp_t2;
-//     s32 temp_t9;
-//     s32 temp_v0_6;
-//     struct255 *temp_v1_2;
-//     u16 temp_v0_2;
-//     u16 temp_v0_3;
-//     u16 temp_v0_4;
-//     u16 temp_v0_5;
-//     u16 temp_v0_7;
-//     u16 temp_v0_8;
-//     u16 temp_v1;
-//     u8 temp_v0;
-//     struct127 *temp_t0;
-//     struct127 *temp_t0_2;
-//     u8 *temp_v0_11;
-//     s32 phi_a2;
-//     s32 phi_t1;
-//     s32 phi_t1_2;
-//     s32 phi_t1_3;
-//     s32 phi_a2_2;
-//     f32 phi_f18;
-//     s32 phi_t1_4;
-//     f32 phi_f0;
-//     s32 phi_t1_5;
-//     s32 phi_t2;
-//
-//     sp63 = arg0->unk13D - 0x64;
-//     sp54 = 0;
-//     sp4C = 5.0f;
-//     arg0->immune = (u8)0x1E;
-//     temp_t0 = &D_800CC2D0[sp63];
-//     arg0->unk180 = (f32) temp_t0->unk180;
-//     arg0->unk1CC = (f32) arg0->y_position;
-//     arg0->gravity = 4.5f;
-//     arg0->y_velocity = 0.0f;
-//     if ((s32) arg0->unk21C < 0x1E) {
-//         arg0->unk21C += D_800BE9A0;
-//     }
-//     temp_v0 = arg0->id;
-//     if (temp_v0 == 0x57) {
-//         arg0->unk5C = 9;
-//         if ((s32) arg0->unk21C >= 0xA) {
-//             temp_v0_2 = temp_t0->unk84.uh;
-//             sp54 = 1;
-//             phi_a2 = 0xD;
-//             if (temp_v0_2 == 0x114) {
-//                 phi_a2 = 0x24;
-//             }
-//             phi_t1 = 0;
-//             if (temp_v0_2 == 0x116) {
-//                 phi_t1 = 1;
-//             }
-//             if (temp_v0_2 == 0x117) {
-//                 phi_t1 = 2;
-//             }
-//             func_150649A0(sp63, D_800C3E78, phi_a2);
-//             phi_t1_3 = phi_t1;
-//             phi_a2_2 = phi_a2;
-//         } else if (temp_v0 == 0x8C) {
-//             arg0->unk5C = 4;
-//             if ((s32) arg0->unk21C >= 0xA) {
-//                 temp_v0_2 = temp_t0->unk84.uh;
-//                 sp54 = 1;
-//                 phi_t1_2 = 0;
-//                 if (temp_v0_2 == 0x1A6) {
-//                     phi_t1_2 = 1;
-//                 }
-//                 if (temp_v0_2 == 0x1A7) {
-//                     phi_t1_2 = 2;
-//                 }
-//                 func_150649A0(sp63, D_800C3E78, 0xD);
-//                 phi_t1_3 = phi_t1_2;
-//                 phi_a2_2 = 0xD;
-//             }
-//         } else {
-//             if ((temp_v0 == 0xA8) || (temp_v0 == 0xA9)) {
-//                 arg0->unk5C = 9;
-//                 temp_v0_2 = temp_t0->unk84.uh;
-//                 sp54 = 1;
-//                 phi_t1_3 = 0;
-//                 if (temp_v0_2 == 0x1B0) {
-//                     phi_t1_3 = 1;
-//                 }
-//                 phi_a2_2 = 0xD;
-//                 if (temp_v0_2 == 0x1B1) {
-//                     phi_t1_3 = 2;
-//                     phi_a2_2 = 0xD;
-//                 }
-//             } else {
-//                 phi_t1_3 = 0;
-//                 phi_a2_2 = 0xD;
-//                 if (temp_v0 == 0x5E) {
-//                     arg0->unk5C = 9;
-//                     temp_v0_2 = temp_t0->unk84.uh;
-//                     sp54 = 1;
-//                     sp4C = 16.0f;
-//                     phi_t1_3 = 0;
-//                     if (temp_v0_2 == 0x286) {
-//                         phi_t1_3 = 2;
-//                     }
-//                     phi_a2_2 = 0xD;
-//                     if (temp_v0_2 == 0x27E) {
-//                         phi_t1_3 = 1;
-//                         phi_a2_2 = 0xD;
-//                     }
-//                 }
-//             }
-//         }
-//         temp_v0_6 = func_1505E7CC(phi_a2_2, arg0); //, phi_a2_2);
-//         temp_t0_2 = &D_800CC2D0[sp63];
-//         phi_t1_4 = phi_t1_3;
-//         temp_t2 = temp_v0_6;
-//         temp_a3 = D_800D1588[arg0->id] - 8;
-//         if (temp_t0_2->interaction_state == 1) {
-//             if (temp_t0_2->in_water != 0) {
-//                 temp_t9 = temp_v0_6 * 3;
-//                 arg0->unk5C = 4;
-//                 sp54 = 1;
-//                 if (((temp_a3 + (temp_t9 * 8)) + 14) != 0) { // unkE
-//                     phi_t1_4 = 1;
-//                 }
-//             }
-//         }
-//         if ((s32) arg0->unk21C < 0x14) {
-//             phi_f18 = (f32) (u32) arg0->unk21C / 50.0f;
-//             if (D_800BE9B4 != 0) {
-//                 phi_f18 = 1.0f;
-//             }
-//         } else {
-//             phi_f18 = D_80099448;
-//         }
-//
-//         sp70 = (f32) arg0->unk10F;
-//
-//         func_150599C8(arg0, 0x10, (temp_t0_2->unk7A + (arg0->unk13E << 8)) & 0xFFFF); //, temp_a3);
-//         temp_t1_2 = phi_t1_4;
-//         temp_v1_2 = temp_t0_2->unk1D4;
-//         if (temp_v1_2 != 0) {
-//             temp_f0 = (f32) ((s32) arg0->unk10C / 0x64);
-//             if (temp_t0_2->interaction_state != 0x15) {
-//                 temp_v0_8 = arg0->unk21C;
-//                 if ((s32) temp_v0_8 >= 7) {
-//                     arg0->y_position = (f32) temp_v1_2->unk240->unk1A;
-//                     if ((s32) temp_v0_8 < 0xE) {
-//                         // temp_f6 = (f32) temp_v0_8;
-//                         temp_f0 = (temp_v0_8 / 14.0f) * temp_f0;
-//                     }
-//                     arg0->y_position = (f32) (arg0->y_position + temp_f0);
-//                 }
-//                 if (arg0->id == 0xE) {
-//                     arg0->unkC4 = 0.0f;
-//                 } else if (arg0->id == 0x13) {
-//                     sp70 = 204.0f;
-//                     arg0->unkC4 = 0.0f;
-//                 }
-//             }
-//         }
-//         phi_t1_5 = phi_t1_4;
-//         phi_t2 = temp_t2;
-//         if (temp_t0_2->interaction_state == 0x15) {
-//             phi_t2 = func_1505E7CC(0x39, arg0);
-//             arg0->unk7A = (u16) temp_t0_2->unk7A;
-//             arg0->y_position = (f32) (temp_t0_2->y_position - 10.0f);
-//             if ((arg0->unk28 > 100.0f) && ((s32) arg0->unk21C >= 0x15)) {
-//                 phi_t1_5 = 1;
-//             } else {
-//                 sp4C = 0.0f;
-//                 phi_t1_5 = phi_t1_4;
-//             }
-//             sp70 = 0.0f;
-//             temp_f0 = arg0->unkC4;
-//             arg0->xz_velocity = 0.0f;
-//             arg0->unkC4 = (f32) (temp_f0 + ((temp_t0_2->unkC4 - temp_f0) * D_8009944C));
-//         }
-//         func_1505A184(D_800CC2D0[sp63].unk7A,  sp70, 0, &sp70, &sp6C, &sp68);
-//         temp_t0_2 = &D_800CC2D0[sp63];
-//         temp_f12 = temp_t0_2->x_position + sp70;
-//
-//         temp_f14 = temp_t0_2->z_position + sp6C;
-//         arg0->x_position = (f32) (arg0->x_position + ((temp_f12 - arg0->x_position) * phi_f18));
-//         arg0->z_position = (f32) (arg0->z_position + ((temp_f14 - arg0->z_position) * phi_f18));
-//         temp_v0_11 = temp_a3 + (phi_t2 * 0x18) + (phi_t1_5 * 4);
-//         func_1505E650(arg0, temp_v0_11[0xA],  temp_v0_11[0xC] / 100.0f, sp4C, 0.0f, 0.0f, 0);
-//         if (sp54 != 0) {
-//             arg0->unk65 = (s8) (sp63 + 1);
-//             arg0->unk101 = (u8) (arg0->unk101 | 4);
-//         } else {
-//             arg0->unk65 = (u8)0;
-//         }
-//     }
-// }
 
+void func_150649A0(s32 from, s32 to);
+
+typedef struct {
+    u16 clip;
+    u8 rate;
+    u8 reserved;
+} CarryVariant150562FC;
+
+typedef struct {
+    u8 header[10];
+    CarryVariant150562FC variants[3];
+    u8 tail[2];
+} CarryRow150562FC;
+
+/* The carried actor reads a signed height beyond the shared model prefix. */
+typedef struct {
+    u8 prefix[0x25A];
+    s16 height;
+} CarryModel150562FC;
+
+/* Follow the carrier's heading and position while selecting the carried clip. */
+void func_150562FC(struct127 *actor) {
+    u8 *header;
+    CarryRow150562FC *rows;
+    s32 clip;
+    s32 row;
+    f32 lift;
+    f32 x, z, y;
+    CarryModel150562FC *anchor;
+    u8 slot;
+    f32 weight;
+    s32 variant;
+    s32 linked;
+    s32 key;
+    f32 blend;
+    f32 targetX, targetZ;
+    struct127 *owner;
+
+
+    slot = actor->unk13D - 100;
+    linked = 0;
+    blend = 5.0f;
+    actor->immune = 30;
+    owner = &D_800CC2D0[slot];
+    actor->unk180 = owner->unk180;
+    actor->unk1CC = actor->y_position;
+    actor->gravity = 4.5f;
+    actor->y_velocity = 0.0f;
+    variant = 0;
+    key = 13;
+    if (actor->unk21C < 30) {
+        actor->unk21C += D_800BE9A0;
+    }
+    if (actor->id == 0x57) {
+        actor->unk5C = 9;
+        if (actor->unk21C < 10) return;
+        clip = owner->unk84.uh;
+        linked = 1;
+        if (clip == 0x114) key = 36;
+        if (clip == 0x116) variant = 1;
+        if (clip == 0x117) variant = 2;
+        func_150649A0(slot, D_800C3E78);
+    } else if (actor->id == 0x8C) {
+        actor->unk5C = 4;
+        if (actor->unk21C < 10) return;
+        clip = owner->unk84.uh;
+        linked = 1;
+        if (clip == 0x1A6) variant = 1;
+        if (clip == 0x1A7) variant = 2;
+        func_150649A0(slot, D_800C3E78);
+    } else if (actor->id == 0xA8 || actor->id == 0xA9) {
+        actor->unk5C = 9;
+        clip = owner->unk84.uh;
+        linked = 1;
+        if (clip == 0x1B0) variant = 1;
+        if (clip == 0x1B1) variant = 2;
+    } else if (actor->id == 0x5E) {
+        actor->unk5C = 9;
+        clip = owner->unk84.uh;
+        linked = 1;
+        blend = 16.0f;
+        if (clip == 0x286) variant = 2;
+        if (clip == 0x27E) variant = 1;
+    }
+    row = func_1505E7CC(key, actor);
+    header = (u8 *)D_800D1588[actor->id];
+    rows = *(CarryRow150562FC **)(header - 8);
+    if (owner->interaction_state == 1 && owner->in_water) {
+        actor->unk5C = 4;
+        linked = 1;
+        if (rows[row].variants[1].clip) variant = 1;
+    }
+    if (actor->unk21C < 20) {
+        weight = actor->unk21C / 50.0f;
+        if (D_800BE9B4) weight = 1.0f;
+    } else {
+        weight = D_80099448;
+    }
+    x = actor->unk10F;
+    func_150599C8(actor, 16, owner->unk7A + (actor->unk13E << 8));
+    {
+        struct255 *model = owner->unk1D4;
+        if (model) {
+            /* Keep signed integer truncation before the timed lift. */
+            lift = actor->unk10C / 100;
+            if (owner->interaction_state != 21) {
+                anchor = (CarryModel150562FC *)model;
+                if (actor->unk21C >= 7) {
+                    actor->y_position = anchor->height;
+                    if (actor->unk21C < 14) {
+                        lift = (actor->unk21C / 14.0f) * lift;
+                    }
+                    actor->y_position += lift;
+                }
+                if (actor->id == 14) {
+                    actor->unkC4 = 0.0f;
+                } else if (actor->id == 19) {
+                    x = 204.0f;
+                    actor->unkC4 = 0.0f;
+                }
+            }
+        }
+    }
+    if (owner->interaction_state == 21) {
+        row = func_1505E7CC(57, actor);
+        actor->unk7A = owner->unk7A;
+        actor->y_position = owner->y_position - 10.0f;
+        if (actor->unk28 > 100.0f && actor->unk21C >= 21) {
+            variant = 1;
+        } else {
+            blend = 0.0f;
+        }
+        x = actor->xz_velocity = 0;
+        actor->unkC4 += (owner->unkC4 - actor->unkC4) * D_8009944C;
+    }
+    func_1505A184(owner->unk7A, x, 0, &x, &z, &y);
+    targetX = owner->x_position + x;
+    targetZ = owner->z_position + z;
+    actor->x_position += (targetX - actor->x_position) * weight;
+    actor->z_position += (targetZ - actor->z_position) * weight;
+    func_1505E650(actor, rows[row].variants[variant].clip,
+                  rows[row].variants[variant].rate / 100.0f, blend, 0, 0, 0);
+    if (linked) {
+        actor->unk65 = slot + 1;
+        actor->unk101 |= 4;
+    } else {
+        actor->unk65 = 0;
+    }
+}
 s32 func_1505693C(struct127 *arg0, s32 arg1) {
     f32 temp_f0;
     f32 temp_f12;

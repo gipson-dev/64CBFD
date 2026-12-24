@@ -189,7 +189,7 @@ void func_150B17DC(struct127 *actor) {
 extern f32 D_8009F8CC, D_800CC2E4, D_800CC2EC;
 extern u32 D_800CC250, D_8008CAE0;
 extern u8 D_800B86A4[][0x32C];
-s32 func_150562FC(struct127 *);
+void func_150562FC(struct127 *);
 void func_150597FC(struct127 *);
 s32 func_150ADA20(void);
 f32 func_150489B0(u8);

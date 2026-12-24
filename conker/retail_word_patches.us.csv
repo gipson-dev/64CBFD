@@ -95761,3 +95761,77 @@ game_83300,func_15058898,0x42C,0x27A50066,0x27A50060,-,-,Use retail saved positi
 game_83300,func_15058898,0x488,0x97AF0066,0x97AF0060,-,-,Use retail saved position and heading stack slots,,,false
 game_83300,func_15058898,0x4E4,0x00401825,0x00000000,-,-,Omit redundant v0 to v1 floor flag copy,,,true
 game_83300,func_15058898,0x4E8,0x30790002,0x30590002,-,-,Test refreshed floor flags directly in v0,,,false
+game_83300,func_150562FC,0x0D0,0x14200155,0x14200156,-,-,Retarget carried actor early return,,,false
+game_83300,func_150562FC,0x118,0xAFA80038,0xAFA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x128,0x8FA80038,0x8FA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x150,0x14200135,0x14200136,-,-,Retarget carried actor early return,,,false
+game_83300,func_150562FC,0x188,0xAFA80038,0xAFA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x198,0x8FA80038,0x8FA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x200,0x95020084,0x44813000,-,-,Schedule clip load and water variant selection,,,false
+game_83300,func_150562FC,0x204,0x44813000,0x95020084,-,-,Schedule clip load and water variant selection,,,false
+game_83300,func_150562FC,0x238,0xAFA80038,0xAFA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x248,0x8FA80038,0x8FA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x294,0xAFB80054,0x00F95821,-,-,Schedule clip load and water variant selection,,,false
+game_83300,func_150562FC,0x298,0x00F95821,0xAFB80054,-,-,Schedule clip load and water variant selection,,,false
+game_83300,func_150562FC,0x358,0xAFA80038,0xAFA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x364,0x8FA80038,0x8FA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x370,0xC7B2005C,0x8D0301D4,-,-,Split inline height displacement into model plus 0x240 and 0x1A,,,false
+game_83300,func_150562FC,0x374,0x8D0401D4,0xC7B2005C,-,-,Split inline height displacement into model plus 0x240 and 0x1A,,,false
+game_83300,func_150562FC,0x37C,0x50800034,0x50600035,-,-,Split inline height displacement into model plus 0x240 and 0x1A,,,false
+game_83300,func_150562FC,0x3A0,0x11C1002A,0x11C1002B,-,-,Split inline height displacement into model plus 0x240 and 0x1A,,,false
+game_83300,func_150562FC,0x3A8,0x9602021C,0x9602021C,-,-,Split inline height displacement into model plus 0x240 and 0x1A,0x24640240,,false
+game_83300,func_150562FC,0x3B8,0x8498025A,0x8498001A,-,-,Split inline height displacement into model plus 0x240 and 0x1A,,,false
+game_83300,func_150562FC,0x45C,0x9504007A,0x27AC006C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x460,0xAFA80038,0xAFA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x470,0x8FA80038,0x8FA8003C,-,-,Restore carrier spill slot and projection setup,,,false
+game_83300,func_150562FC,0x4A0,0x44808000,0x44801000,-,-,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x4DC,0xE610003C,0xE7A20070,-,-,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x4E0,0xE7B00070,0xC60000C4,-,-,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x4E4,0xC60000C4,0xC50400C4,-,-,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x4E8,0xC50400C4,0x3C010000,-,R_MIPS_HI16:D_8009944C,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x4EC,0x3C010000,0xC4260000,R_MIPS_HI16:D_8009944C,R_MIPS_LO16:D_8009944C,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x4F0,0xC4260000,0x46002201,R_MIPS_LO16:D_8009944C,-,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x4F4,0x46002201,0xE602003C,-,-,Schedule shared zero and carrier facing interpolation,,,false
+game_83300,func_150562FC,0x504,0x9504007A,0x27AC006C,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x508,0x44808000,0x00000000,-,-,Fold zero float transfer into immediate pitch argument,,,true
+game_83300,func_150562FC,0x50C,0x27AC006C,0x27AD0068,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x510,0x27AD0068,0xAFAD0014,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x514,0x44068000,0xAFAC0010,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x518,0xAFAD0014,0x9504007A,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x51C,0xAFAC0010,0x8FA50070,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x520,0xE7B2005C,0x24060000,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x524,0xAFAA0078,0x27A70070,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x528,0xAFA90058,0xAFA8003C,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x52C,0xAFA80038,0xAFA90058,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x530,0x8FA50070,0xAFAA0078,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x538,0x27A70070,0xE7B2005C,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x53C,0x8FA80038,0x8FA8003C,-,-,Schedule projection arguments and reloads,,,false
+game_83300,func_150562FC,0x574,0x030AC023,0x3C014F80,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x580,0x0018C0C0,0x030AC023,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x584,0x0009C880,0x46122202,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x588,0x46122202,0x46060280,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x58C,0x44808000,0x46081180,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x590,0x02002025,0xE60A0014,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x594,0x3C014F80,0xE606001C,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x598,0x46060280,0x8FAE0080,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x59C,0x46081180,0x0018C0C0,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5A0,0xE60A0014,0x0009C880,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5A4,0xE606001C,0x01D87821,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5A8,0x8FAE0080,0x01F91021,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5AC,0x01D87821,0x904B000C,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5B0,0x01F91021,0x448B5000,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5B4,0x904B000C,0x05610004,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5B8,0x9445000A,0x46805420,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5BC,0x448B5000,0x44812000,-,-,Schedule position stores and unsigned clip rate conversion,0x00000000,,false
+game_83300,func_150562FC,0x5C0,0x05610004,0x46048400,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5C4,0x46805120,0x3C0142C8,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5CC,0x00000000,0x44803000,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5D0,0x46082100,0x44805000,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5D4,0x3C0142C8,0x46088403,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5D8,0x44813000,0x9445000A,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5DC,0x8FA7004C,0xAFA00018,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5E0,0xE7B00010,0x02002025,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5E4,0x46062283,0x8FA7004C,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5E8,0xE7B00014,0xE7A60010,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5EC,0xAFA00018,0xE7AA0014,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_83300,func_150562FC,0x5F0,0x44065000,0x44068000,-,-,Schedule position stores and unsigned clip rate conversion,,,false
