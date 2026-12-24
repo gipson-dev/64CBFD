@@ -1,5 +1,9 @@
 # Documentation
 
+## Model geometry expansion - 2026-12-24
+
+[Note 3968](WORKING_NOTES/3968-game-model-geometry-20261224.md) records the conversion of func_150028BC. All 5,899 converted functions and the US ROM match retail. Remaining assembly includes 104 Game, 47 Init and one Debugger routine.
+
 ## Carried actor update - 2026-12-23
 
 [Note 3967](WORKING_NOTES/3967-game-actor-carrier-update-20261223.md) records the conversion of func_150562FC. All 5,898 converted functions and the US ROM match retail. Remaining assembly includes 105 Game, 47 Init and one Debugger routine.

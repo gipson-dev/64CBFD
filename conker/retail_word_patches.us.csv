@@ -95835,3 +95835,9 @@ game_83300,func_150562FC,0x5E4,0x46062283,0x8FA7004C,-,-,Schedule position store
 game_83300,func_150562FC,0x5E8,0xE7B00014,0xE7A60010,-,-,Schedule position stores and unsigned clip rate conversion,,,false
 game_83300,func_150562FC,0x5EC,0xAFA00018,0xE7AA0014,-,-,Schedule position stores and unsigned clip rate conversion,,,false
 game_83300,func_150562FC,0x5F0,0x44065000,0x44068000,-,-,Schedule position stores and unsigned clip rate conversion,,,false
+game_2DF70,func_150028BC,0x084,0x0000A825,0x0086082A,-,-,Schedule list bound comparison before command index reset,,,false
+game_2DF70,func_150028BC,0x08C,0x0086082A,0x0000A825,-,-,Schedule list bound comparison before command index reset,,,false
+game_2DF70,func_150028BC,0x31C,0x27FF000C,0x031F7821,-,-,Store vertex count at current run offset and reload list in branch delay slot,,,false
+game_2DF70,func_150028BC,0x320,0x031F7821,0xADED0004,-,-,Store vertex count at current run offset and reload list in branch delay slot,,,false
+game_2DF70,func_150028BC,0x324,0x1000008A,0x1000008B,-,-,Store vertex count at current run offset and reload list in branch delay slot,,,false
+game_2DF70,func_150028BC,0x328,0xADEDFFF8,0x8FAF0114,-,-,Store vertex count at current run offset and reload list in branch delay slot,,,false

@@ -469,8 +469,165 @@ s32 func_15002878(void) {
     return highest;
 }
 
-// 12 loops!
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_150028BC.s")
+
+typedef struct {
+    u32 address;
+    s32 count;
+    s32 matrix;
+} VertexRun150028BC;
+
+typedef struct {
+    s32 offset[3];
+} Triangle150028BC;
+
+typedef union {
+    s32 words[2];
+    u8 bytes[8];
+} Command150028BC;
+
+extern Command150028BC **D_800C4488[];
+extern u16 D_800C5918[], D_800C5EF8[];
+
+#define RUNS(id) ((VertexRun150028BC *)D_800C5C08[id])
+#define TRIANGLES(id) ((Triangle150028BC *)D_800C6070[id])
+
+/* Build a sorted vertex range table and expand the first display list's triangles. */
+s32 func_150028BC(s32 id) {
+    s32 i;
+    s32 matrix = 0;
+    s32 lists = 1;
+    s32 runCount, j;
+    s32 triangle;
+    s32 op;
+    s32 count = 0;
+    s32 first;
+    s32 base;
+    s32 vertex;
+    Command150028BC *cmd, *list;
+    u8 *vertices;
+    s32 cache[32];
+    s32 k, m, index;
+    s32 corners[3];
+    VertexRun150028BC tmp;
+
+    if (D_800C5C08[id]) return 0;
+    /* Count vertex loads before coalescing. A signed 0xDF ends the list. */
+    j = 0;
+    do {
+        list = D_800C4488[id][j];
+        i = 0;
+        while (*(s8 *)&list[i] != -33) {
+            if (*(s8 *)&list[i] == 1) count++;
+            i++;
+        }
+    } while (++j < lists);
+    D_800C5C08[id] = allocate_memory(count * sizeof(VertexRun150028BC), 1, 0, 2);
+    if (!D_800C5C08[id]) return 1;
+    D_800C6070[id] = allocate_memory(D_800C5918[id] * sizeof(Triangle150028BC), 1, 0, 2);
+    if (!D_800C6070[id]) {
+        func_10004074(RUNS(id));
+        D_800C5C08[id] = 0;
+        return 1;
+    }
+
+    runCount = 0;
+    triangle = 0;
+    /* Model vertex data starts 0x38 bytes into the relocated block. */
+    vertices = ((u8 **)&D_800D19A0)[id];
+    for (j = 0; j < lists; j++) {
+        list = D_800C4488[id][j];
+        i = 0;
+        while (*(s8 *)&list[i] != -33) {
+            cmd = &list[i];
+            op = cmd->bytes[0];
+            if (op == 1) {
+                count = (cmd->words[0] >> 12) & 255;
+                first = (cmd->words[0] >> 1) & 127;
+                first -= count;
+                base = (cmd->words[1] & 0xFFFFFFU) - 0x38;
+                vertex = ((cmd->words[1] - 0x38) & 0xFFFFFFU) >> 4;
+                for (k = 0; k < count; k++) {
+                    cache[k + first] = (k << 4) + base;
+                }
+                /* Adjacent loads can share a run only under the same matrix. */
+                if (runCount && (u32)(vertices + vertex * 16) ==
+                    RUNS(id)[runCount - 1].address + RUNS(id)[runCount - 1].count * 16 &&
+                    matrix == RUNS(id)[runCount - 1].matrix) {
+                    RUNS(id)[runCount - 1].count += count;
+                } else {
+                    RUNS(id)[runCount].address = (u32)(vertices + vertex * 16);
+                    RUNS(id)[runCount].matrix = matrix;
+                    ++runCount;
+                    RUNS(id)[runCount - 1].count = count;
+                }
+            } else if (op == 0xDA) {
+                matrix = cmd->words[1];
+                matrix = (u32)(matrix & 0xFFFFFF) >> 6;
+            } else if (op == 5) {
+                for (k = 0; k < 3; k++) {
+                    index = cmd->bytes[k + 1];
+                    TRIANGLES(id)[triangle].offset[k] = cache[index >> 1];
+                }
+                triangle++;
+            } else if (op == 6) {
+                for (m = 0; m < 2; m++) {
+                    for (k = 0; k < 3; k++) {
+                        index = cmd->bytes[m * 4 + k + 1];
+                        TRIANGLES(id)[triangle].offset[k] = cache[index >> 1];
+                    }
+                    triangle++;
+                }
+            } else if ((op >> 4) == 1) {
+                /* Four packed triangles share twelve 5-bit indices.
+                 * The last index straddles both command words. */
+                for (m = 0; m < 4; m++) {
+                    if (m == 0) {
+                        corners[0] = (cmd->words[1] >> 25) & 31;
+                        corners[1] = (cmd->words[1] >> 20) & 31;
+                        corners[2] = (cmd->words[1] >> 15) & 31;
+                    } else if (m == 1) {
+                        corners[0] = (cmd->words[1] >> 10) & 31;
+                        corners[1] = (cmd->words[1] >> 5) & 31;
+                        corners[2] = cmd->words[1] & 31;
+                    } else if (m == 2) {
+                        corners[0] = (cmd->words[0] >> 10) & 31;
+                        corners[1] = (cmd->words[0] >> 5) & 31;
+                        corners[2] = cmd->words[0] & 31;
+                    } else {
+                        corners[0] = (cmd->words[0] >> 23) & 31;
+                        corners[1] = (cmd->words[0] >> 18) & 31;
+                        corners[2] = ((cmd->words[0] >> 13) & 28) | ((cmd->words[1] >> 30) & 3);
+                    }
+                    for (k = 0; k < 3; k++) {
+                        TRIANGLES(id)[triangle].offset[k] = cache[corners[k]];
+                    }
+                    triangle++;
+                }
+            }
+            i++;
+        }
+    }
+
+    D_800C5EF8[id] = runCount;
+    /* Walk back one pair after a swap. Equal addresses keep input order. */
+    i = 1;
+    while (1) {
+        if (i >= D_800C5EF8[id]) break;
+        if (RUNS(id)[i].address < RUNS(id)[i - 1].address) {
+            tmp = RUNS(id)[i];
+            RUNS(id)[i] = RUNS(id)[i - 1];
+            RUNS(id)[i - 1] = tmp;
+            if (i > 1) i--;
+        } else {
+            i++;
+        }
+    }
+    return 0;
+}
+
+#undef RUNS
+#undef TRIANGLES
+
 
 void func_15002F40(s32 arg0) {
     if (arg0 == 50 || arg0 == 51) {
