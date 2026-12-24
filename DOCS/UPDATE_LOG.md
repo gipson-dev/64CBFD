@@ -1,5 +1,9 @@
 # Update Log
 
+## Script command 0xC0 - 2026-12-23
+
+[Note 3960](WORKING_NOTES/3960-game-script-counter-20261223.md) records the stack-dependent counter destination in func_15079B30. The routine remains assembly pending script input review. All 5,894 converted functions and the US ROM match retail.
+
 ## Bomb lifecycle conversion - 2026-12-23
 
 [Note 3959](WORKING_NOTES/3959-game-bomb-lifecycle-20261223.md) records the conversion of func_150C3230 with three guards. All 5,894 converted functions and the US ROM match retail. Remaining assembly includes 109 Game, 47 Init and one Debugger routine.

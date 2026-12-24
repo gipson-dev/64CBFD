@@ -10,7 +10,6 @@ void func_15076768(void);
 void func_15077508(void);
 void func_15077F64(void);
 void func_150793D8();
-s32 func_15079B30();
 void func_15079FBC();
 void func_1507B974(void);
 s32 func_1507BB28();
@@ -1471,8 +1470,10 @@ u16 func_15079A98(s32 arg0) {
     return func_1505A630(temp_v0->x - temp_v1->x_position, temp_v1->z_position - temp_v0->z, 0);
 }
 
-// requires jump table
-/* Non-matching C placeholders for asm/nonmatchings/game_A28B0/func_15079B30.s. */
+/* Script command 0xC0. Fields 1..3 set the counter pointer at sp+0x28.
+ * Out-of-range fields reuse that slot when the operation is 0..6.
+ * Preserve the retail frame and both switch tables pending a script-domain audit. */
+void func_15079B30(void);
 #pragma GLOBAL_ASM("asm/nonmatchings/game_A28B0/func_15079B30.s")
 
 void func_15079F24(void) {

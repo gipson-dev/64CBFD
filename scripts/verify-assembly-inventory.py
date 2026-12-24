@@ -28,6 +28,7 @@ REVIEW = {
     "func_150538CC": "stack-dependent cached target fallback",
     "func_1505C7D8": "stack-dependent box hit coordinates (Note 3906)",
     "func_1506D2E8": "separate command 16 no-op at 1506D4EC (Note 3923)",
+    "func_15079B30": "script field fallback reuses the previous stack destination (Note 3960)",
     "func_150A4B04": "split register-save and exit paths",
 }
 WORD = re.compile(r"/\*\s*\w+\s+([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s*\*/")
@@ -148,6 +149,20 @@ def verify_animation_entries(reference, sections):
             "animation command 16 lost its independent return")
 
 
+def verify_script_tables(sections):
+    """Pin command 0xC0 and its field and operation switches, including the shared case."""
+    base, data = sections[".game_data"]
+    entry = 0x15079B30
+    command, = struct.unpack_from(">I", data, 0x80086730 - base + 0xC0 * 4)
+    require(command == entry, "script command 0xC0 moved")
+    fields = (0x80, 0xE4, 0x120, 0x15C, 0x15C, 0x208, 0x260, 0x298, 0x2EC, 0x318, 0x33C)
+    operations = (0x358, 0x368, 0x378, 0x390, 0x3A0, 0x3B8, 0x3D0)
+    for address, offsets in ((0x8009A19C, fields), (0x8009A1C8, operations)):
+        targets = struct.unpack_from(f">{len(offsets)}I", data, address - base)
+        require(targets == tuple(entry + offset for offset in offsets),
+                f"script switch targets changed at {address:08X}")
+
+
 def verify(callers=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
@@ -159,6 +174,7 @@ def verify(callers=False):
     reference = (GAME / "conker.us.bin").read_bytes()
     sections, symbols = read_elf((GAME / "build/conker.us.elf").read_bytes())
     verify_animation_entries(reference, sections)
+    verify_script_tables(sections)
     remaining = Counter()
     pending = {r["function"] for r in progress if r["language"] == "asm"}
     candidates = []
