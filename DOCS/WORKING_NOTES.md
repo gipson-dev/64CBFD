@@ -1,5 +1,9 @@
 # Working Notes
 
+## Surface quad candidate - 2026-12-23
+
+[Note 3944](WORKING_NOTES/3944-game-surface-quad-20261223.md) records 1,608 passing guest cases for func_1513E2AC. The candidate remains two words short with register and scheduling differences. Production retains the assembly and all 5,887 converted functions remain matched.
+
 ## Integer oscillator stack spills - 2026-12-23
 
 [Note 3943](WORKING_NOTES/3943-game-oscillator-spills-20261223.md) records nine guards removed across three callbacks, preserving the random draw order. All 5,887 converted functions and the US ROM remain byte-exact.
