@@ -128,7 +128,145 @@ s32 func_15147EB8(u8 *actor) {
     return (s8)success;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_175250/func_1514803C.s")
+extern u8 D_800BE9C0;
+extern s32 D_800DD1B0;
+extern u32 D_80091564[], D_800915A4[];
+extern u32 D_800D2C9C, D_800A4AC8[][2];
+f32 sqrtf(f32);
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+s32 func_1514306C(void *, s32, s32, u8);
+Gfx *func_150950D4(Gfx *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_151441A4(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+void func_151442FC(s16 *, s16 *, s16 *, s16 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
+Gfx *func_15142B7C(Gfx *, u32, u32);
+Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
+Gfx *func_15142CF0(Gfx *, s32, s32, s32, s32, s32, s32, u8 *);
+Gfx *func_1513F4E4(Gfx *, u8, u8 *);
+Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
+
+typedef struct {
+    RecordPosition15148BA4 position;
+    f32 velocityY;
+    u16 phase, reserved;
+} RibbonSample1514803C;
+
+typedef struct {
+    f32 width;
+    u8 reserved04[20], flags, kind, channel, alpha, reserved1C[12];
+    u32 mode, combine0, combine1, blend;
+    u8 reserved38[3], state;
+    u32 mode1, mode2;
+    s8 primMode, envMode;
+} RibbonStyle1514803C;
+
+/* Each sample contributes a pair of vertices across the camera-facing strip. */
+#define RIBBON_EDGE(point, slot) { \
+    delta.x = newer.x - older.x; \
+    delta.y = newer.y - older.y; \
+    delta.z = newer.z - older.z; \
+    sight.x = (point).x - eye[0]; \
+    sight.y = (point).y - eye[1]; \
+    sight.z = (point).z - eye[2]; \
+    cross.x = delta.y * sight.z - sight.y * delta.z; \
+    cross.y = delta.z * sight.x - sight.z * delta.x; \
+    cross.z = delta.x * sight.y - sight.x * delta.y; \
+    length = sqrtf(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z); \
+    if (length == 0.0f) { \
+        cross.z = cross.y = cross.x = 0.0f; \
+    } else { \
+        /* Reuse the tangent's last component for the width factor after the cross product. */ \
+        delta.z = style->width / length; \
+        cross.x *= delta.z; \
+        cross.y *= delta.z; \
+        cross.z *= delta.z; \
+    } \
+    cursor->v.ob[0] = (point).x + cross.x; \
+    cursor->v.ob[1] = (point).y + cross.y; \
+    cursor->v.ob[2] = (point).z + cross.z; \
+    cursor->v.tc[1] = records[slot].phase + 0x4000; \
+    cursor->v.tc[0] = 0x43C0; \
+    cursor->v.cn[0] = 255; \
+    cursor->v.cn[1] = 255; \
+    cursor->v.cn[2] = 255; \
+    cursor->v.cn[3] = 255; \
+    cursor->v.flag = 0; \
+    cursor++; \
+    cursor->v.ob[0] = (point).x - cross.x; \
+    cursor->v.ob[1] = (point).y - cross.y; \
+    cursor->v.ob[2] = (point).z - cross.z; \
+    cursor->v.tc[1] = records[slot].phase + 0x4000; \
+    cursor->v.tc[0] = 0x4000; \
+    cursor->v.cn[0] = 255; \
+    cursor->v.cn[1] = 255; \
+    cursor->v.cn[2] = 255; \
+    cursor->v.cn[3] = 255; \
+    cursor->v.flag = 0; \
+    cursor++; \
+}
+
+/* Draw slot 1 uses the phase stored by the particle update as its texture offset. */
+u8 *func_1514803C(u8 *actor, u8 *buffer, s16 view) {
+    RibbonStyle1514803C *style = *(RibbonStyle1514803C **)(actor + 0x98);
+    Vtx *cursor;
+    u8 sync;
+    RecordPosition15148BA4 older, newer;
+    s32 index, next;
+    f32 *eye;
+    RibbonSample1514803C *records;
+    RecordPosition15148BA4 delta, sight, cross;
+    f32 length;
+    s16 r, g, b, a, er, eg, eb, ea;
+    s32 image;
+    Gfx *commands = (Gfx *)buffer;
+
+    if (*(s8 *)(actor + 0x2C) >= 2) {
+        func_151D5D60(actor + 0x84, view, (actor[0x25] - 1) * 2 * sizeof(Vtx), &cursor, NULL);
+        if (!cursor) return (u8 *)commands;
+        if (cursor) {
+            /* The allocator already selects the second half when the flag is clear. */
+            if (D_800BE9C0) cursor += actor[0x25] * 2 - 2;
+            sync = 1;
+            eye = func_15144B34(view);
+            records = *(RibbonSample1514803C **)(actor + 0x94);
+            image = func_1514306C(NULL, style->kind, 0, 2);
+            if (image != D_800DD1B0) {
+                D_800915A4[0] = D_80091564[style->kind];
+                commands = func_150950D4(commands, D_800915A4, 0, 0, 0, 0,
+                    2, 256, 256, (style->flags & 0x80) ? 0x3E : 3);
+                D_800DD1B0 = image;
+            }
+            func_151441A4(&r, &g, &b, &a, 0, 0, 0, 0, 0, 0, 0, style->alpha, style->channel, style->primMode);
+            func_151442FC(&er, &eg, &eb, &ea, 0, 0, 0, 0, 0, 0, 0, style->alpha, style->channel, style->envMode);
+            commands = func_15142B7C(commands, style->combine0, style->combine1);
+            commands = func_15142C10(commands, er, eg, eb, ea, &sync);
+            commands = func_15142CF0(commands, 0, 0, r, g, b, a, &sync);
+            commands = func_1513F4E4(commands, style->state, &sync);
+            commands = func_15142FBC(commands,
+                style->mode | 0x80000 | D_800D2C9C | ALPHA_CVG_SEL | ZMODE_DEC | style->mode1 | style->mode2,
+                D_800A4AC8[style->blend][0] | D_800A4AC8[style->blend][1], &sync);
+            index = *(s8 *)(actor + 0x2E) - 1;
+            if (index < 0) index = actor[0x25] - 1;
+            next = index - 1;
+            if (next < 0) next = actor[0x25] - 1;
+            newer = records[index].position;
+            older = records[next].position;
+            RIBBON_EDGE(newer, index);
+            do {
+                RIBBON_EDGE(older, next);
+                gSPVertex(commands++, cursor - 4, 4, 0);
+                gSP1Triangle(commands++, 0, 1, 2, 0);
+                gSP1Triangle(commands++, 1, 3, 2, 0);
+                index = next;
+                if (--next < 0) next = actor[0x25] - 1;
+                newer = records[index].position;
+                older = records[next].position;
+            } while (index != *(s8 *)(actor + 0x2D));
+        }
+    }
+    return (u8 *)commands;
+}
+#undef RIBBON_EDGE
 
 s32 func_151488C4(u8 *actor) {
     s32 index;

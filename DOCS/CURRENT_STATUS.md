@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Phase ribbon renderer - 2026-12-24
+
+[Note 3977](WORKING_NOTES/3977-game-phase-ribbon-20261224.md) records the conversion of func_1514803C. All 5,907 converted functions and the US ROM match retail. Remaining assembly includes 96 Game, 47 Init and one Debugger routine.
+
 ## Motion trail renderer - 2026-12-24
 
 [Note 3976](WORKING_NOTES/3976-game-trail-renderer-20261224.md) records the conversion of func_150D9C7C. All 5,906 converted functions and the US ROM match retail. Remaining assembly includes 97 Game, 47 Init and one Debugger routine.

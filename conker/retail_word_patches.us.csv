@@ -95948,3 +95948,30 @@ generated_105FC0,func_150D9C7C,0x798,0xE7A600C0,0x9224001C,-,-,Schedule ribbon a
 generated_105FC0,func_150D9C7C,0x79C,0xC62A0020,0xE7A600C0,-,-,Schedule ribbon alpha load,,,false
 generated_105FC0,func_150D9C7C,0x7A0,0x9224001C,0xC62A0020,-,-,Schedule ribbon alpha load,,,false
 generated_105FC0,func_150D9C7C,0x7AC,0x546FFF32,0x546FFF31,-,-,Normalize ribbon branch displacement,,,false
+generated_175250,func_1514803C,0x014,0x00808825,0xAFB00064,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x018,0x01C09825,0x00A08025,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x01C,0xAFBF0074,0x00808825,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x020,0xAFB2006C,0x01C09825,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x024,0xAFB00064,0xAFBF0074,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x028,0xF7BC0058,0xAFB2006C,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x02C,0xF7BA0050,0xF7BC0058,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x030,0xF7B80048,0xF7BA0050,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x034,0xF7B60040,0xF7B80048,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x038,0xF7B40038,0xF7B60040,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x03C,0xAFA50124,0xF7B40038,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x04C,0x8FB00124,0x26240084,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x054,0x14200200,0x142001FF,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x058,0x26240084,0x00132C00,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x060,0x00132C00,0x00132C00,-,-,Schedule ribbon cursor save and view argument without spill,,,true
+generated_175250,func_1514803C,0x068,0x00197140,0x03002825,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x06C,0x25C6FFE0,0x00197140,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x070,0x03002825,0x25C6FFE0,-,-,Schedule ribbon cursor save and view argument without spill,,,false
+generated_175250,func_1514803C,0x090,0x8FA20124,0x02001025,-,-,Keep display list cursor in s0 instead of argument spill,,,false
+generated_175250,func_1514803C,0x134,0x8FA40124,0x02002025,-,-,Keep display list cursor in s0 instead of argument spill,,,false
+generated_175250,func_1514803C,0x384,0xC50A0004,0xC5060000,-,-,Schedule first ribbon camera loads,,,false
+generated_175250,func_1514803C,0x388,0xC7A80100,0xC50A0004,-,-,Schedule first ribbon camera loads,,,false
+generated_175250,func_1514803C,0x38C,0xC5060000,0xC7A80100,-,-,Schedule first ribbon camera loads,,,false
+generated_175250,func_1514803C,0x390,0x460A4601,0x46062581,-,-,Schedule first ribbon camera loads,,,false
+generated_175250,func_1514803C,0x394,0xC50A0008,0xC7A60104,-,-,Schedule first ribbon camera loads,,,false
+generated_175250,func_1514803C,0x398,0x46062581,0x460A4601,-,-,Schedule first ribbon camera loads,,,false
+generated_175250,func_1514803C,0x39C,0xC7A60104,0xC50A0008,-,-,Schedule first ribbon camera loads,,,false
