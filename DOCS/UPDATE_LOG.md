@@ -1,5 +1,9 @@
 # Update Log
 
+## Packet and owner callbacks match directly in C - 2026-12-24
+
+[Note 4028](WORKING_NOTES/4028-game-callback-byte-spills-20261224.md) records the removal of four guards from `func_1515BAE0` and `func_151A4ECC`. The guard-free count reached 4,169 of 5,915 (70.48%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Secondary timed callback matches directly in C - 2026-12-24
 
 [Note 4027](WORKING_NOTES/4027-game-secondary-timer-20261224.md) records the removal of two guards from `func_15158224`. The guard-free count reached 4,167 of 5,915 (70.45%). All 5,915 converted functions and the complete US ROM remain byte-exact.

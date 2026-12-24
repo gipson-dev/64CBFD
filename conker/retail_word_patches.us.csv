@@ -23143,8 +23143,6 @@ generated_CD5A0,func_150A00F0,0x048,0x3C020000,0xAC200000,R_MIPS_HI16:D_800D3010
 generated_CD5A0,func_150A00F0,0x04C,0x24420078,0xAC200000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3024,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
 generated_CD5A0,func_150A00F0,0x050,0xAC200014,0x24420000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3088,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
 generated_CD5A0,func_150A00F0,0x054,0x24630018,0x24630000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3028,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
-generated_1D0840,func_151A4ECC,0x070,0xAFA30018,0xA3A3001B,-,-,Normalize Boolean spill to the retail low byte,,,false
-generated_1D0840,func_151A4ECC,0x07C,0x8FA30018,0x93A3001B,-,-,Normalize Boolean spill to the retail low byte,,,false
 generated_1BFDD0,func_151932E0,0x028,0x8C430000,0x8C440000,-,-,Normalize closed embedded-owner pointer register cycle and equality operand order,,,false
 generated_1BFDD0,func_151932E0,0x02C,0x8CA40000,0x8CA30000,-,-,Normalize closed embedded-owner pointer register cycle and equality operand order,,,false
 generated_1BFDD0,func_151932E0,0x050,0x54790013,0x57240013,-,-,Normalize closed embedded-owner pointer register cycle and equality operand order,,,false
@@ -25218,8 +25216,6 @@ game_14FF90,func_15123070,0x088,0x46105001,0x46128001,-,-,Normalize camera headi
 game_14FF90,func_15123070,0x0E0,0x46020480,0x46020100,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x0E4,0xE4F20390,0xE4E40390,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x0F8,0x46020480,0x46020100,-,-,Normalize camera heading float-register scheduling,,,false
-generated_188F90,func_1515BAE0,0x070,0xAFA30024,0xA3A30023,-,-,Normalize timed packet completion flag spill width,,,false
-generated_188F90,func_1515BAE0,0x080,0x8FA30024,0x93A30023,-,-,Normalize timed packet completion flag reload width,,,false
 generated_1A0790,func_151732E0,0x028,0x544E0007,0x55C20007,-,-,Normalize environment range comparison operand order,,,false
 generated_1A5440,func_15178C9C,0x060,0x03191821,0x03193021,-,-,Normalize record-distance actor pointer register,,,false
 generated_1A5440,func_15178C9C,0x064,0xC4640014,0xC4C40014,-,-,Normalize record-distance actor X base register,,,false

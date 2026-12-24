@@ -91,8 +91,8 @@ extern ResetRow D_800DD190[];
 
 /* Advance a timed packet and remove it when its callbacks request completion. */
 void func_1515BAE0(TimedPacketRecord1515BAE0 *record) {
-    s32 remove = 0;
-    s8 callbackIndex;
+    s32 callbackIndex;
+    u8 remove = 0;
 
     if ((record->flags & 1) != 0) {
         record->timer -= D_800BE9E4;
@@ -100,7 +100,7 @@ void func_1515BAE0(TimedPacketRecord1515BAE0 *record) {
             remove = 1;
         }
     }
-    if (remove == 0) {
+    if (!remove) {
         callbackIndex = record->updateCallback;
         if (callbackIndex != -1) {
             if (D_8008B078[callbackIndex](record) == 0) {
@@ -109,7 +109,7 @@ void func_1515BAE0(TimedPacketRecord1515BAE0 *record) {
         }
         if (record->packet != 0) {
             remove = func_1514401C(record->mode, &record->packet,
-                                  &record->cursor, record->command) & 0xFF;
+                                  &record->cursor, record->command);
         }
     }
     if (remove != 0) {
