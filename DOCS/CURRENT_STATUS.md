@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Three point effects now match directly - 2026-12-24
+
+[Note 3990](WORKING_NOTES/3990-game-point-effect-guards-20261224.md) records 57 guard removals from three callbacks. There are now 4,116 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Init and Debugger verification - 2026-12-24
 
 [Note 3989](WORKING_NOTES/3989-init-debugger-accesses-20261224.md) checks Init access order and the Debugger TLB snapshot through its caller. The 47 Init and one Debugger assembly slots remain intact.

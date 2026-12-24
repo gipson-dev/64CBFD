@@ -318,15 +318,13 @@ s32 func_151470FC(s32 kind, s16 index, f32 x, f32 y, f32 z,
 void func_15147318(u8 *actor, s32 mode, s32 amount) {
     f32 position[3];
     HeightResult71820 result;
-    s32 selected = (u8)mode;
     s32 slot;
     if (*(s32 *)(actor + 0x1D4) == 0) return;
-    if (func_15146890(position, actor, &result, selected) != 0) {
+    if (func_15146890(position, actor, &result, (s32)(u8)mode) != 0) {
         if (amount >= 115) func_15142180(0, position, result.metadata, 1.0f, 1.0f);
         slot = D_8008FD04();
         func_15141F78((u8)slot, (u8 *)&result, (f32)amount * D_800A573C,
-                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5740), position, selected);
-
+                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5740), position, (s32)(u8)mode);
     }
 }
 
@@ -334,14 +332,12 @@ void func_15147318(u8 *actor, s32 mode, s32 amount) {
 void func_15147478(u8 *actor, s32 mode, s32 amount) {
     f32 position[3];
     HeightResult71820 result;
-    s32 selected = (u8)mode;
     s32 slot;
     if (*(s32 *)(actor + 0x1D4) == 0) return;
-    if (func_15146890(position, actor, &result, selected) != 0) {
-
+    if (func_15146890(position, actor, &result, (s32)(u8)mode) != 0) {
         slot = D_8008FD1C();
         func_15141F78((u8)slot, (u8 *)&result, (f32)amount * D_800A5744,
-                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5748), position, selected);
+                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5748), position, (s32)(u8)mode);
         if (amount >= 115) func_15142180(6, position, result.metadata, 1.0f, 1.0f);
     }
 }
@@ -350,14 +346,12 @@ void func_15147478(u8 *actor, s32 mode, s32 amount) {
 void func_151475D8(u8 *actor, s32 mode, s32 amount) {
     f32 position[3];
     HeightResult71820 result;
-    s32 selected = (u8)mode;
     s32 slot;
     if (*(s32 *)(actor + 0x1D4) == 0) return;
-    if (func_15146890(position, actor, &result, selected) != 0) {
-
+    if (func_15146890(position, actor, &result, (s32)(u8)mode) != 0) {
         slot = D_8008FD30();
         func_15141F78((u8)slot, (u8 *)&result, (f32)amount * D_800A574C,
-                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5750), position, selected);
+                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A5750), position, (s32)(u8)mode);
         if (amount >= 115) func_15142180(11, position, result.metadata, 1.0f, 1.0f);
     }
 }

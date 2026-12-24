@@ -1,5 +1,9 @@
 # Update Log
 
+## Three point effects now match directly - 2026-12-24
+
+[Note 3990](WORKING_NOTES/3990-game-point-effect-guards-20261224.md) records 57 guard removals from three callbacks. There are now 4,116 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Two Game multiply guards removed - 2026-12-24
 
 [Note 3987](WORKING_NOTES/3987-game-multiply-guards-20261224.md) records direct matches for func_15131DEC and func_15179CB0. Now 4,113 converted functions use no word guards. All 5,915 linked matches and the complete US ROM remain exact.
