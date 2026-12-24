@@ -1,5 +1,9 @@
 # Working Notes
 
+## Packed scalers match directly in C - 2026-12-24
+
+[Note 4017](WORKING_NOTES/4017-game-packed-scalers-20261224.md) records the removal of 12 register guards across two Game scalers. The guard-free count reached 4,159 of 5,915 (70.31%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packed timer activation matches directly in C - 2026-12-24
 
 [Note 4016](WORKING_NOTES/4016-game-timer-activation-20261224.md) records the removal of 12 register guards from `func_150A0264`. The guard-free count reached 4,157 of 5,915 (70.28%). All 5,915 converted functions and the complete US ROM remain byte-exact.

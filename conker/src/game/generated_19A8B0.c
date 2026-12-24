@@ -815,24 +815,28 @@ void func_1516F864(u8 *arg0) {
     *(arg0 + 0x2B) = position;
 }
 
-// Matched with guarded packed-byte temporary register normalization.
-void func_1516F8EC(u8 *arg0, u32 arg1) {
-    s32 val = *(s8 *) (arg0 + 0x26);
+/* Scale the signed pair at +0x26 by factor / 256, keeping the low 16 bits. */
+void func_1516F8EC(u8 *record, u32 factor) {
+    s32 value = *(s8 *)(record + 0x26);
 
-    val = (val << 8) + *(arg0 + 0x27);
-    val = val * arg1;
-    *(s8 *) (arg0 + 0x26) = (val >> 8) >> 8;
-    *(arg0 + 0x27) = val >> 8;
+    value *= 256;
+    value += record[0x27];
+    value *= factor;
+    value >>= 8;
+    record[0x26] = value >> 8;
+    record[0x27] = value & 0xFF;
 }
 
-// Matched with guarded packed-byte temporary register normalization.
-void func_1516F91C(u8 *arg0, u32 arg1) {
-    s32 val = *(s8 *) (arg0 + 0x28);
+/* Scale the signed pair at +0x28 by factor / 256, keeping the low 16 bits. */
+void func_1516F91C(u8 *record, u32 factor) {
+    s32 value = *(s8 *)(record + 0x28);
 
-    val = (val << 8) + *(arg0 + 0x29);
-    val = val * arg1;
-    *(s8 *) (arg0 + 0x28) = (val >> 8) >> 8;
-    *(arg0 + 0x29) = val >> 8;
+    value *= 256;
+    value += record[0x29];
+    value *= factor;
+    value >>= 8;
+    record[0x28] = value >> 8;
+    record[0x29] = value & 0xFF;
 }
 
 void func_1516F94C(u8 *arg0, u32 arg1) {
