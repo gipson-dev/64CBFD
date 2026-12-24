@@ -21,8 +21,174 @@ void func_15000AC0(void) {
     D_800D9E64 = (u8)0;
 }
 
-// jump table
-#pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15000AD0.s")
+extern void *D_800DBE80, *D_800DBEB0;
+extern Vtx *D_800DBE88[][2];
+extern u8 D_800DBEA8[], D_800DBEAB, D_800DBEAC;
+extern s32 *D_800891BC[];
+u32 func_1510D0EC(s32, s32 *, s32, s32);
+void func_15111858(void);
+
+/* Each row is four identical RGB words with a zero low byte. */
+#define WRITE_SKY_ROW() \
+    rows[i][0] = rows[i][1] = rows[i][2] = rows[i][3] = \
+        ((u32)rgb[0] << 24) | ((u32)rgb[1] << 16) | ((u32)rgb[2] << 8)
+
+/* The scene global selects the sky even when the caller passes a scene number. */
+void func_15000AD0(s32 scene) {
+    s32 i, j, count, first, end;
+    s32 start[3], finish[3], rgb[3];
+    u32 (*rows)[4];
+
+    D_800DBEA8[0] = D_800B0DF0->unk5;
+    D_800DBEA8[1] = D_800B0DF0->unk6;
+    D_800DBEA8[2] = D_800B0DF0->unk7;
+    if (D_800BE616 && D_800B0DF0->unk8 == 4) D_800B0DF0->unk8 = 2;
+    if (D_800B0DF0->unk8 == 4) {
+        count = D_80082FA0 != 1 ? 304 : 448;
+        for (i = 0; i <= D_80082FA0; i++) {
+            D_800DBE88[i][0] = (Vtx *)allocate_memory(count * 32, 1, 2, 0);
+            D_800DBE88[i][1] = D_800DBE88[i][0] + count;
+        }
+        func_1502B7F0(&D_800DBE80, 2, 13, D_800B0DF0->unk9);
+        if (D_80038080) {
+            for (i = 0; i < 360; i++) {
+                func_1510D0EC(*D_800891BC[D_800B0DF0->unk9] + i, NULL, 63, 0);
+            }
+        }
+        D_800DBEB0 = (void *)allocate_memory((D_80082FA0 + 1) * 128, 1, 2, 0);
+        D_800DBEAB = D_800BE9F0 == 60 ? 1 : 0;
+    } else if (D_800B0DF0->unk8 == 2) {
+        rows = D_800DBE80 = (void *)allocate_memory(4096, 1, 1, 0);
+        switch (D_800BE9F0) {
+            case 0: case 41: case 45: case 48:
+                start[0] = 0; start[1] = 0; start[2] = 191;
+                end = 167;
+                finish[0] = 208; finish[1] = 213; finish[2] = 255;
+                break;
+            case 43:
+                start[0] = 0; start[1] = 0; start[2] = 0;
+                end = 133;
+                finish[0] = 0; finish[1] = 0; finish[2] = 93;
+                break;
+            case 36:
+                start[0] = 0; start[1] = 0; start[2] = 0;
+                end = 123;
+                finish[0] = 0; finish[1] = 0; finish[2] = 31;
+                break;
+            default:
+                start[0] = 0; start[1] = 103; start[2] = 56;
+                end = 35;
+                finish[0] = 200; finish[1] = 213; finish[2] = 46;
+                break;
+        }
+        for (i = 0; i < end; i++) {
+            for (j = 0; j < 3; j++) {
+                rgb[j] = (finish[j] - start[j]) * i / end + start[j];
+            }
+            WRITE_SKY_ROW();
+        }
+        switch (D_800BE9F0) {
+            case 0: case 41: case 45: case 48:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 177;
+                finish[0] = 18; finish[1] = 78; finish[2] = 25;
+                break;
+            case 43:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 156;
+                finish[0] = 28; finish[1] = 21; finish[2] = 147;
+                break;
+            case 36:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 162;
+                finish[0] = 3; finish[1] = 28; finish[2] = 54;
+                break;
+            default:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 99;
+                finish[0] = 255; finish[1] = 62; finish[2] = 18;
+                break;
+        }
+        for (i = first; i < end; i++) {
+            for (j = 0; j < 3; j++) {
+                rgb[j] = (finish[j] - start[j]) * (i - first) / (end - first) + start[j];
+            }
+            WRITE_SKY_ROW();
+        }
+        switch (D_800BE9F0) {
+            case 0: case 41: case 45: case 48:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 221;
+                finish[0] = 0; finish[1] = 199; finish[2] = 0;
+                break;
+            case 43:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 180;
+                finish[0] = 10; finish[1] = 34; finish[2] = 255;
+                break;
+            case 36:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 183;
+                finish[0] = 33; finish[1] = 36; finish[2] = 49;
+                break;
+            default:
+                start[0] = finish[0]; start[1] = finish[1]; start[2] = finish[2];
+                first = end;
+                end = 200;
+                finish[0] = 0; finish[1] = 0; finish[2] = 0;
+                break;
+        }
+        for (i = first; i < end; i++) {
+            for (j = 0; j < 3; j++) {
+                rgb[j] = (finish[j] - start[j]) * (i - first) / (end - first) + start[j];
+            }
+            WRITE_SKY_ROW();
+        }
+        for (i = end; i < 256; i++) {
+            for (j = 0; j < 3; j++) rgb[j] = finish[j];
+            WRITE_SKY_ROW();
+        }
+        D_800DBEB0 = (void *)allocate_memory((D_80082FA0 + 1) * 128, 1, 1, 0);
+        for (i = 0; i <= D_80082FA0; i++) {
+            D_800DBE88[i][0] = (Vtx *)allocate_memory(128, 1, 1, 0);
+            D_800DBE88[i][1] = D_800DBE88[i][0] + 4;
+            for (j = 0; j < 2; j++) {
+                D_800DBE88[i][j][0].v.ob[0] = -1750;
+                D_800DBE88[i][j][0].v.ob[1] = 1750;
+                D_800DBE88[i][j][0].v.ob[2] = -1000;
+                D_800DBE88[i][j][0].v.flag = 0;
+                D_800DBE88[i][j][0].v.tc[0] = 8192;
+                D_800DBE88[i][j][1].v.ob[0] = 1750;
+                D_800DBE88[i][j][1].v.ob[1] = 1750;
+                D_800DBE88[i][j][1].v.ob[2] = -1000;
+                D_800DBE88[i][j][1].v.flag = 0;
+                D_800DBE88[i][j][1].v.tc[0] = 8192;
+                D_800DBE88[i][j][2].v.ob[0] = 1750;
+                D_800DBE88[i][j][2].v.ob[1] = -1750;
+                D_800DBE88[i][j][2].v.ob[2] = -1000;
+                D_800DBE88[i][j][2].v.flag = 0;
+                D_800DBE88[i][j][2].v.tc[0] = 8192;
+                D_800DBE88[i][j][3].v.ob[0] = -1750;
+                D_800DBE88[i][j][3].v.ob[1] = -1750;
+                D_800DBE88[i][j][3].v.ob[2] = -1000;
+                D_800DBE88[i][j][3].v.flag = 0;
+                D_800DBE88[i][j][3].v.tc[0] = 8192;
+            }
+        }
+    } else if (D_800B0DF0->unk8 == 1) {
+        func_15111858();
+    }
+    D_800DBEAC = D_800D2E4C->unk14 & 1 ? 1 : 0;
+}
+#undef WRITE_SKY_ROW
+
 // loops!
 #pragma GLOBAL_ASM("asm/nonmatchings/game_2DF70/func_15001460.s")
 

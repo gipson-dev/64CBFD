@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scene sky setup - 2026-12-24
+
+[Note 3985](WORKING_NOTES/3985-game-sky-setup-20261224.md) records the conversion of func_15000AD0. All 5,915 converted functions and the US ROM match retail. Remaining assembly includes 88 Game, 47 Init and one Debugger routine.
+
 ## Vehicle steering and turret aiming - 2026-12-24
 
 [Note 3984](WORKING_NOTES/3984-game-vehicle-turret-20261224.md) records the conversion of func_150ED748. All 5,914 converted functions and the US ROM match retail. Remaining assembly includes 89 Game, 47 Init and one Debugger routine.
