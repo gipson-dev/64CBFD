@@ -1,5 +1,9 @@
 # Working Notes
 
+## Matrix selection and projection match without guards - 2026-12-24
+
+[Note 4054](WORKING_NOTES/4054-game-matrix-addresses-20261224.md) records the removal of the last two guards from each of `func_15133A94` and `func_1510B5F8`. The guard-free count rises to 4,220 of 5,915 (71.34%). Reaching 75% requires 217 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Effect creation and scrolling match without guards - 2026-12-24
 
 [Note 4053](WORKING_NOTES/4053-game-effect-resources-20261224.md) records the removal of the last guard from each of `func_1513BAE8` and `func_1513BEB0`. The guard-free count rises to 4,218 of 5,915 (71.31%). Reaching 75% requires 219 more. All 5,915 converted functions and the complete US ROM remain byte-exact.

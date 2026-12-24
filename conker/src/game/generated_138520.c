@@ -169,14 +169,16 @@ void func_1510B51C(void) {
     D_800D9B18 = 0;
 }
 
+typedef u8 TableBytes138520[];
+
 /* Rebuild the float projection and convert it into the live matrix page. */
 void func_1510B5F8(s32 index, u16 *normalization, f32 fovY, f32 fovX,
                   f32 nearPlane, f32 farPlane, f32 scale) {
 
-    guPerspectiveF((f32 (*)[4])(D_800BE628 + index * 0x180 + 0xBC), normalization,
+    guPerspectiveF((f32 (*)[4])(&(*(TableBytes138520 *)D_800BE628)[index * 0x180] + 0xBC), normalization,
         fovY, fovX, nearPlane, farPlane, scale);
-    guMtxF2L((f32 (*)[4])(D_800BE628 + index * 0x180 + 0xBC),
-        (Mtx *)(D_800BE628 + index * 0x180 + D_800BE9C0 * 0x40 + 0x100));
+    guMtxF2L((f32 (*)[4])(&(*(TableBytes138520 *)D_800BE628)[index * 0x180] + 0xBC),
+        (Mtx *)(&(*(TableBytes138520 *)D_800BE628)[index * 0x180] + D_800BE9C0 * 0x40 + 0x100));
 }
 
 /* Combine each view's live fixed matrix pair and refresh its side planes. */

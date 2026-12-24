@@ -807,6 +807,8 @@ s32 func_15133A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     return 1;
 }
 
+typedef u8 TableBytes15F680[];
+
 /* Copy the selected attached-actor matrix in the active representation. */
 s32 func_15133A94(Mtx *output, u8 *actor) {
     MatrixWorkspace15F680 workspace;
@@ -826,9 +828,9 @@ s32 func_15133A94(Mtx *output, u8 *actor) {
         return 0;
     }
     if (D_800C3E90 != 0) {
-        memcpy(output, matrices + (actor[0x170] << 6), 0x40);
+        memcpy(output, &(*(TableBytes15F680 *)matrices)[actor[0x170] << 6], 0x40);
     } else {
-        memcpy(workspace.matrix, matrices + (actor[0x170] << 6), 0x40);
+        memcpy(workspace.matrix, &(*(TableBytes15F680 *)matrices)[actor[0x170] << 6], 0x40);
         workspace.matrix[0][3] = 0.0f;
         workspace.matrix[1][3] = 0.0f;
         workspace.matrix[2][3] = 0.0f;
