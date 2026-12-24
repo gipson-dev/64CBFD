@@ -96137,3 +96137,11 @@ game_981E0,func_1506C460,0x934,0x8C390044,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_
 game_981E0,func_1506C460,0x938,0x03200008,0x01800008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x990,0x240807D0,0x240D07D0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x994,0xAFA80010,0xAFAD0010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
+generated_FE9E0,func_150D1530,0x018,0x51C100AB,0x51C100AC,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
+generated_FE9E0,func_150D1530,0x02C,0x13000089,0x1300008A,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
+generated_FE9E0,func_150D1530,0x034,0x8E1903D0,0x44800000,-,-,Schedule speed clamp constants before target load,,,false
+generated_FE9E0,func_150D1530,0x038,0x44800000,0x3C01432A,-,-,Schedule speed clamp constants before target load,,,false
+generated_FE9E0,func_150D1530,0x03C,0x3C01432A,0x8E1903D0,-,-,Schedule speed clamp constants before target load,,,false
+generated_FE9E0,func_150D1530,0x238,0x1160000F,0x11600010,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
+generated_FE9E0,func_150D1530,0x24C,0x1000000A,0xE60801A8,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
+generated_FE9E0,func_150D1530,0x250,0xE60801A8,0x1000000A,-,-,Keep camera offset store before branch and restore empty delay slot,0x00000000,-,false

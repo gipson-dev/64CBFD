@@ -1,5 +1,9 @@
 # Working Notes
 
+## Speed camera callback - 2026-12-23
+
+[Note 3932](WORKING_NOTES/3932-game-speed-camera-20261223.md) covers func_150D1530 and camera dispatcher slot 20. All 5,876 converted functions and the complete US ROM match retail. The 175 remaining assembly routines comprise 127 Game, 47 Init and one Debugger.
+
 ## Animation callback guard reduction - 2026-12-23
 
 [Note 3931](WORKING_NOTES/3931-game-animation-guard-reduction-20261223.md) removes all four guards from func_15073B38 and four of six from func_15073A50. The remaining 96,138 guards preserve all 5,875 linked matches and the US ROM identity.
