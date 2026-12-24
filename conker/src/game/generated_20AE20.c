@@ -3820,38 +3820,33 @@ void func_151E7EF8(void) {
     }
 }
 
-void func_151E7F60(s32 arg0, s32 arg1) {
-    struct127 **slot;
+/* Replace a roster slot using the mode-specific spawn position. */
+void func_151E7F60(s32 slot_index, s32 entry_index) {
+    s32 object_index;
     struct127 *object;
-    Unk800AB57C *object_entry;
-    Unk800AB940 *position_entry;
     u8 *descriptor;
     s32 descriptor_index;
-    s32 object_index;
-    s32 position_index;
     s32 object_id;
+    s32 position_index;
 
-    slot = &D_800E0BA0.slots[arg0];
-    if (*slot != NULL) {
-        func_15060F28(*slot, 1);
+    if (D_800E0BA0.slots[slot_index] != NULL) {
+        func_15060F28(D_800E0BA0.slots[slot_index], 1);
     }
 
-    descriptor_index = func_15083E0C((arg0 + 0x10) & 0xFF);
-    object_entry = &D_800AB57C[arg1];
+    descriptor_index = func_15083E0C((slot_index + 0x10) & 0xFF);
     descriptor = D_800D20FC + descriptor_index * 0x30;
-    object_id = object_entry->object_id;
-    position_index = arg0;
+    object_id = D_800AB57C[entry_index].object_id;
+    position_index = slot_index;
     if (D_8008FDD4[0x2C] == 7) {
         position_index++;
     }
-    position_entry = &D_800AB940[position_index];
 
     descriptor[4] = object_id;
-    *(s16 *)(descriptor + 6) = position_entry->x;
-    *(s16 *)(descriptor + 8) = position_entry->y;
-    *(s16 *)(descriptor + 8) += object_entry->y_offset;
-    *(s16 *)(descriptor + 0xA) = position_entry->z;
-    descriptor[0xC] = position_entry->unk6;
+    *(s16 *)(descriptor + 6) = D_800AB940[position_index].x;
+    *(s16 *)(descriptor + 8) = D_800AB940[position_index].y;
+    *(s16 *)(descriptor + 8) += D_800AB57C[entry_index].y_offset;
+    *(s16 *)(descriptor + 0xA) = D_800AB940[position_index].z;
+    descriptor[0xC] = D_800AB940[position_index].unk6;
     if (object_id == 0x53) {
         descriptor[0xD] = 0x24;
     } else {
@@ -3861,19 +3856,19 @@ void func_151E7F60(s32 arg0, s32 arg1) {
     object_index = func_15082A44(descriptor, descriptor_index, 0, 0, 0);
     if (object_index != 0) {
         object = &D_800CC2D0[object_index - 1];
-        *slot = object;
+        D_800E0BA0.slots[slot_index] = object;
         object->unk5 = 7;
         object->unk2F8 |= 3;
-        object->xz_scale = object->y_scale = object_entry->scale;
+        object->xz_scale = object->y_scale = D_800AB57C[entry_index].scale;
 
         if ((object->id == 0) || (object->id == 0x80)) {
             object->unk31C = (struct126 *)allocate_memory(0x1C0, 1, 0, 0);
             bzero(object->unk31C, 0x1C0);
         }
         if (object_id == 0x3B) {
-            *(u8 *)&object->pad68 = arg0 + 1;
+            *(u8 *)&object->pad68 = slot_index + 1;
         }
-        func_15083384(object, (u8)object_entry->setup_id);
+        func_15083384(object, (u8)D_800AB57C[entry_index].setup_id);
         func_1505E650(object, 0xF, 1.0f, 0.0f, 0.0f, 0.0f, 0);
     }
 }

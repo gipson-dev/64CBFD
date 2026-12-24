@@ -1,5 +1,9 @@
 # Working Notes
 
+## Roster slot spawn - 2026-12-23
+
+[Note 3948](WORKING_NOTES/3948-game-roster-spawn-20261223.md) records a direct compiler match for func_151E7F60 and 24 guards removed. All 5,888 converted functions and the US ROM remain byte-exact.
+
 ## Corner and ring marker builder - 2026-12-23
 
 [Note 3947](WORKING_NOTES/3947-game-corner-ring-20261223.md) records the conversion of func_151CA6A0 using 16 scheduling guards. All 5,888 converted functions and the US ROM match retail. Remaining assembly includes 115 Game, 47 Init and one Debugger routine.
