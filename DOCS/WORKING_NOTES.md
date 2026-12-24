@@ -1,5 +1,9 @@
 # Working Notes
 
+## Remaining assembly boundaries - 2026-12-24
+
+[Note 3986](WORKING_NOTES/3986-assembly-boundaries-20261224.md) traces direct exits across the remaining assembly and records decisions for twelve Game entries.
+
 ## Scene sky setup - 2026-12-24
 
 [Note 3985](WORKING_NOTES/3985-game-sky-setup-20261224.md) records the conversion of func_15000AD0. All 5,915 converted functions and the US ROM match retail. Remaining assembly includes 88 Game, 47 Init and one Debugger routine.

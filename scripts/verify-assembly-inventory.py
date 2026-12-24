@@ -175,7 +175,118 @@ def verify_triangle_calls(sections):
     ), "segment-one setup changed before the object pass")
 
 
-def verify(callers=False):
+def transfers(pc, word):
+    """Return (kind, direct target, continuation) for MIPS III control transfers.
+
+    Continuations skip the delay instruction. A call may return even when the
+    callee is outside this image. No target is inferred for register transfers.
+    """
+    op, rs, rt = word >> 26, (word >> 21) & 31, (word >> 16) & 31
+    if op in (2, 3):
+        target = ((pc + 4) & 0xF0000000) | ((word & 0x3FFFFFF) << 2)
+        return ("jal", target, True) if op == 3 else ("jump", target, False)
+    if op == 0 and word & 63 in (8, 9):
+        if word & 63 == 9 and (word >> 11) & 31:
+            return "jalr", None, True
+        return ("return" if rs == 31 else f"jr-r{rs}"), None, False
+    if op == 0 and word & 63 in (12, 13):
+        return ("syscall" if word & 63 == 12 else "break"), None, False
+    if word == 0x42000018:
+        return "eret", None, False
+    if op in (4, 5, 6, 7, 20, 21, 22, 23) or (
+            op == 1 and rt in (0, 1, 2, 3, 16, 17, 18, 19)) or (
+            op in (16, 17, 18) and rs == 8):
+        target = pc + 4 + 4 * ((word & 65535) - ((word & 32768) << 1))
+        if op == 1 and rt >= 16:
+            return "link", target, True
+        if (op in (4, 20) and rs == rt) or (op in (6, 22) and not rs) or (
+                op == 1 and rt in (1, 3) and not rs):
+            return "branch", target, False
+        if (op in (5, 21) and rs == rt) or (op in (7, 23) and not rs) or (
+                op == 1 and rt in (0, 2) and not rs):
+            return "never", None, True
+        return "branch", target, True
+    return None
+
+
+def assembly_boundaries(rows, current, sections):
+    """Scan aligned references and walk each live assembly entry independently."""
+    live = {r["symbol"]: r for r in rows if current[r["symbol"]]["language"] == "asm"}
+    owners = {}
+    for key, row in live.items():
+        base = int(row["address"], 16)
+        for pc in range(base, base + int(row["bytes"]), 4):
+            require(pc not in owners, f"overlapping slot at {pc:08X}")
+            owners[pc] = key
+    incoming = defaultdict(set)
+    for section in (".game", ".init", ".debugger"):
+        base, data = sections[section]
+        for i, (word,) in enumerate(struct.iter_unpack(">I", data)):
+            pc = base + 4 * i
+            flow = transfers(pc, word)
+            if flow and flow[1] in owners and owners.get(pc) != owners[flow[1]]:
+                incoming[owners[flow[1]]].add((pc, flow[0], flow[1]))
+    results = []
+    for key, row in live.items():
+        start = int(row["address"], 16)
+        limit = start + int(row["bytes"])
+        base, data = sections["." + row["section"]]
+        work = [start]
+        visited, exits, indirect, returns = set(), set(), set(), set()
+        while work:
+            pc = work.pop()
+            if pc in visited:
+                continue
+            visited.add(pc)
+            word, = struct.unpack_from(">I", data, pc - base)
+            flow = transfers(pc, word)
+            if flow:
+                kind, target, resume = flow
+                if kind in ("syscall", "break", "eret"):
+                    indirect.add((pc, kind))
+                    continue
+                annulled = kind == "never" and (
+                    word >> 26 in (21, 23) or (word >> 26 == 1 and (word >> 16) & 31 == 2))
+                if pc + 4 >= limit and not annulled:
+                    exits.add((pc, "delay", pc + 4))
+                if kind == "return":
+                    returns.add(pc)
+                elif kind.startswith("jr-"):
+                    indirect.add((pc, kind))
+                if target is not None:
+                    if start <= target < limit:
+                        work.append(target)
+                    elif kind not in ("jal", "link"):
+                        exits.add((pc, kind, target))
+                if not resume:
+                    continue
+            following = pc + (8 if flow else 4)
+            if following < limit:
+                work.append(following)
+            else:
+                exits.add((pc, "resume" if flow else "fallthrough", following))
+        for edge in exits:
+            if edge[2] in owners:
+                incoming[owners[edge[2]]].add(edge)
+        results.append((key, row["classification"], start, incoming[key], exits, indirect, returns))
+    return results
+
+
+def show_boundaries(rows, current, sections):
+    """Print one tab-separated line per remaining slot, including isolated leaves."""
+    print("symbol\toriginal_class\tentry_calls\tother_inbound\tdirect_exits\tregister_or_trap_exits\tra_sites")
+
+    def edges(values):
+        return ",".join(f"{pc:08X}:{kind}:{target:08X}" for pc, kind, target in sorted(values)) or "-"
+
+    for key, group, start, incoming, exits, indirect, returns in assembly_boundaries(rows, current, sections):
+        calls = {edge for edge in incoming if edge[1] in ("jal", "link") and edge[2] == start}
+        print(key, group, len(calls), edges(incoming - calls), edges(exits),
+              ",".join(f"{pc:08X}:{kind}" for pc, kind in sorted(indirect)) or "-",
+              len(returns), sep="\t")
+
+
+def verify(callers=False, boundaries=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
     rows = list(csv.DictReader(snapshot.decode().splitlines(), delimiter="\t"))
@@ -222,6 +333,8 @@ def verify(callers=False):
         if current[key]["language"] == "asm":
             print(f"Hold {key} for {reason}")
     refs = data_references(candidates, current, sections[".game_data"], reference)
+    if boundaries:
+        show_boundaries(rows, current, sections)
     if callers:
         show_callers(candidates, current, sections[".game"], refs)
 
@@ -229,4 +342,7 @@ def verify(callers=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--callers", action="store_true", help="show direct JAL sites and aligned Game data references by frame size")
-    verify(parser.parse_args().callers)
+    parser.add_argument("--boundaries", action="store_true",
+                        help="trace direct exits from assembly entries and screen aligned inbound references")
+    args = parser.parse_args()
+    verify(args.callers, args.boundaries)
