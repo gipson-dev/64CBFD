@@ -50,7 +50,7 @@ void func_150BDB70(struct127 *actor) {
     if (D_800BE616) {
         actor->pad66 &= ~0x20;
     }
-    /* Controller IDs enjoint the player index plus 100. */
+    /* Controller IDs encode the player index plus 100. */
     if (actor->unk13C) {
         controller = &D_800CC2D0[actor->unk13C - 100];
         if (controller->camera) {
