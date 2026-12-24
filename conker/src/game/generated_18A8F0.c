@@ -902,7 +902,16 @@ void func_1515F850(u8 *actor, u8 *settings) {
     func_1515D4D4(color[0], color[1], color[2], 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/game_18A8F0/func_1515FB70.s")
+/* Retail only probes these fields. The short circuit keeps IDO's sign
+ * branch even though both paths return without updating either record. */
+void func_1515FB70(u8 *actor, u8 *settings) {
+    if (actor[0x3B] == 1) {
+        s32 value = *(const volatile s32 *)(settings + 0x1C);
+        if (value >= 0 && value != 0) {
+            return;
+        }
+    }
+}
 
 void func_1515FB94(u8 *arg0, s32 arg1) {
     func_1505D024((struct127 *)arg0, 0x6002D, *(u16 *) (arg0 + 0x7A), -1);
