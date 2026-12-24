@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Direct Game matches for motion, angle lookup and argument forwarding - 2026-12-24
+
+[Note 4121](WORKING_NOTES/4121-game-motion-angle-forward-20261224.md) removes 37 guards. The count is now 4,336 of 5,919 C functions without retail word guards (73.26%), leaving 104 to reach 75%. The US ROM matches.
+
 ## Five direct Game matches for effects, dependencies and sound - 2026-12-24
 
 [Note 4120](WORKING_NOTES/4120-game-effects-guards-20261224.md) removes 59 guards. The count is now 4,333 of 5,919 C functions without retail word guards (73.20%), leaving 107 to reach 75%. The US ROM matches.

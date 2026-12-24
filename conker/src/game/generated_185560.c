@@ -159,8 +159,9 @@ s32 func_151580B0(data, entryCount, extra, alternate, bytes, mode, parameter) s3
     return (s32)record;
 }
 
-void func_151581D8(s32 arg0, u8 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    func_151580B0(arg0, 0, 0, arg1, arg2, arg3, arg4);
+void func_151581D8(s32 data, u8 alternate, s32 bytes, u8 mode, s32 parameter) {
+    u32 alternateFlag = alternate;
+    func_151580B0(data, 0, 0, alternateFlag, bytes, mode, parameter);
 }
 
 /* Expiry skips dispatch. A zero callback result also releases this record. */

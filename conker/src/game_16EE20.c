@@ -463,17 +463,17 @@ void func_15142314(u8 *matrix, s32 index, f32 *output) {
         output[2] = *(f32 *)(selected + 0x38);
     }
 }
-f32 func_151423D8(u8 arg0) {
+f32 func_151423D8(u8 angle) {
     s32 idx;
-    s32 quadrant;
+    u8 quadrant;
 
-    if (arg0 & 0x40) {
-        idx = 0x40 - (arg0 & 0x3F);
+    if (angle & 0x40) {
+        idx = 0x40 - (angle & 0x3F);
     } else {
-        idx = arg0 & 0x3F;
+        idx = angle & 0x3F;
     }
 
-    quadrant = arg0 & 0xC0;
+    quadrant = angle & 0xC0;
     if ((quadrant == 0) || (quadrant == 0xC0)) {
         return D_8009A220[idx];
     }

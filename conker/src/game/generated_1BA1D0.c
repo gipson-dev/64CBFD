@@ -1281,7 +1281,8 @@ typedef struct {
 } DualPointMotion1BA1D0;
 
 /* Damp planar velocity and advance both points by the same displacement. */
-s32 func_1518F058(DualPointMotion1BA1D0 *motion) {
+s32 func_1518F058(DualPointMotion1BA1D0 *pair) {
+    DualPointMotion1BA1D0 *motion = pair;
     f32 damping = motion->damping;
     f32 step;
     f32 dx, dy, dz;
