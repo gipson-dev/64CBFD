@@ -1,5 +1,9 @@
 # Working Notes
 
+## DADB0 vector checks - 2026-12-24
+
+[Note 4019](WORKING_NOTES/4019-game-dadb0-vectors-20261224.md) compares the retail vector helpers with two IDO builds. The 96-byte candidate passed the arithmetic cases but introduced a 16-byte stack adjustment. Both routines remain in assembly.
+
 ## Interior assembly paths - 2026-12-24
 
 [Note 4018](WORKING_NOTES/4018-assembly-interior-paths-20261224.md) traces 41 interior destinations and adds seven Init calls to the vector helper review. All 541 original slots passed verification.
