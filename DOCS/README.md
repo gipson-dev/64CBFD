@@ -1,5 +1,9 @@
 # Documentation
 
+## Vehicle steering and turret aiming - 2026-12-24
+
+[Note 3984](WORKING_NOTES/3984-game-vehicle-turret-20261224.md) records the conversion of func_150ED748. All 5,914 converted functions and the US ROM match retail. Remaining assembly includes 89 Game, 47 Init and one Debugger routine.
+
 ## Material impact effects - 2026-12-24
 
 [Note 3983](WORKING_NOTES/3983-game-material-impact-20261224.md) records the conversion of func_151D3480. All 5,913 converted functions and the US ROM match retail. Remaining assembly includes 90 Game, 47 Init and one Debugger routine.
