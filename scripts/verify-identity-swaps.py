@@ -1,4 +1,4 @@
-"""Check the eight owner identity handlers against their US slots and record layouts."""
+"""Check the thirteen owner identity handlers against their US slots and record layouts."""
 import csv
 import itertools
 from pathlib import Path
@@ -16,6 +16,7 @@ from tools.experiments.game_remaining_donor_candidates import compile_owner
 from tools.experiments.game_owner_radial_height_match import elf_slot_offset
 from tools.experiments.game_path_heading_turn_roles import bound_blob
 from tools.check_actor_ring_proximity_151987cc_pool import verify as verify_pool
+from tools.check_framebuffer_bounds_150ce200_pool import verify as verify_bounds
 from tools.pad_generated_object import parse_object
 from tools.tests.test_game_projected_packet_draw import native_command
 from tools.tests.test_game_row_destination_fill import START
@@ -23,6 +24,11 @@ from tools.tests.test_game_row_destination_fill import START
 GAME = ROOT / 'conker'
 # Unit, entry, table slot, raw words, slot bytes, release commands
 HANDLERS = [
+    ('FB600', 0x150CE694, 2, 43, 172, (0,)),
+    ('1028F0', 0x150D6E60, 8, 43, 172, (0,)),
+    ('11C2B0', 0x150F088C, 10, 43, 172, (0,)),
+    ('1BFDD0', 0x15193234, 16, 43, 172, (0,)),
+    ('1BFDD0', 0x151932E0, 22, 43, 176, (0,)),
     ('1CA420', 0x1519E570, 2, 43, 172, (0,)),
     ('1D0840', 0x151A4D88, 1, 43, 172, (0,)),
     ('1D6E80', 0x151ABD54, 9, 43, 172, (0,)),
@@ -34,11 +40,22 @@ HANDLERS = [
 ]
 
 
+# Dispatcher, extent, registry VA and ROM offsets, length, selector and link offsets
+EMBEDDED = {
+    0x150CE694: (0x15160090, 72, 0x8008B0E4, 0x22FBA4, 3, 0x14, 0x18),
+    0x150D6E60: (0x15131C2C, 88, 0x80089878, 0x22E338, 14, 0x75, 0xA8),
+    0x150F088C: (0x151416E8, 220, 0x8008A02C, 0x22EAEC, 18, 0x168, 0x170),
+}
+
+
 def guest(rom, elf, entry, code, slot, releases):
     bound = len(releases) == 3
     parent, length, table, start, count = (
         (0x15147D1C, 72, 0x8008A390, 0x22EE50, 20) if bound else
         (0x15149434, 92, 0x8008A8D8, 0x22F398, 74))
+    selector, word = 0x13, 0x100 if bound else 0x28
+    if entry in EMBEDDED:
+        parent, length, table, start, count, selector, word = EMBEDDED[entry]
     helper = 0x151993B4 if entry == 0x15198054 else 0x1516972C
     data, packet, stack, end = 0x300000, 0x300200, 0x301800, 0x301000
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_MIPS32 | UC_MODE_BIG_ENDIAN)
@@ -55,16 +72,20 @@ def guest(rom, elf, entry, code, slot, releases):
     assert struct.pack('>I', 0x0C000000 | ((entry >> 2) & 0x3FFFFFF)) not in rom
     for cmd, match in itertools.product(range(256), range(4)):
         buf = bytearray(range(256))*3
-        word = 0x100 if bound else 0x28
         if bound:
             struct.pack_into('>I', buf, 0x20, slot)
             struct.pack_into('>I', buf, 0x98, data+word)
         else:
-            buf[0x13] = slot
+            buf[selector] = slot
+        if entry == 0x150D6E60:
+            struct.pack_into('>I', buf, 0x68, 0x4000)
         first = 0x80000000 if match & 1 else 1
         second = 0x80000000 if match & 2 else 2
         struct.pack_into('>IB', buf, word, 0x80000000, 0x80)
         struct.pack_into('>IIBB', buf, 512, first, second, 0, 255)
+        post = entry == 0x150F088C and cmd in (0x22, 0x24, 0x25) and match == 0
+        if post:
+            buf[512] = slot
         cpu.mem_write(data, bytes(buf))
         for register, value in [(reg.UC_MIPS_REG_A0, data), (reg.UC_MIPS_REG_A1, packet),
                                 (reg.UC_MIPS_REG_A2, cmd | 0xAB000000),
@@ -73,7 +94,9 @@ def guest(rom, elf, entry, code, slot, releases):
         if cmd == 45 and match:
             struct.pack_into('>IB', buf, word, second if match & 1 else first, 255 if match & 1 else 0)
         # The release layout uses byte 4 of the packet as the identity.
-        stop = helper if cmd in releases and match else end
+        if post and cmd != 0x22:
+            buf[0x169] = 255 if cmd == 0x24 else 2
+        stop = helper if (cmd in releases and match) or (post and cmd == 0x22) else end
         cpu.emu_start(parent, stop, count=100)
         assert cpu.reg_read(reg.UC_MIPS_REG_PC) == stop, (entry, cmd, match)
         if stop == helper:
@@ -133,15 +156,18 @@ void func_1516972C(void *p) { ++calls; }
 void func_151993B4(void *p) { ++calls; }
 """
     payload = ('PayloadOwnerLink', 'PayloadOwnerLinkEvent')
-    types = {'1CA420': payload, '1D0840': payload, '1D6E80': payload, '1FA770': (),
+    embedded = ('EmbeddedOwnerLink', 'OwnerLinkEvent')
+    types = {'FB600': embedded, '1028F0': embedded, '11C2B0': embedded, '1BFDD0': embedded,
+             '1CA420': payload, '1D0840': payload, '1D6E80': payload, '1FA770': (),
              'FC5F0': ('LinkStateFC5F0', 'LinkSwap'), 'E2880': ('OwnerReference', 'LinkSwap'),
              '1C2C60': ('BoundObjectReference', 'ReferenceSwap')}
     for typ in types[key]:
         end = source.index('} ' + typ + ';')
         definitions += source[source.rindex('typedef struct', 0, end):end+len(typ)+3] + '\n'
     unit, exe = tmp / 'native.c', tmp / 'native'
-    harness = HARNESS.replace('FUNCTION', name).replace('WORD', '256' if key == '1C2C60' else '40')
-    harness = harness.replace('PACKET', '(u8 *)packet' if key == 'FC5F0' else '(s32)packet')
+    word = EMBEDDED[int(name[5:], 16)][-1] if int(name[5:], 16) in EMBEDDED else (256 if key == '1C2C60' else 40)
+    harness = HARNESS.replace('FUNCTION', name).replace('WORD', str(word))
+    harness = harness.replace('PACKET', '(u8 *)packet' if key in ('FC5F0', '11C2B0') else '(s32)packet')
     harness = harness.replace('RELEASES', ' || '.join(f'command == {c}' for c in releases))
     unit.write_text(definitions + body + harness + START.replace(
         'void _start', '__attribute__((force_align_arg_pointer)) void _start'))
@@ -160,6 +186,8 @@ def verify(tmp):
         name = f'func_{entry:X}'
         assert name not in guards
         obj, _ = compile_owner(ROOT, tmp, source, name)
+        if key == 'FB600':
+            assert verify_bounds(obj)['verified']
         if key == '1C2C60':
             assert verify_pool(obj, GAME / 'game_flamethrower_15198570_owner.json')['verified']
         text, symbols, refs = parse_object(obj)

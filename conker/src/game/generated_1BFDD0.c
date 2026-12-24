@@ -214,12 +214,13 @@ void func_15193234(struct260 *owner, s32 eventAddress, u8 command) {
     OwnerLinkEvent *event = (OwnerLinkEvent *)eventAddress;
 
     if (command == 0x2D) {
-        u8 *current = link->owner;
-        if (current == event->before) {
+        u8 *before;
+
+        if (link->owner == (before = event->before)) {
             link->owner = event->after;
             link->identity = event->after_identity;
-        } else if (current == event->after) {
-            link->owner = event->before;
+        } else if (link->owner == event->after) {
+            link->owner = before;
             link->identity = event->before_identity;
         }
     } else if (command == 0) {
@@ -236,12 +237,13 @@ void func_151932E0(struct260 *owner, s32 eventAddress, u8 command) {
     OwnerLinkEvent *event = (OwnerLinkEvent *)eventAddress;
 
     if (command == 0x2D) {
-        u8 *current = link->owner;
-        if (current == event->before) {
+        u8 *before;
+
+        if (link->owner == (before = event->before)) {
             link->owner = event->after;
             link->identity = event->after_identity;
-        } else if (current == event->after) {
-            link->owner = event->before;
+        } else if (link->owner == event->after) {
+            link->owner = before;
             link->identity = event->before_identity;
         }
     } else if (command == 0) {

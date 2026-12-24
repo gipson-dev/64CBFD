@@ -940,12 +940,13 @@ void func_150F088C(u8 *owner, u8 *eventBytes, u8 command) {
             func_1516972C((struct102 *)owner);
         }
     } else if (command == 0x2D) {
-        u8 *current = link->owner;
-        if (current == event->before) {
+        u8 *before;
+
+        if (link->owner == (before = event->before)) {
             link->owner = event->after;
             link->identity = event->after_identity;
-        } else if (current == event->after) {
-            link->owner = event->before;
+        } else if (link->owner == event->after) {
+            link->owner = before;
             link->identity = event->before_identity;
         }
     }
