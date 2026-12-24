@@ -100,28 +100,27 @@ Gfx *func_151E84B0(Gfx *commands) {
     return result;
 }
 
-Gfx *func_151E8620(Gfx *value) {
+Gfx *func_151E8620(Gfx *cursor) {
     s32 mode;
     Gfx *original;
     Gfx *(*callback)(Gfx *);
     s32 overflow;
 
     mode = D_800E0B94;
-    callback = D_8008FFC0[mode];
-    original = value;
+    original = cursor;
     D_8003C8E0 = 0x09000000;
+    callback = D_8008FFC0[mode];
     if (callback != NULL) {
-        value = callback(value);
-        mode = D_800E0B94;
+        cursor = callback(cursor);
     }
 
-    if (mode != 0) {
+    if (D_800E0B94 != 0) {
         D_80090058 = 0;
         D_800E0C78 = 0;
     }
 
     D_8003C8E0 = 0;
-    if (D_800BEBA4 < (value - D_800BE9C8[D_800BE9C0])) {
+    if (D_800BEBA4 < (cursor - D_800BE9C8[D_800BE9C0])) {
         overflow = 1;
     } else {
         overflow = 0;
@@ -129,7 +128,7 @@ Gfx *func_151E8620(Gfx *value) {
     if (overflow != 0) {
         return original;
     }
-    return value;
+    return cursor;
 }
 
 Gfx *func_151E86E4(Gfx *display_list, s32 ulx, s32 uly, s32 lrx, s32 lry,

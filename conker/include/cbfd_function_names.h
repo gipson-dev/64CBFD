@@ -31,4 +31,8 @@
 #define func_15193390 initializeSeedSprite
 #define func_15023BB0 findNextFilteredSequenceEvent
 
+#define func_1509D08C checkResourceRowDependencies
+#define func_15133A50 resetRecordWithOffset
+#define func_151E8620 dispatchBoundedDisplayList
+
 #endif

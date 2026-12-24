@@ -1,5 +1,9 @@
 # Working Notes
 
+## Resource dependency checks, record reset and bounded display lists - 2026-12-24
+
+[Note 4125](WORKING_NOTES/4125-resource-record-display-20261224.md) removes 35 guards. The count is now 4,354 of 5,919 C functions without retail word guards (73.56%), leaving 86 to reach 75%. The US ROM matches.
+
 ## Animation frame, paired masks, seed sprite and sequence search - 2026-12-24
 
 [Note 4124](WORKING_NOTES/4124-animation-mask-sprite-sequence-20261224.md) removes 50 guards. The count is now 4,351 of 5,919 C functions without retail word guards (73.51%), leaving 89 to reach 75%. The US ROM matches.

@@ -1208,15 +1208,6 @@ generated_C1D70,func_15096934,0x018,0x24820008,0x24840008,-,-,Advance the displa
 generated_C1D70,func_15096934,0x01C,0xA0200000,0x3C010000,R_MIPS_LO16:D_800D2DAB,R_MIPS_HI16:D_800D2DAB,Move the state-byte high half after the cursor update,
 generated_C1D70,func_15096934,0x020,0x03E00008,0xA0200000,-,R_MIPS_LO16:D_800D2DAB,Clear the state byte before returning,0x00801025
 generated_C1D70,func_15096934,0x024,0x00000000,0x03E00008,-,-,Return after copying the advanced cursor,0x00000000
-generated_15F680,func_15133A50,0x000,0x44801000,0x44800000,-,-,Keep the shared zero value in f0,
-generated_15F680,func_15133A50,0x018,0xE4820044,0xE4800044,-,-,Clear field 0x44 from f0,
-generated_15F680,func_15133A50,0x01C,0xE4820048,0xE4800048,-,-,Clear field 0x48 from f0,
-generated_15F680,func_15133A50,0x020,0x46062000,0x46062200,-,-,Keep the pending sum in f8,
-generated_15F680,func_15133A50,0x024,0xE482004C,0xE480004C,-,-,Clear field 0x4C from f0,
-generated_15F680,func_15133A50,0x028,0xE4820050,0xE4800050,-,-,Clear field 0x50 from f0,
-generated_15F680,func_15133A50,0x02C,0xE4820054,0xE4800054,-,-,Clear field 0x54 from f0,
-generated_15F680,func_15133A50,0x030,0xE480003C,0xE488003C,-,-,Store the pending sum from f8,
-generated_15F680,func_15133A50,0x034,0xE4820058,0xE4800058,-,-,Clear field 0x58 from f0,
 game_981E0,func_1506D6B4,0x01C,0x46040032,0x46002032,-,-,Preserve retail's commutative floating comparison operand order,,,false
 game_981E0,func_1506D6B4,0x070,0x8C790000,0x8C680000,-,-,Load the packed state through retail's t0 lifetime,,,false
 game_981E0,func_1506D6B4,0x074,0x0002C600,0x0002CE00,-,-,Shift the selected state through retail's t9 lifetime,,,false
@@ -1831,20 +1822,6 @@ game_16EE20,func_1514563C,0x0F8,0xE4E80008,0xE4EA0008,-,-,Store the Z result fro
 game_16EE20,func_1514563C,0x100,0x27BD0028,0x27BD0020,-,-,Restore retail's 32-byte leaf frame,,,false
 generated_215960,func_151E84B0,0x000,0x27BDFFD8,0x27BDFFE0,-,-,Restore retail's 32-byte frame after retaining the original local-slot gap,,,false
 generated_215960,func_151E84B0,0x164,0x27BD0028,0x27BD0020,-,-,Restore retail's 32-byte frame in the epilogue,,,false
-generated_215960,func_151E8620,0x010,0x3C020000,0x3C050000,R_MIPS_HI16:D_8008FFC0,R_MIPS_HI16:D_8008FFC0,Keep the mode callback in retail's a1 lifetime,,,false
-generated_215960,func_151E8620,0x014,0x3C0F0900,0x3C0E0900,-,-,Materialize the active marker through retail's t6 temporary,,,false
-generated_215960,func_151E8620,0x018,0x00037080,0x00037880,-,-,Scale the mode index through retail's t7 temporary,,,false
-generated_215960,func_151E8620,0x01C,0x004E1021,0x00AF2821,-,-,Index the callback table through retail's a1 lifetime,,,false
-generated_215960,func_151E8620,0x020,0x8C420000,0x8CA50000,R_MIPS_LO16:D_8008FFC0,R_MIPS_LO16:D_8008FFC0,Load the callback through retail's a1 lifetime,,,false
-generated_215960,func_151E8620,0x028,0x00802825,0x00803025,-,-,Retain the original display-list pointer in a2,,,false
-generated_215960,func_151E8620,0x02C,0x10400007,0x10A00007,-,-,Test the callback through retail's a1 lifetime,,,false
-generated_215960,func_151E8620,0x030,0xAC2F0000,0xAC2E0000,R_MIPS_LO16:D_8003C8E0,R_MIPS_LO16:D_8003C8E0,Store the active marker from retail's t6 temporary,,,false
-generated_215960,func_151E8620,0x034,0x0040F809,0x00A0F809,-,-,Dispatch through retail's a1 callback lifetime,,,false
-generated_215960,func_151E8620,0x038,0xAFA50018,0xAFA60018,-,-,Spill the original pointer from retail's a2 lifetime,,,false
-generated_215960,func_151E8620,0x040,0x8FA50018,0x90630000,-,R_MIPS_LO16:D_800E0B94,Reload the mode before restoring the original pointer,,,false
-generated_215960,func_151E8620,0x044,0x00402025,0x8FA60018,-,-,Restore the original pointer through retail's a2 lifetime,,,false
-generated_215960,func_151E8620,0x048,0x90630000,0x00402025,R_MIPS_LO16:D_800E0B94,-,Move the callback result after the mode and pointer reloads,,,false
-generated_215960,func_151E8620,0x0B4,0x00A01025,0x00C01025,-,-,Return the original pointer through retail's a2 lifetime on overflow,,,false
 generated_215960,func_151E86E4,0x048,0xC4220000,0xC42C0000,R_MIPS_LO16:D_8008FE20,R_MIPS_LO16:D_8008FE20,Keep the vertical display scale in retail's f12 lifetime,,,false
 generated_215960,func_151E86E4,0x07C,0x46028482,0x460C8482,-,-,Multiply the upper Y coordinate through retail's f12 scale lifetime,,,false
 generated_215960,func_151E86E4,0x094,0x46024282,0x460C4282,-,-,Multiply the lower Y coordinate through retail's f12 scale lifetime,,,false
@@ -24443,18 +24420,6 @@ generated_1F4650,func_151C95D8,0x020,0x8FB80020,0x8FB00020,-,-,Normalize cleanup
 generated_1F4650,func_151C95D8,0x040,0x8FB80020,0x8FB00020,-,-,Normalize cleanup callback owner reload register allocation,,,false
 generated_1F4650,func_151C95D8,0x044,0x8F040144,0x8E040144,-,-,Normalize cleanup callback owner reload register allocation,,,false
 generated_1F4650,func_151C95D8,0x048,0x27100110,0x26100110,-,-,Normalize cleanup callback owner reload register allocation,,,false
-generated_C9EC0,func_1509D08C,0x014,0x01E21821,0x004F1821,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x094,0x8C82000C,0x8C83000C,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x098,0x00001825,0x00001025,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x09C,0x50400013,0x50600013,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0B0,0x240F0001,0x240C0001,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0B4,0x24630001,0x24420001,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0B8,0x000458C3,0x000470C3,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0BC,0x01666021,0x00CE7821,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0C0,0x918D0000,0x91F80000,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0C4,0x308E0007,0x308B0007,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0C8,0x01CFC004,0x016C6804,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
-generated_C9EC0,func_1509D08C,0x0D4,0x0062082B,0x0043082B,-,-,Normalize dependency status address operand order and closed loop register allocation,,,false
 generated_20AE20,func_151E2404,0x004,0x3C030000,0x3C040000,R_MIPS_HI16:D_800E0BE0,R_MIPS_HI16:D_800E0BE0,Normalize complete menu source/index a0-v1 allocation cycle,,,false
 generated_20AE20,func_151E2404,0x008,0x24630000,0x24840000,R_MIPS_LO16:D_800E0BE0,R_MIPS_LO16:D_800E0BE0,Normalize complete menu source/index a0-v1 allocation cycle,,,false
 generated_20AE20,func_151E2404,0x01C,0x3C040000,0x3C030000,R_MIPS_HI16:D_800AB690,R_MIPS_HI16:D_800AB690,Normalize complete menu source/index a0-v1 allocation cycle,,,false

@@ -252,14 +252,13 @@ void func_1509D054(void) {
     }
 }
 
-s32 func_1509D08C(s32 arg0, s32 index, s32 *first, s32 *second) {
+s32 func_1509D08C(s32 unused, s32 index, s32 *first, s32 *second) {
     u8 *base = D_800D2FB0;
-    u8 *entry = base + index * 8;
+    u8 *entry = (u8 *)((u32)base + (u32)index * 8);
     u8 *record;
     s16 *dependency;
     u32 count;
     u32 position;
-    s32 resource;
 
     if (base == NULL) {
         if (first != NULL) {
@@ -291,14 +290,13 @@ s32 func_1509D08C(s32 arg0, s32 index, s32 *first, s32 *second) {
         record = *(u8 **)(entry + 8);
     }
 
-    count = *(u32 *)(record + 0xC);
     position = 0;
+    count = *(u32 *)(record + 0xC);
     if (count != 0) {
         dependency = *(s16 **)(record + 8);
         do {
-            resource = *dependency;
             position++;
-            if ((D_800D2E4C[resource >> 3] & (1 << (resource & 7))) == 0) {
+            if ((D_800D2E4C[*dependency >> 3] & (1 << (*dependency & 7))) == 0) {
                 return 0;
             }
             dependency++;
