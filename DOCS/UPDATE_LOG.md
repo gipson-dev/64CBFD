@@ -1,5 +1,9 @@
 # Update Log
 
+## Particle constructor store order - 2026-12-24
+
+[Note 4097](WORKING_NOTES/4097-particle-constructor-20261224.md) records the natural match of func_150B3F5C and removal of its 99 guard rows. Guard-free C reached 4,286 of 5,916 (72.45%). All 5,916 linked C slots and the complete US ROM match.
+
 ## Final effect preset alignment - 2026-12-24
 
 [Note 4096](WORKING_NOTES/4096-effect-alignment-20261224.md) records the removal of the alignment insertion from func_151DC484. Guard-free C reached 4,285 of 5,916 (72.43%). All 5,916 linked C slots and the complete US ROM match.

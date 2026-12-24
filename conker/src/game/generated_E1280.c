@@ -79,11 +79,11 @@ u8 *func_150B3F5C(f32 *source, ParticlePosition150B3F5C *position, s16 count) {
     u8 *created;
 
     memcpy(local.payload.source, source, 0x40);
+    local.payload.zero0 = 0.0f;
     local.request.count = count;
     local.payload.flag0 = 0;
     local.request.flags = 2;
     local.request.lifetime = 500;
-    local.payload.zero0 = 0.0f;
     local.payload.second = source[6] + source[5];
     local.payload.flag1 = 0;
     local.payload.zero1 = 0.0f;
