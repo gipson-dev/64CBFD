@@ -1297,9 +1297,8 @@ void func_1506DBD4(void) {
 void func_1506DC10(void) {
     s32 value;
     s32 random;
-    f32 floor = D_800D154C->unk118;
 
-    if (((floor - 60.0f) < D_800D154C->y_position) || (D_80099D50 == floor)) {
+    if (((D_800D154C->unk118 - 60.0f) < D_800D154C->y_position) || (D_80099D50 == D_800D154C->unk118)) {
         random = func_150ADA20() & 3;
         if (random >= 2) {
             value = random + 0x612;

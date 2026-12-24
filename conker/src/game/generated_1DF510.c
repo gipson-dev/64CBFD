@@ -169,9 +169,9 @@ void func_151B2348(u8 *actor) {
     struct { OwnerLinkPacket2348 packet; OwnerLinkRequest2348 request; } work;
     u8 *created;
 
-    work.packet.route = 2;
     work.packet.actor = actor;
     work.packet.first.owner = second;
+    work.packet.route = 2;
     work.packet.first.code = second[0x3B];
     work.packet.first.kind = 5;
     work.packet.first.offset = D_800AA350;

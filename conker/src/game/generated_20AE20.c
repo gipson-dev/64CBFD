@@ -2792,12 +2792,10 @@ s32 func_151E5F64(s32 arg0) {
 
 s32 func_151E5FAC(void) {
     if (D_800E0BEB != 0) {
-        s8 temp_v1 = D_8008FD8C;
-
-        if (temp_v1 >= 5) {
+        if (D_8008FD8C >= 5) {
             return D_8008FD90;
         }
-        return temp_v1;
+        return D_8008FD8C;
     }
     return D_8008FD90;
 }

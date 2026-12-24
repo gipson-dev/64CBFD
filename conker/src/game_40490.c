@@ -539,7 +539,6 @@ s32 func_15013C38(u8 *record) {
 s32 func_15013D38(u8 *arg0) {
     struct17 tmp;
     s32 storedValue;
-    s32 value;
 
     arg0[0x16] |= 4;
     tmp.unk0 = *(s16 *)(arg0 + 0);
@@ -547,9 +546,8 @@ s32 func_15013D38(u8 *arg0) {
     tmp.unk8 = *(s16 *)(arg0 + 4);
 
     storedValue = *(s32 *)(arg0 + 0x18);
-    value = storedValue != 0 ? storedValue : 1;
 
-    func_151BE850(&tmp, *(f32 *)(arg0 + 0x10), value, arg0[0x1F], 1, 0xFF, 1);
+    func_151BE850(&tmp, *(f32 *)(arg0 + 0x10), storedValue != 0 ? storedValue : 1, arg0[0x1F], 1, 0xFF, 1);
     return 1;
 }
 

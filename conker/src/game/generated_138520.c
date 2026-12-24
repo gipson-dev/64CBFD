@@ -370,10 +370,10 @@ VertexScroll1510C8A8 *func_1510C4AC(s32 id, s32 mode, s32 step, s32 radius) {
     /* Retail publishes the record before looking up either run. Absent runs
      * leave the corresponding count and start bytes untouched. */
     D_800D9E60[D_800D9E64++] = scroll;
+    scroll->mode = mode;
     scroll->first = NULL;
     scroll->second = NULL;
     scroll->phase = 0;
-    scroll->mode = mode;
     scroll->step = step;
     scroll->radius = radius;
     count = func_1510BF60(D_800B0E00, id, &vertices, 0);

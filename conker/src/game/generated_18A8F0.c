@@ -579,10 +579,10 @@ u8 *func_1515EB84(s32 x, s32 y, s32 z, s32 mask, LinkedNode *node) {
     struct127 query;
     u8 *record;
 
+    query.x_position = x;
     query.y_position = y;
     query.unk180 = y;
     query.old_y_position = y;
-    query.x_position = x;
     query.old_x_position = x;
     query.z_position = z;
     query.old_z_position = z;

@@ -300,10 +300,10 @@ Vtx *func_150DB714(PointerQuadOwner150DB714 *owner, s16 view) {
     } else {
         return NULL;
     }
+    inputs = &owner->inputs;
     phase = (s32)(*owner->inputs.angle * D_800A0BF0);
     axisFirst = func_151423D8((u8)phase);
     axisSecond = func_151423D8((u8)((u32)phase - 64));
-    inputs = &owner->inputs;
     horizontal = *inputs->halfWidth * axisFirst;
     depth = -*inputs->halfWidth * axisSecond;
     cursor[0].v.ob[0] = (s32)(inputs->position[0] + horizontal);

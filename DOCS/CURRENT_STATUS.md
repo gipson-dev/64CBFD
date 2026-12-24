@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Nine direct Game matches - 2026-12-24
+
+[Note 4117](WORKING_NOTES/4117-game-guard-batch-2-20261224.md) removes 86 guards. The count is now 4,316 of 5,919 C functions without retail word guards (72.92%), with 124 remaining to reach 75%. The complete US ROM matches.
+
 ## Seven direct Game matches - 2026-12-24
 
 [Note 4116](WORKING_NOTES/4116-game-guard-batch-20261224.md) removes 42 retail word guards. The guard-free count is 4,307 of 5,919 (72.77%), with 133 remaining to reach 75%. The US ROM is byte-identical.

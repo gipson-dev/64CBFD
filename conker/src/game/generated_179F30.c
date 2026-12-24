@@ -1127,9 +1127,9 @@ GameListNode *func_1514EBA4(s32 arg0, s16 arg1, s32 arg2) {
         return NULL;
     }
 
+    node->unk10 = arg0;
     node->next = NULL;
     node->prev = NULL;
-    node->unk10 = arg0;
     node->unk1C = arg1;
     return node;
 }

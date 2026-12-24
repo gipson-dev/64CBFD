@@ -1377,18 +1377,6 @@ game_161520,func_151355B8,0x07C,0x8C820010,0x8C8D0010,-,-,Load the masked field 
 game_161520,func_151355B8,0x084,0x00416824,0x01A17024,-,-,Write the masked result into t6,
 game_161520,func_151355B8,0x088,0xAC8D0010,0xAC8E0010,-,-,Store the masked t6 result first,
 game_161520,func_151355B8,0x08C,0xAC8D0010,0xAC8E0010,-,-,Retain the duplicate masked t6 store,
-generated_20AE20,func_151E5FAC,0x00C,0x11C0000A,0x3C020000,-,R_MIPS_HI16:D_8008FD90,Preload the final fallback address before testing the flag,
-generated_20AE20,func_151E5FAC,0x010,0x00000000,0x11C0000A,-,-,Move the flag branch after the fallback address preload,
-generated_20AE20,func_151E5FAC,0x014,0x80630000,0x00000000,R_MIPS_LO16:D_8008FD8C,-,Keep the flag branch delay slot empty,
-generated_20AE20,func_151E5FAC,0x018,0x3C020000,0x80630000,R_MIPS_HI16:D_8008FD90,R_MIPS_LO16:D_8008FD8C,Load the candidate signed byte after the flag test,
-generated_20AE20,func_151E5FAC,0x01C,0x28610005,0x3C020000,-,R_MIPS_HI16:D_8008FD90,Rematerialize the fallback address before the threshold test,
-generated_20AE20,func_151E5FAC,0x020,0x14200003,0x28610005,-,-,Move the signed threshold comparison after the address preload,
-generated_20AE20,func_151E5FAC,0x024,0x00000000,0x14200003,-,-,Branch positively to the candidate return path,
-generated_20AE20,func_151E5FAC,0x028,0x03E00008,0x00000000,-,-,Keep the threshold branch delay slot empty,
-generated_20AE20,func_151E5FAC,0x02C,0x80420000,0x03E00008,R_MIPS_LO16:D_8008FD90,-,Return directly on the flagged fallback path,
-generated_20AE20,func_151E5FAC,0x030,0x03E00008,0x80420000,-,R_MIPS_LO16:D_8008FD90,Load the flagged fallback in the return delay slot,
-generated_20AE20,func_151E5FAC,0x034,0x00601025,0x03E00008,-,-,Move the candidate return after the fallback path,
-generated_20AE20,func_151E5FAC,0x038,0x3C020000,0x00601025,R_MIPS_HI16:D_8008FD90,-,Return the candidate signed byte in the delay slot,
 game_2DF70,func_15002560,0x048,0x00448821,0x00828821,-,-,Add the child offset to the current node with the base first,
 game_2DF70,func_15002560,0x060,0x03118021,0x02388021,-,-,Add the sibling offset to the child node with the base first,
 generated_61D10,func_150356C8,0x010,0x3C190000,0x3C080000,R_MIPS_HI16:D_800C3F08,R_MIPS_HI16:D_800C3F08,Keep the record-table address in t0,
@@ -2241,12 +2229,6 @@ generated_C1D70,func_15095060,0x080,0x03E00008,0xA06C000A,-,-,Store the final by
 generated_C1D70,func_15095060,0x084,0x00000000,0x03E00008,-,-,Restore retail's return after the packed descriptor stores,0x00000000,-,false
 generated_179F30,func_1514DAA4,0x028,0xAFA70028,0x24060008,-,-,Load the payload size before the allocator call,,,false
 generated_179F30,func_1514DAA4,0x030,0x24060008,0xAFA70028,-,-,Spill the retained object in the allocator delay slot,,,false
-generated_179F30,func_1514EBA4,0x04C,0xAC600014,0x8FB80020,-,-,Load the retained payload before clearing the node links,,,false
-generated_179F30,func_1514EBA4,0x050,0xAC600018,0xAC600014,-,-,Clear the next link after loading the retained payload,,,false
-generated_179F30,func_1514EBA4,0x054,0x8FB80020,0xAC600018,-,-,Clear the previous link before storing the retained payload,,,false
-generated_179F30,func_1514EBA4,0x058,0x00601025,0xAC780010,-,-,Store the retained payload before loading the node key,,,false
-generated_179F30,func_1514EBA4,0x05C,0xAC780010,0x87B90026,-,-,Load the signed node key before selecting the return pointer,,,false
-generated_179F30,func_1514EBA4,0x060,0x87B90026,0x00601025,-,-,Select the allocated node as the return value after loading its key,,,false
 generated_188440,func_1515B994,0x010,0xC4800078,0xC4820078,-,-,Retain the old velocity in retail's f2 lifetime,,,false
 generated_188440,func_1515B994,0x018,0xC4820074,0xC48E0074,-,-,Retain acceleration in retail's f14 lifetime,,,false
 generated_188440,func_1515B994,0x020,0x460C0102,0x460C1102,-,-,Multiply timestep by the old velocity in f2,,,false
@@ -2306,7 +2288,6 @@ game_3D9A0,func_15010600,0x038,0xA0200000,0x2442000C,R_MIPS_LO16:D_800D9939,R_MI
 game_3D9A0,func_15010600,0x03C,0x2442000C,0x24840000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D993A,Initialize the second array cursor before the independent final scalar clear,,,false
 game_3D9A0,func_15010600,0x040,0x24840000,0x24630000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D992A,Initialize the first array cursor before the independent final scalar clear,,,false
 game_3D9A0,func_15010600,0x044,0x24630000,0xA0200000,R_MIPS_LO16:D_800D992A,R_MIPS_LO16:D_800D9939,Issue the independent final scalar clear after the loop pointers are ready,,,false
-game_981E0,func_1506DC10,0x040,0x460A0032,0x46005032,-,-,Preserve retail's commutative floating-equality operand order,,,false
 generated_6CCB0,func_1503F964,0x024,0x24430001,0x24440001,-,-,Advance the scan through retail's a0 lifetime,,,false
 generated_6CCB0,func_1503F964,0x028,0x28610019,0x28810019,-,-,Test the scan bound through retail's a0 lifetime,,,false
 generated_6CCB0,func_1503F964,0x030,0x3C040000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Load the actor table through retail's v1 lifetime,,,false
@@ -2464,11 +2445,6 @@ generated_C9EC0,func_1509CDDC,0x07C,0x8FB2001C,0x8FB20020,-,-,Restore retail's s
 generated_C9EC0,func_1509CDDC,0x080,0x8FB30020,0x8FB30024,-,-,Restore retail's s3 load slot,,,false
 generated_C9EC0,func_1509CDDC,0x084,0x8FB40024,0x8FB40028,-,-,Restore retail's s4 load slot,,,false
 generated_C9EC0,func_1509CDDC,0x088,0x8FB50028,0x00000000,-,-,Omit IDO's loop-invariant state-base load,,,true
-generated_12B1C0,func_150FDD10,0x038,0x3C110000,0x3C120000,R_MIPS_HI16:D_800D121C,R_MIPS_HI16:D_800D121C,Normalize the closed end-pointer and target-type register allocation cycle,,,false
-generated_12B1C0,func_150FDD10,0x03C,0x26310000,0x26520000,R_MIPS_LO16:D_800D121C,R_MIPS_LO16:D_800D121C,Complete the end pointer through retail's s2 lifetime,,,false
-generated_12B1C0,func_150FDD10,0x040,0x24120028,0x24110028,-,-,Retain the target type in retail's s1 lifetime,,,false
-generated_12B1C0,func_150FDD10,0x050,0x564F0004,0x562F0004,-,-,Compare the target type through retail's s1 lifetime,,,false
-generated_12B1C0,func_150FDD10,0x064,0x5611FFF8,0x5612FFF8,-,-,Compare the end pointer through retail's s2 lifetime,,,false
 generated_142560,func_1511A410,0x030,0x27A9000C,0x2408FFFD,-,-,Schedule the match tag before materializing the scratch-array base,,,false
 generated_142560,func_1511A410,0x034,0x2408FFFD,0x15050005,-,-,Move the tag comparison to retail's loop head,,,false
 generated_142560,func_1511A410,0x038,0x15050004,0x0002C880,-,-,Compute the match-slot offset in the comparison delay slot,,,false
@@ -2576,11 +2552,6 @@ generated_1FA770,func_151CEA20,0x068,0xE4880050,0xE4840050,-,-,Store the advance
 generated_1FA770,func_151CEA20,0x06C,0xC4900050,0xC4860050,-,-,Reload the second scalar through retail's f6 lifetime,,,false
 generated_1FA770,func_151CEA20,0x070,0x4610703C,0x4606803C,-,-,Compare the clamp constant through retail's FP register pair,,,false
 generated_1FA770,func_151CEA20,0x080,0xE48E0050,0xE4900050,-,-,Store retail's f16 clamp constant on overflow,,,false
-game_40490,func_15013D38,0x018,0x24030001,0x27A4003C,-,-,Prepare the vector address before materializing the call constants,,,false
-game_40490,func_15013D38,0x02C,0x27A4003C,0x24090001,-,-,Materialize the first overflow argument after the vector address,,,false
-game_40490,func_15013D38,0x030,0x24090001,0x240A00FF,-,-,Materialize the byte mask after the first overflow argument,,,false
-game_40490,func_15013D38,0x034,0x240A00FF,0x240B0001,-,-,Materialize the final overflow argument after the byte mask,,,false
-game_40490,func_15013D38,0x038,0x240B0001,0x24030001,-,-,Materialize the default stored value after all call constants,,,false
 game_A28B0,func_15076768,0x050,0x27A40020,0xE7A60048,-,-,Store the fixed vertical position before forming the descriptor address,,,false
 game_A28B0,func_15076768,0x054,0xE7A60048,0xE7A40044,-,-,Store the actor X position after the fixed vertical position,,,false
 game_A28B0,func_15076768,0x058,0xE7A40044,0xC4A8001C,-,-,Load the actor Z position after the first two position stores,,,false
@@ -11090,31 +11061,6 @@ generated_175250,func_15147EB8,0x178,0x27BD0020,0x27BD0030,-,-,Normalize closed 
 generated_175250,func_15148BA4,0x48,0x016A6021,0x014B6021,-,-,Normalize record height response commutative pointer or closed payload spill slot,,,false
 generated_175250,func_15148BA4,0x170,0xAFA80054,0xAFA80050,-,-,Normalize record height response commutative pointer or closed payload spill slot,,,false
 generated_175250,func_15148BA4,0x178,0x8FA80054,0x8FA80050,-,-,Normalize record height response commutative pointer or closed payload spill slot,,,false
-generated_1DF510,func_151B2348,0x64,0x240F000A,0x240E000A,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x78,0xA3AF004D,0xA3AE004D,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x88,0x27AE0050,0x27AF0050,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x90,0xADC10000,0xADE10000,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x98,0xADCA0004,0xADEA0004,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0xA0,0xADC10008,0xADE10008,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x168,0x240F0001,0x240E0001,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x16C,0xA3AF0060,0xA3AE0060,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x190,0x27AE003C,0x27AF003C,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x198,0xADC10000,0xADE10000,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x1A0,0xADC90004,0xADE90004,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x1A8,0xADC10008,0xADE10008,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x1C8,0x27AF0050,0x27AE0050,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x1D0,0xADE10000,0xADC10000,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x1D8,0xADEA0004,0xADCA0004,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x1E0,0xADE10008,0xADC10008,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x25C,0x922E003B,0x922F003B,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x270,0xA3AE0038,0xA3AF0038,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x298,0x920F003B,0x920E003B,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x29C,0x3C0E0000,0x3C0F0000,R_MIPS_HI16:D_800AA344,R_MIPS_HI16:D_800AA344,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x2A4,0x25CE0000,0x25EF0000,R_MIPS_LO16:D_800AA344,R_MIPS_LO16:D_800AA344,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x2A8,0xA3AF004C,0xA3AE004C,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x2AC,0x8DC10000,0x8DE10000,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x2B4,0x8DCD0004,0x8DED0004,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
-generated_1DF510,func_151B2348,0x2BC,0x8DC10008,0x8DE10008,-,-,Normalize three closed owner-link setup T6/T7 allocation permutations,,,false
 generated_1DF510,func_151B2690,0x4,0xAFBF0034,0xAFB10030,-,-,Normalize certified companion private argument-home forwarding and prefix schedule,,,false
 generated_1DF510,func_151B2690,0x8,0xAFB10030,0x00808825,-,-,Normalize certified companion private argument-home forwarding and prefix schedule,,,false
 generated_1DF510,func_151B2690,0xC,0xAFB0002C,0xAFBF0034,-,-,Normalize certified companion private argument-home forwarding and prefix schedule,,,false
@@ -24870,10 +24816,6 @@ game_16EE20,func_1514654C,0x0D0,0x1000003A,0x1000003B,-,-,Retarget resolver fail
 game_16EE20,func_1514654C,0x0D8,0x8E2A0048,0x8E2A0048,-,-,Load resolved primary before testing the post-resolver attachment,0x8FA50090,-,false
 game_16EE20,func_1514654C,0x0FC,0x8FA50090,0x00000000,-,-,Retire the duplicate late primary reload after the eager preload,,,false
 game_16EE20,func_1514654C,0x138,0x03233021,0x00793021,-,-,Use retail commutative delegated bank and index operand order,,,false
-generated_18A8F0,func_1515EB84,0x020,0x44852000,0x44853000,-,-,Convert Y through retail temporary F6,,,false
-generated_18A8F0,func_1515EB84,0x024,0x44843000,0x44842000,-,-,Convert X through retail temporary F4,,,false
-generated_18A8F0,func_1515EB84,0x02C,0x46802020,0x46803020,-,-,Complete the Y conversion from retail F6,,,false
-generated_18A8F0,func_1515EB84,0x038,0x468030A0,0x468020A0,-,-,Complete the X conversion from retail F4,,,false
 generated_1D6E80,func_151A9BA0,0x014,0x3C010000,0xC4640014,R_MIPS_HI16:D_800A8F7C,-,Normalize independent height/sound probe setup schedule,,,false
 generated_1D6E80,func_151A9BA0,0x018,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A8F7C,R_MIPS_HI16:D_800A8F7C,Normalize independent height/sound probe setup schedule,,,false
 generated_1D6E80,func_151A9BA0,0x01C,0xC4640014,0xC4260000,-,R_MIPS_LO16:D_800A8F7C,Normalize independent height/sound probe setup schedule,,,false
@@ -42253,26 +42195,6 @@ generated_1E37D0,func_151B6420,0x114,0x46008481,0x46008081,-,-,Normalize closed 
 generated_1E37D0,func_151B6420,0x118,0x46029102,0x460E1482,-,-,Normalize closed volatile floating-register allocation in trail fade calculation,,,false
 generated_1E37D0,func_151B6420,0x11C,0x4600218D,0x4600910D,-,-,Normalize closed volatile floating-register allocation in trail fade calculation,,,false
 generated_1E37D0,func_151B6420,0x120,0x44063000,0x44062000,-,-,Normalize closed volatile floating-register allocation in trail fade calculation,,,false
-generated_108320,func_150DB714,0x0D4,0x8E0B0118,0x26030110,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0D8,0xC7B00044,0x8C6B0008,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0DC,0x8E0C0110,0xC7B00044,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0E0,0xC5620000,0x8C6C0000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0E4,0x8FAF0054,0xC5620000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0E8,0xC5840000,0x8FAF0054,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0EC,0x46101302,0xC5840000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0F0,0x46001487,0x46101302,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x0F4,0x26030110,0x46001487,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x110,0x8E190110,0x8C790000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x114,0x8E18011C,0x8C78000C,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x138,0x8E0B0110,0x8C6B0000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x160,0x8E180110,0x8C780000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x180,0x8E0A0110,0x8C6A0000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x184,0x8E0B011C,0x8C6B000C,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x1A8,0x8E0F0110,0x8C6F0000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x1D0,0x8E0A0110,0x8C6A0000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x1F0,0x8E0E0110,0x8C6E0000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x1F4,0x8E0F011C,0x8C6F000C,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
-generated_108320,func_150DB714,0x218,0x8E090110,0x8C690000,-,-,Normalize live-source address promotion and independent address-init schedule,,,false
 generated_108E90,func_150DB9E0,0x020,0x02003025,0x320600FF,-,-,Normalize proven redundant byte masks and independent scalar-address schedule,,,false
 generated_108E90,func_150DB9E0,0x02C,0x02003025,0x320600FF,-,-,Normalize proven redundant byte masks and independent scalar-address schedule,,,false
 generated_108E90,func_150DB9E0,0x074,0x3C010000,0x240E0008,R_MIPS_HI16:D_800A0C0C,-,Normalize proven redundant byte masks and independent scalar-address schedule,,,false
@@ -58870,14 +58792,6 @@ generated_119370,func_150EBEC0,0x4E0,0xAFAB002C,0xAFAA002C,-,-,Allocate effect a
 generated_119370,func_150EBEC0,0x4E4,0xAFAD0018,0xAFB80018,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x4F4,0xAFAA0030,0xAFA90030,-,-,Allocate effect arguments and random draw slots,,,false
 generated_119370,func_150EBEC0,0x4FC,0xAFAC0034,0xAFAB0034,-,-,Allocate effect arguments and random draw slots,,,false
-generated_138520,func_1510C4AC,0x064,0x3C040000,0x8FB90044,R_MIPS_HI16:D_800B0E00,-,Schedule scroll parameters and first display list address,,,false
-generated_138520,func_1510C4AC,0x088,0x8FB90044,0xA119000C,-,-,Schedule scroll parameters and first display list address,,,false
-generated_138520,func_1510C4AC,0x08C,0x27A6003C,0x8FAB0048,-,-,Schedule scroll parameters and first display list address,,,false
-generated_138520,func_1510C4AC,0x090,0x00003825,0x3C040000,-,R_MIPS_HI16:D_800B0E00,Schedule scroll parameters and first display list address,,,false
-generated_138520,func_1510C4AC,0x094,0xA119000C,0x27A6003C,-,-,Schedule scroll parameters and first display list address,,,false
-generated_138520,func_1510C4AC,0x098,0x8FAB0048,0xA50B0010,-,-,Schedule scroll parameters and first display list address,,,false
-generated_138520,func_1510C4AC,0x09C,0xA50B0010,0x8FAC004C,-,-,Schedule scroll parameters and first display list address,,,false
-generated_138520,func_1510C4AC,0x0A0,0x8FAC004C,0x00003825,-,-,Schedule scroll parameters and first display list address,,,false
 generated_AD9B0,func_15080828,0x23C,0x3C080000,0x8FA90040,R_MIPS_HI16:D_800D1944,-,Schedule event count and text request fields before display,,,false
 generated_AD9B0,func_15080828,0x240,0x25080000,0xA02F0000,R_MIPS_LO16:D_800D1944,R_MIPS_LO16:D_800D1995,Schedule event count and text request fields before display,,,false
 generated_AD9B0,func_15080828,0x244,0x8FA90040,0x3C080000,-,R_MIPS_HI16:D_800D1944,Schedule event count and text request fields before display,,,false
