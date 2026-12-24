@@ -103,16 +103,16 @@ s32 func_150BED28(s32 arg0, s32 arg1) {
     return -1;
 }
 
-/* Emit the alternate point effect and its additional high-intensity effect. */
+/* Emit the alternate point effect and its additional high-intensity effect.
+ * Casting 2 to f32 preserves the second multiply in IDO. */
 void func_150BED4C(u8 *actor, s32 mode, s32 amount) {
     f32 position[3];
     HeightResult71820 result;
-    s32 selected = (u8)mode;
-    f32 multiplier = 2.0f;
+
     if (*(s32 *)(actor + 0x1D4) == 0) return;
-    if (func_150BEC30(position, actor, &result, selected) != 0) {
-        func_15141F78(11, (u8 *)&result, ((f32)amount * D_800A00D0) * multiplier,
-                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A00D4), position, selected);
+    if (func_150BEC30(position, actor, &result, (s32)(u8)mode) != 0) {
+        func_15141F78(11, (u8 *)&result, ((f32)amount * D_800A00D0) * (f32)2,
+                      (u8)(u32)(*(f32 *)(actor + 0x40) * D_800A00D4), position, (s32)(u8)mode);
         if (amount >= 76) {
             func_15142180(2, position, result.metadata, 3.232f, D_800A00D8);
         }

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Alternate point emitter matches directly in C - 2026-12-24
+
+[Note 4008](WORKING_NOTES/4008-game-point-emitter-150bed4c-20261224.md) records the removal of 17 frame and stack guards from `func_150BED4C`. The guard-free count reached 4,141 of 5,915 (70.01%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Record allocation matches directly in C - 2026-12-24
 
 [Note 4007](WORKING_NOTES/4007-game-record-allocation-1515d480-20261224.md) records the removal of all eight frame guards from `func_1515D480`. There are now 4,140 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
