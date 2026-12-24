@@ -63,7 +63,7 @@ S_FILES   := $(filter-out $(GENERATED_SLICE_ASM_FILES),$(S_FILES))
 RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
-                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c
+                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
@@ -295,6 +295,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_117490.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1D6E80.c.o: RETAIL_RODATA_SYMBOL := D_800A8FF4
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3270.c.o: RETAIL_RODATA_SYMBOL := D_800A041C
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F3BA0.c.o: RETAIL_RODATA_SYMBOL := D_800A045C
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_UNITS := child_emission
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: private RETAIL_LITERAL_child_emission := D_800A1390
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: $(SRC_DIR)/game/child_emission.c include/game/event_payload.h include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_113D60.c.o: RETAIL_RODATA_SYMBOL := D_800A1350
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8B60.c.o: RETAIL_RODATA_SYMBOL := D_800A7400
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_EE710.c.o: RETAIL_RODATA_SYMBOL := D_800A01D0
