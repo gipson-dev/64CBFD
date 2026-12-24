@@ -63,7 +63,8 @@ S_FILES   := $(filter-out $(GENERATED_SLICE_ASM_FILES),$(S_FILES))
 RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
 EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
-                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c
+                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
+                          $(SRC_DIR)/game/owner_mode.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
@@ -239,7 +240,11 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_PAIRED_FUNCTION := func_15187978
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B1600.c.o: RETAIL_PAIR_FLAGS := -Wo,-loopunroll,0
 # Owner-mode dispatch uses its preserved ten-entry retail switch table.
-$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A5E20
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A59AC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1514CA80
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_LITERAL_UNITS := owner_mode
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: private RETAIL_LITERAL_owner_mode := jtbl_800A5E20
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_179F30.c.o: $(SRC_DIR)/game/owner_mode.c
 # The attachment callback uses the original secondary effect scale.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_126F60.c.o: RETAIL_RODATA_SYMBOL := D_800A1D94
 # Linked pair projection uses the original 381.0f radius literal.

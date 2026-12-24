@@ -1,5 +1,9 @@
 # Working Notes
 
+## Owner switch tables match without guards - 2026-12-24
+
+[Note 4077](WORKING_NOTES/4077-game-owner-switches-20261224.md) records nine guards removed from `func_1514CA80` and `func_1514EA1C`. The guard-free count is 4,254 of 5,915 (71.92%). Reaching 75% requires 183 more. All 5,915 linked functions and the complete US ROM remain byte-exact.
+
 ## Child emission callback matches without guards - 2026-12-24
 
 [Note 4076](WORKING_NOTES/4076-game-child-pool-20261224.md) records the removal of 16 guards from `func_150E8D5C` by compiling its constant pool separately. The guard-free count rises to 4,252 of 5,915 (71.89%). Reaching 75% requires 185 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
