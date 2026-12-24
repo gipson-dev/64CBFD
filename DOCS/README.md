@@ -1,5 +1,9 @@
 # Documentation
 
+## Radial particle and sprite emitters - 2026-12-23
+
+[Note 3945](WORKING_NOTES/3945-game-radial-emitters-20261223.md) records eight direct compiler matches and 316 guards removed. All 5,887 converted functions and the US ROM remain byte-exact.
+
 ## Integer oscillator stack spills - 2026-12-23
 
 [Note 3943](WORKING_NOTES/3943-game-oscillator-spills-20261223.md) records nine guards removed across three callbacks, preserving the random draw order. All 5,887 converted functions and the US ROM remain byte-exact.

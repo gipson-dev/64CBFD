@@ -853,12 +853,12 @@ extern f32 D_800A05AC,D_800A05B0,D_800A05B4,D_800A05B8;
 s32 func_150CAA04(s32 source,s16 index,f32 x,f32 y,f32 z,
     f32 originX,f32 originY,f32 originZ,s16 angle,u8 start,f32 radius,
     s32 style,f32 extra,s32 context,u8 slot) {
+    f32 sample;
     RingParticle150C99B4 packet;
     s16 pitch;
     f32 damping;
-    f32 sample;
-    s32 pitchDraw;
     void *result;
+    s32 pitchDraw;
     packet.kind = 0x29;
     packet.field08 = 0xE03;
     packet.field00 = 0x200005;
@@ -924,9 +924,9 @@ extern f32 D_800A05CC,D_800A05D0,D_800A05D4,D_800A05D8;
 s32 func_150CADD0(s32 source,s16 index,f32 x,f32 y,f32 z,
     f32 originX,f32 originY,f32 originZ,s16 angle,u8 start,f32 radius,
     s32 style,f32 extra,s32 context,u8 slot) {
+    f32 sample;
     RingSprite150C9DC4 packet;
     s16 pitch;
-    f32 sample;
     s32 pitchDraw;
     packet.position.x = x;
     packet.position.y = y;

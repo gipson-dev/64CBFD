@@ -249,12 +249,12 @@ extern f32 D_800A06CC,D_800A06D0,D_800A06D4,D_800A06D8;
 s32 func_150CC6B8(s32 source,s16 index,f32 x,f32 y,f32 z,
     f32 originX,f32 originY,f32 originZ,s16 angle,u8 start,f32 radius,
     s32 style,f32 extra,s32 context,u8 slot) {
+    f32 sample;
     RadialParticle150CC6B8 packet;
     s16 pitch;
     f32 damping;
-    f32 sample;
-    s32 pitchDraw;
     void *result;
+    s32 pitchDraw;
     packet.kind = 0x29;
     packet.field08 = 0xE03;
     packet.field00 = 0x200005;
@@ -338,9 +338,9 @@ extern f32 D_800A06F0,D_800A06F4,D_800A06EC,D_800A06F8;
 s32 func_150CCA7C(s32 source,s16 index,f32 x,f32 y,f32 z,
     f32 originX,f32 originY,f32 originZ,s16 angle,u8 start,f32 radius,
     s32 style,f32 extra,s32 context,u8 slot) {
+    f32 sample;
     RadialSprite150CCA7C packet;
     s16 pitch;
-    f32 sample;
     s32 pitchDraw;
     packet.position.x = x;
     packet.position.y = y;

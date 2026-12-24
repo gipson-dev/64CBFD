@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Radial particle and sprite emitters - 2026-12-23
+
+[Note 3945](WORKING_NOTES/3945-game-radial-emitters-20261223.md) records eight direct compiler matches and 316 guards removed. All 5,887 converted functions and the US ROM remain byte-exact.
+
 ## Surface quad candidate - 2026-12-23
 
 [Note 3944](WORKING_NOTES/3944-game-surface-quad-20261223.md) records 1,608 passing guest cases for func_1513E2AC. The candidate remains two words short with register and scheduling differences. Production retains the assembly and all 5,887 converted functions remain matched.
