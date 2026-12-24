@@ -40,9 +40,9 @@ void func_15143134(void *, void *, s32);
 extern u8 D_800A8D70[];
 extern s32 D_800BE9E4;
 typedef struct { s32 val; } OneWord1D0840;
-extern void (*D_8008F900[])();
+extern Gfx *(*D_8008F900[])(Gfx *, Type5AColorRecord *, s32);
 
-/* Partially recovered text-only slice asm/1D0840.s. */
+/* Text slice asm/1D0840.s. */
 
 extern void (*D_8008F904[])(u8 *, s32, u8);
 
@@ -994,15 +994,79 @@ void func_151A5070(struct102 *object) {
     record->red = shade;
 }
 
-void func_151A5130(arg0, arg1, arg2)
-s32 arg0;
-u8 *arg1;
-s16 arg2;
-{
-    D_8008F900[*(arg1 + 0x14)](arg0, arg1, arg2);
+/* Draw callback at descriptor 0x5A, offset 8. Forward the updated cursor. */
+Gfx *func_151A5130(Gfx *commands, void *node, s16 view) {
+    Type5AColorRecord *record = node;
+
+    return D_8008F900[record->selector](commands, record, view);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/generated_1D0840/func_151A5170.s")
+typedef struct {
+    u32 reserved;
+    f32 width, height;
+    u8 pad0C[0x18];
+    f32 top, bottom, left;
+    u8 pad30[0x150];
+} TintView;
+
+extern s32 D_800BE628;
+#define TINT_VIEWS ((TintView *)D_800BE628)
+extern s32 D_800BE620;
+extern u8 D_800BE9C0;
+extern s32 D_8002AAE8[2];
+s32 func_1501A490(Gfx *, s16, s32, s32, s32, s32);
+
+/* Tint the selected viewport using 8-row strips and a second pass for widths above 256. */
+Gfx *func_151A5170(Gfx *commands, Type5AColorRecord *record, s32 view) {
+    s32 x, pass, y, columns, rows;
+    s32 width, height;
+    u8 sync;
+
+    gDPPipeSync(commands++);
+    gDPSetCombineMode(commands++, G_CC_MODULATERGBA_PRIM, G_CC_MODULATERGBA_PRIM);
+    gDPSetPrimColor(commands++, 1, 0, record->red, record->green, record->blue, 255);
+    /* Retail ignores the cursor returned by scissor setup. */
+    func_1501A490(commands, view, 0, 0, 0, 3);
+    sync = 0;
+    commands = func_15142FBC(commands, 0xC00, 0x0F0A4004, &sync);
+    width = TINT_VIEWS[record->view].width;
+    height = TINT_VIEWS[record->view].height;
+    /* Retail samples the initial top separately from the floating strip bound. */
+    for (pass = 0; pass < 2; pass++) {
+        if (pass == 0) {
+            x = TINT_VIEWS[record->view].left;
+            y = ((volatile TintView *)D_800BE628)[record->view].top;
+            rows = 8;
+            columns = width > 256 ? 256 : width;
+        } else {
+            if (width <= 256) break;
+            x = TINT_VIEWS[record->view].left + 256.0f;
+            y = ((volatile TintView *)D_800BE628)[record->view].top;
+            columns = width - 256;
+            rows = 54;
+        }
+        while (y < TINT_VIEWS[record->view].top + height) {
+            if (y + rows > TINT_VIEWS[record->view].top + height) {
+                rows = TINT_VIEWS[record->view].top + height - y;
+            }
+            gDPPipeSync(commands++);
+            gDPSetTextureImage(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, D_800BE620, D_8002AAE8[D_800BE9C0]);
+            gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, (columns * 2 + 7) >> 3, 0,
+                       G_TX_LOADTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+            gDPLoadTile(commands++, G_TX_LOADTILE, x << 2, y << 2,
+                        (x + columns - 1) << 2, (y + rows - 1) << 2);
+            gDPSetTile(commands++, G_IM_FMT_RGBA, G_IM_SIZ_16b, (columns * 2 + 7) >> 3, 0,
+                       G_TX_RENDERTILE, 0, G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+            gDPSetTileSize(commands++, G_TX_RENDERTILE, 0, 0, columns << 2, rows << 2);
+            gSPTextureRectangle(commands++, x << 2, y << 2, (x + columns) << 2,
+                                (y + rows) << 2, G_TX_RENDERTILE, 0, 0, 1024, 1024);
+            y += rows;
+        }
+    }
+    gDPPipeSync(commands++);
+    return func_15142FBC(commands, 0x2C00, 0x0F0A4004, &sync);
+}
+#undef TINT_VIEWS
 
 void func_151A55D4(u8 *arg0, s32 arg1, u8 arg2) {
     void (*callback)(u8 *, s32, u8) = D_8008F904[arg0[0x19]];

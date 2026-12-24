@@ -1,5 +1,9 @@
 # Documentation
 
+## Type 0x5A framebuffer tint - 2026-12-23
+
+[Note 3961](WORKING_NOTES/3961-game-framebuffer-tint-20261223.md) records the direct compiler match for func_151A5170 and its dispatcher. All 5,895 converted functions and the US ROM match retail. Remaining assembly includes 108 Game, 47 Init and one Debugger routine.
+
 ## Script command 0xC0 - 2026-12-23
 
 [Note 3960](WORKING_NOTES/3960-game-script-counter-20261223.md) records the stack-dependent counter destination in func_15079B30. The routine remains assembly pending script input review. All 5,894 converted functions and the US ROM match retail.
