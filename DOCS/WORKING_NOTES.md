@@ -1,5 +1,9 @@
 # Working Notes
 
+## Shared actor controller - 2026-12-24
+
+[Note 3971](WORKING_NOTES/3971-game-actor-controller-20261224.md) records the conversion of func_150CE740. All 5,902 converted functions and the US ROM match retail. Remaining assembly includes 101 Game, 47 Init and one Debugger routine.
+
 ## Marker pair submission - 2026-12-24
 
 [Note 3970](WORKING_NOTES/3970-game-marker-pair-20261224.md) records the conversion of func_151C9F38. All 5,901 converted functions and the US ROM match retail. Remaining assembly includes 102 Game, 47 Init and one Debugger routine.
