@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Eight direct Game and Init matches with descriptive native names - 2026-12-24
+
+[Note 4122](WORKING_NOTES/4122-named-game-init-20261224.md) removes 92 guards. The count is now 4,344 of 5,919 C functions without retail word guards (73.39%), leaving 96 to reach 75%. The US ROM matches.
+
 ## Direct Game matches for motion, angle lookup and argument forwarding - 2026-12-24
 
 [Note 4121](WORKING_NOTES/4121-game-motion-angle-forward-20261224.md) removes 37 guards. The count is now 4,336 of 5,919 C functions without retail word guards (73.26%), leaving 104 to reach 75%. The US ROM matches.

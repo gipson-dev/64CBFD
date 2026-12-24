@@ -279,8 +279,8 @@ void *func_15195AA8(s32 displayList, s32 assetId, s32 doubleSize,
 
 /* Preserve the retail key-chain cursor and append a missing association. */
 void func_15195D00(u8 *owner, s32 key, s32 index, s32 mode) {
-    u8 *cursor = *(u8 **)(owner + 0x18);
     u8 *record;
+    u8 *cursor = *(u8 **)(owner + 0x18);
 
     if (cursor != NULL) {
         record = cursor;
@@ -303,8 +303,8 @@ void func_15195D00(u8 *owner, s32 key, s32 index, s32 mode) {
     }
     *(s32 *)(cursor + 8) = key;
     *(u16 *)(cursor + 0xC) = index;
-    *(u8 **)(cursor + 0x10) = NULL;
     cursor[0xE] = mode;
+    *(u8 **)(cursor + 0x10) = NULL;
     return;
 }
 

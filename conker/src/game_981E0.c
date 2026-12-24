@@ -2857,13 +2857,13 @@ void func_15072420(void) {
 /* Initialize the carried actor from the packed command, then notify its owner. */
 void func_1507266C(void) {
     s32 parameter;
-    s32 command;
+    u8 command;
     struct127 *carried;
 
     if (D_800BE616 || D_800D154C->unk222) {
+        command = D_800D1580;
         carried = &D_800CC2D0[D_800D154C->unk222];
         parameter = D_800D1580 >> 16;
-        command = D_800D1580;
         carried->unk65 = D_800C3E78 + 1;
         carried->unk5C = parameter;
         carried->unk101 = 4;

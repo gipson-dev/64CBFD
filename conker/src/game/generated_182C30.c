@@ -33,9 +33,9 @@ void *func_15155780(s32 key, s32 selector) {
         return record;
     }
 
+    record[0x10] = key;
     record[0x11] = 0;
     *(s32 *)(record + 0x14) = 0;
-    record[0x10] = key;
     *(f32 *)(record + 0x98) = 0.0f;
     func_1518C900(0xA6);
 

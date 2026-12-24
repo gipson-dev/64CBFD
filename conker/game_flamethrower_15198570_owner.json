@@ -1,5 +1,5 @@
 {
-  "raw_text_sha256": "e3ec881dcd313f7ee8431293082e7e1e9235eb4b853ab6006e703ac95f320fd3",
+  "raw_text_sha256": "8a9db7493d3bbfb243573273ae7696c0eb0e005879f35353ee14193811dbb4bf",
   "raw_owner_functions": {
     "func_151957B0": {
       "value": 0,
@@ -39,7 +39,7 @@
     "func_15195D00": {
       "value": 1348,
       "size": 212,
-      "sha256": "4a9a17f92379bd7f9bfa92b51d00b982ccc957d4d81174ed02c4b734312c3234"
+      "sha256": "0fd7ab50e2a51988063addf8bfb5fabf67f10bf81c40b009382e77e7a22c0278"
     },
     "func_15195DD4": {
       "value": 1560,
@@ -3175,11 +3175,11 @@
       ]
     ]
   },
-  "source_SHA256": "9fffcee866943dbd5deb25236aebf76405708ae2ff79da89ac352b8164a2418b",
+  "source_SHA256": "b9239e40b7dc8727a61c2570b264cee871a874f4bd844dd7ad555329e5038cff",
   "source": "conker/src/game/generated_1C2C60.c",
-  "qualification": "Requalified the linked effect constructor after moving the owner save before the configuration stores. All 68 neighbors and their relocations are unchanged.",
+  "qualification": "Requalified the list insertion routine after initializing the mode before the next pointer. All 68 neighbors and their relocations are unchanged.",
   "raw_other_functions_unchanged": 68,
-  "profile_function": "func_1519C09C",
+  "profile_function": "func_15195D00",
   "matching_credit": 0,
   "profile_only": true,
   "literal_profile": "proximity_expiration_and_spawn"

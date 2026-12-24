@@ -535,24 +535,6 @@ init_EB00,func_100100E0,0x58,0xAC68001C,0xAC48001C,-,-,Store the replacement thi
 init_EB00,func_100100E0,0x5C,0x24630030,0x24420030,-,-,Advance retail's v0 cursor after a matching record,,,false
 init_EB00,func_100100E0,0x60,0x0069082B,0x0049082B,-,-,Compare retail's v0 cursor with the end pointer,,,false
 init_EB00,func_100100E0,0x68,0x8C780014,0x8C580014,-,-,Prefetch the next first key through retail's v0 cursor,,,false
-init_EB00,func_1000EE70,0x030,0x8C780000,0x8C790000,-,-,Keep actor state in retail's t9 lifetime,,,false
-init_EB00,func_1000EE70,0x034,0x8CA2001C,0x8CAF001C,-,-,Load the record key through retail's t7 lifetime,,,false
-init_EB00,func_1000EE70,0x038,0x1300001A,0x1320001A,-,-,Test actor state through retail's t9 lifetime,,,false
-init_EB00,func_1000EE70,0x03C,0x304F00FF,0x31F800FF,-,-,Mask the record key into retail's t8 lifetime,,,false
-init_EB00,func_1000EE70,0x040,0x9079003B,0x9068003B,-,-,Load the actor identifier through retail's t0 lifetime,,,false
-init_EB00,func_1000EE70,0x044,0x15F90017,0x15180017,-,-,Compare the actor identifier through retail's temporary cycle,,,false
-init_EB00,func_1000EE70,0x04C,0x8C680184,0x8C690184,-,-,Load the actor orientation bits through retail's t1 lifetime,,,false
-init_EB00,func_1000EE70,0x050,0x8FAC002C,0x8FAD002C,-,-,Load the orientation output through retail's t5 lifetime,,,false
-init_EB00,func_1000EE70,0x058,0x000848C2,0x000950C2,-,-,Shift actor orientation through retail's t1 lifetime,,,false
-init_EB00,func_1000EE70,0x05C,0x312A0030,0x314B0030,-,-,Mask actor orientation into retail's t3 lifetime,,,false
-init_EB00,func_1000EE70,0x060,0x000A5840,0x000B6040,-,-,Scale actor orientation through retail's t4 lifetime,,,false
-init_EB00,func_1000EE70,0x064,0xAD8B0000,0xADAC0000,-,-,Store actor orientation through retail's t5 pointer,,,false
-init_EB00,func_1000EE70,0x070,0x440E3000,0x440F3000,-,-,Move the first truncated coordinate through retail's t7 lifetime,,,false
-init_EB00,func_1000EE70,0x078,0xA4AE0002,0xA4AF0002,-,-,Store the first coordinate through retail's t7 lifetime,,,false
-init_EB00,func_1000EE70,0x084,0x44185000,0x44195000,-,-,Move the second truncated coordinate through retail's t9 lifetime,,,false
-init_EB00,func_1000EE70,0x08C,0xA4B80004,0xA4B90004,-,-,Store the second coordinate through retail's t9 lifetime,,,false
-init_EB00,func_1000EE70,0x098,0x44089000,0x44099000,-,-,Move the third truncated coordinate through retail's t1 lifetime,,,false
-init_EB00,func_1000EE70,0x0A0,0xA4A80006,0xA4A90006,-,-,Store the third coordinate through retail's t1 lifetime,,,false
 init_EB00,func_1000EDA0,0x064,0x0061C024,0x0061C824,-,-,Keep the packed timer high half in retail's t9 lifetime,,,false
 init_EB00,func_1000EDA0,0x078,0x0305C825,0x03254025,-,-,Merge the decremented timer through retail's t0 lifetime,,,false
 init_EB00,func_1000EDA0,0x07C,0x8FAD0040,0x8FAE0040,-,-,Load the output pointer through retail's t6 lifetime,,,false
@@ -1156,14 +1138,6 @@ generated_182C30,func_15155EF8,0x014,0x00A02025,0x00C02025,-,-,Forward child poi
 generated_182C30,func_15155EF8,0x01C,0xAFA60018,0xAFA50018,-,-,Spill outer object from retail argument register,
 generated_182C30,func_15155EF8,0x020,0x8FA60018,0x8FA50018,-,-,Reload outer object into retail argument register,
 generated_182C30,func_15155EF8,0x028,0x00C02025,0x00A02025,-,-,Forward outer object from retail argument register,
-generated_182C30,func_15155780,0x044,0xA0600011,0x8FB80028,-,-,Load the incoming key before the initialization stores,,,false
-generated_182C30,func_15155780,0x048,0xAC600014,0x44802000,-,-,Prepare floating zero before the initialization stores,,,false
-generated_182C30,func_15155780,0x04C,0x8FB80028,0xA0600011,-,-,Schedule the state-byte clear after independent value setup,,,false
-generated_182C30,func_15155780,0x050,0x44802000,0xAC600014,-,-,Schedule the link-word clear after independent value setup,,,false
-generated_182C30,func_15155780,0x054,0x240400A6,0xA0780010,-,-,Store the incoming key before the notification argument,,,false
-generated_182C30,func_15155780,0x058,0xA0780010,0xE4640098,-,-,Store floating zero in retail schedule order,,,false
-generated_182C30,func_15155780,0x05C,0xE4640098,0xAFA30024,-,-,Preserve the result pointer before the notification call,,,false
-generated_182C30,func_15155780,0x064,0xAFA30024,0x240400A6,-,-,Set the notification identifier in the call delay slot,,,false
 generated_182C30,func_15155FD4,0x000,0x3C020000,0x3C050000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DCE50,Keep the owner-array address in retail's a1 lifetime,,,false
 generated_182C30,func_15155FD4,0x004,0x3C050000,0x3C020000,R_MIPS_HI16:D_800DD190,R_MIPS_HI16:D_800DD190,Keep the owner-array end in retail's v0 lifetime,,,false
 generated_182C30,func_15155FD4,0x008,0x24420000,0x24420000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Complete the owner-array end address before the owner base,,,false
@@ -13547,30 +13521,6 @@ generated_5D2C0,func_15030158,0xB8,0x8E040044,0x8E020044,-,-,Normalize checked n
 generated_5D2C0,func_15030158,0xC4,0x8E040044,0x8E020044,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
 generated_5D2C0,func_15030158,0xC8,0x50800004,0x50400004,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
 generated_5D2C0,func_15030158,0xD4,0x00000000,0x00402025,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
-generated_6C960,func_1503F62C,0x4,0xAFB10028,0xAFB00024,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x8,0x00808825,0x00808025,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x10,0xAFB00024,0xAFB10028,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x34,0x8FB00058,0x8FB10058,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x40,0xAE020000,0xAE220000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x50,0x8E040000,0x8E240000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x54,0x8E0E0000,0x8E2E0000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x64,0x8E0F0000,0x8E2F0000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x68,0x02202025,0x02002025,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x80,0x8E190000,0x8E390000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x9C,0x8E0B0000,0x8E2B0000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0xAC,0x8E0D0000,0x8E2D0000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0xBC,0x8E0E0000,0x8E2E0000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0xD4,0x8E180000,0x8E380000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0xF8,0x8E080000,0x8E280000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x100,0x8E110000,0x8E300000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x104,0x8E2403E8,0x8E0403E8,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x110,0x8E2903EC,0x8E0903EC,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x128,0x8E2403EC,0x8E0403EC,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x134,0x8E110000,0x8E300000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x138,0x8E2403EC,0x8E0403EC,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x14C,0x8E110000,0x8E300000,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x154,0x02202025,0x02002025,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
-generated_6C960,func_1503F62C,0x164,0x02202025,0x02002025,-,-,Normalize checked alternate loader closed S0/S1 register transfer,,,false
 generated_6C960,func_1503F4B0,0x64,0xA7A8003E,0xA7A80040,-,-,Normalize checked node transform terminator placement and closed base transfer,,,false
 generated_6C960,func_1503F4B0,0x78,0x27AD003E,0x27AD0040,-,-,Normalize checked node transform terminator placement and closed base transfer,,,false
 generated_58F80,func_1502D824,0x0,0x27BDFFB0,0x27BDFF98,-,-,Check complete scratch body; normalize closed frame constant register schedule,,,false
@@ -23464,10 +23414,6 @@ generated_1B74A0,func_1518A214,0x0B8,0xA0AC0000,0xA0AC0000,-,-,Normalize closed 
 generated_1B74A0,func_1518A214,0x0BC,0x24020001,0x24020001,-,-,Normalize closed subtype appearance scheduling and expand folded interior addresses,,,false
 generated_1B74A0,func_1518A214,0x0C0,0x03E00008,0x03E00008,-,-,Normalize closed subtype appearance scheduling and expand folded interior addresses,,,false
 generated_1B74A0,func_1518A214,0x0C4,0x00000000,0x00000000,-,-,Normalize closed subtype appearance scheduling and expand folded interior addresses,,,false
-generated_1C2C60,func_15195D00,0x08C,0xAFA30020,0xAFA30024,-,-,Normalize one record spill home within the unchanged frame and retail mode-load schedule,,,false
-generated_1C2C60,func_15195D00,0x090,0x8FA30020,0x8FA30024,-,-,Normalize one record spill home within the unchanged frame and retail mode-load schedule,,,false
-generated_1C2C60,func_15195D00,0x0B4,0xAC400010,0x8FA80034,-,-,Normalize one record spill home within the unchanged frame and retail mode-load schedule,,,false
-generated_1C2C60,func_15195D00,0x0B8,0x8FA80034,0xAC400010,-,-,Normalize one record spill home within the unchanged frame and retail mode-load schedule,,,false
 generated_AEB40,func_150832AC,0x02C,0x50600022,0x50600023,-,-,Normalize actor resource count CFG and closed register allocation,,,false
 generated_AEB40,func_150832AC,0x034,0x9073002F,0x9064002F,-,-,Normalize actor resource count CFG and closed register allocation,,,false
 generated_AEB40,func_150832AC,0x038,0x02808825,0x02808025,-,-,Normalize actor resource count CFG and closed register allocation,,,false
@@ -23753,17 +23699,6 @@ generated_203E20,func_151D7000,0x6c,0x05610002,0x00C02025,-,-,Normalize closed s
 generated_203E20,func_151D7000,0x70,0x01201025,0x10000001,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
 generated_203E20,func_151D7000,0x7c,0xA7A2001C,0xA7A2001A,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
 generated_203E20,func_151D7000,0x88,0x97A2001C,0x87A2001A,-,-,Normalize closed signed-low16 cash-label clamp and private halfword spill layout,,,false
-generated_17CAF0,func_15154C90,0x68,0xA3A5001F,0xA3A5001B,-,-,Normalize closed lifetime dispatcher byte spill and V0/V1 register roles,,,false
-generated_17CAF0,func_15154C90,0x7c,0x83A5001F,0x83A5001B,-,-,Normalize closed lifetime dispatcher byte spill and V0/V1 register roles,,,false
-generated_17CAF0,func_15154C90,0x94,0x84820022,0x84830022,-,-,Normalize closed lifetime dispatcher byte spill and V0/V1 register roles,,,false
-generated_17CAF0,func_15154C90,0x9c,0x004E082A,0x006E082A,-,-,Normalize closed lifetime dispatcher byte spill and V0/V1 register roles,,,false
-generated_17CAF0,func_15154C90,0xb0,0x01E20019,0x006F0019,-,-,Normalize closed lifetime dispatcher byte spill and V0/V1 register roles,,,false
-generated_17CAF0,func_15154C90,0xb4,0x00001812,0x00001012,-,-,Normalize closed lifetime dispatcher byte spill and V0/V1 register roles,,,false
-generated_17CAF0,func_15154C90,0xb8,0x0003C400,0x0002C400,-,-,Normalize closed lifetime dispatcher byte spill and V0/V1 register roles,,,false
-game_981E0,func_1507266C,0x4C,0x8C420000,0x8C430000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Normalize closed carried initializer command register lifetimes,,,false
-game_981E0,func_1507266C,0x68,0x00021C03,0x00033403,-,-,Normalize closed carried initializer command register lifetimes,,,false
-game_981E0,func_1507266C,0x7C,0xACA3005C,0xACA6005C,-,-,Normalize closed carried initializer command register lifetimes,,,false
-game_981E0,func_1507266C,0x98,0xA0A20232,0xA0A30232,-,-,Normalize closed carried initializer command register lifetimes,,,false
 game_C8950,func_1509B950,0x28,0x030F5023,0x030F1823,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
 game_C8950,func_1509B950,0x2C,0x004A4021,0x00434021,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
 game_C8950,func_1509B950,0x30,0x01091821,0x01091021,-,-,Normalize closed zero tail padding and size register lifetimes,,,false
@@ -30351,22 +30286,6 @@ generated_1A7260,func_1517A1EC,0x17C,0x10400006,0x10600006,-,-,Restore piece cal
 generated_1A7260,func_1517A1EC,0x180,0x304D000F,0x306C000F,-,-,Restore piece callback lifetime-load schedule and private register roles,,,false
 generated_1A7260,func_1517A1EC,0x184,0x00027103,0x00036903,-,-,Restore piece callback lifetime-load schedule and private register roles,,,false
 generated_1A7260,func_1517A1EC,0x188,0x55AE0004,0x558D0004,-,-,Restore piece callback lifetime-load schedule and private register roles,,,false
-generated_1A7260,func_15179FE0,0x94,0xAFA5002C,0xAFA50028,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x9C,0xAFA40030,0xAFA4002C,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0xA0,0x8FA40030,0x8FA4002C,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0xA4,0x8FA5002C,0x8FA50028,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x148,0xAFA5002C,0xAFA50028,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x150,0xAFA40030,0xAFA4002C,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x154,0x8FAA0030,0x8FAA002C,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x158,0x8FAB002C,0x8FAB0028,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x180,0x8FAE0030,0x8FAE002C,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x184,0x8FB8002C,0x8FB80028,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x1C4,0x240C00FF,0x240E00FF,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x1E4,0xA20000B2,0xA60B00AC,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x1E8,0xA20C00B3,0x93AC005F,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x1EC,0xA60B00AC,0xA20000B2,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x1F0,0x93AE005F,0xA20E00B3,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
-generated_1A7260,func_15179FE0,0x1F4,0xA60E00AE,0xA60C00AE,-,-,Preserve motion-piece cached-range spill homes and final initialization schedule,,,false
 generated_1A7260,func_1517A3A0,0x1B4,0x3C040000,0x3C0BDA38,R_MIPS_HI16:D_800DD450,-,Restore piece-renderer alpha address pairs private sync home and tail scheduling,,,false
 generated_1A7260,func_1517A3A0,0x1B8,0x24840000,0x356B0003,R_MIPS_LO16:D_800DD450,-,Restore piece-renderer alpha address pairs private sync home and tail scheduling,,,false
 generated_1A7260,func_1517A3A0,0x1BC,0x3C0BDA38,0x02201025,-,-,Restore piece-renderer alpha address pairs private sync home and tail scheduling,,,false
@@ -31622,17 +31541,6 @@ game_EF410,func_150C2C00,0x1A8,0xC66E0008,0xC64E0008,-,-,Normalize motion effect
 game_EF410,func_150C2C00,0x1B0,0xC66C0000,0xC64C0000,-,-,Normalize motion effect closed owner-motion roles,,,false
 game_EF410,func_150C2C00,0x2FC,0x9259000C,0x9279000C,-,-,Normalize motion effect closed owner-motion roles,,,false
 game_EF410,func_150C2C00,0x310,0x92480001,0x92680001,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C3574,0x028,0xE7A40030,0xE7A40028,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x0C8,0xE7A00030,0xE7A00028,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x0D4,0xC7A00030,0xC7A00028,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x0F8,0xE7A00030,0xE7A00028,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x1C8,0xE7B0002C,0xE7B00030,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x1E0,0xC7B0002C,0xC7B00030,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x234,0xE7B0002C,0xE7B00030,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x244,0xC7B0002C,0xC7B00030,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x288,0xE7B0002C,0xE7B00030,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x298,0xC7B0002C,0xC7B00030,-,-,Normalize state-24 actor private floating local homes,,,false
-game_EF410,func_150C3574,0x2F0,0xC7B20030,0xC7B20028,-,-,Normalize state-24 actor private floating local homes,,,false
 game_EF410,func_150C3994,0x134,0x46100482,0x46008482,-,-,Normalize state-19/20 constant multiply operand order,,,false
 game_EF410,func_150C3D5C,0x2FC,0xA3A900F4,0xA3A900EC,-,-,Normalize exit descriptor/vector private homes,,,false
 game_EF410,func_150C3D5C,0x304,0xA3AA00F5,0xA3AA00ED,-,-,Normalize exit descriptor/vector private homes,,,false

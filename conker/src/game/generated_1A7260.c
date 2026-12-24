@@ -93,6 +93,7 @@ void func_15179DB0(u8 index) {
 void func_15179FE0(u8 variant, s16 x, s16 y, s16 z, s8 verticalSpeed,
                   u16 lifetime, u16 mode, u8 movementRange, u8 spinRange,
                   u8 dampingRange, s32 category) {
+    s32 effectVariant = variant;
     SettleFade1517A84C *record;
 
     record = func_15167A68(category, 0, 0xB8, 1, 255, 1);
@@ -116,11 +117,11 @@ void func_15179FE0(u8 variant, s16 x, s16 y, s16 z, s8 verticalSpeed,
         record->spinZ = (u32)func_150ADA20() % spinRange - (spinRange >> 1);
         record->scale = ((func_150ADA20() & 127) + 140) * D_800A7220;
         record->timer = lifetime;
-        record->variant = variant;
+        record->variant = effectVariant;
         record->motionMode = mode;
+        record->dampingRange = dampingRange;
         record->retireNibbles = 0;
         record->opacity = 255;
-        record->dampingRange = dampingRange;
     }
 }
 

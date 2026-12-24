@@ -2557,23 +2557,24 @@ s32 func_15154A88(u8 *actor) {
 
 /* Advance a live effect, dispatch its update and limit the fading byte. */
 void func_15154C90(u8 *owner) {
+    u8 *effect = owner;
     s8 expired;
     s32 method;
     s16 opacity;
     expired = 0;
     if (*(u16 *)(owner + 0x24) & 1) {
-        *(s16 *)(owner + 0x22) = (u32)*(s16 *)(owner + 0x22) - (u32)D_800BE9E4;
-        if (*(s16 *)(owner + 0x22) < 0) expired = 1;
+        *(s16 *)(owner + 0x22) = (u32)*(s16 *)(effect + 0x22) - (u32)D_800BE9E4;
+        if (*(s16 *)(effect + 0x22) < 0) expired = 1;
     }
-    if ((method = owner[0x68] & 15) && !expired) {
-        if (!D_8008ACC8[method](owner)) expired = 1;
+    if ((method = effect[0x68] & 15) && !expired) {
+        if (!D_8008ACC8[method](effect)) expired = 1;
     }
-    if ((*(u16 *)(owner + 0x24) & 8) &&
-        *(s16 *)(owner + 0x22) < *(s16 *)(owner + 0x26)) {
-        opacity = *(s16 *)(owner + 0x22) * *(s16 *)(owner + 0x28);
-        if (opacity < owner[0x2E]) owner[0x2E] = opacity;
+    if ((*(u16 *)(effect + 0x24) & 8) &&
+        *(s16 *)(effect + 0x22) < *(s16 *)(effect + 0x26)) {
+        opacity = *(s16 *)(effect + 0x28) * *(s16 *)(effect + 0x22);
+        if (opacity < effect[0x2E]) effect[0x2E] = opacity;
     }
-    if (expired) func_1516972C(owner);
+    if (expired) func_1516972C(effect);
 }
 
 typedef struct {

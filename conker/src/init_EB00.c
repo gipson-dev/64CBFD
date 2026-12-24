@@ -157,7 +157,7 @@ s32 func_1000EDA0(struct15 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 }
 s32 func_1000EE70(struct15 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4, s32 *arg5) {
     struct127 *actor;
-    s32 key;
+    u8 key;
 
     actor = (struct127 *)arg0->unk18;
     if (actor == NULL) {
@@ -169,7 +169,7 @@ s32 func_1000EE70(struct15 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4, s32 *
 
     key = arg0->unk1C & 0xFF;
     if ((actor->interaction_state != 0) &&
-        (actor->unique_id == key)) {
+        (key == actor->unique_id)) {
         *arg5 = (((u32)actor->unk184 >> 3) & 0x30) << 1;
         *(s16 *)((u8 *)arg0 + 2) = actor->x_position;
         *(s16 *)((u8 *)arg0 + 4) = actor->y_position;

@@ -1,0 +1,25 @@
+#ifndef CBFD_FUNCTION_NAMES_H
+#define CBFD_FUNCTION_NAMES_H
+
+/* Opt in before compiling native C definitions and callers. Keep the retail
+ * build's address symbols for the linker, layout reports and guard checks.
+ * These names describe recovered behavior and are not original debug names. */
+#define func_1000EE70 audioUpdateActorSoundPosition
+#define func_15195D00 appendDisplayListTileRecord
+#define func_15155780 createKeyedTimerRecord
+#define func_1507266C initializeCarriedActor
+#define func_1503F62C allocateAttachedRecordBuffers
+#define func_150C3574 updateState24ActorMotion
+#define func_15154C90 updateTimedEffectOpacity
+#define func_15179FE0 spawnSpinningPiece
+
+#define func_1518F058 advancePairedEndpoints
+#define func_151423D8 lookupCosineByByteAngle
+#define func_151581D8 createEffectWithoutExtraEntries
+#define func_151AFC88 submitRadialEffect
+#define func_1509CCF4 activateListedDependencies
+#define func_15147740 dispatchActorEffectCallbacks
+#define func_1516A538 spawnThresholdEffect
+#define func_150D5124 updateBillboardPairSound
+
+#endif

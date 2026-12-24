@@ -781,9 +781,9 @@ void func_150C3230(struct127 *actor) {
 /* Update the state-24 actor's movement, facing, animation and loop sound. */
 void func_150C3574(u8 *actor) {
     f32 deceleration = 0.25f;
-    f32 animationScale = 0.5f;
     f32 speed;
     u16 heading;
+    f32 animationScale = 0.5f;
     u16 currentHeading;
     s32 volume;
 

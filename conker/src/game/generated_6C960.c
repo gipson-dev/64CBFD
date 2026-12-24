@@ -54,6 +54,7 @@ void func_1503F5B8(u8 *, s32, s32, f32, f32, s32);
 s32 func_1503F62C(s32 kind, s32 selector, u8 **records, u8 *count,
         u8 **source, u8 **transform, u8 **attached) {
     u32 recordCount;
+    u32 nodeAddress;
     u8 *node;
 
     *attached = allocate_memory(0x3F8, 1, 2, 2);
@@ -71,19 +72,19 @@ s32 func_1503F62C(s32 kind, s32 selector, u8 **records, u8 *count,
     (*attached)[0x3F6] = 0;
     *(u8 **)(*attached + 0x3E8) = allocate_memory(recordCount << 6, 1, 2, 2);
     *(u8 **)(*attached + 0x3EC) = allocate_memory(recordCount << 6, 1, 2, 2);
-    kind = (s32)*attached;
-    node = (u8 *)kind;
+    nodeAddress = (s32)*attached;
+    node = (u8 *)nodeAddress;
     /* These inverted NULL-free gates are part of the original routine. */
     if (*(u8 **)(node + 0x3E8) == 0 || *(u8 **)(node + 0x3EC) == 0) {
         if (*(u8 **)(node + 0x3E8) == 0) {
             func_10004074(*(u8 **)(node + 0x3E8));
-            kind = (s32)*attached;
-            node = (u8 *)kind;
+            nodeAddress = (s32)*attached;
+            node = (u8 *)nodeAddress;
         }
         if (*(u8 **)(node + 0x3EC) == 0) {
             func_10004074(*(u8 **)(node + 0x3EC));
-            kind = (s32)*attached;
-            node = (u8 *)kind;
+            nodeAddress = (s32)*attached;
+            node = (u8 *)nodeAddress;
         }
         func_10004074(node);
         return 1;
