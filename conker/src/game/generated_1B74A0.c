@@ -135,20 +135,32 @@ s32 func_1518A324(u8 *arg0, u8 *arg1) {
     return 1;
 }
 
-// Matched with guarded commutative branch operand normalization.
-void func_1518A360(u8 *arg0, u8 *arg1, u8 arg2) {
-    u8 *temp_v0 = arg0 + 0x170;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{ s32 first, second; u8 firstId, secondId; } OwnerSwapEvent;
 
-    if (arg2 == 0x2D) {
-        s32 temp_v1 = *(s32 *)arg1;
-        s32 temp_a2 = *(s32 *)(temp_v0 + 0x18);
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{ u8 pad0[0x18]; s32 current; u8 pad1C; u8 identity; } OwnerSwapLink;
 
-        if (temp_v1 == temp_a2) {
-            *(s32 *)(temp_v0 + 0x18) = *(s32 *)(arg1 + 4);
-            temp_v0[0x1D] = arg1[9];
-        } else if (*(s32 *)(arg1 + 4) == temp_a2) {
-            *(s32 *)(temp_v0 + 0x18) = temp_v1;
-            temp_v0[0x1D] = arg1[8];
+/* Event 0x2D swaps the linked owner and its identity byte. */
+void func_1518A360(u8 *record, u8 *payload, u8 event) {
+    OwnerSwapLink *link = (OwnerSwapLink *)(record + 0x170);
+
+    if (event == 0x2D) {
+        const OwnerSwapEvent *swap = (const OwnerSwapEvent *)payload;
+        s32 first = swap->first;
+
+        if (first == link->current) {
+            link->current = swap->second;
+            link->identity = swap->secondId;
+        } else if (link->current == swap->second) {
+            link->current = first;
+            link->identity = swap->firstId;
         }
     }
 }

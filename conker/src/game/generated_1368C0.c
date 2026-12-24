@@ -628,44 +628,50 @@ void func_1510A40C(u8 *effect) {
     }
 }
 
-// Matched with guarded commutative branch operand normalization.
-void func_1510A870(u8 *arg0, u8 *arg1, u8 arg2) {
-    u8 *temp_v0 = arg0 + 0x28;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{ s32 first, second; u8 firstId, secondId; } OwnerSwapEvent;
 
-    if (arg2 == 0x2D) {
-        s32 temp_v1 = *(s32 *)arg1;
-        s32 temp_a2 = *(s32 *)temp_v0;
+typedef struct
+#ifdef __GNUC__
+__attribute__((__may_alias__))
+#endif
+{ s32 current; u8 identity; } OwnerSwapLink;
 
-        if (temp_v1 == temp_a2) {
-            *(s32 *)temp_v0 = *(s32 *)(arg1 + 4);
-            temp_v0[4] = arg1[9];
-        } else {
-            if (temp_a2 != *(s32 *)(arg1 + 4)) {
-                return;
-            }
-            *(s32 *)temp_v0 = temp_v1;
-            temp_v0[4] = arg1[8];
+/* Event 0x2D swaps the linked owner and its identity byte. */
+void func_1510A870(u8 *record, u8 *payload, u8 event) {
+    OwnerSwapLink *link = (OwnerSwapLink *)(record + 0x28);
+
+    if (event == 0x2D) {
+        const OwnerSwapEvent *swap = (const OwnerSwapEvent *)payload;
+        s32 first = swap->first;
+
+        if (first == link->current) {
+            link->current = swap->second;
+            link->identity = swap->secondId;
+        } else if (link->current == swap->second) {
+            link->current = first;
+            link->identity = swap->firstId;
         }
     }
 }
 
-// Matched with guarded commutative branch operand normalization.
-void func_1510A8CC(u8 *arg0, u8 *arg1, u8 arg2) {
-    u8 *temp_v0 = arg0 + 0x28;
+/* Event 0x2D swaps the linked owner and its identity byte. */
+void func_1510A8CC(u8 *record, u8 *payload, u8 event) {
+    OwnerSwapLink *link = (OwnerSwapLink *)(record + 0x28);
 
-    if (arg2 == 0x2D) {
-        s32 temp_v1 = *(s32 *)arg1;
-        s32 temp_a2 = *(s32 *)temp_v0;
+    if (event == 0x2D) {
+        const OwnerSwapEvent *swap = (const OwnerSwapEvent *)payload;
+        s32 first = swap->first;
 
-        if (temp_v1 == temp_a2) {
-            *(s32 *)temp_v0 = *(s32 *)(arg1 + 4);
-            temp_v0[4] = arg1[9];
-        } else {
-            if (temp_a2 != *(s32 *)(arg1 + 4)) {
-                return;
-            }
-            *(s32 *)temp_v0 = temp_v1;
-            temp_v0[4] = arg1[8];
+        if (first == link->current) {
+            link->current = swap->second;
+            link->identity = swap->secondId;
+        } else if (link->current == swap->second) {
+            link->current = first;
+            link->identity = swap->firstId;
         }
     }
 }

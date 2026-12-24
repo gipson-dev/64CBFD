@@ -381,9 +381,6 @@ generated_1CBE20,func_1519ED24,0x04,0x3C010000,0xC4200000,R_MIPS_HI16:D_800A8CD8
 generated_1CBE20,func_1519ED24,0x08,0xC4200000,0x8C830170,R_MIPS_LO16:D_800A8CD8,-,Read the independent source pointer after loading the scale,,,false
 generated_1CBE20,func_1519ED24,0x0C,0xC4640018,0x24020001,-,-,Initialize the return value before the first source component load,,,false
 generated_1CBE20,func_1519ED24,0x10,0x24020001,0xC4640018,-,-,Load the first source component after initializing the return value,,,false
-generated_1368C0,func_1510A870,0x40,0x14D90004,0x17260004,-,-,Select retail operand order for the second record equality branch,,,false
-generated_1368C0,func_1510A8CC,0x40,0x14D90004,0x17260004,-,-,Select retail operand order for the second record equality branch,,,false
-generated_1B74A0,func_1518A360,0x40,0x14D90004,0x17260004,-,-,Select retail operand order for the second record equality branch,,,false
 generated_71820,func_15044CE4,0x0C,0x8C85001C,0x8C99001C,-,-,Keep the scale pointer in retail's t9 lifetime,,,false
 generated_71820,func_15044CE4,0x28,0x84A30000,0x87230000,-,-,Load the scale halfword through the retail pointer lifetime,,,false
 generated_71820,func_15044CE4,0x30,0x0003C943,0x00034143,-,-,Keep the positive quotient in retail's t0 lifetime,,,false
@@ -1794,7 +1791,6 @@ game_A28B0,func_1507A47C,0x040,0x016C1025,0x01D91025,-,-,Combine the fourth pack
 game_A28B0,func_1507A47C,0x044,0x00407027,0x0040C027,-,-,Complement the packed mask through t8,,
 game_A28B0,func_1507A47C,0x048,0x01AEC024,0x01184824,-,-,Clear the packed bits through t1,,
 game_A28B0,func_1507A47C,0x04C,0xAC780094,0xAC690094,-,-,Store the cleared actor mask from t1,,
-generated_10EF60,func_150E2FC0,0x040,0x14790004,0x17230004,-,-,Preserve retail's equivalent alternate-first branch operand order,,
 generated_1FA770,func_151D10E4,0x0C,0x8C8701D4,0x30C700FF,-,-,Normalize the byte index directly from the incoming argument register,,,false
 generated_1FA770,func_151D10E4,0x10,0x93AE0023,0x8C8201D4,-,-,Load the optional target into the retail return-value lifetime,,,false
 generated_1FA770,func_151D10E4,0x14,0x3C180000,0x00077080,R_MIPS_HI16:D_800AAF9C,-,Begin the twelve-byte table stride before the null branch,,,false

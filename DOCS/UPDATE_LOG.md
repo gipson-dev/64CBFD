@@ -1,5 +1,9 @@
 # Update Log
 
+## Owner swap callbacks match directly in C - 2026-12-24
+
+[Note 4029](WORKING_NOTES/4029-game-owner-swap-20261224.md) records the removal of four guards from the four event 0x2D handlers. The guard-free count reached 4,173 of 5,915 (70.55%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Packet and owner callbacks match directly in C - 2026-12-24
 
 [Note 4028](WORKING_NOTES/4028-game-callback-byte-spills-20261224.md) records the removal of four guards from `func_1515BAE0` and `func_151A4ECC`. The guard-free count reached 4,169 of 5,915 (70.48%). All 5,915 converted functions and the complete US ROM remain byte-exact.
