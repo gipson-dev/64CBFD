@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the US surface quad builder against an unpatched IDO candidate."""
+"""Compare the US surface quad builder against unpatched production C."""
 from pathlib import Path
 import argparse
 import subprocess
@@ -157,12 +157,6 @@ def evaluate(image, code):
 def compile_candidate():
     """Build only the compact object, leaving the production tree untouched."""
     game = ROOT / "conker"
-    source = (game / "src/game_169510.c").read_text()
-    pragma = '#pragma GLOBAL_ASM("asm/nonmatchings/game_169510/func_1513E2AC.s")'
-    candidate = ROOT / "scripts/fixtures/surface_quad_1513e2ac.c"
-    if source.count(pragma) != 1:
-        raise RuntimeError("Expected one assembly provider in game_169510.c")
-    processor = [sys.executable, "-B", "../tools/asm-processor/asm_processor.py", "-O2", "-g3"]
     flags = """
         -c -32 -G 0 -Xfullwarn -Xcpluscomm -signed -nostdinc -non_shared
         -Wab,-r4300_mul -D_LANGUAGE_C -D_FINALROM -DF3DEX_GBI_2 -D_MIPS_SZLONG=32
@@ -170,16 +164,10 @@ def compile_candidate():
         -I include/libc -I src/libultra/os -I src/libultra/audio -I src/libultra/io
         -O2 -g3 -mips2 -o32
     """.split()
-    assembler = "mips-linux-gnu-as -EB -mtune=vr4300 -march=vr4300 -mabi=32 -I include"
     with tempfile.TemporaryDirectory(dir=game / "build") as temp:
         work = Path(temp).relative_to(game)
-        src = work / "quad.c"
-        pre = work / "pre.c"
         obj = work / "quad.o"
-        (game / src).write_text(source.replace(pragma, candidate.read_text()))
-        with (game / pre).open("wb") as output:
-            subprocess.run([*processor, src], cwd=game, stdout=output, check=True)
-        compiler = subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, pre],
+        compiler = subprocess.run(["../ido/ido5.3_recomp/cc", *flags, "-o", obj, "src/game_169510.c"],
                                   cwd=game, stderr=subprocess.PIPE, text=True)
         if compiler.returncode:
             sys.stderr.write(compiler.stderr)
@@ -187,8 +175,6 @@ def compile_candidate():
         if compiler.stderr:
             print("IDO diagnostics for the full owner:", file=sys.stderr)
             sys.stderr.write(compiler.stderr)
-        subprocess.run([*processor, src, "--post-process", obj, "--assembler", assembler,
-                        "--asm-prelude", "include/asm_processor_prelude.inc"], cwd=game, check=True)
         return bind(game / obj)
 
 
@@ -196,7 +182,7 @@ def main():
     if not __debug__:
         raise SystemExit("Checks require Python assertions enabled")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("object", nargs="?", type=Path, help="Override the bundled candidate with a compact IDO object")
+    parser.add_argument("object", nargs="?", type=Path, help="Override the production source with a compact IDO object")
     args = parser.parse_args()
     game = ROOT / "conker"
     image = (game / "conker.us.bin").read_bytes()

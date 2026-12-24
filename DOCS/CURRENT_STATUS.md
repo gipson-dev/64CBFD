@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Surface quad builder - 2026-12-23
+
+[Note 3953](WORKING_NOTES/3953-game-surface-quad-builder-20261223.md) records the conversion of func_1513E2AC using 91 guards. All 5,890 converted functions and the US ROM match retail. Remaining assembly includes 113 Game, 47 Init and one Debugger routine.
+
 ## Cubic trail curve builder - 2026-12-23
 
 [Note 3952](WORKING_NOTES/3952-game-trail-curve-20261223.md) records a direct compiler match for func_15106214 and six guards removed. All 5,889 converted functions and the US ROM remain byte-exact.

@@ -95631,3 +95631,94 @@ generated_133190,func_151067B8,0x658,0x8D010008,0x8EB80048,-,-,Advance sample in
 generated_133190,func_151067B8,0x65c,0xAD410008,0x24E70001,-,-,Advance sample index and pointer after copying the point,,,false
 generated_133190,func_151067B8,0x660,0x8EB80048,0x2442000C,-,-,Advance sample index and pointer after copying the point,,,false
 generated_133190,func_151067B8,0x66c,0x5420FF5B,0x5420FF59,-,-,Adjust loop back edge for squared length spill,,,false
+game_169510,func_1513E2AC,0x34,0x8FA40130,0x93A40133,-,-,Load low angle byte before modulo-256 subtraction,,,false
+game_169510,func_1513E2AC,0x38,0x24E20040,0x24E30040,-,-,Use v1 and SP+0x70 for private vertex pointer,,,false
+game_169510,func_1513E2AC,0x3c,0xAFA20074,0xAFA30070,-,-,Use v1 and SP+0x70 for private vertex pointer,,,false
+game_169510,func_1513E2AC,0x50,0xAFA2010C,0xAFA3010C,-,-,Use v1 and SP+0x70 for private vertex pointer,,,false
+game_169510,func_1513E2AC,0x64,0x8FA30074,0x8FA30070,-,-,Use v1 and SP+0x70 for private vertex pointer,,,false
+game_169510,func_1513E2AC,0x6c,0x11C00080,0x11C00081,-,-,Retarget slope path after basis scheduling,,,false
+game_169510,func_1513E2AC,0x88,0xAFA30074,0xAFA30070,-,-,Use SP+0x70 for private vertex pointer,,,false
+game_169510,func_1513E2AC,0x8c,0x8FA30074,0x8FA30070,-,-,Use SP+0x70 for private vertex pointer,,,false
+game_169510,func_1513E2AC,0x98,0x100000DD,0x100000DF,-,-,Retarget failure exit after loop scheduling,,,false
+game_169510,func_1513E2AC,0xb0,0xAFA30074,0xAFA30070,-,-,Restore vertex spill slot and reload before basis products,,,false
+game_169510,func_1513E2AC,0xc4,0x00003825,0x00003825,-,-,Restore vertex spill slot and reload before basis products,0x8FA30070,-,false
+game_169510,func_1513E2AC,0xd4,0x46165082,0x46165302,-,-,Restore vertex spill slot and reload before basis products,,,false
+game_169510,func_1513E2AC,0xe0,0x461E5002,0x461E5082,-,-,Restore vertex spill slot and reload before basis products,,,false
+game_169510,func_1513E2AC,0xe4,0x8FA30074,0x8FA30074,-,-,Restore vertex spill slot and reload before basis products,,,true
+game_169510,func_1513E2AC,0xe8,0x24020001,0x00000000,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0xec,0x46041202,0x46046202,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0xf4,0x46060282,0x46061282,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x104,0x46081282,0x46086282,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x110,0x46040182,0x46041182,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x11c,0x460A1182,0x460A6182,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x124,0x46080102,0x46081102,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x134,0x461E2302,0x461E2002,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x144,0x461AF000,0x461AF301,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x148,0x46046182,0x46040182,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x15c,0x46066102,0x46060102,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x16c,0x460A6102,0x460A0102,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x174,0x461AF301,0x46087182,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x178,0x46087182,0x46185081,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x17c,0x46185081,0x46062500,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x184,0x46062500,0x24020001,-,-,Schedule basis products and success constant with retail FPRs,,,false
+game_169510,func_1513E2AC,0x194,0x44182000,0x44182000,-,-,Defer independent Y sum until first coordinate conversion,0x461AF000,-,false
+game_169510,func_1513E2AC,0x268,0x10000069,0x1000006A,-,-,Retarget exit over rescheduled slope loop,,,false
+game_169510,func_1513E2AC,0x290,0x1000005F,0x10000060,-,-,Retarget exit over rescheduled slope loop,,,false
+game_169510,func_1513E2AC,0x298,0xC7B20128,0xC7B40128,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x29c,0xC7B4012C,0xC7B8012C,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2a4,0x46169082,0x4616A302,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2a8,0x00001025,0x4480D000,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2ac,0x27A40098,0x00001025,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2b0,0x461EA402,0x461EC002,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2b4,0x00000000,0x27A40098,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2b8,0x4616A382,0x4616C382,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2bc,0x46001307,0x46006407,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2c0,0x4480B000,0x4480B000,-,-,Allocate rotated corner products and schedule zero loads,,,true
+game_169510,func_1513E2AC,0x2c4,0x461E9002,0x461EA082,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2cc,0x46101201,0x46006201,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2d0,0x46106181,0x46008181,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2d8,0x46007100,0x46027100,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2e0,0x46007281,0x46027281,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2e8,0x46106200,0x46007487,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2f0,0x46007307,0x46008200,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2f4,0x46101180,0x46029101,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x2fc,0x46006101,0x46006180,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x300,0xE7A600B0,0xE7A400AC,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x304,0x46006280,0x46029280,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x308,0xE7A400AC,0xE7A600B0,-,-,Allocate rotated corner products and schedule zero loads,,,false
+game_169510,func_1513E2AC,0x318,0xC46C0004,0xC4620004,-,-,Use f2 for corner Z and f12 for slope product,,,false
+game_169510,func_1513E2AC,0x328,0x46086402,0x46081302,-,-,Use f2 for corner Z and f12 for slope product,,,false
+game_169510,func_1513E2AC,0x32c,0x461C7032,0x460EE032,-,-,Hoist Z square and magnitude around X comparison,,,false
+game_169510,func_1513E2AC,0x330,0x00026C00,0x00025400,-,-,Hoist Z square and magnitude around X comparison,0x46021582,-,false
+game_169510,func_1513E2AC,0x334,0x000D1403,0x000A1403,-,-,Hoist Z square and magnitude around X comparison,,,false
+game_169510,func_1513E2AC,0x338,0xC7A400C0,0x4501000C,-,-,Hoist Z square and magnitude around X comparison,0x46001505,-,false
+game_169510,func_1513E2AC,0x33c,0x4501000A,0xC7A600C0,-,-,Hoist Z square and magnitude around X comparison,,,false
+game_169510,func_1513E2AC,0x340,0x46008606,0x46007405,-,-,Hoist Z square and magnitude around X comparison,,,false
+game_169510,func_1513E2AC,0x344,0x46047682,0x46067482,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x348,0x46007485,0x00000000,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x34c,0x460E7182,0x460E7282,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x354,0x461AD282,0x46129202,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x358,0x460A3000,0x46085000,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x364,0x46009503,0x46008603,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x368,0x4600B686,0x4600D486,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x36c,0x4600B506,0x4600D606,-,-,Schedule X norm products and preserve divide delay slot,,,false
+game_169510,func_1513E2AC,0x370,0x461C6032,0x4602E032,-,-,Use precomputed Z terms and retarget zero fallback,,,false
+game_169510,func_1513E2AC,0x374,0x46147182,0x46187182,-,-,Use precomputed Z terms and retarget zero fallback,,,false
+game_169510,func_1513E2AC,0x37c,0x45030009,0x45030007,-,-,Use precomputed Z terms and retarget zero fallback,,,false
+game_169510,func_1513E2AC,0x380,0x4600B606,0x4600D306,-,-,Use precomputed Z terms and retarget zero fallback,,,false
+game_169510,func_1513E2AC,0x384,0x46108202,0x460C6102,-,-,Use precomputed Z terms and retarget zero fallback,,,false
+game_169510,func_1513E2AC,0x388,0x46006485,0x46006485,-,-,Use precomputed Z terms and retarget zero fallback,,,true
+game_169510,func_1513E2AC,0x38c,0x460C6102,0x460C6102,-,-,Use precomputed Z terms and retarget zero fallback,,,true
+game_169510,func_1513E2AC,0x390,0x46044000,0x4604B000,-,-,Order squared Z terms and allocate zero factors,,,false
+game_169510,func_1513E2AC,0x39c,0x46009083,0x4600A083,-,-,Order squared Z terms and allocate zero factors,,,false
+game_169510,func_1513E2AC,0x3a0,0x4600B606,0x4600D306,-,-,Order squared Z terms and allocate zero factors,,,false
+game_169510,func_1513E2AC,0x3a4,0x4600B086,0x4600D086,-,-,Order squared Z terms and allocate zero factors,,,false
+game_169510,func_1513E2AC,0x3ac,0x461AA182,0x4612C182,-,-,Allocate projected coordinates and vertex store registers,,,false
+game_169510,func_1513E2AC,0x3bc,0x46181202,0x460C1202,-,-,Allocate projected coordinates and vertex store registers,,,false
+game_169510,func_1513E2AC,0x3c4,0x44182000,0x440E2000,-,-,Allocate projected coordinates and vertex store registers,,,false
+game_169510,func_1513E2AC,0x3d0,0xA518FFF0,0xA50EFFF0,-,-,Allocate projected coordinates and vertex store registers,,,false
+game_169510,func_1513E2AC,0x3e0,0x44094000,0x44184000,-,-,Allocate projected coordinates and vertex store registers,,,false
+game_169510,func_1513E2AC,0x3e8,0xA509FFF2,0xA518FFF2,-,-,Allocate projected coordinates and vertex store registers,,,false
+game_169510,func_1513E2AC,0x400,0x440B2000,0x44092000,-,-,Schedule last store before likely branch and precompute next index,0x00000000,-,false
+game_169510,func_1513E2AC,0x404,0x1420FFC2,0xA509FFF4,-,-,Schedule last store before likely branch and precompute next index,,,false
+game_169510,func_1513E2AC,0x408,0xA50BFFF4,0x5420FFC1,-,-,Schedule last store before likely branch and precompute next index,0x000260C0,-,false

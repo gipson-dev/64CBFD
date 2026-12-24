@@ -1,6 +1,8 @@
 # Surface quad builder candidate - 2026-12-23
 
-The [C candidate](../../scripts/fixtures/surface_quad_1513e2ac.c) for func_1513E2AC is a test fixture. The assembly provider in game_169510.c stays active. No conversion or guard credit is claimed.
+Superseded by [Note 3953](3953-game-surface-quad-builder-20261223.md). The verifier now compiles production C.
+
+The [C candidate](https://github.com/gipson-dev/64CBFD/blob/a55e58b4/scripts/fixtures/surface_quad_1513e2ac.c) for func_1513E2AC is a test fixture. The assembly provider in game_169510.c stays active. No conversion or guard credit is claimed.
 
 ## Caller contract
 
