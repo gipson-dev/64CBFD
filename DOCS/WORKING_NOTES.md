@@ -1,5 +1,9 @@
 # Working Notes
 
+## Packed points and screen projection - 2026-12-24
+
+[Note 4111](WORKING_NOTES/4111-projection-guards-20261224.md) removes twelve guards from func_150948C0 and func_1509563C. IDO emits all 128 words and 15 relocations directly. The US ROM remains byte-exact.
+
 ## Transform caller guard reduction - 2026-12-24
 
 [Note 4110](WORKING_NOTES/4110-transform-callers-20261224.md) removes four guards from func_1505A184 and func_1511F31C. IDO emits all 102 words and 13 relocations directly. The US ROM remains byte-exact.

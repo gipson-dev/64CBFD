@@ -95,16 +95,14 @@ void func_150948C0(PackedPointSource948C0 *source, f32 output[][3]) {
     f32 *destination;
 
     func_1509499C(source, slots);
-    index = 0;
-    do {
+    for (index = 0; index != 16; index++) {
         point = slots[index];
         if (point != NULL) {
             destination = (f32 *)(index * 12 + (u8 *)output);
             func_150A7960(D_800D2C20, point[0], point[1], point[2],
                            destination, destination + 1, destination + 2);
         }
-        index++;
-    } while (index != 16);
+    }
 }
 
 /* Build sixteen point slots from the packed inclusive range; clear unused slots. */
@@ -298,8 +296,10 @@ s32 func_1509563C(f32 x, f32 y, f32 z, f32 *screenX, f32 *screenY,
     view = (ProjectedViewFrame95760 *)D_800BE628 + D_80082FA4;
     valueX = *screenX;
     valueY = *screenY;
-    valueX = (view->scaleX + 5.0f) * valueX * inverse + view->translateX;
-    valueY = view->translateY - (view->scaleY + 5.0f) * valueY * inverse;
+    valueX = (view->scaleX + 5.0f) * valueX * inverse;
+    valueY = (view->scaleY + 5.0f) * valueY * inverse;
+    valueX += view->translateX;
+    valueY = view->translateY - valueY;
     *screenX = valueX;
     *screenY = valueY;
     return 1;
