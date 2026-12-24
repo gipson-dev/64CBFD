@@ -50,12 +50,12 @@ u8 *func_1515D440(void) {
 }
 
 // Matched with guarded frame and local-slot normalization.
-u8 *func_1515D480(s32 arg0) {
-    s32 size = arg0 * 0x60;
-    u8 *temp_v0 = (u8 *) allocate_memory(size, 1, 2, 0);
+/* The allocator and clear both use the same 0x60-byte record stride. */
+u8 *func_1515D480(s32 count) {
+    u8 *records = (u8 *)allocate_memory(count * 0x60, 1, 2, 0);
 
-    bzero(temp_v0, size);
-    return temp_v0;
+    bzero(records, count * 0x60);
+    return records;
 }
 
 void func_1515D4D4(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {

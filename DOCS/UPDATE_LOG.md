@@ -1,5 +1,9 @@
 # Update Log
 
+## Record allocation matches directly in C - 2026-12-24
+
+[Note 4007](WORKING_NOTES/4007-game-record-allocation-1515d480-20261224.md) records the removal of all eight frame guards from `func_1515D480`. There are now 4,140 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Paired point emitters match directly in C - 2026-12-24
 
 [Note 4006](WORKING_NOTES/4006-game-point-emitters-15146bf8-20261224.md) records the removal of 23 guards from `func_15146BF8` and `func_15146D60`. There are now 4,139 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
