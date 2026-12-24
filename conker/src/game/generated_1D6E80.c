@@ -711,8 +711,8 @@ s32 func_150ADA20(void);
 f32 func_150ADA68(void);
 /* Capture and clear notification, renew expired timing, then blend the signed rate. */
 s32 func_151AB090(u8 *input) {
-    EmbeddedIntegerOscillator *oscillator;
     s8 notified;
+    EmbeddedIntegerOscillator *oscillator;
     oscillator = (EmbeddedIntegerOscillator *)(input + 0xB0);
     notified = 1;
     if (oscillator->notification == 0) notified = 0;
@@ -720,6 +720,7 @@ s32 func_151AB090(u8 *input) {
     oscillator->remaining -= (u32)D_800BE9E4;
     if (oscillator->remaining < 0) {
         u32 randomValue;
+        /* Read the live range and minimum only after the random draw. */
         randomValue = (u32)func_150ADA20();
         oscillator->remaining = randomValue % (oscillator->range + 1) + oscillator->minimum;
         oscillator->target = func_150ADA68();
