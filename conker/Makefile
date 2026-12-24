@@ -66,7 +66,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c \
-                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c
+                          $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
@@ -300,6 +300,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_DDB60.c.o: RETAIL_RODATA_SYMBOL := D_8009
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_DF260.c.o: RETAIL_RODATA_SYMBOL := D_8009F8E0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_E2880.c.o: RETAIL_RODATA_SYMBOL := D_8009FC20
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1BFDD0.c.o: RETAIL_RODATA_SYMBOL := D_800A8180
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: private RETAIL_LITERAL_UNITS := marker_tint
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: private RETAIL_LITERAL_marker_tint := D_800AAEBC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: $(SRC_DIR)/game/marker_tint.c include/structs.h
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: private RETAIL_LITERAL_UNITS := ring_motion
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: private RETAIL_LITERAL_ring_motion := D_800A1828
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11C2B0.c.o: $(SRC_DIR)/game/ring_motion.c include/structs.h
