@@ -1,4 +1,4 @@
-"""Check the twenty owner identity handlers against their US slots and record layouts."""
+"""Check the twenty-one owner identity handlers against their US slots and record layouts."""
 import csv
 import itertools
 from pathlib import Path
@@ -24,6 +24,7 @@ from tools.tests.test_game_row_destination_fill import START
 GAME = ROOT / 'conker'
 # Unit, entry, table slot, raw words, slot bytes, release commands
 HANDLERS = [
+    ('1E26F0', 0x151B5A9C, 21, 64, 260, (0,)),
     ('1CA420', 0x1519E818, 4, 45, 180, (0,)),
     ('1028F0', 0x150D596C, 40, 48, 192, (0, 3, 0x2F)),
     ('F2820', 0x150C5D0C, 1, 43, 180, (0,)),
@@ -85,6 +86,8 @@ def guest(rom, elf, entry, code, slot, releases):
     assert struct.unpack_from('>I', rom, start+slot*4)[0] == entry
     assert rom.count(struct.pack('>I', entry)) == 1
     assert struct.pack('>I', 0x0C000000 | ((entry >> 2) & 0x3FFFFFF)) not in rom
+    if entry == 0x151B5A9C:
+        return dual_guest(cpu, parent, slot, helper, data, stack, end)
     cases = itertools.product(range(256), range(4), (False,))
     overlaps = itertools.product((45,), range(4), (True,))
     for cmd, match, overlap in itertools.chain(cases, overlaps):
@@ -224,6 +227,94 @@ void func_151993B4(void *p) { ++calls; }
         subprocess.run([exe], check=True)
 
 
+def dual_guest(cpu, parent, slot, helper, data, stack, end):
+    # Read the event again after every write, including the first pair's tag.
+    regular = itertools.product(range(256), range(3), range(3), range(4), (0x800,))
+    overlaps = itertools.product((0, 45), range(3), range(3), range(4), range(0x5A0, 0x5B8, 4))
+    count = 0
+    for cmd, a, b, tags, packet in itertools.chain(regular, overlaps):
+        buf = bytearray(range(256))*9
+        buf[0x13] = slot
+        keys = [0, 0x80000001, 0xFE000002]
+        for dest, choice, mask in [(0x5A8, a, 1), (0x5B0, b, 2)]:
+            struct.pack_into('>IB', buf, dest, keys[choice], 0xFE if tags & mask else 3)
+        struct.pack_into('>IIBB', buf, packet, keys[1], keys[2], 0, 255)
+        cpu.mem_write(data, bytes(buf))
+        for register, value in [(reg.UC_MIPS_REG_A0, data), (reg.UC_MIPS_REG_A1, data+packet),
+                                (reg.UC_MIPS_REG_A2, cmd | 0xAB000000),
+                                (reg.UC_MIPS_REG_SP, stack), (reg.UC_MIPS_REG_RA, end)]:
+            cpu.reg_write(register, value)
+        release = False
+        for dest in (0x5A8, 0x5B0):
+            key = buf[dest:dest+4]
+            if cmd == 0:
+                release |= key == buf[packet:packet+4] or buf[dest+4] == buf[packet+4]
+            if cmd == 45:
+                for i in (0, 1):
+                    src = packet + 4*i
+                    if key == buf[src:src+4]:
+                        other = packet + 4*(1-i)
+                        buf[dest:dest+4] = buf[other:other+4]
+                        buf[dest+4] = buf[packet+9-i]
+                        break
+        stop = helper if release else end
+        cpu.emu_start(parent, stop, count=120)
+        assert cpu.reg_read(reg.UC_MIPS_REG_PC) == stop
+        if release:
+            assert cpu.reg_read(reg.UC_MIPS_REG_A0) == data
+            cpu.emu_start(cpu.reg_read(reg.UC_MIPS_REG_RA), end, count=40)
+        assert cpu.reg_read(reg.UC_MIPS_REG_PC) == end
+        assert cpu.reg_read(reg.UC_MIPS_REG_SP) == stack
+        assert cpu.mem_read(data, len(buf)) == buf, (cmd, a, b, tags, packet)
+        count += 1
+    return count
+
+
+def dual_native(tmp, source, name):
+    end = source.index('} DualIdentityState151B5A9C;')
+    types = source[source.rindex('typedef struct', 0, end):source.index('void func_1516972C(')]
+    start = source.index('void ' + name + '(')
+    body = source[start:source.index('\n}', start)+2]
+    declarations = 'typedef unsigned char u8; typedef int s32;\n' + types + """
+static int calls;
+static DualIdentityOwner151B5A9C owner;
+void func_1516972C(DualIdentityOwner151B5A9C *p) { calls += p == &owner ? 1 : 10; }
+"""
+    harness = """
+static int run(void) {
+    DualIdentityEvent151B5A9C event = {1, 0x12345678, 0, 255};
+    int cmd, a, b, tags;
+    int keys[3] = {0, 1, 0x12345678};
+    u8 tag = ((u8 *)&event)[4];
+    DualIdentityState151B5A9C *s = &owner.identity;
+    for (cmd = 0; cmd < 256; ++cmd)
+    for (a = 0; a < 3; ++a)
+    for (b = 0; b < 3; ++b)
+    for (tags = 0; tags < 4; ++tags) {
+        u8 x = tags & 1 ? tag : 3;
+        u8 y = tags & 2 ? tag : 4;
+        int swap0 = cmd == 45 && a;
+        int swap1 = cmd == 45 && b;
+        s->key0 = keys[a]; s->key1 = keys[b];
+        s->tag0 = x; s->tag1 = y;
+        calls = 0;
+        func_151B5A9C(&owner, &event, cmd);
+        if (calls != (cmd == 0 && (a == 1 || b == 1 || tags))) return 1;
+        if (s->key0 != keys[swap0 ? 3-a : a] || s->key1 != keys[swap1 ? 3-b : b]) return 2;
+        if (s->tag0 != (swap0 ? (a == 1 ? 255 : 0) : x)) return 3;
+        if (s->tag1 != (swap1 ? (b == 1 ? 255 : 0) : y)) return 4;
+    }
+    return 0;
+}
+"""
+    unit, exe = tmp / 'dual.c', tmp / 'dual'
+    unit.write_text(declarations + body + harness + START.replace(
+        'void _start', '__attribute__((force_align_arg_pointer)) void _start'))
+    for opt in ('-O0', '-O2', '-O3'):
+        subprocess.run([*native_command(opt), '-fno-strict-aliasing', unit, '-o', exe], cwd=ROOT, check=True)
+        subprocess.run([exe], check=True)
+
+
 def verify(tmp):
     rom = (GAME / 'conker.us.bin').read_bytes()
     elf = (GAME / 'build/conker.us.elf').read_bytes()
@@ -255,6 +346,12 @@ def verify(tmp):
         at = elf_slot_offset(elf, entry, size)
         start = entry - 0x15000000 + 0x2D4B0
         assert code.ljust(size, b'\0') == elf[at:at+size] == rom[start:start+size]
+        if entry == 0x151B5A9C:
+            assert relocs == {0xE8: [('R_MIPS_26', 'func_1516972C')]}
+            assert guest(rom, elf, entry, code, slot, releases) == 9648
+            dual_native(tmp, source, name)
+            print(name, '9648 dispatcher cases and 3 x 9216 native cases passed', flush=True)
+            continue
         guest(rom, elf, entry, code, slot, releases)
         native(tmp, source, name, key, releases)
         print(name, '1028 dispatcher cases and 3 x 1024 native cases passed', flush=True)

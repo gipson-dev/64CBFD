@@ -217,13 +217,19 @@ void func_151B5A9C(DualIdentityOwner151B5A9C *owner,
             state->key0 = event->key0;
             state->tag0 = event->tag0;
         }
+        /* Share the swap exit so IDO restores ra after the final tag store. */
         if (state->key1 == event->key0) {
             state->key1 = event->key1;
             state->tag1 = event->tag1;
-        } else if (state->key1 == event->key1) {
-            state->key1 = event->key0;
-            state->tag1 = event->tag0;
+            goto swapDone;
         }
+        if (state->key1 != event->key1) {
+            goto swapDone;
+        }
+        state->key1 = event->key0;
+        state->tag1 = event->tag0;
+    swapDone:
+        return;
     } else if (command == 0) {
         key = event->key0;
         if (state->key0 == key || state->key1 == key ||

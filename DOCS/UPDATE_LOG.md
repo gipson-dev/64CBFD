@@ -1,5 +1,9 @@
 # Update Log
 
+## Dual identity handler matches directly in C - 2026-12-24
+
+[Note 4037](WORKING_NOTES/4037-game-dual-identity-20261224.md) records the removal of five guards from `func_151B5A9C`. The guard-free count reached 4,198 of 5,915 (70.97%). All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Global identity handler matches directly in C - 2026-12-24
 
 [Note 4036](WORKING_NOTES/4036-game-global-identity-20261224.md) records the removal of 18 guards from `func_1519E818`. The guard-free count reached 4,197 of 5,915 (70.96%). All 5,915 converted functions and the complete US ROM remain byte-exact.
