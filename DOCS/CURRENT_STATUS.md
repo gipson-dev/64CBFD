@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Triangle bounds audit - 2026-12-23
+
+[Note 3965](WORKING_NOTES/3965-game-triangle-bounds-20261223.md) records why func_15001460 remains in assembly. Low vertex addresses can reuse earlier bounds across display lists. The audit leaves 18 other Game frames for review and 155 total assembly slots.
+
 ## Game overflow removal - 2026-12-23
 
 [Note 3964](WORKING_NOTES/3964-game-overflow-removal-20261223.md) records 31 fewer guards and removal of the last two Game overflow bodies. All 5,896 converted functions and the independently rebuilt US ROM still match retail.

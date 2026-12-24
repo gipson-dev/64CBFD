@@ -21,6 +21,7 @@ RETAINED_FRAMES = {
 }
 
 REVIEW = {
+    "func_15001460": "stack-dependent triangle bounds across display lists (Note 3965)",
     "func_15001A08": "checksum boundary and PI access",
     "func_150183D0": "shared decoder frame",
     "func_15018500": "shared decoder helper",
@@ -163,6 +164,17 @@ def verify_script_tables(sections):
                 f"script switch targets changed at {address:08X}")
 
 
+def verify_triangle_calls(sections):
+    """Keep the three display-list passes and the segment-one reset under review."""
+    base, code = sections[".game"]
+    jal = 0x0C000000 | ((0x15001460 >> 2) & 0x03FFFFFF)
+    sites = [base + i for i in range(0, len(code), 4) if struct.unpack_from(">I", code, i)[0] == jal]
+    require(sites == [0x150036C4, 0x150036EC, 0x150037C0], "triangle builder calls changed")
+    require(struct.unpack_from(">5I", code, 0x15003770 - base) == (
+        0x24190001, 0x3C01800D, 0xA0392C68, 0x3C01800D, 0xAC202C2C
+    ), "segment-one setup changed before the object pass")
+
+
 def verify(callers=False):
     snapshot = INVENTORY.read_bytes().replace(b"\r\n", b"\n")
     require(hashlib.sha256(snapshot).hexdigest() == SNAPSHOT, "inventory changed")
@@ -175,6 +187,7 @@ def verify(callers=False):
     sections, symbols = read_elf((GAME / "build/conker.us.elf").read_bytes())
     verify_animation_entries(reference, sections)
     verify_script_tables(sections)
+    verify_triangle_calls(sections)
     remaining = Counter()
     pending = {r["function"] for r in progress if r["language"] == "asm"}
     candidates = []
