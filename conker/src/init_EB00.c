@@ -655,16 +655,14 @@ s32 func_1000FEF0(u16 arg0, struct127 *arg1, s32 arg2) {
     return -1;
 }
 
-s32 func_1000FF90(s32 arg0, s32 arg1, u32 arg2) {
-    struct15 *current;
+s32 func_1000FF90(s32 callback, s32 owner, u32 key) {
     s32 i;
 
     for (i = 0; i < D_80042760; i++) {
-        current = &D_80041FE0[i];
-        if ((arg0 == current->unk14) &&
-            ((arg1 == current->unk18) || (arg1 == -1)) &&
-            ((arg2 == current->unk1C) || (arg2 == 0xFFFFFFFFU)) &&
-            ((current->unk10 & 0x80) == 0)) {
+        if ((callback == D_80041FE0[i].unk14) &&
+            ((owner == D_80041FE0[i].unk18) || (owner == -1)) &&
+            ((key == D_80041FE0[i].unk1C) || (key == 0xFFFFFFFFU)) &&
+            ((D_80041FE0[i].unk10 & 0x80) == 0)) {
             return i;
         }
     }

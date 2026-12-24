@@ -490,13 +490,11 @@ s32 func_1514D15C(u8 *owner) {
 s32 func_1514D310(u8 *owner) {
     GameListNode *next;
     GameListNode *node = *(GameListNode **)(owner + 0x2F4);
-    s16 callback;
 
     while (node != NULL) {
         next = node->next;
-        callback = D_8008ABE8[node->unk1C][1];
-        if (callback != -1) {
-            D_8008AB58[callback](node->unk10);
+        if (D_8008ABE8[node->unk1C][1] != -1) {
+            D_8008AB58[D_8008ABE8[node->unk1C][1]](node->unk10);
         }
         func_1516972C(node);
         node = next;

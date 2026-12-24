@@ -29,7 +29,10 @@ void func_150CDBB0(u8 *actor, u8 flags, s32 unused) {
         point[1] = *(f32 *)(actor + 0x18) + 1000.0f;
         point[2] = *(f32 *)(actor + 0x1C);
         if (func_15046C80(point, 0, *(f32 *)(actor + 0x18) - D_800A07B0, &result)) {
-            point[1] = result.height;
+            {
+                f32 groundY = result.height;
+                point[1] = groundY;
+            }
             random = func_150ADA20();
             func_1514C678(point[0], point[1], point[2], 251.0f, 0, 255,
                           (random & 15U) + 35, 0x17, 0, 0.0f, NULL, flags);

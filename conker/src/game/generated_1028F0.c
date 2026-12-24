@@ -696,7 +696,6 @@ s32 func_150D6F0C(u8 *owner, void *context) {
     Motion150D6F0C *link = (Motion150D6F0C *)(owner + 0xA8);
     u8 *target = link->target;
     f32 size;
-    f32 time;
 
     if (*(s32 *)target == 0 || link->identity != target[0x3B]) {
         return 0;
@@ -705,8 +704,7 @@ s32 func_150D6F0C(u8 *owner, void *context) {
     size = sqrtf(link->elapsed) * link->scale;
     *(f32 *)(owner + 0x3C) = size;
     *(f32 *)(owner + 0x38) = size;
-    time = link->elapsed;
-    owner[0x2B] = (u32)(link->alpha - (link->decay * time * time));
+    owner[0x2B] = (u32)(link->alpha - (link->decay * link->elapsed * link->elapsed));
     link->elapsed += D_800BE9A4;
     if (link->limit < link->elapsed) {
         return 0;

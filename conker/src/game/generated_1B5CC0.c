@@ -42,13 +42,14 @@ s32 func_1502DB20(s32);
 /* Extend an owner timer, or allocate and append its cleared record buffer. */
 void func_15188810(u8 *owner, s32 timer, s32 mode) {
     ListNode15188A58 *node = (ListNode15188A58 *)D_800DF7C8;
+    s32 key = (s32)owner;
     u32 count;
     s32 size;
     u8 *buffer;
 
     if (node != NULL) {
         do {
-            if ((s32)owner == node->key) {
+            if (key == node->key) {
                 if (node->timer < timer) {
                     node->timer = timer;
                 }
@@ -80,7 +81,7 @@ void func_15188810(u8 *owner, s32 timer, s32 mode) {
     node->mode = mode;
     node->timer = timer;
     node->buffer = buffer;
-    node->key = (s32)owner;
+    node->key = key;
     ((OwnerBufferNode15188810 *)node)->cleared14 = 0;
     bzero(buffer, size);
     func_15188A58(node, (ListNode15188A58 *)&D_800DF7C8);

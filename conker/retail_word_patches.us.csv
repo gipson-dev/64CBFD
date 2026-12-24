@@ -1039,8 +1039,6 @@ generated_B3020,func_150881CC,0x020,0x01C37821,0x01C32021,-,-,Use retail compute
 generated_B3020,func_150881CC,0x02C,0xC5E40000,0xC4840000,-,-,Load the scaled value through the retail pointer register,
 generated_1C2C60,func_1519C910,0x010,0x50AE0007,0x51C50007,-,-,Use retail commutative equality operand order,
 generated_1C2C60,func_1519C910,0x01C,0x50AF0004,0x51E50004,-,-,Use retail commutative equality operand order,
-generated_1AC2F0,func_1517F448,0x010,0x004E1821,0x01E27821,-,-,Schedule retail second-array address first,
-generated_1AC2F0,func_1517F448,0x014,0x01E27821,0x004E1821,-,-,Schedule retail first-array address second,
 generated_1AC2F0,func_1517F7B4,0x000,0x3C040000,0x3C050000,R_MIPS_HI16:D_800DDE08,R_MIPS_HI16:D_800DDE08,Keep the timer base in retail argument register,
 generated_1AC2F0,func_1517F7B4,0x004,0x24840000,0x24A50000,R_MIPS_LO16:D_800DDE08,R_MIPS_LO16:D_800DDE08,Complete the timer address through retail argument register,
 generated_1AC2F0,func_1517F7B4,0x008,0x94820000,0x94A20000,-,-,Load the timer through retail base register,
@@ -4289,19 +4287,6 @@ init_EB00,func_10011BB8,0x2B8,0xACCD0000,0xACCA0000,,,Normalize recovered audio 
 init_EB00,func_10011BB8,0x2C0,0x3C0E0000,0x3C0B0000,R_MIPS_HI16:D_80041F61,R_MIPS_HI16:D_80041F61,Normalize recovered audio update compiler allocation and schedule,,,false
 init_EB00,func_10011BB8,0x2C4,0x91CE0000,0x916B0000,R_MIPS_LO16:D_80041F61,R_MIPS_LO16:D_80041F61,Normalize recovered audio update compiler allocation and schedule,,,false
 init_EB00,func_10011BB8,0x2CC,0xA02E0000,0xA02B0000,R_MIPS_LO16:D_80041F60,R_MIPS_LO16:D_80041F60,Normalize recovered audio update compiler allocation and schedule,,,false
-init_EB00,func_1000FF90,0x000,0x00803825,0x00A03825,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x00C,0x3C040000,0x3C050000,R_MIPS_HI16:D_80041FE0,R_MIPS_HI16:D_80041FE0,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x010,0x24840000,0x24A50000,R_MIPS_LO16:D_80041FE0,R_MIPS_LO16:D_80041FE0,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x024,0x8C8E0014,0x8CAE0014,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x028,0x54EE0012,0x548E0012,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x030,0x8C8F0018,0x8CAF0018,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x034,0x50AF0004,0x50EF0004,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x038,0x8C98001C,0x8CB8001C,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x03C,0x54A8000D,0x54E8000D,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x044,0x8C98001C,0x8CB8001C,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x04C,0x8C990010,0x8CB90010,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x058,0x8C990010,0x8CB90010,,,Normalize active-record lookup compiler allocation,,,false
-init_EB00,func_1000FF90,0x07C,0x24840030,0x24A50030,,,Normalize active-record lookup compiler allocation,,,false
 init_EB00,func_1000FEF0,0x020,0x00801025,0x3C020000,-,R_MIPS_HI16:D_80042760,Normalize handle-record lookup compiler allocation and schedule,,,false
 init_EB00,func_1000FEF0,0x02C,0x3C050000,0x8C420000,R_MIPS_HI16:D_80042760,R_MIPS_LO16:D_80042760,Normalize handle-record lookup compiler allocation and schedule,,,false
 init_EB00,func_1000FEF0,0x030,0x8CA50000,0x00001825,R_MIPS_LO16:D_80042760,-,Normalize handle-record lookup compiler allocation and schedule,,,false
@@ -22800,11 +22785,6 @@ generated_1FA770,func_151CE634,0x094,0x01C01025,0x01801025,-,-,Context search cl
 generated_1FA770,func_151CE634,0x098,0x00001025,0x00001025,-,-,Context search closed C origin/schedule normalization,,,false
 generated_1FA770,func_151CE634,0x09C,0x03E00008,0x03E00008,-,-,Context search closed C origin/schedule normalization,,,false
 generated_1FA770,func_151CE634,0x0A0,0x00000000,0x00000000,-,-,Context search closed C origin/schedule normalization,,,false
-generated_179F30,func_1514D310,0x02C,0x2413FFFF,0x3C130000,-,R_MIPS_HI16:D_8008ABE8,Normalize closed cleanup saved roles and pure setup schedule,,,false
-generated_179F30,func_1514D310,0x030,0x3C120000,0x26730000,R_MIPS_HI16:D_8008ABE8,R_MIPS_LO16:D_8008ABE8,Normalize closed cleanup saved roles and pure setup schedule,,,false
-generated_179F30,func_1514D310,0x034,0x26520000,0x2412FFFF,R_MIPS_LO16:D_8008ABE8,-,Normalize closed cleanup saved roles and pure setup schedule,,,false
-generated_179F30,func_1514D310,0x044,0x024FC021,0x026FC021,-,-,Normalize closed cleanup saved roles and pure setup schedule,,,false
-generated_179F30,func_1514D310,0x050,0x10530006,0x12420006,-,-,Normalize closed cleanup saved roles and pure setup schedule,,,false
 generated_E4070,func_150B6C90,0x054,0x3C040000,0x3C010000,R_MIPS_HI16:D_800D9898,R_MIPS_HI16:D_800D9890,Normalize fixed-layout pointer pair address fold and closed reset setup/loop allocation,,,false
 generated_E4070,func_150B6C90,0x058,0x3C010000,0x240F0003,R_MIPS_HI16:D_800D9890,-,Normalize fixed-layout pointer pair address fold and closed reset setup/loop allocation,,,false
 generated_E4070,func_150B6C90,0x05C,0x240F0003,0xA02F0000,-,R_MIPS_LO16:D_800D9890,Normalize fixed-layout pointer pair address fold and closed reset setup/loop allocation,,,false
@@ -22824,17 +22804,6 @@ generated_E4070,func_150B6C90,0x090,0x1462FFFB,0x1443FFFB,-,-,Normalize fixed-la
 generated_E4070,func_150B6C90,0x094,0xAC60FFF0,0xAC40FFF0,-,-,Normalize fixed-layout pointer pair address fold and closed reset setup/loop allocation,,,false
 generated_1B74A0,func_15189FF0,0x084,0x10000002,0x10000003,-,-,Restore redundant null-return branch and its success-path join,,,false
 generated_1B74A0,func_15189FF0,0x088,0x00601025,0x00601025,-,-,Restore redundant null-return branch and its success-path join,0x10000001,-,false
-game_30E90,func_150049A4,0x01C,0x00801825,0x00802825,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x044,0x8C790004,0x8CB90004,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x050,0x8C6F0004,0x8CAF0004,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x05C,0xAC780004,0xACB80004,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x060,0x8C790004,0x8CB90004,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x06C,0xAC6D0004,0xACAD0004,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x070,0x906E0003,0x90AE0003,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x07C,0x8C6F0004,0x8CAF0004,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x084,0xAC780004,0xACB80004,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x08C,0x03241821,0x03242821,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
-game_30E90,func_150049A4,0x090,0x80660000,0x80A60000,-,-,Keep the command cursor in retail a1 after capturing the input offset,,,false
 generated_176A00,func_1514A4EC,0x010,0x8C8E0034,0x8C810034,-,-,Normalize position snapshot copy lifetimes and independent load schedule,,,false
 generated_176A00,func_1514A4EC,0x014,0x8C8F0038,0x8C980038,-,-,Normalize position snapshot copy lifetimes and independent load schedule,,,false
 generated_176A00,func_1514A4EC,0x01C,0x8C98003C,0xAC810040,-,-,Normalize position snapshot copy lifetimes and independent load schedule,,,false
@@ -26691,8 +26660,6 @@ generated_F2820,func_150C5568,0xd0,0x460A0032,0x46005032,-,-,Normalize type46 sn
 generated_F2820,func_150C5568,0xe4,0x46101032,0x46028032,-,-,Normalize type46 snapshot schedule and equality operand order,,,false
 generated_F2820,func_150C5568,0xf4,0x46126032,0x460C9032,-,-,Normalize type46 snapshot schedule and equality operand order,,,false
 generated_11C2B0,func_150EF910,0x94,0x54C40007,0x54860007,-,-,Normalize commutative endpoint pointer comparison operand order,,,false
-generated_1B5CC0,func_15188810,0xb0,0xAFA80024,0xAFA80020,-,-,Normalize closed private allocation-size spill home,,,false
-generated_1B5CC0,func_15188810,0x114,0x8FA50024,0x8FA50020,-,-,Normalize closed private allocation-size spill home,,,false
 generated_1B5CC0,func_15188E48,0x38,0x3C050000,0x3C030000,R_MIPS_HI16:D_800BE9C0,R_MIPS_HI16:D_800BE9C0,Normalize closed cache-update temporary allocation and shared destination calculation,,,false
 generated_1B5CC0,func_15188E48,0x3c,0x90A50000,0x90630000,R_MIPS_LO16:D_800BE9C0,R_MIPS_LO16:D_800BE9C0,Normalize closed cache-update temporary allocation and shared destination calculation,,,false
 generated_1B5CC0,func_15188E48,0x44,0x00001825,0x00003825,-,-,Normalize closed cache-update temporary allocation and shared destination calculation,,,false
@@ -29161,16 +29128,6 @@ generated_1F3780,func_151C7038,0xF8,0x46004224,0x460052A4,-,-,Normalize effect i
 generated_1F3780,func_151C7038,0x110,0x440A4000,0x440A5000,-,-,Normalize effect intensity floating conversion register roles and constant schedule,,,false
 generated_1F3780,func_151C7038,0x128,0x440A4000,0x440A5000,-,-,Normalize effect intensity floating conversion register roles and constant schedule,,,false
 generated_1F3780,func_151C7038,0x140,0x24020001,0x00000000,-,-,Normalize effect intensity return schedule,,,false
-generated_1028F0,func_150D6F0C,0x0,0x27BDFFD0,0x27BDFFD8,-,-,Normalize owner scale owner and saved local stack positions,,,false
-generated_1028F0,func_150D6F0C,0x8,0xAFA50034,0xAFA5002C,-,-,Normalize owner scale owner and saved local stack positions,,,false
-generated_1028F0,func_150D6F0C,0x38,0xAFA2001C,0xAFA20018,-,-,Normalize owner scale owner and saved local stack positions,,,false
-generated_1028F0,func_150D6F0C,0x44,0xAFA2001C,0xAFA20018,-,-,Normalize owner scale owner and saved local stack positions,,,false
-generated_1028F0,func_150D6F0C,0x4C,0xAFA60030,0xAFA60028,-,-,Normalize owner scale owner and saved local stack positions,,,false
-generated_1028F0,func_150D6F0C,0x50,0x8FA2001C,0x8FA20018,-,-,Normalize owner scale owner and saved local stack positions,,,false
-generated_1028F0,func_150D6F0C,0x54,0x8FA60030,0x8FA60028,-,-,Normalize owner scale owner and saved local stack positions,,,false
-generated_1028F0,func_150D6F0C,0x78,0xC44C0008,0xC4480018,-,-,Normalize owner scale independent elapsed and decay load order,,,false
-generated_1028F0,func_150D6F0C,0x7C,0xC4480018,0xC44C0008,-,-,Normalize owner scale independent elapsed and decay load order,,,false
-generated_1028F0,func_150D6F0C,0x150,0x27BD0030,0x27BD0028,-,-,Normalize owner scale owner and saved local stack positions,,,false
 generated_1028F0,func_150D6CC4,0x50,0x8FA60040,0x3C030000,-,R_MIPS_HI16:D_800BE9A4,Normalize owner velocity address and vector-copy schedule,,,false
 generated_1028F0,func_150D6CC4,0x54,0x8FA2001C,0x24630000,-,R_MIPS_LO16:D_800BE9A4,Normalize owner velocity address and vector-copy schedule,,,false
 generated_1028F0,func_150D6CC4,0x58,0x27B9002C,0x8FA2001C,-,-,Normalize owner velocity address and vector-copy schedule,,,false
@@ -29207,10 +29164,6 @@ generated_77760,func_1504A2B0,0x110,0x1460FFFB,0x1440FFFB,-,-,Normalize exponent
 generated_77760,func_1504A2B0,0x124,0x46029003,0x44815000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
 generated_77760,func_1504A2B0,0x130,0x46029003,0x44815000,-,-,Normalize exponential series register allocation and constant scheduling,0x00000000,,false
 generated_77760,func_1504A2B0,0x134,0x03E00008,0x46025003,-,-,Normalize exponential series register allocation and constant scheduling,0x03E00008,,false
-generated_FB060,func_150CDBB0,0x18,0x12000044,0x12000045,-,-,Preserve height-result store and random-call schedule,,,false
-generated_FB060,func_150CDBB0,0x74,0x1040002D,0x1040002E,-,-,Preserve height-result store and random-call schedule,,,false
-generated_FB060,func_150CDBB0,0x7c,0x0C000000,0xE7A80070,R_MIPS_26:func_150ADA20,-,Preserve height-result store and random-call schedule,,,false
-generated_FB060,func_150CDBB0,0x80,0xE7A80070,0x0C000000,-,R_MIPS_26:func_150ADA20,Preserve height-result store and random-call schedule,0x00000000,,false
 generated_F3270,func_150C5F94,0x70,0x10400005,0x44800000,-,-,Normalize independent descriptor initialization scheduling,,,false
 generated_F3270,func_150C5F94,0x74,0x2408012C,0x10400005,-,-,Normalize independent descriptor initialization scheduling,,,false
 generated_F3270,func_150C5F94,0x78,0x8FB80074,0x2408012C,-,-,Normalize independent descriptor initialization scheduling,,,false

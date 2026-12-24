@@ -418,23 +418,21 @@ void func_150045C4(s32 unused) {
 /* Relocate vertex/data and matrix command addresses in place. */
 void func_150049A4(s8 *commands, u32 dataOffset, u32 matrixOffset) {
     s32 index;
-    s8 *command;
     s32 opcode;
 
     for (index = 0; commands[index << 3] != (s8)G_ENDDL; index++) {
-        command = commands + (index << 3);
-        opcode = command[0];
+        opcode = commands[index << 3];
         switch (opcode) {
             /* Retail keeps this positive comparison after the signed load. */
             case G_DL:
-                *(u32 *)(command + 4) += dataOffset;
+                *(u32 *)(commands + (index << 3) + 4) += dataOffset;
                 break;
             case G_VTX:
-                *(u32 *)(command + 4) += dataOffset;
+                *(u32 *)(commands + (index << 3) + 4) += dataOffset;
                 break;
             case (s8)G_MOVEMEM:
-                if ((u8)command[3] == G_MV_MATRIX) {
-                    *(u32 *)(command + 4) += matrixOffset;
+                if ((u8)commands[(index << 3) + 3] == G_MV_MATRIX) {
+                    *(u32 *)(commands + (index << 3) + 4) += matrixOffset;
                 }
                 break;
         }

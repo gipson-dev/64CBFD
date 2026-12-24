@@ -145,13 +145,13 @@ s32 func_1517F40C(s32 arg0) {
     return 0;
 }
 
-// Matched with guarded address-calculation scheduling normalization.
-void func_1517F448(s32 arg0) {
-    s32 *ptr = &D_800DDDB0[arg0];
-    s32 value = *ptr;
+/* Advance the channel until its elapsed ticks equal the duration. */
+void func_1517F448(s32 channel) {
+    s32 *elapsed = &D_800DDDB0[channel];
+    s32 ticks;
 
-    if (D_800DDE28[arg0] != value) {
-        *ptr = value + D_800BE9E4;
+    if (D_800DDE28[channel] != (ticks = *elapsed)) {
+        *elapsed = ticks + D_800BE9E4;
     }
 }
 

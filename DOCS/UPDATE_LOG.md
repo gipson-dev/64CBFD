@@ -1,5 +1,9 @@
 # Update Log
 
+## Direct Init lookup and six Game matches - 2026-12-24
+
+[Note 4119](WORKING_NOTES/4119-mixed-guard-batch-20261224.md) removes 47 guards. The count is now 4,328 of 5,919 C functions without retail word guards (73.12%), leaving 112 to reach 75%. The US ROM matches.
+
 ## Five direct Game matches - 2026-12-24
 
 [Note 4118](WORKING_NOTES/4118-game-guard-batch-3-20261224.md) removes 36 guards and rechecks the 69-function effect owner. The guard-free count is 4,321 of 5,919 (73.00%), leaving 119 to reach 75%. The US ROM matches.
