@@ -1,5 +1,9 @@
 # Working Notes
 
+## Settings menu switch tables - 2026-12-24
+
+[Note 4094](WORKING_NOTES/4094-settings-menu-20261224.md) records four guards removed from func_151E3344. Guard-free C reached 4,280 of 5,916 (72.35%). All 5,916 linked C slots and the complete US ROM match.
+
 ## Actor visibility without a distance guard - 2026-12-24
 
 [Note 4093](WORKING_NOTES/4093-actor-visibility-20261224.md) records the removal of the final guard from func_150623F4. Guard-free C reached 4,279 of 5,916 (72.33%). All 5,916 linked C slots and the complete US ROM match.

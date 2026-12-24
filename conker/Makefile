@@ -68,7 +68,7 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
-C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
+C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES) $(SRC_DIR)/game/actor_visibility.c $(SRC_DIR)/game/settings_menu.c,$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
 
@@ -375,6 +375,9 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_14EE80.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_11F780.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_19E040.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_209B50.c.o: RETAIL_RODATA_SYMBOL := D_800AB528
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_LITERAL_UNITS := settings_menu
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: private RETAIL_LITERAL_settings_menu := jtbl_800AB9EC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: $(SRC_DIR)/game/settings_menu.c Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: RETAIL_RODATA_SYMBOL := jtbl_800AB994
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: RETAIL_PAIRED_FUNCTION := func_151E1744
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_20AE20.c.o: RETAIL_PAIR_FLAGS := -Wo,-loopunroll,0
