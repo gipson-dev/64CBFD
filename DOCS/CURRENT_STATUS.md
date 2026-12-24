@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Buffer allocation tags - 2026-12-23
+
+[Note 3937](WORKING_NOTES/3937-game-buffer-tag-guards-20261223.md) records three guards removed from func_151D5E30. The guard count is 96,143. All 5,880 converted functions and the complete US ROM remain byte-exact. The pending impact candidate has no conversion credit.
+
 ## Effect profile envelope - 2026-12-23
 
 [Note 3936](WORKING_NOTES/3936-game-effect-profile-20261223.md) records the guard-free conversion of func_151658DC and 32 complete preset lifecycles through the cleanup call. All 5,880 converted functions and the US ROM match retail. Assembly remaining includes 123 Game, 47 Init and one Debugger routine.

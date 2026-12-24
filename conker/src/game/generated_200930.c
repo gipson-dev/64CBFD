@@ -818,13 +818,17 @@ void func_151D5D60(void *buffers, s16 index, s32 size, Vtx **output, u8 *created
     *output = (Vtx *)((u8 *)((Vtx **)buffers)[index] + (D_800BE9C0 ? 0 : size));
 }
 
-void func_151D5E30(s32 *arg0) {
+void func_100043B4(s32 *, u32);
+
+/* Set the allocation header tag to 3 for each occupied buffer slot. */
+void func_151D5E30(s32 *handles) {
     s32 entry;
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        if (entry = arg0[i]) {
-            func_100043B4(entry, 3);
+        if (handles[i]) {
+            entry = handles[i];
+            func_100043B4((s32 *)entry, 3);
         }
     }
 }
