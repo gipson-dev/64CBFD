@@ -54053,20 +54053,6 @@ generated_1FA770,func_151CEC54,0x4A8,0xE4640018,0xE4440018,-,-,Swap v0 and v1 fo
 generated_1FA770,func_151CEC54,0x4AC,0xE466001C,0xE446001C,-,-,Swap v0 and v1 for ribbon cursor and joint pointers,,,false
 generated_1FA770,func_151CEC54,0x4B0,0xE4680020,0xE4480020,-,-,Swap v0 and v1 for ribbon cursor and joint pointers,,,false
 generated_1FA770,func_151CEC54,0x4B4,0xE46A0024,0xE44A0024,-,-,Swap v0 and v1 for ribbon cursor and joint pointers,,,false
-generated_1FA770,func_151CD7BC,0x0B0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFC8,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x0B4,0xC4240080,0xC4240000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFC8,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x0D8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFCC,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x0DC,0xC4260084,0xC4260000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFCC,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x0E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFD0,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x0E4,0xC42A0088,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFD0,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x0E8,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFD4,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x0F0,0xC42A008C,0xC42A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFD4,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x23C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFD8,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x244,0xC43E0090,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFD8,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x248,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFDC,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x25C,0xC43C0094,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFDC,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x260,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFE0,Bind motion sample float literal to its original data owner,,,false
-generated_1FA770,func_151CD7BC,0x264,0xC4220098,0xC4220000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFE0,Bind motion sample float literal to its original data owner,,,false
 generated_1FA770,func_151CF380,0x018,0x00808025,0x00A08025,-,-,Align ribbon register allocation,,,false
 generated_1FA770,func_151CF380,0x01C,0x00A08825,0x00808825,-,-,Align ribbon register allocation,,,false
 generated_1FA770,func_151CF380,0x02C,0x820F002C,0x822F002C,-,-,Align ribbon register allocation,,,false
@@ -54777,7 +54763,7 @@ generated_1FA770,func_151D014C,0x348,0x46102202,0xE7A80124,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x34C,0xE7A60120,0x3C010000,-,R_MIPS_HI16:D_800AB050,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x350,0xE7A80124,0xC4220000,-,R_MIPS_LO16:D_800AB050,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x354,0x3C010000,0xC7A600F4,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
-generated_1FA770,func_151D014C,0x358,0xC422009C,0x3C0141A0,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x358,0xC4220080,0x3C0141A0,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x35C,0xC7AA00F4,0x44817000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x360,0x3C0141A0,0xC7A000D0,-,-,Align private length amplitude and progress stack slots,,,false
 generated_1FA770,func_151D014C,0x364,0x44816000,0xC7AA00F8,-,-,Schedule independent ribbon geometry and cursor operations,,,false
@@ -54800,15 +54786,15 @@ generated_1FA770,func_151D014C,0x3A8,0x4500000B,0x460E0181,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x3AC,0x00000000,0x3C010000,-,R_MIPS_HI16:D_800AB054,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3B0,0x460C0281,0xC42A0000,-,R_MIPS_LO16:D_800AB054,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3B4,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
-generated_1FA770,func_151D014C,0x3B8,0xC42600A0,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3B8,0xC4260084,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB058,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3BC,0x3C010000,0x460A3102,R_MIPS_HI16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
-generated_1FA770,func_151D014C,0x3C0,0xC42800A4,0x00000000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3C0,0xC4280088,0x00000000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3C4,0x46065102,0x46082182,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3C8,0x00000000,0x10000003,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3CC,0x46082282,0xE7A600CC,-,-,Align private length amplitude and progress stack slots,,,false
 generated_1FA770,func_151D014C,0x3D0,0x10000003,0xC42A0000,-,R_MIPS_LO16:D_800AB05C,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3D4,0xE7AA00D0,0xE7AA00CC,-,-,Align private length amplitude and progress stack slots,,,false
-generated_1FA770,func_151D014C,0x3D8,0xC42600A8,0x8EA10000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x3D8,0xC426008C,0x8EA10000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x3DC,0xE7A600D0,0x3C140100,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3E0,0x8EA10000,0x36944008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x3E4,0x4600A606,0xAD410000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
@@ -54898,7 +54884,7 @@ generated_1FA770,func_151D014C,0x534,0xA703000A,0xA5B30008,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x538,0x44094000,0xA5A2000A,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x53C,0x00000000,0x46082181,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x540,0xA7090004,0x4600328D,-,-,Schedule independent ribbon geometry and cursor operations,,,false
-generated_1FA770,func_151D014C,0x544,0xC42400B0,0x44195000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x544,0xC4240094,0x44195000,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x548,0x8FAF0140,0x00000000,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x54C,0x4604B580,0xA5B90004,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x550,0x25E80010,0xC4240000,-,R_MIPS_LO16:D_800AB060,Bind the ribbon float to its original literal slot,,,false
@@ -54952,7 +54938,7 @@ generated_1FA770,func_151D014C,0x60C,0x8FAA0140,0x8FAE0140,-,-,Schedule independ
 generated_1FA770,func_151D014C,0x610,0xA150000F,0xA1D0000E,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x614,0x8FAC0140,0x8FAA0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x618,0xA5930008,0xA150000F,-,-,Schedule independent ribbon geometry and cursor operations,,,false
-generated_1FA770,func_151D014C,0x61C,0xC42800B4,0x8FAF0140,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x61C,0xC4280098,0x8FAF0140,R_MIPS_LO16:.rodata,-,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x620,0x8FB90140,0xA5F30008,-,-,Schedule independent ribbon geometry and cursor operations,,,false
 generated_1FA770,func_151D014C,0x624,0x4608C480,0xC42A0000,-,R_MIPS_LO16:D_800AB064,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x628,0x4600910D,0x8FAB0140,-,-,Schedule independent ribbon geometry and cursor operations,,,false
@@ -55011,7 +54997,7 @@ generated_1FA770,func_151D014C,0x724,0x461AA500,0x461A8400,-,-,Align ribbon inte
 generated_1FA770,func_151D014C,0x728,0xC7AC00D8,0xC7AA00D4,-,-,Align private length amplitude and progress stack slots,,,false
 generated_1FA770,func_151D014C,0x72C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x730,0x461C8400,0x461C7380,-,-,Align ribbon integer and floating register assignments,,,false
-generated_1FA770,func_151D014C,0x734,0xC42A00B8,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
+generated_1FA770,func_151D014C,0x734,0xC42A009C,0xC4280000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB068,Bind the ribbon float to its original literal slot,,,false
 generated_1FA770,func_151D014C,0x738,0x26520001,0x4600B506,-,-,Carry the advanced ribbon phase to the next segment,,,false
 generated_1FA770,func_151D014C,0x73C,0x461E7380,0x461E6300,-,-,Align ribbon integer and floating register assignments,,,false
 generated_1FA770,func_151D014C,0x744,0xE7B400DC,0xE7B000DC,-,-,Align ribbon integer and floating register assignments,,,false
@@ -55033,12 +55019,6 @@ game_16EE20,func_151432BC,0x310,0xE5A40000,0x10000034,-,-,Restore the shared ret
 game_16EE20,func_151432BC,0x320,0x2484FFC0,0xA3A4002B,-,-,Save the radial angle before subtracting a quarter turn,,,false
 game_16EE20,func_151432BC,0x324,0x308E00FF,0x2484FFC0,-,-,Save the radial angle before subtracting a quarter turn,,,false
 game_16EE20,func_151432BC,0x328,0xA3A2002B,0x308E00FF,-,-,Save the radial angle before subtracting a quarter turn,,,false
-generated_1FA770,func_151CE6D0,0x148,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AAFFC,Bind the ground effect float to its original literal slot,,,false
-generated_1FA770,func_151CE6D0,0x150,0xC43C00BC,0xC43C0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AAFFC,Bind the ground effect float to its original literal slot,,,false
-generated_1FA770,func_151CE6D0,0x160,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB000,Bind the ground effect float to its original literal slot,,,false
-generated_1FA770,func_151CE6D0,0x1AC,0xC43A00C0,0xC43A0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB000,Bind the ground effect float to its original literal slot,,,false
-generated_1FA770,func_151CE6D0,0x1BC,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800AB004,Bind the ground effect float to its original literal slot,,,false
-generated_1FA770,func_151CE6D0,0x1C0,0xC43600C4,0xC4360000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800AB004,Bind the ground effect float to its original literal slot,,,false
 generated_18A8F0,func_1515E888,0x150,0xC7A6005C,0xC7A60064,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
 generated_18A8F0,func_1515E888,0x160,0x44904000,0x44924000,-,-,Schedule independent point light coordinate conversions and squared distance,,,false
 generated_18A8F0,func_1515E888,0x17C,0x44914000,0x44904000,-,-,Schedule independent point light coordinate conversions and squared distance,,,false

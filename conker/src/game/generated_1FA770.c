@@ -1,5 +1,7 @@
 #include <ultra64.h>
 #include "structs.h"
+#include "game/height_result_71820.h"
+#include "game/motion_sampler.h"
 void func_1516972C(struct102 *);
 typedef struct { s32 a, b, c; } ThreeWord1FA770;
 
@@ -371,8 +373,6 @@ u8 *func_151CEAAC(u8 *owner, u8 *attachment, u8 mode, u8 channel, s32 context) {
     return effect;
 }
 
-
-
 s32 func_151CEC10(f32 *arg0, u8 *arg1, u8 *arg2) {
     if (arg2 != 0) {
         *(ThreeWord1FA770 *) arg0 = *(ThreeWord1FA770 *) (arg2 + 0x40);
@@ -493,15 +493,7 @@ void func_151CF844(u8 *arg0, s32 arg1, u8 arg2) {
 
 typedef struct { f32 coordinates[3]; } SurfaceSpawnPoint151CF898;
 typedef struct { SurfaceSpawnPoint151CF898 point; f32 zero; } SurfaceSpawnPayload151CF898;
-typedef struct HeightResult71820 {
-    f32 height;
-    s16 vertices[9];
-    s16 pad16;
-    u32 metadata;
-    u8 flags, state;
-    u16 pad1E;
-    s32 value;
-} HeightResult71820;
+
 extern f32 D_800AB020, D_800AB024;
 extern HeightResult71820 D_800D9860;
 f32 *func_15144B34(s32);
@@ -1261,8 +1253,6 @@ void func_151D1448(u8 *owner) {
     }
 }
 
-
-
 typedef struct { f32 x, z; } TrailXZ151D15D0;
 
 typedef struct {
@@ -1817,109 +1807,6 @@ s32 func_151CEC54(u8 *base) {
     return 1;
 }
 
-f32 func_15144B68(f32);
-
-typedef struct { f32 x, z; } MotionPoint151CD7BC;
-typedef struct {
-    f32 radiusX, radiusZ, phaseX, phaseZ, rateX, rateZ;
-    MotionPoint151CD7BC position;
-    f32 elapsed, baseWidth, amplitude, phase, rate;
-    f32 width, previous, cycle, pending, limit;
-    s32 identity;
-    u8 variant, reserved4D[3];
-} MotionState151CD7BC;
-typedef struct {
-    f32 x, y, z, velocity, width;
-    s16 alpha;
-    u8 reserved16[2];
-    f32 cycle;
-} MotionSample151CD7BC;
-typedef struct {
-    u8 reserved00[0x10];
-    f32 x, y, z;
-    u8 reserved1C[9], capacity, reserved26[6];
-    s8 count, first, end;
-    u8 reserved2F[0x65];
-    MotionSample151CD7BC *samples;
-    MotionState151CD7BC *state;
-} MotionOwner151CD7BC;
-
-/* Selector 9 interpolates new samples for the ring advanced by func_151CD674.
- * Leave one slot open and carry the fractional interval into the next update. */
-s32 func_151CD7BC(u8 *actor) {
-    MotionOwner151CD7BC *owner = (MotionOwner151CD7BC *)actor;
-    MotionState151CD7BC *state = owner->state;
-    MotionSample151CD7BC *samples = owner->samples;
-    f32 elapsed, dt, dz, dx;
-    MotionPoint151CD7BC point;
-    f32 width, fraction, dw, cycle, pending, dc;
-    MotionSample151CD7BC *sample;
-    f32 step, velocity;
-
-    state->phaseX += state->rateX * D_800BE9A4;
-    state->phaseZ += state->rateZ * D_800BE9A4;
-    state->phaseX = func_15144B68(state->phaseX);
-    state->phaseZ = func_15144B68(state->phaseZ);
-    state->phase += state->rate * D_800BE9A4;
-    state->phase = func_15144B68(state->phase);
-    state->pending += 0.273013f * D_800BE9A4;
-    state->cycle += (10220.0f + func_150ADA68() * 9434.0f) * 0.01f * D_800BE9A4;
-    while (state->cycle >= 16384.0f) {
-        state->cycle -= 16384.0f;
-    }
-    pending = state->pending;
-    if (pending > 1.0f) {
-        fraction = 1.0f / pending;
-        elapsed = state->elapsed + D_800BE9A4;
-        dt = -(elapsed * fraction);
-        point = state->position;
-        dx = sinf(state->phaseX) * state->radiusX + owner->x - state->position.x;
-        dz = sinf(state->phaseZ) * state->radiusZ + owner->z - state->position.z;
-        dw = sinf(state->phase) * state->amplitude + state->baseWidth - state->width;
-        width = state->width;
-        dc = state->cycle - state->previous;
-        /* Start from the wrapped cycle, then advance by its difference from the last sample. */
-        cycle = state->cycle;
-        while (state->pending > 1.0f) {
-            sample = &samples[owner->end];
-            sample->x = point.x;
-            sample->y = owner->y;
-            sample->z = point.z;
-            velocity = -3.772f;
-            sample->velocity = velocity;
-            sample->width = width;
-            sample->alpha = 255;
-            sample->cycle = cycle;
-            step = D_800BE9A4;
-            sample->y += velocity * step + (-0.1275000125f) * (step * step);
-            sample->velocity += (-0.255000025f) * D_800BE9A4;
-            owner->end++;
-            if (owner->end == owner->capacity) {
-                owner->end = 0;
-            }
-            owner->count++;
-            if (owner->end == owner->first) {
-                owner->first++;
-                if (owner->first == owner->capacity) {
-                    owner->first = 0;
-                }
-                owner->count--;
-            }
-            point.x += dx * fraction;
-            point.z += dz * fraction;
-            width += dw * fraction;
-            cycle += dc * fraction;
-            elapsed += dt;
-            state->pending -= 1.0f;
-        }
-        state->position = point;
-        state->width = width;
-        state->previous = cycle;
-        state->elapsed = elapsed;
-    }
-    return 1;
-}
-
 extern u32 D_800D2C9C, D_800A4AC8[];
 void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
 Gfx *func_15142C10(Gfx *, s32, s32, s32, s32, u8 *);
@@ -2444,127 +2331,4 @@ s32 func_151D014C(s32 commands, struct260 *record, s16 view) {
         segment++;
     } while (segment != 6);
     return (s32)dl;
-}
-
-typedef struct {
-    s16 x, y, z;
-    s16 radiusX, height, radiusZ;
-    u8 padding[4];
-    f32 angle;
-    u8 reserved;
-    u8 flags;
-} TrailBounds151432BC;
-
-typedef struct {
-    s16 reserved;
-    s16 visibleViews;
-} GroundEmitterGate151CE6D0;
-
-typedef struct {
-    TrailBounds151432BC *bounds;
-    f32 rate;
-    f32 accumulator;
-    GroundEmitterGate151CE6D0 *gate;
-    HeightResult71820 ground;
-} GroundEmitter151CE6D0;
-
-typedef struct {
-    struct260 header;
-    u8 pad24[4];
-    GroundEmitter151CE6D0 emitter;
-} GroundEmitterRecord151CE6D0;
-
-typedef struct {
-    u8 type;
-    u8 variant;
-    u16 settings;
-    s16 lifetime;
-    u8 reserved06[2];
-    s32 field08, field0C;
-    u8 red, green, blue, alpha;
-    f32 parameter14, parameter18;
-    f32 position[3];
-    f32 field28, field2C, field30;
-    f32 field34, field38, scale;
-    u32 flags;
-    u8 intensity, field45, field46, field47;
-    GroundEmitterGate151CE6D0 *gate;
-    u8 reserved4C[12];
-} GroundEffect151CE6D0;
-
-extern f32 D_800AAFF0, D_800AAFF4, D_800AAFF8;
-extern s32 D_800A4AA0;
-void func_151432BC(TrailBounds151432BC *, f32 *, f32 *, f32 *, f32 *);
-s32 func_1504530C(f32 *, f32, HeightResult71820 *);
-/* The effect allocator passes this address to func_151400D0. IDO keeps it
- * in pointer form. The SDK32 C declaration in functions.h takes an s32. */
-#if defined(__sgi) && !defined(__GNUC__)
-typedef s32 *GroundEffectTable151CE6D0;
-#else
-typedef s32 GroundEffectTable151CE6D0;
-#endif
-void *func_1513D2F0(void *, GroundEffectTable151CE6D0, u8, u8, u8, u8, u8,
-                    s32, s32, s32, u8, s32);
-
-/* Consume one accumulated unit per attempt. A hidden emitter still spends its
- * units, and a failed ground query skips only the current effect. */
-void func_151CE6D0(struct260 *record) {
-    GroundEmitter151CE6D0 *emitter;
-    s32 view;
-    s16 visible;
-    GroundEffect151CE6D0 effect;
-
-    emitter = &((GroundEmitterRecord151CE6D0 *)record)->emitter;
-    emitter->accumulator += (D_800AAFF0 + func_150ADA68() * D_800AAFF4)
-                          * D_800AAFF8 * D_800BE9A4 * emitter->rate;
-    if (emitter->accumulator > 1.0f) {
-        for (view = 0, visible = 0; view <= D_80082FA0; view++) {
-            visible |= 1U << view;
-        }
-        if (!(emitter->gate->visibleViews & visible)) {
-            do {
-                emitter->accumulator -= 1.0f;
-            } while (emitter->accumulator > 1.0f);
-        } else {
-            f32 top;
-
-            /* The consumer copies 0x58 bytes. Keep the unused bytes untouched. */
-            effect.type = 0x6A;
-            effect.variant = 0;
-            effect.settings = 0x2203;
-            effect.lifetime = 100;
-            effect.field08 = 0;
-            effect.field0C = 0;
-            effect.red = 255;
-            effect.green = 255;
-            effect.blue = 255;
-            effect.alpha = 255;
-            effect.field2C = 0.0f;
-            effect.field30 = 0.0f;
-            effect.field38 = 0.0f;
-            effect.scale = 1.0f;
-            effect.flags = 0x01CC0061;
-            effect.field45 = 255;
-            effect.field46 = 0;
-            effect.field47 = 7;
-            effect.gate = emitter->gate;
-
-            do {
-                effect.field28 = (func_150ADA68() * 409.0f + (-1308.0f)) * 0.001f;
-                effect.field34 = (func_150ADA68() * 121.0f + 23.0f) * 0.001f;
-                effect.parameter14 = func_150ADA68() * 25.0f + 10.0f;
-                effect.parameter18 = func_150ADA68() * 60.0f + 60.0f;
-                func_151432BC(emitter->bounds, &effect.position[0], &effect.position[2],
-                              &top, &effect.position[1]);
-                if (func_1504530C(effect.position, top, &emitter->ground)) {
-                    effect.position[1] = emitter->ground.height;
-                    effect.intensity = (u32)func_150ADA20() % 101U + 155;
-                    func_1513D2F0(&effect, (GroundEffectTable151CE6D0)&D_800A4AA0,
-                                  0x1C, 0, 0, 0x22, 0, 0, 0, 0,
-                                  record->pad0[0xC], record->pad0[1]);
-                }
-                emitter->accumulator -= 1.0f;
-            } while (emitter->accumulator > 1.0f);
-        }
-    }
 }

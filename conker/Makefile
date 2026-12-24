@@ -62,7 +62,8 @@ S_FILES   := $(filter-out $(GENERATED_SLICE_ASM_FILES),$(S_FILES))
 # Literal units contribute to existing slices and have no standalone link slots.
 RADIAL_LITERAL_UNITS := radial_spray effect_payload
 RADIAL_LITERAL_SOURCES := $(addprefix $(SRC_DIR)/game/,$(addsuffix .c,$(RADIAL_LITERAL_UNITS)))
-EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c
+EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game/surface_emitter.c \
+                          $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c
 C_FILES   = $(filter-out $(RADIAL_LITERAL_SOURCES) $(EMITTER_LITERAL_SOURCES),$(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.c)))
 H_FILES   = $(foreach dir,$(SRC_DIRS),$(wildcard $(dir)/*.h))
 BIN_FILES = $(foreach dir,$(BIN_DIRS),$(wildcard $(dir)/*.bin))
@@ -1213,6 +1214,12 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_14F130.c.o: ../scripts/verify-mode8-headi
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_RODATA_SYMBOL := D_800A35B0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: RETAIL_POOL_CHECK := check_camera_angles_151287e0_pool.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_155C90.c.o: ../tools/check_camera_angles_151287e0_pool.py
+
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_UNITS := motion_sampler ground_emitter
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_motion_sampler := D_800AAFC8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: private RETAIL_LITERAL_ground_emitter := D_800AAFFC
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1FA770.c.o: include/game/motion_sampler.h include/game/height_result_71820.h include/structs.h
 
 # Each translation unit starts its own constant pool at its retail address.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_176A00.c.o: private RETAIL_LITERAL_UNITS := $(RADIAL_LITERAL_UNITS)

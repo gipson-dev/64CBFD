@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Motion sampler and ground emitter match without guards - 2026-12-24
+
+[Note 4075](WORKING_NOTES/4075-game-motion-pools-20261224.md) records the removal of 20 guards from `func_151CD7BC` and `func_151CE6D0` by compiling their constant pools separately. The guard-free count rises to 4,251 of 5,915 (71.87%). Reaching 75% requires 186 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Actor and surface emitters match without guards - 2026-12-24
 
 [Note 4074](WORKING_NOTES/4074-game-emitter-pools-20261224.md) records the removal of 18 guards from `func_150BCBBC` and `func_150CF140` by compiling their constant pools separately. The guard-free count rises to 4,249 of 5,915 (71.83%). Reaching 75% requires 188 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
