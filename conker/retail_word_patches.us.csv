@@ -1329,8 +1329,6 @@ generated_E4070,func_150B6D34,0x028,0x5445FFFB,0x5465FFFB,-,-,Compare the v1 cur
 generated_E4070,func_150B6D34,0x02C,0x8C430014,0x8C620014,-,-,Reload the next record pointer into v0,
 generated_E4070,func_150B6D78,0x038,0x26100000,0x26310000,R_MIPS_LO16:D_800D9898,R_MIPS_LO16:D_800D98C0,Resolve the slot-array end before the current cursor,,,false
 generated_E4070,func_150B6D78,0x03C,0x26310000,0x26100000,R_MIPS_LO16:D_800D98C0,R_MIPS_LO16:D_800D9898,Resolve the current cursor after the slot-array end,,,false
-game_16DC80,func_15141564,0x054,0xAFA3001C,0xAFA30018,-,-,Preserve the phase base in the retail local slot,
-game_16DC80,func_15141564,0x058,0x8FA3001C,0x8FA30018,-,-,Reload the phase base from the retail local slot,
 generated_5D2C0,func_15031E2C,0x004,0x8C820038,0x8C830038,-,-,Keep the persistent counter in v1,
 generated_5D2C0,func_15031E2C,0x00C,0x3C050000,0x3C180000,R_MIPS_HI16:D_800902BC,R_MIPS_HI16:D_800902BC,Use t8 for the table address high half,
 generated_5D2C0,func_15031E2C,0x010,0x28410003,0x28610003,-,-,Test the persistent v1 counter,
@@ -2492,8 +2490,6 @@ generated_142560,func_1511A410,0x064,0x8FAD0010,0x8FAC0010,-,-,Load the second m
 generated_142560,func_1511A410,0x068,0x1420FFF3,0x1420FFF2,-,-,Retarget the retry branch to retail's rescheduled loop head,,,false
 generated_142560,func_1511A410,0x070,0x8FAD0010,0x8FAC0010,-,-,Load the second match through retail's t4 lifetime on bounded exit,,,false
 generated_142560,func_1511A410,0x074,0xACCD0000,0xACCC0000,-,-,Store the second match through retail's t4 lifetime,,,false
-game_14FF90,func_151239CC,0x064,0xAFA30018,0xAFA3001C,-,-,Preserve retail's saved-state slot pointer in the top local frame slot,,,false
-game_14FF90,func_151239CC,0x068,0x8FA30018,0x8FA3001C,-,-,Reload the saved-state slot pointer from retail's top local frame slot,,,false
 generated_1A89B0,func_1517D578,0x000,0xAFA40000,0x44876000,-,-,Move the incoming float before retail's narrow-coordinate sequence,,,false
 generated_1A89B0,func_1517D578,0x004,0x00047400,0x3C070000,-,R_MIPS_HI16:D_8008CEB0,Materialize the retained queue-count address in retail's a3 lifetime,,,false
 generated_1A89B0,func_1517D578,0x008,0xAFA50004,0xAFA40000,-,-,Spill the first coordinate after the retained count address,,,false

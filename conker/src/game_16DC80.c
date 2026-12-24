@@ -322,10 +322,12 @@ s32 func_15141478(u8 *actor) {
     return 1;
 }
 
-s32 func_15141564(u8 *arg0) {
-    u8 *base = arg0 + 0x170;
+s32 func_15141564(u8 *actor) {
+    /* Sample the current phase before advancing it for the next tick. */
+    f32 angle = *(f32 *)(actor + 0x178);
+    u8 *base = actor + 0x170;
 
-    *(f32 *)(arg0 + 0x158) = (*(f32 *)(base + 4) * sinf(*(f32 *)(arg0 + 0x178))) + *(f32 *)(base + 0);
+    *(f32 *)(actor + 0x158) = (*(f32 *)(base + 4) * sinf(angle)) + *(f32 *)(base + 0);
     *(f32 *)(base + 8) += *(f32 *)(base + 0xC) * D_800BE9A4;
     *(f32 *)(base + 8) = func_15144B68(*(f32 *)(base + 8));
     return 1;

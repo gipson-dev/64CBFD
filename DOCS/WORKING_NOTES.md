@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game slot restore and phase update - 2026-12-24
+
+[Note 4114](WORKING_NOTES/4114-game-slot-and-phase-20261224.md) removes four guards from func_151239CC and func_15141564. All 62 words and five relocations now come directly from IDO. The full US ROM matches.
+
 ## PI queue storage and startup path - 2026-12-24
 
 [Note 4113](WORKING_NOTES/4113-init-pi-queues-20261224.md) identifies the thread ID 6 address as asynchronous I/O slot zero. The direct startup path uses thread ID 3. The declared buffer sizes now match the linked storage.

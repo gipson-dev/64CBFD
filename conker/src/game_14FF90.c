@@ -636,20 +636,18 @@ s32 func_15123934(struct108 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return 0;
 }
-s32 func_151239CC(struct108 *arg0, s32 arg1) {
-    s16 *slot16;
-
-    slot16 = (s16 *) arg0 + arg1;
-    if (slot16[0x106] != 0) {
-        arg0->unk0 = ((u16 *) slot16)[1];
-        arg0->unk2C = ((s32 *) arg0 + arg1)[0xC];
-        arg0->unkDC = ((s32 *) arg0 + arg1)[0x38];
-        arg0->unk84 = ((s32 *) arg0 + arg1)[0x22];
-        arg0->unk134 = ((s32 *) arg0 + arg1)[0x4E];
-        arg0->unk1B4 = slot16[0xDB];
-        arg0->unk1E0 = slot16[0xF1];
-        func_15124B18(arg0);
-        slot16[0x106] = 0;
+s32 func_151239CC(struct108 *state, s32 index) {
+    if (state->unk20C[index] != 0) {
+        state->unk0 = ((u16 *)state + index)[1];
+        state->unk2C = ((s32 *) state + index)[0xC];
+        state->unkDC = ((s32 *) state + index)[0x38];
+        state->unk84 = ((s32 *) state + index)[0x22];
+        state->unk134 = ((s32 *) state + index)[0x4E];
+        state->unk1B4 = ((s16 *)state + index)[0xDB];
+        state->unk1E0 = ((s16 *)state + index)[0xF1];
+        /* Refresh while the selected slot is still active. */
+        func_15124B18(state);
+        state->unk20C[index] = 0;
         return 1;
     }
     return 0;
