@@ -105,7 +105,7 @@ void func_151B9BF0(s32, s32, s16, s16, s16, s16, s16, s16,
                    s16, s16, s16, s16, s16, u32, u8, s32);
 void func_15188810(u8 *, s32, s32);
 void func_150C1660(f32, f32, f32, u8);
-void func_1506AC8C(void *, s32, s32);
+void func_1506AC8C(struct127 *, s32, void *);
 
 extern f32 D_800A0338;
 s32 func_151EF040(s32, s32);
@@ -193,7 +193,7 @@ s32 func_150C2700(
 void func_150C2804(f32 *x, f32 *y, f32 *z, s16 delta, u8 channel, s32 context);
 s32 func_150C308C(u8 *);
 Gfx *func_150C3160(Gfx *, u8 *);
-void func_150C3230();
+void func_150C3230(struct127 *actor);
 void func_150C3D5C(u8 *);
 /* End generated placeholder declarations. */
 
@@ -816,7 +816,7 @@ void func_150C3994(u8 *actor) {
             func_150C1660(*(f32 *)(actor + 0x14),
                           *(f32 *)(actor + 0x18) + 30.0f,
                           *(f32 *)(actor + 0x1C), 255);
-            func_1506AC8C(actor, 6, 0);
+            func_1506AC8C((struct127 *)actor, 6, NULL);
         } else {
             func_15188810(actor, 100, 0);
         }

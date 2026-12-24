@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## Actor dispatch and bomb callback ABI - 2026-12-23
+
+[Note 3958](WORKING_NOTES/3958-game-actor-dispatch-20261223.md) records the indirect caller audit and bomb verification for func_150C3230. All 5,893 converted functions and the US ROM match retail. Remaining assembly includes 110 Game, 47 Init and one Debugger routine.
+
 ## Strip selector dispatch - 2026-12-23
 
 [Note 3957](WORKING_NOTES/3957-game-selector-guard-20261223.md) records the removal of the last guard from func_151AE06C. There are now 4,106 C functions without guard rows. All 5,893 converted functions and the US ROM match retail. Remaining assembly includes 110 Game, 47 Init and one Debugger routine.

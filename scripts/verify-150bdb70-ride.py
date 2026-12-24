@@ -20,7 +20,11 @@ BASE, OFFSET, SIZE = 0x150BDB70, 0xEB020, 800
 ACTOR, STATES, CAMERA = 0x80130000, 0x80140000, 0x80150000
 PLAYERS, MASK, EXCLUDED = 0x800CC2D0, 0x800CC268, 0x800D18A0
 UPDATE, ADVANCE, QUERY, LAUNCH = 0x15052590, 0x15052F9C, 0x15072208, 0x1505327C
-STACK, STOP = 0x801F0000, 0x15000000
+STACK, RECORD = 0x801F0000, 0x80160000
+# Two indexed loads in func_1504A730 can address the same table word.
+INTERACTION = (0x1504AB00, 0x1504AB38)
+CALLBACK = (0x1504AC50, 0x1504AC78)
+TARGETS = {30: 0x150ED748, 31: 0x150CE740, 36: BASE, 38: 0x150C3230}
 
 
 def pack(fmt, *values):
@@ -50,11 +54,16 @@ def bind(obj):
     return bytes(code)
 
 
-def execute(image, code):
+def execute(image, linked, code):
     cpu = Uc(UC_ARCH_MIPS, UC_MODE_BIG_ENDIAN | UC_MODE_MIPS32)
     cpu.mem_map(0, 0x200000)
     cpu.mem_map(0x15000000, 0x200000)
     cpu.mem_write(0x82B20, image[0x2275E0:0x255880])
+    for start, end in (INTERACTION, CALLBACK):
+        offset = start - 0x15000000 + 0x2D4B0
+        block = image[offset:offset+end-start]
+        assert block == linked[offset:offset+end-start]
+        cpu.mem_write(start, block)
     cpu.mem_write(BASE, code)
 
     def read(p, length):
@@ -65,6 +74,33 @@ def execute(image, code):
 
     def get(p, fmt="I"):
         return struct.unpack(">" + fmt, read(p, struct.calcsize(">"+fmt)))[0]
+
+    def prepare(route, index, flags=0):
+        write(ACTOR, pack("I", index))
+        write(ACTOR + 0x25C, pack("I", flags))
+        write(0x800B0DF0, pack("I", RECORD))
+        write(RECORD + 0x4A, bytes([index + 2 if index else 0]))
+        cpu.reg_write(reg.UC_MIPS_REG_SP, STACK)
+        cpu.reg_write(reg.UC_MIPS_REG_S0, ACTOR)
+        cpu.reg_write(reg.UC_MIPS_REG_RA, 0)
+        cpu.reg_write(reg.UC_MIPS_REG_A0, 0)
+        # The second block starts after the high half of D_800B0DF0 was loaded.
+        cpu.reg_write(reg.UC_MIPS_REG_T9, 0x800B0000 if route == CALLBACK else 0)
+
+    # Test address selection only. Game state reachability is a separate question.
+    for route in (INTERACTION, CALLBACK):
+        start, end = route
+        for index, target in TARGETS.items():
+            prepare(route, index)
+            cpu.emu_start(start, target, count=20)
+            assert cpu.reg_read(reg.UC_MIPS_REG_PC) == target
+            assert cpu.reg_read(reg.UC_MIPS_REG_A0) == ACTOR
+            assert cpu.reg_read(reg.UC_MIPS_REG_RA) == (end-4 if route == INTERACTION else end)
+        for index, flags in ([(0, 0), (36, 0x200)] if route == INTERACTION else [(0, 0)]):
+            prepare(route, index, flags)
+            cpu.emu_start(start, end, count=20)
+            assert cpu.reg_read(reg.UC_MIPS_REG_PC) == end
+            assert cpu.reg_read(reg.UC_MIPS_REG_RA) == 0
 
     def hook(cpu, pc, size, context):
         assert cpu.reg_read(reg.UC_MIPS_REG_A0) == ACTOR
@@ -91,9 +127,15 @@ def execute(image, code):
 
     for address in (UPDATE, ADVANCE, QUERY, LAUNCH):
         cpu.hook_add(UC_HOOK_CODE, hook, begin=address, end=address)
+    # Stop at the first instruction after each dispatch block.
+    cpu.ctl_flush_tb()
+    for end in (INTERACTION[1], CALLBACK[1]):
+        cpu.hook_add(UC_HOOK_CODE, lambda uc, pc, size, arg: uc.emu_stop(), begin=end, end=end)
+
     paths = ("other", "active", "empty", "excluded", "busy", "replace", "high", "skip", "first")
     results = []
-    for special, clear, control, path in itertools.product(
+    for route, special, clear, control, path in itertools.product(
+            (INTERACTION, CALLBACK),
             (False, True), (0, 1), ("none", "null", "off", 180., 180.25, -21.75), paths):
         idle, joint = (10, 1) if special else (1, 3)
         phase = idle + {"other": 3, "active": 1}.get(path, 0)
@@ -127,14 +169,13 @@ def execute(image, code):
         if enabled:
             write(STATES+6*512+0x197, bytes([1]))
             write(STATES+6*512+0x16C, pack("ff", 90., control))
-        cpu.reg_write(reg.UC_MIPS_REG_SP, STACK)
-        cpu.reg_write(reg.UC_MIPS_REG_S0, 0x55555555)
-        cpu.reg_write(reg.UC_MIPS_REG_RA, STOP)
-        cpu.reg_write(reg.UC_MIPS_REG_A0, ACTOR)
-        cpu.emu_start(get(0x800860A4), STOP, count=2000)
-        assert cpu.reg_read(reg.UC_MIPS_REG_PC) == STOP
+        prepare(route, 36)
+        cpu.emu_start(route[0], 0x15000000, count=2000)
+        assert cpu.reg_read(reg.UC_MIPS_REG_PC) == route[1]
         assert cpu.reg_read(reg.UC_MIPS_REG_SP) == STACK
-        assert cpu.reg_read(reg.UC_MIPS_REG_S0) == 0x55555555
+        assert cpu.reg_read(reg.UC_MIPS_REG_S0) == ACTOR
+        if route == INTERACTION:
+            assert cpu.reg_read(reg.UC_MIPS_REG_T7) == 36
         expected = [UPDATE]
         if path == "active":
             expected.append(ADVANCE)
@@ -168,7 +209,11 @@ def main():
     jal = pack("I", 0x0C000000 | ((BASE >> 2) & 0x3FFFFFF))
     assert all(image[i:i+4] != jal for i in range(0x2D4B0, 0x2275E0, 4))
     retail = image[OFFSET:OFFSET+SIZE]
-    assert (GAME / "build/conker.us.bin").read_bytes()[OFFSET:OFFSET+SIZE] == retail
+    linked = (GAME / "build/conker.us.bin").read_bytes()
+    assert linked[OFFSET:OFFSET+SIZE] == retail
+    for index, target in TARGETS.items():
+        offset = 0x2275E0 + 0x80086014 - 0x80082B20 + index * 4
+        assert linked[offset:offset+4] == image[offset:offset+4] == pack("I", target)
     source = args.source.read_text()
 
     def compile_code(text):
@@ -189,8 +234,8 @@ def main():
 
     code = compile_code(source)
     assert len(code) == SIZE and code[:112] == retail[:112] and code[160:] == retail[156:-4]
-    expected = execute(image, retail)
-    assert execute(image, code) == expected
+    expected = execute(image, linked, retail)
+    assert execute(image, linked, code) == expected
     print(len(expected), "cases per build, retail and raw IDO agree")
 
 

@@ -88,7 +88,27 @@ def screen_frame(row, address, code):
     return symbol not in REVIEW and symbol not in RETAINED_FRAMES and labels == [symbol]
 
 
-def show_callers(candidates, current, game):
+def data_references(candidates, current, game_data, reference):
+    """Find aligned entry and interior addresses without inferring callers from data."""
+    base, data = game_data
+    require(base == 0x80082B20 and len(data) == 189088 and
+            data == reference[0x2275E0:0x2275E0 + len(data)], "Game data differs from retail")
+    words = defaultdict(list)
+    for offset, (word,) in enumerate(struct.iter_unpack(">I", data)):
+        if 0x15000000 <= word < 0x15200000 and word % 4 == 0:
+            words[word].append(base + offset * 4)
+    for index, target in {30: 0x150ED748, 31: 0x150CE740, 36: 0x150BDB70, 38: 0x150C3230}.items():
+        require(0x80086014 + index * 4 in words[target], f"actor table index {index} changed")
+    result = {}
+    for key in candidates:
+        start = int(current[key]["offset"])
+        end = start + int(current[key]["length"])
+        interior = [(site, pc) for pc in range(start + 4, end, 4) for site in words.get(pc, ())]
+        result[key] = words.get(start, []), sorted(interior)
+    return result
+
+
+def show_callers(candidates, current, game, refs):
     """List direct JAL sites in progress extents. Indirect calls need separate review."""
     base, data = game
     calls = defaultdict(list)
@@ -101,11 +121,15 @@ def show_callers(candidates, current, game):
             if word >> 26 == 3:
                 target = ((pc + 4) & 0xf0000000) | ((word & 0x3ffffff) << 2)
                 calls[target].append(f"{item['function']}({item['language']})@{pc:08X}")
-    print("symbol\tbytes\tdirect JAL sites in Game progress extents")
+    print("symbol\tbytes\tdirect JAL sites in Game progress extents\tGame data entry words"
+          "\tinterior words (count, first site and target)")
     for key in sorted(candidates, key=lambda k: int(current[k]["length"])):
         row = current[key]
         sites = calls[int(row["offset"])]
-        print(f"{key}\t{row['length']}\t{', '.join(sites) or '-'}")
+        entries, interior = refs[key]
+        addresses = ", ".join(f"{pc:08X}" for pc in entries)
+        detail = f"{len(interior)} ({interior[0][0]:08X}->{interior[0][1]:08X})" if interior else "-"
+        print(f"{key}\t{row['length']}\t{', '.join(sites) or '-'}\t{addresses or '-'}\t{detail}")
 
 
 def verify_animation_entries(reference, sections):
@@ -168,11 +192,12 @@ def verify(callers=False):
     for key, reason in REVIEW.items():
         if current[key]["language"] == "asm":
             print(f"Hold {key} for {reason}")
+    refs = data_references(candidates, current, sections[".game_data"], reference)
     if callers:
-        show_callers(candidates, current, sections[".game"])
+        show_callers(candidates, current, sections[".game"], refs)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--callers", action="store_true", help="show Game frame candidates by size")
+    parser.add_argument("--callers", action="store_true", help="show direct JAL sites and aligned Game data references by frame size")
     verify(parser.parse_args().callers)
