@@ -82,9 +82,10 @@ u8 *func_151D8868(u8 *owner, s32 payloadBytes, u8 slot, s32 context) {
     return record;
 }
 
-void func_151D8A24(u8 *record) {
-    u8 player;
+void func_151D8A24(u8 *input) {
+    u8 *record = input;
     u8 expired = 0;
+    u8 player;
 
     if (record[0xE] & 1) {
         *(s16 *)(record + 0x10) = (s16)((u32)(s32)*(s16 *)(record + 0x10) - (u32)D_800BE9E4);

@@ -1,5 +1,9 @@
 # Update Log
 
+## Record timer callback matches directly in C - 2026-12-24
+
+[Note 4004](WORKING_NOTES/4004-game-record-timer-151d8a24-20261224.md) records the removal of all four expiration-flag guards from `func_151D8A24`. There are now 4,136 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Actor extent query matches directly in C - 2026-12-24
 
 [Note 4003](WORKING_NOTES/4003-game-actor-extents-15184150-20261224.md) records the removal of both model-ID guards from `func_15184150`. There are now 4,135 guard-free functions. All 5,915 converted functions and the complete US ROM remain byte-exact.
