@@ -95751,3 +95751,15 @@ generated_11A680,func_150ED298,0x254,0x460C303C,0x4602303C,-,-,Allocate flight r
 generated_11A680,func_150ED298,0x264,0x460A6302,0x460A1082,-,-,Allocate flight roots and height in retail FPRs,,,false
 generated_11A680,func_150ED298,0x26c,0x460C4101,0x46024101,-,-,Allocate flight roots and height in retail FPRs,,,false
 generated_11A680,func_150ED298,0x284,0x46103282,0x460E3282,-,-,Allocate flight roots and height in retail FPRs,,,false
+generated_EB020,func_150BDB70,0x070,0x2407032C,0x3C060000,-,R_MIPS_HI16:D_800CC2D0,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x074,0x51800005,0x24C60000,-,R_MIPS_LO16:D_800CC2D0,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x078,0x9203013C,0x9203013C,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,true
+generated_EB020,func_150BDB70,0x07C,0x920D0066,0x11800004,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x080,0x31AEFFDF,0x2407032C,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x084,0xA20E0066,0x920D0066,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x088,0x9203013C,0x31AEFFDF,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x08C,0x50600038,0xA20E0066,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x090,0x02002025,0x9203013C,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x094,0x00670019,0x50600036,-,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x098,0x3C060000,0x02002025,R_MIPS_HI16:D_800CC2D0,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false
+generated_EB020,func_150BDB70,0x09C,0x24C60000,0x00670019,R_MIPS_LO16:D_800CC2D0,-,Schedule player base before flag clear and fold duplicate controller ID load,,,false

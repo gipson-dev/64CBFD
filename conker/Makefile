@@ -228,6 +228,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_129EE0.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_200930.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_EC420.c.o: include/game/effect_preset.h include/structs.h
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_EB020.c.o: include/structs.h
 # Owner-record dispatch uses its preserved nine-entry retail switch table.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B5370.c.o: RETAIL_RODATA_SYMBOL := D_800A7398
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7410
