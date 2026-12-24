@@ -3899,11 +3899,13 @@ void func_151E8214(void) {
 
 void func_151E82B8(void) {
     s32 index;
+    s32 idle;
 
+    idle = -1;
     func_151E530C();
     index = D_800E0A80;
 
-    if (-1 == index) {
+    if (idle == index) {
         if (D_800E0A90 >= 0x79) {
             D_800E0B94 = 9;
             D_800E0A90 = 0;

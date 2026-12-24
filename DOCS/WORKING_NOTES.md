@@ -1,5 +1,9 @@
 # Working Notes
 
+## Marker cursor matches without guards - 2026-12-24
+
+[Note 4065](WORKING_NOTES/4065-game-marker-cursor-20261224.md) records the removal of the last guard from `func_151E82B8`. The guard-free count rises to 4,232 of 5,915 (71.55%). Reaching 75% requires 205 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## Display state update matches without guards - 2026-12-24
 
 [Note 4064](WORKING_NOTES/4064-game-display-state-20261224.md) records the removal of the last guard from `func_15179008`. The guard-free count rises to 4,231 of 5,915 (71.53%). Reaching 75% requires 206 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
