@@ -91903,14 +91903,6 @@ generated_1D2B10,func_151A6BD8,0x90,0x1420FFE8,0x306C00FF,-,-,Schedule row advan
 generated_1D2B10,func_151A6BD8,0x94,0x01801825,0x1420FFE7,-,-,Schedule row advance on empty and exhausted lists,0x01801825,-,false
 generated_1D2B10,func_151A6BD8,0x98,0x304D00FF,0x24420001,-,-,Restore column increment and outer loop branch distance,0x304D00FF,-,false
 generated_1D2B10,func_151A6BD8,0xA0,0x1420FFDC,0x1420FFDB,-,-,Restore column increment and outer loop branch distance,,,false
-generated_90840,func_15063C60,0x008,0x3C030000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5FC,Preserve retail actor array relocation alias and addend,,,false
-generated_90840,func_15063C60,0x00C,0x2463032C,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5FC,Preserve retail actor array relocation alias and addend,,,false
-generated_90840,func_15063C60,0x014,0x3C020000,0x3C020000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Preserve retail actor array relocation alias and addend,,,false
-generated_90840,func_15063C60,0x018,0x3C0F0000,0x3C0F0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D4,Preserve retail actor array relocation alias and addend,,,false
-generated_90840,func_15063C60,0x01C,0x91EF0004,0x91EF0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D4,Preserve retail actor array relocation alias and addend,,,false
-generated_90840,func_15063C60,0x038,0x3C090000,0x3C090000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC335,Preserve retail actor array relocation alias and addend,,,false
-generated_90840,func_15063C60,0x03C,0x91290065,0x91290000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC335,Preserve retail actor array relocation alias and addend,,,false
-generated_90840,func_15063C60,0x088,0x24424F4C,0x24420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Preserve retail actor array relocation alias and addend,,,false
 generated_90840,func_15064B94,0xB9C,0x3C014100,0x3C010000,-,R_MIPS_HI16:D_80099868,Schedule shared movement bias before blend,,,false
 generated_90840,func_15064B94,0xBB0,0x44812000,0xC4220000,-,R_MIPS_LO16:D_80099868,Schedule shared movement bias before blend,,,false
 generated_90840,func_15064B94,0xBB4,0x3C010000,0x3C014100,R_MIPS_HI16:D_80099868,-,Schedule shared movement bias before blend,,,false
@@ -94164,16 +94156,6 @@ game_16EE20,func_15145740,0x20C,0xC7A80030,0xC7A40030,-,-,Normalize actor axis f
 game_16EE20,func_15145740,0x214,0x46004287,0x46002187,-,-,Normalize actor axis floating registers and load scheduling,,,false
 game_16EE20,func_15145740,0x218,0x460A0402,0x46060202,-,-,Normalize actor axis floating registers and load scheduling,,,false
 game_16EE20,func_15145740,0x21C,0xE5F00008,0xE5E80008,-,-,Normalize actor axis floating registers and load scheduling,,,false
-game_981E0,func_150727F0,0x008,0x3C030000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x00C,0x2463032C,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5FC,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x014,0x3C020000,0x3C020000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800D121C,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x024,0x3C190000,0x3C190000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC335,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x028,0x93390065,0x93390000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC335,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x03C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC4E8,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x040,0xAC200218,0xAC200000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC4E8,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC502,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x04C,0xA0280232,0xA0280000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC502,Bind actor array offsets to retail element and field aliases,,,false
-game_981E0,func_150727F0,0x060,0x24424F4C,0x24420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Bind actor array offsets to retail element and field aliases,,,false
 game_981E0,func_15072B44,0x01C,0x1420001B,0x1420001C,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x020,0x284101D7,0x244FFED4,-,-,Preserve switch index scheduling and corresponding branch distances,,,false
 game_981E0,func_15072B44,0x024,0x14200010,0x284101D7,-,-,Preserve switch index scheduling and corresponding branch distances,,,false

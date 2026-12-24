@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor pool scans match without guards - 2026-12-24
+
+[Note 4070](WORKING_NOTES/4070-game-actor-pool-20261224.md) records the removal of 18 guards from `func_15063C60` and `func_150727F0`. The guard-free count rises to 4,239 of 5,915 (71.67%). Reaching 75% requires 198 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
+
 ## EEPROM timers match without guards - 2026-12-24
 
 [Note 4069](WORKING_NOTES/4069-game-eeprom-timers-20261224.md) records the removal of five guards from `func_151DCEF0` and `func_151DCFD8`. The guard-free count rises to 4,237 of 5,915 (71.63%). Reaching 75% requires 200 more. All 5,915 converted functions and the complete US ROM remain byte-exact.
