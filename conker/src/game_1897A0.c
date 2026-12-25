@@ -126,7 +126,6 @@ s32 func_1515C388(u8 *actor) {
 /* Run the payload callback, then apply lifetime limiting and stepwise decay. */
 s32 func_1515C534(u8 *actor) {
     RingMotionParameters *parameters;
-    s32 limit;
     u32 steps;
     u8 rejected;
 
@@ -138,7 +137,7 @@ s32 func_1515C534(u8 *actor) {
     if (!rejected) {
         if (parameters->flags & 4) {
             if (RING_DECAY_OWNER(actor)->lifetime < parameters->limitBefore) {
-                limit = RING_DECAY_OWNER(actor)->lifetime * parameters->lifetimeScale;
+                s32 limit = RING_DECAY_OWNER(actor)->lifetime * parameters->lifetimeScale;
                 if (limit < parameters->lifetimeLimit) {
                     parameters->lifetimeLimit = limit;
                 }

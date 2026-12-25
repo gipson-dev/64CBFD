@@ -1,5 +1,9 @@
 # Working Notes
 
+## Camera collision, actor bursts and ring decay - 2026-12-25
+
+[Note 4189](WORKING_NOTES/4189-camera-collision-actor-bursts-ring-decay-20261225.md) removes 55 guard rows. The count is now 4,528 of 5,919 C functions without retail word guards (76.50%), leaving 208 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Camera preset selection - 2026-12-25
 
 [Note 4188](WORKING_NOTES/4188-camera-preset-selection-20261225.md) removes 7 guard rows. The count is now 4,525 of 5,919 C functions without retail word guards (76.45%), leaving 211 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

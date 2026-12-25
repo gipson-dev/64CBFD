@@ -269,4 +269,8 @@
 
 #define func_15123568 updateCameraPresetSelection
 
+#define func_1512BB10 resolveCameraCollision
+#define func_150BE494 emitActorEffectBursts
+#define func_1515C534 updateRingParameterDecay
+
 #endif

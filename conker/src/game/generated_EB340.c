@@ -248,8 +248,6 @@ void func_150BE494(struct127 *actor, u8 channel, s32 context) {
     HeightResult71820 ground;
     ExtendedPointConfiguration161520 points;
     BurstConfiguration15152190 models;
-    LocalizedTrailInput trail;
-    AngularTrailInput angles;
 
     if (actor == NULL) return;
     scale = (actor->xz_scale + actor->y_scale) * 0.5f;
@@ -295,34 +293,38 @@ void func_150BE494(struct127 *actor, u8 channel, s32 context) {
     models.spread = D_800A0088;
     func_15152190(&models, D_800A0060, D_800A0064, 1, 10.0f, 0, channel, context);
 
-    trail.position = origin;
-    trail.timeBase = D_800A008C;
-    trail.timeRange = D_800A0090;
-    trail.scaleBase = D_800A0094;
-    trail.scaleRange = D_800A0098;
-    trail.radiusBase = D_800A009C;
-    trail.radiusRange = D_800A00A0;
-    trail.countBase = 4;
-    trail.countRange = 3;
-    angles.firstAngleBase = 0;
-    angles.firstAngleRange = 255;
-    angles.secondAngleBase = -43;
-    angles.secondAngleRange = 26;
-    trail.requestSelectorBase = 3;
-    trail.requestSelectorRange = 3;
-    trail.durationBase = 30;
-    trail.durationRange = 20;
-    trail.modeBase = 155;
-    trail.modeRange = 100;
-    trail.opaqueChance = 0.5f;
-    trail.firstValue = 16;
-    trail.secondValue = 15;
-    trail.requestValue = 0;
-    trail.selector = 0;
-    func_15153F18(&angles, &trail, TRAIL_SURFACE_150BE494(&ground), channel, context);
-    trail.selector = 2;
-    func_15153F18(&angles, &trail, TRAIL_SURFACE_150BE494(&ground), channel, context);
-    trail.selector = 10;
-    func_15153F18(&angles, &trail, TRAIL_SURFACE_150BE494(&ground), channel, context);
+    {
+        LocalizedTrailInput trail;
+        AngularTrailInput angles;
+        trail.position = origin;
+        trail.timeBase = D_800A008C;
+        trail.timeRange = D_800A0090;
+        trail.scaleBase = D_800A0094;
+        trail.scaleRange = D_800A0098;
+        trail.radiusBase = D_800A009C;
+        trail.radiusRange = D_800A00A0;
+        trail.countBase = 4;
+        trail.countRange = 3;
+        angles.firstAngleBase = 0;
+        angles.firstAngleRange = 255;
+        angles.secondAngleBase = -43;
+        angles.secondAngleRange = 26;
+        trail.requestSelectorBase = 3;
+        trail.requestSelectorRange = 3;
+        trail.durationBase = 30;
+        trail.durationRange = 20;
+        trail.modeBase = 155;
+        trail.modeRange = 100;
+        trail.opaqueChance = 0.5f;
+        trail.firstValue = 16;
+        trail.secondValue = 15;
+        trail.requestValue = 0;
+        trail.selector = 0;
+        func_15153F18(&angles, &trail, TRAIL_SURFACE_150BE494(&ground), channel, context);
+        trail.selector = 2;
+        func_15153F18(&angles, &trail, TRAIL_SURFACE_150BE494(&ground), channel, context);
+        trail.selector = 10;
+        func_15153F18(&angles, &trail, TRAIL_SURFACE_150BE494(&ground), channel, context);
+    }
 }
 #undef TRAIL_SURFACE_150BE494
