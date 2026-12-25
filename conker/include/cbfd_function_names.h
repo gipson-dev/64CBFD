@@ -189,4 +189,8 @@
 #define func_150E6FAC sampleLinkedRecordPosition
 #define func_150A23E4 startRecordSound
 
+#define func_151B77F4 updateTrailRecord
+#define func_1001ADA4 checkVoiceNoteKill
+#define func_151216F8 applyActorTypeDefaults
+
 #endif

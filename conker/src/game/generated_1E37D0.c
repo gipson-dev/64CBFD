@@ -683,7 +683,6 @@ s32 func_151B77F4(TrailOwner151B77F4 *owner) {
     TrailRecord151B77F4 *records = owner->records;
     ActorPosition151B6320 previous;
     f32 difference[3];
-    TrailRecord151B77F4 *record;
     f32 distance;
 
     if (D_800BE9E4 > 0) {
@@ -698,17 +697,19 @@ s32 func_151B77F4(TrailOwner151B77F4 *owner) {
         difference[1] = owner->position.y - previous.y;
         difference[2] = owner->position.z - previous.z;
         distance = func_15143E64(difference);
-        record = &records[owner->head];
-        record->position = owner->position;
-        record->distance = distance;
-        record->opacity = 255;
-        owner->head++;
-        if (owner->head == owner->capacity) owner->head = 0;
-        owner->count++;
-        if (owner->head == owner->tail) {
-            owner->tail++;
-            if (owner->tail == owner->capacity) owner->tail = 0;
-            owner->count--;
+        {
+            TrailRecord151B77F4 *record = &records[owner->head];
+            record->position = owner->position;
+            record->distance = distance;
+            record->opacity = 255;
+            owner->head++;
+            if (owner->head == owner->capacity) owner->head = 0;
+            owner->count++;
+            if (owner->head == owner->tail) {
+                owner->tail++;
+                if (owner->tail == owner->capacity) owner->tail = 0;
+                owner->count--;
+            }
         }
     }
     return 1;

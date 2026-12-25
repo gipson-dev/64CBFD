@@ -185,7 +185,6 @@ u8 func_1001ADA4(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime killTime) {
     u8 needsNoteKill = TRUE;
     ALLink *element;
     ALLink *linkElement;
-    ALLink *after;
 
     thisNode = seqp->evtq.allocList.next;
     while (thisNode != 0) {
@@ -209,13 +208,15 @@ u8 func_1001ADA4(N_ALSeqPlayer *seqp, N_ALVoice *voice, ALMicroTime killTime) {
                     }
 
                     linkElement = thisNode;
-                    after = &seqp->evtq.freeList;
-                    linkElement->next = after->next;
-                    linkElement->prev = after;
-                    if (after->next != 0) {
-                        after->next->prev = linkElement;
+                    {
+                        ALLink *after = &seqp->evtq.freeList;
+                        linkElement->next = after->next;
+                        linkElement->prev = after;
+                        if (after->next != 0) {
+                            after->next->prev = linkElement;
+                        }
+                        after->next = linkElement;
                     }
-                    after->next = linkElement;
                 } else {
                     needsNoteKill = FALSE;
                 }

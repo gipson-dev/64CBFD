@@ -544,9 +544,9 @@ void func_151216F8(u8 *actor) {
             *(f32 *)(actor + 0x99C) = -28.0f;
             *(f32 *)(actor + 0x784) = 106.0f;
         } else if (type == 2 || type == 0xA || type == 0x13) {
-            *(u32 *)(actor + 0x84) |= 0x80;
-            *(f32 *)(actor + 0x190) = 10.0f;
-            *(f32 *)(actor + 0x784) = 135.0f;
+            *(u32 *)(actor + 0x84) |= 0x80,
+            *(f32 *)(actor + 0x190) = 10.0f,
+            *(f32 *)(actor + 0x784) = 135.0f,
             *(f32 *)(actor + 0x99C) = 0.0f;
         } else if (type == 0x12 && D_800BE9F0 == 0x3C) {
             *(f32 *)(actor + 0x190) = 10.0f;
