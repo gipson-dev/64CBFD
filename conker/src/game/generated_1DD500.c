@@ -634,25 +634,29 @@ typedef struct {
     s32 second;
 } CleanupSlot1DD500;
 
+/* Release each occupied child before clearing its three-word slot. */
 void func_151B1918(u8 *arg0) {
-    u8 *cursor = arg0 + 0x28;
+    u8 *cursor;
     CleanupSlot1DD500 *slot;
-    CleanupSlot1DD500 *current;
     s32 offset;
 
     *(s32 *)(arg0 + 0x30) = 0;
-    slot = (CleanupSlot1DD500 *)(cursor + 0xC);
     *(f32 *)(arg0 + 0xB8) = 0.0f;
+    arg0 += 0x28;
+    cursor = arg0;
+    slot = (CleanupSlot1DD500 *)(cursor + 0xC);
     offset = 0;
     do {
-        current = slot;
-        if (*(void **)(cursor + 0xC) != NULL) {
-            func_1516972C(slot->child);
+        {
+            CleanupSlot1DD500 *current = slot;
+            if (((CleanupSlot1DD500 *)(cursor + 0xC))->child != NULL) {
+                func_1516972C(slot->child);
+            }
+            current->child = NULL;
+            current->first = 0;
+            current->second = 0;
+            offset += 0xC;
         }
-        current->child = NULL;
-        current->first = 0;
-        current->second = 0;
-        offset += 0xC;
         cursor += 0xC;
         slot++;
     } while (offset != 0x84);

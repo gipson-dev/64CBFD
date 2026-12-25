@@ -262,4 +262,6 @@
 
 #define func_151B6010 createPhaseScaleModel
 
+#define func_151B1918 releaseElevenChildSlots
+
 #endif

@@ -1,5 +1,9 @@
 # Update Log
 
+## Eleven child slot cleanup - 2026-12-25
+
+[Note 4186](WORKING_NOTES/4186-eleven-child-slots-20261225.md) removes 6 guard rows. The count is now 4,522 of 5,919 C functions without retail word guards (76.40%), leaving 214 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Phase and scale model constructor - 2026-12-25
 
 [Note 4185](WORKING_NOTES/4185-phase-scale-model-20261225.md) removes 24 guard rows. The count is now 4,521 of 5,919 C functions without retail word guards (76.38%), leaving 215 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
