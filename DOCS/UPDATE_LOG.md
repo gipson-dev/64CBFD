@@ -1,5 +1,9 @@
 # Update Log
 
+## Curve progress, joint transforms, attachment rays and intro initialization - 2026-12-25
+
+[Note 4173](WORKING_NOTES/4173-curve-joint-ray-and-intro-20261225.md) removes 47 guard rows. The count is now 4,494 of 5,919 C functions without retail word guards (75.92%), leaving 242 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Height effect dispatch slots 1, 4 and 5 - 2026-12-25
 
 [Note 4172](WORKING_NOTES/4172-height-effect-slots-1-4-5-20261225.md) removes 19 guard rows. The count is now 4,490 of 5,919 C functions without retail word guards (75.86%), leaving 246 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

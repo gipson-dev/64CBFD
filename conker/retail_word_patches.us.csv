@@ -22719,14 +22719,6 @@ game_33990,func_1500727C,0x084,0x004B6021,0x24690002,-,-,Normalize closed save c
 game_33990,func_1500727C,0x088,0x0198C821,0x312A0003,-,-,Normalize closed save checksum reader schedule and equivalent save-block data address,,,false
 game_33990,func_1500727C,0x08C,0x312A0003,0x0198C821,-,-,Normalize closed save checksum reader schedule and equivalent save-block data address,,,false
 game_33990,func_1500727C,0x0C4,0x51390004,0x53290004,-,-,Normalize closed save checksum reader schedule and equivalent save-block data address,,,false
-generated_200930,func_151D5714,0x09C,0xC7AA0068,0x8FA6003C,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
-generated_200930,func_151D5714,0x0A4,0x93AD006F,0xE7B20044,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
-generated_200930,func_151D5714,0x0A8,0x8FAE0070,0x27A4004C,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
-generated_200930,func_151D5714,0x0AC,0x8FA6003C,0x27A50040,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
-generated_200930,func_151D5714,0x0B0,0xE7B20044,0xE7A80048,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
-generated_200930,func_151D5714,0x0B4,0xE7A80048,0xC7AA0068,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
-generated_200930,func_151D5714,0x0B8,0x27A4004C,0x93AD006F,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
-generated_200930,func_151D5714,0x0BC,0x27A50040,0x8FAE0070,-,-,Normalize closed disjoint stack-transfer and call-address schedule,,,false
 game_439B0,func_15016588,0x040,0x00008025,0x26B50000,-,R_MIPS_LO16:D_800BEAAB,Normalize independent selector address and loop-index initialization schedule,,,false
 game_439B0,func_15016588,0x044,0x26B50000,0x00008025,R_MIPS_LO16:D_800BEAAB,-,Normalize independent selector address and loop-index initialization schedule,,,false
 generated_193430,func_151668B8,0x0AC,0x8C6F0018,0x8C6A001C,-,-,Normalize closed render-mode register roles and independent table reads,,,false
@@ -25099,29 +25091,6 @@ generated_142560,func_15115F68,0x1c,0x00027603,0x00057E00,-,-,Normalize two inde
 generated_142560,func_15115F68,0x20,0x00057E00,0x00027603,-,-,Normalize two independent packed-byte shift scheduling pairs,,,false
 generated_142560,func_15115F68,0x24,0x0006CE00,0x00074E00,-,-,Normalize two independent packed-byte shift scheduling pairs,,,false
 generated_142560,func_15115F68,0x28,0x00074E00,0x0006CE00,-,-,Normalize two independent packed-byte shift scheduling pairs,,,false
-generated_1D92F0,func_151AE2BC,0x74,0x8CAF0038,0x44807000,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x78,0x0303C023,0x2479FFFF,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x7c,0x0018C0C0,0x8CAF0038,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x80,0x01F82021,0x0303C023,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x84,0xC482FFEC,0x0018C0C0,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x88,0xC4880004,0x01F82021,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x8c,0x2479FFFF,0xC482FFEC,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x90,0x2448FFFD,0xC4880004,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x94,0x46024001,0x2448FFFD,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0x9c,0x44998000,0x46024001,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xa0,0x44807000,0x44998000,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xa8,0x468084A0,0x460E0032,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xac,0x460E0032,0x00000000,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xb0,0x46069203,0x45030005,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xb4,0x45030005,0x46007006,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xb8,0x46007006,0x46026281,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xbc,0x46026281,0x10000002,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xc0,0x10000002,0x46005003,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xc4,0x46005003,0x46007006,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xc8,0x46007006,0x44865000,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xcc,0x44865000,0x468084A0,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xd0,0x00000000,0x46805420,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
-generated_1D92F0,func_151AE2BC,0xd4,0x46805420,0x46069203,-,-,Normalize closed curve scalar live ranges and independent interpolation scheduling,,,false
 generated_49D30,func_150229E4,0x14,0x3C090000,0x3C0F0000,R_MIPS_HI16:D_800C35C8,R_MIPS_HI16:D_800C35C8,Normalize query address rematerialization and closed register lifetimes,,,false
 generated_49D30,func_150229E4,0x18,0x25290000,0x15C00003,R_MIPS_LO16:D_800C35C8,-,Normalize query address rematerialization and closed register lifetimes,,,false
 generated_49D30,func_150229E4,0x1c,0x55C00004,0x00000000,-,-,Normalize query address rematerialization and closed register lifetimes,,,false
@@ -28520,17 +28489,6 @@ generated_1A8060,func_1517ABB0,0xFC,0x95230000,0x95220000,,,Normalize closed cac
 generated_1A8060,func_1517ABB0,0x104,0x02A3082A,0x02A2082A,,,Normalize closed cache expiry register allocation and initialization schedule,,,false
 generated_1A8060,func_1517ABB0,0x110,0x26F70001,0x26D60001,,,Normalize closed cache expiry register allocation and initialization schedule,,,false
 generated_1A8060,func_1517ABB0,0x118,0x16E1FFCB,0x16C1FFCB,,,Normalize closed cache expiry register allocation and initialization schedule,,,false
-game_3DC30,func_15010880,0x84,0x3C020000,0x3C0E0000,R_MIPS_HI16:D_800D3098,R_MIPS_HI16:func_150DE32C,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0x88,0x8C420000,0x25CE0000,R_MIPS_LO16:D_800D3098,R_MIPS_LO16:func_150DE32C,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0x8C,0x3C0E0000,0x3C010000,R_MIPS_HI16:func_150DE32C,R_MIPS_HI16:D_800E0934,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0x90,0x25CE0000,0xAC2E0000,R_MIPS_LO16:func_150DE32C,R_MIPS_LO16:D_800E0934,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0x94,0x3C010000,0x3C020000,R_MIPS_HI16:D_800E0934,R_MIPS_HI16:D_800D3098,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0x98,0x2419000C,0x8C420000,-,R_MIPS_LO16:D_800D3098,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0x9C,0x240800FF,0x2419000C,-,-,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0xA0,0x24090001,0x240800FF,-,-,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0xA4,0x244F0EA0,0x24090001,-,-,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0xA8,0x24580ED4,0x244F0EA0,-,-,Restore independent callback store and resource-base load schedule,,,false
-game_3DC30,func_15010880,0xAC,0xAC2E0000,0x24580ED4,R_MIPS_LO16:D_800E0934,-,Restore independent callback store and resource-base load schedule,,,false
 game_15B200,func_1512DD50,0x2C,0x468023A0,0x46802420,-,-,Normalize closed float/register scheduling and inline-record addresses,,,false
 game_15B200,func_1512DD50,0x38,0xC4A40720,0xC4A80724,-,-,Normalize closed float/register scheduling and inline-record addresses,,,false
 game_15B200,func_1512DD50,0x3C,0xC4AA072C,0xC4AA0728,-,-,Normalize closed float/register scheduling and inline-record addresses,,,false
@@ -89631,11 +89589,6 @@ generated_200930,func_151D57F8,0x164,0x00802825,0xC7A400B4,-,-,Schedule independ
 generated_200930,func_151D57F8,0x16C,0xE7AA005C,0x00003825,-,-,Schedule independent normalization arguments and vector loads,,,false
 generated_200930,func_151D57F8,0x170,0x8E0A031C,0xE7AA005C,-,-,Schedule independent normalization arguments and vector loads,,,false
 generated_200930,func_151D57F8,0x174,0x00003825,0x8E0A031C,-,-,Schedule independent normalization arguments and vector loads,,,false
-generated_200930,func_151D5174,0x01C,0x5300005F,0x53000060,-,-,Keep failed projection branches targeting null outputs,,,false
-generated_200930,func_151D5174,0x028,0x5040005C,0x5040005D,-,-,Keep failed projection branches targeting null outputs,,,false
-generated_200930,func_151D5174,0x048,0x11000053,0x11000054,-,-,Keep failed projection branches targeting null outputs,,,false
-generated_200930,func_151D5174,0x190,0x10000005,0xADE20000,-,-,Publish direction before branch and preload return address on success,,,false
-generated_200930,func_151D5174,0x194,0xADE20000,0x10000006,-,-,Publish direction before branch and preload return address on success,0x8FBF001C,-,false
 generated_1F3780,func_151C62D0,0x01C,0x1000019C,0x1000019D,-,-,Retain branch destination after restoring the multiply delay,,,false
 generated_1F3780,func_151C62D0,0x030,0x10000197,0x10000198,-,-,Retain branch destination after restoring the multiply delay,,,false
 generated_1F3780,func_151C62D0,0x048,0x10000191,0x10000192,-,-,Retain branch destination after restoring the multiply delay,,,false

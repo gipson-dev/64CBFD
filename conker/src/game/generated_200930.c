@@ -545,7 +545,6 @@ void func_151D5174(struct127 *actor, struct17 *origin, struct17 *axis, struct17 
     struct17 cross;
     struct17 plane;
     f32 dx, dy, dz;
-    f32 distance;
 
 #define RAY ((AttachmentRay200930 *)actor->unk31C)
     if (actor->unk1D4 && actor->unk31C) {
@@ -553,27 +552,30 @@ void func_151D5174(struct127 *actor, struct17 *origin, struct17 *axis, struct17 
         if (actor->unk31C->unk198 == 2 || actor->unk31C->unk84) {
             func_151450B4(axis, second, &cross);
             func_151450B4(&cross, third, &plane);
-            if (other) {
-                dx = other->unk0 - start->unk0;
-                dy = other->unk4 - start->unk4;
-                dz = other->unk8 - start->unk8;
-            } else {
-                dx = origin->unk0 - start->unk0;
-                dy = origin->unk4 - start->unk4;
-                dz = origin->unk8 - start->unk8;
+            {
+                f32 distance;
+                if (other) {
+                    dx = other->unk0 - start->unk0;
+                    dy = other->unk4 - start->unk4;
+                    dz = other->unk8 - start->unk8;
+                } else {
+                    dx = origin->unk0 - start->unk0;
+                    dy = origin->unk4 - start->unk4;
+                    dz = origin->unk8 - start->unk8;
+                }
+                distance = (plane.unk0 * dx + plane.unk4 * dy + plane.unk8 * dz) /
+                           (plane.unk0 * RAY->axis.unk0 +
+                            plane.unk4 * RAY->axis.unk4 +
+                            plane.unk8 * RAY->axis.unk8);
+                hit->unk0 = start->unk0 + distance * RAY->axis.unk0;
+                hit->unk4 = start->unk4 + distance * RAY->axis.unk4;
+                hit->unk8 = start->unk8 + distance * RAY->axis.unk8;
+                direction->unk0 = RAY->axis.unk0;
+                direction->unk4 = RAY->axis.unk4;
+                direction->unk8 = RAY->axis.unk8;
+                *hitOut = hit;
+                *directionOut = direction;
             }
-            distance = (plane.unk0 * dx + plane.unk4 * dy + plane.unk8 * dz) /
-                       (plane.unk0 * RAY->axis.unk0 +
-                        plane.unk4 * RAY->axis.unk4 +
-                        plane.unk8 * RAY->axis.unk8);
-            hit->unk0 = start->unk0 + distance * RAY->axis.unk0;
-            hit->unk4 = start->unk4 + distance * RAY->axis.unk4;
-            hit->unk8 = start->unk8 + distance * RAY->axis.unk8;
-            direction->unk0 = RAY->axis.unk0;
-            direction->unk4 = RAY->axis.unk4;
-            direction->unk8 = RAY->axis.unk8;
-            *hitOut = hit;
-            *directionOut = direction;
             return;
         }
     }
@@ -704,19 +706,21 @@ void func_151D5714(struct127 *actor, f32 *first, f32 *second, s32 joint,
     struct17 origin;
     struct17 direction;
     u8 *matrix;
-    struct17 *inputs[2];
-    struct17 *outputs[2];
 
     if (actor->unk1D4 != NULL && (actor->unk74 & 0xF) != 0xF) {
-        matrix = (u8 *)actor->unk1D4 + ((u8)joint << 6);
-        inputs[0] = (struct17 *)first;
-        inputs[1] = (struct17 *)second;
-        outputs[0] = &origin;
-        outputs[1] = &direction;
-        func_15145EA4(inputs, outputs, matrix, 2);
-        direction.unk0 -= origin.unk0;
-        direction.unk4 -= origin.unk4;
-        direction.unk8 -= origin.unk8;
+        {
+            struct17 *inputs[2];
+            struct17 *outputs[2];
+            matrix = (u8 *)actor->unk1D4 + ((u8)joint << 6);
+            inputs[0] = (struct17 *)first;
+            inputs[1] = (struct17 *)second;
+            outputs[0] = &origin;
+            outputs[1] = &direction;
+            func_15145EA4(inputs, outputs, matrix, 2);
+            direction.unk0 -= origin.unk0;
+            direction.unk4 -= origin.unk4;
+            direction.unk8 -= origin.unk8;
+        }
         func_151D4408(&origin, &direction, matrix, (u8 *)actor, scale, kind, mode);
     }
 }

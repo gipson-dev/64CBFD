@@ -928,7 +928,6 @@ void func_151AE2BC(f32 *output, CurveProgress1D92F0 *curve,
     s32 count = curve->count;
     s32 index = 0;
     CurveKnot1D92F0 *knot;
-    f32 fraction;
 
     if ((count - 1) > 0) {
         knot = curve->knots;
@@ -946,11 +945,14 @@ void func_151AE2BC(f32 *output, CurveProgress1D92F0 *curve,
         *output = 0.0f;
         return;
     }
-    knot = &curve->knots[index];
-    fraction = knot->value - knot[-1].value;
-    if (fraction != 0.0f) fraction = (height - knot[-1].value) / fraction;
-    else fraction = 0.0f;
-    *output = (f32)(index - 1) / (f32)(count - 3) + fraction / (f32)(count - 1);
+    {
+        f32 fraction;
+        knot = &curve->knots[index];
+        fraction = knot->value - knot[-1].value;
+        if (fraction != 0.0f) fraction = (height - knot[-1].value) / fraction;
+        else fraction = 0.0f;
+        *output = (f32)(index - 1) / (f32)(count - 3) + fraction / (f32)(count - 1);
+    }
 }
 
 s32 func_15143E08(u8 *actor);

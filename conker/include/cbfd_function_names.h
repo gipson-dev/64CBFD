@@ -218,4 +218,9 @@
 #define func_151A9DC0 probeHeightEffectSlot4
 #define func_151A9EC0 probeHeightEffectSlot5
 
+#define func_151AE2BC sampleCurveHeightProgress
+#define func_151D5714 submitJointPointPair
+#define func_151D5174 intersectAttachmentRay
+#define func_15010880 initializeIntroRecords
+
 #endif
