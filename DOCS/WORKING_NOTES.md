@@ -1,5 +1,9 @@
 # Working Notes
 
+## Group actor record dispatcher - 2026-12-25
+
+[Note 4162](WORKING_NOTES/4162-group-actor-record-dispatch-20261225.md) removes 21 guard rows. The count is now 4,450 of 5,919 C functions without retail word guards (75.18%), leaving 286 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Movement animation, template creation and projectile tracing - 2026-12-25
 
 [Note 4161](WORKING_NOTES/4161-movement-template-and-projectile-20261225.md) removes 18 guard rows. The count is now 4,449 of 5,919 C functions without retail word guards (75.16%), leaving 287 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

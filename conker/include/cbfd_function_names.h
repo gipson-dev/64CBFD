@@ -166,4 +166,6 @@
 #define func_150121C0 createTemplateInstance
 #define func_151C43E0 traceProjectileStep
 
+#define func_15022528 dispatchGroupActorRecords
+
 #endif

@@ -1903,13 +1903,13 @@ void func_15022528(s32 group) {
     s32 index;
     s32 count;
     u8 *actor;
-    GroupActorRecord15022528 *record;
     count = D_800C363A[group];
     for (index = 0; index < count; index++) {
         if (D_800C35D0[group][index] && D_800C35C8[group][index]) {
-            record = (GroupActorRecord15022528 *)(D_800C35F0[group] + index * 8);
-            if (record->kind == 2) {
-                actor = func_15083E90(record->actorId);
+            if (((GroupActorRecord15022528 *)D_800C35F0[group])[index].kind != 2) {
+                /* Other record kinds only refresh the group count below. */
+            } else {
+                actor = func_15083E90(((GroupActorRecord15022528 *)D_800C35F0[group])[index].actorId);
                 if (actor != NULL) {
                     func_1502178C((struct127 *)actor, group, index);
                 }
