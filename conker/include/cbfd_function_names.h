@@ -140,4 +140,6 @@
 
 #define func_15189EBC handleBelowHeightEffect
 
+#define func_151342BC updateMovingEmitter
+
 #endif

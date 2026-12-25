@@ -1,5 +1,9 @@
 # Working Notes
 
+## Moving emitter update without retail word guards - 2026-12-24
+
+[Note 4153](WORKING_NOTES/4153-moving-emitter-update-20261224.md) removes 5 guard rows. The count is now 4,433 of 5,919 C functions without retail word guards (74.89%), leaving 7 to reach 75%. The US ROM matches.
+
 ## Below-height effect callback - 2026-12-24
 
 [Note 4152](WORKING_NOTES/4152-below-height-callback-20261224.md) removes 4 guard rows. The count is now 4,432 of 5,919 C functions without retail word guards (74.88%), leaving 8 to reach 75%. The US ROM matches.

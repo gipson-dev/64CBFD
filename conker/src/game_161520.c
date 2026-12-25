@@ -173,7 +173,6 @@ void func_151342BC(Emitter1513418C *emitter) {
     Position161520 *previous;
     u8 *matrix;
     f32 dz, dy, dx;
-    u8 *owner;
     f32 distance, scale;
 
     if (emitter->flags & 4) {
@@ -189,17 +188,21 @@ void func_151342BC(Emitter1513418C *emitter) {
         current.z = *(f32 *)(emitter->owner + 0x1C);
     } else {
         if (emitter->flags & 2) {
-            owner = emitter->owner;
-            if (!*(s32 *)owner || *(s32 *)owner == 8 || emitter->ownerId != owner[0x3B]) {
+            if (!*(s32 *)emitter->owner || *(s32 *)emitter->owner == 8 ||
+                emitter->ownerId != emitter->owner[0x3B]) {
                 func_1516972C((struct102 *)emitter);
                 return;
             }
-            matrices = *(u8 **)(owner + 0x1D4);
-            if (!matrices || (owner[0x74] & 15) == 15) {
+            matrices = *(u8 **)(emitter->owner + 0x1D4);
+            if (!matrices || (emitter->owner[0x74] & 15) == 15) {
                 emitter->flags |= 8;
                 return;
             }
-            matrix = matrices + ( emitter->matrixIndex << 6);
+#if defined(__sgi) && !defined(__GNUC__)
+            matrix = (u8 *)((u32)matrices + (emitter->matrixIndex << 6));
+#else
+            matrix = matrices + (emitter->matrixIndex << 6);
+#endif
         } else {
             if (emitter->flags & 0x10) return;
             matrix = emitter->matrices[D_800BE9C0 ? 0 : 1];
