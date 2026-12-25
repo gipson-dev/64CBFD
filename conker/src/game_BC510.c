@@ -793,26 +793,25 @@ extern u8 D_8009DCD4[], D_8009DCD8[], D_8009DCE0[];
 
 /* Draw minutes, seconds and hundredths, or the empty timer for a negative time. */
 void func_150916B4(s32 x, s32 y, s32 ticks, s32 style) {
+    s32 row = y;
     s32 seconds;
-    s32 rate;
-    s32 minuteShift;
+    s32 ticksPerSecond;
     s32 hundredths;
 
-    rate = 60;
+    ticksPerSecond = 60;
     if (ticks >= 356400) ticks = 356400;
-    hundredths = (ticks % rate) * 100 / rate;
+    hundredths = (ticks % ticksPerSecond) * 100 / ticksPerSecond;
     if (hundredths >= 100) hundredths = 99;
     x -= 8;
     if (ticks >= 0) {
-        seconds = ticks / rate;
-        minuteShift = (seconds / rate >= 10 ? 5 : 0);
-        func_15042D94(x - minuteShift - 8, y, style, D_8009DCC0, seconds / rate);
-        func_15042D94(x, y, style, D_8009DCC4, seconds % rate);
-        func_15042D94(x + 16, y, style, D_8009DCCC, hundredths);
+        seconds = ticks / 60;
+        func_15042D94(x - (seconds / 60 >= 10 ? 5 : 0) - 8, row, style, D_8009DCC0, seconds / 60);
+        func_15042D94(x, row, style, D_8009DCC4, seconds % 60);
+        func_15042D94(x + 16, row, style, D_8009DCCC, hundredths);
     } else {
-        func_15042D94(x - 8, y, style, D_8009DCD4);
-        func_15042D94(x, y, style, D_8009DCD8);
-        func_15042D94(x + 16, y, style, D_8009DCE0);
+        func_15042D94(x - 8, row, style, D_8009DCD4);
+        func_15042D94(x, row, style, D_8009DCD8);
+        func_15042D94(x + 16, row, style, D_8009DCE0);
     }
 }
 #define HUD_EMIT(hi,lo) do { cmd = dl++; cmd->words.w0 = (hi); cmd->words.w1 = (lo); } while (0)

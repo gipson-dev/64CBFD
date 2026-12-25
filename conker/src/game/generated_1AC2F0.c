@@ -235,11 +235,13 @@ void func_1517F75C(void) {
     }
 }
 
-// Matched with guarded timer-base register normalization.
+/* Count down the overlay and advance its pulse even on the final tick. */
 void func_1517F7B4(void) {
+    s32 elapsedTicks;
     if (D_800DDE08 != 0) {
         if (D_800BE9E4 < D_800DDE08) {
-            D_800DDE08 -= D_800BE9E4;
+            elapsedTicks = D_800BE9E4;
+            D_800DDE08 -= elapsedTicks;
         } else {
             D_800DDE08 = 0;
         }

@@ -880,6 +880,7 @@ void func_150C3574(u8 *actor) {
 }
 /* Advance the state-19/20 effect phase, motion and exit transition. */
 void func_150C3994(u8 *actor) {
+    f32 verticalSpeed;
     if (*(s32 *)actor == 20) {
         if (*(s32 *)(actor + 0x2E4) == 0) {
             func_151B9BF0(47, 1,
@@ -891,9 +892,10 @@ void func_150C3994(u8 *actor) {
             func_15188810(actor, 100, 0);
         }
     }
-    if (*(f32 *)(actor + 0x20) < 0.0f &&
+    verticalSpeed = *(f32 *)(actor + 0x20);
+    if (verticalSpeed < 0.0f &&
         20.0f < *(f32 *)(actor + 0x28) && actor[0x136] == 0 &&
-        *(f32 *)(actor + 0x28) < -20.0f * *(f32 *)(actor + 0x20)) {
+        *(f32 *)(actor + 0x28) < -20.0f * verticalSpeed) {
         func_10010630(0x92, (struct127 *)actor, 32000, 200, 2500);
         actor[0x136] = 1;
     }

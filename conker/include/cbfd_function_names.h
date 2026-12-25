@@ -57,4 +57,8 @@
 #define func_1514BC08 smoothRandomActorTargets
 #define func_151A7610 emitReverseVelocityBurst
 
+#define func_150916B4 drawElapsedTimeFields
+#define func_1517F7B4 advanceOverlayPulseTimer
+#define func_150C3994 updateActorState19And20Effects
+
 #endif
