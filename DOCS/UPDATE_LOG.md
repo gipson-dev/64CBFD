@@ -1,5 +1,9 @@
 # Update Log
 
+## Ground explosion draw order - 2026-12-24
+
+[Note 4155](WORKING_NOTES/4155-ground-explosion-draws-20261224.md) removes 4 guard rows. The count is now 4,437 of 5,919 C functions without retail word guards (74.96%), leaving 3 to reach 75%. The US ROM matches.
+
 ## Ordered random draws for three effect routines - 2026-12-24
 
 [Note 4154](WORKING_NOTES/4154-ordered-effect-draws-20261224.md) removes 127 guard rows. The count is now 4,436 of 5,919 C functions without retail word guards (74.95%), leaving 4 to reach 75%. The US ROM matches.

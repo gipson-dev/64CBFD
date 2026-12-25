@@ -146,4 +146,6 @@
 #define func_15070F60 emitSelectedActorEffects
 #define func_1510558C emitMapSurfaceBurst
 
+#define func_15103E40 emitGroundExplosionEffects
+
 #endif
