@@ -1,5 +1,9 @@
 # Update Log
 
+## Audio stream DMA reader - 2026-12-25
+
+[Note 4180](WORKING_NOTES/4180-audio-stream-dma-20261225.md) removes 11 guard rows. The count is now 4,511 of 5,919 C functions without retail word guards (76.21%), leaving 225 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Actor release and collision trail construction - 2026-12-25
 
 [Note 4179](WORKING_NOTES/4179-actor-release-and-collision-trail-20261225.md) removes 49 guard rows. The count is now 4,510 of 5,919 C functions without retail word guards (76.20%), leaving 226 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

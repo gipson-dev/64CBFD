@@ -245,4 +245,6 @@
 #define func_15060F28 releaseActorAndResources
 #define func_15107700 createActorLinkedCollisionTrail
 
+#define func_151F3C4C readAudioStreamViaDma
+
 #endif

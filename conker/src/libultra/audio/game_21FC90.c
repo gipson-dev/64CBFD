@@ -473,26 +473,27 @@ void func_151F3C34(s32 arg0) {
     D_800E0DFC = arg0;
 }
 
-s32 func_151F3C4C(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
+/* An offset of -1 continues the stream. Advance only after a successful DMA copy. */
+s32 func_151F3C4C(s32 unused, u8 *destination, s32 length, s32 offset) {
     s32 state;
     ALDMAproc dmaProc;
 
-    if (arg3 != -1) {
-        D_800E0DE4 = arg3;
+    if (offset != -1) {
+        D_800E0DE4 = offset;
     }
-    if (D_800E0DE0 < (D_800E0DE4 + arg2)) {
-        arg2 = D_800E0DE0 - D_800E0DE4;
+    if ((D_800E0DE4 + length) > D_800E0DE0) {
+        length = D_800E0DE0 - D_800E0DE4;
     }
     dmaProc = n_syn->dma(&state);
-    state = dmaProc(D_800E0D80 + D_800E0DE4, arg2, 0);
+    state = dmaProc(D_800E0D80 + D_800E0DE4, length, 0);
     if (state == 0) {
         return 0;
     }
     state += 0x80000000;
-    osInvalDCache((void *) state, arg2);
-    bcopy((void *) state, arg1, arg2);
-    D_800E0DE4 += arg2;
-    return arg2;
+    osInvalDCache((void *) state, length);
+    bcopy((void *) state, destination, length);
+    D_800E0DE4 += length;
+    return length;
 }
 
 void func_151F3D78(void) {
