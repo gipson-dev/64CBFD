@@ -1385,21 +1385,6 @@ generated_1B5CC0,func_15188A58,0x02C,0x8CA5000C,0x00A01825,-,-,Advance the previ
 generated_1B5CC0,func_15188A58,0x030,0x54A0FFFE,0x03E00008,-,-,Return immediately after reaching the tail node,
 generated_1B5CC0,func_15188A58,0x034,0x00A01825,0xAC64000C,-,-,Append the new node in the return delay slot,
 generated_1B5CC0,func_15188A58,0x038,0xAC64000C,0xACA40000,-,-,Retain retail's duplicated null-head assignment before the shared return,
-generated_1EF500,func_151C4510,0x008,0xC4A40004,0xC4A60004,-,-,Load the first source component into f6,
-generated_1EF500,func_151C4510,0x00C,0xC4800034,0xC4840034,-,-,Load the first destination component into f4,
-generated_1EF500,func_151C4510,0x010,0xC4820038,0xC4900038,-,-,Retain the second destination component in f16,
-generated_1EF500,func_151C4510,0x014,0x460C2182,0x460C3202,-,-,Multiply the first source component through f6 and f12,
-generated_1EF500,func_151C4510,0x018,0xC48E003C,0x46082280,-,-,Complete the first scaled addition before the third destination preload,
-generated_1EF500,func_151C4510,0x01C,0x46003200,0xC488003C,-,-,Preload the third destination component into f8,
-generated_1EF500,func_151C4510,0x020,0xE4880034,0xE48A0034,-,-,Store the first updated destination component from f10,
-generated_1EF500,func_151C4510,0x024,0xC4AA0008,0xC4B20008,-,-,Load the second source component into f18,
-generated_1EF500,func_151C4510,0x028,0x460C5402,0x460C9182,-,-,Multiply the second source component through f18 and f12,
-generated_1EF500,func_151C4510,0x02C,0x46028480,0x46068100,-,-,Add the second scaled component to retained f16,
-generated_1EF500,func_151C4510,0x030,0xE4920038,0xE4840038,-,-,Store the second updated destination component from f4,
-generated_1EF500,func_151C4510,0x034,0xC4A4000C,0xC4AA000C,-,-,Load the third source component into f10,
-generated_1EF500,func_151C4510,0x038,0x460C2182,0x460C5482,-,-,Multiply the third source component through f10 and f12,
-generated_1EF500,func_151C4510,0x03C,0x460E3200,0x46124400,-,-,Add the third scaled component to retained f8,
-generated_1EF500,func_151C4510,0x040,0xE488003C,0xE490003C,-,-,Store the third updated destination component from f16,
 generated_F4D20,func_150C78E0,0x00C,0x3C03FFFF,0x3C020000,-,R_MIPS_HI16:D_800DBEF4,Begin loading the global state pointer before the flag test,
 generated_F4D20,func_150C78E0,0x010,0x3C020000,0x31CF0004,R_MIPS_HI16:D_800DBEF4,-,Test object flag 0x04 after the global high-half load,
 generated_F4D20,func_150C78E0,0x014,0x31CF0004,0x55E0000B,-,-,Branch over the update when object flag 0x04 is set,
@@ -25479,9 +25464,6 @@ game_169510,func_1513F728,0x2AC,0x46045180,0xE486003C,-,-,Normalize proved dampi
 game_169510,func_1513F728,0x2B0,0xE486003C,0xC4680014,-,-,Normalize proved damping loop-exit constant and independent post-loop schedule,,,false
 game_169510,func_1513F728,0x2B8,0xC4680014,0xC4860040,-,-,Normalize proved damping loop-exit constant and independent post-loop schedule,,,false
 game_169510,func_1513F728,0x2BC,0xC4860040,0x24020001,-,-,Normalize proved damping loop-exit constant and independent post-loop schedule,,,false
-game_169510,func_1513EAD8,0x0CC,0x46040382,0x46002382,-,-,Preserve retail floating multiply operand order,,,false
-game_169510,func_1513EAD8,0x0D8,0x46060402,0x46003402,-,-,Preserve retail floating multiply operand order,,,false
-game_169510,func_1513EAD8,0x0E4,0x46086082,0x460C4082,-,-,Preserve retail floating multiply operand order,,,false
 game_169510,func_1513F114,0x05C,0xAFA50038,0xAFA50040,-,-,Normalize captured copy spill pair within existing frame,,,false
 game_169510,func_1513F114,0x060,0xAFA2003C,0xAFA20044,-,-,Normalize captured copy spill pair within existing frame,,,false
 game_169510,func_1513F114,0x06C,0x8FA2003C,0x8FA20044,-,-,Normalize captured copy spill pair within existing frame,,,false

@@ -924,9 +924,9 @@ Vtx *func_1513EAD8(u8 *actor, u8 rotated, s16 view) {
     } else {
         return NULL;
     }
-    forward = D_800DD1D8[view] * *(f32 *)(actor + 0x2C);
-    side = D_800DD1E8[view] * *(f32 *)(actor + 0x2C);
-    lower = *(f32 *)(actor + 0x50) * *(f32 *)(actor + 0x30);
+    forward = *(f32 *)(actor + 0x2C) * D_800DD1D8[view];
+    side = *(f32 *)(actor + 0x2C) * D_800DD1E8[view];
+    lower = *(f32 *)(actor + 0x30) * *(f32 *)(actor + 0x50);
     upper = *(f32 *)(actor + 0x30) - lower;
     cursor[0].v.flag = 0;
     cursor[1].v.flag = 0;

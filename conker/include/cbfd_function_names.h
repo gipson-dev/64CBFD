@@ -104,4 +104,7 @@
 
 #define func_151732E0 initializeEnvironmentSnapshot
 
+#define func_151C4510 advanceProjectilePosition
+#define func_1513EAD8 buildViewAlignedQuad
+
 #endif

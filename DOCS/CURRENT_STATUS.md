@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Projectile motion and view-aligned quad construction - 2026-12-24
+
+[Note 4141](WORKING_NOTES/4141-projectile-motion-view-quad-20261224.md) removes 18 guards. The count is now 4,410 of 5,919 C functions without retail word guards (74.51%), leaving 30 to reach 75%. The US ROM matches.
+
 ## Environment snapshot initialization - 2026-12-24
 
 [Note 4140](WORKING_NOTES/4140-environment-snapshot-20261224.md) removes one guard. The count is now 4,408 of 5,919 C functions without retail word guards (74.47%), leaving 32 to reach 75%. The US ROM matches.

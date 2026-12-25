@@ -140,7 +140,7 @@ s32 func_151C4B0C(void *, ProjectilePath *, vertex *, vertex *, f32 *, f32, u8, 
 void *func_1513D2F0(void *, s32, u8, u8, u8, u8, u8, s32, s32, s32, u8, s32);
 void *memcpy(void *, const void *, u32);
 s32 func_151C43E0(u8 *, ProjectileMotion151C43E0 *, f32);
-void func_151C4510(u8 *, f32 *, f32);
+void func_151C4510(u8 *, ProjectileSetup *, f32);
 s32 func_151C455C(void *, Effect1EF500 *, f32);
 void func_1516972C(struct102 *);
 
@@ -260,7 +260,7 @@ void *func_151C229C(void *origin, vertex *axis, void *end, vertex *normal, u8 un
             discard = 1;
         }
         /* Finish the position and timer updates even after a blocking hit. */
-        func_151C4510(created, (f32 *)motion, ticks);
+        func_151C4510(created, (ProjectileSetup *)motion, ticks);
         if (!func_151C455C(created, (Effect1EF500 *)motion, ticks)) {
             discard = 1;
         }
@@ -303,7 +303,7 @@ s32 func_151C2734(u8 *projectile) {
     if (!func_151C43E0(projectile, (ProjectileMotion151C43E0 *)motion, D_800BE9A4)) {
         active = 0;
     }
-    func_151C4510(projectile, (f32 *)motion, D_800BE9A4);
+    func_151C4510(projectile, motion, D_800BE9A4);
     if (!func_151C455C(projectile, (Effect1EF500 *)motion, D_800BE9A4)) {
         active = 0;
     }
@@ -1162,17 +1162,12 @@ s32 func_151C43E0(u8 *projectile, ProjectileMotion151C43E0 *motion, f32 ticks) {
     return keepMoving;
 }
 
-void func_151C4510(u8 *arg0, f32 *arg1, f32 arg2) {
-    f32 x;
-    f32 y;
-    f32 z;
+void func_151C4510(u8 *projectile, ProjectileSetup *motion, f32 elapsed) {
+    f32 *position = (f32 *)(projectile + 0x34);
 
-    x = *(f32 *) (arg0 + 0x34);
-    y = *(f32 *) (arg0 + 0x38);
-    *(f32 *) (arg0 + 0x34) = x + arg1[1] * arg2;
-    z = *(f32 *) (arg0 + 0x3C);
-    *(f32 *) (arg0 + 0x38) = y + arg1[2] * arg2;
-    *(f32 *) (arg0 + 0x3C) = z + arg1[3] * arg2;
+    position[0] = motion->velocity.x * elapsed + position[0];
+    position[1] = motion->velocity.y * elapsed + position[1];
+    position[2] = motion->velocity.z * elapsed + position[2];
 }
 
 extern void (*D_800E0940)(void *, s32);
