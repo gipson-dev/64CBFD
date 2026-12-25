@@ -160,4 +160,6 @@
 #define func_1000E2F4 setAudioChannelMode
 #define func_1000B638 updateAudioThresholdState
 
+#define func_150636A4 markTraceTarget
+
 #endif

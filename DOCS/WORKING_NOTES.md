@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trace target hit marker - 2026-12-25
+
+[Note 4160](WORKING_NOTES/4160-trace-target-marker-20261225.md) removes 3 guard rows. The count is now 4,446 of 5,919 C functions without retail word guards (75.11%), leaving 290 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Audio channel mode and threshold callback - 2026-12-25
 
 [Note 4159](WORKING_NOTES/4159-audio-mode-and-threshold-20261225.md) removes 24 guard rows. The count is now 4,445 of 5,919 C functions without retail word guards (75.10%), leaving 291 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

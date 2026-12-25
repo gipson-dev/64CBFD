@@ -77,17 +77,17 @@ void func_15063628(struct127 *actor, f32 radius) {
     func_150636A4((u8 *)actor);
 }
 
-// Matched with guarded nested-pointer register normalization.
-void func_150636A4(u8 *arg0) {
-    u8 *temp_v0 = *(u8 **) (*(u32 *) (arg0 + 0x31C) + 0xB0);
+/* Store the hit marker and source actor slot on the trace target. */
+void func_150636A4(u8 *actor) {
+    u8 *target = *(u8 **) (*(u32 *) (actor + 0x31C) + 0xB0);
 
-    if (temp_v0 != 0) {
-        u8 *temp_a1 = *(u8 **) (temp_v0 + 0x31C);
+    if (target != 0) {
+        u8 *state = *(u8 **) (target + 0x31C);
 
-        if (temp_a1 != 0) {
-            *(temp_a1 + 0x195) = 0x1E;
-            *(u8 *) (*(u32 *) (temp_v0 + 0x31C) + 0x196) =
-                (arg0 - (u8 *)D_800CC2D0) / 0x32C;
+        if (*(u8 **) (target + 0x31C) != 0) {
+            state[0x195] = 0x1E;
+            *(u8 *) (*(u32 *) (target + 0x31C) + 0x196) =
+                (actor - (u8 *)D_800CC2D0) / 0x32C;
         }
     }
 }
