@@ -118,4 +118,9 @@
 #define func_15019BB8 appendViewOverlayPasses
 #define func_15122980 updateCameraHeadingBlend
 
+#define func_150E971C advanceAndEmitBelowHeight
+#define func_1519F108 clearEffectSlotAndRequeue
+#define func_1519F168 clearEffectSlotAndFree
+#define func_1519F48C detachLinkedEffect
+
 #endif

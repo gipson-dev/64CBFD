@@ -1,5 +1,9 @@
 # Working Notes
 
+## Height emission and linked effect cleanup - 2026-12-24
+
+[Note 4146](WORKING_NOTES/4146-height-emission-and-effect-cleanup-20261224.md) removes 44 guards. The count is now 4,421 of 5,919 C functions without retail word guards (74.69%), leaving 19 to reach 75%. The US ROM matches.
+
 ## Viewport passes and camera heading blend - 2026-12-24
 
 [Note 4145](WORKING_NOTES/4145-viewport-and-camera-heading-20261224.md) removes 19 guards. The count is now 4,417 of 5,919 C functions without retail word guards (74.62%), leaving 23 to reach 75%. The US ROM matches.

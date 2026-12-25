@@ -1242,13 +1242,12 @@ void func_150E93DC(u8 *record) {
     }
 }
 
-/* Constructor copies 0x28 bytes, including unassigned fields. Extra local
- * space retains retail stack placement. */
+/* Constructor copies 0x28 bytes, including unassigned fields. */
 typedef struct HeightEmissionDescriptor113D60 {
     u32 flags; s16 lifetime; u8 kind, field07;
     u32 field08, field0c; u8 field10, field11, field12, field13, field14, field15;
     u8 field16, field17; u32 resource; u8 untouched1c[6];
-    s16 field22, field24; u8 untouched26[2]; u8 scratch28[4];
+    s16 field22, field24; u8 untouched26[2];
 } HeightEmissionDescriptor113D60;
 struct Motion15F680;
 s32 func_151337C0(struct Motion15F680 *);
@@ -1256,13 +1255,13 @@ struct210 *func_1513C73C(s32, u8, u8, s32, f32, f32, f32, f32, f32,
                          u8, u8, s32, u8, s32);
 /* Advance motion and emit an effect below the height limit. */
 s32 func_150E971C(u8 *actor) {
+    u8 *state;
     HeightEmissionDescriptor113D60 descriptor;
     f32 range;
-    u8 *state;
     s32 random;
     func_151337C0((struct Motion15F680 *)actor);
     state = actor + 0x170;
-    if (*(f32 *)(actor + 0x3C) < *(f32 *)state) {
+    if (*(f32 *)state > *(f32 *)(actor + 0x3C)) {
         if ((*(u32 *)(state + 4) & 31) == 10) {
             range = func_150ADA68() * 20.0f + 20.0f;
             descriptor.kind = 11;

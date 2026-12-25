@@ -173,40 +173,36 @@ s32 func_1519EF90(u8 *record, u8 mode, f32 *output) {
     return 1;
 }
 
-void func_1519F108(u8 *arg0) {
-    register u8 **link = *(u8 ***)(arg0 + 0x98);
-    register u8 *record = *link;
+void func_1519F108(u8 *effect) {
+    u8 **link = *(u8 ***)(effect + 0x98);
 
-    if (record != NULL) {
-        register s32 state = *(s32 *)(arg0 + 0x20);
-        register FourWord1CC440 *fields = (FourWord1CC440 *)(record + 0x58);
+    if (*link != NULL) {
+        FourWord1CC440 *fields = (FourWord1CC440 *)(*link + 0x58);
 
-        if (state == 6) {
+        if (*(s32 *)(effect + 0x20) == 6) {
             fields->first = 0;
         }
-        if (*(s32 *)(arg0 + 0x20) == 7) {
+        if (*(s32 *)(effect + 0x20) == 7) {
             fields->third = 0;
         }
     }
-    func_151478F4(arg0);
+    func_151478F4(effect);
 }
 
-void func_1519F168(u8 *arg0) {
-    register u8 **link = *(u8 ***)(arg0 + 0x98);
-    register u8 *record = *link;
+void func_1519F168(u8 *effect) {
+    u8 **link = *(u8 ***)(effect + 0x98);
 
-    if (record != NULL) {
-        register s32 state = *(s32 *)(arg0 + 0x20);
-        register FourWord1CC440 *fields = (FourWord1CC440 *)(record + 0x58);
+    if (*link != NULL) {
+        FourWord1CC440 *fields = (FourWord1CC440 *)(*link + 0x58);
 
-        if (state == 6) {
+        if (*(s32 *)(effect + 0x20) == 6) {
             fields->first = 0;
         }
-        if (*(s32 *)(arg0 + 0x20) == 7) {
+        if (*(s32 *)(effect + 0x20) == 7) {
             fields->third = 0;
         }
     }
-    func_15147928(arg0);
+    func_15147928(effect);
 }
 
 /* Create a side-offset effect and attach its owner-linked payload. */
@@ -293,25 +289,23 @@ void func_1519F400(u8 *arg0) {
     }
 }
 
-void func_1519F48C(u8 *arg0) {
-    register u8 **link = *(u8 ***)(arg0 + 0x98);
-    register u8 *record = *link;
+void func_1519F48C(u8 *effect) {
+    u8 **link = *(u8 ***)(effect + 0x98);
 
-    if (record != NULL) {
-        register s32 state = *(s32 *)(arg0 + 0x20);
-        register FourWord1CC440 *fields = (FourWord1CC440 *)(record + 0x58);
+    if (*link != NULL) {
+        FourWord1CC440 *fields = (FourWord1CC440 *)(*link + 0x58);
 
-        if (state == 6) {
+        if (*(s32 *)(effect + 0x20) == 6) {
             fields->first = 0;
         }
-        if (*(s32 *)(arg0 + 0x20) == 7) {
+        if (*(s32 *)(effect + 0x20) == 7) {
             fields->third = 0;
         }
         *link = NULL;
     }
 
-    arg0[0x30] = 0;
-    *(u16 *)(arg0 + 0x1E) &= ~2;
+    effect[0x30] = 0;
+    *(u16 *)(effect + 0x1E) &= ~2;
     ((u8 *)link)[4] |= 1;
 }
 
