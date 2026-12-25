@@ -841,8 +841,7 @@ Gfx *func_151770C8(Gfx *commands, Particle15175390 *record, s16 view) {
             gSPMatrix(commands++, (u8 *)record + D_800BE9C0 * 64 + 16,
                       G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
             gSPSegment(commands++, 1, D_800DDE80[51]);
-            packet = commands++;
-            gSPDisplayList(packet, D_800DDE80[53]);
+            gSPDisplayList((packet = commands++), D_800DDE80[53]);
             break;
         case 1:
         case 2:

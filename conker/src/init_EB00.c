@@ -579,17 +579,17 @@ void func_1000FC18(u16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
         } while (i < D_80042760);
     }
 }
-void func_1000FD38(s32 arg0, s32 arg1, s32 arg2) {
+void func_1000FD38(s32 callback, s32 owner, s32 key) {
     s32 i;
     struct15 *current;
 
     for (i = 0; i < D_80042760; i++) {
         current = &D_80041FE0[i];
-        if ((current->unk14 == arg0) && (current->unk18 == arg1) && (current->unk1C == arg2)) {
+        if ((current->unk14 == callback) && (current->unk18 == owner) && (current->unk1C == key)) {
             if (current->unk24 != 0) {
                 func_100111C8(current->unk24);
             }
-            current->unk10 |= 0x80;
+            D_80041FE0[i].unk10 |= 0x80;
         }
     }
 }

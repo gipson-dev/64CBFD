@@ -495,12 +495,6 @@ init_8F90,func_1000A348,0x0A0,0xAC820000,0xACC20004,-,-,Link a nonnull successor
 init_8F90,func_1000A348,0x0A4,0xACA20004,0xACA20000,-,-,Install the recycled node after a nonnull successor,,,false
 init_8F90,func_1000A348,0x0AC,0xAC820000,0x00000000,-,-,Preserve retail's free-list splice branch delay slot,,,false
 init_8F90,func_1000A348,0x0B0,0xACC20010,0xACE20010,-,-,Retain the alternate free-list-head store through retail's state register,,,false
-init_EB00,func_1000FD38,0x68,0x50800004,0x50800006,,,Skip the count reload when no release call occurs,,
-init_EB00,func_1000FD38,0x78,0x8E190010,0x3C020000,-,R_MIPS_HI16:D_80042760,Reload the loop bound after the release call,,
-init_EB00,func_1000FD38,0x7C,0x3C020000,0x8C420000,R_MIPS_HI16:D_80042760,R_MIPS_LO16:D_80042760,Complete the post-call loop-bound reload,,
-init_EB00,func_1000FD38,0x80,0x37280080,0x8E190010,,,Load the record flags after refreshing the loop bound,,
-init_EB00,func_1000FD38,0x84,0xAE080010,0x37280080,,,Set the inactive bit after the record load,,
-init_EB00,func_1000FD38,0x88,0x8C420000,0xAE080010,R_MIPS_LO16:D_80042760,-,Store the updated record flags before loop increment,,
 init_3C40,func_100043B4,0x3C,0x0C000000,0xAC68FFFC,R_MIPS_26:osSetIntMask,-,Store the updated header before restoring the interrupt mask,,
 init_3C40,func_100043B4,0x40,0xAC68FFFC,0x0C000000,-,R_MIPS_26:osSetIntMask,Schedule the interrupt-mask restore after the header store,,
 init_3C40,func_100043B4,0x44,0x8FBF0014,0x2463FFF4,,,Retain retail's dead base-pointer adjustment in the call delay slot,,
@@ -1298,15 +1292,6 @@ game_161520,func_151355B8,0x088,0xAC8D0010,0xAC8E0010,-,-,Store the masked t6 re
 game_161520,func_151355B8,0x08C,0xAC8D0010,0xAC8E0010,-,-,Retain the duplicate masked t6 store,
 game_2DF70,func_15002560,0x048,0x00448821,0x00828821,-,-,Add the child offset to the current node with the base first,
 game_2DF70,func_15002560,0x060,0x03118021,0x02388021,-,-,Add the sibling offset to the child node with the base first,
-generated_61D10,func_150356C8,0x010,0x3C190000,0x3C080000,R_MIPS_HI16:D_800C3F08,R_MIPS_HI16:D_800C3F08,Keep the record-table address in t0,
-generated_61D10,func_150356C8,0x018,0x27390000,0x246E0001,R_MIPS_LO16:D_800C3F08,-,Increment the slot byte in t6 in the branch delay slot,
-generated_61D10,func_150356C8,0x024,0x24630001,0x31CF00FF,-,-,Narrow the incremented slot into t7,
-generated_61D10,func_150356C8,0x028,0x306E00FF,0x000FC080,-,-,Start the 12-byte stride in t8,
-generated_61D10,func_150356C8,0x02C,0x000E7880,0x030FC023,-,-,Continue the 12-byte stride in t8,
-generated_61D10,func_150356C8,0x030,0x01EE7823,0x0018C080,-,-,Finish the 12-byte stride in t8,
-generated_61D10,func_150356C8,0x034,0x000F7880,0x2719FFF4,-,-,Select the previous record offset in t9,
-generated_61D10,func_150356C8,0x038,0x25F8FFF4,0x25080000,-,R_MIPS_LO16:D_800C3F08,Materialize the record-table address in t0,
-generated_61D10,func_150356C8,0x040,0x03191021,0x03281021,-,-,Add the record offset to the table address,
 game_A28B0,func_1507A3E8,0x004,0x3C180000,0x91CF0000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D1890,Load the first packed byte immediately after its address,
 game_A28B0,func_1507A3E8,0x008,0x93180000,0x3C190000,R_MIPS_LO16:D_800D1891,R_MIPS_HI16:D_800D1891,Materialize the second packed-byte address in t9,
 game_A28B0,func_1507A3E8,0x00C,0x91CE0000,0x93280000,R_MIPS_LO16:D_800D1890,R_MIPS_LO16:D_800D1891,Load the second packed byte into t0,
@@ -2191,20 +2176,6 @@ game_3D9A0,func_15010600,0x038,0xA0200000,0x2442000C,R_MIPS_LO16:D_800D9939,R_MI
 game_3D9A0,func_15010600,0x03C,0x2442000C,0x24840000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D993A,Initialize the second array cursor before the independent final scalar clear,,,false
 game_3D9A0,func_15010600,0x040,0x24840000,0x24630000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D992A,Initialize the first array cursor before the independent final scalar clear,,,false
 game_3D9A0,func_15010600,0x044,0x24630000,0xA0200000,R_MIPS_LO16:D_800D992A,R_MIPS_LO16:D_800D9939,Issue the independent final scalar clear after the loop pointers are ready,,,false
-generated_6CCB0,func_1503F964,0x024,0x24430001,0x24440001,-,-,Advance the scan through retail's a0 lifetime,,,false
-generated_6CCB0,func_1503F964,0x028,0x28610019,0x28810019,-,-,Test the scan bound through retail's a0 lifetime,,,false
-generated_6CCB0,func_1503F964,0x030,0x3C040000,0x3C030000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Load the actor table through retail's v1 lifetime,,,false
-generated_6CCB0,func_1503F964,0x034,0x00001825,0x00002025,-,-,Wrap the scan through retail's a0 lifetime,,,false
-generated_6CCB0,func_1503F964,0x038,0x10620011,0x10820011,-,-,Test the completed cycle through retail's a0 lifetime,,,false
-generated_6CCB0,func_1503F964,0x03C,0x24840000,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Complete the actor-table address through retail's v1 lifetime,,,false
-generated_6CCB0,func_1503F964,0x040,0x00660019,0x00860019,-,-,Scale retail's a0 scan index,,,false
-generated_6CCB0,func_1503F964,0x048,0x008FC021,0x006FC021,-,-,Index the actor table through retail's v1 lifetime,,,false
-generated_6CCB0,func_1503F964,0x058,0x24630001,0x24840001,-,-,Advance retail's a0 scan index in the branch-likely delay slot,,,false
-generated_6CCB0,func_1503F964,0x060,0xA0A30000,0xA0A40000,-,-,Store the selected retail a0 scan index,,,false
-generated_6CCB0,func_1503F964,0x064,0x24630001,0x24840001,-,-,Advance retail's a0 scan index on the selected fallthrough path,,,false
-generated_6CCB0,func_1503F964,0x068,0x28610019,0x28810019,-,-,Retest the scan bound through retail's a0 lifetime,,,false
-generated_6CCB0,func_1503F964,0x074,0x00001825,0x00002025,-,-,Wrap the continuing scan through retail's a0 lifetime,,,false
-generated_6CCB0,func_1503F964,0x078,0x1462FFF1,0x1482FFF1,-,-,Continue the cycle from retail's a0 lifetime,,,false
 game_1944C0,func_15168F08,0x004,0x2408FFDF,0x2407FFDF,-,-,Keep the command terminator in retail's a3 lifetime,,,false
 game_1944C0,func_15168F08,0x014,0x110E0017,0x10EE0017,-,-,Test the opening opcode against retail's a3 terminator,,,false
 game_1944C0,func_15168F08,0x018,0x3C0C00FF,0x3C0B00FF,-,-,Materialize the command-address mask through retail's t3 lifetime,,,false
@@ -10565,9 +10536,6 @@ generated_5D2C0,func_15033BDC,0x108,0x00001025,0xAD0F0038,-,-,Normalize independ
 generated_5D2C0,func_15033BDC,0x110,0xAD0F0038,0x00001025,-,-,Normalize independent effect callback type-store and zero-return schedule,,,false
 generated_205C90,func_151D8868,0x94,0x51000004,0x11000003,-,-,Normalize final zero-gate branch and equivalent conditional limit-load schedule,,,false
 generated_205C90,func_151D8868,0x98,0x8E490000,0x00000000,-,-,Normalize final zero-gate branch and equivalent conditional limit-load schedule,,,false
-generated_204660,func_151D8718,0xC,0xC4A00000,0xC4A20000,-,-,Normalize captured velocity FP register and retain retail add operand order,,,false
-generated_204660,func_151D8718,0x18,0x46003200,0x46061200,-,-,Normalize captured velocity FP register and retain retail add operand order,,,false
-generated_204660,func_151D8718,0x34,0x460C0102,0x460C1102,-,-,Normalize captured velocity FP register and retain retail add operand order,,,false
 generated_204660,func_151D792C,0xA0,0x1860000C,0x2413001C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
 generated_204660,func_151D792C,0xA4,0x2413001C,0x5860000C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
 generated_204660,func_151D792C,0xA8,0x00530019,0x44800000,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
@@ -25447,26 +25415,6 @@ generated_15F680,func_15133588,0x7c,0x10000014,0x10000015,-,-,Split the shared f
 generated_15F680,func_15133588,0x88,0x54680012,0x55030013,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
 generated_15F680,func_15133588,0x98,0x1000000D,0xA0890080,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
 generated_15F680,func_15133588,0x9c,0xA0890080,0x1000000E,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,0x8C8D0060,,false
-generated_1A89B0,func_1517D690,0x8c,0xC444000C,0x904F0006,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0x90,0x84450000,0xC444000C,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0x94,0x84460002,0x944B0008,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0x98,0x84470004,0x01F40019,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0x9c,0xE7A40010,0x944C000A,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xa0,0x944B0008,0x240D0010,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xa4,0x240D0010,0x240E0020,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xa8,0x240E0020,0xAFAE0020,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xac,0xAFAB0014,0xAFAD001C,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xb0,0x944C000A,0x84450000,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xb4,0xAFAE0020,0x84460002,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xb8,0xAFAD001C,0x84470004,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xbc,0xAFAC0018,0x02402025,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xc0,0x904F0006,0x0000C012,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xc4,0x02402025,0x0018C840,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xc8,0x01F40019,0x03314021,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xcc,0x0000C012,0xAFA80024,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xd0,0x0018C840,0xE7A40010,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xd4,0x03314021,0xAFAB0014,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
-generated_1A89B0,func_1517D690,0xdc,0xAFA80024,0xAFAC0018,-,-,Reschedule the closed queue draw argument block; preserve register and HI/LO dependencies and all complete call arguments,,,false
 generated_1B8F40,func_1518C57C,0x50,0x03224821,0x00594821,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C57C,0x78,0x01C27821,0x004E7821,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C57C,0x80,0xAFA30028,0xAFA3002C,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
@@ -30594,10 +30542,6 @@ generated_1A20A0,func_15175390,0x56C,0x91AD0000,0x916B0000,R_MIPS_LO16:D_800A717
 generated_1A20A0,func_15175390,0x574,0xA20D00EC,0xA20B00EC,-,-,Normalize configurable particle temporary roles scheduling and proven redundant-operation joins,,,false
 generated_1A20A0,func_15175390,0x584,0x8FAE00B8,0x8FAD00B8,-,-,Normalize configurable particle temporary roles scheduling and proven redundant-operation joins,,,false
 generated_1A20A0,func_15175390,0x58C,0x56CEFEE0,0x56CDFEE0,-,-,Normalize configurable particle temporary roles scheduling and proven redundant-operation joins,,,false
-generated_1A20A0,func_151770C8,0x14C,0x26310008,0x3C18DE00,-,-,Restore independent final display-list cursor scheduling,,,false
-generated_1A20A0,func_151770C8,0x150,0x3C18DE00,0xAC980000,-,-,Restore independent final display-list cursor scheduling,,,false
-generated_1A20A0,func_151770C8,0x154,0xAC980000,0x8CB900D4,-,-,Restore independent final display-list cursor scheduling,,,false
-generated_1A20A0,func_151770C8,0x158,0x8CB900D4,0x26310008,-,-,Restore independent final display-list cursor scheduling,,,false
 generated_1A20A0,func_15176DF0,0x20,0x3C180000,0x3C0F0000,R_MIPS_HI16:D_800DDE80,R_MIPS_HI16:D_800DDE80,Restore particle material private colors sync home temporary allocation and folded blue copy,,,false
 generated_1A20A0,func_15176DF0,0x24,0x3C090000,0x3C190000,R_MIPS_HI16:D_800DDF78,R_MIPS_HI16:D_800DDF78,Restore particle material private colors sync home temporary allocation and folded blue copy,,,false
 generated_1A20A0,func_15176DF0,0x30,0x000E7880,0x000E7080,-,-,Restore particle material private colors sync home temporary allocation and folded blue copy,,,false
@@ -55503,26 +55447,6 @@ game_169510,func_1513CBF0,0x378,0xAC580008,0xAC490008,-,-,Normalize inline quad 
 game_169510,func_1513CBF0,0x380,0x3C190500,0x3C0C0500,-,-,Normalize inline quad vertex and triangle temporaries,,,false
 game_169510,func_1513CBF0,0x384,0x37390406,0x358C0406,-,-,Normalize inline quad vertex and triangle temporaries,,,false
 game_169510,func_1513CBF0,0x388,0xAC590010,0xAC4C0010,-,-,Normalize inline quad vertex and triangle temporaries,,,false
-game_305D0,func_15003668,0x0A8,0x00009025,0x00008825,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0B8,0x3C130000,0x3C120000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0BC,0x26730000,0x26520000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0C0,0x8E6E0000,0x8E4E0000,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0D4,0x26520001,0x26310001,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0E4,0x26520001,0x26310001,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0E8,0x0243082A,0x0223082A,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0F4,0x00009025,0x00008825,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0F8,0x3C130000,0x3C120000,R_MIPS_HI16:D_800DBEF4,R_MIPS_HI16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x0FC,0x26730000,0x26520000,R_MIPS_LO16:D_800DBEF4,R_MIPS_LO16:D_800DBEF4,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x130,0x8E690000,0x8E490000,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x148,0x8E910000,0x8E930000,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x14C,0xA4510058,0xA4530058,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x150,0x8E6C0000,0x8E4C0000,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x164,0x8E780000,0x8E580000,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x168,0x01D17823,0x01D37823,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x17C,0x8E680000,0x8E480000,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x18C,0x26520001,0x26310001,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x194,0x024A082A,0x022A082A,-,-,Normalize saved registers for record index table address and initial count,,,false
-game_305D0,func_15003668,0x19C,0x8E690000,0x8E490000,-,-,Normalize saved registers for record index table address and initial count,,,false
 game_BC510,func_150911F4,0x4,0xAFB0002C,0xAFB10030,-,-,Schedule HUD model frame saves and state pointer,,,false
 game_BC510,func_150911F4,0x8,0x00808025,0x3C110000,-,R_MIPS_HI16:D_800D24C8,Schedule HUD model frame saves and state pointer,,,false
 game_BC510,func_150911F4,0xC,0xAFBF0034,0xAFB0002C,-,-,Schedule HUD model frame saves and state pointer,,,false

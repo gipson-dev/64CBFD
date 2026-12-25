@@ -93,7 +93,7 @@ void func_1503F964(void) {
     }
 
     start = D_800C67F1;
-    index = start + 1;
+    index = D_800C67F1 + 1;
     if (index >= 25) {
         index = 0;
     }

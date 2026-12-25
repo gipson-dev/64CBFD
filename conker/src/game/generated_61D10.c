@@ -415,14 +415,14 @@ finish:
 
 u8 *func_150356C8(void) {
     extern ProjectionDrawRecord61D10 D_800C3F08[];
-    u8 val = D_800C3F00;
+    u8 count = D_800C3F00;
 
-    if (val == 15) {
+    if (count == 15) {
         return 0;
     }
-    val++;
-    D_800C3F00 = val;
-    return (u8 *)(D_800C3F08 + val - 1);
+    count++;
+    D_800C3F00 = count;
+    return (u8 *)(D_800C3F08 + D_800C3F00 - 1);
 }
 
 /* Test an actor's reflected projection against the current view. */

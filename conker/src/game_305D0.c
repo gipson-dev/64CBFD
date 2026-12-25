@@ -232,7 +232,7 @@ void func_15003668(s32 unused) {
     for (i = 0; i < D_800DBEF0; i++) {
         if (((u8)D_800DBEF4[i].unk4F & 0x60) != 0x20) {
             start = D_800DBE38;
-            D_800DBEF4[i].unk58 = start;
+            D_800DBEF4[i].unk58 = D_800DBE38;
             func_15001460(D_800DBEF4[i].unk1C);
             D_800DBEF4[i].unk56 = (u32)D_800DBE38 - start;
         } else {

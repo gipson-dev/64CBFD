@@ -40,4 +40,12 @@
 #define func_15012370 rebuildViewProjectionMatrices
 #define func_151C5588 spawnRandomizedEffect
 
+#define func_1000FD38 stopMatchingActorSounds
+#define func_150356C8 reserveProjectionDrawRecord
+#define func_1503F964 selectNextFlaggedActor
+#define func_151D8718 integrateVerticalMotion
+#define func_1517D690 drawQueuedPositions
+#define func_15003668 collectObjectResourceRanges
+#define func_151770C8 drawParticleForView
+
 #endif

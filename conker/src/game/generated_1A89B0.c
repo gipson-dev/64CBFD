@@ -619,7 +619,7 @@ Gfx *func_1517D690(Gfx *displayList, u16 *pixels) {
         D_8008CEB0[0]--;
         if (pixels != NULL) {
             entry = &D_800DDD28[D_8008CEB0[0]];
-            displayList = func_1517D074(displayList, entry->unk0, entry->unk2,
+            displayList = func_1517D074(displayList, D_800DDD28[D_8008CEB0[0]].unk0, entry->unk2,
                                       entry->unk4, entry->unkC,
                                       (u16)entry->unk8, (u16)entry->unkA,
                                       16, 32, pixels + entry->unk6 * 640);
