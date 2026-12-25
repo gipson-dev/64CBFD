@@ -78,4 +78,7 @@
 #define func_1510B958 updateProjectionViewOffsets
 #define func_150C2424 emitEvent2EEffectBands
 
+#define func_150195A0 appendViewSceneAndOverlayPasses
+#define func_151218C4 resetActorViewState
+
 #endif

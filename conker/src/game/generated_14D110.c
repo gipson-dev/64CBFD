@@ -190,7 +190,7 @@ void func_150491EC(struct17 *, struct17 *, struct17 *);
 void func_15123A54(struct108 *);
 void func_1512E140(void *);
 void func_15125594(struct108 *);
-void func_151218C4(volatile ResetActor151218C4 *);
+void func_151218C4(ResetActor151218C4 *);
 f32 func_15048A70(f32, f32);
 f32 sinf(f32);
 f32 cosf(f32);
@@ -407,7 +407,7 @@ void func_15120158(struct108 *camera) {
         state->eye.unk4 = sinf(state->pitchStart * D_800A33E8 + D_800A33EC) * radius + camera->unk2C0;
         state->eye.unk8 = cosf(camera->unk37C * D_800A33F0 + D_800A33F4) * radius + camera->unk2C4;
         state->wrappedPitch = state->pitchStart >= 180.0f ? state->pitchStart - 360.0f : state->pitchStart;
-        func_151218C4((volatile ResetActor151218C4 *)camera);
+        func_151218C4((ResetActor151218C4 *)camera);
     } else if (camera->unk73C == 3) {
         delta = fabsf(func_15048A70(camera->unk37C, state->yaw));
         CAM(s32, 0x134) = CAM(s32, 0x13C);
@@ -577,8 +577,8 @@ void func_151216F8(u8 *actor) {
 }
 
 /* Reset the actor's view state unless its resource blocks the reset. */
-void func_151218C4(volatile ResetActor151218C4 *actor) {
-    volatile ResetView151218C4 *view;
+void func_151218C4(ResetActor151218C4 *actor) {
+    ResetView151218C4 *view;
 
     if ((*actor->resourceFlags & 0x10) == 0) {
         if (actor->kind == 0x40) {
@@ -599,13 +599,13 @@ void func_151218C4(volatile ResetActor151218C4 *actor) {
         actor->distance348 = 100.0f;
         actor->angleInteger = (s32)view->angle;
         view->active = 0;
-        ((ResetActor151218C4 *)actor)->reset190 = 0.0f;
-        ((ResetActor151218C4 *)actor)->reset99C = 0.0f;
-        ((ResetActor151218C4 *)actor)->reset198 = 0.0f;
+        actor->reset190 = 0.0f;
+        actor->reset99C = 0.0f;
+        actor->reset198 = 0.0f;
         func_1506160C(actor->commandTarget, 2, 0xFF, 0x20,
-                      ((ResetActor151218C4 *)actor)->commandByte);
+                      actor->commandByte);
         if (actor->cleanupPending != 0) {
-            func_151C9ED4((void *)actor);
+            func_151C9ED4(actor);
             actor->cleanupPending = 0;
         }
     }

@@ -1,5 +1,9 @@
 # Update Log
 
+## View render passes and camera state reset - 2026-12-24
+
+[Note 4134](WORKING_NOTES/4134-view-passes-reset-20261224.md) removes 9 guards. The count is now 4,391 of 5,919 C functions without retail word guards (74.18%), leaving 49 to reach 75%. The US ROM matches.
+
 ## Wrapped path conditions, projection offsets and event bands - 2026-12-24
 
 [Note 4133](WORKING_NOTES/4133-path-view-bands-20261224.md) removes 12 guards. The count is now 4,389 of 5,919 C functions without retail word guards (74.15%), leaving 51 to reach 75%. The US ROM matches.

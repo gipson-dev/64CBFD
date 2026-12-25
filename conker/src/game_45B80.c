@@ -479,6 +479,7 @@ Gfx *func_15019464(Gfx *commands, s16 view) {
 /* Append the selected view's ordered scene and overlay render passes. */
 s32 func_150195A0(Gfx *commands, s16 view) {
     struct108 *state = &D_800DBFF0[view];
+    s32 *viewBase;
 
     if (D_800BEAC0 != 0) {
         return (s32)commands;
@@ -493,7 +494,8 @@ s32 func_150195A0(Gfx *commands, s16 view) {
         commands = (Gfx *)func_1510B7B4((s32)commands, view);
         commands = func_1515D6D0((Gfx *)(s32)commands, view);
         func_1510B958(view);
-        gSPViewport(commands++, (view * 0x180) + D_800BE628 + (D_800BE9C0 * 0x10) + 0x40);
+        viewBase = &D_800BE628;
+        gSPViewport(commands++, (view * 0x180) + *viewBase + (D_800BE9C0 * 0x10) + 0x40);
         commands = (Gfx *)func_1501A490((s32)commands, view, 0, 0, 0, 0);
     }
     commands = func_151135C4(commands, 1, view);

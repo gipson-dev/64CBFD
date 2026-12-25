@@ -15796,11 +15796,6 @@ game_45B80,func_1501878C,0x514,0x8E220000,0x8E240000,-,-,Normalize frame-driver 
 game_45B80,func_1501878C,0x51C,0x24580008,0x24980008,-,-,Normalize frame-driver temporary roles and independent publication schedule,,,false
 game_45B80,func_1501878C,0x524,0xAC400004,0xAC800004,-,-,Normalize frame-driver temporary roles and independent publication schedule,,,false
 game_45B80,func_1501878C,0x528,0xAC4C0000,0xAC8C0000,-,-,Normalize frame-driver temporary roles and independent publication schedule,,,false
-game_45B80,func_150195A0,0xE8,0x3C190000,0x3C180000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Normalize view-render viewport base and scaled-index temporary roles,,,false
-game_45B80,func_150195A0,0xF4,0x8F390000,0x8F180000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Normalize view-render viewport base and scaled-index temporary roles,,,false
-game_45B80,func_150195A0,0xF8,0x0011C080,0x0011C880,-,-,Normalize view-render viewport base and scaled-index temporary roles,,,false
-game_45B80,func_150195A0,0xFC,0x0311C023,0x0331C823,-,-,Normalize view-render viewport base and scaled-index temporary roles,,,false
-game_45B80,func_150195A0,0x100,0x0018C1C0,0x0019C9C0,-,-,Normalize view-render viewport base and scaled-index temporary roles,,,false
 game_45B80,func_150198FC,0x60,0x3C0B0000,0x3C0A0000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Normalize overlay temporary roles and capture-address scheduling,,,false
 game_45B80,func_150198FC,0x64,0x8D6B0000,0x8D4A0000,R_MIPS_LO16:D_800BE628,R_MIPS_LO16:D_800BE628,Normalize overlay temporary roles and capture-address scheduling,,,false
 game_45B80,func_150198FC,0x68,0x00195080,0x00194880,-,-,Normalize overlay temporary roles and capture-address scheduling,,,false
@@ -24642,10 +24637,6 @@ generated_6CCB0,func_1503F800,0x0EC,0x24020001,0x84640008,-,-,"Normalize spatial
 generated_6CCB0,func_1503F800,0x0F0,0x8FBF001C,0x24020001,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
 generated_6CCB0,func_1503F800,0x0F4,0x8FB00018,0x8FBF0014,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
 generated_6CCB0,func_1503F800,0x0F8,0x27BD0020,0x27BD0018,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
-generated_14D110,func_151218C4,0x074,0xA60B084A,0x44800000,-,-,Schedule the shared floating-zero load before the fallback timer store,,,false
-generated_14D110,func_151218C4,0x078,0x44800000,0xA60B084A,-,-,Schedule the fallback timer store after the shared floating-zero load,,,false
-generated_14D110,func_151218C4,0x090,0xE6040374,0x26020740,-,-,Form the shared view-state base before publishing the reset distance,,,false
-generated_14D110,func_151218C4,0x094,0x26020740,0xE6040374,-,-,Publish the reset distance after forming the shared view-state base,,,false
 generated_185560,func_1515AA84,0x078,0x8FA30080,0x8FA80080,-,-,Normalize closed post-RNG owner and lifetime register schedule,,,false
 generated_185560,func_1515AA84,0x084,0x84780082,0x25030080,-,-,Normalize closed post-RNG owner and lifetime register schedule,,,false
 generated_185560,func_1515AA84,0x088,0x84790080,0x84780002,-,-,Normalize closed post-RNG owner and lifetime register schedule,,,false
