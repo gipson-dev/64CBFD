@@ -61,4 +61,10 @@
 #define func_1517F7B4 advanceOverlayPulseTimer
 #define func_150C3994 updateActorState19And20Effects
 
+#define func_150F9950 submitActorDescriptorEffects
+#define func_1516968C removeNodeForMatchingKey
+#define func_150F1684 removeNodeForMatchingIdOrKey
+#define func_151E86E4 drawScaledScissoredTextureRect
+#define func_150C8350 advanceReflectedMotionEntries
+
 #endif

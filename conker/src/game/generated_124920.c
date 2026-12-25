@@ -782,7 +782,7 @@ void func_150F9950(u8 *actor, u8 selector, s32 parameter) {
         if (func_150FF6E0(points, &origin, &direction, &velocity, &other, actor, descriptor)) {
             func_151D3F14(&origin, selector, parameter);
             func_151D4408(&direction, &velocity,
-                *(u8 **)(actor + 0x1D4) + descriptor[2] * 64,
+                descriptor[2] * 64 + *(u8 **)(actor + 0x1D4),
                 actor, 1.0f, selector, parameter);
             func_150FF474(&origin, points, selector, parameter);
         }

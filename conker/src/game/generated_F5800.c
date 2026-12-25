@@ -13,6 +13,7 @@ extern u8 D_800BE9A0;
 extern s32 D_800BE9E4;
 /* Advance ten motion records and reflect positions at both limits. */
 void func_150C8350(void) {
+    s32 stepSign;
     s32 offset, current, target, desired, difference, magnitude, step;
     MotionEntry150C8350 *entry;
     for (offset = 0; offset < 10; offset++) {
@@ -30,7 +31,8 @@ void func_150C8350(void) {
                 entry = ((MotionEntry150C8350 *)D_800BE4E0 + offset);
                 current = entry->current;
             } else {
-                entry->current = (s32)((u32)current + (u32)step * (u32)(difference < 0 ? -1 : 1));
+                stepSign = difference < 0 ? -1 : 1;
+                entry->current = (s32)((u32)current + (u32)step * stepSign);
                 entry = ((MotionEntry150C8350 *)D_800BE4E0 + offset);
                 current = entry->current;
             }

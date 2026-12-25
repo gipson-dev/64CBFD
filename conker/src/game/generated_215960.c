@@ -133,12 +133,14 @@ Gfx *func_151E8620(Gfx *cursor) {
 
 Gfx *func_151E86E4(Gfx *display_list, s32 ulx, s32 uly, s32 lrx, s32 lry,
                    s32 tile, s32 s, s32 t, s32 dsdx, s32 dtdy) {
+    f32 scaleX;
     if (D_8008FE1C != 1.0f) {
-        ulx = (s32) ((f32) ulx * D_8008FE1C);
-        lrx = (s32) ((f32) lrx * D_8008FE1C);
+        scaleX = D_8008FE1C;
+        ulx = (s32) ((f32) ulx * scaleX);
+        lrx = (s32) ((f32) lrx * scaleX);
         uly = (s32) ((f32) uly * D_8008FE20);
         lry = (s32) ((f32) lry * D_8008FE20);
-        dsdx = (s32) ((f32) dsdx / D_8008FE1C);
+        dsdx = (s32) ((f32) dsdx / scaleX);
         dtdy = (s32) ((f32) dtdy / D_8008FE20);
     }
 

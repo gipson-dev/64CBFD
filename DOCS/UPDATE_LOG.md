@@ -1,5 +1,9 @@
 # Update Log
 
+## Descriptor effects, node removal, scaled rectangles and motion - 2026-12-24
+
+[Note 4131](WORKING_NOTES/4131-node-motion-rectangle-20261224.md) removes 20 guards. The count is now 4,380 of 5,919 C functions without retail word guards (74.00%), leaving 60 to reach 75%. The US ROM matches.
+
 ## Elapsed time display, overlay pulse and actor effects - 2026-12-24
 
 [Note 4130](WORKING_NOTES/4130-timer-pulse-actor-20261224.md) removes 19 guards. The count is now 4,375 of 5,919 C functions without retail word guards (73.91%), leaving 65 to reach 75%. The US ROM matches.

@@ -1175,10 +1175,10 @@ s32 func_15169668(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_800D2DAB = 1;
     return arg0;
 }
-// Matched with guarded byte-load scheduling normalization.
-void func_1516968C(struct102 *arg0, u8 *arg1, u8 arg2) {
-    if (((arg2 == 0xF) || (arg2 == 0x10)) && (*arg1 == arg0->unkC)) {
-        func_1516972C(arg0);
+/* Check the payload byte before the node key for removal opcodes. */
+void func_1516968C(struct102 *node, u8 *payload, u8 opcode) {
+    if (((opcode == 0xF) || (opcode == 0x10)) && (*payload == *(const u8 *)&node->unkC)) {
+        func_1516972C(node);
     }
 }
 // Matched with guarded loop-setup scheduling normalization.

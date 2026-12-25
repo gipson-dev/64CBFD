@@ -1335,13 +1335,15 @@ void func_150F15F8(u8 *arg0, u8 *volatile arg1, volatile u8 arg2) {
     }
 }
 
-// Matched with guarded identity-comparison register normalization.
-void func_150F1684(u8 *arg0, u8 *arg1, u8 arg2) {
-    u8 *target = arg0 + 0x18;
+/* Command 0x43 removes a node matching either the ID or the key byte. */
+void func_150F1684(u8 *node, u8 *payload, u8 opcode) {
+    s32 requestedId;
+    u8 *target = node + 0x18;
 
-    if (arg2 == 0x43) {
-        if ((*(s32 *)arg1 == *(s32 *)target) || (target[4] == arg1[4])) {
-            func_1516972C((struct102 *)arg0);
+    if (opcode == 0x43) {
+        requestedId = *(s32 *)payload;
+        if ((requestedId == *(s32 *)target) || (target[4] == payload[4])) {
+            func_1516972C((struct102 *)node);
         }
     }
 }
