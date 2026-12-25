@@ -414,8 +414,8 @@ Gfx *func_15184FA4(Gfx *dl, s32 index, s32 camera, s32 view) {
             gSPTextureRectangle(dl++, 0, 0, 63 << 2, 63 << 2, G_TX_RENDERTILE,
                                 16, 16, 1 << 10, 1 << 10);
         }
-        sync = dl++;
-        sync->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8);
+        sync = dl++,
+        sync->words.w0 = _SHIFTL(G_RDPPIPESYNC, 24, 8),
         sync->words.w1 = 0;
     }
     gSPSetGeometryMode(dl++, G_ZBUFFER | G_SHADING_SMOOTH);

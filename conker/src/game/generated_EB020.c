@@ -30,7 +30,6 @@ void func_150BDB70(struct127 *actor) {
     s32 i;
     u32 mask;
     f32 turn;
-    struct127 *controller;
     struct127 *player;
 
     if (actor->id == 0x23) {
@@ -52,21 +51,23 @@ void func_150BDB70(struct127 *actor) {
     }
     /* Controller IDs encode the player index plus 100. */
     if (actor->unk13C) {
-        controller = &D_800CC2D0[actor->unk13C - 100];
-        if (controller->camera) {
-            actor->pad2FC[0] = 1U << controller->camera->unk23D;
-        }
-        if (controller->unk31C && ((RideControlState *)controller->unk31C)->controlling) {
-            actor->unk7A = (s32)(((RideControlState *)controller->unk31C)->heading * D_8009FFF0);
-            actor->unk76 = actor->unk7A;
-            turn = ((RideControlState *)controller->unk31C)->turn;
-            if (turn > 180.0f) {
-                turn -= 360.0f;
+        {
+            struct127 *controller = &D_800CC2D0[actor->unk13C - 100];
+            if (controller->camera) {
+                actor->pad2FC[0] = 1U << controller->camera->unk23D;
             }
-            turn *= 10.0f;
-            actor->unk2E4 = (s32)turn;
-            actor->unk2E8 = 1;
-            actor->pad66 |= 0x20;
+            if (controller->unk31C && ((RideControlState *)controller->unk31C)->controlling) {
+                actor->unk7A = (s32)(((RideControlState *)controller->unk31C)->heading * D_8009FFF0);
+                actor->unk76 = actor->unk7A;
+                turn = ((RideControlState *)controller->unk31C)->turn;
+                if (turn > 180.0f) {
+                    turn -= 360.0f;
+                }
+                turn *= 10.0f;
+                actor->unk2E4 = (s32)turn;
+                actor->unk2E8 = 1;
+                actor->pad66 |= 0x20;
+            }
         }
     }
     func_15052590(actor);

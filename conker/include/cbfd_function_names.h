@@ -193,4 +193,8 @@
 #define func_1001ADA4 checkVoiceNoteKill
 #define func_151216F8 applyActorTypeDefaults
 
+#define func_15184FA4 renderActorImage64
+#define func_151C4820 emitSineParticleStream
+#define func_150BDB70 updateRideController
+
 #endif

@@ -1260,7 +1260,6 @@ void func_151C4820(struct260 *record) {
     f32 phaseStep0;
     f32 phaseStep1;
     vertex point;
-    f32 sine0;
     f32 sine1;
     f32 angle0;
     f32 angle1;
@@ -1280,7 +1279,7 @@ void func_151C4820(struct260 *record) {
         phaseStep0 = delta0 * reciprocal;
         phaseStep1 = delta1 * reciprocal;
         do {
-            sine0 = sinf(phase0);
+            f32 sine0 = sinf(phase0);
             sine1 = sinf(phase1);
             angle0 = sine0 * data[2] + data[0];
             angle1 = sine1 * data[3] + data[1];
