@@ -538,7 +538,6 @@ s32 func_15045384(f32 *position, f32 threshold, HeightResult71820 *result) {
     s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
-    QueryVertex71820 *vertex;
     QueryVertex71820 **vertexPointers;
     s32 vertexOffset;
 
@@ -563,7 +562,7 @@ s32 func_15045384(f32 *position, f32 threshold, HeightResult71820 *result) {
         vertexOffset = candidate->vertexIndex;
         /* Context 3 supplies a byte offset, unlike the indexed context 0 query. */
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
@@ -589,7 +588,6 @@ s32 func_1504554C(f32 *position, f32 threshold, HeightResult71820 *result) {
     s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
-    QueryVertex71820 *vertex;
     QueryVertex71820 **vertexPointers;
     s32 vertexOffset;
 
@@ -614,7 +612,7 @@ s32 func_1504554C(f32 *position, f32 threshold, HeightResult71820 *result) {
         vertexOffset = candidate->vertexIndex;
         /* Context 3 supplies a byte offset, unlike the indexed context 0 query. */
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
+            QueryVertex71820 *vertex = (QueryVertex71820 *)((u8 *)vertexPointers[vertexSlot] + vertexOffset);
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;

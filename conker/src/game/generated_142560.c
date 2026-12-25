@@ -2190,9 +2190,11 @@ s32 func_1511A410(s8 *records, s32 *second_index) {
     matches[1] = 0;
 
     while ((records[index << 3] != -0x21) && (match_count < 2)) {
-        if (records[index << 3] == -3) {
+        switch (records[index << 3]) {
+        case -3:
             matches[match_count] = index;
             match_count++;
+            break;
         }
         index++;
     }

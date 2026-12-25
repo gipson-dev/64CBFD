@@ -183,4 +183,10 @@
 #define func_151C71A0 tracePairedSurfaceHits
 #define func_1511473C updateAssociatedActor
 
+#define func_1511A410 findMaterialMarkerPair
+#define func_15045384 findLowestContext3Height
+#define func_1504554C findHighestContext3Height
+#define func_150E6FAC sampleLinkedRecordPosition
+#define func_150A23E4 startRecordSound
+
 #endif

@@ -619,10 +619,9 @@ outside:
 u16 func_1000FA64(u16,s16,s16,s16,s32,u16,s16,s32,void*,s32,s32,s32);
 /* Submit an inactive record sound before publishing its active state. */
 void func_150A23E4(GeneratedCDE80Record *record) {
-    s32 extra;
     s32 mode;
     if (record->field20 == 0) {
-        extra = 0;
+        s32 extra = 0;
         mode = 8;
         if ((record->flags & 3) == 0) extra = 0x8000;
         if (record->field17 >> 7) mode = 0x108;

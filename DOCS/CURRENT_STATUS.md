@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Height queries, linked positions, material markers and record audio - 2026-12-25
+
+[Note 4166](WORKING_NOTES/4166-height-queries-record-sound-and-material-markers-20261225.md) removes 37 guard rows. The count is now 4,467 of 5,919 C functions without retail word guards (75.47%), leaving 269 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Paired surface trace and associated actor update - 2026-12-25
 
 [Note 4165](WORKING_NOTES/4165-paired-trace-and-actor-update-20261225.md) removes 37 guard rows. The count is now 4,462 of 5,919 C functions without retail word guards (75.38%), leaving 274 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

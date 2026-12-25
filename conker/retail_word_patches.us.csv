@@ -1880,9 +1880,6 @@ generated_1B9F30,func_1518CCA8,0x040,0x304B000F,0x304C000F,-,-,Retain the callba
 generated_1B9F30,func_1518CCA8,0x044,0x11600005,0x11800005,-,-,Test the callback index through retail's t4 lifetime,,,false
 generated_1B9F30,func_1518CCA8,0x048,0x000B6080,0x000C6880,-,-,Scale the callback index through retail's t5 lifetime,,,false
 generated_1B9F30,func_1518CCA8,0x04C,0x032CC821,0x032DC821,-,-,Index the callback table through retail's t5 lifetime,,,false
-generated_113D60,func_150E6FAC,0x028,0x50400032,0x50400033,-,-,Retarget fallback store after the closed return-tail expansion,,,false
-generated_113D60,func_150E6FAC,0x0E8,0x10000007,0xE6320008,-,-,Move the final coordinate store before the retail success branch,,,false
-generated_113D60,func_150E6FAC,0x0EC,0xE6320008,0x10000008,-,-,Branch to shared s0 restore with the duplicated saved RA load in its delay slot,0x8FBF001C,-,false
 generated_142560,func_15116110,0x028,0x0002C603,0x00024603,-,-,Extract byte three through retail's t0 lifetime,,,false
 generated_142560,func_15116110,0x02C,0x00024403,0x00026403,-,-,Extract byte two through retail's t4 lifetime,,,false
 generated_142560,func_15116110,0x030,0x310900FF,0x30AF7FFF,-,-,Schedule retail's selector mask before the byte masks,,,false
@@ -2093,19 +2090,6 @@ generated_C9EC0,func_1509CDDC,0x07C,0x8FB2001C,0x8FB20020,-,-,Restore retail's s
 generated_C9EC0,func_1509CDDC,0x080,0x8FB30020,0x8FB30024,-,-,Restore retail's s3 load slot,,,false
 generated_C9EC0,func_1509CDDC,0x084,0x8FB40024,0x8FB40028,-,-,Restore retail's s4 load slot,,,false
 generated_C9EC0,func_1509CDDC,0x088,0x8FB50028,0x00000000,-,-,Omit IDO's loop-invariant state-base load,,,true
-generated_142560,func_1511A410,0x030,0x27A9000C,0x2408FFFD,-,-,Schedule the match tag before materializing the scratch-array base,,,false
-generated_142560,func_1511A410,0x034,0x2408FFFD,0x15050005,-,-,Move the tag comparison to retail's loop head,,,false
-generated_142560,func_1511A410,0x038,0x15050004,0x0002C880,-,-,Compute the match-slot offset in the comparison delay slot,,,false
-generated_142560,func_1511A410,0x03C,0x0002C880,0x27A9000C,-,-,Materialize the scratch-array base only on a matching tag,,,false
-generated_142560,func_1511A410,0x040,0x01395021,0x03292821,-,-,Form the destination through retail's expired tag register,,,false
-generated_142560,func_1511A410,0x044,0xAD430000,0xACA30000,-,-,Store the matching index through retail's destination register,,,false
-generated_142560,func_1511A410,0x050,0x000358C0,0x000350C0,-,-,Compute the next record offset through retail's t2 lifetime,,,false
-generated_142560,func_1511A410,0x054,0x01646021,0x01445821,-,-,Form the next record address through retail's t3 lifetime,,,false
-generated_142560,func_1511A410,0x058,0x81850000,0x81650000,-,-,Load the next tag through retail's record-address register,,,false
-generated_142560,func_1511A410,0x064,0x8FAD0010,0x8FAC0010,-,-,Load the second match through retail's t4 lifetime on sentinel exit,,,false
-generated_142560,func_1511A410,0x068,0x1420FFF3,0x1420FFF2,-,-,Retarget the retry branch to retail's rescheduled loop head,,,false
-generated_142560,func_1511A410,0x070,0x8FAD0010,0x8FAC0010,-,-,Load the second match through retail's t4 lifetime on bounded exit,,,false
-generated_142560,func_1511A410,0x074,0xACCD0000,0xACCC0000,-,-,Store the second match through retail's t4 lifetime,,,false
 generated_1FA770,func_151CEA20,0x008,0x44817000,0x44818000,-,-,Materialize the clamp constant in retail's f16 lifetime,,,false
 generated_1FA770,func_151CEA20,0x010,0xC4800040,0xC48C0040,-,-,Load acceleration through retail's f12 lifetime,,,false
 generated_1FA770,func_151CEA20,0x020,0x46040182,0x46046182,-,-,Multiply acceleration and timestep through retail's f6 lifetime,,,false
@@ -9605,18 +9589,6 @@ generated_71820,func_15044B78,0x08C,0xAFAE0024,0xAFAE0020,-,-,Normalize closed o
 generated_71820,func_15044B78,0x0BC,0x8FAB0024,0x8FAB0020,-,-,Normalize closed overlap half-height stack slot,,,false
 generated_71820,func_15044B78,0x0C8,0x8FAE0020,0x8FAE001C,-,-,Normalize closed overlap extent-Z stack slot,,,false
 generated_71820,func_15044B78,0x110,0x8FB9001C,0x8FB90018,-,-,Normalize closed overlap extent-X stack slot,,,false
-generated_71820,func_15045384,0x13C,0x24630006,0xA46E0004,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
-generated_71820,func_15045384,0x140,0xA46EFFFE,0x844F0002,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
-generated_71820,func_15045384,0x144,0x844F0002,0xA46F0006,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
-generated_71820,func_15045384,0x148,0xA46F0000,0x84580004,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
-generated_71820,func_15045384,0x14C,0x84580004,0xA4780008,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
-generated_71820,func_15045384,0x154,0xA4780002,0x24630006,-,-,Normalize equivalent lowest-height vertex-copy pointer schedule,,,false
-generated_71820,func_1504554C,0x13C,0x24630006,0xA46E0004,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
-generated_71820,func_1504554C,0x140,0xA46EFFFE,0x844F0002,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
-generated_71820,func_1504554C,0x144,0x844F0002,0xA46F0006,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
-generated_71820,func_1504554C,0x148,0xA46F0000,0x84580004,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
-generated_71820,func_1504554C,0x14C,0x84580004,0xA4780008,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
-generated_71820,func_1504554C,0x154,0xA4780002,0x24630006,-,-,Normalize equivalent context3 highest-height vertex-copy pointer schedule,,,false
 game_1944C0,func_15168E54,0x38,0x02203025,0x02201825,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
 game_1944C0,func_15168E54,0x44,0x82230000,0x82220000,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
 game_1944C0,func_15168E54,0x50,0x10740006,0x12820006,-,-,Normalize closed attachment register allocation and equality operand order,,,false
@@ -23783,15 +23755,6 @@ game_18D770,func_15164134,0x078,0x10000011,0x10000012,-,-,Normalize closed owner
 game_18D770,func_15164134,0x084,0x54CA000F,0x55460010,-,-,Normalize closed owner identity event compiler schedule,,,false
 game_18D770,func_15164134,0x094,0x1000000A,0xA04B0004,-,-,Normalize closed owner identity event compiler schedule,0x1000000B,-,false
 game_18D770,func_15164134,0x098,0xA04B0004,0x8FBF0014,-,-,Normalize closed owner identity event compiler schedule,,,false
-generated_CDE80,func_150A23E4,0x018,0x55C0002A,0x55C0002B,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0B8,0x10000002,0xAE180020,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0BC,0xAE180020,0x10000003,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0C0,0xAE190020,0x8FBF003C,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0C4,0x8FBF003C,0xAE190020,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0C8,0x8FB00038,0x8FBF003C,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0CC,0x27BD0040,0x8FB00038,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0D0,0x03E00008,0x27BD0040,-,-,Normalize closed record sound-start epilogue schedule,,,false
-generated_CDE80,func_150A23E4,0x0D4,0x00000000,0x03E00008,-,-,Normalize closed record sound-start epilogue schedule,0x00000000,-,false
 generated_AC030,func_1507FEA0,0x028,0x90C2013A,0x90C3013A,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x02C,0x3C190000,0x24A20058,R_MIPS_HI16:D_800C35EA,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x030,0x10400002,0x3C190000,-,R_MIPS_HI16:D_800C35EA,Normalize actor child-state finisher compiler allocation and schedule,,,false
