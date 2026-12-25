@@ -123,4 +123,6 @@
 #define func_1519F168 clearEffectSlotAndFree
 #define func_1519F48C detachLinkedEffect
 
+#define func_1501FE68 writeSequenceHeadingDegrees
+
 #endif

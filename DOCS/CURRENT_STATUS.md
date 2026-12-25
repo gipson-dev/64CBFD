@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Sequence heading in degrees - 2026-12-24
+
+[Note 4147](WORKING_NOTES/4147-sequence-heading-degrees-20261224.md) removes 8 guards. The count is now 4,422 of 5,919 C functions without retail word guards (74.71%), leaving 18 to reach 75%. The US ROM matches.
+
 ## Height emission and linked effect cleanup - 2026-12-24
 
 [Note 4146](WORKING_NOTES/4146-height-emission-and-effect-cleanup-20261224.md) removes 44 guards. The count is now 4,421 of 5,919 C functions without retail word guards (74.69%), leaving 19 to reach 75%. The US ROM matches.

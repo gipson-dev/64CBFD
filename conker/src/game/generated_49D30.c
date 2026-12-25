@@ -1102,12 +1102,12 @@ void func_1501FC8C(s32 index, f32 percentage, f32 *outX, f32 *outY,
 
 /* Write the sequence direction at a clamped percentage, when two keys exist. */
 void func_1501FE68(s32 index, f32 percentage, f32 *output, s32 group) {
-    s32 frame;
-    f32 points[2][3];
-    f32 matrix[4][3];
     f32 time;
-    f32 x;
+    f32 points[2][3];
     f32 z;
+    f32 x;
+    s32 frame;
+    f32 matrix[4][3];
 
     if (D_800C35C8[group][index] >= 2) {
         if (percentage > 100.0f) {
