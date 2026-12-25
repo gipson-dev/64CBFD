@@ -1863,22 +1863,21 @@ s32 func_15082A44(u8 *, s32, s32, s32, s32);
 void func_1505E650(struct127 *, u16, f32, f32, f32, f32, s32);
 
 /* Restore the actor referenced by an enabled type-two group record. */
+/* Group zero restores state 0. Other groups promote state 3 to 4. */
 void func_15022398(s32 index, s32 group) {
     struct127 *actor;
     s32 key;
     s32 identity;
-    u8 **records;
 
     if (D_800C35C8[group][index] == 0) return;
-    records = &D_800C35F0[group];
-    if (*(u16 *)(*records + (u32)index * 8) != 2) return;
-    identity = (*records)[(u32)index * 8 + 2];
+    if (*(u16 *)(D_800C35F0[group] + (u32)index * 8) != 2) return;
+    identity = D_800C35F0[group][(u32)index * 8 + 2];
     key = func_15083E0C((u8)identity);
     if (key == -1) return;
     actor = func_1505EEF4(key);
     if (actor != NULL) {
         if (actor->unk5 == 3) {
-            if (records != D_800C35F0) actor->unk5 = 4;
+            if (D_800C35F0 != &D_800C35F0[group]) actor->unk5 = 4;
             else actor->unk5 = 0;
         }
         if (identity == 1) actor->unkF4 &= ~0x2A;

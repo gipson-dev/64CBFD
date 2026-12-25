@@ -1,5 +1,9 @@
 # Working Notes
 
+## Depth sample removal and group actor restoration - 2026-12-24
+
+[Note 4144](WORKING_NOTES/4144-depth-list-and-group-actor-20261224.md) removes 101 guards. The count is now 4,415 of 5,919 C functions without retail word guards (74.59%), leaving 25 to reach 75%. The US ROM matches.
+
 ## View-facing projectile trail vertices - 2026-12-24
 
 [Note 4143](WORKING_NOTES/4143-projectile-trail-vertices-20261224.md) removes five guards. The count is now 4,413 of 5,919 C functions without retail word guards (74.56%), leaving 27 to reach 75%. The US ROM matches.

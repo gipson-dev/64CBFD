@@ -112,4 +112,7 @@
 
 #define func_151C2AD0 buildProjectileTrailVertices
 
+#define func_1517E134 unlinkAndFreeDepthSampleRecord
+#define func_15022398 restoreGroupRecordActor
+
 #endif

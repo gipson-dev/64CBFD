@@ -58,10 +58,11 @@ struct162 *func_1517E080(s32 first, s32 second) {
 void func_10004074(void *);
 
 /* Unlink before freeing. Known callers also pass an actor context that retail ignores. */
-void func_1517E134(void *target, void *unusedActor) {
+void func_1517E134(void *target, void *head) {
     ListRecord1AB530 *node;
 
-    if (target == D_800DDD64) {
+    head = D_800DDD64;
+    if (target == head) {
         D_800DDD64 = ((ListRecord1AB530 *)target)->next;
     } else {
         node = D_800DDD64;
