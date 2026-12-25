@@ -1183,20 +1183,19 @@ void func_1506D584(void) {
     }
     func_1507E7E4((u8 *)D_800D154C, channel, priority, duration, 0);
 }
-// ???
+/* Select the health-dependent command once the floor reaches the threshold. */
 void func_1506D6B4(void) {
     struct127 *player = D_800D154C;
     f32 floor = player->unk118;
-    s32 value;
+    u8 command;
 
-    if (floor == D_80099D4C) {
+    if (player->unk118 == D_80099D4C) {
         return;
     }
     if (floor < (f32)player->unk1A6) {
         return;
     }
-    value = player->health >= 2 ? 0x2C : 0x29;
-    D_800D1580 = (value << 24) | (D_800D1580 & 0xFFFF);
+    D_800D1580 = ((command = player->health >= 2 ? 0x2C : 0x29) << 24) | (D_800D1580 & 0xFFFF);
     func_1506D584();
 }
 /* Raise and reposition the current actor, then initialize its movement state. */

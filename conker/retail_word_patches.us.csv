@@ -501,26 +501,6 @@ init_3C40,func_100043B4,0x44,0x8FBF0014,0x2463FFF4,,,Retain retail's dead base-p
 init_3C40,func_100043B4,0x48,0x27BD0018,0x8FBF0014,,,Restore ra after the second call,,
 init_3C40,func_100043B4,0x4C,0x03E00008,0x27BD0018,,,Restore the frame before returning,,
 init_3C40,func_100043B4,0x50,0x00000000,0x03E00008,,,Return at the retail schedule position,,
-init_EB00,func_100100E0,0x00,0x3C020000,0x3C030000,R_MIPS_HI16:D_80042760,R_MIPS_HI16:D_80042760,Load the record count through retail's v1 lifetime,,,false
-init_EB00,func_100100E0,0x04,0x8C420000,0x8C630000,R_MIPS_LO16:D_80042760,R_MIPS_LO16:D_80042760,Complete the record-count load through v1,,,false
-init_EB00,func_100100E0,0x0C,0x25C30000,0x25C20000,R_MIPS_LO16:D_80041FE0,R_MIPS_LO16:D_80041FE0,Construct the record cursor through retail's v0 lifetime,,,false
-init_EB00,func_100100E0,0x10,0x18400016,0x18600016,-,-,Test the record count through v1,,,false
-init_EB00,func_100100E0,0x14,0x00027880,0x00037880,-,-,Begin scaling the record count through v1,,,false
-init_EB00,func_100100E0,0x18,0x01E27823,0x01E37823,-,-,Continue scaling the record count through v1,,,false
-init_EB00,func_100100E0,0x20,0x01E34821,0x01E24821,-,-,Build the end pointer from retail's v0 cursor,,,false
-init_EB00,func_100100E0,0x24,0x8FA20010,0x8FA30010,-,-,Reuse v1 for the first stack argument after the count dies,,,false
-init_EB00,func_100100E0,0x2C,0x8C780014,0x8C580014,-,-,Read the first key field through retail's v0 cursor,,,false
-init_EB00,func_100100E0,0x34,0x24630030,0x24420030,-,-,Advance retail's v0 cursor in the first branch delay slot,,,false
-init_EB00,func_100100E0,0x38,0x8C790018,0x8C590018,-,-,Read the second key field through retail's v0 cursor,,,false
-init_EB00,func_100100E0,0x40,0x24630030,0x24420030,-,-,Advance retail's v0 cursor in the second branch delay slot,,,false
-init_EB00,func_100100E0,0x44,0x8C6A001C,0x8C4A001C,-,-,Read the third key field through retail's v0 cursor,,,false
-init_EB00,func_100100E0,0x4C,0x24630030,0x24420030,-,-,Advance retail's v0 cursor in the third branch delay slot,,,false
-init_EB00,func_100100E0,0x50,0xAC670014,0xAC470014,-,-,Store the replacement first key through retail's v0 cursor,,,false
-init_EB00,func_100100E0,0x54,0xAC620018,0xAC430018,-,-,Store the replacement second key from retail's v1 lifetime,,,false
-init_EB00,func_100100E0,0x58,0xAC68001C,0xAC48001C,-,-,Store the replacement third key through retail's v0 cursor,,,false
-init_EB00,func_100100E0,0x5C,0x24630030,0x24420030,-,-,Advance retail's v0 cursor after a matching record,,,false
-init_EB00,func_100100E0,0x60,0x0069082B,0x0049082B,-,-,Compare retail's v0 cursor with the end pointer,,,false
-init_EB00,func_100100E0,0x68,0x8C780014,0x8C580014,-,-,Prefetch the next first key through retail's v0 cursor,,,false
 init_EB00,func_1000EDA0,0x064,0x0061C024,0x0061C824,-,-,Keep the packed timer high half in retail's t9 lifetime,,,false
 init_EB00,func_1000EDA0,0x078,0x0305C825,0x03254025,-,-,Merge the decremented timer through retail's t0 lifetime,,,false
 init_EB00,func_1000EDA0,0x07C,0x8FAD0040,0x8FAE0040,-,-,Load the output pointer through retail's t6 lifetime,,,false
@@ -1031,10 +1011,6 @@ game_16EE20,func_1514672C,0x008,0xC4220000,0xC4800000,R_MIPS_LO16:D_800A56C4,-,S
 game_83300,func_1505D024,0x134,0x8FA50040,0x01002825,-,-,Reuse live object pointer for call argument,
 game_83300,func_1505D024,0x160,0x24080007,0x24090007,-,-,Keep final constant in retail scratch register,
 game_83300,func_1505D024,0x164,0xAFA80018,0xAFA90018,-,-,Store final constant from retail scratch register,
-generated_C9EC0,func_1509D054,0x008,0x3C040000,0x3C020000,R_MIPS_HI16:D_800D2FB0,R_MIPS_HI16:D_800D2FB0,Keep optional pointer in retail return register,
-generated_C9EC0,func_1509D054,0x00C,0x8C840000,0x8C420000,R_MIPS_LO16:D_800D2FB0,R_MIPS_LO16:D_800D2FB0,Load optional pointer into retail return register,
-generated_C9EC0,func_1509D054,0x010,0x50800006,0x50400006,-,-,Test optional pointer in retail return register,
-generated_C9EC0,func_1509D054,0x01C,0x00000000,0x00402025,-,-,Copy optional pointer into call argument delay slot,
 generated_11FF10,func_150F33B0,0x020,0x9099004F,0x9088004F,-,-,Load set-bit byte into retail temporary register,
 generated_11FF10,func_150F33B0,0x034,0x9099004F,0x9088004F,-,-,Keep unreachable duplicate load in retail temporary register,
 generated_11FF10,func_150F33B0,0x038,0x37280001,0x35090001,-,-,Set flag bit in retail result register,
@@ -1195,12 +1171,6 @@ generated_C1D70,func_15096934,0x018,0x24820008,0x24840008,-,-,Advance the displa
 generated_C1D70,func_15096934,0x01C,0xA0200000,0x3C010000,R_MIPS_LO16:D_800D2DAB,R_MIPS_HI16:D_800D2DAB,Move the state-byte high half after the cursor update,
 generated_C1D70,func_15096934,0x020,0x03E00008,0xA0200000,-,R_MIPS_LO16:D_800D2DAB,Clear the state byte before returning,0x00801025
 generated_C1D70,func_15096934,0x024,0x00000000,0x03E00008,-,-,Return after copying the advanced cursor,0x00000000
-game_981E0,func_1506D6B4,0x01C,0x46040032,0x46002032,-,-,Preserve retail's commutative floating comparison operand order,,,false
-game_981E0,func_1506D6B4,0x070,0x8C790000,0x8C680000,-,-,Load the packed state through retail's t0 lifetime,,,false
-game_981E0,func_1506D6B4,0x074,0x0002C600,0x0002CE00,-,-,Shift the selected state through retail's t9 lifetime,,,false
-game_981E0,func_1506D6B4,0x078,0x3328FFFF,0x3109FFFF,-,-,Mask the prior packed state through retail's t1 lifetime,,,false
-game_981E0,func_1506D6B4,0x07C,0x03084825,0x03295025,-,-,Merge the packed state through retail's t2 lifetime,,,false
-game_981E0,func_1506D6B4,0x084,0xAC690000,0xAC6A0000,-,-,Store the packed state from retail's t2 lifetime,,,false
 game_981E0,func_150717E0,0x014,0x10400009,0x1040000A,-,-,Extend the null branch over the preserved local pointer,
 game_981E0,func_150717E0,0x024,0x24050043,0xAFA40018,-,-,Preserve the local record pointer across the first call,
 game_981E0,func_150717E0,0x028,0x0C000000,0x24050043,R_MIPS_26:func_15131D4C,-,Load the first call tag after preserving the pointer,
@@ -2087,36 +2057,6 @@ generated_124260,func_150F739C,0x048,0x28410002,0x2B010002,-,-,Test the canonica
 generated_124260,func_150F739C,0x050,0x00408025,0x03008025,-,-,Write the canonical byte index back in the loop delay slot,,,false
 generated_1B7EC0,func_1518AB60,0x050,0x93A40027,0x93B90027,-,-,Preserve retail selector reload register allocation,,,false
 generated_1B7EC0,func_1518AB60,0x05C,0xA064001C,0xA079001C,-,-,Preserve retail selector store register allocation,,,false
-generated_C1D70,func_15095060,0x004,0x3C0E0000,0x3C030000,R_MIPS_HI16:D_800D2C90,R_MIPS_HI16:D_800D2C90,Publish the descriptor through retail's v1 lifetime,,,false
-generated_C1D70,func_15095060,0x008,0x25CE0000,0x24630000,R_MIPS_LO16:D_800D2C90,R_MIPS_LO16:D_800D2C90,Complete the published descriptor address through v1,,,false
-generated_C1D70,func_15095060,0x00C,0xACCE0010,0xACC30010,-,-,Store the optional descriptor pointer from v1,,,false
-generated_C1D70,func_15095060,0x018,0x00057A03,0x3C030000,-,R_MIPS_HI16:D_800D2C90,Begin the retained descriptor base before the range comparison,,,false
-generated_C1D70,func_15095060,0x020,0x10200004,0x10200003,-,-,Branch to retail's deferred table-index calculation,,,false
-generated_C1D70,func_15095060,0x024,0x000FC080,0x24630000,-,R_MIPS_LO16:D_800D2C90,Complete the retained descriptor base in the branch delay slot,,,false
-generated_C1D70,func_15095060,0x028,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D2C90,-,Omit IDO's first repeated descriptor address,,,true
-generated_C1D70,func_15095060,0x02C,0x10000005,0x10000006,-,-,Retarget the direct-value path across the deferred index calculation,,,false
-generated_C1D70,func_15095060,0x030,0xAC220000,0xAC620000,R_MIPS_LO16:D_800D2C90,-,Store the direct value through the retained descriptor base,,,false
-generated_C1D70,func_15095060,0x034,0x0058C821,0x00057203,-,-,Defer the signed table index extraction to retail's branch path,,,false
-generated_C1D70,func_15095060,0x038,0x8F280000,0x000E7880,-,-,Scale the extracted table index through retail's t7 lifetime,,,false
-generated_C1D70,func_15095060,0x03C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D2C90,-,Omit IDO's second repeated descriptor address,,,true
-generated_C1D70,func_15095060,0x040,0xAC280000,0x004FC021,R_MIPS_LO16:D_800D2C90,-,Form the selected table-entry address through retail's t8 lifetime,,,false
-generated_C1D70,func_15095060,0x044,0x94890006,0x8F190000,-,-,Load the selected table value through retail's t9 lifetime,,,false
-generated_C1D70,func_15095060,0x048,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D2C90,-,Omit IDO's third repeated descriptor address,,,true
-generated_C1D70,func_15095060,0x04C,0xA4290004,0xAC790000,R_MIPS_LO16:D_800D2C90,-,Store the table value through the retained descriptor base,,,false
-generated_C1D70,func_15095060,0x050,0x948A0008,0x94880006,-,-,Load the first halfword through retail's t0 lifetime,,,false
-generated_C1D70,func_15095060,0x054,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D2C90,-,Omit IDO's fourth repeated descriptor address,,,true
-generated_C1D70,func_15095060,0x058,0xA42A0006,0xA4680004,R_MIPS_LO16:D_800D2C90,-,Store the first halfword through the retained descriptor base,,,false
-generated_C1D70,func_15095060,0x05C,0x908B000A,0x94890008,-,-,Load the second halfword through retail's t1 lifetime,,,false
-generated_C1D70,func_15095060,0x060,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D2C90,-,Omit IDO's fifth repeated descriptor address,,,true
-generated_C1D70,func_15095060,0x064,0xA02B0008,0xA4690006,R_MIPS_LO16:D_800D2C90,-,Store the second halfword through the retained descriptor base,,,false
-generated_C1D70,func_15095060,0x068,0x908C000B,0x908A000A,-,-,Load the first byte through retail's t2 lifetime,,,false
-generated_C1D70,func_15095060,0x06C,0x3C010000,0x3C010000,R_MIPS_HI16:D_800D2C90,-,Omit IDO's sixth repeated descriptor address,,,true
-generated_C1D70,func_15095060,0x070,0xA02C0009,0xA06A0008,R_MIPS_LO16:D_800D2C90,-,Store the first byte through the retained descriptor base,,,false
-generated_C1D70,func_15095060,0x074,0x908D0004,0x908B000B,-,-,Load the second byte through retail's t3 lifetime,,,false
-generated_C1D70,func_15095060,0x078,0x3C010000,0xA06B0009,R_MIPS_HI16:D_800D2C90,-,Replace IDO's final repeated high address with the second byte store,,,false
-generated_C1D70,func_15095060,0x07C,0xA02D000A,0x908C0004,R_MIPS_LO16:D_800D2C90,-,Load the final byte through retail's t4 lifetime,,,false
-generated_C1D70,func_15095060,0x080,0x03E00008,0xA06C000A,-,-,Store the final byte before returning,,,false
-generated_C1D70,func_15095060,0x084,0x00000000,0x03E00008,-,-,Restore retail's return after the packed descriptor stores,0x00000000,-,false
 generated_179F30,func_1514DAA4,0x028,0xAFA70028,0x24060008,-,-,Load the payload size before the allocator call,,,false
 generated_179F30,func_1514DAA4,0x030,0x24060008,0xAFA70028,-,-,Spill the retained object in the allocator delay slot,,,false
 generated_188440,func_1515B994,0x010,0xC4800078,0xC4820078,-,-,Retain the old velocity in retail's f2 lifetime,,,false
@@ -38288,10 +38228,6 @@ game_14FF90,func_151277B0,0x1C8,0x15E00005,0x17000005,-,-,Normalize proven camer
 game_14FF90,func_151277B0,0x1D0,0x8CD90010,0x8CCF0010,-,-,Normalize proven camera sound callback GPR allocation,,,false
 game_14FF90,func_151277B0,0x1D8,0x03216024,0x01E1C824,-,-,Normalize proven camera sound callback GPR allocation,,,false
 game_14FF90,func_151277B0,0x1DC,0xACCC0010,0xACD90010,-,-,Normalize proven camera sound callback GPR allocation,,,false
-game_14FF90,func_15127520,0x200,0x95040002,0xAFA00010,-,-,Restore independent table-sound call scheduling,,,false
-game_14FF90,func_15127520,0x204,0xAFA00010,0x95040002,-,-,Restore independent table-sound call scheduling,,,false
-game_14FF90,func_15127520,0x24C,0x95040004,0x00003825,-,-,Restore independent table-sound call scheduling,,,false
-game_14FF90,func_15127520,0x258,0x00003825,0x95040004,-,-,Restore independent table-sound call scheduling,,,false
 generated_1E73B0,func_151B9F00,0x24,0x3C0C0000,0xAFA40030,R_MIPS_HI16:D_800CC2D0,-,Normalize closed owner-index division schedule,,,false
 generated_1E73B0,func_151B9F00,0x28,0x258C0000,0x908E003B,R_MIPS_LO16:D_800CC2D0,-,Normalize closed owner-index division schedule,,,false
 generated_1E73B0,func_151B9F00,0x2c,0x008C1023,0x2418FFFF,-,-,Normalize closed owner-index division schedule,,,false

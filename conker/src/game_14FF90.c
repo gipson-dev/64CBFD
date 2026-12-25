@@ -1836,7 +1836,7 @@ s32 func_15127520(CameraSoundRecord14FF90 *slot, s32 *unusedCallbackValue, s32 *
                 *pendingSoundId = sounds[0];
             }
         } else {
-            if (*pendingSoundId == sounds[0]) {
+            if (*pendingSoundId == D_800894E0[selector][0]) {
                 if (slot->handle != 0) func_100111C8(slot->handle);
                 slot->handle = 0;
                 *pendingSoundId = sounds[1];
@@ -1844,7 +1844,7 @@ s32 func_15127520(CameraSoundRecord14FF90 *slot, s32 *unusedCallbackValue, s32 *
                 slot->flags &= ~0x80;
             } else if (slot->flags & 0x80) {
                 func_151CC290(camera);
-                func_10010F30(sounds[2], 20000, 64, 0, 0);
+                func_10010F30(D_800894E0[selector][2], 20000, 64, 0, 0);
             }
         }
     } else {

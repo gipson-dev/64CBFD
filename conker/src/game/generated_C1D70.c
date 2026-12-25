@@ -185,27 +185,27 @@ s32 func_15094FE8(s32 arg0, structC1D70Source *arg1, s32 arg2, u8 *arg3,
                          arg8, arg9, arg10);
 }
 
-void func_15095060(structC1D70Source *arg0, s32 arg1, u8 *arg2) {
+void func_15095060(structC1D70Source *source, s32 frame, u8 *owner) {
     structC1D70Descriptor *descriptor;
     u32 value;
 
     descriptor = &D_800D2C90;
-    if (arg2 != NULL) {
-        *(structC1D70Descriptor **) (arg2 + 0x10) = descriptor;
+    if (owner != NULL) {
+        *(structC1D70Descriptor **) (owner + 0x10) = descriptor;
     }
 
-    value = arg0->unk0;
+    value = source->unk0;
     if (value < 0x10000000) {
-        descriptor->image = value;
+        D_800D2C90.image = value;
     } else {
-        descriptor->image = ((u32 *) value)[arg1 >> 8];
+        D_800D2C90.image = ((u32 *) value)[frame >> 8];
     }
 
-    descriptor->width = arg0->unk6;
-    descriptor->height = arg0->unk8;
-    descriptor->format = arg0->unkA;
-    descriptor->size = arg0->unkB;
-    descriptor->frames = arg0->unk4;
+    D_800D2C90.width = source->unk6;
+    D_800D2C90.height = source->unk8;
+    D_800D2C90.format = source->unkA;
+    D_800D2C90.size = source->unkB;
+    D_800D2C90.frames = source->unk4;
 }
 
 extern u8 D_8009DEB0[], D_8009DEB4[], D_8009DEB8[], D_8009DEBC[];

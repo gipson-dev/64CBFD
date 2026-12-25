@@ -48,4 +48,10 @@
 #define func_15003668 collectObjectResourceRanges
 #define func_151770C8 drawParticleForView
 
+#define func_1509D054 releaseResourceRowTable
+#define func_15127520 updateCameraSoundTransition
+#define func_15095060 selectTextureFrameDescriptor
+#define func_100100E0 retargetMatchingActorSounds
+#define func_1506D6B4 dispatchFloorHealthCommand
+
 #endif

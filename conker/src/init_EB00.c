@@ -687,23 +687,25 @@ void func_1001001C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         } while (i < D_80042760);
     }
 }
-void func_100100E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_100100E0(s32 callback, s32 owner, s32 key, s32 newCallback, s32 newOwner, s32 newKey) {
     s32 count;
+    u32 limit;
     struct15 *current;
 
     count = D_80042760;
-    if (count > 0) {
+    limit = count;
+    if (D_80042760 > 0) {
         current = D_80041FE0;
         do {
-            if ((current->unk14 == arg0) &&
-                (current->unk18 == arg1) &&
-                (current->unk1C == arg2)) {
-                current->unk14 = arg3;
-                current->unk18 = arg4;
-                current->unk1C = arg5;
+            if ((current->unk14 == callback) &&
+                (current->unk18 == owner) &&
+                (current->unk1C == key)) {
+                current->unk14 = newCallback;
+                current->unk18 = newOwner;
+                current->unk1C = newKey;
             }
             current++;
-        } while (current < &D_80041FE0[count]);
+        } while (current < &D_80041FE0[limit]);
     }
 }
 s32 func_10010154(u16 arg0, void *arg1, u16 arg2, s16 arg3, u16 arg4) {

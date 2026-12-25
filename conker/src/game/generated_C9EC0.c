@@ -244,11 +244,10 @@ s32 func_1509CF28(s32 resource, u32 *lastIndex) {
 
 // Matched with guarded call-argument lifetime normalization.
 void func_1509D054(void) {
-    u8 *temp_v0 = D_800D2FB0;
-
-    if (temp_v0 != 0) {
-        func_10004074(temp_v0);
-        D_800D2FB0 = 0;
+    if (D_800D2FB0 != NULL) {
+        u8 *table = D_800D2FB0;
+        func_10004074(table);
+        D_800D2FB0 = NULL;
     }
 }
 

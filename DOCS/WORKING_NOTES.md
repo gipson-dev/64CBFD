@@ -1,5 +1,9 @@
 # Working Notes
 
+## Sound transitions, resource cleanup, texture frames and player commands - 2026-12-24
+
+[Note 4128](WORKING_NOTES/4128-sound-texture-command-20261224.md) removes 64 guards. The count is now 4,370 of 5,919 C functions without retail word guards (73.83%), leaving 70 to reach 75%. The US ROM matches.
+
 ## Actor sounds, motion, resource ranges and drawing - 2026-12-24
 
 [Note 4127](WORKING_NOTES/4127-audio-motion-resource-draw-20261224.md) removes 76 guards. The count is now 4,365 of 5,919 C functions without retail word guards (73.75%), leaving 75 to reach 75%. The US ROM matches.
