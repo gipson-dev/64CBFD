@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Held object release and owner effect submission - 2026-12-24
+
+[Note 4138](WORKING_NOTES/4138-held-object-owner-effect-20261224.md) removes 14 guards. The count is now 4,404 of 5,919 C functions without retail word guards (74.40%), leaving 36 to reach 75%. The US ROM matches.
+
 ## Script, effect and sound callbacks - 2026-12-24
 
 [Note 4137](WORKING_NOTES/4137-game-script-effect-callbacks-20261224.md) removes 23 guards. The count is now 4,402 of 5,919 C functions without retail word guards (74.37%), leaving 38 to reach 75%. The US ROM matches.

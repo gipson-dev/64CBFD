@@ -3306,22 +3306,20 @@ s32 func_1505D024(struct127 *, s32, u16, s32);
 /* Used by the Training Gargoyle at animation frame 106. */
 /* Animation command 0x88 releases the carried object and sets its heading. */
 void func_15073A50(void) {
-    s32 releaseCommand;
     u8 slot = D_800D154C->unk124;
-    struct127 *item = &D_800CC2D0[slot];
 
-    if (item->unk65 != 0) {
+    if (D_800CC2D0[slot].unk65 != 0) {
+        /* Preserve the release flags and angle across the item callback. */
         u32 payload = D_800D1580;
         D_800D154C->unk13C = 0;
-        item->immune = 0;
-        releaseCommand = D_800D1580 & 0x00FF00FF;
-        func_1505D024(item, releaseCommand, 0, D_800C3E78);
-        item->unk1CC = D_8009A0D8;
+        D_800CC2D0[slot].immune = 0;
+        func_1505D024(&D_800CC2D0[slot], D_800D1580 & 0x00FF00FF, 0, D_800C3E78);
+        D_800CC2D0[slot].unk1CC = D_8009A0D8;
         if (payload & 0x40000000) {
-            item->unk1CC = D_800D154C->y_position;
+            D_800CC2D0[slot].unk1CC = D_800D154C->y_position;
         }
-        item->immune = 20;
-        item->unk76 = D_800D154C->unk7A + payload;
+        D_800CC2D0[slot].immune = 20;
+        D_800CC2D0[slot].unk76 = D_800D154C->unk7A + payload;
     }
 }
 

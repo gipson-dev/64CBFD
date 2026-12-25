@@ -95,4 +95,7 @@
 #define func_150F7E20 updateSineEffectScale
 #define func_15104FF8 restartMapParticleSound
 
+#define func_15073A50 releaseHeldObject
+#define func_1519E464 submitOwnerBoundEffect
+
 #endif

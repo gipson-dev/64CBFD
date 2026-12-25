@@ -615,25 +615,23 @@ void func_1519E3BC(u8 *actor, s16 duration, u8 slot, s32 context) {
 
 /* Submit one owner-bound effect, then retire this callback record. */
 void func_1519E464(OwnerEffectRecord1519E464 *record) {
-    u8 retire;
     OwnerEffectPayload1519E464 *payload;
-    u8 *owner;
-    u8 *effect;
+    u8 retire;
     u8 maskedFlags;
+    u8 *effect;
 
     retire = 0;
     payload = &record->payload;
     if (((struct127 *)record->payload.owner)->interaction_state == 0) {
         retire = 1;
     }
-    owner = payload->owner;
-    if (payload->identity != ((struct127 *)owner)->unique_id) {
+    if (((struct127 *)payload->owner)->unique_id != payload->identity) {
         retire = 1;
     }
-    if (retire == 0 && ((struct127 *)owner)->unk1D4 != NULL) {
+    if (retire == 0 && ((struct127 *)payload->owner)->unk1D4 != NULL) {
         maskedFlags = record->flags & 1;
         retire = 1;
-        effect = func_1519D030(owner, payload->preset,
+        effect = func_1519D030(payload->owner, payload->preset,
             record->duration, maskedFlags, record->slot, record->context);
         if (effect != NULL) {
             if (func_1514ED3C(*(struct GameListNode **)(payload->owner + 0x2F4),
