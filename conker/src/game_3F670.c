@@ -76,10 +76,8 @@ void func_150121C0(s32 sourceWord) {
     created = func_15132A4C(&descriptor, 0, 0, 4, 255, 1);
     if (created != NULL) {
         memcpy(created + 0x170, &payload, 4);
-        index = 0;
-        do {
+        for (index = 0; (index = (u8)index) < 2; index++) {
             memcpy(created + 0x90 + index * 0x40, D_80089470, 0x40);
-            index++;
-        } while ((index = (u8)index) < 2);
+        }
     }
 }

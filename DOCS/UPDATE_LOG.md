@@ -1,5 +1,9 @@
 # Update Log
 
+## Movement animation, template creation and projectile tracing - 2026-12-25
+
+[Note 4161](WORKING_NOTES/4161-movement-template-and-projectile-20261225.md) removes 18 guard rows. The count is now 4,449 of 5,919 C functions without retail word guards (75.16%), leaving 287 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Trace target hit marker - 2026-12-25
 
 [Note 4160](WORKING_NOTES/4160-trace-target-marker-20261225.md) removes 3 guard rows. The count is now 4,446 of 5,919 C functions without retail word guards (75.11%), leaving 290 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

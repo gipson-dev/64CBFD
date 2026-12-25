@@ -1154,7 +1154,9 @@ s32 func_151C43E0(u8 *projectile, ProjectileMotion151C43E0 *motion, f32 ticks) {
                           *(f32 *)(projectile + 0x3C), motion->direction[0], motion->direction[1],
                           motion->direction[2], &trace, distance, 1, 0, !(motion->flags & 8),
                           motion->filter, 0, motion->parameter);
-            if (trace.hit >= 2) {
+            if (trace.hit < 2) {
+                keepMoving = 1;
+            } else {
                 func_151C2EF0(trace.target, owner, projectile, trace.point, trace.normal, &trace);
                 keepMoving = 0;
             }

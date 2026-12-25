@@ -869,11 +869,13 @@ void func_1504C0E8(struct127 *actor, s32 special, f32 inputSpeed) {
                 actor->unk13C >= 100 || special || (*(u16 *)actor->unk31C->pad32 & 3) ||
                 actor->unk31C->unk78 || actor->unk31C->pad1A[0] ||
                 (s16)actor->unk31C->unk8 > 0 || actor->unk31C->pad17[0]) {
-                if (func_15064B94(actor, speed, speed, special, inputSpeed)) {
-                    return;
+                if (!func_15064B94(actor, speed, speed, special, inputSpeed)) {
+                    goto selectMovement;
                 }
+                return;
             }
 
+selectMovement:
             if (!(*(u16 *)D_800CC284 & 0x2000) || D_800CC2B1 || actor->unk31C->unk78 ||
                 (actor->unk31C->unk4E & 0xF) == 1) {
                 if (actor->xz_velocity > 4.0f) {

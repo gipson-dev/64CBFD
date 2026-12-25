@@ -162,4 +162,8 @@
 
 #define func_150636A4 markTraceTarget
 
+#define func_1504C0E8 selectActorMovementAnimation
+#define func_150121C0 createTemplateInstance
+#define func_151C43E0 traceProjectileStep
+
 #endif
