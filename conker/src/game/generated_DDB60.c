@@ -179,16 +179,19 @@ void func_150B0A60(u8 *owner, u8 *context, f32 *forward, f32 *side,
         position[2] = forward[1] * offset + (side[1] * fraction) * 122.0f;
     } else {
         edge -= 122.0f;
-        offset = 61.0f;
-        if (edge < 63.0f) {
-            offset = -offset;
-            *heading += 64;
-        } else {
-            *heading -= 64;
+        {
+            f32 sideOffset = 61.0f;
+
+            if (edge < 63.0f) {
+                sideOffset = -sideOffset;
+                *heading += 64;
+            } else {
+                *heading -= 64;
+            }
+            position[0] = (forward[0] * 63.0f) * fraction + side[0] * sideOffset;
+            position[1] = 0.0f;
+            position[2] = (forward[1] * 63.0f) * fraction + side[1] * sideOffset;
         }
-        position[0] = (forward[0] * 63.0f) * fraction + side[0] * offset;
-        position[1] = 0.0f;
-        position[2] = (forward[1] * 63.0f) * fraction + side[1] * offset;
     }
     position[0] += *(f32 *)(owner + 0x14);
     position[1] += *(f32 *)(context + 0x118);

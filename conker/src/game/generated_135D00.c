@@ -246,9 +246,8 @@ s32 func_15108E10(u8 *owner) {
     f32 *height;
     ProjectedPoint15108E10 projected;
     f32 matrix[4][4];
-    /* Preserve retail's unused automatic storage before the ray temporaries. */
-    u8 reservedMatrixTail[8];
-    f32 deltaY;
+    /* Keep the twelve-byte gap between the ray output and the matrix. */
+    u8 reservedMatrixTail[12];
     ProjectedPoint15108E10 position;
 
     model = *(u8 **)(owner + 0x18);
@@ -267,22 +266,25 @@ s32 func_15108E10(u8 *owner) {
     func_150A7960(matrix, 0.0f, -1108.0f, 0.0f,
                   &projected.x, &projected.y, &projected.z);
     height = (f32 *)(state + 0x10);
-    deltaY = projected.y - *height;
-    if (func_150AC9C0(0.0f, *height, 0.0f,
-                      projected.x, deltaY, projected.z,
-                      0, NULL, &position.x, &position.y, &position.z,
-                      NULL, NULL, 0, 0.0f) == 0) {
-        position = projected;
+    {
+        f32 deltaY = projected.y - *height;
+
+        if (func_150AC9C0(0.0f, *height, 0.0f,
+                          projected.x, deltaY, projected.z,
+                          0, NULL, &position.x, &position.y, &position.z,
+                          NULL, NULL, 0, 0.0f) == 0) {
+            position = projected;
+        }
+        *(s16 *)(*(u8 **)(owner + 0x14) + 0xE) = (s32)position.x;
+        *(s16 *)(*(u8 **)(owner + 0x14) + 0x10) = (s32)position.y;
+        *(s16 *)(*(u8 **)(owner + 0x14) + 0x12) = (s32)position.z;
+        if (state[0x20] != 0) {
+            (*(u8 **)(owner + 0x14))[9] = 0;
+        } else {
+            (*(u8 **)(owner + 0x14))[9] = 1;
+        }
+        return 1;
     }
-    *(s16 *)(*(u8 **)(owner + 0x14) + 0xE) = (s32)position.x;
-    *(s16 *)(*(u8 **)(owner + 0x14) + 0x10) = (s32)position.y;
-    *(s16 *)(*(u8 **)(owner + 0x14) + 0x12) = (s32)position.z;
-    if (state[0x20] != 0) {
-        (*(u8 **)(owner + 0x14))[9] = 0;
-    } else {
-        (*(u8 **)(owner + 0x14))[9] = 1;
-    }
-    return 1;
 }
 
 

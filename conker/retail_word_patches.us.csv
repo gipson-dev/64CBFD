@@ -42933,11 +42933,6 @@ game_83300,func_15060D54,0x17c,0xc812,0xc012,-,-,Normalize proved actor-table al
 game_83300,func_15060D54,0x180,0x272f0001,0x27190001,-,-,Normalize proved actor-table aliases and closed loop register/scheduling differences,,,false
 game_83300,func_15060D54,0x19c,0x17010002,0x15e10002,-,-,Normalize proved actor-table aliases and closed loop register/scheduling differences,,,false
 game_83300,func_15060D54,0x1a8,0x55e80003,0x57280003,-,-,Normalize proved actor-table aliases and closed loop register/scheduling differences,,,false
-generated_DDB60,func_150B0A60,0xf4,0x460E1081,0x3C01427C,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
-generated_DDB60,func_150B0A60,0xf8,0x3C01427C,0x44818000,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
-generated_DDB60,func_150B0A60,0xfc,0x44818000,0x3C014274,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
-generated_DDB60,func_150B0A60,0x100,0x3C014274,0x44819000,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
-generated_DDB60,func_150B0A60,0x104,0x44819000,0x460E1081,-,-,Normalize independent edge-sampler subtraction and constant-load schedule,,,false
 generated_13D350,func_15113C88,0x3c,0x19C00058,0x19C00057,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,false
 generated_13D350,func_15113C88,0x70,0x01F58821,0x02AF8821,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,false
 generated_13D350,func_15113C88,0x8c,0x02114021,0x02304021,-,-,Normalize proved resource-activation branch layout and operand order; omit one unreachable Boolean clear,,,false
@@ -45584,21 +45579,6 @@ generated_10CD70,func_150DFEFC,0x2f4,0x8FA20078,0x8FAE0078,-,-,Normalize proved 
 generated_10CD70,func_150DFEFC,0x300,0xA4480008,0xA5C80008,-,-,Normalize proved linked-timer RNG roles and expanded state-pointer reload copy,0x01C01025,-,false
 generated_133190,func_151072BC,0x128,0x46009102,0x46120102,-,-,Preserve retail commutative floating-multiply operand order in sequential trail radius,,,false
 generated_133190,func_151072BC,0x1d0,0x46002182,0x46040182,-,-,Preserve retail commutative floating-multiply operand order in sequential trail radius,,,false
-generated_135D00,func_15108E10,0xec,0xC62E0010,0x44806000,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0xf4,0x44806000,0xC62E0010,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0xfc,0x460E3001,0x44066000,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x100,0x27A80058,0x460E3001,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x104,0x27A9005C,0x27A80058,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x108,0x27AA0060,0x27A9005C,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x10c,0x44066000,0x27AA0060,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x120,0xAFA00034,0xE7AC0038,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x124,0xAFA00030,0xAFA00034,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x128,0xAFA0002C,0xAFA00030,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x12c,0xAFA0001C,0xAFA0002C,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x130,0xAFA00018,0xAFA0001C,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x134,0x8FA700B0,0xAFA00018,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x138,0xE7A80014,0x8FA700B0,-,-,Preserve independent collision argument scheduling,,,false
-generated_135D00,func_15108E10,0x140,0xE7AC0038,0xE7A80014,-,-,Preserve independent collision argument scheduling,,,false
 generated_135D00,func_15109120,0x8c,0xC6040010,0xC7AA00CC,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x90,0xC7AA00CC,0xC6040010,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false
 generated_135D00,func_15109120,0x98,0xE7A400FC,0xC7B200D0,-,-,Normalize proved per-view vertex projection schedule and SSA FP allocation,,,false

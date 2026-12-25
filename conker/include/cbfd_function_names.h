@@ -247,4 +247,7 @@
 
 #define func_151F3C4C readAudioStreamViaDma
 
+#define func_150B0A60 sampleOrientedOwnerEdge
+#define func_15108E10 updateProjectedCollisionPosition
+
 #endif
