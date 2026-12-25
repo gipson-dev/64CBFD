@@ -286,4 +286,6 @@
 
 #define func_15157AA8 integrateResourceMotion
 
+#define func_15044CE4 updatePositionAndTestOverlap
+
 #endif

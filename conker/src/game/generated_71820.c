@@ -360,19 +360,18 @@ s32 func_15044B78(PositionScaleRecord71820 *record) {
     return 0;
 }
 
-s32 func_15044CE4(PositionScaleRecord71820 *arg0) {
-    s32 value;
-    s16 *position = arg0->position;
-    s16 *scale = arg0->scale;
+s32 func_15044CE4(PositionScaleRecord71820 *record) {
+    s32 uniformScale;
+    s16 *position = record->position;
 
-    arg0->x = position[0];
-    arg0->y = position[1];
-    arg0->z = position[2];
-    value = scale[0] / 32;
-    arg0->scaleX = value;
-    arg0->scaleY = value;
-    arg0->scaleZ = value;
-    return func_15044B78(arg0);
+    record->x = position[0];
+    record->y = position[1];
+    record->z = position[2];
+    uniformScale = record->scale[0] / 32;
+    record->scaleX = uniformScale;
+    record->scaleY = uniformScale;
+    record->scaleZ = uniformScale;
+    return func_15044B78(record);
 }
 
 s32 func_15044D40(PositionScaleRecord71820 *arg0) {
