@@ -1,5 +1,9 @@
 # Working Notes
 
+## Record value and actor interaction request - 2026-12-25
+
+[Note 4200](WORKING_NOTES/4200-record-value-and-actor-interaction-20261225.md) removes 15 guard rows. The count is now 4,544 of 5,919 C functions without retail word guards (76.77%), leaving 192 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Link event callbacks and linked-owner position - 2026-12-25
 
 [Note 4199](WORKING_NOTES/4199-link-events-and-owner-position-20261225.md) removes 46 guard rows. The count is now 4,542 of 5,919 C functions without retail word guards (76.74%), leaving 194 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

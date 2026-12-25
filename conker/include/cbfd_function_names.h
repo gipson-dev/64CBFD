@@ -297,4 +297,7 @@
 #define func_151D2E5C handleRecordLinkEvent
 #define func_151B3F28 readLinkedOwnerPosition
 
+#define func_15088218 getRecordValueInSixteenths
+#define func_150597FC requestActorInteraction
+
 #endif

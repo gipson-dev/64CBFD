@@ -1451,15 +1451,13 @@ void func_1505959C(struct127 *arg0, s32 arg1) {
 }
 /* Select an eligible player before requesting the actor interaction. */
 void func_150597FC(struct127 *actor) {
-    s32 count;
     u32 mask;
     s32 index;
     struct127 *player;
     struct126 *attachment;
 
-    count = D_8008FD8C;
     mask = (u32)D_800CC268;
-    for (index = 0; index < count; index++) {
+    for (index = 0; index < D_8008FD8C; index++) {
         player = &D_800CC2D0[index];
         /* The declared object table bounds every defined shift below 32. */
         if ((mask & (1u << index)) != 0 && player->unk13C == 0 &&
@@ -1468,7 +1466,7 @@ void func_150597FC(struct127 *actor) {
             break;
         }
     }
-    if (index == count) return;
+    if (index == D_8008FD8C) return;
     player = &D_800CC2D0[index];
     if (player->unk13C != 0) return;
     attachment = player->unk31C;
@@ -1476,13 +1474,13 @@ void func_150597FC(struct127 *actor) {
         (actor->stunned != 0 || (actor->unk25C & 0x1000) != 0 || actor->id == 0x57) &&
         actor->unk28 == 0.0f && player->unk28 == 0.0f &&
         (actor->unk25C & 8) != 0 && attachment->unk19B == 0) {
-    /* Retail reads one byte here, although the shared view retains a word. */
-    if (actor->id == 0xA9 && ((u8 *)player)[0x128] != 0) return;
-    if (actor->id == 0xA8 && ((u8 *)player)[0x128] == 0) return;
-    player->xz_velocity = 0.0f;
-    player->unk13C = D_800C3E78 + 100;
-    attachment->unk18 = 0;
-    func_1505959C(actor, index);
+        /* Retail reads one byte here, although the shared view retains a word. */
+        if (actor->id == 0xA9 && ((u8 *)player)[0x128] != 0) return;
+        if (actor->id == 0xA8 && ((u8 *)player)[0x128] == 0) return;
+        player->unk13C = D_800C3E78 + 100;
+        player->xz_velocity = 0.0f;
+        attachment->unk18 = 0;
+        func_1505959C(actor, index);
     }
 }
 /* Return the acceleration-limited error before applying the facing rate.
