@@ -58,29 +58,32 @@ void func_15165F80(s32 angle, s32 x, s32 y, s32 z, s32 step,
             created[0x90] = (s32)(-cosf(radians) * 127.0f);
             created[0x95] = 1;
         }
-        quad = 0;
-        vertices = created;
-        do {
-            quad++;
-            vertices += 0x40;
-            *(s16 *)(vertices - 0x28) = 0x2000;
-            *(s16 *)(vertices - 0x26) = 0x2000;
-            *(s16 *)(vertices - 0x18) = 0x2800;
-            *(s16 *)(vertices - 0x16) = 0x2000;
-            *(s16 *)(vertices - 0x08) = 0x2800;
-            *(s16 *)(vertices - 0x06) = 0x2800;
-            *(s16 *)(vertices + 0x08) = 0x2000;
-            *(s16 *)(vertices + 0x0A) = 0x2800;
-        } while (quad != 2);
-        *(s16 *)(created + 0x9A) = y;
-        *(s16 *)(created + 0x9E) = 1;
-        created[0x92] = lifetime;
-        created[0x93] = lifetime;
-        *(s16 *)(created + 0x98) = x;
-        *(s16 *)(created + 0x9C) = z;
-        *(s16 *)(created + 0x96) = step;
-        created[0x94] = mode;
-        func_1517E05C(x, y, z);
+        {
+            s32 textureQuad = 0;
+            u8 *textureVertices = created;
+
+            do {
+                textureQuad++;
+                textureVertices += 0x40;
+                *(s16 *)(textureVertices - 0x28) = 0x2000;
+                *(s16 *)(textureVertices - 0x26) = 0x2000;
+                *(s16 *)(textureVertices - 0x18) = 0x2800;
+                *(s16 *)(textureVertices - 0x16) = 0x2000;
+                *(s16 *)(textureVertices - 0x08) = 0x2800;
+                *(s16 *)(textureVertices - 0x06) = 0x2800;
+                *(s16 *)(textureVertices + 0x08) = 0x2000;
+                *(s16 *)(textureVertices + 0x0A) = 0x2800;
+            } while (textureQuad != 2);
+            *(s16 *)(created + 0x9A) = y;
+            *(s16 *)(created + 0x9E) = 1;
+            created[0x92] = lifetime;
+            created[0x93] = lifetime;
+            *(s16 *)(created + 0x98) = x;
+            *(s16 *)(created + 0x9C) = z;
+            *(s16 *)(created + 0x96) = step;
+            created[0x94] = mode;
+            func_1517E05C(x, y, z);
+        }
     }
 }
 

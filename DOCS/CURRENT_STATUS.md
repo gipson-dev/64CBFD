@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Lowest triangle, actor timer and oriented quads - 2026-12-25
+
+[Note 4183](WORKING_NOTES/4183-triangle-timer-and-oriented-quads-20261225.md) removes 48 guard rows. The count is now 4,519 of 5,919 C functions without retail word guards (76.35%), leaving 217 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Resource hit scan, plane contact and tagged effect - 2026-12-25
 
 [Note 4182](WORKING_NOTES/4182-resource-scan-contact-and-tagged-effect-20261225.md) removes 29 guard rows. The count is now 4,516 of 5,919 C functions without retail word guards (76.30%), leaving 220 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

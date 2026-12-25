@@ -1874,13 +1874,11 @@ void func_1502FBE8(u8 *actor) {
     }
 }
 
-// Matched with guarded sentinel allocation and fallback scheduling.
-void func_1502FD70(u8 *arg0) {
-    u8 index = arg0[4];
+/* The mode 0x1D override runs before the actor slot timer sentinel check. */
+void func_1502FD70(u8 *actor) {
+    u8 index = actor[4];
     u8 *state;
-    s32 state_value;
     u8 *object;
-    s32 object_value;
     s32 sentinel;
     s32 scaled;
 
@@ -1890,22 +1888,23 @@ void func_1502FD70(u8 *arg0) {
     }
 
     state = &D_800D2040[index];
-    state_value = *state;
     sentinel = 0xFF;
-    if (state_value != sentinel) {
-        object = *(u8 **)(arg0 + 0x144);
+    if (*state != sentinel) {
+        object = *(u8 **)(actor + 0x144);
         if (object == NULL) {
             scaled = 3;
         } else {
-            object_value = object[0x2E];
-            if (object_value == sentinel) {
+            s32 duration = object[0x2E];
+
+            /* Testing the field directly preserves the retail register allocation. */
+            if (object[0x2E] == sentinel) {
                 return;
             }
-            if (object_value == 0) {
+            if (duration == 0) {
                 scaled = 3;
             } else {
-                scaled = object_value * 30;
-                if (state_value < scaled) {
+                scaled = duration * 30;
+                if (*state < scaled) {
                     *state = scaled;
                     return;
                 }

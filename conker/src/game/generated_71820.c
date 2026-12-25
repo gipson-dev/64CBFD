@@ -413,10 +413,8 @@ s32 func_15044ED0(f32 *position, f32 threshold, HeightResult71820 *result) {
     s32 vertexSlot;
     f32 height;
     HeightCandidate71820 *candidate;
-    QueryVertex71820 *vertex;
     QueryVertex71820 **vertexPointers;
     s32 vertexIndex;
-    s32 metadataIndex;
 
     if (threshold < position[1]) {
         result->flags &= ~2;
@@ -438,13 +436,16 @@ s32 func_15044ED0(f32 *position, f32 threshold, HeightResult71820 *result) {
         vertexPointers = candidate->triangle->vertices;
         vertexIndex = candidate->vertexIndex;
         for (vertexSlot = 0; vertexSlot != 3; vertexSlot++) {
-            vertex = &vertexPointers[vertexSlot][vertexIndex];
+            QueryVertex71820 *vertex = &vertexPointers[vertexSlot][vertexIndex];
+
             result->vertices[vertexSlot * 3] = vertex->x;
             result->vertices[vertexSlot * 3 + 1] = vertex->y;
             result->vertices[vertexSlot * 3 + 2] = vertex->z;
         }
-        metadataIndex = candidate->triangle - D_800DBE3C;
-        result->metadata = D_800DBE5C[metadataIndex];
+        {
+            s32 metadataIndex = candidate->triangle - D_800DBE3C;
+            result->metadata = D_800DBE5C[metadataIndex];
+        }
         result->flags |= 5;
         result->state = 1;
         result->value = 0;
