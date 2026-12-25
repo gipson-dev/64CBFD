@@ -110,4 +110,6 @@
 #define func_150B76BC replaceMenuSlotRecord
 #define func_150CFF10 createBufferedTextRecord
 
+#define func_151C2AD0 buildProjectileTrailVertices
+
 #endif

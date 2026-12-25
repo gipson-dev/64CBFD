@@ -1,5 +1,9 @@
 # Update Log
 
+## View-facing projectile trail vertices - 2026-12-24
+
+[Note 4143](WORKING_NOTES/4143-projectile-trail-vertices-20261224.md) removes five guards. The count is now 4,413 of 5,919 C functions without retail word guards (74.56%), leaving 27 to reach 75%. The US ROM matches.
+
 ## Menu slot replacement and buffered text creation - 2026-12-24
 
 [Note 4142](WORKING_NOTES/4142-menu-and-text-records-20261224.md) removes 15 guards. The count is now 4,412 of 5,919 C functions without retail word guards (74.54%), leaving 28 to reach 75%. The US ROM matches.

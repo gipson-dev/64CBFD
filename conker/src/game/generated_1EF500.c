@@ -359,83 +359,6 @@ s32 func_151C2734(u8 *projectile) {
     return active;
 }
 
-void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
-f32 *func_15144B34(s32);
-
-/* Face the projectile trail toward this view and fade its trailing edge. */
-Vtx *func_151C2AD0(u8 *actor, s16 view) {
-    vertex start, end, delta, midpoint, ray, side;
-    f32 length, factor;
-    Vtx *cursor, *first;
-    f32 *eye;
-    u8 fresh;
-    ProjectileSetup *motion;
-
-    func_151D5D60(actor + 0x100, view, 64, &cursor, &fresh);
-    first = cursor;
-    if (first) {
-        if (fresh) {
-            memcpy(((Vtx **)(actor + 0x100))[view], actor + 0xC0, 64);
-            memcpy(((Vtx **)(actor + 0x100))[view] + 4, actor + 0xC0, 64);
-        }
-    } else {
-        return NULL;
-    }
-
-    eye = func_15144B34(view);
-    start = *(vertex *)(actor + 0x34);
-    motion = (ProjectileSetup *)(actor + 0x110);
-    end.x = *(f32 *)(actor + 0x34) - motion->current.x;
-    end.y = *(f32 *)(actor + 0x38) - motion->current.y;
-    end.z = *(f32 *)(actor + 0x3C) - motion->current.z;
-    delta.x = end.x - start.x;
-    delta.y = end.y - start.y;
-    delta.z = end.z - start.z;
-    midpoint.x = delta.x * 0.5f + start.x;
-    midpoint.y = delta.y * 0.5f + start.y;
-    midpoint.z = delta.z * 0.5f + start.z;
-    ray.x = midpoint.x - eye[0];
-    ray.y = midpoint.y - eye[1];
-    ray.z = midpoint.z - eye[2];
-    side.x = delta.y * ray.z - ray.y * delta.z;
-    side.y = delta.z * ray.x - ray.z * delta.x;
-    side.z = delta.x * ray.y - ray.x * delta.y;
-    length = side.x * side.x + side.y * side.y + side.z * side.z;
-    if (length == 0.0f) {
-        side.z = side.y = side.x = 0.0f;
-    } else {
-        factor = *(f32 *)(actor + 0x2C) / sqrtf(length);
-        side.x *= factor;
-        side.y *= factor;
-        side.z *= factor;
-    }
-
-    cursor->v.ob[0] = (s32)(start.x - side.x);
-    cursor->v.ob[1] = (s32)(start.y - side.y);
-    cursor->v.ob[2] = (s32)(start.z - side.z);
-    cursor->v.cn[3] = actor[0x5C];
-    cursor->v.flag = 0;
-    cursor++;
-    cursor->v.ob[0] = (s32)(end.x - side.x);
-    cursor->v.ob[1] = (s32)(end.y - side.y);
-    cursor->v.ob[2] = (s32)(end.z - side.z);
-    cursor->v.cn[3] = 0;
-    cursor->v.flag = 0;
-    cursor++;
-    cursor->v.cn[3] = 0;
-    cursor->v.flag = 0;
-    cursor->v.ob[0] = (s32)(end.x + side.x);
-    cursor->v.ob[1] = (s32)(end.y + side.y);
-    cursor->v.ob[2] = (s32)(end.z + side.z);
-    cursor++;
-    cursor->v.ob[0] = (s32)(start.x + side.x);
-    cursor->v.ob[1] = (s32)(start.y + side.y);
-    cursor->v.ob[2] = (s32)(start.z + side.z);
-    cursor->v.cn[3] = actor[0x5C];
-    cursor->v.flag = 0;
-    return first;
-}
-
 s32 func_151C2E4C(u8 *arg0, u8 *arg1) {
     if (arg0 == arg1) {
         return 0;
@@ -644,6 +567,84 @@ void func_151C2F48(void *owner) {
         ((s8 *)packet.privateTail72)[1] = -1;
         func_15152B38(&packet, ((u8 *)owner)[0xC], ((u8 *)owner)[1]);
     }
+}
+
+void func_151D5D60(void *, s16, s32, Vtx **, u8 *);
+f32 *func_15144B34(s32);
+
+/* Face the projectile trail toward this view and fade its trailing edge.
+ * Keep this definition after func_151C2F48 for the IDO register schedule. */
+Vtx *func_151C2AD0(u8 *actor, s16 view) {
+    vertex start, end, delta, midpoint, ray, side;
+    f32 length, factor;
+    Vtx *cursor, *first;
+    f32 *eye;
+    u8 fresh;
+    ProjectileSetup *motion;
+
+    func_151D5D60(actor + 0x100, view, 64, &cursor, &fresh);
+    first = cursor;
+    if (first) {
+        if (fresh) {
+            memcpy(((Vtx **)(actor + 0x100))[view], actor + 0xC0, 64);
+            memcpy(((Vtx **)(actor + 0x100))[view] + 4, actor + 0xC0, 64);
+        }
+    } else {
+        return NULL;
+    }
+
+    motion = (ProjectileSetup *)(actor + 0x110);
+    eye = func_15144B34(view);
+    start = *(vertex *)(actor + 0x34);
+    end.x = *(f32 *)(actor + 0x34) - motion->current.x;
+    end.y = *(f32 *)(actor + 0x38) - motion->current.y;
+    end.z = *(f32 *)(actor + 0x3C) - motion->current.z;
+    delta.x = end.x - start.x;
+    delta.y = end.y - start.y;
+    delta.z = end.z - start.z;
+    midpoint.x = delta.x * 0.5f + start.x;
+    midpoint.y = delta.y * 0.5f + start.y;
+    midpoint.z = delta.z * 0.5f + start.z;
+    ray.x = midpoint.x - eye[0];
+    ray.y = midpoint.y - eye[1];
+    ray.z = midpoint.z - eye[2];
+    side.x = delta.y * ray.z - ray.y * delta.z;
+    side.y = delta.z * ray.x - ray.z * delta.x;
+    side.z = delta.x * ray.y - ray.x * delta.y;
+    length = side.x * side.x + side.y * side.y + side.z * side.z;
+    if (length == 0.0f) {
+        side.z = side.y = side.x = 0.0f;
+    } else {
+        factor = *(f32 *)(actor + 0x2C) / sqrtf(length);
+        side.x *= factor;
+        side.y *= factor;
+        side.z *= factor;
+    }
+
+    cursor->v.ob[0] = (s32)(start.x - side.x);
+    cursor->v.ob[1] = (s32)(start.y - side.y);
+    cursor->v.ob[2] = (s32)(start.z - side.z);
+    cursor->v.cn[3] = actor[0x5C];
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.ob[0] = (s32)(end.x - side.x);
+    cursor->v.ob[1] = (s32)(end.y - side.y);
+    cursor->v.ob[2] = (s32)(end.z - side.z);
+    cursor->v.cn[3] = 0;
+    cursor->v.flag = 0;
+    cursor++;
+    cursor->v.cn[3] = 0;
+    cursor->v.flag = 0;
+    cursor->v.ob[0] = (s32)(end.x + side.x);
+    cursor->v.ob[1] = (s32)(end.y + side.y);
+    cursor->v.ob[2] = (s32)(end.z + side.z);
+    cursor++;
+    cursor->v.ob[0] = (s32)(start.x + side.x);
+    cursor->v.ob[1] = (s32)(start.y + side.y);
+    cursor->v.ob[2] = (s32)(start.z + side.z);
+    cursor->v.cn[3] = actor[0x5C];
+    cursor->v.flag = 0;
+    return first;
 }
 
 /* Emit the composite burst, a randomized particle and an integer-position effect. */
