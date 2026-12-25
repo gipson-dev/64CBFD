@@ -158,6 +158,7 @@ void func_1503F7B8(void *);
 void func_1518CA04(s32);
 
 void func_15030158(u8 *node, s32 immediate) {
+    u8 *directAllocation;
     if (immediate == 0) {
         func_15031C14(node);
     }
@@ -184,7 +185,8 @@ void func_15030158(u8 *node, s32 immediate) {
         }
     }
     if (*(u8 **)(node + 0x44) != 0) {
-        func_10004074(*(u8 **)(node + 0x44));
+        directAllocation = *(u8 **)(node + 0x44);
+        func_10004074(directAllocation);
     }
     if (*(u8 **)(node + 0x4C) != 0) {
         if (immediate != 0) {

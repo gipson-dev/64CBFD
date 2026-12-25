@@ -27,6 +27,7 @@ void func_15178EB0(void) {
 
 /* Transition the display state, disposing all slots on state 2. */
 void func_15178EFC(s32 state) {
+    u8 **slotTable;
     s32 i;
     if (state == 2) {
         D_800DD434 = 0;
@@ -38,7 +39,8 @@ void func_15178EFC(s32 state) {
                     D_800DD440[i] = NULL;
                 }
             }
-            func_10004074(D_800DD440);
+            slotTable = D_800DD440;
+            func_10004074(slotTable);
             D_800DD440 = NULL;
         }
         func_100111C8(D_800DD430);

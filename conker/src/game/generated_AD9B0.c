@@ -198,14 +198,16 @@ void func_15080828(s32 special) {
 }
 
 void func_15080BE8(void) {
+    s32 introAddress;
     D_800D1941 = 0;
     func_1516D2E0(D_800D1950);
-    func_10004074(D_800D1944);
+    func_10004074((void *)D_800D1944);
 
     if (D_800D1948 != 0) {
-        func_10004074(D_800D1948);
-        func_10004074(D_800D194C);
-        func_10004074(D_800D1998);
+        introAddress = D_800D1948;
+        func_10004074((void *)introAddress);
+        func_10004074((void *)D_800D194C);
+        func_10004074((void *)D_800D1998);
         D_800D1948 = 0;
     }
 

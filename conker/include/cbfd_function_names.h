@@ -67,4 +67,11 @@
 #define func_151E86E4 drawScaledScissoredTextureRect
 #define func_150C8350 advanceReflectedMotionEntries
 
+#define func_15030158 unlinkAndReleaseResourceNode
+#define func_15080BE8 releaseCommandTextBuffers
+#define func_15041508 drawCommandGlyph
+#define func_15178EFC setSlotDisplayState
+#define func_15158D2C dispatchOwnerClassTransitions
+#define func_1510AA44 advanceClockHandsAndChimes
+
 #endif

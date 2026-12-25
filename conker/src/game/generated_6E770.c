@@ -68,9 +68,11 @@ s32 func_15041480(u8 arg0) {
 }
 
 Gfx *func_15041508(Gfx *displayList, s32 x, s32 y, s32 glyph) {
+    u32 textureS;
+    textureS = ((u32)(glyph % 8) * 8) << 5;
     gSPTextureRectangle(displayList++,
         (u32)x << 2, (u32)y << 2, ((u32)x + 8) << 2, ((u32)y + 12) << 2,
-        G_TX_RENDERTILE, ((u32)(glyph % 8) * 8) << 5,
+        G_TX_RENDERTILE, textureS,
         ((u32)((glyph - (glyph % 8)) / 8) * 12) << 5, 0x400, 0x400);
     return displayList;
 }

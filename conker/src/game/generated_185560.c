@@ -475,7 +475,8 @@ extern u32 D_800A6200[][2];
 /* Refresh classifications and dispatch rules matching old and new states.
  * Initialized classification codes keep every shift count below 32. */
 void func_15158D2C(OwnerEffectRecord15158BD0 *record) {
-    u8 previous0 = record->class0;
+    u32 activeClasses;
+    u16 previous0 = record->class0;
     u8 previous1 = record->class1;
     u8 previous2 = record->class2;
     u8 previous3 = record->class3;
@@ -518,7 +519,8 @@ void func_15158D2C(OwnerEffectRecord15158BD0 *record) {
                     (1U << (previous2 + 6)) | (1U << (previous3 + 9)) |
                     (1U << (previous4 + 13));
                 if ((D_800A6200[index][0] | previousMask) == D_800A6200[index][0]) {
-                    if ((D_800A6200[index][1] | currentMask) == D_800A6200[index][1]) {
+                    activeClasses = currentMask;
+                    if ((D_800A6200[index][1] | activeClasses) == D_800A6200[index][1]) {
                         D_8008AFD0[handler](record);
                     }
                 }

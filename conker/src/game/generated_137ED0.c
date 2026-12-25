@@ -38,7 +38,7 @@ void func_1510AA44(u8 *state) {
     if (360.0f < hourAngle) *(s32 *)(state + 0x3C) = *(s32 *)(state + 0x3C) - 2592000;
     minute %= 60;
     if (minute < 0) minute += 60;
-    if (previousMinute != minute && minute / 15 != previousMinute / 15) {
+    if (previousMinute != minute && previousMinute / 15 != minute / 15) {
         if ((minute / 15 & 3) == 0) {
             *(s32 *)(state + 0x7C) = (s32)(hourAngle / 30.0f);
             if (*(s32 *)(state + 0x7C) == 0) *(s32 *)(state + 0x7C) = 12;
@@ -53,9 +53,9 @@ void func_1510AA44(u8 *state) {
         func_15114D24(state, 0x4CC, 32767, 200, 1000, 12);
     }
     *(f32 *)(state + 0x68) = 5.0f;
-    *(f32 *)(state + 0x108) = 5.0f;
-    *(f32 *)(state + 0xA8) = -hourAngle;
     *(f32 *)(state + 8) = -((f32)minute * 6.0f);
+    *(f32 *)(state + 0xA8) = -hourAngle;
+    *(f32 *)(state + 0x108) = 5.0f;
 }
 
 /* Advance cosine motion and signal the alternating half/full-period crossings. */

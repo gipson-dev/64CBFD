@@ -2141,10 +2141,6 @@ generated_215960,func_151EC178,0x064,0x8FBF0014,0x8FA20018,-,-,Reload the origin
 generated_215960,func_151EC178,0x068,0x27BD0018,0x8FBF0014,-,-,Restore the return address at retail's epilogue point,,,false
 generated_215960,func_151EC178,0x06C,0x03E00008,0x27BD0018,-,-,Restore the frame at retail's epilogue point,,,false
 generated_215960,func_151EC178,0x070,0x00000000,0x03E00008,-,-,Return at retail's final control-transfer word,,,false
-generated_AD9B0,func_15080BE8,0x028,0x3C040000,0x3C020000,R_MIPS_HI16:D_800D1948,R_MIPS_HI16:D_800D1948,Load the optional allocation through retail's result register,,,false
-generated_AD9B0,func_15080BE8,0x02C,0x8C840000,0x8C420000,R_MIPS_LO16:D_800D1948,R_MIPS_LO16:D_800D1948,Complete the optional allocation load through retail's result register,,,false
-generated_AD9B0,func_15080BE8,0x030,0x5080000C,0x5040000C,-,-,Test retail's optional-allocation register,,,false
-generated_AD9B0,func_15080BE8,0x03C,0x00000000,0x00402025,-,-,Move the optional allocation into the free-call delay slot,,,false
 generated_F9430,func_150CC638,0x008,0x51E00019,0x51E0001B,-,-,Retarget the disabled-path branch across retail's two retained address words,,,false
 generated_F9430,func_150CC638,0x010,0x8482001C,0x8483001C,-,-,Keep the signed input in retail's v1 lifetime,,,false
 generated_F9430,func_150CC638,0x014,0x28410020,0x28610020,-,-,Test the signed input through retail's v1 lifetime,,,false
@@ -13335,11 +13331,6 @@ generated_5D2C0,func_1502FFD8,0xB0,0x15A00027,0x016C2023,-,-,Normalize checked n
 generated_5D2C0,func_1502FFD8,0xB4,0x91620066,0x15C00026,-,-,Normalize checked node resource post-loader read schedule and delay-slot flag mask,,,false
 generated_5D2C0,func_1502FFD8,0xB8,0x304E000C,0x304A000C,-,-,Normalize checked node resource post-loader read schedule and delay-slot flag mask,,,false
 generated_5D2C0,func_1502FFD8,0xC0,0x55C10024,0x55410024,-,-,Normalize checked node resource post-loader read schedule and delay-slot flag mask,,,false
-generated_5D2C0,func_15030158,0xA0,0x8E040044,0x8E020044,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
-generated_5D2C0,func_15030158,0xB8,0x8E040044,0x8E020044,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
-generated_5D2C0,func_15030158,0xC4,0x8E040044,0x8E020044,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
-generated_5D2C0,func_15030158,0xC8,0x50800004,0x50400004,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
-generated_5D2C0,func_15030158,0xD4,0x00000000,0x00402025,-,-,Normalize checked node release auxiliary-pointer register transfer,,,false
 generated_6C960,func_1503F4B0,0x64,0xA7A8003E,0xA7A80040,-,-,Normalize checked node transform terminator placement and closed base transfer,,,false
 generated_6C960,func_1503F4B0,0x78,0x27AD003E,0x27AD0040,-,-,Normalize checked node transform terminator placement and closed base transfer,,,false
 generated_58F80,func_1502D824,0x0,0x27BDFFB0,0x27BDFF98,-,-,Check complete scratch body; normalize closed frame constant register schedule,,,false
@@ -13850,17 +13841,6 @@ generated_6B320,func_1503E5F8,0x1EC,0x8FB800D4,0x8FAF00D4,-,-,Normalize complete
 generated_6B320,func_1503E5F8,0x1F4,0xE7120000,0xE5F20000,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
 generated_6B320,func_1503E5F8,0x1F8,0x8FB900D8,0x8FB800D8,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
 generated_6B320,func_1503E5F8,0x1FC,0xE7240000,0xE7040000,-,-,Normalize complete matrix decomposer compiler allocation and scheduling,,,false
-generated_6E770,func_15041508,0x034,0x00801825,0x00804025,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x044,0xAC6E0004,0xAD0E0004,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x048,0xAC6F0000,0xAD0F0000,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x050,0x00804025,0x00804825,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x058,0xAD0F0000,0xAD2F0000,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x064,0x30E90007,0x30E30007,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x068,0x11200002,0x10600002,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x070,0x2529FFF8,0x2463FFF8,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x074,0x00E95823,0x00E35823,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x078,0x0009C0C0,0x0003C0C0,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
-generated_6E770,func_15041508,0x0AC,0xAD0D0004,0xAD2D0004,-,-,Normalize glyph rectangle three-register allocation cycle,,,false
 generated_6E770,func_15042C40,0x018,0x2861007B,0x2881007B,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
 generated_6E770,func_15042C40,0x020,0x2462FFE0,0x2482FFE0,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
 generated_6E770,func_15042C40,0x030,0x308200FF,0x306200FF,-,-,Normalize glyph lookup cached byte and closed scratch allocation,,,false
@@ -29155,12 +29135,6 @@ generated_14F8F0,func_15122980,0x0F0,0xE7AE0038,0xE7AE0030,-,-,Normalize camera 
 generated_14F8F0,func_15122980,0x0FC,0xC7AE0038,0xC7AE0030,-,-,Normalize camera heading stack frame and local offsets,,,false
 generated_14F8F0,func_15122980,0x104,0xC7AC003C,0xC7AC0034,-,-,Normalize camera heading stack frame and local offsets,,,false
 generated_14F8F0,func_15122980,0x150,0x27BD0058,0x27BD0050,-,-,Normalize camera heading stack frame and local offsets,,,false
-generated_1A6360,func_15178EFC,0x030,0x8E450000,0x8E420000,-,-,Normalize display state transition register allocation,,,false
-generated_1A6360,func_15178EFC,0x03C,0x10A00013,0x10400013,-,-,Normalize display state transition register allocation,,,false
-generated_1A6360,func_15178EFC,0x04C,0x00B07021,0x00507021,-,-,Normalize display state transition register allocation,,,false
-generated_1A6360,func_15178EFC,0x070,0x8E450000,0x8E420000,-,-,Normalize display state transition register allocation,,,false
-generated_1A6360,func_15178EFC,0x07C,0x00B07021,0x00507021,-,-,Normalize display state transition register allocation,,,false
-generated_1A6360,func_15178EFC,0x084,0x00A02025,0x00402025,-,-,Normalize display state transition register allocation,,,false
 generated_197120,func_1516A3F4,0x050,0x00401825,0xAE020014,-,-,Normalize contact-effect register allocation and independent schedule,,,false
 generated_197120,func_1516A3F4,0x054,0xAE020014,0x00401825,-,-,Normalize contact-effect register allocation and independent schedule,,,false
 generated_197120,func_1516A3F4,0x070,0x3C090000,0x3C190000,R_MIPS_HI16:D_8008CADC,R_MIPS_HI16:D_8008CADC,Normalize contact-effect register allocation and independent schedule,,,false
@@ -30794,16 +30768,6 @@ generated_137ED0,func_1510AEE0,0x154,0x3C013F80,0x46022283,-,-,Restore ordered p
 generated_137ED0,func_1510AEE0,0x158,0x44814000,0x3C013F80,-,-,Restore ordered projection roles scheduling branch-delay copies and pipeline NOPs,,,false
 generated_137ED0,func_1510AEE0,0x15C,0x46025103,0x44814000,-,-,Restore ordered projection roles scheduling branch-delay copies and pipeline NOPs,0x00000000,,false
 generated_137ED0,func_1510AEE0,0x160,0x46044181,0x460A4181,-,-,Restore ordered projection roles scheduling branch-delay copies and pipeline NOPs,,,false
-generated_137ED0,func_1510AA44,0x2B8,0x51A20011,0x504D0011,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x304,0x44884000,0x44883000,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x354,0x44884000,0x44883000,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x360,0x468042A0,0x46803220,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x368,0x44818000,0x44815000,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x374,0x46001187,0x46001107,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x378,0x46105482,0x460A4402,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x37C,0xE48600A8,0xE48400A8,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x380,0x46009107,0x46008487,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
-generated_137ED0,func_1510AA44,0x384,0xE4840008,0xE4920008,-,-,Normalize clock commutative equality and closed caller floating-register allocation,,,false
 generated_43D00,func_15016850,0x40,0x18C00036,0x18C00039,-,-,Restore proved split resource-cache bound and original conditional join,,,false
 generated_43D00,func_15016850,0xA8,0x14A00015,0x10A00005,-,-,Restore proved split resource-cache bound and original conditional join,,,false
 generated_43D00,func_15016850,0xB0,0x10200007,0x00061880,-,-,Restore proved split resource-cache bound and original conditional join,,,false
@@ -43627,16 +43591,6 @@ generated_183640,func_15157420,0x404,0x10410008,0x0002C880,-,-,Restore proved re
 generated_183640,func_15157420,0x408,0x0002C080,0x3C010000,-,R_MIPS_HI16:D_8008ADCC,Restore proved registered model renderer register roles and independent schedule,,,false
 generated_183640,func_15157420,0x40c,0x0338C821,0x00390821,-,-,Restore proved registered model renderer register roles and independent schedule,,,false
 generated_183640,func_15157420,0x410,0x8F390000,0x8C390000,R_MIPS_LO16:D_8008ADCC,R_MIPS_LO16:D_8008ADCC,Restore proved registered model renderer register roles and independent schedule,,,false
-generated_185560,func_15158D2C,0x0,0x27bdffb8,0x27bdffb0,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x38,0xa3ae0046,0xa3ae0049,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x40,0xa3af0045,0xa3af0048,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x48,0xa3b80044,0xa3b80047,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x50,0xa3b90043,0xa3b90046,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x18c,0x93ad0046,0x93ad0049,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x1c0,0x93a80045,0x93a80048,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x1d0,0x93aa0044,0x93aa0047,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x1dc,0x93b80043,0x93b80046,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
-generated_185560,func_15158D2C,0x274,0x27bd0048,0x27bd0050,-,-,Normalize private classification transition frame and retained byte snapshots,,,false
 generated_185560,func_15158684,0x198,0x24020001,0x46082280,-,-,Normalize damped motion register allocation and independent scheduling,,,false
 generated_185560,func_15158684,0x19c,0x46082280,0xe46a0014,-,-,Normalize damped motion register allocation and independent scheduling,,,false
 generated_185560,func_15158684,0x1a0,0xe46a0014,0xc7a40020,-,-,Normalize damped motion register allocation and independent scheduling,,,false
