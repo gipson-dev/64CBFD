@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor emissions, composite bursts, heading trails, columns and camera speed - 2026-12-25
+
+[Note 4174](WORKING_NOTES/4174-emission-burst-trail-column-and-camera-20261225.md) removes 90 guard rows. The count is now 4,499 of 5,919 C functions without retail word guards (76.01%), leaving 237 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Curve progress, joint transforms, attachment rays and intro initialization - 2026-12-25
 
 [Note 4173](WORKING_NOTES/4173-curve-joint-ray-and-intro-20261225.md) removes 47 guard rows. The count is now 4,494 of 5,919 C functions without retail word guards (75.92%), leaving 242 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

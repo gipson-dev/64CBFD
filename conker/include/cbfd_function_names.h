@@ -223,4 +223,10 @@
 #define func_151D5174 intersectAttachmentRay
 #define func_15010880 initializeIntroRecords
 
+#define func_150B0348 submitActorEmissionPair
+#define func_150F85A0 submitCompositeBurst
+#define func_151945CC submitSourceHeadingTrail
+#define func_15013778 spawnColumnEffect
+#define func_150D1530 updateSpeedCamera
+
 #endif

@@ -37259,15 +37259,6 @@ generated_64120,func_1503A678,0xdc,0xE602000C,0xE600000C,-,-,Normalize closed pl
 generated_64120,func_1503A678,0xe0,0xE602001C,0xE600001C,-,-,Normalize closed planar-scale register lifetimes,,,false
 generated_64120,func_1503A678,0xe4,0xE602002C,0xE600002C,-,-,Normalize closed planar-scale register lifetimes,,,false
 generated_64120,func_1503A678,0xe8,0xE7A00030,0xE7AA0030,-,-,Normalize closed planar-scale register lifetimes,,,false
-generated_1C1150,func_151945CC,0x03C,0x02002825,0xE7A400A4,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x040,0xE7A400A4,0xC6060018,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x044,0xC6060018,0x46003221,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x048,0x46003221,0x462A4400,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x04C,0x462A4400,0x462084A0,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x050,0x462084A0,0xE7B200A8,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x054,0xE7B200A8,0xC604001C,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x058,0xC604001C,0xE7A400AC,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
-generated_1C1150,func_151945CC,0x060,0xE7A400AC,0x02002825,-,-,Normalize the redundant A1 actor move to the retail call delay slot,,,false
 generated_1C1150,func_15194810,0x03C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800A82D0,Retarget the compact actor-kind table to its retained retail GameData owner,,,false
 generated_1C1150,func_15194810,0x044,0x8C2E003C,0x8C2E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800A82D0,Retarget the compact actor-kind table to its retained retail GameData owner,,,false
 generated_1C1150,func_15194810,0x064,0x27A4002C,0x46083280,-,-,Normalize the independent surface pointer setup to the retail call delay slot,,,false
@@ -41580,23 +41571,6 @@ game_40490,func_15014B60,0x34c,0x26100001,0xae220024,-,-,Normalize independent c
 game_40490,func_15014B60,0x350,0x2a010006,0x26100001,-,-,Normalize independent coefficient loads and the closed child handle store/pointer induction schedule,,,false
 game_40490,func_15014B60,0x354,0x26310004,0x2a010006,-,-,Normalize independent coefficient loads and the closed child handle store/pointer induction schedule,,,false
 game_40490,func_15014B60,0x35c,0xae220020,0x26310004,-,-,Normalize independent coefficient loads and the closed child handle store/pointer induction schedule,,,false
-game_40490,func_15013778,0x20,0x3c013f80,0x44806000,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x24,0x44814000,0x46802020,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x28,0x46802020,0x46000180,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x2c,0x3c010000,0x3c013f80,R_MIPS_HI16:D_80096640,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x30,0x44806000,0x44814000,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x34,0x27a40050,0x3c010000,-,R_MIPS_HI16:D_80096640,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x38,0x44076000,0xe7a600a8,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x3c,0x46000180,0x860e0006,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x40,0xe7a600a8,0xc7aa00a8,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x44,0x860e0006,0x44076000,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x48,0xc7aa00a8,0x448e8000,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x4c,0x448e8000,0x460a4083,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x50,0x460a4083,0xc4280000,-,R_MIPS_LO16:D_80096640,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x54,0xc4280000,0x3c010000,R_MIPS_LO16:D_80096640,R_MIPS_HI16:D_80096644,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x58,0x3c010000,0xc42a0000,R_MIPS_HI16:D_80096644,R_MIPS_LO16:D_80096644,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x5c,0xc42a0000,0x468084a0,R_MIPS_LO16:D_80096644,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
-game_40490,func_15013778,0x60,0x468084a0,0x27a40050,-,-,Normalize closed independent diameter reciprocal coefficient and matrix argument setup schedule,,,false
 game_40490,func_150130B4,0x18,0x27a40090,0x35cf0004,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
 game_40490,func_150130B4,0x1c,0x35cf0004,0xa20f0016,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
 game_40490,func_150130B4,0x20,0xa20f0016,0x185602,-,-,Normalize proven descriptor callback allocation and independent schedule with equivalent local code indexing,,,false
@@ -48150,59 +48124,6 @@ generated_DC6B0,func_150B0094,0x108,0xe7a20074,0xe7a00074,-,-,"Normalize two clo
 generated_DC6B0,func_150B0094,0x10c,0xe7a20078,0xe7a00078,-,-,"Normalize two closed volatile FP constant-register allocation phases; preserve all opcodes, arithmetic order, homes and call positions",,,false
 generated_DC6B0,func_150B0094,0x110,0xe7a0006c,0xe7a2006c,-,-,"Normalize two closed volatile FP constant-register allocation phases; preserve all opcodes, arithmetic order, homes and call positions",,,false
 generated_DC6B0,func_150B0094,0x1c4,0xe7a000a0,0xe7a200a0,-,-,"Normalize two closed volatile FP constant-register allocation phases; preserve all opcodes, arithmetic order, homes and call positions",,,false
-generated_DC6B0,func_150B0348,0x24,0x3c010000,0x3c090020,R_MIPS_HI16:D_8009F7DC,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x28,0xc4320000,0x240f000a,R_MIPS_LO16:D_8009F7DC,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x34,0x3c010000,0x24180007,R_MIPS_HI16:D_8009F7E0,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x38,0xc4240000,0x2419006c,R_MIPS_LO16:D_8009F7E0,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x40,0x240f000a,0x24085103,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x44,0x3c090020,0x35290005,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x48,0x3c014348,0x240a001e,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x54,0x44813000,0x240b000f,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x58,0xa7af0068,0x240c00ff,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x5c,0x24180007,0xe7b000dc,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x60,0x2419006c,0x3c010000,-,R_MIPS_HI16:D_8009F7DC,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x64,0x24085103,0xc4320000,-,R_MIPS_LO16:D_8009F7DC,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x68,0x35290005,0x3c010000,-,R_MIPS_HI16:D_8009F7E0,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x6c,0x240a001e,0xc4240000,-,R_MIPS_LO16:D_8009F7E0,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x70,0x240b000f,0x3c014348,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x74,0x240c00ff,0x44813000,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x78,0x240d007f,0xa7af0068,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x7c,0xa7b8006a,0x240d007f,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x80,0xa3b9006c,0xa7b8006a,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x84,0xa7a8006e,0xa3b9006c,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x88,0xafa90070,0xa7a8006e,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x8c,0xa7aa0078,0xafa90070,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x90,0xa7ab007a,0xa7aa0078,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x94,0xa3ac0087,0xa7ab007a,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x98,0xa3ad0084,0xa3ac0087,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x9c,0x240f0006,0xa3ad0084,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xa0,0x240e004b,0x240f0006,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xa4,0xa3af0086,0x240e004b,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xa8,0x24180080,0xa3af0086,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xac,0x24190053,0x24180080,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xb0,0x24080064,0x24190053,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xb4,0x24090064,0x24080064,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xb8,0x240a00ff,0x24090064,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xbc,0x240b0020,0x240a00ff,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xc0,0x240c0007,0x240b0020,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xc4,0x240d0020,0x240c0007,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xc8,0xafa00074,0x240d0020,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xcc,0xafa0007c,0xafa00074,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xd0,0xafa00080,0xafa0007c,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xd4,0xa3ae0085,0xafa00080,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xd8,0xa3b80088,0xa3ae0085,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xdc,0xa3b90089,0xa3b80088,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xe0,0xa3a0008a,0xa3b90089,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xe4,0xa3a8008b,0xa3a0008a,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xe8,0xa3a9008c,0xa3a8008b,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xec,0xa3aa008d,0xa3a9008c,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xf0,0xa7ab008e,0xa3aa008d,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xf4,0xa7ac0090,0xa7ab008e,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xf8,0xa7ad0092,0xa7ac0090,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0xfc,0x27af00d4,0xa7ad0092,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x100,0xe7b20094,0x27af00d4,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x104,0xe7a40098,0xe7b20094,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
-generated_DC6B0,func_150B0348,0x108,0xe7b000dc,0xe7a40098,-,-,"Normalize closed initialization scheduling permutation; preserve every instruction, operand, object home and service call position",,,false
 generated_17CAF0,func_15152190,0x0,0x27bdff08,0x27bdff10,-,-,"Normalize burst frame, real descriptor home, four commutative FP operands and closed call scheduling; restore the measured retail delay-slot NOP",,,false
 generated_17CAF0,func_15152190,0x44,0xafa500fc,0xafa500f4,-,-,"Normalize burst frame, real descriptor home, four commutative FP operands and closed call scheduling; restore the measured retail delay-slot NOP",,,false
 generated_17CAF0,func_15152190,0x48,0xafa60100,0xafa600f8,-,-,"Normalize burst frame, real descriptor home, four commutative FP operands and closed call scheduling; restore the measured retail delay-slot NOP",,,false
@@ -53855,9 +53776,6 @@ generated_C3E20,func_15096A68,0xC0,0x018D1021,0x01A21021,-,-,Keep camera event p
 generated_C3E20,func_15096A68,0x198,0x24020001,0x00000000,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x1A0,0x1000003A,0xA06B0000,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x1A4,0xA06B0000,0x1000003A,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,0x24020001,-,false
-generated_124920,func_150F85A0,0x038,0xA3AE00BC,0xE7B000CC,-,-,Schedule the Z coordinate store before both header bytes at the first random call,,,false
-generated_124920,func_150F85A0,0x03C,0xA3AF00BD,0xA3AE00BC,-,-,Schedule the Z coordinate store before both header bytes at the first random call,,,false
-generated_124920,func_150F85A0,0x044,0xE7B000CC,0xA3AF00BD,-,-,Schedule the Z coordinate store before both header bytes at the first random call,,,false
 generated_124260,func_150F6DE4,0x09C,0x3C010000,0x3C030000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A5480,Reorder independent descriptor address and argument setup before the first child call,,,false
 generated_124260,func_150F6DE4,0x0A0,0xC4200000,0x3C010000,R_MIPS_LO16:.rodata,R_MIPS_HI16:.rodata,Reorder independent descriptor address and argument setup before the first child call,,,false
 generated_124260,func_150F6DE4,0x0A4,0x3C030000,0xC4200000,R_MIPS_HI16:D_800A5480,R_MIPS_LO16:.rodata,Reorder independent descriptor address and argument setup before the first child call,,,false
@@ -92361,14 +92279,6 @@ game_981E0,func_1506C460,0x934,0x8C39007C,0x8C2C0000,R_MIPS_LO16:.rodata,R_MIPS_
 game_981E0,func_1506C460,0x938,0x03200008,0x01800008,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x990,0x240807D0,0x240D07D0,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
 game_981E0,func_1506C460,0x994,0xAFA80010,0xAFAD0010,-,-,Preserve projectile constructor register allocation and instruction schedule,,,false
-generated_FE9E0,func_150D1530,0x018,0x51C100AB,0x51C100AC,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
-generated_FE9E0,func_150D1530,0x02C,0x13000089,0x1300008A,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
-generated_FE9E0,func_150D1530,0x034,0x8E1903D0,0x44800000,-,-,Schedule speed clamp constants before target load,,,false
-generated_FE9E0,func_150D1530,0x038,0x44800000,0x3C01432A,-,-,Schedule speed clamp constants before target load,,,false
-generated_FE9E0,func_150D1530,0x03C,0x3C01432A,0x8E1903D0,-,-,Schedule speed clamp constants before target load,,,false
-generated_FE9E0,func_150D1530,0x238,0x1160000F,0x11600010,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
-generated_FE9E0,func_150D1530,0x24C,0x1000000A,0xE60801A8,-,-,Keep camera offset store before branch and restore empty delay slot,,,false
-generated_FE9E0,func_150D1530,0x250,0xE60801A8,0x1000000A,-,-,Keep camera offset store before branch and restore empty delay slot,0x00000000,-,false
 generated_200930,func_151D4DAC,0x1D8,0x91E301CA,0x91E201CA,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
 generated_200930,func_151D4DAC,0x1DC,0x14600003,0x14400003,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
 generated_200930,func_151D4DAC,0x1E0,0x00601025,0x00401825,-,-,Normalize health load and branch register pair through the delay-slot copy,,,false
