@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game passes 75% without retail word guards - 2026-12-25
+
+Across Notes 4191 through 4200, Game advanced from 3,932 to 3,946 of 5,246 C functions without word guards (74.95% to 75.22%). Init gained one direct match. Together these 15 named routines removed 202 guard rows relative to `9d3caafc`. The linked image and the full US ROM remain byte-exact.
+
 ## Record value and actor interaction request - 2026-12-25
 
 [Note 4200](WORKING_NOTES/4200-record-value-and-actor-interaction-20261225.md) removes 15 guard rows. The count is now 4,544 of 5,919 C functions without retail word guards (76.77%), leaving 192 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
