@@ -6,9 +6,7 @@
 /* Run framebuffer effects before handing the completed task to VI. */
 void func_1515FDA0(void *framebuffer);
 
-/* Generated placeholder declarations. */
 void func_10004DB0(void);
-/* End generated placeholder declarations. */
 
 void func_100049E0(s32 arg0) {
     OSMesg message;
@@ -127,23 +125,25 @@ void func_100049E0(s32 arg0) {
     }
 }
 
+/* Submit a queued task only after VI releases its framebuffer and the countdown permits it. */
 void func_10004DB0(void) {
-    u8 active;
+    s32 countdownActive;
 
     if (D_8003A582 == 0) {
         if (osRecvMesg(&D_8003B1E8, (OSMesg *)&D_8002AC50, OS_MESG_NOBLOCK) == 0) {
             if (osViGetCurrentFramebuffer() == D_8002AC50->framebuffer) {
                 goto task_busy;
             }
-            if (osViGetNextFramebuffer() == D_8002AC50->framebuffer) {
+            if (osViGetNextFramebuffer() != D_8002AC50->framebuffer) {
+                countdownActive = D_8003B23A;
+            } else {
                 goto task_busy;
             }
-            active = D_8003B23A;
-            if ((active != 0) && (D_8003B238 < D_8003B239)) {
+            if ((countdownActive != 0) && (D_8003B238 < D_8003B239)) {
                 goto task_busy;
             }
             if ((D_8003B238 != 0xFF) &&
-                ((D_8003B238 >= D_8003B239) || (active == 0))) {
+                ((D_8003B238 >= D_8003B239) || (countdownActive == 0))) {
                 D_8003B239 = D_8003B238;
             }
             func_10004F00();

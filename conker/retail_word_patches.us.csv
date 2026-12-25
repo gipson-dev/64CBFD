@@ -2361,15 +2361,6 @@ init_B1B0,func_1000C7E8,0x138,0x8FBF0014,0x8FA20018,-,-,Normalize the recovered 
 init_B1B0,func_1000C7E8,0x13C,0x27BD0018,0x8FBF0014,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x140,0x03E00008,0x27BD0018,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
 init_B1B0,func_1000C7E8,0x144,0x00000000,0x03E00008,-,-,Normalize the recovered spatial-volume callback to retail register allocation and instruction schedule,,,false
-init_49E0,func_10004DB0,0x018,0x14400033,0x14400034,-,-,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
-init_49E0,func_10004DB0,0x030,0x54400043,0x54400044,-,-,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
-init_49E0,func_10004DB0,0x04C,0x504F0023,0x504F0024,-,-,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
-init_49E0,func_10004DB0,0x060,0x8F180000,0x8F180000,R_MIPS_LO16:D_8002AC50,R_MIPS_LO16:D_8002AC50,Materialize the retained activity-flag address before the second framebuffer comparison,0x3C040000,R_MIPS_HI16:D_8003B23A,false
-init_49E0,func_10004DB0,0x068,0x1059001B,0x5059001C,-,-,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
-init_49E0,func_10004DB0,0x06C,0x3C020000,0x240B0002,R_MIPS_HI16:D_8003B23A,-,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
-init_49E0,func_10004DB0,0x070,0x90430000,0x90840000,R_MIPS_LO16:D_8003B23A,R_MIPS_LO16:D_8003B23A,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
-init_49E0,func_10004DB0,0x07C,0x10600005,0x10800005,-,-,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
-init_49E0,func_10004DB0,0x0BC,0x14600002,0x14800002,-,-,Normalize the recovered framebuffer task dispatcher to retail branch and register schedule,,,false
 init_EB00,func_1000F568,0x040,0x1000003E,0x1000003F,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
 init_EB00,func_1000F568,0x054,0x10000039,0x1000003A,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
 init_EB00,func_1000F568,0x068,0x10400033,0x10400034,-,-,Normalize the recovered nonrepeating random selector for the inserted reset instruction,,,false
@@ -43958,15 +43949,6 @@ generated_11C2B0,func_150F0A24,0x190,0x240500FF,0xA3A9008F,-,-,Normalize composi
 generated_11C2B0,func_150F0A24,0x194,0x24060001,0x27A4001C,-,-,Normalize composite attachment preset compiler register allocation and independent scheduling,,,false
 generated_11C2B0,func_150F0A24,0x198,0xE7A00030,0x240500FF,-,-,Normalize composite attachment preset compiler register allocation and independent scheduling,,,false
 generated_11C2B0,func_150F0A24,0x19c,0xE7A00034,0x24060001,-,-,Normalize composite attachment preset compiler register allocation and independent scheduling,,,false
-game_77AD0,func_15053430,0x30,0x1000005d,0x1000005f,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
-game_77AD0,func_15053430,0x60,0x10000051,0x10000053,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
-game_77AD0,func_15053430,0x108,0x10000027,0x10000029,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
-game_77AD0,func_15053430,0x124,0x10000020,0x10000022,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
-game_77AD0,func_15053430,0x13c,0x1000001a,0x1000001c,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
-game_77AD0,func_15053430,0x174,0x1000000c,0x1000000e,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
-game_77AD0,func_15053430,0x18c,0x10000006,0x10000008,-,-,Restore return-branch displacement for two compiler-eliminated retail tail words,,,false
-game_77AD0,func_15053430,0x1a0,0x24050001,0x24050001,-,-,Retain retail return branch before its existing result-one delay word,0x10000002,-,false
-game_77AD0,func_15053430,0x1a4,0x24020001,0x24020001,-,-,Retain unreachable retail fallback result after its existing result-one word,0x00001025,-,false
 game_18D770,func_1516295C,0x40,0xc42e0000,0xc4220000,R_MIPS_LO16:D_800A6880,R_MIPS_LO16:D_800A6880,Normalize closed initial threshold FPR allocation,,,false
 game_18D770,func_1516295C,0x4c,0xc4300000,0xc42c0000,R_MIPS_LO16:D_800A6894,R_MIPS_LO16:D_800A6894,Normalize closed initial threshold FPR allocation,,,false
 game_18D770,func_1516295C,0x64,0xc4220000,0xc4200000,R_MIPS_LO16:D_800A68BC,R_MIPS_LO16:D_800A68BC,Normalize closed initial threshold FPR allocation,,,false

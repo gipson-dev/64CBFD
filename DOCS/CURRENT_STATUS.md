@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor death transition and framebuffer task dispatch - 2026-12-25
+
+[Note 4193](WORKING_NOTES/4193-actor-death-and-framebuffer-dispatch-20261225.md) removes 18 guard rows. The count is now 4,533 of 5,919 C functions without retail word guards (76.58%), leaving 203 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Template effect construction - 2026-12-25
 
 [Note 4192](WORKING_NOTES/4192-template-effect-20261225.md) removes 10 guard rows. The count is now 4,531 of 5,919 C functions without retail word guards (76.55%), leaving 205 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

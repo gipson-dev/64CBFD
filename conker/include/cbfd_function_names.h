@@ -279,4 +279,7 @@
 
 #define func_151A9390 createTemplateEffect
 
+#define func_15053430 dispatchActorDeathTransition
+#define func_10004DB0 dispatchFramebufferTask
+
 #endif

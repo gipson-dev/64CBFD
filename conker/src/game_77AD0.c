@@ -3505,7 +3505,7 @@ s32 func_15053430(struct127 *arg0);
 /* Choose the actor death transition from the captured actor-definition flags. */
 s32 func_15053430(struct127 *actor) {
     u8 flags;
-    s32 result;
+    s32 response;
 
     if (actor->id == 0xFF) {
         func_15060F28(actor, 1);
@@ -3514,17 +3514,17 @@ s32 func_15053430(struct127 *actor) {
         flags = D_800D1C90[actor->id]->data.i.unk0;
         if ((actor->unk10E != 0) && (actor->unk10E < 0xF0)) {
             func_1505D2B8(actor, 9);
-            return 0;
+            goto deferTransition;
         }
 
-        result = 0;
+        response = 0;
         if ((actor->unk10E < 0xF0) && (flags & 0x20)) {
             func_151669A0((s32)actor->x_position,
                          (s32)(actor->y_position + 50.0f),
                          (s32)actor->z_position, 0.5f, 255, 0);
         }
         if (flags & 4) {
-            result = func_1507D754(actor);
+            response = func_1507D754(actor);
         }
         if (flags & 2) {
             actor->interaction_state = 42;
@@ -3543,15 +3543,16 @@ s32 func_15053430(struct127 *actor) {
             func_15060F28(actor, 1);
             return 1;
         }
-        if (result == 1) {
+        if (response == 1) {
             func_150536D0(actor);
             return 1;
         }
-        if (result == 0) {
+        if (response == 0) {
             func_15060F28(actor, 1);
         }
         return 1;
     }
+deferTransition:
     return 0;
 }
 
