@@ -112,8 +112,7 @@ void func_150B6D78(void) {
         D_800D9894 = NULL;
     }
 
-    current = (void **)D_800D9898;
-    end = (void **)D_800D98C0;
+    current = (void **)D_800D9898, end = (void **)D_800D98C0;
     do {
         if (*current != NULL) {
             func_1516972C(*current);

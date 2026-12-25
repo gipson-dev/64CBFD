@@ -168,4 +168,10 @@
 
 #define func_15022528 dispatchGroupActorRecords
 
+#define func_1516706C runRegisteredCallbacks
+#define func_150B6D78 releaseResourceSlots
+#define func_150A104C applyViewRecords
+#define func_151A6BD8 findEffectBySource
+#define func_151EADFC drawDecimalValue
+
 #endif

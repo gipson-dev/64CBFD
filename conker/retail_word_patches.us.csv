@@ -404,8 +404,6 @@ generated_18A8F0,func_1515F0AC,0x10,0x00000000,0x00000000,-,-,Omit the compiler 
 generated_18A8F0,func_1515F040,0x08,0x3C01C700,0x460C003E,-,-,Schedule the upper-bound compare before materializing the lower clamp,,,false
 generated_18A8F0,func_1515F040,0x0C,0x460C003E,0x3C01C700,-,-,Fill the FP comparison slot with the independent lower-clamp load,,,false
 generated_18A8F0,func_1515F040,0x10,0x00000000,0x00000000,-,-,Omit the compiler hazard nop after filling the comparison slot,,,true
-game_1944C0,func_1516706C,0x18,0x26100000,0x26310000,R_MIPS_LO16:D_8008CB64,R_MIPS_LO16:D_8008CB70,Construct the callback end pointer before the cursor pointer,,,false
-game_1944C0,func_1516706C,0x1C,0x26310000,0x26100000,R_MIPS_LO16:D_8008CB70,R_MIPS_LO16:D_8008CB64,Construct the callback cursor pointer after the end pointer,,,false
 generated_F21D0,func_150C522C,0x18,0x26100000,0x26310000,R_MIPS_LO16:D_800D98D0,R_MIPS_LO16:D_800D98E0,Complete the retained end address before the cursor address,,
 generated_F21D0,func_150C522C,0x1C,0x26310000,0x26100000,R_MIPS_LO16:D_800D98E0,R_MIPS_LO16:D_800D98D0,Complete the cursor address after the retained end address,,
 init_8F90,func_10009BE4,0x00C,0x11C00007,0x11C00008,-,-,Extend the sentinel branch over retail's retained manager address word,,,false
@@ -1117,8 +1115,6 @@ generated_E4070,func_150B6D34,0x01C,0x10600002,0x10400002,-,-,Test the current r
 generated_E4070,func_150B6D34,0x024,0xAC640020,0xAC440020,-,-,Store the active flag through the v0 record pointer,
 generated_E4070,func_150B6D34,0x028,0x5445FFFB,0x5465FFFB,-,-,Compare the v1 cursor with the end pointer,
 generated_E4070,func_150B6D34,0x02C,0x8C430014,0x8C620014,-,-,Reload the next record pointer into v0,
-generated_E4070,func_150B6D78,0x038,0x26100000,0x26310000,R_MIPS_LO16:D_800D9898,R_MIPS_LO16:D_800D98C0,Resolve the slot-array end before the current cursor,,,false
-generated_E4070,func_150B6D78,0x03C,0x26310000,0x26100000,R_MIPS_LO16:D_800D98C0,R_MIPS_LO16:D_800D9898,Resolve the current cursor after the slot-array end,,,false
 generated_5D2C0,func_15031E2C,0x004,0x8C820038,0x8C830038,-,-,Keep the persistent counter in v1,
 generated_5D2C0,func_15031E2C,0x00C,0x3C050000,0x3C180000,R_MIPS_HI16:D_800902BC,R_MIPS_HI16:D_800902BC,Use t8 for the table address high half,
 generated_5D2C0,func_15031E2C,0x010,0x28410003,0x28610003,-,-,Test the persistent v1 counter,
@@ -25119,26 +25115,6 @@ generated_13BB20,func_1510E670,0x0FC,0x44803000,0x44802000,-,-,Normalize closed 
 generated_13BB20,func_1510E670,0x104,0x4606203C,0x4604003C,-,-,Normalize closed final normal-Y floating register roles,,,false
 generated_173D40,func_15146970,0x0A8,0x3C180000,0x3C180000,R_MIPS_HI16:.data,R_MIPS_HI16:D_800A56D0,Bind recovered five-ID initializer to preserved retail data,,,false
 generated_173D40,func_15146970,0x0AC,0x27180000,0x27180000,R_MIPS_LO16:.data,R_MIPS_LO16:D_800A56D0,Bind recovered five-ID initializer to preserved retail data,,,false
-generated_CDE80,func_150A104C,0x4,0xAFBE0038,0xAFB30024,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x8,0x3C1EFFFB,0x3C13FFFB,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x24,0x37DEFFFF,0x3673FFFF,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x2c,0xAFB70034,0xAFBE0038,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x30,0xAFB60030,0xAFB70034,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x34,0xAFB5002C,0xAFB60030,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x38,0xAFB40028,0xAFB5002C,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x3c,0xAFB30024,0xAFB40028,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x48,0x3C170004,0x3C1E0004,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x54,0x24160006,0x24170006,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x58,0x24150002,0x24160002,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x78,0x24140001,0x24150001,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x7c,0x27B3004C,0x27B4004C,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x9c,0x01DE7824,0x01D37824,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0xac,0x02602025,0x02802025,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0xd4,0x5699001A,0x56B9001A,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0xe8,0x50550006,0x50560006,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0xf0,0x50560010,0x50570010,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x124,0x01776025,0x017E6025,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
-generated_CDE80,func_150A104C,0x134,0x01BE7024,0x01B37024,-,-,Normalize closed view-record updater saved roles and save schedule,,,false
 generated_CDE80,func_150A0D8C,0x4c,0x00009825,0x0000A025,-,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
 generated_CDE80,func_150A0D8C,0x54,0x3C010000,0x3C014316,R_MIPS_HI16:D_8009F5A8,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
 generated_CDE80,func_150A0D8C,0x58,0xC43A0000,0x4481E000,R_MIPS_LO16:D_8009F5A8,-,Normalize closed actor scan roles and independent address or argument schedule,,,false
@@ -54335,8 +54311,6 @@ generated_20AE20,func_151E24F0,0x318,0x28410004,0x28E10004,-,-,Normalize menu sl
 generated_20AE20,func_151E24F0,0x324,0x0123082A,0x00C3082A,-,-,Normalize menu slot register allocation and independent instruction scheduling,,,false
 generated_20AE20,func_151E24F0,0x84,0x3C0B0000,0x3C0B0000,R_MIPS_HI16:D_8008FE44,R_MIPS_HI16:D_8008FE48,Bind the slot end separately to preserve HI16 carry when the table crosses a signed low boundary,,,false
 generated_20AE20,func_151E24F0,0x88,0x256B0004,0x256B0000,R_MIPS_LO16:D_8008FE44,R_MIPS_LO16:D_8008FE48,Bind the slot end separately to preserve HI16 carry when the table crosses a signed low boundary,,,false
-generated_215960,func_151EADFC,0x90,0x01609025,0x0180A825,-,-,Restore independent X and Y coordinate moves in retail order,,,false
-generated_215960,func_151EADFC,0x94,0x0180A825,0x01609025,-,-,Restore independent X and Y coordinate moves in retail order,,,false
 generated_105760,func_150D85AC,0x024,0x27A400B4,0xE7A600E8,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x028,0xE7A600E8,0xC4A8001C,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x02C,0xC4A8001C,0xE7A800EC,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
@@ -89946,16 +89920,6 @@ generated_21CAC0,func_151EF610,0x0C,0x00037080,0x00047080,-,-,Retain seed regist
 generated_21CAC0,func_151EF610,0x24,0xAC220000,0x03E00008,R_MIPS_LO16:D_80091970,-,Schedule random state write in the return delay slot,,,false
 generated_21CAC0,func_151EF610,0x28,0x03E00008,0xAC220000,-,R_MIPS_LO16:D_80091970,Schedule random state write in the return delay slot,,,false
 generated_21CAC0,func_151EF610,0x2C,0x00000000,0x00000000,-,-,Leave final alignment word outside the function symbol,,,true
-generated_1D2B10,func_151A6BD8,0x24,0x24420001,0x24420001,-,-,Delay column increment until both rows finish,,,true
-generated_1D2B10,func_151A6BD8,0x54,0x24630001,0x5080000D,-,-,Schedule row advance on empty and exhausted lists,,,false
-generated_1D2B10,func_151A6BD8,0x58,0x306C00FF,0x24630001,-,-,Schedule row advance on empty and exhausted lists,,,false
-generated_1D2B10,func_151A6BD8,0x5C,0x1080000C,0x1080000C,-,-,Schedule row advance on empty and exhausted lists,,,true
-generated_1D2B10,func_151A6BD8,0x60,0x29810002,0x29810002,-,-,Schedule row advance on empty and exhausted lists,,,true
-generated_1D2B10,func_151A6BD8,0x8C,0x908A0013,0x908A0013,-,-,Schedule row advance on empty and exhausted lists,0x24630001,-,false
-generated_1D2B10,func_151A6BD8,0x90,0x1420FFE8,0x306C00FF,-,-,Schedule row advance on empty and exhausted lists,0x29810002,-,false
-generated_1D2B10,func_151A6BD8,0x94,0x01801825,0x1420FFE7,-,-,Schedule row advance on empty and exhausted lists,0x01801825,-,false
-generated_1D2B10,func_151A6BD8,0x98,0x304D00FF,0x24420001,-,-,Restore column increment and outer loop branch distance,0x304D00FF,-,false
-generated_1D2B10,func_151A6BD8,0xA0,0x1420FFDC,0x1420FFDB,-,-,Restore column increment and outer loop branch distance,,,false
 generated_90840,func_15064B94,0xB9C,0x3C014100,0x3C010000,-,R_MIPS_HI16:D_80099868,Schedule shared movement bias before blend,,,false
 generated_90840,func_15064B94,0xBB0,0x44812000,0xC4220000,-,R_MIPS_LO16:D_80099868,Schedule shared movement bias before blend,,,false
 generated_90840,func_15064B94,0xBB4,0x3C010000,0x3C014100,R_MIPS_HI16:D_80099868,-,Schedule shared movement bias before blend,,,false

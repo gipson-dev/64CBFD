@@ -945,8 +945,7 @@ Gfx *func_151EADFC(Gfx *display_list, s32 x, s32 y, s32 value) {
     u32 texture;
     DecimalPlaces215960 divisors = D_8009009C;
 
-    x *= 4;
-    y *= 4;
+    x *= 4, y *= 4;
     if (value > 9999999) {
         value = 9999999;
     }

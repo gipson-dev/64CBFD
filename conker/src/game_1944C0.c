@@ -141,8 +141,7 @@ void func_1516706C(void) {
     void (**func)(void);
     void (**end)(void);
 
-    func = D_8008CB64;
-    end = D_8008CB70;
+    func = D_8008CB64, end = D_8008CB70;
     do {
         if (*func != NULL) {
             (*func)();

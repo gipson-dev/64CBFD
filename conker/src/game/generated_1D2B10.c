@@ -624,9 +624,11 @@ u8 *func_151A6BD8(void *source) {
         for (row = 0; row < 2; row++) {
             entry = D_800DCE50[row][D_800A5770[i]];
             while (entry != NULL) {
-                if (entry[0x13] == 0x2C && *(void **)(entry + 0x28) == source) {
-                    return entry;
+                if (entry[0x13] != 0x2C || *(void **)(entry + 0x28) != source) {
+                    goto nextEntry;
                 }
+                return entry;
+nextEntry:
                 entry = *(u8 **)(entry + 8);
             }
         }

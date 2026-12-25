@@ -231,21 +231,22 @@ void func_150A104C(struct108 *view, GeneratedCDE80Record **records, s32 count) {
     view->unk84 &= ~0x40000;
     for (; count != 0; count--, records++) {
         record = *records;
-        if (record != 0) {
-            if (func_150A1DA0(&query, (s32)record, 0) == 0) {
-                record = *records;
-                if ((record->flags >> 2) == 1) {
-                    switch (record->field17) {
-                    case 2:
-                        view->unk364 = record->heightOffset + record->origin1;
-                        break;
-                    case 0:
-                        view->unk84 |= 0x40000;
-                        break;
-                    case 6:
-                        view->unk84 &= ~0x40000;
-                        break;
-                    }
+        if (record == NULL) {
+            continue;
+        }
+        if (func_150A1DA0(&query, (s32)record, 0) == 0) {
+            record = *records;
+            if ((record->flags >> 2) == 1) {
+                switch (record->field17) {
+                case 2:
+                    view->unk364 = record->heightOffset + record->origin1;
+                    break;
+                case 0:
+                    view->unk84 |= 0x40000;
+                    break;
+                case 6:
+                    view->unk84 &= ~0x40000;
+                    break;
                 }
             }
         }
