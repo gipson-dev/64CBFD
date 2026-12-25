@@ -1390,16 +1390,18 @@ Vtx *func_15140410(u8 *actor, f32 *widthAxis, f32 *heightAxis, s16 view) {
     Vtx *cursor;
     Vtx *first;
     f32 wx, wy, wz, hx, hy, hz;
-    u8 fresh;
-    func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
-    first = cursor;
-    if (cursor != NULL) {
-        if (fresh) {
-            memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
-            memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+    {
+        u8 fresh;
+        func_151D5D60(actor + 0x100, view, 0x40, &cursor, &fresh);
+        first = cursor;
+        if (cursor != NULL) {
+            if (fresh) {
+                memcpy(*(u8 **)(actor + 0x100 + view * 4), actor + 0xC0, 0x40);
+                memcpy(*(u8 **)(actor + 0x100 + view * 4) + 0x40, actor + 0xC0, 0x40);
+            }
+        } else {
+            return NULL;
         }
-    } else {
-        return NULL;
     }
     wx = *(f32 *)(actor + 0x2C) * widthAxis[0];
     wy = *(f32 *)(actor + 0x2C) * widthAxis[1];

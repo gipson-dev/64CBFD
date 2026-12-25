@@ -9694,8 +9694,6 @@ game_169510,func_15140190,0x0B8,0xE7B40060,0x02402025,-,-,Normalize cached quad 
 game_169510,func_15140190,0x0BC,0xC624002C,0xE7A40058,-,-,Normalize cached quad first corner independent setup schedule,,,false
 game_169510,func_15140190,0x0C0,0xE7A40058,0xC6260030,-,-,Normalize cached quad first corner independent setup schedule,,,false
 game_169510,func_15140190,0x0C4,0xC6260030,0xE7B40060,-,-,Normalize cached quad first corner independent setup schedule,,,false
-game_169510,func_15140410,0x0A4,0xC600002C,0x8FA30070,-,-,Normalize basis quad independent width and vector pointer load schedule,,,false
-game_169510,func_15140410,0x0A8,0x8FA30070,0xC600002C,-,-,Normalize basis quad independent width and vector pointer load schedule,,,false
 game_169510,func_151406AC,0x068,0x8FAF0030,0x8FB90030,-,-,Normalize list sorter closed pointer register lifetimes,,,false
 game_169510,func_151406AC,0x078,0x8CA70008,0x8CA80008,-,-,Normalize list sorter closed pointer register lifetimes,,,false
 game_169510,func_151406AC,0x090,0x00E04025,0x01003825,-,-,Normalize list sorter closed pointer register lifetimes,,,false
@@ -10167,8 +10165,6 @@ generated_5D2C0,func_15031FC8,0x4F8,0x100002F9,0x100002FA,-,-,Normalize closed a
 generated_5D2C0,func_15031FC8,0x500,0x100002F7,0x100002F8,-,-,Normalize closed attachment-selection scheduling and branch targets,,,false
 generated_5D2C0,func_15031FC8,0x504,0x24060002,0x24060002,-,-,Normalize closed attachment-selection scheduling and branch targets,0x8FAE0048,-,false
 generated_5D2C0,func_15031FC8,0xF20,0x14810005,0x14610005,-,-,Normalize closed attachment-selection scheduling and branch targets,,,false
-generated_205C90,func_151D8868,0x94,0x51000004,0x11000003,-,-,Normalize final zero-gate branch and equivalent conditional limit-load schedule,,,false
-generated_205C90,func_151D8868,0x98,0x8E490000,0x00000000,-,-,Normalize final zero-gate branch and equivalent conditional limit-load schedule,,,false
 generated_204660,func_151D792C,0xA0,0x1860000C,0x2413001C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
 generated_204660,func_151D792C,0xA4,0x2413001C,0x5860000C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
 generated_204660,func_151D792C,0xA8,0x00530019,0x44800000,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
@@ -41865,21 +41861,6 @@ generated_183640,func_15157010,0x11C,0x02608025,0x00008825,-,-,Normalize indepen
 generated_183640,func_15157010,0x120,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
 generated_183640,func_15157010,0x150,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
 generated_183640,func_15157010,0x154,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
-generated_193E50,func_15166B50,0x58,0x8F180000,0x3C01457A,R_MIPS_LO16:D_8008CA4C,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x5c,0x24190004,0x44810000,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x60,0x24080005,0x24190004,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x64,0x3C01457A,0x8F180000,-,R_MIPS_LO16:D_8008CA4C,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x68,0xAFA00074,0x24080005,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x6c,0xAFB90078,0xAFA00074,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x70,0xA7A0007C,0xAFB90078,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x74,0xA7A00086,0xA7A0007C,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x78,0xA7A00088,0xA7A00086,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x7c,0xA7A0008A,0xA7A00088,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x80,0xA3A8008F,0xA7A0008A,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x84,0xA7A00090,0xA3A8008F,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x88,0xA7A00092,0xA7A00090,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x8c,0xAFB80070,0xA7A00092,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
-generated_193E50,func_15166B50,0x90,0x44810000,0xAFB80070,-,-,Normalize closed particle-emitter initialization schedule; retain memory access order,,,false
 generated_1F4650,func_151C87E0,0x08C,0x468034A0,0x27A6006C,-,-,Normalize closed segment-query address and branch schedule,,,false
 generated_1F4650,func_151C87E0,0x090,0x46124032,0x468034A0,-,-,Normalize closed segment-query address and branch schedule,,,false
 generated_1F4650,func_151C87E0,0x094,0x00000000,0x27A70040,-,-,Normalize closed segment-query address and branch schedule,,,false
@@ -89810,26 +89791,6 @@ generated_1D2B10,func_151A5F70,0x0D0,0x8FA20028,0x8FA2002C,-,-,Move paired link 
 generated_15F680,func_15133894,0x0B8,0x8E020130,0x8E040130,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
 generated_15F680,func_15133894,0x0C0,0x10400007,0x10800007,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
 generated_15F680,func_15133894,0x0C8,0x904C004F,0x908C004F,-,-,Use a0 instead of v0 for the floor surface pointer,,,false
-generated_105FC0,func_150D8E4C,0x0A8,0x1860000B,0x24130024,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0AC,0x24130024,0x1860000B,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0B0,0x00530019,0x3C0C0000,-,R_MIPS_HI16:D_800BE9E4,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0B4,0x0000C812,0x00530019,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0B8,0x02994021,0x0000C812,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0BC,0x8D010000,0x02994021,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0C0,0xAE210054,0x8D010000,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0C4,0x8D0A0004,0xAE210054,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0C8,0xAE2A0058,0x8D0A0004,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0CC,0x8D010008,0xAE2A0058,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0D0,0x10000006,0x8D010008,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0D4,0xAE21005C,0x10000006,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0D8,0x44800000,0xAE21005C,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0DC,0x00000000,0x44800000,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0E0,0xE6200054,0x00000000,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0E4,0xE6200058,0xE6200054,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0E8,0xE620005C,0xE6200058,-,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0EC,0x3C0C0000,0xE620005C,R_MIPS_HI16:D_800BE9E4,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0F0,0x8D8C0000,0x82AB004D,R_MIPS_LO16:D_800BE9E4,-,Schedule sample stride and timer address across the position branch,,,false
-generated_105FC0,func_150D8E4C,0x0F4,0x82AB004D,0x8D8C0000,-,R_MIPS_LO16:D_800BE9E4,Schedule sample stride and timer address across the position branch,,,false
 game_18D770,func_15160B74,0x0DC,0x80650014,0x80620014,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x128,0x80650014,0x80620014,-,-,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false
 game_18D770,func_15160B74,0x130,0x10A10008,0x3C190000,-,R_MIPS_HI16:D_8008B1F8,Use v0 for the signed selector and hoist table HI16 across the sentinel branch,,,false

@@ -141,19 +141,21 @@ extern s32 D_800BE9E4;
 s32 func_150D8E4C(u8 *actor) {
     MotionTimer150D8E4C *timer = *(MotionTimer150D8E4C **)(actor + 0x98);
     MotionSample150D8E4C *samples = *(MotionSample150D8E4C **)(actor + 0x94);
-    s32 index;
     u8 *owner;
     u8 *state;
 
     if (*(s8 *)(actor + 0x2C) < 2 && (*(u16 *)(actor + 0x1E) & 8)) {
         return 0;
     }
-    index = *(s8 *)(actor + 0x2E);
-    while (index != *(s8 *)(actor + 0x2D)) {
-        if (--index < 0) {
-            index = actor[0x25] - 1;
+    {
+        s32 index;
+        index = *(s8 *)(actor + 0x2E);
+        while (index != *(s8 *)(actor + 0x2D)) {
+            if (--index < 0) {
+                index = actor[0x25] - 1;
+            }
+            func_150D8D84(&samples[index].position, &samples[index].velocity, D_800BE9A4);
         }
-        func_150D8D84(&samples[index].position, &samples[index].velocity, D_800BE9A4);
     }
     if (*(s8 *)(actor + 0x2C) > 0) {
         *(MotionVector150D8D84 *)(actor + 0x54) = samples[*(s8 *)(actor + 0x2D)].position;

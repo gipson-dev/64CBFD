@@ -48,7 +48,6 @@ s32 func_151D87E0(u8 mask) {
 }
 
 u8 *func_151D8868(u8 *owner, s32 payloadBytes, u8 slot, s32 context) {
-    u8 validationPlayer;
     u8 player;
     u8 *record;
 
@@ -61,25 +60,28 @@ u8 *func_151D8868(u8 *owner, s32 payloadBytes, u8 slot, s32 context) {
     if (D_800BEAC0 || D_800BEAC1 || D_800BEAC2 || D_800BEAC3) {
         return NULL;
     }
-    for (validationPlayer = 0; validationPlayer <= D_80082FA0; validationPlayer++) {
-        if (owner[5] & (1U << validationPlayer)) {
-            if (func_15181CC8(validationPlayer) == 0 || func_1517EF00(validationPlayer) != 0) {
-                return NULL;
+    {
+        u8 validationPlayer;
+        for (validationPlayer = 0; validationPlayer <= D_80082FA0; validationPlayer++) {
+            if (owner[5] & (1U << validationPlayer)) {
+                if (func_15181CC8(validationPlayer) == 0 || func_1517EF00(validationPlayer) != 0) {
+                    return NULL;
+                }
             }
         }
-    }
-    record = func_15167A68(0x3F, context, payloadBytes + 0x18, 1, slot, 1);
-    if (record == NULL) {
-        return NULL;
-    }
-    memcpy(record + 0xE, owner, 8);
-    for (player = 0; player < 4; player++) {
-        if (record[0x13] & (1U << player)) {
-            func_1501C010(player, owner[4]);
+        record = func_15167A68(0x3F, context, payloadBytes + 0x18, 1, slot, 1);
+        if (record == NULL) {
+            return NULL;
         }
+        memcpy(record + 0xE, owner, 8);
+        for (player = 0; player < 4; player++) {
+            if (record[0x13] & (1U << player)) {
+                func_1501C010(player, owner[4]);
+            }
+        }
+        record[0x16] = owner[4];
+        return record;
     }
-    record[0x16] = owner[4];
-    return record;
 }
 
 void func_151D8A24(u8 *input) {

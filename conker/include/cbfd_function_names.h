@@ -209,4 +209,9 @@
 #define func_150C5370 createType46DistanceRecord
 #define func_151D3E6C submitActorMidpoint
 
+#define func_15166B50 emitTripleTransformParticles
+#define func_15140410 buildViewBasisQuad
+#define func_151D8868 registerPlayerEffect
+#define func_150D8E4C advanceMotionSampleRing
+
 #endif

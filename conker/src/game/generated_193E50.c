@@ -88,43 +88,45 @@ void func_15166B50(struct102 *record) {
     s32 offset;
     Mtx *matrix;
     u8 *state;
-    TripleTransformParticlePacket packet;
 
     state = (u8 *)record;
     if ((--state[0xD0]) == 5) {
-        /* Retail leaves nine packet bytes uninitialized; do not clear them. */
-        packet.texture = D_8008CA4C[0];
-        packet.renderSettings = 0;
-        packet.orientation = 4;
-        packet.phase = 0;
-        packet.velocityX = 0;
-        packet.velocityZ = 0;
-        packet.retained1A = 0;
-        packet.callbackIndex = 5;
-        packet.velocityY = 0;
-        packet.accelerationY = 0;
-        packet.width = (s32)(*(f32 *)(state + 0xD8) * 4000.0f);
-        packet.height = (s32)(*(f32 *)(state + 0xD8) * 4000.0f);
-        packet.remaining = 0x200;
-        packet.fadeStep = 0;
-        packet.retained2B = 0;
-        packet.red = 0xFF;
-        packet.green = 0xFF;
-        packet.blue = 0xFF;
-        packet.alpha = 0xFF;
-        packet.flags = 0;
-        offset = 0;
-        do {
-            matrix = (Mtx *)(state + 0x10 + offset);
-            guMtxL2F(transform, matrix);
-            func_150A7960(transform, -400.0f, 10.0f, 0.0f, &x, &y, &z);
-            packet.speed = (func_150ADA20() & 0x7F) + 85;
-            packet.x = (s32)x;
-            packet.y = (s32)y;
-            packet.z = (s32)z;
-            func_15167D84(&packet, 0, 0, -1, state[0xC], state[1]);
-            offset += 0x40;
-        } while (offset != 0xC0);
+        {
+            TripleTransformParticlePacket packet;
+            /* Retail leaves nine packet bytes uninitialized; do not clear them. */
+            packet.texture = D_8008CA4C[0];
+            packet.renderSettings = 0;
+            packet.orientation = 4;
+            packet.phase = 0;
+            packet.velocityX = 0;
+            packet.velocityZ = 0;
+            packet.retained1A = 0;
+            packet.callbackIndex = 5;
+            packet.velocityY = 0;
+            packet.accelerationY = 0;
+            packet.width = (s32)(*(f32 *)(state + 0xD8) * 4000.0f);
+            packet.height = (s32)(*(f32 *)(state + 0xD8) * 4000.0f);
+            packet.remaining = 0x200;
+            packet.fadeStep = 0;
+            packet.retained2B = 0;
+            packet.red = 0xFF;
+            packet.green = 0xFF;
+            packet.blue = 0xFF;
+            packet.alpha = 0xFF;
+            packet.flags = 0;
+            offset = 0;
+            do {
+                matrix = (Mtx *)(state + 0x10 + offset);
+                guMtxL2F(transform, matrix);
+                func_150A7960(transform, -400.0f, 10.0f, 0.0f, &x, &y, &z);
+                packet.speed = (func_150ADA20() & 0x7F) + 85;
+                packet.x = (s32)x;
+                packet.y = (s32)y;
+                packet.z = (s32)z;
+                func_15167D84(&packet, 0, 0, -1, state[0xC], state[1]);
+                offset += 0x40;
+            } while (offset != 0xC0);
+        }
     } else if (state[0xD0] == 0) {
         func_1516972C((struct102 *)state);
     }
