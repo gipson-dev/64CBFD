@@ -138,4 +138,6 @@
 #define func_1514563C projectPointOntoLine
 #define func_150BE850 updateScriptControlledCamera
 
+#define func_15189EBC handleBelowHeightEffect
+
 #endif

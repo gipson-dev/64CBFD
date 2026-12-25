@@ -199,12 +199,16 @@ void func_151DBCBC(u8, f32, s16, s32, void *, u8, s32);
 
 /* Emit an occasional below-height effect, then reset the captured payload. */
 s32 func_15189EBC(u8 *actor) {
-    BelowHeightPosition *positions = *(BelowHeightPosition **)(actor + 0x94);
-    u8 *payload = *(u8 **)(actor + 0x98);
-    f32 point[3];
+    f64 roll;
     s32 choice;
+    BelowHeightPosition *positions = *(BelowHeightPosition **)(actor + 0x94);
+    f32 point[3];
+    u8 *payload = *(u8 **)(actor + 0x98);
+
+    /* Only the effect is random. Crossing the height always advances the state. */
     if (positions[(s8)actor[0x2D]].y < *(f32 *)(payload + 0x48)) {
-        if ((f64)func_150ADA68() < D_800A73A8) {
+        roll = (f64)func_150ADA68();
+        if (roll < D_800A73A8) {
             point[0] = positions[(s8)actor[0x2D]].x;
             point[1] = *(f32 *)(payload + 0x48);
             point[2] = positions[(s8)actor[0x2D]].z;
