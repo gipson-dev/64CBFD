@@ -534,6 +534,8 @@ __attribute__((__may_alias__))
 #endif
 /* Cycle enabled camera presets after the retail cooldown and actor gates. */
 void func_15123568(struct108 *camera) {
+    s32 shouldCyclePreset;
+
     if (((u8 *)camera->unk3D4)[0x120] == 4 && camera->unk2C != 0x40 && ((u8 *)camera)[0x92C] == 0) {
         ((CameraPresetStorage14FF90 *)((u8 *)camera + 0x7B8))->distance = D_800A34D8;
         camera->unk1B4 = 1;
@@ -550,7 +552,8 @@ void func_15123568(struct108 *camera) {
     if (!(camera->unk84 & 4) || !(camera->unk36A & 8) || camera->unkDC == 4) return;
     if (camera->unk6C8 && (u32)camera->unk6FC != 4U) return;
     if (((u8 *)camera->unk3D0)[0xAD] == 1 && camera->unk1B4 == 1) return;
-    if (camera->unk1B4 != 1) {
+    shouldCyclePreset = camera->unk1B4 != 1;
+    if (shouldCyclePreset) {
         do {
             camera->unk1B4--;
             if (camera->unk1B4 <= 0) camera->unk1B4 = 3;

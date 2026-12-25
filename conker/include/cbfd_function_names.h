@@ -267,4 +267,6 @@
 #define func_15013DE8 submitScaledRadialEffect
 #define func_150D3A68 updateLinkedBillboardTrail
 
+#define func_15123568 updateCameraPresetSelection
+
 #endif

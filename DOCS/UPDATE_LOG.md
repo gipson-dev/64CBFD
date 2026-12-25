@@ -1,5 +1,9 @@
 # Update Log
 
+## Camera preset selection - 2026-12-25
+
+[Note 4188](WORKING_NOTES/4188-camera-preset-selection-20261225.md) removes 7 guard rows. The count is now 4,525 of 5,919 C functions without retail word guards (76.45%), leaving 211 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Scaled radial effect and linked billboard trail - 2026-12-25
 
 [Note 4187](WORKING_NOTES/4187-radial-effect-and-linked-trail-20261225.md) removes 20 guard rows. The count is now 4,524 of 5,919 C functions without retail word guards (76.43%), leaving 212 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
