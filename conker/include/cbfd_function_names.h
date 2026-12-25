@@ -132,4 +132,7 @@
 #define func_1514E920 applyOwnerEnableMode
 #define func_150413FC appendFixedWidthGlyphs
 
+#define func_151E84B0 drawActiveScreenAndStatusText
+#define func_151592B8 classifyActorEffectState
+
 #endif

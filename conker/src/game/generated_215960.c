@@ -57,20 +57,17 @@ typedef struct {
 
 extern ResourceOwner215960 *D_80090058;
 
-/* Non-matching placeholders for the text-only asm slice asm/215960.s. */
+/* Run the active display callback and draw the status text on its frame interval. */
 
 Gfx *func_151E84B0(Gfx *commands) {
-    /* Retain retail's local-slot gap under IDO's debug layout. */
-    s32 stack_pad;
-    Gfx *result;
     s32 index = 0;
     Gfx *(*callback)(Gfx *);
 
     D_8003C8E0 = 0x09000001;
-    result = func_151ED1E0(commands);
+    commands = func_151ED1E0(commands);
     callback = D_8008FFF4[D_800E0B94];
     if (callback != NULL) {
-        result = callback(result);
+        commands = callback(commands);
     }
 
     if (D_80000300 != 0) {
@@ -97,7 +94,7 @@ Gfx *func_151E84B0(Gfx *commands) {
     }
 
     D_8003C8E0 = 0;
-    return result;
+    return commands;
 }
 
 Gfx *func_151E8620(Gfx *cursor) {

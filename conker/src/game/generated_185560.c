@@ -646,19 +646,22 @@ done:
 
 /* Prioritize the two special actor types, then flag and motion states. */
 s32 func_151592B8(u8 *actor, u8 mode) {
-    u16 keys[1];
-    u32 cursor;
     s32 actorType;
     s32 matched;
+    u16 typeCode;
+    u16 keys[1];
+    u32 cursor;
     s32 result;
 
     if (mode == 0) {
         keys[0] = D_8008B040;
         matched = 0;
-        actorType = *(u16 *)(actor + 0x84);
+        typeCode = *(u16 *)(actor + 0x84);
+        actorType = typeCode;
         cursor = (u32)((u8 *)keys + 1);
         do {
-            if (actorType == *(u8 *)cursor--) {
+            result = (actorType == *(u8 *)cursor--);
+            if (result) {
                 matched = 1;
             }
         } while (!matched && cursor >= (u32)(u8 *)keys);

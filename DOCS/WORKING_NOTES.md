@@ -1,5 +1,9 @@
 # Working Notes
 
+## Active screen status text and actor effect classification - 2026-12-24
+
+[Note 4150](WORKING_NOTES/4150-screen-status-and-actor-classification-20261224.md) removes 11 guard rows. The count is now 4,429 of 5,919 C functions without retail word guards (74.83%), leaving 11 to reach 75%. The US ROM matches.
+
 ## Surface sounds, motion, enable modes and fixed-width text - 2026-12-24
 
 [Note 4149](WORKING_NOTES/4149-surface-sound-motion-enable-and-glyphs-20261224.md) removes 38 guard rows. The count is now 4,427 of 5,919 C functions without retail word guards (74.79%), leaving 13 to reach 75%. The US ROM matches.
