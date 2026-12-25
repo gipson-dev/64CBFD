@@ -260,4 +260,6 @@
 
 #define func_151951E0 initializePairedActorMotion
 
+#define func_151B6010 createPhaseScaleModel
+
 #endif

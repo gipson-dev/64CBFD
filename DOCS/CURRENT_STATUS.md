@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Phase and scale model constructor - 2026-12-25
+
+[Note 4185](WORKING_NOTES/4185-phase-scale-model-20261225.md) removes 24 guard rows. The count is now 4,521 of 5,919 C functions without retail word guards (76.38%), leaving 215 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Paired actor motion initialization - 2026-12-25
 
 [Note 4184](WORKING_NOTES/4184-paired-actor-motion-20261225.md) removes 15 guard rows. The count is now 4,520 of 5,919 C functions without retail word guards (76.36%), leaving 216 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

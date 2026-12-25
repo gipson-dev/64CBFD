@@ -58,9 +58,9 @@ void *func_151B6010(const PhaseModelVector3 *position,
         descriptor.duration = 300;
         step = 256 >> shift;
     } else {
-        descriptor.flags = 0x3980;
         step = 256 >> shift;
         descriptor.duration = duration + step;
+        descriptor.flags = 0x3980;
     }
     if (velocity != NULL) {
         descriptor.velocity = *velocity;
