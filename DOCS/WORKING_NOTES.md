@@ -1,5 +1,9 @@
 # Working Notes
 
+## Fixed matrix reads and attached effect rendering - 2026-12-24
+
+[Note 4139](WORKING_NOTES/4139-matrix-and-attached-effects-20261224.md) removes 16 guards. The count is now 4,407 of 5,919 C functions without retail word guards (74.46%), leaving 33 to reach 75%. The US ROM matches.
+
 ## Held object release and owner effect submission - 2026-12-24
 
 [Note 4138](WORKING_NOTES/4138-held-object-owner-effect-20261224.md) removes 14 guards. The count is now 4,404 of 5,919 C functions without retail word guards (74.40%), leaving 36 to reach 75%. The US ROM matches.

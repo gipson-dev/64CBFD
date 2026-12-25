@@ -38,7 +38,7 @@ extern Gfx D_8008CDF0[];
 s32 func_1510AEE0(void *, f32, f32, f32, f32, f32, f32, f32, f32 *, f32 *);
 void func_15043D90(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 Gfx *func_15142FBC(Gfx *, u32, u32, u8 *);
-s32 func_1517A9A8(s32, volatile s32);
+s32 func_1517A9A8(s32, s32);
 
 
 typedef struct { u32 owner; Vtx *first, *second; u32 retained0C[2]; } WaveBuffers15179DB0;
@@ -284,15 +284,15 @@ u8 *func_1517A958(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-s32 func_1517A9A8(s32 arg0, volatile s32 arg1) {
+s32 func_1517A9A8(s32 commands, s32 variant) {
     u8 output[0x14];
 
-    if (arg1 != D_800DD1B0) {
-        arg0 = func_15094F70(arg0, D_80090614, arg1 << 8, output,
-                            0, 0, 0, 2, 3);
-        D_800DD1B0 = arg1;
+    if ((u32)variant != (u32)D_800DD1B0) {
+        commands = func_15094F70(commands, D_80090614, variant << 8, output,
+                                 0, 0, 0, 2, 3);
+        D_800DD1B0 = variant;
     }
-    return arg0;
+    return commands;
 }
 
 /* Emit a randomized burst around the supplied position when its size permits. */

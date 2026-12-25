@@ -701,14 +701,15 @@ void func_1515EF74(u8 *arg0) {
     func_1515F0AC(-func_1515F008(arg0, 14), 3);
 }
 
-// Matched with guarded pointer/value register normalization.
-f32 func_1515F008(u8 *arg0, s32 arg1) {
-    s32 temp_v0;
-    u8 *temp_v1 = arg0 + arg1 * 2;
+/* The fractional halfwords follow all sixteen signed integer halves. */
+f32 func_1515F008(u8 *matrix, s32 index) {
+    s32 offset;
+    s32 fixed;
 
-    temp_v0 = *(s16 *) temp_v1;
-    temp_v0 = *(u16 *) (temp_v1 + 0x20) | (temp_v0 << 16);
-    return temp_v0 * 1.52587890625e-05f;
+    offset = index * 2;
+    fixed = *(s16 *) (matrix + offset);
+    fixed = *(u16 *) (matrix + offset + 0x20) | (fixed * 65536);
+    return fixed * (1.0f / 65536.0f);
 }
 
 void func_1515F040(f32 arg0, s32 arg1) {

@@ -175,10 +175,9 @@ void func_15043D90(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 Gfx *func_15155CFC(Gfx *commands, AttachedEffect15155CFC *owner, s16 view) {
     u32 state;
     u32 actorSlot;
-    struct127 *actor;
     f32 heading;
+    struct127 *actor;
     f32 heightOffset;
-    f32 wave;
 
     state = owner->state;
     actorSlot = owner->actorSlot;
@@ -187,11 +186,11 @@ Gfx *func_15155CFC(Gfx *commands, AttachedEffect15155CFC *owner, s16 view) {
         heightOffset = actor->unk31C->unk75 == 5 ? 85.0f : 0.0f;
         heading = D_800DBFF0[view].unk380;
         commands = (Gfx *)func_15096934((u8 *)commands);
-        wave = func_15048A40(owner->phase);
         func_15043D90(&owner->matrices[D_800BE9C0],
                      0.0f, heading, 0.0f, 2.25f, 2.25f, 2.25f,
                      actor->x_position,
-                     wave * 15.0f + (actor->y_position + 160.0f + heightOffset + owner->height),
+                     func_15048A40(owner->phase) * 15.0f +
+                         (actor->y_position + 160.0f + heightOffset + owner->height),
                      actor->z_position);
         gSPMatrix(commands++, &owner->matrices[D_800BE9C0],
                   G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);

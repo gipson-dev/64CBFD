@@ -98,4 +98,8 @@
 #define func_15073A50 releaseHeldObject
 #define func_1519E464 submitOwnerBoundEffect
 
+#define func_1515F008 readFixedMatrixElement
+#define func_15155CFC drawAttachedActorEffect
+#define func_1517A9A8 setupCachedEffectVariant
+
 #endif
