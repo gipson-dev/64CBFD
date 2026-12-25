@@ -763,20 +763,20 @@ void func_151A9390(u8 flags, u8 selector, s16 *owner,
                   f32 parameter1, s16 lifetime, u8 channel, s32 context) {
     TemplateRequest151A9390 request;
     EffectTemplate151A9390 *table;
-    s32 low;
+    s32 lowBits;
     Header header;
     s32 coordinates[3];
-    s32 ownerBits;
-    s32 high;
+    u8 ownerBits;
+    u8 effectBits;
     u8 *record;
     u8 *created;
-    low = flags & 1;
+    lowBits = flags & 1;
     if (selector < 9) {
-        low = low ? 4 : 0;
+        lowBits = lowBits ? 4 : 0;
         ownerBits = owner ? 2 : 0;
-        high = (flags & 2) ? 8 : 0;
+        effectBits = (flags & 2) ? 8 : 0;
         table = &D_8008F9AC[selector];
-        request.flags = high | 1 | ownerBits | low;
+        request.flags = effectBits | 1 | ownerBits | lowBits;
         request.owner = owner;
         request.primary = table->primary;
         request.secondary = table->secondary;
@@ -794,9 +794,10 @@ void func_151A9390(u8 flags, u8 selector, s16 *owner,
             if (flags & 8) record[0x28] |= 1;
             if (flags & 16) record[0x28] |= 2;
         }
+        /* The secondary effect is independent of allocation success. */
         if (flags & 4) {
-            high = lifetime == -1 ? 0 : 1;
-            header.unk0 = high | 2;
+            effectBits = lifetime == -1 ? 0 : 1;
+            header.unk0 = effectBits | 2;
             header.unk1 = 2;
             header.unk2 = lifetime == -1 ? 300 : lifetime;
             header.unk4 = table->headerKind;

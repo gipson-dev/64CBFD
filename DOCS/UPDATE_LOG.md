@@ -1,5 +1,9 @@
 # Update Log
 
+## Template effect construction - 2026-12-25
+
+[Note 4192](WORKING_NOTES/4192-template-effect-20261225.md) removes 10 guard rows. The count is now 4,531 of 5,919 C functions without retail word guards (76.55%), leaving 205 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Timed resource update and release - 2026-12-25
 
 [Note 4191](WORKING_NOTES/4191-timed-resource-20261225.md) removes 2 guard rows. The count is now 4,530 of 5,919 C functions without retail word guards (76.53%), leaving 206 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

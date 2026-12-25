@@ -277,4 +277,6 @@
 
 #define func_1513B798 updateTimedResource
 
+#define func_151A9390 createTemplateEffect
+
 #endif
