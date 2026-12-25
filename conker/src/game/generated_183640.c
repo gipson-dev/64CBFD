@@ -857,11 +857,11 @@ s32 func_15157918(u8 *object) {
 
 /* Integrate resource motion, damping, and angular velocity. */
 s32 func_15157AA8(u8 *object) {
-    ResourceMotionView *view = (void *)object;
     ResourceMotionParameters *state = (void *)(object + 0x120);
-    u32 ticks;
     ResourceMotionVector previous;
+    u32 ticks;
     f32 accelerationX, accelerationY, accelerationZ;
+    /* Snapshot velocity before per-tick damping and vertical acceleration. */
     if (state->flags & 1) {
         previous = state->velocity;
         if (state->flags & 8) {
@@ -873,16 +873,19 @@ s32 func_15157AA8(u8 *object) {
             }
         }
         if (state->flags & 4) {
+            state->velocity.y += state->accelerationY * D_800BE9A4;
             accelerationY = state->accelerationY;
-            state->velocity.y += accelerationY * D_800BE9A4;
         } else {
             accelerationY = 0.0f;
         }
         accelerationX = (state->velocity.x - previous.x) * D_800BE9A8;
         accelerationZ = (state->velocity.z - previous.z) * D_800BE9A8;
-        view->position.x += (previous.x + (0.5f * accelerationX) * D_800BE9A4) * D_800BE9A4;
-        view->position.y += (previous.y + (0.5f * accelerationY) * D_800BE9A4) * D_800BE9A4;
-        view->position.z += (previous.z + (0.5f * accelerationZ) * D_800BE9A4) * D_800BE9A4;
+        ((ResourceMotionView *)object)->position.x +=
+            (previous.x + (0.5f * accelerationX) * D_800BE9A4) * D_800BE9A4;
+        ((ResourceMotionView *)object)->position.y +=
+            (previous.y + (0.5f * accelerationY) * D_800BE9A4) * D_800BE9A4;
+        ((ResourceMotionView *)object)->position.z +=
+            (previous.z + (0.5f * accelerationZ) * D_800BE9A4) * D_800BE9A4;
     }
     if (state->flags & 2) {
         state->angle.x += state->angularVelocity.x * D_800BE9A4;

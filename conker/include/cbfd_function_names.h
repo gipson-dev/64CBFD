@@ -284,4 +284,6 @@
 
 #define func_150E5FD0 createCrossingEffect
 
+#define func_15157AA8 integrateResourceMotion
+
 #endif

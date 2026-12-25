@@ -1,5 +1,9 @@
 # Working Notes
 
+## Resource motion integration - 2026-12-25
+
+[Note 4195](WORKING_NOTES/4195-resource-motion-20261225.md) removes 16 guard rows. The count is now 4,535 of 5,919 C functions without retail word guards (76.62%), leaving 201 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Crossing effect constructor - 2026-12-25
 
 [Note 4194](WORKING_NOTES/4194-crossing-effect-20261225.md) removes 8 guard rows. The count is now 4,534 of 5,919 C functions without retail word guards (76.60%), leaving 202 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
