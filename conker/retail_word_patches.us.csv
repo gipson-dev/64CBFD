@@ -1121,13 +1121,6 @@ generated_FA360,func_150CDB6C,0x038,0x00000000,0x03E00008,-,-,Move return after 
 game_161520,func_1513A594,0x030,0x8FAF0018,0x8FA20018,-,-,Reload wrapper object through retail pointer register,
 game_161520,func_1513A594,0x038,0x8DE001D4,0x8C4F01D4,-,-,Load retained field through retail pointer register,0x11E00001
 game_161520,func_1513A594,0x03C,0x03E00008,0x00000000,-,-,Restore redundant branch delay slot before return,0x03E00008
-generated_182C30,func_15155EF8,0x008,0x00803025,0x00802825,-,-,Keep outer object in retail argument register,
-generated_182C30,func_15155EF8,0x00C,0x8CC50014,0x8CA60014,-,-,Load child pointer into retail argument register,
-generated_182C30,func_15155EF8,0x010,0x10A00004,0x10C00004,-,-,Test child pointer through retail argument register,
-generated_182C30,func_15155EF8,0x014,0x00A02025,0x00C02025,-,-,Forward child pointer from retail argument register,
-generated_182C30,func_15155EF8,0x01C,0xAFA60018,0xAFA50018,-,-,Spill outer object from retail argument register,
-generated_182C30,func_15155EF8,0x020,0x8FA60018,0x8FA50018,-,-,Reload outer object into retail argument register,
-generated_182C30,func_15155EF8,0x028,0x00C02025,0x00A02025,-,-,Forward outer object from retail argument register,
 generated_182C30,func_15155FD4,0x000,0x3C020000,0x3C050000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DCE50,Keep the owner-array address in retail's a1 lifetime,,,false
 generated_182C30,func_15155FD4,0x004,0x3C050000,0x3C020000,R_MIPS_HI16:D_800DD190,R_MIPS_HI16:D_800DD190,Keep the owner-array end in retail's v0 lifetime,,,false
 generated_182C30,func_15155FD4,0x008,0x24420000,0x24420000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Complete the owner-array end address before the owner base,,,false
@@ -24229,19 +24222,6 @@ generated_5D2C0,func_15031070,0x0BC,0x8FA40024,0x8FA40024,-,-,Normalize matrix-p
 generated_5D2C0,func_15031070,0x104,0x24020001,0x24020001,-,-,Normalize matrix-pair resolver key lifetime and recursive success schedule,,,true
 generated_5D2C0,func_15031070,0x110,0x1000000A,0xAE0F0000,-,-,Normalize matrix-pair resolver key lifetime and recursive success schedule,,,false
 generated_5D2C0,func_15031070,0x114,0xAE0F0000,0x1000000A,-,-,Normalize matrix-pair resolver key lifetime and recursive success schedule,0x24020001,-,false
-game_447B0,func_150174C0,0x03C,0x00004825,0x59000017,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x040,0x19000015,0x24420001,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x044,0x00027080,0x00001825,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x048,0x01C27023,0x00027080,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x04C,0x000E70C0,0x01C27023,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x050,0x00AE7821,0x000E70C0,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x054,0x01E91821,0x00AE7821,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x058,0x946A0008,0x01E34821,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x05C,0x24840001,0x952A0008,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x060,0x24630008,0x24840001,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x070,0xA4790000,0xA5390008,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x088,0x1420FFEE,0x1420FFEF,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
-game_447B0,func_150174C0,0x08C,0x25290002,0x24630002,-,-,Normalize closed descriptor entry loop register allocation and scheduling,,,false
 generated_113D60,func_150E8B1C,0x004,0xAFB20060,0xAFB30064,-,-,"Normalize closed weighted emitter register, local and schedule allocation",,,false
 generated_113D60,func_150E8B1C,0x008,0x00809025,0x00809825,-,-,"Normalize closed weighted emitter register, local and schedule allocation",,,false
 generated_113D60,func_150E8B1C,0x01C,0xAFB30064,0xAFB20060,-,-,"Normalize closed weighted emitter register, local and schedule allocation",,,false
@@ -24762,22 +24742,6 @@ game_77AD0,func_1504A620,0x0E0,0x460E8402,0x46100002,-,-,Normalize logarithm app
 game_77AD0,func_1504A620,0x0E8,0x46001032,0x460C1032,-,-,Normalize logarithm approximation compiler allocation and schedule,,,false
 generated_1A0100,func_15172D80,0x000,0x27BDFFC0,0x27BDFFC8,-,-,Normalize actor channel release frame size,,,false
 generated_1A0100,func_15172D80,0x0F0,0x27BD0040,0x27BD0038,-,-,Normalize actor channel release frame restore,,,false
-game_3F820,func_15012370,0x040,0x3C140000,0x24140180,R_MIPS_HI16:D_800DCC10,-,Keep the 0x180 view stride in retail's s4 lifetime,,,false
-game_3F820,func_15012370,0x054,0x3C120000,0x3C130000,R_MIPS_HI16:D_800BE628,R_MIPS_HI16:D_800BE628,Keep the mutable view-base address in retail's s3 lifetime,,,false
-game_3F820,func_15012370,0x058,0x4481A000,0x3C120000,-,R_MIPS_HI16:D_800DCC10,Materialize the matrix-table address through retail's s2 lifetime,,,false
-game_3F820,func_15012370,0x05C,0x26520000,0x4481A000,R_MIPS_LO16:D_800BE628,-,Restore the independent half-scale setup schedule,,,false
-game_3F820,func_15012370,0x060,0x26940000,0x26520000,R_MIPS_LO16:D_800DCC10,R_MIPS_LO16:D_800DCC10,Complete the matrix-table address through s2,,,false
-game_3F820,func_15012370,0x064,0x24130180,0x26730000,-,R_MIPS_LO16:D_800BE628,Complete the mutable view-base address through s3,,,false
-game_3F820,func_15012370,0x068,0x02130019,0x02140019,-,-,Multiply the wrapped view index by retail's s4 stride,,,false
-game_3F820,func_15012370,0x06C,0x8E4F0000,0x8E780000,-,-,Reload the mutable view base through retail's s3 lifetime,,,false
-game_3F820,func_15012370,0x070,0x0010C980,0x00107980,-,-,Scale the matrix index through retail's t7 lifetime,,,false
-game_3F820,func_15012370,0x074,0x02992021,0x024F2021,-,-,Construct the matrix pointer from retail's s2 and t7 lifetimes,,,false
-game_3F820,func_15012370,0x078,0x0000C012,0x0000C812,-,-,Read the view-record product through retail's t9 lifetime,,,false
-game_3F820,func_15012370,0x07C,0x01F81021,0x03191021,-,-,Construct the view-record pointer through retail's t8 and t9 lifetimes,,,false
-game_3F820,func_15012370,0x084,0xC4460008,0xC4480008,-,-,Load the vertical extent through retail's f8 lifetime,,,false
-game_3F820,func_15012370,0x098,0x46143082,0x46144082,-,-,Scale the vertical extent through retail's f8 lifetime,,,false
-game_3F820,func_15012370,0x09C,0x46000207,0x46000187,-,-,Negate the horizontal half extent through retail's f6 lifetime,,,false
-game_3F820,func_15012370,0x0A4,0x44054000,0x44053000,-,-,Pass the negative horizontal extent from retail's f6 lifetime,,,false
 generated_6CCB0,func_1503F800,0x000,0x27BDFFE0,0x27BDFFE8,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
 generated_6CCB0,func_1503F800,0x004,0xAFB00018,0xAFA5001C,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
 generated_6CCB0,func_1503F800,0x008,0x00A08025,0xAFA60020,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
@@ -25478,9 +25442,6 @@ generated_1C2C60,func_15195868,0xf4,0x000260C0,0x0002C8C0,-,-,Normalize closed t
 generated_1C2C60,func_15195868,0xf8,0x01847021,0x03245821,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
 generated_1C2C60,func_15195868,0x100,0x81C60000,0x81660000,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
 generated_1C2C60,func_15195868,0x108,0x8CF80000,0x8CEE0000,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
-generated_1F2730,func_151C5588,0x7c,0xAFA20048,0xAFA20044,-,-,Normalize closed effect RNG capture word homes,,,false
-generated_1F2730,func_151C5588,0x84,0xAFA2004C,0xAFA20048,-,-,Normalize closed effect RNG capture word homes,,,false
-generated_1F2730,func_151C5588,0x9c,0x8FAF0048,0x8FAF0044,-,-,Normalize closed effect RNG capture word homes,,,false
 generated_15F680,func_15133588,0x58,0x14410011,0x14410012,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
 generated_15F680,func_15133588,0x7c,0x10000014,0x10000015,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
 generated_15F680,func_15133588,0x88,0x54680012,0x55030013,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false

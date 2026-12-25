@@ -29,8 +29,7 @@ void func_150124A0(void);
 
 /* Rebuild each active view's projection matrix from its half extents. */
 void func_15012370(void) {
-    f32 halfWidth;
-    f32 halfHeight;
+#define PROJECTION_VIEW(i) (((ViewProjectionSetup15012370 *)(u32)D_800BE628)[i])
     u8 index;
     f32 farPlane;
 
@@ -38,14 +37,14 @@ void func_15012370(void) {
     if (D_80082FA0 >= 0) {
         farPlane = D_80096560;
         do {
-            halfWidth = ((ViewProjectionSetup15012370 *)(u32)D_800BE628)[index].horizontalExtent * 0.5f;
-            halfHeight = ((ViewProjectionSetup15012370 *)(u32)D_800BE628)[index].verticalExtent * 0.5f;
             func_151EF954(((f32 (*)[4][4])D_800DCC10)[index],
-                -halfWidth, halfWidth, -halfHeight, halfHeight,
+                -(PROJECTION_VIEW(index).horizontalExtent * 0.5f), (PROJECTION_VIEW(index).horizontalExtent * 0.5f),
+                -(PROJECTION_VIEW(index).verticalExtent * 0.5f), (PROJECTION_VIEW(index).verticalExtent * 0.5f),
                 1.0f, farPlane, 1.0f);
             index++;
         } while (index <= D_80082FA0);
     }
+#undef PROJECTION_VIEW
 }
 
 void func_15012470(void) {

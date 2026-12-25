@@ -1,5 +1,9 @@
 # Working Notes
 
+## Timer cleanup, descriptor tags, view projection and randomized effects - 2026-12-24
+
+[Note 4126](WORKING_NOTES/4126-timer-tags-projection-effect-20261224.md) removes 39 guards. The count is now 4,358 of 5,919 C functions without retail word guards (73.63%), leaving 82 to reach 75%. The US ROM matches.
+
 ## Resource dependency checks, record reset and bounded display lists - 2026-12-24
 
 [Note 4125](WORKING_NOTES/4125-resource-record-display-20261224.md) removes 35 guards. The count is now 4,354 of 5,919 C functions without retail word guards (73.56%), leaving 86 to reach 75%. The US ROM matches.

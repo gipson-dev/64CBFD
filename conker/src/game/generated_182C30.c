@@ -202,13 +202,13 @@ Gfx *func_15155CFC(Gfx *commands, AttachedEffect15155CFC *owner, s16 view) {
     return commands;
 }
 
-void func_15155EF8(u8 *arg0) {
-    u8 *temp_a2 = *(u8 **) (arg0 + 0x14);
+void func_15155EF8(u8 *record) {
+    u8 *timer = record;
 
-    if (temp_a2 != 0) {
-        func_1515F10C(temp_a2);
+    if (*(u8 **)(timer + 0x14) != NULL) {
+        func_1515F10C(*(u8 **)(timer + 0x14));
     }
-    func_15169804(arg0);
+    func_15169804(timer);
     func_1518CA04(0xA6);
 }
 

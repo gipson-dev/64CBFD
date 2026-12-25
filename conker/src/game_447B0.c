@@ -49,18 +49,18 @@ void func_15017498(void) {
 
 /* Adjust tag-2 entries while retaining live descriptor table/count reloads. */
 void func_150174C0(s32 adjustment) {
+#define TAG_ENTRY(row, index) (((DescriptorTagRow *)D_800D23C0)[row].entries[index])
     s32 descriptorIndex;
     s32 entryIndex;
 
     for (descriptorIndex = 0; descriptorIndex < (s32)D_80087380; descriptorIndex++) {
         for (entryIndex = 0; entryIndex < ((DescriptorTagRow *)D_800D23C0)[descriptorIndex].count; entryIndex++) {
-            u16 *entry = &((DescriptorTagRow *)D_800D23C0)[descriptorIndex].entries[entryIndex];
-            u16 value = *entry;
-            if ((value >> 12) == 2) {
-                *entry = (u32)value + (u32)adjustment;
+            if ((TAG_ENTRY(descriptorIndex, entryIndex) >> 12) == 2) {
+                TAG_ENTRY(descriptorIndex, entryIndex) += (u32)adjustment;
             }
         }
     }
+#undef TAG_ENTRY
 }
 
 void func_15017578(s32 arg0) {

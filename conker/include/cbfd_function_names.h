@@ -35,4 +35,9 @@
 #define func_15133A50 resetRecordWithOffset
 #define func_151E8620 dispatchBoundedDisplayList
 
+#define func_15155EF8 releaseKeyedTimerRecord
+#define func_150174C0 adjustTagTwoDescriptorEntries
+#define func_15012370 rebuildViewProjectionMatrices
+#define func_151C5588 spawnRandomizedEffect
+
 #endif

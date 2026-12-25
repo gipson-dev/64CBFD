@@ -67,6 +67,7 @@ void func_151C5280(struct127 *actor, u8 priority, s32 mode) {
 /* Submit an effect with randomized scale, type and angular parameters. */
 u8 *func_151C5588(u8 *owner, f32 *position, s16 duration, u8 priority, s32 parameter) {
     f32 scale[2];
+    f32 *spawnPosition = position;
     s32 random[2];
 
     scale[1] = (func_150ADA68() * D_800AAABC + 604.0f) * D_800AAAC0;
@@ -76,7 +77,7 @@ u8 *func_151C5588(u8 *owner, f32 *position, s16 duration, u8 priority, s32 param
     return func_15102B38(owner, 0, D_800AAA90, D_800AAA9C, scale,
                          (random[0] & 3) + 6, 255,
                          func_150ADA68() * 270.0f + D_800AAAC8,
-                         position, 255, 0, duration, priority, parameter);
+                         spawnPosition, 255, 0, duration, priority, parameter);
 }
 
 s32 func_150ADA20(void);
