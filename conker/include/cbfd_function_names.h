@@ -288,4 +288,6 @@
 
 #define func_15044CE4 updatePositionAndTestOverlap
 
+#define func_15156190 createTaperedResource
+
 #endif

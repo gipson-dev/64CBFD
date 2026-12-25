@@ -109,10 +109,11 @@ extern u8 D_800A6060[];
 void *func_15156190(void *packet, u8 kind,
                    s32 extraBytes, u8 slot, s32 context) {
     TaperedResource15156190 *resource;
-    TaperedResourcePacket15156190 *input = packet;
+    Vtx *vertices;
     s32 type;
     ResourceMotionVector position;
 
+#define TAPERED_PACKET ((const TaperedResourcePacket15156190 *)packet)
     switch (kind) {
     case 0: type = 44; break;
     case 1: type = 83; break;
@@ -120,39 +121,45 @@ void *func_15156190(void *packet, u8 kind,
     }
     resource = func_15167A68(type, context, (u32)extraBytes + 0x98, 1, slot, 1);
     if (resource == NULL) return NULL;
-    resource->vertexTemplate[0].v.flag = 0;
-    resource->vertexTemplate[0].v.cn[0] = input->endColor[0];
-    resource->vertexTemplate[0].v.cn[1] = input->endColor[1];
-    resource->vertexTemplate[0].v.cn[2] = input->endColor[2];
-    resource->vertexTemplate[0].v.cn[3] = input->endColor[3];
-    resource->vertexTemplate[0].v.tc[0] = 0;
-    resource->vertexTemplate[0].v.tc[1] = 0;
-    resource->vertexTemplate[1].v.flag = 0;
-    resource->vertexTemplate[1].v.cn[0] = input->startColor[0];
-    resource->vertexTemplate[1].v.cn[1] = input->startColor[1];
-    resource->vertexTemplate[1].v.cn[2] = input->startColor[2];
-    resource->vertexTemplate[1].v.cn[3] = input->startColor[3];
-    resource->vertexTemplate[2].v.flag = 0;
-    resource->vertexTemplate[2].v.cn[0] = input->startColor[0];
-    resource->vertexTemplate[2].v.cn[1] = input->startColor[1];
-    resource->vertexTemplate[2].v.cn[2] = input->startColor[2];
-    resource->vertexTemplate[2].v.cn[3] = input->startColor[3];
-    position = input->position;
+
+    /* The tip takes the end color. The two base vertices share the start color. */
+    vertices = resource->vertexTemplate;
+    vertices[0].v.flag = 0;
+    vertices[0].v.cn[0] = TAPERED_PACKET->endColor[0];
+    vertices[0].v.cn[1] = TAPERED_PACKET->endColor[1];
+    vertices[0].v.cn[2] = TAPERED_PACKET->endColor[2];
+    vertices[0].v.cn[3] = TAPERED_PACKET->endColor[3];
+    vertices[0].v.tc[0] = 0;
+    vertices[0].v.tc[1] = 0;
+    vertices[1].v.flag = 0;
+    vertices[1].v.cn[0] = TAPERED_PACKET->startColor[0];
+    vertices[1].v.cn[1] = TAPERED_PACKET->startColor[1];
+    vertices[1].v.cn[2] = TAPERED_PACKET->startColor[2];
+    vertices[1].v.cn[3] = TAPERED_PACKET->startColor[3];
+    vertices[2].v.flag = 0;
+    vertices[2].v.cn[0] = TAPERED_PACKET->startColor[0];
+    vertices[2].v.cn[1] = TAPERED_PACKET->startColor[1];
+    vertices[2].v.cn[2] = TAPERED_PACKET->startColor[2];
+    vertices[2].v.cn[3] = TAPERED_PACKET->startColor[3];
+
+    position = TAPERED_PACKET->position;
     resource->end = position;
     resource->start = position;
-    resource->startVelocity.x = input->direction.x * input->startSpeed;
-    resource->startVelocity.y = input->direction.y * input->startSpeed;
-    resource->startVelocity.z = input->direction.z * input->startSpeed;
-    resource->endVelocity.x = input->direction.x * input->endSpeed;
-    resource->endVelocity.y = input->direction.y * input->endSpeed;
-    resource->endVelocity.z = input->direction.z * input->endSpeed;
-    resource->flags = input->flags;
-    resource->remaining = input->remaining;
-    resource->material = input->material;
-    resource->width = input->width;
-    resource->alpha = input->alpha;
-    resource->fadeStart = input->fadeStart;
-    resource->fadeRate = input->fadeRate;
+    resource->startVelocity.x = TAPERED_PACKET->direction.x * TAPERED_PACKET->startSpeed;
+    resource->startVelocity.y = TAPERED_PACKET->direction.y * TAPERED_PACKET->startSpeed;
+    resource->startVelocity.z = TAPERED_PACKET->direction.z * TAPERED_PACKET->startSpeed;
+    resource->endVelocity.x = TAPERED_PACKET->direction.x * TAPERED_PACKET->endSpeed;
+    resource->endVelocity.y = TAPERED_PACKET->direction.y * TAPERED_PACKET->endSpeed;
+    resource->endVelocity.z = TAPERED_PACKET->direction.z * TAPERED_PACKET->endSpeed;
+    resource->flags = TAPERED_PACKET->flags;
+    resource->remaining = TAPERED_PACKET->remaining;
+    resource->material = TAPERED_PACKET->material;
+    resource->width = TAPERED_PACKET->width;
+    resource->alpha = TAPERED_PACKET->alpha;
+    resource->fadeStart = TAPERED_PACKET->fadeStart;
+    resource->fadeRate = TAPERED_PACKET->fadeRate;
+#undef TAPERED_PACKET
+
     bzero(resource->buffers, 16);
     return resource;
 }

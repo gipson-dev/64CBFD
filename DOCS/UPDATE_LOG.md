@@ -1,5 +1,9 @@
 # Update Log
 
+## Tapered resource constructor - 2026-12-25
+
+[Note 4197](WORKING_NOTES/4197-tapered-resource-20261225.md) removes 50 guard rows. The count is now 4,537 of 5,919 C functions without retail word guards (76.65%), leaving 199 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Position and scale overlap callback - 2026-12-25
 
 [Note 4196](WORKING_NOTES/4196-position-scale-overlap-20261225.md) removes 7 guard rows. The count is now 4,536 of 5,919 C functions without retail word guards (76.63%), leaving 200 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
