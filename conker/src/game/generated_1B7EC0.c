@@ -60,28 +60,28 @@ void func_1518AA10(u8 *queue) {
     }
 }
 
-Generated1B7EC0Command1D *func_1518AADC(s32 arg0, volatile s16 arg1, volatile u8 arg2) {
-    volatile Generated1B7EC0Command1D *record;
+Generated1B7EC0Command1D *func_1518AADC(s32 owner, s16 initialValue, u8 selector) {
+    Generated1B7EC0Command1D *record;
     s16 value;
 
     record = func_15167A68(0x1D, 0, 0x28, 1, 0xFF, 1);
-    value = arg1;
+    value = initialValue;
     if (record == NULL) {
         return NULL;
     }
 
     record->unk1C = 0;
+    record->owner = owner;
     record->unk22 = value;
     record->unk20 = value;
     record->unk10 = 0;
     record->unk14 = 0;
-    record->owner = arg0;
-    record->selector = arg2;
-    return (Generated1B7EC0Command1D *)record;
+    record->selector = selector;
+    return record;
 }
 
-Generated1B7EC0Command1E *func_1518AB60(s32 arg0, volatile u8 arg1) {
-    volatile Generated1B7EC0Command1E *record;
+Generated1B7EC0Command1E *func_1518AB60(s32 owner, u8 selection) {
+    Generated1B7EC0Command1E *record;
     u8 selector;
 
     record = func_15167A68(0x1E, 0, 0x20, 1, 0xFF, 1);
@@ -89,12 +89,12 @@ Generated1B7EC0Command1E *func_1518AB60(s32 arg0, volatile u8 arg1) {
         return NULL;
     }
 
-    record->owner = arg0;
-    selector = arg1;
+    record->owner = owner;
+    selector = selection;
+    record->selector = selector;
     record->unk14 = 0;
     record->unk18 = 0;
-    record->selector = selector;
-    return (Generated1B7EC0Command1E *)record;
+    return record;
 }
 
 /* Append one command record and retire the oldest if the queue exceeds its limit. */

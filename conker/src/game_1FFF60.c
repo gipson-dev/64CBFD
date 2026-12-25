@@ -42,7 +42,7 @@ void func_1514EDF0(s32, u8 *);
 
 /* Generated placeholder declarations. */
 
-struct224 *func_151D2F00(void * volatile arg0, s32 volatile arg1, u8 volatile arg2, s32 volatile arg3);
+struct224 *func_151D2F00(void *header, s32 extraBytes, u8 channel, s32 context);
 typedef struct {
     u8 retained00[0x10];
     struct127 *actor;
@@ -221,13 +221,13 @@ void func_151D2E5C(struct16 *arg0, struct223 *arg1, u8 arg2) {
     }
 }
 
-struct224 *func_151D2F00(void * volatile arg0, s32 volatile arg1, u8 volatile arg2, s32 volatile arg3) {
-    struct224 *record = func_15167A68(0x3E, arg3, arg1 + 0x30, 1, arg2, 1);
+struct224 *func_151D2F00(void *header, s32 extraBytes, u8 channel, s32 context) {
+    struct224 *record = func_15167A68(0x3E, context, extraBytes + 0x30, 1, channel, 1);
 
     if (record == NULL) {
         return NULL;
     }
-    memcpy(&record->unk10, arg0, 0x10);
+    memcpy(&record->unk10, header, 0x10);
     record->unk20 = 0;
     record->unk24 = 0;
     record->unk28 = 0;

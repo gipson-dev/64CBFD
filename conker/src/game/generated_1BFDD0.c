@@ -16,12 +16,12 @@ typedef struct {
     f32 value;
 } Generated1BFDD0Payload;
 
-void func_15192920(u8 * volatile arg0) {
+void func_15192920(u8 *owner) {
     u8 *record;
     Generated1BFDD0Payload payload;
 
-    if (arg0 != NULL) {
-        payload.owner = arg0;
+    if (NULL != owner) {
+        payload.owner = owner;
         payload.selector = ((u8 *)payload.owner)[0x3B];
         payload.value = 0.0f;
         record = func_151491F4(0x23, -1, 0x14, 1, 0x10, 0xC, 0xFF, 1);
@@ -114,8 +114,8 @@ void func_151929A4(u8 *record) {
 }
 
 /* Allocate an owner/selector payload record with the requested lifetime. */
-void *func_15192D48(u8 * volatile owner, s16 volatile lifetime,
-                   u8 volatile selector, s32 volatile parameter) {
+void *func_15192D48(u8 *owner, s16 lifetime,
+                   u8 selector, s32 parameter) {
     u8 *record;
     Generated1BFDD0Payload payload;
 

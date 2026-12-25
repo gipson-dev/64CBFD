@@ -714,12 +714,12 @@ typedef struct {
     f32 value;
 } Generated1DD500Payload;
 
-void func_151B1AB0(u8 * volatile arg0) {
+void func_151B1AB0(u8 *owner) {
     u8 *record;
     Generated1DD500Payload payload;
 
-    if (arg0 != NULL) {
-        payload.owner = arg0;
+    if (NULL != owner) {
+        payload.owner = owner;
         payload.selector = ((u8 *)payload.owner)[0x3B];
         payload.value = 0.0f;
         record = func_151491F4(0x3C, -1, 0x15, 1, 0x11, 0xC, 0xFF, 1);
