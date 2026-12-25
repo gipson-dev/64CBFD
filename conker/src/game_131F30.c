@@ -362,20 +362,30 @@ void func_15151D6C(MapBurstPacket131F30 *, MapBurstIDs131F30 *, MapBurstScales13
 
 /* Emit an expired object's randomized effect and optional point/surface burst. */
 void func_1510558C(MapBurstRecord131F30 *record) {
-    f32 randomValue;
-    u32 firstRandom;
+    s32 surfaceKind;
+    MapBurstEmitter131F30 *emitter;
     MapBurstPacket131F30 packet;
     MapBurstIDs131F30 effectIDs;
     MapBurstScales131F30 scales;
-    MapBurstEmitter131F30 *emitter;
 
+/* IDO evaluates these draws left to right. Keep that order on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+    emitter = &record->emitter;
+    func_15102920(func_150ADA68() * 25.0f + 15.0f, (u8)((u32)func_150ADA20() % 56 + 200),
+        &emitter->surface, (struct17 *)&emitter->position, (u32)func_150ADA20() % 81 + 50,
+        1, 1, emitter->tag, ((u8 *)record)[0xC], ((u8 *)record)[1]);
+#else
+    f32 randomValue;
+    u32 firstRandom;
     randomValue = func_150ADA68();
     firstRandom = (u32)func_150ADA20();
     emitter = &record->emitter;
     func_15102920(randomValue * 25.0f + 15.0f, (u8)(firstRandom % 56 + 200),
         &emitter->surface, (struct17 *)&emitter->position, (u32)func_150ADA20() % 81 + 50,
         1, 1, emitter->tag, ((u8 *)record)[0xC], ((u8 *)record)[1]);
-    if ((emitter->tag & 31) == 9) {
+#endif
+    surfaceKind = (emitter->tag & 31);
+    if (surfaceKind == 9) {
         if (func_150ADA68() < D_800A23C0) {
             func_151C329C(&emitter->position, ((u8 *)record)[0xC], ((u8 *)record)[1]);
         }

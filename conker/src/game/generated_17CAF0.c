@@ -90,14 +90,19 @@ void func_15143874(s16,f32,f32*,f32*);
 void func_1514F808(f32 *basis, f32 scale, f32 *output) {
     f32 second;
     f32 first;
+/* IDO evaluates these draws left to right. Keep that order on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+    func_15143874((s16)(func_150ADA20() & 255), basis[10] * func_150ADA68(), &first, &second);
+#else
     f32 sample;
     s32 random;
     random = func_150ADA20();
     sample = func_150ADA68();
     func_15143874((s16)(random & 255), sample * basis[10], &first, &second);
-    output[0] = ((basis[4] * first + basis[7] * second) + basis[1]) * scale;
-    output[1] = ((basis[5] * first + basis[8] * second) + basis[2]) * scale;
-    output[2] = ((basis[6] * first + basis[9] * second) + basis[3]) * scale;
+#endif
+    output[0] = (basis[1] + (basis[7] * second + first * basis[4])) * scale;
+    output[1] = (basis[2] + (basis[8] * second + first * basis[5])) * scale;
+    output[2] = (basis[3] + (basis[9] * second + first * basis[6])) * scale;
 }
 
 typedef struct {

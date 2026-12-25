@@ -2315,18 +2315,26 @@ void func_15070F60(volatile u8 choice) {
     ActorEffectPoint15070D24 position;
     Header header;
     Header2 integerPosition;
+#if !defined(__sgi) || defined(__GNUC__)
     u32 secondRandom;
     f32 sample;
     u32 firstRandom;
     s32 mode;
+#endif
 
     first.point = D_80099BA0;
     second = D_80099BAC;
     if (D_800D154C->unk1D4 != NULL && (D_800D154C->unk74 & 0xF) != 0xF) {
-        parameters[0] = func_150ADA68() * 180.0f + 150.0f;
+        parameters[0] = 180.0f * func_150ADA68() + 150.0f;
         parameters[1] = func_150ADA68() * 2.0f + 2.5f;
         func_15143134(first.coordinates, position.coordinates,
                      (u8 *)D_800D154C->unk1D4 + ((choice != 0 ? 1 : 2) << 6));
+/* IDO evaluates these draws left to right. Keep that order on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_15102B38(D_800D154C, (choice != 0 ? 1 : 2), &first.point, &second, parameters,
+                     (s16)((u32)func_150ADA20() % 5U + 5U), (u8)((u32)func_150ADA20() % 156U + 100U),
+                     func_150ADA68() * 4000.0f + 4000.0f, &position.point, 255, 0, -1, 255, 0);
+#else
         mode = choice != 0 ? 1 : 2;
         firstRandom = (u32)func_150ADA20();
         secondRandom = (u32)func_150ADA20();
@@ -2334,6 +2342,7 @@ void func_15070F60(volatile u8 choice) {
         func_15102B38(D_800D154C, mode, &first.point, &second, parameters,
                      (s16)(firstRandom % 5U + 5U), (u8)(secondRandom % 156U + 100U),
                      sample * 4000.0f + 4000.0f, &position.point, 255, 0, -1, 255, 0);
+#endif
         header.unk0 = 3;
         header.unk1 = -1;
         header.unk2 = (s16)((u32)func_150ADA20() % 5U + 3U);

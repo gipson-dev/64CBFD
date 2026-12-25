@@ -142,4 +142,8 @@
 
 #define func_151342BC updateMovingEmitter
 
+#define func_1514F808 sampleRandomBasisPosition
+#define func_15070F60 emitSelectedActorEffects
+#define func_1510558C emitMapSurfaceBurst
+
 #endif

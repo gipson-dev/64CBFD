@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Ordered random draws for three effect routines - 2026-12-24
+
+[Note 4154](WORKING_NOTES/4154-ordered-effect-draws-20261224.md) removes 127 guard rows. The count is now 4,436 of 5,919 C functions without retail word guards (74.95%), leaving 4 to reach 75%. The US ROM matches.
+
 ## Moving emitter update without retail word guards - 2026-12-24
 
 [Note 4153](WORKING_NOTES/4153-moving-emitter-update-20261224.md) removes 5 guard rows. The count is now 4,433 of 5,919 C functions without retail word guards (74.89%), leaving 7 to reach 75%. The US ROM matches.
