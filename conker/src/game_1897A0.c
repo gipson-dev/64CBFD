@@ -332,21 +332,23 @@ Gfx *func_1515C6F4(RingMotionOwner *owner, Gfx *out, s16 view) {
 done:
     return out;
 }
-s32 func_1515CF9C(u8 *arg0, s8 *arg1) {
+s32 func_1515CF9C(u8 *ring, s8 *sample) {
     u8 *base;
 
-    if ((s8)arg0[0x2C] < (arg0[0x25] - 1)) {
-        base = *(u8 **)(arg0 + 0x94);
-        arg0[0x2C] = (s8)arg0[0x2C] + 1;
-        *(Func1515CF9CPosition *)(base + ((s8)arg0[0x2E] * 0x10)) =
-            *(Func1515CF9CPosition *)(arg0 + 0x10);
-        *(f32 *)(base + ((s8)arg0[0x2E] * 0x10) + 0xC) = *(f32 *)(arg1 + 8);
-        arg0[0x2E] = (s8)arg0[0x2E] + 1;
-        if (arg0[0x25] == (s8)arg0[0x2E]) {
-            arg0[0x2E] = 0;
+    if ((s8)ring[0x2C] < (ring[0x25] - 1)) {
+        base = *(u8 **)(ring + 0x94);
+        ring[0x2C] = (s8)ring[0x2C] + 1;
+        *(Func1515CF9CPosition *)(base + ((s8)ring[0x2E] * 0x10)) =
+            *(Func1515CF9CPosition *)(ring + 0x10);
+        *(f32 *)(base + ((s8)ring[0x2E] * 0x10) + 0xC) = *(f32 *)(sample + 8);
+        ring[0x2E] = (s8)ring[0x2E] + 1;
+        if (ring[0x25] != (s8)ring[0x2E]) {
+            goto skipWrap;
         }
+        ring[0x2E] = 0;
+skipWrap: ;
     } else {
-        arg1[0x39] = -1;
+        sample[0x39] = -1;
     }
     return 1;
 }

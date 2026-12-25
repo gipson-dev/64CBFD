@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor sound, sequence and record callbacks - 2026-12-25
+
+[Note 4164](WORKING_NOTES/4164-actor-sound-sequence-and-record-callbacks-20261225.md) removes 39 guard rows. The count is now 4,460 of 5,919 C functions without retail word guards (75.35%), leaving 276 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Callback, resource, view, effect and display loops - 2026-12-25
 
 [Note 4163](WORKING_NOTES/4163-callback-resource-view-effect-and-display-loops-20261225.md) removes 36 guard rows. The count is now 4,455 of 5,919 C functions without retail word guards (75.27%), leaving 281 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

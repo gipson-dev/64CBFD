@@ -2009,7 +2009,11 @@ s32 func_15033BDC(u8 *packet, s32 *value, s32 *volume, s32 *pan,
                     func_10010FFC(0, soundId, 24000, 0, 0, actor);
                 }
                 *(s32 *)(node + 0x38) = *(u16 *)(actor + 0x84);
-                return 0;
+                /* Keep the result local to this exit for the retail return schedule. */
+                {
+                    s32 status = 0;
+                    return status;
+                }
             } else {
                 state = *(u8 **)(actor + 0x31C);
                 if ((state != 0) && (*(u16 *)(state + 0x19C) < 120) &&

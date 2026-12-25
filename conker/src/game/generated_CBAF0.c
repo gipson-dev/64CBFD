@@ -18,7 +18,11 @@ s32 func_1509E640(s32 sequence, s32 command, s32 *packet) {
                 level = packet[2];
             }
             func_1001263C(sequence, level, 0x40);
-            return 1;
+            /* Keep the result local to this exit for the retail return schedule. */
+            {
+                s32 handled = 1;
+                return handled;
+            }
         case 1:
             if (D_800D3840 == 4) {
                 func_151F2D6C(packet[2], packet[3]);

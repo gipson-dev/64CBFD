@@ -9483,10 +9483,6 @@ game_75E60,func_15048A40,0x01C,0x8FBF0014,0x01C02025,-,-,Normalize quarter-turn 
 game_75E60,func_15048A40,0x020,0x27BD0018,0x8FBF0014,-,-,Normalize quarter-turn wrapper epilogue schedule,,,false
 game_75E60,func_15048A40,0x024,0x03E00008,0x27BD0018,-,-,Normalize quarter-turn wrapper epilogue schedule,,,false
 game_75E60,func_15048A40,0x028,0x00000000,0x03E00008,-,-,Normalize quarter-turn wrapper epilogue schedule,,,false
-game_1897A0,func_1515CF9C,0x014,0x1020001A,0x1020001B,-,-,Normalize the recovered ring-index reset exit schedule,,,false
-game_1897A0,func_1515CF9C,0x070,0x57280005,0x57280006,-,-,Normalize the recovered ring-index reset exit schedule,,,false
-game_1897A0,func_1515CF9C,0x078,0x10000002,0xA080002E,-,-,Normalize the recovered ring-index reset exit schedule,0x10000003,-,false
-game_1897A0,func_1515CF9C,0x07C,0xA080002E,0x24020001,-,-,Normalize the recovered ring-index reset exit schedule,,,false
 generated_1BA1D0,func_1518F7C4,0x000,0x27BDFFE8,0x27BDFFD8,-,-,Normalize randomized-step frame and callback scheduling,,,false
 generated_1BA1D0,func_1518F7C4,0x004,0xAFBF0014,0xAFBF0014,-,-,Normalize randomized-step frame and callback scheduling,0xAFA40028,-,false
 generated_1BA1D0,func_1518F7C4,0x008,0x0C000000,0x0C000000,R_MIPS_26:func_150ADA68,R_MIPS_26:func_150ADA68,Normalize randomized-step frame and callback scheduling,0x00000000,-,false
@@ -10229,8 +10225,6 @@ generated_5D2C0,func_15031FC8,0x4F8,0x100002F9,0x100002FA,-,-,Normalize closed a
 generated_5D2C0,func_15031FC8,0x500,0x100002F7,0x100002F8,-,-,Normalize closed attachment-selection scheduling and branch targets,,,false
 generated_5D2C0,func_15031FC8,0x504,0x24060002,0x24060002,-,-,Normalize closed attachment-selection scheduling and branch targets,0x8FAE0048,-,false
 generated_5D2C0,func_15031FC8,0xF20,0x14810005,0x14610005,-,-,Normalize closed attachment-selection scheduling and branch targets,,,false
-generated_5D2C0,func_15033BDC,0x108,0x00001025,0xAD0F0038,-,-,Normalize independent effect callback type-store and zero-return schedule,,,false
-generated_5D2C0,func_15033BDC,0x110,0xAD0F0038,0x00001025,-,-,Normalize independent effect callback type-store and zero-return schedule,,,false
 generated_205C90,func_151D8868,0x94,0x51000004,0x11000003,-,-,Normalize final zero-gate branch and equivalent conditional limit-load schedule,,,false
 generated_205C90,func_151D8868,0x98,0x8E490000,0x00000000,-,-,Normalize final zero-gate branch and equivalent conditional limit-load schedule,,,false
 generated_204660,func_151D792C,0xA0,0x1860000C,0x2413001C,-,-,Normalize closed final XYZ copy registers and branch-likely zero delay schedule,,,false
@@ -22129,33 +22123,6 @@ generated_CD5A0,func_150A00F0,0x048,0x3C020000,0xAC200000,R_MIPS_HI16:D_800D3010
 generated_CD5A0,func_150A00F0,0x04C,0x24420078,0xAC200000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3024,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
 generated_CD5A0,func_150A00F0,0x050,0xAC200014,0x24420000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3088,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
 generated_CD5A0,func_150A00F0,0x054,0x24630018,0x24630000,R_MIPS_LO16:D_800D3010,R_MIPS_LO16:D_800D3028,"Normalize fixed-layout record high-address folds, field aliases and independent reset scheduling",,,false
-generated_CBAF0,func_1509E640,0x008,0x10A00009,0x10A00008,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x014,0x10A10010,0x10A1000F,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x018,0x3C0F0000,0x24010002,R_MIPS_HI16:D_800D3840,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x01C,0x24010002,0x10A1001C,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x020,0x10A1001B,0x00001025,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x024,0x00001025,0x1000001E,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x028,0x1000001D,0x00000000,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x02C,0x00000000,0x8DCE0000,-,R_MIPS_LO16:D_800D3840,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x030,0x8DCE0000,0x24057FFF,R_MIPS_LO16:D_800D3840,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x034,0x24057FFF,0x29C10003,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x038,0x29C10003,0x14200002,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x03C,0x14200002,0x00000000,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x040,0x00000000,0x8CC50008,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x044,0x8CC50008,0x0C000000,-,R_MIPS_26:func_1001263C,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x048,0x0C000000,0x24060040,R_MIPS_26:func_1001263C,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x04C,0x24060040,0x10000014,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x050,0x10000013,0x24020001,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x054,0x24020001,0x3C0F0000,-,R_MIPS_HI16:D_800D3840,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x060,0x00002825,0x55E10007,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x064,0x15E10006,0x8CC40008,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x068,0x00000000,0x8CC40008,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x06C,0x8CC40008,0x0C000000,-,R_MIPS_26:func_151F2D6C,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x070,0x0C000000,0x8CC5000C,R_MIPS_26:func_151F2D6C,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x074,0x8CC5000C,0x1000000A,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x078,0x10000009,0x24020001,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x07C,0x24020001,0x8CC40008,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
-generated_CBAF0,func_1509E640,0x084,0x8CC40008,0x00002825,-,-,Restore derived address rotation and two-arm call schedule; retain the unreachable duplicate load,,,false
 generated_1E73B0,func_151BA468,0x018,0x00C04825,0x00C04025,-,-,Normalize checked offset-reference register lifetimes and commutative operand order,,,false
 generated_1E73B0,func_151BA468,0x020,0x01E41821,0x008F1021,-,-,Normalize checked offset-reference register lifetimes and commutative operand order,,,false
 generated_1E73B0,func_151BA468,0x024,0x8C6800F8,0x8C4300F8,-,-,Normalize checked offset-reference register lifetimes and commutative operand order,,,false
@@ -22625,8 +22592,6 @@ generated_EDE60,func_150C1198,0x0A8,0x03032021,0x03034821,-,-,Normalize equal si
 generated_EDE60,func_150C1198,0x0B0,0xA4990004,0xA5390004,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,false
 generated_15D730,func_15131C84,0x080,0x46002182,0x46040182,-,-,Normalize byte phase-offset commutative floating multiply operand order,,,false
 generated_15D730,func_15131C84,0x0B0,0x46008482,0x46100482,-,-,Normalize byte phase-offset commutative floating multiply operand order,,,false
-generated_F4B20,func_150C7670,0x004,0x3C014F80,0x3C014F80,-,-,Move the existing success result before unsigned conversions and retain the retail nop,0x24020001,-,false
-generated_F4B20,func_150C7670,0x0BC,0x24020001,0x00000000,-,-,Move the existing success result before unsigned conversions and retain the retail nop,,,false
 generated_1E34C0,func_151B6254,0x004,0xAFBF0014,0x3C010000,-,R_MIPS_HI16:D_800AA454,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x008,0x3C010000,0xC4220000,R_MIPS_HI16:D_800AA454,R_MIPS_LO16:D_800AA454,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x00C,0xC4220000,0xAFBF0014,R_MIPS_LO16:D_800AA454,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
@@ -22879,10 +22844,6 @@ generated_FF0E0,func_150D1F6C,0x060,0x54B9001C,0x54B9001D,-,-,Restore actor-comm
 generated_FF0E0,func_150D1F6C,0x078,0x10000015,0x10000016,-,-,Restore actor-command return-address reload and branch layout,,,false
 generated_FF0E0,func_150D1F6C,0x088,0x10000011,0xA04B0044,-,-,Restore actor-command return-address reload and branch layout,,,false
 generated_FF0E0,func_150D1F6C,0x08C,0xA04B0044,0x10000012,-,-,Restore actor-command return-address reload and branch layout,0x8FBF0014,-,false
-game_18D770,func_15161F4C,0x018,0x14C00013,0x14C00014,-,-,Restore reference-command owner reload and callback-selector branch-delay placement,,,false
-game_18D770,func_15161F4C,0x040,0x5728001C,0x5728001D,-,-,Restore reference-command owner reload and callback-selector branch-delay placement,,,false
-game_18D770,func_15161F4C,0x060,0x10000013,0x8FA70018,-,-,Restore reference-command owner reload and callback-selector branch-delay placement,,,false
-game_18D770,func_15161F4C,0x064,0x8FA70018,0x10000014,-,-,Restore reference-command owner reload and callback-selector branch-delay placement,0x90ED001D,-,false
 generated_1CC440,func_151A0E40,0x004,0xAFBF0074,0x3C010000,-,R_MIPS_HI16:D_800A8D20,Restore independent debug constant-load and outgoing-stack-store scheduling,,,false
 generated_1CC440,func_151A0E40,0x008,0xAFA60080,0xC4200000,-,R_MIPS_LO16:D_800A8D20,Restore independent debug constant-load and outgoing-stack-store scheduling,,,false
 generated_1CC440,func_151A0E40,0x00C,0xAFA70084,0xAFBF0074,-,-,Restore independent debug constant-load and outgoing-stack-store scheduling,,,false

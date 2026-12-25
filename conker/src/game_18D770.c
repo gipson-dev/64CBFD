@@ -897,23 +897,25 @@ typedef union {
 extern void (*D_8008B358[])(ReferenceRecord *, const ReferenceCommand *, u8);
 /* Remove a matching reference, replace either side of a pair, then run its callback. */
 void func_15161F4C(ReferenceRecord *record, const ReferenceCommand *command, u8 mode) {
- ReferencePayload *payload = &record->payload;
- if (mode == 0) {
-  if (command->single.reference == payload->reference || command->single.unique_id == payload->unique_id) {
-   func_1516972C((void *)record);
-  }
- } else if (mode == 0x2D) {
-  if (payload->reference == command->swap.first) {
-   payload->reference = command->swap.second;
-   payload->unique_id = command->swap.second_id;
-  } else if (payload->reference == command->swap.second) {
-   payload->reference = command->swap.first;
-   payload->unique_id = command->swap.first_id;
-  }
- }
- if (D_8008B358[payload->callback] != NULL) {
-  D_8008B358[payload->callback](record, command, mode);
- }
+    ReferencePayload *payload = &record->payload;
+    if (mode == 0) {
+        if (command->single.reference != payload->reference && command->single.unique_id != payload->unique_id) {
+            goto skipRemoval;
+        }
+        func_1516972C((void *)record);
+skipRemoval: ;
+    } else if (mode == 0x2D) {
+        if (payload->reference == command->swap.first) {
+            payload->reference = command->swap.second;
+            payload->unique_id = command->swap.second_id;
+        } else if (payload->reference == command->swap.second) {
+            payload->reference = command->swap.first;
+            payload->unique_id = command->swap.first_id;
+        }
+    }
+    if (D_8008B358[payload->callback] != NULL) {
+        D_8008B358[payload->callback](record, command, mode);
+    }
 }
 struct225 *func_15162034(s32 arg0, u8 arg1, s32 arg2) {
     struct225 *temp_v0;

@@ -174,4 +174,10 @@
 #define func_151A6BD8 findEffectBySource
 #define func_151EADFC drawDecimalValue
 
+#define func_15033BDC updateActorSoundPacket
+#define func_15161F4C applyReferenceCommand
+#define func_1515CF9C recordRingSample
+#define func_1509E640 dispatchSequenceEvent
+#define func_150C7670 scaleLinkedOwnerByte
+
 #endif
