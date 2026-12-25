@@ -37,10 +37,9 @@ void func_15011D40(void) {
 s32 func_15011D60(u8 *source) {
     TaggedPayload15011D60 payload;
     TaggedQuery15011D60 *match;
-    struct260 *effect;
     u8 *resource;
-    TaggedQuery15011D60 query;
     s32 index;
+    TaggedQuery15011D60 query;
     u8 alternate;
 
     bzero(&payload, sizeof(payload));
@@ -59,21 +58,25 @@ s32 func_15011D60(u8 *source) {
     payload.zero34 = 0.0f;
     payload.zero38 = 0.0f;
     payload.zero3C = 0;
-    query.flags = 3;
-    query.value17 = 21;
-    query.word18 = payload.tag;
-    match = func_151438D8(0, D_800D3094, 0x11A0, &query);
-    if (match != NULL) {
-        payload.values.unk0 = match->x;
-        payload.values.unk4 = match->z;
-        payload.values.unk8 = match->radius;
-    } else {
-        payload.values.unk8 = 10.0f;
-    }
-    /* The legacy factory API carries its byte count in a pointer parameter. */
-    effect = func_15149130(300, -1, -1, -1, 0, 56, (struct37 *)sizeof(payload), 255, 1);
-    if (effect != NULL) {
-        memcpy((u8 *)effect + 0x28, &payload, sizeof(payload));
+    {
+        struct260 *effect;
+
+        query.flags = 3;
+        query.value17 = 21;
+        query.word18 = payload.tag;
+        match = func_151438D8(0, D_800D3094, 0x11A0, &query);
+        if (match != NULL) {
+            payload.values.unk0 = match->x;
+            payload.values.unk4 = match->z;
+            payload.values.unk8 = match->radius;
+        } else {
+            payload.values.unk8 = 10.0f;
+        }
+        /* The legacy factory API carries its byte count in a pointer parameter. */
+        effect = func_15149130(300, -1, -1, -1, 0, 56, (struct37 *)sizeof(payload), 255, 1);
+        if (effect != NULL) {
+            memcpy((u8 *)effect + 0x28, &payload, sizeof(payload));
+        }
     }
     return 1;
 }

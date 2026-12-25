@@ -2129,40 +2129,42 @@ s32 func_151BECB8(u8 *object) {
     struct17 position;
     f32 delta[3];
     s32 noHit = 1;
-    s32 mode;
-    struct17 *effectPosition;
+    {
+        s32 mode;
+        struct17 *effectPosition;
 
-    /* The volume address is fixed; its fields remain callback-live. */
-    volume = &owner->volume;
-    actor = D_800CC2D0;
-    do {
-        if (func_151BEE94((u8 *)actor)) {
-            func_1515C1A0((struct127 *)actor, &position, &radius, &height);
-            delta[0] = position.unk0 - volume->position.unk0;
-            delta[1] = position.unk4 - volume->position.unk4;
-            delta[2] = position.unk8 - volume->position.unk8;
-            if (func_15143E64(delta) - radius < 43.0f) {
-                hitPosition = &volume->position;
-                effectPosition = &owner->position;
-                noHit = 0;
-                func_15085710(((u8 *)actor)[0x127], 3, volume->tag);
-                func_10010F30(0x511, 32000, 64, 0, 0);
-                func_151BF340(owner->field0C, owner->field01);
-                func_151BF0C8(hitPosition);
-                switch (owner->mode) {
-                    case 1: mode = 1; break;
-                    case 2: mode = 2; break;
-                    case 0:
-                    case 3: mode = 0; break;
-                    default: mode = 0; break;
+        /* The volume address is fixed; its fields remain callback-live. */
+        volume = &owner->volume;
+        actor = D_800CC2D0;
+        do {
+            if (func_151BEE94((u8 *)actor)) {
+                func_1515C1A0((struct127 *)actor, &position, &radius, &height);
+                delta[0] = position.unk0 - volume->position.unk0;
+                delta[1] = position.unk4 - volume->position.unk4;
+                delta[2] = position.unk8 - volume->position.unk8;
+                if (func_15143E64(delta) - radius < 43.0f) {
+                    hitPosition = &volume->position;
+                    func_15085710(((u8 *)actor)[0x127], 3, volume->tag);
+                    noHit = 0;
+                    effectPosition = &owner->position;
+                    func_10010F30(0x511, 32000, 64, 0, 0);
+                    func_151BF340(owner->field0C, owner->field01);
+                    func_151BF0C8(hitPosition);
+                    switch (owner->mode) {
+                        case 1: mode = 1; break;
+                        case 2: mode = 2; break;
+                        case 0:
+                        case 3: mode = 0; break;
+                        default: mode = 0; break;
+                    }
+                    func_151BEEE0(volume->value, effectPosition, owner->fieldFC,
+                        owner->field11B, mode, owner->flags & 0x10, owner->field60,
+                        owner->field0C, owner->field01);
                 }
-                func_151BEEE0(volume->value, effectPosition, owner->fieldFC,
-                    owner->field11B, mode, owner->flags & 0x10, owner->field60,
-                    owner->field0C, owner->field01);
             }
-        }
-        actor++;
-    } while (actor != D_800D1548);
+            actor++;
+        } while (actor != D_800D1548);
+    }
     return noHit;
 }
 

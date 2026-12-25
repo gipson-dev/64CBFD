@@ -1,5 +1,9 @@
 # Working Notes
 
+## Resource hit scan, plane contact and tagged effect - 2026-12-25
+
+[Note 4182](WORKING_NOTES/4182-resource-scan-contact-and-tagged-effect-20261225.md) removes 29 guard rows. The count is now 4,516 of 5,919 C functions without retail word guards (76.30%), leaving 220 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Oriented edge and projected collision position - 2026-12-25
 
 [Note 4181](WORKING_NOTES/4181-edge-and-projected-position-20261225.md) removes 20 guard rows. The count is now 4,513 of 5,919 C functions without retail word guards (76.25%), leaving 223 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

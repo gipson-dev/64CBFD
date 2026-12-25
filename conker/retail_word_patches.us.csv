@@ -25333,14 +25333,6 @@ generated_49D30,func_150234A4,0xdc,0x27390000,0x27180000,R_MIPS_LO16:D_800C3D48,
 generated_49D30,func_150234A4,0xe0,0x14D9000A,0x14D8000A,-,-,Normalize keyed record temporary roles and independent opening schedule,,,false
 generated_49D30,func_150234A4,0xe4,0x3C0A0000,0x3C190000,R_MIPS_HI16:D_800C3CA0,R_MIPS_HI16:D_800C3CA0,Normalize keyed record temporary roles and independent opening schedule,,,false
 generated_49D30,func_150234A4,0xe8,0x25440000,0x27240000,R_MIPS_LO16:D_800C3CA0,R_MIPS_LO16:D_800C3CA0,Normalize keyed record temporary roles and independent opening schedule,,,false
-generated_15D730,func_151319C4,0xd8,0xC7B00030,0x8FA70048,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
-generated_15D730,func_151319C4,0xdc,0xC7B20038,0xC7B00030,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
-generated_15D730,func_151319C4,0xe0,0x8FA70048,0xC7A40038,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
-generated_15D730,func_151319C4,0xe4,0xE7B00024,0x3C190000,-,R_MIPS_HI16:D_80089874,Normalize closed plane callback setup schedule and float scratch roles,,,false
-generated_15D730,func_151319C4,0xe8,0xE7B2002C,0xE7B00024,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
-generated_15D730,func_151319C4,0xec,0xC6040080,0xC6120080,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
-generated_15D730,func_151319C4,0xf0,0x3C190000,0xE7A4002C,R_MIPS_HI16:D_80089874,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
-generated_15D730,func_151319C4,0xf8,0xE7A40028,0xE7B20028,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
 generated_1CC440,func_151A24A8,0x7c,0x03030019,0x00780019,-,-,Normalize threshold updater temporary lifetimes and independent timer load,,,false
 generated_1CC440,func_151A24A8,0x98,0x844F000C,0x8459000C,-,-,Normalize threshold updater temporary lifetimes and independent timer load,,,false
 generated_1CC440,func_151A24A8,0xa4,0x848B0034,0x848D0034,-,-,Normalize threshold updater temporary lifetimes and independent timer load,,,false
@@ -41925,20 +41917,6 @@ generated_1FA770,func_151CD4C0,0x178,0xAFAB0028,0xAFAA0024,-,-,"Normalize closed
 generated_1FA770,func_151CD4C0,0x180,0xAFAA0024,0xAFAB0028,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1FA770,func_151CD4C0,0x190,0x27A50050,0x27A50048,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
 generated_1FA770,func_151CD4C0,0x1a8,0x27BD00C0,0x27BD00B8,-,-,"Normalize closed call-frame size, register allocation and instruction schedule",,,false
-game_3F1F0,func_15011D60,0xb4,0x93B90090,0xA7A000C8,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xbc,0x24180015,0xE7A000B8,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xc0,0x3C050000,0xE7A000BC,R_MIPS_HI16:D_800D3094,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xc4,0xA7A000C8,0xE7A000C0,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xc8,0xA3AF0061,0xE7A000C4,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xcc,0xA3B80063,0x93B90090,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xd0,0x8CA50000,0x24180015,R_MIPS_LO16:D_800D3094,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xd4,0x00002025,0x3C050000,-,R_MIPS_HI16:D_800D3094,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xd8,0x240611A0,0xA3AF0061,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xdc,0x27A7004C,0xA3B80063,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xe0,0xE7A000B8,0x8CA50000,-,R_MIPS_LO16:D_800D3094,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xe4,0xE7A000BC,0x00002025,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xe8,0xE7A000C0,0x240611A0,-,-,Normalize independently proved private stores and query argument scheduling,,,false
-game_3F1F0,func_15011D60,0xec,0xE7A000C4,0x27A7004C,-,-,Normalize independently proved private stores and query argument scheduling,,,false
 generated_1355D0,func_15108120,0x84,0xC4280000,0xC4200000,R_MIPS_LO16:D_800A2438,R_MIPS_LO16:D_800A2438,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
 generated_1355D0,func_15108120,0x9c,0xE7A80064,0x8D210000,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
 generated_1355D0,func_15108120,0xa0,0xE7A80068,0x27A8003C,-,-,Normalize proved packet-store schedule and dead caller-saved FP names; retain exact global bindings,,,false
@@ -44670,13 +44648,6 @@ game_981E0,func_1506E0EC,0x16c,0xC450014C,0xC444014C,-,-,Normalize proved pointe
 game_981E0,func_1506E0EC,0x178,0x4406C000,0x44061000,-,-,Normalize proved pointer roles and schedule; reuse loads and repeat the source finite Z negation,,,false
 game_981E0,func_1506E0EC,0x190,0x03C02025,0x27A40094,-,-,Normalize proved pointer roles and schedule; reuse loads and repeat the source finite Z negation,,,false
 game_981E0,func_1506E0EC,0x19c,0xE7B00010,0xE7A40010,-,-,Normalize proved pointer roles and schedule; reuse loads and repeat the source finite Z negation,,,false
-generated_1E73B0,func_151BECB8,0x34,0x3C01422C,0x24150001,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
-generated_1E73B0,func_151BECB8,0x38,0x3C130000,0x3C01422C,R_MIPS_HI16:D_800CC2D0,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
-generated_1E73B0,func_151BECB8,0x3c,0x4481A000,0x3C130000,-,R_MIPS_HI16:D_800CC2D0,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
-generated_1E73B0,func_151BECB8,0x40,0x24150001,0x4481A000,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
-generated_1E73B0,func_151BECB8,0xd4,0x0000A825,0x92640127,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
-generated_1E73B0,func_151BECB8,0xd8,0x92640127,0x92260010,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
-generated_1E73B0,func_151BECB8,0xe0,0x92260010,0x0000A825,-,-,Normalize independent setup and setter schedule and closed byte-mode V0/V1 roles,,,false
 generated_1E73B0,func_151BF340,0x118,0x240D00FF,0x3C110000,-,R_MIPS_HI16:D_800D2458,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x11c,0x3C110000,0x3C120020,R_MIPS_HI16:D_800D2458,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false
 generated_1E73B0,func_151BF340,0x120,0x240800A3,0x36520004,-,-,Normalize bijective number-popup descriptor setup and closed register/scheduling choices,,,false

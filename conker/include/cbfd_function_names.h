@@ -250,4 +250,8 @@
 #define func_150B0A60 sampleOrientedOwnerEdge
 #define func_15108E10 updateProjectedCollisionPosition
 
+#define func_151BECB8 scanActorsForResourceHits
+#define func_151319C4 dispatchRecordPlaneContact
+#define func_15011D60 createTaggedResourceEffect
+
 #endif

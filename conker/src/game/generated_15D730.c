@@ -587,7 +587,6 @@ void func_151319A4(register u8 *arg0, register s32 arg1) {
 s32 func_151319C4(BounceRecord15D730 *record, void *surface, BounceResponse15D730 *response) {
     u8 result = 1;
     f32 point[3];
-    f32 contact[3];
 
     if (response->flags & 1) {
         if (response->kind != -1 && D_80089874[response->kind] != NULL &&
@@ -601,9 +600,11 @@ s32 func_151319C4(BounceRecord15D730 *record, void *surface, BounceResponse15D73
             if (func_15046C80(point, 0,
                              record->position[1] - record->extent * D_800A3844,
                              (HeightResult71820 *)((u8 *)record + 0x80))) {
+                f32 contact[3];
+
                 contact[0] = point[0];
-                contact[2] = point[2];
                 contact[1] = ((HeightResult71820 *)((u8 *)record + 0x80))->height;
+                contact[2] = point[2];
                 result = D_80089874[response->kind](record, surface, contact, response);
             }
         }
