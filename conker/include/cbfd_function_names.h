@@ -258,4 +258,6 @@
 #define func_1502FD70 updateActorSlotTimer
 #define func_15165F80 createOrientedQuadPair
 
+#define func_151951E0 initializePairedActorMotion
+
 #endif

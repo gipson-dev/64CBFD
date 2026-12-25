@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Paired actor motion initialization - 2026-12-25
+
+[Note 4184](WORKING_NOTES/4184-paired-actor-motion-20261225.md) removes 15 guard rows. The count is now 4,520 of 5,919 C functions without retail word guards (76.36%), leaving 216 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Lowest triangle, actor timer and oriented quads - 2026-12-25
 
 [Note 4183](WORKING_NOTES/4183-triangle-timer-and-oriented-quads-20261225.md) removes 48 guard rows. The count is now 4,519 of 5,919 C functions without retail word guards (76.35%), leaving 217 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

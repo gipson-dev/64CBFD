@@ -606,7 +606,6 @@ extern f32 D_800A8704;
 /* Initialize an actor and a paired actor with randomized motion. */
 void func_151951E0(u8 *actor) {
     u8 *paired;
-    u32 link;
 
     actor[0x1CA] = 0;
     func_1507CD64((struct127 *)actor, 5);
@@ -619,9 +618,9 @@ void func_151951E0(u8 *actor) {
     *(f32 *)(actor + 0x24) = 0.0f;
     paired = func_1505ED34();
     *(s32 *)(paired + 0) = 40;
+    paired[4] = actor[4];
     paired[0x125] = 255;
     paired[0x104] = 255;
-    paired[4] = actor[4];
     *(f32 *)(paired + 0x14) = *(f32 *)(actor + 0x14);
     *(f32 *)(paired + 0x18) = *(f32 *)(actor + 0x18);
     *(f32 *)(paired + 0x1C) = *(f32 *)(actor + 0x1C);
@@ -642,9 +641,8 @@ void func_151951E0(u8 *actor) {
     paired[0x6D] = actor[0x6D];
     *(u16 *)(paired + 0x76) = (u32)(((func_150ADA20() % 0x2AAAU) - D_800A8704) + (u32)*(u16 *)(paired + 0x76));
     *(f32 *)(paired + 0x40) = (*(u16 *)(actor + 0x76) + 0x4000) * 0.0054931640625f;
-    link = *(u32 *)(actor + 0xF8);
+    *(u32 *)(paired + 0xF8) = *(u32 *)(actor + 0xF8);
     *(u32 *)(paired + 0x9C) |= 0x0FFF0000;
-    *(u32 *)(paired + 0xF8) = link;
     func_150838EC(paired, *(u16 *)(actor + 0x84), 0, *(s32 *)(actor + 0x4C));
     func_150D10E4(actor, 0);
     func_150D10E4(paired, 1);
