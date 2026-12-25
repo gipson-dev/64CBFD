@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Height effect dispatch slots 1, 4 and 5 - 2026-12-25
+
+[Note 4172](WORKING_NOTES/4172-height-effect-slots-1-4-5-20261225.md) removes 19 guard rows. The count is now 4,490 of 5,919 C functions without retail word guards (75.86%), leaving 246 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Triple particles, view quads, player registration and motion samples - 2026-12-25
 
 [Note 4171](WORKING_NOTES/4171-particle-quad-registration-and-motion-ring-20261225.md) removes 39 guard rows. The count is now 4,487 of 5,919 C functions without retail word guards (75.81%), leaving 249 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

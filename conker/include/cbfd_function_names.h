@@ -214,4 +214,8 @@
 #define func_151D8868 registerPlayerEffect
 #define func_150D8E4C advanceMotionSampleRing
 
+#define func_151A9AA4 probeHeightEffectSlot1
+#define func_151A9DC0 probeHeightEffectSlot4
+#define func_151A9EC0 probeHeightEffectSlot5
+
 #endif
