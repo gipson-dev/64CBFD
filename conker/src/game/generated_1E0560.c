@@ -393,13 +393,12 @@ s32 func_151B3CF0(u8 *actor) {
 }
 
 s32 func_151B3F28(u8 *actor, f32 *output, u8 enabled) {
-    OwnerPositionLink3F28 *link;
     s32 result;
-    f32 y;
 
     result = 1;
     if (enabled) {
-        link = (OwnerPositionLink3F28 *)(actor + 0x150);
+        OwnerPositionLink3F28 *link = (OwnerPositionLink3F28 *)(actor + 0x150);
+        /* Enabled links must point to a live record with the saved epoch. */
         if (*(s32 *)link->actor != 0 && link->epoch == link->actor[0x3B]) {
             output[0] = *(f32 *)(link->actor + 0x14);
             output[1] = *(f32 *)(link->actor + 0x18);
@@ -411,9 +410,8 @@ s32 func_151B3F28(u8 *actor, f32 *output, u8 enabled) {
         }
     } else {
         output[0] = 0.0f;
-        y = D_800AA3AC;
+        output[1] = D_800AA3AC;
         output[2] = 0.0f;
-        output[1] = y;
         actor[0x10] &= ~8;
     }
     return result;

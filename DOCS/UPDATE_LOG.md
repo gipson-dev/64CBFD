@@ -1,5 +1,9 @@
 # Update Log
 
+## Link event callbacks and linked-owner position - 2026-12-25
+
+[Note 4199](WORKING_NOTES/4199-link-events-and-owner-position-20261225.md) removes 46 guard rows. The count is now 4,542 of 5,919 C functions without retail word guards (76.74%), leaving 194 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Actor slot selection and scene view rendering - 2026-12-25
 
 [Note 4198](WORKING_NOTES/4198-actor-selection-and-scene-view-20261225.md) removes 30 guard rows. The count is now 4,539 of 5,919 C functions without retail word guards (76.69%), leaving 197 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

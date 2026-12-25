@@ -293,4 +293,8 @@
 #define func_1508C9CC selectNextEligibleActorSlot
 #define func_1510FEA0 renderSceneView
 
+#define func_151419D0 handleEmbeddedLinkEvent
+#define func_151D2E5C handleRecordLinkEvent
+#define func_151B3F28 readLinkedOwnerPosition
+
 #endif
