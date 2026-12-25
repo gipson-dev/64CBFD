@@ -1,4 +1,4 @@
-"""Verify the radial callback's sequenced draws and sole multiply correction."""
+"""Verify the radial callback's sequenced draws and direct IDO match."""
 import csv
 from pathlib import Path
 import struct
@@ -21,10 +21,7 @@ def verify(tmp):
     start = source.index('void ' + NAME + '(u8 *owner,')
     body = source[start:source.index('\n}', start)+2] + '\n'
     with (GAME / 'retail_word_patches.us.csv').open() as manifest:
-        patch, = [r for r in csv.DictReader(manifest) if r['function'] == NAME]
-    assert int(patch['offset'], 0) == 0x44
-    assert patch['expected_relocations'] == patch['replacement_relocations'] == '-'
-    assert patch['omit'] == 'false' and not patch['insert_after']
+        assert all(row['function'] != NAME for row in csv.DictReader(manifest))
     obj, _ = compile_owner(ROOT, tmp, source, 'radial')
     text, symbols, refs = parse_object(obj)
     i = symbols[NAME]['value']
@@ -41,10 +38,7 @@ def verify(tmp):
         return elf[offset:offset+size]
 
     radial.normalized = list(struct.unpack('>46I', slot(radial.ENTRY, 184)))
-    assert radial.normalized == radial.truth
-    assert [j for j in range(46) if radial.raw[j] != radial.truth[j]] == [17]
-    assert radial.raw[17] == int(patch['expected'], 0) == 0x46002182
-    assert radial.truth[17] == int(patch['replacement'], 0) == 0x46040182
+    assert radial.raw == radial.normalized == radial.truth
 
     radial.r, radial.w = ROOT, tmp
     radial.table = slot(radial.TABLE, 260)
@@ -59,11 +53,12 @@ def verify(tmp):
     test.test_02_actual_math_helpers_aliases_all_angles_and_fired_faults()
     test.test_04_actual_callback_selector_and_stack_outputs()
     print(test.receipt, flush=True)
+    body = f'#include "{GAME / "include/cbfd_function_names.h"}"\n' + body
     for opt in ('-O0', '-O2', '-O3'):
         assert radial.native('current', body, opt) == 0
     for key, old, new in [('angle', '0xFF', '0x7F'), ('scale', 'state[8]', 'state[7]'),
                           ('origin', 'state[4]', 'state[5]'), ('height', '*out1 = state[7]', '*out1 = state[6]')]:
-        assert body.count(old) == 1
+        assert body.count(old) == (2 if key in ('angle', 'scale') else 1)
         assert radial.native(key, body.replace(old, new), '-O2') == 23
     reversed_draws = body.replace('s32 code = func_150ADA20();\n    draw = func_150ADA68();',
                                   'draw = func_150ADA68();\n    s32 code = func_150ADA20();')

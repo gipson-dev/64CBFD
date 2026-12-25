@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Radial position callback without a multiply guard - 2026-12-24
+
+[Note 4156](WORKING_NOTES/4156-radial-draws-20261224.md) removes one guard row. The count is now 4,438 of 5,919 C functions without retail word guards (74.98%), leaving 2 to reach 75%. The US ROM matches.
+
 ## Ground explosion draw order - 2026-12-24
 
 [Note 4155](WORKING_NOTES/4155-ground-explosion-draws-20261224.md) removes 4 guard rows. The count is now 4,437 of 5,919 C functions without retail word guards (74.96%), leaving 3 to reach 75%. The US ROM matches.

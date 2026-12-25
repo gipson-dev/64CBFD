@@ -148,4 +148,6 @@
 
 #define func_15103E40 emitGroundExplosionEffects
 
+#define func_151A8F6C sampleOwnerRadialPosition
+
 #endif
