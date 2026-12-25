@@ -566,22 +566,18 @@ s32 func_150198FC(Gfx *commands) {
     return func_15096934((s32)commands);
 }
 
-// Matched with guarded frame-size and viewport-address register normalization.
-s32 func_15019BB8(Gfx *arg0, s32 arg1) {
-    s32 temp_v0;
-    s16 sp2A;
-
-    sp2A = arg1;
-    gSPViewport(arg0++, (D_800BE628 + (arg1 * 0x180) + (D_800BE9C0 * 0x10) + 0x40));
-    temp_v0 = func_1501A490(arg0, sp2A, 0, 0, 0, 0);
-    temp_v0 = func_1517F4D8(temp_v0, arg1);
-    temp_v0 = func_1517F3A0(temp_v0, arg1);
-    temp_v0 = (s32)func_15180580((Gfx *)temp_v0, arg1);
-    if (((D_800D18A0 & (1 << arg1)) != 0) || ((D_800D18A2 & (1 << arg1)) != 0)) {
-        temp_v0 = (s32)func_1507DB6C((Gfx *)temp_v0, arg1);
+/* Append both selector-4 rows after the optional per-view draw pass. */
+s32 func_15019BB8(Gfx *commands, s32 view) {
+    gSPViewport(commands++, (0x40 + D_800BE628 + (view * 0x180) + (D_800BE9C0 * 0x10)));
+    commands = (Gfx *)func_1501A490((s32)commands, (s16)view, 0, 0, 0, 0);
+    commands = (Gfx *)func_1517F4D8((s32)commands, view);
+    commands = (Gfx *)func_1517F3A0((s32)commands, view);
+    commands = func_15180580(commands, view);
+    if (((D_800D18A0 & (1 << view)) != 0) || ((D_800D18A2 & (1 << view)) != 0)) {
+        commands = func_1507DB6C(commands, view);
     }
-    temp_v0 = func_151674F8((void *)temp_v0, 4, sp2A, 0);
-    return (s32)func_151674F8((void *)temp_v0, 4, sp2A, 1);
+    commands = func_151674F8(commands, 4, (s16)view, 0);
+    return (s32)func_151674F8(commands, 4, (s16)view, 1);
 }
 
 /* Set up a view's overlay matrices and append the category/mode-5 passes. */

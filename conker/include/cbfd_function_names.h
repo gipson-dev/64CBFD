@@ -115,4 +115,7 @@
 #define func_1517E134 unlinkAndFreeDepthSampleRecord
 #define func_15022398 restoreGroupRecordActor
 
+#define func_15019BB8 appendViewOverlayPasses
+#define func_15122980 updateCameraHeadingBlend
+
 #endif

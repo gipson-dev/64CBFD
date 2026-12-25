@@ -1,5 +1,9 @@
 # Working Notes
 
+## Viewport passes and camera heading blend - 2026-12-24
+
+[Note 4145](WORKING_NOTES/4145-viewport-and-camera-heading-20261224.md) removes 19 guards. The count is now 4,417 of 5,919 C functions without retail word guards (74.62%), leaving 23 to reach 75%. The US ROM matches.
+
 ## Depth sample removal and group actor restoration - 2026-12-24
 
 [Note 4144](WORKING_NOTES/4144-depth-list-and-group-actor-20261224.md) removes 101 guards. The count is now 4,415 of 5,919 C functions without retail word guards (74.59%), leaving 25 to reach 75%. The US ROM matches.
