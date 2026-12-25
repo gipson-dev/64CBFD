@@ -348,15 +348,15 @@ void func_151717FC(u8 *actor, f32 halfWidth, f32 halfDepth, f32 offsetX,
 }
 
 /* Emit randomized radial particles using the staged palette-zero color.
- * Nonzero palette selectors would read beyond the original three-byte object.
- * Guards normalize only eight closed initialization temporary-register words. */
+ * Nonzero palette selectors would read beyond the original three-byte object. */
 void func_151718F0(f32 x, f32 y, f32 z, f32 radius, s32 lifetime,
                   f32 spread, s32 palette, s32 count, u8 flags, s32 context) {
-    u8 *color;
+    s16 height;
     f32 sine;
     f32 cosine;
     f32 positionZ;
     f32 delay;
+    s32 colorOffset;
     f32 baseLifetime;
     s32 phase;
     s32 index;
@@ -368,7 +368,6 @@ void func_151718F0(f32 x, f32 y, f32 z, f32 radius, s32 lifetime,
     s32 fixedZ;
     s32 tail;
     s32 step;
-    s16 height;
     u32 draw;
     RingColors19E040 colors;
 
@@ -377,10 +376,10 @@ void func_151718F0(f32 x, f32 y, f32 z, f32 radius, s32 lifetime,
         phase = 0;
         index = 0;
         if (count > 0) {
-            step = 0xFFFF / count;
             height = (s16)(s32)y;
+            colorOffset = palette * 3;
+            step = 0xFFFF / count;
             baseLifetime = (f32)lifetime;
-            color = colors.values + palette * 3;
             do {
                 angle = (phase >> 8) & 255;
                 sine = func_15048A40(angle);
@@ -395,7 +394,8 @@ void func_151718F0(f32 x, f32 y, f32 z, f32 radius, s32 lifetime,
                 tail = func_150ADA20();
                 fixedX = (s32)(200.0f * sine);
                 func_1516D4E8((s16)(s32)(radius * sine + x), height, (s16)(s32)positionZ,
-                    0xD, 0, color[0], color[1], color[2], 0, 0, 0, 0, 2,
+                    0xD, 0, colors.values[colorOffset], colors.values[colorOffset + 1],
+                    colors.values[colorOffset + 2], 0, 0, 0, 0, 2,
                     (fixedX >> 8) & 255, fixedX & 255, zHigh, zLow, 0, 0, 5, 0, 0, 0,
                     (s16)extent, (s16)extent, (tail & 15) + 10, (s32)delay,
                     0, 0, flags, context);

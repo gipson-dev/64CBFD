@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Randomized particle ring - 2026-12-24
+
+[Note 4148](WORKING_NOTES/4148-randomized-particle-ring-20261224.md) removes 193 guard rows. The count is now 4,423 of 5,919 C functions without retail word guards (74.73%), leaving 17 to reach 75%. The US ROM matches.
+
 ## Sequence heading in degrees - 2026-12-24
 
 [Note 4147](WORKING_NOTES/4147-sequence-heading-degrees-20261224.md) removes 8 guards. The count is now 4,422 of 5,919 C functions without retail word guards (74.71%), leaving 18 to reach 75%. The US ROM matches.

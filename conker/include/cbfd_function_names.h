@@ -125,4 +125,6 @@
 
 #define func_1501FE68 writeSequenceHeadingDegrees
 
+#define func_151718F0 emitRandomizedParticleRing
+
 #endif
