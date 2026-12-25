@@ -1,5 +1,9 @@
 # Working Notes
 
+## Timed resource update and release - 2026-12-25
+
+[Note 4191](WORKING_NOTES/4191-timed-resource-20261225.md) removes 2 guard rows. The count is now 4,530 of 5,919 C functions without retail word guards (76.53%), leaving 206 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Horizontal camera offset and delayed restore - 2026-12-25
 
 [Note 4190](WORKING_NOTES/4190-horizontal-camera-offset-20261225.md) removes 41 guard rows. The count is now 4,529 of 5,919 C functions without retail word guards (76.52%), leaving 207 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

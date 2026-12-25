@@ -28,7 +28,7 @@ extern f32 D_800A4A84, D_800A4A88, D_800A4A8C, D_800A4A90, D_800A4A94;
 
 /* Generated placeholder declarations. */
 s32 func_1513B5E0(EffectDescriptor1513BAE8 *descriptor, u8 mode, s32 extraSize, u8 priority, s32 context);
-void func_1513B798(u8 *arg0);
+void func_1513B798(u8 *resource);
 Gfx *func_1513B83C(Gfx *displayList, u8 *resource, s16 view);
 s32 func_1513BAE8(void);
 s32 func_1513BBFC(u8 *resource, s16 view);
@@ -84,26 +84,28 @@ s32 func_1513B5E0(EffectDescriptor1513BAE8 *descriptor, u8 mode, s32 extraSize, 
     func_1510CE60(end, 0, 1, 62, 0);
     return (s32)(u32)created;
 }
-void func_1513B798(u8 *arg0) {
-    s32 remove = 0;
-    s8 callbackIndex;
 
-    if ((arg0[0x10] & 1) != 0) {
-        *(s16 *)(arg0 + 0x14) -= D_800BE9E4;
-        if (*(s16 *)(arg0 + 0x14) < 0) {
-            remove = 1;
+/* Release the resource on timer expiration or a zero update result. */
+void func_1513B798(u8 *resource) {
+    s32 callbackIndex;
+    u8 shouldRelease = 0;
+
+    if ((resource[0x10] & 1) != 0) {
+        *(s16 *)(resource + 0x14) -= D_800BE9E4;
+        if (*(s16 *)(resource + 0x14) < 0) {
+            shouldRelease = 1;
         }
     }
 
-    if (remove == 0) {
-        callbackIndex = *(s8 *)(arg0 + 0x11);
-        if ((callbackIndex != -1) && (D_80089C18[callbackIndex](arg0) == 0)) {
-            remove = 1;
+    if (!shouldRelease) {
+        callbackIndex = *(s8 *)(resource + 0x11);
+        if ((callbackIndex != -1) && (D_80089C18[callbackIndex](resource) == 0)) {
+            shouldRelease = 1;
         }
     }
 
-    if (remove != 0) {
-        func_1516972C((struct102 *)arg0);
+    if (shouldRelease) {
+        func_1516972C((struct102 *)resource);
     }
 }
 /* Submit the resource's three graphics commands after per-view filtering. */

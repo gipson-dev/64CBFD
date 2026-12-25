@@ -275,4 +275,6 @@
 
 #define func_1512B730 updateHorizontalCameraOffset
 
+#define func_1513B798 updateTimedResource
+
 #endif
