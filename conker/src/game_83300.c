@@ -3975,7 +3975,6 @@ void func_15188AD0(s32);
 /* Release an actor's slot and owned resources before returning it to the pool.
  * These untyped areas of struct127 hold 32-bit pointers in the guest layout. */
 void func_15060F28(struct127 *actor, s32 reason) {
-    struct129 *record;
     void *resource;
     struct126 *data;
     u8 i;
@@ -3995,7 +3994,8 @@ void func_15060F28(struct127 *actor, s32 reason) {
     if (actor->unk13F != 0xFF) {
         if (reason != 2) {
             if (actor->unk144 != 0) {
-                record = actor->unk144;
+                struct129 *record = actor->unk144;
+
                 if (record->unk0 & 0x20) {
                     record->unk2 = 1;
                     D_800D210C[actor->unk13F] = 0;

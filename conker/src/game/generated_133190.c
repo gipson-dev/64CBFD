@@ -560,7 +560,6 @@ void *func_15107700(struct127 *actor, s16 heading, s16 pitch, s16 duration,
     MapTrailPacket packet;
     TrailTrace15107700 trace;
     struct17 origin;
-    s32 enabled;
 
     if (actor->unk1D4 == NULL) return NULL;
     link.actor = actor;
@@ -569,17 +568,20 @@ void *func_15107700(struct127 *actor, s16 heading, s16 pitch, s16 duration,
     link.pitch = pitch;
     if (duration == -1) packet.duration = 300;
     else packet.duration = duration;
-    enabled = duration == -1 ? 0 : 1;
-    packet.enabled = enabled;
-    packet.flag = 0;
-    packet.pieces = kind;
-    packet.width = speed;
-    packet.spread = size;
-    packet.minimum = mode;
-    packet.maximum = count;
-    /* Character aggregates retain the unaligned four-byte component copy. */
-    *(TrailColor15107700 *)&packet.red = *(TrailColor15107700 *)color;
-    packet.state = 2;
+    {
+        s32 enabled = duration == -1 ? 0 : 1;
+
+        packet.enabled = enabled;
+        packet.flag = 0;
+        packet.pieces = kind;
+        packet.width = speed;
+        packet.spread = size;
+        packet.minimum = mode;
+        packet.maximum = count;
+        /* Character aggregates retain the unaligned four-byte component copy. */
+        *(TrailColor15107700 *)&packet.red = *(TrailColor15107700 *)color;
+        packet.state = 2;
+    }
     func_15107A20(actor, heading, pitch, (vertex *)&packet.points[0], &origin);
     func_15081690(actor, packet.points[0].x, packet.points[0].y, packet.points[0].z,
                   packet.points[0].x - origin.unk0,

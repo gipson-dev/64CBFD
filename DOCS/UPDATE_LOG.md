@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor release and collision trail construction - 2026-12-25
+
+[Note 4179](WORKING_NOTES/4179-actor-release-and-collision-trail-20261225.md) removes 49 guard rows. The count is now 4,510 of 5,919 C functions without retail word guards (76.20%), leaving 226 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Matrix translation without scheduling guards - 2026-12-25
 
 [Note 4178](WORKING_NOTES/4178-matrix-translation-20261225.md) removes 34 guard rows. The count is now 4,508 of 5,919 C functions without retail word guards (76.16%), leaving 228 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

@@ -242,4 +242,7 @@
 
 #define func_15142314 readMatrixTranslation
 
+#define func_15060F28 releaseActorAndResources
+#define func_15107700 createActorLinkedCollisionTrail
+
 #endif
