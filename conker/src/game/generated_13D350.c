@@ -69,7 +69,6 @@ Gfx *func_1510FEA0(Gfx *dl, s32 scene) {
     f32 pitch, yaw, roll;
     ViewOffset13D350 *offset;
     f32 x, y, z;
-    Player13D350 *player;
     s32 limit;
 
     /* Clear the two banks of four RGB triplets, leaving their padding untouched. */
@@ -105,20 +104,19 @@ Gfx *func_1510FEA0(Gfx *dl, s32 scene) {
 
     view = D_80082FA4;
     offset = &D_800DCDE0[view];
-    player = &((Player13D350 *)D_800DBFF0)[view];
     /* Pitch and roll wrap at 180 degrees. Yaw wraps at 360. */
-    pitch = 360.0f - (offset->pitch + player->pitch);
+    pitch = 360.0f - (offset->pitch + ((Player13D350 *)D_800DBFF0 + view)->pitch);
     while (pitch < -180.0f) pitch += 360.0f;
     while (pitch >= 180.0f) pitch -= 360.0f;
-    yaw = 360.0f - (offset->yaw + player->yaw);
+    yaw = 360.0f - (offset->yaw + ((Player13D350 *)D_800DBFF0 + view)->yaw);
     while (yaw < 0.0f) yaw += 360.0f;
     while (yaw >= 360.0f) yaw -= 360.0f;
-    roll = offset->roll + player->roll;
+    roll = offset->roll + ((Player13D350 *)D_800DBFF0 + view)->roll;
     while (roll < -180.0f) roll += 360.0f;
     while (roll >= 180.0f) roll -= 360.0f;
-    x = player->x;
-    y = player->y;
-    z = player->z;
+    x = ((Player13D350 *)D_800DBFF0 + view)->x;
+    y = ((Player13D350 *)D_800DBFF0 + view)->y;
+    z = ((Player13D350 *)D_800DBFF0 + view)->z;
     if (D_800C3682) {
         return func_15110544(dl, D_800BE628[view].left,
             D_800BE628[view].top, D_800BE628[view].right - 1.0f,

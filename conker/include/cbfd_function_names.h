@@ -290,4 +290,7 @@
 
 #define func_15156190 createTaperedResource
 
+#define func_1508C9CC selectNextEligibleActorSlot
+#define func_1510FEA0 renderSceneView
+
 #endif

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor slot selection and scene view rendering - 2026-12-25
+
+[Note 4198](WORKING_NOTES/4198-actor-selection-and-scene-view-20261225.md) removes 30 guard rows. The count is now 4,539 of 5,919 C functions without retail word guards (76.69%), leaving 197 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Tapered resource constructor - 2026-12-25
 
 [Note 4197](WORKING_NOTES/4197-tapered-resource-20261225.md) removes 50 guard rows. The count is now 4,537 of 5,919 C functions without retail word guards (76.65%), leaving 199 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
