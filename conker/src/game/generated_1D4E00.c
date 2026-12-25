@@ -497,7 +497,6 @@ f32 func_15144598(struct134 *);
 u8 *func_151A8B20(void *request, s16 lifetime, s32 extraBytes, u8 channel, s32 context) {
     u8 *created;
     SpawnPayload151A8B20 payload;
-    f32 x, z;
     SpawnPayload151A8B20 *state;
 
     memcpy(&payload, request, 0x28);
@@ -513,15 +512,19 @@ u8 *func_151A8B20(void *request, s16 lifetime, s32 extraBytes, u8 channel, s32 c
         state = (SpawnPayload151A8B20 *)(created + 0x28);
         memcpy(state, &payload, 0x58);
         if (state->request.kind & 4) {
-            if ((state->request.kind & 2) && state->request.owner != 0) {
-                x = ((s16 *)state->request.owner)[0];
-                z = ((s16 *)state->request.owner)[2];
-            } else {
-                x = state->request.zero[0];
-                z = state->request.zero[2];
+            {
+                f32 z;
+                f32 x;
+                if ((state->request.kind & 2) && state->request.owner != 0) {
+                    x = ((s16 *)state->request.owner)[0];
+                    z = ((s16 *)state->request.owner)[2];
+                } else {
+                    x = state->request.zero[0];
+                    z = state->request.zero[2];
+                }
+                func_1510F800(0);
+                state->spatial = (s32)func_1510FD20((s32)x, (s32)z);
             }
-            func_1510F800(0);
-            state->spatial = (s32)func_1510FD20((s32)x, (s32)z);
         } else state->spatial = 0;
         if ((state->request.kind & 2) && state->request.owner != 0) {
             state->scale = func_15144598((struct134 *)state->request.owner);

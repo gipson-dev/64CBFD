@@ -91,10 +91,14 @@ typedef struct {
 /* Scroll the active vertex bank and select the texture for script preset 37.
  * Mode 1 stops on the original T coordinate modulo one texture repeat. */
 void func_150C4E9C(ScrollRecord150C4E9C *record) {
-    s32 resource, extent;
-    u32 address, palette;
+    s32 resource;
+    s32 extent;
+    u32 address;
+    u32 palette;
     ScrollState150C4E9C *state;
-    s32 mode, current, origin, i;
+    s32 mode;
+    s32 origin;
+    s32 i;
 
     mode = record->flags & 3;
     if (!record->state) {
@@ -122,18 +126,21 @@ void func_150C4E9C(ScrollRecord150C4E9C *record) {
             state->speed = 300.0f;
         }
     } else if (mode == 1) {
-        if (state->speed > 100.0f) {
-            state->speed -= 25.0f * D_800BE9E4;
-        } else {
-            state->speed = 100.0f;
-            current = record->bank[D_800BE9C0][0].v.tc[1] % 1024;
-            while (current < 0) current += 1024;
-            origin = state->origin % 1024;
-            while (origin < 0) origin += 1024;
-            if (current >= origin && current - state->speed <= origin) {
-                state->speed = current - origin;
-                record->flags &= ~3;
-                record->flags |= 3;
+        {
+            s32 current;
+            if (state->speed > 100.0f) {
+                state->speed -= 25.0f * D_800BE9E4;
+            } else {
+                state->speed = 100.0f;
+                current = record->bank[D_800BE9C0][0].v.tc[1] % 1024;
+                while (current < 0) current += 1024;
+                origin = state->origin % 1024;
+                while (origin < 0) origin += 1024;
+                if (current >= origin && current - state->speed <= origin) {
+                    state->speed = current - origin;
+                    record->flags &= ~3;
+                    record->flags |= 3;
+                }
             }
         }
     }

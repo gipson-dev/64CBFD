@@ -229,4 +229,9 @@
 #define func_15013778 spawnColumnEffect
 #define func_150D1530 updateSpeedCamera
 
+#define func_150C4E9C updatePresetTextureScroll
+#define func_15143E94 submitGatedPlayerPacket
+#define func_151A8B20 allocateSpatialEffect
+#define func_150D6CC4 integrateLinkedOwnerVelocity
+
 #endif

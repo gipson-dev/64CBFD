@@ -9880,17 +9880,6 @@ game_16EE20,func_15143D18,0x5C,0x0066082A,0x00A6082A,-,-,Normalize range clamp t
 game_16EE20,func_15143D18,0x64,0x8E180000,0x8E190000,-,-,Normalize range clamp temporary register allocation,,,false
 game_16EE20,func_15143D18,0x6C,0x8E180000,0x8E190000,-,-,Normalize range clamp temporary register allocation,,,false
 game_16EE20,func_15143D18,0x70,0x00F8082A,0x00F9082A,-,-,Normalize range clamp temporary register allocation,,,false
-game_16EE20,func_15143E94,0x20,0x3C120000,0xA3A00037,R_MIPS_HI16:D_80082FA0,-,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x24,0x8E520000,0x3C120000,R_MIPS_LO16:D_80082FA0,R_MIPS_HI16:D_80082FA0,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x28,0xA3A00037,0x8E520000,-,R_MIPS_LO16:D_80082FA0,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x30,0x26520001,0x00001025,-,-,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x34,0x00127600,0x26520001,-,-,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x38,0x000E9603,0x00127600,-,-,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x3C,0x1A400013,0x000E9603,-,-,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x40,0x00001025,0x1A400012,-,-,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x44,0x3C030000,0x2404032C,R_MIPS_HI16:D_800CC2D0,-,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x48,0x24630000,0x3C030000,R_MIPS_LO16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Normalize actor gated packet opening initialization schedule,,,false
-game_16EE20,func_15143E94,0x4C,0x2404032C,0x24630000,-,R_MIPS_LO16:D_800CC2D0,Normalize actor gated packet opening initialization schedule,,,false
 game_16EE20,func_1514401C,0x20,0x8CA90000,0x8CB90000,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
 game_16EE20,func_1514401C,0x2C,0x012A0019,0x032A0019,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
 game_16EE20,func_1514401C,0x48,0x0002CC00,0x00024400,-,-,Normalize cursor updater closed temporary register allocation and commutative add order,,,false
@@ -27914,13 +27903,6 @@ generated_1F3780,func_151C7038,0xF8,0x46004224,0x460052A4,-,-,Normalize effect i
 generated_1F3780,func_151C7038,0x110,0x440A4000,0x440A5000,-,-,Normalize effect intensity floating conversion register roles and constant schedule,,,false
 generated_1F3780,func_151C7038,0x128,0x440A4000,0x440A5000,-,-,Normalize effect intensity floating conversion register roles and constant schedule,,,false
 generated_1F3780,func_151C7038,0x140,0x24020001,0x00000000,-,-,Normalize effect intensity return schedule,,,false
-generated_1028F0,func_150D6CC4,0x50,0x8FA60040,0x3C030000,-,R_MIPS_HI16:D_800BE9A4,Normalize owner velocity address and vector-copy schedule,,,false
-generated_1028F0,func_150D6CC4,0x54,0x8FA2001C,0x24630000,-,R_MIPS_LO16:D_800BE9A4,Normalize owner velocity address and vector-copy schedule,,,false
-generated_1028F0,func_150D6CC4,0x58,0x27B9002C,0x8FA2001C,-,-,Normalize owner velocity address and vector-copy schedule,,,false
-generated_1028F0,func_150D6CC4,0x5C,0x24C40058,0x8FA60040,-,-,Normalize owner velocity address and vector-copy schedule,,,false
-generated_1028F0,func_150D6CC4,0x60,0x8C810000,0x24C40058,-,-,Normalize owner velocity address and vector-copy schedule,,,false
-generated_1028F0,func_150D6CC4,0x64,0x3C030000,0x8C810000,R_MIPS_HI16:D_800BE9A4,-,Normalize owner velocity address and vector-copy schedule,,,false
-generated_1028F0,func_150D6CC4,0x68,0x24630000,0x27B9002C,R_MIPS_LO16:D_800BE9A4,-,Normalize owner velocity address and vector-copy schedule,,,false
 generated_77760,func_1504A2B0,0x3c,0x44025000,0x44045000,-,-,Normalize exponential series register allocation and constant scheduling,,,false
 generated_77760,func_1504A2B0,0x44,0x28410401,0x28810401,-,-,Normalize exponential series register allocation and constant scheduling,,,false
 generated_77760,func_1504A2B0,0x4c,0x00401825,0x00801025,-,-,Normalize exponential series register allocation and constant scheduling,,,false
@@ -28843,12 +28825,6 @@ generated_1D4E00,func_151A9390,0x168,0xAFA80040,0xAFA80044,-,-,Normalize templat
 generated_1D4E00,func_151A9390,0x16C,0x8FA80040,0x8FA80044,-,-,Normalize template effect temporary stack allocation,,,false
 generated_1D4E00,func_151A9390,0x170,0x8FA3003C,0x8FA30040,-,-,Normalize template effect temporary stack allocation,,,false
 generated_1D4E00,func_151A9390,0x174,0x8FA40038,0x8FA4003C,-,-,Normalize template effect temporary stack allocation,,,false
-generated_1D4E00,func_151A8B20,0xB8,0x1040003E,0x1040003F,-,-,Restore spawn allocator spatial-store schedule and independent float temporary,,,false
-generated_1D4E00,func_151A8B20,0xE4,0x1140001F,0x11400020,-,-,Restore spawn allocator spatial-store schedule and independent float temporary,,,false
-generated_1D4E00,func_151A8B20,0x12C,0xE7A00048,0xE7A00040,-,-,Restore spawn allocator spatial-store schedule and independent float temporary,,,false
-generated_1D4E00,func_151A8B20,0x138,0xC7A00048,0xC7A00040,-,-,Restore spawn allocator spatial-store schedule and independent float temporary,,,false
-generated_1D4E00,func_151A8B20,0x15C,0x10000002,0xACE20050,-,-,Restore spawn allocator spatial-store schedule and independent float temporary,,,false
-generated_1D4E00,func_151A8B20,0x160,0xACE20050,0x10000003,-,-,Restore spawn allocator spatial-store schedule and independent float temporary,0x90F80000,,false
 generated_1D4E00,func_151A87F8,0x74,0x01273021,0x00E93021,-,-,"Normalize attached-direction local homes, return-constant schedule and commutative matrix address",,,false
 generated_1D4E00,func_151A87F8,0x98,0x27AF005C,0x27AF0078,-,-,"Normalize attached-direction local homes, return-constant schedule and commutative matrix address",,,false
 generated_1D4E00,func_151A87F8,0x120,0x8FA4005C,0x8FA40078,-,-,"Normalize attached-direction local homes, return-constant schedule and commutative matrix address",,,false
@@ -56155,14 +56131,6 @@ generated_176A00,func_1514A6A0,0x194,0x46107102,0x460A6300,-,-,Schedule independ
 generated_176A00,func_1514A6A0,0x198,0x46081080,0x46047380,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
 generated_176A00,func_1514A6A0,0x19C,0x460A6300,0xE7B40068,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
 generated_176A00,func_1514A6A0,0x1A0,0x46047380,0xE7B60064,-,-,Schedule independent f20 and f22 stack saves after the short segment adjustment,,,false
-generated_F21D0,func_150C4E9C,0x0C0,0x1000005E,0x1000005F,-,-,Adjust branch over inserted comparison NOP,,,false
-generated_F21D0,func_150C4E9C,0x110,0x1000004A,0x1000004B,-,-,Adjust branch over inserted comparison NOP,,,false
-generated_F21D0,func_150C4E9C,0x118,0x10000048,0x10000049,-,-,Adjust branch over inserted comparison NOP,,,false
-generated_F21D0,func_150C4E9C,0x124,0x14610045,0x14610046,-,-,Adjust branch over inserted comparison NOP,,,false
-generated_F21D0,func_150C4E9C,0x130,0xC5000008,0x3C050000,-,R_MIPS_HI16:D_800BE9C0,Schedule independent texture scroll address loads and comparison,,,false
-generated_F21D0,func_150C4E9C,0x134,0x3C050000,0xC5000008,R_MIPS_HI16:D_800BE9C0,-,Schedule independent texture scroll address loads and comparison,,,false
-generated_F21D0,func_150C4E9C,0x13C,0x4600103C,0x3C0B0000,-,R_MIPS_HI16:D_800BE9E4,Schedule independent texture scroll address loads and comparison,,,false
-generated_F21D0,func_150C4E9C,0x140,0x3C0B0000,0x4600103C,R_MIPS_HI16:D_800BE9E4,-,Schedule independent texture scroll address loads and comparison,0x00000000,,false
 generated_3C740,func_1500F40C,0x17C,0xE7AE0044,0xE7A00030,-,-,Schedule independent position stores before velocity stores,,,false
 generated_3C740,func_1500F40C,0x180,0xE7AC003C,0xE7A20038,-,-,Schedule independent position stores before velocity stores,,,false
 generated_3C740,func_1500F40C,0x184,0xE7A00030,0xE7AE0044,-,-,Schedule independent position stores before velocity stores,,,false
