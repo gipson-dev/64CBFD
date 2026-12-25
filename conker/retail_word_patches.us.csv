@@ -41383,10 +41383,6 @@ generated_3FC60,func_150127B0,0x468,0x01761821,0x01B61821,-,-,"Derive closed ver
 generated_3FC60,func_150127B0,0x46c,0x906C0000,0x906F0000,-,-,"Derive closed vertex-color register roles, address hoists and independent scheduling from complete C",,,false
 generated_3FC60,func_150127B0,0x470,0x2610000C,0x26520004,-,-,"Derive closed vertex-color register roles, address hoists and independent scheduling from complete C",,,false
 generated_3FC60,func_150127B0,0x474,0x02AC082A,0x02AF082A,-,-,"Derive closed vertex-color register roles, address hoists and independent scheduling from complete C",,,false
-game_40490,func_15013DE8,0x4c,0xa7a80050,0xa7a90052,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
-game_40490,func_15013DE8,0x50,0xa7a90052,0xa7a80050,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
-game_40490,func_15013DE8,0x15c,0xe7aa0040,0xe7b20048,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
-game_40490,func_15013DE8,0x160,0xe7b20048,0xe7aa0040,-,-,Reorder two independent non-overlapping private-frame stores derived from semantic C,,,false
 game_40490,func_150142EC,0xd0,0x8e020020,0x8e030020,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
 game_40490,func_150142EC,0xd4,0x304effff,0x306effff,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
 game_40490,func_150142EC,0xdc,0x27c02,0x37c02,-,-,Normalize one closed second-packed-word scratch role and its two source-derived consumers,,,false
@@ -91055,22 +91051,6 @@ generated_100810,func_150D3360,0x594,0xE7AE00B8,0xA3A00102,-,-,Preserve linked b
 generated_100810,func_150D3360,0x598,0xE7AE00B4,0xA3A00103,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x59C,0xE7A200BC,0xA3A00104,-,-,Preserve linked billboard float register and independent store scheduling,,,false
 generated_100810,func_150D3360,0x5A0,0xE7A200C0,0xA3A90105,-,-,Preserve linked billboard float register and independent store scheduling,,,false
-generated_100810,func_150D3A68,0x044,0x10000143,0x10000144,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x054,0x59200137,0x59200138,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x100,0x10000114,0x10000115,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2B0,0x820D002E,0x8FA80084,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2B4,0x8FB80034,0x820D002E,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2B8,0x8FAF0080,0x8FB80034,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2BC,0x000D7080,0x8FAF0080,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2C0,0x8F010000,0x000D7080,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2C4,0x01CD7021,0x8F010000,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2C8,0x000E7080,0x01CD7021,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x2CC,0x8FA80084,0x000E7080,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x364,0x50600073,0x50600074,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x460,0x1440001E,0x1440001F,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x488,0x10450029,0x1045002A,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x4D4,0x10000016,0x8FA80084,-,-,Restore trail link reload schedule and shared width update delay slot,,,false
-generated_100810,func_150D3A68,0x4D8,0x8FA80084,0x10000017,-,-,Restore trail link reload schedule and shared width update delay slot,0xC5000014,-,false
 generated_100810,func_150D4D58,0x0FC,0x240F0007,0x24190007,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x10C,0x240EFFFF,0x240BFFFF,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x124,0x3C010000,0x3C014120,R_MIPS_HI16:D_800A0A20,-,Preserve trail spray initialization schedule and temporary register allocation,,,false

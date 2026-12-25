@@ -259,11 +259,9 @@ s32 func_150D3A68(u8 *raw) {
     struct17 previous, delta;
     f32 distance;
     struct17 upper;
-    LinkSample150D3A68 *sample;
     u8 previousState;
     f32 *extra;
     u8 index;
-    f32 *motion;
 
     if (!actor->interaction_state || actor->unique_id != links->identity) return 0;
     if (D_800BE9E4 > 0) {
@@ -301,17 +299,19 @@ s32 func_150D3A68(u8 *raw) {
         delta.unk4 = TRAIL->lower.unk4 - previous.unk4;
         delta.unk8 = TRAIL->lower.unk8 - previous.unk8;
         distance = func_15143E64(&delta.unk0);
-        sample = &samples[TRAIL->tail];
-        sample->position = TRAIL->lower;
-        sample->distance = distance;
-        sample->scale = 100.0f;
-        TRAIL->tail++;
-        if (TRAIL->tail == TRAIL->capacity) TRAIL->tail = 0;
-        TRAIL->count++;
-        if (TRAIL->tail == TRAIL->head) {
-            TRAIL->head++;
-            if (TRAIL->head == TRAIL->capacity) TRAIL->head = 0;
-            TRAIL->count--;
+        {
+            LinkSample150D3A68 *sample = &samples[TRAIL->tail];
+            sample->position = TRAIL->lower;
+            sample->distance = distance;
+            sample->scale = 100.0f;
+            TRAIL->tail++;
+            if (TRAIL->tail == TRAIL->capacity) TRAIL->tail = 0;
+            TRAIL->count++;
+            if (TRAIL->tail == TRAIL->head) {
+                TRAIL->head++;
+                if (TRAIL->head == TRAIL->capacity) TRAIL->head = 0;
+                TRAIL->count--;
+            }
         }
 
         if (actor->unk31C) {
@@ -331,10 +331,13 @@ s32 func_150D3A68(u8 *raw) {
 
             if (links->active == 0) {
                 if (extra) extra[1] = D_800A0A04;
-                links->targetWidth = 50.0f;
-                if (previousState != links->active) {
-                    if (!func_1515C0F8(actor, &motion)) motion = D_800A5480;
-                    func_150D4D58(&TRAIL->lower, motion, actor->unk40, TRAIL->slot, TRAIL->context);
+                {
+                    f32 *motion;
+                    links->targetWidth = 50.0f;
+                    if (previousState != links->active) {
+                        if (!func_1515C0F8(actor, &motion)) motion = D_800A5480;
+                        func_150D4D58(&TRAIL->lower, motion, actor->unk40, TRAIL->slot, TRAIL->context);
+                    }
                 }
             } else if (links->active == 2) {
                 if (extra) extra[1] = D_800A0A08;

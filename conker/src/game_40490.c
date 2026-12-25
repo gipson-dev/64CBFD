@@ -565,8 +565,9 @@ s32 func_15013DE8(struct16 *record) {
     source[0x16] |= 4;
     firstScale = (f32)*(s16 *)(source + 6) * D_80096654;
     secondScale = (f32)*(s16 *)(source + 8) * D_80096658;
-    packet.code0 = 0x6231;
-    packet.code1 = 0x1A4D;
+    /* Keep each group in one expression to preserve the IDO store order. */
+    packet.code0 = 0x6231,
+    packet.code1 = 0x1A4D,
     packet.firstColor[0] = 0;
     packet.firstColor[1] = 0;
     packet.firstColor[2] = 0;
@@ -588,8 +589,8 @@ s32 func_15013DE8(struct16 *record) {
     packet.secondColor[0] = (u32)func_150ADA20() % 56U + 200;
     packet.size0 = D_80096668 * firstScale;
     packet.size1 = D_8009666C * firstScale;
-    packet.delta0 = D_80096670 * secondScale;
-    packet.delta1 = D_80096674 * secondScale;
+    packet.delta0 = D_80096670 * secondScale,
+    packet.delta1 = D_80096674 * secondScale,
     packet.delta2 = D_80096678 * secondScale;
     func_15149550(&packet, 10, 1,
                  *(s32 *)(source + 0x18) != 0 ? 2 : 1, 0xFF, 1);

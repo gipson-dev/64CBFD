@@ -264,4 +264,7 @@
 
 #define func_151B1918 releaseElevenChildSlots
 
+#define func_15013DE8 submitScaledRadialEffect
+#define func_150D3A68 updateLinkedBillboardTrail
+
 #endif

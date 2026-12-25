@@ -1,5 +1,9 @@
 # Working Notes
 
+## Scaled radial effect and linked billboard trail - 2026-12-25
+
+[Note 4187](WORKING_NOTES/4187-radial-effect-and-linked-trail-20261225.md) removes 20 guard rows. The count is now 4,524 of 5,919 C functions without retail word guards (76.43%), leaving 212 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Eleven child slot cleanup - 2026-12-25
 
 [Note 4186](WORKING_NOTES/4186-eleven-child-slots-20261225.md) removes 6 guard rows. The count is now 4,522 of 5,919 C functions without retail word guards (76.40%), leaving 214 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
