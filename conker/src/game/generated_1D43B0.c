@@ -248,7 +248,7 @@ void func_151A7610(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *actor) {
     BurstVector1D43B0 zero;
     f32 multiplier;
     f32 retained = *(f32 *)(actor + 0x40);
-    f32 speed;
+    f32 zSpeed;
     f32 initial;
     u32 integer0;
     f32 second;
@@ -259,14 +259,15 @@ void func_151A7610(f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 *actor) {
     position.y = y;
     position.z = z;
     initial = func_150ADA68();
-    multiplier = D_800BE9A8;
-    speed = (initial * 166.0f + 160.0f) * D_800A8DC8;
+    zSpeed = (initial * 166.0f + 160.0f) * D_800A8DC8;
     zero.x = 0.0f;
     zero.y = 0.0f;
+    multiplier = D_800BE9A8;
     zero.z = 0.0f;
-    velocity.x = -dx * multiplier * speed;
-    velocity.y = -dy * multiplier * speed;
-    velocity.z = -dz * multiplier * speed;
+    /* Keep this expression order so IDO uses one speed register for all three axes. */
+    velocity.x = -dx * multiplier * ((initial * 166.0f + 160.0f) * D_800A8DC8);
+    velocity.y = -dy * multiplier * ((initial * 166.0f + 160.0f) * D_800A8DC8);
+    velocity.z = -dz * multiplier * zSpeed;
     first = func_150ADA68();
     second = func_150ADA68();
     integer0 = (u32)func_150ADA20();

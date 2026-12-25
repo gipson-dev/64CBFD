@@ -54,4 +54,7 @@
 #define func_100100E0 retargetMatchingActorSounds
 #define func_1506D6B4 dispatchFloorHealthCommand
 
+#define func_1514BC08 smoothRandomActorTargets
+#define func_151A7610 emitReverseVelocityBurst
+
 #endif

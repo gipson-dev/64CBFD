@@ -1,5 +1,9 @@
 # Update Log
 
+## Random actor targets and reverse velocity bursts - 2026-12-24
+
+[Note 4129](WORKING_NOTES/4129-random-actor-effects-20261224.md) removes 12 guards. The count is now 4,372 of 5,919 C functions without retail word guards (73.86%), leaving 68 to reach 75%. The US ROM matches.
+
 ## Sound transitions, resource cleanup, texture frames and player commands - 2026-12-24
 
 [Note 4128](WORKING_NOTES/4128-sound-texture-command-20261224.md) removes 64 guards. The count is now 4,370 of 5,919 C functions without retail word guards (73.83%), leaving 70 to reach 75%. The US ROM matches.
