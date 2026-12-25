@@ -1,5 +1,9 @@
 # Update Log
 
+## Surface sounds, motion, enable modes and fixed-width text - 2026-12-24
+
+[Note 4149](WORKING_NOTES/4149-surface-sound-motion-enable-and-glyphs-20261224.md) removes 38 guard rows. The count is now 4,427 of 5,919 C functions without retail word guards (74.79%), leaving 13 to reach 75%. The US ROM matches.
+
 ## Randomized particle ring - 2026-12-24
 
 [Note 4148](WORKING_NOTES/4148-randomized-particle-ring-20261224.md) removes 193 guard rows. The count is now 4,423 of 5,919 C functions without retail word guards (74.73%), leaving 17 to reach 75%. The US ROM matches.

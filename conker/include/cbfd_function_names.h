@@ -127,4 +127,9 @@
 
 #define func_151718F0 emitRandomizedParticleRing
 
+#define func_10011EB8 selectSurfaceSound
+#define func_1511AF30 updateCommandWithRestingOffset
+#define func_1514E920 applyOwnerEnableMode
+#define func_150413FC appendFixedWidthGlyphs
+
 #endif

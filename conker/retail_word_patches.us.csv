@@ -490,8 +490,6 @@ init_EB00,func_1000EDA0,0x090,0x960F0008,0x96180008,-,-,Load the final callback 
 init_EB00,func_1000EDA0,0x0A0,0x95C40000,0x95E40000,-,-,Load the callback identifier through retail's t7 pointer,,,false
 init_EB00,func_1000EDA0,0x0A8,0xAFAF0010,0xAFB80010,-,-,Pass the final callback halfword through retail's t8 lifetime,,,false
 init_EB00,func_1000EDA0,0x0B4,0xAE190018,0xAE080018,-,-,Store the merged packed timer through retail's t0 lifetime,,,false
-init_EB00,func_10011EB8,0x008,0xAFA60020,0xAFA60020,-,-,Retain the mapped-input copy after the third argument home,0x00803825,,false
-init_EB00,func_10011EB8,0x00C,0x0C000000,0x00E02025,R_MIPS_26:func_1510F8CC,-,Copy the mapped input back into a0 before the call,0x0C000000,R_MIPS_26:func_1510F8CC,false
 init_EB00,func_10010E78,0x050,0x00590019,0x03220019,-,-,Preserve retail's commutative fixed-point multiply operand order,,,false
 debugger,func_16001390,0x13C,0x00095040,0x00193C03,,,Schedule row sign extension before stride scaling
 debugger,func_16001390,0x140,0x00193C03,0x00095040,,,Schedule stride scaling after row sign extension
@@ -9459,15 +9457,6 @@ init_15550,_n_handleEvent,0x1354,0x8FB00030,0x00000000,-,-,Normalize Rare sound-
 init_15550,_n_handleEvent,0x1358,0x27BD00C8,0x00000000,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FBF0034,-,false
 init_15550,_n_handleEvent,0x135C,0x03E00008,0x8FB0002C,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x8FB10030,-,false
 init_15550,_n_handleEvent,0x1360,0x00000000,0x03E00008,-,-,Normalize Rare sound-player event dispatcher compiler layout,0x27BD00A8,-,false
-generated_6E770,func_150413FC,0x008,0x00C09825,0xAFB2001C,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x00C,0xAFBF0024,0x00809025,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x010,0xAFB2001C,0x00C09825,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x014,0xAFB10018,0xAFBF0024,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x018,0xAFB00014,0xAFB10018,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x01C,0x90EE0000,0xAFB00014,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x020,0x00809025,0x90EE0000,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x028,0x11C0000E,0x00A08825,-,-,Normalize command-row loop prologue scheduling,,,false
-generated_6E770,func_150413FC,0x02C,0x00A08825,0x11C0000D,-,-,Normalize command-row loop prologue scheduling,,,false
 generated_12D630,func_15100230,0x018,0x24010048,0x8FAB0020,-,-,Normalize owner-event callback compiler schedule,,,false
 generated_12D630,func_15100230,0x01C,0x15C1000F,0x24010048,-,-,Normalize owner-event callback compiler schedule,,,false
 generated_12D630,func_15100230,0x020,0x00000000,0x15C10011,-,-,Normalize owner-event callback compiler schedule,,,false
@@ -23176,14 +23165,6 @@ generated_142560,func_151163C0,0x038,0xE7A6002C,0xAFAF0028,-,-,Normalize packed 
 generated_142560,func_151163C0,0x03C,0xAFB80028,0xE7A6002C,-,-,Normalize packed cosine dead temporaries and independent capture stores,,,false
 generated_142560,func_1511C548,0x098,0xC6060008,0xE6000084,-,-,Normalize paired sine independent output store and load,,,false
 generated_142560,func_1511C548,0x09C,0xE6000084,0xC6060008,-,-,Normalize paired sine independent output store and load,,,false
-generated_142560,func_1511AF30,0x030,0x460A4082,0x460A4302,-,-,Normalize random approach closed FP registers and operand order,,,false
-generated_142560,func_1511AF30,0x034,0x460E1032,0x460E6032,-,-,Normalize random approach closed FP registers and operand order,,,false
-generated_142560,func_1511AF30,0x044,0x460E1301,0x460E6081,-,-,Normalize random approach closed FP registers and operand order,,,false
-generated_142560,func_1511AF30,0x054,0x46006005,0x46001005,-,-,Normalize random approach closed FP registers and operand order,,,false
-generated_142560,func_1511AF30,0x06C,0xE482007C,0xE48C007C,-,-,Normalize random approach closed FP registers and operand order,,,false
-generated_142560,func_1511AF30,0x078,0x4612603C,0x4612103C,-,-,Normalize random approach closed FP registers and operand order,,,false
-generated_142560,func_1511AF30,0x09C,0x460E3200,0x46067200,-,-,Normalize random approach closed FP registers and operand order,,,false
-generated_142560,func_1511AF30,0x128,0x46005400,0x460A0400,-,-,Normalize random approach closed FP registers and operand order,,,false
 game_A28B0,func_15076D3C,0x008,0x24420000,0x3C010000,R_MIPS_LO16:D_800D154C,R_MIPS_HI16:D_8009A144,Normalize packed scale independent coefficient-load schedule,,,false
 game_A28B0,func_15076D3C,0x00C,0xAFBF0014,0xC4200000,-,R_MIPS_LO16:D_8009A144,Normalize packed scale independent coefficient-load schedule,,,false
 game_A28B0,func_15076D3C,0x010,0x3C0F0000,0x24420000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D154C,Normalize packed scale independent coefficient-load schedule,,,false
@@ -23982,25 +23963,6 @@ generated_AC030,func_1507FEA0,0x0BC,0x00435823,0x00435023,-,-,Normalize actor ch
 generated_AC030,func_1507FEA0,0x0C4,0xA4AB0066,0xA4AA0066,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x0D4,0x8CC5031C,0x8CCB031C,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
 generated_AC030,func_1507FEA0,0x0D8,0xA4A00066,0xA5600066,-,-,Normalize actor child-state finisher compiler allocation and schedule,,,false
-generated_179F30,func_1514E920,0x008,0x10A00007,0x10A00008,-,-,Normalize owner enable-gate compiler control flow and schedule,0x24870110,,false
-generated_179F30,func_1514E920,0x010,0x10A1001A,0x10A1001C,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x018,0x50A10011,0x50A10012,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x020,0x1000001A,0x1000001C,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x02C,0x306E0001,0x2401FFFE,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x030,0x11C00008,0x306E0001,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x034,0x34780001,0x11C00008,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x038,0x8C820154,0x34780001,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x03C,0x2401FFFE,0x00617824,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x040,0x00617824,0xAC8F0010,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x044,0x10400015,0x8CE20044,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x048,0xAC8F0010,0x50400017,-,-,Normalize owner enable-gate compiler control flow and schedule,0x24020001,,false
-generated_179F30,func_1514E920,0x04C,0x10000013,0x10000014,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x054,0x10000011,0x10000012,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x060,0x8C820154,0x2401FFFE,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x064,0x2401FFFE,0x03214024,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x068,0x03214024,0xAC880010,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x06C,0x1040000B,0x8CE20044,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
-generated_179F30,func_1514E920,0x070,0xAC880010,0x5040000C,-,-,Normalize owner enable-gate compiler control flow and schedule,0x24020001,,false
 game_18D770,func_151606A8,0x028,0x8E0E0018,0x26020018,-,-,Normalize actor point transform pointer/global register cycle,0x8C4E0000,-,false
 game_18D770,func_151606A8,0x02C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800A66B4,R_MIPS_HI16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false
 game_18D770,func_151606A8,0x030,0x24420000,0x24630000,R_MIPS_LO16:D_800A66B4,R_MIPS_LO16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false

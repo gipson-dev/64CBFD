@@ -28,23 +28,22 @@ Gfx *func_150412C0(Gfx *displayList) {
     return displayList;
 }
 
+/* Advance one eight-pixel cell per nonzero character. */
 Gfx *func_150413FC(Gfx *displayList, s32 x, s32 y, u8 *text) {
-    Gfx *result;
-    s32 value;
-    u8 *commands;
+    s32 rowY;
+    u8 *cursor;
     u32 xCursor;
 
-    result = displayList;
-    value = y;
-    commands = text;
+    rowY = y;
+    cursor = text;
     xCursor = x;
 
-    while (*commands != 0) {
-        result = func_15041508(result, xCursor, value, func_15041480(*commands));
-        commands++;
+    while (*cursor != 0) {
+        displayList = func_15041508(displayList, xCursor, rowY, func_15041480(*cursor));
+        cursor++;
         xCursor += 8;
     }
-    return result;
+    return displayList;
 }
 
 s32 func_15041480(u8 arg0) {

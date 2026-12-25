@@ -1532,48 +1532,26 @@ void func_10011E94(s32 arg0) {
     }
 }
 
-u16 func_10011EB8(s32 arg0, s16 *arg1, s32 arg2) {
+/* Map the surface to a sound bank and optionally scale the volume by player count. */
+u16 func_10011EB8(s32 surface, s16 *volume, s32 sound) {
     u16 (*table)[5][2];
     u16 *entry;
-    s32 index;
     s32 value;
 
-    index = arg0;
-    index = func_1510F8CC(index);
-    if (arg1 != NULL) {
+    surface = func_1510F8CC(surface);
+    if (volume != NULL) {
         if (D_80082FA0 != 0) {
-            *arg1 = 0x7FFF / (D_80082FA0 + 1);
+            *volume = 0x7FFF / (D_80082FA0 + 1);
         } else {
-            *arg1 = 0x7FFF;
+            *volume = 0x7FFF;
         }
     }
 
     table = (u16 (*)[5][2])D_8002C240;
-    entry = table[index][arg2];
+    entry = table[surface][sound];
     value = entry[0];
     if (entry[1] >= 2) {
         value = func_1000F568(value, entry[1]);
     }
     return value;
 }
-// NON-MATCHING: whats going on here
-// u16 func_10011EB8(s32 arg0, s16 *arg1, s32 arg2, s32 arg3) {
-//     struct120 *temp_v1_2;
-//     s32 temp_v0;
-//     s32 temp_a0;
-//
-//     temp_v0 = func_1510F8CC(arg0);
-//     if (arg1 != NULL) {
-//         if (D_80082FA0 != 0) {
-//             *arg1 = 0x7FFF / (D_80082FA0 + 1);
-//         } else {
-//             *arg1 = 0x7FFF;
-//         }
-//     }
-//     temp_v1_2 = &D_8002C240[temp_v0 + arg2];
-//     temp_a0 = temp_v1_2->unk0;
-//     if (temp_v1_2->unk2 >= 2) {
-//         temp_a0 = func_1000F568(temp_v0, temp_v1_2->unk2);
-//     }
-//     return temp_a0;
-// }

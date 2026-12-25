@@ -1069,17 +1069,16 @@ u8 arg2;
 
 /* Toggle, enable, or disable an owner and clear its attached enable byte. */
 s32 func_1514E920(u8 *owner, s32 mode, s32 context) {
-    u8 *extension;
-    u8 *attached;
+    u8 *link;
 
-    extension = owner + 0x110;
+    link = owner + 0x110;
     switch (mode) {
         case 0:
             if ((*(s32 *)(owner + 0x10) & 1) != 0) {
                 *(s32 *)(owner + 0x10) &= ~1;
-                attached = *(u8 **)(extension + 0x44);
-                if (attached != NULL) {
-                    attached[0x30] = 0;
+                link = *(u8 **)(link + 0x44);
+                if (link != NULL) {
+                    link[0x30] = 0;
                 }
             } else {
                 *(s32 *)(owner + 0x10) |= 1;
@@ -1087,9 +1086,9 @@ s32 func_1514E920(u8 *owner, s32 mode, s32 context) {
             break;
         case 2:
             *(s32 *)(owner + 0x10) &= ~1;
-            attached = *(u8 **)(extension + 0x44);
-            if (attached != NULL) {
-                attached[0x30] = 0;
+            link = *(u8 **)(link + 0x44);
+            if (link != NULL) {
+                link[0x30] = 0;
             }
             break;
         case 1:
