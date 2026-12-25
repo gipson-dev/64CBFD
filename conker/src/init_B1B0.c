@@ -207,39 +207,37 @@ s32 func_1000B548(s32 *arg0) {
     return ret;
 }
 
-s32 func_1000B638(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
-    struct151 *entry;
+s32 func_1000B638(s32 state, u8 channel, s32 unused2, s32 unused3) {
     s32 pending;
 
-    entry = D_800417B0[arg1];
-    pending = arg0 & 2;
-    arg0 &= 1;
+    pending = state & 2;
+    state &= 1;
 
-    if ((entry == NULL) || (entry->unk30 < 500)) {
+    if ((D_800417B0[channel] == NULL) || (D_800417B0[channel]->unk30 < 500)) {
         D_80041F04 &= ~1;
     }
 
     if ((D_80041F04 & 1) != 0) {
-        if (arg0 == 0) {
-            func_100088F0(arg1, 0x8000, 1);
+        if (state == 0) {
+            func_100088F0(channel, 0x8000, 1);
             if ((D_800BE9F0 == 1) || (D_800BE9F0 == 0xC)) {
-                func_10008790(arg1, 0x7000, 0, 0);
+                func_10008790(channel, 0x7000, 0, 0);
             } else if (D_800BE9F0 != 7) {
-                func_10008790(arg1, 0xCA, 0, 0);
+                func_10008790(channel, 0xCA, 0, 0);
             }
-            func_100085B8(arg1, 0xF, 1);
+            func_100085B8(channel, 0xF, 1);
         }
-        arg0 = 1;
+        state = 1;
     } else {
-        if (arg0 != 0) {
-            func_100088F0(arg1, 0x8000, 0);
+        if (state != 0) {
+            func_100088F0(channel, 0x8000, 0);
             if ((D_800BE9F0 == 1) || (D_800BE9F0 == 0xC)) {
-                func_10008790(arg1, 0x7000, 0xFF, 0);
+                func_10008790(channel, 0x7000, 0xFF, 0);
             } else if (D_800BE9F0 != 7) {
-                func_10008790(arg1, 0xCA, 0xFF, 0);
+                func_10008790(channel, 0xCA, 0xFF, 0);
             }
-            func_100085B8(arg1, 0xF, 0);
-            arg0 = 0;
+            func_100085B8(channel, 0xF, 0);
+            state = 0;
         }
     }
 
@@ -254,7 +252,7 @@ s32 func_1000B638(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
         pending = 0;
     }
 
-    return pending | arg0;
+    return pending | state;
 }
 
 
@@ -1510,17 +1508,16 @@ void func_1000E17C(void) {
         entry++;
     } while (entry != (struct137 *)D_80041E58_pass3);
 }
-void func_1000E2F4(s32 arg0) {
+void func_1000E2F4(s32 mode) {
     struct151 *entry;
     s32 i;
 
     for (i = 0; i < 3; i++) {
         entry = D_800417B0[i];
         if ((entry != NULL) && (entry->unk4 > 0) && (entry->unk15 == 0)) {
-            if (arg0 != 0) {
+            if (mode != 0) {
                 func_10008EE0(i, 0);
-                entry = D_800417B0[i];
-                if ((*(u32 *)&D_8002B074[entry->unk4].unk4 & 0x10) == 0) {
+                if ((*(u32 *)&D_8002B074[D_800417B0[i]->unk4].unk4 & 0x10) == 0) {
                     func_10008F58(i);
                 }
             } else {
@@ -1533,7 +1530,7 @@ void func_1000E2F4(s32 arg0) {
             }
         }
     }
-    D_80041F00 = arg0;
+    D_80041F00 = mode;
 }
 
 void func_1000E40C(s32 arg0, s32 arg1) {

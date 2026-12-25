@@ -157,4 +157,7 @@
 #define func_1508CA88 advanceRoundRobinPlayer
 #define func_1508DAEC queryOrReleaseSlotRecord
 
+#define func_1000E2F4 setAudioChannelMode
+#define func_1000B638 updateAudioThresholdState
+
 #endif

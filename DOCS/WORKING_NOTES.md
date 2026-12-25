@@ -1,5 +1,9 @@
 # Working Notes
 
+## Audio channel mode and threshold callback - 2026-12-25
+
+[Note 4159](WORKING_NOTES/4159-audio-mode-and-threshold-20261225.md) removes 24 guard rows. The count is now 4,445 of 5,919 C functions without retail word guards (75.10%), leaving 291 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Record lookup, player rotation and slot release - 2026-12-25
 
 [Note 4158](WORKING_NOTES/4158-record-lookup-player-rotation-and-release-20261225.md) removes 14 guard rows. The count is now 4,443 of 5,919 C functions without retail word guards (75.06%), leaving 293 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
