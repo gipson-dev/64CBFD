@@ -88,4 +88,6 @@
 #define func_15192920 spawnOwnerEffect14
 #define func_15192D48 createTimedOwnerEffect18
 
+#define func_150A2864 setContactRecordDisabled
+
 #endif

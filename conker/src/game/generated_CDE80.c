@@ -760,6 +760,7 @@ extern u64 D_800D30F0[];
 void func_150A2864(u32 identity, s32 status) {
     u64 *row;
     u32 word;
+    u64 *bitIndex;
     u64 shift;
 
     identity &= 0xFFF;
@@ -767,8 +768,9 @@ void func_150A2864(u32 identity, s32 status) {
         ((u8 *)&D_800D3098[identity])[0x14] = status;
     }
     if (status == 1) {
+        bitIndex = &shift;
         for (shift = identity & 0x3F, word = identity >> 6, row = D_800D30F0; ; ) {
-            row[word] = row[word] & ~(1ULL << shift);
+            row[word] = ~(1ULL << *bitIndex) & row[word];
             row += 3;
             if (row == (u64 *)&D_800D3270) break;
         }

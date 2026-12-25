@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Contact record disable flag and actor masks - 2026-12-24
+
+[Note 4136](WORKING_NOTES/4136-contact-record-disabled-20261224.md) removes 10 guards. The count is now 4,398 of 5,919 C functions without retail word guards (74.30%), leaving 42 to reach 75%. The US ROM matches.
+
 ## Command and owner effect constructors - 2026-12-24
 
 [Note 4135](WORKING_NOTES/4135-command-effect-constructors-20261224.md) removes 69 guards. The count is now 4,397 of 5,919 C functions without retail word guards (74.29%), leaving 43 to reach 75%. The US ROM matches.
