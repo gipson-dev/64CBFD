@@ -980,12 +980,6 @@ generated_B3020,func_150881CC,0x00C,0x01C47021,0x01C57021,-,-,Complete the retai
 generated_B3020,func_150881CC,0x020,0x01C37821,0x01C32021,-,-,Use retail computed-pointer register,
 generated_B3020,func_150881CC,0x02C,0xC5E40000,0xC4840000,-,-,Load the scaled value through the retail pointer register,
 game_A28B0,func_15079F6C,0x014,0x90630000,0x906E0000,R_MIPS_LO16:D_800D1891,R_MIPS_LO16:D_800D1891,Use retail byte temporary register,
-game_A28B0,func_1507A100,0x038,0x3C0F0000,0x3C180000,R_MIPS_HI16:D_800D1891,R_MIPS_HI16:D_800D1891,Load the halfword index through retail's temporary register,,,false
-game_A28B0,func_1507A100,0x044,0x91EF0000,0x93180000,R_MIPS_LO16:D_800D1891,R_MIPS_LO16:D_800D1891,Complete the halfword-index load through retail's temporary register,,,false
-game_A28B0,func_1507A100,0x04C,0x018E1821,0x018E7821,-,-,Keep the indexed path entry in retail's address temporary,,,false
-game_A28B0,func_1507A100,0x050,0x000FC040,0x00184040,-,-,Scale the halfword index through retail's temporary register,,,false
-game_A28B0,func_1507A100,0x054,0x00784021,0x01E84821,-,-,Form the final destination in retail's address temporary,,,false
-game_A28B0,func_1507A100,0x058,0xA5020008,0xA5220008,-,-,Store the packed value through the retail destination register,,,false
 game_A28B0,func_15079F6C,0x020,0x01E3C025,0x01EEC025,-,-,Use retail byte temporary in packed halfword,
 game_1944C0,func_151696DC,0x00C,0x00001025,0x24C60000,-,R_MIPS_LO16:D_800DD198,Schedule slot-table low half before count branch,
 game_1944C0,func_151696DC,0x014,0x24C60000,0x00001025,R_MIPS_LO16:D_800DD198,-,Initialize loop index in count-branch delay slot,
@@ -1365,16 +1359,6 @@ generated_1E73B0,func_151BD750,0x034,0x46105080,0xA48F0080,-,-,Store the updated
 generated_1E73B0,func_151BD750,0x038,0x46001006,0x46105482,-,-,Multiply the doubled value by the global scale,
 generated_1E73B0,func_151BD750,0x03C,0x03E00008,0x46049080,-,-,Add the global offset after both multiplies,0x46001006
 generated_1E73B0,func_151BD750,0x040,0x00000000,0x03E00008,-,-,Move the return after the restored result copy,0x00000000
-game_981E0,func_150718E4,0x04C,0x3C090000,0x3C0B0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Retain the actor pointer in t3 after the random call,
-game_981E0,func_150718E4,0x050,0x8D290000,0x8D6B0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Finish loading the actor pointer into t3,
-game_981E0,func_150718E4,0x054,0x03A81821,0x03A84821,-,-,Address the selected source byte through t1,
-game_981E0,func_150718E4,0x058,0x90630020,0x91290020,-,-,Keep the selected source byte in t1,
-game_981E0,func_150718E4,0x05C,0x8D2A01D4,0x8D6C01D4,-,-,Load the actor child pointer into t4,
-game_981E0,func_150718E4,0x064,0x00035980,0x00095180,-,-,Keep the shifted byte offset in t2,
-game_981E0,func_150718E4,0x074,0x014B3021,0x014C3021,-,-,Combine the t2 byte offset with the t4 child pointer,
-game_981E0,func_150718E4,0x078,0x3C0C0000,0x3C0D0000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Use t5 for the post-call actor reload,
-game_981E0,func_150718E4,0x07C,0x8D8C0000,0x8DAD0000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Finish the post-call actor reload into t5,
-game_981E0,func_150718E4,0x088,0xC5840180,0xC5A40180,-,-,Load the actor height through the retained t5 pointer,
 generated_B3020,func_15088270,0x000,0x3C030000,0x00802825,R_MIPS_HI16:D_800872A0,-,Preserve the incoming table index in a1 first,
 generated_B3020,func_15088270,0x004,0x8C630000,0x3C030000,R_MIPS_LO16:D_800872A0,R_MIPS_HI16:D_800872A0,Begin loading the table base into v1 after the index copy,
 generated_B3020,func_15088270,0x008,0x00802825,0x8C630000,-,R_MIPS_LO16:D_800872A0,Finish loading the table base into v1,
@@ -26068,9 +26052,6 @@ generated_49D30,func_150234A4,0xdc,0x27390000,0x27180000,R_MIPS_LO16:D_800C3D48,
 generated_49D30,func_150234A4,0xe0,0x14D9000A,0x14D8000A,-,-,Normalize keyed record temporary roles and independent opening schedule,,,false
 generated_49D30,func_150234A4,0xe4,0x3C0A0000,0x3C190000,R_MIPS_HI16:D_800C3CA0,R_MIPS_HI16:D_800C3CA0,Normalize keyed record temporary roles and independent opening schedule,,,false
 generated_49D30,func_150234A4,0xe8,0x25440000,0x27240000,R_MIPS_LO16:D_800C3CA0,R_MIPS_LO16:D_800C3CA0,Normalize keyed record temporary roles and independent opening schedule,,,false
-generated_124920,func_150F7E20,0xc0,0x46008482,0x46100482,-,-,Normalize sine-effect private block-pointer home and floating multiply operand order,,,false
-generated_124920,func_150F7E20,0xdc,0xAFA20018,0xAFA2001C,-,-,Normalize sine-effect private block-pointer home and floating multiply operand order,,,false
-generated_124920,func_150F7E20,0xec,0x8FA20018,0x8FA2001C,-,-,Normalize sine-effect private block-pointer home and floating multiply operand order,,,false
 generated_15D730,func_151319C4,0xd8,0xC7B00030,0x8FA70048,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
 generated_15D730,func_151319C4,0xdc,0xC7B20038,0xC7B00030,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
 generated_15D730,func_151319C4,0xe0,0x8FA70048,0xC7A40038,-,-,Normalize closed plane callback setup schedule and float scratch roles,,,false
@@ -36938,10 +36919,6 @@ game_131F30,func_15104C44,0x358,0x46185101,0x46185401,-,-,Normalize proved map-p
 game_131F30,func_15104C44,0x35C,0xE6240004,0xE6300004,-,-,Normalize proved map-particle private initialization and register schedule,,,false
 game_131F30,func_15104C44,0x360,0xC6300004,0xC6320004,-,-,Normalize proved map-particle private initialization and register schedule,,,false
 game_131F30,func_15104C44,0x364,0x4610C03C,0x4612C03C,-,-,Normalize proved map-particle private initialization and register schedule,,,false
-game_131F30,func_15104FF8,0x048,0xAFA40038,0xAFA4003C,-,-,Relocate the paired private sound-callback and emitter spill cells by four bytes,,,false
-game_131F30,func_15104FF8,0x04C,0xAFA3003C,0xAFA30040,-,-,Relocate the paired private sound-callback and emitter spill cells by four bytes,,,false
-game_131F30,func_15104FF8,0x058,0x8FA3003C,0x8FA30040,-,-,Relocate the paired private sound-callback and emitter spill cells by four bytes,,,false
-game_131F30,func_15104FF8,0x05C,0x8FAA0038,0x8FAA003C,-,-,Relocate the paired private sound-callback and emitter spill cells by four bytes,,,false
 game_131F30,func_151050B0,0x004,0xAFB40054,0xAFB4005C,-,-,Normalize CFG-proven map-edge saved FP roles and independent private/register schedule,,,false
 game_131F30,func_151050B0,0x00C,0xAFBF0064,0xAFBF006C,-,-,Normalize CFG-proven map-edge saved FP roles and independent private/register schedule,,,false
 game_131F30,func_151050B0,0x010,0xAFB70060,0xAFB70068,-,-,Normalize CFG-proven map-edge saved FP roles and independent private/register schedule,,,false

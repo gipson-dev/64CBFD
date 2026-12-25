@@ -28,14 +28,12 @@ typedef struct {
 
 /* Update the intensity, sine-driven value, wrapped phase and remaining time. */
 s32 func_150F7E20(u8 *effect) {
-    f32 sine;
     f32 value;
     SineEffectState124920 *state;
 
     state = (SineEffectState124920 *)(effect + 0x110);
     effect[0x5C] = (u32)(*(f32 *)(effect + 0x128) * D_800A1BD8);
-    sine = sinf(*(f32 *)(effect + 0x12C));
-    value = sine * state->amplitude + state->center;
+    value = sinf(*(f32 *)(effect + 0x12C)) * state->amplitude + state->center;
     *(f32 *)(effect + 0x30) = value;
     *(f32 *)(effect + 0x2C) = value;
     state->phase = func_15144B68(state->phase + state->rate * D_800BE9A4);

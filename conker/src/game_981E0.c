@@ -2504,16 +2504,15 @@ void func_15071888(s32 arg0) {
     func_151D5714(D_800D154C, &D_800A1FB0, &D_800A1FBC, D_80088B90, D_80099F30, 0xFF, 1);
 }
 
-void func_150718E4(s32 arg0) {
-    ActorEffectPoint15070D24 sp24;
-    s32 sp20 = D_80099BB8;
-    u8 temp_t1;
+void func_150718E4(s32 unused) {
+    ActorEffectPoint15070D24 position;
+    s32 choices = D_80099BB8;
 
     if ((D_800D154C->unk1D4 != NULL) || ((D_800D154C->unk74 & 0xF) == 0xF)) {
-        temp_t1 = ((u8 *)&sp20)[func_150ADA20() & 3];
-        func_15143134(D_800A5480, sp24.coordinates, (u8 *)D_800D154C->unk1D4 + (temp_t1 << 6));
-        sp24.point.unk4 = D_800D154C->unk180 + 20.0f;
-        func_151C329C(&sp24.point, 0xFF, 1);
+        func_15143134(D_800A5480, position.coordinates,
+            (u8 *)D_800D154C->unk1D4 + ((((u8 *)&choices)[func_150ADA20() & 3]) << 6));
+        position.point.unk4 = D_800D154C->unk180 + 20.0f;
+        func_151C329C(&position.point, 0xFF, 1);
     }
 }
 

@@ -90,4 +90,9 @@
 
 #define func_150A2864 setContactRecordDisabled
 
+#define func_1507A100 writeScriptPathHalfword
+#define func_150718E4 emitRandomActorMatrixEffect
+#define func_150F7E20 updateSineEffectScale
+#define func_15104FF8 restartMapParticleSound
+
 #endif

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Script, effect and sound callbacks - 2026-12-24
+
+[Note 4137](WORKING_NOTES/4137-game-script-effect-callbacks-20261224.md) removes 23 guards. The count is now 4,402 of 5,919 C functions without retail word guards (74.37%), leaving 38 to reach 75%. The US ROM matches.
+
 ## Contact record disable flag and actor masks - 2026-12-24
 
 [Note 4136](WORKING_NOTES/4136-contact-record-disabled-20261224.md) removes 10 guards. The count is now 4,398 of 5,919 C functions without retail word guards (74.30%), leaving 42 to reach 75%. The US ROM matches.

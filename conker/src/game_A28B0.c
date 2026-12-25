@@ -1517,12 +1517,12 @@ void func_15079FBC(void) {
     func_15075F40();
     D_800D154C->unkF4 |= 0x40;
 }
+/* The halfword selector starts eight bytes past the selected path node. */
 void func_1507A100(void) {
-    s32 value = ((s8) D_800D1892 << 8) | D_800D1893;
-    PathNode8 *entry = &((PathNode8 **) D_800D2104)
-        [D_800D154C->unk13F][D_800D1890];
+    s32 value = ((s8)D_800D1892 * 256) | D_800D1893;
 
-    *(s16 *) ((u8 *) entry + (D_800D1891 * 2) + 8) = value;
+    *(s16 *)((u8 *)&((PathNode8 **) D_800D2104)
+        [D_800D154C->unk13F][D_800D1890] + (D_800D1891 * 2) + 8) = value;
 }
 
 s32 func_1507A164(void) {
