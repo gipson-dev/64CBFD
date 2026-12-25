@@ -262,8 +262,6 @@ s32 func_151C71A0(TracePairSource *source) {
     f32 startDistance, endDistance;
     s32 startIndex, endIndex;
 
-    s32 flag27, flag29, flag30, flag31;
-
     if (source->mode == 1) {
         return 1;
     }
@@ -291,18 +289,23 @@ s32 func_151C71A0(TracePairSource *source) {
         return 1;
     }
 
-    flag27 = ((source->flags & 0x08000000) >> 27) == 0;
-    flag29 = ((source->flags & 0x20000000) >> 29) == 0;
-    flag30 = ((source->flags & 0x40000000) >> 30) ? 1 : 0;
-    flag31 = ((source->flags & 0x80000000) >> 31) == 0;
+    /* Keep the packed flag temporaries scoped to the paired hit. */
+    {
+        s32 flag27, flag29, flag30, flag31;
 
-    func_151C756C(&startPoint, first, &endPoint, second, source, source,
-        source->color & 255, (source->color & 0xff00) >> 8, (source->color & 0xff0000) >> 16,
-        (source->flags & 0x1000000) >> 24, source->flags & 255, (source->flags & 0xff00) >> 8,
-        (source->flags & 0xff0000) >> 16, (source->flags & 0x2000000) >> 25, (source->flags & 0x4000000) >> 26,
-        flag27, flag29, flag30, (source->flags & 0x10000000) >> 28,
-        (source->scales & 255) * D_800AAC38, ((source->scales & 0xff00) >> 8) * D_800AAC3C,
-        flag31, 255, 1);
+        flag27 = ((source->flags & 0x08000000) >> 27) == 0,
+        flag29 = ((source->flags & 0x20000000) >> 29) == 0,
+        flag30 = ((source->flags & 0x40000000) >> 30) ? 1 : 0;
+        flag31 = ((source->flags & 0x80000000) >> 31) == 0;
+
+        func_151C756C(&startPoint, first, &endPoint, second, source, source,
+            source->color & 255, (source->color & 0xff00) >> 8, (source->color & 0xff0000) >> 16,
+            (source->flags & 0x1000000) >> 24, source->flags & 255, (source->flags & 0xff00) >> 8,
+            (source->flags & 0xff0000) >> 16, (source->flags & 0x2000000) >> 25, (source->flags & 0x4000000) >> 26,
+            flag27, flag29, flag30, (source->flags & 0x10000000) >> 28,
+            (source->scales & 255) * D_800AAC38, ((source->scales & 0xff00) >> 8) * D_800AAC3C,
+            flag31, 255, 1);
+    }
     return 1;
 }
 

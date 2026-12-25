@@ -1,5 +1,9 @@
 # Working Notes
 
+## Paired surface trace and associated actor update - 2026-12-25
+
+[Note 4165](WORKING_NOTES/4165-paired-trace-and-actor-update-20261225.md) removes 37 guard rows. The count is now 4,462 of 5,919 C functions without retail word guards (75.38%), leaving 274 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Actor sound, sequence and record callbacks - 2026-12-25
 
 [Note 4164](WORKING_NOTES/4164-actor-sound-sequence-and-record-callbacks-20261225.md) removes 39 guard rows. The count is now 4,460 of 5,919 C functions without retail word guards (75.35%), leaving 276 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

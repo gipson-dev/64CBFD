@@ -28981,39 +28981,6 @@ generated_138520,func_1510B7B4,0x184,0x37182230,0x35CE2230,-,-,Restore viewport 
 generated_138520,func_1510B7B4,0x188,0x35AD2C3F,0x37392C3F,-,-,Restore viewport command register roles and independent read schedule,,,false
 generated_138520,func_1510B7B4,0x18C,0xAD0D0000,0xAD190000,-,-,Restore viewport command register roles and independent read schedule,,,false
 generated_138520,func_1510B7B4,0x190,0xAD180004,0xAD0E0004,-,-,Restore viewport command register roles and independent read schedule,,,false
-generated_13D350,func_1511473C,0x40,0x8FA30024,0x8FA20024,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x4C,0x0003C880,0x0002C880,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x50,0x0323C821,0x0322C821,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x70,0x3C0D0000,0x3C0E0000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC2D0,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x7C,0x25AD0000,0x25CE0000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x80,0x3C190000,0x3C080000,R_MIPS_HI16:D_800CBDA0,R_MIPS_HI16:D_800CBDA0,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x9C,0x24020001,0x240B0001,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xA4,0x020D7823,0x020E7823,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xAC,0x44C2F800,0x44CBF800,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xB8,0x4442F800,0x444BF800,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xC0,0x30420078,0x316B0078,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xC4,0x50400013,0x51600013,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xC8,0x44023000,0x440B3000,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xD0,0x24020001,0x240B0001,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xD8,0x44C2F800,0x44CBF800,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xE4,0x4442F800,0x444BF800,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xEC,0x30420078,0x316B0078,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xF0,0x14400005,0x15600005,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0xF8,0x44023000,0x440B3000,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x104,0x00411025,0x01615825,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x10C,0x2402FFFF,0x240BFFFF,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x110,0x44023000,0x440B3000,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x118,0x0440FFFB,0x0560FFFB,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x120,0x920B0137,0x920C0137,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x128,0xA6020076,0xA60B0076,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x12C,0x1160000A,0x1180000A,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x138,0x00007012,0x0000C012,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x13C,0x000EC040,0x0018C840,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x140,0x0338C821,0x01194021,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x144,0x97390000,0x95080000,R_MIPS_LO16:D_800CBDA0,R_MIPS_LO16:D_800CBDA0,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x148,0x246C0001,0x244D0001,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x14C,0x55990003,0x55A80003,-,-,Restore actor associated update register allocation,,,false
-generated_13D350,func_1511473C,0x154,0xA602007A,0xA60B007A,-,-,Restore actor associated update register allocation,,,false
 generated_13D350,func_15114F44,0x70,0x26940000,0x26B50000,R_MIPS_LO16:D_800DBE18,R_MIPS_LO16:D_8003C8E0,Restore pointer list validation setup and empty-list schedule,,,false
 generated_13D350,func_15114F44,0x74,0x26B50000,0x36D6005A,R_MIPS_LO16:D_8003C8E0,-,Restore pointer list validation setup and empty-list schedule,,,false
 generated_13D350,func_15114F44,0x78,0x36D6005A,0x27DE0000,-,R_MIPS_LO16:D_800DBE20,Restore pointer list validation setup and empty-list schedule,,,false
@@ -61805,10 +61772,6 @@ generated_20AE20,func_151DF1BC,0x390,0x07010002,0x07210002,-,-,Align menu actor 
 generated_20AE20,func_151DF1BC,0x394,0x00027A00,0x00024A00,-,-,Align menu actor and input register allocation,,,false
 generated_20AE20,func_151DF1BC,0x39C,0x05E30003,0x05230003,-,-,Align menu actor and input register allocation,,,false
 generated_20AE20,func_151DF1BC,0x3A4,0xA0790000,0xA06A0000,-,-,Align menu actor and input register allocation,,,false
-generated_1F4650,func_151C71A0,0x258,0x2DEB0001,0x3C014000,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false
-generated_1F4650,func_151C71A0,0x25C,0x3C014000,0x2DEB0001,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false
-generated_1F4650,func_151C71A0,0x264,0x000CCF42,0x000FC782,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false
-generated_1F4650,func_151C71A0,0x268,0x000FC782,0x000CCF42,-,-,Schedule independent flag mask and shift pairs before the bit 30 branch,,,false
 game_A28B0,func_15077508,0x0E8,0x14710019,0x16230019,-,-,Reverse symmetric route sentinel comparison,,,false
 game_A28B0,func_15077508,0x150,0x50910038,0x52240038,-,-,Reverse symmetric route sentinel comparison,,,false
 game_A28B0,func_15077508,0x154,0x8FAF0084,0x8FAB0084,-,-,Align route lookup and destination temporary registers and scheduling,,,false

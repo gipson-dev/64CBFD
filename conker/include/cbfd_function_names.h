@@ -180,4 +180,7 @@
 #define func_1509E640 dispatchSequenceEvent
 #define func_150C7670 scaleLinkedOwnerByte
 
+#define func_151C71A0 tracePairedSurfaceHits
+#define func_1511473C updateAssociatedActor
+
 #endif
