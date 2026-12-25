@@ -25,8 +25,8 @@ def main():
                  if section == "total" or r["section"] == section}
         direct = len(group - guards)
         print(f"| {section.title()} | {direct:,} / {len(group):,} ({direct / len(group):.2%}) | {len(group & guards):,} |")
-    target = (3 * len(rows) + 3) // 4
-    print(f"75% target {target:,}, remaining {max(0, target - len(owners - guards)):,}")
+    target = (4 * len(rows) + 4) // 5
+    print(f"80% target {target:,}, remaining {max(0, target - len(owners - guards)):,}")
 
 
 if __name__ == "__main__":

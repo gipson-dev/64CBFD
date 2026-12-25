@@ -1,5 +1,9 @@
 # Update Log
 
+## Record lookup, player rotation and slot release - 2026-12-25
+
+[Note 4158](WORKING_NOTES/4158-record-lookup-player-rotation-and-release-20261225.md) removes 14 guard rows. The count is now 4,443 of 5,919 C functions without retail word guards (75.06%), leaving 293 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## 75% of converted functions compile without retail word guards - 2026-12-24
 
 [Note 4157](WORKING_NOTES/4157-query-triangle-and-player-record-20261224.md) removes 25 guard rows. The count is now 4,440 of 5,919 C functions without retail word guards (75.01%). All 5,919 linked C functions and the full US ROM match retail.

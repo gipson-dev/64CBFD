@@ -153,4 +153,8 @@
 #define func_1504452C transformQueryTriangle
 #define func_1508B194 readPlayerRecordHalfword
 
+#define func_150881CC readRecordFixed8Value
+#define func_1508CA88 advanceRoundRobinPlayer
+#define func_1508DAEC queryOrReleaseSlotRecord
+
 #endif

@@ -1098,15 +1098,14 @@ s32 func_150880F8(s32 recordIndex, s32 reason) {
     return result;
 }
 
-s32 func_150881CC(s32 arg0) {
-    u8 *temp_v1 = D_800872A0;
-    u8 *ptr;
+s32 func_150881CC(s32 index) {
+    u8 *record;
 
-    if (temp_v1 == 0) {
+    if (D_800872A0 == 0) {
         return 0;
     }
-    ptr = (u8 *) (arg0 * 0x84 + (s32) temp_v1);
-    return (s32) (*(f32 *) ptr * 256.0f);
+    record = D_800872A0 + index * 0x84;
+    return (s32)(*(f32 *)record * 256.0f);
 }
 
 s32 func_15088218(s32 arg0) {
@@ -3271,16 +3270,18 @@ s32 func_1508C9CC(void) {
     return selected;
 }
 
-s32 func_1508CA88() {
-    s8 *ptr = (s8 *) D_800D23B0;
+/* Command 2 increments a signed byte before testing the player limit. */
+s32 func_1508CA88(void) {
+    s32 *stateAddress = &D_800D23B0;
+    s8 *state = (s8 *)*stateAddress;
     s32 value;
 
-    ptr[0x1703] += 1;
-    ptr = (s8 *) D_800D23B0;
-    value = ptr[0x1703];
+    state[0x1703] += 1;
+    state = (s8 *)*stateAddress;
+    value = state[0x1703];
     if (value >= D_8008FD90) {
-        ptr[0x1703] = 0;
-        value = *(s8 *) (D_800D23B0 + 0x1703);
+        state[0x1703] = 0;
+        value = *(s8 *) (*stateAddress + 0x1703);
     }
     return value;
 }
@@ -3636,7 +3637,9 @@ extern s32 D_800D23B0;
 extern u8 D_800CC2D0[];
 
 /* Query or release a selected record, optionally capturing actor position. */
+/* Negative modes only query the slot. Mode 1 also records a timed drop. */
 s32 func_1508DAEC(s32 slot, s32 mode) {
+    s32 defaultState;
     s32 record;
     s32 nextState;
     u8 *actor;
@@ -3653,7 +3656,8 @@ s32 func_1508DAEC(s32 slot, s32 mode) {
         if (!(*(u32 *)((u8 *)D_800D23B0 + record * 4 + 0x11F4) & 2)) {
             *(s32 *)((u8 *)D_800D23B0 + record * 4 + 0xF70) = -1;
             *(s32 *)((u8 *)D_800D23B0 + record * 4 + 0x10F0) = -1;
-            nextState = *(s32 *)((u8 *)D_800D23B0 + 0xEAC);
+            defaultState = *(s32 *)((u8 *)D_800D23B0 + 0xEAC);
+            nextState = defaultState;
             if (mode == 1) {
                 *(s32 *)((u8 *)D_800D23B0 + record * 4 + 0x12F4) = 300;
                 actor = D_800CC2D0 + slot * 0x32C;
