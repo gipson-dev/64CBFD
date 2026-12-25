@@ -439,72 +439,75 @@ typedef struct {
 } CameraEdges157840;
 extern s32 D_800BE9E4;
 extern f32 D_800A367C, D_800A3680, D_800A3684;
-#define CAMERA_EDGES (((CameraEdges157840 *)D_800DC0C0)[actor->unk23D])
-#define CAM_S16(offset) (*(s16 *)((u8 *)actor + (offset)))
+#define CAMERA_EDGES (((CameraEdges157840 *)D_800DC0C0)[camera->unk23D])
+#define CAM_S16(offset) (*(s16 *)((u8 *)camera + (offset)))
 
 /* Apply the depth transitions to the horizontal camera offset. */
-s32 func_1512B730(struct108 *actor, f32 *offset, void *unused) {
-    f32 left, right, limit;
+s32 func_1512B730(struct108 *camera, f32 *offset, void *unused) {
+    f32 left, right;
     s32 active = 0;
-    u8 l, r, top, bottom;
+    u8 leftState;
+    u8 rightState;
+    u8 topState;
+    u8 bottomState;
 
+    leftState = CAMERA_EDGES.edge[0].state;
     left = CAMERA_EDGES.edge[0].value + 1.0f;
     right = CAMERA_EDGES.edge[1].value + 1.0f;
-    l = CAMERA_EDGES.edge[0].state;
-    r = CAMERA_EDGES.edge[1].state;
-    top = CAMERA_EDGES.edge[2].state;
-    bottom = CAMERA_EDGES.edge[3].state;
-    if (l == 2 && r != 2) CAMERA_EDGES.direction = 0;
-    else if (l != 2 && r == 2) CAMERA_EDGES.direction = 1;
-    if (top == 2 && bottom != 2) CAMERA_EDGES.direction = 2;
-    else if (top != 2 && bottom == 2) CAMERA_EDGES.direction = 3;
-    if (l == 2 || r == 2) {
-        limit = D_800DC200[actor->unk23D][actor->unk1B4].x + 1;
-        if (l == 2 && r == 2) {
-            if (((u8 *)actor->unk3D0)[0xAD] != 1 && !((u8 *)actor->unk3D4)[0x120]) {
-                actor->unk5FE -= D_800BE9E4;
-                if (actor->unk5FE < 0) actor->unk5FE = 0;
+    rightState = CAMERA_EDGES.edge[1].state;
+    topState = CAMERA_EDGES.edge[2].state;
+    bottomState = CAMERA_EDGES.edge[3].state;
+    if (leftState == 2 && rightState != 2) CAMERA_EDGES.direction = 0;
+    else if (leftState != 2 && rightState == 2) CAMERA_EDGES.direction = 1;
+    if (topState == 2 && bottomState != 2) CAMERA_EDGES.direction = 2;
+    else if (topState != 2 && bottomState == 2) CAMERA_EDGES.direction = 3;
+    if (leftState == 2 || rightState == 2) {
+        f32 limit = D_800DC200[camera->unk23D][camera->unk1B4].x + 1;
+        if (leftState == 2 && rightState == 2) {
+            if (((u8 *)camera->unk3D0)[0xAD] != 1 && !((u8 *)camera->unk3D4)[0x120]) {
+                camera->unk5FE -= D_800BE9E4;
+                if (camera->unk5FE < 0) camera->unk5FE = 0;
             }
-            if (actor->unk2C != 0x80) CAM_S16(0x3F0) = 30;
+            if (camera->unk2C != 0x80) CAM_S16(0x3F0) = 30;
             if (CAMERA_EDGES.edge[1].value < CAMERA_EDGES.edge[0].value) *offset = limit - left;
             else if (CAMERA_EDGES.edge[0].value < CAMERA_EDGES.edge[1].value) *offset = right - limit;
             else if (CAMERA_EDGES.direction == 0) *offset = limit - left;
             else *offset = right - limit;
         } else {
             CAM_S16(0x3F0) = 0;
-            actor->unk5FE = 60;
+            camera->unk5FE = 60;
             /* Retail tests the camera mode on each side even though both formulas agree. */
             if (CAMERA_EDGES.edge[0].state == 2) {
-                if (actor->unk23C) *offset = limit - (CAMERA_EDGES.edge[0].value + 1.0f);
+                if (camera->unk23C) *offset = limit - (CAMERA_EDGES.edge[0].value + 1.0f);
                 else *offset = limit - (CAMERA_EDGES.edge[0].value + 1.0f);
             } else {
-                if (actor->unk23C) *offset = (CAMERA_EDGES.edge[1].value + 1.0f) - limit;
+                if (camera->unk23C) *offset = (CAMERA_EDGES.edge[1].value + 1.0f) - limit;
                 else *offset = (CAMERA_EDGES.edge[1].value + 1.0f) - limit;
             }
         }
-        actor->unk26C = D_800A367C;
+        camera->unk26C = D_800A367C;
         active = 1;
     } else {
         CAMERA_EDGES.edge[0].state = 4;
         CAMERA_EDGES.edge[1].state = 4;
         *offset -= *offset * D_800A3680;
-        actor->unk5FE = 60;
+        camera->unk5FE = 60;
     }
     /* Keep the saved camera settings until the frame after the timer expires. */
     if (CAM_S16(0x3F0)) {
         CAM_S16(0x3F0) -= D_800BE9E4;
         if (CAM_S16(0x3F0) < 0) CAM_S16(0x3F0) = 0;
-        if (actor->unk3F4 == -1.0f) {
-            actor->unk3F4 = actor->unk374;
-            actor->unk3F8 = actor->unk348;
-            actor->unk374 = 150.0f;
-            actor->unk348 = D_800A3684;
+        if (camera->unk3F4 == -1.0f) {
+            camera->unk3F4 = camera->unk374;
+            camera->unk3F8 = camera->unk348;
+            camera->unk374 = 150.0f;
+            camera->unk348 = D_800A3684;
         }
-    } else if (actor->unk3F4 != -1.0f) {
-        actor->unk374 = actor->unk3F4;
-        actor->unk348 = actor->unk3F8;
-        actor->unk3F4 = -1.0f;
-        actor->unk3F8 = -1.0f;
+    } else if (camera->unk3F4 != -1.0f) {
+        camera->unk374 = camera->unk3F4;
+        camera->unk348 = camera->unk3F8;
+        camera->unk3F4 = -1.0f;
+        camera->unk3F8 = -1.0f;
     }
     return active;
 }

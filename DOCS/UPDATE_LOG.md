@@ -1,5 +1,9 @@
 # Update Log
 
+## Horizontal camera offset and delayed restore - 2026-12-25
+
+[Note 4190](WORKING_NOTES/4190-horizontal-camera-offset-20261225.md) removes 41 guard rows. The count is now 4,529 of 5,919 C functions without retail word guards (76.52%), leaving 207 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Camera collision, actor bursts and ring decay - 2026-12-25
 
 [Note 4189](WORKING_NOTES/4189-camera-collision-actor-bursts-ring-decay-20261225.md) removes 55 guard rows. The count is now 4,528 of 5,919 C functions without retail word guards (76.50%), leaving 208 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

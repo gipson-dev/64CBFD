@@ -55185,47 +55185,6 @@ generated_157840,func_1512B1B8,0x324,0x000EC883,0x25C10003,-,-,Schedule transiti
 generated_157840,func_1512B1B8,0x328,0x25C10003,0x0001C883,-,-,Schedule transition setup and stack arguments,,,false
 generated_157840,func_1512B1B8,0x32C,0x0001C883,0xAFB90010,-,-,Schedule transition setup and stack arguments,,,false
 generated_157840,func_1512B1B8,0x334,0xAFB90010,0xAFA00014,-,-,Schedule transition setup and stack arguments,,,false
-generated_157840,func_1512B730,0x018,0x9087023D,0x9088023D,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x024,0x00E30019,0x01030019,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x02C,0x004E4021,0x004E4821,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x030,0x8D0F0004,0x8D2F0004,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x034,0x8D180010,0x8D380010,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x038,0x910D0000,0x912D0000,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x044,0x910A000C,0x912A000C,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x04C,0x910B0018,0x912B0018,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x050,0x910C0024,0x912C0024,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x070,0xA1000030,0xA1200030,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x078,0x9087023D,0x9088023D,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x090,0xA1190030,0xA1390030,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x094,0x9087023D,0x9088023D,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x0A0,0x01604025,0x01603825,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x0B0,0x00E30019,0x01030019,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x0C8,0x9087023D,0x9088023D,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x0D0,0x11010009,0x10E10009,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x0E0,0x00E30019,0x01030019,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x0F4,0x9087023D,0x9088023D,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x104,0x15410077,0x15410078,-,-,Branch past duplicated timer load on inactive path,,,false
-generated_157840,func_1512B730,0x110,0x0007C140,0x0008C140,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x1B4,0x00584021,0x00584821,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x1B8,0x8D070010,0x8D270010,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x1BC,0x8D060004,0x8D260004,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x1E0,0x91190030,0x91390030,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x1F0,0x91190030,0x91390030,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x214,0x00E30019,0x01030019,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x22C,0x004F4021,0x004F4821,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x230,0x91180000,0x91380000,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x244,0x8D0F0004,0x8D2F0004,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x248,0x8D0E0004,0x8D2E0004,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x268,0x8D0F0004,0x8D2F0004,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x290,0x8D0E0010,0x8D2E0010,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x294,0x8D190010,0x8D390010,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x2B4,0x8D0E0010,0x8D2E0010,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x2DC,0x10000013,0xE486026C,-,-,Store edge response before the timer branch,,,false
-generated_157840,func_1512B730,0x2E0,0xE486026C,0x10000014,-,-,Duplicate shared timer load into active branch delay slot,0x848203F0,-,false
-generated_157840,func_1512B730,0x2E4,0x00E30019,0x01030019,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x2E8,0x24080004,0x24070004,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x2F8,0xA3080000,0xA3070000,-,-,Allocate edge record and direction temporaries,,,false
-generated_157840,func_1512B730,0x310,0xA1E8000C,0xA1E7000C,-,-,Allocate edge record and direction temporaries,,,false
 generated_157840,func_1512AD54,0x020,0x144000DC,0x144000DD,-,-,Adjust camera branch displacement,,,false
 generated_157840,func_1512AD54,0x208,0x10000062,0x10000063,-,-,Adjust camera branch displacement,,,false
 generated_157840,func_1512AD54,0x278,0x45020035,0x45020036,-,-,Adjust camera branch displacement,,,false

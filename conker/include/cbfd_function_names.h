@@ -273,4 +273,6 @@
 #define func_150BE494 emitActorEffectBursts
 #define func_1515C534 updateRingParameterDecay
 
+#define func_1512B730 updateHorizontalCameraOffset
+
 #endif
