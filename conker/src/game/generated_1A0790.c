@@ -41,7 +41,7 @@ void func_151732E0(s32 context) {
     s8 selection;
 
     secondRange = D_800B0DF0->secondRange;
-    if ((D_800B0DF0->fourthRange == secondRange) && (secondRange == 0)) {
+    if (((u32)secondRange == (u32)D_800B0DF0->fourthRange) && (secondRange == 0)) {
         D_800B0DF0->fourthRange = 100;
     }
     D_8008CC70[0].red = D_800B0DF0->red;

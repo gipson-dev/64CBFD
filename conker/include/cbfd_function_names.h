@@ -102,4 +102,6 @@
 #define func_15155CFC drawAttachedActorEffect
 #define func_1517A9A8 setupCachedEffectVariant
 
+#define func_151732E0 initializeEnvironmentSnapshot
+
 #endif

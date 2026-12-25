@@ -1,5 +1,9 @@
 # Working Notes
 
+## Environment snapshot initialization - 2026-12-24
+
+[Note 4140](WORKING_NOTES/4140-environment-snapshot-20261224.md) removes one guard. The count is now 4,408 of 5,919 C functions without retail word guards (74.47%), leaving 32 to reach 75%. The US ROM matches.
+
 ## Fixed matrix reads and attached effect rendering - 2026-12-24
 
 [Note 4139](WORKING_NOTES/4139-matrix-and-attached-effects-20261224.md) removes 16 guards. The count is now 4,407 of 5,919 C functions without retail word guards (74.46%), leaving 33 to reach 75%. The US ROM matches.

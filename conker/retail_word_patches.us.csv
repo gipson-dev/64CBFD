@@ -24348,7 +24348,6 @@ game_14FF90,func_15123070,0x088,0x46105001,0x46128001,-,-,Normalize camera headi
 game_14FF90,func_15123070,0x0E0,0x46020480,0x46020100,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x0E4,0xE4F20390,0xE4E40390,-,-,Normalize camera heading float-register scheduling,,,false
 game_14FF90,func_15123070,0x0F8,0x46020480,0x46020100,-,-,Normalize camera heading float-register scheduling,,,false
-generated_1A0790,func_151732E0,0x028,0x544E0007,0x55C20007,-,-,Normalize environment range comparison operand order,,,false
 generated_1A5440,func_15178C9C,0x060,0x03191821,0x03193021,-,-,Normalize record-distance actor pointer register,,,false
 generated_1A5440,func_15178C9C,0x064,0xC4640014,0xC4C40014,-,-,Normalize record-distance actor X base register,,,false
 generated_1A5440,func_15178C9C,0x06C,0xC4720018,0xC4D20018,-,-,Normalize record-distance actor Y base register,,,false
