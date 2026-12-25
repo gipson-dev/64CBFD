@@ -74,4 +74,8 @@
 #define func_15158D2C dispatchOwnerClassTransitions
 #define func_1510AA44 advanceClockHandsAndChimes
 
+#define func_15075938 testWrappedPathCondition
+#define func_1510B958 updateProjectionViewOffsets
+#define func_150C2424 emitEvent2EEffectBands
+
 #endif

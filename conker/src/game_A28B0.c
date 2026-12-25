@@ -155,6 +155,7 @@ void func_15075884(void) {
 
 /* Test the wrapped path offset against the script condition. */
 void func_15075938(void) {
+    u8 **pathCounts;
     s32 changed;
     s32 current;
     s32 target;
@@ -163,7 +164,8 @@ void func_15075938(void) {
     changed = 0;
     current = D_800D154C->unk21E - D_800D154C->unk221;
     if (current < 0) {
-        pathCount = D_800D2108[D_800D154C->unk13F];
+        pathCounts = &D_800D2108;
+        pathCount = (*pathCounts)[D_800D154C->unk13F];
         current = current + pathCount - 1;
     } else {
         pathCount = D_800D2108[D_800D154C->unk13F];

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Wrapped path conditions, projection offsets and event bands - 2026-12-24
+
+[Note 4133](WORKING_NOTES/4133-path-view-bands-20261224.md) removes 12 guards. The count is now 4,389 of 5,919 C functions without retail word guards (74.15%), leaving 51 to reach 75%. The US ROM matches.
+
 ## Resource cleanup, command glyphs, class transitions and clock chimes - 2026-12-24
 
 [Note 4132](WORKING_NOTES/4132-release-glyph-clock-20261224.md) removes 46 guards. The count is now 4,386 of 5,919 C functions without retail word guards (74.10%), leaving 54 to reach 75%. The US ROM matches.

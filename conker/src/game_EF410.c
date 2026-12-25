@@ -343,7 +343,9 @@ void func_150C2290(u8 channel) {
 
 /* Emit both randomized effect bands used by event 0x2E. */
 void func_150C2424(u8 channel) {
-    func_1514C470(D_800A0268, -490.0f, -328.0f, D_800A0268,
+    const f32 *bandX;
+    bandX = &D_800A0268;
+    func_1514C470(*bandX, -490.0f, -328.0f, *bandX,
                  -490.0f, 328.0f, func_150ADA68() * 8.0f + 8.0f,
                  1, 0, 0.0f, NULL, channel);
     func_1514C470(D_800A026C, -560.0f, -580.0f, 8117.0f,

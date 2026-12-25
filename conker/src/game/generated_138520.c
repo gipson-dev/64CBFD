@@ -191,8 +191,9 @@ Gfx *func_1510B7B4(Gfx *arg0, s32 arg1) {
     return arg0;
 }
 
-void func_1510B958(s32 arg0) {
-    u8 *record = D_800BE628 + arg0 * 0x180;
+void func_1510B958(s32 viewIndex) {
+    u8 **views = &D_800BE628;
+    u8 *record = *views + viewIndex * 0x180;
 
     D_800D35E0 = *(f32 *) (record + 0x64) +
                  ((*(f32 *) (record + 0x74) /

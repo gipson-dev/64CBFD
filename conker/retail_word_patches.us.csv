@@ -2062,11 +2062,6 @@ generated_1E5FF0,func_151B8BE0,0x030,0x46082280,0x46083280,-,-,Add the oscillati
 generated_1E5FF0,func_151B8BE0,0x034,0xC4840058,0xC4860058,-,-,Reload the angle through retail's f6 lifetime,,,false
 generated_1E5FF0,func_151B8BE0,0x040,0x46128182,0x46128102,-,-,Multiply angular velocity by timestep through retail's f4 lifetime,,,false
 generated_1E5FF0,func_151B8BE0,0x044,0x46062200,0x46043200,-,-,Advance the angle through retail's f8 lifetime,,,false
-generated_138520,func_1510B958,0x010,0x00047080,0x3C0E0000,-,R_MIPS_HI16:D_800BE628,Schedule the record-table load before the scaled index,,,false
-generated_138520,func_1510B958,0x014,0x3C0F0000,0x8DCE0000,R_MIPS_HI16:D_800BE628,R_MIPS_LO16:D_800BE628,Complete the record-table load through retail's t6 lifetime,,,false
-generated_138520,func_1510B958,0x018,0x8DEF0000,0x00047880,R_MIPS_LO16:D_800BE628,-,Begin the scaled index through retail's t7 lifetime,,,false
-generated_138520,func_1510B958,0x01C,0x01C47023,0x01E47823,-,-,Continue the scaled index through retail's t7 lifetime,,,false
-generated_138520,func_1510B958,0x020,0x000E71C0,0x000F79C0,-,-,Finish the scaled index through retail's t7 lifetime,,,false
 game_A28B0,func_1507A4D4,0x004,0x3C180000,0x91CF0000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D1890,Load the first packed byte immediately through t7,,,false
 game_A28B0,func_1507A4D4,0x008,0x93180000,0x3C190000,R_MIPS_LO16:D_800D1891,R_MIPS_HI16:D_800D1891,Materialize the second packed byte address through t9,,,false
 game_A28B0,func_1507A4D4,0x00C,0x91CE0000,0x93280000,R_MIPS_LO16:D_800D1890,R_MIPS_LO16:D_800D1891,Load the second packed byte through t0,,,false
@@ -24368,10 +24363,6 @@ generated_179F30,func_1514E920,0x064,0x2401FFFE,0x03214024,-,-,Normalize owner e
 generated_179F30,func_1514E920,0x068,0x03214024,0xAC880010,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
 generated_179F30,func_1514E920,0x06C,0x1040000B,0x8CE20044,-,-,Normalize owner enable-gate compiler control flow and schedule,,,false
 generated_179F30,func_1514E920,0x070,0xAC880010,0x5040000C,-,-,Normalize owner enable-gate compiler control flow and schedule,0x24020001,,false
-game_EF410,func_150C2424,0x01C,0x3C01C3F5,0x3C010000,-,R_MIPS_HI16:D_800A0268,Normalize dual effect-band first-call constant and global schedule,,,false
-game_EF410,func_150C2424,0x020,0x44817000,0xC42C0000,-,R_MIPS_LO16:D_800A0268,Normalize dual effect-band first-call constant and global schedule,,,false
-game_EF410,func_150C2424,0x028,0x3C010000,0x3C01C3F5,R_MIPS_HI16:D_800A0268,-,Normalize dual effect-band first-call constant and global schedule,,,false
-game_EF410,func_150C2424,0x02C,0xC42C0000,0x44817000,R_MIPS_LO16:D_800A0268,-,Normalize dual effect-band first-call constant and global schedule,,,false
 game_18D770,func_151606A8,0x028,0x8E0E0018,0x26020018,-,-,Normalize actor point transform pointer/global register cycle,0x8C4E0000,-,false
 game_18D770,func_151606A8,0x02C,0x3C020000,0x3C030000,R_MIPS_HI16:D_800A66B4,R_MIPS_HI16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false
 game_18D770,func_151606A8,0x030,0x24420000,0x24630000,R_MIPS_LO16:D_800A66B4,R_MIPS_LO16:D_800A66B4,Normalize actor point transform pointer/global register cycle,,,false
@@ -24651,9 +24642,6 @@ generated_6CCB0,func_1503F800,0x0EC,0x24020001,0x84640008,-,-,"Normalize spatial
 generated_6CCB0,func_1503F800,0x0F0,0x8FBF001C,0x24020001,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
 generated_6CCB0,func_1503F800,0x0F4,0x8FB00018,0x8FBF0014,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
 generated_6CCB0,func_1503F800,0x0F8,0x27BD0020,0x27BD0018,-,-,"Normalize spatial-membership query compiler frame, allocation, and schedule",,,false
-game_A28B0,func_15075938,0x014,0x3C190000,0x3C180000,R_MIPS_HI16:D_800D2108,R_MIPS_HI16:D_800D2108,Materialize the negative-wrap path-count table through retail's t8 lifetime,,,false
-game_A28B0,func_15075938,0x034,0x9078013F,0x8F180000,-,R_MIPS_LO16:D_800D2108,Load the negative-wrap path-count table before the actor path index,,,false
-game_A28B0,func_15075938,0x038,0x8F390000,0x9079013F,R_MIPS_LO16:D_800D2108,-,Load the actor path index through retail's independent t9 lifetime,,,false
 generated_14D110,func_151218C4,0x074,0xA60B084A,0x44800000,-,-,Schedule the shared floating-zero load before the fallback timer store,,,false
 generated_14D110,func_151218C4,0x078,0x44800000,0xA60B084A,-,-,Schedule the fallback timer store after the shared floating-zero load,,,false
 generated_14D110,func_151218C4,0x090,0xE6040374,0x26020740,-,-,Form the shared view-state base before publishing the reset distance,,,false
