@@ -234,17 +234,19 @@ void func_15012FE0(void) {
 
 /* Reset both accumulators and dispatch each record's type callback. */
 void func_15013000(void) {
-    u8 kindFlags;
     u32 index;
     RecordCallback40490 callback;
 
     D_800DCDC4 = 0;
     D_800DCD90 = 0.0f;
-    for (index = 0; index < (u32)D_800D3094; index++) {
-        kindFlags = D_800D3098[index].kindFlags;
-        callback = D_80082E30[(u8)(kindFlags >> 2)];
-        if (callback != NULL) {
-            callback(&D_800D3098[index]);
+    {
+        u8 kindFlags;
+        for (index = 0; index < (u32)D_800D3094; index++) {
+            kindFlags = D_800D3098[index].kindFlags;
+            callback = D_80082E30[(u8)(kindFlags >> 2)];
+            if (callback != NULL) {
+                callback(&D_800D3098[index]);
+            }
         }
     }
 }

@@ -1594,9 +1594,6 @@ generated_126F60,func_150FB188,0x38,0xE7A20024,0xE7A00024,-,-,Store the third ze
 generated_126F60,func_150FB188,0x3C,0x27A5001C,0xE7A20028,-,-,Store the first scale parameter through the retail lifetime,,,false
 generated_126F60,func_150FB188,0x40,0xE7A00028,0xE7A2002C,-,-,Store the second scale parameter through the retail lifetime,,,false
 generated_126F60,func_150FB188,0x48,0xE7A0002C,0x27A5001C,-,-,Form the parameter pointer in the call delay slot,,,false
-game_16EE20,func_15142FBC,0x6C,0xAC650000,0x24840008,-,-,Advance the display-list cursor before updating cached state,,,false
-game_16EE20,func_15142FBC,0x70,0x3C010000,0xAC650000,R_MIPS_HI16:D_800DD21C,-,Store the first cached mode word before setting up the second address,,,false
-game_16EE20,func_15142FBC,0x74,0x24840008,0x3C010000,-,R_MIPS_HI16:D_800DD21C,Set up the second cached-mode address after advancing the cursor,,,false
 game_16EE20,func_15143DA8,0x0C,0x8FA30000,0x8FAE0000,-,-,Load the volatile pointer home slot through the retail register lifetime,,,false
 game_16EE20,func_15143DA8,0x10,0x00A62026,0x00A61826,-,-,Keep the first XOR result in the retail temporary register,,,false
 game_16EE20,func_15143DA8,0x14,0x00C44026,0x00C33826,-,-,Form the swapped upper bound in the retail temporary register,,,false
@@ -1903,8 +1900,6 @@ generated_124260,func_150F739C,0x024,0x00027080,0x00107080,-,-,Index the first s
 generated_124260,func_150F739C,0x044,0x320200FF,0x321800FF,-,-,Canonicalize the incremented byte index through retail's t8 lifetime,,,false
 generated_124260,func_150F739C,0x048,0x28410002,0x2B010002,-,-,Test the canonical byte index through retail's t8 lifetime,,,false
 generated_124260,func_150F739C,0x050,0x00408025,0x03008025,-,-,Write the canonical byte index back in the loop delay slot,,,false
-generated_179F30,func_1514DAA4,0x028,0xAFA70028,0x24060008,-,-,Load the payload size before the allocator call,,,false
-generated_179F30,func_1514DAA4,0x030,0x24060008,0xAFA70028,-,-,Spill the retained object in the allocator delay slot,,,false
 generated_188440,func_1515B994,0x010,0xC4800078,0xC4820078,-,-,Retain the old velocity in retail's f2 lifetime,,,false
 generated_188440,func_1515B994,0x018,0xC4820074,0xC48E0074,-,-,Retain acceleration in retail's f14 lifetime,,,false
 generated_188440,func_1515B994,0x020,0x460C0102,0x460C1102,-,-,Multiply timestep by the old velocity in f2,,,false
@@ -2111,11 +2106,6 @@ generated_1FA770,func_151CEA20,0x068,0xE4880050,0xE4840050,-,-,Store the advance
 generated_1FA770,func_151CEA20,0x06C,0xC4900050,0xC4860050,-,-,Reload the second scalar through retail's f6 lifetime,,,false
 generated_1FA770,func_151CEA20,0x070,0x4610703C,0x4606803C,-,-,Compare the clamp constant through retail's FP register pair,,,false
 generated_1FA770,func_151CEA20,0x080,0xE48E0050,0xE4900050,-,-,Store retail's f16 clamp constant on overflow,,,false
-game_A28B0,func_15076768,0x050,0x27A40020,0xE7A60048,-,-,Store the fixed vertical position before forming the descriptor address,,,false
-game_A28B0,func_15076768,0x054,0xE7A60048,0xE7A40044,-,-,Store the actor X position after the fixed vertical position,,,false
-game_A28B0,func_15076768,0x058,0xE7A40044,0xC4A8001C,-,-,Load the actor Z position after the first two position stores,,,false
-game_A28B0,func_15076768,0x05C,0xC4A8001C,0xE7A8004C,-,-,Store the actor Z position immediately after loading it,,,false
-game_A28B0,func_15076768,0x064,0xE7A8004C,0x27A40020,-,-,Form the descriptor address in the helper-call delay slot,,,false
 generated_AC030,func_1507F4C0,0x000,0x27BDFFE0,0x27BDFFD8,-,-,Preserve retail's 0x28-byte frame for the two post-call live values,,,false
 generated_AC030,func_1507F4C0,0x050,0xAFA3001C,0xAFA30020,-,-,Spill the selected base in retail's upper local slot,,,false
 generated_AC030,func_1507F4C0,0x058,0xAFA40020,0xAFA4001C,-,-,Spill the selected range in retail's lower local slot,,,false
@@ -22194,20 +22184,6 @@ generated_1D92F0,func_151AE590,0x0A8,0x00000000,0x03E00008,-,-,"Derive four-head
 generated_1A89B0,func_1517CFC4,0x02C,0x26100000,0x26520000,R_MIPS_LO16:D_800DDA90,R_MIPS_LO16:D_800DD478,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_1A89B0,func_1517CFC4,0x030,0x26520000,0x26940000,R_MIPS_LO16:D_800DD478,R_MIPS_LO16:D_8003809C,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_1A89B0,func_1517CFC4,0x034,0x26940000,0x26100000,R_MIPS_LO16:D_8003809C,R_MIPS_LO16:D_800DDA90,"Cycle independent pending-drain destination, scratch and source address setup",,,false
-game_40490,func_15013000,0x18,0x3C040000,0x44802000,R_MIPS_HI16:D_800D3094,-,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x1c,0x8C840000,0x3C010000,R_MIPS_LO16:D_800D3094,R_MIPS_HI16:D_800DCDC4,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x20,0x3C010000,0xAC200000,R_MIPS_HI16:D_800DCDC4,R_MIPS_LO16:D_800DCDC4,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x24,0x44802000,0x3C010000,-,R_MIPS_HI16:D_800DCD90,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x28,0xAC200000,0xE4240000,R_MIPS_LO16:D_800DCDC4,R_MIPS_LO16:D_800DCD90,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x2c,0x3C010000,0x3C040000,R_MIPS_HI16:D_800DCD90,R_MIPS_HI16:D_800D3094,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x30,0x00008825,0x8C840000,-,R_MIPS_LO16:D_800D3094,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x34,0x10800018,0x00008825,-,-,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x38,0xE4240000,0x00008025,R_MIPS_LO16:D_800DCD90,-,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x3c,0x3C130000,0x10800016,R_MIPS_HI16:D_80082E30,-,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x40,0x3C120000,0x3C130000,R_MIPS_HI16:D_800D3098,R_MIPS_HI16:D_80082E30,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x44,0x26520000,0x3C120000,R_MIPS_LO16:D_800D3098,R_MIPS_HI16:D_800D3098,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x48,0x26730000,0x26520000,R_MIPS_LO16:D_80082E30,R_MIPS_LO16:D_800D3098,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
-game_40490,func_15013000,0x4c,0x00008025,0x26730000,-,R_MIPS_LO16:D_80082E30,Normalize closed record-dispatch opening schedule and exit-branch displacement,,,false
 generated_49D30,func_150228E4,0x30,0x00008825,0x01E47823,-,-,Normalize two independent group-actor setup instruction swaps,,,false
 generated_49D30,func_150228E4,0x38,0x01E47823,0x00008825,-,-,Normalize two independent group-actor setup instruction swaps,,,false
 generated_49D30,func_150228E4,0x50,0x01F88021,0x26520000,-,R_MIPS_LO16:D_800CC2D0,Normalize two independent group-actor setup instruction swaps,,,false
@@ -22417,14 +22393,6 @@ generated_C9EC0,func_1509CBD4,0x070,0x012A5804,0x014B6004,-,-,Normalize closed b
 generated_C9EC0,func_1509CBD4,0x074,0x010B6024,0x01896824,-,-,Normalize closed bitmap-check scratch allocation and commutative operands,,,false
 generated_C9EC0,func_1509CBD4,0x078,0x11800003,0x11A00003,-,-,Normalize closed bitmap-check scratch allocation and commutative operands,,,false
 generated_C9EC0,func_1509CBD4,0x098,0x1613FFEC,0x1670FFEC,-,-,Normalize symmetric loop sentinel comparison operand order,,,false
-generated_F2820,func_150C5370,0x040,0x1000001A,0x1000001B,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
-generated_F2820,func_150C5370,0x060,0x27A40020,0xC4640018,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
-generated_F2820,func_150C5370,0x064,0xC4640018,0xC4660024,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
-generated_F2820,func_150C5370,0x068,0xC4660024,0x27A40020,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
-generated_F2820,func_150C5370,0x098,0x8FA2002C,0x8FA3002C,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
-generated_F2820,func_150C5370,0x0A0,0xE44000C0,0xE46000C0,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
-generated_F2820,func_150C5370,0x0A4,0xAC580010,0xAC780010,-,-,Normalize type46 distance record independent schedule and saved result register,,,false
-generated_F2820,func_150C5370,0x0A8,0xAC400014,0xAC600014,-,-,Normalize type46 distance record independent schedule and saved result register,0x00601025,-,false
 generated_15D730,func_15131828,0x03C,0x46002182,0x46040182,-,-,Normalize record phase-offset commutative floating multiply operand order,,,false
 generated_15D730,func_15131828,0x070,0x46004282,0x46080282,-,-,Normalize record phase-offset commutative floating multiply operand order,,,false
 generated_1BA1D0,func_151918BC,0x040,0x14400018,0x14400017,-,-,Normalize linked-owner effect redundant address and independent field scheduling,,,false
@@ -22958,8 +22926,6 @@ generated_142560,func_151163C0,0x028,0x00027C03,0x00027403,-,-,Normalize packed 
 generated_142560,func_151163C0,0x030,0x31F800FF,0x31CF00FF,-,-,Normalize packed cosine dead temporaries and independent capture stores,,,false
 generated_142560,func_151163C0,0x038,0xE7A6002C,0xAFAF0028,-,-,Normalize packed cosine dead temporaries and independent capture stores,,,false
 generated_142560,func_151163C0,0x03C,0xAFB80028,0xE7A6002C,-,-,Normalize packed cosine dead temporaries and independent capture stores,,,false
-generated_142560,func_1511C548,0x098,0xC6060008,0xE6000084,-,-,Normalize paired sine independent output store and load,,,false
-generated_142560,func_1511C548,0x09C,0xE6000084,0xC6060008,-,-,Normalize paired sine independent output store and load,,,false
 game_A28B0,func_15076D3C,0x008,0x24420000,0x3C010000,R_MIPS_LO16:D_800D154C,R_MIPS_HI16:D_8009A144,Normalize packed scale independent coefficient-load schedule,,,false
 game_A28B0,func_15076D3C,0x00C,0xAFBF0014,0xC4200000,-,R_MIPS_LO16:D_8009A144,Normalize packed scale independent coefficient-load schedule,,,false
 game_A28B0,func_15076D3C,0x010,0x3C0F0000,0x24420000,R_MIPS_HI16:D_800D1891,R_MIPS_LO16:D_800D154C,Normalize packed scale independent coefficient-load schedule,,,false
@@ -89798,14 +89764,6 @@ generated_90840,func_15064B94,0xE18,0xC4280000,0x44819000,R_MIPS_LO16:D_80099878
 generated_90840,func_15064B94,0xE1C,0x46049183,0x460A4403,-,-,Schedule random animation bias and input speed loads,,,false
 generated_90840,func_15064B94,0xE28,0xE7B00030,0xE7B20030,-,-,Schedule random animation bias and input speed loads,,,false
 generated_90840,func_15064B94,0xE2C,0x46083380,0x46028380,-,-,Schedule random animation bias and input speed loads,,,false
-generated_200930,func_151D3E6C,0x34,0x8C82031C,0x3C190000,-,R_MIPS_HI16:D_800CC2D0,Schedule midpoint actor index and argument setup,,,false
-generated_200930,func_151D3E6C,0x40,0x3C190000,0x27390000,R_MIPS_HI16:D_800CC2D0,R_MIPS_LO16:D_800CC2D0,Schedule midpoint actor index and argument setup,,,false
-generated_200930,func_151D3E6C,0x44,0x27390000,0x00994023,R_MIPS_LO16:D_800CC2D0,-,Schedule midpoint actor index and argument setup,,,false
-generated_200930,func_151D3E6C,0x48,0x46004082,0x46004082,-,-,Schedule midpoint actor index and argument setup,0x2401032C,-,false
-generated_200930,func_151D3E6C,0x4C,0x10400007,0x8C82031C,-,-,Schedule midpoint actor index and argument setup,0x44061000,-,false
-generated_200930,func_151D3E6C,0x50,0x00994023,0x50400008,-,-,Load fallback heading in the null-state branch-likely delay slot,0x94830076,-,false
-generated_200930,func_151D3E6C,0x70,0x2401032C,0x2401032C,-,-,Schedule midpoint actor index and argument setup,,,true
-generated_200930,func_151D3E6C,0x7C,0x44061000,0x44061000,-,-,Schedule midpoint actor index and argument setup,,,true
 generated_AB760,func_1507E2B0,0x20,0x24050001,0x24060001,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x24,0x50AF0037,0x50CF0037,-,-,Allocate gate constant in a2 and state constant in a1,,,false
 generated_AB760,func_1507E2B0,0x44,0x24020001,0x24050001,-,-,Allocate gate constant in a2 and state constant in a1,,,false

@@ -66,14 +66,16 @@ s32 func_151D3E6C(struct127 *actor, vertex *first, vertex *second, s32 command) 
     f32 x = (first->x + second->x) * 0.5f;
     f32 y = (first->y + second->y) * 0.5f;
     f32 z = (first->z + second->z) * 0.5f;
-    u16 heading;
 
-    if (actor->unk31C != NULL) {
-        heading = actor->unk76 - actor->unk31C->unk12;
-    } else {
-        heading = actor->unk76;
+    {
+        u16 heading;
+        if (actor->unk31C != NULL) {
+            heading = actor->unk76 - actor->unk31C->unk12;
+        } else {
+            heading = actor->unk76;
+        }
+        return func_1505D1C4(x, y, z, command, actor - D_800CC2D0, heading, 0, 0);
     }
-    return func_1505D1C4(x, y, z, command, actor - D_800CC2D0, heading, 0, 0);
 }
 
 struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u8, s32);

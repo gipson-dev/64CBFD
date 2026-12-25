@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game record dispatch, effects and RDP other mode - 2026-12-25
+
+[Note 4170](WORKING_NOTES/4170-game-records-effects-and-other-mode-20261225.md) removes 42 guard rows. The count is now 4,483 of 5,919 C functions without retail word guards (75.74%), leaving 253 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Height effect dispatch slots 0, 6 and 7 - 2026-12-25
 
 [Note 4169](WORKING_NOTES/4169-height-effect-dispatch-slots-20261225.md) removes 18 guard rows. The count is now 4,476 of 5,919 C functions without retail word guards (75.62%), leaving 260 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

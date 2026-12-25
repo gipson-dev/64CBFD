@@ -491,7 +491,6 @@ void func_15076760(void) {
 
 void func_15076768(void) {
     struct17 position;
-    u32 descriptor[9];
 
     switch (D_800D1890) {
         case 0:
@@ -501,9 +500,12 @@ void func_15076768(void) {
             position.unk0 = D_800D154C->x_position;
             position.unk4 = -390.0f;
             position.unk8 = D_800D154C->z_position;
-            func_1504715C(&descriptor, D_800D154C);
-            func_1514B364(&position, descriptor, 0xFF, 0);
-            break;
+            {
+                u32 descriptor[9];
+                func_1504715C(&descriptor, D_800D154C);
+                func_1514B364(&position, descriptor, 0xFF, 0);
+                break;
+            }
     }
 }
 

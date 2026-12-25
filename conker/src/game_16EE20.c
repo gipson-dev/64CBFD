@@ -697,18 +697,19 @@ Gfx *func_15142E24(Gfx *output, GameTextureSource *source, s32 packed, s32 width
     return output;
 }
 Gfx *func_15142FBC(Gfx *arg0, u32 arg1, u32 arg2, u8 *arg3) {
-    Gfx *cmd;
-
     if ((arg1 != D_800DD218) || (arg2 != D_800DD21C)) {
         if (*arg3 == 1) {
             gDPPipeSync(arg0++);
             *arg3 = 0;
         }
 
-        cmd = arg0++;
-        cmd->words.w0 = 0xEF000000 | ((arg1 | 0xF) & 0xFFFFFF);
-        cmd->words.w1 = arg2;
-        D_800DD218 = arg1;
+        {
+            Gfx *cmd;
+            cmd = arg0++;
+            cmd->words.w0 = 0xEF000000 | ((arg1 | 0xF) & 0xFFFFFF);
+            cmd->words.w1 = arg2;
+            D_800DD218 = arg1;
+        }
         D_800DD21C = arg2;
     }
     return arg0;

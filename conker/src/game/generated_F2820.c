@@ -36,17 +36,19 @@ f32 func_15143E64(f32 *);
 /* Create a type-0x46 record and cache the distance between its first two points. */
 Type46DistanceRecord *func_150C5370(const Type46DistancePayload *payload, u32 extraBytes) {
     Type46DistanceRecord *record;
-    f32 delta[3];
 
     record = func_15167A68(0x46, 0, (s32)(extraBytes + 0xC8u), 1, 0xFF, 1);
     if (record == NULL) {
         return NULL;
     }
     memcpy(&record->payload, payload, 0x24);
-    delta[0] = record->payload.first[0] - record->payload.second[0];
-    delta[1] = record->payload.first[1] - record->payload.second[1];
-    delta[2] = record->payload.first[2] - record->payload.second[2];
-    record->distance = func_15143E64(delta);
+    {
+        f32 delta[3];
+        delta[0] = record->payload.first[0] - record->payload.second[0];
+        delta[1] = record->payload.first[1] - record->payload.second[1];
+        delta[2] = record->payload.first[2] - record->payload.second[2];
+        record->distance = func_15143E64(delta);
+    }
     record->active = 1;
     record->state = 0;
     return record;

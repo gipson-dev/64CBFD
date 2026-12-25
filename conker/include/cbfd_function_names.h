@@ -201,4 +201,12 @@
 #define func_151A9FC8 probeHeightEffectKind4Slot6
 #define func_151AA09C probeHeightEffectKind4Slot7
 
+#define func_15076768 dispatchActorPositionEffect
+#define func_15142FBC emitChangedOtherMode
+#define func_1511C548 advancePairedSineOffsets
+#define func_1514DAA4 createZeroPayloadEffect
+#define func_15013000 dispatchRecordCallbacks
+#define func_150C5370 createType46DistanceRecord
+#define func_151D3E6C submitActorMidpoint
+
 #endif
