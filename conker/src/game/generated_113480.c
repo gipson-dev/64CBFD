@@ -51,13 +51,13 @@ void *func_150E5FD0(struct17 *position, struct17 *direction, f32 speed,
     request.field0C = 0;
     request.red = 0;
     request.green = 0;
+    request.lifetime = lifetime;
     request.blue = 0;
     request.alpha = 255;
-    request.opacity = 255;
-    request.width = width;
-    request.lifetime = lifetime;
     request.subtype = subtype;
+    request.opacity = 255;
     request.height = height;
+    request.width = width;
     request.position = *position;
     request.direction = *direction;
     request.field34 = 0.0f;

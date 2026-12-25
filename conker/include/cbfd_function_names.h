@@ -282,4 +282,6 @@
 #define func_15053430 dispatchActorDeathTransition
 #define func_10004DB0 dispatchFramebufferTask
 
+#define func_150E5FD0 createCrossingEffect
+
 #endif
