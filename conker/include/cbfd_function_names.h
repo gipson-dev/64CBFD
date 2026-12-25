@@ -240,4 +240,6 @@
 #define func_1515A11C updateDualPhaseMotion
 #define func_1519CDB0 emitEffectsAlongPathRing
 
+#define func_15142314 readMatrixTranslation
+
 #endif

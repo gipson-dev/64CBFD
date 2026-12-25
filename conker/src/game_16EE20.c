@@ -450,8 +450,9 @@ s32 func_151422F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 void func_15142314(u8 *matrix, s32 index, f32 *output) {
     u8 *selected;
-    f32 scale = 1.0f / 65536.0f;
     if (D_800C3E90 != 0) {
+        f32 scale = 1.0f / 65536.0f;
+
         selected = (u8 *)((u32)matrix + ((u32)index << 6));
         output[0] = ((f32)(*(s16 *)(selected + 0x18) * 65536) + (f32)*(s16 *)(selected + 0x38)) * scale;
         output[1] = ((f32)(*(s16 *)(selected + 0x1A) * 65536) + (f32)*(s16 *)(selected + 0x3A)) * scale;
