@@ -234,4 +234,7 @@
 #define func_151A8B20 allocateSpatialEffect
 #define func_150D6CC4 integrateLinkedOwnerVelocity
 
+#define func_1514AD9C createRandomizedEffectFromPosition
+#define func_1514BF9C integrateDampedActorMidpoint
+
 #endif

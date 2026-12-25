@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Random effect construction and midpoint motion - 2026-12-25
+
+[Note 4176](WORKING_NOTES/4176-random-effect-and-midpoint-20261225.md) removes 13 guard rows. The count is now 4,505 of 5,919 C functions without retail word guards (76.11%), leaving 231 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Preset scrolling, gated player packets, spatial allocation and velocity - 2026-12-25
 
 [Note 4175](WORKING_NOTES/4175-scroll-gated-packet-spawn-and-velocity-20261225.md) removes 32 guard rows. The count is now 4,503 of 5,919 C functions without retail word guards (76.08%), leaving 233 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

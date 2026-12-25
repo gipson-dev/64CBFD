@@ -640,8 +640,7 @@ void *func_1514AD9C(struct17 *position, u8 opacity, s32 group) {
     f32 secondScale;
     f32 sample;
 
-    params.resource0 = 0x6231;
-    params.resource1 = 0x1A4D;
+    params.resource0 = 0x6231, params.resource1 = 0x1A4D;
     params.position = *position;
     params.red = 0;
     params.green = 0;
@@ -1051,7 +1050,6 @@ typedef struct {
 void func_1514BF9C(u8 *actor) {
     Motion1514BF9C *motion = (Motion1514BF9C *)(actor + 0x110);
     struct17 oldVelocity;
-    struct17 change;
     u32 ticks;
 
     oldVelocity = motion->velocity;
@@ -1063,14 +1061,17 @@ void func_1514BF9C(u8 *actor) {
         ticks--;
     }
 
-    motion->velocity.unk4 += motion->verticalAcceleration * D_800BE9A4;
-    change.unk0 = (motion->velocity.unk0 - oldVelocity.unk0) * D_800BE9A8;
-    change.unk4 = (motion->velocity.unk4 - oldVelocity.unk4) * D_800BE9A8;
-    change.unk8 = (motion->velocity.unk8 - oldVelocity.unk8) * D_800BE9A8;
+    {
+        struct17 change;
+        motion->velocity.unk4 += motion->verticalAcceleration * D_800BE9A4;
+        change.unk0 = (motion->velocity.unk0 - oldVelocity.unk0) * D_800BE9A8;
+        change.unk4 = (motion->velocity.unk4 - oldVelocity.unk4) * D_800BE9A8;
+        change.unk8 = (motion->velocity.unk8 - oldVelocity.unk8) * D_800BE9A8;
 
-    *(f32 *)(actor + 0x34) += (oldVelocity.unk0 + 0.5f * change.unk0 * D_800BE9A4) * D_800BE9A4;
-    *(f32 *)(actor + 0x38) += (oldVelocity.unk4 + 0.5f * change.unk4 * D_800BE9A4) * D_800BE9A4;
-    *(f32 *)(actor + 0x3C) += (oldVelocity.unk8 + 0.5f * change.unk8 * D_800BE9A4) * D_800BE9A4;
+        *(f32 *)(actor + 0x34) += (oldVelocity.unk0 + 0.5f * change.unk0 * D_800BE9A4) * D_800BE9A4;
+        *(f32 *)(actor + 0x38) += (oldVelocity.unk4 + 0.5f * change.unk4 * D_800BE9A4) * D_800BE9A4;
+        *(f32 *)(actor + 0x3C) += (oldVelocity.unk8 + 0.5f * change.unk8 * D_800BE9A4) * D_800BE9A4;
+    }
 }
 
 s32 func_1514C258(s32 arg0) {

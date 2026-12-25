@@ -44960,8 +44960,6 @@ generated_1E73B0,func_151BE850,0x2c4,0x8FB00030,0x27BD00C8,-,-,Normalize effect 
 generated_1E73B0,func_151BE850,0x2c8,0x27BD00C8,0x03E00008,-,-,Normalize effect constructor register scheduling and remove its one redundant delay no-op,,,false
 generated_1E73B0,func_151BE850,0x2cc,0x03E00008,0x00000000,-,-,Normalize effect constructor register scheduling and remove its one redundant delay no-op,,,false
 generated_1E73B0,func_151BE850,0x2d0,0x00000000,0x00000000,-,-,Normalize effect constructor register scheduling and remove its one redundant delay no-op,,,true
-generated_176A00,func_1514AD9C,0x18,0xA7AE0050,0xA7AF0052,-,-,Preserve retail ordering of independent random-effect resource halfword stores,,,false
-generated_176A00,func_1514AD9C,0x1c,0xA7AF0052,0xA7AE0050,-,-,Preserve retail ordering of independent random-effect resource halfword stores,,,false
 generated_64120,func_15037698,0x4,0x44876000,0x44877000,-,-,"Normalize qualified matrix-query compiler register, home, branch and FP scheduling",,,false
 generated_64120,func_15037698,0x8,0xAFBF001C,0x00803825,-,-,"Normalize qualified matrix-query compiler register, home, branch and FP scheduling",,,false
 generated_64120,func_15037698,0xc,0xAFA40068,0xAFBF001C,-,-,"Normalize qualified matrix-query compiler register, home, branch and FP scheduling",,,false
@@ -53729,17 +53727,6 @@ generated_13D350,func_15111858,0x23C,0x17C00002,0x00000000,-,-,Schedule the poin
 generated_13D350,func_15111858,0x240,0x00000000,0x0007000D,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
 generated_13D350,func_15111858,0x244,0x0007000D,0x26310001,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
 generated_13D350,func_15111858,0x248,0xA2090006,0x24011F40,-,-,Schedule the point kind store before the constant divisor check and loop increment,,,false
-generated_176A00,func_1514BF9C,0x1E0,0x3C030000,0x3C013F00,R_MIPS_HI16:D_800BE9A4,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x1E4,0x24630000,0x3C030000,R_MIPS_LO16:D_800BE9A4,R_MIPS_HI16:D_800BE9A4,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x1E8,0x24820110,0x44819000,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x1EC,0xC4480044,0x24630000,-,R_MIPS_LO16:D_800BE9A4,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x1F0,0xC46A0000,0x24820110,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x1F4,0xC446003C,0xC4480044,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x1F8,0x3C013F00,0xC46A0000,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x1FC,0x460A4102,0xC446003C,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x200,0xC44A0038,0x3C010000,-,R_MIPS_HI16:D_800BE9A8,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x204,0x44819000,0x460A4102,-,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
-generated_176A00,func_1514BF9C,0x208,0x3C010000,0xC44A0038,R_MIPS_HI16:D_800BE9A8,-,Restore retail scheduling of midpoint constant and motion timing loads,,,false
 generated_C3E20,func_15096A68,0x44,0x10410058,0x10410059,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x4C,0x1000008F,0x10000090,-,-,Move camera event success to the branch delay slot and retain the MFC1 interlock,,,false
 generated_C3E20,func_15096A68,0x5C,0x906B0002,0x906C0002,-,-,Keep camera event point index in t4 and byte offset in t5 with base in v0,,,false
