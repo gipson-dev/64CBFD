@@ -107,4 +107,7 @@
 #define func_151C4510 advanceProjectilePosition
 #define func_1513EAD8 buildViewAlignedQuad
 
+#define func_150B76BC replaceMenuSlotRecord
+#define func_150CFF10 createBufferedTextRecord
+
 #endif

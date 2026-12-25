@@ -1,5 +1,9 @@
 # Update Log
 
+## Menu slot replacement and buffered text creation - 2026-12-24
+
+[Note 4142](WORKING_NOTES/4142-menu-and-text-records-20261224.md) removes 15 guards. The count is now 4,412 of 5,919 C functions without retail word guards (74.54%), leaving 28 to reach 75%. The US ROM matches.
+
 ## Projectile motion and view-aligned quad construction - 2026-12-24
 
 [Note 4141](WORKING_NOTES/4141-projectile-motion-view-quad-20261224.md) removes 18 guards. The count is now 4,410 of 5,919 C functions without retail word guards (74.51%), leaving 30 to reach 75%. The US ROM matches.

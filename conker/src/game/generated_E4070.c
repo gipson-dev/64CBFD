@@ -472,11 +472,11 @@ extern u8 D_800918E8[];
 void func_150B76BC(s32 x, s32 slot) {
     MenuRecordDescriptorE4070 descriptor;
 
+    descriptor.field1C = (f32)x;
+    descriptor.field20 = 170.0f;
     descriptor.field31 = 1;
     descriptor.field2C = 88;
-    descriptor.field1C = (f32)x;
     descriptor.field2E = 64;
-    descriptor.field20 = 170.0f;
     descriptor.field30 = 6;
     descriptor.field14 = 0;
     descriptor.field16 = 0;

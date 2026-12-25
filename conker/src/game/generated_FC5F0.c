@@ -401,11 +401,11 @@ void *func_150CFF10(u8 tag, u8 *text, s16 duration, s32 payloadBytes, s8 kind,
     TextDescriptorFC5F0 *state;
 
     descriptor.index = 0;
+    descriptor.flags = flags;
+    descriptor.kind = kind;
     descriptor.active = 1;
     descriptor.source = text;
     descriptor.start = text;
-    descriptor.flags = flags;
-    descriptor.kind = kind;
     descriptor.tag = tag;
     descriptor.length = func_150CFD84(text, &descriptor.next);
     descriptor.buffers[0] = 0;
