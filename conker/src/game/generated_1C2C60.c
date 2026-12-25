@@ -3273,8 +3273,6 @@ void func_1519CDB0(u8 *actor, f32 spacingScale, s32 effect) {
     u8 *context = *(u8 **)(actor + 0x98);
     u8 *records = *(u8 **)(actor + 0x94);
     f32 *previous = (f32 *)(actor + 0x10);
-    u8 *record;
-    u8 *owner;
     s32 index;
     s32 ownerIndex;
     f32 spacing;
@@ -3297,22 +3295,26 @@ void func_1519CDB0(u8 *actor, f32 spacingScale, s32 effect) {
             if (index < 0) {
                 index = *(u8 *)(actor + 0x25) - 1;
             }
-            record = records + index * 0x28;
-            length = *(f32 *)(record + 0x1C);
-            accumulated += length;
-            if (nextSample <= accumulated) {
-                owner = *(u8 **)context;
-                fraction = (accumulated - nextSample) / length;
-                ownerIndex = (s32)((u32)owner - (u32)D_800CC2D0) / 0x32C;
-                x = (previous[0] - *(f32 *)record) * fraction + *(f32 *)record;
-                y = (previous[1] - *(f32 *)(record + 4)) * fraction +
-                    *(f32 *)(record + 4);
-                z = (previous[2] - *(f32 *)(record + 8)) * fraction +
-                    *(f32 *)(record + 8);
-                func_1505D1C4(x, y, z, effect, ownerIndex, *(u16 *)(owner + 0x76), 0, 0);
-                nextSample += spacing;
+            {
+                u8 *record;
+                u8 *owner;
+                record = records + index * 0x28;
+                length = *(f32 *)(record + 0x1C);
+                accumulated += length;
+                if (nextSample <= accumulated) {
+                    owner = *(u8 **)context;
+                    fraction = (accumulated - nextSample) / length;
+                    ownerIndex = (s32)((u32)owner - (u32)D_800CC2D0) / 0x32C;
+                    x = (previous[0] - *(f32 *)record) * fraction + *(f32 *)record;
+                    y = (previous[1] - *(f32 *)(record + 4)) * fraction +
+                        *(f32 *)(record + 4);
+                    z = (previous[2] - *(f32 *)(record + 8)) * fraction +
+                        *(f32 *)(record + 8);
+                    func_1505D1C4(x, y, z, effect, ownerIndex, *(u16 *)(owner + 0x76), 0, 0);
+                    nextSample += spacing;
+                }
+                previous = (f32 *)record;
             }
-            previous = (f32 *)record;
         } while (index != *(s8 *)(actor + 0x2D));
     }
 }

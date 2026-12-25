@@ -24501,8 +24501,6 @@ generated_FC5F0,func_150D0534,0xc0,0xafa20020,0x240500ff,-,-,Normalize closed wh
 generated_FC5F0,func_150D0534,0xc4,0x240400ff,0x240600ff,-,-,Normalize closed white text crossfade descriptor and color-argument schedule,,,false
 generated_FC5F0,func_150D0534,0xc8,0x240500ff,0x24420028,-,-,Normalize closed white text crossfade descriptor and color-argument schedule,,,false
 generated_FC5F0,func_150D0534,0xcc,0x240600ff,0xafa20020,-,-,Normalize closed white text crossfade descriptor and color-argument schedule,,,false
-generated_185560,func_1515A11C,0xb4,0xc4300000,0xc6080020,R_MIPS_LO16:D_800BE9A4,-,Normalize independent phase-motion rate and global-scale loads,,,false
-generated_185560,func_1515A11C,0xb8,0xc6080020,0xc4300000,-,R_MIPS_LO16:D_800BE9A4,Normalize independent phase-motion rate and global-scale loads,,,false
 generated_1B5CC0,func_151897A4,0x40,0x92620002,0x92670002,-,-,Normalize closed matrix-batch register and conditional-load reorganization,,,false
 generated_1B5CC0,func_151897A4,0x48,0x14400003,0x54E00004,-,-,Normalize closed matrix-batch register and conditional-load reorganization,,,false
 generated_1B5CC0,func_151897A4,0x4c,0x00000000,0x92620001,-,-,Normalize closed matrix-batch register and conditional-load reorganization,,,false
@@ -42155,9 +42153,6 @@ generated_142560,func_15117518,0x1e0,0x4610603C,0x4612603C,-,-,"Restore all-path
 generated_142560,func_15117518,0x1e4,0xC7AC002C,0x46007306,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
 generated_142560,func_15117518,0x1ec,0x46008086,0x46009086,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
 generated_142560,func_15117518,0x1f0,0x4610603C,0x4612603C,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
-generated_1C2C60,func_1519CDB0,0xc0,0x8249002D,0x02001825,-,-,Restore proved independent stop-byte load and previous-point move schedule on both loop paths,,,false
-generated_1C2C60,func_1519CDB0,0x164,0x8249002D,0x02001825,-,-,Restore proved independent stop-byte load and previous-point move schedule on both loop paths,,,false
-generated_1C2C60,func_1519CDB0,0x168,0x02001825,0x8249002D,-,-,Restore proved independent stop-byte load and previous-point move schedule on both loop paths,,,false
 generated_183640,func_15156B54,0x0,0x27BDFF78,0x27BDFF90,-,-,"Restore proved timed-point effect private stack layout, FP/integer register roles and independent schedule",,,false
 generated_183640,func_15156B54,0x44,0xAFA80084,0xAFA80068,-,-,"Restore proved timed-point effect private stack layout, FP/integer register roles and independent schedule",,,false
 generated_183640,func_15156B54,0x58,0x8FA90084,0x8FA90068,-,-,"Restore proved timed-point effect private stack layout, FP/integer register roles and independent schedule",,,false

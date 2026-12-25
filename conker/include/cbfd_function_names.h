@@ -237,4 +237,7 @@
 #define func_1514AD9C createRandomizedEffectFromPosition
 #define func_1514BF9C integrateDampedActorMidpoint
 
+#define func_1515A11C updateDualPhaseMotion
+#define func_1519CDB0 emitEffectsAlongPathRing
+
 #endif

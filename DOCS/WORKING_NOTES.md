@@ -1,5 +1,9 @@
 # Working Notes
 
+## Phase motion and path sampling - 2026-12-25
+
+[Note 4177](WORKING_NOTES/4177-phase-motion-and-path-sampling-20261225.md) removes 5 guard rows. The count is now 4,507 of 5,919 C functions without retail word guards (76.14%), leaving 229 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Random effect construction and midpoint motion - 2026-12-25
 
 [Note 4176](WORKING_NOTES/4176-random-effect-and-midpoint-20261225.md) removes 13 guard rows. The count is now 4,505 of 5,919 C functions without retail word guards (76.11%), leaving 231 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

@@ -1058,7 +1058,6 @@ s32 func_1515A11C(u8 *owner, u8 *workspace) {
     MotionPayload1515A11C *motion;
     f32 first;
     f32 second;
-    f32 scale;
 
     owner[0xAC] += (u32)(s32)*(s8 *)(owner + 0xAE) * (u32)D_800BE9E4;
     owner[0xAD] += (u32)(s32)*(s8 *)(owner + 0xAF) * (u32)D_800BE9E4;
@@ -1067,13 +1066,16 @@ s32 func_1515A11C(u8 *owner, u8 *workspace) {
     second = func_151423D8((u8)(motion->secondPhase - 64));
     *(f32 *)(owner + 0x38) = motion->center + motion->firstRadius * first;
     *(f32 *)(owner + 0x3C) = motion->center + motion->secondRadius * second;
-    motion->phase += motion->rate * D_800BE9A4;
-    motion->phase = func_15144B68(motion->phase);
-    scale = sinf(motion->phase);
-    *(f32 *)(owner + 0x4C) = motion->scale[0] * scale;
-    *(f32 *)(owner + 0x50) = motion->scale[1] * scale;
-    *(f32 *)(owner + 0x54) = motion->scale[2] * scale;
-    return 1;
+    {
+        f32 scale;
+        motion->phase += motion->rate * D_800BE9A4;
+        motion->phase = func_15144B68(motion->phase);
+        scale = sinf(motion->phase);
+        *(f32 *)(owner + 0x4C) = motion->scale[0] * scale;
+        *(f32 *)(owner + 0x50) = motion->scale[1] * scale;
+        *(f32 *)(owner + 0x54) = motion->scale[2] * scale;
+        return 1;
+    }
 }
 
 typedef struct {
