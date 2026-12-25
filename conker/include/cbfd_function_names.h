@@ -197,4 +197,8 @@
 #define func_151C4820 emitSineParticleStream
 #define func_150BDB70 updateRideController
 
+#define func_151A99D0 probeHeightEffectKind3
+#define func_151A9FC8 probeHeightEffectKind4Slot6
+#define func_151AA09C probeHeightEffectKind4Slot7
+
 #endif

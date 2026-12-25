@@ -25,19 +25,21 @@ s32 func_1519F400();
 /* Probe below the attached actor and submit a height-aligned effect on a hit. */
 void func_151A99D0(u8 *owner) {
     u8 *actor;
-    f32 position[3];
 
     actor = *(u8 **)(owner + 0x18);
-    position[0] = *(f32 *)(actor + 0x14);
-    if (D_800A8F74 < *(f32 *)(actor + 0x118)) {
-        position[1] = *(f32 *)(actor + 0x118) + 100.0f;
-    } else {
-        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
-    }
-    position[2] = *(f32 *)(actor + 0x1C);
-    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
-        position[1] = *(f32 *)(owner + 0x34);
-        func_151ABE40(position, owner + 0x34, 3, owner[0xC], owner[1]);
+    {
+        f32 position[3];
+        position[0] = *(f32 *)(actor + 0x14);
+        if (D_800A8F74 < *(f32 *)(actor + 0x118)) {
+            position[1] = *(f32 *)(actor + 0x118) + 100.0f;
+        } else {
+            position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+        }
+        position[2] = *(f32 *)(actor + 0x1C);
+        if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
+            position[1] = *(f32 *)(owner + 0x34);
+            func_151ABE40(position, owner + 0x34, 3, owner[0xC], owner[1]);
+        }
     }
 }
 
@@ -161,38 +163,42 @@ void func_151A9EC0(u8 *owner) {
 /* Probe below the attached actor and submit a height-aligned kind-four effect on a hit. */
 void func_151A9FC8(u8 *owner) {
     u8 *actor;
-    f32 position[3];
 
     actor = *(u8 **)(owner + 0x18);
-    position[0] = *(f32 *)(actor + 0x14);
-    if (D_800A8F8C < *(f32 *)(actor + 0x118)) {
-        position[1] = *(f32 *)(actor + 0x118) + 100.0f;
-    } else {
-        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
-    }
-    position[2] = *(f32 *)(actor + 0x1C);
-    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
-        position[1] = *(f32 *)(owner + 0x34);
-        func_151ABE40(position, owner + 0x34, 4, owner[0xC], owner[1]);
+    {
+        f32 position[3];
+        position[0] = *(f32 *)(actor + 0x14);
+        if (D_800A8F8C < *(f32 *)(actor + 0x118)) {
+            position[1] = *(f32 *)(actor + 0x118) + 100.0f;
+        } else {
+            position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+        }
+        position[2] = *(f32 *)(actor + 0x1C);
+        if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
+            position[1] = *(f32 *)(owner + 0x34);
+            func_151ABE40(position, owner + 0x34, 4, owner[0xC], owner[1]);
+        }
     }
 }
 
 /* Probe below the attached actor and submit a height-aligned kind-four effect on a hit. */
 void func_151AA09C(u8 *owner) {
     u8 *actor;
-    f32 position[3];
 
     actor = *(u8 **)(owner + 0x18);
-    position[0] = *(f32 *)(actor + 0x14);
-    if (D_800A8F90 < *(f32 *)(actor + 0x118)) {
-        position[1] = *(f32 *)(actor + 0x118) + 100.0f;
-    } else {
-        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
-    }
-    position[2] = *(f32 *)(actor + 0x1C);
-    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
-        position[1] = *(f32 *)(owner + 0x34);
-        func_151ABE40(position, owner + 0x34, 4, owner[0xC], owner[1]);
+    {
+        f32 position[3];
+        position[0] = *(f32 *)(actor + 0x14);
+        if (D_800A8F90 < *(f32 *)(actor + 0x118)) {
+            position[1] = *(f32 *)(actor + 0x118) + 100.0f;
+        } else {
+            position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+        }
+        position[2] = *(f32 *)(actor + 0x1C);
+        if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
+            position[1] = *(f32 *)(owner + 0x34);
+            func_151ABE40(position, owner + 0x34, 4, owner[0xC], owner[1]);
+        }
     }
 }
 

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Height effect dispatch slots 0, 6 and 7 - 2026-12-25
+
+[Note 4169](WORKING_NOTES/4169-height-effect-dispatch-slots-20261225.md) removes 18 guard rows. The count is now 4,476 of 5,919 C functions without retail word guards (75.62%), leaving 260 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
+
 ## Actor image rendering, sine particle streams and ride control - 2026-12-25
 
 [Note 4168](WORKING_NOTES/4168-actor-image-sine-stream-and-ride-controller-20261225.md) removes 22 guard rows. The count is now 4,473 of 5,919 C functions without retail word guards (75.57%), leaving 263 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.
