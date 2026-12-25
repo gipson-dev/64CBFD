@@ -135,4 +135,7 @@
 #define func_151E84B0 drawActiveScreenAndStatusText
 #define func_151592B8 classifyActorEffectState
 
+#define func_1514563C projectPointOntoLine
+#define func_150BE850 updateScriptControlledCamera
+
 #endif

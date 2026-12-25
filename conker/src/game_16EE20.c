@@ -1591,30 +1591,36 @@ void func_15145548(struct17 *arg0, struct17 *arg1, struct17 *arg2, struct17 *arg
     }
 }
 
-s32 func_1514563C(struct17 *arg0, struct17 *arg1, struct17 *arg2, struct17 *arg3, f32 *arg4) {
-    f32 local;
-    f32 mag_sq;
-    f32 dot0;
-    f32 dot1;
-    f32 amount;
+/* Project onto the infinite line. The caller clamps the point for segments. */
+s32 func_1514563C(struct17 *origin, struct17 *direction, struct17 *point,
+                  struct17 *projected, f32 *factor) {
+    f32 lengthSquared;
+    f32 originDot;
+    f32 pointDot;
+    f32 fallback;
 
-    if (arg4 == NULL) {
-        arg4 = &local;
+    if (factor == NULL) {
+        factor = &fallback;
     }
 
-    mag_sq = (arg1->unk0 * arg1->unk0) + (arg1->unk4 * arg1->unk4) + (arg1->unk8 * arg1->unk8);
-    if (mag_sq == 0.0f) {
+    lengthSquared = (direction->unk0 * direction->unk0)
+        + (direction->unk4 * direction->unk4)
+        + (direction->unk8 * direction->unk8);
+    if (lengthSquared == 0.0f) {
         return 0;
     }
 
-    dot0 = (arg1->unk0 * arg0->unk0) + (arg1->unk4 * arg0->unk4) + (arg1->unk8 * arg0->unk8);
-    dot1 = (arg1->unk0 * arg2->unk0) + (arg1->unk4 * arg2->unk4) + (arg1->unk8 * arg2->unk8);
-    amount = (dot1 - dot0) / mag_sq;
-    *arg4 = amount;
+    originDot = (direction->unk0 * origin->unk0)
+        + (direction->unk4 * origin->unk4)
+        + (direction->unk8 * origin->unk8);
+    pointDot = (direction->unk0 * point->unk0)
+        + (direction->unk4 * point->unk4)
+        + (direction->unk8 * point->unk8);
+    *factor = (pointDot - originDot) / lengthSquared;
 
-    arg3->unk0 = arg0->unk0 + (amount * arg1->unk0);
-    arg3->unk4 = arg0->unk4 + (*arg4 * arg1->unk4);
-    arg3->unk8 = arg0->unk8 + (*arg4 * arg1->unk8);
+    projected->unk0 = origin->unk0 + (*factor * direction->unk0);
+    projected->unk4 = origin->unk4 + (*factor * direction->unk4);
+    projected->unk8 = origin->unk8 + (*factor * direction->unk8);
     return 1;
 }
 

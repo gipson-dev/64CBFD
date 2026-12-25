@@ -18,7 +18,7 @@ void func_150BE850(s32 cameraAddress) {
     s32 value;
     s32 condition;
     f32 width;
-    f32 height;
+
     condition = func_1509BE40(0, 0x2006, 0xB7);
     condition = func_1509BE40(0, condition | 0x2000, 0xBC);
     value = func_1509BE40(0, 0x2000, 0xBB);
@@ -35,10 +35,9 @@ void func_150BE850(s32 cameraAddress) {
             *(f32 *)((u8 *)(struct108 *)cameraAddress + 0x674) = 0.0f;
         }
         width = D_800A00B0;
-        height = D_800A00B4;
+        *(f32 *)((u8 *)(struct108 *)cameraAddress + 0x374) = D_800A00B4;
         *(f32 *)((u8 *)(struct108 *)cameraAddress + 0x348) = width;
         *(f32 *)((u8 *)(struct108 *)cameraAddress + 0x34C) = width;
-        *(f32 *)((u8 *)(struct108 *)cameraAddress + 0x374) = height;
         *(f32 *)((u8 *)(struct108 *)cameraAddress + 0x190) = 0.0f;
         func_15123070((struct108 *)cameraAddress);
     } else if (func_151239CC((struct108 *)cameraAddress, 3)) {

@@ -1,5 +1,9 @@
 # Update Log
 
+## Line projection and script-controlled camera - 2026-12-24
+
+[Note 4151](WORKING_NOTES/4151-line-projection-and-script-camera-20261224.md) removes 24 guard rows. The count is now 4,431 of 5,919 C functions without retail word guards (74.86%), leaving 9 to reach 75%. The US ROM matches.
+
 ## Active screen status text and actor effect classification - 2026-12-24
 
 [Note 4150](WORKING_NOTES/4150-screen-status-and-actor-classification-20261224.md) removes 11 guard rows. The count is now 4,429 of 5,919 C functions without retail word guards (74.83%), leaving 11 to reach 75%. The US ROM matches.
