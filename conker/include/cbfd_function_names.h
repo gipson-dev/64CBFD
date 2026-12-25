@@ -150,4 +150,7 @@
 
 #define func_151A8F6C sampleOwnerRadialPosition
 
+#define func_1504452C transformQueryTriangle
+#define func_1508B194 readPlayerRecordHalfword
+
 #endif

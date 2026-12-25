@@ -1,5 +1,9 @@
 # PC Port Roadmap located in another project folder
 
+## 75% of converted functions compile without retail word guards - 2026-12-24
+
+[Note 4157](WORKING_NOTES/4157-query-triangle-and-player-record-20261224.md) removes 25 guard rows. The count is now 4,440 of 5,919 C functions without retail word guards (75.01%). All 5,919 linked C functions and the full US ROM match retail.
+
 ## Scene sky setup - 2026-12-24
 
 [Note 3985](WORKING_NOTES/3985-game-sky-setup-20261224.md) records the conversion of func_15000AD0. All 5,915 converted functions and the US ROM match retail. Remaining assembly includes 88 Game, 47 Init and one Debugger routine.

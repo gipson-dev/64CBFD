@@ -2536,11 +2536,15 @@ s32 func_1508A6FC(void) {
     return changed;
 }
 
-s32 func_1508B194(s32 arg0) {
-    if (arg0 >= D_8008FD90) {
+/* Command 17 reads the signed halfword cleared by func_1508B1D4. */
+s32 func_1508B194(s32 playerIndex) {
+    s32 offset;
+
+    if (playerIndex >= D_8008FD90) {
         return 0;
     }
-    return *(s16 *) (D_8008FDD4 + arg0 * 12 + 0x70);
+    offset = playerIndex * 12 + 0x70;
+    return *(s16 *)(D_8008FDD4 + offset);
 }
 
 void func_1508B1D4(s32 arg0) {

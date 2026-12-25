@@ -1,5 +1,9 @@
 # Update Log
 
+## 75% of converted functions compile without retail word guards - 2026-12-24
+
+[Note 4157](WORKING_NOTES/4157-query-triangle-and-player-record-20261224.md) removes 25 guard rows. The count is now 4,440 of 5,919 C functions without retail word guards (75.01%). All 5,919 linked C functions and the full US ROM match retail.
+
 ## Radial position callback without a multiply guard - 2026-12-24
 
 [Note 4156](WORKING_NOTES/4156-radial-draws-20261224.md) removes one guard row. The count is now 4,438 of 5,919 C functions without retail word guards (74.98%), leaving 2 to reach 75%. The US ROM matches.
