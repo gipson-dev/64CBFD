@@ -76,11 +76,11 @@ extern u8 D_800A74D4[];
 extern s32 D_800A8010;
 typedef struct { s32 val; } OneWord1BA1D0;
 typedef struct {
-    f32 value;
+    f32 count;
     f32 pad4[2];
     f32 base;
     f32 scale;
-} FloatUpdate1BA1D0;
+} AttachmentCountRange;
 typedef struct {
     f32 value;
     f32 base;
@@ -1560,14 +1560,12 @@ void func_1518F858(u8 *arg0) {
     D_8008D680[*index]();
 }
 
-void func_1518F89C(u8 *arg0) {
-    FloatUpdate1BA1D0 *temp_v0;
-    f32 r;
+void func_1518F89C(u8 *state) {
+    AttachmentCountRange *range = (AttachmentCountRange *)(state + 0x30);
 
-    r = func_150ADA68();
-    temp_v0 = (FloatUpdate1BA1D0 *) (arg0 + 0x30);
-    temp_v0->value = r * temp_v0->scale + temp_v0->base;
-    func_1518F8E0(arg0);
+    /* Begin attachment with a sampled count before consuming any pending steps. */
+    range->count = func_150ADA68() * range->scale + range->base;
+    func_1518F8E0(state);
 }
 
 typedef struct {

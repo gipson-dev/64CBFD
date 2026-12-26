@@ -337,4 +337,6 @@
 
 #define func_1519F3B8 initializeSideEffectPair
 
+#define func_1518F89C initializeAttachmentEmitter
+
 #endif

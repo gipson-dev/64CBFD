@@ -1,5 +1,9 @@
 # Update Log
 
+## Attachment emitter initialization - 2026-12-26
+
+[Note 4218](WORKING_NOTES/4218-attachment-emitter-init-20261226.md) removes 12 word guards from `initializeAttachmentEmitter`. Game reaches 3,966 direct matches. The total is 4,565 of 5,919 (77.12%), leaving 171 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Side effect pair - 2026-12-26
 
 [Note 4217](WORKING_NOTES/4217-side-effect-pair-20261226.md) removes nine word guards from `initializeSideEffectPair`. Game reaches 3,965 direct matches. The total is 4,564 of 5,919 (77.11%), leaving 172 to reach 80%. All linked C functions and the full US ROM match retail.
