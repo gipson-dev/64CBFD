@@ -4747,8 +4747,8 @@ void func_15063168(struct127 *object) {
     if (D_8008FD8C > 0) {
         selfIndex = ((char *)object - (char *)D_800CC2D0) / 0x32C;
 
-        index = 0;
-        do {
+        /* Keep initialization beside the loop for IDO scheduling. */
+        index = 0; do {
             if (index == selfIndex) {
                 goto next;
             }

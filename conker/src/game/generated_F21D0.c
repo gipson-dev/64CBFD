@@ -163,8 +163,7 @@ void func_150C4E9C(ScrollRecord150C4E9C *record) {
 }
 
 void func_150C522C(void) {
-    void **current = D_800D98D0;
-    void **end = &D_800D98E0;
+    void **current = D_800D98D0, **end = &D_800D98E0;
 
     do {
         if (*current != NULL) {

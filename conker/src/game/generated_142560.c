@@ -2245,9 +2245,8 @@ void func_1511A494(u8 *record, s32 *materialOutput, s32 *animationOutput) {
     s32 index;
 
     /* Category-specific material IDs use bit 15. A material of 0xFF matches any ID. */
-    entry = D_80089324;
-    end = (MaterialAnimationEntry1511A494 *)D_80089444;
-    do {
+    /* IDO groups both table bounds with the loop opener. */
+    entry = D_80089324; end = (MaterialAnimationEntry1511A494 *)D_80089444; do {
         material = entry->material;
         if (-1 != entry->category) {
             if (D_800BE9F0 != entry->category) {

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game and Init table loops - 2026-12-26
+
+[Note 4278](WORKING_NOTES/4278-scheduled-table-loops-20261226.md) removes 13 scheduling guards across five Game routines and one Init routine. Game reaches 4,050 of 5,246 direct matches (77.20%), Init reaches 432 of 492 (87.80%) and the total reaches 4,657 of 5,919 (78.68%). Another 79 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Sequence actor walks - 2026-12-26
 
 [Note 4277](WORKING_NOTES/4277-sequence-actor-walks-20261226.md) removes seven scheduling guards across three routines. Game reaches 4,045 of 5,246 direct matches (77.11%) and the total reaches 4,651 of 5,919 (78.58%). Another 85 reach 80%. All linked C functions and the complete US ROM match retail.

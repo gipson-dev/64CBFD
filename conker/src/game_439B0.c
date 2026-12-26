@@ -36,8 +36,7 @@ void func_15016588(void) {
 
     bzero(D_800BE580, 8);
     byteIndex = -1;
-    index = 0;
-    do {
+    for (index = 0; index != 67; ) {
         if ((index & 7) == 0) {
             mask = 1;
             byteIndex++;
@@ -49,5 +48,5 @@ void func_15016588(void) {
         if (size != 0) {
             D_800BE580[byteIndex] |= mask;
         }
-    } while (index != 67);
+    }
 }

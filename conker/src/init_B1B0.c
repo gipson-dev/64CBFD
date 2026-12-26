@@ -67,23 +67,23 @@ struct151 *func_1000B1FC(s32 arg0) {
     return NULL;
 }
 
-void func_1000B294(s32 *arg0) {
+void func_1000B294(s32 *owner) {
     struct151 **ptr;
     struct151 *current;
     struct151 *child;
 
     current = *D_800417B0;
-    ptr = D_800417B0;
-    do {
+    /* IDO schedules the table bounds together on this line. */
+    ptr = D_800417B0; do {
         current = *ptr;
         if (current != NULL) {
-            if (current->unk10 == arg0) {
+            if (current->unk10 == owner) {
                 current->unk10 = (s32 *)current;
                 current = *ptr;
             }
 
             child = (struct151 *)current->unk60;
-            if ((child != NULL) && (child->unk10 == arg0)) {
+            if ((child != NULL) && (child->unk10 == owner)) {
                 child->unk10 = (s32 *)child;
             }
         }

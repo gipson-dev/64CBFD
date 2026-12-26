@@ -484,4 +484,11 @@
 #define func_1501DF04 completeSequenceSlot
 #define func_1501EA18 resetSequenceCameraAndActors
 
+#define func_150C522C releaseFourObjectSlots
+#define func_15063168 notifyEligiblePeerActors
+#define func_1511A494 advanceMaterialAnimation
+#define func_1517CFC4 drainPendingResourceSlots
+#define func_15016588 buildResourceQueryBitmap
+#define func_1000B294 repairChannelOwnerReferences
+
 #endif

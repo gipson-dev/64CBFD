@@ -510,8 +510,7 @@ void func_1517CFC4(void) {
     s32 index;
     void *destination;
 
-    record = D_800DDA90;
-    for (index = 0; index != 15; index++) {
+    for (record = D_800DDA90, index = 0; index != 15; index++) {
         if (record->pending != NULL) {
             destination = ((void **)&D_800DD478)[index * 26];
             if (destination != NULL) {

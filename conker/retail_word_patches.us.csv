@@ -365,8 +365,6 @@ generated_18A8F0,func_1515F0AC,0x10,0x00000000,0x00000000,-,-,Omit the compiler 
 generated_18A8F0,func_1515F040,0x08,0x3C01C700,0x460C003E,-,-,Schedule the upper-bound compare before materializing the lower clamp,,,false
 generated_18A8F0,func_1515F040,0x0C,0x460C003E,0x3C01C700,-,-,Fill the FP comparison slot with the independent lower-clamp load,,,false
 generated_18A8F0,func_1515F040,0x10,0x00000000,0x00000000,-,-,Omit the compiler hazard nop after filling the comparison slot,,,true
-generated_F21D0,func_150C522C,0x18,0x26100000,0x26310000,R_MIPS_LO16:D_800D98D0,R_MIPS_LO16:D_800D98E0,Complete the retained end address before the cursor address,,
-generated_F21D0,func_150C522C,0x1C,0x26310000,0x26100000,R_MIPS_LO16:D_800D98E0,R_MIPS_LO16:D_800D98D0,Complete the cursor address after the retained end address,,
 init_8F90,func_10009BE4,0x00C,0x11C00007,0x11C00008,-,-,Extend the sentinel branch over retail's retained manager address word,,,false
 init_8F90,func_10009BE4,0x010,0x3C0F0F00,0x3C050000,-,R_MIPS_HI16:D_800406A0,Materialize the manager address in the sentinel branch delay slot,,,false
 init_8F90,func_10009BE4,0x014,0x35EF0004,0x3C0F0F00,-,-,Materialize the sentinel high half after the manager address,,,false
@@ -1299,8 +1297,6 @@ game_2062D0,func_151DADA0,0x24,0x03384021,0x03382021,-,-,Keep the phase sum in r
 game_2062D0,func_151DADA0,0x28,0xA0A80110,0xA0A40110,-,-,Store the phase sum from retail's a0 lifetime,,,false
 game_2062D0,func_151DADA0,0x2C,0x2509FFC0,0x2484FFC0,-,-,Subtract the phase bias through retail's a0 lifetime,,,false
 game_2062D0,func_151DADA0,0x30,0x312400FF,0x308900FF,-,-,Normalize the masked call argument through retail registers,0x01202025,,false
-init_B1B0,func_1000B294,0x08,0x24630000,0x24C60000,R_MIPS_LO16:D_800417B0,R_MIPS_LO16:D_800417BC,Schedule the end-table address completion before the cursor address,,,false
-init_B1B0,func_1000B294,0x0C,0x24C60000,0x24630000,R_MIPS_LO16:D_800417BC,R_MIPS_LO16:D_800417B0,Schedule the cursor address completion after the end-table address,,,false
 generated_49D30,func_150233E4,0x18,0x26100000,0x26310000,R_MIPS_LO16:D_800C3CA0,R_MIPS_LO16:D_800C3D48,Schedule the end-table address completion before the cursor address,,,false
 generated_49D30,func_150233E4,0x1C,0x26310000,0x26100000,R_MIPS_LO16:D_800C3D48,R_MIPS_LO16:D_800C3CA0,Schedule the cursor address completion after the end-table address,,,false
 game_981E0,func_1507488C,0x00,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Keep the packed event value in retail's v1 lifetime,,,false
@@ -13381,8 +13377,6 @@ generated_1D43B0,func_151A6F00,0x2C4,0xE7A60124,0x1000002A,-,-,Restore two veloc
 generated_1D43B0,func_151A6F00,0x304,0x10000018,0xE7A80124,-,-,Restore two velocity-store delay schedules and internal branch distances,,,false
 generated_1D43B0,func_151A6F00,0x308,0xE7A80124,0x10000018,-,-,Restore two velocity-store delay schedules and internal branch distances,0x00000000,-,false
 generated_1D43B0,func_151A6F00,0x494,0x1440FF34,0x1440FF32,-,-,Restore two velocity-store delay schedules and internal branch distances,,,false
-game_83300,func_15063168,0x30,0x00008025,0x25CE0000,-,R_MIPS_LO16:D_800CC2D0,Normalize independent object notification base-address and index initialization schedule,,,false
-game_83300,func_15063168,0x38,0x25CE0000,0x00008025,R_MIPS_LO16:D_800CC2D0,-,Normalize independent object notification base-address and index initialization schedule,,,false
 game_221290,func_151F86B0,0xDC,0x01485821,0x010A5821,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
 game_221290,func_151F86B0,0x10C,0x8FAA012C,0x8FA8012C,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
 game_221290,func_151F86B0,0x110,0x8FA80024,0x8FAA0024,-,-,Normalize codec frame dispatch commutative addition and closed metadata-call register allocation,,,false
@@ -21513,9 +21507,6 @@ generated_1D92F0,func_151AE590,0x09C,0x01C01025,0x1420FFDD,-,-,"Derive four-head
 generated_1D92F0,func_151AE590,0x0A0,0x00001025,0x01A01025,-,-,"Derive four-head lookup address setup, register lifetimes and peeled branch scheduling",,,false
 generated_1D92F0,func_151AE590,0x0A4,0x03E00008,0x00001025,-,-,"Derive four-head lookup address setup, register lifetimes and peeled branch scheduling",,,false
 generated_1D92F0,func_151AE590,0x0A8,0x00000000,0x03E00008,-,-,"Derive four-head lookup address setup, register lifetimes and peeled branch scheduling",0x00000000,-,false
-generated_1A89B0,func_1517CFC4,0x02C,0x26100000,0x26520000,R_MIPS_LO16:D_800DDA90,R_MIPS_LO16:D_800DD478,"Cycle independent pending-drain destination, scratch and source address setup",,,false
-generated_1A89B0,func_1517CFC4,0x030,0x26520000,0x26940000,R_MIPS_LO16:D_800DD478,R_MIPS_LO16:D_8003809C,"Cycle independent pending-drain destination, scratch and source address setup",,,false
-generated_1A89B0,func_1517CFC4,0x034,0x26940000,0x26100000,R_MIPS_LO16:D_8003809C,R_MIPS_LO16:D_800DDA90,"Cycle independent pending-drain destination, scratch and source address setup",,,false
 generated_49D30,func_150228E4,0x30,0x00008825,0x01E47823,-,-,Normalize two independent group-actor setup instruction swaps,,,false
 generated_49D30,func_150228E4,0x38,0x01E47823,0x00008825,-,-,Normalize two independent group-actor setup instruction swaps,,,false
 generated_49D30,func_150228E4,0x50,0x01F88021,0x26520000,-,R_MIPS_LO16:D_800CC2D0,Normalize two independent group-actor setup instruction swaps,,,false
@@ -22014,8 +22005,6 @@ game_33990,func_1500727C,0x084,0x004B6021,0x24690002,-,-,Normalize closed save c
 game_33990,func_1500727C,0x088,0x0198C821,0x312A0003,-,-,Normalize closed save checksum reader schedule and equivalent save-block data address,,,false
 game_33990,func_1500727C,0x08C,0x312A0003,0x0198C821,-,-,Normalize closed save checksum reader schedule and equivalent save-block data address,,,false
 game_33990,func_1500727C,0x0C4,0x51390004,0x53290004,-,-,Normalize closed save checksum reader schedule and equivalent save-block data address,,,false
-game_439B0,func_15016588,0x040,0x00008025,0x26B50000,-,R_MIPS_LO16:D_800BEAAB,Normalize independent selector address and loop-index initialization schedule,,,false
-game_439B0,func_15016588,0x044,0x26B50000,0x00008025,R_MIPS_LO16:D_800BEAAB,-,Normalize independent selector address and loop-index initialization schedule,,,false
 generated_193430,func_151668B8,0x0AC,0x8C6F0018,0x8C6A001C,-,-,Normalize closed render-mode register roles and independent table reads,,,false
 generated_193430,func_151668B8,0x0B0,0x8C78001C,0x8C6B0018,-,-,Normalize closed render-mode register roles and independent table reads,,,false
 generated_193430,func_151668B8,0x0B8,0x00A16825,0x00A1C025,-,-,Normalize closed render-mode register roles and independent table reads,,,false
@@ -50023,8 +50012,6 @@ game_2D4B0,func_150006E0,0x210,0x3C0B0000,0x3C0E0000,R_MIPS_HI16:D_800D9AF8,R_MI
 game_2D4B0,func_150006E0,0x214,0x25620000,0x25C20000,R_MIPS_LO16:D_800D9AF8,R_MIPS_LO16:D_800D9AF8,Normalize closed reset-loop scratch register allocation,,,false
 game_2D4B0,func_150006E0,0x218,0x000560C0,0x000578C0,-,-,Normalize closed reset-loop scratch register allocation,,,false
 game_2D4B0,func_150006E0,0x21C,0x01821821,0x01E21821,-,-,Normalize closed reset-loop scratch register allocation,,,false
-generated_142560,func_1511A494,0x028,0x24E70000,0x24C60000,R_MIPS_LO16:D_80089324,R_MIPS_LO16:D_800BE9F0,Schedule independent animation table and category address additions,,,false
-generated_142560,func_1511A494,0x030,0x24C60000,0x24E70000,R_MIPS_LO16:D_800BE9F0,R_MIPS_LO16:D_80089324,Schedule independent animation table and category address additions,,,false
 generated_17CAF0,func_15150400,0x80,0x30b8ffff,0x00a0c025,-,-,Normalize redundant halfword mask on flag selected from zero and 0x800 to retail register copy,,,false
 generated_1FA770,func_151CFA4C,0x90,0x8e7001d4,0x8e6201d4,-,-,Preserve actor matrix temporary,,,false
 generated_1FA770,func_151CFA4C,0x9C,0x1200013c,0x1040013c,-,-,Preserve actor matrix temporary,,,false
