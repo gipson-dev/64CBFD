@@ -333,4 +333,6 @@
 
 #define func_15044B78 testOrientedPlayerOverlap
 
+#define func_15070D24 emitActorEffectPair
+
 #endif

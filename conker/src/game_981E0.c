@@ -13,12 +13,6 @@ typedef union {
     struct17 point;
     f32 coordinates[3];
 } ActorEffectPoint15070D24;
-/* The RNG words are consumed by the first submission. Only then does the
- * integer-position member become live for the second submission. */
-typedef union {
-    u32 randoms[2];
-    Header2 position;
-} ActorEffectScratch15070D24;
 extern struct17 D_80099B88, D_80099B94;
 extern struct17 D_80099BA0, D_80099BAC;
 void func_151D5334(struct17 *, f32, f32, f32, s32, s32, s32);
@@ -2278,8 +2272,11 @@ void func_15070D24(s32 unused) {
     f32 parameters[2];
     ActorEffectPoint15070D24 position;
     Header header;
-    ActorEffectScratch15070D24 scratch;
+    Header2 integerPosition;
+#if !defined(__sgi) || defined(__GNUC__)
+    u32 firstDraw, secondDraw;
     f32 sample;
+#endif
 
     first.point = D_80099B88;
     second = D_80099B94;
@@ -2288,20 +2285,27 @@ void func_15070D24(s32 unused) {
         parameters[1] = func_150ADA68() * 4.0f + 4.0f;
         func_15143134(first.coordinates, position.coordinates,
                      (u8 *)D_800D154C->unk1D4 + 0x40);
-        scratch.randoms[0] = (u32)func_150ADA20();
-        scratch.randoms[1] = (u32)func_150ADA20();
+        /* IDO evaluates the three draws left to right. Preserve that order on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_15102B38(D_800D154C, 1, &first.point, &second, parameters,
+                     (s16)((u32)func_150ADA20() % 6U + 5U), (u8)((u32)func_150ADA20() % 156U + 100U),
+                     func_150ADA68() * 2496.0f + D_80099F2C, &position.point, 255, 0, -1, 255, 0);
+#else
+        firstDraw = (u32)func_150ADA20();
+        secondDraw = (u32)func_150ADA20();
         sample = func_150ADA68();
         func_15102B38(D_800D154C, 1, &first.point, &second, parameters,
-                     (s16)(scratch.randoms[0] % 6U + 5U), (u8)(scratch.randoms[1] % 156U + 100U),
+                     (s16)(firstDraw % 6U + 5U), (u8)(secondDraw % 156U + 100U),
                      sample * 2496.0f + D_80099F2C, &position.point, 255, 0, -1, 255, 0);
+#endif
         header.unk0 = 3;
         header.unk1 = -1;
         header.unk2 = (s16)((u32)func_150ADA20() % 6U + 10U);
         header.unk4 = 0;
-        scratch.position.unk0 = (s32)position.point.unk0;
-        scratch.position.unk4 = (s32)position.point.unk4;
-        scratch.position.unk8 = (s32)position.point.unk8;
-        func_151602C0(&header, &scratch.position, (u32)func_150ADA20() % 201U + 55U,
+        integerPosition.unk0 = (s32)position.point.unk0;
+        integerPosition.unk4 = (s32)position.point.unk4;
+        integerPosition.unk8 = (s32)position.point.unk8;
+        func_151602C0(&header, &integerPosition, (u32)func_150ADA20() % 201U + 55U,
                      255, 255, 255, 255, 0, 0, 255, 0);
     }
 }

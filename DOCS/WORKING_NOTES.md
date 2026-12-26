@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor effect pair - 2026-12-26
+
+[Note 4216](WORKING_NOTES/4216-actor-effect-pair-20261226.md) removes four word guards from `emitActorEffectPair`. Game reaches 3,964 direct matches. The total is 4,563 of 5,919 (77.09%), leaving 173 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Oriented player overlap - 2026-12-26
 
 [Note 4215](WORKING_NOTES/4215-oriented-player-overlap-20261226.md) removes six word guards from `testOrientedPlayerOverlap`. Game reaches 3,963 direct matches. The total is 4,562 of 5,919 (77.07%), leaving 174 to reach 80%. All linked C functions and the full US ROM match retail.
