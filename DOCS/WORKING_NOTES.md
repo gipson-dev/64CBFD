@@ -1,5 +1,9 @@
 # Working Notes
 
+## Debugger format parser - 2026-12-26
+
+[Note 4225](WORKING_NOTES/4225-debugger-format-20261226.md) removes all 14 guards from the Debugger formatter. Debugger reaches 174 of 181 direct matches (96.13%). The total is 4,576 of 5,919 (77.31%), leaving 160 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Channel mask filter - 2026-12-26
 
 [Note 4224](WORKING_NOTES/4224-channel-mask-20261226.md) removes 16 guards from the channel mask filter. Init reaches 428 direct matches. The total is 4,575 of 5,919 (77.29%), leaving 161 to reach 80%. All linked C functions and the full US ROM match retail.

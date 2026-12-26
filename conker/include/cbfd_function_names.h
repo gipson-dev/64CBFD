@@ -355,4 +355,6 @@
 
 #define func_1000CDA0 isChannelMaskCleared
 
+#define func_16001BB4 formatDebuggerText
+
 #endif

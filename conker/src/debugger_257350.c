@@ -78,7 +78,7 @@ s32 func_16001B8C(u8 *arg0, u8 *arg1, u32 arg2) {
             i = *a + i * 10 - '0';
 #define _PROUT(dst, fmt, _size)                      \
     if (_size > 0) {                                 \
-        dst = (u8 *) arg0(dst, (u8 *) (fmt), _size); \
+        dst = (u8 *) emit(dst, (u8 *) (fmt), _size); \
         if (dst != 0)                                \
             st.pad2C += _size;                       \
         else                                         \
@@ -94,92 +94,96 @@ s32 func_16001B8C(u8 *arg0, u8 *arg1, u32 arg2) {
             _PROUT(dst, src, c);      \
         }
 
-s32 func_16001BB4(s32 (*arg0)(u8 *, u8 *, u32), u8 *dst, u8 *fmt, va_list arg3) {
+s32 func_16001BB4(s32 (*emit)(u8 *, u8 *, u32), u8 *dst, u8 *fmt, va_list args) {
     struct262 st;
-    u8 *fmt_ptr;
-    u8 c;
-    u8 *flag_index;
+    u8 *cursor;
+    u8 *flag;
+    s32 leftChunk;
     u8 buf[0x20];
-    s32 c1, i1, c2, i2, c3, i3, c4, i4, c5, i5;
+    s32 leftRemaining;
+    s32 prefixChunk, prefixRemaining;
+    s32 middleChunk, middleRemaining;
+    s32 suffixChunk, suffixRemaining;
+    s32 rightChunk, rightRemaining;
     u32 n;
-    s32 pad1;
 
     st.pad2C = 0;
     while (1) {
-    c = *fmt;
-    fmt_ptr = fmt + 1;
-    if ((s32) c > 0) {
-        while (1) {
-            if (c == '%') {
-                fmt_ptr -= 1;
-                break;
-            }
-            c = *fmt_ptr;
-            fmt_ptr += 1;
-            if ((s32) c <= 0) {
-                break;
+        /* Scan one literal run before parsing the next conversion. */
+        u8 c = *fmt;
+        cursor = fmt + 1;
+        if ((s32) c > 0) {
+            while (1) {
+                if (c == '%') {
+                    cursor -= 1;
+                    break;
+                }
+                c = *cursor;
+                cursor += 1;
+                if ((s32) c <= 0) {
+                    break;
+                }
             }
         }
-    }
-    if (fmt_ptr - fmt > 0) {
-        n = fmt_ptr - fmt;
-        dst = (u8 *)arg0(dst, fmt, n);
-        if (dst != 0)
-            st.pad2C += n;
-        else
+        if (cursor - fmt > 0) {
+            n = cursor - fmt;
+            dst = (u8 *)emit(dst, fmt, n);
+            if (dst != 0)
+                st.pad2C += n;
+            else
+                return st.pad2C;
+        }
+        cursor += 1;
+        if (c == 0) {
             return st.pad2C;
-    }
-    fmt_ptr += 1;
-    if (c == 0) {
-        return st.pad2C;
-    }
-    st.flags = 0;
-    for (; (flag_index = (u8 *) strchr((char *) D_16004804, *fmt_ptr)) != NULL; fmt_ptr++) {
-        st.flags |= D_1600480C[flag_index - D_16004804];
-    }
-    if (*fmt_ptr == '*') {
-        st.unk28 = va_arg(arg3, s32);
-        if (st.unk28 < 0) {
-            st.unk28 = -st.unk28;
-            st.flags |= 4;
         }
-        fmt_ptr++;
-    } else {
-        ATOI(st.unk28, fmt_ptr);
-    }
-    if (*fmt_ptr != '.') {
-        st.width = -1;
-    } else {
-        fmt_ptr++;
-        if (*fmt_ptr == '*') {
-            st.width = va_arg(arg3, s32);
-            fmt_ptr++;
+        st.flags = 0;
+        for (; (flag = (u8 *) strchr((char *) D_16004804, *cursor)) != NULL; cursor++) {
+            st.flags |= D_1600480C[flag - D_16004804];
+        }
+        if (*cursor == '*') {
+            st.unk28 = va_arg(args, s32);
+            if (st.unk28 < 0) {
+                st.unk28 = -st.unk28;
+                st.flags |= 4;
+            }
+            cursor++;
         } else {
-            ATOI(st.width, fmt_ptr);
+            ATOI(st.unk28, cursor);
         }
-    }
-    if (strchr((char *) D_16004800, *fmt_ptr) != NULL) {
-        st.length = *fmt_ptr++;
-    } else {
-        st.length = 0;
-    }
-    if (st.length == 'l' && *fmt_ptr == 'l') {
-        st.length = 'L';
-        fmt_ptr += 1;
-    }
-    func_160021FC(&st, &arg3, *fmt_ptr, buf);
-    st.unk28 -= st.unkC + st.padWidth + st.len + st.unk18 + st.unk1C + st.unk20;
-    _PAD(i1, st.unk28, c1, D_16003C70, !(st.flags & 4));
-    _PROUT(dst, buf, st.unkC);
-    _PAD(i1, st.padWidth, c1, D_16003C94, 1);
-    _PROUT(dst, st.dest, st.len);
-    _PAD(i1, st.unk18, c1, D_16003C94, 1);
-    _PROUT(dst, &st.dest[st.len], st.unk1C);
-    _PAD(i1, st.unk20, c1, D_16003C94, 1);
-    if (st.flags & 4) {
-        _PAD(i1, st.unk28, c1, D_16003C70, 1);
-    }
-    fmt = fmt_ptr + 1;
+        if (*cursor != '.') {
+            st.width = -1;
+        } else {
+            cursor++;
+            if (*cursor == '*') {
+                st.width = va_arg(args, s32);
+                cursor++;
+            } else {
+                ATOI(st.width, cursor);
+            }
+        }
+        if (strchr((char *) D_16004800, *cursor) != NULL) {
+            st.length = *cursor++;
+        } else {
+            st.length = 0;
+        }
+        if (st.length == 'l' && *cursor == 'l') {
+            st.length = 'L';
+            cursor += 1;
+        }
+        func_160021FC(&st, &args, *cursor, buf);
+        st.unk28 -= st.unkC + st.padWidth + st.len + st.unk18 + st.unk1C + st.unk20;
+        _PAD(leftRemaining, st.unk28, leftChunk, D_16003C70, !(st.flags & 4));
+        _PROUT(dst, buf, st.unkC);
+        _PAD(prefixRemaining, st.padWidth, prefixChunk, D_16003C94, 1);
+        _PROUT(dst, st.dest, st.len);
+        _PAD(middleRemaining, st.unk18, middleChunk, D_16003C94, 1);
+        _PROUT(dst, &st.dest[st.len], st.unk1C);
+        _PAD(suffixRemaining, st.unk20, suffixChunk, D_16003C94, 1);
+        if (st.flags & 4) {
+            _PAD(rightRemaining, st.unk28, rightChunk, D_16003C70, 1);
+        }
+        fmt = cursor + 1;
     }
 }
 
