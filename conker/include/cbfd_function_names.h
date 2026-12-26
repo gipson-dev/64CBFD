@@ -683,4 +683,6 @@
 
 #define func_1505E874 advanceActorReaction
 
+#define func_1505B9C4 applyActorHitResponse
+
 #endif

@@ -2211,13 +2211,10 @@ s32 func_1506E46C(s32, s32, s32);
 void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitResponse *overrides,
                    u8 index, s32 targetSlot, u8 damageMask) {
     u8 key;
-    u8 linkedSlot;
     u8 callback;
-    s32 damageOrAction;
+    s32 hitValue; /* Damage, linked action, then notification and sound addresses on N64. */
     struct127 *other;
     s32 savedSlot;
-    HitParticipant participant;
-    s32 address;
     HitResponse *hit;
     HitResponse *rule;
 
@@ -2241,8 +2238,8 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
     target->xz_velocity = hit->speed;
     target->gravity = hit->gravity;
     target->unk100 &= 0xD6;
-    damageOrAction = hit->damage & damageMask;
-    if (damageOrAction < target->health) target->health -= damageOrAction;
+    hitValue = hit->damage & damageMask;
+    if (hitValue < target->health) target->health -= hitValue;
     else target->health = 0;
 
     /* Temporarily select the struck player while resetting motion. */
@@ -2264,16 +2261,16 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
         target->unk31C->unk54 = 0;
         target->unk137 = 0;
         if (target->unk65) {
-            linkedSlot = target->unk65 - 1;
+            u8 linkedSlot = target->unk65 - 1;
             other = &D_800CC2D0[linkedSlot];
             if ((other->id != 0x8A && other->id != 0x23) || !target->health ||
                 (D_800BE616 && target->y_velocity > 30.0f)) {
-                damageOrAction = 0;
-                if (other->id == 0x8A) damageOrAction = 1;
-                if (other->id == 0x23) damageOrAction = 10;
-                if (other->id == 0xC) damageOrAction = 15;
-                if (damageOrAction) {
-                    other->unk232 = damageOrAction;
+                hitValue = 0;
+                if (other->id == 0x8A) hitValue = 1;
+                if (other->id == 0x23) hitValue = 10;
+                if (other->id == 0xC) hitValue = 15;
+                if (hitValue) {
+                    other->unk232 = hitValue;
                     other->unk218 = 0;
                 }
                 other->pad2FC[0] = 0;
@@ -2290,21 +2287,24 @@ void func_1505B9C4(struct127 *source, struct127 *target, HitResponse *base, HitR
     if (D_800BE616)
         func_151E5FF4(source->unk124 ? &D_800CC2D0[source->unk124 - 1] : source, target, key);
     /* Send the same participant payload first for the source, then the target. */
-    address = (s32)&participant;
-    participant.actor = source;
-    participant.uniqueId = source->unique_id;
-    func_15169070(0, 0x68, address, 2);
-    participant.actor = target;
-    participant.uniqueId = target->unique_id;
-    func_15169070(0, 0x68, address, 2);
-    address = (s32)&D_800D1580;
+    {
+        HitParticipant participant;
+        hitValue = (s32)&participant;
+        participant.actor = source;
+        participant.uniqueId = source->unique_id;
+        func_15169070(0, 0x68, hitValue, 2);
+        participant.actor = target;
+        participant.uniqueId = target->unique_id;
+        func_15169070(0, 0x68, hitValue, 2);
+    }
+    hitValue = (s32)&D_800D1580;
     if (rule->sound) {
-        *(s32 *)address = rule->sound;
-        if (func_1506E46C((s32)target, address, 0))
+        *(s32 *)hitValue = rule->sound;
+        if (func_1506E46C((s32)target, hitValue, 0))
             func_10010630(D_800D1582, target, 28000, 300, 1800);
     } else if (hit->sound) {
-        *(s32 *)address = hit->sound;
-        if (func_1506E46C((s32)target, address, 0))
+        *(s32 *)hitValue = hit->sound;
+        if (func_1506E46C((s32)target, hitValue, 0))
             func_10010630(D_800D1582, target, 28000, 300, 1800);
     }
     source->unk107 = 60;
