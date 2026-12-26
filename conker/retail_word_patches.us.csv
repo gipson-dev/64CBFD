@@ -9534,9 +9534,6 @@ generated_175250,func_15147EB8,0x168,0x2CC20001,0x00051600,-,-,Normalize closed 
 generated_175250,func_15147EB8,0x16C,0x00025600,0x00025603,-,-,Normalize closed payload callback frame and boolean return lifetime,,,false
 generated_175250,func_15147EB8,0x170,0x000A1603,0x01401025,-,-,Normalize closed payload callback frame and boolean return lifetime,,,false
 generated_175250,func_15147EB8,0x178,0x27BD0020,0x27BD0030,-,-,Normalize closed payload callback frame and boolean return lifetime,,,false
-generated_175250,func_15148BA4,0x48,0x016A6021,0x014B6021,-,-,Normalize record height response commutative pointer or closed payload spill slot,,,false
-generated_175250,func_15148BA4,0x170,0xAFA80054,0xAFA80050,-,-,Normalize record height response commutative pointer or closed payload spill slot,,,false
-generated_175250,func_15148BA4,0x178,0x8FA80054,0x8FA80050,-,-,Normalize record height response commutative pointer or closed payload spill slot,,,false
 generated_1DF510,func_151B2690,0x4,0xAFBF0034,0xAFB10030,-,-,Normalize certified companion private argument-home forwarding and prefix schedule,,,false
 generated_1DF510,func_151B2690,0x8,0xAFB10030,0x00808825,-,-,Normalize certified companion private argument-home forwarding and prefix schedule,,,false
 generated_1DF510,func_151B2690,0xC,0xAFB0002C,0xAFBF0034,-,-,Normalize certified companion private argument-home forwarding and prefix schedule,,,false

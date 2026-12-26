@@ -346,8 +346,8 @@ s32 func_15148AF4(u8 *actor) {
 }
 
 s32 func_15148BA4(u8 *actor) {
-    u8 *payload = *(u8 **)(actor + 0x98);
     MotionRecord15148AF4 *records = *(MotionRecord15148AF4 **)(actor + 0x94);
+    u8 *payload = *(u8 **)(actor + 0x98);
     s32 index = *(s8 *)(actor + 0x2E);
     RecordPosition15148BA4 previous;
     f32 position[3];
@@ -355,7 +355,7 @@ s32 func_15148BA4(u8 *actor) {
 
     /* Retail's snapshot gate is narrower than the later response gate. */
     if (payload[0x18] & 7) {
-        previous = *(RecordPosition15148BA4 *)(records + *(s8 *)(actor + 0x2D));
+        previous = *(RecordPosition15148BA4 *)(&(*(RingRecords *)records)[*(s8 *)(actor + 0x2D)]);
     }
     do {
         index--;

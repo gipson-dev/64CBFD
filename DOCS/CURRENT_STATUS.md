@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game ring height response - 2026-12-26
+
+[Note 4332](WORKING_NOTES/4332-game-ring-height-direct-20261226.md) recovers the ring height response directly from C and removes three guards. Direct matches reach 4,716 of 5,919 (79.68%), including 4,104 of 5,246 Game functions (78.23%). All linked C functions and the complete US ROM match retail.
+
 ## Game effect phase and scale callback - 2026-12-26
 
 [Note 4331](WORKING_NOTES/4331-game-effect-phase-direct-20261226.md) recovers the effect phase and scale callback directly from C and removes four guards. Direct matches reach 4,715 of 5,919 (79.66%), including 4,103 of 5,246 Game functions (78.21%). All linked C functions and the complete US ROM match retail.
