@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game group record activator - 2026-12-26
+
+[Note 4310](WORKING_NOTES/4310-game-group-activation-direct-20261226.md) recovers the group record activator directly from C and removes two scheduling guards. Direct matches reach 4,698 of 5,919 (79.37%), including 4,086 of 5,246 Game functions (77.89%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor sound effect - 2026-12-26
 
 [Note 4309](WORKING_NOTES/4309-game-actor-sound-direct-20261226.md) recovers the actor sound effect directly from C and removes two scheduling guards. Direct matches reach 4,697 of 5,919 (79.35%), including 4,085 of 5,246 Game functions (77.87%). All linked C functions and the complete US ROM match retail.

@@ -1967,13 +1967,14 @@ void func_15022754(s32 index) {
 }
 
 void func_150227BC(s32 group) {
-    s32 i = 0;
+    s32 i;
     u8 *count = &D_800C354A[group];
     s32 row_offset = group * 30;
+    u8 *entry;
 
     if (*count > 0) {
-        u8 *entry = (u8 *)D_800C3550 + row_offset;
-
+        /* IDO schedules the row offset before the index when these start together. */
+        i = 0; entry = (u8 *)D_800C3550 + row_offset;
         do {
             func_151149AC(*entry)[0x6E] = 1;
             i++;

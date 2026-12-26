@@ -566,4 +566,6 @@
 
 #define func_15138120 submitActorSoundEffect
 
+#define func_150227BC activateGroupRecords
+
 #endif
