@@ -614,4 +614,6 @@
 
 #define func_150228E4 processLiveGroupActors
 
+#define func_1517FB9C emitReflectedTextureRectangles
+
 #endif

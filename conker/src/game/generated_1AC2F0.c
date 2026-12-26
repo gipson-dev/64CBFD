@@ -335,7 +335,8 @@ Gfx *func_1517F9F4(Gfx *commands, s32 left, s32 top, s32 right, s32 bottom, s32 
 /* Draw the reflected corners of a viewport overlay, compensating for subpixel offsets. */
 Gfx *func_1517FB9C(Gfx *commands, s32 size, s32 textureSize, f32 gapX, f32 gapY, s32 view) {
     f32 cx, cy, x, y, right, bottom;
-    s32 pad[2];
+    s32 textureSpan;
+    f32 ratio;
     s32 s, t;
     u16 step;
 
@@ -350,9 +351,11 @@ Gfx *func_1517FB9C(Gfx *commands, s32 size, s32 textureSize, f32 gapX, f32 gapY,
     s = (s32)(x * 32.0f) & 31;
     t = (s32)(y * 32.0f) & 31;
     /* The SDK uses the low 16 bits as a signed texture derivative. */
-    step = (u32)(((f32)textureSize / size) * 1024.0f);
+    ratio = (f32)textureSize / size;
+    step = (u32)(ratio * 1024.0f);
+    textureSpan = textureSize * 32;
     gSPScisTextureRectangle(commands++, (s32)x * 4, (s32)y * 4, (s32)right * 4, (s32)bottom * 4,
-                            G_TX_RENDERTILE, s + textureSize * 32, t + textureSize * 32, -step, -step);
+                            G_TX_RENDERTILE, s + textureSpan, t + textureSpan, -step, -step);
 
     bottom = cy - gapY;
     right = cx - gapX;
@@ -370,7 +373,7 @@ Gfx *func_1517FB9C(Gfx *commands, s32 size, s32 textureSize, f32 gapX, f32 gapY,
     s = (s32)(x * 32.0f) & 31;
     t = (s32)(y * 32.0f) & 31;
     gSPScisTextureRectangle(commands++, (s32)x * 4, (s32)y * 4, (s32)right * 4, (s32)bottom * 4,
-                            G_TX_RENDERTILE, s + textureSize * 32, 31 - t, -step, step);
+                            G_TX_RENDERTILE, s + textureSpan, 31 - t, -step, step);
 
     y = cy + gapY;
     right = cx - gapX;
@@ -379,7 +382,7 @@ Gfx *func_1517FB9C(Gfx *commands, s32 size, s32 textureSize, f32 gapX, f32 gapY,
     s = (s32)(x * 32.0f) & 31;
     t = (s32)(y * 32.0f) & 31;
     gSPScisTextureRectangle(commands++, (s32)x * 4, (s32)y * 4, (s32)right * 4, (s32)bottom * 4,
-                            G_TX_RENDERTILE, 31 - s, t + textureSize * 32, step, -step);
+                            G_TX_RENDERTILE, 31 - s, t + textureSpan, step, -step);
     return commands;
 }
 

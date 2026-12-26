@@ -1,5 +1,9 @@
 # Update Log
 
+## Game reflected overlay - 2026-12-26
+
+[Note 4354](WORKING_NOTES/4354-game-reflected-overlay-guards-20261226.md) reduces emitReflectedTextureRectangles from 16 guards to 13. Direct matches remain at 4,731 of 5,919 (79.93%), including 4,117 of 5,246 Game functions (78.48%). All linked C functions and the complete US ROM match retail.
+
 ## Game vertex copy - 2026-12-26
 
 [Note 4353](WORKING_NOTES/4353-game-vertex-copy-direct-20261226.md) removes both guards from copyVertexTextureCoordinates. Direct matches reach 4,731 of 5,919 (79.93%), including 4,117 of 5,246 Game functions (78.48%). All linked C functions and the complete US ROM match retail.
