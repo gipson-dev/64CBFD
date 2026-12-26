@@ -14,6 +14,7 @@
 #define func_151DADA0 updateEffectPhaseScales
 #define func_15148BA4 updateRingHeightResponse
 #define func_1518C57C spawnSelectedPositionSprite
+#define func_1518C69C spawnSelectedImpactSprite
 #define func_1507F4C0 selectRandomDuration
 #define func_1502B020 resolveResourceTableAddress
 #define func_1502B110 loadResourceTableRangeByPath

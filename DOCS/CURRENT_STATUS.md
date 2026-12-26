@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game selected impact sprite - 2026-12-26
+
+[Note 4334](WORKING_NOTES/4334-game-impact-sprite-frame-20261226.md) reduces the selected impact sprite from 21 guards to three. Direct matches remain at 4,717 of 5,919 (79.69%), including 4,105 of 5,246 Game functions (78.25%). All linked C functions and the complete US ROM match retail.
+
 ## Game selected position sprite - 2026-12-26
 
 [Note 4333](WORKING_NOTES/4333-game-selected-sprite-direct-20261226.md) recovers the selected position sprite directly from C and removes ten guards. Direct matches reach 4,717 of 5,919 (79.69%), including 4,105 of 5,246 Game functions (78.25%). All linked C functions and the complete US ROM match retail.
