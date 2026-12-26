@@ -363,4 +363,6 @@
 
 #define func_150767F4 branchIfTargetFacingActor
 
+#define func_1500FFCC initializeCallbackRecords
+
 #endif

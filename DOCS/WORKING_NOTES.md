@@ -1,5 +1,9 @@
 # Working Notes
 
+## Callback record initialization - 2026-12-26
+
+[Note 4229](WORKING_NOTES/4229-callback-records-20261226.md) removes the 15 guards from callback record initialization. Game reaches 3,978 direct matches. The total is 4,580 of 5,919 (77.38%), leaving 156 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Target facing branch - 2026-12-26
 
 [Note 4228](WORKING_NOTES/4228-target-facing-20261226.md) removes the 16 guards from the target facing branch. Game reaches 3,977 direct matches. The total is 4,579 of 5,919 (77.36%), leaving 157 to reach 80%. All linked C functions and the full US ROM match retail.
