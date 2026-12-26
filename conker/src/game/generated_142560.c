@@ -642,8 +642,9 @@ void func_1511650C(Motion1511650C *m, s32 flags, s32 id, f32 range) {
     func_1511515C((u8 *)m);
     if (id) {
         f32 pitchRange = range;
+        /* Repeating the magnitude in the clamp preserves the IDO schedule. */
         level = fabsf(m->speed) * D_800A2FC0;
-        if (level > 1.0f) level = 1.0f;
+        if (fabsf(m->speed) * D_800A2FC0 > 1.0f) level = 1.0f;
         volume = D_800A2FC4 * level + D_800A2FC8;
         level = level * pitchRange - 500.0f;
         if (!m->sound) {

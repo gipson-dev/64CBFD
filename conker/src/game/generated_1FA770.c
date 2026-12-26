@@ -95,20 +95,26 @@ void func_151CD394(s32 arg0) {
 
 /* Create, retire or detach the linked effect selected by an event command. */
 void func_151CD3CC(EffectLinkOwner151CD3CC *owner, s32 *identity, u8 command) {
+    u8 *effect;
+    s32 current;
+    s32 event = command;
     EffectLinkRecord151CD3CC *link = &owner->link;
 
-    if (command == 0x17) {
-        if (link->identity == *identity && link->effect == 0) {
-            link->effect = func_151CD4C0(
-                link->source, link->variant, link->identity,
-                owner->ownerMode, owner->sourceKind);
-            link->source[0x14] = 0;
-        }
-    } else if (command == 0x18) {
+    if (event == 0x17) {
+        current = link->identity;
+        if (current != *identity || link->effect != 0) goto createdOrSkipped;
+        effect = func_151CD4C0(
+            link->source, link->variant, link->identity,
+            owner->ownerMode, owner->sourceKind);
+        link->effect = effect;
+        link->source[0x14] = 0;
+createdOrSkipped:
+        return;
+    } else if (event == 0x18) {
         if (link->identity == *identity && link->effect != 0) {
             func_151CE47C(link->effect);
         }
-    } else if (command == 0x23 && link->identity == *identity) {
+    } else if (event == 0x23 && link->identity == *identity) {
         link->effect = 0;
         link->source[0x14] = 1;
     }

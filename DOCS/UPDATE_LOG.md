@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked effect, motion sound and camera height - 2026-12-25
+
+[Note 4204](WORKING_NOTES/4204-linked-effect-motion-camera-20261225.md) removes 129 word guards across three Game routines. Game reaches 3,951 direct matches. The total is 4,550 of 5,919 (76.87%), leaving 186 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Delayed actor sound - 2026-12-25
 
 [Note 4203](WORKING_NOTES/4203-delayed-actor-sound-20261225.md) removes 11 register guards from `updateDelayedActorSound`. Init reaches 426 direct matches. The total is 4,547 of 5,919 (76.82%), leaving 189 to reach 80%. All linked C functions and the full US ROM match retail.

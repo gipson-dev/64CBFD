@@ -33,7 +33,8 @@ void func_1512E140(void *camera) {
     if (!(CAMERA->unk84 & 0x10) && CAMERA->unk3D0->unk180 < CAM_FIELD(CAMERA->unk3D0, f32, 0x17C)) {
         ceiling = CAM_FIELD(CAMERA->unk3D0, f32, 0x17C) - 40.0f;
         if (ceiling < CAMERA->unk354 + target && CAMERA->unk354 < ceiling) {
-            target = ceiling - CAMERA->unk354;
+            /* Repeat the ceiling expression here to retain the retail schedule. */
+            target = (CAM_FIELD(CAMERA->unk3D0, f32, 0x17C) - 40.0f) - CAMERA->unk354;
             restricted = 1;
         } else restricted = 0;
     }

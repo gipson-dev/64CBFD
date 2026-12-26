@@ -306,4 +306,8 @@
 
 #define func_1000EDA0 updateDelayedActorSound
 
+#define func_151CD3CC handleLinkedEffectEvent
+#define func_1511650C updateMotionAndSpeedSound
+#define func_1512E140 updateCameraVerticalOffset
+
 #endif
