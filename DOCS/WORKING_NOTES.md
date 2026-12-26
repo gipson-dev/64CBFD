@@ -1,5 +1,9 @@
 # Working Notes
 
+## Callback attachment update - 2026-12-26
+
+[Note 4233](WORKING_NOTES/4233-callback-attachment-20261226.md) removes the nine guards from the callback attachment update. Game reaches 3,982 direct matches. The total is 4,584 of 5,919 (77.45%), leaving 152 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Active text copy - 2026-12-26
 
 [Note 4232](WORKING_NOTES/4232-text-segment-20261226.md) removes the six guards from the active text copy routine. Game reaches 3,981 direct matches. The total is 4,583 of 5,919 (77.43%), leaving 153 to reach 80%. All linked C functions and the full US ROM match retail.

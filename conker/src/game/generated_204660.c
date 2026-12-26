@@ -114,29 +114,25 @@ u8 *func_151D71B0(s16 duration, u8 active, u8 selector, f32 threshold,
 }
 
 void func_151D7264(u8 *owner) {
-    CallbackRecord151D7264 *record;
+    CallbackRecord151D7264 *record = &((CallbackOwner151D7264 *)owner)->record;
     CallbackPosition151D7264 previous;
     u8 priorFlag;
     CallbackPosition151D7264 delta;
 
-    previous = *(CallbackPosition151D7264 *)(owner + 0x30);
-    priorFlag = owner[0x2D] & 1;
-    if (!D_8008FCA0[owner[0x2C]](owner)) {
+    /* The callback can replace the position and change the validity bit. */
+    previous = record->position;
+    priorFlag = record->flags & 1;
+    if (!D_8008FCA0[record->selector](owner)) {
         *(s16 *)(owner + 0xE) = -1;
         owner[0xD] |= 1;
-    } else {
-        record = (CallbackRecord151D7264 *)(owner + 0x28);
-        if (record->flags & 1) {
-            if (priorFlag) {
-                delta.x = record->position.x - previous.x;
-                delta.y = record->position.y - previous.y;
-                delta.z = record->position.z - previous.z;
-                if (func_15143E64((f32 *)&delta) < record->threshold) {
-                    if (record->attached == NULL) {
-                        func_151D7830(owner);
-                    }
-                } else {
-                    func_151D77C8(owner);
+    } else if (record->flags & 1) {
+        if (priorFlag) {
+            delta.x = record->position.x - previous.x;
+            delta.y = record->position.y - previous.y;
+            delta.z = record->position.z - previous.z;
+            if (func_15143E64((f32 *)&delta) < record->threshold) {
+                if (record->attached == NULL) {
+                    func_151D7830(owner);
                 }
             } else {
                 func_151D77C8(owner);
@@ -144,6 +140,8 @@ void func_151D7264(u8 *owner) {
         } else {
             func_151D77C8(owner);
         }
+    } else {
+        func_151D77C8(owner);
     }
 }
 

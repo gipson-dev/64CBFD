@@ -371,4 +371,6 @@
 
 #define func_150CFE3C copyActiveTextSegment
 
+#define func_151D7264 updateCallbackAttachment
+
 #endif
