@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor context dispatch - 2026-12-26
+
+[Note 4243](WORKING_NOTES/4243-actor-context-dispatch-20261226.md) removes 15 guards from the Game actor context dispatcher. Game reaches 3,994 direct matches. The total is 4,596 of 5,919 (77.65%), leaving 140 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Texture segment chain - 2026-12-26
 
 [Note 4242](WORKING_NOTES/4242-texture-segment-chain-20261226.md) removes all three guards from the Game texture segment chain callback. Game reaches 3,993 direct matches. The total is 4,595 of 5,919 (77.63%), leaving 141 to reach 80%. All linked C functions and the full US ROM match retail.

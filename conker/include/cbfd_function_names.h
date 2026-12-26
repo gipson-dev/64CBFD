@@ -393,4 +393,6 @@
 
 #define func_15133FD8 appendTextureSegmentChain
 
+#define func_15044380 dispatchActorContexts
+
 #endif

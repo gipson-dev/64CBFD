@@ -168,12 +168,14 @@ void func_15044370() {
     D_800CBD9C = 0;
 }
 
+/* Accumulate first-pass results in descending context order. The optional
+ * forward pass excludes context 3 and contributes nothing to the total. */
 s32 func_15044380(f32 x, f32 y, f32 z, ContextActor71820 *actor,
                   s32 mode, s32 secondPass) {
     u8 *enabled;
     s32 context;
     s32 savedContext;
-    s32 total;
+    u32 total;
 
     D_800CBDF4 = -32768.0f;
     D_800CBDF8 = -32768.0f;
@@ -185,9 +187,12 @@ s32 func_15044380(f32 x, f32 y, f32 z, ContextActor71820 *actor,
         enabled = &D_80089120[context];
         if (*enabled == 1) {
             if (context != 3 || !(actor->flags & 0x200)) {
+                u32 contribution;
+
                 func_1510F800(context);
                 if (D_800DBE62 != 0) {
-                    total = (s32)((u32)total + (u32)func_150AB1F0(x, y, z, actor, mode));
+                    contribution = func_150AB1F0(x, y, z, actor, mode);
+                    total += contribution;
                 }
             }
         }
@@ -205,7 +210,7 @@ s32 func_15044380(f32 x, f32 y, f32 z, ContextActor71820 *actor,
     }
     func_1510F800(0);
     D_800CBDD3 = savedContext;
-    return total;
+    return (s32)total;
 }
 
 /* Translate the three query vertices, then rotate their XZ coordinates. */
