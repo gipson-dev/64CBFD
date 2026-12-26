@@ -1,5 +1,9 @@
 # Update Log
 
+## Game context node search - 2026-12-26
+
+[Note 4375](WORKING_NOTES/4375-game-context-node-search-guards-20261226.md) reduces findType11NodeByContext from 41 guards to four. Direct C matches remain at 4,749 of 5,919 (80.23%), including 4,134 of 5,246 Game functions (78.80%). All linked C functions and the complete US ROM match retail.
+
 ## Game four-head lookup - 2026-12-26
 
 [Note 4374](WORKING_NOTES/4374-game-four-head-lookup-guards-20261226.md) reduces findNodeInSelectedColumns from 37 guards to seven. Direct C matches remain at 4,749 of 5,919 (80.23%), including 4,134 of 5,246 Game functions (78.80%). All linked C functions and the complete US ROM match retail.

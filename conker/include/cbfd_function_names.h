@@ -657,4 +657,6 @@
 
 #define func_151AE590 findNodeInSelectedColumns
 
+#define func_151CE634 findType11NodeByContext
+
 #endif
