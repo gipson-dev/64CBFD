@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor ground effect callback - 2026-12-25
+
+[Note 4209](WORKING_NOTES/4209-actor-ground-effect-20261225.md) removes nine word guards from `handleActorGroundEffect`. Game reaches 3,957 direct matches. The total is 4,556 of 5,919 (76.97%), leaving 180 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Linked key event callback - 2026-12-25
 
 [Note 4208](WORKING_NOTES/4208-linked-key-event-20261225.md) removes five word guards from `handleLinkedKeyEvent`. Game reaches 3,956 direct matches. The total is 4,555 of 5,919 (76.96%), leaving 181 to reach 80%. All linked C functions and the full US ROM match retail.

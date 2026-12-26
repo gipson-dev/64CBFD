@@ -319,4 +319,6 @@
 
 #define func_15133588 handleLinkedKeyEvent
 
+#define func_151AB1C4 handleActorGroundEffect
+
 #endif

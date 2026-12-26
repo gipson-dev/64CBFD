@@ -768,21 +768,25 @@ s32 func_151AB180(u8 *record) {
 
 /* Probe below the attached actor, submit the hit effect and sound, then finalize it. */
 void func_151AB1C4(u8 *owner) {
-    u8 *actor;
-    f32 position[3];
+    u8 *actor = *(u8 **)(owner + 0x18);
 
-    actor = *(u8 **)(owner + 0x18);
-    position[0] = *(f32 *)(actor + 0x14);
-    if (D_800A8FEC < *(f32 *)(actor + 0x118)) {
-        position[1] = *(f32 *)(actor + 0x118) + 100.0f;
-    } else {
-        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
-    }
-    position[2] = *(f32 *)(actor + 0x1C);
-    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
-        position[1] = *(f32 *)(owner + 0x34);
-        func_151ABE40(position, owner + 0x34, 3, owner[0xC], owner[1]);
-        func_10010FFC(0, 0x11, 0x5208, 0, 0, actor);
+    {
+        f32 position[3];
+        s32 hit;
+
+        position[0] = *(f32 *)(actor + 0x14);
+        if (D_800A8FEC < *(f32 *)(actor + 0x118)) {
+            position[1] = *(f32 *)(actor + 0x118) + 100.0f;
+        } else {
+            position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+        }
+        position[2] = *(f32 *)(actor + 0x1C);
+        hit = func_15045800(position, 0, position[1] - 300.0f, owner + 0x34);
+        if (hit) {
+            position[1] = *(f32 *)(owner + 0x34);
+            func_151ABE40(position, owner + 0x34, 3, owner[0xC], owner[1]);
+            func_10010FFC(0, 0x11, 0x5208, 0, 0, actor);
+        }
     }
     func_151AA264(actor, (f32 *)(owner + 0x34));
 }
