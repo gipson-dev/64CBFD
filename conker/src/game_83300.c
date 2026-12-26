@@ -987,73 +987,72 @@ void func_1505841C(struct127 *actor, f32 fallbackRate) {
 }
 
 /* Advance actor water physics and stun recovery using the retail motion-call ABI. */
-void func_150585F0(struct127 *arg0, f32 unused_argument) {
+void func_150585F0(struct127 *actor, f32 motionScale) {
     u16 recovery_heading;
-    f32 motion_scale;
 
-    (void)unused_argument;
-    motion_scale = (f32)(u32)arg0->unk109 * D_80099478;
-    func_1505A3A8(0.0f, arg0, 1.0f, motion_scale, 0);
-    if (arg0->unk1CC < D_8009947C) {
-        arg0->unk1CC = arg0->y_position;
+    /* The caller passes a float, but this state replaces it before use. */
+    motionScale = (f32)(u32)actor->unk109 * D_80099478;
+    func_1505A3A8(0.0f, actor, 1.0f, motionScale, 0);
+    if (actor->unk1CC < D_8009947C) {
+        actor->unk1CC = actor->y_position;
     }
-    if ((arg0->in_water != 0) && ((s32) arg0->in_water < 0xA)) {
-        arg0->gravity = 0.0f;
-        if (arg0->y_velocity < 60.0f) {
-            arg0->y_velocity *= D_80099480;
+    if ((actor->in_water != 0) && ((s32) actor->in_water < 0xA)) {
+        actor->gravity = 0.0f;
+        if (actor->y_velocity < 60.0f) {
+            actor->y_velocity *= D_80099480;
         }
-        if (((arg0->unk118 - 60.0f) + 40.0f) < arg0->y_position) {
-            arg0->unk81 = (u8)0;
-            arg0->unk83 = (u8)0;
-            arg0->in_water = (u8)0U;
-            arg0->unkB8 = 0.0f;
-            arg0->gravity = 4.0f;
+        if (((actor->unk118 - 60.0f) + 40.0f) < actor->y_position) {
+            actor->unk81 = (u8)0;
+            actor->unk83 = (u8)0;
+            actor->in_water = (u8)0U;
+            actor->unkB8 = 0.0f;
+            actor->gravity = 4.0f;
         }
     }
-    if ((D_800BE616 == 0) || (arg0->interaction_state != 1)) {
-        arg0->unk21C = (u16)0;
+    if ((D_800BE616 == 0) || (actor->interaction_state != 1)) {
+        actor->unk21C = (u16)0;
     }
-    if (arg0->stunned != 0xFF) {
-        if (arg0->stunned != 0xFE) {
-            if ((arg0->health != 0) || (1 != arg0->interaction_state)) {
-                arg0->stunned -= 1;
+    if (actor->stunned != 0xFF) {
+        if (actor->stunned != 0xFE) {
+            if ((actor->health != 0) || (1 != actor->interaction_state)) {
+                actor->stunned -= 1;
             }
         }
-        arg0->unk10C -= D_800CC264;
-        if ((arg0->unk28 < D_80099484) && ((arg0->unkF4 & 0x100) != 0)) {
-            arg0->unk10C = (u16)0;
+        actor->unk10C -= D_800CC264;
+        if ((actor->unk28 < D_80099484) && ((actor->unkF4 & 0x100) != 0)) {
+            actor->unk10C = (u16)0;
         }
-        if ((s32) arg0->unk10C <= 0) {
-            if (arg0->unk31C != 0) {
-                arg0->unk31C->matrix_physics = (u8)0;
+        if ((s32) actor->unk10C <= 0) {
+            if (actor->unk31C != 0) {
+                actor->unk31C->matrix_physics = (u8)0;
             }
-            arg0->unk10C = (u16)0;
-            func_1505E874(D_800C3E78, arg0);
+            actor->unk10C = (u16)0;
+            func_1505E874(D_800C3E78, actor);
         }
-        if (arg0->stunned == 0) {
-            arg0->xz_velocity = 0.0f;
-            arg0->unk81 = (u8)0;
-            arg0->unk76 = arg0->unk78 = arg0->unk7A;
-            if (arg0->in_water != 0) {
-                arg0->y_velocity = 0.0f;
-                if (arg0->interaction_state == 1) {
+        if (actor->stunned == 0) {
+            actor->xz_velocity = 0.0f;
+            actor->unk81 = (u8)0;
+            actor->unk76 = actor->unk78 = actor->unk7A;
+            if (actor->in_water != 0) {
+                actor->y_velocity = 0.0f;
+                if (actor->interaction_state == 1) {
                     func_1506B078();
                 }
-            } else if (arg0->interaction_state == 1) {
-                arg0->unkF8 &= 0xFFFF7FFF;
-                arg0->gravity = 4.0f;
+            } else if (actor->interaction_state == 1) {
+                actor->gravity = 4.0f;
+                actor->unkF8 &= 0xFFFF7FFF;
             }
-            if (arg0->unk238 != 0) {
-                arg0->unk23A = arg0->unk238;
+            if (actor->unk238 != 0) {
+                actor->unk23A = actor->unk238;
             }
         } else {
-            if ((arg0->unk10B & 2) == 0) {
-                recovery_heading = arg0->unk76;
-                if ((arg0->unk10B & 4) != 0) {
+            if ((actor->unk10B & 2) == 0) {
+                recovery_heading = actor->unk76;
+                if ((actor->unk10B & 4) != 0) {
                     recovery_heading ^= 0x8000;
                 }
-                arg0->unk80 = (u8)0xA;
-                func_150599C8(arg0, 12, recovery_heading);
+                actor->unk80 = (u8)0xA;
+                func_150599C8(actor, 12, recovery_heading);
             }
         }
     }

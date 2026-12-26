@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game water physics and stun recovery - 2026-12-26
+
+[Note 4385](WORKING_NOTES/4385-game-water-stun-direct-20261226.md) records the compiler-only match for updateActorWaterStun. All eleven guards were removed. Direct matches reached 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.
+
 ## Game turn animation direct match - 2026-12-26
 
 [Note 4384](WORKING_NOTES/4384-game-turn-animation-direct-20261226.md) records the compiler-only match for selectTurnAnimation. All nine remaining guards were removed. Direct matches reached 4,753 of 5,919 (80.30%), including 4,138 of 5,246 Game functions (78.88%). All linked C functions and the complete US ROM match retail.

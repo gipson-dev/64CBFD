@@ -675,4 +675,6 @@
 
 #define func_15056A00 selectTurnAnimation
 
+#define func_150585F0 updateActorWaterStun
+
 #endif
