@@ -446,4 +446,6 @@
 
 #define func_15015920 loadAssetBlocks
 
+#define func_15002560 repairRelativeSiblingLinks
+
 #endif

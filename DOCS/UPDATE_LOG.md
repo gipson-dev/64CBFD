@@ -1,5 +1,9 @@
 # Update Log
 
+## Relative sibling links - 2026-12-26
+
+[Note 4262](WORKING_NOTES/4262-relative-sibling-links-20261226.md) removes both guards from the Game sibling link repair routine. Game reaches 4,024 of 5,246 direct matches (76.71%) and the total reaches 4,630 of 5,919 (78.22%). Another 106 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Asset block walker - 2026-12-26
 
 [Note 4261](WORKING_NOTES/4261-asset-block-walker-20261226.md) removes the final guard from the Game asset block walker. Game reaches 4,023 of 5,246 direct matches (76.69%) and the total reaches 4,629 of 5,919 (78.21%). Another 107 reach 80%. All linked C functions and the complete US ROM match retail.

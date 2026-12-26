@@ -506,33 +506,36 @@ s32 func_15002248(s32 minX, s32 maxX, s32 minZ, s32 maxZ,
 }
 
 void func_15002008(s32, s32, s32, s32, u16 *);
-void func_15002560(u8 *arg0, u8 *arg1) {
-    u8 *next;
+/* Complete missing sibling links using signed offsets relative to each node. */
+void func_15002560(u8 *node, u8 *fallback) {
+    u8 *child;
     u8 *sibling;
 
     while (1) {
-        if (arg0 == NULL) {
+        if (node == NULL) {
             break;
         }
-        if (*(s16 *)(arg0 + 4) == 0) {
-            s32 offset = arg1 != NULL ? arg1 - arg0 : 0;
+        if (*(s16 *)(node + 4) == 0) {
+            s32 offset = fallback != NULL ? fallback - node : 0;
 
-            *(s16 *)(arg0 + 4) = offset;
+            *(s16 *)(node + 4) = offset;
         }
 
-        if (*(s16 *)(arg0 + 0xC) == 0) {
+        if (*(s16 *)(node + 0xC) == 0) {
             return;
         }
 
-        next = arg0 + *(s16 *)(arg0 + 0xC);
-        if (*(s16 *)(next + 4) != 0) {
+        child = node;
+        child += *(s16 *)(node + 0xC);
+        if (*(s16 *)(child + 4) != 0) {
             do {
-                sibling = next + *(s16 *)(next + 4);
-                func_15002560(next, sibling);
-                next = sibling;
-            } while (*(s16 *)(next + 4) != 0);
+                sibling = child;
+                sibling += *(s16 *)(child + 4);
+                func_15002560(child, sibling);
+                child = sibling;
+            } while (*(s16 *)(child + 4) != 0);
         }
-        arg0 = next;
+        node = child;
     }
 }
 
