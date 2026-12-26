@@ -1020,21 +1020,23 @@ void func_15087EF0(s32 recordIndex, u8 *actor) {
     }
 }
 
-// Matched with guarded final-pointer register normalization.
-void func_15087FC4(s32 arg0, s32 arg1) {
-    u8 *temp_v0 = D_800872A0;
+/* Script command 21 stores the low byte used to select the linked actor. */
+void func_15087FC4(s32 index, s32 actorIndex) {
+    u8 *record;
 
-    if (temp_v0 != 0) {
-        *(u8 *) (arg0 * 0x84 + (s32) temp_v0 + 0x31) = arg1;
+    if (D_800872A0 != NULL) {
+        record = D_800872A0 + (u32)index * 0x84;
+        record[0x31] = (u8)actorIndex;
     }
 }
 
-// Matched with guarded final-pointer register normalization.
-void func_15087FEC(s32 arg0, s32 arg1) {
-    u8 *temp_v0 = D_800872A0;
+/* Script command 20 supplies the interpolation target in units of 1/256. */
+void func_15087FEC(s32 index, s32 targetQ8) {
+    u8 *record;
 
-    if (temp_v0 != 0) {
-        *(f32 *) (arg0 * 0x84 + (s32) temp_v0 + 4) = arg1 * 0.00390625f;
+    if (D_800872A0 != NULL) {
+        record = D_800872A0 + (u32)index * 0x84;
+        *(f32 *)(record + 4) = targetQ8 * (1.0f / 256.0f);
     }
 }
 

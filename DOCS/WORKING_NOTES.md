@@ -1,5 +1,9 @@
 # Working Notes
 
+## Record script setters - 2026-12-26
+
+[Note 4263](WORKING_NOTES/4263-record-script-setters-20261226.md) removes four guards from the Game actor index and interpolation target setters. Game reaches 4,026 of 5,246 direct matches (76.74%) and the total reaches 4,632 of 5,919 (78.26%). Another 104 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Relative sibling links - 2026-12-26
 
 [Note 4262](WORKING_NOTES/4262-relative-sibling-links-20261226.md) removes both guards from the Game sibling link repair routine. Game reaches 4,024 of 5,246 direct matches (76.71%) and the total reaches 4,630 of 5,919 (78.22%). Another 106 reach 80%. All linked C functions and the complete US ROM match retail.
