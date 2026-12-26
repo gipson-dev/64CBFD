@@ -23116,13 +23116,6 @@ game_16EE20,func_1514654C,0x0D0,0x1000003A,0x1000003B,-,-,Retarget resolver fail
 game_16EE20,func_1514654C,0x0D8,0x8E2A0048,0x8E2A0048,-,-,Load resolved primary before testing the post-resolver attachment,0x8FA50090,-,false
 game_16EE20,func_1514654C,0x0FC,0x8FA50090,0x00000000,-,-,Retire the duplicate late primary reload after the eager preload,,,false
 game_16EE20,func_1514654C,0x138,0x03233021,0x00793021,-,-,Use retail commutative delegated bank and index operand order,,,false
-generated_1D6E80,func_151A9BA0,0x014,0x3C010000,0xC4640014,R_MIPS_HI16:D_800A8F7C,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D6E80,func_151A9BA0,0x018,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A8F7C,R_MIPS_HI16:D_800A8F7C,Normalize independent height/sound probe setup schedule,,,false
-generated_1D6E80,func_151A9BA0,0x01C,0xC4640014,0xC4260000,-,R_MIPS_LO16:D_800A8F7C,Normalize independent height/sound probe setup schedule,,,false
-generated_1D6E80,func_151A9BA0,0x020,0x3C014316,0xE7A40030,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D6E80,func_151A9BA0,0x024,0x27A40030,0xC4600118,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D6E80,func_151A9BA0,0x028,0xE7A40030,0x3C014316,-,-,Normalize independent height/sound probe setup schedule,,,false
-generated_1D6E80,func_151A9BA0,0x02C,0xC4600118,0x27A40030,-,-,Normalize independent height/sound probe setup schedule,,,false
 generated_1D92F0,func_151AE6B0,0x014,0x3C010000,0xC4640014,R_MIPS_HI16:D_800A9D70,-,Normalize independent height/sound probe setup schedule,,,false
 generated_1D92F0,func_151AE6B0,0x018,0xC4260000,0x3C010000,R_MIPS_LO16:D_800A9D70,R_MIPS_HI16:D_800A9D70,Normalize independent height/sound probe setup schedule,,,false
 generated_1D92F0,func_151AE6B0,0x01C,0xC4640014,0xC4260000,-,R_MIPS_LO16:D_800A9D70,Normalize independent height/sound probe setup schedule,,,false
@@ -39096,13 +39089,6 @@ generated_F5800,func_150C8A68,0x17C,0xC43A0004,0xC43A0000,R_MIPS_LO16:.rodata,R_
 generated_F5800,func_150C8A68,0x180,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A0534,Normalize ring updater opening control/address scheduling and bind three audited float literals,,,false
 generated_F5800,func_150C8A68,0x18C,0xC4380008,0xC4380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A0534,Normalize ring updater opening control/address scheduling and bind three audited float literals,,,false
 generated_F5800,func_150C99B4,0x1DC,0x46008482,0x46100482,-,-,Preserve retail commutative floating multiply operand order,,,false
-generated_F5800,func_150C9DC4,0x30,0x8FB800B4,0x3C013F80,-,-,Normalize independent constant and packet-store schedule,,,false
-generated_F5800,func_150C9DC4,0x34,0x3C013F80,0x44810000,-,-,Normalize independent constant and packet-store schedule,,,false
-generated_F5800,func_150C9DC4,0x38,0x44810000,0x8FB800B4,-,-,Normalize independent constant and packet-store schedule,,,false
-generated_F5800,func_150C9DC4,0x5C,0xAFAA0084,0xE7A00050,-,-,Normalize independent constant and packet-store schedule,,,false
-generated_F5800,func_150C9DC4,0x60,0xE7A00050,0xE7A00054,-,-,Normalize independent constant and packet-store schedule,,,false
-generated_F5800,func_150C9DC4,0x64,0xE7A00054,0xE7A00058,-,-,Normalize independent constant and packet-store schedule,,,false
-generated_F5800,func_150C9DC4,0x6C,0xE7A00058,0xAFAA0084,-,-,Normalize independent constant and packet-store schedule,,,false
 generated_EEB10,func_150C16C0,0xA8,0x3C010000,0x327900FF,R_MIPS_HI16:D_800A01F0,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
 generated_EEB10,func_150C16C0,0xAC,0x327900FF,0x3C010000,-,R_MIPS_HI16:D_800A01F0,Normalize closed radial effect invariant promotion and heading register allocation,,,false
 generated_EEB10,func_150C16C0,0xB0,0x3C1E0000,0x24110001,R_MIPS_HI16:D_800A01F8,-,Normalize closed radial effect invariant promotion and heading register allocation,,,false
@@ -47197,16 +47183,6 @@ generated_1FA770,func_151CF120,0x1F4,0x820B002D,0x460AB580,-,-,,,,false
 generated_1FA770,func_151CF120,0x1F8,0x4608A500,0x820B002D,-,-,,,,false
 generated_1FA770,func_151CF120,0x1FC,0x162BFFED,0x562BFFED,-,-,,,,false
 generated_1FA770,func_151CF120,0x200,0x460AB580,0x2631FFFF,-,-,,,,false
-generated_135D00,func_15108850,0x11C,0xA3AC0094,0xAFA30090,-,-,,,,false
-generated_135D00,func_15108850,0x120,0xA3AD0095,0xA3AC0094,-,-,,,,false
-generated_135D00,func_15108850,0x124,0xA7AE0096,0xA3AD0095,-,-,,,,false
-generated_135D00,func_15108850,0x128,0xA3AF0098,0xA7AE0096,-,-,,,,false
-generated_135D00,func_15108850,0x12C,0xAFB80010,0xA3AF0098,-,-,,,,false
-generated_135D00,func_15108850,0x130,0x27A40094,0xAFB80010,-,-,,,,false
-generated_135D00,func_15108850,0x134,0x8FA50100,0x27A40094,-,-,,,,false
-generated_135D00,func_15108850,0x138,0x24060004,0x8FA50100,-,-,,,,false
-generated_135D00,func_15108850,0x13C,0x240700FF,0x24060004,-,-,,,,false
-generated_135D00,func_15108850,0x144,0xAFA30090,0x240700FF,-,-,,,,false
 generated_1E73B0,func_151BC104,0x0D4,0x44810000,0x44811000,-,-,"Normalize independent trail initialization schedule, F0/F2 constant roles and three scalar pointer spill homes; frame and packet homes unchanged",,,false
 generated_1E73B0,func_151BC104,0x0D8,0x44801000,0x44800000,-,-,"Normalize independent trail initialization schedule, F0/F2 constant roles and three scalar pointer spill homes; frame and packet homes unchanged",,,false
 generated_1E73B0,func_151BC104,0x0DC,0x240E0028,0x27A4009C,-,-,"Normalize independent trail initialization schedule, F0/F2 constant roles and three scalar pointer spill homes; frame and packet homes unchanged",,,false
@@ -52878,13 +52854,6 @@ generated_113D60,func_150E6B84,0x0C8,0xE7AC00DC,0xE7B000DC,-,-,Keep duration in 
 generated_113D60,func_150E6B84,0x0CC,0x46005402,0x46005382,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
 generated_113D60,func_150E6B84,0x0D4,0x46027202,0x46026202,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
 generated_113D60,func_150E6B84,0x0DC,0x46028102,0x46027102,-,-,Keep duration in f16 and directional increments in f12 and f14 before emission,,,false
-generated_113D60,func_150E76D0,0x0F8,0x10810035,0x10810036,-,-,Adjust branch displacement past the duplicated slot load,,,false
-generated_113D60,func_150E76D0,0x104,0x10810032,0x10810033,-,-,Adjust branch displacement past the duplicated slot load,,,false
-generated_113D60,func_150E76D0,0x10C,0x1000005F,0x10000060,-,-,Adjust branch displacement past the duplicated slot load,,,false
-generated_113D60,func_150E76D0,0x194,0x1000003D,0x1000003E,-,-,Adjust branch displacement past the duplicated slot load,,,false
-generated_113D60,func_150E76D0,0x1B0,0x10000035,0x10000036,-,-,Adjust branch displacement past the duplicated slot load,,,false
-generated_113D60,func_150E76D0,0x1C8,0x1000002F,0xE7A60054,-,-,Store the X coordinate before the variant 1 exit branch,,,false
-generated_113D60,func_150E76D0,0x1CC,0xE7A60054,0x10000030,-,-,Load the caller slot in the delay slot and jump past the shared load,0x93B800D7,,false
 generated_113D60,func_150E93DC,0x0A0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13C8,Bind the extended emitter float at compact offset 0x28 to its retail address,,,false
 generated_113D60,func_150E93DC,0x0D4,0xC43E0008,0xC43E0000,R_MIPS_LO16:.rodata,R_MIPS_LO16:D_800A13C8,Bind the extended emitter float at compact offset 0x28 to its retail address,,,false
 generated_113D60,func_150E93DC,0x0E0,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:D_800A13CC,Bind the extended emitter float at compact offset 0x2C to its retail address,,,false
@@ -87945,15 +87914,6 @@ generated_200930,func_151D5A18,0x088,0xC4220000,0xC44E0000,R_MIPS_LO16:D_800AB24
 generated_200930,func_151D5A18,0x0B4,0x45020010,0x45020011,-,-,Preserve matrix and fallback branch destinations,,,false
 generated_200930,func_151D5A18,0x0EC,0x10000004,0x00000000,-,-,Keep multiply bubble and duplicate common offset load in branch delay slot,,,false
 generated_200930,func_151D5A18,0x0F0,0x00000000,0x10000005,-,-,Keep multiply bubble and duplicate common offset load in branch delay slot,0x3C014208,-,false
-generated_200930,func_151D57F8,0x0B4,0x27A900A0,0x27A900A0,-,-,Hoist delta address before fallback tests,0x27A4005C,-,false
-generated_200930,func_151D57F8,0x148,0x1120002E,0x1120002D,-,-,Keep inactive branch targeting cleanup after address hoist,,,false
-generated_200930,func_151D57F8,0x158,0x27A4005C,0x27A4005C,-,-,Remove late copy of hoisted delta address,,,true
-generated_200930,func_151D57F8,0x15C,0x46043281,0x00802825,-,-,Schedule independent normalization arguments and vector loads,,,false
-generated_200930,func_151D57F8,0x160,0xC7A400B4,0x46043281,-,-,Schedule independent normalization arguments and vector loads,,,false
-generated_200930,func_151D57F8,0x164,0x00802825,0xC7A400B4,-,-,Schedule independent normalization arguments and vector loads,,,false
-generated_200930,func_151D57F8,0x16C,0xE7AA005C,0x00003825,-,-,Schedule independent normalization arguments and vector loads,,,false
-generated_200930,func_151D57F8,0x170,0x8E0A031C,0xE7AA005C,-,-,Schedule independent normalization arguments and vector loads,,,false
-generated_200930,func_151D57F8,0x174,0x00003825,0x8E0A031C,-,-,Schedule independent normalization arguments and vector loads,,,false
 generated_1F3780,func_151C62D0,0x01C,0x1000019C,0x1000019D,-,-,Retain branch destination after restoring the multiply delay,,,false
 generated_1F3780,func_151C62D0,0x030,0x10000197,0x10000198,-,-,Retain branch destination after restoring the multiply delay,,,false
 generated_1F3780,func_151C62D0,0x048,0x10000191,0x10000192,-,-,Retain branch destination after restoring the multiply delay,,,false

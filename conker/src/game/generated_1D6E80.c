@@ -75,17 +75,21 @@ void func_151A9BA0(u8 *input) {
     u8 *owner = input;
 
     actor = *(u8 **)(owner + 0x18);
-    position[0] = *(f32 *)(actor + 0x14);
-    if (D_800A8F7C < *(f32 *)(actor + 0x118)) {
-        position[1] = *(f32 *)(actor + 0x118) + 100.0f;
-    } else {
-        position[1] = *(f32 *)(actor + 0x18) + 150.0f;
-    }
-    position[2] = *(f32 *)(actor + 0x1C);
-    if (func_15045800(position, 0, position[1] - 300.0f, owner + 0x34)) {
-        position[1] = *(f32 *)(owner + 0x34);
-        func_151ABE40(position, owner + 0x34, 1, owner[0xC], owner[1]);
-        func_10010FFC(0, 0x11, 0x5208, 0, 0, actor);
+    {
+        enum { PROBE_DEPTH = 300 };
+
+        position[0] = *(f32 *)(actor + 0x14);
+        if (D_800A8F7C < *(f32 *)(actor + 0x118)) {
+            position[1] = *(f32 *)(actor + 0x118) + 100.0f;
+        } else {
+            position[1] = *(f32 *)(actor + 0x18) + 150.0f;
+        }
+        position[2] = *(f32 *)(actor + 0x1C);
+        if (func_15045800(position, 0, position[1] - (f32)PROBE_DEPTH, owner + 0x34)) {
+            position[1] = *(f32 *)(owner + 0x34);
+            func_151ABE40(position, owner + 0x34, 1, owner[0xC], owner[1]);
+            func_10010FFC(0, 0x11, 0x5208, 0, 0, actor);
+        }
     }
 }
 

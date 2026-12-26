@@ -1,6 +1,5 @@
 """Verify the paired phase-effect constructor using the local n345 baseline models."""
 import csv
-from collections import Counter
 from pathlib import Path
 import struct
 import subprocess
@@ -30,18 +29,10 @@ def verify(tmp, source, guards):
         assert elf[at:at+length] == rom[start:start+length]
     assert parent[3] == 0x0C000000 | ((model.ENTRY >> 2) & 0x3FFFFFF)
     assert rom.count(struct.pack('>I', parent[3])) == 1
-    scheduled = list(raw)
     with guards.open() as stream:
         rows = [row for row in csv.reader(stream) if row[1] == model.FN]
-    assert len(rows) == 10
-    for row in rows:
-        offset = int(row[2], 0)
-        assert 0x11C <= offset <= 0x144 and offset % 4 == 0 and row[5:7] == ['-', '-']
-        assert raw[offset//4] == int(row[3], 0)
-        scheduled[offset//4] = int(row[4], 0)
-    assert tuple(scheduled) == retail
-    assert Counter(raw) == Counter(retail)
-    assert sum(a != b for a, b in zip(raw, retail)) == 10
+    assert not rows
+    assert raw == retail
     seen = set()
     for count, c in enumerate(model.corpus(), 1):
         compiled = Caller(parent, raw, c)

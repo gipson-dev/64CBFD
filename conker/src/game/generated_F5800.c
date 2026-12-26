@@ -601,43 +601,47 @@ void func_150C9DC4(RingUpdate150C8A68 *owner,vertex *point,u8 angle,f32 unusedSi
     f32 sample;
     s32 pitchDraw;
     func_150CCD90(point->z,&red,&green,&blue);
-    packet.position = *point;
-    packet.scale.x = packet.scale.y = packet.scale.z = 1.0f;
-    packet.field50 = 0x29E8;
-    packet.rotation.x = func_150ADA68() * 360.0f;
-    packet.rotation.y = func_150ADA68() * 360.0f;
-    packet.rotation.z = func_150ADA68() * 360.0f;
-    packet.field04 = D_800A0580;
-    packet.field56 = 32;
-    packet.field44 = 0.0f;
-    packet.field00 = 1.0f;
-    pitchDraw = func_150ADA20();
-    sample = func_150ADA68();
-    func_15143794(angle,(u32)pitchDraw % 26U - 45,
-        ((sample * 81.0f + 60.0f) * owner->growthRate) * D_800A0584,&packet.direction);
-    packet.field40 = (func_150ADA68() * 260.0f + -130.0f) * D_800A0588;
-    packet.field48 = (func_150ADA68() * 260.0f + -130.0f) * D_800A058C;
-    packet.lifetime = (u32)func_150ADA20() % 41U + 40;
-    packet.field4C = (func_150ADA68() * D_800A0590 + D_800A0594) * D_800A0598;
-    sample = (func_150ADA68() * 400.0f + 199.0f) * D_800A059C;
-    packet.sizeEnd = packet.sizeStart = sample;
-    packet.field58 = 0;
-    packet.field5C = 0;
-    packet.field60 = (u32)func_150ADA20() % 101U + 155;
-    packet.field61 = 7;
-    packet.field62 = 0;
-    packet.field63 = 0;
-    packet.field64 = 0;
-    packet.field65 = 0;
-    packet.field66 = 0;
-    packet.field67 = 0;
-    packet.field68 = 0;
-    packet.field6A = 2;
-    packet.field6C = 0;
-    packet.field70 = 0;
-    packet.field72 = 32;
-    packet.field74 = 7;
-    func_15132A4C(&packet,3,255,0,((u8 *)owner)[0xC],((u8 *)owner)[1]);
+    {
+        enum { MIN_LIFETIME = 40, LIFETIME_COUNT = 41 };
+
+        packet.position = *point;
+        packet.scale.x = packet.scale.y = packet.scale.z = 1.0f;
+        packet.field50 = 0x29E8;
+        packet.rotation.x = func_150ADA68() * 360.0f;
+        packet.rotation.y = func_150ADA68() * 360.0f;
+        packet.rotation.z = func_150ADA68() * 360.0f;
+        packet.field04 = D_800A0580;
+        packet.field56 = 32;
+        packet.field44 = 0.0f;
+        packet.field00 = 1.0f;
+        pitchDraw = func_150ADA20();
+        sample = func_150ADA68();
+        func_15143794(angle,(u32)pitchDraw % 26U - 45,
+            ((sample * 81.0f + 60.0f) * owner->growthRate) * D_800A0584,&packet.direction);
+        packet.field40 = (func_150ADA68() * 260.0f + -130.0f) * D_800A0588;
+        packet.field48 = (func_150ADA68() * 260.0f + -130.0f) * D_800A058C;
+        packet.lifetime = (u32)func_150ADA20() % LIFETIME_COUNT + MIN_LIFETIME;
+        packet.field4C = (func_150ADA68() * D_800A0590 + D_800A0594) * D_800A0598;
+        sample = (func_150ADA68() * 400.0f + 199.0f) * D_800A059C;
+        packet.sizeEnd = packet.sizeStart = sample;
+        packet.field58 = 0;
+        packet.field5C = 0;
+        packet.field60 = (u32)func_150ADA20() % 101U + 155;
+        packet.field61 = 7;
+        packet.field62 = 0;
+        packet.field63 = 0;
+        packet.field64 = 0;
+        packet.field65 = 0;
+        packet.field66 = 0;
+        packet.field67 = 0;
+        packet.field68 = 0;
+        packet.field6A = 2;
+        packet.field6C = 0;
+        packet.field70 = 0;
+        packet.field72 = 32;
+        packet.field74 = 7;
+        func_15132A4C(&packet,3,255,0,((u8 *)owner)[0xC],((u8 *)owner)[1]);
+    }
 }
 
 /* Integrate position and angles, retaining the original single-precision grouping. */

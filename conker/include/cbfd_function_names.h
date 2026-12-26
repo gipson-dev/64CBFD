@@ -417,4 +417,10 @@
 #define func_151994B8 createPairedEffect
 #define func_10010E78 dispatchPositionalSound
 
+#define func_150C9DC4 emitRingSprite
+#define func_150E76D0 emitRandomEdgeEffect
+#define func_15108850 createPhaseEffectPair
+#define func_151A9BA0 probeActorHeightAndPlaySound
+#define func_151D57F8 traceActorAttachment
+
 #endif

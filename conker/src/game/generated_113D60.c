@@ -620,18 +620,22 @@ s32 func_150E76D0(f32 scale, s16 id, u8 flags, u8 duration, u8 opacity,
     switch (variant) {
     case 0:
     case 1:
-        sideTags = D_80088A68;
-        tagIndex = (u32)func_150ADA20() % 3;
-        descriptor.tag = sideTags.words[tagIndex];
-        descriptor.position.y = func_150ADA68() * 160.0f + -80.0f;
-        switch (variant) {
-        case 0:
-            descriptor.position.x = 145.0f - scale;
-            descriptor.flags |= 2;
-            break;
-        case 1:
-            descriptor.position.x = scale - 145.0f;
-            break;
+        {
+            enum { SIDE_TAG_COUNT = 3 };
+
+            sideTags = D_80088A68;
+            tagIndex = (u32)func_150ADA20() % SIDE_TAG_COUNT;
+            descriptor.tag = sideTags.words[tagIndex];
+            descriptor.position.y = func_150ADA68() * 160.0f + -80.0f;
+            switch (variant) {
+            case 0:
+                descriptor.position.x = 145.0f - scale;
+                descriptor.flags |= 2;
+                break;
+            case 1:
+                descriptor.position.x = scale - 145.0f;
+                break;
+            }
         }
         break;
     case 2:

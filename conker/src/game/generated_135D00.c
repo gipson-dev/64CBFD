@@ -87,14 +87,18 @@ void func_15108850(s32 sourceWord) {
     created = (u8 *)(u32)func_1513B5E0(&firstDescriptor, 1, sizeof(firstState), 255, 1);
     if (created != NULL) {
         memcpy(&(*(OwnerBytes135D00 *)created)[*(u32 *)(created + 0x50) + 0xF8], &firstState, sizeof(firstState));
-        childLink.owner = created;
-        childLink.header.unk0 = 2;
-        childLink.header.unk1 = 8;
-        childLink.header.unk2 = 300;
-        childLink.header.unk4 = 19;
-        child = func_1516037C(&childLink.header, (struct226 *)(u32)sourceWord, sizeof(childLink.owner), 255, 1);
-        if (child != NULL) {
-            memcpy((u8 *)child + 0x18, &childLink.owner, sizeof(childLink.owner));
+        {
+            enum { CHILD_LIFETIME = 300, CHILD_KIND = 19 };
+
+            childLink.owner = created;
+            childLink.header.unk0 = 2;
+            childLink.header.unk1 = 8;
+            childLink.header.unk2 = CHILD_LIFETIME;
+            childLink.header.unk4 = CHILD_KIND;
+            child = func_1516037C(&childLink.header, (struct226 *)(u32)sourceWord, sizeof(childLink.owner), 255, 1);
+            if (child != NULL) {
+                memcpy((u8 *)child + 0x18, &childLink.owner, sizeof(childLink.owner));
+            }
         }
     }
     secondState.scale = 226.0f;

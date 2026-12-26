@@ -1,4 +1,4 @@
-"""Verify the four height callbacks before padding and after retail scheduling."""
+"""Verify the four height callbacks directly against retail."""
 import csv
 import itertools
 from importlib import import_module
@@ -69,10 +69,8 @@ def verify(tmp):
         raw = list(bound_blob(text[start:start+size], reloc))
         pos = entry - 0x15000000 + 0x2D4B0
         retail = list(struct.unpack_from(f'>{size//4}I', rom, pos))
-        offsets = [int(r['offset'], 0) for r in rows if r['function'] == name]
-        assert offsets == list(range(20, 48 if stem == 'sound' else 44, 4)), offsets
-        assert sorted(raw) == sorted(retail)
-        assert [4*i for i, word in enumerate(raw) if word != retail[i]] == offsets
+        assert not any(r['function'] == name for r in rows)
+        assert raw == retail, name
         count = guest(module, raw, retail)
         native(tmp, module, stem, body(source, name))
         print(name, count, 'guest cases per image, native O0/O2/O3 passed', flush=True)

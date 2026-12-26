@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game effect scheduling - 2026-12-26
+
+[Note 4254](WORKING_NOTES/4254-game-effect-scheduling-20261226.md) removes 40 guards from five Game functions. Game reaches 4,010 of 5,246 direct matches (76.44%). The total is 4,613 of 5,919 (77.94%), leaving 123 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Paired effect and positional sound - 2026-12-26
 
 [Note 4253](WORKING_NOTES/4253-paired-effect-and-positional-sound-20261226.md) removes 12 Game guards and one Init guard. Init reaches 429 of 492 (87.20%). Game reaches 4,005 direct matches. The total is 4,608 of 5,919 (77.85%), leaving 128 to reach 80%. All linked C functions and the full US ROM match retail.

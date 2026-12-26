@@ -728,7 +728,6 @@ void func_151D5714(struct127 *actor, f32 *first, f32 *second, s32 joint,
 extern struct17 *D_8008FC8C[2];
 extern u8 *D_8008FC94[2];
 extern const f32 D_800AB238;
-extern const f32 D_800AB23C;
 void func_151D5A18(struct127 *, vertex *, struct17 *, struct17 *, struct17 *, struct17 *, u8);
 s32 func_15145128(struct17 *, struct17 *, f32 *, f32 *);
 void func_15081690(u8 *, f32, f32, f32, f32, f32, f32, void *, f32, s32, s32, s32, s32, s32, s32);
@@ -769,6 +768,8 @@ void func_151D57F8(struct127 *actor, u8 side) {
     TRACE->end.unk4 = start->unk4 + axis->unk4 * reach;
     TRACE->end.unk8 = start->unk8 + axis->unk8 * reach;
     if (TRACE->collided) {
+        extern const f32 D_800AB23C;
+
         delta.unk0 = TRACE->end.unk0 - origin.point.unk0;
         delta.unk4 = TRACE->end.unk4 - origin.point.unk4;
         delta.unk8 = TRACE->end.unk8 - origin.point.unk8;
