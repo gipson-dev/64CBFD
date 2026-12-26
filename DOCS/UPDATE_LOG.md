@@ -1,5 +1,9 @@
 # Update Log
 
+## Level startup - 2026-12-26
+
+[Note 4269](WORKING_NOTES/4269-level-startup-20261226.md) removes the five remaining guards from Game level startup. Game reaches 4,034 of 5,246 direct matches (76.90%) and the total reaches 4,640 of 5,919 (78.39%). Another 96 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Object teardown - 2026-12-26
 
 [Note 4268](WORKING_NOTES/4268-object-teardown-20261226.md) removes 22 guards from two Game teardown wrappers. Game reaches 4,033 of 5,246 direct matches (76.88%) and the total reaches 4,639 of 5,919 (78.37%). Another 97 reach 80%. All linked C functions and the complete US ROM match retail.

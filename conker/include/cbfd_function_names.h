@@ -463,4 +463,6 @@
 #define func_151A8584 teardownObjectWithCallback
 #define func_151A85D4 freeObjectWithCallback
 
+#define func_1500E470 initializeGameSystems
+
 #endif
