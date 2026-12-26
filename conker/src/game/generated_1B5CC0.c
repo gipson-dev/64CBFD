@@ -18,10 +18,6 @@ typedef struct KeyedNode15188AD0 {
 void func_100043B4(s32 *, u32);
 void func_10004074(void *);
 
-extern u8 *D_800DF7C8;
-
-/* Non-matching placeholders for the text-only asm slice asm/1B5CC0.s. */
-
 typedef struct ListNode15188A58 ListNode15188A58;
 
 struct ListNode15188A58 {
@@ -32,16 +28,16 @@ struct ListNode15188A58 {
     ListNode15188A58 *next;
     s32 key;
 };
+extern ListNode15188A58 *D_800DF7C8;
 extern ListNode15188A58 *D_800DF7CC;
 s32 allocate_memory(s32, s32, s32, s32);
-/* The matched helper receives its head through the existing node-pointer view. */
-void func_15188A58(ListNode15188A58 *, ListNode15188A58 *);
+void func_15188A58(ListNode15188A58 *, ListNode15188A58 **);
 typedef struct { ListNode15188A58 prefix; u32 cleared14; } OwnerBufferNode15188810;
 s32 func_1502DB20(s32);
 
 /* Extend an owner timer, or allocate and append its cleared record buffer. */
 void func_15188810(u8 *owner, s32 timer, s32 mode) {
-    ListNode15188A58 *node = (ListNode15188A58 *)D_800DF7C8;
+    ListNode15188A58 *node = D_800DF7C8;
     s32 key = (s32)owner;
     u32 count;
     s32 size;
@@ -84,7 +80,7 @@ void func_15188810(u8 *owner, s32 timer, s32 mode) {
     node->key = key;
     ((OwnerBufferNode15188810 *)node)->cleared14 = 0;
     bzero(buffer, size);
-    func_15188A58(node, (ListNode15188A58 *)&D_800DF7C8);
+    func_15188A58(node, &D_800DF7C8);
 }
 
 /* Extend the first matching timer, or allocate and append its cleared buffer. */
@@ -122,32 +118,30 @@ void func_1518894C(s32 key, s32 timer, s32 mode) {
     node->buffer = buffer;
     node->key = key;
     bzero(buffer, 0x180);
-    func_15188A58(node, (ListNode15188A58 *)&D_800DF7CC);
+    func_15188A58(node, &D_800DF7CC);
 }
 
-void func_15188A58(ListNode15188A58 *arg0, ListNode15188A58 *arg1) {
-    ListNode15188A58 *temp_v0;
-    ListNode15188A58 *temp_v1;
+/* Append to the owner or keyed buffer list, replacing the head only when empty. */
+void func_15188A58(ListNode15188A58 *node, ListNode15188A58 **head) {
+    ListNode15188A58 *first;
+    ListNode15188A58 *tail;
+    ListNode15188A58 *next;
 
-    arg0->next = 0;
-    temp_v0 = *(ListNode15188A58 **)arg1;
-    if (temp_v0 == 0) {
-        *(ListNode15188A58 **)arg1 = arg0;
-    } else {
-        arg1 = temp_v0->next;
-        temp_v1 = temp_v0;
-        if (arg1 != 0) {
-            do {
-                temp_v1 = arg1;
-                arg1 = arg1->next;
-            } while (arg1 != 0);
+    node->next = NULL;
+    first = *head;
+    if (first != NULL) {
+        tail = first;
+        while ((next = tail->next) != NULL) {
+            tail = next;
         }
-        temp_v1->next = arg0;
+        tail->next = node;
+    } else {
+        *head = node;
     }
 }
 
 void func_15188A9C(s32 arg0) {
-    u8 *ptr = D_800DF7C8;
+    u8 *ptr = (u8 *)D_800DF7C8;
 
     if (ptr != 0) {
         do {
@@ -169,7 +163,7 @@ void func_15188AD0(s32 key) {
         next = node->next;
         if (key == node->key) {
             if (previous == NULL) {
-                D_800DF7C8 = (u8 *)next;
+                D_800DF7C8 = (ListNode15188A58 *)next;
             } else {
                 previous->next = next;
             }
@@ -376,7 +370,7 @@ void func_15189118(s32 list) {
     ListNode15188A58 *node = *(ListNode15188A58 **)((u8 *)&D_800DF7C8 + (u32)list * 4);
 #else
     /* The adjacent retail heads are separate globals on the host. */
-    ListNode15188A58 *node = list ? D_800DF7CC : (ListNode15188A58 *)D_800DF7C8;
+    ListNode15188A58 *node = list ? D_800DF7CC : D_800DF7C8;
 #endif
     s32 stride, count, start, frame, i;
     Mtx *dst, *src, *live;
@@ -565,7 +559,7 @@ Gfx *func_151897A4(Gfx *cursor, DescriptorDraw151897A4 *draw, s16 viewIndex) {
 }
 
 void func_151898C0(s32 arg0, s32 arg1) {
-    u8 *ptr = D_800DF7C8;
+    u8 *ptr = (u8 *)D_800DF7C8;
 
     if (ptr != 0) {
         do {

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Buffer list append - 2026-12-26
+
+[Note 4266](WORKING_NOTES/4266-buffer-list-append-20261226.md) removes 13 guards from the shared Game buffer list helper. Game reaches 4,030 of 5,246 direct matches (76.82%) and the total reaches 4,636 of 5,919 (78.32%). Another 100 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Integer clamp and identity filter - 2026-12-26
 
 [Note 4265](WORKING_NOTES/4265-clamp-and-identity-20261226.md) removes 18 guards from the Game integer clamp and identity filter. Game reaches 4,029 of 5,246 direct matches (76.80%) and the total reaches 4,635 of 5,919 (78.31%). Another 101 reach 80%. All linked C functions and the complete US ROM match retail.

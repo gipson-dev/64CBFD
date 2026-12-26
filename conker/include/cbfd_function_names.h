@@ -456,4 +456,6 @@
 #define func_15143DA8 clampIntegerToBounds
 #define func_151640C0 handleIdentityEvent29
 
+#define func_15188A58 appendBufferNode
+
 #endif
