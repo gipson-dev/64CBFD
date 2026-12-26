@@ -2742,6 +2742,7 @@ void func_1505D6F0(struct127 *source, s32 slot) {
             actor->unk13D >= 100 || !actor->unk2FA) continue;
 
         otherRadius = actor->unkE4;
+        combinedRadius = radius + otherRadius;
         dx = x - actor->x_position;
         dz = z - actor->z_position;
         dy = y - (actor->y_position + (s16)actor->unkE8);
@@ -2753,7 +2754,6 @@ void func_1505D6F0(struct127 *source, s32 slot) {
             source->unk31C->chased = 20;
         }
         distanceSquared = dx * dx + dy * dy + dz * dz;
-        combinedRadius = radius + otherRadius;
         if (distanceSquared < combinedRadius * combinedRadius) {
             func_1505D408(source, actor, dx, dy, dz, distanceSquared, combinedRadius, i);
         }

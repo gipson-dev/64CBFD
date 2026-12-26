@@ -667,4 +667,6 @@
 
 #define func_15084558 releaseUnsharedActorResources
 
+#define func_1505D6F0 scanActorContacts
+
 #endif

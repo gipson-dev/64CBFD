@@ -86775,16 +86775,6 @@ game_83300,func_1505DADC,0x22C,0xAFA9001C,0xAFA00030,-,-,Restore target visibili
 game_83300,func_1505DADC,0x264,0x92160104,0x92140104,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x268,0x323700FF,0x323E00FF,-,-,Restore target selection saved register allocation,,,false
 game_83300,func_1505DADC,0x288,0x02E01025,0x03C01025,-,-,Restore target selection saved register allocation,,,false
-game_83300,func_1505D6F0,0x08C,0x3C020000,0x3C020000,R_MIPS_HI16:D_800CC2D0,R_MIPS_HI16:D_800CC5EC,Bind actor state pointer at D_800CC2D0 plus 0x31C to its retail alias,,,false
-game_83300,func_1505D6F0,0x094,0x8C42031C,0x8C420000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800CC5EC,Bind actor state pointer at D_800CC2D0 plus 0x31C to its retail alias,,,false
-game_83300,func_1505D6F0,0x1FC,0x4606D001,0x4606D081,-,-,Exchange vertical separation and combined radius floating registers,,,false
-game_83300,func_1505D6F0,0x208,0x46060002,0x46061082,-,-,Exchange vertical separation and combined radius floating registers,,,false
-game_83300,func_1505D6F0,0x21C,0x46000282,0x46021282,-,-,Exchange vertical separation and combined radius floating registers,,,false
-game_83300,func_1505D6F0,0x290,0x4612A080,0x4612A000,-,-,Exchange vertical separation and combined radius floating registers,,,false
-game_83300,func_1505D6F0,0x298,0x46000182,0x46021182,-,-,Exchange vertical separation and combined radius floating registers,,,false
-game_83300,func_1505D6F0,0x2A8,0x46021202,0x46000202,-,-,Exchange vertical separation and combined radius floating registers,,,false
-game_83300,func_1505D6F0,0x2C0,0x44070000,0x44071000,-,-,Exchange vertical separation and combined radius floating registers,,,false
-game_83300,func_1505D6F0,0x2CC,0xE7A20018,0xE7A00018,-,-,Exchange vertical separation and combined radius floating registers,,,false
 game_83300,func_1505E874,0x040,0xA7AE005C,0xA7AE005A,-,-,Restore reaction sequence local stack offsets,,,false
 game_83300,func_1505E874,0x094,0x27A50058,0x27A50054,-,-,Restore reaction sequence local stack offsets,,,false
 game_83300,func_1505E874,0x0C0,0xAFA20058,0xAFA20054,-,-,Restore reaction sequence local stack offsets,,,false
