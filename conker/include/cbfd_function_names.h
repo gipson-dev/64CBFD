@@ -383,4 +383,7 @@
 
 #define func_15158BD0 createOwnerEffectRecord
 
+#define func_151A77C0 updateThresholdEffectFlags
+#define func_151A787C updateThresholdEffectIntensity
+
 #endif
