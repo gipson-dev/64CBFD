@@ -353,4 +353,6 @@
 
 #define func_1510F820 normalizePlanarDirection
 
+#define func_1000CDA0 isChannelMaskCleared
+
 #endif

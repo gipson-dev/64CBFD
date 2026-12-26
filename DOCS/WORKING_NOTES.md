@@ -1,5 +1,9 @@
 # Working Notes
 
+## Channel mask filter - 2026-12-26
+
+[Note 4224](WORKING_NOTES/4224-channel-mask-20261226.md) removes 16 guards from the channel mask filter. Init reaches 428 direct matches. The total is 4,575 of 5,919 (77.29%), leaving 161 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Planar direction normalization - 2026-12-26
 
 [Note 4223](WORKING_NOTES/4223-planar-direction-20261226.md) removes the last word guard from planar direction normalization. Game reaches 3,974 direct matches. The total is 4,574 of 5,919 (77.28%), leaving 162 to reach 80%. All linked C functions and the full US ROM match retail.
