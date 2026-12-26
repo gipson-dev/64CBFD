@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-/* Non-matching placeholders for the text-only asm slice asm/12D630.s. */
+/* Linked record creation, event handling and validation. */
 
 extern s32 D_800BE9E4;
 extern void *func_15149130(s16 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4,
@@ -46,9 +46,10 @@ void func_15100230(s32 arg0, s32 arg1, u8 arg2) {
     }
 }
 
-void func_151002BC(u8 *arg0) {
+/* Invalidate stale links. A child on a live owner advances the countdown. */
+void func_151002BC(u8 *record) {
     s16 invalid = -1;
-    u8 *state = arg0 + 0x28;
+    u8 *state = record + 0x28;
     u8 *entry = *(u8 **) state;
 
     if (*(s32 *) entry == 0) {
@@ -62,7 +63,7 @@ void func_151002BC(u8 *arg0) {
     }
 
 invalid_state:
-    *(s16 *) (arg0 + 0xE) = invalid;
+    *(s16 *) (record + 0xE) = invalid;
     return;
 
 valid_state:

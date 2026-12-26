@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game script sound and linked record validation - 2026-12-26
+
+[Note 4300](WORKING_NOTES/4300-game-sound-and-link-direct-20261226.md) removes all 14 guards from `playScriptSound` and `validateLinkedRecord`. Direct matches reach 4,691 of 5,919 (79.25%), including 4,079 of 5,246 Game functions (77.75%). All linked C functions and the complete US ROM match retail.
+
 ## Game heading constants - 2026-12-26
 
 [Note 4299](WORKING_NOTES/4299-game-heading-literals-20261226.md) removes five guards and simplifies one register adjustment across three Game functions. The remaining 1,230 guarded functions use 92,159 rows. Direct matches hold at 4,689 of 5,919 (79.22%). All linked C functions and the complete US ROM match retail.

@@ -505,7 +505,10 @@ u16 arg1;
 s16 arg2;
 u8 arg3;
 {
-    return func_10010F30(arg0, arg1, arg3, arg2, 0);
+    /* Script order is sound, volume, pitch, pan. Keep pitch signed across the swap. */
+    s32 pitch = arg2;
+
+    return func_10010F30(arg0, arg1, arg3, (s16)pitch, 0);
 }
 
 s32 func_1509F6E8(arg0, arg1, arg2, arg3, arg4)

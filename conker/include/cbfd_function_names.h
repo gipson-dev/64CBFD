@@ -544,4 +544,7 @@
 #define func_150D942C clipAndFadeMotionTrail
 #define func_1502178C applyActorGroupChannels
 
+#define func_1509F6B0 playScriptSound
+#define func_151002BC validateLinkedRecord
+
 #endif

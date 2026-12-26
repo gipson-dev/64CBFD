@@ -642,13 +642,6 @@ game_83300,func_15058F24,0x1DC,0xE4880024,0xE4840024,-,-,Store sinking gravity i
 game_83300,func_15058F24,0x1E4,0xE4880024,0xE4840024,-,-,Store sinking gravity after clamping from retail's f4 lifetime,,,false
 game_83300,func_15058F24,0x1F0,0x44812000,0x44815000,-,-,Materialize the terminal-velocity scale through retail's f10 lifetime,,,false
 game_83300,func_15058F24,0x1F8,0x46142082,0x46145082,-,-,Compute terminal velocity through retail's f2 lifetime,,,false
-generated_CBDB0,func_1509F6B0,0x004,0xAFA60028,0xAFBF001C,-,-,Save return address in retail schedule,
-generated_CBDB0,func_1509F6B0,0x008,0xAFA7002C,0xAFA50024,-,-,Spill second argument in retail schedule,
-generated_CBDB0,func_1509F6B0,0x00C,0x87A7002A,0xAFA60028,-,-,Spill third argument in retail schedule,
-generated_CBDB0,func_1509F6B0,0x010,0xAFBF001C,0xAFA7002C,-,-,Spill fourth argument in retail schedule,
-generated_CBDB0,func_1509F6B0,0x014,0xAFA50024,0x97A50026,-,-,Reload unsigned second argument in retail schedule,
-generated_CBDB0,func_1509F6B0,0x018,0x97A50026,0x93A6002F,-,-,Reload unsigned fourth argument in retail schedule,
-generated_CBDB0,func_1509F6B0,0x01C,0x93A6002F,0x87A7002A,-,-,Reload signed third argument in retail schedule,
 generated_FA360,func_150CDB6C,0x000,0x0480000C,0x0480000D,-,-,Extend negative-range branch across inserted pointer materialization,
 generated_FA360,func_150CDB6C,0x008,0x1020000A,0x1020000B,-,-,Extend upper-range branch across inserted pointer materialization,
 generated_FA360,func_150CDB6C,0x014,0x10400007,0x10400008,-,-,Extend null-pointer branch across inserted pointer materialization,
@@ -1006,13 +999,6 @@ generated_1FA770,func_151D10E4,0x2C,0x000F7880,0x3C0F0000,-,R_MIPS_HI16:D_800AAF
 generated_1FA770,func_151D10E4,0x30,0x27180000,0x25EF0000,R_MIPS_LO16:D_800AAF9C,R_MIPS_LO16:D_800AAF9C,Complete the table base in t7,,,false
 generated_1FA770,func_151D10E4,0x34,0x01F82021,0x01CF2021,-,-,Add the retail stride and table-base lifetimes,,,false
 generated_1FA770,func_151D10E4,0x3C,0x00E03025,0x00403025,-,-,Forward the target from v0 in the call delay slot,,,false
-generated_12D630,func_151002BC,0x00,0x8C830028,0x8C830028,-,-,Materialize the shared invalid sentinel after loading the linked entry,0x2408FFFF,-,false
-generated_12D630,func_151002BC,0x08,0x51C0000A,0x11C0000A,-,-,Keep the null-entry branch non-likely with the retail target,,,false
-generated_12D630,func_151002BC,0x0C,0x2408FFFF,0x00000000,-,-,Keep the null-entry branch delay slot empty,,,false
-generated_12D630,func_151002BC,0x1C,0x51E10005,0x11E10005,-,-,Keep the invalid-type branch non-likely with the retail target,,,false
-generated_12D630,func_151002BC,0x20,0x2408FFFF,0x00000000,-,-,Keep the invalid-type branch delay slot empty,,,false
-generated_12D630,func_151002BC,0x2C,0x13190003,0x53190004,-,-,Use the retail likely equality branch into the valid path,,,false
-generated_12D630,func_151002BC,0x30,0x2408FFFF,0x8C690318,-,-,Load the optional child pointer in the equality branch delay slot,,,false
 game_14FF90,func_15125490,0x00,0x8C8303D0,0x8C8203D0,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x08,0x906E00AD,0x904E00AD,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x10,0x00001825,0x00001025,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
