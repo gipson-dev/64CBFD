@@ -342,6 +342,8 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B5370.c.o: RETAIL_RODATA_SYMBOL := D_800
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1B8F40.c.o: RETAIL_RODATA_SYMBOL := jtbl_800A7410
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_B21B0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009D970
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
+# Keep the record table and its one-past address paired across the HI16 carry.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_C9EC0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1509CB68
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C9EC0.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C9EC0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F0D4_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6A3D0.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0

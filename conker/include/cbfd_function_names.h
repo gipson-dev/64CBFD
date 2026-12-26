@@ -644,4 +644,6 @@
 
 #define func_150229E4 queryActorGroupMembership
 
+#define func_1509CB68 countActiveGameRecords
+
 #endif

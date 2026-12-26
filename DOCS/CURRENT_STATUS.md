@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game active record count - 2026-12-26
+
+[Note 4369](WORKING_NOTES/4369-game-active-record-count-direct-20261226.md) removes all four guards from countActiveGameRecords. Direct matches reach 4,744 of 5,919 (80.15%), including 4,129 of 5,246 Game functions (78.71%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor membership query - 2026-12-26
 
 [Note 4368](WORKING_NOTES/4368-game-actor-membership-direct-20261226.md) removes all 55 guards from queryActorGroupMembership. Direct matches reach 4,743 of 5,919 (80.13%), including 4,128 of 5,246 Game functions (78.69%). All linked C functions and the complete US ROM match retail.

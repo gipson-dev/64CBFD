@@ -977,10 +977,6 @@ game_30E90,func_15004CE0,0x034,0x554F0007,0x552F0007,-,-,Test the move-word inde
 game_30E90,func_15004CE0,0x040,0x00AB082B,0x00AA082B,-,-,Compare the payload against retail's t2 address limit,,,false
 game_30E90,func_15004CE0,0x054,0x00991821,0x03241821,-,-,Commute the indexed command pointer addition to retail operand order,,,false
 game_30E90,func_15004CE0,0x05C,0x14A8FFF2,0x14E5FFF2,-,-,Test the refreshed opcode against retail's a3 sentinel lifetime,,,false
-generated_C9EC0,func_1509CB68,0x000,0x3C020000,0x3C040000,R_MIPS_HI16:D_80088420,R_MIPS_HI16:D_80087430,Schedule the record-table address load before the end pointer,,,false
-generated_C9EC0,func_1509CB68,0x004,0x3C040000,0x3C020000,R_MIPS_HI16:D_80087430,R_MIPS_HI16:D_80088420,Schedule the end-pointer address load after the record table,,,false
-generated_C9EC0,func_1509CB68,0x008,0x24420000,0x00001825,R_MIPS_LO16:D_80088420,-,Initialize the count before completing the end pointer,,,false
-generated_C9EC0,func_1509CB68,0x00C,0x00001825,0x24420000,-,R_MIPS_LO16:D_80088420,Complete the end pointer after the count initialization,,,false
 generated_15AA10,func_1512D604,0x000,0x3C070000,0x3C060000,R_MIPS_HI16:D_800DC2B0,R_MIPS_HI16:D_800DC2B0,Retain the global-pointer address in retail's a2 lifetime,,,false
 generated_15AA10,func_1512D604,0x004,0x24E70000,0x24C60000,R_MIPS_LO16:D_800DC2B0,R_MIPS_LO16:D_800DC2B0,Complete the global-pointer address in retail's a2 lifetime,,,false
 generated_15AA10,func_1512D604,0x008,0x240600B0,0x240700B0,-,-,Retain the record stride in retail's a3 lifetime,,,false

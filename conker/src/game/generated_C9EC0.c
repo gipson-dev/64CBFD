@@ -83,26 +83,16 @@ s32 func_1509CA98(u32 key) {
 }
 
 s32 func_1509CB68(void) {
-    GeneratedC9EC0Entry *end = D_80088420;
     s32 count = 0;
-    GeneratedC9EC0Entry *entry = D_80087430;
+    s32 i;
 
-    do {
-        if (entry[0].field0 != 0) {
-            count++;
-        }
-        if (entry[1].field0 != 0) {
-            count++;
-        }
-        if (entry[2].field0 != 0) {
-            count++;
-        }
-        if (entry[3].field0 != 0) {
-            count++;
-        }
-        entry += 4;
-    } while (entry != end);
-
+    /* Each pass checks four of the table's 204 records. */
+    for (i = 0; i < 204; i += 4) {
+        if (D_80087430[i].field0 != 0) count++;
+        if (D_80087430[i + 1].field0 != 0) count++;
+        if (D_80087430[i + 2].field0 != 0) count++;
+        if (D_80087430[i + 3].field0 != 0) count++;
+    }
     return count;
 }
 
