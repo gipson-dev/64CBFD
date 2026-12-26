@@ -554,13 +554,13 @@ void func_1516E778(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 /* Fade intensity, grow both extents and interpolate the selected RGB ramp.
- * Five guards retain the start register; two preserve the unreachable return. */
+ * The byte index seeds the integer cursor. Two guards preserve the dead return. */
 s32 func_1516E8CC(u8 *record) {
     u8 *color = record;
     s32 value = record[0x1F];
     s32 phase;
     u8 *time = record;
-    s32 start;
+    u8 start;
     f32 weight;
     f32 complement;
 
@@ -595,7 +595,7 @@ s32 func_1516E8CC(u8 *record) {
     start = time[0x26];
     value = start;
     if (start < start + 8) {
-        time = D_800A6E00 + start;
+        time = D_800A6E00 + value;
         do {
             if (phase >= *time) {
                 weight = (f32)(phase - *time) / (f32)(time[-1] - *time);

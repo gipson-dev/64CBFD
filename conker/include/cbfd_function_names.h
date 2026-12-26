@@ -551,4 +551,6 @@
 
 #define func_151EF610 advanceRandomState30
 
+#define func_1516E8CC updatePackedColorRamp
+
 #endif
