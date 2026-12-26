@@ -1,5 +1,9 @@
 # Working Notes
 
+## Delayed actor sound - 2026-12-25
+
+[Note 4203](WORKING_NOTES/4203-delayed-actor-sound-20261225.md) removes 11 register guards from `updateDelayedActorSound`. Init reaches 426 direct matches. The total is 4,547 of 5,919 (76.82%), leaving 189 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Script command byte - 2026-12-25
 
 [Note 4202](WORKING_NOTES/4202-script-command-byte-20261225.md) removes the omission guard from `dispatchScriptCommandByte`. Game reaches 3,948 direct matches. The total is 4,546 of 5,919 (76.80%), leaving 190 to reach 80%. All linked C functions and the full US ROM match retail.

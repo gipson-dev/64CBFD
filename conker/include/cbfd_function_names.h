@@ -304,4 +304,6 @@
 
 #define func_1507B884 dispatchScriptCommandByte
 
+#define func_1000EDA0 updateDelayedActorSound
+
 #endif
