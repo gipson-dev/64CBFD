@@ -427,21 +427,17 @@ void func_15056A00(void *inputActor, u8 magnitude, u8 row) {
     }
     entry = &rows[row].bytes[index];
     if (*entry != 0xFF) {
-        u8 animation;
-        s32 flags = actor->unkF4;
-
         actor->unk218 = (struct216 *)((u32)actor->unk218 - 5u);
         actor->unk21C = 20000;
         actor->unk223 = 13;
         actor->unk44 = 0.0f;
-        animation = *entry;
-        /* Retain both observed flag stores before aligning the actor headings. */
-        *(volatile s32 *)&actor->unkF4 = flags & ~0xE;
-        *(volatile s32 *)&actor->unkF4 = (flags & ~0xE) | 4;
+        /* Reload after the reset in case the actor overlaps the animation row. */
+        actor->unk244 = *entry;
+        actor->unkF4 &= ~0xE;
+        actor->unkF4 |= 4;
         actor->unk78 = heading;
         actor->unk7A = heading;
         actor->unk138 = 0;
-        actor->unk244 = animation;
     }
 }
 extern f32 D_80099450, D_80099454, D_80099458, D_8009945C, D_80099460, D_80099464;

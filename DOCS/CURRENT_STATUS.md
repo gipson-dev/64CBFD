@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game turn animation direct match - 2026-12-26
+
+[Note 4384](WORKING_NOTES/4384-game-turn-animation-direct-20261226.md) records the compiler-only match for selectTurnAnimation. All nine remaining guards were removed. Direct matches reached 4,753 of 5,919 (80.30%), including 4,138 of 5,246 Game functions (78.88%). All linked C functions and the complete US ROM match retail.
+
 ## Game turn animation - 2026-12-26
 
 [Note 4383](WORKING_NOTES/4383-game-turn-animation-guards-20261226.md) records the removal of one address calculation guard from selectTurnAnimation. Nine register guards remain. Direct C matches remain at 4,752 of 5,919 (80.28%), including 4,137 of 5,246 Game functions (78.86%). All linked C functions and the complete US ROM match retail.

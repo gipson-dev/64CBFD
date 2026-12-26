@@ -28,11 +28,9 @@ def verify(tmp):
     padded, bindings = payload(GAME / obj, name)
     assert refs == bindings == oracle.match.BINDINGS
     assert len(code) == len(padded) == 264
-    changes = {i for i in range(0, 264, 4) if code[i:i+4] != padded[i:i+4]}
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == name]
-    assert len(rows) == 9 and changes == {int(r["offset"], 0) for r in rows}
-    assert code[128:132] == bytes.fromhex("010fc021")
+    assert not rows and code == padded
 
     case = oracle.GameTurnAnimationSelectMatchTests()
     case.out = tmp
@@ -40,7 +38,7 @@ def verify(tmp):
     case.retail = list(struct.unpack_from(">66I", case.rom, oracle.match.ROM))
     case.raw = bound_blob(code, refs)
     case.fitted = bound_blob(padded, bindings)
-    assert case.fitted == case.retail
+    assert case.raw == case.fitted == case.retail
     elf = (GAME / "build/conker.us.elf").read_bytes()
     offset = oracle.match.elf_slot_offset(elf, oracle.TABLE, 2560)
     case.real_table = elf[offset:offset+2560]
