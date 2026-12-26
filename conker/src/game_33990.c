@@ -396,10 +396,8 @@ void func_15007360(void) {
 
     checksum = D_800BE2F2;
     checksum = (checksum << 2) + 0xCC;
-    checksum += D_800BE2F3 << 3;
-    for (index = 4; index < 104; index++) {
-        checksum += D_800BE2F0.bytes[index] << (index & 3);
-    }
+    /* Keep the seed update and loop together for IDO scheduling. */
+    for (checksum += D_800BE2F3 << 3, index = 4; index < 104; index++) checksum += D_800BE2F0.bytes[index] << (index & 3);
     D_800BE2F0.checksum = checksum;
     if (D_8002AC5C == 0) {
         result = func_151DCEF0(&D_800BE900, 0x44, &D_800BE2F0, 0x70);

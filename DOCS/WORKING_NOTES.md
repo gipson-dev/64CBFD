@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game save checksum submission - 2026-12-26
+
+[Note 4318](WORKING_NOTES/4318-game-save-checksum-direct-20261226.md) recovers the save checksum submission directly from C and removes nine guards. Direct matches reach 4,704 of 5,919 (79.47%), including 4,092 of 5,246 Game functions (78.00%). All linked C functions and the complete US ROM match retail.
+
 ## Game effect record constructor - 2026-12-26
 
 [Note 4317](WORKING_NOTES/4317-game-effect-record-direct-20261226.md) recovers the effect record constructor directly from C and removes two scheduling guards. Direct matches reach 4,703 of 5,919 (79.46%), including 4,091 of 5,246 Game functions (77.98%). All linked C functions and the complete US ROM match retail.
