@@ -21729,8 +21729,6 @@ generated_C9EC0,func_1509CBD4,0x070,0x012A5804,0x014B6004,-,-,Normalize closed b
 generated_C9EC0,func_1509CBD4,0x074,0x010B6024,0x01896824,-,-,Normalize closed bitmap-check scratch allocation and commutative operands,,,false
 generated_C9EC0,func_1509CBD4,0x078,0x11800003,0x11A00003,-,-,Normalize closed bitmap-check scratch allocation and commutative operands,,,false
 generated_C9EC0,func_1509CBD4,0x098,0x1613FFEC,0x1670FFEC,-,-,Normalize symmetric loop sentinel comparison operand order,,,false
-generated_15D730,func_15131828,0x03C,0x46002182,0x46040182,-,-,Normalize record phase-offset commutative floating multiply operand order,,,false
-generated_15D730,func_15131828,0x070,0x46004282,0x46080282,-,-,Normalize record phase-offset commutative floating multiply operand order,,,false
 generated_1BA1D0,func_151918BC,0x040,0x14400018,0x14400017,-,-,Normalize linked-owner effect redundant address and independent field scheduling,,,false
 generated_1BA1D0,func_151918BC,0x050,0x13200014,0x13200013,-,-,Normalize linked-owner effect redundant address and independent field scheduling,,,false
 generated_1BA1D0,func_151918BC,0x05C,0x24020001,0x26040028,-,-,Normalize linked-owner effect redundant address and independent field scheduling,,,false
@@ -21835,8 +21833,6 @@ generated_EDE60,func_150C1198,0x080,0x14C70004,0x01034821,-,-,Normalize equal si
 generated_EDE60,func_150C1198,0x084,0x01202025,0x01202025,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,true
 generated_EDE60,func_150C1198,0x0A8,0x03032021,0x03034821,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,false
 generated_EDE60,func_150C1198,0x0B0,0xA4990004,0xA5390004,-,-,Normalize equal signed-index copy and closed released-entry pointer scheduling,,,false
-generated_15D730,func_15131C84,0x080,0x46002182,0x46040182,-,-,Normalize byte phase-offset commutative floating multiply operand order,,,false
-generated_15D730,func_15131C84,0x0B0,0x46008482,0x46100482,-,-,Normalize byte phase-offset commutative floating multiply operand order,,,false
 generated_1E34C0,func_151B6254,0x004,0xAFBF0014,0x3C010000,-,R_MIPS_HI16:D_800AA454,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x008,0x3C010000,0xC4220000,R_MIPS_HI16:D_800AA454,R_MIPS_LO16:D_800AA454,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x00C,0xC4220000,0xAFBF0014,R_MIPS_LO16:D_800AA454,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false

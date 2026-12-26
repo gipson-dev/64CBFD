@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Phase offsets - 2026-12-26
+
+[Note 4270](WORKING_NOTES/4270-phase-offsets-20261226.md) removes four multiply guards from two Game phase routines. Game reaches 4,036 of 5,246 direct matches (76.93%) and the total reaches 4,642 of 5,919 (78.43%). Another 94 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Level startup - 2026-12-26
 
 [Note 4269](WORKING_NOTES/4269-level-startup-20261226.md) removes the five remaining guards from Game level startup. Game reaches 4,034 of 5,246 direct matches (76.90%) and the total reaches 4,640 of 5,919 (78.39%). Another 96 reach 80%. All linked C functions and the complete US ROM match retail.

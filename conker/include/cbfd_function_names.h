@@ -465,4 +465,7 @@
 
 #define func_1500E470 initializeGameSystems
 
+#define func_15131828 writeRecordOffsetsThenAdvancePhases
+#define func_15131C84 advancePhasesThenWriteOffsets
+
 #endif

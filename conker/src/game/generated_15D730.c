@@ -536,14 +536,23 @@ s32 func_15131814(s32 arg0, s32 arg1) {
 
 f32 func_151423D8(u8);
 
+/* IDO schedules the cosine call before loading the amplitude. On other
+ * compilers sequence the lookup explicitly so a changed amplitude is observed. */
+#if defined(__sgi) && !defined(__GNUC__)
+#define scaledPhaseOffset(phase, amplitude) \
+    (*(amplitude) * func_151423D8((u8)((phase) - 0x40)))
+#else
+static f32 scaledPhaseOffset(u8 phase, const f32 *amplitude) {
+    f32 sample = func_151423D8((u8)(phase - 0x40));
+
+    return sample * *amplitude;
+}
+#endif
+
 /* Write the two phase-driven offsets, then advance the byte phases by the live tick count. */
 void func_15131828(u8 *record, f32 *amplitudes, u8 *phases, u8 *rates) {
-    f32 sample;
-
-    sample = func_151423D8((u8)(phases[0] - 0x40));
-    *(f32 *)(record + 0x4C) = sample * amplitudes[0];
-    sample = func_151423D8((u8)(phases[1] - 0x40));
-    *(f32 *)(record + 0x54) = sample * amplitudes[1];
+    *(f32 *)(record + 0x4C) = scaledPhaseOffset(phases[0], &amplitudes[0]);
+    *(f32 *)(record + 0x54) = scaledPhaseOffset(phases[1], &amplitudes[1]);
     phases[0] += rates[0] * (u32)D_800BE9E4;
     phases[1] += rates[1] * (u32)D_800BE9E4;
 }
@@ -657,15 +666,15 @@ void func_15131C2C(u8 *arg0, s32 arg1, u8 arg2) {
 /* Advance the byte phases, then write their scaled offsets around the base. */
 void func_15131C84(u8 *phases, s8 *rates, f32 base, f32 *amplitudes,
                   f32 *first, f32 *second) {
-    f32 sample;
-
     phases[0] += rates[0] * (u32)D_800BE9E4;
     phases[1] += rates[1] * (u32)D_800BE9E4;
-    sample = func_151423D8((u8)(phases[0] - 0x40));
-    *first = sample * amplitudes[0] + base;
-    sample = func_151423D8((u8)(phases[1] - 0x40));
-    *second = sample * amplitudes[1] + base;
+    *first = scaledPhaseOffset(phases[0], &amplitudes[0]) + base;
+    *second = scaledPhaseOffset(phases[1], &amplitudes[1]) + base;
 }
+
+#ifdef scaledPhaseOffset
+#undef scaledPhaseOffset
+#endif
 
 void func_15131D4C(s32 arg0, u8 arg1) {
     ThreeWord15D730 tmp;
