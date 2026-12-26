@@ -549,4 +549,6 @@
 
 #define func_1501A220 initializeViewProjections
 
+#define func_151EF610 advanceRandomState30
+
 #endif

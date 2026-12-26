@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game random state update - 2026-12-26
+
+[Note 4302](WORKING_NOTES/4302-game-random-state-direct-20261226.md) removes all six guards from `advanceRandomState30`. Direct matches reach 4,693 of 5,919 (79.29%), including 4,081 of 5,246 Game functions (77.79%). All linked C functions and the complete US ROM match retail.
+
 ## Game view projection initialization - 2026-12-26
 
 [Note 4301](WORKING_NOTES/4301-game-view-init-direct-20261226.md) removes all eight guards from `initializeViewProjections`. Direct matches reach 4,692 of 5,919 (79.27%), including 4,080 of 5,246 Game functions (77.77%). All linked C functions and the complete US ROM match retail.
