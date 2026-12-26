@@ -553,4 +553,6 @@
 
 #define func_1516E8CC updatePackedColorRamp
 
+#define func_16000B14 runDebuggerLoop
+
 #endif

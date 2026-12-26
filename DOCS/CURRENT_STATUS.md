@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Debugger main loop frame - 2026-12-26
+
+[Note 4304](WORKING_NOTES/4304-debugger-loop-frame-20261226.md) recovers the 80-byte frame in `runDebuggerLoop` and removes seven guards. 92,119 guard rows remain across 1,226 functions. Direct matches remain at 4,693 of 5,919 (79.29%), including 179 of 181 Debugger functions (98.90%). All linked C functions and the complete US ROM match retail.
+
 ## Game packed RGB callback - 2026-12-26
 
 [Note 4303](WORKING_NOTES/4303-game-packed-ramp-guards-20261226.md) removes five of seven guards from `updatePackedColorRamp`. The duplicate return remains guarded. Direct matches remain at 4,693 of 5,919 (79.29%), including 4,081 of 5,246 Game functions (77.79%). All linked C functions and the complete US ROM match retail.

@@ -328,12 +328,13 @@ s32 func_16000A5C(void) {
 }
 
 // called from func_10007DAC
-// Matched with guarded fixed-address frame, allocation, and scheduling normalization.
+// IDO emits the 80-byte frame and firstPass at sp+0x40. Fixed addresses,
+// register allocation and scheduling still require guards.
 s32 func_16000B14(struct118 *arg0) {
-    s32 firstPass = 1;
     s32 state = 0;
     s32 cur;
     s32 hasOddPage;
+    s32 firstPass = 1;
     s32 maskedPc;
     s32 i;
     void (*drawFunc)(void);
