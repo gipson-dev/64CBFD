@@ -85,7 +85,6 @@ typedef struct {
 } ResetRow;
 
 extern ResetRow D_800DCE50[];
-extern ResetRow D_800DD190[];
 
 /* Non-matching placeholders for the text-only asm slice asm/188F90.s. */
 
@@ -280,13 +279,12 @@ s32 func_1515C0F8(void *owner, f32 **motion) {
 }
 
 void func_1515C158(void) {
-    ResetRow *row;
+    s32 i;
     ResetNode *node;
 
-    row = D_800DCE50;
-    do {
-        node = row->head;
-        row++;
+    /* Each owner's reset list starts at 0xC8, separate from its lookup list. */
+    for (i = 0; i < 2; i++) {
+        node = D_800DCE50[i].head;
         if (node != NULL) {
             do {
                 node->value44 = 0;
@@ -294,7 +292,7 @@ void func_1515C158(void) {
                 node = node->next;
             } while (node != NULL);
         }
-    } while (row != D_800DD190);
+    }
 }
 
 void func_1515C1A0(struct127 *arg0, struct17 *arg1, f32 *arg2, f32 *arg3) {

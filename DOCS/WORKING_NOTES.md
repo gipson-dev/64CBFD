@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game owner node reset - 2026-12-26
+
+[Note 4373](WORKING_NOTES/4373-game-owner-node-reset-direct-20261226.md) removes all 13 guards from resetOwnerNodeValues. Direct matches reach 4,749 of 5,919 (80.23%), including 4,134 of 5,246 Game functions (78.80%). All linked C functions and the complete US ROM match retail.
+
 ## Game two-owner lookup - 2026-12-26
 
 [Note 4372](WORKING_NOTES/4372-game-two-owner-lookup-direct-20261226.md) removes all eight guards from findOwnerNodeByKey. Direct matches reach 4,748 of 5,919 (80.22%), including 4,133 of 5,246 Game functions (78.78%). All linked C functions and the complete US ROM match retail.

@@ -346,6 +346,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_49D30.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loop
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C9EC0.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1509CB68
 # Keep the two owner-table HI16 relocations paired with their own addends.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_182C30.c.o: private RETAIL_ORDERED_FUNCTIONS := func_15155FD4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_188F90.c.o: private RETAIL_ORDERED_FUNCTIONS := func_1515C158
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C9EC0.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_C9EC0.c.o: RETAIL_RODATA_SYMBOL := jtbl_8009F0D4_game
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_6A3D0.c.o: OPT_FLAGS := -O2 -g3 -Wo,-loopunroll,0

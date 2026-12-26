@@ -653,4 +653,6 @@
 
 #define func_15155FD4 findOwnerNodeByKey
 
+#define func_1515C158 resetOwnerNodeValues
+
 #endif
