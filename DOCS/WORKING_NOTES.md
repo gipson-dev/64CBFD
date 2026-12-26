@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game dependency closure - 2026-12-26
+
+[Note 4370](WORKING_NOTES/4370-game-dependency-closure-direct-20261226.md) removes all 18 guards from activateDependencyClosure. Direct matches reach 4,745 of 5,919 (80.17%), including 4,130 of 5,246 Game functions (78.73%). All linked C functions and the complete US ROM match retail.
+
 ## Game active record count - 2026-12-26
 
 [Note 4369](WORKING_NOTES/4369-game-active-record-count-direct-20261226.md) removes all four guards from countActiveGameRecords. Direct matches reach 4,744 of 5,919 (80.15%), including 4,129 of 5,246 Game functions (78.71%). All linked C functions and the complete US ROM match retail.

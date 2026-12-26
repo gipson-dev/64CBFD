@@ -148,24 +148,19 @@ s32 func_1509CCF4(s32 index) {
     return count;
 }
 
-// Matched with guarded loop-invariant allocation normalization.
-void func_1509CDDC(s32 arg0) {
+/* A newly activated dependency may precede the current index. Rescan until stable. */
+void func_1509CDDC(s32 resource) {
     s32 changes;
     s32 index;
-    u8 *state;
 
-    func_1509CCF4(arg0);
+    func_1509CCF4(resource);
     do {
         changes = 0;
-        state = D_800D2E70;
-        index = 0;
-        do {
-            if (*state == 3) {
+        for (index = 0; index < 204; index++) {
+            if (D_800D2E70[index] == 3) {
                 changes += func_1509CCF4(index);
             }
-            index++;
-            state++;
-        } while (index != 0xCC);
+        }
     } while (changes != 0);
 }
 

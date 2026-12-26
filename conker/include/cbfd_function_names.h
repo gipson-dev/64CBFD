@@ -646,4 +646,6 @@
 
 #define func_1509CB68 countActiveGameRecords
 
+#define func_1509CDDC activateDependencyClosure
+
 #endif
