@@ -1,5 +1,9 @@
 # Update Log
 
+## Game selected position sprite - 2026-12-26
+
+[Note 4333](WORKING_NOTES/4333-game-selected-sprite-direct-20261226.md) recovers the selected position sprite directly from C and removes ten guards. Direct matches reach 4,717 of 5,919 (79.69%), including 4,105 of 5,246 Game functions (78.25%). All linked C functions and the complete US ROM match retail.
+
 ## Game ring height response - 2026-12-26
 
 [Note 4332](WORKING_NOTES/4332-game-ring-height-direct-20261226.md) recovers the ring height response directly from C and removes three guards. Direct matches reach 4,716 of 5,919 (79.68%), including 4,104 of 5,246 Game functions (78.23%). All linked C functions and the complete US ROM match retail.

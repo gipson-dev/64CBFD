@@ -23140,16 +23140,6 @@ generated_1C2C60,func_15195868,0xf4,0x000260C0,0x0002C8C0,-,-,Normalize closed t
 generated_1C2C60,func_15195868,0xf8,0x01847021,0x03245821,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
 generated_1C2C60,func_15195868,0x100,0x81C60000,0x81660000,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
 generated_1C2C60,func_15195868,0x108,0x8CF80000,0x8CEE0000,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
-generated_1B8F40,func_1518C57C,0x50,0x03224821,0x00594821,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0x78,0x01C27821,0x004E7821,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0x80,0xAFA30028,0xAFA3002C,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0x9C,0x8FA30028,0x8FA3002C,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0xB8,0xA3AB00DA,0xA7AA00CA,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0xBC,0xA3AC00D8,0xA3AB00DA,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0xC0,0xA7AD00D0,0xA3AC00D8,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0xC4,0xA3A000D9,0xA7AD00D0,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0xC8,0xA7AA00CC,0xA3A000D9,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
-generated_1B8F40,func_1518C57C,0xD0,0xA7AA00CA,0xA7AA00CC,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C69C,0x0,0x27BDFF00,0x27BDFF08,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
 generated_1B8F40,func_1518C69C,0x10,0xAFA50104,0xAFA500FC,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
 generated_1B8F40,func_1518C69C,0x14,0xAFA60108,0xAFA60100,-,-,"Normalize proved unused impact frame tail, argument homes and closed schedules",,,false
