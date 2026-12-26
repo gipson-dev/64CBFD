@@ -305,10 +305,8 @@ done:
 
 s32 func_1503D804(s32 identity) {
     typedef struct { s16 s, t; } TextureCoordinatePair;
-    s32 index;
-    s32 kind = -1;
     s32 count;
-    u8 **slot;
+    s32 kind = -1;
     Vtx *base;
     TextureCoordinatePair *output;
 
@@ -321,21 +319,21 @@ s32 func_1503D804(s32 identity) {
     if (count == 0) {
         return 0;
     }
-    slot = &D_800C6360[identity];
-    if (*slot != NULL) {
+    if (D_800C6360[identity] != NULL) {
         return 0;
     }
     base = (Vtx *)D_800D19A0[identity];
     if (kind != -1) {
         base += ((u32 *)D_800C4020[identity])[kind];
     }
-    if ((*slot = (u8 *)allocate_memory(count * 4, 1, 0, 2)) == NULL) {
+    if ((D_800C6360[identity] = (u8 *)allocate_memory(count * 4, 1, 0, 2)) == NULL) {
         return 1;
     }
-    output = (TextureCoordinatePair *)*slot;
-    for (index = 0; index < count; index++) {
-        output[index].s = base[index].v.tc[0];
-        output[index].t = base[index].v.tc[1];
+    output = (TextureCoordinatePair *)D_800C6360[identity];
+    /* The resource ID is no longer needed once the buffer is published. */
+    for (identity = 0; identity < count; identity++) {
+        output[identity].s = base[identity].v.tc[0];
+        output[identity].t = base[identity].v.tc[1];
     }
     return 0;
 }
