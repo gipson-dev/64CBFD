@@ -65,10 +65,10 @@ void func_1501A220(s32 viewCount, s32 projectionMode) {
     s32 rounded;
 
     D_80082FA0 = viewCount;
-    if (viewCount == 0) {
+    if (D_80082FA0 == 0) {
         slots = 1;
     } else {
-        slots = (u32)viewCount + 2;
+        slots = (u32)D_80082FA0 + 2;
     }
     D_800BE628 = allocate_memory((s32)(slots * sizeof(ViewProjection476D0)), 1, 1, 0);
     D_800BE62C = allocate_memory((s32)(slots * 16), 1, 1, 0);
@@ -79,10 +79,11 @@ void func_1501A220(s32 viewCount, s32 projectionMode) {
         D_800BE6B8 = (f32)(rounded - rounded % 4) / height;
     }
     func_150006E0(D_800BE9F0);
-    for (index = 0; index <= (viewCount = D_80082FA0); index = (s32)((u32)index + 1)) {
-        func_1501A8C0(index, viewCount, 1023, 0);
+    /* Projection setup can change the shared view count between iterations. */
+    for (index = 0; index <= D_80082FA0; index = (s32)((u32)index + 1)) {
+        func_1501A8C0(index, D_80082FA0, 1023, 0);
     }
-    if (viewCount != 0) {
+    if (D_80082FA0 != 0) {
         func_1501A8C0(index, 0, 1023, 0);
     }
     D_800BE617 = 1;

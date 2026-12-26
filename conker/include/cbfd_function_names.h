@@ -547,4 +547,6 @@
 #define func_1509F6B0 playScriptSound
 #define func_151002BC validateLinkedRecord
 
+#define func_1501A220 initializeViewProjections
+
 #endif

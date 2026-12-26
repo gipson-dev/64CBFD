@@ -1,5 +1,9 @@
 # Update Log
 
+## Game view projection initialization - 2026-12-26
+
+[Note 4301](WORKING_NOTES/4301-game-view-init-direct-20261226.md) removes all eight guards from `initializeViewProjections`. Direct matches reach 4,692 of 5,919 (79.27%), including 4,080 of 5,246 Game functions (77.77%). All linked C functions and the complete US ROM match retail.
+
 ## Game script sound and linked record validation - 2026-12-26
 
 [Note 4300](WORKING_NOTES/4300-game-sound-and-link-direct-20261226.md) removes all 14 guards from `playScriptSound` and `validateLinkedRecord`. Direct matches reach 4,691 of 5,919 (79.25%), including 4,079 of 5,246 Game functions (77.75%). All linked C functions and the complete US ROM match retail.
