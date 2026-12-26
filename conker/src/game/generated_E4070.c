@@ -509,6 +509,9 @@ void func_150B77A8(void) {
         func_1516972C(((void **)D_800D9898)[1]);
         ((void **)D_800D9898)[1] = NULL;
     }
+    /* Both layers share these coordinates and reuse the same descriptor. */
+    descriptor.field1C = 60.0f;
+    descriptor.field20 = 170.0f;
     descriptor.field2C = 64;
     descriptor.field2E = 64;
     descriptor.field30 = 4;
@@ -530,8 +533,6 @@ void func_150B77A8(void) {
     descriptor.field39 = 3;
     descriptor.field28 = 4096;
     descriptor.field2A = 4096;
-    descriptor.field1C = 60.0f;
-    descriptor.field20 = 170.0f;
     if (((void **)D_800D9898)[4] != NULL) {
         func_1516972C(((void **)D_800D9898)[4]);
     }

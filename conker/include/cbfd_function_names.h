@@ -579,6 +579,7 @@
 #define func_1518CCA8 applyPackedSpriteOffsets
 #define func_151163C0 updatePackedCosineMotion
 #define func_151355B8 handleMatchingActorEvent
+#define func_150B77A8 replaceMenuLayerPair
 
 #define func_15196438 createActorPresetEffect
 
