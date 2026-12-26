@@ -284,7 +284,8 @@ s32 func_1507F454(void) {
     }
 
     state[5]++;
-    value = D_80086BA0[sequence][state[5]];
+    /* A zero byte ends the sequence, including when the byte cursor wraps. */
+    value = *(state[5] + D_80086BA0[sequence]);
     if (value == 0) {
         state[4] = 0;
         state[5] = 0;

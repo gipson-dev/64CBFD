@@ -1,5 +1,9 @@
 # Update Log
 
+## Game player sequence advance - 2026-12-26
+
+[Note 4329](WORKING_NOTES/4329-game-player-sequence-direct-20261226.md) recovers the player sequence advance directly from C and removes six guards. Direct matches reach 4,713 of 5,919 (79.62%), including 4,101 of 5,246 Game functions (78.17%). All linked C functions and the complete US ROM match retail.
+
 ## Game byte-angle cosine lookup - 2026-12-26
 
 [Note 4328](WORKING_NOTES/4328-game-quarter-wave-cosine-direct-20261226.md) recovers the byte-angle cosine lookup directly from C and removes five guards. Direct matches reach 4,712 of 5,919 (79.61%), including 4,100 of 5,246 Game functions (78.15%). All linked C functions and the complete US ROM match retail.
