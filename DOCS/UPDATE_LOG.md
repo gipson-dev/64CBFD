@@ -1,5 +1,9 @@
 # Update Log
 
+## Debugger float display - 2026-12-26
+
+[Note 4320](WORKING_NOTES/4320-debugger-float-20261226.md) fixes signed overflow in the float display and verifies negative zero. All five register guards remain. Direct matches stay at 4,705 of 5,919 (79.49%), including 4,093 of 5,246 Game functions (78.02%). All linked C functions and the complete US ROM match retail.
+
 ## Game save block reader - 2026-12-26
 
 [Note 4319](WORKING_NOTES/4319-game-save-reader-direct-20261226.md) recovers the save block reader directly from C and removes ten guards. Direct matches reach 4,705 of 5,919 (79.49%), including 4,093 of 5,246 Game functions (78.02%). All linked C functions and the complete US ROM match retail.

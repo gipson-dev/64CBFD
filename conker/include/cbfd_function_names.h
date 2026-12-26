@@ -6,6 +6,7 @@
  * These names describe recovered behavior and are not original debug names. */
 #define func_15007360 updateAndSubmitSaveChecksum
 #define func_1500727C loadAndValidateSaveBlock
+#define func_16000F8C drawDebuggerFloat
 #define func_1000EE70 audioUpdateActorSoundPosition
 #define func_15195D00 appendDisplayListTileRecord
 #define func_15155780 createKeyedTimerRecord

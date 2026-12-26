@@ -436,29 +436,30 @@ s32 func_16000B14(struct118 *arg0) {
 }
 
 // Matched with guarded register-allocation normalization.
-void func_16000F8C(s32 arg0, f32 arg1) {
+void func_16000F8C(s32 row, f32 value) {
     struct F8Storage {
         u8 tmp[0x2C];
         union {
             f32 f;
-            s32 i;
+            u32 bits;
         } value;
     };
     struct F8Storage storage;
 
-    if ((arg0 >= (D_160038A0 << 5)) && (arg0 < 833)) {
-        s32 temp_v1;
-        storage.value.f = arg1;
-        temp_v1 = storage.value.i;
-        if ((((u32)(temp_v1 & 0x7F800000) >> 0x17) == 0) ||
-            (((u32)(temp_v1 & 0x7F800000) >> 0x17) >= 0xFFU)) {
-            if ((temp_v1 * 2) != 0) {
-                func_160012B0(arg0, &D_160047D0);
+    if ((row >= (D_160038A0 << 5)) && (row < 833)) {
+        u32 bits;
+        storage.value.f = value;
+        bits = storage.value.bits;
+        /* Retail prints NaN for subnormals and infinities too. Both zeros use %f. */
+        if ((((bits & 0x7F800000U) >> 23) == 0) ||
+            (((bits & 0x7F800000U) >> 23) >= 0xFFU)) {
+            if ((bits << 1) != 0) {
+                func_160012B0(row, D_160047D0);
                 return;
             }
         }
-        func_16001B34(storage.tmp, &D_160047D4, &D_160047DC, &D_160047E0, (f64) arg1);
-        func_160012B0(arg0, storage.tmp);
+        func_16001B34(storage.tmp, D_160047D4, D_160047DC, D_160047E0, (f64) value);
+        func_160012B0(row, storage.tmp);
     }
 }
 
