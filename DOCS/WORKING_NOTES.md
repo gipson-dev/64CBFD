@@ -1,5 +1,9 @@
 # Working Notes
 
+## Debugger loop directly from C - 2026-12-26
+
+[Note 4336](WORKING_NOTES/4336-debugger-loop-direct-20261226.md) removes the last 15 guards from runDebuggerLoop. Direct matches reach 4,718 of 5,919 (79.71%), including 180 of 181 Debugger functions (99.45%). Only drawDebuggerFloat still needs guards in Debugger. All linked C functions and the complete US ROM match retail.
+
 ## Debugger exception flags - 2026-12-26
 
 [Note 4335](WORKING_NOTES/4335-debugger-loop-exception-flags-20261226.md) restores both exception flag stores in runDebuggerLoop and removes 29 guards. The two remaining guarded Debugger functions use 20 guards. Direct matches remain at 4,717 of 5,919 (79.69%), including 179 of 181 Debugger functions (98.90%). All linked C functions and the complete US ROM match retail.

@@ -327,15 +327,15 @@ s32 func_16000A5C(void) {
     return res;
 }
 
-// called from func_10007DAC
-// IDO emits the 80-byte frame and firstPass at sp+0x40. The linker resolves
-// symbol addresses. Guards still correct instruction order and register choices.
+/* The handwritten TLB reader fills the debugger tables and returns no value. */
+void func_16003650(void);
+
+/* Called from func_10007DAC with the saved exception context. */
 s32 func_16000B14(struct118 *arg0) {
     s32 state = 0;
-    s32 address;
-    u16 oddPageBit;
-    s32 firstPass = 1;
     s32 pageBase;
+    s32 oddPageBit;
+    s32 firstPass = 1;
     s32 i;
     void (*drawFunc)(void);
     s32 (*inputFunc)(void);
@@ -356,17 +356,16 @@ s32 func_16000B14(struct118 *arg0) {
     D_160039E8 = D_8003C8E8[2];
     D_16003A68 = D_8003C8E8[3];
 
-    address = arg0->unk11C;
-    if ((address & 0xFF000000) != 0x15000000) {
+    if ((arg0->unk11C & 0xFF000000) != 0x15000000) {
         D_16003AF0 = 1;
     } else {
         /* Select the even or odd page, then compare the base of the 8 KiB pair. */
-        pageBase = address & ~0xFFF;
+        pageBase = arg0->unk11C & ~0xFFF;
         oddPageBit = pageBase & 0x1000;
-        address = pageBase ^ oddPageBit;
+        pageBase &= ~0x1000;
         D_16003AF0 = 0;
         for (i = 0; i < 32; i++) {
-            if ((address == D_160039AC[i]) && ((oddPageBit ? D_1600392C[i] : D_160038AC[i]) & 2)) {
+            if ((pageBase == D_160039AC[i]) && ((oddPageBit ? D_1600392C[i] : D_160038AC[i]) & 2)) {
                 D_16003AF0 = 1;
             }
         }
