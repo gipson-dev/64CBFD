@@ -314,4 +314,7 @@
 
 #define func_150CFC60 updateTransitionChildMotion
 
+#define func_15163FEC handleOwnerIdentitySlot16
+#define func_15164134 handleOwnerIdentitySlot17
+
 #endif

@@ -1,5 +1,9 @@
 # Update Log
 
+## Owner identity event handlers - 2026-12-25
+
+[Note 4207](WORKING_NOTES/4207-owner-identity-pair-20261225.md) removes 14 word guards from the owner identity handlers in slots 16 and 17. Game reaches 3,955 direct matches. The total is 4,554 of 5,919 (76.94%), leaving 182 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Transition child motion - 2026-12-25
 
 [Note 4206](WORKING_NOTES/4206-transition-child-motion-20261225.md) removes 10 word guards from `updateTransitionChildMotion`. Game reaches 3,953 direct matches. The total is 4,552 of 5,919 (76.90%), leaving 184 to reach 80%. All linked C functions and the full US ROM match retail.

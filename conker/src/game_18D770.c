@@ -1584,10 +1584,8 @@ s32 func_15163F50(struct225 *arg0, struct225 *arg1) {
 void func_15163FEC(void *owner, void *event, u8 kind) {
     OwnerIdentityState *current;
     OwnerIdentityState *identity;
-    OwnerIdentityEvent *replacement;
     OwnerIdentityCallback callback;
     u32 key;
-    u32 oldKey;
 
     current = (OwnerIdentityState *)((u8 *)owner + 0x18);
     if (kind == 0) {
@@ -1597,13 +1595,11 @@ void func_15163FEC(void *owner, void *event, u8 kind) {
             func_1516972C((struct102 *)owner);
         }
     } else if (kind == 0x2D) {
-        replacement = event;
-        oldKey = current->key;
-        key = replacement->first;
-        if (key == oldKey) {
+        OwnerIdentityEvent *replacement = event;
+        if ((key = replacement->first) == current->key) {
             current->key = replacement->second;
             current->tag = replacement->secondTag;
-        } else if (oldKey == replacement->second) {
+        } else if (current->key == replacement->second) {
             current->key = key;
             current->tag = replacement->firstTag;
         }
@@ -1639,10 +1635,8 @@ void func_151640C0(u8 *volatile arg0, u8 *volatile arg1, u8 arg2) {
 void func_15164134(void *owner, void *event, u8 kind) {
     OwnerIdentityState *current;
     OwnerIdentityState *identity;
-    OwnerIdentityEvent *replacement;
     OwnerIdentityCallback callback;
     u32 key;
-    u32 oldKey;
 
     current = (OwnerIdentityState *)((u8 *)owner + 0x18);
     if (kind == 0) {
@@ -1652,13 +1646,11 @@ void func_15164134(void *owner, void *event, u8 kind) {
             func_1516972C((struct102 *)owner);
         }
     } else if (kind == 0x2D) {
-        replacement = event;
-        oldKey = current->key;
-        key = replacement->first;
-        if (key == oldKey) {
+        OwnerIdentityEvent *replacement = event;
+        if ((key = replacement->first) == current->key) {
             current->key = replacement->second;
             current->tag = replacement->secondTag;
-        } else if (oldKey == replacement->second) {
+        } else if (current->key == replacement->second) {
             current->key = key;
             current->tag = replacement->firstTag;
         }
