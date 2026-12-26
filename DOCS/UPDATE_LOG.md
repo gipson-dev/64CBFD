@@ -1,5 +1,9 @@
 # Update Log
 
+## Game overlay reset - 2026-12-26
+
+[Note 4283](WORKING_NOTES/4283-game-overlay-reset-20261226.md) removes both guards from the player overlay reset. Direct matches reach 4,665 of 5,919 (78.81%), including 4,058 of 5,246 Game functions (77.35%). All linked C functions and the complete US ROM match retail.
+
 ## Game resource loops - 2026-12-26
 
 [Note 4282](WORKING_NOTES/4282-game-resource-loops-20261226.md) removes 27 guards from two Game routines. Direct matches reach 4,664 of 5,919 (78.80%), including 4,057 of 5,246 Game functions (77.34%). All linked C functions and the complete US ROM match retail.

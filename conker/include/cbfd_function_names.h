@@ -503,4 +503,6 @@
 #define func_150F739C releaseResourcePair
 #define func_1509CF28 loadAndRelocateRecordLists
 
+#define func_15181DC8 resetPlayerOverlayState
+
 #endif

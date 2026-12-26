@@ -707,12 +707,13 @@ void func_15181D70(s32 arg0) {
     D_800DDE20[arg0] = 1;
 }
 
-void func_15181DC8(s32 arg0) {
-    D_800DDDD8[arg0] = 0.0f;
-    D_800DDDC8[arg0] = 0.0f;
-    D_800DDDE8[arg0][0] = 0.0f;
-    D_800DDDE8[arg0][1] = 0.0f;
-    D_800DDE20[arg0] = 0;
+void func_15181DC8(s32 view) {
+    /* The rate uses an integer zero, distinct from the remaining float resets. */
+    D_800DDDD8[view] = 0;
+    D_800DDDC8[view] = 0.0f;
+    D_800DDDE8[view][0] = 0.0f;
+    D_800DDDE8[view][1] = 0.0f;
+    D_800DDE20[view] = 0;
 }
 
 /* Reset a channel to its mode-dependent overlay defaults. */
