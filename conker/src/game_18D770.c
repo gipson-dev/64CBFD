@@ -1364,9 +1364,13 @@ s32 func_15163504(struct225 *arg0) {
     return ret;
 }
 
-void func_151635A8(struct225 *arg0, s32 arg1, u8 arg2) {
-    if (D_8008B370[arg0->unk25] != NULL) {
-        D_8008B370[arg0->unk25](arg0, arg1, arg2);
+void func_151635A8(struct225 *object, s32 value, u8 flag) {
+    s32 (* volatile *callbacks)(struct225 *, s32, u8) = D_8008B370;
+    volatile struct225 *selector = object;
+
+    /* Retail reads the selector and the callback again after the null check. */
+    if (callbacks[selector->unk25] != NULL) {
+        callbacks[selector->unk25](object, value, flag);
     }
 }
 

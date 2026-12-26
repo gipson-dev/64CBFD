@@ -2492,16 +2492,18 @@ void func_15071764(s32 arg0) {
     }
 }
 
-void func_150717E0(s32 arg0) {
-    s32 sp20[2];
-    struct127 *temp_v0;
+void func_150717E0(s32 objectAddress) {
+    s32 event[2];
+    s32 eventAddress;
 
-    temp_v0 = func_15083E90(0x12);
-    if (temp_v0 != NULL) {
-        sp20[0] = (s32)temp_v0;
-        ((u8 *)sp20)[4] = temp_v0->unique_id;
-        func_15131D4C(sp20, 0x43);
-        func_151494E0((s32)sp20, 0x43);
+    /* The incoming value is unused. Both handlers receive the same stack record. */
+    objectAddress = (s32)func_15083E90(0x12);
+    eventAddress = (s32)event;
+    if (objectAddress != 0) {
+        event[0] = objectAddress;
+        ((u8 *)event)[4] = ((struct127 *)objectAddress)->unique_id;
+        func_15131D4C((s32 *)eventAddress, 0x43);
+        func_151494E0(eventAddress, 0x43);
     }
 }
 

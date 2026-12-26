@@ -1,5 +1,9 @@
 # Working Notes
 
+## Object event and callback dispatch - 2026-12-26
+
+[Note 4220](WORKING_NOTES/4220-object-event-dispatch-20261226.md) removes 26 word guards across two Game functions. Game reaches 3,970 direct matches. The total is 4,570 of 5,919 (77.21%), leaving 166 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Byte sine, route lookup and heap tag - 2026-12-26
 
 [Note 4219](WORKING_NOTES/4219-sine-route-heap-20261226.md) removes 19 word guards across two Game functions and one Init function. Game reaches 3,968 direct matches and Init reaches 427. The total is 4,568 of 5,919 (77.18%), leaving 168 to reach 80%. All linked C functions and the full US ROM match retail.

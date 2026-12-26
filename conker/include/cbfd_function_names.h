@@ -343,4 +343,7 @@
 #define func_15086D48 findRouteNodeByKey
 #define func_100043B4 setHeapBlockTag
 
+#define func_150717E0 sendAllocatedObjectEvent
+#define func_151635A8 dispatchObjectCallback
+
 #endif
