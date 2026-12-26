@@ -1,5 +1,9 @@
 # Update Log
 
+## Object teardown - 2026-12-26
+
+[Note 4268](WORKING_NOTES/4268-object-teardown-20261226.md) removes 22 guards from two Game teardown wrappers. Game reaches 4,033 of 5,246 direct matches (76.88%) and the total reaches 4,639 of 5,919 (78.37%). Another 97 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Recursive actor state dispatch - 2026-12-26
 
 [Note 4267](WORKING_NOTES/4267-recursive-actor-state-20261226.md) removes the final guard from the recursive Game actor state dispatcher. Game reaches 4,031 of 5,246 direct matches (76.84%) and the total reaches 4,637 of 5,919 (78.34%). Another 99 reach 80%. All linked C functions and the complete US ROM match retail.

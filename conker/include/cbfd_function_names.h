@@ -460,4 +460,7 @@
 
 #define func_1506045C dispatchActorState
 
+#define func_151A8584 teardownObjectWithCallback
+#define func_151A85D4 freeObjectWithCallback
+
 #endif
