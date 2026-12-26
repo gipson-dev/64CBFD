@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor attachment update - 2026-12-26
+
+[Note 4236](WORKING_NOTES/4236-actor-attachment-20261226.md) removes the 89 guard rows from the Game actor attachment update. Game reaches 3,985 direct matches. The total is 4,587 of 5,919 (77.50%), leaving 149 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Spatial leaf collection - 2026-12-26
 
 [Note 4235](WORKING_NOTES/4235-spatial-leaves-20261226.md) removes the 21 guards from the spatial leaf collector. Game reaches 3,984 direct matches. The total is 4,586 of 5,919 (77.48%), leaving 150 to reach 80%. All linked C functions and the full US ROM match retail.

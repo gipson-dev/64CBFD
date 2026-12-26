@@ -377,4 +377,6 @@
 
 #define func_1510F720 collectNearbySpatialLeaves
 
+#define func_1502F264 updateActorAttachment
+
 #endif

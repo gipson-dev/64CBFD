@@ -1560,52 +1560,72 @@ Gfx *func_1502F01C(Gfx *commands, s32 slot) {
 }
 
 void func_1502F264(s32 slot) {
-    u8 *actor;
-    u8 *attached;
+    typedef struct {
+        u8 pad0[0x14];
+        f32 x, y, z, field20;
+        u8 pad24[0x18];
+        f32 field3C, field40;
+        u8 pad44[0x18];
+        u32 joint;
+        u8 pad60[5];
+        u8 predecessor;
+        u8 pad66[0x10];
+        u16 angle76, angle78, angle7A;
+        u8 pad7C[0x85];
+        u8 flags;
+        u8 pad102[0x7E];
+        f32 boundY;
+        u8 pad184[0x50];
+        f32 *matrices;
+        u8 pad1D8[0x154];
+    } AttachmentBinding;
+    AttachmentBinding *actor;
+    AttachmentBinding *attached;
     u8 *source;
     u8 *target;
     f32 *matrix;
     s32 index;
     u32 flags;
-    u16 angle;
 
-    actor = (u8 *)D_800CC2D0 + slot * 0x32C;
-    if (actor[0x65] != 0) {
-        attached = (u8 *)D_800CC2D0 + actor[0x65] * 0x32C - 0x32C;
-        if ((actor[0x101] & 2) != 2) {
-            matrix = *(f32 **)(attached + 0x1D4);
+    /* The predecessor is one-based. Zero leaves this actor independent. */
+    actor = (AttachmentBinding *)((u8 *)D_800CC2D0 + slot * 0x32C);
+    if (actor->predecessor != 0) {
+        attached = (AttachmentBinding *)((u8 *)D_800CC2D0 + actor->predecessor * 0x32C - 0x32C);
+        if ((actor->flags & 2) != 2) {
+            matrix = attached->matrices;
             if (matrix == NULL) {
-                *(f32 *)(actor + 0x14) = *(f32 *)(attached + 0x14);
-                *(f32 *)(actor + 0x18) = *(f32 *)(attached + 0x18);
-                *(f32 *)(actor + 0x1C) = *(f32 *)(attached + 0x1C);
+                actor->x = attached->x;
+                actor->y = attached->y;
+                actor->z = attached->z;
             } else {
-                matrix = (f32 *)((u8 *)matrix + *(u32 *)(actor + 0x5C) * 0x40);
-                *(f32 *)(actor + 0x14) = matrix[12];
-                *(f32 *)(actor + 0x18) = matrix[13];
-                *(f32 *)(actor + 0x1C) = matrix[14];
+                matrix = (f32 *)((u8 *)matrix + actor->joint * 0x40);
+                actor->x = matrix[12];
+                actor->y = matrix[13];
+                actor->z = matrix[14];
             }
-            flags = *(volatile u8 *)(actor + 0x101);
-            *(f32 *)(actor + 0x180) = *(f32 *)(attached + 0x180);
-            *(f32 *)(actor + 0x20) = -4.0f;
+            flags = *(volatile u8 *)&actor->flags;
+            actor->boundY = attached->boundY;
+            actor->field20 = -4.0f;
             if ((flags & 0x20) == 0) {
-                angle = *(u16 *)(attached + 0x76);
-                flags = *(volatile u8 *)(actor + 0x101);
-                *(u16 *)(actor + 0x76) = angle;
-                *(f32 *)(actor + 0x3C) = *(f32 *)(attached + 0x3C);
-                *(f32 *)(actor + 0x40) = *(f32 *)(attached + 0x40);
-                *(u16 *)(actor + 0x76) = *(u16 *)(attached + 0x76);
-                *(u16 *)(actor + 0x7A) = *(u16 *)(attached + 0x7A);
-                *(u16 *)(actor + 0x78) = *(u16 *)(attached + 0x78);
+                /* Retail copies this angle both before and after the float pair. */
+                actor->angle76 = attached->angle76;
+                flags = *(volatile u8 *)&actor->flags;
+                actor->field3C = attached->field3C;
+                actor->field40 = attached->field40;
+                actor->angle76 = attached->angle76;
+                actor->angle7A = attached->angle7A;
+                actor->angle78 = attached->angle78;
             }
             if ((flags & 0x40) == 0) {
-                ((volatile u8 *)actor)[7] = attached[7];
-                ((volatile u8 *)actor)[8] = attached[8];
-                ((volatile u8 *)actor)[9] = attached[9];
-                ((volatile u8 *)actor)[10] = attached[10];
-                ((volatile u8 *)actor)[15] = attached[15];
+                ((volatile u8 *)actor)[7] = ((u8 *)attached)[7];
+                ((volatile u8 *)actor)[8] = ((u8 *)attached)[8];
+                ((volatile u8 *)actor)[9] = ((u8 *)attached)[9];
+                ((volatile u8 *)actor)[10] = ((u8 *)attached)[10];
+                ((volatile u8 *)actor)[15] = ((u8 *)attached)[15];
                 index = 0;
-                source = attached;
-                target = actor;
+                source = (u8 *)attached;
+                target = (u8 *)actor;
+                /* A copied byte may change the inclusive limit. */
                 if (*(volatile s32 *)&D_80082FA0 >= 0) {
                     do {
                         ((volatile u8 *)target)[11] = source[11];
