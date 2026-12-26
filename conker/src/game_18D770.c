@@ -1614,27 +1614,30 @@ void func_15163FEC(void *owner, void *event, u8 kind) {
         }
     }
 }
-void func_151640C0(u8 *volatile arg0, u8 *volatile arg1, u8 arg2) {
-    u8 *src;
-    u8 *old;
-    u8 *obj;
-    u8 *record;
-    u8 id;
+
+/* Event 0x29 accepts an owner match or either recorded identity byte. */
+void func_151640C0(void *volatile object, void *event, u8 kind) {
+    OwnerIdentityState *source;
+    u32 owner;
+    u8 *base;
+    u32 sourceOwner;
+    u8 sourceId;
     u8 targetId;
 
-    record = arg1;
-    if (arg2 == 0x29) {
-        src = *(u8 **)(record + 4);
-        obj = arg0;
-        old = *(u8 **)(obj + 0x18);
-        id = src[4];
-        obj += 0x18;
-        targetId = obj[4];
-        if ((old == *(u8 **)src) || (id == targetId) || (id == old[0x3B])) {
-            func_1516972C(arg0);
+    if (kind == 0x29) {
+        source = *(OwnerIdentityState **)((u8 *)event + 4);
+        base = object;
+        sourceOwner = source->key;
+        base += 0x18;
+        owner = ((OwnerIdentityState *)base)->key;
+        targetId = ((OwnerIdentityState *)base)->tag;
+        sourceId = source->tag;
+        if (owner == sourceOwner || targetId == sourceId || sourceId == ((u8 *)owner)[0x3B]) {
+            func_1516972C(object);
         }
     }
 }
+
 /* Apply an identity event, or delegate it through the owner's subtype table. */
 void func_15164134(void *owner, void *event, u8 kind) {
     OwnerIdentityState *current;

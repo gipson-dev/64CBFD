@@ -453,4 +453,7 @@
 
 #define func_1519582C resetTextureLists
 
+#define func_15143DA8 clampIntegerToBounds
+#define func_151640C0 handleIdentityEvent29
+
 #endif

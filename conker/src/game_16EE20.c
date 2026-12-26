@@ -1004,32 +1004,30 @@ void func_15143D18(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
         *arg1 = arg3;
     }
 }
-s32 func_15143DA8(s32 *volatile arg0, s32 arg1, s32 arg2) {
-    s32 *ptr;
+
+/* Accept reversed bounds. Return 1 for a lower clamp, 2 for upper, or 0 if unchanged. */
+s32 func_15143DA8(s32 *input, s32 lower, s32 upper) {
     s32 value;
 
-    ptr = arg0;
-    if (arg2 < arg1) {
-        s32 tmp;
-        s32 newArg2;
+    if (upper < lower) {
+        s32 difference;
+        s32 newUpper;
 
-        tmp = arg1 ^ arg2;
-        newArg2 = arg2 ^ tmp;
-        arg2 = newArg2;
-        arg1 = tmp ^ newArg2;
+        difference = lower ^ upper;
+        newUpper = upper ^ difference;
+        upper = newUpper;
+        lower = difference ^ newUpper;
     }
 
-    value = *ptr;
-    if (value < arg1) {
-        *ptr = arg1;
+    value = *input;
+    if (value < lower) {
+        *input = lower;
         return 1;
     }
-
-    if (arg2 < value) {
-        *arg0 = arg2;
+    if (upper < value) {
+        *input = upper;
         return 2;
     }
-
     return 0;
 }
 

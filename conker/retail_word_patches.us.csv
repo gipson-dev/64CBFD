@@ -1397,24 +1397,6 @@ generated_126F60,func_150FB188,0x38,0xE7A20024,0xE7A00024,-,-,Store the third ze
 generated_126F60,func_150FB188,0x3C,0x27A5001C,0xE7A20028,-,-,Store the first scale parameter through the retail lifetime,,,false
 generated_126F60,func_150FB188,0x40,0xE7A00028,0xE7A2002C,-,-,Store the second scale parameter through the retail lifetime,,,false
 generated_126F60,func_150FB188,0x48,0xE7A0002C,0x27A5001C,-,-,Form the parameter pointer in the call delay slot,,,false
-game_16EE20,func_15143DA8,0x0C,0x8FA30000,0x8FAE0000,-,-,Load the volatile pointer home slot through the retail register lifetime,,,false
-game_16EE20,func_15143DA8,0x10,0x00A62026,0x00A61826,-,-,Keep the first XOR result in the retail temporary register,,,false
-game_16EE20,func_15143DA8,0x14,0x00C44026,0x00C33826,-,-,Form the swapped upper bound in the retail temporary register,,,false
-game_16EE20,func_15143DA8,0x18,0x01003025,0x00E03025,-,-,Commit the swapped upper bound from the retail temporary register,,,false
-game_16EE20,func_15143DA8,0x1C,0x00882826,0x00672826,-,-,Form the swapped lower bound from the retail temporary registers,,,false
-game_16EE20,func_15143DA8,0x20,0x8C620000,0x8DC20000,-,-,Load the clamped value through the retail pointer lifetime,,,false
-game_16EE20,func_15143DA8,0x30,0xAC650000,0xADC50000,-,-,Store the lower bound through the retail pointer lifetime,,,false
-game_16EE20,func_15143DA8,0x48,0x8FAE0000,0x8FAF0000,-,-,Reload the volatile pointer through the retail final-store register,,,false
-game_16EE20,func_15143DA8,0x54,0xADC60000,0xADE60000,-,-,Store the upper bound through the retail final-store register,,,false
-game_18D770,func_151640C0,0x24,0x8FA5001C,0x8FAF001C,-,-,Load the volatile record pointer through the retail temporary register,,,false
-game_18D770,func_151640C0,0x28,0x8CA30004,0x8DE30004,-,-,Load the source pointer through the retail record lifetime,,,false
-game_18D770,func_151640C0,0x30,0x8C6F0000,0x8C640000,-,-,Load the source owner through the retail comparison register,,,false
-game_18D770,func_151640C0,0x34,0x8C440018,0x8C450018,-,-,Load the current owner through the retail comparison register,,,false
-game_18D770,func_151640C0,0x38,0x90660004,0x90670004,-,-,Load the source identifier through the retail register lifetime,,,false
-game_18D770,func_151640C0,0x40,0x108F0006,0x10A40006,-,-,Compare the owner pointers through the retail register lifetimes,,,false
-game_18D770,func_151640C0,0x44,0x90470004,0x90460004,-,-,Load the target identifier in the retail branch delay register,,,false
-game_18D770,func_151640C0,0x50,0x9098003B,0x90B8003B,-,-,Load the current owner identifier through the retail owner register,,,false
-game_18D770,func_151640C0,0x54,0x54D80004,0x54F80004,-,-,Compare the source identifier through the retail register lifetime,,,false
 generated_131620,func_1510448C,0x30,0x0002C180,0x00022980,-,-,Form the scaled byte directly in the retail outgoing argument register,,,false
 generated_131620,func_1510448C,0x3C,0x87A8002A,0x87B9002A,-,-,Reload the signed gate through the retail temporary register,,,false
 generated_131620,func_1510448C,0x40,0x03022823,0x00A22823,-,-,Subtract from the retail outgoing argument register,,,false

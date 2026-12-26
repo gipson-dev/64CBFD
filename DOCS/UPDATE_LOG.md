@@ -1,5 +1,9 @@
 # Update Log
 
+## Integer clamp and identity filter - 2026-12-26
+
+[Note 4265](WORKING_NOTES/4265-clamp-and-identity-20261226.md) removes 18 guards from the Game integer clamp and identity filter. Game reaches 4,029 of 5,246 direct matches (76.80%) and the total reaches 4,635 of 5,919 (78.31%). Another 101 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Texture list reset - 2026-12-26
 
 [Note 4264](WORKING_NOTES/4264-texture-list-reset-20261226.md) removes eight guards from the Game texture list reset. Game reaches 4,027 of 5,246 direct matches (76.76%) and the total reaches 4,633 of 5,919 (78.27%). Another 103 reach 80%. All linked C functions and the complete US ROM match retail.
