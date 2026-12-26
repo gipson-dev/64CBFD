@@ -1,5 +1,9 @@
 # Working Notes
 
+## Init audio channel state - 2026-12-26
+
+[Note 4349](WORKING_NOTES/4349-init-channel-state-20261226.md) reduces initializeAudioChannelState from 29 guards to 27. Direct matches remain at 4,728 of 5,919 (79.88%), including 434 of 492 Init functions (88.21%). All linked C functions and the complete US ROM match retail.
+
 ## Game trail spray - 2026-12-26
 
 [Note 4348](WORKING_NOTES/4348-game-trail-spray-guard-reduction-20261226.md) reduces emitStateZeroTrailSpray from 67 guards to 62. Direct matches remain at 4,728 of 5,919 (79.88%), including 4,114 of 5,246 Game functions (78.42%). All linked C functions and the complete US ROM match retail.

@@ -1746,8 +1746,8 @@ void func_1000E934(void) {
     s32 *table100;
     struct151 **roots;
     s32 *stateA0;
-    s32 *state90;
     s32 *state80;
+    s32 *state90;
     s32 *cursor8000;
     s32 *cursor100;
 
@@ -1780,6 +1780,7 @@ void func_1000E934(void) {
             cursor100[-4] = value100;
         } while (slot != bound);
 
+        /* Stop the player before clearing its root and three state words. */
         func_10008F24(channel);
         channel++;
         table8000 += 16;
