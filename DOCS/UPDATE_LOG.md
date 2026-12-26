@@ -1,5 +1,9 @@
 # Update Log
 
+## Debugger number renderer - 2026-12-26
+
+[Note 4296](WORKING_NOTES/4296-debugger-number-direct-20261226.md) removes all 119 guards from `drawDebuggerNumber`. Direct matches reach 4,687 of 5,919 (79.19%), including 179 of 181 Debugger functions (98.90%). All linked C functions and the complete US ROM match retail.
+
 ## Debugger floating-point register pages - 2026-12-26
 
 [Note 4295](WORKING_NOTES/4295-debugger-register-pages-direct-20261226.md) removes all 18 guards from `drawFloatingPointRegisters`. Direct matches reach 4,686 of 5,919 (79.17%), including 178 of 181 Debugger functions (98.34%). All linked C functions and the complete US ROM match retail.

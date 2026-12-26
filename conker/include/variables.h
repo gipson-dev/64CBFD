@@ -1485,7 +1485,10 @@ extern u8  *D_16003B30[]; // 6 label strings for a stat display
 extern s32  D_16003B4C;
 extern struct118 *D_1600389C; // array or struct?
 extern u8   D_16003CE0[]; // 8x8 bitmap font, 8 bytes/glyph, printable ASCII 0x20-0x7F
-extern s32  D_16003B50[10]; // descending powers of ten, [0]=1 (units) .. [9]=1000000000
+typedef struct {
+    s32 powers[10]; /* 10^0 through 10^9 */
+} DebugDecimalDivisors;
+extern DebugDecimalDivisors D_16003B50;
 
 extern u8   D_160046AC[]; // data
 extern u8   D_160046D0[];

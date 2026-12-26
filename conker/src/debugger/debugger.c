@@ -465,75 +465,79 @@ void func_16000F8C(s32 arg0, f32 arg1) {
     }
 }
 
-// draw a number at a screen position: mode 0=hex, 1=decimal, 2=float
-typedef struct {
-    s32 v[10];
-} Table1044; // for the divisor-table block copy below
-
-// NEARLY MATCHING (151/155 words, ~35 real diffs)
-void func_16001044(s32 arg0, s32 arg1, s32 arg2) {
-    s32 sp78[10];
-    s32 fb;
+void func_16001044(s32 row, s32 format, s32 number) {
+    s32 cursor;
+    u8 glyph;
     s32 i;
+    s32 printed;
+    s32 remainder;
+    s32 part; /* Rightmost column, decimal digit or float exponent. */
+    DebugDecimalDivisors divisors;
+    /* The float is promoted before formatting, so the text can reuse its slot. */
+    union {
+        u8 buf[48];
+        struct {
+            u8 prefix[36];
+            union {
+                s32 bits;
+                f32 f;
+            } value;
+        } input;
+    } scratch;
 
-    *(Table1044 *) sp78 = *(Table1044 *) D_16003B50;
+    divisors = D_16003B50;
 
-    if (arg0 >= (D_160038A0 << 5) && arg0 < 0x341) {
-        fb = func_1600160C(arg0);
-        switch (arg1) {
+    if (row >= (D_160038A0 << 5) && row < 0x341) {
+        cursor = func_1600160C(row);
+        switch (format) {
         case 0:
-            fb += 0x70;
-            for (i = 0; i < 8; i++) {
-                u8 c = arg2 & 0xF;
+            /* Draw hex right to left. Reuse row as the digit count. */
+            part = cursor + 0x70;
+            cursor = part;
+            row = 0;
+            do {
+                glyph = number & 0xF;
 
-                if (c >= 10) {
-                    c += 7;
+                if (glyph >= 10) {
+                    glyph += 7;
                 }
-                c += 0x30;
-                fb = func_160014F0(fb, c);
-                arg2 = arg2 >> 4;
-                fb -= 0x10;
-            }
+                glyph += '0';
+                func_160014F0(cursor, glyph);
+                number >>= 4;
+                row++;
+                cursor -= 0x10;
+            } while (row != 8);
             break;
         case 1: {
-            s32 printed;
-            s32 *p;
-            s32 *base;
-            s32 *stop;
-
-            if (arg2 < 0) {
-                fb = func_160014F0(fb, '-');
-                arg2 = -arg2;
+            if (number < 0) {
+                cursor = func_160014F0(cursor, '-');
+                /* Preserve the MIPS wrap for INT_MIN. */
+                number = (s32)(0U - (u32) number);
             }
             printed = 0;
-            stop = sp78;
-            base = sp78;
-            p = &sp78[9];
-            do {
-                s32 divisor = *p;
-                s32 digit = arg2 / divisor;
+            for (i = 9; i >= 0; i--) {
+                s32 divisor = divisors.powers[i];
+                part = number / divisor;
 
-                arg2 = arg2 % divisor;
-                if (digit > 0 || printed || p == base) {
-                    fb = func_160014F0(fb, (u8) (digit + 0x30));
+                remainder = number % divisor;
+                number = remainder;
+                if (part > 0 || printed || i == 0) {
+                    cursor = func_160014F0(cursor, (u8) (part + '0'));
                     printed = 1;
                 }
-                p--;
-            } while (p >= stop);
+            }
             break;
         }
         case 2: {
-            s32 exp = (arg2 & 0x7F800000) >> 23;
+            /* Subnormals, infinities and NaNs share the same label. */
+            part = (number & 0x7F800000) >> 23;
 
-            if ((exp > 0 && exp < 0xFF) || (exp == 0 && (arg2 << 9) == 0)) {
-                u8 buf[40];
-                f32 f;
-
-                *(s32 *) &f = arg2;
-                func_16001B34(buf, D_160047E8, D_160047F0, D_160047F4, (f64) f);
-                func_160012B0(arg0, buf);
+            if ((part <= 0 || part >= 0xFF) && (part != 0 || ((u32) number << 9) != 0)) {
+                func_160012B0(row, D_160047E4);
             } else {
-                func_160012B0(arg0, D_160047E4);
+                scratch.input.value.bits = number;
+                func_16001B34(scratch.buf, D_160047E8, D_160047F0, D_160047F4, (f64) scratch.input.value.f);
+                func_160012B0(row, scratch.buf);
             }
             break;
         }

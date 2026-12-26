@@ -534,4 +534,6 @@
 #define func_150E5AE0 updateTimedQuadEmitter
 #define func_150EBC80 emitPairedResourceEffects
 
+#define func_16001044 drawDebuggerNumber
+
 #endif
