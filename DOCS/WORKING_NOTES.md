@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game impact heading - 2026-12-26
+
+[Note 4298](WORKING_NOTES/4298-game-impact-heading-direct-20261226.md) removes two unnecessary relocation guards from `submitDirectedImpact`. Direct matches reach 4,689 of 5,919 (79.22%), including 4,077 of 5,246 Game functions (77.72%). All linked C functions and the complete US ROM match retail.
+
 ## Game preset burst emitter - 2026-12-26
 
 [Note 4297](WORKING_NOTES/4297-game-preset-emitter-direct-20261226.md) removes the last guard from `emitPresetBurst`. Direct matches reach 4,688 of 5,919 (79.20%), including 4,076 of 5,246 Game functions (77.70%). All linked C functions and the complete US ROM match retail.

@@ -87075,8 +87075,6 @@ generated_90840,func_150641D8,0x80,0x240303E7,0x14C20002,-,-,Schedule target sea
 generated_90840,func_150641D8,0x84,0x24190040,0x27A50026,-,-,Schedule target search constants before clip checks and preserve early return destination,,,false
 generated_90840,func_150641D8,0x88,0xAFB90010,0x240303E7,-,-,Schedule target search constants before clip checks and preserve early return destination,,,false
 generated_90840,func_150641D8,0x90,0x240700FE,0xAFB90010,-,-,Schedule target search constants before clip checks and preserve early return destination,,,false
-generated_200930,func_151D42E8,0x94,0x3C018000,0x3C010000,-,R_MIPS_HI16:D_7FFFC000,Preserve assembly binding for conversion mask literal,,,false
-generated_200930,func_151D42E8,0xBC,0x25E2C000,0x25E20000,-,R_MIPS_LO16:D_7FFFC000,Preserve assembly binding for quarter turn literal,,,false
 generated_200930,func_151D40D4,0x44,0x3C014F00,0x8FA50054,-,-,Schedule direction reload before conversion constant,,,false
 generated_200930,func_151D40D4,0x4C,0x8FA50054,0x3C014F00,-,-,Schedule conversion constant after angle scaling,,,false
 generated_200930,func_151D40D4,0xA4,0x3C018000,0x3C010000,-,R_MIPS_HI16:D_7FFFC000,Preserve assembly binding for conversion mask literal,,,false

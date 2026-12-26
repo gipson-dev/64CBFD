@@ -538,4 +538,6 @@
 
 #define func_15150400 emitPresetBurst
 
+#define func_151D42E8 submitDirectedImpact
+
 #endif
