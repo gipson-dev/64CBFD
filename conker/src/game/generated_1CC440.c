@@ -257,16 +257,14 @@ u8 *func_1519F1C8(u8 *state, u8 mode) {
     return created;
 }
 
-void func_1519F3B8(u8 *arg0) {
-    FourWord1CC440 *temp_v1;
-    u8 *r = func_1519F1C8(arg0, 6);
+void func_1519F3B8(u8 *state) {
+    FourWord1CC440 *outputs = (FourWord1CC440 *)(state + 0x58);
 
-    temp_v1 = (FourWord1CC440 *) (arg0 + 0x58);
-    temp_v1->first = r;
-    temp_v1->second = 0;
-    r = func_1519F1C8(arg0, 7);
-    temp_v1->third = r;
-    temp_v1->fourth = 0;
+    /* Publish mode 6 and clear its transition before constructing mode 7. */
+    outputs->first = func_1519F1C8(state, 6);
+    outputs->second = NULL;
+    outputs->third = func_1519F1C8(state, 7);
+    outputs->fourth = NULL;
 }
 
 /* Note 535: four-resource ownership-specific teardown. */

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Side effect pair - 2026-12-26
+
+[Note 4217](WORKING_NOTES/4217-side-effect-pair-20261226.md) removes nine word guards from `initializeSideEffectPair`. Game reaches 3,965 direct matches. The total is 4,564 of 5,919 (77.11%), leaving 172 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Actor effect pair - 2026-12-26
 
 [Note 4216](WORKING_NOTES/4216-actor-effect-pair-20261226.md) removes four word guards from `emitActorEffectPair`. Game reaches 3,964 direct matches. The total is 4,563 of 5,919 (77.09%), leaving 173 to reach 80%. All linked C functions and the full US ROM match retail.

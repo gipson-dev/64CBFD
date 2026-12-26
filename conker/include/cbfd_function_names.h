@@ -335,4 +335,6 @@
 
 #define func_15070D24 emitActorEffectPair
 
+#define func_1519F3B8 initializeSideEffectPair
+
 #endif
