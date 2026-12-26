@@ -1,5 +1,9 @@
 # Update Log
 
+## Region burst - 2026-12-26
+
+[Note 4273](WORKING_NOTES/4273-region-burst-20261226.md) removes four stack guards from the Game region burst constructor. Game reaches 4,039 of 5,246 direct matches (76.99%) and the total reaches 4,645 of 5,919 (78.48%). Another 91 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Vector normalization - 2026-12-26
 
 [Note 4272](WORKING_NOTES/4272-vector-normalization-20261226.md) removes three stack frame guards from the Game vector normalizer. Game reaches 4,038 of 5,246 direct matches (76.97%) and the total reaches 4,644 of 5,919 (78.46%). Another 92 reach 80%. All linked C functions and the complete US ROM match retail.

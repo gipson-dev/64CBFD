@@ -206,11 +206,11 @@ typedef struct {
 /* Submit a region burst only for a positive duration. */
 void *func_151A5D58(f32 scale, u8 intensity, void *effect, f32 *position,
                     s16 duration, u8 alternate, u8 variant, u8 selector, s32 context) {
-    s32 resourceCount;
+    s32 resourceIndex;
     RegionBurst1D2B10 burst;
-    s32 third;
-    s32 second;
-    s32 first;
+#if !defined(__sgi) || defined(__GNUC__)
+    s32 first, second, third;
+#endif
 
     if (duration <= 0) {
         return NULL;
@@ -231,19 +231,28 @@ void *func_151A5D58(f32 scale, u8 intensity, void *effect, f32 *position,
     burst.color[3] = 131;
     burst.field14 = 30;
     burst.field15 = 255;
-    burst.resource = 0x440000 + (variant ? 2 : 3);
+    resourceIndex = variant ? 2 : 3;
+    burst.resource = 0x440000 + resourceIndex;
     burst.field16 = 0;
     burst.field17 = 6;
     burst.field20 = 255;
-    /* Preserve draw order. The third draw supplies the high variant bit. */
+
+    /* IDO draws left to right here. Sequence the calls explicitly on hosts
+     * so the third draw always supplies the high variant bit. */
+#if !defined(__sgi) || defined(__GNUC__)
     first = func_150ADA20();
     second = func_150ADA20();
     third = func_150ADA20();
-    resourceCount = alternate ? 3 : 0;
+#endif
     return func_1513C650((s32)&burst, 0, 0, (s32)effect,
                         position[0], position[1], position[2], scale, scale,
-                        first & 255, ((third & 1) << 1) + (second & 1),
-                        resourceCount, alternate ? 255 : 0, 0, selector, context);
+#if defined(__sgi) && !defined(__GNUC__)
+                        func_150ADA20() & 255,
+                        (func_150ADA20() & 1) + ((func_150ADA20() & 1) << 1),
+#else
+                        first & 255, (second & 1) + ((third & 1) << 1),
+#endif
+                        alternate ? 3 : 0, alternate ? 255 : 0, 0, selector, context);
 }
 
 typedef struct {

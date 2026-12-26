@@ -472,4 +472,6 @@
 
 #define func_15145128 normalizeVectorWithLengths
 
+#define func_151A5D58 submitRegionBurst
+
 #endif
