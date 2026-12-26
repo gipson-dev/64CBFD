@@ -164,50 +164,49 @@ void func_16000424(struct118 *arg0) {
     }
 }
 
-void func_16000590(void *arg0) {
-    register u8 *var_s5 = arg0;
-    s32 temp_s2 = *(s32 *) (var_s5 + 0x12C);
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
-    s32 var_s4 = 0;
-    s32 var_s2_2;
-    u8 *var_s3;
+void func_16000590(void *savedContext) {
+    register u8 *context = savedContext;
+    s32 firstRegister = 0;
+    s32 status = *(s32 *)(context + 0x12C);
+    s32 row;
+    s32 i;
+    s32 wordOffset;
+    s32 number;
+    u8 *regSlot;
 
     func_160012B0(3, D_160047A4);
-    func_16001044(0xA, 0, temp_s2);
+    func_16001044(0xA, 0, status);
 
-    temp_s2 = (u32) temp_s2 >> 12;
-    var_s0 = 0x2C;
-    var_s1 = 0;
-    do {
-        if (temp_s2 & 1) {
-            func_160012B0(var_s0, D_16003B30[var_s1]);
-            var_s0 += 0x20;
+    /* FPCSR bits 12 through 17 select the six exception labels. */
+    status = (u32)status >> 12;
+    row = 0x2C;
+    for (i = 0; i < 6; i++) {
+        if (status & 1) {
+            func_160012B0(row, D_16003B30[i]);
+            row += 0x20;
         }
-        var_s1 += 1;
-        temp_s2 = (u32) temp_s2 >> 1;
-    } while (var_s1 < 6);
-
-    var_s1 = 0;
-    var_s0 = 0xC3;
-    if (D_16003B28 == 1) {
-        var_v0 = 0x4C;
-    } else {
-        var_v0 = 0x6C;
-        var_s4 = 0x10;
+        status = (u32)status >> 1;
     }
-    var_s2_2 = var_s1 + var_s4;
-    var_s3 = var_s5 + var_v0 * 4;
-    do {
-        func_160012B0(var_s0, D_160047AC);
-        func_16001044(var_s0 + 2, 1, var_s2_2);
-        func_16001044(var_s0 + 5, 2, *(s32 *) (var_s3 + 4));
-        var_s1 += 1;
-        var_s3 += 8;
-        var_s0 += 0x20;
-        var_s2_2 += 1;
-    } while (var_s1 < 0x10);
+
+    i = 0;
+    row = 0xC3;
+    if (D_16003B28 == 1) {
+        wordOffset = 0x4C;
+    } else {
+        wordOffset = 0x6C;
+        firstRegister = 0x10;
+    }
+    /* Each page shows the low words of 16 big-endian register slots. */
+    number = firstRegister;
+    regSlot = context + wordOffset * 4;
+    for (; i != 16; i++) {
+        func_160012B0(row, D_160047AC);
+        func_16001044(row + 2, 1, number);
+        func_16001044(row + 5, 2, *(s32 *)(regSlot + 4));
+        regSlot += 8;
+        row += 0x20;
+        number += 1;
+    }
 }
 
 typedef struct {

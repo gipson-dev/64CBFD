@@ -498,4 +498,6 @@
 
 #define func_150F2A60 updateFrameLayer22Offsets
 
+#define func_16000590 drawFloatingPointRegisters
+
 #endif

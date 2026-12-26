@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Debugger register pages - 2026-12-26
+
+[Note 4281](WORKING_NOTES/4281-debugger-register-pages-20261226.md) reduces the floating-point register display from 53 guards to 18. Direct matches remain 4,662 of 5,919 (78.76%), including 175 of 181 Debugger functions. The project now uses 92,569 guard rows. All linked C functions and the complete US ROM match retail.
+
 ## Frame layer 22 offsets - 2026-12-26
 
 [Note 4280](WORKING_NOTES/4280-frame-layer-22-direct-20261226.md) removes both scheduling guards from the frame layer 22 callback. Game reaches 4,055 of 5,246 direct matches (77.30%) and the total reaches 4,662 of 5,919 (78.76%). Another 74 reach 80%. All linked C functions and the complete US ROM match retail.
