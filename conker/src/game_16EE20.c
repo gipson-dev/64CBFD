@@ -1940,7 +1940,6 @@ Gfx *func_151462C8(Gfx *commands, GameLightingDescriptor *descriptor,
     u8 *ambient;
     u32 selected;
     s32 direction;
-    s32 environment;
 
     if (lights != 0 && (ambient = descriptor->ambient) != 0) {
         selected = mode;
@@ -1964,19 +1963,12 @@ Gfx *func_151462C8(Gfx *commands, GameLightingDescriptor *descriptor,
             break;
         case 0:
         default:
-            if (flags & 1) {
-                direction = 2;
-            } else {
-                direction = 0;
-            }
-            if (flags & 2) {
-                environment = 16;
-            } else {
-                environment = 0;
-            }
-            commands = func_1515D914(commands, index, (s32)position->unk0,
+            /* Keep the direction and call together for IDO scheduling of the index load. */
+            direction = (flags & 1) ? 2 : 0; commands = func_1515D914(
+                commands, index, (s32)position->unk0,
                 (s32)position->unk4, (s32)position->unk8, extra, lights, descriptor->capacity,
-                ambient, &descriptor->count, descriptor->channels, 0, environment | 8 | direction, 0);
+                ambient, &descriptor->count, descriptor->channels, 0,
+                ((flags & 2) ? 16 : 0) | 8 | direction, 0);
             break;
         }
     }

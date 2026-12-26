@@ -9311,8 +9311,6 @@ game_16EE20,func_15145EA4,0x194,0x2652FFFF,0x2631FFFF,-,-,"Normalize matrix-list
 game_16EE20,func_15145EA4,0x1A0,0x2652FFFF,0x2631FFFF,-,-,"Normalize matrix-list closed GP cycle, independent save order and equality operand order",,,false
 game_16EE20,func_15145EA4,0x1A4,0x26310004,0x26520004,-,-,"Normalize matrix-list closed GP cycle, independent save order and equality operand order",,,false
 game_16EE20,func_15145EA4,0x1A8,0x1E40FFDA,0x1E20FFDA,-,-,"Normalize matrix-list closed GP cycle, independent save order and equality operand order",,,false
-game_16EE20,func_151462C8,0x138,0x00004025,0x87A5005E,-,-,Normalize independent lighting-dispatch index load and temporary initialization schedule,,,false
-game_16EE20,func_151462C8,0x13C,0x87A5005E,0x00004025,-,-,Normalize independent lighting-dispatch index load and temporary initialization schedule,,,false
 generated_5D2C0,func_15031FC8,0x5C,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_800970E0_game,Bind attachment-selection table to original physical symbol,,,false
 generated_5D2C0,func_15031FC8,0x64,0x8C38019C,0x8C380000,R_MIPS_LO16:.rodata,R_MIPS_LO16:jtbl_800970E0_game,Bind attachment-selection table to original physical symbol,,,false
 generated_5D2C0,func_15031FC8,0x160,0x3C010000,0x3C010000,R_MIPS_HI16:.rodata,R_MIPS_HI16:jtbl_8009716C_game,Bind attachment-selection table to original physical symbol,,,false

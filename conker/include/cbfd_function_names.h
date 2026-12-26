@@ -571,4 +571,6 @@
 #define func_1501CDC0 fillRowDestinations
 #define func_151696DC advanceMatchingNodeSlots
 
+#define func_151462C8 dispatchDisplayListLighting
+
 #endif
