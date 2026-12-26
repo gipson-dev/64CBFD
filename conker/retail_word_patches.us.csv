@@ -1297,8 +1297,6 @@ game_2062D0,func_151DADA0,0x24,0x03384021,0x03382021,-,-,Keep the phase sum in r
 game_2062D0,func_151DADA0,0x28,0xA0A80110,0xA0A40110,-,-,Store the phase sum from retail's a0 lifetime,,,false
 game_2062D0,func_151DADA0,0x2C,0x2509FFC0,0x2484FFC0,-,-,Subtract the phase bias through retail's a0 lifetime,,,false
 game_2062D0,func_151DADA0,0x30,0x312400FF,0x308900FF,-,-,Normalize the masked call argument through retail registers,0x01202025,,false
-generated_49D30,func_150233E4,0x18,0x26100000,0x26310000,R_MIPS_LO16:D_800C3CA0,R_MIPS_LO16:D_800C3D48,Schedule the end-table address completion before the cursor address,,,false
-generated_49D30,func_150233E4,0x1C,0x26310000,0x26100000,R_MIPS_LO16:D_800C3D48,R_MIPS_LO16:D_800C3CA0,Schedule the cursor address completion after the end-table address,,,false
 game_981E0,func_1507488C,0x00,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Keep the packed event value in retail's v1 lifetime,,,false
 game_981E0,func_1507488C,0x04,0x8C420000,0x8C630000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Complete the packed event value load through v1,,,false
 game_981E0,func_1507488C,0x08,0x3C030000,0x3C060000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Keep the active actor pointer in retail's a2 lifetime,,,false
@@ -1368,8 +1366,6 @@ generated_1BFCB0,func_151928B0,0x020,0x00601025,0x00000000,-,-,Keep the default 
 generated_1BFCB0,func_151928B0,0x028,0x1020000B,0x1020000C,-,-,Extend the switch range branch across the shared epilogue,,,false
 generated_1BFCB0,func_151928B0,0x048,0x10000003,0x10000004,-,-,Extend the zero-result case branch across the shared epilogue,,,false
 generated_1BFCB0,func_151928B0,0x054,0xACAF0000,0x10000001,-,-,Branch from the one-result case to the shared epilogue,0xACAF0000,,false
-generated_215960,func_151E9D18,0x2E4,0x8C840000,0x00622821,R_MIPS_LO16:D_8008FDD4,-,Form the team-array end pointer before the independent record load,,,false
-generated_215960,func_151E9D18,0x2E8,0x00622821,0x8C840000,-,R_MIPS_LO16:D_8008FDD4,Complete the record load after the independent end-pointer calculation,,,false
 generated_215960,func_151E966C,0x184,0xAFB800F4,0xAFB800E0,-,-,Normalize persistent IDO stack and instruction scheduling to retail,,,false
 generated_215960,func_151E966C,0x198,0xAFAA00F4,0xAFAA00E0,-,-,Normalize persistent IDO stack and instruction scheduling to retail,,,false
 generated_215960,func_151E966C,0x1D0,0x8FB800F4,0x8FB800E0,-,-,Normalize persistent IDO stack and instruction scheduling to retail,,,false
@@ -1671,10 +1667,6 @@ game_A28B0,func_1507A4D4,0x03C,0x010A5825,0x014D7025,-,-,Combine the first three
 game_A28B0,func_1507A4D4,0x040,0x016C1025,0x01D91025,-,-,Combine the fourth packed byte into v0,,,false
 game_A28B0,func_1507A4D4,0x044,0x01A27025,0x0102C025,-,-,Set the packed bits through retail's t8 lifetime,,,false
 game_A28B0,func_1507A4D4,0x048,0xAC6E0094,0xAC780094,-,-,Store the updated actor mask from t8,,,false
-game_3D9A0,func_15010600,0x038,0xA0200000,0x2442000C,R_MIPS_LO16:D_800D9939,R_MIPS_LO16:D_800D993A,Initialize the loop endpoint before the independent final scalar clear,,,false
-game_3D9A0,func_15010600,0x03C,0x2442000C,0x24840000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D993A,Initialize the second array cursor before the independent final scalar clear,,,false
-game_3D9A0,func_15010600,0x040,0x24840000,0x24630000,R_MIPS_LO16:D_800D993A,R_MIPS_LO16:D_800D992A,Initialize the first array cursor before the independent final scalar clear,,,false
-game_3D9A0,func_15010600,0x044,0x24630000,0xA0200000,R_MIPS_LO16:D_800D992A,R_MIPS_LO16:D_800D9939,Issue the independent final scalar clear after the loop pointers are ready,,,false
 game_1944C0,func_15168F08,0x004,0x2408FFDF,0x2407FFDF,-,-,Keep the command terminator in retail's a3 lifetime,,,false
 game_1944C0,func_15168F08,0x014,0x110E0017,0x10EE0017,-,-,Test the opening opcode against retail's a3 terminator,,,false
 game_1944C0,func_15168F08,0x018,0x3C0C00FF,0x3C0B00FF,-,-,Materialize the command-address mask through retail's t3 lifetime,,,false
@@ -21824,8 +21816,6 @@ generated_1E34C0,func_151B6254,0x008,0x3C010000,0xC4220000,R_MIPS_HI16:D_800AA45
 generated_1E34C0,func_151B6254,0x00C,0xC4220000,0xAFBF0014,R_MIPS_LO16:D_800AA454,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x0A4,0x0C000000,0xE4820018,R_MIPS_26:func_15133894,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x0A8,0xE4820018,0x0C000000,-,R_MIPS_26:func_15133894,Preserve retail save and global-load schedule plus pre-call output store and nop,0x00000000,-,false
-generated_C9EC0,func_1509CA98,0xc,0x24420000,0x34a5ffff,R_MIPS_LO16:D_80087430,-,Exchange independent mask and table-address completions,,,false
-generated_C9EC0,func_1509CA98,0x10,0x34a5ffff,0x24420000,-,R_MIPS_LO16:D_80087430,Exchange independent mask and table-address completions,,,false
 game_EF410,func_150C308C,0x054,0x46062000,0x46062300,-,-,Normalize closed planar squared-length temporary from f0 to f12,,,false
 game_EF410,func_150C308C,0x058,0x4608003C,0x4608603C,-,-,Normalize closed planar squared-length temporary from f0 to f12,,,false
 game_A28B0,func_1507B974,0x008,0x3C030000,0x3C020000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Normalize closed path-node gate register allocation and independent address scheduling,,,false

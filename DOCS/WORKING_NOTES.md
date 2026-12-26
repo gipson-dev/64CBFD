@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game table loops and team counters - 2026-12-26
+
+[Note 4279](WORKING_NOTES/4279-game-table-loops-20261226.md) removes ten scheduling guards from four Game functions. Game reaches 4,054 of 5,246 direct matches (77.28%) and the total reaches 4,661 of 5,919 (78.75%). Another 75 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Game and Init table loops - 2026-12-26
 
 [Note 4278](WORKING_NOTES/4278-scheduled-table-loops-20261226.md) removes 13 scheduling guards across five Game routines and one Init routine. Game reaches 4,050 of 5,246 direct matches (77.20%), Init reaches 432 of 492 (87.80%) and the total reaches 4,657 of 5,919 (78.68%). Another 79 reach 80%. All linked C functions and the complete US ROM match retail.

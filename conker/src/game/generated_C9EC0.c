@@ -58,9 +58,8 @@ s32 func_1509CA78(register s32 arg0) {
 /* Find the first active record whose masked key equals the requested value. */
 s32 func_1509CA98(u32 key) {
     s32 index = 0;
-    GeneratedC9EC0Entry *entry = D_80087430;
-
-    do {
+    /* IDO schedules the cursor with the loop bounds on this line. */
+    GeneratedC9EC0Entry *entry = D_80087430; do {
         if (entry[0].field0 != 0 &&
             ((u32)entry[0].field4 & 0x1FFFFFFF) + 1 == key) {
             return index;

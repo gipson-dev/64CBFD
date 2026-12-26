@@ -2293,9 +2293,8 @@ void func_150233BC(void) {
 }
 
 void func_150233E4(void) {
-    struct163 *entry = D_800C3CA0;
-
-    do {
+    /* IDO schedules the cursor with the loop bounds on this line. */
+    struct163 *entry = D_800C3CA0; do {
         if (entry->unk0 != 0) {
             func_1516D2E0(entry->unk34);
             entry->unk34 = NULL;

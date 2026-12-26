@@ -491,4 +491,9 @@
 #define func_15016588 buildResourceQueryBitmap
 #define func_1000B294 repairChannelOwnerReferences
 
+#define func_150233E4 releaseSequenceResources
+#define func_15010600 resetPairedByteArrays
+#define func_1509CA98 findActiveRecordByKey
+#define func_151E9D18 drawTeamCounterPanel
+
 #endif

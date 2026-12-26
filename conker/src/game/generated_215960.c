@@ -650,9 +650,8 @@ Gfx *func_151E9D18(Gfx *display_list, s32 arg1, s32 arg2) {
         } else {
             texture_t = 0x200;
             if (D_8008FD8C > 0) {
-                record = D_8008FDD4;
-                team = D_800E0C00;
-                do {
+                /* Keep both cursors with the loop for IDO end-pointer scheduling. */
+                record = D_8008FDD4; team = D_800E0C00; do {
                     value = *(s16 *) (record + 0x46);
                     if (value < 0) {
                         value = 0;
