@@ -328,8 +328,8 @@ s32 func_16000A5C(void) {
 }
 
 // called from func_10007DAC
-// IDO emits the 80-byte frame and firstPass at sp+0x40. Fixed addresses,
-// register allocation and scheduling still require guards.
+// IDO emits the 80-byte frame and firstPass at sp+0x40. The linker resolves
+// symbol addresses. Guards still correct instruction order and register choices.
 s32 func_16000B14(struct118 *arg0) {
     s32 state = 0;
     s32 cur;

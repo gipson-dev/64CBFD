@@ -1,5 +1,9 @@
 # Working Notes
 
+## Debugger loop relocations - 2026-12-26
+
+[Note 4313](WORKING_NOTES/4313-debugger-loop-relocations-20261226.md) removes 30 fixed-address guards from the Debugger loop. All 164 remaining guards cover instruction differences after linking. Direct C stays at 4,701 of 5,919 (79.42%). All linked functions and the complete US ROM match retail.
+
 ## Game lighting dispatcher - 2026-12-26
 
 [Note 4312](WORKING_NOTES/4312-game-lighting-dispatch-direct-20261226.md) recovers the lighting dispatcher directly from C and removes two scheduling guards. Direct matches reach 4,701 of 5,919 (79.42%), including 4,089 of 5,246 Game functions (77.95%). All linked C functions and the complete US ROM match retail.

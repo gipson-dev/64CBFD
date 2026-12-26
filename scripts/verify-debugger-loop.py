@@ -1,4 +1,5 @@
 """Check the recovered debugger frame and compare the raw and retail loops."""
+from collections import Counter
 import csv
 import itertools
 import shlex
@@ -31,25 +32,41 @@ def images(tmp):
     subprocess.run(cmd[:-2] + [raw, cmd[-1]], cwd=GAME, check=True)
     code, refs = payload(raw, NAME)
     fitted, linked_refs = payload(GAME / obj, NAME)
-    assert len(code) == len(fitted) == 1144 and len(refs) == 59 and not linked_refs
+    assert len(code) == len(fitted) == 1144 and len(refs) == 59 and len(linked_refs) == 61
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         offsets = [int(row[2], 0) for row in csv.reader(stream) if row[1] == NAME]
-    assert len(offsets) == 194
+    assert len(offsets) == 164
     assert sorted(offsets) == [i for i in range(0, 1144, 4)
-                               if i in refs or code[i:i+4] != fitted[i:i+4]]
+                               if refs.get(i) != linked_refs.get(i) or code[i:i+4] != fitted[i:i+4]]
     elf = (GAME / "build/conker.us.elf").read_bytes()
     rom = (GAME / "conker.us.bin").read_bytes()
     symbols = {name: r[1] for _, name, r, _ in symbol_rows(elf) if name}
     words = bound_blob(code, refs, symbols)
+    # Retail clears the exception flag before conditionally setting it.
+    # That extra store accounts for the additional HI16/LO16 pair.
+    def inventory(sites):
+        return Counter(binding for entries in sites.values() for binding in entries)
+
+    extra = Counter((kind, "D_160038A4") for kind in ("R_MIPS_HI16", "R_MIPS_LO16"))
+    assert inventory(linked_refs) == inventory(refs) + extra
+    for hi, lo in ((0x278, 0x27C), (0x2A4, 0x2A8)):
+        assert linked_refs[hi] == [("R_MIPS_HI16", "D_160038A4")]
+        assert linked_refs[lo] == [("R_MIPS_LO16", "D_160038A4")]
+    # Preserve both table addresses, including the 32-word end addend.
+    for offset, addend in ((0x12C, 128), (0x130, 0)):
+        assert linked_refs[offset] == [("R_MIPS_LO16", "D_160039AC")]
+        assert struct.unpack_from(">H", fitted, offset + 2)[0] == addend
+    linked = bound_blob(fitted, linked_refs, symbols)
+    assert offsets == [4 * i for i, (x, y) in enumerate(zip(words, linked)) if x != y]
     at = elf_slot_offset(elf, ENTRY, 1144)
-    assert elf[at:at+1144] == fitted == rom[0x256394:0x25680C]
+    assert elf[at:at+1144] == struct.pack(">286I", *linked) == rom[0x256394:0x25680C]
     at = elf_slot_offset(elf, 0x10008070, 4)
     assert elf[at:at+4] == rom[0x8070:0x8074] == bytes.fromhex("0d8002c5")
     assert words[0] == 0x27BDFFB0 and words[-1] == 0x27BD0050
     assert words[11] == 0xAFA40050 and words[17] == 0xAFAE0040
     for i in (0, 11, 15, 17, 50, 250, 285):
         assert i*4 not in offsets
-    return struct.pack(">286I", *words), fitted
+    return struct.pack(">286I", *words), struct.pack(">286I", *linked)
 
 
 def simulate(code, gate, pc, cause, valid, stick):
