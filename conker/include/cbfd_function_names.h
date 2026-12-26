@@ -511,4 +511,6 @@
 
 #define func_1600078C drawDebuggerMemoryView
 
+#define func_10009400 runAudioThread
+
 #endif

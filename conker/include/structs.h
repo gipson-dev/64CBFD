@@ -1,6 +1,13 @@
 #ifndef STRUCTS_H
 #define STRUCTS_H
 
+/* Retrace clients extend the SDK scheduler list layout with a delivery flag. */
+typedef struct RetraceClient {
+    struct RetraceClient *next;
+    OSMesgQueue *queue;
+    s32 flags;
+} RetraceClient;
+
 typedef struct struct12 struct12;
 typedef struct struct25 struct25;
 typedef struct struct27 struct27;

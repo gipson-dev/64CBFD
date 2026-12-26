@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init audio thread - 2026-12-26
+
+[Note 4289](WORKING_NOTES/4289-init-audio-thread-20261226.md) removes the 27 audio thread guards. Direct matches reach 4,669 of 5,919 (78.88%), including 433 of 492 Init functions (88.01%). All linked C functions and the complete US ROM match retail.
+
 ## Debugger saved stack pointer - 2026-12-26
 
 [Note 4288](WORKING_NOTES/4288-debugger-saved-stack-pointer-20261226.md) removes the final 13 memory viewer guards. Direct matches reach 4,668 of 5,919 (78.86%), including 177 of 181 Debugger functions (97.79%). All linked C functions and the complete US ROM match retail.

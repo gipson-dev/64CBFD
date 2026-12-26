@@ -29,7 +29,7 @@ void func_10004674(void);
 void func_10004F00(void);
 void func_10004FE0(void);
 void func_10005020(void);
-void func_100051C8(OSPfs *pfs, OSMesgQueue *queue);
+void func_100051C8(RetraceClient *client, OSMesgQueue *queue);
 void func_100051E8(void);
 void func_10005218(void);
 void func_10005298(void);
@@ -144,8 +144,6 @@ void func_10017DF0(struct26 *arg0, f32 arg1, f32 arg2);
 void func_10017E4C(struct26 *arg0, u8 arg1, u8 arg2);
 void func_10017F10(struct26 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
 
-void n_alInit(struct07 *arg0, s32 arg1);
-void n_alClose(s32 arg0);
 s32  _n_timeToSamplesNoRound(s32 micros);
 s32  _n_timeToSamples(s32 micros);
 f32  alCents2Ratio(s32 arg0);

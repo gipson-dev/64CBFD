@@ -10,7 +10,7 @@ void func_10004DB0(void);
 
 void func_100049E0(s32 arg0) {
     OSMesg message;
-    OSPfs *client;
+    RetraceClient *client;
     OSScTask *task;
     OSTime delay;
     u8 counter;
@@ -30,10 +30,10 @@ void func_100049E0(s32 arg0) {
         case 0:
             client = D_8003B234;
             while (client != NULL) {
-                if ((client->channel & 1) == 0) {
+                if ((client->flags & 1) == 0) {
                     osSendMesg(client->queue, &D_8003B240, OS_MESG_NOBLOCK);
                 }
-                client = (OSPfs *)client->status;
+                client = client->next;
             }
 
             counter = D_8003B238;

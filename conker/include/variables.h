@@ -236,7 +236,7 @@ extern OSMesgQueue D_8003B200;
 extern OSMesgQueue D_8003B218;
 
 extern OSMesgQueue *D_8003B230;
-extern OSPfs       *D_8003B234;
+extern RetraceClient *D_8003B234;
 extern u8 D_8003B238;
 extern u8 D_8003B239;
 extern u8 D_8003B23A;
@@ -278,11 +278,10 @@ extern s32  D_8003E384;
 extern s32  D_8003E388[];
 extern struct50 *D_8003E390[];
 extern OSThread  D_8003E3A0;
-extern s32  D_8003E640;
 
-extern OSMesgQueue *D_8003E608;
+extern OSMesgQueue D_8003E608;
 extern OSMesg      *D_8003E620;
-extern OSMesgQueue *D_8003E5D0;
+extern OSMesgQueue D_8003E5D0;
 extern OSMesg      *D_8003E5E8;
 
 extern s32  D_8003CA3C[];

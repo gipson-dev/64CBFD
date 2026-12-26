@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include <PR/n_libaudio.h>
 
 #include "functions.h"
 #include "variables.h"
@@ -22,8 +23,9 @@ s32 func_100099BC(void);
 s32 func_1000A03C(void);
 void func_1000A348(void);
 extern s32 D_100291A0_pass2;
+extern N_ALGlobals D_8003E640;
 #ifdef RETAIL_FUNC_10008F90
-extern s32 *D_8003E380;
+extern N_ALGlobals *D_8003E380;
 extern s32 D_8003E394;
 extern s32 D_80040F94;
 #endif
@@ -75,7 +77,7 @@ void func_10008F90(ALSynConfig *arg0, OSPri arg1, AudioResourceConfig *arg2) {
 
     arg0->params[0] = (s32 *)params;
     arg0->params[1] = (s32 *)(params + 0x108);
-    n_alInit((struct07 *)&D_8003E640, (s32)arg0);
+    n_alInit(&D_8003E640, arg0);
     D_8003E380 = &D_8003E640;
 
     record = &D_800406B8;
@@ -131,8 +133,8 @@ void func_10008F90(ALSynConfig *arg0, OSPri arg1, AudioResourceConfig *arg2) {
                                               D_80040F90 * 4);
     }
 
-    osCreateMesgQueue((OSMesgQueue *)&D_8003E608, (OSMesg *)&D_8003E620, 8);
-    osCreateMesgQueue((OSMesgQueue *)&D_8003E5D0, (OSMesg *)&D_8003E5E8, 8);
+    osCreateMesgQueue(&D_8003E608, (OSMesg *)&D_8003E620, 8);
+    osCreateMesgQueue(&D_8003E5D0, (OSMesg *)&D_8003E5E8, 8);
     osCreateMesgQueue((OSMesgQueue *)&D_80041298, (OSMesg *)&D_800412B0, 0x20);
     osCreateMesgQueue((OSMesgQueue *)&D_800416F0, (OSMesg *)&D_80041708, 0x28);
     osCreateThread(&D_8003E3A0, 4, (void *)func_10009400, 0,
@@ -300,57 +302,56 @@ void func_100093CC(void) {
 }
 
 // audio thread
-void func_10009400(s32 arg0) {
+void func_10009400(s32 unused) {
+    u32 frame;
+    u32 finished;
     OSMesg msg;
-    volatile s32 sp54;
-    OSPfs *sp4C;
-    s16 temp_v0;
-    u32 phi_s0;
-    s32 phi_s1;
-    s32 phi_s3;
-    s32 phi_s4;
-    s32 phi_s5;
+    s32 shutdownType;
+    RetraceClient client;
+    s32 firstSubmission;
+    struct51 *completedTask;
 
+    finished = 0;
     msg = NULL;
-    sp54 = 0;
-    phi_s0 = 0;
-    phi_s5 = 0;
-    phi_s4 = 1;
-    phi_s1 = 0;
-    func_100051C8(&sp4C, &D_8003E5D0);
-    phi_s3 = 4;
-    do {
-        osRecvMesg(&D_8003E5D0, &msg, 1);
+    completedTask = NULL;
+    frame = 0;
+    firstSubmission = 1;
+    client.flags = 0;
+    func_100051C8(&client, &D_8003E5D0);
+    shutdownType = 4;
+    while (finished == 0) {
+        osRecvMesg(&D_8003E5D0, &msg, OS_MESG_BLOCK);
         if (D_8002AC5C != 0) {
-            ((struct53*)msg)->unk0 = phi_s3;
+            ((struct53 *)msg)->unk0 = shutdownType;
         }
-        temp_v0 = ((struct53*)msg)->unk0;
-        switch (temp_v0) {
+        switch (((struct53 *)msg)->unk0) {
         case 1:
-            if (phi_s0 >= 2U) {
-                phi_s0 = 0;
+            if (frame >= 2U) {
+                frame = 0;
             }
-            if (phi_s0 == 0 && func_100095A0(D_8003E390[D_8002AE44 % 3U], phi_s5) != 0) {
-                if (phi_s4 == 0) {
-                    osRecvMesg(&D_8003E608, &msg, 1);
-                    phi_s5 = ((struct53*)msg)->unk4;
+            /* The first successful submission has no earlier completion to wait for. */
+            if (frame == 0 && func_100095A0(D_8003E390[D_8002AE44 % 3U], completedTask) != 0) {
+                if (firstSubmission == 0) {
+                    osRecvMesg(&D_8003E608, &msg, OS_MESG_BLOCK);
+                    completedTask = (struct51 *)((struct53 *)msg)->unk4;
                 }
-                phi_s4 = 0;
+                firstSubmission = 0;
             }
-            phi_s0++;
+            frame++;
             break;
         case 4:
-            phi_s1 = 1;
+            finished = 1;
             break;
         case 10:
-            phi_s1 = 1;
+            finished = 1;
             break;
         }
-    } while (phi_s1 == 0);
+    }
 
     n_alClose(&D_8003E640);
-    while (1) {
-        osRecvMesg(&D_8003E5D0, &msg, 1);
+    /* Keep the registered client alive and drain messages after shutdown. */
+    for (;;) {
+        osRecvMesg(&D_8003E5D0, &msg, OS_MESG_BLOCK);
     }
 }
 
