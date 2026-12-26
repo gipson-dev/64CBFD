@@ -134,6 +134,7 @@ s32 func_150A3A70(s32 x, s32 z);
 s32 func_150A4FA0(s32 x, s32 z);
 void func_150A44F0(s32 value, void *scratch, s32 mode);
 s32 func_150A43E0(s32 x, s32 z, s32 value, void *scratch);
+void func_1510F800(s32 context);
 s32 func_150A6500(s32 x, s32 z, s32 *secondaryCount, s32 selector);
 s32 func_150A3FC4(f32 x, f32 z, QueryTriangle71820 *triangle, s16 *vertices, f32 *height);
 s32 func_15045F8C(f32 *position, f32 threshold, s32 *input, HeightResult71820 *result);
@@ -638,6 +639,7 @@ s32 func_1504554C(f32 *position, f32 threshold, HeightResult71820 *result) {
     return 0;
 }
 
+/* Select context 2 before reading the signed X and Z coordinates. */
 void func_15045714(f32 *position, u16 selector, s32 *result, s32 *secondaryCount) {
     func_1510F800(2);
     *result = func_150A6500((s16)position[0], (s16)position[2], secondaryCount, selector);

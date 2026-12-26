@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game context 2 height query - 2026-12-26
+
+[Note 4321](WORKING_NOTES/4321-game-height-query-direct-20261226.md) recovers the context 2 height query directly from C and removes three guards. Direct matches reach 4,706 of 5,919 (79.51%), including 4,094 of 5,246 Game functions (78.04%). All linked C functions and the complete US ROM match retail.
+
 ## Debugger float display - 2026-12-26
 
 [Note 4320](WORKING_NOTES/4320-debugger-float-20261226.md) fixes signed overflow in the float display and verifies negative zero. All five register guards remain. Direct matches stay at 4,705 of 5,919 (79.49%), including 4,093 of 5,246 Game functions (78.02%). All linked C functions and the complete US ROM match retail.
