@@ -1,5 +1,9 @@
 # Working Notes
 
+## Motion decay callbacks - 2026-12-26
+
+[Note 4246](WORKING_NOTES/4246-motion-decay-20261226.md) removes the last multiply guard from each of two Game motion decay callbacks. Game reaches 3,998 direct matches. The total is 4,600 of 5,919 (77.72%), leaving 136 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Linked effect activation - 2026-12-26
 
 [Note 4245](WORKING_NOTES/4245-linked-effect-activation-20261226.md) removes eight guards and aligns the Game effect callback declarations with the expiry caller. Game reaches 3,996 direct matches. The total is 4,598 of 5,919 (77.68%), leaving 138 to reach 80%. All linked C functions and the full US ROM match retail.

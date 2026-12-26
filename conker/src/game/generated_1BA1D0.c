@@ -1303,16 +1303,22 @@ s32 func_1518F058(DualPointMotion1BA1D0 *pair) {
     return 1;
 }
 
-s32 func_1518F108(u8 *arg0) {
-    f32 value0 = *(f32 *)(arg0 + 0x30);
-    f32 factor = *(f32 *)(arg0 + 0x154);
-    f32 value1 = *(f32 *)(arg0 + 0x2C);
-    s32 timer = *(s16 *)(arg0 + 0x1C);
+/* Decay both components and update the output byte before the timer limit. */
+s32 func_1518F108(u8 *effect) {
+    typedef struct {
+        s16 limit;
+        s16 rate;
+    } DecayParams;
+    DecayParams *params = (DecayParams *)(effect + 0x158);
+    f32 second = *(f32 *)(effect + 0x30);
+    f32 factor = *(f32 *)(effect + 0x154);
+    f32 first = *(f32 *)(effect + 0x2C);
+    s16 timer = *(s16 *)(effect + 0x1C);
 
-    *(f32 *)(arg0 + 0x30) = value0 - (value0 * factor);
-    *(f32 *)(arg0 + 0x2C) = value1 - (value1 * factor);
-    if (timer < *(s16 *)(arg0 + 0x158)) {
-        arg0[0x5C] = (u32) timer * (u32)*(s16 *)(arg0 + 0x15A);
+    *(f32 *)(effect + 0x30) = second - second * factor;
+    *(f32 *)(effect + 0x2C) = first - first * factor;
+    if (timer < params->limit) {
+        effect[0x5C] = timer * params->rate;
     }
     return 1;
 }

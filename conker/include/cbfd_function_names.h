@@ -399,4 +399,7 @@
 
 #define func_150EA904 activateLinkedEffect
 
+#define func_1514A498 updateMotionDecay
+#define func_1518F108 updateShiftedMotionDecay
+
 #endif
