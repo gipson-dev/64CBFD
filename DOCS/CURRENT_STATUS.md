@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor joint position - 2026-12-26
+
+[Note 4230](WORKING_NOTES/4230-joint-position-20261226.md) removes the six guards from the actor joint position update. Game reaches 3,979 direct matches. The total is 4,581 of 5,919 (77.39%), leaving 155 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Callback record initialization - 2026-12-26
 
 [Note 4229](WORKING_NOTES/4229-callback-records-20261226.md) removes the 15 guards from callback record initialization. Game reaches 3,978 direct matches. The total is 4,580 of 5,919 (77.38%), leaving 156 to reach 80%. All linked C functions and the full US ROM match retail.

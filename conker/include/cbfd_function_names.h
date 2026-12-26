@@ -365,4 +365,6 @@
 
 #define func_1500FFCC initializeCallbackRecords
 
+#define func_151D75C4 updateActorJointPosition
+
 #endif

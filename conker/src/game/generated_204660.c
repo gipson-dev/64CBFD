@@ -214,40 +214,47 @@ void func_151D7538(volatile s32 arg0, s32 * volatile arg1, volatile u8 arg2) {
 }
 
 s32 func_151D75C4(u8 *owner) {
+    typedef struct {
+        u8 *actor;
+        u8 identity;
+        u8 joint;
+        s8 callback;
+    } JointBinding;
+    typedef struct {
+        u8 reserved[5];
+        u8 flags;
+        u8 padding[2];
+        f32 position[3];
+    } JointRecord;
     u8 *actor;
-    u8 *binding;
-    u8 *record;
-    u8 *matrices;
-    u8 *secondary;
-    s32 index;
+    JointBinding *binding;
+    JointRecord *record = (JointRecord *)(owner + 0x28);
 
-    actor = *(u8 **)(owner + 0x40);
-    binding = owner + 0x40;
-    if (!*(s32 *)actor || binding[4] != actor[0x3B]) {
+    binding = (JointBinding *)(owner + 0x40);
+    actor = binding->actor;
+    if (!*(s32 *)actor || binding->identity != actor[0x3B]) {
         return 0;
     }
-    matrices = *(u8 **)(actor + 0x1D4);
-    record = owner + 0x28;
-    if (matrices == NULL) {
-        record[5] &= ~1;
+    if (*(u8 **)(actor + 0x1D4) == NULL) {
+        record->flags &= ~1;
         return 1;
     }
-    secondary = *(u8 **)(actor + 0x31C);
-    if (secondary != NULL && secondary[0x197] && *(u8 **)(actor + 0x318) != NULL) {
-        record[5] &= ~1;
+    if (*(u8 **)(actor + 0x31C) != NULL &&
+        (*(u8 **)(actor + 0x31C))[0x197] && *(u8 **)(actor + 0x318) != NULL) {
+        record->flags &= ~1;
         return 1;
     }
     if (actor[7] != 0xFF) {
-        record[5] &= ~1;
+        record->flags &= ~1;
         return 1;
     }
-    index = binding[5];
-    func_15143134(D_800AB280[index], (f32 *)(record + 8),
-        matrices + D_800AB2D4[index] * 0x40);
-    record[5] |= 1;
-    index = *(s8 *)(binding + 6);
-    if (index != -1) {
-        return D_8008FCA8[index](owner);
+
+    func_15143134(D_800AB280[binding->joint], record->position,
+                  *(u8 **)(actor + 0x1D4) + D_800AB2D4[binding->joint] * 0x40);
+    /* The transform may change both the flags and the signed callback selector. */
+    record->flags |= 1;
+    if (binding->callback != -1) {
+        return D_8008FCA8[binding->callback](owner);
     }
     return 1;
 }
