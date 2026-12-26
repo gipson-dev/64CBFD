@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Linked key event callback - 2026-12-25
+
+[Note 4208](WORKING_NOTES/4208-linked-key-event-20261225.md) removes five word guards from `handleLinkedKeyEvent`. Game reaches 3,956 direct matches. The total is 4,555 of 5,919 (76.96%), leaving 181 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Owner identity event handlers - 2026-12-25
 
 [Note 4207](WORKING_NOTES/4207-owner-identity-pair-20261225.md) removes 14 word guards from the owner identity handlers in slots 16 and 17. Game reaches 3,955 direct matches. The total is 4,554 of 5,919 (76.94%), leaving 182 to reach 80%. All linked C functions and the full US ROM match retail.

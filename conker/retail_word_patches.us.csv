@@ -24359,11 +24359,6 @@ generated_1C2C60,func_15195868,0xf4,0x000260C0,0x0002C8C0,-,-,Normalize closed t
 generated_1C2C60,func_15195868,0xf8,0x01847021,0x03245821,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
 generated_1C2C60,func_15195868,0x100,0x81C60000,0x81660000,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
 generated_1C2C60,func_15195868,0x108,0x8CF80000,0x8CEE0000,-,-,Normalize closed texture scanner scratch registers and equality operand order,,,false
-generated_15F680,func_15133588,0x58,0x14410011,0x14410012,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
-generated_15F680,func_15133588,0x7c,0x10000014,0x10000015,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
-generated_15F680,func_15133588,0x88,0x54680012,0x55030013,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
-generated_15F680,func_15133588,0x98,0x1000000D,0xA0890080,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,,,false
-generated_15F680,func_15133588,0x9c,0xA0890080,0x1000000E,-,-,Split the shared flags-load edge into its retail branch delay slot; preserve access order and local branch targets,0x8C8D0060,,false
 generated_1B8F40,func_1518C57C,0x50,0x03224821,0x00594821,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C57C,0x78,0x01C27821,0x004E7821,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false
 generated_1B8F40,func_1518C57C,0x80,0xAFA30028,0xAFA3002C,-,-,Normalize closed sprite descriptor/vertex schedule and private compiler homes,,,false

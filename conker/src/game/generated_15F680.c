@@ -677,7 +677,6 @@ s32 func_15133510(Mtx *output, u8 *source) {
 /* Update linked event keys and dispatch the owner's optional callback. */
 void func_15133588(u8 *owner, u8 *pair, u8 event) {
     u32 first;
-    u32 current;
     s32 selector = event;
     s32 index;
     LinkedEventCallback15F680 callback;
@@ -686,12 +685,12 @@ void func_15133588(u8 *owner, u8 *pair, u8 event) {
         func_151B9660(owner);
     }
     if (selector == 0x2D) {
-        first = *(u32 *)pair;
-        current = *(u32 *)(owner + 0x7C);
-        if (first == current) {
-            *(u32 *)(owner + 0x7C) = *(u32 *)(pair + 4);
+        const u32 *keys = (const u32 *)pair;
+        first = keys[0];
+        if (first == *(u32 *)(owner + 0x7C)) {
+            *(u32 *)(owner + 0x7C) = keys[1];
             owner[0x80] = pair[9];
-        } else if (*(u32 *)(pair + 4) == current) {
+        } else if (keys[1] == *(u32 *)(owner + 0x7C)) {
             *(u32 *)(owner + 0x7C) = first;
             owner[0x80] = pair[8];
         }
