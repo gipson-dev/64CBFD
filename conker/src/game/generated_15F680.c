@@ -939,17 +939,20 @@ Gfx *func_15133EEC(Gfx *cursor, u16 index, u8 segment, s32 priority) {
     return cursor;
 }
 
-Gfx *func_15133FD8(Gfx *arg0, u8 *arg1, s32 arg2) {
-    u8 *entries = arg1 + 0x170;
-    s32 i;
+/* Slot 2 of D_800899A4. Each texture binding can advance the display list
+ * by one or two commands. Recheck the descriptor count after each call. */
+Gfx *func_15133FD8(Gfx *cursor, u8 *actor, s32 unused) {
+    u8 *entries = actor + 0x170;
+    s32 index;
+    Gfx *next;
 
-    i = 0;
-    while (i < entries[0]) {
-        arg0 = func_15133EEC(arg0, *(u16 *)(entries + i * 8 + 4),
-                             entries[i * 8 + 6],
-                             *(s32 *)(entries + i * 8 + 8));
-        i = (i + 1) & 0xFF;
+    index = 0;
+    while (index < entries[0]) {
+        next = func_15133EEC(cursor, *(u16 *)(4 + entries + index * 8),
+                             entries[index * 8 + 6],
+                             *(s32 *)(entries + index * 8 + 8));
+        index = (u8)(index + 1);
+        cursor = next;
     }
-
-    return arg0;
+    return cursor;
 }

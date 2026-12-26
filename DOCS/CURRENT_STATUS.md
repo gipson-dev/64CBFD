@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Texture segment chain - 2026-12-26
+
+[Note 4242](WORKING_NOTES/4242-texture-segment-chain-20261226.md) removes all three guards from the Game texture segment chain callback. Game reaches 3,993 direct matches. The total is 4,595 of 5,919 (77.63%), leaving 141 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Matrix history callback - 2026-12-26
 
 [Note 4241](WORKING_NOTES/4241-matrix-history-20261226.md) removes all 101 guard rows from the Game matrix-history callback. Game reaches 3,992 direct matches. The total is 4,594 of 5,919 (77.61%), leaving 142 to reach 80%. All linked C functions and the full US ROM match retail.

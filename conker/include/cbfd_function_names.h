@@ -391,4 +391,6 @@
 
 #define func_15188F84 updateDescriptorMatrixHistory
 
+#define func_15133FD8 appendTextureSegmentChain
+
 #endif
