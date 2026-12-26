@@ -1,5 +1,9 @@
 # Update Log
 
+## Game save block reader - 2026-12-26
+
+[Note 4319](WORKING_NOTES/4319-game-save-reader-direct-20261226.md) recovers the save block reader directly from C and removes ten guards. Direct matches reach 4,705 of 5,919 (79.49%), including 4,093 of 5,246 Game functions (78.02%). All linked C functions and the complete US ROM match retail.
+
 ## Game save checksum submission - 2026-12-26
 
 [Note 4318](WORKING_NOTES/4318-game-save-checksum-direct-20261226.md) recovers the save checksum submission directly from C and removes nine guards. Direct matches reach 4,704 of 5,919 (79.47%), including 4,092 of 5,246 Game functions (78.00%). All linked C functions and the complete US ROM match retail.
