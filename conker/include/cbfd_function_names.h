@@ -638,4 +638,6 @@
 
 #define func_1510B51C applyPendingClipPlanes
 
+#define func_15022B08 hasEnabledRecordTag
+
 #endif

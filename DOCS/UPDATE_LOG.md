@@ -1,5 +1,9 @@
 # Update Log
 
+## Game enabled record tag query - 2026-12-26
+
+[Note 4366](WORKING_NOTES/4366-game-enabled-record-tag-direct-20261226.md) removes all nine guards from hasEnabledRecordTag. Direct matches reach 4,741 of 5,919 (80.10%), including 4,126 of 5,246 Game functions (78.65%). All linked C functions and the complete US ROM match retail.
+
 ## Game clip planes - 2026-12-26
 
 [Note 4365](WORKING_NOTES/4365-game-clip-planes-direct-20261226.md) removes all seven guards from applyPendingClipPlanes. Direct matches reach 4,740 of 5,919 (80.08%), including 4,125 of 5,246 Game functions (78.63%). All linked C functions and the complete US ROM match retail.
