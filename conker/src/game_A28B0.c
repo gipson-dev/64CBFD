@@ -2057,6 +2057,9 @@ void func_1507B884(s32 unusedOpcode) {
     u8 command;
     void (*callback)(s32);
 
+    /* A plain (void) cast makes IDO spill the unused argument to its
+     * stack home. Short-circuit discard keeps the table's s32 ABI. */
+    (void)(unusedOpcode && 0);
     command = D_800D1890;
     callback = D_80086150[command];
     if (callback != 0) {

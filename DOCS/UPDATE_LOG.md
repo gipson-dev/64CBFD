@@ -1,5 +1,9 @@
 # Update Log
 
+## Script command byte - 2026-12-25
+
+[Note 4202](WORKING_NOTES/4202-script-command-byte-20261225.md) removes the omission guard from `dispatchScriptCommandByte`. Game reaches 3,948 direct matches. The total is 4,546 of 5,919 (76.80%), leaving 190 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Sequence event bracket - 2026-12-25
 
 [Note 4201](WORKING_NOTES/4201-sequence-event-bracket-20261225.md) removes 73 guard rows from `findSequenceEventBracket`. Game reaches 3,947 direct matches. The total is 4,545 of 5,919 (76.79%), leaving 191 to reach 80%. All linked C functions and the full US ROM match retail.

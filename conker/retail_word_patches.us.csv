@@ -40988,7 +40988,6 @@ game_981E0,func_1506E2CC,0x108,0x5616FFDF,0x5615FFDF,-,-,Normalize proved closed
 game_981E0,func_1506E2CC,0x110,0x3C020000,0x00000000,R_MIPS_HI16:D_800D154C,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,true
 game_981E0,func_1506E2CC,0x114,0x8C420000,0x8FC20000,R_MIPS_LO16:D_800D154C,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
 game_981E0,func_1506E2CC,0x15c,0x02E02025,0x27A40084,-,-,Normalize proved closed pointer roles and independent setup; omit redundant global-address rematerialization,,,false
-game_A28B0,func_1507B884,0x8,0xAFA40020,0x00000000,-,-,Omit unread unexposed incoming home for the corrected void(s32) callback bridge,,,true
 game_1897A0,func_1515C388,0x3c,0x8D2B0004,0x8D2C0004,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
 game_1897A0,func_1515C388,0x40,0xADEB0004,0xADEC0004,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false
 game_1897A0,func_1515C388,0x50,0x80CC002E,0x80CD002E,-,-,Normalize proved closed integer roles and optional-callback setup; FP operations and private homes emit directly,,,false

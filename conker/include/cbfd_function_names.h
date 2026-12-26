@@ -302,4 +302,6 @@
 
 #define func_15023DE0 findSequenceEventBracket
 
+#define func_1507B884 dispatchScriptCommandByte
+
 #endif
