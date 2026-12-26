@@ -468,4 +468,6 @@
 #define func_15131828 writeRecordOffsetsThenAdvancePhases
 #define func_15131C84 advancePhasesThenWriteOffsets
 
+#define func_150C99B4 emitRingPointParticle
+
 #endif

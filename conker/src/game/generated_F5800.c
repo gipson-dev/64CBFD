@@ -485,7 +485,6 @@ void func_150C99B4(RingUpdate150C8A68 *owner,vertex *point,u8 angle,f32 unusedSi
     f32 speed;
     s32 firstFlags;
     s32 secondFlags;
-    f32 base;
 
     packet.kind = 0x26;
     packet.field08 = 0xC01;
@@ -523,9 +522,19 @@ void func_150C99B4(RingUpdate150C8A68 *owner,vertex *point,u8 angle,f32 unusedSi
     packet.field62 = -1;
     packet.field63 = -1;
     pitch = (u32)func_150ADA20() % 11U - 18;
-    sample = func_150ADA68();
-    base = owner->growthRate;
-    speed = sample * (base * D_800A0578) + base * D_800A057C;
+    /* IDO loads the live growth rate after the last draw. Preserve that
+     * ordering explicitly on hosts with a different operand evaluation order. */
+#if defined(__sgi) && !defined(__GNUC__)
+    speed = func_150ADA68() * (owner->growthRate * D_800A0578) + owner->growthRate * D_800A057C;
+#else
+    {
+        f32 base;
+
+        sample = func_150ADA68();
+        base = owner->growthRate;
+        speed = sample * (base * D_800A0578) + base * D_800A057C;
+    }
+#endif
     func_15143794(angle,pitch,speed,&packet.direction);
     func_15130374(&packet,1,0,((u8 *)owner)[0xC],((u8 *)owner)[1]);
 }
