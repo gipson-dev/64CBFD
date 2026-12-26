@@ -442,4 +442,6 @@
 #define func_151C1D5C traceSurfaceCrossings
 #define func_15009334 dispatchLevelLight
 
+#define func_151C9BA0 dispatchActorEffectCommand
+
 #endif

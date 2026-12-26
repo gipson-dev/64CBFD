@@ -18,6 +18,7 @@ from tools.pad_generated_object import parse_object
 
 # Owner, entry, byte size, relocation sites, table symbol, entries including the neighboring getter.
 SWITCHES = [
+    ("game/generated_1F4650", 0x151C9BA0, 584, 24, "jtbl_800AADBC", 51),
     ("game/generated_AC030", 0x1507F640, 1516, 37, "jtbl_8009BBFC_game", 64),
     ("game/generated_B21B0", 0x15085710, 668, 34, "jtbl_8009D970", 19),
     ("game_36680", 0x15009334, 676, 28, "jtbl_80095B78_game", 16),
@@ -26,7 +27,7 @@ SWITCHES = [
 ]
 
 
-def table(p):
+def table(p, symbol):
     """Read the compact big-endian ELF32 table and its R_MIPS_32 text relocations."""
     blob = p.read_bytes()
     off = struct.unpack_from(">I", blob, 32)[0]
@@ -52,7 +53,12 @@ def table(p):
             and addr == 4 * len(dests)
         )
         dests.append(value + struct.unpack_from(">I", data, addr)[0])
-    assert not any(data[len(dests) * 4 :])
+    tail = data[len(dests) * 4 :]
+    if symbol == "jtbl_800AADBC":
+        # Three lens sample constants follow this table in the compact object.
+        assert tail == bytes.fromhex("3f2b580b 3daaaaab 3daaaaab 00000000 00000000")
+    else:
+        assert not any(tail)
     return dests
 
 
@@ -102,7 +108,7 @@ def verify_tables(game_data):
                 print(k, "crossing step verified")
                 continue
             base = parse_object(raw)[1][k]["value"]
-            addresses = [pc + offset - base for offset in table(raw)]
+            addresses = [pc + offset - base for offset in table(raw, symbol)]
             start = int(symbol[5:13], 16) - 0x80082B20
             assert len(addresses) == n
             assert tuple(addresses) == struct.unpack_from(f">{n}I", game_data, start)

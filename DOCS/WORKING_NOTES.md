@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor effect dispatch - 2026-12-26
+
+[Note 4260](WORKING_NOTES/4260-actor-effect-dispatch-20261226.md) removes four guards from the Game actor effect dispatcher. Game reaches 4,022 of 5,246 direct matches (76.67%) and the total reaches 4,628 of 5,919 (78.19%). Another 108 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Actor choices, crossings and lights - 2026-12-26
 
 [Note 4259](WORKING_NOTES/4259-actor-choices-crossings-and-lights-20261226.md) removes 18 guards from three Game routines. Game reaches 4,021 of 5,246 direct matches (76.65%) and the total reaches 4,627 of 5,919 (78.17%). Another 109 reach 80%. All linked C functions and the complete US ROM match retail.

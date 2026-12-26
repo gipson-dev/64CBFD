@@ -1129,7 +1129,14 @@ void func_151C9BA0(struct108 *owner, s32 command) {
     func_151C9ED4(owner);
     slot = owner->unk3D0->unk65;
     if (slot != 0) {
+#if defined(__sgi) && !defined(__GNUC__)
+        /* Retail indexes from the ID byte one stride before actor slot 1. */
+        extern u8 D_800CBFA8[];
+
+        kind = D_800CBFA8[slot * sizeof(struct127)];
+#else
         kind = D_800CC2D0[slot - 1].id;
+#endif
         if (kind == 0x23 || kind == 0x8A) {
             command = 27;
         }

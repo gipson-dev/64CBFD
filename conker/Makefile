@@ -1351,6 +1351,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_12C1E0.c.o \
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1F3780.c.o: include/game/projectile_trail.h include/structs.h
 # Callback 65 scales the attachment delta by 0.298f.
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1F4650.c.o: RETAIL_RODATA_SYMBOL := jtbl_800AADBC
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_200930.c.o: RETAIL_RODATA_SYMBOL := D_800AB20C
 # Callback 83 subtracts 0.6f of the horizontal motion.
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_F15D0.c.o: RETAIL_RODATA_SYMBOL := D_800A03CC
