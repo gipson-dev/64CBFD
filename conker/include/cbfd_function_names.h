@@ -410,4 +410,6 @@
 
 #define func_150F1D10 emitElevatedActorBursts
 
+#define func_150C3230 updateBombLifecycle
+
 #endif

@@ -90879,9 +90879,6 @@ generated_11A680,func_150ED298,0x254,0x460C303C,0x4602303C,-,-,Allocate flight r
 generated_11A680,func_150ED298,0x264,0x460A6302,0x460A1082,-,-,Allocate flight roots and height in retail FPRs,,,false
 generated_11A680,func_150ED298,0x26c,0x460C4101,0x46024101,-,-,Allocate flight roots and height in retail FPRs,,,false
 generated_11A680,func_150ED298,0x284,0x46103282,0x460E3282,-,-,Allocate flight roots and height in retail FPRs,,,false
-game_EF410,func_150C3230,0x13C,0x00000000,0x24020001,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
-game_EF410,func_150C3230,0x148,0x10000002,0x10000003,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
-game_EF410,func_150C3230,0x14C,0x24020001,0x3045FFFF,-,-,Schedule default bomb animation and argument mask in retail delay slots,,,false
 generated_105FC0,func_150D8FAC,0x1B0,0xC62C0034,0xC6220034,-,-,Use retail pending sample register,,,false
 generated_105FC0,func_150D8FAC,0x1B4,0x460CC03C,0x4602C03C,-,-,Use retail pending sample register,,,false
 generated_105FC0,func_150D8FAC,0x1E8,0x460CC003,0x4602C003,-,-,Use retail pending sample register,,,false

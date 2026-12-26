@@ -727,13 +727,15 @@ void func_150C3230(struct127 *actor) {
         actor->xz_velocity *= 0.5f;
     }
     if (actor->unk65) {
+        enum { DEFAULT_HELD_ANIMATION = 1, HELD_BY_1F9 = 2, HELD_BY_1FB = 3 };
+
         actor->unk222 = actor->unk65;
         if (D_800CC028[actor->unk65].kind == 0x1F9) {
-            animation = 2;
+            animation = HELD_BY_1F9;
         } else if (D_800CC028[actor->unk65].kind == 0x1FB) {
-            animation = 3;
+            animation = HELD_BY_1FB;
         } else {
-            animation = 1;
+            animation = DEFAULT_HELD_ANIMATION;
         }
     } else {
         animation = 0;

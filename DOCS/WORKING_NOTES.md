@@ -1,5 +1,9 @@
 # Working Notes
 
+## Bomb animation - 2026-12-26
+
+[Note 4251](WORKING_NOTES/4251-bomb-animation-20261226.md) removes three Game guards from the bomb animation selection. Game reaches 4,003 direct matches. The total is 4,605 of 5,919 (77.80%), leaving 131 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Elevated actor bursts - 2026-12-26
 
 [Note 4250](WORKING_NOTES/4250-elevated-actor-bursts-20261226.md) removes both Game burst spill guards while preserving the random draw order. Game reaches 4,002 direct matches. The total is 4,604 of 5,919 (77.78%), leaving 132 to reach 80%. All linked C functions and the full US ROM match retail.
