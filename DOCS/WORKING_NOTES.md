@@ -1,5 +1,9 @@
 # Working Notes
 
+## Angular state update - 2026-12-26
+
+[Note 4214](WORKING_NOTES/4214-angular-state-20261226.md) removes three word guards from `updateAngularState`. Game reaches 3,962 direct matches. The total is 4,561 of 5,919 (77.06%), leaving 175 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Node transform submission - 2026-12-26
 
 [Note 4213](WORKING_NOTES/4213-node-transform-submit-20261226.md) removes two word guards from `submitNodeTransform`. Game reaches 3,961 direct matches. The total is 4,560 of 5,919 (77.04%), leaving 176 to reach 80%. All linked C functions and the full US ROM match retail.

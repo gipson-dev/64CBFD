@@ -30,18 +30,18 @@ typedef struct {
 } UnkAF738;
 
 typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-} UnkAFBF4Values;
+    f32 offset;
+    f32 amplitude;
+    f32 angle;
+    f32 angularSpeed;
+} AngularMotion;
 
 typedef struct {
     u8 pad0[0x10];
-    f32 unk10;
+    f32 output;
     u8 pad14[0x5C];
-    UnkAFBF4Values values;
-} UnkAFBF4;
+    AngularMotion values;
+} AngularState;
 
 typedef struct {
     f32 unk0;
@@ -334,11 +334,16 @@ void func_150AF7C4(struct260 *record) {
     }
 }
 
-s32 func_150AFBF4(UnkAFBF4 *arg0, register UnkAFBF4Values *values) {
-    arg0->values.unk8 += arg0->values.unkC * D_800BE9A4;
-    values = &arg0->values;
-    values->unk8 = func_15144B68(values->unk8);
-    arg0->unk10 = sinf(values->unk8) * values->unk4 + values->unk0;
+/* Method 6 in D_8008ACC8. Keep the effect alive after updating its sine term. */
+s32 func_150AFBF4(u8 *effect) {
+    AngularMotion *values;
+
+    ((AngularState *)effect)->values.angle +=
+        ((AngularState *)effect)->values.angularSpeed * D_800BE9A4;
+    values = &((AngularState *)effect)->values;
+    values->angle = func_15144B68(values->angle);
+    ((AngularState *)effect)->output =
+        sinf(values->angle) * values->amplitude + values->offset;
     return 1;
 }
 

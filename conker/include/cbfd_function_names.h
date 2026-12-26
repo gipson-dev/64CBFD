@@ -329,4 +329,6 @@
 
 #define func_1503F4B0 submitNodeTransform
 
+#define func_150AFBF4 updateAngularState
+
 #endif
