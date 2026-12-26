@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game attachment effect - 2026-12-26
+
+[Note 4352](WORKING_NOTES/4352-game-attachment-effect-guards-20261226.md) reduces emitActorAttachmentEffect from 44 guards to four. Direct matches remain at 4,730 of 5,919 (79.91%), including 4,116 of 5,246 Game functions (78.46%). All linked C functions and the complete US ROM match retail.
+
 ## Game rotating effect - 2026-12-26
 
 [Note 4351](WORKING_NOTES/4351-game-rotating-effect-direct-20261226.md) removes all ten guards from createRotatingEffectActor. Direct matches reach 4,730 of 5,919 (79.91%), including 4,116 of 5,246 Game functions (78.46%). All linked C functions and the complete US ROM match retail.

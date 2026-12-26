@@ -52875,50 +52875,10 @@ generated_68C70,func_1503CB98,0x32C,0x8FA90184,0x8FB90184,-,-,Normalize chain ma
 generated_68C70,func_1503CB98,0x330,0x13370002,0x11F70002,-,-,Normalize chain matrix compiler register allocation,,,false
 generated_68C70,func_1503CB98,0x334,0x2408001E,0x2418001E,-,-,Normalize chain matrix compiler register allocation,,,false
 generated_68C70,func_1503CB98,0x338,0xA128004E,0xA338004E,-,-,Normalize chain matrix compiler register allocation,,,false
-generated_1F2730,func_151C5280,0x000,0x27BDFF18,0x27BDFF20,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x010,0xAFA500EC,0xAFA500E4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x014,0xAFA600F0,0xAFA600E8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x024,0x27A500C4,0x27A500BC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x028,0x27A600B8,0x27A600B0,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x040,0xC7A400C4,0xC7A400BC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x044,0xC7A600C8,0xC7A600C0,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x048,0xC7A800CC,0xC7A800C4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x068,0xE7B000C4,0xE7B000BC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x06C,0x27AB00DC,0x27AB00D4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x070,0x27AC00D0,0x27AC00C8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x074,0xE7AA00C8,0xE7AA00C0,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x080,0xE7B200CC,0xE7B200C4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x0D8,0x27A400DC,0x27A400D4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x0DC,0x93A500EF,0x93A500E7,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x0E4,0x8FA600F0,0x8FA600E8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x0FC,0x8FB800F0,0x8FB800E8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x100,0x27A500DC,0x27A500D4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x108,0x93A700EF,0x93A700E7,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x130,0xE7A400DC,0xE7A400D4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x13C,0xC7B200C4,0xC7B200BC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x148,0xC7B000DC,0xC7B000D4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x14C,0xE7AA00E0,0xE7AA00D8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x154,0xC7AA00C8,0xC7AA00C0,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x15C,0xE7A800E4,0xE7A800DC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x168,0xC7A400E0,0xC7A400D8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x16C,0xC7B200E4,0xC7B200DC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x170,0xE7A600D0,0xE7A600C8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x178,0xC7A800CC,0xC7A800C4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x17C,0xE7A600D4,0xE7A600CC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x188,0xE7A600D8,0xE7A600D0,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x1A4,0xE7B000DC,0xE7B000D4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x1B0,0xE7B000E0,0xE7B000D8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x1B4,0xE7A400E4,0xE7A400DC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
 generated_1F2730,func_151C5280,0x1C4,0xE7A000B0,0xE7A00088,-,-,Place attachment random samples at retail stack offsets,,,false
-generated_1F2730,func_151C5280,0x1CC,0xE7A000AC,0xE7A0008C,-,-,Place attachment random samples at retail stack offsets,,,false
-generated_1F2730,func_151C5280,0x1E0,0x27A400DC,0x27A400D4,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x1F8,0x27A600D0,0x27A600C8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x200,0x27A700C4,0x27A700BC,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
+generated_1F2730,func_151C5280,0x1CC,0xE7A000B4,0xE7A0008C,-,-,Place attachment random samples at retail stack offsets,,,false
 generated_1F2730,func_151C5280,0x228,0xC7A800B0,0xC7A80088,-,-,Place attachment random samples at retail stack offsets,,,false
-generated_1F2730,func_151C5280,0x24C,0xC7B000AC,0xC7B0008C,-,-,Place attachment random samples at retail stack offsets,,,false
-generated_1F2730,func_151C5280,0x27C,0x8FAA00F0,0x8FAA00E8,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x284,0x93A900EF,0x93A900E7,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
-generated_1F2730,func_151C5280,0x2FC,0x27BD00E8,0x27BD00E0,-,-,Contract attachment frame and upper stack slots by eight bytes,,,false
+generated_1F2730,func_151C5280,0x24C,0xC7B000B4,0xC7B0008C,-,-,Place attachment random samples at retail stack offsets,,,false
 generated_1F4650,func_151CB110,0x07C,0x8C990024,0x8C92001C,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
 generated_1F4650,func_151CB110,0x080,0x8C880028,0x8C990024,-,-,Normalize framebuffer lens registers and local coordinate slots,,,false
 generated_1F4650,func_151CB110,0x084,0x3C170000,0x8C880028,R_MIPS_HI16:D_800BE620,-,Normalize framebuffer lens registers and local coordinate slots,,,false

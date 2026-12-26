@@ -20,13 +20,15 @@ void *func_151C229C(void *, vertex *, void *, vertex *, u8, void *,
 /* Use the actor's transformed attachment points when available. Otherwise
  * place both endpoints along the actor's forward vector. */
 void func_151C5280(struct127 *actor, u8 priority, s32 mode) {
-    struct17 start, end, forward, up;
+    struct17 start, end, forward;
+    union {
+        struct17 up;
+        struct { f32 size, range; } samples;
+    } scratch;
     struct126 *descriptor;
 
-    f32 sizeSample, rangeSample;
-
     if (actor == NULL) return;
-    func_15145740(actor, &forward, &up, NULL, 0.0f);
+    func_15145740(actor, &forward, &scratch.up, NULL, 0.0f);
     forward.unk0 *= D_800AAAB4;
     forward.unk4 *= D_800AAAB4;
     forward.unk8 *= D_800AAAB4;
@@ -54,11 +56,12 @@ void func_151C5280(struct127 *actor, u8 priority, s32 mode) {
         start.unk4 -= forward.unk4 * -120.0f;
         start.unk8 -= forward.unk8 * -120.0f;
     }
-    sizeSample = func_150ADA68();
-    rangeSample = func_150ADA68();
+    /* Reuse the discarded up vector for the two draws in call order. */
+    scratch.samples.size = func_150ADA68();
+    scratch.samples.range = func_150ADA68();
     func_151C229C(&start, NULL, &end, (vertex *)&forward, 1, NULL, 300.0f,
-                  D_800AAAB8, sizeSample * 10.0f + 25.0f,
-                  rangeSample * 150.0f + 400.0f, 80.0f,
+                  D_800AAAB8, scratch.samples.size * 10.0f + 25.0f,
+                  scratch.samples.range * 150.0f + 400.0f, 80.0f,
                   (u32)func_150ADA20() % 56U + 200, (s32)actor, 1, 1, 0,
                   actor->unk1D4 != NULL ? 255 : 128, 0, 1, 0, 26, 0.0f, 255,
                   D_800BE616 ? -1 : 2, 0, priority, mode);
