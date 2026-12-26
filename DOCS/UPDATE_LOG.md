@@ -1,5 +1,9 @@
 # Update Log
 
+## Actor lifetime dispatch - 2026-12-25
+
+[Note 4205](WORKING_NOTES/4205-actor-lifetime-dispatch-20261225.md) removes 44 word guards from `updateActorLifetime`. Game reaches 3,952 direct matches. The total is 4,551 of 5,919 (76.89%), leaving 185 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Linked effect, motion sound and camera height - 2026-12-25
 
 [Note 4204](WORKING_NOTES/4204-linked-effect-motion-camera-20261225.md) removes 129 word guards across three Game routines. Game reaches 3,951 direct matches. The total is 4,550 of 5,919 (76.87%), leaving 186 to reach 80%. All linked C functions and the full US ROM match retail.

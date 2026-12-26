@@ -107,45 +107,49 @@ s32 func_1514672C(u8 *);
 
 /* Run active callbacks, update lifetime limits, and dispatch actor removal. */
 void func_151321D0(u8 *actor) {
-    s32 adjusted;
+    u8 *activeActor = actor;
     u8 expired = 0;
+    u32 expiredBeforePositionTest;
+    s32 adjusted;
 
     *(u32 *)(actor + 0x60) &= ~0x200000;
     if ((*(u32 *)(actor + 0x60) & 0x10) && (actor[0x148] & 0x18)) {
-        if (D_80089988[actor[0x77]](actor) == 0) {
+        if (D_80089988[activeActor[0x77]](activeActor) == 0) {
             expired = 1;
         }
-    } else if (actor[0x71] != 0) {
-        if (D_800898B0[actor[0x71]](actor) == 0) {
-            expired = 1;
-        }
-    }
-    if (actor[0x72] != 0 && expired == 0) {
-        if (D_80089914[actor[0x72]](actor) == 0) {
+    } else if (activeActor[0x71] != 0) {
+        if (D_800898B0[activeActor[0x71]](activeActor) == 0) {
             expired = 1;
         }
     }
-    if ((*(u32 *)(actor + 0x60) & 0x80) && expired == 0) {
-        *(s16 *)(actor + 0x64) = (u32)*(s16 *)(actor + 0x64) - (u32)D_800BE9E4;
-        if (*(s16 *)(actor + 0x64) < 0) {
+    if (activeActor[0x72] != 0 && expired == 0) {
+        if (D_80089914[activeActor[0x72]](activeActor) == 0) {
             expired = 1;
         }
     }
-    if ((*(u32 *)(actor + 0x60) & 0x2000) && expired == 0 &&
-        *(s16 *)(actor + 0x64) < *(s16 *)(actor + 0x82)) {
-        adjusted = *(s16 *)(actor + 0x64) * *(s16 *)(actor + 0x84);
-        if (adjusted < actor[0x70]) {
-            actor[0x70] = adjusted;
+    if ((*(u32 *)(activeActor + 0x60) & 0x80) && expired == 0) {
+        *(s16 *)(activeActor + 0x64) = (u32)*(s16 *)(activeActor + 0x64) - (u32)D_800BE9E4;
+        if (*(s16 *)(activeActor + 0x64) < 0) {
+            expired = 1;
         }
     }
-    if (expired == 0 && !(*(u32 *)(actor + 0x60) & 0x80000)) {
-        expired = func_1514672C(actor + 0x38) == 0;
+    if ((*(u32 *)(activeActor + 0x60) & 0x2000) && expired == 0 &&
+        *(s16 *)(activeActor + 0x64) < *(s16 *)(activeActor + 0x82)) {
+        adjusted = *(s16 *)(activeActor + 0x84) * *(s16 *)(activeActor + 0x64);
+        if (adjusted < activeActor[0x70]) {
+            activeActor[0x70] = adjusted;
+        }
+    }
+    /* Keep the pre-check expiry value separate for IDO register allocation. */
+    expiredBeforePositionTest = expired;
+    if (expiredBeforePositionTest == 0 && !(*(u32 *)(activeActor + 0x60) & 0x80000)) {
+        expired = func_1514672C(activeActor + 0x38) == 0;
     }
     if (expired != 0) {
-        if (actor[0x76] != 0) {
-            D_8008997C[actor[0x76]](actor);
+        if (activeActor[0x76] != 0) {
+            D_8008997C[activeActor[0x76]](activeActor);
         }
-        func_1516972C(actor);
+        func_1516972C(activeActor);
     }
 }
 

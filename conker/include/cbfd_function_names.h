@@ -310,4 +310,6 @@
 #define func_1511650C updateMotionAndSpeedSound
 #define func_1512E140 updateCameraVerticalOffset
 
+#define func_151321D0 updateActorLifetime
+
 #endif
