@@ -3738,6 +3738,7 @@ void func_1506045C(struct127 *actor, u32 buttons, u32 flags, f32 height, s32 sec
     s32 force;
     s32 result = 0;
     s32 saved;
+    u32 overlay;
     u8 *state;
 
     if (D_800C35EA == 1) {
@@ -3791,7 +3792,9 @@ void func_1506045C(struct127 *actor, u32 buttons, u32 flags, f32 height, s32 sec
     if (state[0x17] != 0) {
         command = 0x3C;
     }
-    if ((secondary == 0) && (state[0x78] != 0) && (command != (state[0x78] & ~0x80))) {
+    /* Test the full overlay byte before comparing the masked command. */
+    overlay = state[0x78];
+    if ((secondary == 0) && (overlay != 0) && (command != (state[0x78] & ~0x80))) {
         saved = state[0x75];
         state[0x75] = state[0x78];
         func_1506045C(actor, buttons, flags, height, 1);

@@ -458,4 +458,6 @@
 
 #define func_15188A58 appendBufferNode
 
+#define func_1506045C dispatchActorState
+
 #endif

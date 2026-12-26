@@ -1,5 +1,9 @@
 # Working Notes
 
+## Recursive actor state dispatch - 2026-12-26
+
+[Note 4267](WORKING_NOTES/4267-recursive-actor-state-20261226.md) removes the final guard from the recursive Game actor state dispatcher. Game reaches 4,031 of 5,246 direct matches (76.84%) and the total reaches 4,637 of 5,919 (78.34%). Another 99 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Buffer list append - 2026-12-26
 
 [Note 4266](WORKING_NOTES/4266-buffer-list-append-20261226.md) removes 13 guards from the shared Game buffer list helper. Game reaches 4,030 of 5,246 direct matches (76.82%) and the total reaches 4,636 of 5,919 (78.32%). Another 100 reach 80%. All linked C functions and the complete US ROM match retail.
