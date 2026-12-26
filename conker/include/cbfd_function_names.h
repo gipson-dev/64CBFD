@@ -312,4 +312,6 @@
 
 #define func_151321D0 updateActorLifetime
 
+#define func_150CFC60 updateTransitionChildMotion
+
 #endif

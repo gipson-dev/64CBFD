@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Transition child motion - 2026-12-25
+
+[Note 4206](WORKING_NOTES/4206-transition-child-motion-20261225.md) removes 10 word guards from `updateTransitionChildMotion`. Game reaches 3,953 direct matches. The total is 4,552 of 5,919 (76.90%), leaving 184 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Actor lifetime dispatch - 2026-12-25
 
 [Note 4205](WORKING_NOTES/4205-actor-lifetime-dispatch-20261225.md) removes 44 word guards from `updateActorLifetime`. Game reaches 3,952 direct matches. The total is 4,551 of 5,919 (76.89%), leaving 185 to reach 80%. All linked C functions and the full US ROM match retail.
