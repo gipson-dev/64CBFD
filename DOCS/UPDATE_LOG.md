@@ -1,5 +1,9 @@
 # Update Log
 
+## Trail, companion and sound parameter - 2026-12-26
+
+[Note 4257](WORKING_NOTES/4257-trail-companion-and-sound-parameter-20261226.md) removes 58 Game guards and 22 Init guards. Direct matches reach 4,015 of 5,246 in Game (76.53%), 431 of 492 in Init (87.60%) and 4,621 of 5,919 overall (78.07%). Another 115 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Height effects and debugger rectangle - 2026-12-26
 
 [Note 4256](WORKING_NOTES/4256-height-effects-and-debugger-rectangle-20261226.md) removes 58 Game guards and two Debugger guards. Direct matches reach 4,013 of 5,246 in Game (76.50%), 175 of 181 in Debugger (96.69%) and 4,618 of 5,919 overall (78.02%). Another 118 reach 80%. All linked C functions and the complete US ROM match retail.

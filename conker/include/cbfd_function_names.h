@@ -430,4 +430,8 @@
 #define func_150C68C4 createLargeHeightEffect
 #define func_16001390 fillDebuggerRectangle
 
+#define func_150EEF80 createTwinTrailEffect
+#define func_151DC6A0 emitCompanionBand
+#define func_1000F85C setSoundParameter
+
 #endif

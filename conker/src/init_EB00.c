@@ -455,24 +455,25 @@ s32 func_1000F6B8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, void *arg4, s16 arg5, 
         NULL);
     return result;
 }
-void func_1000F85C(u16 arg0, s16 arg1, s32 arg2) {
-    f32 pitch;
-
-    if (arg0 < 0x10) {
+/* Parameter 0x10 takes cents, while 0x11 already carries the pitch ratio bits. */
+void func_1000F85C(u16 handle, s16 parameter, s32 value) {
+    if (handle < 0x10) {
         return;
     }
-    if (func_1000F3D0(arg0) == 0) {
+    if (func_1000F3D0(handle) == 0) {
         return;
     }
 
-    if (arg1 == 0x10) {
-        pitch = alCents2Ratio(arg2);
-        arg2 = *(s32 *)&pitch;
-    } else if (arg1 == 0x11) {
-        arg1 = 0x10;
+    if (parameter == 0x10) {
+        union { f32 ratio; s32 bits; } pitch;
+
+        pitch.ratio = alCents2Ratio(value);
+        value = pitch.bits;
+    } else if (parameter == 0x11) {
+        parameter = 0x10;
     }
 
-    func_10017714(D_800425E0[arg0 & 0xF].unk8, arg1, arg2);
+    func_10017714(D_800425E0[handle & 0xF].unk8, parameter, value);
 }
 
 void func_1000F91C(u16 arg0, u16 arg1, s16 arg2, u8 arg3, s32 arg4,

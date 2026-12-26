@@ -282,8 +282,12 @@ s32 func_150EEF80(u8 *owner, u8 selector, u8 value, s32 flags) {
     request.blend = 255;
     parent = func_1513D2F0(&request, (s32)D_800A4AA0, 29, 0, 0, 28, 0, 0, 0, sizeof(payload), value, flags);
     if (parent != NULL) {
-        attached = (TwinTrailPayload *)(parent + 0x110);
-        memcpy(attached, &payload, sizeof(payload));
+        {
+            enum { PAYLOAD_OFFSET = 0x110 };
+
+            attached = (TwinTrailPayload *)(parent + PAYLOAD_OFFSET);
+            memcpy(attached, &payload, sizeof(payload));
+        }
         descriptor.duration = 300;
         descriptor.count = 9;
         descriptor.width = 1.0f;

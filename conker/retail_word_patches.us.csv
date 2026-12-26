@@ -3550,28 +3550,6 @@ init_EB00,func_1000FEF0,0x038,0x00001825,0x18400015,,,Normalize handle-record lo
 init_EB00,func_1000FEF0,0x03C,0x18A00014,0x3C060000,-,R_MIPS_HI16:D_80041FE0,Normalize handle-record lookup compiler allocation and schedule,,,false
 init_EB00,func_1000FEF0,0x048,0x544F000E,0x54AF000E,,,Normalize handle-record lookup compiler allocation and schedule,,,false
 init_EB00,func_1000FEF0,0x084,0x0065082A,0x0062082A,,,Normalize handle-record lookup compiler allocation and schedule,,,false
-init_EB00,func_1000F85C,0x028,0x54200021,0x54200022,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x040,0x1040001A,0x1040001B,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x04C,0x14A1000A,0x14A1000B,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x070,0x10000005,0xAFB90028,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x074,0xAFB90028,0x10000006,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x078,0x24010011,0x3068000F,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x07C,0x54A10003,0x24010011,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x080,0x3068000F,0x54A10003,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x084,0x24050010,0x3068000F,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x088,0x3068000F,0x24050010,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x08C,0x00084880,0x3068000F,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x090,0x01284823,0x00084880,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x094,0x00094880,0x01284823,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x098,0x3C040000,0x00094880,R_MIPS_HI16:D_800425E0,-,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x09C,0x00892021,0x3C040000,-,R_MIPS_HI16:D_800425E0,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x0A0,0x8C840008,0x00892021,R_MIPS_LO16:D_800425E0,-,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x0A4,0x0C000000,0x8C840008,R_MIPS_26:func_10017714,R_MIPS_LO16:D_800425E0,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x0A8,0x8FA60028,0x0C000000,-,R_MIPS_26:func_10017714,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x0AC,0x8FBF0014,0x8FA60028,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x0B0,0x27BD0020,0x8FBF0014,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x0B4,0x03E00008,0x27BD0020,,,Normalize audio event update compiler schedule,,,false
-init_EB00,func_1000F85C,0x0B8,0x00000000,0x03E00008,,,Normalize audio event update compiler schedule,,,false
 init_8F90,func_1000A03C,0x028,0xAFA00074,0xAFA00064,,,Normalize resource completion list compiler schedule,,,false
 init_8F90,func_1000A03C,0x02C,0x1040005F,0x10400061,,,Normalize resource completion list compiler schedule,,,false
 init_8F90,func_1000A03C,0x04C,0x27A50074,0x27A50064,,,Normalize resource completion list compiler schedule,,,false
@@ -46151,39 +46129,6 @@ generated_196DB0,func_15169A48,0x1f0,0xafa90028,0xafaa0028,-,-,"Normalize sprite
 generated_196DB0,func_15169A48,0x1f4,0x860c0026,0x860d0026,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
 generated_196DB0,func_15169A48,0x1fc,0xc5203,0xd5a03,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
 generated_196DB0,func_15169A48,0x204,0xafaa002c,0xafab002c,-,-,"Normalize sprite draw schedule, temporary GP allocation and associative render-state OR",,,false
-generated_209B50,func_151DC6A0,0xa0,0x8fac0080,0x27a50040,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xa4,0x27a50040,0x8fac0080,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xac,0x8d810000,0x2418000c,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xb0,0x2418000c,0x8d810000,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xb8,0xaca10000,0x2409ffc0,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xbc,0x8d8f0004,0xaca10000,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xc0,0x2409ffc0,0x8d8f0004,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xc8,0xacaf0004,0x240b0024,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xcc,0x8d810008,0xacaf0004,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xd0,0x240b0024,0x8d810008,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xd8,0xaca10008,0x240d00c8,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xdc,0x3c014100,0xaca10008,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xe0,0x44818000,0x3c014100,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xe4,0x3c014120,0x44818000,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xe8,0x44819000,0x3c014120,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xec,0x3c010000,0x44819000,R_MIPS_HI16:D_800AB51C,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xf0,0xc4240000,0x3c010000,R_MIPS_LO16:D_800AB51C,R_MIPS_HI16:D_800AB51C,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xf4,0x3c010000,0xc4240000,R_MIPS_HI16:D_800AB520,R_MIPS_LO16:D_800AB51C,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xf8,0xc4260000,0x3c010000,R_MIPS_LO16:D_800AB520,R_MIPS_HI16:D_800AB520,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0xfc,0x3c01438c,0xc4260000,-,R_MIPS_LO16:D_800AB520,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x100,0x44814000,0x3c01438c,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x104,0x3c0143c3,0x44814000,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x108,0x44815000,0x3c0143c3,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x10c,0x3c010000,0x44815000,R_MIPS_HI16:D_800AB524,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x110,0xe7b00050,0x3c010000,-,R_MIPS_HI16:D_800AB524,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x114,0xc4300000,0xe7b00050,R_MIPS_LO16:D_800AB524,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x118,0xa7b9004e,0xc4300000,-,R_MIPS_LO16:D_800AB524,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x11c,0x3c013f80,0xa7b9004e,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x120,0xe7b20054,0x3c013f80,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x124,0x44819000,0xe7b20054,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x128,0x8fb90088,0x44819000,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x12c,0xa7b8004c,0x8fb90088,-,-,Normalize proven companion preset independent setup schedule,,,false
-generated_209B50,func_151DC6A0,0x130,0x240d00c8,0xa7b8004c,-,-,Normalize proven companion preset independent setup schedule,,,false
 generated_17CAF0,func_15150178,0x0,0x27bdff38,0x27bdff48,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
 generated_17CAF0,func_15150178,0x4c,0xafa700d4,0xafa700c4,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
 generated_17CAF0,func_15150178,0x80,0x8fb600d8,0x8fb600c8,-,-,Normalize proved private frame/vector value-object layout and commutative floating multiply operand order,,,false
@@ -55088,31 +55033,6 @@ generated_1F4650,func_151C9740,0x350,0x93B90086,0x93B9007E,-,-,Restore elevated 
 generated_1F4650,func_151C9740,0x354,0x8FA400A0,0x8FA40098,-,-,Restore elevated burst frame and stack offsets,,,false
 generated_1F4650,func_151C9740,0x368,0x8FA600A8,0x8FA600A0,-,-,Restore elevated burst frame and stack offsets,,,false
 generated_1F4650,func_151C9740,0x374,0x27BD00A0,0x27BD0098,-,-,Restore elevated burst frame and stack offsets,,,false
-generated_11C2B0,func_150EEF80,0x22C,0x3C010000,0x8FA30170,R_MIPS_HI16:D_800A1818,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x230,0xC42A0000,0x3C010000,R_MIPS_LO16:D_800A1818,R_MIPS_HI16:D_800A1818,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x234,0x3C014220,0xC42A0000,-,R_MIPS_LO16:D_800A1818,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x238,0x8FA30170,0x3C014220,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x264,0xA3A00088,0xE7A00080,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x268,0xA3AA0090,0xE7A00084,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x26C,0xA3AD0091,0xA3A00088,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x270,0xA3AC0092,0xA3AA0090,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x274,0xA3A90093,0xA3AD0091,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x278,0xA3A00098,0xA3AC0092,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x27C,0xA3AE0099,0xA3A90093,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x280,0xE7B4009C,0xA3A00098,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x284,0xE7B400A0,0xA3AE0099,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x288,0xE7B400A4,0xE7B4009C,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x28C,0xE7B400A8,0xE7B400A0,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x290,0xE7B400AC,0xE7B400A4,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x294,0xE7B400B0,0xE7B400A8,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x298,0xE7B400B4,0xE7B400AC,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x29C,0xE7B400B8,0xE7B400B0,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x2A0,0xE7B400BC,0xE7B400B4,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x2A4,0xE7B400C0,0xE7B400B8,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x2A8,0xE7A00080,0xE7B400BC,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x2AC,0xE7A00084,0xE7B400C0,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x2B4,0xE7AA008C,0xAFA3006C,-,-,Schedule twin trail owner load and descriptor stores,,,false
-generated_11C2B0,func_150EEF80,0x2B8,0xAFA3006C,0xE7AA008C,-,-,Schedule twin trail owner load and descriptor stores,,,false
 generated_197C20,func_1516C934,0x004,0xAFB7007C,0xAFB20068,-,-,Schedule multiline window setup and allocate draw registers,,,false
 generated_197C20,func_1516C934,0x008,0xAFB40070,0xAFB10064,-,-,Schedule multiline window setup and allocate draw registers,,,false
 generated_197C20,func_1516C934,0x00C,0xAFB10064,0x00808825,-,-,Schedule multiline window setup and allocate draw registers,,,false
