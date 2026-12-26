@@ -84,16 +84,17 @@ u8 *func_1518CA80(EffectDescriptor1B9F30 *input, u8 useFloatPosition) {
     return func_15167D84(&packet, 0, 0, -1, 255, 1);
 }
 
-void func_1518CCA8(Generated1B9F30Record *arg0) {
-    s32 packedOffset = arg0->packedOffset;
+void func_1518CCA8(Generated1B9F30Record *record) {
+    u32 packedOffset = record->packedOffset;
     s32 callback;
 
-    arg0->x = (s16)(arg0->x + ((u32)(packedOffset & 0xFFFF0000) >> 16));
-    arg0->y = (s16)(arg0->y + packedOffset);
-    if (arg0->z == 0) {
-        callback = arg0->callback & 0xF;
+    /* Apply the two halfwords independently so Y cannot carry into X. */
+    record->x = (s16)(record->x + ((u32)(packedOffset & 0xFFFF0000) >> 16));
+    record->y = (s16)(record->y + (u16)packedOffset);
+    if (record->z == 0) {
+        callback = record->callback & 0xF;
         if (callback != 0) {
-            D_8008D5D0[callback](arg0);
+            D_8008D5D0[callback](record);
         }
     }
 }

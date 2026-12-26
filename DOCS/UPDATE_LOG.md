@@ -1,5 +1,9 @@
 # Update Log
 
+## Game packed sprite offsets - 2026-12-26
+
+[Note 4338](WORKING_NOTES/4338-game-packed-sprite-offsets-direct-20261226.md) removes all ten guards from applyPackedSpriteOffsets and avoids signed overflow in the Y update. Direct matches reach 4,720 of 5,919 (79.74%), including 4,106 of 5,246 Game functions (78.27%). All linked C functions and the complete US ROM match retail.
+
 ## Init spatial volume callback - 2026-12-26
 
 [Note 4337](WORKING_NOTES/4337-init-spatial-volume-direct-20261226.md) removes all 18 guards from updateSpatialChannelVolume and restores its five-argument callback signature. Direct matches reach 4,719 of 5,919 (79.73%), including 434 of 492 Init functions (88.21%). All linked C functions and the complete US ROM match retail.
