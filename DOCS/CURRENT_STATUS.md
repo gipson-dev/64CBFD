@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init sound handle lookup - 2026-12-26
+
+[Note 4362](WORKING_NOTES/4362-init-sound-handle-direct-20261226.md) removes all eight guards from findSoundHandleSlot. Direct matches reach 4,737 of 5,919 (80.03%), including 435 of 492 Init functions (88.41%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor pass - 2026-12-26
 
 [Note 4361](WORKING_NOTES/4361-game-actor-pass-direct-20261226.md) removes all three guards from drawActorPass. Direct matches reach 4,736 of 5,919 (80.01%), including 4,122 of 5,246 Game functions (78.57%). All linked C functions and the complete US ROM match retail.

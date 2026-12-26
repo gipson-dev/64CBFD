@@ -630,31 +630,24 @@ s32 func_1000FE88(struct15 *records, s32 index, s32 *count) {
     return 1;
 }
 
-s32 func_1000FEF0(u16 arg0, struct127 *arg1, s32 arg2) {
-    struct15 *current;
-    s32 i;
+s32 func_1000FEF0(u16 handle, struct127 *owner, s32 uniqueId) {
+    s32 index;
     u16 key;
 
-    if (arg0 == 0) {
-        return -1;
-    }
+    if (!handle) return -1;
 
-    i = 0;
-    key = arg0;
-    if (D_80042760 > 0) {
-        current = D_80041FE0;
-        do {
-            if ((current->unk24 == key) &&
-                ((s32)arg1 == current->unk18) &&
-                (arg2 == current->unk1C) &&
-                ((current->unk10 & 0x80) == 0)) {
-                return i;
-            }
-            i++;
-            current++;
-        } while (i < D_80042760);
+    /* Ignore disabled records and return the first matching sound slot. */
+    index = 0;
+    while (index < D_80042760) {
+        key = handle;
+        if ((D_80041FE0[index].unk24 == key) &&
+            ((s32)owner == D_80041FE0[index].unk18) &&
+            (uniqueId == D_80041FE0[index].unk1C) &&
+            ((D_80041FE0[index].unk10 & 0x80) == 0)) {
+            return index;
+        }
+        index++;
     }
-
     return -1;
 }
 

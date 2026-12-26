@@ -630,4 +630,6 @@
 
 #define func_151137D4 drawActorPass
 
+#define func_1000FEF0 findSoundHandleSlot
+
 #endif
