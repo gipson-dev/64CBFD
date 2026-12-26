@@ -649,19 +649,14 @@ void func_1501DE18(s32 slot) {
     func_1501EC38(0);
     func_150242F8(0, 0);
     func_15020EC4(0);
-    actor = D_800CC2D0;
-    index = 0;
-    limit = 25;
-    do {
+    for (actor = D_800CC2D0, index = 0, limit = 25; index != limit; index++, actor++) {
         if (actor->interaction_state != 0) {
             D_800C3E78 = index;
             if (func_150229E4(actor) != 0) {
                 func_1502178C(actor, slot, -1);
             }
         }
-        index++;
-        actor++;
-    } while (index != limit);
+    }
     func_1501E81C(1, slot);
 }
 
@@ -690,8 +685,8 @@ void func_1501DF04(s32 slot) {
     if (D_800C35A9 == 0 && D_800C3C8A != 1 && D_800C3C8D == 0) {
         func_1517EE40(0, 0, 0, 30, 0, 0);
     }
-    actor = D_800CC2D0;
-    do {
+    /* Keep the cursor and loop on one line for IDO range setup. */
+    actor = D_800CC2D0; do {
         if (actor->interaction_state != 0) *(u8 *)&actor->padA4 = 0;
         actor++;
     } while (actor != (struct127 *)&D_800D121C);
@@ -968,8 +963,8 @@ void func_1501EA18(s32 group) {
         func_150228E4(group);
     }
     func_150227BC(group);
-    actor = D_800CC2D0;
-    do {
+    /* Keep the cursor and loop on one line for IDO range setup. */
+    actor = D_800CC2D0; do {
         if (actor->interaction_state != 0 && func_150229E4(actor) != 0) {
             /* A4 is an individual byte inside the SDK's retained word. */
             *((u8 *)actor + 0xA4) = 0;

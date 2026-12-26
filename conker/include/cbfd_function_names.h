@@ -480,4 +480,8 @@
 
 #define func_150F3214 updateLinkedActorScaleTimer
 
+#define func_1501DE18 refreshSequenceSlotActors
+#define func_1501DF04 completeSequenceSlot
+#define func_1501EA18 resetSequenceCameraAndActors
+
 #endif
