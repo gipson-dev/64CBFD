@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game vertex coordinate copy - 2026-12-26
+
+[Note 4324](WORKING_NOTES/4324-game-vertex-copy-spill-20261226.md) removes two count spill guards from func_1503D804. Two frame guards remain. Direct matches stay at 4,707 of 5,919 (79.52%), including 4,095 of 5,246 Game functions (78.06%). All linked C functions and the complete US ROM match retail.
+
 ## Game snapshot trail emitter - 2026-12-26
 
 [Note 4323](WORKING_NOTES/4323-game-snapshot-trail-direct-20261226.md) recovers the snapshot trail emitter directly from C and removes eight guards. Direct matches reach 4,707 of 5,919 (79.52%), including 4,095 of 5,246 Game functions (78.06%). All linked C functions and the complete US ROM match retail.

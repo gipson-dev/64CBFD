@@ -306,8 +306,8 @@ done:
 s32 func_1503D804(s32 identity) {
     typedef struct { s16 s, t; } TextureCoordinatePair;
     s32 index;
-    s32 count;
     s32 kind = -1;
+    s32 count;
     u8 **slot;
     Vtx *base;
     TextureCoordinatePair *output;
