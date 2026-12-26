@@ -1,5 +1,9 @@
 # Working Notes
 
+## Node transform submission - 2026-12-26
+
+[Note 4213](WORKING_NOTES/4213-node-transform-submit-20261226.md) removes two word guards from `submitNodeTransform`. Game reaches 3,961 direct matches. The total is 4,560 of 5,919 (77.04%), leaving 176 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Actor channel release - 2026-12-25
 
 [Note 4212](WORKING_NOTES/4212-actor-channel-release-20261225.md) removes two word guards from `dispatchActorChannelRelease`. Game reaches 3,960 direct matches. The total is 4,559 of 5,919 (77.02%), leaving 177 to reach 80%. All linked C functions and the full US ROM match retail.

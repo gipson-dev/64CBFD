@@ -12913,8 +12913,6 @@ generated_5D2C0,func_1502FFD8,0xB0,0x15A00027,0x016C2023,-,-,Normalize checked n
 generated_5D2C0,func_1502FFD8,0xB4,0x91620066,0x15C00026,-,-,Normalize checked node resource post-loader read schedule and delay-slot flag mask,,,false
 generated_5D2C0,func_1502FFD8,0xB8,0x304E000C,0x304A000C,-,-,Normalize checked node resource post-loader read schedule and delay-slot flag mask,,,false
 generated_5D2C0,func_1502FFD8,0xC0,0x55C10024,0x55410024,-,-,Normalize checked node resource post-loader read schedule and delay-slot flag mask,,,false
-generated_6C960,func_1503F4B0,0x64,0xA7A8003E,0xA7A80040,-,-,Normalize checked node transform terminator placement and closed base transfer,,,false
-generated_6C960,func_1503F4B0,0x78,0x27AD003E,0x27AD0040,-,-,Normalize checked node transform terminator placement and closed base transfer,,,false
 generated_58F80,func_1502D824,0x0,0x27BDFFB0,0x27BDFF98,-,-,Check complete scratch body; normalize closed frame constant register schedule,,,false
 generated_58F80,func_1502D824,0x4,0xAFBE0040,0xAFBE0040,-,-,Check complete scratch body; normalize closed frame constant register schedule,,,false
 generated_58F80,func_1502D824,0x8,0xAFB10024,0xAFB10024,-,-,Check complete scratch body; normalize closed frame constant register schedule,,,false

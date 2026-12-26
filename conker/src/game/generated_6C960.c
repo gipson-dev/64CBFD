@@ -19,19 +19,23 @@ void func_1507BDB0(struct197 *, f32, struct127 *, s32);
 
 void func_1503F4B0(u8 *node) {
     void *temporary = NULL;
+    u8 submissionCount;
+    s16 terminator;
     void *matrix;
-    s16 scale;
     u8 *buffer;
 
     if (((void **)(node + 0x3E0))[D_800BE9C0] != NULL) {
         temporary = allocate_memory(0x320, 1, 2, 2);
         func_1502D824(node, 0, temporary);
-        scale = 0x1000;
+        terminator = 0x1000;
         matrix = ((void **)(node + 0x3E0))[D_800BE9C0];
         buffer = ((u8 **)(node + 0x3E8))[D_800BE9C0];
         func_150A81D0(&buffer, matrix,
-            node, *(u8 **)(node + 0x3F0), node[0x3F4], &scale, 0, 0);
-        func_150A9984(((u8 **)(node + 0x3E8))[D_800BE9C0], node[0x3F4]);
+            node, *(u8 **)(node + 0x3F0), node[0x3F4], &terminator, 0, 0);
+
+        /* The transform may change the selector and count or advance its private cursor. */
+        submissionCount = node[0x3F4];
+        func_150A9984(((u8 **)(node + 0x3E8))[D_800BE9C0], submissionCount);
         node[0x3F6] = 1;
     }
     func_1507BDB0((struct197 *)node, D_800BE9A4, NULL, 0);

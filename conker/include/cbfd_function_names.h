@@ -327,4 +327,6 @@
 
 #define func_15172D80 dispatchActorChannelRelease
 
+#define func_1503F4B0 submitNodeTransform
+
 #endif
