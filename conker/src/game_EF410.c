@@ -213,6 +213,13 @@ void func_150C1F60(u8 channel) {
     locals.spray.field32 = 5;
     locals.spray.field34 = 50;
     locals.spray.field36 = 31;
+    locals.spray.position.z = D_800A0234;
+    locals.spray.field1C = D_800A0238;
+    locals.spray.field20 = D_800A023C;
+    locals.spray.field0C = 9.0f;
+    locals.spray.field10 = D_800A0240;
+    locals.spray.field14 = D_800A0244;
+    locals.spray.field18 = 0.5f;
     locals.spray.field38 = 11;
     locals.spray.field39 = 1;
     locals.spray.field3A = 40;
@@ -238,13 +245,6 @@ void func_150C1F60(u8 channel) {
     locals.spray.field7D = 7;
     locals.spray.field80 = 12;
     locals.spray.field82 = 21;
-    locals.spray.position.z = D_800A0234;
-    locals.spray.field1C = D_800A0238;
-    locals.spray.field20 = D_800A023C;
-    locals.spray.field0C = 9.0f;
-    locals.spray.field10 = D_800A0240;
-    locals.spray.field14 = D_800A0244;
-    locals.spray.field18 = 0.5f;
     func_15151A38(&locals.spray, channel, 1);
 
     locals.spray.field24 = 2;

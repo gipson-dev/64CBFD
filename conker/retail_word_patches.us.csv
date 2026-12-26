@@ -37469,14 +37469,6 @@ generated_185560,func_1515A78C,0x178,0x8fb00028,0x8fb00028,-,-,"Proved payload-p
 generated_185560,func_1515A78C,0x17c,0x27bd0050,0x27bd0050,-,-,"Proved payload-pointer save, point/result homes and closed register schedule",,,false
 generated_185560,func_1515A78C,0x180,0x3e00008,0x3e00008,-,-,"Proved payload-pointer save, point/result homes and closed register schedule",,,false
 generated_185560,func_1515A78C,0x184,0x0,0x0,-,-,"Proved payload-pointer save, point/result homes and closed register schedule",,,false
-game_EF410,func_150C1F60,0xa0,0xa3ae00a0,0x3c013f00,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0xa4,0x24180028,0xa3ae00a0,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0xa8,0x24190001,0x24180028,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0xac,0x24080004,0x24190001,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0xb0,0x240900ff,0x24080004,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0xb4,0x240a00ff,0x240900ff,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0xb8,0x240b0003,0x240a00ff,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
-game_EF410,func_150C1F60,0xbc,0x3c013f00,0x240b0003,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
 game_EF410,func_150C1F60,0x22c,0x27ab0068,0x44800000,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
 game_EF410,func_150C1F60,0x230,0x8d610000,0x27a50028,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false
 game_EF410,func_150C1F60,0x234,0x27a50028,0x27ab0068,-,-,Normalize independently proved closed opening-spray scheduling blocks,,,false

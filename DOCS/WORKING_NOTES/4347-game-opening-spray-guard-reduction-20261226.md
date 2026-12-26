@@ -1,0 +1,9 @@
+# Opening spray guard reduction
+
+The Game builder func_150C1F60 (emitOpeningSpray) now sets the seven floating-point fields after field36, before the remaining integer and byte stores. No call observes the intermediate packet. This restores the retail instruction order at +0xA0 through +0xBC. The remaining 38 of 46 guards are unchanged. At +0x278 the same LUI instruction refers to D_800A0254 in the raw object and D_800A0250 in the fitted object. Removing that guard based on instruction bytes alone would lose the correct relocation.
+
+Run `PYTHONPATH=. python3 -B scripts/verify-game-opening-spray.py` from the repository root in the configured Linux build environment. The test compiles the current source, compares relocation targets as well as bytes, and verifies the fitted and linked routines against retail. The four streams passed 1,024 guest cases each, covering all 204 words and three caller cases. The 208 fault-prefix comparisons exclude raw C. Native SDK32 passed 1,024 cases per profile across three profiles and rejected eight incorrect variants. The historical fixture's installation flag refers to its original snapshot. This check uses the current builder and stops the caller before the next builder. No gameplay or hardware test.
+
+All 17 neighboring functions retained their instructions and relative relocations. Independent padding and assembly reproduced the full fitted object. Focused Make preserved all 1,475 object hashes, ELF, map, binary and progress CSV. Existing duplicate recipe warnings remain. All 5,919 linked C functions match without drift. The retention audit passed for 132 assembly slots. The complete 67,108,864-byte US ROM matched SHA-1 4cbadd3c4e0729dec46af64ad018050eada4f47a.
+
+91,226 guard rows remain across 1,191 functions, including 1,132 Game, 58 Init and one Debugger function.
