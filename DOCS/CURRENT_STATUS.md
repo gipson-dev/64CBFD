@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Elevated actor bursts - 2026-12-26
+
+[Note 4250](WORKING_NOTES/4250-elevated-actor-bursts-20261226.md) removes both Game burst spill guards while preserving the random draw order. Game reaches 4,002 direct matches. The total is 4,604 of 5,919 (77.78%), leaving 132 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Codec input window - 2026-12-26
 
 [Note 4249](WORKING_NOTES/4249-codec-input-window-20261226.md) removes the Game codec refill guard by indexing the typed input buffer. Game reaches 4,001 direct matches. The total is 4,603 of 5,919 (77.77%), leaving 133 to reach 80%. All linked C functions and the full US ROM match retail.

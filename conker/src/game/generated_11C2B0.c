@@ -1532,10 +1532,15 @@ void func_150F1D10(struct127 *actor, u8 channel, s32 context) {
                   (s32)origin.v[0], (s32)origin.v[1], (s32)origin.v[2], 4000, 6000);
     func_151D3FF4(origin.v, channel, context);
     {
-        /* Sample the scale before drawing the unsigned radius. */
+        enum { MIN_RADIUS = 200, RADIUS_COUNT = 56 };
+        /* IDO draws the scale first. Sequence it explicitly on other compilers. */
+#if defined(__sgi) && !defined(__GNUC__)
+        func_151541B8(origin.v, func_150ADA68() * 4.0f + 12.0f, 1.6409999f,
+#else
         f32 randomScale = func_150ADA68();
         func_151541B8(origin.v, randomScale * 4.0f + 12.0f, 1.6409999f,
-                      ((u32)func_150ADA20() % 56U) + 200U, 0.0f, channel, context);
+#endif
+                      ((u32)func_150ADA20() % RADIUS_COUNT) + MIN_RADIUS, 0.0f, channel, context);
     }
 
     points.count = 3;

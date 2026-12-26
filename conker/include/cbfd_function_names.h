@@ -408,4 +408,6 @@
 
 #define func_151F7F60 refillCodecInputWindow
 
+#define func_150F1D10 emitElevatedActorBursts
+
 #endif
