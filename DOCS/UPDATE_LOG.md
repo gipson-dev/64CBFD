@@ -1,5 +1,9 @@
 # Update Log
 
+## Game point descriptor - 2026-12-26
+
+[Note 4358](WORKING_NOTES/4358-game-point-descriptor-guards-20261226.md) reduces initializePointEffect from 16 guards to six. Direct matches remain at 4,733 of 5,919 (79.96%), including 4,119 of 5,246 Game functions (78.52%). All linked C functions and the complete US ROM match retail.
+
 ## Game timed point effect - 2026-12-26
 
 [Note 4357](WORKING_NOTES/4357-game-timed-point-effect-direct-20261226.md) removes all 36 guards from submitTimedPointEffect. Direct matches reach 4,733 of 5,919 (79.96%), including 4,119 of 5,246 Game functions (78.52%). All linked C functions and the complete US ROM match retail.

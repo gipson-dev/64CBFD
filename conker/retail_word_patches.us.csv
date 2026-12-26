@@ -39585,22 +39585,12 @@ generated_142560,func_15117518,0x1e0,0x4610603C,0x4612603C,-,-,"Restore all-path
 generated_142560,func_15117518,0x1e4,0xC7AC002C,0x46007306,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
 generated_142560,func_15117518,0x1ec,0x46008086,0x46009086,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
 generated_142560,func_15117518,0x1f0,0x4610603C,0x4612603C,-,-,"Restore all-path-proved temporary roles, stack spill/argument-home schedule and branch displacements; preserve every ordered arithmetic/public effect",,,false
-generated_183640,func_15156D24,0x3c,0x240F000A,0x240E000A,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x40,0x2418001E,0x240F001E,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x44,0x2419FFC1,0x2418FFC1,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x4c,0xA3AD00A3,0xA3AD0041,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x58,0x240E00FF,0xA7AE0024,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x5c,0xA7AF0024,0xA7AF0026,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x60,0xA7B80026,0xA7B8002A,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x64,0xA7B9002A,0x241900FF,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x80,0x240F00FF,0x240E00FF,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x88,0x241900FF,0x240F00FF,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0x9c,0xA3AE0041,0xA7B9002C,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0xa0,0xA7A9002C,0xA3AB00A2,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0xa4,0xA3AA007C,0xA3AA0040,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0xa8,0xA3AB00A2,0xA3A9007C,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0xac,0xA3AC0040,0xA3AE00A3,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
-generated_183640,func_15156D24,0xb0,0xA3AE007D,0xA3AC007D,-,-,Restore proved independent point-descriptor initializers and closed temporary-register schedule,,,false
+generated_183640,func_15156D24,0x84,0x240F00FF,0x241800FF,-,-,Reorder independent point descriptor byte stores and constant loads,,,false
+generated_183640,func_15156D24,0x88,0x241800FF,0x240F00FF,-,-,Reorder independent point descriptor byte stores and constant loads,,,false
+generated_183640,func_15156D24,0xa0,0xA3A9007C,0xA3AB00A2,-,-,Reorder independent point descriptor byte stores and constant loads,,,false
+generated_183640,func_15156D24,0xa8,0xA3AB00A2,0xA3A9007C,-,-,Reorder independent point descriptor byte stores and constant loads,,,false
+generated_183640,func_15156D24,0xac,0xA3AC007D,0xA3AE00A3,-,-,Reorder independent point descriptor byte stores and constant loads,,,false
+generated_183640,func_15156D24,0xb0,0xA3AE00A3,0xA3AC007D,-,-,Reorder independent point descriptor byte stores and constant loads,,,false
 generated_183640,func_151564F8,0x1c,0x27AA0059,0x27AB0059,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
 generated_183640,func_151564F8,0x20,0xAFAA0010,0xAFAB0010,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false
 generated_183640,func_151564F8,0x38,0x93AB0059,0x93AC0059,-,-,"Restore proved tapered-triangle temporary registers, private spills and independent schedule",,,false

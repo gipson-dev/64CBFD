@@ -622,4 +622,6 @@
 
 #define func_15156B54 submitTimedPointEffect
 
+#define func_15156D24 initializePointEffect
+
 #endif
