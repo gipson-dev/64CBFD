@@ -108,9 +108,11 @@ s32 func_15146970(s32 kind, u8 *actor) {
         case 4: return 4;
         case 3: return 3;
         case 6: {
-            s32 choices[5] = {0x401D, 0x401E, 0x401F, 0x4020, 0x4021};
+            typedef struct { s32 ids[5]; } EffectChoices;
+            extern const EffectChoices D_800A56D0;
+            EffectChoices choices = D_800A56D0;
             if (func_150A2AEC((s32)((u32)actor - (u32)D_800CC2D0) / 0x32C,
-                              5, choices) == -1) {
+                              5, choices.ids) == -1) {
                 return -1;
             } else {
                 return 6;

@@ -438,4 +438,8 @@
 #define func_1507F640 selectPlayerAnimation
 #define func_15085710 updatePlayerStatusField
 
+#define func_15146970 selectActorEffect
+#define func_151C1D5C traceSurfaceCrossings
+#define func_15009334 dispatchLevelLight
+
 #endif

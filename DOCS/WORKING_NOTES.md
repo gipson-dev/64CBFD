@@ -1,5 +1,9 @@
 # Working Notes
 
+## Actor choices, crossings and lights - 2026-12-26
+
+[Note 4259](WORKING_NOTES/4259-actor-choices-crossings-and-lights-20261226.md) removes 18 guards from three Game routines. Game reaches 4,021 of 5,246 direct matches (76.65%) and the total reaches 4,627 of 5,919 (78.17%). Another 109 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Linked effects and player switches - 2026-12-26
 
 [Note 4258](WORKING_NOTES/4258-linked-effects-and-player-switches-20261226.md) removes 125 guards from three Game routines. Game reaches 4,018 of 5,246 direct matches (76.59%) and the total reaches 4,624 of 5,919 (78.12%). Another 112 reach 80%. All linked C functions and the complete US ROM match retail.

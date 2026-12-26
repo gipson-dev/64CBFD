@@ -891,8 +891,10 @@ void func_151C1D5C(u8 *owner, struct17 *start, struct17 *direction, Trace151C1D5
                       direction->unk0, direction->unk4, direction->unk8, trace, radius, arg5, arg6, arg7, arg8, arg9, arg13);
         total += trace->distance;
         if (trace->surface != NULL) {
+            enum { SURFACE_MASK = 0x60, CROSSING = 0x40 };
+
             surface = trace->surface;
-            if ((surface->flags & 0x60) == 0x40) {
+            if ((surface->flags & SURFACE_MASK) == CROSSING) {
                 again = 1;
                 current.unk0 = trace->hit.unk0 + trace->direction.unk0 * 0.1f;
                 current.unk4 = trace->hit.unk4 + trace->direction.unk4 * 0.1f;

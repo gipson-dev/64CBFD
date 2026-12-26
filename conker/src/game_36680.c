@@ -166,10 +166,14 @@ void func_15009334(u32 index) {
         }
         break;
     case 15:
-        link = (LightLink36680 *)allocate_memory(sizeof(*link), 1, 0, 0);
-        link->record = &D_800D3098[index];
-        link->next = D_800DCD80;
-        D_800DCD80 = (s32)link;
+        {
+            enum { LINK_BYTES = sizeof(*link) };
+
+            link = (LightLink36680 *)allocate_memory(LINK_BYTES, 1, 0, 0);
+            link->record = &D_800D3098[index];
+            link->next = D_800DCD80;
+            D_800DCD80 = (s32)link;
+        }
         break;
     case 24:
         link = (LightLink36680 *)allocate_memory(sizeof(*link), 1, 0, 0);

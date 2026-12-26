@@ -18,8 +18,11 @@ from tools.pad_generated_object import parse_object
 
 # Owner, entry, byte size, relocation sites, table symbol, entries including the neighboring getter.
 SWITCHES = [
-    ("generated_AC030", 0x1507F640, 1516, 37, "jtbl_8009BBFC_game", 64),
-    ("generated_B21B0", 0x15085710, 668, 34, "jtbl_8009D970", 19),
+    ("game/generated_AC030", 0x1507F640, 1516, 37, "jtbl_8009BBFC_game", 64),
+    ("game/generated_B21B0", 0x15085710, 668, 34, "jtbl_8009D970", 19),
+    ("game_36680", 0x15009334, 676, 28, "jtbl_80095B78_game", 16),
+    ("game/generated_173D40", 0x15146970, 296, 10, "jtbl_800A56E4_game", 9),
+    ("game/generated_1ED0F0", 0x151C1D5C, 604, 3, "D_800AA9C4", 0),
 ]
 
 
@@ -59,7 +62,7 @@ def verify_tables(game_data):
     for owner, pc, size, count, symbol, n in SWITCHES:
         k = f"func_{pc:08X}"
         assert k not in guarded
-        obj = f"build/src/game/{owner}.c.o"
+        obj = f"build/src/{owner}.c.o"
         plan = subprocess.check_output(
             ["make", "-Bn", obj], cwd=GAME, text=True
         ).splitlines()
@@ -71,7 +74,7 @@ def verify_tables(game_data):
             subprocess.run([*args[:-2], raw, args[-1]], cwd=GAME, check=True)
             code, refs = payload(raw, k)
             assert len(code) == size and len(refs) == count
-            # Only the name of the jump-table symbol changes during padding.
+            # Only the name of the read-only data symbol changes during padding.
             pairs = [
                 kind
                 for entries in refs.values()
@@ -87,6 +90,17 @@ def verify_tables(game_data):
                 for i, entries in refs.items()
             }
             assert (code, rebound) == payload(GAME / obj, k)
+            if n == 0:
+                pool = Path(tmp) / "step.bin"
+                subprocess.run(
+                    ["mips-linux-gnu-objcopy", "-O", "binary", "-j", ".rodata", raw, pool],
+                    check=True,
+                )
+                start = int(symbol[2:], 16) - 0x80082B20
+                assert pool.read_bytes() == struct.pack(">f", 0.1) + bytes(12)
+                assert pool.read_bytes()[:4] == game_data[start : start + 4]
+                print(k, "crossing step verified")
+                continue
             base = parse_object(raw)[1][k]["value"]
             addresses = [pc + offset - base for offset in table(raw)]
             start = int(symbol[5:13], 16) - 0x80082B20
