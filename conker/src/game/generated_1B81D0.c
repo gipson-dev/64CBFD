@@ -159,34 +159,31 @@ s32 func_1518B1AC(u8 *arg0) {
     return 1;
 }
 
-s32 func_1518B1D8(Func1518B1D8Object *arg0) {
-    f32 delta = arg0->unk3C - arg0->unk170;
-    s32 candidate;
-    s32 delta_half;
+s32 func_1518B1D8(Func1518B1D8Object *effect) {
+    f32 height = effect->unk3C - effect->unk170;
+    s32 limit;
+    s32 halfHeight;
     s32 selected;
 
-    if (delta < 0.0f) {
+    if (height < 0.0f) {
         return 0;
     }
 
-    candidate = arg0->unk64 << 2;
-    if (candidate >= 0x100) {
-        candidate = 0xFF;
+    limit = effect->unk64 * 4;
+    if (limit >= 256) {
+        limit = 255;
+    }
+    halfHeight = (s32)height >> 1;
+    if (halfHeight >= 256) {
+        halfHeight = 255;
     }
 
-    delta_half = (s32) delta >> 1;
-    selected = candidate;
-    if (delta_half >= 0x100) {
-        delta_half = 0xFF;
-    }
-    if (delta_half < candidate) {
-        selected = delta_half;
-    }
-
+    /* Keep the previous byte when either input produces a negative result. */
+    selected = halfHeight < limit ? halfHeight : limit;
     if (selected < 0) {
         return 0;
     }
-    arg0->unk70 = selected;
+    effect->unk70 = selected;
     return 1;
 }
 

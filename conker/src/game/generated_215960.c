@@ -1379,22 +1379,20 @@ Gfx *func_151EBB50(Gfx *commands) {
     return commands;
 }
 
-Gfx *func_151EC178(Gfx *display_list) {
-    s32 timer = D_800E0A90;
-    s32 scaled;
+Gfx *func_151EC178(Gfx *displayList) {
     s32 alpha;
 
-    if (timer >= 0x5DD) {
-        alpha = timer - 0x5DC;
-        scaled = alpha << 3;
-        alpha = scaled;
-        if (scaled >= 0x100) {
-            alpha = 0xFF;
+    /* Fade text entry 116 in by eight alpha units per tick after tick 1500. */
+    if (D_800E0A90 > 1500) {
+        alpha = D_800E0A90 - 1500;
+        alpha = (s32)((u32)alpha << 3);
+        if (alpha >= 256) {
+            alpha = 255;
         }
-        func_1504332C(0xFF, 0xFF, 0xFF, (u8) alpha);
-        func_15042D94(0xDC, 0x130, 1, D_800E0BD8[0x74]);
+        func_1504332C(255, 255, 255, (u8)alpha);
+        func_15042D94(220, 304, 1, D_800E0BD8[116]);
     }
-    return display_list;
+    return displayList;
 }
 
 extern u8 D_800917F8[], D_80091804[], D_80091810[];

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Timed HUD fade and effect height - 2026-12-26
+
+[Note 4221](WORKING_NOTES/4221-hud-fade-effect-height-20261226.md) removes 29 word guards across two Game functions. Game reaches 3,972 direct matches. The total is 4,572 of 5,919 (77.24%), leaving 164 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Object event and callback dispatch - 2026-12-26
 
 [Note 4220](WORKING_NOTES/4220-object-event-dispatch-20261226.md) removes 26 word guards across two Game functions. Game reaches 3,970 direct matches. The total is 4,570 of 5,919 (77.21%), leaving 166 to reach 80%. All linked C functions and the full US ROM match retail.

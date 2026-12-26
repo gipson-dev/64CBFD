@@ -346,4 +346,7 @@
 #define func_150717E0 sendAllocatedObjectEvent
 #define func_151635A8 dispatchObjectCallback
 
+#define func_151EC178 drawTimedHudFade
+#define func_1518B1D8 updateEffectHeightByte
+
 #endif
