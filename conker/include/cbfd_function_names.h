@@ -323,4 +323,6 @@
 
 #define func_150793D8 chooseRandomPathNode
 
+#define func_1510F648 queryCoordinateHeight
+
 #endif

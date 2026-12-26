@@ -1,5 +1,9 @@
 # Working Notes
 
+## Coordinate height query - 2026-12-25
+
+[Note 4211](WORKING_NOTES/4211-coordinate-query-20261225.md) removes four word guards from `queryCoordinateHeight`. Game reaches 3,959 direct matches. The total is 4,558 of 5,919 (77.01%), leaving 178 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Random path node selection - 2026-12-25
 
 [Note 4210](WORKING_NOTES/4210-random-path-node-20261225.md) removes five word guards from `chooseRandomPathNode`. Game reaches 3,958 direct matches. The total is 4,557 of 5,919 (76.99%), leaving 179 to reach 80%. All linked C functions and the full US ROM match retail.

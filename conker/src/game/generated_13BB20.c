@@ -378,20 +378,23 @@ s32 func_150A43E0(s32, s32, s32, void *);
 
 /* Return the coordinate query's scaled result, or its fallback value. */
 f32 func_1510F648(f32 x, f32 y, f32 z) {
-    s32 intX, value, intZ;
-    f32 result;
+    s32 intX;
+    s32 value;
 
     func_1510F800(2);
     intX = x;
-    intZ = z;
-    func_150A64C8((s16)intX, (s16)intZ, &value, (s32)y);
+    func_150A64C8((s16)intX, (s16)(s32)z, &value, (s32)y);
     func_150A44F0(value, D_800D3830, 0);
-    if (func_150A43E0(intX, intZ, value, D_800D3830)) {
-        result = D_800D3300[0] * (1.0f / 256.0f);
-    } else {
-        result = D_800A2D98;
+
+    {
+        f32 result;
+        if (func_150A43E0(intX, (s32)z, value, D_800D3830)) {
+            result = D_800D3300[0] * (1.0f / 256.0f);
+        } else {
+            result = D_800A2D98;
+        }
+        return result;
     }
-    return result;
 }
 
 /* Collect nearby leaf records while following signed relative record offsets. */
