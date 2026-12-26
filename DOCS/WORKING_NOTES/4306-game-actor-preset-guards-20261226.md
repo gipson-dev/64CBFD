@@ -1,0 +1,11 @@
+# Actor preset constructor scheduling and channel width
+
+[Note 2655](2655-game-actor-preset-constructor-guarded-byte-match-20261123.md) measured 42 differing raw words in `func_15196438` (`createActorPresetEffect`). Moving the field80 and sound selector copies after field74 recovers all 33 words of the preset load and store schedule. The original IDO flags, 248-byte frame and 12 relocations remain unchanged.
+
+The third parameter arrives as a promoted integer. An old-style definition with a u8 channel recovers the low-byte load at 0x218 and preserves the existing s32 caller declarations. Changing the public prototype to u8 instead added two masks in `func_150DB9E0` in a private trial. The two wrapper calls pass 255. The two parent call windows pass a byte channel. The guest tests compare all outgoing argument words and memory, including the previously different upper bytes.
+
+188 of 196 instructions now match directly. Only eight differences remain at 0x28C, 0x298, 0x29C, 0x2A0, 0x2B0, 0x2BC, 0x2C4 and 0x2D0. They cover the payload pointer and signed scale selector. Of 188 removed CSV rows, 34 corrected actual differences and 154 previously checked identical words. The production pool checker still enforces the entire raw text hash, every function extent and hash, and all relocation sites before padding. Only the constructor and whole-text hashes changed in the owner manifest. The function remains guarded.
+
+Run `python3 -B scripts/verify-game-actor-preset.py`. The verifier uses the current compiler body and ELF with the original independent fixtures. It covers 554 guest cases, eight alias cases, 140 caller cases through two complete wrappers and two call windows, and 1,387 fitted versus retail access prefixes. Native SDK32 runs cover 554 initialized-field cases at each of -O0, -O2 and -O3 and ten effective negative controls at -O2. Helper calls are modeled. No full parent or gameplay execution is claimed.
+
+All 68 neighboring compiler functions and the complete fitted object were unchanged. Focused Make preserved all 1,475 object hashes, ELF, map, binary and progress CSV. Existing duplicate recipe warnings remain. All 5,919 linked C functions match without drift and 132 assembly slots remain. Independent verification matched the complete 67,108,864-byte US ROM with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`.

@@ -557,4 +557,6 @@
 
 #define func_10008CE8 replacePlayerSequence
 
+#define func_15196438 createActorPresetEffect
+
 #endif

@@ -589,8 +589,14 @@ void func_15143134(f32 *, f32 *, u8 *);
 u8 *func_15147A80(void *, s32, s32, s32, s32, s32, s32, s32, void *, u8, s32);
 u16 func_10010F30(s32, u16, u8, s16, u8);
 
-/* Build a preset character effect at two transformed actor attachment points. */
-u8 *func_15196438(struct127 *actor, s32 presetIndex, s32 channel, s32 context) {
+/* Transform two attachment points. The promoted channel word is consumed
+ * as a byte here, leaving the existing O32 caller declarations intact. */
+u8 *func_15196438(actor, presetIndex, channel, context)
+struct127 *actor;
+s32 presetIndex;
+u8 channel;
+s32 context;
+{
     EffectRequest15196438 request;
     EffectPayload15196438 effect;
     u8 *created;
@@ -624,8 +630,6 @@ u8 *func_15196438(struct127 *actor, s32 presetIndex, s32 channel, s32 context) {
     effect.matrixIndex = preset->matrixIndex;
     effect.localPoint = preset->localPoint;
     effect.localEnd = preset->localEnd;
-    effect.field80 = preset->field54;
-    effect.soundCallback = preset->soundCallback;
     effect.scaleCallback = preset->scaleCallback;
     effect.field52 = preset->field31;
     effect.field53 = preset->field32;
@@ -633,6 +637,8 @@ u8 *func_15196438(struct127 *actor, s32 presetIndex, s32 channel, s32 context) {
     request.flags = preset->flags;
     effect.field6A = preset->field47;
     effect.field74 = preset->field4C;
+    effect.field80 = preset->field54;
+    effect.soundCallback = preset->soundCallback;
     effect.field58 = preset->field34;
     effect.field5C = preset->field38;
     effect.field6C = preset->field48;

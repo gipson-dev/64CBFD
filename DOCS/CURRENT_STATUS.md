@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor preset constructor - 2026-12-26
+
+[Note 4306](WORKING_NOTES/4306-game-actor-preset-guards-20261226.md) reduces `createActorPresetEffect` from 42 differing words to eight. The owner hash still checks all 196 words. 91,929 guard rows remain across 1,226 functions. Direct matches remain at 4,693 of 5,919 (79.29%), including 4,081 of 5,246 Game functions (77.79%). All linked C functions and the complete US ROM match retail.
+
 ## Init sequence replacement - 2026-12-26
 
 [Note 4305](WORKING_NOTES/4305-init-sequence-spills-20261226.md) removes two stack guards from `replacePlayerSequence`. Three remain. 92,117 guard rows remain across 1,226 functions. Direct matches remain at 4,693 of 5,919 (79.29%), including 433 of 492 Init functions (88.01%). All linked C functions and the complete US ROM match retail.
