@@ -540,4 +540,8 @@
 
 #define func_151D42E8 submitDirectedImpact
 
+#define func_151D40D4 submitPairedImpacts
+#define func_150D942C clipAndFadeMotionTrail
+#define func_1502178C applyActorGroupChannels
+
 #endif

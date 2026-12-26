@@ -48226,12 +48226,11 @@ generated_49D30,func_1502178C,0x45c,0x444CF800,0x4442F800,-,-,"Normalize proved 
 generated_49D30,func_1502178C,0x464,0x318C0078,0x30420078,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x468,0x15800005,0x14400005,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x470,0x440C9000,0x44022000,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
-generated_49D30,func_1502178C,0x474,0x3C018000,0x3C010000,-,R_MIPS_HI16:D_7FFFC000,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x47c,0x01816025,0x00411025,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x484,0x240CFFFF,0x2402FFFF,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x488,0x440C9000,0x44022000,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x490,0x0580FFFB,0x0440FFFB,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
-generated_49D30,func_1502178C,0x498,0x2582C000,0x244C0000,-,R_MIPS_LO16:D_7FFFC000,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
+generated_49D30,func_1502178C,0x498,0x2582C000,0x244CC000,-,-,Use retail register order for the signed quarter-turn adjustment,,,false
 generated_49D30,func_1502178C,0x49c,0xA6020078,0xA60C0078,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x4a0,0xA602007A,0xA60C007A,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
 generated_49D30,func_1502178C,0x4a4,0xA6020076,0xA60C0076,-,-,"Normalize proved actor-channel scheduling, closed private captures and retail literal bindings",,,false
@@ -87077,8 +87076,6 @@ generated_90840,func_150641D8,0x88,0xAFB90010,0x240303E7,-,-,Schedule target sea
 generated_90840,func_150641D8,0x90,0x240700FE,0xAFB90010,-,-,Schedule target search constants before clip checks and preserve early return destination,,,false
 generated_200930,func_151D40D4,0x44,0x3C014F00,0x8FA50054,-,-,Schedule direction reload before conversion constant,,,false
 generated_200930,func_151D40D4,0x4C,0x8FA50054,0x3C014F00,-,-,Schedule conversion constant after angle scaling,,,false
-generated_200930,func_151D40D4,0xA4,0x3C018000,0x3C010000,-,R_MIPS_HI16:D_7FFFC000,Preserve assembly binding for conversion mask literal,,,false
-generated_200930,func_151D40D4,0xDC,0x25E2C000,0x25E20000,-,R_MIPS_LO16:D_7FFFC000,Preserve assembly binding for quarter turn literal,,,false
 generated_200930,func_151D5A18,0x048,0x11C0000D,0x11C0000E,-,-,Preserve matrix and fallback branch destinations,,,false
 generated_200930,func_151D5A18,0x04C,0x27A40044,0x3C010000,-,R_MIPS_HI16:D_800AB244,Schedule independent matrix arguments and threshold loads,,,false
 generated_200930,func_151D5A18,0x068,0x27A50040,0x27A40044,-,-,Schedule independent matrix arguments and threshold loads,,,false
@@ -90118,8 +90115,6 @@ generated_105FC0,func_150D942C,0x384,0x5581006F,0x55810070,-,-,Normalize trail c
 generated_105FC0,func_150D942C,0x38C,0x1000006C,0xAE200218,-,-,Schedule contact branch and position address,,,false
 generated_105FC0,func_150D942C,0x390,0xAE200218,0x1000006D,-,-,Schedule contact branch and position address,0x27B800F0,-,false
 generated_105FC0,func_150D942C,0x400,0x460AC083,0x460AB083,-,-,Normalize trail length and limit floating register allocation,,,false
-generated_105FC0,func_150D942C,0x504,0x3C018000,0x3C010000,-,R_MIPS_HI16:D_7FFFC000,Bind retail heading conversion immediate,,,false
-generated_105FC0,func_150D942C,0x52C,0x25A6C000,0x25A60000,-,R_MIPS_LO16:D_7FFFC000,Bind retail heading conversion immediate,,,false
 generated_105FC0,func_150D942C,0x554,0x460AB581,0x460AA501,-,-,Normalize trail length and limit floating register allocation,,,false
 generated_105FC0,func_150D942C,0x578,0x4606B580,0x4606A500,-,-,Normalize trail length and limit floating register allocation,,,false
 generated_105FC0,func_150D942C,0x5B4,0x820C002D,0x02408825,-,-,Schedule ring cursor and head test,,,false

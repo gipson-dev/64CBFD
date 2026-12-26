@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game heading constants - 2026-12-26
+
+[Note 4299](WORKING_NOTES/4299-game-heading-literals-20261226.md) removes five guards and simplifies one register adjustment across three Game functions. The remaining 1,230 guarded functions use 92,159 rows. Direct matches hold at 4,689 of 5,919 (79.22%). All linked C functions and the complete US ROM match retail.
+
 ## Game impact heading - 2026-12-26
 
 [Note 4298](WORKING_NOTES/4298-game-impact-heading-direct-20261226.md) removes two unnecessary relocation guards from `submitDirectedImpact`. Direct matches reach 4,689 of 5,919 (79.22%), including 4,077 of 5,246 Game functions (77.72%). All linked C functions and the complete US ROM match retail.
