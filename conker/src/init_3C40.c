@@ -344,10 +344,13 @@ void func_10004308(void) {
     osSetIntMask(mask);
 }
 
-void func_100043B4(s32 *arg0, u32 arg1) {
-    OSIntMask mask = osSetIntMask(1);
+void func_100043B4(s32 *payload, u32 tag) {
+    OSIntMask mask;
+    struct54 *block = (struct54 *)((u8 *)payload - 0xC);
 
-    arg0[-1] = (arg0[-1] & 0xFFFFFF) | (arg1 << 24);
+    /* Replace the tag while preserving the low 24 bits of the block size. */
+    mask = osSetIntMask(1);
+    block->unk8 = (block->unk8 & 0xFFFFFF) | (tag << 24);
     osSetIntMask(mask);
 }
 

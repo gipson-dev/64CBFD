@@ -1,5 +1,9 @@
 # Working Notes
 
+## Byte sine, route lookup and heap tag - 2026-12-26
+
+[Note 4219](WORKING_NOTES/4219-sine-route-heap-20261226.md) removes 19 word guards across two Game functions and one Init function. Game reaches 3,968 direct matches and Init reaches 427. The total is 4,568 of 5,919 (77.18%), leaving 168 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Attachment emitter initialization - 2026-12-26
 
 [Note 4218](WORKING_NOTES/4218-attachment-emitter-init-20261226.md) removes 12 word guards from `initializeAttachmentEmitter`. Game reaches 3,966 direct matches. The total is 4,565 of 5,919 (77.12%), leaving 171 to reach 80%. All linked C functions and the full US ROM match retail.

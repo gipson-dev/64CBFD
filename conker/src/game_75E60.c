@@ -23,8 +23,11 @@ f32 func_150489B0(u8 arg0) {
     return ret;
 }
 
-f32 func_15048A40(u8 arg0) {
-    return func_150489B0((arg0 - 0x40) & 0xFF);
+f32 func_15048A40(u8 angle) {
+    /* A quarter turn back maps sine to the byte-angle cosine table. */
+    s32 phase = angle - 0x40;
+
+    return func_150489B0((u8)phase);
 }
 
 f32 func_15048A70(f32 arg0, f32 arg1) {

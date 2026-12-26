@@ -504,17 +504,16 @@ s32 func_15086CBC(s32 arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     return 1;
 }
 
-s32 func_15086D48(s32 arg0) {
-    s32 temp_v0 = *(s16 *) &D_80087290;
-    s32 i = 0;
+s32 func_15086D48(s32 key) {
+    s32 count = D_80087290;
+    u32 index = 0;
 
-    if (temp_v0 > 0) {
-        do {
-            if (arg0 == D_800D2350[(i * 0x10) + 7]) {
-                return i;
-            }
-            i += 1;
-        } while (i < temp_v0);
+    /* Keep the count signed so an empty or disabled table is never read. */
+    while ((s32)index < count) {
+        if (key == D_800D2350[index * 0x10 + 7]) {
+            return index;
+        }
+        index++;
     }
     return 0xFF;
 }
