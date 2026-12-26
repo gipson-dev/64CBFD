@@ -1,5 +1,9 @@
 # Working Notes
 
+## Vector normalization - 2026-12-26
+
+[Note 4272](WORKING_NOTES/4272-vector-normalization-20261226.md) removes three stack frame guards from the Game vector normalizer. Game reaches 4,038 of 5,246 direct matches (76.97%) and the total reaches 4,644 of 5,919 (78.46%). Another 92 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Ring point particle - 2026-12-26
 
 [Note 4271](WORKING_NOTES/4271-ring-point-particle-20261226.md) removes the last guard from the Game ring particle callback. Game reaches 4,037 of 5,246 direct matches (76.95%) and the total reaches 4,643 of 5,919 (78.44%). Another 93 reach 80%. All linked C functions and the complete US ROM match retail.

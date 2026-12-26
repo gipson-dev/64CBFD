@@ -470,4 +470,6 @@
 
 #define func_150C99B4 emitRingPointParticle
 
+#define func_15145128 normalizeVectorWithLengths
+
 #endif

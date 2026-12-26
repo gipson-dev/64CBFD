@@ -9143,9 +9143,6 @@ generated_10CCD0,func_150DF820,0x04C,0xAC990084,0xAC8D0084,-,-,Normalize actor w
 generated_10CCD0,func_150DF820,0x050,0xAC820084,0xAC8F0084,-,-,Normalize actor water-state flag transition register allocation,,,false
 generated_10CCD0,func_150DF820,0x06C,0x240B0003,0x24180003,-,-,Normalize actor water-state flag transition register allocation,,,false
 generated_10CCD0,func_150DF820,0x084,0xA48B01B4,0xA49801B4,-,-,Normalize actor water-state flag transition register allocation,,,false
-game_16EE20,func_15145128,0x000,0x27BDFFF0,0x27BDFFF8,-,-,Use retail eight-byte vector-normalizer leaf frame,,,false
-game_16EE20,func_15145128,0x00C,0x27A7000C,0x27A70000,-,-,Address fallback reciprocal at retail stack offset zero,,,false
-game_16EE20,func_15145128,0x0C4,0x27BD0010,0x27BD0008,-,-,Restore retail eight-byte vector-normalizer leaf frame,,,false
 game_1944C0,func_15168E54,0x38,0x02203025,0x02201825,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
 game_1944C0,func_15168E54,0x44,0x82230000,0x82220000,-,-,Normalize closed attachment cursor-opcode register allocation,,,false
 game_1944C0,func_15168E54,0x50,0x10740006,0x12820006,-,-,Normalize closed attachment register allocation and equality operand order,,,false

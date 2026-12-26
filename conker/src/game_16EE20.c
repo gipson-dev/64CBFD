@@ -1462,28 +1462,30 @@ void func_151450B4(struct17 *arg0, struct17 *arg1, struct17 *arg2) {
     arg2->unk8 = arg0->unk0 * arg1->unk4 - arg0->unk4 * arg1->unk0;
 }
 
-s32 func_15145128(struct17 *arg0, struct17 *arg1, f32 *arg2, f32 *arg3) {
-    f32 local;
-    f32 len;
+/* Supports in-place normalization. A zero vector leaves all outputs untouched. */
+s32 func_15145128(struct17 *input, struct17 *output, f32 *length, f32 *inverseLength) {
+    f32 squaredLength;
+    f32 localInverse;
 
-    if (arg3 == NULL) {
-        arg3 = &local;
+    if (inverseLength == NULL) {
+        inverseLength = &localInverse;
     }
 
-    len = (arg0->unk0 * arg0->unk0) + (arg0->unk4 * arg0->unk4) + (arg0->unk8 * arg0->unk8);
-    if (len == 0.0f) {
+    squaredLength = input->unk0 * input->unk0 + input->unk4 * input->unk4 + input->unk8 * input->unk8;
+    if (squaredLength == 0.0f) {
         return 0;
     }
 
-    if (arg2 != NULL) {
-        *arg3 = 1.0f / (*arg2 = sqrtf(len));
+    if (length != NULL) {
+        *length = sqrtf(squaredLength);
+        *inverseLength = 1.0f / *length;
     } else {
-        *arg3 = 1.0f / sqrtf(len);
+        *inverseLength = 1.0f / sqrtf(squaredLength);
     }
 
-    arg1->unk0 = *arg3 * arg0->unk0;
-    arg1->unk4 = *arg3 * arg0->unk4;
-    arg1->unk8 = *arg3 * arg0->unk8;
+    output->unk0 = *inverseLength * input->unk0;
+    output->unk4 = *inverseLength * input->unk4;
+    output->unk8 = *inverseLength * input->unk8;
     return 1;
 }
 /* Note 1083: eight-argument forwarding with live sign/threshold acceptance. */
