@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game variadic resource table loops - 2026-12-26
+
+[Note 4326](WORKING_NOTES/4326-game-variadic-table-loops-direct-20261226.md) recovers the variadic resource table loops directly from C and removes four guards. Direct matches reach 4,710 of 5,919 (79.57%), including 4,098 of 5,246 Game functions (78.12%). All linked C functions and the complete US ROM match retail.
+
 ## Game random duration selector - 2026-12-26
 
 [Note 4325](WORKING_NOTES/4325-game-random-duration-direct-20261226.md) recovers the random duration selector directly from C and removes six guards. Direct matches reach 4,708 of 5,919 (79.54%), including 4,096 of 5,246 Game functions (78.08%). All linked C functions and the complete US ROM match retail.

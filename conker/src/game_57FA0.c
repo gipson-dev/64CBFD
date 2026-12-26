@@ -118,12 +118,11 @@ u32 func_1502B020(u32 *size, u32 depth, ...) {
     descriptor = 1;
     base = (u32)D_AB1950;
     va_start(path, depth);
-    while (depth != 0) {
+    for (; depth != 0; depth--) {
         component = va_arg(path, s32);
         if (descriptor != 0) {
             base += func_1502AC88(base, component, &descriptor);
         }
-        depth--;
         descriptor &= 0x0FFFFFFF;
     }
     if (size != NULL) {
@@ -147,12 +146,11 @@ u32 *func_1502B110(u32 base, u32 count, void *buffer, u32 depth, ...) {
         base = (u32)D_AB1950;
     }
     va_start(path, depth);
-    while (depth >= 2) {
+    for (; depth >= 2; depth--) {
         component = va_arg(path, s32);
         if (descriptor != 0) {
             base += func_1502AC88(base, component, &descriptor);
         }
-        depth--;
         descriptor &= 0x0FFFFFFF;
     }
     component = va_arg(path, s32);
