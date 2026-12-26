@@ -87944,12 +87944,7 @@ generated_100810,func_150D4D58,0x198,0x4481D000,0x2652000A,-,-,Preserve trail sp
 generated_100810,func_150D4D58,0x19C,0x2652000A,0xA7AF00BA,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x1A0,0xAFB900F0,0xAFAE00F0,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x1A4,0xA7AB00BA,0xA3A000F8,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
-generated_100810,func_150D4D58,0x1A8,0xA3A000F8,0xA3AA00FB,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
-generated_100810,func_150D4D58,0x1AC,0xA3AA00FB,0xA3A800FC,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
-generated_100810,func_150D4D58,0x1B0,0xA3A800FC,0xA3A000FD,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
-generated_100810,func_150D4D58,0x1B4,0xA3A000FD,0xAFA000F4,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
-generated_100810,func_150D4D58,0x1B8,0xAFA000F4,0xA3A900FE,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
-generated_100810,func_150D4D58,0x1BC,0xA3A900FE,0x26D60000,-,R_MIPS_LO16:D_800A09C0,Preserve trail spray initialization schedule and temporary register allocation,,,false
+generated_100810,func_150D4D58,0x1BC,0xA3A000F8,0x26D60000,-,R_MIPS_LO16:D_800A09C0,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x1C0,0x000EA403,0x000BA403,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x1C4,0x26D60000,0xC4360000,R_MIPS_LO16:D_800A09C0,R_MIPS_LO16:D_800A0A20,Preserve trail spray initialization schedule and temporary register allocation,,,false
 generated_100810,func_150D4D58,0x1EC,0x304B0003,0x30480003,-,-,Preserve trail spray initialization schedule and temporary register allocation,,,false

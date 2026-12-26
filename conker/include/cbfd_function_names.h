@@ -588,6 +588,7 @@
 #define func_150C2C00 emitMotionGatedEffects
 #define func_150C29F0 emitRadialEffectAndResetTimer
 #define func_150C1F60 emitOpeningSpray
+#define func_150D4D58 emitStateZeroTrailSpray
 
 #define func_15196438 createActorPresetEffect
 

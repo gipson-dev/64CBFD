@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game trail spray - 2026-12-26
+
+[Note 4348](WORKING_NOTES/4348-game-trail-spray-guard-reduction-20261226.md) reduces emitStateZeroTrailSpray from 67 guards to 62. Direct matches remain at 4,728 of 5,919 (79.88%), including 4,114 of 5,246 Game functions (78.42%). All linked C functions and the complete US ROM match retail.
+
 ## Game opening spray - 2026-12-26
 
 [Note 4347](WORKING_NOTES/4347-game-opening-spray-guard-reduction-20261226.md) reduces emitOpeningSpray from 46 guards to 38. Direct matches remain at 4,728 of 5,919 (79.88%), including 4,114 of 5,246 Game functions (78.42%). All linked C functions and the complete US ROM match retail.

@@ -750,12 +750,12 @@ void func_150D4D58(struct17 *position, f32 *motion, f32 heading, u8 slot, s32 co
     packet.value62 = -1;
     packet.renderFlags = 0x4C207;
     packet.value22 = 1;
-    packet.value60 = 0;
     packet.value63 = -1;
     packet.value64 = -1;
     packet.value65 = 0;
     packet.zero5C = 0;
     packet.value66 = 255;
+    packet.value60 = 0;
     /* Truncate to a signed 16-bit turn before taking its high byte. */
     baseAngle = (s16)(((s16)(s32)(heading * D_800A0A18) >> 8) + 64);
     spread = D_800A0A20;
