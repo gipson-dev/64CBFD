@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game pending views - 2026-12-26
+
+[Note 4364](WORKING_NOTES/4364-game-pending-views-direct-20261226.md) removes all three guards from applyPendingViewSettings. Direct matches reach 4,739 of 5,919 (80.06%), including 4,124 of 5,246 Game functions (78.61%). All linked C functions and the complete US ROM match retail.
+
 ## Game group channels - 2026-12-26
 
 [Note 4363](WORKING_NOTES/4363-game-group-channels-direct-20261226.md) removes all five guards from normalizeGroupActorChannels. Direct matches reach 4,738 of 5,919 (80.05%), including 4,123 of 5,246 Game functions (78.59%). All linked C functions and the complete US ROM match retail.

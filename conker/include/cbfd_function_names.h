@@ -634,4 +634,6 @@
 
 #define func_1501E73C normalizeGroupActorChannels
 
+#define func_1510B3B0 applyPendingViewSettings
+
 #endif

@@ -96,19 +96,15 @@ void func_1510B32C(s32 index, f32 offsetX, f32 offsetY, f32 scale) {
 
 /* Apply pending view settings and mark each submitted row consumed. */
 void func_1510B3B0(void) {
-    f32 *pending;
     s32 index;
 
-    index = 0;
-    if (D_80082FA0 >= 0) {
-        pending = D_800D9AC0[0];
-        do {
-            if (pending[0] != -1.0f) {
-                func_1510B128(index, pending[1], pending[2], pending[0], 0.0f);
-                pending[0] = -1.0f;
-            }
-            pending += 3;
-        } while (++index <= D_80082FA0);
+    /* Recheck the last view after setup and consume only the scale field. */
+    for (index = 0; index <= D_80082FA0; index++) {
+        if (D_800D9AC0[index][0] != -1.0f) {
+            func_1510B128(index, D_800D9AC0[index][1], D_800D9AC0[index][2],
+                          D_800D9AC0[index][0], 0.0f);
+            D_800D9AC0[index][0] = -1.0f;
+        }
     }
     D_800D9AF0 = 0;
 }
