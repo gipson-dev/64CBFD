@@ -412,4 +412,6 @@
 
 #define func_150C3230 updateBombLifecycle
 
+#define func_150DCEA0 updateEffectTrail
+
 #endif

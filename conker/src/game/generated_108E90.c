@@ -728,8 +728,12 @@ s32 func_150DCEA0(EffectActorDCEA0 *actor) {
     p->phaseZ += ((u32)func_150ADA20() % (p->phaseRangeZ + 1)) * D_800BE9E4;
     p->pointCredit += p->pointRate * D_800BE9A4;
     if (p->pointCredit > D_800A0CF4) {
-        inverse = 1.0f / p->pointCredit;
-        delta = D_800BE9A4;
+        /* This scope keeps IDO's frame delta load after the reciprocal. */
+        {
+            extern f32 D_800BE9A4;
+            inverse = 1.0f / p->pointCredit;
+            delta = D_800BE9A4;
+        }
         interval = delta * inverse;
         elapsed = delta;
         x = p->originX;

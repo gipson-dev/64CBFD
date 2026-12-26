@@ -66188,10 +66188,6 @@ generated_108E90,func_150DBD70,0x670,0xE7AA0114,0x240F0002,-,-,Schedule independ
 generated_108E90,func_150DBD70,0x674,0xC42A00AC,0x24180009,R_MIPS_LO16:.rodata,-,Schedule independent effect constants and packet stores,,,false
 generated_108E90,func_150DBD70,0x750,0x10000003,0xE7AA014C,-,-,Move final effect store before the shared setup branch,,,false
 generated_108E90,func_150DBD70,0x754,0xE7AA014C,0x10000004,-,-,Schedule the shared type 5 load in the branch delay slot,0x24190005,,false
-generated_108E90,func_150DCEA0,0x0F8,0x4500015E,0x45000160,-,-,Retarget the emission threshold branch across the frame-time schedule,,,false
-generated_108E90,func_150DCEA0,0x104,0xC47E0000,0x00000000,-,-,Leave the retail mtc1 delay before the reciprocal,,,false
-generated_108E90,func_150DCEA0,0x108,0x4602E503,0x4602E503,-,-,Load the frame delta into f0 after the reciprocal,0xC4600000,,false
-generated_108E90,func_150DCEA0,0x10C,0x4614F102,0x46140102,-,-,Multiply with f0 and retain the elapsed time in f30,0x46000786,,false
 generated_142560,func_1511A838,0x040,0x8E630080,0x8E620080,-,-,Normalize ripple state registers and response loop delay slot scheduling,,,false
 generated_142560,func_1511A838,0x054,0x146000AA,0x144000AA,-,-,Normalize ripple state registers and response loop delay slot scheduling,,,false
 generated_142560,func_1511A838,0x2FC,0x8E630080,0x8E620080,-,-,Normalize ripple state registers and response loop delay slot scheduling,,,false

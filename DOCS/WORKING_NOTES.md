@@ -1,5 +1,9 @@
 # Working Notes
 
+## Trail emission - 2026-12-26
+
+[Note 4252](WORKING_NOTES/4252-trail-emission-20261226.md) removes four Game guards from the trail emitter and restores two missing compiler instructions. Game reaches 4,004 direct matches. The total is 4,606 of 5,919 (77.82%), leaving 130 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Bomb animation - 2026-12-26
 
 [Note 4251](WORKING_NOTES/4251-bomb-animation-20261226.md) removes three Game guards from the bomb animation selection. Game reaches 4,003 direct matches. The total is 4,605 of 5,919 (77.80%), leaving 131 to reach 80%. All linked C functions and the full US ROM match retail.
