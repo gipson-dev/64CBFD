@@ -1,5 +1,9 @@
 # Update Log
 
+## Radial effect packet - 2026-12-26
+
+[Note 4226](WORKING_NOTES/4226-radial-packet-20261226.md) removes the 11 guards from the radial effect callback. Game reaches 3,975 direct matches. The total is 4,577 of 5,919 (77.33%), leaving 159 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Debugger format parser - 2026-12-26
 
 [Note 4225](WORKING_NOTES/4225-debugger-format-20261226.md) removes all 14 guards from the Debugger formatter. Debugger reaches 174 of 181 direct matches (96.13%). The total is 4,576 of 5,919 (77.31%), leaving 160 to reach 80%. All linked C functions and the full US ROM match retail.

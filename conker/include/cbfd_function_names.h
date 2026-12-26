@@ -357,4 +357,6 @@
 
 #define func_16001BB4 formatDebuggerText
 
+#define func_151470FC submitRadialEffectPacket
+
 #endif

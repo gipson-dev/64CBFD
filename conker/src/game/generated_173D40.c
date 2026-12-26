@@ -262,9 +262,17 @@ void func_15143794(s16, s16, f32, EffectPoint173D40 *);
 void *func_15130374(void *, u8, s32, u8, s32);
 void *memcpy(void *, const void *, size_t);
 
+/* The O32 callback reloads the signed low half of the angle word.
+ * Native builds must agree with the byte argument in RadialCallback176A00. */
+#if defined(__sgi) && !defined(__GNUC__)
+typedef s16 RadialAngle173D40;
+#else
+typedef u8 RadialAngle173D40;
+#endif
+
 /* Submit a randomized radial effect descriptor. */
 s32 func_151470FC(s32 kind, s16 index, f32 x, f32 y, f32 z,
-                    f32 unused5, f32 unused6, f32 unused7, u8 angle, u8 unused9,
+                    f32 unused5, f32 unused6, f32 unused7, RadialAngle173D40 angle, u8 unused9,
                     f32 unused10, s32 unused11, f32 unused12, s32 unused13, u8 slot) {
     RadialPacket173D40 packet;
     f32 sample;
@@ -290,10 +298,10 @@ s32 func_151470FC(s32 kind, s16 index, f32 x, f32 y, f32 z,
     packet.field60 = 3;
     packet.field61 = 3;
     sample = func_150ADA68();
+    packet.field28 = packet.field2C = sample * 95.0f + 101.0f;
     packet.position[0] = x;
     packet.position[1] = y;
     packet.position[2] = z;
-    packet.field28 = packet.field2C = sample * 95.0f + 101.0f;
     random = func_150ADA20();
     sample = func_150ADA68();
     func_15143794(angle, (s16)(random % 11U - 11), (sample * 396.0f + 202.0f) * D_800A5730, &packet.direction);

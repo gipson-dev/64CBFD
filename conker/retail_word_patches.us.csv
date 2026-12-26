@@ -27470,17 +27470,6 @@ generated_1B1600,func_15187D6C,0x24,0x3C010000,0xAFBF002C,R_MIPS_HI16:D_8008D578
 generated_1B1600,func_15187D6C,0x28,0xC4200000,0xF7B60020,R_MIPS_LO16:D_8008D578,-,Normalize rotation-matrix prologue schedule and temporary stack slot,,,false
 generated_1B1600,func_15187D6C,0x88,0xE7A00038,0xE7A0003C,-,-,Normalize rotation-matrix prologue schedule and temporary stack slot,,,false
 generated_1B1600,func_15187D6C,0xA8,0xC7A20038,0xC7A2003C,-,-,Normalize rotation-matrix prologue schedule and temporary stack slot,,,false
-generated_173D40,func_151470FC,0xC0,0x44815000,0x44812000,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xC8,0x44819000,0x44814000,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xCC,0x460A0402,0x46040182,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xD0,0xC7A400A8,0xC7AA00A8,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xD4,0xC7A600AC,0xC7B000AC,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xD8,0xC7A800B0,0xC7B200B0,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xDC,0xE7A40060,0xE7AA0060,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xE0,0xE7A60064,0xE7B00064,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xE4,0xE7A80068,0xE7B20068,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0xE8,0x46128080,0x46083080,-,-,Normalize closed floating-register allocation cycle,,,false
-generated_173D40,func_151470FC,0x108,0x93A400C3,0x87A400C2,-,-,Preserve retail signed-halfword argument load,,,false
 generated_49D30,func_1501DF04,0xf4,0x24420000,0x24630000,R_MIPS_LO16:D_800CC2D0,R_MIPS_LO16:D_800D121C,Normalize independent actor range address setup order,,,false
 generated_49D30,func_1501DF04,0xf8,0x24630000,0x24420000,R_MIPS_LO16:D_800D121C,R_MIPS_LO16:D_800CC2D0,Normalize independent actor range address setup order,,,false
 generated_1F3780,func_151C7038,0x24,0x10000047,0x10000049,-,-,Normalize effect intensity branch displacement,,,false
