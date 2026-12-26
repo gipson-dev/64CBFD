@@ -555,4 +555,6 @@
 
 #define func_16000B14 runDebuggerLoop
 
+#define func_10008CE8 replacePlayerSequence
+
 #endif

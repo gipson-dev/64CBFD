@@ -328,25 +328,28 @@ void func_10008C6C(u8 idx, u8 arg1) {
 
 s32 func_10008CE8(u8 idx, s32 sequence) {
     s32 source;
-    u32 i;
+    u16 *currentSequence;
+    u32 polls;
 
-    i = 0;
+    currentSequence = &D_8003CA3C[idx];
+    polls = 0;
     func_10018C60(D_8003C900[idx]);
-    while ((n_alCSPGetState(D_8003C900[idx]) != 0) && (i < 2000000)) {
-        i++;
+    while ((n_alCSPGetState(D_8003C900[idx]) != 0) && (polls < 2000000)) {
+        polls++;
     }
 
-    if (i >= 2000000) {
+    if (polls >= 2000000) {
         func_10018C60(D_8003C900[idx]);
         while ((n_alCSPGetState(D_8003C900[idx]) != 0) &&
-               (i < 4000000)) {
-            i++;
+               (polls < 4000000)) {
+            polls++;
         }
     }
 
-    if (sequence != D_8003CA3C[idx]) {
+    /* Publish the new ID only after the replacement buffer has been filled. */
+    if (sequence != *currentSequence) {
         if (D_8003CA48[idx] != NULL) {
-            func_10004074((s32)D_8003CA48[idx]);
+            func_10004074((void *)(u32)D_8003CA48[idx]);
             D_8003CA48[idx] = NULL;
         }
 
@@ -358,7 +361,7 @@ s32 func_10008CE8(u8 idx, s32 sequence) {
         }
         func_10004514(source, D_8003CA48[idx],
                       ALIGN16(D_8003C910[sequence]), 1);
-        D_8003CA3C[idx] = sequence;
+        *currentSequence = sequence;
     }
 
     n_alCSeqNew(&D_8003CA58[idx], D_8003CA48[idx]);

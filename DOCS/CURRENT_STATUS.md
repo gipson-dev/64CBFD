@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Init sequence replacement - 2026-12-26
+
+[Note 4305](WORKING_NOTES/4305-init-sequence-spills-20261226.md) removes two stack guards from `replacePlayerSequence`. Three remain. 92,117 guard rows remain across 1,226 functions. Direct matches remain at 4,693 of 5,919 (79.29%), including 433 of 492 Init functions (88.01%). All linked C functions and the complete US ROM match retail.
+
 ## Debugger main loop frame - 2026-12-26
 
 [Note 4304](WORKING_NOTES/4304-debugger-loop-frame-20261226.md) recovers the 80-byte frame in `runDebuggerLoop` and removes seven guards. 92,119 guard rows remain across 1,226 functions. Direct matches remain at 4,693 of 5,919 (79.29%), including 179 of 181 Debugger functions (98.90%). All linked C functions and the complete US ROM match retail.
