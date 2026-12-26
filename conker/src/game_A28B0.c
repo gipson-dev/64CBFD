@@ -9,7 +9,7 @@ void func_1507602C();
 void func_15076768(void);
 void func_15077508(void);
 void func_15077F64(void);
-void func_150793D8();
+void func_150793D8(void);
 void func_15079FBC();
 void func_1507B974(void);
 s32 func_1507BB28();
@@ -1345,16 +1345,21 @@ void func_150793D8(void) {
     f32 dx;
     f32 dz;
     f32 unused;
+    const struct127 *player;
+    u16 yaw;
     s16 x;
     s16 z;
 
-    x = D_800CC2D0->x_position;
-    z = D_800CC2D0->z_position;
+    player = D_800CC2D0;
+    x = player->x_position;
+    z = player->z_position;
     if (x < -1180 || x > 1180 || z < -1180 || z > 1180) {
         x = 0;
         z = 0;
     }
-    func_1505A184(func_150ADA20(), 550.0f, 0.0f, &dx, &dz, &unused);
+
+    yaw = func_150ADA20();
+    func_1505A184(yaw, 550.0f, 0.0f, &dx, &dz, &unused);
     x = x + dx;
     z = z + dz;
     if (x < -1200) x = -1200;

@@ -321,4 +321,6 @@
 
 #define func_151AB1C4 handleActorGroundEffect
 
+#define func_150793D8 chooseRandomPathNode
+
 #endif

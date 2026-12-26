@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Random path node selection - 2026-12-25
+
+[Note 4210](WORKING_NOTES/4210-random-path-node-20261225.md) removes five word guards from `chooseRandomPathNode`. Game reaches 3,958 direct matches. The total is 4,557 of 5,919 (76.99%), leaving 179 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Actor ground effect callback - 2026-12-25
 
 [Note 4209](WORKING_NOTES/4209-actor-ground-effect-20261225.md) removes nine word guards from `handleActorGroundEffect`. Game reaches 3,957 direct matches. The total is 4,556 of 5,919 (76.97%), leaving 180 to reach 80%. All linked C functions and the full US ROM match retail.
