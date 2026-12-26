@@ -404,4 +404,6 @@
 
 #define func_15034EB4 adjustScaledRecordValues
 
+#define func_15159084 checkActorHeightClass
+
 #endif

@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor height test - 2026-12-26
+
+[Note 4248](WORKING_NOTES/4248-actor-height-test-20261226.md) removes the floating comparison guard from the Game height test using the existing actor type. Game reaches 4,000 direct matches. The total is 4,602 of 5,919 (77.75%), leaving 134 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Scaled record adjustment - 2026-12-26
 
 [Note 4247](WORKING_NOTES/4247-scaled-record-adjustment-20261226.md) removes the multiply guard from the Game record adjustment using the existing actor type. Game reaches 3,999 direct matches. The total is 4,601 of 5,919 (77.73%), leaving 135 to reach 80%. All linked C functions and the full US ROM match retail.

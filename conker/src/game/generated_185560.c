@@ -564,19 +564,19 @@ void func_15158FA4(u8 *selection, u8 *event, u8 opcode) {
     }
 }
 
-s32 func_15159084(u8 *arg0, u8 arg1) {
-    s32 flags = *(s32 *)(arg0 + 0x184) & 0x1F;
-    f32 height;
+/* Classes 2 and 3 skip this test. The reference height passes immediately
+ * when neither flag in mask 0x0A is set. */
+s32 func_15159084(u8 *owner, u8 classification) {
+    struct127 *actor = (struct127 *)owner;
+    s32 flags = actor->unk184 & 0x1F;
     s32 result;
 
-    if ((arg1 == 2) || (arg1 == 3)) {
+    if (classification == 2 || classification == 3) {
         result = 0;
     } else {
-        if ((D_800A63A0 == (height = *(f32 *)(arg0 + 0x118))) &&
-            ((flags & 0xA) == 0)) {
+        if (actor->unk118 == D_800A63A0 && (flags & 0xA) == 0) {
             result = 1;
-        } else if ((height < *(f32 *)(arg0 + 0x18)) ||
-                   (*(u8 *)(arg0 + 0x137) != 0)) {
+        } else if (actor->unk118 < actor->y_position || actor->unk137 != 0) {
             result = 1;
         } else {
             result = 0;
