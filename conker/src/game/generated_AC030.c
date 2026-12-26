@@ -398,8 +398,10 @@ void func_1507F640(void) {
     /* Retail repeats the halfword access after clearing the low three bits. */
     PLAYER_HALFWORD(D_800D154C, 760) |= 0;
     if (PLAYER_EXTRA[23]) {
+        enum { ALTERNATE_ANIMATION = 77 };
+
         if (func_150ADA20() & 3) {
-            alternateAnimation = 77;
+            alternateAnimation = ALTERNATE_ANIMATION;
         }
         PLAY_PLAYER_ANIMATION(alternateAnimation, 1.0f, 4.0f);
         return;

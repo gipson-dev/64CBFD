@@ -1,5 +1,9 @@
 # Update Log
 
+## Linked effects and player switches - 2026-12-26
+
+[Note 4258](WORKING_NOTES/4258-linked-effects-and-player-switches-20261226.md) removes 125 guards from three Game routines. Game reaches 4,018 of 5,246 direct matches (76.59%) and the total reaches 4,624 of 5,919 (78.12%). Another 112 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Trail, companion and sound parameter - 2026-12-26
 
 [Note 4257](WORKING_NOTES/4257-trail-companion-and-sound-parameter-20261226.md) removes 58 Game guards and 22 Init guards. Direct matches reach 4,015 of 5,246 in Game (76.53%), 431 of 492 in Init (87.60%) and 4,621 of 5,919 overall (78.07%). Another 115 reach 80%. All linked C functions and the complete US ROM match retail.

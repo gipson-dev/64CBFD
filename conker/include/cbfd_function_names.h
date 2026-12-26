@@ -434,4 +434,8 @@
 #define func_151DC6A0 emitCompanionBand
 #define func_1000F85C setSoundParameter
 
+#define func_1501175C createLinkedActorEffects
+#define func_1507F640 selectPlayerAnimation
+#define func_15085710 updatePlayerStatusField
+
 #endif

@@ -342,7 +342,9 @@ void func_15085710(s16 slot, s16 field, s32 value) {
             break;
         case 10:
             if (!D_800BE616 || !D_800E0C20) {
-                status = (StatusFieldsB21B0 *)((u32)&D_800D2138 + (slot * 0x1C + 4));
+                enum { STATUS_STRIDE = sizeof(StatusRecordB21B0) };
+
+                status = (StatusFieldsB21B0 *)((u32)&D_800D2138 + (slot * STATUS_STRIDE + 4));
                 status->wordC = (s32)((u32)(s32)status->wordC + (u32)value);
             }
             break;

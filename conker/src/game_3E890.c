@@ -225,8 +225,12 @@ void func_1501175C(struct127 *actor, u8 channel, s32 context) {
     initial.other = NULL;
     parent = func_15149130(300, -1, 84, -1, 0, 52, (struct37 *)16, channel, context);
     if (parent != NULL) {
-        links = (Links3E890 *)((u8 *)parent + 40);
-        memcpy(links, &initial, 16);
+        {
+            enum { LINKS_OFFSET = 40 };
+
+            links = (Links3E890 *)((u8 *)parent + LINKS_OFFSET);
+            memcpy(links, &initial, 16);
+        }
         data.state = 0;
         data.scale = (actor->xz_scale + actor->y_scale) * 0.5f;
         data.actor = actor;
