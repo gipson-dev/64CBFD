@@ -4270,20 +4270,19 @@ extern u8 D_800BE9B4;
 
 /* Advance a cosine height phase, timed fall state, and integral height delta. */
 void func_1511F788(HeightPhaseState1511F788 *record) {
-    u8 resetPhase = D_800BE9B4;
-    HeightPhaseState1511F788 *active = record;
-    s32 threshold;
+    s32 product;
     f32 radians;
-    s16 previousHeight;
+    s32 threshold;
     s32 divisor = 60;
+    s16 previousHeight;
 
     previousHeight = (s32)((f32)record->height + record->offset);
     threshold = record->duration;
     /* The pinned N64 compiler keeps the low word of this signed product. */
-    threshold = threshold * divisor;
-    threshold /= divisor;
-    if (resetPhase != 0) {
-        active->phase = func_150ADA20() & 0xFFFF;
+    product = threshold * divisor;
+    threshold = product / divisor;
+    if (D_800BE9B4 != 0) {
+        record->phase = func_150ADA20() & 0xFFFF;
     }
     radians = (f32)(s32)record->phase * 0.0054931640625f;
     record->offset = cosf(radians) * 25.0f;

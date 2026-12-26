@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Height phase update - 2026-12-26
+
+[Note 4227](WORKING_NOTES/4227-height-phase-20261226.md) removes the 52 guards from the height phase callback. Game reaches 3,976 direct matches. The total is 4,578 of 5,919 (77.34%), leaving 158 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Radial effect packet - 2026-12-26
 
 [Note 4226](WORKING_NOTES/4226-radial-packet-20261226.md) removes the 11 guards from the radial effect callback. Game reaches 3,975 direct matches. The total is 4,577 of 5,919 (77.33%), leaving 159 to reach 80%. All linked C functions and the full US ROM match retail.

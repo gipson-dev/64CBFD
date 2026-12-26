@@ -359,4 +359,6 @@
 
 #define func_151470FC submitRadialEffectPacket
 
+#define func_1511F788 updateHeightPhase
+
 #endif
