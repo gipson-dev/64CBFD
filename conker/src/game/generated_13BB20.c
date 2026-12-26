@@ -397,33 +397,40 @@ f32 func_1510F648(f32 x, f32 y, f32 z) {
     }
 }
 
+#define SPATIAL_ABS_13BB20(value) ((value) < 0 ? (s32)(0u - (u32)(value)) : (value))
+
 /* Collect nearby leaf records while following signed relative record offsets. */
 s32 func_1510F720(s32 x, s32 z, s32 radius, u8 **output) {
-    u8 *node = D_800DBE48;
+    typedef struct {
+        u8 unused[4];
+        s16 nextOffset;
+        u16 extent;
+        s16 x, z;
+        s16 childOffset;
+    } SpatialNode;
+    SpatialNode *node = (SpatialNode *)D_800DBE48;
     s32 count = 0;
-    s32 dx, dz, limit, absX, absZ;
+    s32 limit, absX;
     s32 offset, child;
 
     while (node != NULL) {
-        dx = (s32)((u32)*(s16 *)(node + 8) - (u32)x);
-        absX = dx < 0 ? (s32)(0u - (u32)dx) : dx;
-        limit = (s32)((u32)radius + *(u16 *)(node + 6));
+        absX = SPATIAL_ABS_13BB20((s32)((u32)node->x - (u32)x));
+        limit = (s32)((u32)radius + node->extent);
         if (absX < limit &&
-            (dz = (s32)((u32)*(s16 *)(node + 10) - (u32)z),
-             absZ = dz < 0 ? (s32)(0u - (u32)dz) : dz,
-             absZ < limit)) {
-            child = *(s16 *)(node + 12);
+            SPATIAL_ABS_13BB20((s32)((u32)node->z - (u32)z)) < limit) {
+            child = node->childOffset;
             if (child != 0) {
                 offset = child;
             } else {
-                *output++ = node;
+                *output++ = (u8 *)node;
                 count++;
-                offset = *(s16 *)(node + 4);
+                /* The output store can change the next link. */
+                offset = node->nextOffset;
             }
         } else {
-            offset = *(s16 *)(node + 4);
+            offset = node->nextOffset;
         }
-        node = offset != 0 ? node + offset : NULL;
+        node = offset != 0 ? (SpatialNode *)((u8 *)node + offset) : NULL;
     }
     return count;
 }
@@ -525,8 +532,6 @@ void func_1510FC34(s32 view) {
 }
 
 /* Keep the N64's wrapping absolute difference, including INT_MIN. */
-#define SPATIAL_ABS_13BB20(value) ((value) < 0 ? (s32)(0u - (u32)(value)) : (value))
-
 /* Find the first containing leaf in the signed-relative spatial record chain. */
 u8 *func_1510FD20(s32 x, s32 z) {
     u8 *node = D_800DBE48;

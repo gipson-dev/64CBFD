@@ -375,4 +375,6 @@
 
 #define func_1517ABB0 expireCacheEntries
 
+#define func_1510F720 collectNearbySpatialLeaves
+
 #endif

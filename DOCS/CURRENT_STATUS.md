@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Spatial leaf collection - 2026-12-26
+
+[Note 4235](WORKING_NOTES/4235-spatial-leaves-20261226.md) removes the 21 guards from the spatial leaf collector. Game reaches 3,984 direct matches. The total is 4,586 of 5,919 (77.48%), leaving 150 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Cache expiry - 2026-12-26
 
 [Note 4234](WORKING_NOTES/4234-cache-expiry-20261226.md) removes the 16 guards from the Game cache sweep. Game reaches 3,983 direct matches. The total is 4,585 of 5,919 (77.46%), leaving 151 to reach 80%. All linked C functions and the full US ROM match retail.
