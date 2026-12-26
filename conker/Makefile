@@ -220,8 +220,7 @@ $(BUILD_DIR)/$(SRC_DIR)/game_83300.c.o: RETAIL_RODATA_SYMBOL := D_800994E0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: RETAIL_RODATA_SYMBOL := D_800A1B60
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_124920.c.o: private RETAIL_ORDERED_FUNCTIONS := func_150F78B4
 # Preserve IDO HI16/LO16 pairing for fields sharing a base symbol.
-# The last retail symbol includes the first word of IDO text alignment.
-$(BUILD_DIR)/$(SRC_DIR)/game_2062D0.c.o: private RETAIL_FINAL_ALIGNMENT := 1
+# The final four bytes of game_2062D0 are section padding after func_151DC484.
 $(BUILD_DIR)/$(SRC_DIR)/game_2062D0.c.o: Makefile
 $(BUILD_DIR)/$(SRC_DIR)/game_2DF70.c.o: private RETAIL_SLOT_TAILS := func_15001A08=func_15001B08
 $(BUILD_DIR)/$(SRC_DIR)/game_981E0.c.o: private RETAIL_SLOT_TAILS := func_1506D2E8=func_1506D4EC

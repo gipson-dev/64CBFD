@@ -423,4 +423,7 @@
 #define func_151A9BA0 probeActorHeightAndPlaySound
 #define func_151D57F8 traceActorAttachment
 
+#define func_151D9B8C emitSurfaceSplash
+#define func_1000DF68 setChannelTransition
+
 #endif

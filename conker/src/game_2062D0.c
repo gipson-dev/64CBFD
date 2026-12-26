@@ -517,13 +517,15 @@ void func_151D9B8C(u8 selector, f32 size, u8 alpha, s32 surface, struct17 *point
 #endif
         func_15145128(&normal, &normal, NULL, NULL);
         if (func_15144A74(&normal.unk0, &down.unk0) < -0.5f) {
+            enum { DEFAULT_LIFETIME = 300, EFFECT_KIND = 74 };
+
             extra.timer = 0;
             extra.scale = size * 4.5f;
             extra.point = *point;
             extra.alpha = alpha;
             extra.variant = variant;
             extra.selector = selector;
-            created = (u8 *)func_15149130(lifetime == -1 ? 300 : lifetime, -1, 74, -1,
+            created = (u8 *)func_15149130(lifetime == -1 ? DEFAULT_LIFETIME : lifetime, -1, EFFECT_KIND, -1,
                                           lifetime == -1 ? 0 : 1, 0, (struct37 *)sizeof(extra), channel, context);
             if (created) {
                 memcpy(created + 0x28, &extra, sizeof(extra));

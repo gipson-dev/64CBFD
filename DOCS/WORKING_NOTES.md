@@ -1,5 +1,9 @@
 # Working Notes
 
+## Splash and channel transition - 2026-12-26
+
+[Note 4255](WORKING_NOTES/4255-splash-and-channel-transition-20261226.md) removes 17 Game guards and 12 Init guards. Direct matches reach 4,011 of 5,246 in Game (76.46%), 430 of 492 in Init (87.40%) and 4,615 of 5,919 overall (77.97%). Another 121 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Game effect scheduling - 2026-12-26
 
 [Note 4254](WORKING_NOTES/4254-game-effect-scheduling-20261226.md) removes 40 guards from five Game functions. Game reaches 4,010 of 5,246 direct matches (76.44%). The total is 4,613 of 5,919 (77.94%), leaving 123 to reach 80%. All linked C functions and the full US ROM match retail.

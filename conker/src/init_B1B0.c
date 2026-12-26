@@ -1386,30 +1386,33 @@ void func_1000DEC4(void) {
     }
 }
 
-void func_1000DF68(s32 arg0, s32 arg1, s32 arg2) {
+/* One frame applies the target immediately. Longer transitions use a bounded step. */
+void func_1000DF68(s32 channel, s32 target, s32 frames) {
     struct151 *entry;
     s32 step;
 
-    entry = func_1000B1FC(arg0);
+    entry = func_1000B1FC(channel);
     if (entry != NULL) {
-        entry->unk4E = arg1;
-        if (arg2 == 1) {
-            entry->unk4C = arg1;
+        entry->unk4E = target;
+        if (frames == 1) {
+            entry->unk4C = target;
             if (entry->unk0 >= 0) {
                 func_1000CC54(entry->unk0);
             }
         }
 
-        if (arg2 >= 2) {
-            step = entry->unk4C - arg1;
+        if (frames >= 2) {
+            enum { FALLBACK_STEP = 2, MAX_STEP = 0x7FFF };
+
+            step = entry->unk4C - target;
             if (step < 0) {
                 step = -step;
             }
-            step /= arg2;
+            step /= frames;
             if (step <= 0) {
-                step = 2;
-            } else if (step >= 0x8000) {
-                step = 0x7FFF;
+                step = FALLBACK_STEP;
+            } else if (step > MAX_STEP) {
+                step = MAX_STEP;
             }
             entry->unk50 = step;
         } else {
