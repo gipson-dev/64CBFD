@@ -293,26 +293,29 @@ s32 func_1507F454(void) {
     return 0;
 }
 
-s32 func_1507F4C0(s32 arg0) {
+s32 func_1507F4C0(s32 mode) {
+    u32 draw;
     s32 base;
+    s32 span;
 
-    if (arg0 == 0) {
+    if (mode == 0) {
         base = 180;
-        arg0 = 60;
+        span = 60;
     } else {
         if (D_800BE9F0 == 0x31) {
             return 0;
         }
-        base = 0;
-        if (arg0 == 1) {
+        if (mode == 1) {
             base = 60;
-            arg0 = 60;
+            span = 60;
         } else {
-            arg0 = 30;
+            base = 0;
+            span = 30;
         }
     }
 
-    return (func_150ADA20() % (u32) arg0) + base;
+    draw = func_150ADA20();
+    return (draw % (u32) span) + base;
 }
 
 /* Start the actor animation selected for its current slot. */
