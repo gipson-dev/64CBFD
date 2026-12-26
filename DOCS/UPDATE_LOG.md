@@ -1,5 +1,9 @@
 # Update Log
 
+## Game view actors - 2026-12-26
+
+[Note 4360](WORKING_NOTES/4360-game-view-actors-direct-20261226.md) removes all nine guards from drawViewActors. Direct matches reach 4,735 of 5,919 (79.9966%, one short of 80%), including 4,121 of 5,246 Game functions (78.56%). All linked C functions and the complete US ROM match retail.
+
 ## Game descriptor resource - 2026-12-26
 
 [Note 4359](WORKING_NOTES/4359-game-descriptor-resource-direct-20261226.md) removes all four guards from createDescriptorResource. Direct matches reach 4,734 of 5,919 (79.98%), including 4,120 of 5,246 Game functions (78.54%). All linked C functions and the complete US ROM match retail.

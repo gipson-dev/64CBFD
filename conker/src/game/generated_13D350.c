@@ -1092,7 +1092,6 @@ void func_15113218(void) {
 Gfx *func_151135C4(Gfx *gfx, s32 mode, s16 view) {
     s32 index;
     s32 flags;
-    s32 offset;
     Gfx *next;
 
     if (mode == 0) {
@@ -1106,18 +1105,12 @@ Gfx *func_151135C4(Gfx *gfx, s32 mode, s16 view) {
     gSPSetGeometryMode(gfx++, G_LIGHTING);
     gfx = func_1515E544(gfx, D_800D9E10[view], D_800D9E20, D_800D9E21,
                        D_800D9BD0 + view * 16 + D_800BE9C0 * 8);
-    index = 0;
-    if (D_800DBEE8[view] > 0) {
-        offset = 0;
-        do {
-            next = func_151137D4(gfx,
-                D_800DBEF4 + VIEW_DRAW_ITEM_151135C4(view, offset)->actor_index * 0xA0,
-                *D_80089250[D_800BE9C0] + VIEW_DRAW_ITEM_151135C4(view, offset)->actor_index,
-                view, VIEW_DRAW_ITEM_151135C4(view, offset)->parameter, flags);
-            index++;
-            offset += 4;
-            gfx = next;
-        } while (index < D_800DBEE8[view]);
+    for (index = 0; index < D_800DBEE8[view]; index++) {
+        next = func_151137D4(gfx,
+            D_800DBEF4 + VIEW_DRAW_ITEM_151135C4(view, index * 4)->actor_index * 0xA0,
+            *D_80089250[D_800BE9C0] + VIEW_DRAW_ITEM_151135C4(view, index * 4)->actor_index,
+            view, VIEW_DRAW_ITEM_151135C4(view, index * 4)->parameter, flags);
+        gfx = next;
     }
     gSPMatrix(gfx++, &D_80089470, G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
     gSPClearGeometryMode(gfx++, G_LOD | G_CULL_FRONT | 0x00400000);

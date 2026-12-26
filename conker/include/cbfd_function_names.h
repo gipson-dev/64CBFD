@@ -626,4 +626,6 @@
 
 #define func_15157010 createDescriptorResource
 
+#define func_151135C4 drawViewActors
+
 #endif
