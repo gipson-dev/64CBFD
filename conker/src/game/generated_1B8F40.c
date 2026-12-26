@@ -105,14 +105,12 @@ void *func_1518BA90(u8 *owner, u8 priority, s32 context) {
 
 /* Walk both rows, retaining each next link across record cleanup. */
 void func_1518BBF4(u8 *owner) {
-    u8 *row;
+    s32 row;
     u8 *record;
-    u8 *rowEnd;
+
     if (owner != NULL) {
-        row = D_800DCE50;
-        rowEnd = D_800DCE50 + 0x340;
-        do {
-            record = *(u8 **)(row + 0x7C);
+        for (row = 0; row < 2; row++) {
+            record = *(u8 **)(D_800DCE50 + row * 0x1A0 + 0x7C);
             D_800DD190++;
             while (record != NULL) {
                 D_800DD198[D_800DD190] = *(u8 **)(record + 8);
@@ -123,8 +121,7 @@ void func_1518BBF4(u8 *owner) {
                 record = D_800DD198[D_800DD190];
             }
             D_800DD190--;
-            row += 0x1A0;
-        } while (row != rowEnd);
+        }
     }
 }
 

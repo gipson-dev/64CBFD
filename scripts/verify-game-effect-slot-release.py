@@ -23,15 +23,11 @@ def verify(tmp):
     subprocess.run([*args[:-2], raw, args[-1]], cwd=GAME, check=True)
     code, refs = payload(raw, NAME)
     fitted, bindings = payload(GAME / OBJ, NAME)
-    expected = refs.copy()
-    for offset, kind in [(36, 'R_MIPS_HI16'), (52, 'R_MIPS_LO16')]:
-        assert refs[offset] == [(kind, 'D_800DCE50')]
-        expected[offset] = [(kind, 'D_800DD190')]
-    assert expected == bindings and len(refs) == 11
+    assert list(refs.items()) == list(bindings.items()) and len(refs) == 11
     with (GAME / 'retail_word_patches.us.csv').open() as f:
         guards = [row for row in csv.DictReader(f) if row['function'] == NAME]
     words = list(struct.unpack('>55I', code))
-    assert [int(row['offset'], 0) for row in guards] == [36, 52, 180, 184]
+    assert [int(row['offset'], 0) for row in guards] == [180, 184]
     for row in reversed(guards):
         i = int(row['offset'], 0) // 4
         assert words[i] == int(row['expected'], 0)

@@ -661,4 +661,6 @@
 
 #define func_150E35DC releaseEffectSlotsByHandle
 
+#define func_1518BBF4 releaseRecordsForOwner
+
 #endif
