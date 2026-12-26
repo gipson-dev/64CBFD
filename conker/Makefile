@@ -66,6 +66,8 @@ EMITTER_LITERAL_SOURCES := $(SRC_DIR)/game/actor_side_particle.c $(SRC_DIR)/game
                           $(SRC_DIR)/game/motion_sampler.c $(SRC_DIR)/game/ground_emitter.c $(SRC_DIR)/game/child_emission.c \
                           $(SRC_DIR)/game/owner_mode.c $(SRC_DIR)/game/actor_trail_effect.c \
                           $(SRC_DIR)/game/viewport_renderer.c $(SRC_DIR)/game/six_point_trail.c $(SRC_DIR)/game/timed_oscillation.c \
+                          $(SRC_DIR)/game/update_source_actor.c \
+                          $(SRC_DIR)/game/fixed_debug_packet.c $(SRC_DIR)/game/alternate_debug_packet.c \
                           $(SRC_DIR)/game/matrix_fixed.c $(SRC_DIR)/game/matrix_integer.c \
                           $(SRC_DIR)/game/ring_motion.c $(SRC_DIR)/game/impact_spread.c $(SRC_DIR)/game/marker_tint.c \
                           $(SRC_DIR)/game/script_effect_matrix13.c $(SRC_DIR)/game/script_effect_matrix9.c
@@ -249,6 +251,19 @@ $(BUILD_DIR)/$(SRC_DIR)/game/generated_EC420.c.o: RETAIL_RODATA_SYMBOL := D_800A
 $(BUILD_DIR)/$(SRC_DIR)/game_3DF10.c.o: RETAIL_RODATA_SYMBOL := D_800964A0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A48C0.c.o: RETAIL_RODATA_SYMBOL := D_800A71C0
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1A5440.c.o: RETAIL_RODATA_SYMBOL := D_800A71E4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_LITERAL_UNITS := update_source_actor
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_RODATA_SYMBOL := D_800A8CD4
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_LITERAL_update_source_actor := D_800A8CD8
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: $(SRC_DIR)/game/update_source_actor.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CBE20.c.o: ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_UNITS := fixed_debug_packet alternate_debug_packet
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_fixed_debug_packet := D_800A8D20
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: $(SRC_DIR)/game/fixed_debug_packet.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_LITERAL_alternate_debug_packet := D_800A8D24
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: $(SRC_DIR)/game/alternate_debug_packet.c
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-game-math-pools.py
+$(BUILD_DIR)/$(SRC_DIR)/game/generated_1CC440.c.o: include/game/debug_packet.h ../scripts/verify-game-math-pools.py
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6260.c.o: private RETAIL_LITERAL_UNITS := timed_oscillation
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6260.c.o: private RETAIL_LITERAL_timed_oscillation := D_800AA564
 $(BUILD_DIR)/$(SRC_DIR)/game/generated_1E6260.c.o: private RETAIL_POOL_CHECK := ../scripts/verify-timed-oscillation.py

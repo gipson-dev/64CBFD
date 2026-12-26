@@ -19,6 +19,14 @@ UNITS = [
 ]
 
 
+PACKETS = [
+    ("primary", "D_800A8CD4", 0.1, 0x1519EB8C, 408),
+    ("update_source_actor", "D_800A8CD8", 0.1, 0x1519ED24, 96),
+    ("fixed_debug_packet", "D_800A8D20", 2.019, 0x151A0E40, 232),
+    ("alternate_debug_packet", "D_800A8D24", 2.019, 0x151A0F28, 232),
+]
+
+
 def check_pool(obj, value, entry, size):
     data = obj.read_bytes()
     header = ELF_HEADER.unpack_from(data)
@@ -34,16 +42,20 @@ def check_pool(obj, value, entry, size):
         raise ValueError(f"Wrong literal pool for {entry:08X}")
     text, symbols, refs = parse_object(obj)
     fn = symbols[f"func_{entry:08X}"]
-    expected = {0: [("R_MIPS_HI16", ".rodata")], 4: [("R_MIPS_LO16", ".rodata")]}
-    actual = {i: v for i, v in refs.items() if any(n == ".rodata" for _, n in v)}
-    if (fn["value"] or fn["size"] != size or actual != expected
-            or any(text[i+2:i+4] != bytes(2) for i in expected)):
+    hi, lo = {0x1519EB8C: (12, 32), 0x151A0E40: (4, 8), 0x151A0F28: (4, 8)}.get(entry, (0, 4))
+    expected = {hi: [("R_MIPS_HI16", ".rodata")], lo: [("R_MIPS_LO16", ".rodata")]}
+    start = fn["value"]
+    actual = {i-start: v for i, v in refs.items() if any(n == ".rodata" for _, n in v)}
+    if (fn["size"] != size or actual != expected
+            or any(text[start+i+2:start+i+4] != bytes(2) for i in expected)):
         raise ValueError(f"Wrong extent or literal references for {entry:08X}")
 
 
 def check_bindings(owner, args):
     targets = {"game_16EE20.c.o.compact": UNITS[:2],
-               "generated_18A8F0.c.o.compact": UNITS[2:]}
+               "generated_18A8F0.c.o.compact": UNITS[2:],
+               "generated_1CBE20.c.o.compact": PACKETS[:2],
+               "generated_1CC440.c.o.compact": PACKETS[2:]}
     bindings = {}
     for flag, pair in zip(args[::2], args[1::2], strict=True):
         symbol, path = pair.split("=", 1)
@@ -51,6 +63,9 @@ def check_bindings(owner, args):
             raise ValueError("Invalid literal binding")
         bindings[symbol] = path
     for unit, symbol, value, entry, size in targets[Path(owner).name]:
+        if unit == "primary":
+            check_pool(Path(owner), value, entry, size)
+            continue
         path = owner.removesuffix(".compact") + f".{unit}.compact"
         if bindings[symbol] != path:
             raise ValueError(f"Wrong object for {symbol}")

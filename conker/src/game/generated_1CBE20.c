@@ -1,6 +1,5 @@
 #include <ultra64.h>
 
-extern f32 D_800A8CD8;
 extern s32 D_800BE9E4;
 void func_1516972C(void *);
 void *func_15167A68(s32, s32, s32, s32, u8, u8);
@@ -88,7 +87,6 @@ typedef struct {
 } ActorDescriptor1CBE20;
 
 extern Position1CBE20 D_800A5480;
-extern f32 D_800A8CD4;
 struct ExtendedState15F680;
 void *func_1513264C(u8 *, s32, s32, struct ExtendedState15F680 *, s32, u8, s32);
 void *memcpy(void *, const void *, u32);
@@ -195,6 +193,7 @@ void func_1519EA78(Position1CBE20 *position, u16 selector, f32 scale, u8 channel
     func_15152190(&packet, &selected, &selectedScale, 1, 0.0f, 0, channel, context);
 }
 
+/* Retain the live source only when the actor allocation succeeds. */
 void func_1519EB8C(Source1CBE20 *source, u16 resource, s16 lifetime, u8 channel, s32 context) {
     ActorDescriptor1CBE20 packet;
     Source1CBE20 *savedSource;
@@ -203,8 +202,8 @@ void func_1519EB8C(Source1CBE20 *source, u16 resource, s16 lifetime, u8 channel,
     savedSource = source;
     packet.field00 = 1.0f;
     packet.field04 = 1.0f;
-    packet.field08 = source->width * D_800A8CD4;
-    packet.field0C = source->height * D_800A8CD4;
+    packet.field08 = source->width * 0.1f;
+    packet.field0C = source->height * 0.1f;
     packet.vector.x = source->vector.x;
     packet.vector.y = source->vector.y;
     packet.vector.z = source->vector.z;
@@ -241,21 +240,6 @@ void func_1519EB8C(Source1CBE20 *source, u16 resource, s16 lifetime, u8 channel,
     if (actor != NULL) {
         memcpy(actor + 0x170, &savedSource, sizeof(savedSource));
     }
-}
-
-s32 func_1519ED24(u8 *arg0) {
-    f32 scale = D_800A8CD8;
-    u8 *source = *(u8 **)(arg0 + 0x170);
-
-    *(f32 *)(arg0 + 0x18) = *(f32 *)(source + 0x18) * scale;
-    *(f32 *)(arg0 + 0x1C) = *(f32 *)(source + 0x1C) * scale;
-    *(f32 *)(arg0 + 0x20) = *(f32 *)(source + 0x0C);
-    *(f32 *)(arg0 + 0x24) = *(f32 *)(source + 0x10);
-    *(f32 *)(arg0 + 0x28) = *(f32 *)(source + 0x14);
-    *(f32 *)(arg0 + 0x38) = *(f32 *)(source + 0x00);
-    *(f32 *)(arg0 + 0x3C) = *(f32 *)(source + 0x04);
-    *(f32 *)(arg0 + 0x40) = *(f32 *)(source + 0x08);
-    return 1;
 }
 
 void func_1519ED84(Source1CBE20 *source, s32 mode, s16 lifetime, u8 channel, s32 context) {

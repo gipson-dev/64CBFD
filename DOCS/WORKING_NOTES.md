@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game source actor and fixed debug packets - 2026-12-26
+
+[Note 4292](WORKING_NOTES/4292-game-source-packets-20261226.md) removes the 39 guards from four Game functions. Direct matches reach 4,678 of 5,919 (79.03%), including 4,068 of 5,246 Game functions (77.54%). All linked C functions and the complete US ROM match retail.
+
 ## Game math literal pools - 2026-12-26
 
 [Note 4291](WORKING_NOTES/4291-game-math-pools-20261226.md) removes the 11 guards from four Game functions. Direct matches reach 4,674 of 5,919 (78.97%), including 4,064 of 5,246 Game functions (77.47%). All linked C functions and the complete US ROM match retail.

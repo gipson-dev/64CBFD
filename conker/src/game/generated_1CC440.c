@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "game/debug_packet.h"
 #include "structs.h"
 #include <math.h>
 f32 fabsf(f32);
@@ -907,27 +908,6 @@ s32 func_151A0C0C(s32 first, s32 ordinal, f32 x, f32 y, f32 z,
     return 1;
 }
 
-
-extern f32 D_800A8D20;
-void func_151A11CC(f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, u32, s32);
-/* Submit the original fixed debug-display argument packet to its retail stub. */
-void func_151A0E40(f32 x, f32 y, f32 value, u8 variant, s32 flags) {
-    func_151A11CC(
-        x, y, value, 163.0f, D_800A8D20,
-        160, 75, 1055, 1270, 1, D_800A8D20,
-        135, 68, 1055, 1270, 2, 1, D_800A8D20,
-        70, 66, 1055, 1270, 7, 65, 4, 1, variant, flags);
-}
-
-extern f32 D_800A8D24;
-/* Submit the original fixed debug-display argument packet to its retail stub. */
-void func_151A0F28(f32 x, f32 y, f32 value, u8 variant, s32 flags) {
-    func_151A11CC(
-        x, y, value, 163.0f, D_800A8D24,
-        160, 75, 1055, 1270, 1, D_800A8D24,
-        135, 68, 1055, 1270, 2, 1, D_800A8D24,
-        70, 66, 1055, 1270, 7, 65, 4, 1, variant, flags);
-}
 
 extern const f32 D_800A8D28;
 /* Submit the scaled 28-argument packet to its original retail stub. */

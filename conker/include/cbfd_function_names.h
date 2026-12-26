@@ -520,4 +520,9 @@
 #define func_1515F040 storeClampedMatrixFixedPoint
 #define func_1515F0AC storeClampedMatrixInteger
 
+#define func_1519EB8C spawnSourceLinkedActor
+#define func_1519ED24 updateSourceLinkedActor
+#define func_151A0E40 submitFixedDebugPacket
+#define func_151A0F28 submitAlternateFixedDebugPacket
+
 #endif
