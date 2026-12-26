@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor exit effects - 2026-12-26
+
+[Note 4344](WORKING_NOTES/4344-game-actor-exit-effects-direct-20261226.md) removes all nine guards from emitActorExitEffects. Direct matches reach 4,728 of 5,919 (79.88%), including 4,114 of 5,246 Game functions (78.42%). All linked C functions and the complete US ROM match retail.
+
 ## Game effect band and planar motion - 2026-12-26
 
 [Note 4343](WORKING_NOTES/4343-game-effect-band-and-planar-motion-direct-20261226.md) removes all 26 guards from submitEffectBandPacket and updatePlanarMotionState. Direct matches reach 4,727 of 5,919 (79.86%), including 4,113 of 5,246 Game functions (78.40%). All linked C functions and the complete US ROM match retail.

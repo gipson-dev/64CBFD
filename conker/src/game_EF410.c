@@ -949,6 +949,8 @@ s32 func_150C3D48(s32 arg0) {
 /* Submit the actor's exit effects and preserve the retail cartridge check. */
 void func_150C3D5C(u8 *actor) {
     s32 cartridgeWord;
+    u32 lifetime;
+    s32 cartridgeAddress;
     Header descriptor;
     Header2 position;
     s32 (*readWord)(s32, s32) = func_151EF040;
@@ -960,7 +962,8 @@ void func_150C3D5C(u8 *actor) {
         1400, 1280, 800, 1200, 512, 512, 30, 1, 0, 255, 0);
 
     cartridgeWord = 0xC23459B8;
-    readWord(func_150C3D48(cartridgeWord), (s32)&cartridgeWord);
+    cartridgeAddress = func_150C3D48(cartridgeWord);
+    readWord(cartridgeAddress, (s32)&cartridgeWord);
     if (cartridgeWord != 0x0330C820) {
         /* Retail disables this entrypoint when the cartridge word differs. */
         ((u32 *)&func_10004074)[0] = 0x03E00008;
@@ -986,6 +989,7 @@ void func_150C3D5C(u8 *actor) {
     position.unk0 = (s32)*(f32 *)(actor + 0x14);
     position.unk4 = (s32)*(f32 *)(actor + 0x18);
     position.unk8 = (s32)*(f32 *)(actor + 0x1C);
-    func_151602C0(&descriptor, &position, (u32)func_150ADA20() % 52U + 40,
+    lifetime = (u32)func_150ADA20() % 52U + 40;
+    func_151602C0(&descriptor, &position, lifetime,
                   255, 255, 90, 255, 0, 0, 255, 1);
 }

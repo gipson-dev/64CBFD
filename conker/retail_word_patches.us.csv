@@ -28562,15 +28562,6 @@ game_EF410,func_150C2C00,0x1A8,0xC66E0008,0xC64E0008,-,-,Normalize motion effect
 game_EF410,func_150C2C00,0x1B0,0xC66C0000,0xC64C0000,-,-,Normalize motion effect closed owner-motion roles,,,false
 game_EF410,func_150C2C00,0x2FC,0x9259000C,0x9279000C,-,-,Normalize motion effect closed owner-motion roles,,,false
 game_EF410,func_150C2C00,0x310,0x92480001,0x92680001,-,-,Normalize motion effect closed owner-motion roles,,,false
-game_EF410,func_150C3D5C,0x2FC,0xA3A900F4,0xA3A900EC,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x304,0xA3AA00F5,0xA3AA00ED,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x318,0xA7AB00F6,0xA7AB00EE,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x31C,0xA3A000F8,0xA3A000F0,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x330,0xAFAD00E8,0xAFAD00E0,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x344,0xAFAF00EC,0xAFAF00E4,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x358,0xAFA800F0,0xAFA800E8,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x394,0x27A400F4,0x27A400EC,-,-,Normalize exit descriptor/vector private homes,,,false
-game_EF410,func_150C3D5C,0x398,0x27A500E8,0x27A500E0,-,-,Normalize exit descriptor/vector private homes,,,false
 generated_F15D0,func_150C4120,0x0DC,0xAFA40038,0xAFA40030,-,-,Normalize actor binding closed temporary roles and pointer cache,,,false
 generated_F15D0,func_150C4120,0x13C,0x00005810,0x00006810,-,-,Normalize actor binding closed temporary roles and pointer cache,,,false
 generated_F15D0,func_150C4120,0x140,0x256C0005,0x25AE0005,-,-,Normalize actor binding closed temporary roles and pointer cache,,,false
