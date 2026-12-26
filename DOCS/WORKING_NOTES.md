@@ -1,5 +1,9 @@
 # Working Notes
 
+## Owner effect record - 2026-12-26
+
+[Note 4238](WORKING_NOTES/4238-owner-effect-record-20261226.md) removes the 23 guard rows from the Game owner effect factory. Game reaches 3,987 direct matches. The total is 4,589 of 5,919 (77.53%), leaving 147 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Owner mask effect - 2026-12-26
 
 [Note 4237](WORKING_NOTES/4237-owner-mask-effect-20261226.md) removes the 25 guard rows from the Game owner mask effect. Game reaches 3,986 direct matches. The total is 4,588 of 5,919 (77.51%), leaving 148 to reach 80%. All linked C functions and the full US ROM match retail.

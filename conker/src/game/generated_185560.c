@@ -430,18 +430,19 @@ OwnerEffectRecord15158BD0 *func_15158BD0(u8 *owner, u8 enabled, s32 extraBytes) 
         return NULL;
     }
     record->owner = owner;
+    record->ownerId = owner[0x3B];
     record->class0 = 2;
     record->class1 = 2;
     record->class2 = 2;
     record->class3 = 3;
     record->zero = 0;
-    record->ownerId = owner[0x3B];
     record->x = *(f32 *)(owner + 0x14);
     record->y = *(f32 *)(owner + 0x18);
-    record->enabled = 0;
     record->z = *(f32 *)(owner + 0x1C);
+    /* Any nonzero input sets bit zero and leaves the other bits clear. */
+    record->enabled = 0;
     if (enabled != 0) {
-        record->enabled = 1;
+        record->enabled |= 1;
     }
     record->active = 1;
     record->state = 0;

@@ -381,4 +381,6 @@
 
 #define func_151B9F00 createOwnerMaskEffect
 
+#define func_15158BD0 createOwnerEffectRecord
+
 #endif
