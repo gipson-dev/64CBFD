@@ -507,4 +507,6 @@
 
 #define func_15139578 applyGroundReboundEffect
 
+#define func_160014F0 drawDebuggerGlyph
+
 #endif

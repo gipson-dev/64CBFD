@@ -593,32 +593,34 @@ void func_16001390(s16 x0, s16 y0, register s16 x1, s16 y1) {
     }
 }
 
-// Matched with guarded scheduling and register-allocation normalization.
-s32 func_160014F0(s32 arg0, u8 arg1) {
-    s16 *dst = (s16 *) arg0;
+// Draw one 8x8 glyph. Two guards swap the row and glyph pointer initializations.
+s32 func_160014F0(s32 framebuffer, u8 character) {
+    s16 *dst = (s16 *) framebuffer;
     s32 color;
-    s32 c;
-    s32 glyphIndex;
+    u32 code;
+    u8 *glyph;
     s32 row;
     s32 col;
     u16 bits;
 
     color = D_1600388C;
-    c = arg1;
-    if (arg1 < 0x20) {
-        c = 0x20;
+    code = character;
+    if (character < 0x20) {
+        code = 0x20;
     }
-    for (glyphIndex = (c - 0x20) << 3, row = 0; row < 8;
-         row++, glyphIndex++, dst += D_160038A8 - 8) {
+    /* Initialize both counters here to keep the pixel loop allocation. */
+    row = col = 0;
+    glyph = ((code - 0x20) << 3) + D_16003CE0;
+    for (; row < 8; dst += D_160038A8 - 8, glyph++, row++) {
         col = 0;
-        bits = D_16003CE0[glyphIndex];
+        bits = *glyph;
         do {
             *dst++ = (u16)((bits & 0x80) ? (color & 0xFFFF) : 1);
             bits <<= 1;
             col++;
         } while (col < 8);
     }
-    return arg0 + 0x10;
+    return framebuffer + 0x10;
 }
 
 // text position -> framebuffer address

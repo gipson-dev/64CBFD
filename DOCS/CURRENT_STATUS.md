@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Debugger glyph loop - 2026-12-26
+
+[Note 4285](WORKING_NOTES/4285-debugger-glyph-loop-20261226.md) reduces the Debugger glyph renderer from 21 guards to two. Direct matches remain at 4,666 of 5,919 (78.83%), including 175 of 181 Debugger functions (96.69%). All linked C functions and the complete US ROM match retail.
+
 ## Game rebound mode - 2026-12-26
 
 [Note 4284](WORKING_NOTES/4284-game-rebound-mode-20261226.md) removes 24 guards from the ground rebound callback. Direct matches reach 4,666 of 5,919 (78.83%), including 4,059 of 5,246 Game functions (77.37%). All linked C functions and the complete US ROM match retail.
