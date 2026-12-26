@@ -189,12 +189,12 @@ extern void *D_800DD198[];
 
 /* Release matching effect slots while preserving the nested list iterator. */
 void func_150E35DC(s32 handle) {
-    u8 *row;
+    s32 row;
     u8 *node;
     handle = (s32)((u32)handle - 1u);
-    row = D_800DCE50;
-    do {
-        node = *(u8 **)(row + 0x9C);
+
+    for (row = 0; row < 2; row++) {
+        node = *(u8 **)(D_800DCE50 + row * 0x1A0 + 0x9C);
         D_800DD190++;
         while (node != NULL) {
             D_800DD198[D_800DD190] = *(void **)(node + 8);
@@ -204,8 +204,7 @@ void func_150E35DC(s32 handle) {
             node = D_800DD198[D_800DD190];
         }
         D_800DD190--;
-        row += 0x1A0;
-    } while ((u32)row != (u32)&D_800DD190);
+    }
 }
 
 void func_150E36BC(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {

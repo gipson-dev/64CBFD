@@ -21172,9 +21172,8 @@ generated_142560,func_151193F4,0xc8,0xA0890073,0xA08B0073,-,-,Normalize closed h
 generated_142560,func_151193F4,0xcc,0x908A0073,0x908C0073,-,-,Normalize closed halfword approach compiler temporary allocation and independent schedule,,,false
 generated_142560,func_151193F4,0xd0,0x354B0003,0x358D0003,-,-,Normalize closed halfword approach compiler temporary allocation and independent schedule,,,false
 generated_142560,func_151193F4,0xd4,0xA08B0073,0xA08D0073,-,-,Normalize closed halfword approach compiler temporary allocation and independent schedule,,,false
-generated_1104D0,func_150E35DC,0x030,0x26520000,0x26730000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
-generated_1104D0,func_150E35DC,0x034,0x26730000,0x26940000,R_MIPS_LO16:D_800DD190,R_MIPS_LO16:D_800DD190,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
-generated_1104D0,func_150E35DC,0x038,0x26940000,0x26520000,R_MIPS_LO16:D_800DD190,R_MIPS_LO16:D_800DCE50,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
+generated_1104D0,func_150E35DC,0x024,0x3C140000,0x3C140000,R_MIPS_HI16:D_800DCE50,R_MIPS_HI16:D_800DD190,Keep row end distinct across signed low-half carry,,,false
+generated_1104D0,func_150E35DC,0x034,0x26940340,0x26940000,R_MIPS_LO16:D_800DCE50,R_MIPS_LO16:D_800DD190,Bind the one-past row address to the adjacent depth byte,,,false
 generated_1104D0,func_150E35DC,0x0B4,0x1654FFE2,0xA26F0000,-,-,Normalize closed iterator address setup and outer-loop depth preload rotation,0x5654FFE2,-,false
 generated_1104D0,func_150E35DC,0x0B8,0xA26F0000,0x826E0000,-,-,Normalize closed iterator address setup and outer-loop depth preload rotation,,,false
 generated_49D30,func_1502378C,0x04C,0x24120019,0x24140001,-,-,Normalize independent active-actor loop-limit and flag initialization schedule,,,false
