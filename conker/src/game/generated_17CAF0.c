@@ -234,24 +234,38 @@ void func_151A2A14(void *, s16, s16, f32, f32, f32, s32, f32, f32, f32, f32,
 /* Draw the repetition count once, then sample each burst in retail RNG order. */
 void func_1514FCE8(WorldEmitter17CAF0 *emitter, u8 slot, s32 context) {
     s32 remaining;
-    u32 yaw, pitch, count;
+    u32 yaw, pitch;
+#if !defined(__sgi) || defined(__GNUC__)
+    u32 count;
     f32 length, base, slope;
+#endif
 
     remaining = (u32)func_150ADA20() % (emitter->repetitionRange + 1) + emitter->repetitions;
     while (remaining != 0) {
         yaw = func_150ADA20();
         pitch = func_150ADA20();
+        /* IDO draws length, base, slope and count in argument order.
+         * Sequence these draws on hosts before reading the live ranges. */
+#if !defined(__sgi) || defined(__GNUC__)
         length = func_150ADA68();
         base = func_150ADA68();
         slope = func_150ADA68();
         count = func_150ADA20();
+#endif
         func_151A2A14(&emitter->position,
                       yaw % (emitter->yawRange + 1) + emitter->yaw,
                       pitch % (emitter->pitchRange + 1) + emitter->pitch,
+#if defined(__sgi) && !defined(__GNUC__)
+                      func_150ADA68() * emitter->lengthRange + emitter->length,
+                      func_150ADA68() * emitter->baseRange + emitter->base,
+                      func_150ADA68() * emitter->slopeRange + emitter->slope,
+                      (u32)func_150ADA20() % (emitter->countRange + 1) + emitter->count,
+#else
                       length * emitter->lengthRange + emitter->length,
                       base * emitter->baseRange + emitter->base,
                       slope * emitter->slopeRange + emitter->slope,
                       count % (emitter->countRange + 1) + emitter->count,
+#endif
                       emitter->spread, emitter->field24, emitter->field28Base, emitter->field28Range,
                       emitter->firstBase, emitter->firstRange, emitter->secondBase, emitter->secondRange,
                       emitter->limitA, emitter->limitB, emitter->mode, slot, context);

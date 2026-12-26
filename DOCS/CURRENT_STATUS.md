@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## World bursts - 2026-12-26
+
+[Note 4275](WORKING_NOTES/4275-world-bursts-20261226.md) removes three multiply guards from the world emitter. Game reaches 4,041 of 5,246 direct matches (77.03%) and the total reaches 4,647 of 5,919 (78.51%). Another 89 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Sequential point trail - 2026-12-26
 
 [Note 4274](WORKING_NOTES/4274-sequential-point-trail-20261226.md) removes two multiply guards from the sequential trail emitter. Game reaches 4,040 of 5,246 direct matches (77.01%) and the total reaches 4,646 of 5,919 (78.49%). Another 90 reach 80%. All linked C functions and the complete US ROM match retail.

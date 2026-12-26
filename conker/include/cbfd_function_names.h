@@ -476,4 +476,6 @@
 
 #define func_151072BC emitNextPointTrail
 
+#define func_1514FCE8 emitWorldBursts
+
 #endif
