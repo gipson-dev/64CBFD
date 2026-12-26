@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game timed point effect - 2026-12-26
+
+[Note 4357](WORKING_NOTES/4357-game-timed-point-effect-direct-20261226.md) removes all 36 guards from submitTimedPointEffect. Direct matches reach 4,733 of 5,919 (79.96%), including 4,119 of 5,246 Game functions (78.52%). All linked C functions and the complete US ROM match retail.
+
 ## Game direction effect - 2026-12-26
 
 [Note 4356](WORKING_NOTES/4356-game-direction-effect-guards-20261226.md) reduces emitRandomizedDirectionEffects from 31 guards to two. Direct matches remain at 4,732 of 5,919 (79.95%), including 4,118 of 5,246 Game functions (78.50%). All linked C functions and the complete US ROM match retail.

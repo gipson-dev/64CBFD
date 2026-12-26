@@ -478,14 +478,11 @@ struct225 *func_151602C0(Header *, Header2 *, s32, s32, s32, s32, u8, u8, s32, u
 
 /* Submit an effect at a registered point when the wrapped timer expires. */
 void func_15156B54(u8 *owner) {
+    s16 *range;
     s32 group;
     s32 index;
-    ResourceEffectPoint15156B54 *row;
     Header header;
     Header2 position;
-    ResourceEffectPoint15156B54 *point;
-    s16 *range;
-    f32 x, y, z;
     u32 random;
 
     *(s16 *)(owner + 0x2C) =
@@ -493,29 +490,26 @@ void func_15156B54(u8 *owner) {
     if (*(s16 *)(owner + 0x2C) < 0) {
         group = (u32)func_150ADA20() % 3;
         index = (u32)func_150ADA20() % 10;
-        row = D_800DCA30[group];
-        if (row[index].x != 0.0f && row[index].y != 0.0f && row[index].z != 0.0f) {
-            point = &row[index];
-            func_15156D24(point, owner[0xC]);
+        if (D_800DCA30[group][index].x != 0.0f &&
+            D_800DCA30[group][index].y != 0.0f &&
+            D_800DCA30[group][index].z != 0.0f) {
+            func_15156D24(&D_800DCA30[group][index], owner[0xC]);
             header.unk0 = 3;
             header.unk1 = -1;
             header.unk2 = (u32)func_150ADA20() % 11 + 5;
             header.unk4 = 0;
             /* pad5 is left untouched: the consumer copies all six header bytes. */
             /* Providers may change the public point and owner fields. */
-            x = point->x;
-            y = point->y;
-            z = point->z;
-            position.unk0 = (s32)x;
-            position.unk4 = (s32)y;
-            position.unk8 = (s32)z;
+            position.unk0 = (s32)D_800DCA30[group][index].x;
+            position.unk4 = (s32)D_800DCA30[group][index].y;
+            position.unk8 = (s32)D_800DCA30[group][index].z;
             random = (u32)func_150ADA20();
             func_151602C0(&header, &position, random % 156 + 100,
                          255, 255, 255, 255, 0, 0, owner[0xC], owner[1]);
         }
         range = (s16 *)(owner + 0x28);
         random = (u32)func_150ADA20();
-        range[2] = random % (range[1] + 1) + range[0];
+        range[2] = range[0] + (random % (range[1] + 1));
     }
 }
 

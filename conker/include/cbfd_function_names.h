@@ -620,4 +620,6 @@
 
 #define func_15154684 emitRandomizedDirectionEffects
 
+#define func_15156B54 submitTimedPointEffect
+
 #endif
