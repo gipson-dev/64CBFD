@@ -213,7 +213,6 @@ void func_15023DE0(SequenceSearchRecord50D80 **before,
                   s32 *after_time, s32 index, s32 tag,
                   s32 check_value, s32 value, s32 check4, s32 value4,
                   s32 current_time, s32 slot) {
-    SequenceSearchRecord50D80 *base;
     SequenceSearchRecord50D80 *current;
     u32 count;
     s32 time;
@@ -229,15 +228,15 @@ void func_15023DE0(SequenceSearchRecord50D80 **before,
         *before_time = 0;
     }
     *after_time = D_800C3640[slot];
-    base = D_800C3688[slot][index];
-    if (base != NULL) {
+    if (D_800C3688[slot][index] != NULL) {
         count = D_800C35D8[slot][index];
-        current = base + 4;
-        offset = (s32)((u8 *)current - (u8 *)base);
-        time = base->value;
+        current = D_800C3688[slot][index] + 4;
+        offset = (s32)((u8 *)current - (u8 *)D_800C3688[slot][index]);
+        time = D_800C3688[slot][index]->value;
         while ((u32)(offset >> 3) < count) {
-            delta = current->delta;
-            if (delta == 0 && current->tag == 0) {
+            if (current->delta == 0 && current->tag == 0) {
+                /* Absolute time marker. Keep the explicit delta reset for IDO scheduling. */
+                delta = 0;
                 time = current->value;
             } else {
                 if (current_time >= time && current->tag == tag &&
@@ -257,8 +256,8 @@ void func_15023DE0(SequenceSearchRecord50D80 **before,
                     *after_time = time;
                     return;
                 }
-                count = D_800C35D8[slot][index];
                 offset = (s32)((u8 *)current - (u8 *)D_800C3688[slot][index]);
+                count = D_800C35D8[slot][index];
                 delta = current->delta;
                 while (delta == 0) {
                     if (current->tag == 0) {
@@ -281,8 +280,8 @@ void func_15023DE0(SequenceSearchRecord50D80 **before,
                         if (before_time != NULL) {
                             *before_time = time;
                         }
-                        count = D_800C35D8[slot][index];
                         offset = (s32)((u8 *)current - (u8 *)D_800C3688[slot][index]);
+                        count = D_800C35D8[slot][index];
                     } else if (inner_time < time && current->tag == tag &&
                         (check_value == 0 || (check_value == 1 && current->value == value)) &&
                         (check4 == 0 || (check4 == 1 && current->filter4 == value4))) {

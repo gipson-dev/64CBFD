@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Sequence event bracket - 2026-12-25
+
+[Note 4201](WORKING_NOTES/4201-sequence-event-bracket-20261225.md) removes 73 guard rows from `findSequenceEventBracket`. Game reaches 3,947 direct matches. The total is 4,545 of 5,919 (76.79%), leaving 191 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Game passes 75% without retail word guards - 2026-12-25
 
 Across Notes 4191 through 4200, Game advanced from 3,932 to 3,946 of 5,246 C functions without word guards (74.95% to 75.22%). Init gained one direct match. Together these 15 named routines removed 202 guard rows relative to `9d3caafc`. The linked image and the full US ROM remain byte-exact.

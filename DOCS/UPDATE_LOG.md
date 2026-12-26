@@ -1,5 +1,9 @@
 # Update Log
 
+## Sequence event bracket - 2026-12-25
+
+[Note 4201](WORKING_NOTES/4201-sequence-event-bracket-20261225.md) removes 73 guard rows from `findSequenceEventBracket`. Game reaches 3,947 direct matches. The total is 4,545 of 5,919 (76.79%), leaving 191 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Record value and actor interaction request - 2026-12-25
 
 [Note 4200](WORKING_NOTES/4200-record-value-and-actor-interaction-20261225.md) removes 15 guard rows. The count is now 4,544 of 5,919 C functions without retail word guards (76.77%), leaving 192 to reach 80%. All 5,919 linked C functions and the full US ROM match retail.

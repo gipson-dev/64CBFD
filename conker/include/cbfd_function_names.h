@@ -300,4 +300,6 @@
 #define func_15088218 getRecordValueInSixteenths
 #define func_150597FC requestActorInteraction
 
+#define func_15023DE0 findSequenceEventBracket
+
 #endif
