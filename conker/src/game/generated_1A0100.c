@@ -50,23 +50,18 @@ void func_15172D28(u8 *arg0, s32 arg1) {
 
 /* Release a channel effect and apply its pending payload to its actor. */
 void func_15172D80(s32 channel) {
-    s8 *slot;
-    struct127 *actor;
-
-    slot = &D_800DD2B0[channel];
-    if (*slot != -1) {
-        actor = &D_800CC2D0[channel];
-        if (actor->health == 0) {
-            *slot = -1;
+    if (D_800DD2B0[channel] != -1) {
+        if (D_800CC2D0[channel].health == 0) {
+            D_800DD2B0[channel] = -1;
             func_1517EE40(0, 0, 0, 0x32, 0, channel);
         }
         if (func_1517F40C(channel) != 0) {
-            if (D_800BE9F0 != *slot) {
-                func_1501C730(1, *slot, 0, 0, 0);
+            if (D_800BE9F0 != D_800DD2B0[channel]) {
+                func_1501C730(1, D_800DD2B0[channel], 0, 0, 0);
                 return;
             }
             func_15172CA8(channel);
-            func_15172D28((u8 *)actor, D_800DD2C0[channel]);
+            func_15172D28((u8 *)&D_800CC2D0[channel], D_800DD2C0[channel]);
         }
     }
 }

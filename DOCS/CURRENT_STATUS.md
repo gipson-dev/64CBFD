@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Actor channel release - 2026-12-25
+
+[Note 4212](WORKING_NOTES/4212-actor-channel-release-20261225.md) removes two word guards from `dispatchActorChannelRelease`. Game reaches 3,960 direct matches. The total is 4,559 of 5,919 (77.02%), leaving 177 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Coordinate height query - 2026-12-25
 
 [Note 4211](WORKING_NOTES/4211-coordinate-query-20261225.md) removes four word guards from `queryCoordinateHeight`. Game reaches 3,959 direct matches. The total is 4,558 of 5,919 (77.01%), leaving 178 to reach 80%. All linked C functions and the full US ROM match retail.

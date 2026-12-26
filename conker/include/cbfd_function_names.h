@@ -325,4 +325,6 @@
 
 #define func_1510F648 queryCoordinateHeight
 
+#define func_15172D80 dispatchActorChannelRelease
+
 #endif
