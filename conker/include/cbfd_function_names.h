@@ -478,4 +478,6 @@
 
 #define func_1514FCE8 emitWorldBursts
 
+#define func_150F3214 updateLinkedActorScaleTimer
+
 #endif

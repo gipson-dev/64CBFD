@@ -15180,8 +15180,6 @@ generated_FC5F0,func_150CF800,0x318,0x92980001,0x928B0001,-,-,Normalize certifie
 generated_FC5F0,func_150CF800,0x324,0xAFB80018,0xAFAB0018,-,-,Normalize certified burst scratch-register roles,,,false
 generated_FC5F0,func_150CF800,0x340,0x00124600,0x00125600,-,-,Normalize certified burst scratch-register roles,,,false
 generated_FC5F0,func_150CF800,0x344,0x00089603,0x000A9603,-,-,Normalize certified burst scratch-register roles,,,false
-generated_11FF10,func_150F3214,0x78,0x46002082,0x46040082,-,-,Preserve retail commutative scale-timer MUL.S operand order,,,false
-generated_11FF10,func_150F3214,0x98,0x460A6402,0x460C5402,-,-,Preserve retail commutative scale-timer MUL.S operand order,,,false
 generated_11FF10,func_150F2D14,0x80,0x92230222,0x92220222,-,-,Normalize closed burst state V0 V1 allocation cycle,,,false
 generated_11FF10,func_150F2D14,0x8C,0x92230222,0x92220222,-,-,Normalize closed burst state V0 V1 allocation cycle,,,false
 generated_11FF10,func_150F2D14,0x9C,0x11230008,0x10490008,-,-,Normalize closed burst state V0 V1 allocation cycle,,,false

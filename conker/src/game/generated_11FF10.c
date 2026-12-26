@@ -308,6 +308,7 @@ void func_150F31D4(u8 *arg0, s32 arg1, u8 arg2) {
 s32 func_150F3214(u8 *actor) {
     u8 *data;
     f32 scale;
+    f32 elapsed;
 
     data = actor + 0x110;
     if (*(s32 *)(*(u8 **)(actor + 0x110)) == 0 ||
@@ -317,11 +318,12 @@ s32 func_150F3214(u8 *actor) {
     }
     func_15143134(D_800A1950, (f32 *)(actor + 0x34),
                  *(u8 **)(*(u8 **)(actor + 0x110) + 0x1D4) + 0x3C0);
-    scale = sqrtf(*(f32 *)(data + 8)) * *(f32 *)(data + 0x10);
+    scale = *(f32 *)(data + 0x10) * sqrtf(*(f32 *)(data + 8));
     *(f32 *)(actor + 0x30) = scale;
     *(f32 *)(actor + 0x2C) = scale;
-    actor[0x5C] = (u32)(*(f32 *)(data + 0x14) -
-                        *(f32 *)(data + 0x18) * *(f32 *)(data + 8) * *(f32 *)(data + 8));
+    /* Keep the timer read and byte assignment on one line for IDO load order. */
+    elapsed = *(f32 *)(data + 8); actor[0x5C] = (u32)(*(f32 *)(data + 0x14) -
+                        *(f32 *)(data + 0x18) * elapsed * elapsed);
     *(f32 *)(data + 8) += D_800BE9A4;
     if (*(f32 *)(data + 0xC) < *(f32 *)(data + 8)) {
         return 0;

@@ -1,5 +1,9 @@
 # Working Notes
 
+## Linked actor scale timer - 2026-12-26
+
+[Note 4276](WORKING_NOTES/4276-linked-actor-scale-timer-20261226.md) removes two multiply guards. Game reaches 4,042 of 5,246 direct matches (77.05%) and the total reaches 4,648 of 5,919 (78.53%). Another 88 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## World bursts - 2026-12-26
 
 [Note 4275](WORKING_NOTES/4275-world-bursts-20261226.md) removes three multiply guards from the world emitter. Game reaches 4,041 of 5,246 direct matches (77.03%) and the total reaches 4,647 of 5,919 (78.51%). Another 89 reach 80%. All linked C functions and the complete US ROM match retail.
