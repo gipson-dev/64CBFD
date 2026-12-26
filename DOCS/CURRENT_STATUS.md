@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game effect phase and scale callback - 2026-12-26
+
+[Note 4331](WORKING_NOTES/4331-game-effect-phase-direct-20261226.md) recovers the effect phase and scale callback directly from C and removes four guards. Direct matches reach 4,715 of 5,919 (79.66%), including 4,103 of 5,246 Game functions (78.21%). All linked C functions and the complete US ROM match retail.
+
 ## Game script node dispatcher - 2026-12-26
 
 [Note 4330](WORKING_NOTES/4330-game-script-dispatch-direct-20261226.md) recovers the script node dispatcher directly from C and removes two guards. Direct matches reach 4,714 of 5,919 (79.64%), including 4,102 of 5,246 Game functions (78.19%). All linked C functions and the complete US ROM match retail.

@@ -920,18 +920,17 @@ typedef struct {
     f32 secondScale;
 } PhaseScaleState;
 
-s32 func_151DADA0(u8 *arg0) {
-    u8 value;
+s32 func_151DADA0(u8 *record) {
     f32 scale;
     PhaseScaleState *state;
 
-    state = (PhaseScaleState *)(arg0 + 0x110);
-    value = state->phase + (state->rate * D_800BE9E4);
-    state->phase = value;
+    state = (PhaseScaleState *)(record + 0x110);
+    /* Advance modulo 256 before applying the quarter-turn offset. */
+    state->phase += state->rate * (u32)D_800BE9E4;
 
-    scale = func_151423D8((value - 0x40) & 0xFF);
-    *(f32 *)(arg0 + 0x4C) = (state->firstScale * scale) + 1.0f;
-    *(f32 *)(arg0 + 0x50) = D_800AB4B0 - (state->secondScale * scale);
+    scale = func_151423D8((u8)(state->phase - 64));
+    *(f32 *)(record + 0x4C) = (state->firstScale * scale) + 1.0f;
+    *(f32 *)(record + 0x50) = D_800AB4B0 - (state->secondScale * scale);
     return 1;
 }
 extern f32 D_800DD1D8[], D_800DD1E8[];

@@ -11,6 +11,7 @@
 #define func_1503D804 copyVertexTextureCoordinates
 #define func_1507F454 advancePlayerSequence
 #define func_1509BA04 dispatchScriptNodes
+#define func_151DADA0 updateEffectPhaseScales
 #define func_1507F4C0 selectRandomDuration
 #define func_1502B020 resolveResourceTableAddress
 #define func_1502B110 loadResourceTableRangeByPath

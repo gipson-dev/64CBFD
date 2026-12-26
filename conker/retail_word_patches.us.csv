@@ -848,10 +848,6 @@ game_14FF90,func_15125490,0x48,0x54200005,0x14200004,-,-,Branch directly to the 
 game_14FF90,func_15125490,0x4C,0x00601025,0x00000000,-,-,Remove the redundant taken-path actor copy,,,false
 game_14FF90,func_15125490,0x58,0x00001825,0x00001025,-,-,Keep the actor in v0 and the truncated distance in v1,,,false
 game_14FF90,func_15125490,0x5C,0x00601025,0x00000000,-,-,Omit the redundant final actor copy,,,true
-game_2062D0,func_151DADA0,0x24,0x03384021,0x03382021,-,-,Keep the phase sum in retail's a0 lifetime,,,false
-game_2062D0,func_151DADA0,0x28,0xA0A80110,0xA0A40110,-,-,Store the phase sum from retail's a0 lifetime,,,false
-game_2062D0,func_151DADA0,0x2C,0x2509FFC0,0x2484FFC0,-,-,Subtract the phase bias through retail's a0 lifetime,,,false
-game_2062D0,func_151DADA0,0x30,0x312400FF,0x308900FF,-,-,Normalize the masked call argument through retail registers,0x01202025,,false
 game_981E0,func_1507488C,0x00,0x3C020000,0x3C030000,R_MIPS_HI16:D_800D1580,R_MIPS_HI16:D_800D1580,Keep the packed event value in retail's v1 lifetime,,,false
 game_981E0,func_1507488C,0x04,0x8C420000,0x8C630000,R_MIPS_LO16:D_800D1580,R_MIPS_LO16:D_800D1580,Complete the packed event value load through v1,,,false
 game_981E0,func_1507488C,0x08,0x3C030000,0x3C060000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Keep the active actor pointer in retail's a2 lifetime,,,false
