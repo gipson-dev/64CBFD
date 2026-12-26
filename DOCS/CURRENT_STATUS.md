@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game group channels - 2026-12-26
+
+[Note 4363](WORKING_NOTES/4363-game-group-channels-direct-20261226.md) removes all five guards from normalizeGroupActorChannels. Direct matches reach 4,738 of 5,919 (80.05%), including 4,123 of 5,246 Game functions (78.59%). All linked C functions and the complete US ROM match retail.
+
 ## Init sound handle lookup - 2026-12-26
 
 [Note 4362](WORKING_NOTES/4362-init-sound-handle-direct-20261226.md) removes all eight guards from findSoundHandleSlot. Direct matches reach 4,737 of 5,919 (80.03%), including 435 of 492 Init functions (88.41%). All linked C functions and the complete US ROM match retail.

@@ -632,4 +632,6 @@
 
 #define func_1000FEF0 findSoundHandleSlot
 
+#define func_1501E73C normalizeGroupActorChannels
+
 #endif
