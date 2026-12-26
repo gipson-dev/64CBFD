@@ -406,4 +406,6 @@
 
 #define func_15159084 checkActorHeightClass
 
+#define func_151F7F60 refillCodecInputWindow
+
 #endif

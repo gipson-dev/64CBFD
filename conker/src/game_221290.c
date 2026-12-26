@@ -3,7 +3,8 @@
 void *func_151F85C4(s32 arg0, s32 arg1, s32 arg2);
 
 s32 func_151F8088(void *arg0, s32 arg1);
-s32 func_151F7F60(void *decoder);
+struct CodecInputWindow;
+s32 func_151F7F60(struct CodecInputWindow *input);
 s32 func_151F86B0(void *decoder, void **outputBuffer, s32 *bufferCount);
 
 #include "functions.h"
@@ -965,31 +966,44 @@ s32 func_151F78B4(void *decoder) {
 #undef BLOCK_WORD
 #undef GRANULE_WORD
 #undef FRAME_WORD
-/* Refill the codec input window, compacting bytes and padding a short read. */
-s32 func_151F7F60(void *decoder) {
+struct CodecInputWindow {
+    s32 handle;
+    func_151F6FD0_ReadFunc read;
+    u8 pad08[0x10];
+    s32 streamPosition;
+    u8 buffer[0x2000];
+    s32 bufferedBytes;
+    s32 bitPosition;
+    u8 pad2024[0x1F64];
+    s32 requestedBytes;
+};
+
+/* Compact the codec input window and return the append offset. */
+s32 func_151F7F60(struct CodecInputWindow *input) {
     s32 shiftBytes = 0x1000;
     s32 bytesRead;
 
-    if (*(s32 *)((char *)decoder + 0x3F88) + *(s32 *)((char *)decoder + 0x201C) >= 0x1FFC) {
-        bcopy((char *)decoder + shiftBytes + 0x1C, (char *)decoder + 0x1C, shiftBytes);
-        *(s32 *)((char *)decoder + 0x201C) -= shiftBytes;
-        *(s32 *)((char *)decoder + 0x2020) -= shiftBytes << 3;
+    if (input->bufferedBytes + input->requestedBytes >= 0x1FFC) {
+        bcopy(&input->buffer[shiftBytes], input->buffer, shiftBytes);
+        input->bufferedBytes -= shiftBytes;
+        input->bitPosition -= shiftBytes << 3;
     }
 
-    bytesRead = ((func_151F6FD0_ReadFunc)(*(s32 *)((char *)decoder + 4)))(
-        *(s32 *)decoder,
-        (char *)decoder + *(s32 *)((char *)decoder + 0x201C) + 0x1C,
-        *(s32 *)((char *)decoder + 0x3F88),
+    bytesRead = input->read(
+        input->handle,
+        &input->buffer[input->bufferedBytes],
+        input->requestedBytes,
         -1);
 
-    if (bytesRead < *(s32 *)((char *)decoder + 0x3F88)) {
-        bzero((char *)decoder + bytesRead + 0x1C, *(s32 *)((char *)decoder + 0x3F88) - bytesRead);
+    /* Retail pads relative to the window start, even after an append. */
+    if (bytesRead < input->requestedBytes) {
+        bzero(&input->buffer[bytesRead], input->requestedBytes - bytesRead);
     }
 
-    *(s32 *)((char *)decoder + 0x18) += *(s32 *)((char *)decoder + 0x3F88);
-    *(s32 *)((char *)decoder + 0x201C) += *(s32 *)((char *)decoder + 0x3F88);
+    input->streamPosition += input->requestedBytes;
+    input->bufferedBytes += input->requestedBytes;
 
-    return *(s32 *)((char *)decoder + 0x201C) - *(s32 *)((char *)decoder + 0x3F88);
+    return input->bufferedBytes - input->requestedBytes;
 }
 /* Synchronize and validate a frame header, then dispatch its side-info parser. */
 s32 func_151F8088(void *arg0, s32 arg1) {

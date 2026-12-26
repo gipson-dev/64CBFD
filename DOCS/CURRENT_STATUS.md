@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Codec input window - 2026-12-26
+
+[Note 4249](WORKING_NOTES/4249-codec-input-window-20261226.md) removes the Game codec refill guard by indexing the typed input buffer. Game reaches 4,001 direct matches. The total is 4,603 of 5,919 (77.77%), leaving 133 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Actor height test - 2026-12-26
 
 [Note 4248](WORKING_NOTES/4248-actor-height-test-20261226.md) removes the floating comparison guard from the Game height test using the existing actor type. Game reaches 4,000 direct matches. The total is 4,602 of 5,919 (77.75%), leaving 134 to reach 80%. All linked C functions and the full US ROM match retail.
