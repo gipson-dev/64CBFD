@@ -274,8 +274,11 @@ s32 func_151108C4(f32 x, f32 y, f32 z, f32 angle, f32 yaw) {
             } else active = 1;
             if (active) {
                 if (y < 1218.0f) result = 30;
-                else if (y < 2000.0f) result = 160;
-                else { result = 320; return result; }
+                else {
+                    s32 upperLimit = 320;
+                    if (y < 2000.0f) result = 160;
+                    else result = upperLimit;
+                }
             }
             break;
         case 19:

@@ -54076,8 +54076,6 @@ generated_FECC0,func_150D1810,0x2A0,0x4600018D,0x4600428D,-,-,Defer the scroll l
 generated_FECC0,func_150D1810,0x2B0,0x44053000,0x44025000,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
 generated_FECC0,func_150D1810,0x2BC,0x03253821,0x03223821,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
 generated_FECC0,func_150D1810,0x2DC,0x01C54021,0x01C24021,-,-,Defer the scroll load and normalize quad cursor and FP registers,,,false
-generated_13D350,func_151108C4,0x2F0,0x00000000,0x24030140,-,-,Schedule default view limit before the threshold comparison,,,false
-generated_13D350,func_151108C4,0x310,0x24020140,0x00601025,-,-,Schedule default view limit before the threshold comparison,,,false
 generated_AEB40,func_150825C0,0x0A0,0x3C040000,0x8FAD0050,R_MIPS_HI16:D_800BE9A0,-,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x0AC,0x8FAD0050,0x3C040000,-,R_MIPS_HI16:D_800BE9A0,Schedule respawn timer and proximity flag checks,,,false
 generated_AEB40,func_150825C0,0x0B0,0x5060000D,0x29A10005,-,-,Schedule respawn timer and proximity flag checks,,,false

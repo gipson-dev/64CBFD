@@ -616,4 +616,6 @@
 
 #define func_1517FB9C emitReflectedTextureRectangles
 
+#define func_151108C4 selectSceneViewLimit
+
 #endif
