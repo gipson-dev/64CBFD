@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Texture list reset - 2026-12-26
+
+[Note 4264](WORKING_NOTES/4264-texture-list-reset-20261226.md) removes eight guards from the Game texture list reset. Game reaches 4,027 of 5,246 direct matches (76.76%) and the total reaches 4,633 of 5,919 (78.27%). Another 103 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Record script setters - 2026-12-26
 
 [Note 4263](WORKING_NOTES/4263-record-script-setters-20261226.md) removes four guards from the Game actor index and interpolation target setters. Game reaches 4,026 of 5,246 direct matches (76.74%) and the total reaches 4,632 of 5,919 (78.26%). Another 104 reach 80%. All linked C functions and the complete US ROM match retail.

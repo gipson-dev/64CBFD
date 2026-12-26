@@ -451,4 +451,6 @@
 #define func_15087FC4 setRecordActorIndex
 #define func_15087FEC setRecordTargetQ8
 
+#define func_1519582C resetTextureLists
+
 #endif

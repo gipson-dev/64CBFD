@@ -5,6 +5,7 @@
 
 /* The vertex-color initializer has no parameters or consumed result. */
 void func_150127B0(void);
+void func_1519582C(void);
 
 /* This initializer has no parameters or consumed result. */
 void func_1500AC14(void);
