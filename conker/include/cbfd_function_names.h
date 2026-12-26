@@ -509,4 +509,6 @@
 
 #define func_160014F0 drawDebuggerGlyph
 
+#define func_1600078C drawDebuggerMemoryView
+
 #endif
