@@ -681,4 +681,6 @@
 
 #define func_1505F188 initializeActorDefaults
 
+#define func_1505E874 advanceActorReaction
+
 #endif

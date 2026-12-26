@@ -3131,13 +3131,11 @@ void func_1505E874(s32 slot, struct127 *actor) {
     ActorReaction *records;
     f32 rate;
     f32 blend = 6.0f;
-    u16 next;
+    s32 next;
     u16 animation;
+    u8 key;
     s32 sound;
     u8 duration;
-    s32 last;
-    s32 reason;
-    u8 key;
 
     if (actor->id == 0xFF) return;
     animation = actor->unk106;
@@ -3170,15 +3168,17 @@ void func_1505E874(s32 slot, struct127 *actor) {
             func_1517F488(255, 0, 0, 180, 20, actor->camera->unk23D);
         }
         if (actor->unk127 != 0xFF && !actor->health) {
+            s32 reason;
             u8 *scan = (u8 *)record + (actor->unk105 << 2);
-            last = actor->unk105;
+            /* Count through the last step before reusing next for the animation ID. */
+            next = actor->unk105;
             /* The final halfword is a sentinel, outside the steps array. */
             while (*(u16 *)(scan + 10)) {
-                last++;
+                next++;
                 scan += sizeof(ReactionStep);
             }
-            if (last < 2) last = 2;
-            if (last == actor->unk105 + 1) {
+            if (next < 2) next = 2;
+            if (next == actor->unk105 + 1) {
                 key = *((u8 *)records + animation * (s32)sizeof(ActorReaction));
                 if (actor->id == 0x9A) reason = 14;
                 else if (actor->id == 0x53) reason = 10;
@@ -3221,7 +3221,7 @@ void func_1505E874(s32 slot, struct127 *actor) {
         rate = (u32)(records + animation)->steps[actor->unk105].rate;
         rate /= 100.0f;
         next = animation = (records + animation)->steps[actor->unk105].animation;
-        if (animation) actor->unk105++;
+        if (next) actor->unk105++;
         if (rate == 0.0f) rate = 1.0f;
     } else {
         actor->unk10C = 20000;

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor reaction sequence - 2026-12-26
+
+[Note 4388](WORKING_NOTES/4388-game-actor-reaction-guards-20261226.md) records 21 fewer guards for advanceActorReaction. Seventeen guards remain. Direct matches remain at 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor defaults - 2026-12-26
 
 [Note 4387](WORKING_NOTES/4387-game-object-defaults-guards-20261226.md) records two fewer guards for initializeActorDefaults. Seven register guards remain. Direct matches remain at 4,754 of 5,919 (80.32%), including 4,139 of 5,246 Game functions (78.90%). All linked C functions and the complete US ROM match retail.
