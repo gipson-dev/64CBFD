@@ -500,4 +500,7 @@
 
 #define func_16000590 drawFloatingPointRegisters
 
+#define func_150F739C releaseResourcePair
+#define func_1509CF28 loadAndRelocateRecordLists
+
 #endif

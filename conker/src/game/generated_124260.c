@@ -212,18 +212,19 @@ void func_150F7310(u8 *arg0, u8 *volatile arg1, volatile u8 arg2) {
     }
 }
 
-void func_150F739C(u8 *arg0) {
-    u8 *sub = arg0 + 0x28;
-    u8 i;
+void func_150F739C(u8 *owner) {
+    u8 *resources = owner + 0x28;
+    s32 i;
 
-    for (i = 0; i < 2; i++) {
-        void *entry = *(void **) (sub + 8 + i * 4);
+    /* Retail narrows the increment before the signed bounds check. */
+    for (i = 0; i < 2; i = (u8)(i + 1)) {
+        void *entry = *(void **)(resources + 8 + i * 4);
 
         if (entry != NULL) {
             func_1516972C(entry);
         }
     }
-    func_1514EDF0(arg0, *(s32 *) sub);
+    func_1514EDF0(owner, *(s32 *)resources);
 }
 
 void func_150F740C(u8 *arg0) {

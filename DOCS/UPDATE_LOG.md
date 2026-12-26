@@ -1,5 +1,9 @@
 # Update Log
 
+## Game resource loops - 2026-12-26
+
+[Note 4282](WORKING_NOTES/4282-game-resource-loops-20261226.md) removes 27 guards from two Game routines. Direct matches reach 4,664 of 5,919 (78.80%), including 4,057 of 5,246 Game functions (77.34%). All linked C functions and the complete US ROM match retail.
+
 ## Debugger register pages - 2026-12-26
 
 [Note 4281](WORKING_NOTES/4281-debugger-register-pages-20261226.md) reduces the floating-point register display from 53 guards to 18. Direct matches remain 4,662 of 5,919 (78.76%), including 175 of 181 Debugger functions. The project now uses 92,569 guard rows. All linked C functions and the complete US ROM match retail.
