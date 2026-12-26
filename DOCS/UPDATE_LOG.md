@@ -1,5 +1,9 @@
 # Update Log
 
+## Cache expiry - 2026-12-26
+
+[Note 4234](WORKING_NOTES/4234-cache-expiry-20261226.md) removes the 16 guards from the Game cache sweep. Game reaches 3,983 direct matches. The total is 4,585 of 5,919 (77.46%), leaving 151 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Callback attachment update - 2026-12-26
 
 [Note 4233](WORKING_NOTES/4233-callback-attachment-20261226.md) removes the nine guards from the callback attachment update. Game reaches 3,982 direct matches. The total is 4,584 of 5,919 (77.45%), leaving 152 to reach 80%. All linked C functions and the full US ROM match retail.

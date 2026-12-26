@@ -9,24 +9,28 @@ extern u16 D_800C4310[];
 void func_10004074(void *allocation);
 
 /* Age or release cached allocations in both active groups. */
+#define CACHE_SLOT_1517(group, row, col) \
+    ((CacheEntry1517 *)((u8 *)((CacheEntry1517 **)(u32)D_800DD460[group])[row] + \
+                        (col) * sizeof(CacheEntry1517)))
+
 void func_1517ABB0(void) {
-    s32 group, row, col;
-    s32 slots, byteOffset;
+    s32 group, row;
+    u32 col;
+    s32 slots;
     u16 count;
     CacheDescriptor1517 *descriptor;
     CacheEntry1517 *entry;
+
     for (group = 0; group < 2; group++) {
         descriptor = &D_800A7230[group];
         if (D_800DD460[group] != 0) {
             row = 0;
-            count = D_800C4310[descriptor->countIndex];
-            while (row < count) {
+            while ((count = D_800C4310[descriptor->countIndex]), row < count) {
                 slots = descriptor->slots;
                 if (slots > 0) {
                     col = 0;
-                    byteOffset = 0;
                     do {
-                        entry = (CacheEntry1517 *)((u8 *)((CacheEntry1517 **)(u32)D_800DD460[group])[row] + byteOffset);
+                        entry = CACHE_SLOT_1517(group, row, col);
                         if (entry->allocation != NULL) {
                             if (entry->age != 0) {
                                 entry->age--;
@@ -34,20 +38,21 @@ void func_1517ABB0(void) {
                                 goto next_slot;
                             }
                             func_10004074(entry->allocation);
-                            ((CacheEntry1517 *)((u8 *)((CacheEntry1517 **)(u32)D_800DD460[group])[row] + byteOffset))->allocation = NULL;
+                            /* The release can replace the row. Resolve it again before clearing. */
+                            CACHE_SLOT_1517(group, row, col)->allocation = NULL;
                             slots = descriptor->slots;
                         }
 next_slot:
                         col++;
-                        byteOffset += 8;
-                    } while (col < slots);
-                    count = D_800C4310[descriptor->countIndex];
+                    } while ((s32)col < slots);
                 }
                 row++;
             }
         }
     }
 }
+
+#undef CACHE_SLOT_1517
 
 typedef struct {
     f32 weight, rate;

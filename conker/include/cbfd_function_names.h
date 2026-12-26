@@ -373,4 +373,6 @@
 
 #define func_151D7264 updateCallbackAttachment
 
+#define func_1517ABB0 expireCacheEntries
+
 #endif
