@@ -655,4 +655,6 @@
 
 #define func_1515C158 resetOwnerNodeValues
 
+#define func_151AE590 findNodeInSelectedColumns
+
 #endif

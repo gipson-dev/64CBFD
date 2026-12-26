@@ -1037,23 +1037,17 @@ extern s32 D_800A9270[2];
 LookupNode1D92F0 *func_151AE590(u8 key) {
     LookupNode1D92F0 *node, *next;
     u8 outer, row;
-    s32 column;
 
-    outer = 0;
-    do {
-        column = D_800A9270[outer];
-        row = 0;
-        do {
-            node = ((LookupRow1D92F0 *)D_800DCE50)[row].cells[column];
+    for (outer = 0; outer < 2; outer++) {
+        for (row = 0; row < 2; row++) {
+            node = ((LookupRow1D92F0 *)D_800DCE50)[row].cells[D_800A9270[outer]];
             while (node != NULL) {
                 next = node->next;
-                if (key == node->key) return node;
+                if (node->key == key) return node;
                 node = next;
             }
-            row++;
-        } while (row < 2);
-        outer++;
-    } while (outer < 2);
+        }
+    }
     return NULL;
 }
 
