@@ -559,4 +559,6 @@
 
 #define func_15196438 createActorPresetEffect
 
+#define func_15196748 updateActorEffectRing
+
 #endif

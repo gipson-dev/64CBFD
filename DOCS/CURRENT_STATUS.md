@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game actor effect ring - 2026-12-26
+
+[Note 4307](WORKING_NOTES/4307-game-effect-ring-direct-20261226.md) recovers all 257 instructions of `updateActorEffectRing` directly from C. Direct matches reach 4,694 of 5,919 (79.30%), including 4,082 of 5,246 Game functions (77.81%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor preset constructor - 2026-12-26
 
 [Note 4306](WORKING_NOTES/4306-game-actor-preset-guards-20261226.md) reduces `createActorPresetEffect` from 42 differing words to eight. The owner hash still checks all 196 words. 91,929 guard rows remain across 1,226 functions. Direct matches remain at 4,693 of 5,919 (79.29%), including 4,081 of 5,246 Game functions (77.79%). All linked C functions and the complete US ROM match retail.

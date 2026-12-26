@@ -705,10 +705,9 @@ s32 func_15196748(u8 *owner) {
     EffectPayload15196438 *payload;
     EffectRecord15196748 *records;
     s32 cursor;
-    EffectRecord15196748 *record;
     s16 remaining;
-    u8 flags;
-    u8 ramp;
+    u8 backwardMark;
+    s32 forwardMark;
 
     payload = (EffectPayload15196438 *)*(u8 **)(owner + 0x98);
     records = (EffectRecord15196748 *)*(u8 **)(owner + 0x94);
@@ -721,26 +720,26 @@ s32 func_15196748(u8 *owner) {
         if (cursor < 0) {
             cursor = owner[0x25] - 1;
         }
-        record = &records[cursor];
-        record->velocity[1] += payload->firstScale * D_800BE9A4;
-        record->point.axis[0] += record->velocity[0] * D_800BE9A4;
-        record->point.axis[1] += record->velocity[1] * D_800BE9A4;
-        record->point.axis[2] += record->velocity[2] * D_800BE9A4;
-        record->mark = 255;
-        if (record->delay > 0) {
-            record->delay = (u32)(s32)record->delay - (u32)D_800BE9E4;
+
+        records[cursor].velocity[1] += payload->firstScale * D_800BE9A4;
+        records[cursor].point.axis[0] += records[cursor].velocity[0] * D_800BE9A4;
+        records[cursor].point.axis[1] += records[cursor].velocity[1] * D_800BE9A4;
+        records[cursor].point.axis[2] += records[cursor].velocity[2] * D_800BE9A4;
+        records[cursor].mark = 255;
+        if (records[cursor].delay > 0) {
+            records[cursor].delay = (u32)(s32)records[cursor].delay - (u32)D_800BE9E4;
         } else {
-            record->lifetime -= (u32)payload->field52 * (u32)D_800BE9E4;
+            records[cursor].lifetime -= (u32)payload->field52 * (u32)D_800BE9E4;
         }
-        if (record->lifetime < payload->field6A && record->field21 == 0) {
+        if (records[cursor].lifetime < payload->field6A && records[cursor].field21 == 0) {
             func_15198110(owner, cursor);
         }
-        record->size += payload->field58 * D_800BE9A4;
-        if (record->lifetime < 0) {
+        records[cursor].size += payload->field58 * D_800BE9A4;
+        if (records[cursor].lifetime < 0) {
             payload->kind &= ~2;
             while (cursor != *(s8 *)(owner + 0x2D)) {
                 owner[0x2D] = *(s8 *)(owner + 0x2D) + 1;
-                if (*(s8 *)(owner + 0x2D) == owner[0x25]) {
+                if (owner[0x25] == *(s8 *)(owner + 0x2D)) {
                     owner[0x2D] = 0;
                 }
                 owner[0x2C] = *(s8 *)(owner + 0x2C) - 1;
@@ -749,35 +748,29 @@ s32 func_15196748(u8 *owner) {
         }
     }
     cursor = *(s8 *)(owner + 0x2D);
-    flags = payload->kind;
-    if (flags & 2) {
-        ramp = 0;
+    /* Reload kind after the forward pass. Keep each ramp's cursor updates
+     * on one line so IDO -g3 schedules the counter shifts before the steps. */
+    forwardMark = payload->kind;
+    if (forwardMark & 2) {
+        forwardMark = 0;
         remaining = payload->field8C;
         do {
-            records[cursor].mark = ramp;
-            remaining--;
-            cursor++;
-            ramp += payload->field8D;
-            if (cursor == owner[0x25]) {
-                cursor = 0;
-            }
-        } while (remaining != 0 && cursor != *(s8 *)(owner + 0x2E));
-        flags = payload->kind;
+            records[cursor].mark = forwardMark;
+            cursor++; forwardMark = (u8)((u32)forwardMark + payload->field8D); if (cursor == owner[0x25]) { cursor = 0; }
+        } while (--remaining != 0 && cursor != *(s8 *)(owner + 0x2E));
+        forwardMark = payload->kind;
     }
-    if (flags & 4) {
+    if (forwardMark & 4) {
         cursor = *(s8 *)(owner + 0x2E);
-        ramp = 0;
+        backwardMark = 0;
         remaining = payload->field8E;
         cursor--;
         if (cursor < 0) {
             cursor = owner[0x25] - 1;
         }
         do {
-            record = &records[cursor];
-            remaining--;
-            cursor--;
-            record->mark = (record->mark * ramp) >> 8;
-            ramp += payload->field8F;
+            records[cursor].mark = (records[cursor].mark * backwardMark) >> 8;
+            cursor--; backwardMark += payload->field8F; remaining--;
             if (cursor < 0) {
                 cursor = owner[0x25] - 1;
             }
