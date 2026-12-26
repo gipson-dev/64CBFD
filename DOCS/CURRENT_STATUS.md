@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Owner position classification - 2026-12-26
+
+[Note 4222](WORKING_NOTES/4222-owner-position-class-20261226.md) removes 11 word guards from the owner position classifier. Game reaches 3,973 direct matches. The total is 4,573 of 5,919 (77.26%), leaving 163 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Timed HUD fade and effect height - 2026-12-26
 
 [Note 4221](WORKING_NOTES/4221-hud-fade-effect-height-20261226.md) removes 29 word guards across two Game functions. Game reaches 3,972 direct matches. The total is 4,572 of 5,919 (77.24%), leaving 164 to reach 80%. All linked C functions and the full US ROM match retail.

@@ -349,4 +349,6 @@
 #define func_151EC178 drawTimedHudFade
 #define func_1518B1D8 updateEffectHeightByte
 
+#define func_15159230 classifyOwnerPositionChange
+
 #endif

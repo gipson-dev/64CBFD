@@ -620,27 +620,21 @@ s32 func_15159184(u8 *owner, u8 classification) {
     return result;
 }
 
-s32 func_15159230(u8 *arg0, f32 *arg1, u8 arg2) {
+s32 func_15159230(u8 *owner, f32 *previousPosition, u8 previousClass) {
     s32 result;
 
-    if (arg1[0] == *(f32 *) (arg0 + 0x14)) {
-        if (arg1[1] == *(f32 *) (arg0 + 0x18)) {
-            result = 0;
-            if (arg1[2] == *(f32 *) (arg0 + 0x1C)) {
-                goto done;
-            }
+    /* The first changed sample enters class 1. Continued motion stays in class 2. */
+    if (previousPosition[0] != *(f32 *)(owner + 0x14) ||
+        previousPosition[1] != *(f32 *)(owner + 0x18) ||
+        previousPosition[2] != *(f32 *)(owner + 0x1C)) {
+        if (previousClass == 1 || previousClass == 2) {
+            result = 2;
+        } else {
+            result = 1;
         }
+    } else {
+        result = 0;
     }
-    if (arg2 != 1) {
-        if (arg2 == 2) {
-            goto set_two;
-        }
-        result = 1;
-        goto done;
-    }
-set_two:
-    result = 2;
-done:
     return result;
 }
 
