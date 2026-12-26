@@ -39209,10 +39209,6 @@ generated_F5800,func_150C8730,0x174,0x4600040D,0x4600848D,-,-,Normalize attached
 generated_F5800,func_150C8730,0x178,0x44038000,0x440F9000,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x180,0xA4430076,0xA44F0076,-,-,Normalize attached matrix-effect temporary allocation,,,false
 generated_F5800,func_150C8730,0x184,0xA443007A,0xA44F007A,-,-,Normalize attached matrix-effect temporary allocation,,,false
-generated_183640,func_15157010,0x11C,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
-generated_183640,func_15157010,0x120,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
-generated_183640,func_15157010,0x150,0x02608025,0x00008825,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
-generated_183640,func_15157010,0x154,0x00008825,0x02608025,-,-,Normalize independent resource-constructor cursor and index initialization schedule,,,false
 generated_1F4650,func_151C87E0,0x08C,0x468034A0,0x27A6006C,-,-,Normalize closed segment-query address and branch schedule,,,false
 generated_1F4650,func_151C87E0,0x090,0x46124032,0x468034A0,-,-,Normalize closed segment-query address and branch schedule,,,false
 generated_1F4650,func_151C87E0,0x094,0x00000000,0x27A70040,-,-,Normalize closed segment-query address and branch schedule,,,false

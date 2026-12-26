@@ -612,7 +612,6 @@ u8 *func_1515D440(void);
 s32 func_15157010(s32 descriptorWord, s32 selector, f32 scale, s32 bufferRecords,
                    s32 value118, s32 extraBytes, u8 mode, s32 owner) {
     u8 *node;
-    u8 *cursor;
     f32 (*firstMatrix)[4];
     f32 (*secondMatrix)[4];
     s32 kind = 0x36;
@@ -640,23 +639,14 @@ s32 func_15157010(s32 descriptorWord, s32 selector, f32 scale, s32 bufferRecords
     *(s32 *)(node + 0xFC) = bufferRecords;
     *(s32 *)(node + 0x118) = value118;
     node[0x100] = 0;
-    cursor = node;
-    index = 0;
-    do {
-        index++;
-        cursor += 4;
-        *(s32 *)(cursor + 0x100) = 0;
-    } while (index < 4);
+    /* Clear all four slots before allocating buffers for the active views. */
+    for (index = 0; index < 4; index++) {
+        ((u8 **)(node + 0x104))[index] = NULL;
+    }
     *(s32 *)(node + 0x114) = 0;
     if (bufferRecords != 0) {
-        cursor = node;
-        index = 0;
-        if (D_80082FA0 >= 0) {
-            do {
-                *(u8 **)(cursor + 0x104) = func_1515D480(bufferRecords);
-                index++;
-                cursor += 4;
-            } while (index <= D_80082FA0);
+        for (index = 0; index <= D_80082FA0; index++) {
+            ((u8 **)(node + 0x104))[index] = func_1515D480(bufferRecords);
         }
         *(u8 **)(node + 0x114) = func_1515D440();
     }

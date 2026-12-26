@@ -624,4 +624,6 @@
 
 #define func_15156D24 initializePointEffect
 
+#define func_15157010 createDescriptorResource
+
 #endif
