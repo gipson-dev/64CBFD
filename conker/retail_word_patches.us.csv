@@ -21195,8 +21195,6 @@ generated_1E34C0,func_151B6254,0x008,0x3C010000,0xC4220000,R_MIPS_HI16:D_800AA45
 generated_1E34C0,func_151B6254,0x00C,0xC4220000,0xAFBF0014,R_MIPS_LO16:D_800AA454,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x0A4,0x0C000000,0xE4820018,R_MIPS_26:func_15133894,-,Preserve retail save and global-load schedule plus pre-call output store and nop,,,false
 generated_1E34C0,func_151B6254,0x0A8,0xE4820018,0x0C000000,-,R_MIPS_26:func_15133894,Preserve retail save and global-load schedule plus pre-call output store and nop,0x00000000,-,false
-game_EF410,func_150C308C,0x054,0x46062000,0x46062300,-,-,Normalize closed planar squared-length temporary from f0 to f12,,,false
-game_EF410,func_150C308C,0x058,0x4608003C,0x4608603C,-,-,Normalize closed planar squared-length temporary from f0 to f12,,,false
 game_A28B0,func_1507B974,0x008,0x3C030000,0x3C020000,R_MIPS_HI16:D_800D154C,R_MIPS_HI16:D_800D154C,Normalize closed path-node gate register allocation and independent address scheduling,,,false
 game_A28B0,func_1507B974,0x00C,0x8C630000,0x8C430000,R_MIPS_LO16:D_800D154C,R_MIPS_LO16:D_800D154C,Normalize closed path-node gate register allocation and independent address scheduling,,,false
 game_A28B0,func_1507B974,0x018,0x90620065,0x90640065,-,-,Normalize closed path-node gate register allocation and independent address scheduling,,,false
@@ -22617,30 +22615,6 @@ generated_1C2C60,func_15195984,0x0E0,0xA44F000E,0xA44E000E,-,-,Normalize packed-
 generated_1C2C60,func_15195984,0x0E4,0xA4590010,0xA4580010,-,-,Normalize packed-layout allocator compiler scheduling and register allocation,,,false
 generated_1C2C60,func_15195984,0x0E8,0xA04B0014,0xA0590014,-,-,Normalize packed-layout allocator compiler scheduling and register allocation,,,false
 generated_1C2C60,func_15195984,0x0EC,0x01001025,0x00E01025,-,-,Normalize packed-layout allocator compiler scheduling and register allocation,,,false
-game_EF410,func_150C2700,0x03C,0x240E006B,0x240F0005,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x040,0x240F0046,0x2418006B,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x044,0x2418FFE1,0x3C010000,-,R_MIPS_HI16:D_800A027C,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x048,0x3C010000,0xC7A40078,R_MIPS_HI16:D_800A027C,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x04C,0xC7A40078,0xC4320000,-,R_MIPS_LO16:D_800A027C,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x050,0xC4320000,0xA7AF0036,R_MIPS_LO16:D_800A027C,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x054,0xA7AE0020,0xA7B80020,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x058,0xA7AF0022,0x240E0006,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x05C,0xA7B80024,0x24190046,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x060,0x2419002E,0x2408FFE1,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x064,0x24080006,0x2409002E,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x068,0x24090005,0x240A0064,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x06C,0x240A0064,0x240B009B,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x070,0x240B009B,0x240C0064,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x074,0x240C0064,0x240D0001,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x078,0x240D0001,0x240F0001,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x07C,0x240E0006,0x240E0006,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,true
-game_EF410,func_150C2700,0x080,0x240F0001,0x24180001,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x084,0x24180001,0xE7AC0028,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x088,0xA7B90026,0xE7AE002C,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x08C,0xE7AC0028,0xA7AE0034,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x090,0xE7AE002C,0xA7B90022,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x094,0xA7A80034,0xA7A80024,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
-game_EF410,func_150C2700,0x098,0xA7A90036,0xA7A90026,-,-,Normalize fixed effect-band packet compiler scheduling and duplicate constant load,,,false
 generated_1BA1D0,func_1518EF54,0x01C,0xC4840144,0xE4860140,-,-,Normalize checked blended-motion FPR roles and bijective independent schedule,,,false
 generated_1BA1D0,func_1518EF54,0x020,0xE4860140,0xC44A0000,-,-,Normalize checked blended-motion FPR roles and bijective independent schedule,,,false
 generated_1BA1D0,func_1518EF54,0x024,0xC44A0000,0xC4860144,-,-,Normalize checked blended-motion FPR roles and bijective independent schedule,,,false

@@ -582,6 +582,8 @@
 #define func_150B77A8 replaceMenuLayerPair
 #define func_150C2290 emitFixedSpray
 #define func_150C2558 emitRandomizedZSpray
+#define func_150C2700 submitEffectBandPacket
+#define func_150C308C updatePlanarMotionState
 
 #define func_15196438 createActorPresetEffect
 

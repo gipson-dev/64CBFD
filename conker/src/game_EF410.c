@@ -431,15 +431,15 @@ s32 func_150C2700(
         s32 unused10, s32 unused11, s32 unused12, s32 unused13, u8 channel) {
     EffectBandLocals150C2700 locals;
 
-    locals.descriptor.kind = 0x6B;
-    locals.descriptor.mode = 0x46;
-    locals.descriptor.offset = -0x1F;
-    locals.descriptor.eventCode = 0x2E;
     locals.payload.x = x;
     locals.payload.y = y;
     locals.payload.z = z;
     locals.payload.type = 6;
     locals.payload.variant = 5;
+    locals.descriptor.kind = 0x6B;
+    locals.descriptor.mode = 0x46;
+    locals.descriptor.offset = -0x1F;
+    locals.descriptor.eventCode = 0x2E;
     locals.payload.width = 30.0f;
     locals.payload.height = 35.0f;
     locals.payload.lifetime = 100;
@@ -642,6 +642,7 @@ s32 func_150C2FCC(void *effect) {
 /* Move an active actor to state five when either motion test succeeds. */
 s32 func_150C308C(u8 *actor) {
     u8 stop = 0;
+    f32 lengthSquared;
     f32 *motion;
     f32 x, z;
 
@@ -649,8 +650,8 @@ s32 func_150C308C(u8 *actor) {
         motion = func_15144B34(D_80082FA4);
         x = motion[0];
         z = motion[2];
-        x = x * x + z * z;
-        if (x < D_800A0310) {
+        lengthSquared = x * motion[0] + z * z;
+        if (lengthSquared < D_800A0310) {
             stop = 1;
         } else {
             x = func_150484A0(motion[0], motion[2]);

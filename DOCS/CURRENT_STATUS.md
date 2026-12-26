@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game effect band and planar motion - 2026-12-26
+
+[Note 4343](WORKING_NOTES/4343-game-effect-band-and-planar-motion-direct-20261226.md) removes all 26 guards from submitEffectBandPacket and updatePlanarMotionState. Direct matches reach 4,727 of 5,919 (79.86%), including 4,113 of 5,246 Game functions (78.40%). All linked C functions and the complete US ROM match retail.
+
 ## Game spray builders - 2026-12-26
 
 [Note 4342](WORKING_NOTES/4342-game-spray-builders-direct-20261226.md) removes all 15 guards from emitFixedSpray and emitRandomizedZSpray. Direct matches reach 4,725 of 5,919 (79.83%), including 4,111 of 5,246 Game functions (78.36%). All linked C functions and the complete US ROM match retail.
