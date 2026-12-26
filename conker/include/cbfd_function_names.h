@@ -12,6 +12,7 @@
 #define func_1507F4C0 selectRandomDuration
 #define func_1502B020 resolveResourceTableAddress
 #define func_1502B110 loadResourceTableRangeByPath
+#define func_150DE458 updateActorSpinAndQueueResources
 #define func_151B0050 emitSnapshotTrail
 #define func_1000EE70 audioUpdateActorSoundPosition
 #define func_15195D00 appendDisplayListTileRecord

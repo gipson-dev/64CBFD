@@ -85,7 +85,7 @@ void func_150DE32C(s32 x, s32 y, s32 z) {
 
 
 extern s32 D_800BE9E4;
-extern s32 D_80090204[];
+extern s32 D_80090204[][2];
 u32 func_1510D0EC(s32, s32 *, s32, s32);
 void func_1510D874(s32, s32, s32, s32, s32);
 #ifdef __GNUC__
@@ -148,7 +148,8 @@ void func_150DE458(void *object) {
         else actor->remove = 1;
     }
     if ((actor->type & ~0x8000) == 12) {
-        resource = &D_80090204[actor->variant * 2];
+        /* Keep the selected pair, but fetch each ID after the preceding calls. */
+        resource = D_80090204[actor->variant];
         first = 4;
         for (last = 5; last != 9; last += 2, resource++, first += 2) {
             address = func_1510D0EC(*resource, &extent, 3, 0);

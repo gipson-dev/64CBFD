@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor spin and resource pair update - 2026-12-26
+
+[Note 4327](WORKING_NOTES/4327-game-actor-spin-direct-20261226.md) recovers the actor spin and resource pair update directly from C and removes seven guards. Direct matches reach 4,711 of 5,919 (79.59%), including 4,099 of 5,246 Game functions (78.14%). All linked C functions and the complete US ROM match retail.
+
 ## Game variadic resource table loops - 2026-12-26
 
 [Note 4326](WORKING_NOTES/4326-game-variadic-table-loops-direct-20261226.md) recovers the variadic resource table loops directly from C and removes four guards. Direct matches reach 4,710 of 5,919 (79.57%), including 4,098 of 5,246 Game functions (78.12%). All linked C functions and the complete US ROM match retail.
