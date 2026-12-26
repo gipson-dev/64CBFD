@@ -1,5 +1,9 @@
 # Update Log
 
+## Game live group actor walk - 2026-12-26
+
+[Note 4316](WORKING_NOTES/4316-game-live-actors-direct-20261226.md) recovers the live group actor walk directly from C and removes four scheduling guards. Direct matches reach 4,702 of 5,919 (79.44%), including 4,090 of 5,246 Game functions (77.96%). All linked C functions and the complete US ROM match retail.
+
 ## Init sound selector - 2026-12-26
 
 [Note 4315](WORKING_NOTES/4315-init-sound-selector-20261226.md) reduces the Init sound selector from eleven guards to one. IDO now emits the full 84-word slot. Direct C stays at 4,701 of 5,919 (79.42%). All linked functions and the complete US ROM match retail.

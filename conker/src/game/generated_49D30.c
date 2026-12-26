@@ -2001,16 +2001,11 @@ void func_150228E4(s32 group) {
     s32 index;
     u8 *cursor;
 
-    index = 0;
-    if (D_800C3510[group] > 0) {
-        cursor = D_800C3518[group];
-        do {
-            if (D_800CC2D0[*cursor].interaction_state != 0) {
-                func_15060F28(&D_800CC2D0[*cursor], 0);
-            }
-            index++;
-            cursor++;
-        } while (index < D_800C3510[group]);
+    for (index = 0; index < D_800C3510[group]; index++) {
+        cursor = &D_800C3518[group][index];
+        if (D_800CC2D0[*cursor].interaction_state != 0) {
+            func_15060F28(&D_800CC2D0[*cursor], 0);
+        }
     }
 }
 

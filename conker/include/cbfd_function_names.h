@@ -575,4 +575,6 @@
 
 #define func_1000F568 selectSoundVariant
 
+#define func_150228E4 processLiveGroupActors
+
 #endif
