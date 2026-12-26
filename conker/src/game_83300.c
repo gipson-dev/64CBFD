@@ -954,41 +954,39 @@ void func_15056B08(struct127 *actor) {
 }
 #undef MOTION_PATH
 
-// Matched with guarded floating-point and global-load register normalization.
-void func_1505841C(struct127 *arg0, f32 arg1) {
-    struct197 *temp_v0_2;
-    f32 temp_f0;
-    f32 temp_f1;
-    s32 idx;
+/* Apply the clip rate, then scale motion from the active timer for mode 0xFF. */
+void func_1505841C(struct127 *actor, f32 fallbackRate) {
+    struct197 *motion;
+    f32 rate;
+    f32 scaledSpeed;
 
-    temp_f0 = (((arg0->unk246 & 0x1F) << 8) + arg0->unk249) * D_80099468;
-    if ((arg0->unk246 & 0x80) == 0) {
-        if ((arg0->xz_velocity <= 1.0f) || (((arg0->unk22C & 0x10) != 0) && (arg0->unk28 == 0.0f))) {
-            temp_f0 = arg1;
+    rate = (((actor->unk246 & 0x1F) << 8) + actor->unk249) * D_80099468;
+    if ((actor->unk246 & 0x80) == 0) {
+        if ((actor->xz_velocity <= 1.0f) || (((actor->unk22C & 0x10) != 0) && (actor->unk28 == 0.0f))) {
+            rate = fallbackRate;
         } else {
-            temp_f1 = (arg0->xz_velocity * (0.5f / arg0->xz_scale));
-            temp_f0 = temp_f1 / (temp_f0 * 10.0f);
-            temp_f0 += D_8009946C;
+            scaledSpeed = actor->xz_velocity * (0.5f / actor->xz_scale);
+            rate *= 10.0f;
+            rate = scaledSpeed / rate + D_8009946C;
 
-            if ((arg0->unk246 & 0x20) == 0) {
-                temp_f0 += D_80099470;
+            if ((actor->unk246 & 0x20) == 0) {
+                rate += D_80099470;
             }
         }
     }
-    if (arg0->unk223 == 0xD) {
-        temp_f0 = (arg0->unk250 & 0x7F) * D_80099474;
+    if (actor->unk223 == 0xD) {
+        rate = (actor->unk250 & 0x7F) * D_80099474;
     }
-    if (arg0->unk246 == 0xFF) {
-        temp_f0 = 0.0f;
+    if (actor->unk246 == 0xFF) {
+        rate = 0.0f;
     }
-    func_1505E650(arg0, arg0->unk244, temp_f0, arg0->unk1D0, 0.0f, 0.0f, 0);
+    func_1505E650(actor, actor->unk244, rate, actor->unk1D0, 0.0f, 0.0f, 0);
 
-    if (arg0->unk246 == 0xFF) {
-        idx = D_800419A0 << 4;
-        temp_f0 = D_800418B0[idx];
-        if (temp_f0 >= 0.0f) {
-            temp_v0_2 = arg0->unk2D0;
-            temp_v0_2->unk8 = (f32) ((temp_v0_2->unk18 * (32768.0f - temp_f0)) / 32768.0f);
+    if (actor->unk246 == 0xFF) {
+        rate = ((s32 (*)[16])D_800418B0)[D_800419A0][0];
+        if (rate >= 0.0f) {
+            motion = actor->unk2D0;
+            motion->unk8 = (f32) ((motion->unk18 * (32768.0f - rate)) / 32768.0f);
         }
     }
 }

@@ -1,5 +1,9 @@
 # Update Log
 
+## Game actor motion scale - 2026-12-26
+
+[Note 4381](WORKING_NOTES/4381-game-actor-motion-scale-direct-20261226.md) records a compiler-only match for updateActorMotionScale, removing five guards. Direct C matches reached 4,751 of 5,919 (80.27%), including 4,136 of 5,246 Game functions (78.84%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor contact scan - 2026-12-26
 
 [Note 4380](WORKING_NOTES/4380-game-actor-contact-scan-direct-20261226.md) records a compiler-only match for scanActorContacts, removing ten guards. Direct C matches reached 4,750 of 5,919 (80.25%), including 4,135 of 5,246 Game functions (78.82%). All linked C functions and the complete US ROM match retail.

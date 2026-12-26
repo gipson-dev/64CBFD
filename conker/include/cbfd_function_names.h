@@ -669,4 +669,6 @@
 
 #define func_1505D6F0 scanActorContacts
 
+#define func_1505841C updateActorMotionScale
+
 #endif
