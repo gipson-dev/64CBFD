@@ -1,5 +1,9 @@
 # Update Log
 
+## Game rotating effect - 2026-12-26
+
+[Note 4351](WORKING_NOTES/4351-game-rotating-effect-direct-20261226.md) removes all ten guards from createRotatingEffectActor. Direct matches reach 4,730 of 5,919 (79.91%), including 4,116 of 5,246 Game functions (78.46%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor audio - 2026-12-26
 
 [Note 4350](WORKING_NOTES/4350-game-actor-audio-direct-20261226.md) removes all eight guards from playOrUpdateActorSound. Direct matches reach 4,729 of 5,919 (79.90%), including 4,115 of 5,246 Game functions (78.44%). All linked C functions and the complete US ROM match retail.

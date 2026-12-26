@@ -591,6 +591,7 @@
 #define func_150C1F60 emitOpeningSpray
 #define func_150D4D58 emitStateZeroTrailSpray
 #define func_15060778 playOrUpdateActorSound
+#define func_15154884 createRotatingEffectActor
 
 #define func_15196438 createActorPresetEffect
 

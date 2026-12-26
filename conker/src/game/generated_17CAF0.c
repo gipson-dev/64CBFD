@@ -2496,9 +2496,10 @@ void *memcpy(void *, const void *, u32);
 /* Create a randomized effect actor and attach its complete motion payload. */
 void *func_15154884(EffectVector15154884 *position, f32 lifetime,
                       f32 amplitude, f32 height, u8 slot, s32 context) {
+    void *created;
+    f32 sample;
     EffectActorDescriptor15154884 descriptor;
     EffectActorPayload15154884 payload;
-    void *created;
 
     if (lifetime <= 0.0f) {
         return NULL;
@@ -2512,9 +2513,13 @@ void *func_15154884(EffectVector15154884 *position, f32 lifetime,
     descriptor.field04 = 1.0f;
     descriptor.field08 = 0.0f;
     descriptor.field0C = 0.0f;
-    descriptor.rotation[0] = func_150ADA68() * 360.0f;
-    descriptor.rotation[1] = func_150ADA68() * 360.0f;
-    descriptor.rotation[2] = func_150ADA68() * 360.0f;
+    /* Draw the three rotations before reading the live position. */
+    sample = func_150ADA68();
+    descriptor.rotation[0] = sample * 360.0f;
+    sample = func_150ADA68();
+    descriptor.rotation[1] = sample * 360.0f;
+    sample = func_150ADA68();
+    descriptor.rotation[2] = sample * 360.0f;
     descriptor.scale[0] = 1.0f;
     descriptor.scale[1] = 1.0f;
     descriptor.scale[2] = 1.0f;
@@ -2522,9 +2527,11 @@ void *func_15154884(EffectVector15154884 *position, f32 lifetime,
     descriptor.velocity.x = 0.0f;
     descriptor.velocity.y = 0.0f;
     descriptor.velocity.z = 0.0f;
-    descriptor.field40 = func_150ADA68() * D_800A6020 + D_800A6024;
+    sample = func_150ADA68();
+    descriptor.field40 = sample * D_800A6020 + D_800A6024;
     descriptor.field44 = 0.0f;
-    descriptor.field48 = func_150ADA68() * D_800A6028 + D_800A602C;
+    sample = func_150ADA68();
+    descriptor.field48 = sample * D_800A6028 + D_800A602C;
     descriptor.field4C = 0.0f;
     descriptor.flags = 0x140;
     descriptor.resource = 0x55;
