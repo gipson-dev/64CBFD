@@ -671,4 +671,6 @@
 
 #define func_1505841C updateActorMotionScale
 
+#define func_1505D024 dispatchActorHit
+
 #endif

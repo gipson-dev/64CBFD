@@ -2534,45 +2534,48 @@ s32 func_1505C1E4(struct127 *source, struct127 *target, HitResponse *responses, 
 }
 /* Box hits can reuse X and Z left on the stack by a previous scan. See Note 3906. */
 #pragma GLOBAL_ASM("asm/nonmatchings/game_83300/func_1505C7D8.s")
-// Matched with guarded call-argument register normalization.
-s32 func_1505D024(struct127 *arg0, s32 arg1, u16 arg2, s32 arg3) {
-    s32 pad;
-    s32 ret;
-    s32 temp_lo;
-    struct252 *sp30;
+/* The low byte selects a response. Higher bits gate the hit and select its handler. */
+s32 func_1505D024(struct127 *target, s32 command, u16 heading, s32 sourceSlot) {
+    s32 responseIndex;
+    s32 result;
+    s32 targetSlot;
+    struct252 *responses;
 
-    sp30 = &D_8009A9F8;
+    responses = &D_8009A9F8;
     if (D_800C35EA == 1) {
         return 0;
     }
-    if ((arg1 & 0x20000) && (arg0->immune != 0)) {
+    if ((command & 0x20000) && (target->immune != 0)) {
         return 0;
     }
-    if ((arg1 & 0x40000) && (arg0->stunned != 0)) {
+    if ((command & 0x40000) && (target->stunned != 0)) {
         return 0;
     }
-    if (((arg1 << 0xB) >= 0) && (arg0->health == 0)) {
+    if (!(command & 0x100000) && (target->health == 0)) {
         return 0;
     }
-    if (arg3 == -1) {
+    if (sourceSlot == -1) {
         D_800D1340 = (u8)0;
     } else {
-        D_800D1340 = arg3 + 1;
+        D_800D1340 = sourceSlot + 1;
     }
-    D_800D1292 = arg2;
-    D_800D1296 = arg2;
-    if (arg1 & 0x10000) {
-        sp30 = func_1505C1A4(D_800D154C);
+    D_800D1292 = heading;
+    D_800D1296 = heading;
+    if (command & 0x10000) {
+        responses = func_1505C1A4(D_800D154C);
     }
 
-    temp_lo = ((s32)arg0 - (s32)D_800CC2D0) / (s32)sizeof(struct127);
-    ret = 1 << temp_lo;
-    if (arg1 & 0x80000) {
-        ret = func_1505C1E4((struct127 *)&D_800D121C, arg0, (HitResponse *)sp30, arg1 & 0xFF, temp_lo + 1, 0, 7);
+    targetSlot = target - D_800CC2D0;
+    result = 1 << targetSlot;
+    responseIndex = command & 0xFF;
+    if (command & 0x80000) {
+        result = func_1505C1E4((struct127 *)&D_800D121C, target, (HitResponse *)responses,
+                             responseIndex, targetSlot + 1, 0, 7);
     } else {
-        func_1505B9C4((struct127 *)&D_800D121C, arg0, (HitResponse *)sp30, (HitResponse *)sp30, arg1 & 0xFF, temp_lo + 1, 7);
+        func_1505B9C4((struct127 *)&D_800D121C, target, (HitResponse *)responses, (HitResponse *)responses,
+                             responseIndex, targetSlot + 1, 7);
     }
-    return ret;
+    return result;
 }
 
 /* Initialize object slot 25 and restore the previous current-object index. */

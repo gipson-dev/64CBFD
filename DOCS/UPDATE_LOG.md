@@ -1,5 +1,9 @@
 # Update Log
 
+## Game hit dispatch - 2026-12-26
+
+[Note 4382](WORKING_NOTES/4382-game-hit-dispatch-direct-20261226.md) records a compiler-only match for dispatchActorHit, removing three guards. Direct C matches reached 4,752 of 5,919 (80.28%), including 4,137 of 5,246 Game functions (78.86%). All linked C functions and the complete US ROM match retail.
+
 ## Game actor motion scale - 2026-12-26
 
 [Note 4381](WORKING_NOTES/4381-game-actor-motion-scale-direct-20261226.md) records a compiler-only match for updateActorMotionScale, removing five guards. Direct C matches reached 4,751 of 5,919 (80.27%), including 4,136 of 5,246 Game functions (78.84%). All linked C functions and the complete US ROM match retail.
