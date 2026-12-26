@@ -210,6 +210,7 @@
 #define func_15142FBC emitChangedOtherMode
 #define func_1511C548 advancePairedSineOffsets
 #define func_1514DAA4 createZeroPayloadEffect
+#define func_15007B3C initializeRequestedScene
 #define func_15013000 dispatchRecordCallbacks
 #define func_150C5370 createType46DistanceRecord
 #define func_151D3E6C submitActorMidpoint

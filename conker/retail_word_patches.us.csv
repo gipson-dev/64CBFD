@@ -60609,9 +60609,6 @@ game_34F20,func_15007B3C,0x510,0x240B0001,0x240C0001,-,-,Match scene initializat
 game_34F20,func_15007B3C,0x514,0x8FAA0030,0x8FAB0030,-,-,Match scene initialization temporary registers,,,false
 game_34F20,func_15007B3C,0x51C,0xA02A0000,0xA02B0000,R_MIPS_LO16:D_800BE3E0,R_MIPS_LO16:D_800BE3E0,Match scene initialization temporary registers,,,false
 game_34F20,func_15007B3C,0x524,0xA02B0000,0xA02C0000,R_MIPS_LO16:D_800D2E43,R_MIPS_LO16:D_800D2E43,Match scene initialization temporary registers,,,false
-game_34F20,func_15007B3C,0x540,0x8FA3002C,0x8FA2002C,-,-,Match scene initialization temporary registers,,,false
-game_34F20,func_15007B3C,0x548,0x10600003,0x10400003,-,-,Match scene initialization temporary registers,,,false
-game_34F20,func_15007B3C,0x554,0x2465FFFF,0x2445FFFF,-,-,Match scene initialization temporary registers,,,false
 game_34F20,func_15007B3C,0x560,0x3C0C0000,0x3C0D0000,R_MIPS_HI16:D_800E0B99,R_MIPS_HI16:D_800E0B99,Match scene initialization temporary registers,,,false
 game_34F20,func_15007B3C,0x564,0x918C0000,0x91AD0000,R_MIPS_LO16:D_800E0B99,R_MIPS_LO16:D_800E0B99,Match scene initialization temporary registers,,,false
 game_34F20,func_15007B3C,0x568,0x24030001,0x3C0E0000,-,R_MIPS_HI16:D_800DDE38,Schedule independent scene setup instructions and match temporary registers,,,false

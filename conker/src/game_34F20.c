@@ -5,6 +5,7 @@
 
 void func_150000B0(void);
 void func_150039E0(s32 scene, s32 unused);
+void func_15013000(void);
 void func_1501D044(s32 slot);
 void func_1501D348(s32 scene, s32 sequence, s32 slot, s32 hook, s32 parameter);
 
