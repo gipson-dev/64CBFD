@@ -1035,14 +1035,17 @@ u16 func_10010BE8(u16 arg0, s32 arg1, u16 arg2, u8 arg3, s16 arg4, u8 arg5, u8 a
 done:
     return handle;
 }
-u16 func_10010E78(u16 arg0, s32 arg1, u16 arg2, s16 arg3, u8 arg4, s32 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s16 argA) {
+/* Apply the positional gain before narrowing the volume for sound dispatch. */
+u16 func_10010E78(u16 handle, s32 sound, u16 volume, s16 pitch, u8 flags, s32 source,
+                  s16 x, s16 y, s16 z, s16 nearRange, s16 farRange) {
     s32 packed;
-    s32 scaled;
+    u32 scaled;
 
-    scaled = ((u32)arg2 * func_1000F6B8(arg5, arg6, arg7, arg8, &packed, arg9, argA)) >> 15;
+    scaled = func_1000F6B8(source, x, y, z, &packed, nearRange, farRange);
+    scaled = (volume * scaled) >> 15;
     if (scaled != 0) {
-        return func_10010BE8(arg0, arg1, scaled, packed & 0x7F, arg3,
-                            (packed & 0x80) | arg4, D_80041FD9);
+        return func_10010BE8(handle, sound, scaled, packed & 0x7F, pitch,
+                            (packed & 0x80) | flags, D_80041FD9);
     }
     return 0;
 }

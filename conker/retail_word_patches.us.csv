@@ -412,7 +412,6 @@ init_8F90,func_1000A348,0x0A0,0xAC820000,0xACC20004,-,-,Link a nonnull successor
 init_8F90,func_1000A348,0x0A4,0xACA20004,0xACA20000,-,-,Install the recycled node after a nonnull successor,,,false
 init_8F90,func_1000A348,0x0AC,0xAC820000,0x00000000,-,-,Preserve retail's free-list splice branch delay slot,,,false
 init_8F90,func_1000A348,0x0B0,0xACC20010,0xACE20010,-,-,Retain the alternate free-list-head store through retail's state register,,,false
-init_EB00,func_10010E78,0x050,0x00590019,0x03220019,-,-,Preserve retail's commutative fixed-point multiply operand order,,,false
 debugger,func_16001390,0x13C,0x00095040,0x00193C03,,,Schedule row sign extension before stride scaling
 debugger,func_16001390,0x140,0x00193C03,0x00095040,,,Schedule stride scaling after row sign extension
 debugger,func_16000F8C,0x38,0x8FA20054,0x8FA30054,,,Keep raw float bits in v1
@@ -52669,18 +52668,6 @@ generated_105760,func_150D85AC,0x2CC,0x240600FF,0x27A40048,-,-,Preserve retail s
 generated_105760,func_150D85AC,0x2D0,0x24070001,0x240500FF,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x2D4,0xE7A00094,0x240600FF,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
 generated_105760,func_150D85AC,0x2D8,0xE7A00098,0x24070001,-,-,Preserve retail scheduling of independent probe and emission setup instructions,,,false
-generated_1C2C60,func_151994B8,0x0CC,0x27AB017C,0x44800000,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0D0,0x8D610000,0x27A401C0,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0D4,0x27A401C0,0x27AB017C,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0D8,0x44800000,0x8D610000,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0DC,0xAC810000,0x27AE00B8,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0E0,0x8D6A0004,0x0200C025,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0E4,0x27AE00B8,0xAC810000,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0E8,0x0200C025,0x8D6A0004,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0EC,0xAC8A0004,0x24060028,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0F0,0x8D610008,0x2407000C,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0F4,0x24060028,0xAC8A0004,-,-,Preserve independent point copy and effect setup scheduling,,,false
-generated_1C2C60,func_151994B8,0x0F8,0x2407000C,0x8D610008,-,-,Preserve independent point copy and effect setup scheduling,,,false
 generated_1C2C60,func_1519C56C,0x088,0x100000C0,0x100000C1,-,-,Adjust the null return branch for the quad load schedule,,,false
 generated_1C2C60,func_1519C56C,0x1D8,0x4501000C,0x4501000D,-,-,Adjust the zero cross product branch for the quad load schedule,,,false
 generated_1C2C60,func_1519C56C,0x204,0x10000005,0x00000000,-,-,Retain the final multiply interlock before the quad branch,,,false

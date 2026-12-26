@@ -1869,7 +1869,6 @@ u8 *func_151994B8(s32 extraBytes, EffectInput151994B8 *input, u8 priority, s32 c
     struct127 *actor;
     struct17 *sources[2];
     struct17 *destinations[2];
-    EffectPayload151994B8 *payload;
 
     actor = input->header.owner;
     if (actor->unk1D4 == NULL) {
@@ -1887,47 +1886,52 @@ u8 *func_151994B8(s32 extraBytes, EffectInput151994B8 *input, u8 priority, s32 c
     destinations[1] = (struct17 *)&effect.end;
     func_15145EA4(sources, destinations,
                   (u8 *)actor->unk1D4 + effect.header.matrixIndex * 64, 2);
-    request.point = effect.point;
-    effect.field128 = 0.0f;
-    effect.field12C = 0.0f;
-    effect.field140 = effect.header.initialValue;
-    effect.field144 = -16384.0f;
-    effect.first = input->first;
-    effect.field134 = 0.0f;
-    effect.second = input->second;
-    effect.field138 = 0.0f;
-    effect.third = input->third;
-    effect.field13C = 0.0f;
-    effect.field14C = 0.0f;
-    /* Preserve bits 1 through 3 and move bit 4 to bit 5. Bit 0 requests a child. */
-    effect.flags = ((input->flags & 2) ? 2 : 0) |
-                   ((input->flags & 4) ? 4 : 0) |
-                   ((input->flags & 8) ? 8 : 0) |
-                   ((input->flags & 0x10) ? 0x20 : 0);
-    effect.field152 = 0;
-    effect.field151 = 0;
-    created = func_15147A80(&request, extraBytes + 0x158, 0x28, 12, 12, 12, 0, 0,
-                            NULL, priority, context);
-    if (created != NULL) {
-        payload = *(EffectPayload151994B8 **)(created + 0x98);
-        memcpy(payload, &effect, sizeof(effect));
-        if (effect.header.soundIndex != -1) {
-            payload->soundHandle = D_8008F8B8[effect.header.soundIndex]();
-        } else {
-            payload->soundHandle = 0;
+    {
+        EffectPayload151994B8 *payload;
+        enum { ALLOCATION_BYTES = 0x158, REQUEST_CHILD = 1 };
+
+        request.point = effect.point;
+        effect.field128 = 0.0f;
+        effect.field12C = 0.0f;
+        effect.field140 = effect.header.initialValue;
+        effect.field144 = -16384.0f;
+        effect.first = input->first;
+        effect.field134 = 0.0f;
+        effect.second = input->second;
+        effect.field138 = 0.0f;
+        effect.third = input->third;
+        effect.field13C = 0.0f;
+        effect.field14C = 0.0f;
+        /* Preserve bits 1 through 3 and move bit 4 to bit 5. Bit 0 requests a child. */
+        effect.flags = ((input->flags & 2) ? 2 : 0) |
+                       ((input->flags & 4) ? 4 : 0) |
+                       ((input->flags & 8) ? 8 : 0) |
+                       ((input->flags & 0x10) ? 0x20 : 0);
+        effect.field152 = 0;
+        effect.field151 = 0;
+        created = func_15147A80(&request, extraBytes + ALLOCATION_BYTES, 0x28, 12, 12, 12, 0, 0,
+                                NULL, priority, context);
+        if (created != NULL) {
+            payload = *(EffectPayload151994B8 **)(created + 0x98);
+            memcpy(payload, &effect, sizeof(effect));
+            if (effect.header.soundIndex != -1) {
+                payload->soundHandle = D_8008F8B8[effect.header.soundIndex]();
+            } else {
+                payload->soundHandle = 0;
+            }
+            if (effect.header.setupIndex != -1) {
+                D_8008F8A4[effect.header.setupIndex](created);
+            }
+            if (input->flags & REQUEST_CHILD) {
+                payload->child = func_1519C09C(created, request.point.axis, input->childA,
+                                              input->childB, input->childC, input->childD,
+                                              priority, context);
+            } else {
+                payload->child = NULL;
+            }
         }
-        if (effect.header.setupIndex != -1) {
-            D_8008F8A4[effect.header.setupIndex](created);
-        }
-        if (input->flags & 1) {
-            payload->child = func_1519C09C(created, request.point.axis, input->childA,
-                                          input->childB, input->childC, input->childD,
-                                          priority, context);
-        } else {
-            payload->child = NULL;
-        }
+        return created;
     }
-    return created;
 }
 
 void func_15199834(u8 *arg0) {

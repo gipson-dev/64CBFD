@@ -414,4 +414,7 @@
 
 #define func_150DCEA0 updateEffectTrail
 
+#define func_151994B8 createPairedEffect
+#define func_10010E78 dispatchPositionalSound
+
 #endif

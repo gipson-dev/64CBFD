@@ -1,5 +1,9 @@
 # Working Notes
 
+## Paired effect and positional sound - 2026-12-26
+
+[Note 4253](WORKING_NOTES/4253-paired-effect-and-positional-sound-20261226.md) removes 12 Game guards and one Init guard. Init reaches 429 of 492 (87.20%). Game reaches 4,005 direct matches. The total is 4,608 of 5,919 (77.85%), leaving 128 to reach 80%. All linked C functions and the full US ROM match retail.
+
 ## Trail emission - 2026-12-26
 
 [Note 4252](WORKING_NOTES/4252-trail-emission-20261226.md) removes four Game guards from the trail emitter and restores two missing compiler instructions. Game reaches 4,004 direct matches. The total is 4,606 of 5,919 (77.82%), leaving 130 to reach 80%. All linked C functions and the full US ROM match retail.
