@@ -16,22 +16,23 @@ void func_15015A38(u8 *, s32, s32);
 /* Load the selected asset range, consume its blocks, and free the temporary copy. */
 void func_15015920(s16 selector) {
     u8 *base;
-    u8 *cursor;
+    u32 cursor;
     s32 index;
 
     base = (u8 *)func_10003C6C(0x2800, 1, 2, 1, 0);
     func_10004514(D_80082F80[selector].start, base,
                  (u32)D_80082F80[selector].end - (u32)D_80082F80[selector].start, 1);
-    cursor = base;
+    cursor = (u32)base;
     index = 0;
-    if ((u32)cursor + 15 < (u32)base + D_80082F80[selector].end - D_80082F80[selector].start) {
+    if (cursor + 15 < (u32)base + D_80082F80[selector].end - D_80082F80[selector].start) {
         do {
-            func_15015A38(cursor, index, selector);
+            func_15015A38((u8 *)cursor, index, selector);
             /* Read the live big-endian size after the consumer; unsigned sums wrap. */
-            cursor = (u8 *)((u32)cursor + ((u32)cursor[5] << 16) +
-                           ((u32)cursor[6] << 8) + (u32)cursor[7] + ((u32)cursor[4] << 24));
+            cursor += ((u32)((u8 *)cursor)[4] << 24) +
+                      ((u32)((u8 *)cursor)[5] << 16) +
+                      ((u32)((u8 *)cursor)[6] << 8) + ((u8 *)cursor)[7];
             index++;
-        } while ((u32)cursor + 15 < (u32)base + D_80082F80[selector].end - D_80082F80[selector].start);
+        } while (cursor + 15 < (u32)base + D_80082F80[selector].end - D_80082F80[selector].start);
     }
     func_10004074(base);
 }

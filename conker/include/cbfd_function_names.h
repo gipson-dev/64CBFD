@@ -444,4 +444,6 @@
 
 #define func_151C9BA0 dispatchActorEffectCommand
 
+#define func_15015920 loadAssetBlocks
+
 #endif

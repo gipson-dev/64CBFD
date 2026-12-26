@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Asset block walker - 2026-12-26
+
+[Note 4261](WORKING_NOTES/4261-asset-block-walker-20261226.md) removes the final guard from the Game asset block walker. Game reaches 4,023 of 5,246 direct matches (76.69%) and the total reaches 4,629 of 5,919 (78.21%). Another 107 reach 80%. All linked C functions and the complete US ROM match retail.
+
 ## Actor effect dispatch - 2026-12-26
 
 [Note 4260](WORKING_NOTES/4260-actor-effect-dispatch-20261226.md) removes four guards from the Game actor effect dispatcher. Game reaches 4,022 of 5,246 direct matches (76.67%) and the total reaches 4,628 of 5,919 (78.19%). Another 108 reach 80%. All linked C functions and the complete US ROM match retail.
