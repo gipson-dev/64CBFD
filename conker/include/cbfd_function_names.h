@@ -648,4 +648,7 @@
 
 #define func_1509CDDC activateDependencyClosure
 
+#define func_1509CBD4 areResourceDependenciesReady
+#define func_1509CE64 visitAndMarkDependencies
+
 #endif

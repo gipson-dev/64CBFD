@@ -1,5 +1,9 @@
 # Update Log
 
+## Game dependency walks - 2026-12-26
+
+[Note 4371](WORKING_NOTES/4371-game-dependency-walks-direct-20261226.md) removes all 28 guards from areResourceDependenciesReady and visitAndMarkDependencies. Direct matches reach 4,747 of 5,919 (80.20%), including 4,132 of 5,246 Game functions (78.76%). All linked C functions and the complete US ROM match retail.
+
 ## Game dependency closure - 2026-12-26
 
 [Note 4370](WORKING_NOTES/4370-game-dependency-closure-direct-20261226.md) removes all 18 guards from activateDependencyClosure. Direct matches reach 4,745 of 5,919 (80.17%), including 4,130 of 5,246 Game functions (78.73%). All linked C functions and the complete US ROM match retail.

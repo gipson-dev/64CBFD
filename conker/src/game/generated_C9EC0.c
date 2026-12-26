@@ -102,16 +102,17 @@ extern u8 *D_800D2E4C;
 s32 func_1509CBD4(s32 index) {
     u16 *initial = *(u16 **)((u8 *)D_8008743C + index * 20);
     u16 *dependency;
-    s32 child;
     s32 result;
-    if ((child = *initial) != 0xFFFF) {
+
+    if (*initial != 0xFFFF) {
         dependency = initial;
         do {
-            result = func_1509CBD4(child);
-            child = *dependency;
-            if (!(D_800D2E4C[child >> 3] & (1 << (child & 7))) || result == 0) { return 0; }
-            child = *++dependency;
-        } while (child != 0xFFFF);
+            result = func_1509CBD4(*dependency);
+            if (!(D_800D2E4C[*dependency >> 3] & (1 << (*dependency & 7))) || result == 0) {
+                return 0;
+            }
+            dependency++;
+        } while (*dependency != 0xFFFF);
     }
     return 1;
 }
@@ -166,18 +167,17 @@ void func_1509CDDC(s32 resource) {
 
 /* Visit a sentinel-terminated dependency list, then mark each live entry. */
 void func_1509CE64(u16 *dependency, void (*visit)(s32)) {
-    s32 index;
     u16 *cursor;
+
     if (*dependency != 0xFFFF) {
-        index = *dependency;
         cursor = dependency;
         do {
-            visit(index);
+            visit(*cursor);
+            /* The callback and the state store can each change the current entry. */
             D_800D2E70[*cursor] = 3;
-            index = *cursor++;
-            D_800D2E4C[index >> 3] |= 1 << (index & 7);
-            index = *cursor;
-        } while (index != 0xFFFF);
+            D_800D2E4C[*cursor >> 3] |= 1 << (*cursor & 7);
+            cursor++;
+        } while (*cursor != 0xFFFF);
     }
 }
 
