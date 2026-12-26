@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game matching actor event - 2026-12-26
+
+[Note 4340](WORKING_NOTES/4340-game-matching-actor-event-direct-20261226.md) removes all five guards from handleMatchingActorEvent. Direct matches reach 4,722 of 5,919 (79.78%), including 4,108 of 5,246 Game functions (78.31%). All linked C functions and the complete US ROM match retail.
+
 ## Game packed cosine motion - 2026-12-26
 
 [Note 4339](WORKING_NOTES/4339-game-packed-cosine-motion-direct-20261226.md) removes all six guards from updatePackedCosineMotion. Direct matches reach 4,721 of 5,919 (79.76%), including 4,107 of 5,246 Game functions (78.29%). All linked C functions and the complete US ROM match retail.

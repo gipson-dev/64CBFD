@@ -651,18 +651,18 @@ void func_1513555C(struct102 *arg0, s32 *arg1, u8 arg2) {
     }
 }
 
-void func_151355B8(struct102 *arg0, s32 *arg1, u8 arg2) {
-    switch (arg2) {
+void func_151355B8(struct102 *actor, s32 *event, u8 action) {
+    switch (action) {
         case 0:
-            if (arg1[0] == *(s32*)((u8*)arg0 + 0x1C) || *(u8*)((u8*)arg1 + 4) == *(u8*)((u8*)arg0 + 0x18)) {
-                func_1516972C(arg0);
+            if (event[0] == *(s32*)((u8*)actor + 0x1C) || *(u8*)((u8*)event + 4) == *(u8*)((u8*)actor + 0x18)) {
+                func_1516972C(actor);
             }
             break;
         case 3:
-            if (arg1[0] == *(s32*)((u8*)arg0 + 0x1C) || *(u8*)((u8*)arg1 + 4) == *(u8*)((u8*)arg0 + 0x18)) {
-                s32 val = *(volatile s32*)((u8*)arg0 + 0x10) & ~1;
-                *(volatile s32*)((u8*)arg0 + 0x10) = val;
-                *(volatile s32*)((u8*)arg0 + 0x10) = val;
+            if (event[0] == *(s32*)((u8*)actor + 0x1C) || *(u8*)((u8*)event + 4) == *(u8*)((u8*)actor + 0x18)) {
+                /* Retail stores the cleared flags twice on either match. */
+                s32 clearedFlags = (*(s32*)((u8*)actor + 0x10) &= ~1);
+                *(s32*)((u8*)actor + 0x10) = clearedFlags;
             }
             break;
     }

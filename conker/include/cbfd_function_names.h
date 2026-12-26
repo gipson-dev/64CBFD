@@ -578,6 +578,7 @@
 #define func_1000C934 updateSpatialChannelVolume
 #define func_1518CCA8 applyPackedSpriteOffsets
 #define func_151163C0 updatePackedCosineMotion
+#define func_151355B8 handleMatchingActorEvent
 
 #define func_15196438 createActorPresetEffect
 
