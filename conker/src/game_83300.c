@@ -410,7 +410,6 @@ s32 func_1505693C(struct127 *arg0, s32 arg1) {
 void func_15056A00(void *inputActor, u8 magnitude, u8 row) {
     struct127 *actor = inputActor;
     struct TurnAnimationRow15056A00 { u8 bytes[10]; } *rows = (void *)D_80099A3C;
-    u8 *table = (u8 *)D_80099A3C;
     u8 index = 0;
     u16 heading;
     u8 *entry;
@@ -426,7 +425,7 @@ void func_15056A00(void *inputActor, u8 magnitude, u8 row) {
     } else {
         index += 4;
     }
-    entry = table + row * 10 + index;
+    entry = &rows[row].bytes[index];
     if (*entry != 0xFF) {
         u8 animation;
         s32 flags = actor->unkF4;

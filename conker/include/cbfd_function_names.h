@@ -673,4 +673,6 @@
 
 #define func_1505D024 dispatchActorHit
 
+#define func_15056A00 selectTurnAnimation
+
 #endif
