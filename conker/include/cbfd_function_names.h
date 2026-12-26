@@ -679,4 +679,6 @@
 
 #define func_15062FC0 scrollVertexTextureCoordinates
 
+#define func_1505F188 initializeActorDefaults
+
 #endif

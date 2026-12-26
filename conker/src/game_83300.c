@@ -3326,7 +3326,6 @@ void func_1505F188(struct127 *object) {
     u32 *end = (u32 *)((u8 *)object + 0x32C);
     f32 unit;
     f32 base;
-    f32 gravity;
     while ((u32)cursor < (u32)end) {
         *cursor++ = 0;
     }
@@ -3338,7 +3337,7 @@ void func_1505F188(struct127 *object) {
     object->y_scale = unit;
     object->unk118 = base;
     object->unk180 = base;
-    gravity = D_80099630;
+    object->gravity = D_80099630;
     ((u8 *)object)[0x1DC] = 255;
     object->unk127 = 255;
     object->unk84.uh = 65535;
@@ -3349,7 +3348,6 @@ void func_1505F188(struct127 *object) {
     object->id = 255;
     object->unk2CB = 50;
     object->unk48 = unit;
-    object->gravity = gravity;
     object->unk6E = (u32)func_150ADA20() % 50U + 50;
     func_150615DC(object);
     ((u8 *)object)[0x1DD] = 255;
