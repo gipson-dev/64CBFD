@@ -513,4 +513,6 @@
 
 #define func_10009400 runAudioThread
 
+#define func_151B9214 updateTimedOscillation
+
 #endif

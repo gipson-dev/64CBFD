@@ -1,5 +1,6 @@
 #include <ultra64.h>
 #include "structs.h"
+#include "game/timed_oscillation.h"
 #include "libc/string.h"
 typedef struct {
     u8 retained00[0x18];
@@ -17,22 +18,6 @@ typedef struct {
     f32 values[4][4];
 } MatrixWorkspace151B9310;
 void func_150A8050(f32 matrix[4][4], f32, f32, f32);
-
-typedef struct {
-    f32 oscillation;
-    f32 amplitude;
-    f32 phase;
-    f32 phaseRate;
-    f32 targetAmplitude;
-    f32 targetPhaseRate;
-    f32 transitionTime;
-    f32 amplitudeVelocity;
-    f32 phaseRateVelocity;
-} TimedOscillationTransition151B9214;
-extern f32 D_800BE9A4;
-extern f32 D_800AA564;
-f32 func_15144B68(f32);
-f32 sinf(f32);
 
 extern f32 D_800AA570;
 extern f32 D_800AA56C;
@@ -212,29 +197,6 @@ void func_151B8DB0(struct226 *owner, u8 index, u8 slot, s32 context) {
     ((OscillatorLink151B8DB0 *)((u8 *)record + 0x18))->child =
         func_151407D0(&settings, sizeof(settings), (u8 *)&segment,
                       0, 0, 0, 0, -1, slot, context);
-}
-
-/* Advance the oscillation and transition its amplitude and phase rate. */
-s32 func_151B9214(u8 *owner) {
-    TimedOscillationTransition151B9214 *state =
-        (TimedOscillationTransition151B9214 *)(owner + 0x170);
-    f32 transitionScale;
-
-    state->phase += state->phaseRate * D_800BE9A4;
-    state->phase = func_15144B68(state->phase);
-    state->oscillation = sinf(state->phase) * state->amplitude;
-    if (0.0f < state->transitionTime) {
-        state->transitionTime -= D_800BE9A4;
-        state->phaseRate += state->phaseRateVelocity * D_800BE9A4;
-        state->amplitude += state->amplitudeVelocity * D_800BE9A4;
-    } else {
-        transitionScale = D_800AA564;
-        state->phaseRate +=
-            (state->targetPhaseRate - state->phaseRate) * transitionScale;
-        state->amplitude +=
-            (state->targetAmplitude - state->amplitude) * transitionScale;
-    }
-    return 1;
 }
 
 /* Build and submit the state's translated, anisotropically scaled matrix. */
