@@ -415,8 +415,6 @@ debugger,func_16000F8C,0x40,0x00411824,0x00611024,,,Mask raw float bits from v1 
 debugger,func_16000F8C,0x44,0x0003CDC2,0x0002CDC2,,,Shift exponent mask from v0
 debugger,func_16000F8C,0x54,0x00024040,0x00031040,,,Double raw float bits from v1 into v0
 debugger,func_16000F8C,0x58,0x11000006,0x10400006,,,Test doubled float bits in v0
-debugger,func_160014F0,0x3C,0x00003825,0x03194021,-,-,Swap independent glyph pointer and row initialization
-debugger,func_160014F0,0x40,0x03194021,0x00003825,-,-,Swap independent glyph pointer and row initialization
 debugger,func_16000590,0xC0,0x02809025,0x02349021,-,-,Initialize the displayed index in s2
 debugger,func_16000590,0xC4,0x00025080,0x3C140000,-,R_MIPS_HI16:D_160047AC,Load the row-label high half into s4
 debugger,func_16000590,0xC8,0x01559821,0x00025080,-,-,Use t2 for the context-table offset

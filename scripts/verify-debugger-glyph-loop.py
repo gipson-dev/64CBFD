@@ -1,4 +1,4 @@
-"""Check the raw and fitted 8x8 debugger glyph blitter against a pixel model."""
+"""Check the compiler-only 8x8 debugger glyph blitter against a pixel model."""
 
 import csv
 import re
@@ -56,23 +56,7 @@ def images(tmp):
     assert len(refs) == len(bindings) == 6 and refs == bindings
     with (GAME / "retail_word_patches.us.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["function"] == NAME]
-    assert len(rows) == 2
-    diffs = {
-        i
-        for i in range(0, 284, 4)
-        if code[i : i + 4] != fitted[i : i + 4] or refs.get(i) != bindings.get(i)
-    }
-    assert diffs == {60, 64} == {int(row["offset"], 16) for row in rows}
-    for row in rows:
-        i = int(row["offset"], 16)
-        for field, data, rel in [
-            ("expected", code, refs),
-            ("replacement", fitted, bindings),
-        ]:
-            assert int(row[field], 16) == struct.unpack_from(">I", data, i)[0]
-            assert row[field + "_relocations"] == (
-                "|".join(":".join(item) for item in rel.get(i, [])) or "-"
-            )
+    assert not rows and len(code) == 284 and code == fitted
     sections, _ = runpy.run_path(
         str(Path(__file__).with_name("verify-assembly-inventory.py"))
     )["read_elf"]((GAME / "build/conker.us.elf").read_bytes())

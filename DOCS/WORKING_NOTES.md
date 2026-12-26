@@ -1,5 +1,9 @@
 # Working Notes
 
+## Debugger glyph direct match - 2026-12-26
+
+[Note 4286](WORKING_NOTES/4286-debugger-glyph-direct-20261226.md) removes the last two guards from the Debugger glyph renderer. Direct matches reach 4,667 of 5,919 (78.85%), including 176 of 181 Debugger functions (97.24%). All linked C functions and the complete US ROM match retail.
+
 ## Debugger glyph loop - 2026-12-26
 
 [Note 4285](WORKING_NOTES/4285-debugger-glyph-loop-20261226.md) reduces the Debugger glyph renderer from 21 guards to two. Direct matches remain at 4,666 of 5,919 (78.83%), including 175 of 181 Debugger functions (96.69%). All linked C functions and the complete US ROM match retail.

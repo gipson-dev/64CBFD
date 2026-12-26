@@ -593,7 +593,7 @@ void func_16001390(s16 x0, s16 y0, register s16 x1, s16 y1) {
     }
 }
 
-// Draw one 8x8 glyph. Two guards swap the row and glyph pointer initializations.
+// Draw one 8x8 glyph and return the address of the next character cell.
 s32 func_160014F0(s32 framebuffer, u8 character) {
     s16 *dst = (s16 *) framebuffer;
     s32 color;
@@ -608,9 +608,8 @@ s32 func_160014F0(s32 framebuffer, u8 character) {
     if (character < 0x20) {
         code = 0x20;
     }
-    /* Initialize both counters here to keep the pixel loop allocation. */
-    row = col = 0;
-    glyph = ((code - 0x20) << 3) + D_16003CE0;
+    /* Keep the counters and glyph pointer on one line for IDO scheduling. */
+    row = col = 0, glyph = &D_16003CE0[(code - 0x20) << 3];
     for (; row < 8; dst += D_160038A8 - 8, glyph++, row++) {
         col = 0;
         bits = *glyph;

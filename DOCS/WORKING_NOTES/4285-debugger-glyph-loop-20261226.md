@@ -8,7 +8,7 @@ The text renderer uses the returned address for the next character, minus sign a
 
 ## Verification
 
-- `scripts/verify-debugger-glyph-loop.py` checks both guards and compares the linked Debugger section with retail. Raw and fitted MIPS each passed 384 cases using character codes 0?127 and pitches of 8, 292 and 320 pixels. Tests check the pixel colors, surrounding memory and 16-byte destination advance.
+- `scripts/verify-debugger-glyph-loop.py` checks both guards and compares the linked Debugger section with retail. Raw and fitted MIPS each passed 384 cases using character codes 0 through 127 and pitches of 8, 292 and 320 pixels. Tests check the pixel colors, surrounding memory and 16-byte destination advance.
 - SDK32 passed 256 cases per profile at -O0 and -O2. Both profiles detected the wrong bit mask, missing final row and incorrect return address. These are isolated blitter tests. They do not exercise a live crash display.
 - Production Make preserved all 1,475 object hashes, ELF, map, binary and progress. Existing duplicate recipe and pointer type warnings remain. All 5,919 linked C functions match without drift. The inventory retains 132 assembly slots. Independent US ROM verification matched all 67,108,864 bytes with SHA-1 `4cbadd3c4e0729dec46af64ad018050eada4f47a`.
 
