@@ -640,4 +640,6 @@
 
 #define func_15022B08 hasEnabledRecordTag
 
+#define func_15116D7C updateAngularVelocity
+
 #endif

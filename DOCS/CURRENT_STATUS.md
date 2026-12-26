@@ -1,5 +1,9 @@
 # Current Decomp Status
 
+## Game angular velocity update - 2026-12-26
+
+[Note 4367](WORKING_NOTES/4367-game-angular-velocity-direct-20261226.md) removes all fourteen guards from updateAngularVelocity. Direct matches reach 4,742 of 5,919 (80.11%), including 4,127 of 5,246 Game functions (78.67%). All linked C functions and the complete US ROM match retail.
+
 ## Game enabled record tag query - 2026-12-26
 
 [Note 4366](WORKING_NOTES/4366-game-enabled-record-tag-direct-20261226.md) removes all nine guards from hasEnabledRecordTag. Direct matches reach 4,741 of 5,919 (80.10%), including 4,126 of 5,246 Game functions (78.65%). All linked C functions and the complete US ROM match retail.

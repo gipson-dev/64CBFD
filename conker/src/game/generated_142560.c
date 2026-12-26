@@ -850,38 +850,34 @@ void func_15116BAC(u8 *actor) {
 
 /* Approach three target angular velocities and wrap each updated angle once. */
 void func_15116D7C(u8 *state) {
-    f32 maxStep = (f32)*(s32 *)(state + 0x3C) * 0.00390625f;
+    f32 maxStep = (f32)*(s32 *)(state + 0x3C) * (1.0f / 256.0f);
     f32 ticks = (f32)D_800BE9E4;
-    s32 offset = 0;
+    s32 axis;
     f32 *angle = (f32 *)state;
     f32 *velocity = (f32 *)(state + 0x60);
     f32 *desired = (f32 *)(state + 0x7C);
 
-    do {
-        if (*desired != *velocity) {
-            if (*velocity > *desired) {
-                *velocity -= maxStep;
-                if (*velocity < *desired) {
-                    *velocity = *desired;
+    for (axis = 0; axis < 3; axis++) {
+        if (velocity[axis] != desired[axis]) {
+            if (velocity[axis] > desired[axis]) {
+                velocity[axis] -= maxStep;
+                if (velocity[axis] < desired[axis]) {
+                    velocity[axis] = desired[axis];
                 }
             } else {
-                *velocity += maxStep;
-                if (*velocity > *desired) {
-                    *velocity = *desired;
+                velocity[axis] += maxStep;
+                if (velocity[axis] > desired[axis]) {
+                    velocity[axis] = desired[axis];
                 }
             }
         }
-        *angle += *velocity * ticks;
-        if (*angle < 0.0f) {
-            *angle += 360.0f;
-        } else if (*angle >= 360.0f) {
-            *angle -= 360.0f;
+        angle[axis] += velocity[axis] * ticks;
+        if (angle[axis] < 0.0f) {
+            angle[axis] += 360.0f;
+        } else if (angle[axis] >= 360.0f) {
+            angle[axis] -= 360.0f;
         }
-        velocity++;
-        desired++;
-        angle++;
-        offset += 4;
-    } while (offset != 12);
+    }
 }
 
 typedef struct { u8 resource, count; } FrameSequence15116EA4;
