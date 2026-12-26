@@ -568,4 +568,7 @@
 
 #define func_150227BC activateGroupRecords
 
+#define func_1501CDC0 fillRowDestinations
+#define func_151696DC advanceMatchingNodeSlots
+
 #endif

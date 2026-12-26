@@ -1180,22 +1180,17 @@ void func_1516968C(struct102 *node, u8 *payload, u8 opcode) {
         func_1516972C(node);
     }
 }
-// Matched with guarded loop-setup scheduling normalization.
-void func_151696DC(void *arg0) {
+/* Advance every active cursor that still points at this node. */
+void func_151696DC(void *node) {
     s8 i;
     s8 count;
     void **slots;
 
-    i = 0;
-    count = D_800DD190;
     slots = D_800DD198;
-    if (count > 0) {
-        do {
-            if (arg0 == slots[i]) {
-                slots[i] = *(void **) ((u8 *) arg0 + 8);
-            }
-            i++;
-        } while (i < count);
+    for (i = 0, count = D_800DD190; i < count; i++) {
+        if (node == slots[i]) {
+            slots[i] = *(void **)((u8 *)node + 8);
+        }
     }
 }
 

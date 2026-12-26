@@ -1,5 +1,9 @@
 # Update Log
 
+## Game row fill and node cursor loops - 2026-12-26
+
+[Note 4311](WORKING_NOTES/4311-game-cursor-loops-direct-20261226.md) recovers the row fill and node cursor loops directly from C and removes four scheduling guards. Direct matches reach 4,700 of 5,919 (79.41%), including 4,088 of 5,246 Game functions (77.93%). All linked C functions and the complete US ROM match retail.
+
 ## Game group record activator - 2026-12-26
 
 [Note 4310](WORKING_NOTES/4310-game-group-activation-direct-20261226.md) recovers the group record activator directly from C and removes two scheduling guards. Direct matches reach 4,698 of 5,919 (79.37%), including 4,086 of 5,246 Game functions (77.89%). All linked C functions and the complete US ROM match retail.

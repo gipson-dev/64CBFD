@@ -278,24 +278,21 @@ void func_1501CC3C(void) {
 }
 
 void func_1501CDC0(s32 index) {
-    s32 count = 0;
+    s32 count;
     s32 offset;
     u8 **slot;
 
-    if (D_800C363A[index] > 0) {
-        slot = D_800C3960[index];
+    for (count = 0; count < D_800C363A[index]; count++) {
+        /* The destination can alias its slot. Reload it for every byte. */
+        slot = &D_800C3960[index][count];
+        offset = 0;
         do {
-            offset = 0;
-            do {
-                (*slot)[offset] = 0xFF;
-                (*slot)[offset + 1] = 0xFF;
-                (*slot)[offset + 2] = 0xFF;
-                (*slot)[offset + 3] = 0xFF;
-                offset += 4;
-            } while (offset != 16);
-            count++;
-            slot++;
-        } while (count < D_800C363A[index]);
+            (*slot)[offset] = 0xFF;
+            (*slot)[offset + 1] = 0xFF;
+            (*slot)[offset + 2] = 0xFF;
+            (*slot)[offset + 3] = 0xFF;
+            offset += 4;
+        } while (offset != 16);
     }
 }
 
