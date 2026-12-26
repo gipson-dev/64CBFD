@@ -389,4 +389,6 @@
 #define func_151A483C advanceThresholdEffect
 #define func_151A4900 updateThresholdEffectOutputs
 
+#define func_15188F84 updateDescriptorMatrixHistory
+
 #endif
