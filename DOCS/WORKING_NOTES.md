@@ -1,5 +1,9 @@
 # Working Notes
 
+## Game direction effect - 2026-12-26
+
+[Note 4356](WORKING_NOTES/4356-game-direction-effect-guards-20261226.md) reduces emitRandomizedDirectionEffects from 31 guards to two. Direct matches remain at 4,732 of 5,919 (79.95%), including 4,118 of 5,246 Game functions (78.50%). All linked C functions and the complete US ROM match retail.
+
 ## Game view limit - 2026-12-26
 
 [Note 4355](WORKING_NOTES/4355-game-view-limit-direct-20261226.md) removes both guards from selectSceneViewLimit. Direct matches reach 4,732 of 5,919 (79.95%), including 4,118 of 5,246 Game functions (78.50%). All linked C functions and the complete US ROM match retail.

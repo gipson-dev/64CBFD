@@ -618,4 +618,6 @@
 
 #define func_151108C4 selectSceneViewLimit
 
+#define func_15154684 emitRandomizedDirectionEffects
+
 #endif

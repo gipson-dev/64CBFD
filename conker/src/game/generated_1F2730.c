@@ -114,7 +114,7 @@ typedef struct {
 extern f32 D_800AAAF4;
 extern f32 D_800AAAF8;
 extern f32 D_800AAAFC;
-void func_15154684(DirectionEffectInput *, s32, s32);
+void func_15154684(DirectionEffectInput *, u8, s32);
 
 /* Submit a randomized effect at the position's truncated integer coordinates. */
 void func_151C56A4(f32 *position, u8 kind, s32 mode) {

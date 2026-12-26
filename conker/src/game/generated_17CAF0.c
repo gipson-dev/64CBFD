@@ -2393,46 +2393,45 @@ typedef struct {
 void *func_151C5F44(void *, f32 *, f32, f32, u8, s16, f32, u8, void *, u8, s32);
 
 /* Emit randomized directional effects from a complete live configuration. */
-void func_15154684(DirectionEffectInput *arg0, s32 arg1, s32 arg2) {
-    f32 direction[3];
+void func_15154684(DirectionEffectInput *input, u8 channel, s32 owner) {
     f32 scaleRandom;
+    f32 direction[3];
     f32 timeRandom;
     s32 remaining;
-    u32 secondAngleRandom;
-    u32 durationRandom;
-    u32 firstAngleRandom;
-    u32 selectorRandom;
+    u32 secondDraw;
+    u32 firstDraw;
 
-    remaining = (u32)func_150ADA20() % ((u32)arg0->countRange + 1U)
-                + arg0->countBase;
+    remaining = (u32)func_150ADA20() % ((u32)input->countRange + 1U)
+                + input->countBase;
     if (remaining > 0) {
         do {
-            firstAngleRandom = (u32)func_150ADA20();
-            secondAngleRandom = (u32)func_150ADA20();
+            firstDraw = (u32)func_150ADA20();
+            secondDraw = (u32)func_150ADA20();
             func_15143794(
-                (s16)(firstAngleRandom & 0xFF),
-                (s16)(secondAngleRandom % ((u32)arg0->secondAngleRange + 1U)
-                      + arg0->secondAngleBase),
-                func_150ADA68() * arg0->radiusRange + arg0->radiusBase,
+                (s16)(firstDraw & 0xFF),
+                (s16)(secondDraw % ((u32)input->secondAngleRange + 1U)
+                      + input->secondAngleBase),
+                func_150ADA68() * input->radiusRange + input->radiusBase,
                 direction);
+            /* Draw fresh selector and duration values once both angles have been consumed. */
             scaleRandom = func_150ADA68();
-            selectorRandom = (u32)func_150ADA20();
-            durationRandom = (u32)func_150ADA20();
+            firstDraw = (u32)func_150ADA20();
+            secondDraw = (u32)func_150ADA20();
             timeRandom = func_150ADA68();
             func_151C5F44(
-                arg0->providerType,
+                input->providerType,
                 direction,
-                scaleRandom * arg0->scaleRange + arg0->scaleBase,
-                arg0->mode,
-                selectorRandom % ((u32)arg0->selectorRange + 1U)
-                    + arg0->selectorBase,
-                durationRandom % ((u32)arg0->durationRange + 1U)
-                    + arg0->durationBase,
-                timeRandom * arg0->timeRange + arg0->timeBase,
-                func_150ADA68() < arg0->opaqueChance,
-                (void *)arg0->requestValue,
-                (u8)arg1,
-                arg2);
+                scaleRandom * input->scaleRange + input->scaleBase,
+                input->mode,
+                firstDraw % ((u32)input->selectorRange + 1U)
+                    + input->selectorBase,
+                secondDraw % ((u32)input->durationRange + 1U)
+                    + input->durationBase,
+                timeRandom * input->timeRange + input->timeBase,
+                func_150ADA68() < input->opaqueChance,
+                (void *)input->requestValue,
+                channel,
+                owner);
             remaining--;
         } while (remaining > 0);
     }
